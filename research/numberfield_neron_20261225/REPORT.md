@@ -79,10 +79,12 @@ The executable rejects a source point outside the global section images, a dupli
 prime, a wrong torus target, a singular node input, a nonsplit nodal fibre, a cuspidal fibre, and a wrong return
 scalar. The non-split control is `p=3`, where `6641=2 mod 3` is a nonresidue.
 
-The non-torsion control is `E/Q(sqrt(2)):y^2=x^3+x+1`, `R=(0,1)`. Its orders at two certified good split reductions
-are 5 and 18, with gcd 1. A nontrivial global finite order cannot inject its prime-to-residue-characteristic parts
-into both groups with coprime reduction orders, so this control is infinite-order. The malformed and wrong-section
-controls are separate from this proof.
+The non-torsion control is `E/Q(sqrt(2)):y^2=x^3+x+1`, `R=(0,1)`. At the certified good split reductions
+`p=7` and `p=17`, its reduction orders are respectively 5 and 18. Suppose `R` had finite order `N`. The kernels of
+good reduction at these unramified odd primes are pro-`p`, so the first reduction gives `N=5*7^a` and the second gives
+`N=18*17^b` for some nonnegative integers `a,b`. The first expression is odd and the second is even, so a nonidentity
+`R` cannot satisfy both. Since `R != O`, this fixture has infinite order. The argument uses these two particular
+reduction orders together with their reduction kernels. The malformed and wrong-section controls are separate.
 
 ## Charged work
 

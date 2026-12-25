@@ -38,8 +38,9 @@ For each evaluator-held $d=1,\ldots,12$, transfer receives only the coordinates 
 section reduction, discards its index and emits $u(Q)$. Destination receives $(113,u(Q),13,131)$ and performs ordinary
 bounded finite-field DLP with power replay. Return independently computes $[d]P=Q$. All 12 recoveries pass. Wrong and
 duplicate sections, non-split primes, nonsplit/cuspidal nodes, wrong torus targets, singular inputs and wrong returns
-reject. The non-torsion control $y^2=x^3+x+1$, $R=(0,1)$ over $\mathbb Q(\sqrt2)$ has good-reduction orders 5 and 18,
-whose gcd is 1.
+reject. The non-torsion control $y^2=x^3+x+1$, $R=(0,1)$ over $\mathbb Q(\sqrt2)$ has reduction order 5 at $p=7$
+and 18 at $p=17$. If $R$ had finite order $N$, the pro-$7$ and pro-$17$ good-reduction kernels would give
+$N=5\cdot7^a$ and $N=18\cdot17^b$. The first is odd and the second even, so nonidentity $R$ has infinite order.
 
 The following are exact deterministic operation counts. KGrp/KMul/KInv count quadratic-field work, FGrp finite-group
 work, RMul/RInv residue-field work, TMul torus work, and Eq/Cert equality/certificate checks. Search is included in
