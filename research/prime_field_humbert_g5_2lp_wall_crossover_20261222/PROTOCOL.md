@@ -1,0 +1,48 @@
+# PROTOCOL — HUMBERT-G5-2LP-WALL-CROSSOVER-20261222
+
+- **Experiment ID:** `HUMBERT-G5-2LP-WALL-CROSSOVER-20261222` (`EXP-HUMBERT-G5-2LP-WALL-CROSSOVER-001`)
+- **Atlas Lead:** `LEAD-TRF-quartic-genus5-humbert-cover` (independent replication & uniform-cofactor scale-up of PR `#3398` `HUMBERT-G5-2LP-GTTD-20261222`, following PR `#3271`)
+- **Directory:** `research/prime_field_humbert_g5_2lp_wall_crossover_20261222/`
+- **Branch:** `research/prime-humbert-g5-wall-crossover-20261222`
+- **Status:** FROZEN in Commit 1 (never edit after Commit 1).
+- **CRITICAL SCIENTIFIC SCOPE BOUNDARY (`transfers_to_prime_field_fp: false`):** This experiment operates strictly over **composite quartic extension fields** $E / \mathbb{F}_{q^4}$ via subfield Weil descent $\mathbb{F}_{q^4} \to \mathbb{F}_q$ onto a genus-$5$ $(\mathbb{Z}/2\mathbb{Z})^4$ twisted Humbert cover $C \subset \mathbb{P}^4_{\mathbb{F}_q}$ ($\widetilde{O}(q^{8/5}) = \widetilde{O}(r^{0.40})$ vs Pollard rho $O(q^2) = O(r^{0.50})$). **It does NOT transfer to prime-field $E(\mathbb{F}_p)$** (no quartic subfield; a genus-$5$ cover over $\mathbb{F}_p$ costs $\widetilde{O}(p^{8/5}) \gg O(p^{1/2})$) or to prime-degree binary fields $E(\mathbb{F}_{2^{131}})$.
+
+## 1. Scientific Question & Elimination of the PR `#3398` Cofactor Confounder
+
+In PR `#3398`, `humbert_2lp_gttd` crossed below `cyclefree_pollard_rho` in `ops30` at $q = 1327$ ($r = 775.22\text{ B}$, $39.50$ bits, cofactor $h = 4$: `225.27 M` vs `249.21 M` = `0.9039x`), but was `1.073x` in mean wall-clock (`107.6 ms` vs `100.3 ms`) and suffered a single non-monotonic ratio blip at $q = 619 \to 907$ (`4.761x -> 5.060x`) because $q = 907$ admitted cofactor $h = 12$ ($r \approx q^4 / 12$) instead of the family's theoretical minimal cofactor $h = 4$ ($E[2](\mathbb{F}_{q^4}) \cong (\mathbb{Z}/2\mathbb{Z})^2 \implies 4 \mid \#E(\mathbb{F}_{q^4})$, $r \approx q^4 / 4$).
+
+Enforcing **exact uniform minimal cofactor $h = 4$** ($\#E(\mathbb{F}_{q^4}) = 4 \cdot r$ with $r$ prime) across six primes $q \in \{619, 911, 1327, 1801, 2411, 3203\}$ ($35.1\text{–}44.6$-bit prime subgroups $r \sim 3.67 \times 10^{10} \dots 2.63 \times 10^{13}$) on $n = 10$ strictly independent blind targets per prime ($5$ in fresh **Stream B** $+ 5$ in fresh **Stream B'**, $60$ blind cells $\times 3$ arms $= 180$ cold blind solves, completely disjoint from PR `#3398` Stream A/A'), does `humbert_2lp_gttd` replicate the sub-rho `ops30` crossover by $q = 1327$ and beat $16$-lane Montgomery-batched `cyclefree_pollard_rho` ($W = 16$) in **BOTH `ops30` AND release wall-clock `ns/solve`** by **`< 0.65x`** (and test `< 0.50x`) at the top primes $q \in \{2411, 3203\}$ under strict Pure-IC $2|B \cup L| / \sqrt{r} < 0.01$ and $100\%$ $[x]G = Q$?
+
+## 2. Construction, Uniform-Cofactor Gate & Cold Blind Solver Arms
+
+### 2.1 Twisted Humbert $(\mathbb{Z}/2\mathbb{Z})^4$ Genus-5 Cover $C / \mathbb{F}_q$ with Uniform $h = 4$
+- For odd prime $q$ and monic irreducible quartic $m(t) \in \mathbb{F}_q[t]$, let $\mathbb{F}_{q^4} = \mathbb{F}_q[t]/(m(t))$, $\lambda_i = t^{q^i}$, $\chi_{\mathbb{F}_{q^4}}(\eta) = +1$, $\eta_i = \eta^{q^i}$, $\mu^2 = \eta_1 \eta_2$, and
+  $$E / \mathbb{F}_{q^4} : Y^2 = (X - \eta \lambda_0)(X - \eta \lambda_1)(X - \eta \lambda_2), \qquad C / \mathbb{F}_q : w_i^2 = \eta_i (x - \lambda_i)\;\;(i = 0,1,2,3).$$
+- Degree-$8$ projection $\pi_0(x, w) = (\eta x, \eta w_0 w_1 w_2 / \mu)$ satisfies $\pi_{0*}(T(P)) = [8]P$ and $\operatorname{Jac}(C) \sim \operatorname{Res}_{\mathbb{F}_{q^4}/\mathbb{F}_q}(E) \times D$ where $D / \mathbb{F}_q : y^2 = N_{\mathbb{F}_{q^4}/\mathbb{F}_q}(\eta)\, m(x)$ has genus $1$.
+-Because $E$ has full rational $2$-torsion $E[2](\mathbb{F}_{q^4}) \cong (\mathbb{Z}/2\mathbb{Z})^2$, $4 \mid \#E(\mathbb{F}_{q^4})$ always. **Panel 2 Uniform-Cofactor Gate:** every Panel 2 curve must satisfy smooth $E$, $j(E) \neq 0, 1728$, $\mathbb{F}_q$-orbit size of $j(E)$ equal to $4$, strictly ordinary ($a_E \bmod q \neq 0$), **exact cofactor $\#E(\mathbb{F}_{q^4}) = 4 \cdot r$ with $r$ prime** ($r \ge (q - 1)^4 / 4$), $r \nmid \#D(\mathbb{F}_q)$, and $n_x \ge (q - 1)/2$ $\iota$-orbits on $C(\mathbb{F}_q)$.
+- **GTTD Pure-IC Partition:** $|B| = \min(n_x - 4, \operatorname{round}(0.80 \cdot q^{4/5}))$ seeded $\iota$-orbits and rational large-prime pool $L = (C(\mathbb{F}_q)/\langle\iota\rangle) \setminus B$ ($|L| = n_x - |B|$), requiring un-folded $2(|B| + |L|) / \sqrt{r} < 0.01$ at every prime ($100\%$ Pure-IC, zero birthday regime).
+
+### 2.2 Galois $\mathbb{F}_{q^2}$-Subfield Hyperplane Norm & Three Cold Blind Arms
+- For any $\mathbb{F}_q$-rational hyperplane $H = c_0 + \sum_{i=0}^3 b_i w_i$ ($b_i = b_0^{q^i}$) and node $t \in \mathbb{F}_q$, the branch evaluations $z_i(t) = b_i^2 \eta_i (t - \lambda_i) = z_0(t)^{q^i}$ satisfy $\operatorname{Frob}^2$-invariance on $s = z_0 + z_2$, $p_{02} = z_0 z_2$, $\sigma = s^q$, $dd = p_{02}^q$, and $d = s^2 - 4 p_{02}$ inside the quadratic subfield $\mathbb{F}_{q^2} = \mathbb{F}_q[\omega]/(\omega^2 - \delta_0)$ ($\omega = \gamma - \gamma^q$, $\omega^q = -\omega$), cutting exact hyperplane norm arithmetic in `ops30` and wall time identically across both `1LP` and `2LP` arms (cross-checked bit-for-bit against full $\mathbb{F}_{q^4}$ norm evaluation in unit tests).
+- Dropping `0LP` (`> 6 s/solve` at $q = 1327$ in PR `#3398`), every blind target $(E, G, Q, r)$ is solved cold from scratch by:
+  1. `humbert_1lp_2core`: Shared GTTD $B$ + large-prime pool $L$, accepting `0LP` and `1LP` relations with streaming $2$-core leaf pruning / collision elimination, verified Montgomery-Lanczos $\mathbb{Z}/r\mathbb{Z}$ kernel solve, $1$-step `1LP` pivot back-substitution, and bounded $L(2D_\infty)$ quadric descent of $T(mG), T(mQ)$.
+  2. `humbert_2lp_gttd`: Shared GTTD $B$ + large-prime pool $L$, accepting `0LP`, `1LP`, and `2LP` relations via the signed $\mathbb{Z}/r\mathbb{Z}$ gain-graph union-find with potentials and root anchors (pure balanced cycles $c_1 + c_2 = 0$ cancel the root large prime over $\mathbb{Z}$; odd-gain cycles pin $2 Y_{\mathrm{root}}$ via $2^{-1} \bmod r$; tree back-substitution populates known logs in $L$ for quadric descent).
+  3. `cyclefree_pollard_rho`: Cold blind $16$-branch, $16$-lane ($W = 16$) Montgomery-batched distinguished-point cycle-free Pollard rho on $E(\mathbb{F}_{q^4})[r]$ with bounded doubling/re-randomization stall escape.
+- **Uniform `ops30` Accounting:** $1$ $\mathbb{F}_q$ mul/sqr $= 1$, $1$ $\mathbb{F}_{q^2}$ mul $= 4$ ($\omega^2 = \delta_0$: $3$ Karatsuba $+ 1$ $\delta_0$-mul, or $4$ schoolbook $+ 1$ $\delta_0$-mul $= 5$; exact product count charged), $1$ $\mathbb{F}_{q^2}$ sqr $= 3$ ($u_0^2, u_1^2, \delta_0 u_1^2, u_0 u_1$: exact $4$ $\mathbb{F}_q$ muls charged), $1$ $\mathbb{F}_{q^4}$ mul/sqr $= 28$, $1$ $\mathbb{F}_{q^4}$ Frobenius $= 16$, $1$ $\mathbb{F}_q$ or $\mathbb{Z}/r\mathbb{Z}$ inversion $= 30$ (or table build $+ 1$/lookup), $1$ $\mathbb{Z}/r\mathbb{Z}$ mulmod $= 1$.
+
+## 3. Controls
+
+1. **Panel 1 Exact Zeta & $[8]P$ Pushforward Sanity:** $3/3$ exact degree-$10$ $L_C(T) = L_E(T^4) L_D(T)$ matches and wrong-twist rejections ($q \in \{17, 19, 23\}$), plus $5/5$ $\pi_{0*}(T(P)) = [8]P$ pushforward checks ($q \in \{17, 19, 23, 29, 31\}$).
+2. **Planted Scalar Positive Control:** $x_{\mathrm{planted}} = 42$ at $q = 619$ ($h = 4$) recovered cold by all $3$ arms (`1LP`, `2LP`, `rho`) and `eval_point(E, G, Q)`.
+3. **A/A Determinism Control:** Re-running `humbert_1lp_2core`, `humbert_2lp_gttd`, and `cyclefree_pollard_rho` at $q = 911$ (`Stream B`, target $0$) yields bit-identical `ops30`, `balanced_2lp_cycles`, and `x_recovered`.
+
+## 4. Pre-Registered Numeric Falsifier
+
+The uniform-cofactor quartic-extension GTTD `2LP` wall-clock & `ops30` crossover hypothesis is **`SUPPORTED`** (on $\mathbb{F}_{q^4}$ only; `transfers_to_prime_field_fp = false`) if and only if **all five** criteria hold simultaneously:
+1. **100% Blind Recovery & Controls:** All $180 / 180$ cold blind solves ($6$ primes $\times 10$ targets $\times 3$ arms) verify $[x_{\mathrm{recovered}}]G = Q$ on $E(\mathbb{F}_{q^4})[r]$, and Panel 1, planted ($q = 619, x = 42$), and A/A ($q = 911$) controls pass.
+2. **Uniform Minimal Cofactor $h = 4$ & Strict Pure-IC $< 0.01$:** Every Panel 2 curve across $q \in \{619, 911, 1327, 1801, 2411, 3203\}$ satisfies $\#E(\mathbb{F}_{q^4}) = 4 \cdot r$ with $r$ prime, ordinary $E$, $j \neq 0, 1728$ ($j$-orbit $4$), and un-folded $2(|B| + |L|) / \sqrt{r} < 0.01$.
+3. **Active `2LP` Cycles & Matched-Base `2LP < 1LP` Win:** `humbert_2lp_gttd` closes $> 0$ pure balanced `2LP` cycles on every blind target ($60 / 60$) and beats `humbert_1lp_2core` in both mean and median `ops30` and wall-clock `ns/solve` at every prime $q \in \{619, 911, 1327, 1801, 2411, 3203\}$.
+4. **Replication at $q = 1327$ & Sub-Rho OLS Slope:** At $q = 1327$, `humbert_2lp_gttd` beats `cyclefree_pollard_rho` (`< 1.00x`) in pooled mean and median `ops30` (replicating PR `#3398` on fresh seeds), and achieves empirical OLS slope $< 0.45$ in $\log(\text{mean ops30})$ vs $\log(r)$ across $q \in \{619 \dots 3203\}$.
+5. **Dual `ops30` AND Wall-Clock `< 0.65x` Crossover on Both Stream B and Stream B' at Top Two Primes ($q \in \{2411, 3203\}$, $q \ge 1801$):** At both $q = 2411$ and $q = 3203$, `humbert_2lp_gttd / cyclefree_pollard_rho` is **`< 0.65x`** in **BOTH** mean `ops30` AND median `ops30` **AND** in **BOTH** mean wall-clock `ns/solve` AND median wall-clock `ns/solve`, independently on **Stream B** ($5$ targets) and independently on **Stream B'** ($5$ targets).
+
+Otherwise the verdict is **`FALSIFIED`**. In either outcome, all artifacts must prominently record `transfers_to_prime_field_fp: false`.
