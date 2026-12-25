@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T2348Z-prime-pade-rational-lattes",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,148 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "neutral",
+      "first": 0.998,
+      "latest": 0.998,
+      "latest_derived": {},
+      "metric": "p2a_generic_loglog_slope",
+      "points": [
+        {
+          "commit": "a338e013853e",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 768,
+          "record": "20261225T2348Z-prime-pade-rational-lattes",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56B Pade/Cauchy rational Lattes reconstruction: 160/160 positive controls (16k/16k held-out), 1152/1152 EEA D_min witnesses (generic Theta(N) slope 0.998, j=0 Voronoi 0.5445 vs 0.5466), 480k held-out evals at 1/p chance (generic Z=-0.62), 96/96 W=16 rho solves (S=1.280), 80 Lean 4 theorems (0 sorry)",
+          "value": 0.998
+        }
+      ],
+      "problem": "ecdlp:prime-pade-rational-lattes",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.5445,
+      "latest": 0.5445,
+      "latest_derived": {},
+      "metric": "p2a_j0_voronoi_ratio",
+      "points": [
+        {
+          "commit": "a338e013853e",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 384,
+          "record": "20261225T2348Z-prime-pade-rational-lattes",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56B Pade/Cauchy rational Lattes reconstruction: 160/160 positive controls (16k/16k held-out), 1152/1152 EEA D_min witnesses (generic Theta(N) slope 0.998, j=0 Voronoi 0.5445 vs 0.5466), 480k held-out evals at 1/p chance (generic Z=-0.62), 96/96 W=16 rho solves (S=1.280), 80 Lean 4 theorems (0 sorry)",
+          "value": 0.5445
+        }
+      ],
+      "problem": "ecdlp:prime-pade-rational-lattes",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": -0.623,
+      "latest": -0.623,
+      "latest_derived": {},
+      "metric": "p2b_generic_z_vs_chance",
+      "points": [
+        {
+          "commit": "a338e013853e",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 360000,
+          "record": "20261225T2348Z-prime-pade-rational-lattes",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56B Pade/Cauchy rational Lattes reconstruction: 160/160 positive controls (16k/16k held-out), 1152/1152 EEA D_min witnesses (generic Theta(N) slope 0.998, j=0 Voronoi 0.5445 vs 0.5466), 480k held-out evals at 1/p chance (generic Z=-0.62), 96/96 W=16 rho solves (S=1.280), 80 Lean 4 theorems (0 sorry)",
+          "value": -0.623
+        }
+      ],
+      "problem": "ecdlp:prime-pade-rational-lattes",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "pc1_pc2_exact_recovery_rate",
+      "points": [
+        {
+          "commit": "a338e013853e",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 160,
+          "record": "20261225T2348Z-prime-pade-rational-lattes",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56B Pade/Cauchy rational Lattes reconstruction: 160/160 positive controls (16k/16k held-out), 1152/1152 EEA D_min witnesses (generic Theta(N) slope 0.998, j=0 Voronoi 0.5445 vs 0.5466), 480k held-out evals at 1/p chance (generic Z=-0.62), 96/96 W=16 rho solves (S=1.280), 80 Lean 4 theorems (0 sorry)",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-pade-rational-lattes",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.408,
+      "latest": 1.408,
+      "latest_derived": {
+        "value_over_reference": 0.018205
+      },
+      "metric": "pollard_rho_18b_s",
+      "points": [
+        {
+          "commit": "a338e013853e",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.018205
+          },
+          "n": 16,
+          "record": "20261225T2348Z-prime-pade-rational-lattes",
+          "reference": 77.34,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 56B Pade/Cauchy rational Lattes reconstruction: 160/160 positive controls (16k/16k held-out), 1152/1152 EEA D_min witnesses (generic Theta(N) slope 0.998, j=0 Voronoi 0.5445 vs 0.5466), 480k held-out evals at 1/p chance (generic Z=-0.62), 96/96 W=16 rho solves (S=1.280), 80 Lean 4 theorems (0 sorry)",
+          "value": 1.408
+        }
+      ],
+      "problem": "ecdlp:prime-pade-rational-lattes",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 20.433,
+      "latest": 20.433,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "a338e013853e",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2348Z-prime-pade-rational-lattes",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56B Pade/Cauchy rational Lattes reconstruction: 160/160 positive controls (16k/16k held-out), 1152/1152 EEA D_min witnesses (generic Theta(N) slope 0.998, j=0 Voronoi 0.5445 vs 0.5466), 480k held-out evals at 1/p chance (generic Z=-0.62), 96/96 W=16 rho solves (S=1.280), 80 Lean 4 theorems (0 sorry)",
+          "value": 20.433
+        }
+      ],
+      "problem": "ecdlp:prime-pade-rational-lattes",
       "unit": "wall_s"
     },
     {
