@@ -1,0 +1,185 @@
+schema: crypto.experiment/v1
+id: EXP-FP6-JV-WALK-001
+version: 1
+title: Complete Joux-Vitse E(F_{p^6}) weak-class genus-3 cover sieve with fully charged isogeny walk, F4/LA/hash additions, GAE band, and matched W=16 Pollard rho
+status: draft
+owner: antigravity-wave51a
+created: "2026-12-25"
+tags:
+  - ecdlp
+  - transfer
+  - fp6
+  - joux-vitse
+  - genus3-cover
+  - isogeny-walk
+  - lean4
+links:
+  protocol: research/fp6_jv_walk_charged_20261225/PROTOCOL.md
+  results: research/fp6_jv_walk_charged_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve LEAD-TRF-jv-sieve-fp6-weak-class by measuring both the weak-class target regime
+    and the generic full-2-torsion curve regime (charging the 2- and 2,3-isogeny walk into
+    the JV weak class) with all F4/Macaulay, sparse LA, sieve, and hash additions explicitly
+    emitted across the Section 5a GAE band w in {0, 0.1, 1} over p in {17..1823}, while
+    formally certifying prime-field non-transfer [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does the weak-class JV genus-3 cover sieve on E(F_{p^6}) remain strictly below matched
+        W=16 Pollard rho across all w in {0, 0.1, 1} GAE at p in {1009, 1511, 1823} once all
+        F4/LA/sieve/hash additions are explicitly emitted and charged [pcc:unverified]?
+    - id: Q2
+      text: >-
+        What is the exact density and 2-volcano crater obstruction of the JV weak locus over
+        F_{p^6}, and what happens to (walk_to_weak + cover_full_charged) / rho across
+        w in {0, 0.1, 1} when starting from a generic full-2-torsion curve [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does the JV genus-3 cover transfer to prime-field E(F_p) (n=1), and can the tower
+        non-transfer, weak-locus norm-1 density, factor-base vs sparse-LA complexity trade-off,
+        and walk-plus-cover crossover bounds be certified in core Lean 4 v4.34.1 [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 6 Panel 1 weak-class E(F_{p^6}) curves (p in {17, 37, 53, 101}) achieve 100%
+        homomorphism checks, 100% verified cover relations, 6/6 E2E cover DLP solves, and
+        6/6 matched W=16 Pollard rho solves [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q1]
+      text: >-
+        On weak-class targets at p in {1009, 1511, 1823}, fully-charged cover_full_charged/rho
+        remains strictly < 1.0 across all w in {0, 0.1, 1} (Layer B and Layer A+, U1 and U2)
+        and shrinks as O(1/p) [pcc:unverified].
+      confidence: 0.95
+    - id: P3
+      about: [Q2]
+      text: >-
+        Random full-2-torsion curves over F_{p^6} hit the JV weak locus at density ~3/p^2
+        with 100% verified affine weak-curve lifts, while pure 2-isogeny walks on #E = 4l
+        curves exhibit > 40% volcano crater obstruction requiring 2,3-isogenies [pcc:unverified].
+      confidence: 0.92
+    - id: P4
+      about: [Q2]
+      text: >-
+        Charging the 2,3-isogeny walk raises generic-curve total cost substantially above
+        weak-class-only cost (above rho for p <= 509) before crossing below rho at large p
+        as O(p^2 log p) < O(p^3) [pcc:unverified].
+      confidence: 0.90
+    - id: P5
+      about: [Q3]
+      text: >-
+        Prime-field E(F_p) fails all three JV cover prerequisites (transfers_to_prime_field_fp:
+        false), and Lean 4 v4.34.1 certifies >= 32 theorems with 0 sorry [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/fp6-jv-walk-charged-20261225
+paths:
+  root: research/fp6_jv_walk_charged_20261225
+  out: research/fp6_jv_walk_charged_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/fp6_jv_walk_charged_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/fp6_jv_walk_charged_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/fp6_jv_walk_charged_20261225/native/target/release/fp6_jv_walk_charged
+      - --seeds
+      - research/fp6_jv_walk_charged_20261225/SEEDS.json
+      - --out
+      - research/fp6_jv_walk_charged_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/fp6_jv_walk_charged_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All Panel 1 E2E DLP solves and rho controls verify 100%, and Panel 2 weak-class
+        fully-charged ratios at p in {1009, 1511, 1823} stay strictly < 1.0 across all
+        w in {0, 0.1, 1} [pcc:unverified].
+      verdict: >-
+        Validated sub-rho composite-field transfer on the E(F_{p^6}) JV weak class only
+        (survives full F4/LA/hash charging) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Walk-charged generic-curve ratios (walk + cover)/rho are measured across w in {0, 0.1, 1}
+        at p in {1009, 1511, 1823} with exact volcano obstruction and weak-locus density [pcc:unverified].
+      verdict: >-
+        Discriminates generic full-2-torsion E(F_{p^6}) reachability and walk-charged
+        crossover threshold versus weak-class-only regime [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Prime-field non-transfer verified (transfers_to_prime_field_fp: false) and Lean 4
+        v4.34.1 builds cleanly with >= 32 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal non-transfer and complexity bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any cover homomorphism Phi(P+Q) == Phi(P)+Phi(Q) or relation verification fails.
+    - Any Panel 1 E2E cover DLP solve or matched W=16 Pollard rho solve fails [k_rec]P == Q.
+    - Any detected weak curve fails explicit affine weak-model lift verification.
+    - Weak-locus density control fails outside 4 standard errors of 3/(p^2-1).
+  censoring:
+    - Any walk trial hitting its step cap or volcano crater exhaustion is explicitly recorded and never dropped.
+reporting:
+  results_file: research/fp6_jv_walk_charged_20261225/REPORT.md
+  required_artifacts:
+    - research/fp6_jv_walk_charged_20261225/REPORT.md
+    - research/fp6_jv_walk_charged_20261225/REPORT.svg
+    - research/fp6_jv_walk_charged_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-fp6-jv-walk-charged
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
