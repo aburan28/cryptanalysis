@@ -1,6 +1,7 @@
 name: GPU RREF experiment evidence
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -12,7 +13,6 @@ on:
     paths:
       - 'experiments/groebner-perf-20260924/round6/**'
       - 'experiments/groebner-perf-20260924/round7/**'
-      - '.github/workflows/gpu-rref-evidence.yml'
 
 # A new commit supersedes runs for this PR or branch; manual runs stay independent.
 concurrency:
@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   evidence:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:

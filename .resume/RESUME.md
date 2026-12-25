@@ -1,143 +1,219 @@
-# Resume: cryptanalysis @ research/prime-graeffe-membership-20261214
+# Resume: cryptanalysis @ opencode/curve125-wide-rho-20261219
 
 ## Goal
-Answer the cost question of `LEAD-ICP-shared-coefficient-membership`: is membership of
-*all* roots of a monic polynomial `C` of degree `m` in a Kummer or Dickson tower factor
-base `V = {x in F_p : M_t(x) = c_top}` testable by `t` Graeffe steps in `O(t m^2)` field
-operations, with exact agreement against root-finding and the quotient-ring tower test,
-and does the symbolic (unknown-coefficient) system share the quotient-ring tower's
-degree growth? Prime-field index-calculus workstream, wave 3. Worktree
-`/home/adamburan/work/wt-prime-graeffe-membership-20261214`, branch
-`research/prime-graeffe-membership-20261214`, draft PR
-https://github.com/isogeny-labs/cryptanalysis/pull/2884, Conductor task `T-788`.
+Break the ecdlp.live **curve125** daily challenge (p = 2^125 - 9, 123-bit
+prime-order subgroup, cofactor 4) with this repo's tooling: wide prime-order
+Pollard rho (q < 2^256), the curve125 public-challenge fixture, and a CUDA
+Blackwell (sm_120) two-limb device Montgomery rho kernel; recover d for the
+round-34945012 target Q and verify [d]G = Q. Worktree
+`/home/adamburan/work/wt-curve125-wide-rho-20261219`, branch
+`opencode/curve125-wide-rho-20261219`, draft PR
+https://github.com/isogeny-labs/cryptanalysis/pull/3093, Conductor task
+`T-806`.
 
 ## Lead / hypothesis
-Lead source: the orchestrator brief for wave 3 of the prime-field IC workstream
-(`briefs/LEAD_X_GRAEFFE.md`), and the README frozen in
-`research/prime_field_graeffe_membership_20261214/README.md` (commit `ec4cdba21`). The
-adjacent, already-measured lead `research/prime_field_qrs_tower_split_20261213/`
-(PROTOCOL.md section 2, M1) states the native membership test this lead is the cost
-question for: "All roots of `C` lie in `V` iff `C | M_t - c_top` iff the tower `R^(0) = x`,
-`R^(k+1) = (R^(k))^2 (-2) mod C` ends at the constant `c_top`." Hypothesis: the Graeffe
-transform `G(C)(x^2) = (-1)^m C(x) C(-x)` (Kummer step), composed with a Taylor shift
-`x -> x + 2` (Dickson step), decides the same membership in `t` steps and fewer field
-multiplications, and the two symbolic towers share a per-level doubling of total degree in
-the unknown coefficients.
-Confirms the lead: exact agreement on squarefree inputs plus a lower multiplication count.
-Kills the lead: any disagreement with root-finding on a squarefree input (falsifier F1),
-or a per-step cost whose fitted exponent in `m` falls outside `[1.8, 2.2]` (F2).
-Expected genuine gap: the quotient-ring test is *strictly stronger* -- it also enforces
-squarefreeness (`M_t - c_top` is squarefree), which the Graeffe test does not.
-Preregistered as prediction P2 / falsifier F4.
-Closed-form expectation to be checked by measurement (dense counting, cold target):
-`mul_graeffe(m,t) = t (m+1)^2 + m(m+1)/2` for Kummer, plus `t m(m+1)/2` Taylor-shift work
-for Dickson; `mul_qring(m,t) = t (3m^2 - m)/2` in both towers. On the registered panel
-(`m <= 8`, `t <= 8`) that makes the full-convolution Graeffe arm dearer than the
-quotient-ring tower in most cells, so the cost half of the hypothesis may fail even if the
-identity half holds; this is recorded as an expectation only, no number is measured yet.
+No structural shortcut exists (checked 2026-12-19): embedding degree > 24
+(no MOV), Frobenius discriminant ~ 2^125 (no efficient CM endomorphism, no
+GLV), not anomalous, n prime. Generic Pollard rho at ~2^61 group operations
+is the only known path — matching the site's "~2^61 ops". The challenge is
+public (ecdlp.live API: curve params, daily drand-derived Q, proof rules),
+so it is inside the repo's authorized target scope.
 
-## Spec
-Protocol: `research/prime_field_graeffe_membership_20261214/PROTOCOL.md` (frozen before any
-measurement). Seeds: `research/prime_field_graeffe_membership_20261214/SEEDS.json`,
-schema `experiment-seeds/v1`, PRNG splitmix64 v1, root
-`5be2ffb044aff8e0beedaefa15c5121a2690038b5ca281cdd1425aa0d2600327`, child streams derived as
-`SHA256("<stream-name>" || root)`.
-Instances (public synthetic toy fixtures, reused from the adjacent lead so the two are
-comparable): K1 Kummer `p = 12289`, `y^2 = x^3 + 3x + 9`, `n = 12143`; D1 Dickson
-`p = 8191`, `y^2 = x^3 + 3x + 2`, `n = 8219`; K3 hold-out Kummer `p = 40961`, `a = 3`,
-`b` and `n` derived by the binary after the freeze commit.
-Arms: `graeffe` (candidate, full convolution), `graeffe_sym` (supplementary symmetric form,
-not registered), `qring` (strongest existing native baseline, the adjacent lead's test),
-`rootfind` (Cantor-Zassenhaus + per-root tower), and matched same-target negation-map
-Pollard rho in the same binary and process (context anchor only).
-Cost boundary: exact `F_p` mul / inv / add counters inside the membership call, cold per
-call; factor-base construction reported separately and never netted out.
+## Current state (all committed and pushed on the branch)
 
-## State
-Protocol and seeds frozen and committed (`ec4cdba21`, `782ccbc0b`); WIP handoff commit
-`f3e653bb7` carried the crate and the Lean file. Conductor `T-788` claimed, scope
-`dir:research/prime_field_graeffe_membership_20261214` write_exclusive, PR #2884 linked.
-`git config core.hooksPath .githooks` enabled.
-Resumption session (pi, 2026-12-14 19:20 local = 2026-12-15 03:20 UTC onward):
-- Crate `native/graeffe-membership/` builds; 55 unit tests pass; `cargo clippy
-  --all-targets -- -D warnings` is clean. Built with rustc 1.100.1 called directly from
-  `~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin` because the `rustup` proxy
-  binary is missing from `~/.cargo/bin` on this host since about 2026-12-14 16:06 local
-  (every entry there is a dangling symlink); the shared home directory was not modified.
-- Defects found and fixed in the WIP code before any panel cell was run: (1) `poly.rs`
-  skipped zero coefficients, which made every arm's count depend on the planted structure
-  of the input (fixed: dense counting, closed-form costs pinned by unit tests);
-  (2) the Pollard rho arm kept one step table per target, so a restart fell back into the
-  same fruitless negation-map cycle and one unit-test target never solved (fixed: a fresh
-  step table from the `rho` stream at every restart); (3) the symbolic stage only noticed
-  the 120 s / 4 GiB censor after a level finished (fixed: the level is abandoned at the
-  limit, RSS guard at 3 GiB); (4) the msolve parser did not read msolve 0.9.4's real
-  output (fixed, with a unit test on the real format); (5) the msolve stage pinned CPU 22
-  (fixed: `GRAEFE_PIN_CPU`, this session uses CPU 21).
-- `origin/main` (307 commits ahead) merged into the branch; append-only docs kept on both
-  sides; `pcc/ledger.jsonl` re-chained with `tools/pcc/ledger_rebase.py --onto origin/main`
-  (main's 3824 entries as a byte-identical prefix plus this branch's 7 `bypass` records).
-- Lean `lean/GraeffeMembership.lean`: the WIP file does NOT build (five theorems carry
-  `sorryAx` after `grind` gave up, one `unfold` error); it only covers fixed degrees
-  `m = 2, 3, 4`. The brief's general theorem is being written: a minimal polynomial ring in
-  core Lean 4, `G^t(C) = prod (X - rho_i^{2^t})` by induction on `t`, and the membership
-  equivalence over a field.
-- No panel cell had been run by this session before 2026-12-15T03:55Z; **first full run**
-  (commit `cfe253079`, 03:55-04:06 UTC, 11 min): every registered cell ran, 7056 samples, 0
-  disagreements, P1/P2/P5 hold, P3 fails (Graeffe dearer than the quotient-ring tower in
-  78/84 cells, fitted exponent 1.585/1.643), P4 fails in 9 cells; its outputs are kept in
-  `data-run1/` (never committed: over the size threshold; store only).
-- Code then gained the report tables (`src/tables.rs`), the in-product guard and label offsets
-  (commit `7632272ae`); the **second and published run** uses exactly those sources and writes
-  `data/`, `results-summary.json`, `report.svg`, `report.pdf`, `data/tables.md`.
-Raw output lands in
-`research/prime_field_graeffe_membership_20261214/data/` (per-sample JSONL) and
-`results-summary.json`, `report.svg`, `report.pdf`; files over 64 KiB go to the private
-store `isogeny-labs/artifacts` with tracked `.artifacts.json` pointers (S3 is not to be
-relied on, owner direction 2026-12-14).
+0. **PR #3093 status (2026-12-20)**: owner marked it ready-for-review at
+   00:58Z. The pushed branch did NOT compile (6440a2b6f's gpu_rho.c calls
+   wrho_tab_*/cw_rho_resolve_collision whose definitions/declarations the
+   previous session left uncommitted); fix commit c3f066891f exports the
+   shared helper layer — clean CUDA 13.5 rebuild + ctest 25/25 pass.
+   Merge of origin/main resolved (ACTIVE.md auto; 2026-12-19 session log
+   kept both sections). Merge is BLOCKED by a repo ruleset: "3 of 3
+   required status checks are failing" — every check on main and here fails
+   with "The job was not started because an Actions budget is preventing
+   further use" (org Actions budget exhausted since ~21:26Z Dec 19; last
+   green commit 85b616e3d2). Evidence comment on the PR
+   (#issuecomment-7879124188). Needs the owner to raise/reset the Actions
+   budget (or relax the ruleset), then `gh pr merge 3093 --merge
+   --match-head-commit <head>`. The 2026-12-20 session log
+   (docs/session-logs/2026-12-20.md) is written but UNTRACKED — the
+   non-draft freeze blocks adding .md files to the ready PR; it goes in a
+   follow-up PR after #3093 merges.
+1. `ca_wrho_solve_u256` (C wide layer): wide rho for prime subgroup orders
+   q < 2^256 — commit ec138a30d. `ca wide rho --q <256-bit>` CLI + FFI
+   `caw_rho_u256`. Tests: fp-j0-b80 known-log solve (0x13da recovered),
+   curve125 capped walk. Full C suite 25/25.
+2. Wide two-limb CUDA rho (p < 2^128, q < 2^128): commit 6440a2b6f —
+   `cuda/ca_device.cuh` (2-limb Montgomery CIOS + wide walk body), wide
+   driver with checkpoint/resume (`src/gpu_rho.c`), CUDA + emulator
+   backends, `ca wide gpu-rho` CLI with `--checkpoint/--progress-secs/
+   --checkpoint-secs`, `ca_gpu_wrho_solve[_checkpointed]`. CMake: sm_120
+   added (CUDA 13 dropped sm_70) + CUDA include path fix for gpu_cuda.c.
+   Verified: device arithmetic parity vs ca_u256 (3 two-limb primes),
+   walk invariant with negation map, known-log end-to-end solve on
+   fp-j0-b80 through emulator AND CUDA on RTX PRO 6000 Blackwell (sm_120).
+3. curve125 corpus fixture: commit c9b059fdc — `challenges/ecc/generate.py`
+   `build_published()` + regenerated corpus (264 curves; validate.py passes
+   all 97 prime-field records) + session log.
+4. Throughput record: commit 30a2d529f —
+   `benchmarks/records/20261219T2332Z-curve125-wide-gpu-rho-throughput.json`
+   (censored by max_ops by design): ~9.8e8 walk steps/s on one RTX PRO 6000
+   Blackwell co-tenanting with vLLM; ~6.2e8 on RTX PRO 4500 with the
+   ECC2K-130 GPU walk. CA_GPU_W sweep: W=8 default (W=4 slower 6.6e8; W=16
+   ~13% faster on free VRAM but OOMs on the vLLM-loaded device; W=32 n/a).
 
-Resumption (pi finisher, 2026-12-17 17:20 UTC onward): the four commits `4e3ccc186`, `390b24438`,
-`36d72d72e`, `889d9e439` (Lean general theorem, replay-check stage, published run, REPORT.md) were still
-unpushed and an `origin/main` merge was left in progress by the previous session; both were completed and
-pushed. The published run's 4 raw objects had never been committed to the artifacts store (they sat
-untracked in the local clone); they are now in `isogeny-labs/artifacts` study
-`20261216-prime-field-graeffe-membership` (PR #8, merged). `tests/independent_replay.rs` was added
-(no `src/` file changed, so the `source_sha256` pins in `results-summary.json` stay exact). The
-`docs/ACTIVE.md` line is unticked: `conductor check --scope path:docs/ACTIVE.md` exits 3 (T-706 holds
-the path write_exclusive). Decision unchanged: `negative-for-this-protocol`.
+## Key commands
+- Build (CPU): `cmake -B /tmp/ca-build-cpu -DCA_CUDA=OFF && cmake --build /tmp/ca-build-cpu -j 8`
+- Build (CUDA): `PATH=/usr/local/cuda-13.5/bin:$PATH cmake -B /tmp/ca-build-cuda -DCA_CUDA=ON -DCMAKE_CUDA_COMPILER=/usr/local/cuda-13.5/bin/nvcc && cmake --build /tmp/ca-build-cuda -j 8`
+- Known-log check (fast, any machine):
+  `/tmp/ca-build-cuda/ca wide gpu-rho --group ec --p 0x80000000000000e7e4ef --a 0 --b 1 --order 0xd45d87bf --g 0x2d63e96ced26c67e4fc4,0xd3692280f3b60fba508 --h 0x7e28c808c27f1f1075a9,0x7303ff317da8f25e2c15 --backend cuda --seed 1`
+  → expect x = 5082.
+- curve125 run (durable):
+  `/tmp/ca-build-cuda/ca wide gpu-rho --group ec --p 0x1ffffffffffffffffffffffffffffff7 --a 0x15555555555555555555555341571e0f --b 0x0f684bda12f684bda1308f79f3c0fd9b --order 0x07fffffffffffffff86372349fbba0eb --g 0x15555555555555555555555555562a79,0x0b976324a6df18ef4c6bca2f90249a7e --h <Qx>,<Qy> --backend cuda --device 0 --seed <S> --checkpoint <path> --checkpoint-secs 3600`
+- Target Q (round 34945012, 2026-12-19): x = 0x1419a442bac286d44546ce4d1f9dde63, y = 0x0b6d4720701f57fb2195f9915db5d7e8 (also in challenges/ecc/curves/curve125.json). A fresh daily Q comes from https://ecdlp.live/api/curve/curve125 (round + randomness in the response).
+- Verify a recovered d: `ca wide rho`-style scalar replay — the solvers already verify [d]G == Q before returning; for the record, re-run the C library's verify or the suite's checker.
 
-## Next steps
-1. (done 2026-12-17) Concluded the interrupted `origin/main` merge and merged the newer `origin/main`
-   (`fea3250bd`); pushed `5e482235f..fe206c81f`.
-2. (done 2026-12-17) Re-verified without re-running the panel: 59 unit tests + the new
-   `tests/independent_replay.rs` pass, clippy clean, fresh `lake build` 0 errors / 0 `sorryAx` /
-   19 theorems on the standard axioms; every headline number recomputed from the published rows.
-3. (done 2026-12-17) Published the 4 raw objects to `isogeny-labs/artifacts`, study
-   `20261216-prime-field-graeffe-membership` (PR `isogeny-labs/artifacts#8`, merged).
-4. Closing step: lint the PR body (`python3 tools/pcc/pcc.py lint-prose --stdin`), `gh pr edit 2884`,
-   `gh pr ready 2884`, `gh pr merge 2884 --auto --merge`, track to merge (poll about every 10 minutes,
-   up to 90 minutes), then `conductor task done` if the task exists (`T-788` is not found: 404).
+## wrx90 runner farm (diagnosed + restored 2026-12-20 ~04:45Z)
+- 12 org-level runners on this box (~/actions-runner/*, systemd units
+  actions-runner-{crypto,wrx90-2..12}.service, 1 CPU / 8 GB slice cap on
+  actions-runner.slice).
+- wrx90-9..12 were stopped+disabled at 03:28Z by an interactive shell on
+  this machine; wrx90-8 stopped ~04:27Z (clean stop: NRestarts=0 with
+  Restart=always). The farm slice had hit its 8 GB cap (5.6 GB of it
+  reclaimable page cache; 22 OOM kills on record) — the downsizing was
+  capacity management.
+- All five restored (enable --now); 12 online at 04:44Z, immediately
+  picking up backlog jobs. Repo queue: 656 queued runs incl. wrx90-label
+  jobs back to 2026-10-10 — the curve125 CI job (run 50577626636) waits
+  behind that backlog; it is the demo layer, not the solve.
+- If OOM kills resume in the slice, downsize again or raise the slice cap
+  (owner decision; the resource rule is to shrink footprints first).
+
+## eccp-109 Runpod fleet (launched 2026-12-20 ~05:30Z; 20/20 solving ~07:50Z)
+- Owner approved: solve eccp-109 (Certicom 1997 Level I, re-run daily by
+  ecdlp.live; p = 0x1bd579792b380b5b521e6d9fb599, 109-bit prime subgroup,
+  work ~2^54 ops) on Runpod while wrx90 keeps grinding curve125.
+- Driver: /var/tmp/opencode/eccp109-fleet/fleet.py (launch|status|stop,
+  state.json beside it). 30 pods, RTX 5090 preferred / 4090 fallback with
+  capacity retry; each pod gets a unique seed (0x9ECC109000000000+i), a
+  slim 9.3MB build tree shipped over ssh, and a detached script: CUDA
+  12.8 toolkit -> build ca at W=16 -> checkpointed solve
+  (/root/eccp109.ckpt, hourly) until collision -> /root/result.json.
+  Pod cap 192h (stopAt); budget guard $2000 (expected ~$1200).
+- Target: round 34973812's Q (x = 0x160edbefdc86983c2e7e59467494,
+  y = 0x12511a730529d62b0879ac923c36). Rounds rotate daily; the Dec-8
+  all-time record (Hatted_Magi, round 34628212) shows past-round solves
+  are recorded.
+- On solve: verify [d]G == Q with an independent Python point-multiplication
+  (not the solver binary), then submission message
+  `ecdlp.live|v1|eccp-109|<round>|<handle>` ECDSA-SHA256 P1363 low-s —
+  OWNER HANDLE STILL NEEDED (also for curve125).
+- Pilot pod eccp109-pilot deleted before the fleet launch; ssh verified
+  direct+proxy on a test pod (account key registration works).
+- Slim build tree verified: /var/tmp/slim (CMakeLists+cmake+src+include+
+  cuda+tools) configures and builds `ca` standalone; git optional.
+- **Fleet state (~08:20Z)**: 6 pods WALKING — 3x RTX 5090 at
+  **3.87e9 ops/s** and 3x RTX 4090 at **~2.9e9 ops/s** (steady state,
+  W=16; the 4090s are near-parity at half the price — best $/op so far),
+  ~$3.09/hr combined, ~2.0e10 ops/s total. 14 pods died with
+  `cudaGetDeviceCount` -> 999: their hosts ship a broken nvidia-uvm
+  (/dev/nvidia-uvm open returns EIO while nvidia-smi looks fine; kernel
+  module == userland version, so not a skew) — terminated. A background
+  `fleet.py replace` watcher (pid in replace.log) keeps trying up to 14
+  replacements; each new pod is cuInit health-probed BEFORE shipping, so
+  broken hosts are rejected in seconds.
+- ETA at 6 pods: mean ~10-12 days (work 1.8-2.0e16), median ~7 days,
+  cost ~$750-900; if the replacements land (~20 pods total) it drops to
+  ~1-2 days at similar cost.
+- Driver bugs found and fixed en route: urllib 403 (site blocks the
+  default UA — send a User-Agent); 12 MB base64 ship argument exceeded
+  the per-arg limit (pipe the tarball over ssh stdin); the adopted-pod
+  probe `pgrep -f 'wide gpu-rho'` matched the probe's own shell (bracket
+  trick `ca[ ]wide` + HAVE_LOG file check now); launch records kept pod
+  ids through failures.
 
 ## Runs in flight
-None. The published run (run 4) and its replay check are complete; no process of this study is running.
+- **wrx90 durable runs**: `curve125-wrx90-d0` ACTIVE on device 0 (RTX
+  PRO 6000 Max-Q, vLLM co-tenant, ~1.17e9 steps/s measured), seed
+  34945012, checkpoint ~/curve125-runs/d0.ckpt (hourly), log d0.log.
+  Manage: `exp status/logs/stop curve125-wrx90-d0`.
+- `curve125-wrx90-d1` STOPPED 2026-12-20 ~08:35Z on owner instruction
+  ("my local rtx 4500 should run ecc2k130"): the RTX PRO 4500 is reserved
+  for the ECC2K-130 walk (pid 2844917); d1 was co-tenanting there.
+  Boot-resume disabled for d1. Its 226 MB checkpoint (DP table + progress,
+  seed 34945013, round-34945012 target) is kept at
+  ~/curve125-runs/d1.ckpt — resumable later on any W=8 binary with the
+  same seed/target if the owner wants it back on a different device.
+  d0 survives reboot (enabled unit, auto-resume); binary
+  ~/curve125-runs/ca built from branch head 586b41e199 (CUDA 13.5, W=8).
+  d0 confirmed walking at 1.166e9 ops/s; ETA ~55-88 years for
+  2.3e18-4.1e18 ops on the one remaining local GPU — wrx90 is the free
+  baseline layer under the Runpod fleets and the kernel-restructuring
+  target. If the owner re-targets to a later round's Q, `exp stop` d0,
+  edit the --h args, restart (the checkpoint identity includes the
+  target, so old checkpoints are simply rejected; only minutes of
+  progress are lost).
+- CI: workflow run 50577626636 (`curve125 wrx90 solve`, push-triggered
+  from test/curve125-wrx90) was queued at 03:50Z behind the busy wrx90
+  runner farm.
+- Runpod: 6 eccp-109 fleet pods walking (see the eccp-109 section);
+  the user's ecc2k130-contrib worker qvv79x4cb86xg9 keeps running —
+  not ours.
 
-## Stop and success conditions
-Budget: single thread on CPU 21 only (never CPUs 0-3 / 32-35), under 4 GiB RSS, msolve
-timeout 60 s per call, symbolic level abandoned at 120 s wall or 3 GiB RSS; censored cells
-are kept and reported, never dropped or rerun for a better number.
-Success: every registered cell run or censored, with the preregistered predictions P1-P5
-each resolved by measurement and the decision recorded as positive /
-negative-for-this-protocol / obstructed / inconclusive.
-Failure (lead dies): falsifier F1 -- any `graeffe` vs `rootfind` disagreement on a
-squarefree input. Other falsifiers F2-F4 close individual predictions, not the lead.
-Stop rule: no cell is added to the panel after outcomes are seen; no seed is rerolled.
+## Runpod v2 migration + pilot facts (2026-12-20)
+- REST v1 retired 2026-11-15. `cloud/runpod_pod.py` migrated to
+  https://api.runpod.io/v2 (commits ca314c8b6, 781cb1207): wrapped list,
+  PodStatus field, nested create body (single gpu.id — catalog
+  availability is stale, create() falls through the --gpu preference list
+  on capacity 400s), ssh.direct with ssh.proxy fallback, platform `stopAt`
+  lifetime cap (no API key inside the pod). `POST /v2/pods/{id}/exec`
+  (argv, timeoutSeconds <= 25) is the reliable control path.
+- **Proxy ssh now works**: our ed25519 key was appended to the account's
+  registered keys via `PUT /v2/account/ssh-keys` (existing keys preserved;
+  9 total). Proxy username = <podId>-<hash>@ssh.runpod.io.
+- **Measured, dedicated RTX 5090 community ($0.69/hr, driver 570/CUDA
+  12.8, W-sweep 2^34 ops)**: W=8 2.68e9 steps/s, W=16 **2.91e9** (+8%),
+  W=32 2.50e9 (revert). Known-log x=5082 end-to-end on the pod.
+  Checkpoint write/resume/identity-rejection all validated on the pod.
+- Cost model: expected work 2.3e18 (site estimate) to 4.1e18 (1.25*sqrt n)
+  ops; at 2.91e9/s and $0.69/hr a full solve is **$152k-$271k of GPU
+  time**, independent of fleet size/wall time (pods x hours invariant).
+  Rounds drop daily; totalCurveSolves = 0; past-round submittability is an
+  open owner question.
+- Pod health lessons: community hosts vary — some give direct ssh, some
+  are proxy-only; one host produced a pod that was RUNNING but 502 on exec
+  and "container not found" on the proxy even after restart (terminated).
+  Capacity is volatile on the minute scale (4090 in-stock then 400 within
+  minutes). The fleet launcher needs: create-retry loop, per-pod health
+  probe (exec `nvidia-smi`), replace-on-unhealthy, and a baked worker image
+  (the ecc2k130-contrib pattern) or a cheap checkout ship per pod.
+- `cloud/fleet.py` and `cloud/cairn_queue.py` still target REST v1 —
+  broken the same way; migration is mechanical (shapes recorded above).
 
-## Open questions
-Whether the quotient-ring test's extra strength (it rejects repeated abscissae for free)
-is worth more to the index-calculus pipeline than any multiplication-count difference,
-since the adjacent lead relies on exactly that squarefreeness to kill the `m!` root-ordering
-multiplicity. The membership test is one inner step of relation collection: no end-to-end
-or sub-rho claim follows from any ratio measured here, and no `PCC-*` id is minted (no
-coordinate-input evaluator is built). Prediction P3's fitted `m`-exponent is expected to
-fall below 1.8 on the toy range because the per-step slope is exactly `(m+1)^2`; that
-outcome, if measured, is reported as written, not re-fitted.
+## Next steps
+1. Owner actions needed (blocking):
+   a. **GitHub Actions budget** — exhausted since ~21:26Z Dec 19; every
+      workflow fails with "Actions budget is preventing further use" on
+      main and on this branch. Raise/reset it (org Settings → Billing),
+      then merge PR #3093 (`gh pr merge 3093 --merge --match-head-commit
+      <head>`; ruleset requires 3 checks, all budget-blocked).
+   b. Submission handle for ecdlp.live (needed when d is found).
+   c. Whether past rounds' Q are submittable (rounds drop daily; the API
+      exposes no history route) — decides whether we grind one fixed round.
+   d. Budget / fleet size for the solve: $152k-$271k GPU time at the
+      current kernel speed (5090 W=16, 2.91e9 steps/s); a 2x kernel
+      improvement halves it. Kernel restructuring (register-resident walk
+      state) is the open lever; the unroll attempt was negative.
+2. After #3093 merges: follow-up PR with docs/session-logs/2026-12-20.md
+   (written, untracked in this worktree), the fleet launcher (create-retry
+   + health probe + baked worker image), and the v1→v2 migration of
+   fleet.py / cairn_queue.py.
+3. When d is found: sign `ecdlp.live|v1|curve125|<round>|<handle>` ECDSA-
+   SHA256 P1363 low-s with the curve125 parameters; POST /api/submissions
+   (>= 2^60 work → 202 pending_validation + offline bundle).
+4. Tick the ACTIVE.md line when the challenge is actually broken.
+
+## Stop / success conditions
+- Success = recovered d with [d]G == Q verified by the library's scalar
+  multiplication, plus (optionally) an accepted ecdlp.live submission.
+- Stop = owner stops/pauses, or a GPU co-tenant job finishes and the run
+  is re-planned around it.

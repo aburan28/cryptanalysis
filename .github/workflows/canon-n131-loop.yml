@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   tier1:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 45
     defaults:
       run:
@@ -58,10 +58,11 @@ jobs:
             export ARTIFACTS_AWS="$artifacts_cli_aws"
           fi
           python3 tools/artifacts/artifacts.py pull --jobs 16 experiments/canon-n131-20261014 experiments/canon-n131-loop-20261014
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.97.0
       - name: Toolchain (pinned to the local build's rustc)
         run: |
-          rustup toolchain install 1.97.0 --profile minimal
-          rustup default 1.97.0
           rustc --version
           grep -m1 -o pclmulqdq /proc/cpuinfo
       - name: Build, tests, f131.h KAT, full exactness (must pass before timing)
@@ -85,6 +86,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: canon-n131-loop-${{ github.run_id }}-${{ github.run_attempt }}
           path: experiments/canon-n131-loop-20261014/results/ci/
           if-no-files-found: warn

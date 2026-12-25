@@ -34,6 +34,11 @@ linear algebra, individual-log descent, and verification.
   critical constant is `(k-1)^(k-1)/k^k`. Global edges plus seed linear
   algebra optimize to exponent `2k/(k+1)`, which is `8/5` at arity four.
   This is not an unconditional lower bound. [pcc:unverified]
+- **Derived or proved:** For a fixed explicit seed independent of a uniform
+  order-`r` subgroup target, one-step four-word coverage is at most
+  `min(1,e_4((m_x)_x)/r) <= min(1,B^4/r)`, even with correlated relations and
+  free seed logs. This does not bound the degree-one conditional target
+  distribution used by the finite cascade controls. [pcc:unverified]
 - **Suspected explanation:** The pair-line transform gives a compact query on
   an explicit seed, but a useful large seed may not admit both a compressed
   representation and a compressed log functional.

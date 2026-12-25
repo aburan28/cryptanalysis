@@ -115,6 +115,23 @@ static inline uint64_t shoup_mul(uint64_t a, uint64_t w, uint64_t wp, uint64_t q
     return r >= q ? r - q : r;
 }
 
+/* row update a - w*x mod q for odd q >= 2^63 (any a, w, x < q): w*x by
+ * Montgomery with xm = x*R mod q (no 128-bit division), both conditional
+ * corrections as masks so the unpredictable carries cost no mispredicts. */
+static inline uint64_t mont_submul(uint64_t a, uint64_t w, uint64_t xm, uint64_t q,
+                                   uint64_t neg_pinv)
+{
+    const ca_u128 t = (ca_u128)w * xm;
+    const uint64_t u = (uint64_t)t * ((uint64_t)0 - neg_pinv);
+    const uint64_t hi = (uint64_t)(t >> 64);
+    const uint64_t mh = (uint64_t)(((ca_u128)u * q) >> 64);
+    uint64_t pr = hi - mh;
+    pr += q & ((uint64_t)0 - (uint64_t)(hi < mh)); /* w*x mod q */
+    uint64_t r = a - pr;
+    r += q & ((uint64_t)0 - (uint64_t)(a < pr));
+    return r;
+}
+
 /* ---- dense elimination -------------------------------------------------- */
 
 static ca_status dense_solve_rowops(uint64_t *M, uint32_t n, uint64_t *rhs, uint64_t q, uint64_t *x)
@@ -135,6 +152,8 @@ static ca_status dense_solve_rowops(uint64_t *M, uint32_t n, uint64_t *rhs, uint
     for (size_t k = 0; k < (size_t)n * n; k++) M[k] %= q;
     for (uint32_t i = 0; i < n; i++) rhs[i] %= q;
     const int shoup = q < ((uint64_t)1 << 63);
+    ca_mont mo;
+    const int use_mont = !shoup && ca_mont_init(&mo, q);
     for (uint32_t c = 0; c < n; c++) {
         uint32_t piv = c;
         while (piv < n && A(piv, c) == 0) piv++;
@@ -150,8 +169,14 @@ static ca_status dense_solve_rowops(uint64_t *M, uint32_t n, uint64_t *rhs, uint
         uint64_t inv = ca_invmod(A(c, c), q);
         if (!inv) return CA_ERR_SINGULAR; /* q is not prime: the pivot is a zero divisor */
         A(c, c) = 1;
-        for (uint32_t j = c + 1; j < n; j++) A(c, j) = ca_mulmod(A(c, j), inv, q);
-        rhs[c] = ca_mulmod(rhs[c], inv, q);
+        if (use_mont) {
+            const uint64_t invm = ca_mont_to(&mo, inv);
+            for (uint32_t j = c + 1; j < n; j++) A(c, j) = ca_mont_mul(&mo, A(c, j), invm);
+            rhs[c] = ca_mont_mul(&mo, rhs[c], invm);
+        } else {
+            for (uint32_t j = c + 1; j < n; j++) A(c, j) = ca_mulmod(A(c, j), inv, q);
+            rhs[c] = ca_mulmod(rhs[c], inv, q);
+        }
         for (uint32_t i = c + 1; i < n; i++) {
             uint64_t f = A(i, c);
             if (!f) continue;
@@ -161,6 +186,13 @@ static ca_status dense_solve_rowops(uint64_t *M, uint32_t n, uint64_t *rhs, uint
                 for (uint32_t j = c + 1; j < n; j++)
                     A(i, j) = ca_submod(A(i, j), shoup_mul(A(c, j), f, fp, q), q);
                 rhs[i] = ca_submod(rhs[i], shoup_mul(rhs[c], f, fp, q), q);
+            } else if (use_mont) {
+                /* q >= 2^63, odd: mont_mul(a, f*R) = a*f mod q, canonical,
+                 * with no 128-bit division (same residue as ca_mulmod). */
+                const uint64_t fm = ca_mont_to(&mo, f);
+                for (uint32_t j = c + 1; j < n; j++)
+                    A(i, j) = mont_submul(A(i, j), A(c, j), fm, q, mo.pinv);
+                rhs[i] = mont_submul(rhs[i], rhs[c], fm, q, mo.pinv);
             } else {
                 for (uint32_t j = c + 1; j < n; j++)
                     A(i, j) = ca_submod(A(i, j), ca_mulmod(f, A(c, j), q), q);

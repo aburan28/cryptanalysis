@@ -12,7 +12,6 @@ on:
       - 'ecc2k130/codegen/curves.py'
       - 'ecc2k130/runner/codegen/curves.py'
       - 'ecc2k130/runner/codegen/indexcalc.py'
-      - '.github/workflows/sage-binary-hardware.yml'
   push:
     branches: [main]
     paths:
@@ -37,7 +36,7 @@ permissions:
 
 jobs:
   patch-and-receipts:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7

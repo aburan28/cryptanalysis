@@ -3275,6 +3275,116 @@ def _emit_extension(p, a, b, t, base_order, k, shape):
     emit(rec)
 
 
+def build_published():
+    """Published challenge curves with externally fixed parameters.
+
+    These are not generated from a seed: the curve, the generator and the
+    target are the published instance, and the order certificate is the
+    Hasse window plus scalar annihilation plus a probable-primality screen
+    on the subgroup order.  validate.py re-checks every invariant.
+    """
+    # ecdlp.live curve125 (https://ecdlp.live/curve/curve125): the CFRG
+    # NUMS Montgomery curve v^2 = u^3 + 163634 u^2 + u over F_{2^125 - 9},
+    # published in short Weierstrass form via X = u + A/3, Y = v
+    # (A = 163634).  Cofactor 4, prime subgroup order n ~ 2^123.
+    p = 0x1FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7  # 2^125 - 9
+    a = 0x15555555555555555555555341571E0F
+    b = 0x0F684BDA12F684BDA1308F79F3C0FD9B
+    n = 0x07FFFFFFFFFFFFFFF86372349FBBA0EB
+    G = (0x15555555555555555555555555562A79, 0x0B976324A6DF18EF4C6BCA2F90249A7E)
+    # round-34945012 (2026-12-19) target, drand quicknet beacon verified:
+    # randomness cd2699b6572d689ed3abc7a93e95479da23c9d4de51a3ad272fb80af4b237d56
+    T = (0x1419A442BAC286D44546CE4D1F9DDE63, 0x0B6D4720701F57FB2195F9915DB5D7E8)
+    order = 4 * n
+    if p != (1 << 125) - 9:
+        raise RuntimeError("curve125 modulus is not 2^125 - 9")
+    if not nonsingular(a, b, p):
+        raise RuntimeError("curve125 singular")
+    if not on_short(G, a, b, p):
+        raise RuntimeError("curve125 generator off curve")
+    if not on_short(T, a, b, p):
+        raise RuntimeError("curve125 target off curve")
+    window = isqrt(4 * p) + 1
+    if not (p + 1 - window <= order <= p + 1 + window):
+        raise RuntimeError("curve125 order outside the Hasse interval")
+    if ec_mul(n, G, a, p) is not INF:
+        raise RuntimeError("curve125 subgroup order does not annihilate G")
+    if ec_point_order(G, a, p, order) != n:
+        raise RuntimeError("curve125 ord(G) != subgroup order")
+    if ec_mul(n, T, a, p) is not INF:
+        raise RuntimeError("curve125 target not in the prime subgroup")
+    if not is_probable_prime(n):
+        raise RuntimeError("curve125 subgroup order not probable prime")
+    t = p + 1 - order
+    j = j_invariant(a, b, p)
+    rec = {
+        "id": "curve125",
+        "family": "published-challenge",
+        "tier": tier_for(n.bit_length(), True),
+        "tags": [
+            "prime-field",
+            "123-bit",
+            "published-challenge",
+            "ecdlp-live",
+            "montgomery-form",
+            "generic",
+        ],
+        "field": {
+            "type": "prime",
+            "characteristic": hx(p),
+            "degree": 1,
+            "degree_kind": "prime-field",
+            "cardinality": hx(p),
+            "cardinality_bits": p.bit_length(),
+            "modulus_prime": True,
+        },
+        "model": "short-weierstrass",
+        "equation": "y^2 = x^3 + a*x + b",
+        "a": hx(a),
+        "b": hx(b),
+        "j": hx(j),
+        "trace": t,
+        "group_order": hx(order),
+        "cofactor": hx(4),
+        "subgroup_order": hx(n),
+        "subgroup_probable_prime": True,
+        "generator": {"x": hx(G[0]), "y": hx(G[1])},
+        "target": {"x": hx(T[0]), "y": hx(T[1])},
+        "known_log": None,
+        "endomorphism": {
+            "automorphism_group_order": 2,
+            "cm_generator": {"t": 0, "v": 0},
+            "description": (
+                "generic NUMS curve: no j=0 or j=1728 automorphism and no "
+                "efficient CM endomorphism (frobenius discriminant ~ 2^125)"
+            ),
+            "discriminant": t * t - 4 * p,
+            "j": hx(j),
+            "kind": "none",
+        },
+        "volcanoes": [],
+        "embedding_degree_bound": embedding_bound(p, n),
+        "order_certificate": "hasse-window-plus-annihilation",
+        "verification": "scalar-annihilation",
+        "suggested_solvers": ["pollard-rho", "gpu-rho-wide"],
+        "notes": (
+            "ecdlp.live daily challenge curve125 (started 2026-12-09): the "
+            "CFRG NUMS Montgomery v^2 = u^3 + 163634 u^2 + u over "
+            "F_{2^125 - 9} in short Weierstrass form (X = u + A/3, Y = v), "
+            "cofactor 4.  Keys are derived daily from the drand quicknet "
+            "beacon by RFC 9380 SSWU with DST "
+            "ECDLP.LIVE-V1-with-CURVE125_XMD:SHA-256_SSWU_RO_; the target "
+            "recorded here is the round-34945012 (2026-12-19) key.  Order "
+            "4n is the published group order; the certificate is the Hasse "
+            "window, [n]G = O with ord(G) = n, and a probable-primality "
+            "screen on n.  No structural shortcut is known (embedding degree "
+            "> 24, CM discriminant ~ 2^125), so the generic cost is ~2^61 "
+            "Pollard-rho group operations."
+        ),
+    }
+    CURVES.append(rec)
+
+
 def write_outputs():
     CURVE_DIR.mkdir(parents=True, exist_ok=True)
     INSPECT_DIR.mkdir(parents=True, exist_ok=True)
@@ -3482,6 +3592,7 @@ def main():
     build_binary_supersingular()
     build_char3()
     build_odd_extensions()
+    build_published()
     write_outputs()
 
 

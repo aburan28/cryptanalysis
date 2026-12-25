@@ -2,16 +2,22 @@ name: CT325 original CT324 24-child block audit (NO native execution)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct325-independent-block-audit.yml'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct325_independent_block_audit.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT325_*'
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   frozen-record-audit:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 8
     steps:
       - name: Exact branch checkout with no write credentials
@@ -60,4 +66,4 @@ jobs:
             ct325-controls.json
             ct325-reanalysis.json
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7

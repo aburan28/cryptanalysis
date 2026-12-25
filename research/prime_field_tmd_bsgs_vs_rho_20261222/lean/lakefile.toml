@@ -1,0 +1,5 @@
+name = "bsgs_am_gm"
+defaultTargets = ["BsgsAmGm"]
+
+[[lean_lib]]
+name = "BsgsAmGm"

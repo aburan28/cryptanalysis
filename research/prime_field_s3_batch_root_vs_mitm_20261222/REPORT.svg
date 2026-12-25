@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320">
+  <rect width="760" height="320" fill="#ffffff"/>
+  <text x="380" y="26" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">S3-BATCH-ROOT-VS-MITM-20261222: Median p = 16–20 Bit Comparison (Log Scale, Stream A)</text>
+
+  <!-- Left panel: Median Wall Time (ns) -->
+  <g transform="translate(55,55)">
+    <text x="145" y="-8" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#1e3a5f">Median Cold Wall Time (ns/solve)</text>
+    <rect x="0" y="0" width="290" height="200" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <!-- Horizontal gridlines for log10(ns) from 4 to 10 -->
+    <line x1="0" y1="200" x2="290" y2="200" stroke="#e2e8f0"/><text x="-6" y="203" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁴</text>
+    <line x1="0" y1="166.7" x2="290" y2="166.7" stroke="#e2e8f0"/><text x="-6" y="170" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁵</text>
+    <line x1="0" y1="133.3" x2="290" y2="133.3" stroke="#e2e8f0"/><text x="-6" y="136" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁶</text>
+    <line x1="0" y1="100" x2="290" y2="100" stroke="#e2e8f0"/><text x="-6" y="103" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁷</text>
+    <line x1="0" y1="66.7" x2="290" y2="66.7" stroke="#e2e8f0"/><text x="-6" y="70" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁸</text>
+    <line x1="0" y1="33.3" x2="290" y2="33.3" stroke="#e2e8f0"/><text x="-6" y="36" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁹</text>
+    <line x1="0" y1="0" x2="290" y2="0" stroke="#e2e8f0"/><text x="-6" y="4" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10¹⁰</text>
+    <!-- X labels -->
+    <text x="50" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="10" fill="#0f172a">p=16</text>
+    <text x="145" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="10" fill="#0f172a">p=18</text>
+    <text x="240" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="10" fill="#0f172a">p=20</text>
+    <!-- y = 200 - (log10(v) - 4) * 33.33 -->
+    <!-- s3_semaev_quad: 1.15e8(8.06->64.6), 3.25e8(8.51->49.6), 9.45e9(9.98->0.8) -->
+    <polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="50,64.6 145,49.6 240,0.8"/>
+    <circle cx="50" cy="64.6" r="3.5" fill="#dc2626"/><circle cx="145" cy="49.6" r="3.5" fill="#dc2626"/><circle cx="240" cy="0.8" r="3.5" fill="#dc2626"/>
+    <!-- s3_ec_add_hash: 1.58e7(7.20->93.4), 4.90e7(7.69->77.0), 9.56e8(8.98->34.0) -->
+    <polyline fill="none" stroke="#d97706" stroke-width="2.2" points="50,93.4 145,77.0 240,34.0"/>
+    <circle cx="50" cy="93.4" r="3.5" fill="#d97706"/><circle cx="145" cy="77.0" r="3.5" fill="#d97706"/><circle cx="240" cy="34.0" r="3.5" fill="#d97706"/>
+    <!-- s3_mitm_join: 2.12e6(6.33->122.5), 1.26e7(7.10->96.6), 4.36e7(7.64->78.7) -->
+    <polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="50,122.5 145,96.6 240,78.7"/>
+    <circle cx="50" cy="122.5" r="3.5" fill="#2563eb"/><circle cx="145" cy="96.6" r="3.5" fill="#2563eb"/><circle cx="240" cy="78.7" r="3.5" fill="#2563eb"/>
+    <!-- cyclefree_pollard_rho: 7.23e4(4.86->171.4), 9.05e4(4.96->168.1), 1.94e5(5.29->157.0) -->
+    <polyline fill="none" stroke="#059669" stroke-width="2.2" points="50,171.4 145,168.1 240,157.0"/>
+    <circle cx="50" cy="171.4" r="3.5" fill="#059669"/><circle cx="145" cy="168.1" r="3.5" fill="#059669"/><circle cx="240" cy="157.0" r="3.5" fill="#059669"/>
+  </g>
+
+  <!-- Right panel: Median ops30 -->
+  <g transform="translate(425,55)">
+    <text x="145" y="-8" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#1e3a5f">Median Exact Field Ops (ops30)</text>
+    <rect x="0" y="0" width="290" height="200" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <!-- log10(ops30) from 4 to 10 -->
+    <line x1="0" y1="200" x2="290" y2="200" stroke="#e2e8f0"/><text x="-6" y="203" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁴</text>
+    <line x1="0" y1="166.7" x2="290" y2="166.7" stroke="#e2e8f0"/><text x="-6" y="170" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁵</text>
+    <line x1="0" y1="133.3" x2="290" y2="133.3" stroke="#e2e8f0"/><text x="-6" y="136" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁶</text>
+    <line x1="0" y1="100" x2="290" y2="100" stroke="#e2e8f0"/><text x="-6" y="103" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁷</text>
+    <line x1="0" y1="66.7" x2="290" y2="66.7" stroke="#e2e8f0"/><text x="-6" y="70" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁸</text>
+    <line x1="0" y1="33.3" x2="290" y2="33.3" stroke="#e2e8f0"/><text x="-6" y="36" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10⁹</text>
+    <line x1="0" y1="0" x2="290" y2="0" stroke="#e2e8f0"/><text x="-6" y="4" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#475569">10¹⁰</text>
+    <text x="50" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="10" fill="#0f172a">p=16</text>
+    <text x="145" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="10" fill="#0f172a">p=18</text>
+    <text x="240" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="10" fill="#0f172a">p=20</text>
+    <!-- s3_semaev_quad: 5.60e7(7.75->75.1), 1.57e8(8.20->60.1), 4.29e9(9.63->12.3) -->
+    <polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="50,75.1 145,60.1 240,12.3"/>
+    <circle cx="50" cy="75.1" r="3.5" fill="#dc2626"/><circle cx="145" cy="60.1" r="3.5" fill="#dc2626"/><circle cx="240" cy="12.3" r="3.5" fill="#dc2626"/>
+    <!-- s3_ec_add_hash: 4.17e6(6.62->112.7), 1.16e7(7.07->97.8), 2.53e8(8.40->53.2) -->
+    <polyline fill="none" stroke="#d97706" stroke-width="2.2" points="50,112.7 145,97.8 240,53.2"/>
+    <circle cx="50" cy="112.7" r="3.5" fill="#d97706"/><circle cx="145" cy="97.8" r="3.5" fill="#d97706"/><circle cx="240" cy="53.2" r="3.5" fill="#d97706"/>
+    <!-- s3_mitm_join: 4.08e5(5.61->146.3), 5.37e5(5.73->142.3), 5.68e6(6.75->108.2) -->
+    <polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="50,146.3 145,142.3 240,108.2"/>
+    <circle cx="50" cy="146.3" r="3.5" fill="#2563eb"/><circle cx="145" cy="142.3" r="3.5" fill="#2563eb"/><circle cx="240" cy="108.2" r="3.5" fill="#2563eb"/>
+    <!-- cyclefree_pollard_rho: 3.16e4(4.50->183.3), 3.98e4(4.60->180.0), 7.24e4(4.86->171.3) -->
+    <polyline fill="none" stroke="#059669" stroke-width="2.2" points="50,183.3 145,180.0 240,171.3"/>
+    <circle cx="50" cy="183.3" r="3.5" fill="#059669"/><circle cx="145" cy="180.0" r="3.5" fill="#059669"/><circle cx="240" cy="171.3" r="3.5" fill="#059669"/>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(80,295)" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#1e293b">
+    <line x1="0" y1="0" x2="18" y2="0" stroke="#dc2626" stroke-width="2.5"/><text x="24" y="4">s3_semaev_quad</text>
+    <line x1="150" y1="0" x2="168" y2="0" stroke="#d97706" stroke-width="2.5"/><text x="174" y="4">s3_ec_add_hash</text>
+    <line x1="295" y1="0" x2="313" y2="0" stroke="#2563eb" stroke-width="2.5"/><text x="319" y="4">s3_mitm_join</text>
+    <line x1="430" y1="0" x2="448" y2="0" stroke="#059669" stroke-width="2.5"/><text x="454" y="4">cyclefree_pollard_rho (W=16)</text>
+  </g>
+</svg>

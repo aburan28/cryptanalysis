@@ -6,6 +6,7 @@
 //! direct count.
 
 use num_bigint::BigUint;
+use num_traits::ToPrimitive;
 use rand::rngs::StdRng;
 use rand::SeedableRng;
 
@@ -366,4 +367,252 @@ fn fast_small_k_product_matches_the_generic_product() {
     }
     assert!(compared >= 4000, "{compared} products compared");
     assert!(!fast_small_k(), "the flag must be left off");
+}
+
+// ── G5: superelliptic Jacobians over odd extension fields ──────────────────
+//
+// The `SuperellipticCurve` (ideal) engine was only exercised over `F_p` and
+// over `F_{2^k}` (`picard_curves_over_binary_fields`). These tests run it over
+// `F_{5^2}`, `F_{7^2}`, `F_{5^3}` and `F_{11^2}`, `F_{23^2}`: group axioms on
+// random classes, exact place counts against the zeta-function point counts,
+// and, for the supersingular `y^3 = x^4 + a`, the closed-form order lifted to
+// `F_{p^2}`.
+
+/// The shapes the group-axiom tests cover: `(label, curve)` for a field.
+fn superelliptic_shapes(f: Fp, rng: &mut StdRng) -> Vec<(String, SuperellipticCurve)> {
+    let mut out = Vec::new();
+    // y^3 = f1 f2^2 (`random_trigonal`), genera 2, 3 (d2 = 1) and 4 (d2 = 2).
+    for g in [2u32, 3, 4] {
+        let c = SuperellipticCurve::random_trigonal(f, g, rng).unwrap();
+        assert_eq!(c.genus, g);
+        out.push((format!("{} y^3=f1*f2^2 g{g}", f.name()), c));
+    }
+    // Picard y^3 = f4 (genus 3) and y^4 = f3 (genus 3).
+    let c = SuperellipticCurve::random_superelliptic(f, 3, 4, rng).unwrap();
+    assert_eq!(c.genus, 3);
+    out.push((format!("{} y^3=f4 (Picard)", f.name()), c));
+    let c = SuperellipticCurve::random_superelliptic(f, 4, 3, rng).unwrap();
+    assert_eq!(c.genus, 3);
+    out.push((format!("{} y^4=f3", f.name()), c));
+    out
+}
+
+/// Group axioms of a Jacobian on `n` random class triples.
+fn check_group_axioms<G: JacobianGroup>(
+    c: &G,
+    label: &str,
+    n: usize,
+    mut sample: impl FnMut() -> G::Elem,
+) {
+    for t in 0..n {
+        let (a, b, d) = (sample(), sample(), sample());
+        // Associativity and commutativity.
+        let ab = c.add(&a, &b);
+        assert_eq!(c.add(&ab, &d), c.add(&a, &c.add(&b, &d)), "assoc {label} #{t}");
+        assert_eq!(ab, c.add(&b, &a), "commutative {label} #{t}");
+        // Identity and inverse.
+        assert_eq!(c.add(&a, &c.identity()), a, "identity {label} #{t}");
+        let na = c.neg(&a);
+        assert!(c.is_identity(&c.add(&a, &na)), "a + (-a) {label} #{t}");
+        assert_eq!(c.neg(&na), a, "-(-a) {label} #{t}");
+        // 2a = a + a = [2]a and 3a = a + 2a = [3]a.
+        let two = c.add(&a, &a);
+        assert_eq!(c.double(&a), two, "double {label} #{t}");
+        assert_eq!(c.scalar_mul(&BigUint::from(2u32), &a), two, "[2] {label} #{t}");
+        assert_eq!(
+            c.scalar_mul(&BigUint::from(3u32), &a),
+            c.add(&a, &two),
+            "[3] {label} #{t}"
+        );
+        // (a + b) - b = a.
+        assert_eq!(c.add(&ab, &c.neg(&b)), a, "(a+b)-b {label} #{t}");
+    }
+}
+
+#[test]
+fn odd_extension_superelliptic_group_axioms() {
+    let mut rng = StdRng::seed_from_u64(0x65_01);
+    for (p, k) in [(5u64, 2u32), (7, 2), (5, 3)] {
+        let f = ext(p, k);
+        assert!(f.is_odd() && f.degree() == k && !f.is_prime_field());
+        for (label, c) in superelliptic_shapes(f, &mut rng) {
+            // Random classes built from places of degree one and two.
+            let mut srng = StdRng::seed_from_u64(0x65_02 ^ p ^ ((k as u64) << 8));
+            check_group_axioms(&c, &label, 3, || c.random_element(2, &mut srng));
+            // Class equality after double reduction: `R` is an involution on
+            // canonical representatives (negation), and `canonical` is
+            // idempotent; every sample is canonical.
+            for _ in 0..3 {
+                let a = c.random_element(2, &mut srng);
+                assert!(c.is_canonical(&a), "{label}: sample not canonical");
+                assert_eq!(c.canonical(&a), a, "{label}: canonical not idempotent");
+                assert_eq!(
+                    c.reduce_once(&c.reduce_once(&a)),
+                    a,
+                    "{label}: R(R(a)) != a"
+                );
+                assert_eq!(c.neg_class(&c.neg_class(&a)), a, "{label}: neg neg");
+                assert!(c.is_canonical(&c.neg_class(&a)), "{label}: -a not canonical");
+            }
+        }
+    }
+}
+
+/// `#C(F_q)` as a count of places of degree one: the place at infinity plus,
+/// over every `x = a`, the residue-degree-one primes `places_above(x - a)`.
+fn degree_one_places(c: &SuperellipticCurve, rng: &mut StdRng) -> u64 {
+    let f = c.field;
+    let q = f.q_u64().unwrap();
+    let mut n = 1u64;
+    for i in 0..q {
+        let a = f.element(i);
+        let pi = Poly::from_fe(vec![f.neg(a), Fe::ONE], &f);
+        n += c.places_above(&pi, rng).len() as u64;
+    }
+    n
+}
+
+/// Number of places of degree two above the degree-two primes `π` of `F_q[x]`
+/// (residue degree one). For `m = 3` and `q ≡ 1 (mod 3)` the cubic `t^3 = c`
+/// has residue type 1+1+1 or 3, never 2, so these are all the degree-two
+/// places and `B_2 = (N_2 − N_1)/2`.
+fn degree_two_places_above_quadratics(c: &SuperellipticCurve, rng: &mut StdRng) -> u64 {
+    Poly::all_monic_irreducibles(2, &c.field)
+        .iter()
+        .map(|pi| c.places_above(pi, rng).len() as u64)
+        .sum()
+}
+
+#[test]
+fn odd_extension_trigonal_place_counts_match_zeta() {
+    use super::zeta::points_over;
+    let mut rng = StdRng::seed_from_u64(0x65_03);
+    for (p, k) in [(5u64, 2u32), (7, 2)] {
+        let f = ext(p, k);
+        let q = f.q_u64().unwrap();
+        assert_eq!(q % 3, 1, "the degree-two count below needs q = 1 mod 3");
+        let mut shapes: Vec<(String, SuperellipticCurve)> = Vec::new();
+        for g in [2u32, 3] {
+            shapes.push((
+                format!("{} y^3=f1*f2^2 g{g}", f.name()),
+                SuperellipticCurve::random_trigonal(f, g, &mut rng).unwrap(),
+            ));
+        }
+        shapes.push((
+            format!("{} Picard", f.name()),
+            SuperellipticCurve::random_superelliptic(f, 3, 4, &mut rng).unwrap(),
+        ));
+        for (label, c) in shapes {
+            let z = l_polynomial(&f, 3, &c.big_f, c.genus, 4_000_000_000).unwrap();
+            // Degree one: places = points of the smooth model = N_1.
+            let b1 = degree_one_places(&c, &mut rng);
+            assert_eq!(BigUint::from(b1), z.point_counts[0], "{label}: N_1");
+            // Degree two: N_2 = N_1 + 2 B_2 where N_2 is counted over F_{q^2}.
+            let n2 = points_over(&f, 3, &c.big_f, None, 2);
+            let b2 = degree_two_places_above_quadratics(&c, &mut rng);
+            assert_eq!(n2, b1 + 2 * b2, "{label}: N_2 = N_1 + 2 B_2");
+            // The L-polynomial built from N_1.. reproduces N_2 when g >= 2.
+            if c.genus >= 2 {
+                assert_eq!(BigUint::from(n2), z.point_counts[1], "{label}: zeta N_2");
+            }
+            // Exact order: h R = 0 for random classes, and the order lies in
+            // the Hasse–Weil interval.
+            let h = z.jacobian_order.clone();
+            for _ in 0..4 {
+                let r = c.random_element(2, &mut rng);
+                assert!(c.is_identity(&c.scalar_mul(&h, &r)), "{label}: h R != 0");
+            }
+            let s = (q as f64).sqrt();
+            let hf = h.to_string().parse::<f64>().unwrap();
+            let g2 = 2.0 * c.genus as f64;
+            assert!(hf >= (s - 1.0).powf(g2) && hf <= (s + 1.0).powf(g2), "{label}: Hasse-Weil");
+        }
+    }
+}
+
+/// `y^3 = x^4 + a` over `F_{p^k}` with `a` in the prime field.
+fn picard_x4_plus_a(f: Fp, a: u64) -> SuperellipticCurve {
+    let big_f = Poly::from_coeffs(vec![a, 0, 0, 0, 1], &f);
+    SuperellipticCurve::from_squarefree(f, 3, big_f).unwrap()
+}
+
+#[test]
+fn supersingular_picard_order_over_prime_and_quadratic_extension() {
+    use super::supersingular::quartic_order;
+    let mut rng = StdRng::seed_from_u64(0x65_04);
+    for (p, a, direct) in [(11u64, 1u64, true), (23, 5, false)] {
+        assert_eq!(p % 12, 11);
+        let n = BigUint::from(p) + 1u32;
+        // Over F_p: #Jac = (p + 1)^3 = quartic_order(p) = L(1), L = (1 + p T^2)^3.
+        let fp = Fp::new(p).unwrap();
+        let c1 = picard_x4_plus_a(fp, a);
+        assert_eq!(c1.genus, 3);
+        let z1 = l_polynomial(&fp, 3, &c1.big_f, 3, 2_000_000_000).unwrap();
+        assert_eq!(z1.jacobian_order, n.pow(3), "p {p}: #Jac(F_p)");
+        assert_eq!(quartic_order(&BigUint::from(p)).unwrap(), n.pow(3));
+        assert_eq!(z1.point_counts[0], n, "p {p}: N_1 = p + 1");
+        assert_eq!(BigUint::from(degree_one_places(&c1, &mut rng)), n);
+        for _ in 0..4 {
+            let r = c1.random_element(3, &mut rng);
+            assert!(c1.is_identity(&c1.scalar_mul(&n.pow(3), &r)), "p {p}: order over F_p");
+            // Frobenius satisfies pi^2 = -p, so the group is killed by p + 1.
+            assert!(c1.is_identity(&c1.scalar_mul(&n, &r)), "p {p}: (p+1) R = 0 over F_p");
+        }
+        // Over F_{p^2}: reciprocal roots alpha -> alpha^2 = -p (all six), so
+        // L_2(T) = (1 + p T)^6 and #Jac = (p + 1)^6 = (Z/(p+1))^6.
+        let lifted = lift_l_poly(&z1.l_poly, 2);
+        let sum: num_bigint::BigInt = lifted.iter().sum();
+        let order2 = sum.to_biguint().unwrap();
+        assert_eq!(order2, n.pow(6), "p {p}: lifted #Jac(F_p^2)");
+        let f2 = ext(p, 2);
+        let c2 = picard_x4_plus_a(f2, a);
+        if direct {
+            // Direct count over F_{p^2} agrees with the lift (q^3 = 1.7M).
+            let z2 = l_polynomial(&f2, 3, &c2.big_f, 3, 4_000_000_000).unwrap();
+            assert_eq!(z2.l_poly, lifted, "p {p}: lifted L-polynomial = direct");
+            assert_eq!(z2.jacobian_order, order2);
+        }
+        // N_1(F_{p^2}) = p^2 + 1 + 6p, counted as places of degree one.
+        let want = BigUint::from(p * p + 6 * p + 1);
+        assert_eq!(BigUint::from(degree_one_places(&c2, &mut rng)), want, "p {p}: N_1(F_p^2)");
+        for _ in 0..4 {
+            let r = c2.random_element(3, &mut rng);
+            assert!(c2.is_identity(&c2.scalar_mul(&order2, &r)), "p {p}: h R = 0 over F_p^2");
+            assert!(c2.is_identity(&c2.scalar_mul(&n, &r)), "p {p}: (p+1) R = 0 over F_p^2");
+        }
+        // The exponent is exactly p + 1, not smaller: for every prime q
+        // dividing p + 1 some class is not killed by (p + 1) / q, so no
+        // proper divisor of p + 1 annihilates the group.
+        let n64 = n.to_u64().unwrap();
+        let mut rest = n64;
+        let mut primes = Vec::new();
+        let mut q = 2u64;
+        while q * q <= rest {
+            if rest % q == 0 {
+                primes.push(q);
+                while rest % q == 0 {
+                    rest /= q;
+                }
+            }
+            q += 1;
+        }
+        if rest > 1 {
+            primes.push(rest);
+        }
+        for q in primes {
+            let cof = &n / q;
+            let mut seen_survivor = false;
+            for _ in 0..60 {
+                let r = c2.random_element(3, &mut rng);
+                if !c2.is_identity(&c2.scalar_mul(&cof, &r)) {
+                    seen_survivor = true;
+                    break;
+                }
+            }
+            assert!(
+                seen_survivor,
+                "p {p}: exponent of Jac(F_p^2) is exactly p + 1; (p+1)/{q} kills every sampled class"
+            );
+        }
+    }
 }

@@ -2,7 +2,6 @@ name: CT183 balanced v2 transfer producer source gate
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct183-balanced-v2-producer-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct183_v2_cold_process_collector.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct183_v2_cold_process_collector.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT183_BALANCED_V2_PRODUCER_PROTOCOL.md'
@@ -12,9 +11,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   source-only:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
