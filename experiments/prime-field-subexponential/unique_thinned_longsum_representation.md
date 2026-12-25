@@ -491,6 +491,73 @@ section selector that targets old residual points, residual
 degrees `g<=h<=2g-2`, the excluded classes at
 `h in {2g-1,2g}`, or nonlinear elimination. [pcc:unverified]
 
+The **closed-row rank budget** makes the needed collision
+pattern precise without any sampling assumption. Order `R`
+relation rows by creation time and let `c` of them introduce
+no new *unknown* point column. From every other row choose
+one point column absent from all earlier rows and having a
+nonzero coefficient. On those `R-c` rows and selected columns,
+the point-coefficient matrix is triangular with nonzero
+diagonal. Its rank is at least `R-c`; hence the space of row
+combinations that eliminate every unknown point log has
+dimension at most `c`. In particular, if `c=0`, no linear
+combination of these relations yields a target-only equation.
+The statement is over the prime-order subgroup coefficient
+field and treats any point with a known log as already
+eliminated. It concerns elimination using **these rows alone**
+with formal point-label columns. Known principal-divisor
+identities between different points, such as a hyperelliptic
+conjugate pair, must be added as further rows or built into
+the column representation; they can change the rank budget.
+It does not constrain nonlinear identities either.
+[pcc:unverified]
+
+For **raw uniform-section sampling**, a closed row is rare
+uniformly in the residual class whenever `h>=g+1`. Let its
+degree-`h` residual divisor have to be reduced, split, and
+supported on an old set `O` of size `U<p`. Each such divisor
+determines at most one projective section, so there are at
+most `binom(U,h)` successful sections. Riemann--Roch gives
+`h^0(L)>=h-g+1`, hence at least `p^(h-g)` projective
+sections. Therefore, for every residual class,
+
+`Pr(raw draw gives a closed row)
+ <= binom(U,h)/p^(h-g)
+ <= p^g*(U/p)^h
+ <= U^(g+1)/p`, for `h>=g+1` and `U<p`.
+
+Allowing multiplicities among old rational points replaces
+`binom(U,h)` by `binom(U+h-1,h)`. If `h<=m=p^o(1)` and
+`U+m<p`, the same argument gives
+
+`Pr(raw draw has all zeros in the old set)
+ <= binom(U+h-1,h)/p^(h-g)
+ <= p^g*((U+m)/p)^h
+ <= (U+m)^(g+1)/p=p^(-1+o(1))`.
+
+Both final inequalities use that `U+m<p`. If `U,Q=p^o(1)`,
+even `Q` adaptive raw draws, with their residual classes,
+degrees, forced anchors and old sets chosen from the
+transcript, produce a closed row with probability at most
+`Q*U^(g+1)/p=p^(-1+o(1))` in the reduced case, or
+`Q*(U+m)^(g+1)/p=p^(-1+o(1))` with multiplicities.
+These bounds allow old-point basepoints, rare split acceptance
+and partial collisions. They charge all raw draws and require
+no character estimate.
+Combined with the rank budget, it excludes a target-only
+linear equation from these sampled rows alone when every
+residual degree is at least `g+1`. Residual degree `h=g` is the first
+unscreened boundary: its projective section space may be a
+single line, and locating a class whose unique divisor lies
+in the old set is the remaining target-conditioned inversion
+problem. For a uniform residual class independent of a fixed
+old set, even this boundary is covered by at most
+`binom(U+g-1,g)` old-supported divisor classes, a fraction
+`p^(-g+o(1))` of `N` when `U=p^o(1)`; the unscreened choice
+is target-conditioned. Degrees below `g` are subject to the
+separate effectivity cost for target-blind anchors above.
+[pcc:unverified]
+
 The same conclusion holds for a **bounded-density adaptive
 selector**. Conditional on its transcript, suppose the law
 `mu_t` of the next completely split residual divisor has
@@ -3035,6 +3102,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Hyperelliptic `gH` and `K_C(P)` exceptional split counts | None | Hyperelliptic fiber count, pullback section-space identity, distinct-fiber bijection, and comparison with uniform-class mean |
 | Adaptive fresh-pivot screen outside lower-tail classes at degrees `2g-1,2g` | None | Parseval lower-tail cardinality, basepoint classification, projective evaluation probability, and conditional union bound |
 | Charged raw-section split-and-old-point screen | None | Non-basepoint evaluation kernel at old labels, projective counting, adaptive union bound, and density-cap scaling |
+| Closed-row rank budget and uniform-section full-old-support bound | None | Triangular rank over subgroup field, divisor/section uniqueness, Riemann--Roch section lower bound, and adaptive union bound |
 | Target-blind old-basepoint screen for residual degrees `g<=h<=2g-1` | None | Riemann--Roch basepoint criterion, Picard translation, effective-locus point count, and target-blind union bound |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
@@ -3383,21 +3451,21 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
    cost and a relation cycle after its fixed points are removed.
    [pcc:unverified]
 
-6. **Collective unforced old-point targeting.** After choosing any
-   forced anchors, let `U=p^o(1)` label the other old points.
-   Build one evaluation-matrix operator that outputs a split
-   residual section meeting this set. Its output law must gain
-   about `p/(m*U)` in point-hit probability over uniform split
-   sampling, with `p^o(1)` construction and query cost. Forcing
-   one of these points as another anchor changes the residual
-   problem and still leaves a fresh pivot in each row.
+6. **Collective old-support locator.** After choosing any forced
+   anchors, use one shared evaluation-matrix operator to find a
+   split residual section whose entire remaining divisor lies
+   in the old point set. The closed-row rank budget shows why
+   one old-point hit is insufficient. For `h>=g+1`, uniform
+   raw draws have success at most `U^(g+1)/p` when the old set
+   has size `U=p^o(1)`; a useful locator must beat that bound
+   with `p^o(1)` charged construction, search and verification.
    [pcc:unverified]
 
 7. **Shared-pencil relation cycles.** Generate several split members
    of a target-conditioned pencil while retaining their common
    divisor as a shared point set. Quantify the fresh pivots left
-   after subtracting rows; a useful construction must close a
-   nontrivial cycle in `p^o(1)` work instead of only cancelling the
+   after subtracting rows; a useful construction must create
+   a closed row in `p^o(1)` work instead of only cancelling the
    points forced into every pencil member. [pcc:unverified]
 
 8. **Symbolic elimination of private points.** Rather than waiting
