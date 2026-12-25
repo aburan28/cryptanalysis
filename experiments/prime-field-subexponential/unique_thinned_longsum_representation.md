@@ -1637,11 +1637,29 @@ to bucket sizes. Thus a prefix finder could seek a `C` for which
 derivatives to handle all characteristics. The product and its
 repeated-root test are cheap **after** `C` is supplied; eliminating
 the `p^(g+o(1))` candidate prefixes from this test is the open
-step. Under an *independent uniform projective-row heuristic*, a
-wrong prefix has a bucket of size `g+1` with probability at most
-`binom(K,g+1)/p^g=p^(-g+o(1))` by a union bound. That heuristic
-explains why a generic prefix scan does not improve the exponent;
-it is not a distribution theorem for curve evaluations.
+step. For a **precommitted prefix index set**, there is an
+average-base bound that needs no independent-row heuristic.
+Sample `K` distinct rational curve points uniformly without
+replacement, independently of a fixed target, and write
+`M=#C_curve(F_p)=p+O_g(sqrt(p))`. Conditional on the prefix
+points and on `dim V_C=2`, the remaining `R=K-|C|` points are
+still uniform without replacement. Remove the pencil's common
+divisor of degree `b` and let its map to `P^1` have degree
+`d=g+1-b<=g+1`. A remaining point lies in that divisor with
+probability at most `b/(M-K)`. Conditional on one non-base
+point, each further point lies in its map fiber with probability
+at most `d/(M-K)`. Union bounds therefore give
+
+`Pr(z>0 | prefix) <= R*b/(M-K)` and
+`Pr(bucket of size >=r | prefix)
+ <= binom(R,r)*(d/(M-K))^(r-1)` for `r>=2`.
+
+In particular a fixed-prefix `g+1` bucket with `z=0` has
+probability `p^(-g+o(1))`, and any nontrivial bucket or sampled
+common zero has probability `O_g(K^2/p)=p^(-1+o(1))`.
+The bound applies to prefixes selected independently of the
+remaining point coordinates. It does not apply to a prefix
+chosen after inspecting the whole sampled base.
 [pcc:unverified]
 
 For `g=2`, the dimension-two hypothesis is automatic:
@@ -1668,15 +1686,26 @@ the square-log schedule. A shared solver for the residual
 instances could help; simply reversing the enumeration order
 does not. [pcc:unverified]
 
-The same heuristic screens a naive **bucket-guided prefix walk**.
-For an ordinary wrong prefix with `z=0`, the chance of even one
-pair collision among the `K-(n-1)` projective rows is at most
-`binom(K,2)/(p+1)=p^(-1+o(1))`. Almost every wrong prefix
-therefore has the identical score `max_bucket_size=1`; a local
-search based only on that score has no generic gradient toward the
-rare `g+1` bucket. This is a model warning, not a proof about
-nearby prefixes on a curve. A viable local search needs a
-target-conditioned signal stronger than its current bucket size.
+The fixed-prefix bound yields a **score-only adaptive-query screen**
+in genus two. Consider an algorithm that may use the target,
+curve, random coins, and previous oracle replies, but may inspect
+the sampled base only by submitting prefix index sets and reading
+their pairs `(z,max_bucket_size)`. Along the transcript on which
+every reply is `(0,1)`, its next prefix is predetermined by the
+target and coins, independently of the random base. A union bound
+over at most `Q` queries therefore makes the probability of any
+nonflat reply at most `O(Q*K^2/p)`. A flat reply cannot complete a
+genus-two representation, whose threshold is three. Thus a
+solver that outputs only sections completed from queried prefixes
+has success at most `p^(-1+o(1))` when `Q=p^o(1)` in this
+uniform-point model. Conditioning on the constant-probability
+unique-witness event changes only the constant. For the
+independently completed-fiber sampling construction above, its
+joint `O_g(K/sqrt(p))` total-variation bound transfers the
+conclusion with success at most `p^(-1/2+o(1))`. This does not
+bound algorithms that read point coordinates, full evaluation
+rows, or other target-conditioned information; those may choose
+prefixes correlated with the remaining points. [pcc:unverified]
 [pcc:unverified]
 
 The earlier **low-degree equality-tree selector bound** also applies
@@ -2263,7 +2292,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | --- | --- | --- |
 | Fresh-section disjointness and private-column screen | None | Evaluation probabilities, conditional pair bound, and relation-matrix independence |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
-| Pencil completion, gonality/conjugate-pair screens, and repeated-root test | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, and projective-root multiplicity |
+| Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
