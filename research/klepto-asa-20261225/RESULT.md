@@ -281,6 +281,34 @@ model. This is a proof-only scoped negative `[pcc:unverified]`: actual
 function, and an emitted `E`, key-oracle access, timing, later state
 disclosure, or nonce-generator reset changes the observation game.
 
+### Static same-curve DH bootstrap: a detectable repair
+
+One signature-only repair would replace the independent, untransmitted `E`
+with the signer's *existing* secp256k1 secret. Let `Q=[d]G` be the ordinary
+ECDSA public key and `A=[a]G` the embedded holder public key on that same
+curve. The signer can compute `K=H(x([d]A))`, and the holder can compute the
+identical key as `H(x([a]Q))` without an extra output field. Reuse the
+two-bit row selector, accepting a valid nonce only if
+`F_K(r)=L_d(r)`, where `L_d(r)` is the public row function evaluated at the
+secret scalar `d`. This is an algebraic bootstrap proposal, not an
+implemented or validated attack `[pcc:unverified]`.
+
+It fails the owner-known-key detection game for this selector. The owner
+knows `d` and the embedded `A`, so they compute the same `K` and check the
+predicate on any returned signature. In the ideal independent random-function
+game, the candidate passes with probability one; one honest randomized
+signature passes with probability `u=2^-b`, even when its `r` law is
+nonuniform. The one-query detector therefore has exact advantage `1-u`:
+`1/2`, `3/4`, or `15/16` for `b=1,2,4`. This is a scoped failure of
+[Young–Yung regular SETUP's owner indistinguishability](https://cryptome.org/2013/09/klepto-crypto.pdf#page=3)
+and the owner-known-key type-1 ASA game, not an impossibility theorem for
+all signature-only constructions. It may be considered only under a weaker
+detector model, and its holder recovery, exclusivity, real-HMAC behavior,
+timing, and resets remain untested. FactorDB returned `P` for secp256k1
+subgroup order [fid 1100000000497304883](https://factordb.com/index.php?id=1100000000497304883),
+fetched 2026-12-25T17:10:33Z. ([Hodges–Stebila, Section 1.2](https://d1kjwivbowugqa.cloudfront.net/files/research/papers/TOSC-HodSte21.pdf))
+`[pcc:unverified]`.
+
 | Frozen arm | Valid signatures | Candidates | Rank | Reverse + 10 erasures | Wrong master |
 | --- | ---: | ---: | ---: | --- | --- |
 | secp256k1 | 150 | 588 | 256 | Recovered public key | Failed public-key check |
