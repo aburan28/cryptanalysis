@@ -1,6 +1,7 @@
 name: CT149 q223 13-primary injectivity integer audit
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - research/ct146-correction-torsion-contract-20261115
@@ -8,10 +9,16 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct149_q223_injectivity_audit.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT149_Q223_INJECTIVITY_*.md'
-      - '.github/workflows/ct149-q223-injectivity.yml'
 
 permissions:
   contents: read
+
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   exact-integer-audit:

@@ -1,5 +1,6 @@
 name: Groebner F6 prepared-factor exactness
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -11,13 +12,19 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - '.github/workflows/groebner-f6-prepared.yml'
       - 'experiments/groebner-f6-prepared-20261009/**'
       - 'experiments/groebner-f6-packed-20261009/**'
       - 'experiments/groebner-f6-20261008/**'
       - 'experiments/pdp-scaling/gf2n.py'
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   exact:
     strategy:

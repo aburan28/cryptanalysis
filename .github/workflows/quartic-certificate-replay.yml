@@ -7,7 +7,6 @@ on:
       - 'experiments/hecke-432*/**'
       - 'experiments/hecke-27-coordinate-bridge-20261025/**'
       - 'tools/ci/*quartic*'
-      - '.github/workflows/quartic-certificate-replay.yml'
   workflow_dispatch:
     inputs:
       migrate_original_censuses:

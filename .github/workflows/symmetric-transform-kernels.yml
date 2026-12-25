@@ -1,11 +1,11 @@
 name: Symmetric Boolean transform kernels
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
       - 'experiments/groebner-perf-20260924/round46/**'
-      - '.github/workflows/symmetric-transform-kernels.yml'
   push:
     branches: [main]
     paths:

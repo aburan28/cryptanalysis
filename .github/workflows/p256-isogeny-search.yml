@@ -1,6 +1,7 @@
 name: P-256 isogeny search
 
 "on":
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -10,7 +11,6 @@ name: P-256 isogeny search
     branches: [main]
     paths:
       - "experiments/p256-isogeny-search-20261005/**"
-      - ".github/workflows/p256-isogeny-search.yml"
 
 permissions:
   contents: read

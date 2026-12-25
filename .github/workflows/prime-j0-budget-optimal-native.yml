@@ -5,7 +5,6 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - ".github/workflows/prime-j0-budget-optimal-native.yml"
       - "experiments/prime-j0-budget-optimal-20261011/**"
   workflow_dispatch:
 

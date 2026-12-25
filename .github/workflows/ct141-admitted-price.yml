@@ -3,7 +3,6 @@ name: CT141 admitted original/reuse native pricing (manual only)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct141-admitted-price.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct141_admitted_run.sh'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT141_ADMITTED_NATIVE_PROTOCOL.md'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT142_RECEIPT_PROTOCOL.md'
@@ -22,6 +21,13 @@ on:
         default: DENIED
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   source-guard:
     if: ${{ github.event_name == 'pull_request' }}

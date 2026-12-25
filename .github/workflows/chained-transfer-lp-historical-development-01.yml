@@ -10,10 +10,16 @@ on:
       - 'experiments/chained-transfer-lp-presentation-01/runtime-01/**'
       - 'experiments/chained-transfer-lp-presentation-01/lean/LPGraphCases02.lean'
       - 'experiments/chained-transfer-lp-presentation-01/evidence/direct-graph-proof-final-06/**'
-      - '.github/workflows/chained-transfer-lp-historical-development-01.yml'
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   historical-adapter-development:
     runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}

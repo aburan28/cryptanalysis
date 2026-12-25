@@ -12,7 +12,6 @@ on:
       - 'suite/Cargo.toml'
       - 'suite/Cargo.lock'
       - 'tools/bootstrap_crypto_analysis_core.sh'
-      - '.github/workflows/plane-quartic-picard-transfer.yml'
   push:
     branches: [main]
     paths:

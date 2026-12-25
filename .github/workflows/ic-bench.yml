@@ -23,7 +23,6 @@ on:
       - "ecc2k130/runner/codegen/curves.py"
       - "ecc2k130/runner/codegen/field.py"
       - "ecc2k130/runner/codegen/indexcalc.py"
-      - ".github/workflows/ic-bench.yml"
   push:
     branches: [main]
     paths:

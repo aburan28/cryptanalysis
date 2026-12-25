@@ -1,6 +1,7 @@
 name: Active panel Metal RREF
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -12,7 +13,6 @@ on:
     paths:
       - 'experiments/groebner-perf-20260924/round29/**'
       - 'experiments/groebner-perf-20260924/round7/local*'
-      - '.github/workflows/active-panel-rref.yml'
 
 permissions:
   contents: read

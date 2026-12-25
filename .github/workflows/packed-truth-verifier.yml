@@ -1,5 +1,6 @@
 name: Independent packed truth verification
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
@@ -11,7 +12,6 @@ on:
       - 'experiments/groebner-perf-20260924/round2/**'
       - 'experiments/pdp-degree-heuristics/pdpkernel.c'
       - 'experiments/pdp-scaling/**'
-      - '.github/workflows/packed-truth-verifier.yml'
   push:
     branches: [main]
     paths:
