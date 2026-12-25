@@ -360,6 +360,8 @@ impl SignedLpGraph {
         let expression_v = self.expressions[v].clone();
         let connecting = add_scaled(work, self.r, &residual, &expression_u, -1);
         let connecting = add_scaled(work, self.r, &connecting, &expression_v, -1);
+        let component_u_edges_before_connect =
+            (anchor_u != 0 && anchor_v == 0).then(|| self.component_tree_edges(component_u));
         self.tree.push(TreeEdge {
             partial: partial.clone(),
             component: component_u,
@@ -397,7 +399,7 @@ impl SignedLpGraph {
                 let anchor_expression = scale_relation(work, self.r, &connecting, anchor_u);
                 self.set_anchor(work, component_u, &anchor_expression, cap)?;
                 self.stats.anchored_components += 1;
-                for edge in self.component_tree_edges(component_u) {
+                for edge in component_u_edges_before_connect.expect("captured before connecting edge") {
                     cap_guard(work, cap)?;
                     if let Some(projection) = self.projection(work, &edge) {
                         projections.push(projection);

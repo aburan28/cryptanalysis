@@ -265,7 +265,6 @@ impl FastSignedLpGraph {
         };
         self.next_edge_id += 1;
         let mut propagation = Vec::new();
-        let mut repeat_connecting = false;
         let transform_u;
         let transform_v;
         match (anchor_u, anchor_v) {
@@ -303,8 +302,6 @@ impl FastSignedLpGraph {
                     gamma_scale: gauge,
                 };
                 propagation = self.ordered_edges(work, component_u, cap)?;
-                propagation.push(partial.clone());
-                repeat_connecting = true;
                 self.stats.anchored_components += 1;
             }
             (_, _) => {
@@ -331,7 +328,7 @@ impl FastSignedLpGraph {
             }
             cap_guard(work, cap)?;
         }
-        if matches!((anchor_u, anchor_v), (0, 0) | (0, _) | (_, 0)) || repeat_connecting {
+        if matches!((anchor_u, anchor_v), (0, 0) | (0, _) | (_, 0)) {
             if let Some(projection) = self.projection(work, &partial, cap)? {
                 projections.push(projection);
             }
@@ -388,5 +385,40 @@ mod tests {
         assert_eq!(fast.stats().tree_edges, legacy.stats().tree_edges);
         assert_eq!(fast.stats().even_cycles, legacy.stats().even_cycles);
         assert_eq!(fast.stats().odd_cycles, legacy.stats().odd_cycles);
+    }
+
+    #[test]
+    fn unanchored_u_anchored_v_merge_emits_connecting_projection_once() {
+        let work = Work::default();
+        let r = 101;
+        let mut legacy = SignedLpGraph::new(&work, r, 4);
+        let mut fast = FastSignedLpGraph::new(&work, r, 4);
+        for (index, (u, v)) in [(0, 1), (1, 2), (2, 0)].into_iter().enumerate() {
+            let partial = PartialRelation {
+                da: (index * 7 + 1) as u64,
+                db: (index * 11 + 2) as u64,
+                base_index: index,
+                base_coefficient: 1,
+                u,
+                su: 1,
+                v,
+                sv: 1,
+            };
+            assert_eq!(fast.insert(&work, partial.clone()), legacy.insert(&work, partial));
+        }
+        let connecting = PartialRelation {
+            da: 42,
+            db: 17,
+            base_index: 3,
+            base_coefficient: 1,
+            u: 3,
+            su: 1,
+            v: 0,
+            sv: 1,
+        };
+        let expected = legacy.insert(&work, connecting.clone());
+        let actual = fast.insert(&work, connecting);
+        assert_eq!(actual.len(), 1);
+        assert_eq!(actual, expected);
     }
 }
