@@ -1,2 +1,0 @@
-'TraceRows.dot_zero_row' depends on axioms: [propext, Quot.sound]
-'TraceRows.forced_zero_prefix' depends on axioms: [propext, Quot.sound]

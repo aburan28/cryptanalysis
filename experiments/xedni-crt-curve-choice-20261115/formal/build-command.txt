@@ -1,1 +1,0 @@
-lake build TargetRecovery RationalWitness > build-output.txt 2>&1
