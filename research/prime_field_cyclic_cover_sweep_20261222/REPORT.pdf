@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 2962 >> stream
+BT /F1 13 Tf 42.0 748.0 Td (CYCLIC-COVER-GENUS-SWEEP-20261222 [pcc:unverified]) Tj ET
+BT /F1 9 Tf 42.0 730.0 Td (Lead: LEAD-TRF-small-genus-cover-general | Branch: research/prime-cyclic-cover-sweep-20261222) Tj ET
+BT /F1 10 Tf 42.0 708.0 Td (1. Falsifier Verdict \(evaluated verbatim\)) Tj ET
+BT /F1 9 Tf 52.0 692.0 Td (Overall: TRIGGERED \(branch1=True, branch2=True\)) Tj ET
+BT /F1 9 Tf 52.0 678.0 Td (Branch 1: 24/80 cells \(3 at n=3, all d=3; max=0.3770\)) Tj ET
+BT /F1 9 Tf 52.0 664.0 Td (At n=3: d=4 cyclic \(g>=4, E_IC=1.5\) and d=5 \(g>=5, E_IC=1.6\) both score 0.0000.) Tj ET
+BT /F1 9 Tf 52.0 650.0 Td (Branch 2: 4/6 q>=13 mu_3 primes triggered on scan-only lower bound \(omits Jac\(C\) & LA\).) Tj ET
+BT /F1 10 Tf 42.0 626.0 Td (2. Minimal Genus Floors \(Tame Cyclic Riemann-Hurwitz, Lean 4 verified, 0 sorry\)) Tj ET
+BT /F1 9 Tf 52.0 610.0 Td (d=2: g_min=2 \(E_IC=1.0000\) | d=3: g_min=3 \(E_IC=1.3333\)) Tj ET
+BT /F1 9 Tf 52.0 596.0 Td (d=4 cyclic: g_min=4 \(E_IC=1.5000\) | d=5: g_min=5 \(E_IC=1.6000\)) Tj ET
+BT /F1 9 Tf 52.0 582.0 Td (37 canonical tame profiles with g <= 8 enumerated across cyclic d=2..5 and Z/2 x Z/2.) Tj ET
+BT /F1 10 Tf 42.0 558.0 Td (3. Explicit d=3 Covers & L-Polynomial Factorization \(q in {7, 13, 19}\)) Tj ET
+BT /F1 9 Tf 52.0 542.0 Td (9/9 constructed covers \(g=2 trigonal, g=3 tangent, g=4 secant\) pass P_E\(T\) | P_C\(T\)) Tj ET
+BT /F1 9 Tf 52.0 528.0 Td (in Z[T] and Weil-bound root checks \(max root error <= 3.174e-9\).) Tj ET
+BT /F1 10 Tf 42.0 504.0 Td (4. Cold F_q FPM: cyclefree_pollard_rho \(full\) vs d=3 relation scan \(no Jac/LA\)) Tj ET
+BT /F1 8.5 Tf 52.0 488.0 Td (q=  7 mu3=True  | rho_fpm=1587 \(solved=False\) | cover_fpm=  64 rels=2 | beats=False) Tj ET
+BT /F1 8.5 Tf 52.0 474.0 Td (q= 11 mu3=False | rho_fpm=2800 \(solved=False\) | cover_fpm=  61 rels=5 | beats=False) Tj ET
+BT /F1 8.5 Tf 52.0 460.0 Td (q= 13 mu3=True  | rho_fpm= 190 \(solved=True \) | cover_fpm= 160 rels=5 | beats=True) Tj ET
+BT /F1 8.5 Tf 52.0 446.0 Td (q= 17 mu3=False | rho_fpm= 253 \(solved=True \) | cover_fpm=  72 rels=5 | beats=False) Tj ET
+BT /F1 8.5 Tf 52.0 432.0 Td (q= 19 mu3=True  | rho_fpm= 786 \(solved=True \) | cover_fpm= 232 rels=5 | beats=True) Tj ET
+BT /F1 8.5 Tf 52.0 418.0 Td (q= 31 mu3=True  | rho_fpm= 324 \(solved=True \) | cover_fpm= 428 rels=5 | beats=False) Tj ET
+BT /F1 8.5 Tf 52.0 404.0 Td (q= 61 mu3=True  | rho_fpm= 642 \(solved=True \) | cover_fpm= 524 rels=6 | beats=True) Tj ET
+BT /F1 8.5 Tf 52.0 390.0 Td (q=103 mu3=True  | rho_fpm=2214 \(solved=True \) | cover_fpm=1355 rels=7 | beats=True) Tj ET
+BT /F1 10 Tf 42.0 352.0 Td (5. Verification) Tj ET
+BT /F1 9 Tf 52.0 336.0 Td (Lean 4 v4.34.1: lean/CyclicCoverGenus.lean \(0 sorry, standard axioms only\).) Tj ET
+BT /F1 9 Tf 52.0 322.0 Td (Rust 1.98.0: zero-dep #![forbid\(unsafe_code\)], cargo test --release 5/5, clippy -D warnings 0.) Tj ET
+BT /F1 9 Tf 52.0 308.0 Td (All empirical numbers carry [pcc:unverified]; zero PCC-* IDs minted.) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000003255 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+3325
+%%EOF

@@ -1,0 +1,5 @@
+name = "chk_tagtrace_w1024"
+defaultTargets = ["ChkTagtraceW1024"]
+
+[[lean_lib]]
+name = "ChkTagtraceW1024"

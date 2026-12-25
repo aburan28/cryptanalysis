@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="440" viewBox="0 0 940 440">
+  <rect width="940" height="440" fill="#f8fafc"/>
+  <rect x="14" y="14" width="912" height="412" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <text x="470" y="40" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a">
+    GEN-JAC-COBOUNDARY-AND-MOV: Ordinary Coboundary Splitting vs Sub-Rho Extension Transfers [pcc:unverified]
+  </text>
+
+  <!-- Left Panel: Algebraic Dichotomy (Scalar Recovery Rate & Conditional MI) -->
+  <rect x="30" y="58" width="420" height="335" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="240" y="80" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">
+    A. Scalar Recovery &amp; I(K; C | G, Q) by gcd(r, #ker)
+  </text>
+  <text x="240" y="96" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">
+    Ordinary prime-order (gcd = 1, 192x4 runs) vs transfer regimes (gcd = r, 352 runs)
+  </text>
+
+  <!-- Axes Left Panel -->
+  <line x1="175" y1="115" x2="175" y2="352" stroke="#334155" stroke-width="1.2"/>
+  <line x1="175" y1="352" x2="425" y2="352" stroke="#334155" stroke-width="1.2"/>
+  <line x1="295" y1="115" x2="295" y2="352" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <line x1="415" y1="115" x2="415" y2="352" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3,3"/>
+
+  <text x="175" y="368" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155">0%</text>
+  <text x="295" y="368" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155">50%</text>
+  <text x="415" y="368" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155">100%</text>
+  <text x="295" y="384" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#1e293b">Planted Scalar k Recovery Rate (%)</text>
+
+  <!-- 4 Ordinary Coboundary Arms (0%) -->
+  <text x="169" y="136" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">Ord: cuspidal G_a (#A=p)</text>
+  <rect x="175" y="124" width="3" height="17" fill="#dc2626"/>
+  <text x="184" y="136" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#991b1b">0.0% (0/192, MI=0.000 b)</text>
+
+  <text x="169" y="168" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">Ord: Witt G_a (Z/p^2Z)</text>
+  <rect x="175" y="156" width="3" height="17" fill="#dc2626"/>
+  <text x="184" y="168" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#991b1b">0.0% (0/192, MI=0.000 b)</text>
+
+  <text x="169" y="200" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">Ord: split G_m (#A=p-1)</text>
+  <rect x="175" y="188" width="3" height="17" fill="#dc2626"/>
+  <text x="184" y="200" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#991b1b">0.0% (0/192, MI=0.000 b)</text>
+
+  <text x="169" y="232" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">Ord: inert G_m (#A=p+1)</text>
+  <rect x="175" y="220" width="3" height="17" fill="#dc2626"/>
+  <text x="184" y="232" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#991b1b">0.0% (0/192, MI=0.000 b)</text>
+
+  <line x1="42" y1="248" x2="438" y2="248" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="4,3"/>
+
+  <!-- 3 Positive Control Regimes (100%) -->
+  <text x="169" y="272" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#065f46">Anomalous r = p (G_a)</text>
+  <rect x="175" y="260" width="240" height="17" rx="2" fill="#059669"/>
+  <text x="295" y="272" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.3" font-weight="bold" fill="#ffffff">100.0% (128/128, O(log p))</text>
+
+  <text x="169" y="304" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#065f46">k_emb=1: r | p-1 (F_p^* IC)</text>
+  <rect x="175" y="292" width="240" height="17" rx="2" fill="#0284c7"/>
+  <text x="295" y="304" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.3" font-weight="bold" fill="#ffffff">100.0% (160/160, sub-rho IC)</text>
+
+  <text x="169" y="336" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#065f46">k_emb=2: r | p+1 (T_1 MOV)</text>
+  <rect x="175" y="324" width="240" height="17" rx="2" fill="#2563eb"/>
+  <text x="295" y="336" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.3" font-weight="bold" fill="#ffffff">100.0% (64/64, incl. p=65537)</text>
+
+  <!-- Right Panel: Log-Log F_p Multiplications on k_emb = 1 Ladder -->
+  <rect x="468" y="58" width="442" height="335" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="689" y="80" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">
+    B. k_emb = 1 (r | p - 1) Counted F_p Multiplications vs Subgroup Order r
+  </text>
+  <text x="689" y="96" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">
+    Split nodal J_m Tate transfer + F_p^* index calculus vs 16-lane batched Pollard rho
+  </text>
+
+  <!-- Plot Box Right: x from 525 to 885 (log10 r from 3.5 to 6.5 => 360px / 3.0 = 120 px/decade)
+       y from 345 (log10 muls = 2.8) to 120 (log10 muls = 5.3) => 225px / 2.5 = 90 px/decade -->
+  <line x1="525" y1="120" x2="525" y2="345" stroke="#334155" stroke-width="1.2"/>
+  <line x1="525" y1="345" x2="885" y2="345" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Horizontal Gridlines: 10^3 (y=327), 10^4 (y=237), 10^5 (y=147) -->
+  <line x1="525" y1="327" x2="885" y2="327" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="519" y="330" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#334155">10^3</text>
+  <line x1="525" y1="237" x2="885" y2="237" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="519" y="240" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#334155">10^4</text>
+  <line x1="525" y1="147" x2="885" y2="147" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="519" y="150" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#334155">10^5</text>
+
+  <!-- Vertical Gridlines: r=10^4 (x=585), r=10^5 (x=705), r=10^6 (x=825) -->
+  <line x1="585" y1="120" x2="585" y2="345" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="585" y="360" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#334155">10^4</text>
+  <line x1="705" y1="120" x2="705" y2="345" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="705" y="360" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#334155">10^5</text>
+  <line x1="825" y1="120" x2="825" y2="345" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="825" y="360" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#334155">10^6</text>
+
+  <text x="705" y="380" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#1e293b">Prime Subgroup Order r | p - 1 (log10 scale)</text>
+  <text x="484" y="232" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#1e293b" transform="rotate(-90 484 232)">Counted F_p Multiplications</text>
+
+  <!-- Data coordinates:
+       r = 5003 (log10=3.699 => x=548.9): rho=25225.9 (4.402 => y=200.8), cold=2691 (3.430 => y=288.3), amort=1295.8 (3.113 => y=316.9)
+       r = 32771 (log10=4.515 => x=646.9): rho=31893.1 (4.504 => y=191.7), cold=2590 (3.413 => y=289.8), amort=1195.9 (3.078 => y=320.0)
+       r = 43691 (log10=4.640 => x=661.8): rho=34007.3 (4.532 => y=189.2), cold=3583 (3.554 => y=277.1), amort=1683.9 (3.226 => y=306.6)
+       r = 262147 (log10=5.419 => x=755.2): rho=52043.2 (4.716 => y=172.5), cold=3751 (3.574 => y=275.3), amort=1719.8 (3.235 => y=305.8)
+       r = 2097143 (log10=6.322 => x=863.6): rho=107733.4 (5.032 => y=144.1), cold=12150 (4.085 => y=229.4), amort=5366.6 (3.730 => y=261.3)
+  -->
+
+  <!-- Curve 1: Matched 16-lane Batched Pollard Rho -->
+  <polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="548.9,200.8 646.9,191.7 661.8,189.2 755.2,172.5 863.6,144.1"/>
+  <circle cx="548.9" cy="200.8" r="3.6" fill="#dc2626"/>
+  <circle cx="646.9" cy="191.7" r="3.6" fill="#dc2626"/>
+  <circle cx="661.8" cy="189.2" r="3.6" fill="#dc2626"/>
+  <circle cx="755.2" cy="172.5" r="3.6" fill="#dc2626"/>
+  <circle cx="863.6" cy="144.1" r="3.6" fill="#dc2626"/>
+
+  <!-- Curve 2: Cold Single-Target J_m + F_p^* Index Calculus -->
+  <polyline fill="none" stroke="#d97706" stroke-width="2.1" stroke-dasharray="5,3" points="548.9,288.3 646.9,289.8 661.8,277.1 755.2,275.3 863.6,229.4"/>
+  <rect x="545.9" y="285.3" width="6" height="6" fill="#d97706"/>
+  <rect x="643.9" y="286.8" width="6" height="6" fill="#d97706"/>
+  <rect x="658.8" y="274.1" width="6" height="6" fill="#d97706"/>
+  <rect x="752.2" y="272.3" width="6" height="6" fill="#d97706"/>
+  <rect x="860.6" y="226.4" width="6" height="6" fill="#d97706"/>
+
+  <!-- Curve 3: Amortized 32-Target J_m + F_p^* Index Calculus -->
+  <polyline fill="none" stroke="#0284c7" stroke-width="2.3" points="548.9,316.9 646.9,320.0 661.8,306.6 755.2,305.8 863.6,261.3"/>
+  <circle cx="548.9" cy="316.9" r="3.6" fill="#0284c7"/>
+  <circle cx="646.9" cy="320.0" r="3.6" fill="#0284c7"/>
+  <circle cx="661.8" cy="306.6" r="3.6" fill="#0284c7"/>
+  <circle cx="755.2" cy="305.8" r="3.6" fill="#0284c7"/>
+  <circle cx="863.6" cy="261.3" r="3.6" fill="#0284c7"/>
+
+  <!-- Legend Right Panel -->
+  <rect x="536" y="125" width="242" height="54" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="0.8"/>
+  <line x1="544" y1="138" x2="564" y2="138" stroke="#dc2626" stroke-width="2.2"/>
+  <circle cx="554" cy="138" r="3" fill="#dc2626"/>
+  <text x="570" y="141" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#0f172a">Matched 16-lane batched Pollard rho</text>
+
+  <line x1="544" y1="153" x2="564" y2="153" stroke="#d97706" stroke-width="2.1" stroke-dasharray="4,2"/>
+  <rect x="551" y="150" width="6" height="6" fill="#d97706"/>
+  <text x="570" y="156" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#0f172a">J_m + F_p^* IC (cold 1-target: 8.9x-13.9x faster)</text>
+
+  <line x1="544" y1="168" x2="564" y2="168" stroke="#0284c7" stroke-width="2.3"/>
+  <circle cx="554" cy="168" r="3" fill="#0284c7"/>
+  <text x="570" y="171" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#0f172a">J_m + F_p^* IC (32-target amort: 19.5x-30.3x faster)</text>
+
+  <!-- Footer Banner -->
+  <text x="470" y="414" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">
+    Core Lean 4 GenJacCoboundary.lean (0 sorry, [propext, Quot.sound]) + Otto 28-run lab (judged refuted, audit 31 entries intact) [pcc:unverified]
+  </text>
+</svg>

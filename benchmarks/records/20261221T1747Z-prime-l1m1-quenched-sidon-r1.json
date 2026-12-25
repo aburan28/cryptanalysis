@@ -1,0 +1,107 @@
+{
+  "branch": "research/prime-l1m1-quenched-sidon-20261221",
+  "closed_utc": "2026-12-21T17:52:45+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_l1m1_quenched_sidon_20261221/native/target/release/l1m1-quenched-sidon",
+        "--out",
+        "research/prime_field_l1m1_quenched_sidon_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T17:47:45+00:00",
+      "wall_s": 2.31
+    }
+  ],
+  "commit": "f0b747d8be011ff79f9ef4ee1f893be80339f39f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T17:47:45+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1747Z-prime-l1m1-quenched-sidon-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "max_coord_poisson_rel_dev",
+      "note": "Max |Y(V)/Y_Poisson(lambda) - 1| across 24 coordinate-base cells (x_interval, kummer_dickson; m in {2,3}; p in {4099,16411,65537}); within +-3% and P1 +-4% gate [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.027292
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6,
+      "name": "sidon_m2_min_yield_over_poisson",
+      "note": "Min Y(V)/Y_Poisson(lambda) = lambda/(1-exp(-lambda)) on planted Bose-Chowla/greedy Sidon B_2 oracle control (0 collisions across 6/6 curves) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.125455
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "max_tv_m3_all",
+      "note": "Max TV(N_3, Poisson(lambda)) across all 24 m=3 cells (<= 0.04 P2 gate; coordinate-base max is 0.006893, dropping to 0.000045 at p=65537) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.033028
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "max_heldout_coord_tilt_g_hat",
+      "note": "Max held-out degree d in {1,2,3} polynomial/Legendre coordinate tilt gain G_hat across all 48 cells (< 1.10 P2 gate; calibrated planted_x_oracle achieves 3.196..3.259) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.009894
+    }
+  ],
+  "problem": "ic:l1m1-quenched-sidon",
+  "raw": [
+    {
+      "bytes": 37263,
+      "path": "research/prime_field_l1m1_quenched_sidon_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/62/6272cbb5be052aaa88bc49a5eebe1b8d8abe48dc4192b2478550165909281085",
+      "sha256": "6272cbb5be052aaa88bc49a5eebe1b8d8abe48dc4192b2478550165909281085",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_l1m1_quenched_sidon_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_l1m1_quenched_sidon_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-l1m1-quenched-sidon-r1",
+  "status": "measured",
+  "summary": "Exact 48-cell all-target decomposition multiplicity census (L1-M1-QUENCHED-SIDON-20261221), Otto lab audit (H1 & H2 corroborated, 66/66 runs), and core Lean 4 SidonCeiling.lean (0 sorry, standard axioms only). P1/P2/P3 hold and no falsifier fired: 48/48 cells obey |S_m| <= min(r, C(|V|,m)) and Cauchy-Schwarz; 24/24 coordinate cells lie within +-2.73% of 1-exp(-lambda) while planted Sidon B_m achieves 0 collisions (12/12 cells); TV(N_3, Poisson(lambda)) <= 0.0330 (<= 0.0069 on coordinate bases); max held-out degree-1..3 coordinate tilt gain G_hat = 1.0099 < 1.10 [pcc:unverified].",
+  "validation": null
+}

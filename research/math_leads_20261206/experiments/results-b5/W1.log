@@ -1,0 +1,7 @@
+p #Kum_smooth(F_p) = 4611686031328201907
+   solved rho (nu=1): 10  remainder: 0
+p2 #Kum_smooth(F_p2) = 21267647892944572838319521697649561773
+   rhs/q^2 = 92233720282648412180  / q^2 = 0  rem: 92233720282648412180
+
+node orbits at F_p: 1 fixed (0,0) + (0,Pi) orbit + (Pi,0) orbit + 3 (Pi,Pj) orbits = 6
+NS(E x E) rank 4 (Z^2 + O_K graph classes); predicted rho = 4 + 6 = 10

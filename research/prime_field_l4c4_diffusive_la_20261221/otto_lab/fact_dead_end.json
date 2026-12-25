@@ -1,0 +1,20 @@
+{
+  "type": "fact",
+  "statement": "On prime-order elliptic curves over F_p (n = 17..23 bits), Bellman zero-excess rank-verification stopping saves < 10% of nominal 1.10x over-collection queries with zero asymptotic exponent reduction (tau >= B - 1 floor), and arithmetic-progression target walks (R_j = R_0 + [j]T) produce Semaev S_2/S_3 relation matrices indistinguishable within [0.80, 1.25]x from IID targets and Erdos-Renyi m-sparse null matrices on Markowitz GE F_r ops, Sparse Wiedemann Krylov degree, and M^T M spectral moments.",
+  "kind": "dead_end",
+  "scope": "Prime-field index-calculus relation stopping schedules (L4) and correlated-target sparse linear algebra (C4, m in {2, 3}, B in {64..1024})",
+  "tags": [
+    "prime-field-ic",
+    "diffusive-stopping",
+    "correlated-la",
+    "semaev",
+    "wiedemann",
+    "markowitz"
+  ],
+  "backing": [
+    "sha256:23623fb75a9f29bc10705ef50943bc989541a3d496c525202322efb3a5e3be28",
+    "sha256:3c4b54c4f3e62b0e0d917140372bea095409ac97285c633f207e6462169981aa",
+    "sha256:077bfbef37a0e175ece362f888169361391569a67e8cc935244f1beb06563f82",
+    "sha256:0e68806013633de70f7e96d7ad85c617bc1eae3c8ac27c3950d7bd0b4e5eb7ae"
+  ]
+}

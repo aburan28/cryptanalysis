@@ -1,0 +1,116 @@
+{
+  "branch": "research/prime-kangaroo-crossover-20261222",
+  "closed_utc": "2026-12-22T22:39:22+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import json; d=json.load(open('research/prime_field_kangaroo_crossover_20261222/results/measurements.json')); assert d['total_verified']==d['total_solves']==7200; print('verified', d['total_verified'], d['empirical_crossover_alpha_star_22_24'], d['falsifier'])"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T22:39:21+00:00",
+      "wall_s": 0.013
+    }
+  ],
+  "commit": "b20f0536fd730e131c685cd225ed3d7a1e3d9e59",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T22:39:17+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2239Z-kangaroo-interval-crossover",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 7200,
+      "name": "alpha_star_steps_22_24",
+      "note": "Pooled 22-24b empirical steps crossover (vs theoretical 0.939-0.944) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.964
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 800,
+      "name": "ratio_ops30_alpha_070",
+      "note": "Pooled 22-24b kangaroo/rho ops30 at alpha=0.70 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.109996
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 800,
+      "name": "ratio_ops30_alpha_100",
+      "note": "Pooled 22-24b kangaroo/rho ops30 at alpha=1.00 (falsifier triggered via 64 vs 17 setup gap) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.929941
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 800,
+      "name": "ratio_wall_alpha_100",
+      "note": "Pooled 22-24b kangaroo/rho wall ns/solve at alpha=1.00 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.908596
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 7200,
+      "name": "verify_rate_percent",
+      "note": "7200/7200 [x]G == Q exact verification [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    }
+  ],
+  "problem": "ecdlp-kangaroo-crossover",
+  "raw": [
+    {
+      "bytes": 28235,
+      "path": "research/prime_field_kangaroo_crossover_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/36/3607ed74f58ea8c819b25cc0ecc697753bf6e72b07417d906764c9fa9a1d9082",
+      "sha256": "3607ed74f58ea8c819b25cc0ecc697753bf6e72b07417d906764c9fa9a1d9082",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_kangaroo_crossover_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_kangaroo_crossover_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "kangaroo-interval-crossover",
+  "status": "measured",
+  "summary": "KANGAROO-INTERVAL-CROSSOVER-20261222: 7200/7200 verified [x]G == Q, alpha*_steps=0.9640, frozen falsifier TRIGGERED in ops30/wall at alpha=1.00 (0.929941x / 0.908596x) due to 64-vs-17 scalar-mul setup gap [pcc:unverified]",
+  "validation": null
+}
