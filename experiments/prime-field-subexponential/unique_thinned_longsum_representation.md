@@ -1776,9 +1776,11 @@ literature-priority claims. [pcc:unverified]
    the `p^(g/2+o(1))` half-supports; bound positive and empty
    costs. [pcc:unverified]
 2. **Gauss-normal locator.** Extract an approximate `[s^2]`
-   from partial sums and filter merges. Supply a predicate
-   computable before a singular terminal state exists, with
-   proven witness retention at every level.
+   from partial sums and filter merges. The exact gradient
+   vanishes below size `d-1` and reproduces the high-derivative
+   locator at size `d-1`, as screened below. A useful variant
+   needs a collective or perturbed normal computable earlier,
+   with proven witness retention at every level.
 3. **Shared contraction transform.** Batch the maps
    `z |-> z(s*V)` over kernel sections via the multiplication
    tensor. Cover relevant kernel lines in `p^o(1)` total
@@ -1841,6 +1843,63 @@ Directly finding a useful seed among the
 target exponent. The precise new task is to find one
 dependent `d`-subset with an `m`-zero kernel, or certify
 none, without scanning that frontier. [pcc:unverified]
+
+The Gauss-normal lead has a precise **early-gradient limit**.
+For any subset `A` of fewer than `d-1` points,
+`rank G(z(A))<=|A|<=d-2`, so its adjugate and every first
+derivative of `Delta` vanish. At `|A|=d-1`, if the evaluation
+rows are independent and their weights are nonzero, then
+`rank G(z(A))=d-1`; the Gauss normal is `[s_A^2]` for the
+unique section vanishing at `A`. The rank-one update formula
+then reads, up to a nonzero scalar,
+
+`Delta(z(A)+omega_j*v_j)=omega_j*s_A(P_j)^2`.
+
+Thus scanning the normal over the other base points is
+exactly the sparse high-derivative locator developed below:
+it must find `g` further zeros to make a full witness. The
+normal is informative only after a near-full prefix has
+already been selected, and there are
+`binom(K,d-1)=p^(g+o(1))` such prefixes. An exact first
+derivative of the unperturbed partial matrix does not
+implement an earlier Wagner filter. This leaves collective
+normals, structured perturbations and nonlinear filters
+outside the screen. [pcc:unverified]
+
+More generally the **first nonzero local Hasse jet is a
+residual determinant**. Take `r<d` independent evaluation
+rows in `A`, with all their weights nonzero, and put
+`U=ker E_A=H^0(L(-A))`, of dimension `d-r`. Choose a
+complement of `U` on which `G(z(A))` is nondegenerate.
+In the resulting block basis, for any perturbation
+`eta in W^*`, determinant expansion gives
+
+`Delta(z(A)+t*eta)
+ =t^(d-r)*c_A*det(G_eta|U)+O(t^(d-r+1))`,
+
+with `c_A != 0`. The projected evaluation rows outside
+`A` span `U^*`, so some `eta` makes this leading
+determinant nonzero. Hence the multiplicity of `Delta`
+at `z(A)` is **exactly** `d-r`; every lower Hasse jet
+vanishes. For an additional subset `B`,
+
+`rank E_(A union B)<d
+  iff rank((E_j|U)_(j in B))<d-r`.
+
+The suffix rank test is again an AG evaluation problem,
+now for `L(-A)` of degree `m-r` and dimension `d-r`.
+Its gap `(m-r)-(d-r)=g-1` has not changed. Thus merely
+computing the first available Hasse jet replaces the
+original determinant by a smaller one with the same
+genus defect; it does not solve the search or empty case.
+In the planted unique model, a precommitted `r`-prefix
+lies in the witness with probability
+`binom(m,r)/binom(K,r)`. For `r=c*m` with fixed
+`0<c<1`, this is `p^(-c*g+o(1))`; shrinking the jet
+degree by a fixed fraction through target-blind prefix
+trials therefore costs a positive exponent. A
+target-conditioned prefix selector or collective jet
+calculation is not covered. [pcc:unverified]
 
 The existing Brill--Noether rank-band count below shows why
 finding an *arbitrary* dependent seed is too weak. For a
