@@ -29,6 +29,11 @@ pub struct OperationCounts {
     pub bucket_probes: u64,
     pub filter_ops: u64,
     pub poly_ops: u64,
+    pub graph_ops: u64,
+    pub dsu_ops: u64,
+    pub cycle_path_ops: u64,
+    pub replay_ops: u64,
+    pub sge_la_ops: u64,
 }
 
 impl OperationCounts {
@@ -46,6 +51,27 @@ impl OperationCounts {
         self.f_mul_eq() - 16 * self.fp_inv + weight * self.fp_inv
     }
 
+    pub fn complete_work(self) -> u64 {
+        self.complete_work_with_inversion_weight(16)
+    }
+
+    pub fn complete_work_with_inversion_weight(self, weight: u64) -> u64 {
+        self.fp_mul
+            + self.fp_sqr
+            + self.fp_add
+            + weight * self.fp_inv
+            + self.scalar_ops
+            + self.hash_ops
+            + self.bucket_probes
+            + self.filter_ops
+            + self.poly_ops
+            + self.graph_ops
+            + self.dsu_ops
+            + self.cycle_path_ops
+            + self.replay_ops
+            + self.sge_la_ops
+    }
+
     pub fn saturating_sub(self, earlier: Self) -> Self {
         Self {
             fp_mul: self.fp_mul.saturating_sub(earlier.fp_mul),
@@ -57,6 +83,11 @@ impl OperationCounts {
             bucket_probes: self.bucket_probes.saturating_sub(earlier.bucket_probes),
             filter_ops: self.filter_ops.saturating_sub(earlier.filter_ops),
             poly_ops: self.poly_ops.saturating_sub(earlier.poly_ops),
+            graph_ops: self.graph_ops.saturating_sub(earlier.graph_ops),
+            dsu_ops: self.dsu_ops.saturating_sub(earlier.dsu_ops),
+            cycle_path_ops: self.cycle_path_ops.saturating_sub(earlier.cycle_path_ops),
+            replay_ops: self.replay_ops.saturating_sub(earlier.replay_ops),
+            sge_la_ops: self.sge_la_ops.saturating_sub(earlier.sge_la_ops),
         }
     }
 }
@@ -72,6 +103,11 @@ pub struct Work {
     bucket_probes: Cell<u64>,
     filter_ops: Cell<u64>,
     poly_ops: Cell<u64>,
+    graph_ops: Cell<u64>,
+    dsu_ops: Cell<u64>,
+    cycle_path_ops: Cell<u64>,
+    replay_ops: Cell<u64>,
+    sge_la_ops: Cell<u64>,
 }
 
 impl Work {
@@ -90,11 +126,20 @@ impl Work {
             bucket_probes: self.bucket_probes.get(),
             filter_ops: self.filter_ops.get(),
             poly_ops: self.poly_ops.get(),
+            graph_ops: self.graph_ops.get(),
+            dsu_ops: self.dsu_ops.get(),
+            cycle_path_ops: self.cycle_path_ops.get(),
+            replay_ops: self.replay_ops.get(),
+            sge_la_ops: self.sge_la_ops.get(),
         }
     }
 
     pub fn f_mul_eq(&self) -> u64 {
         self.snapshot().f_mul_eq()
+    }
+
+    pub fn complete_work(&self) -> u64 {
+        self.snapshot().complete_work()
     }
 
     fn mul(&self) {
@@ -147,6 +192,26 @@ impl Work {
 
     pub fn poly(&self) {
         Self::bump(&self.poly_ops);
+    }
+
+    pub fn graph(&self) {
+        Self::bump(&self.graph_ops);
+    }
+
+    pub fn dsu(&self) {
+        Self::bump(&self.dsu_ops);
+    }
+
+    pub fn cycle_path(&self) {
+        Self::bump(&self.cycle_path_ops);
+    }
+
+    pub fn replay(&self) {
+        Self::bump(&self.replay_ops);
+    }
+
+    pub fn sge_la(&self) {
+        Self::bump(&self.sge_la_ops);
     }
 }
 
@@ -469,6 +534,7 @@ impl FactorBase {
         while points.len() < size && x < curve.p {
             if let Some(point) = curve.lift_x(x) {
                 if point.y != 0 {
+                    curve.work.hash();
                     curve.work.probe();
                     by_x.insert(x, points.len());
                     points.push(point);
@@ -483,6 +549,7 @@ impl FactorBase {
         if point.inf {
             return None;
         }
+        curve.work.hash();
         curve.work.probe();
         let &index = self.by_x.get(&point.x)?;
         curve.work.filter();
@@ -497,6 +564,7 @@ impl FactorBase {
     }
 
     pub fn lookup_x(&self, curve: &CountedCurve, x: u64) -> Option<usize> {
+        curve.work.hash();
         curve.work.probe();
         self.by_x.get(&x).copied()
     }
@@ -522,6 +590,7 @@ pub fn build_disjoint_pool(
         if base.lookup_x(curve, x).is_none() {
             if let Some(point) = curve.lift_x(x) {
                 if point.y != 0 {
+                    curve.work.hash();
                     curve.work.probe();
                     by_x.insert(x, points.len());
                     points.push(point);
@@ -607,6 +676,7 @@ pub fn verify_relation_capped(
     relation: &Relation,
     cap: u64,
 ) -> Result<bool, WorkCapExceeded> {
+    instance.curve.work.replay();
     if !instance.curve.is_on_curve(&instance.q) {
         return Ok(false);
     }
@@ -674,7 +744,19 @@ impl RankSystem {
         self.pivots.len()
     }
 
+    pub fn solution(&self) -> Option<Vec<u64>> {
+        if self.rank() != self.columns {
+            return None;
+        }
+        let mut solution = vec![0; self.columns];
+        for (column, _, rhs) in &self.pivots {
+            solution[*column] = *rhs;
+        }
+        Some(solution)
+    }
+
     pub fn insert(&mut self, work: &Work, mut row: Vec<u64>, mut rhs: u64) -> bool {
+        work.sge_la();
         assert_eq!(row.len(), self.columns);
         for (column, pivot, pivot_rhs) in &self.pivots {
             let factor = row[*column];
