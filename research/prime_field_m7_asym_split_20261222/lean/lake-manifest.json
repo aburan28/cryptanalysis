@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "m4_vs_m5_eng",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

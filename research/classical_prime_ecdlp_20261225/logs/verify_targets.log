@@ -1,0 +1,10 @@
+{
+  "all_commitments_ok": true,
+  "all_public_Q_eq_dG": true,
+  "all_solver_rows_ok": true,
+  "repeat16_math_byte_equal": true,
+  "rows_verified": 100,
+  "verified_scalar_rows": 61,
+  "censored_scalar_rows": 14
+}
+raw_sha256 96e5c1c9519584788181dd8687229bb336044184aafcab535cb29760bc44fcb4

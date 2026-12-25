@@ -1,0 +1,239 @@
+schema: crypto.experiment/v1
+id: EXP-EXT-LEVEL3-GLUING-KUHN-DESCENT-001
+experiment_tag: EXT-LEVEL3-GLUING-KUHN-DESCENT-20261223
+version: 1
+title: "Level-3 (3 | t_E) trace anti-isometry gluing, general degree-2 Mumford Jacobian norm phi_*, and universal monic degree-3 Chebyshev-Kuhn coset-chain genus-2 descent across F_p, F_{q^2}, and F_{q^3} (covering the non-square C_1 Ciani complement)"
+status: completed
+owner: antigravity
+created: "2026-12-23"
+transfers_to_prime_field_fp: false
+tags:
+  - ecdlp
+  - extension-field-transfer
+  - chebyshev-kuhn-cover
+  - jacobian-norm-pushforward
+  - level-3-trace-gluing
+  - ciani-complement
+  - clifford-riemann-roch
+  - pure-index-calculus
+links:
+  atlas_lead: LEAD-TRF-trace-level-gluing-and-kuhn-covers
+  secondary_lead: LEAD-TRF-cover-catalog-jacobian-transfer
+  protocol: research/ext_level3_gluing_kuhn_descent_20261223/PROTOCOL.md
+  predictions: research/ext_level3_gluing_kuhn_descent_20261223/PREDICTIONS.md
+  seeds: research/ext_level3_gluing_kuhn_descent_20261223/SEEDS.json
+  results: research/ext_level3_gluing_kuhn_descent_20261223/REPORT.md
+  prior_evidence:
+    - research/gluing_conservation_pure_ic_20261210/REPORT.md
+    - crates/gluing-pure-ic/src/universal_self_gluing_and_kuhn3_ic.rs
+    - crates/gluing-pure-ic/src/higher_covers_and_controls.rs
+question:
+  summary: >-
+    (1) Does the general degree-2 Mumford Jacobian norm/pushforward phi_* : Jac(C_{a,b}^{(3)})(K) -> E_{a,b}(K)
+    on the universal monic degree-5 genus-2 Chebyshev-Kuhn cover C_{a,b}^{(3)} : V^2 = (U^2 + 12 a)(U^3 + 9 a U - 27 b)
+    (at a = -3: C_b^{(3)} : V^2 = (U^2 - 36)(U^3 - 27 U - 27 b)) satisfy 100% group homomorphism across >= 3,000
+    random divisor pairs (including irreducible degree-2 divisors over K), 100% degree-3 round-trip phi_*(phi^*(P)) == [3]P,
+    Kani-Rosen (3,3) orthogonality phi_*(phi_{pry}^*(S)) == O_E, and #Jac(C)(K) == #E(K) * #E'_{pry}(K) across
+    K in {F_p, F_{q^2}, F_{q^3}}? (2) Across 3-stratum censuses (S1: non-Ciani C_1 & 3 | t_E; S2: non-Ciani C_1 &
+    3 \nmid t_E; S3: C_1-square Ciani / (2,2)-glued), does coset-chain Cantor Pure-IC + 1LP/2LP + 2-core col_G
+    over base-field F_q-abscissae (m in {2, 3}) and [0, B) (m = 1) cover 100% of non-j=0 curves with 0 extra Prym
+    unknowns while obeying Clifford-Riemann-Roch residual conservation against native Weil-descended S_3 / m=5 MITM,
+    (2,2) / Ciani (2,2,2) Weil descent, and W=16 cycle-free Pollard rho?
+  questions:
+    - id: Q1
+      text: "Across 3,840 random general degree-2 Mumford divisor pairs and 2,400 curve points spanning F_p, F_{q^2}, and F_{q^3}, does explicit Jacobian norm phi_* satisfy 100% group homomorphism, 100% phi_*(phi^*(P)) == [3]P round-trip identity, Kani-Rosen orthogonality, and #Jac(C)(K) == #E(K) * #E'_{pry}(K)?"
+    - id: Q2
+      text: "Across 4,096 scanned ordinary j != 0, 1728 curves over F_p (14..20b), F_{q^2} (q=43..307), and F_{q^3} (q=17..79), what fraction lie in the non-square C_1 Ciani complement (S1 with 3 | t_E and S2 with 3 \\nmid t_E), and does universal Chebyshev-Kuhn C_{a,b}^{(3)} cover 100% without an F_{q^m} Velu walk?"
+    - id: Q3
+      text: "In cold end-to-end ECDLP solves (Stream A + A', 2|B U L|/sqrt(r) < 0.45), how does kuhn3_coset_2lp_2core compare in cold ops30 and wall ms against native_mitm_ic (S_3 / m=5 MITM), glued_2torsion_ic ((2,2) HLP / Ciani (2,2,2) on S3), and W=16 cyclefree_pollard_rho?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "100% (3,840 / 3,840) phi_* & phi_{pry,*} divisor-pair homomorphism, 100% (2,400 / 2,400) phi_*(phi^*(P)) == [3]P round-trip & Kani-Rosen orthogonality, and 48 / 48 #Jac == #E * #E'_{pry} & prime-r subgroup certificates."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "> 75% of ordinary j != 0, 1728 curves fall in S1 U S2 (failing direct 2-torsion C_1-square Ciani/(2,2)), while universal Chebyshev-Kuhn C_{a,b}^{(3)} covers 100% (4,096 / 4,096)."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "100% blind [k]P == Q recovery across all executed solves with 2|B U L|/sqrt(r) < 0.45; prime-field F_p kuhn3_coset_2lp_2core obeys O_tilde(p) Clifford-Riemann-Roch conservation (slope > 0.75, > 50x ops30 vs rho at 18b), and extension-field m in {2,3} kuhn3 loses by > 20x ops30 to native S_3 MITM, S3 Weil descent, and cycle-free Pollard rho (transfers_to_prime_field_fp: false)."
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/ext-level3-gluing-kuhn-descent-20261223
+  frozen:
+    - path: research/ext_level3_gluing_kuhn_descent_20261223/PROTOCOL.md
+      sha256: 2cf10b7677616b90326ac4366e8cc262e9ae383c7b215135824099db72e6996e
+    - path: research/ext_level3_gluing_kuhn_descent_20261223/PREDICTIONS.md
+      sha256: 764d40b72c01fd3fd6c4a61bad43e4da05b3ebf98d2c4ea617ebfb0d59ea5f6d
+    - path: research/ext_level3_gluing_kuhn_descent_20261223/SEEDS.json
+      sha256: 8e1eb2628d78db1c64754a04c3f75060b74a4d5426a250affdc4ccc8393c32fd
+paths:
+  root: research/ext_level3_gluing_kuhn_descent_20261223
+  out: research/ext_level3_gluing_kuhn_descent_20261223/results
+matrix:
+  axes:
+    field_family: [Fp, Fq2, Fq3]
+    stratum: [S1_non_ciani_trace3, S2_non_ciani_notrace3, S3_ciani_or_hlp_glued]
+    arm: [kuhn3_coset_2lp_2core, native_mitm_ic, glued_2torsion_ic, cyclefree_pollard_rho]
+    stream: [A, A_prime]
+  id_template: "{{field_family}}-{{stratum}}-{{arm}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/ext_level3_gluing_kuhn_descent_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/ext_level3_gluing_kuhn_descent_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/ext_level3_gluing_kuhn_descent_20261223/native/target/release/ext_level3_gluing_kuhn_descent
+      - --out
+      - research/ext_level3_gluing_kuhn_descent_20261223/results/measurements.json
+    timeout_s: 45
+    outputs:
+      - research/ext_level3_gluing_kuhn_descent_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0125
+metrics:
+  - id: phi-pushforward-homomorphism-rate
+    kind: derived
+    unit: ratio
+    description: "Exact group homomorphism pass rate phi_*(D1 + D2) == phi_*(D1) + phi_*(D2) across 3,840 random degree-2 Mumford divisor pairs."
+    primary: true
+  - id: phi-deg3-roundtrip-rate
+    kind: derived
+    unit: ratio
+    description: "Exact round-trip pass rate phi_*(phi^*(P)) == [3]P across 2,400 tested curve points."
+    primary: true
+  - id: kuhn-non-ciani-complement-coverage
+    kind: derived
+    unit: ratio
+    description: "Universal C_{a,b}^{(3)} applicability rate across non-square C_1 curves (S1 U S2) where direct Ciani/(2,2) fails."
+    primary: true
+  - id: fp-kuhn-ops30-vs-rho-18b
+    kind: derived
+    unit: ratio
+    description: "Ratio of cold ops30 for kuhn3_coset_2lp_2core vs cyclefree_pollard_rho on prime-field F_p at 18 bits."
+    primary: true
+  - id: ext-kuhn-ops30-vs-s3-mitm
+    kind: derived
+    unit: ratio
+    description: "Geometric mean ratio of cold ops30 for kuhn3_coset_2lp_2core vs native_mitm_ic across F_{q^2} and F_{q^3}."
+    primary: true
+outcome:
+  decision_rules:
+    - id: MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION
+      about: [Q1, Q2, Q3]
+      when: "phi_pushforward_homomorphism_rate == 1.0 AND phi_deg3_roundtrip_rate == 1.0 AND kuhn_non_ciani_complement_coverage == 1.0 AND all_executed_solves_verified == true AND max_two_bul_over_sqrt_r < 0.45 AND fp_kuhn_slope >= 0.50 AND fp_kuhn_ops30_vs_rho_18b > 1.0"
+      verdict: "mechanism-confirmed (explicit general degree-2 Jacobian norm phi_* & subgroup certificates verified at 100% across F_p/F_{q^2}/F_{q^3}, universal Chebyshev-Kuhn C_{a,b}^{(3)} covers 100% of the non-square C_1 Ciani complement with 0 extra Prym unknowns, and Clifford-Riemann-Roch residual conservation prevents sub-rho scaling without Weil subfield descent; transfers_to_prime_field_fp: false)"
+    - id: FALSIFIER-SUBRHO-OR-HOMOMORPHISM-FAILURE
+      about: [Q1, Q2, Q3]
+      when: "phi_pushforward_homomorphism_rate < 1.0 OR phi_deg3_roundtrip_rate < 1.0 OR all_executed_solves_verified == false OR max_two_bul_over_sqrt_r >= 0.45 OR fp_kuhn_slope < 0.50 OR fp_kuhn_ops30_vs_rho_18b <= 1.0"
+      verdict: "falsifier-triggered (prime-field Kuhn violates Clifford-Riemann-Roch conservation or algebraic norm/certificate invariant fails)"
+  invalidation:
+    - "Any mismatch in phi_*(D1 + D2) == phi_*(D1) + phi_*(D2) or phi_*(phi^*(P)) == [3]P."
+    - "Any failed blind ECDLP replay [k_rec]P != Q."
+    - "Any non-zero sorry or non-standard axiom in lean/Level3GluingKuhnDescent.lean."
+  censoring:
+    - "Benchmark runtime exceeding 45 s."
+reporting:
+  results_file: research/ext_level3_gluing_kuhn_descent_20261223/REPORT.md
+  required_artifacts:
+    - research/ext_level3_gluing_kuhn_descent_20261223/results/measurements.json
+    - research/ext_level3_gluing_kuhn_descent_20261223/REPORT.md
+    - research/ext_level3_gluing_kuhn_descent_20261223/REPORT.svg
+    - research/ext_level3_gluing_kuhn_descent_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: completed
+  verdict: MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION
+  falsifier_triggered: false
+  transfers_to_prime_field_fp: false
+  commit_1_freeze_sha: fea049b08c747a449b37cdf38996fda62f929b9c
+  commit_2_implement_sha: d77688cb0c76b09eb4348a07938dd9335357c379
+  measurements_file: research/ext_level3_gluing_kuhn_descent_20261223/results/measurements.json
+  measurements_sha256: ca065d1483621ec3f93cbda25a15c3f1adfdfdea25b9645f5ee3a552fd68b3b3
+  benchrec_record: benchmarks/records/20261223T0602Z-ext-level3-gluing-kuhn-descent-20261223.json
+  otto_ledger: research/ext_level3_gluing_kuhn_descent_20261223/otto_lab/ledger.jsonl
+  otto_entries: 18
+  lean_theorems: 29
+  lean_sorry_count: 0
+  summary_metrics:
+    elapsed_s: 12.536
+    gl2_f3_invertible_total: 48
+    gl2_f3_trace_zero_with_anti_isometry: "18/18 (1.000000)"
+    gl2_f3_trace_nonzero_with_anti_isometry: "0/30 (0.000000)"
+    part_a_curves_certified: "48/48"
+    part_a_divisor_hom_pairs_passed: "3840/3840 (1.000000)"
+    part_a_prym_hom_pairs_passed: "3840/3840 (1.000000)"
+    part_a_irreducible_deg2_divisors_tested: 2058
+    part_a_deg3_roundtrip_points_passed: "2400/2400 (1.000000)"
+    part_a_kani_rosen_orthogonality_passed: "2400/2400 (1.000000)"
+    part_a_jac_order_annihilation_passed: "768/768 (1.000000)"
+    part_b_ordinary_curves_scanned: 4096
+    part_b_stratum_s1_non_ciani_trace3: 1111
+    part_b_stratum_s2_non_ciani_notrace3: 2635
+    part_b_stratum_s3_ciani_square: 350
+    part_b_non_ciani_complement_fraction: 0.914551
+    part_b_kuhn_universal_applicability: "4096/4096 (1.000000)"
+    part_c_verified_e2e_solves: "294/294"
+    planted_controls_passed: "12/12"
+    max_two_bul_over_sqrt_r_kuhn_mitm: 0.429803
+    max_bul_over_sqrt_r_all: 0.427873
+    fp_kuhn_ols_slope_14_18b: 1.260978
+    fp_18b_kuhn_over_rho_geomean: 3551.632528
+    fp_18b_kuhn_over_m5_mitm_geomean: 3068.586505
+    fq2_kuhn_ols_slope_q43_307: 1.085062
+    fq2_conj22_ols_slope_q43_307: 0.289872
+    fq2_kuhn_over_s3_mitm_geomean: 404.962264
+    fq2_kuhn_over_rho_geomean: 262.269640
+    fq2_s3_kuhn_over_conj22_geomean: 308.597043
+    fq3_kuhn_ols_slope_q17_31: 0.736380
+    fq3_ciani222_ols_slope_q17_79: 0.561273
+    fq3_kuhn_over_s3_mitm_geomean_q17_31: 511.035443
+    fq3_kuhn_over_rho_geomean_q17_31: 235.533729
+    fq3_s3_kuhn_over_ciani222_geomean_q17_31: 242.351887
+  note: >-
+    Clean-tree measurement completed in 12.536 s across 48 certified curves and 4,096 scanned ordinary
+    curves spanning F_p (14..20b), F_{q^2} (q=43..307), and F_{q^3} (q=17..79) [pcc:unverified].
+    Mechanism confirmed (MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION, resolving
+    LEAD-TRF-trace-level-gluing-and-kuhn-covers and LEAD-TRF-cover-catalog-jacobian-transfer;
+    transfers_to_prime_field_fp: false): general degree-2 Mumford Jacobian norm phi_* and Prym norm
+    phi_{pry,*} achieved 3,840/3,840 (100.0%) homomorphism (including 2,058 irreducible degree-2
+    divisors), 2,400/2,400 (100.0%) phi_*(phi^*(P)) == [3]P round-trip and Kani-Rosen orthogonality,
+    and exact #Jac == #E * #E'_{pry} certificates; universal Chebyshev-Kuhn C_{a,b}^{(3)} covers
+    4,096/4,096 (100.0%) of ordinary non-j=0,1728 curves including the 91.46% (3,746/4,096) non-square
+    C_1 Ciani complement; 306/306 (100.0%) executed blind [k]P == Q solves pass with 0 extra Prym
+    unknowns and 2|B U L|/sqrt(r) <= 0.4298 < 0.45; prime-field F_p obeys O_tilde(p) Clifford-Riemann-Roch
+    conservation (slope 1.2610, 3,551.63x ops30 vs Pollard rho at 18b), and without Weil subfield descent
+    C_b^{(3)}/F_{q^m} loses by 404.96x (F_{q^2}) and 511.04x (F_{q^3}) to native Weil-descended S_3 MITM [pcc:unverified].
