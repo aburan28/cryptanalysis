@@ -346,7 +346,8 @@ D256_HD double d256_to_double(Dyadic256 a)
 D256_HD Dyadic256 d256_exp_neg_pi(Dyadic256 dec)
 {
     const Dyadic256 x = d256_mul(dec, d256_pi());
-    if (static_cast<int64_t>(x.w3) >= 46) {
+    // exp(-134) = 2^(-193.32) < 2^(-192), strictly zero in Q64.192.
+    if (static_cast<int64_t>(x.w3) >= 134) {
         return d256_zero();
     }
     // Round x / ln(2) to nearest integer k: floor(q + 0.5) = int64_t((q + 0.5).w3).

@@ -1691,6 +1691,7 @@ __global__ __launch_bounds__(128, 2) void ecdlp_gauss131_dyadic_warp_batch_kerne
         ws.c_q[lane] = my_cq;
         ws.xi_q[lane] = my_xiq;
     }
+    __syncwarp();
     if (lane == 0) {
         ws.ovf = false;
         ws.suf_it.init(s2, l, d_plan->r_gs, d_plan->r_gs_f64, ws.c_q + l, r_sq);

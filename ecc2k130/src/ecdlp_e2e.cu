@@ -459,6 +459,26 @@ static int run_batch_file(const char *in_path, const char *out_path, bool force_
         std::fprintf(stderr, "ecdlp-e2e: invalid batch header in %s\n", in_path);
         return 1;
     }
+    constexpr uint32_t MAX_TRANSPORTS = 16u * 1024u * 1024u;
+    constexpr uint32_t MAX_SLABS = 64u * 1024u * 1024u;
+    constexpr uint32_t MAX_QUERIES = 16u * 1024u * 1024u;
+    if (hdr.num_transports > MAX_TRANSPORTS || hdr.num_slabs > MAX_SLABS ||
+        hdr.num_queries > MAX_QUERIES) {
+        std::fprintf(stderr, "ecdlp-e2e: batch header counts out of bounds in %s\n", in_path);
+        return 1;
+    }
+    in.seekg(0, std::ios::end);
+    const std::streamoff file_sz = in.tellg();
+    in.seekg(static_cast<std::streamoff>(sizeof(hdr)), std::ios::beg);
+    const uint64_t expected_sz =
+        static_cast<uint64_t>(sizeof(hdr)) +
+        static_cast<uint64_t>(hdr.num_transports) * sizeof(E2eTransport) +
+        static_cast<uint64_t>(hdr.num_slabs) * sizeof(E2eSlab) +
+        static_cast<uint64_t>(hdr.num_queries) * sizeof(E2ePhaseQuery);
+    if (file_sz < 0 || static_cast<uint64_t>(file_sz) < expected_sz) {
+        std::fprintf(stderr, "ecdlp-e2e: batch file too small for header counts in %s\n", in_path);
+        return 1;
+    }
     std::vector<E2eTransport> transports(hdr.num_transports);
     std::vector<E2eSlab> slabs(hdr.num_slabs);
     std::vector<E2ePhaseQuery> queries(hdr.num_queries);
@@ -702,6 +722,77 @@ static int run_verify(bool host_exec, int device, bool allow_6000)
         std::printf("  [%s] Stage G1/G2 (Section 7 f64 & Q64.192 dyadic warp-batch kernels): "
                     "max|Z|=%.4f, max|f64-dyadic|=%.2e, high-freq cancellation self-err=%.2e\n",
                     ok ? "PASS" : "FAIL", max_mag, max_diff, dy_self_err);
+
+        // Stage G3: Off-diagonal LDL ellipsoid sign, non-pi pi_val parity, and Q64.192 exp range.
+        E2eTransport tr_skew{};
+        tr_skew.dim = 2;
+        tr_skew.pref_re = 1.0;
+        tr_skew.pref_im = 0.0;
+        tr_skew.tau_re[0] = 0.25;
+        tr_skew.tau_re[1] = 0.35;
+        tr_skew.tau_re[E2E_MAX_DIM + 0] = 0.35;
+        tr_skew.tau_re[E2E_MAX_DIM + 1] = -0.15;
+        tr_skew.tau_im[0] = 1.0;
+        tr_skew.tau_im[1] = 0.5;
+        tr_skew.tau_im[E2E_MAX_DIM + 0] = 0.5;
+        tr_skew.tau_im[E2E_MAX_DIM + 1] = 1.0;
+        tr_skew.ldl_l[0] = 1.0;
+        tr_skew.ldl_l[E2E_MAX_DIM + 0] = 0.5;
+        tr_skew.ldl_l[E2E_MAX_DIM + 1] = 1.0;
+        tr_skew.ldl_d[0] = 1.0;
+        tr_skew.ldl_d[1] = 0.75;
+        tr_skew.site_bound = 3.1;
+        E2eSlab sl_skew{};
+        sl_skew.transport_id = 0;
+        sl_skew.dim = 2;
+        sl_skew.x_true_jac = 1.0;
+        sl_skew.axis_len[0] = 1;
+        sl_skew.axis_len[1] = 1;
+        sl_skew.axis_c[0] = 0.0;
+        sl_skew.axis_w[0] = 1.0;
+        sl_skew.axis_c[E2E_MAX_AXIS_NODES] = 0.0;
+        sl_skew.axis_w[E2E_MAX_AXIS_NODES] = 1.0;
+        E2ePhaseQuery q_skew{};
+        q_skew.slab_begin = 0;
+        q_skew.slab_count = 1;
+        q_skew.dim = 2;
+        q_skew.c_phi = 0.37;
+        q_skew.pi_val = 3.0; // deliberately != M_PI
+        E2eWarpF64Shared ws_skew{};
+        e2e_enumerate_slab_sites(tr_skew, q_skew, sl_skew, &ws_skew);
+        int brute_cnt = 0;
+        bool found_m1_2 = false;
+        for (int y0 = -5; y0 <= 5; ++y0) {
+            for (int y1 = -5; y1 <= 5; ++y1) {
+                const double ell = y0 * y0 + y0 * y1 + y1 * y1;
+                if (ell <= tr_skew.site_bound) ++brute_cnt;
+            }
+        }
+        for (int idx = 0; idx < ws_skew.count; ++idx) {
+            if (ws_skew.coords[idx * E2E_MAX_DIM + 0] == -1 &&
+                ws_skew.coords[idx * E2E_MAX_DIM + 1] == 2) {
+                found_m1_2 = true;
+            }
+        }
+        std::vector<E2eTransport> trs_sk{tr_skew};
+        std::vector<E2eSlab> sls_sk{sl_skew};
+        std::vector<E2ePhaseQuery> qs_sk{q_skew};
+        std::vector<ComplexOut> sk_f64, sk_dy;
+        eval_section7_batch(trs_sk, sls_sk, qs_sk, false, host_exec, device, allow_6000, &sk_f64,
+                            nullptr);
+        eval_section7_batch(trs_sk, sls_sk, qs_sk, true, host_exec, device, allow_6000, &sk_dy,
+                            nullptr);
+        const double non_pi_diff =
+            std::hypot(sk_f64[0].re - sk_dy[0].re, sk_f64[0].im - sk_dy[0].im);
+        const double exp20_ref = std::exp(-20.0 * 3.14159265358979323846264338327950288);
+        const double exp20_dy =
+            ecdlp_dyadic::d256_to_double(ecdlp_dyadic::d256_exp_neg_pi(ecdlp_dyadic::d256_from_double(20.0)));
+        const double exp20_rel = std::fabs(exp20_dy - exp20_ref) / exp20_ref;
+        const bool g3_ok =
+            found_m1_2 && (ws_skew.count == brute_cnt) && (non_pi_diff < 1e-13) && (exp20_rel < 1e-14);
+        if (!g3_ok) ++fails;
+        std::printf("  [%s] Stage G3 (skew LDL sites=%d/%d, non-pi |f64-dy|=%.2e, exp(-20*pi) rel=%.2e)\n",
+                    g3_ok ? "PASS" : "FAIL", ws_skew.count, brute_cnt, non_pi_diff, exp20_rel);
     }
 
     std::printf("ecdlp-e2e verification: %s (%d failures)\n", fails == 0 ? "ALL PASSED" : "FAILED",

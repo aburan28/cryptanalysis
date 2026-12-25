@@ -236,8 +236,10 @@ E2E_HD void e2e_enumerate_slab_sites(const E2eTransport &tr, const E2ePhaseQuery
                 }
                 double ell0 = 0.0, ang0 = 0.0;
                 e2e_site_ell_angle_f64(tr, ws->a_0, ws->w_0, phi_0, y, &ell0, &ang0);
+                constexpr double INV_PI = 0.318309886183790671537767526745028724;
+                const double ang0_scaled = ang0 * (q.pi_val * INV_PI);
                 ws->ang0_raw[idx] = ang0;
-                ws->ang0_red[idx] = ang0 - std::nearbyint(ang0);
+                ws->ang0_red[idx] = ang0_scaled - std::nearbyint(ang0_scaled);
             }
             ++y[0];
             continue;
@@ -257,7 +259,7 @@ E2E_HD void e2e_enumerate_slab_sites(const E2eTransport &tr, const E2ePhaseQuery
         }
         double c_next = ws->a_mid[kn];
         for (int j = kn + 1; j < n; ++j) {
-            c_next += (static_cast<double>(y[j]) - ws->a_mid[j]) * tr.ldl_l[j * E2E_MAX_DIM + kn];
+            c_next -= (static_cast<double>(y[j]) - ws->a_mid[j]) * tr.ldl_l[j * E2E_MAX_DIM + kn];
         }
         ceff[kn] = c_next;
         rem[kn] = bound - partial;
