@@ -1,5 +1,0 @@
-name = "rho-bestof-k-indegree"
-defaultTargets = ["BestOfKIndegree"]
-
-[[lean_lib]]
-name = "BestOfKIndegree"
