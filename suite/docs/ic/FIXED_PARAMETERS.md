@@ -376,6 +376,15 @@ separate test. The unrestricted public-Q query again reached a 30 s external
 cap without a verdict (30.076 s wall, 1,052,596 KB peak RSS). This is a
 smaller circuit, not a successful ordinary-target relation query or a speed
 comparison. [pcc:unverified]
+The hybrid pilot fixed the first rational projected weight-two normal seed
+(`0x3`) and all seven field registers implied by its `[4]` projection,
+leaving four projected weight-five seeds free in the five-S3 circuit. A
+constructed fixed-wire five-point control passed S6/group replay and rejected
+an altered target (9.654 s for the whole control). The unrestricted public-Q
+pilot reached a 30 s cap without a verdict (30.059 s wall, 1,052,780 KB peak
+RSS). For any one fixed point, the four-summand uniform-target coverage
+ceiling is `(619388176)^4/N < 0.00021627`; this is an upper bound, not a
+yield estimate. The pilot establishes no relation or noncoverage. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation

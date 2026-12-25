@@ -7,8 +7,8 @@ use num_bigint::BigUint;
 
 use crate::binary_ecc::{BinaryPoint, F2mElement, IrreduciblePoly};
 use crate::cryptanalysis::binary_semaev_s6::{verify_projected_five_sum, ProjectedFiveWitness};
-use crate::cryptanalysis::ecc2k130_index_calculus::DEGREE;
-use crate::cryptanalysis::koblitz_index_calculus::KoblitzCurve;
+use crate::cryptanalysis::ecc2k130_index_calculus::{CheckpointBasis, DEGREE};
+use crate::cryptanalysis::koblitz_index_calculus::{points_with_x, KoblitzCurve};
 use crate::cryptanalysis::projected_s3_sat::{
     add_side, allocate_field, conversion_rows, model_field, Side,
 };
@@ -150,6 +150,61 @@ impl ProjectedFiveSatEncoding {
         Ok(())
     }
 
+    /// Fix a known normal-basis seed and all field wires implied by its
+    /// cofactor projection. This leaves four seed domains free for a hybrid
+    /// five-sum query. It does not fix a sign for the projected point.
+    pub fn fix_projected_seed(
+        &mut self,
+        curve: &KoblitzCurve,
+        side: usize,
+        coordinates: &BigUint,
+    ) -> Result<BinaryPoint, String> {
+        if side >= 5
+            || coordinates.bits() > u64::from(DEGREE)
+            || coordinates.count_ones() > self.max_weight as u64
+            || curve.n != DEGREE
+            || curve.a != 0
+            || curve.cofactor != BigUint::from(4u8)
+        {
+            return Err("invalid projected seed or ECC2K-130 curve".into());
+        }
+        let basis = CheckpointBasis::new()?;
+        let irr = &curve.curve.irreducible;
+        let u = basis.from_coordinates(coordinates)?;
+        let lift = points_with_x(&curve.curve, &u)
+            .into_iter()
+            .next()
+            .ok_or("seed has no rational curve lift")?;
+        let projected = curve.mul(&lift, &BigUint::from(4u8));
+        let BinaryPoint::Affine { x, .. } = &projected else {
+            return Err("seed projects to the identity".into());
+        };
+        let u4 = u.square(irr).square(irr);
+        let u8 = u4.square(irr);
+        let product = u4.mul(&u8, irr);
+        let denominator = product.add(&u4);
+        let projected_product = x.mul(&denominator, irr);
+        self.fix_seed(side, coordinates)?;
+        let first = self.sides[side].normal;
+        for (start, value) in [
+            (first + DEGREE, &u),
+            (first + 2 * DEGREE, &u4),
+            (first + 3 * DEGREE, &u8),
+            (first + 4 * DEGREE, &product),
+            (first + 5 * DEGREE, &denominator),
+            (first + 6 * DEGREE, x),
+            (first + 7 * DEGREE, &projected_product),
+        ] {
+            let bits = value.to_biguint();
+            for t in 0..DEGREE {
+                let var = (start + t) as i32;
+                self.solver
+                    .add_clause(vec![if bits.bit(t as u64) { var } else { -var }]);
+            }
+        }
+        Ok(projected)
+    }
+
     /// Query the circuit and replay each candidate by the independent S6 and
     /// group verifier. The caller may set `solver.conflict_budget` before use.
     pub fn solve_verified(&mut self, max_models: usize) -> Result<FiveSearch, String> {
@@ -248,11 +303,12 @@ mod tests {
         seeds: &[BigUint; 5],
         points: &[BinaryPoint; 5],
         bridges: &[F2mElement; 3],
+        first_side: usize,
     ) {
         let kc = curve().unwrap();
         let basis = CheckpointBasis::new().unwrap();
         let irr = &kc.curve.irreducible;
-        for (i, seed) in seeds.iter().enumerate() {
+        for (i, seed) in seeds.iter().enumerate().skip(first_side) {
             encoding.fix_seed(i, seed).unwrap();
             let first = encoding.sides[i].normal;
             let seed_x = basis.from_coordinates(seed).unwrap();
@@ -286,7 +342,7 @@ mod tests {
         let kc = curve().unwrap();
         let (seeds, points, bridges, target) = constructed_inputs();
         let mut encoding = encode_projected_five_s3(&kc, &target, 5).unwrap();
-        fix_constructed_inputs(&mut encoding, &seeds, &points, &bridges);
+        fix_constructed_inputs(&mut encoding, &seeds, &points, &bridges, 0);
         let FiveSearch::Witness(witness) = encoding.solve_verified(1).unwrap() else {
             panic!("fixed five-point witness did not solve and replay");
         };
@@ -294,11 +350,66 @@ mod tests {
 
         let wrong_target = kc.mul(kc.generator(), &BigUint::from(17u8));
         let mut wrong = encode_projected_five_s3(&kc, &wrong_target, 5).unwrap();
-        fix_constructed_inputs(&mut wrong, &seeds, &points, &bridges);
+        fix_constructed_inputs(&mut wrong, &seeds, &points, &bridges, 0);
         assert!(matches!(
             wrong.solve_verified(1).unwrap(),
             FiveSearch::Unsat
         ));
+    }
+
+    #[test]
+    fn hybrid_fixed_seed_arithmetic_replays() {
+        let kc = curve().unwrap();
+        let (seeds, points, bridges, target) = constructed_inputs();
+        let mut encoding = encode_projected_five_s3(&kc, &target, 5).unwrap();
+        let fixed = encoding.fix_projected_seed(&kc, 0, &seeds[0]).unwrap();
+        assert_eq!(fixed, points[0]);
+        fix_constructed_inputs(&mut encoding, &seeds, &points, &bridges, 1);
+        assert!(matches!(
+            encoding.solve_verified(1).unwrap(),
+            FiveSearch::Witness(_)
+        ));
+
+        let wrong_target = kc.mul(kc.generator(), &BigUint::from(17u8));
+        let mut wrong = encode_projected_five_s3(&kc, &wrong_target, 5).unwrap();
+        wrong.fix_projected_seed(&kc, 0, &seeds[0]).unwrap();
+        fix_constructed_inputs(&mut wrong, &seeds, &points, &bridges, 1);
+        assert!(matches!(
+            wrong.solve_verified(1).unwrap(),
+            FiveSearch::Unsat
+        ));
+    }
+
+    #[test]
+    #[ignore = "bounded separately: hybrid public-target five-sum SAT query"]
+    fn hybrid_weight_two_public_target_query() {
+        let kc = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let (tail, seed) = (1..DEGREE)
+            .find_map(|tail| {
+                let seed = BigUint::one() | (BigUint::one() << tail);
+                let x = basis.from_coordinates(&seed).unwrap();
+                let lift = points_with_x(&kc.curve, &x).into_iter().next()?;
+                (kc.mul(&lift, &BigUint::from(4u8)) != BinaryPoint::Infinity)
+                    .then_some((tail, seed))
+            })
+            .expect("weight-two projected seed");
+        eprintln!("hybrid_fixed_tail={tail} seed={seed:x}");
+        let public_target = target(&kc).unwrap();
+        let mut encoding = encode_projected_five_s3(&kc, &public_target, 5).unwrap();
+        encoding.fix_projected_seed(&kc, 0, &seed).unwrap();
+        encoding.solver.conflict_budget = 100;
+        match encoding.solve_verified(1).unwrap() {
+            FiveSearch::Witness(witness) => {
+                let sum = witness
+                    .points
+                    .iter()
+                    .fold(BinaryPoint::Infinity, |acc, point| kc.add(&acc, point));
+                assert_eq!(sum, public_target);
+            }
+            FiveSearch::Unsat => eprintln!("UNSAT: fixed first projected weight-two seed"),
+            FiveSearch::Exhausted => eprintln!("censored: hybrid SAT budget exhausted"),
+        }
     }
 
     #[test]

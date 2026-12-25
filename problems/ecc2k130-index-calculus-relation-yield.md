@@ -98,6 +98,14 @@ as `Q = kP` on the exact curve.
   648,132 KB peak RSS; an unrestricted public-Q query still timed out at
   30.076 s wall and 1,052,596 KB peak RSS without a verdict. This is a
   bounded structural reduction, not ordinary-target yield. [pcc:unverified]
+- **Fixed-side hybrid pilot:** The native Rust circuit fixes a known
+  projected normal seed and its seven implied field registers, leaving four
+  weight-five summands free. With predeclared seed `0x3`, the public-Q solve
+  timed out at 30.059 s wall and 1,052,780 KB peak RSS without a verdict.
+  Constructed fixed-wire positive and altered-target negative controls
+  passed. A fixed point's four-summand uniform-target coverage ceiling is
+  below `0.00021627`; this single censored pilot provides no relation or
+  noncoverage finding. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]
