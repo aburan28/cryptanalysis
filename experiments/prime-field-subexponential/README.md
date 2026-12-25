@@ -984,6 +984,14 @@ leaves at most `H^2/N` final-target coverage for `H` retained entries
 per side. A coordinate-aware additive or controlled-carry filter is
 an open alternative. [pcc:unverified]
 
+For the Hasse oracle, `m-g+2` random directions reduce the input to
+`O(m^2)` one-variable Taylor coefficient equations and
+`O(Km^2)` circuit gates. Conditional on a fixed regular input, the
+probability that they introduce any false `F_p` chart root or lose
+full tangent rank at a fixed witness is `p^{-2+o(1)}`. This preserves
+rational-root correctness, while extension-field components and
+`p^{o(1)}` root-finding cost remain unresolved. [pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A

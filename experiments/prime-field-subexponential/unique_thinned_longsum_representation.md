@@ -905,6 +905,39 @@ point. A solver must still find that point and certify empty instances
 in `K^(O(1))*2^(O(m))` total work. Standard expanded elimination can
 again encounter `p^(g-o(1))` intermediate complexity. [pcc:unverified]
 
+The full `4^(m+o(m))` Hasse list admits a **random-direction
+finite-field compression**. For a direction `v in F_p^n`, set
+`C_(j,v)(s)=[t^j]P(s+t*v)` for `0<=j<m`. Draw
+`R=n+2` independent uniform directions and impose all `R*m=O(m^2)`
+equations `C_(j,v)(s)=0`. A true section with `m` sampled zeros
+satisfies them for every direction. At a false `F_p` chart point
+with `h<m` zero evaluations, the first `m` coefficients vanish along
+one direction only if that direction lies in one of the `h` linear
+hyperplanes defined by those zero factors: otherwise the line
+restriction has exact order `h`. The one-direction error is at most
+`h/p<=m/p`. A union bound over all `p^n` affine chart points makes
+the chance of **any** false `F_p` solution at most
+`p^n*(m/p)^R=m^(n+2)/p^2=p^(-2+o(1))` in the explicit schedule.
+The exact `F_p` zero set is therefore preserved with high probability,
+conditional on any fixed input satisfying the stated section-degree
+bound. [pcc:unverified]
+
+The same directions preserve the witness's local rank with high
+probability. At a regular witness let `H(z)=prod_(i in S)L_i(z)` as
+above. The differential of `C_(m-1,v)` along a tangent `w` is a
+nonzero fixed scalar times `D_w H(v)`. For every nonzero `w`, this is
+a nonzero homogeneous polynomial of degree `m-1`, since the full
+Hasse Jacobian has rank `n`. As `m<p`, a uniform `v` makes it zero
+with probability at most `(m-1)/p`. A union bound over nonzero
+`w in F_p^n` and the `R` directions gives the same
+`p^(-2+o(1))` rank-failure bound for a fixed witness, and it remains
+`o(1)` for `p^o(1)` witnesses. Each one-variable truncated product
+costs `O(K*m)` coefficient-ring operations, for total
+`O(K*m*(m-g+2))=p^o(1)` circuit gates. This is an input compression
+for rational roots and local tangent rank; extra extension-field
+components and the work to find or exclude `F_p` roots remain open.
+[pcc:unverified]
+
 The affine normalization can be randomized without losing the
 representation supply. For a target class represented by a degree-`g`
 effective divisor `D`, take
