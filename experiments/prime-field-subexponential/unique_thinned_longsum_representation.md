@@ -1483,6 +1483,62 @@ This equality includes extension-field points; it is an equality of
 zero sets, not of scheme structures or solving costs.
 [pcc:unverified]
 
+The same directional equations give a **prefix-root obstruction** to
+enumerative solving. Set `n=m-g` and
+`L=O((m+g)P_0-D)`, so `deg L=m` and `dim H^0(L)=n+1`.
+For every `n`-subset `A` of the `K` distinct sampled rational
+points, `deg L(-A)=g`; Riemann--Roch gives
+`h^0(L(-A))>=1`. Hence some `F_p` projective section vanishes
+on `A`. Any nonzero section of `L` vanishes at no more than `m`
+distinct sampled points, and therefore accounts for at most
+`binom(m,n)=binom(m,g)` such subsets. Counting section--subset
+incidences gives at least
+
+`binom(K,n)/binom(m,g)
+ = g!*binom(K,m)/((K-m+1)*...*(K-m+g))`
+
+distinct `F_p` projective sections vanishing at `n` or more base
+points. For the constant-supply polylogarithmic schedule
+`binom(K,m)=Theta(p^g)` and `K=p^o(1)`, this lower bound is
+`p^(g-o(1))`. A fresh uniform nonzero chart-normalizing linear
+functional retains at least half of these sections with probability
+`1-O(1/p)`: each fixed projective section is excluded with
+probability at most `1/p`, so Markov applies to the excluded count.
+For any transversal direction as above, the first `n` equations
+`C_(0,v)=...=C_(n-1,v)=0` hold exactly at chart sections with at
+least `n` zero factors. Thus a solver that explicitly lists all
+roots of this natural prefix already spends `p^(g-o(1))` time,
+even though the final `m`-equation output can be constant sized.
+This is a bound on exhaustive prefix resolution, not on a
+simultaneous circuit solver, a different equation order, or
+target-conditioned selection of one promising prefix root.
+[pcc:unverified]
+
+More generally, for `k<=n`, Riemann--Roch gives
+`h^0(L(-A))>=n-k+1` for each `k`-subset `A`. Counting
+projective-section--subset incidences as above yields at least
+
+`((p^(n-k+1)-1)/(p-1))*binom(K,k)/binom(m,k)`
+
+distinct `F_p` projective sections with at least `k` base zeros.
+This gives an exact lower-bound hierarchy for the directional
+prefix through `k=n`; it does not extend by Riemann--Roch to
+`k=n+1`, where the residual line bundle has degree `g-1` and a
+section is no longer guaranteed. One possible route is therefore
+to jump directly across this threshold by a compressed test for
+the last `g` zeros, without constructing the degree-`g` prefix
+fiber. Such a test must handle empty targets within the same
+`p^o(1)` budget. [pcc:unverified]
+
+A target-blind random affine slice does not make that jump cheaply.
+For any final chart zero set of size `Y` and `1<=d<=n`, one uniform codimension-`d`
+affine slice contains a fixed zero with probability `p^(-d)`.
+After `T` independent slices, the union bound makes the chance of
+meeting any zero at most `T*Y/p^d`. If `T,Y=p^o(1)` and `d>=1`,
+this tends to zero. Thus random restriction can help only if its
+slice is chosen using target-conditioned geometry; this bound does
+not screen such a construction. [pcc:unverified]
+
 There are in fact no hidden extension-field zeros in this *oriented,
 rational-point* section scheme. Let
 `L=O((m+g)P_0-D)`, of degree `m`, and let `E` be any `m` distinct
