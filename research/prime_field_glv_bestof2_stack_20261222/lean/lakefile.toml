@@ -1,5 +1,0 @@
-name = "glv_bestof2_stack"
-defaultTargets = ["GlvBestOf2Stack"]
-
-[[lean_lib]]
-name = "GlvBestOf2Stack"
