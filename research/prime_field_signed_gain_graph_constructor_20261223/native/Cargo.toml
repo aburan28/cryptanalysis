@@ -1,0 +1,6 @@
+[package]
+name = "signed_gain_graph_constructor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]

@@ -1,0 +1,9 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "scalars.json": {
+   "sha256": "83220a820bbfa5b8366f7d8f98a03beaff90d4f3434091f3e14db42414ca622d",
+   "bytes": 91
+  }
+ }
+}

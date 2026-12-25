@@ -1,0 +1,24 @@
+{
+  "experiment_id": "PADIC-CANONICAL-CM-LIFT-20261222",
+  "padic_primes": [101, 257, 509, 1009],
+  "padic_curves_per_prime": 8,
+  "padic_blind_trials_per_curve_per_stream": 128,
+  "padic_control_trials_per_prime_per_stream": 200,
+  "cm_discriminants": [7, 8, 11, 19, 43],
+  "cm_bits_ladder": [16, 18, 20, 22],
+  "cm_blind_solves_per_cell_per_stream": 8,
+  "cm_q_box_u_bound": 64,
+  "cm_q_box_v_bound": 4,
+  "rho_batch_width": 16,
+  "rho_walk_branches": 32,
+  "seeds": {
+    "padic_curve_selection": "0x2026122250414449",
+    "padic_stream_a": "0x50414449435F5341",
+    "padic_stream_a_prime": "0x50414449435F4150",
+    "padic_planted_control": "0x50414449435F4354",
+    "padic_anomalous_control": "0x414E4F4D5F534D54",
+    "cm_stream_a": "0x434D48494C425F41",
+    "cm_stream_a_prime": "0x434D48494C425F42",
+    "rho_walk_seed": "0x52484F5F43594346"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "L6-ORBIT-PROPAGATOR-20261221",
+  "lead_id": "crossmath-leadmix-20261220/L6-orbit-propagator",
+  "root_seed": 2026122106,
+  "prng": "SplitMix64 domain-separated by (root_seed, stream_tag, p, B, fb_mode_id, target_idx)",
+  "streams": {
+    "fb_general": 101,
+    "fb_stride": 102,
+    "train_sat": 201,
+    "eval_sat": 301,
+    "eval_unsat": 302,
+    "planted_control": 401,
+    "aa_replicate": 501
+  },
+  "curves": [
+    {
+      "p": 65537,
+      "a": 1,
+      "b": 154,
+      "order_r": 65167,
+      "generator": [5, 15572]
+    },
+    {
+      "p": 131101,
+      "a": 1,
+      "b": 27,
+      "order_r": 131113,
+      "generator": [2, 18908]
+    },
+    {
+      "p": 262147,
+      "a": 1,
+      "b": 6,
+      "order_r": 262111,
+      "generator": [2, 4]
+    }
+  ],
+  "m_arity": 3,
+  "b_grid": [8, 12, 16, 20],
+  "d_grid": [2, 3],
+  "k_budgets": [16, 32, 64],
+  "fb_modes": ["general_fb", "stride_fb"],
+  "n_train_targets": 16,
+  "n_eval_sat_targets": 20,
+  "n_eval_unsat_targets": 20,
+  "cadical_crosscheck_per_cell": 8,
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 2026122199
+}

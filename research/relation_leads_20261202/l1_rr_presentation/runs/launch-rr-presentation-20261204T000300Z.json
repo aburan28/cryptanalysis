@@ -1,0 +1,64 @@
+{
+ "schema": "rel-leads-a2-launch/v1",
+ "spec": "lead-rr-presentation",
+ "launched_utc": "20261204T000300Z",
+ "bench_record": "benchmarks/records/20261204T0003Z-pkm-rr-presentation-phase1-jobs1.json",
+ "command": [
+  "/usr/local/bin/python3.13",
+  "tools/lead_sweep.py",
+  "run",
+  "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/lead-rr-presentation.json",
+  "--phase",
+  "1",
+  "--jobs",
+  "1",
+  "--cryptanalysis",
+  "/home/user/ca-l1-0323b22c7",
+  "--out-root",
+  "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/runs"
+ ],
+ "cwd": "/home/user/ws-runner-1ad9d794",
+ "spec_sha256": "82add8637bd79c4c2bca052b877c22ee41d0d566241d65b3a7da329d27accb81",
+ "runner": {
+  "path": "/home/user/ws-runner-1ad9d794/tools/lead_sweep.py",
+  "head": "0ae50f7deb7cca59b73f991e32656e9640130c39",
+  "working_blob": "1ad9d7941666ce392ae162b83d709e3a24c1e7e5",
+  "registry_sha256": "e840213ad5cfcc8c9d676204ee68ff3b9050f34bc91f73940a8327131d38bee2"
+ },
+ "instrument": {
+  "path": "/home/user/ca-l1-0323b22c7",
+  "commit": "0323b22c71f5d93baf7fd0c3b61c232cf1159d1e",
+  "clean": true,
+  "pilot_sha256": "755926f1943b8c8638c5221a380e61517ca13f4ba81c63f2e00a958cd1cbf378"
+ },
+ "interpreter": {
+  "path": "/usr/local/bin/python3.13",
+  "resolved": "/usr/local/bin/python3.13",
+  "version": "3.13.18",
+  "sha256": "3fff8e682225671f0ab9659e9a0f540f7c81491352004fc1397b16f57bed56ca"
+ },
+ "study_checkout": {
+  "path": "/home/user/cryptanalysis",
+  "commit": "bfc277b0029b332272021aa9de9da25a613a4918",
+  "benchrec_blob": "575d297d798ee25cda8d63c2927cc4d87f52a309"
+ },
+ "host": {
+  "node": "vm",
+  "machine": "x86_64",
+  "cpus": 4,
+  "loadavg": [
+   "0.30",
+   "0.09",
+   "0.03"
+  ],
+  "mem_available_kib": 15824800,
+  "top_cpu_processes": [
+   "PID %CPU   RSS ELAPSED COMMAND",
+   "  567 11.7 14276       0 python3.13",
+   "  111  3.3 308828    103 claude",
+   "    1  0.1  6428     104 process_api",
+   "  103  0.0 42292     103 environment-man",
+   "   23  0.0     0     104 migration/1"
+  ]
+ }
+}

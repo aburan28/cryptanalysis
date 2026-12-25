@@ -1,0 +1,4 @@
+[package]
+name = "s1_kfirst_cnf"
+version = "0.1.0"
+edition = "2021"
