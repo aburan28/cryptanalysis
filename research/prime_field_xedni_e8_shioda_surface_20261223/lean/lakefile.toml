@@ -1,5 +1,0 @@
-name = "XedniE8ShiodaSurface"
-defaultTargets = ["XedniE8ShiodaSurface"]
-
-[[lean_lib]]
-name = "XedniE8ShiodaSurface"
