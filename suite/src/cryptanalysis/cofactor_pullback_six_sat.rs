@@ -53,7 +53,10 @@ pub struct SixPullbackEncoding {
 pub struct SixTargetRootStats {
     pub first_activations: usize,
     pub first_rootless: usize,
+    pub first_finite_pairs: usize,
     pub first_guarded_clauses: usize,
+    pub unary_checks: usize,
+    pub unary_blocks: usize,
     pub activations: usize,
     pub rootless: usize,
     pub guarded_clauses: usize,
@@ -351,6 +354,27 @@ impl SixPullbackEncoding {
         curve: &KoblitzCurve,
         max_models: usize,
     ) -> Result<(SixPullbackSearch, SixTargetRootStats), String> {
+        self.solve_verified_target_root_inner(curve, max_models, false)
+    }
+
+    /// Opt-in exact unary rational-lift blocks for the first five sources.
+    pub fn solve_verified_target_root_unary(
+        &mut self,
+        curve: &KoblitzCurve,
+        max_models: usize,
+    ) -> Result<(SixPullbackSearch, SixTargetRootStats), String> {
+        if !self.first_root {
+            return Err("unary source pruning requires dual-endpoint encoding".into());
+        }
+        self.solve_verified_target_root_inner(curve, max_models, true)
+    }
+
+    fn solve_verified_target_root_inner(
+        &mut self,
+        curve: &KoblitzCurve,
+        max_models: usize,
+        unary_filter: bool,
+    ) -> Result<(SixPullbackSearch, SixTargetRootStats), String> {
         if !self.target_root || self.max_weight != 5 {
             return Err("target-root search requires its weight-five encoding".into());
         }
@@ -358,6 +382,7 @@ impl SixPullbackEncoding {
         let max_weight = self.max_weight;
         let basis = CheckpointBasis::new()?;
         let first = [self.seeds[0], self.seeds[1]];
+        let middle = [self.seeds[2], self.seeds[3], self.seeds[4]];
         let first_bridge = self.bridges[0];
         let last = self.seeds[5];
         let bridge = self.bridges[3];
@@ -372,6 +397,7 @@ impl SixPullbackEncoding {
         };
         let mut seen_first = HashSet::new();
         let mut seen_last = HashSet::new();
+        let mut seen_leaf: [HashSet<BigUint>; 5] = std::array::from_fn(|_| HashSet::new());
         let mut stats = SixTargetRootStats::default();
         let mut theory = |assignment: &[Option<bool>]| {
             let mut updates = Vec::new();
@@ -396,11 +422,36 @@ impl SixPullbackEncoding {
                             .expect("normal seed in range");
                         lifts[i] = points_with_x(&curve.curve, &x);
                     }
+                    let mut invalid = false;
+                    if unary_filter {
+                        for i in 0..2 {
+                            if seen_leaf[i].insert(pair[i].clone()) {
+                                stats.unary_checks += 1;
+                                if lifts[i].is_empty() {
+                                    let clause = sparse_seed_guard(&pair[i], first[i], max_weight);
+                                    stats.unary_blocks += 1;
+                                    if stats.unary_blocks <= 8 {
+                                        eprintln!(
+                                            "six_unary block={} side={} weight={} guard={}",
+                                            stats.unary_blocks,
+                                            i,
+                                            pair[i].count_ones(),
+                                            clause.len()
+                                        );
+                                    }
+                                    updates.push(clause);
+                                }
+                            }
+                            invalid |= lifts[i].is_empty();
+                        }
+                    }
                     let mut roots = BTreeSet::new();
-                    for left in &lifts[0] {
-                        for right in &lifts[1] {
-                            if let BinaryPoint::Affine { x, .. } = curve.add(left, right) {
-                                roots.insert(x.to_biguint());
+                    if !invalid {
+                        for left in &lifts[0] {
+                            for right in &lifts[1] {
+                                if let BinaryPoint::Affine { x, .. } = curve.add(left, right) {
+                                    roots.insert(x.to_biguint());
+                                }
                             }
                         }
                     }
@@ -409,9 +460,23 @@ impl SixPullbackEncoding {
                         "six-source first bridge has over two roots"
                     );
                     let roots: Vec<_> = roots.into_iter().collect();
-                    let clauses = first_bridge_clauses(&guard, first_bridge, &roots);
+                    let clauses = if invalid {
+                        Vec::new()
+                    } else {
+                        first_bridge_clauses(&guard, first_bridge, &roots)
+                    };
                     stats.first_activations += 1;
                     stats.first_rootless += usize::from(roots.is_empty());
+                    if !roots.is_empty() {
+                        stats.first_finite_pairs += 1;
+                        if stats.first_finite_pairs == 1 {
+                            eprintln!(
+                                "six_first_finite pair={} roots={}",
+                                stats.first_activations,
+                                roots.len()
+                            );
+                        }
+                    }
                     stats.first_guarded_clauses += clauses.len();
                     stats.group_ns += started.elapsed().as_nanos() as u64;
                     if stats.first_activations <= 8 {
@@ -424,6 +489,41 @@ impl SixPullbackEncoding {
                         );
                     }
                     updates.extend(clauses);
+                }
+            }
+            if unary_filter {
+                for (offset, &start) in middle.iter().enumerate() {
+                    if (0..DEGREE).any(|bit| assignment[(start + bit - 1) as usize].is_none()) {
+                        continue;
+                    }
+                    let mut seed = BigUint::zero();
+                    for bit in 0..DEGREE {
+                        if assignment[(start + bit - 1) as usize] == Some(true) {
+                            seed.set_bit(bit as u64, true);
+                        }
+                    }
+                    if !seen_leaf[offset + 2].insert(seed.clone()) {
+                        continue;
+                    }
+                    let started = std::time::Instant::now();
+                    let x = basis.from_coordinates(&seed).expect("normal seed in range");
+                    let finite = !points_with_x(&curve.curve, &x).is_empty();
+                    stats.unary_checks += 1;
+                    if !finite {
+                        let clause = sparse_seed_guard(&seed, start, max_weight);
+                        stats.unary_blocks += 1;
+                        if stats.unary_blocks <= 8 {
+                            eprintln!(
+                                "six_unary block={} side={} weight={} guard={}",
+                                stats.unary_blocks,
+                                offset + 2,
+                                seed.count_ones(),
+                                clause.len()
+                            );
+                        }
+                        updates.push(clause);
+                    }
+                    stats.group_ns += started.elapsed().as_nanos() as u64;
                 }
             }
             if !(0..DEGREE).all(|bit| assignment[(last + bit - 1) as usize].is_some()) {
@@ -533,7 +633,12 @@ mod tests {
         }
     }
 
-    fn fixed_witness_and_wrong_target(target_root: bool, dual_endpoint: bool, event_xor: bool) {
+    fn fixed_witness_and_wrong_target(
+        target_root: bool,
+        dual_endpoint: bool,
+        event_xor: bool,
+        unary_filter: bool,
+    ) {
         let started = std::time::Instant::now();
         let kc = curve().unwrap();
         let basis = CheckpointBasis::new().unwrap();
@@ -611,7 +716,11 @@ mod tests {
             fix_field(&mut encoding.solver, start, x);
         }
         if target_root {
-            let (result, stats) = encoding.solve_verified_target_root(&kc, 1).unwrap();
+            let (result, stats) = if unary_filter {
+                encoding.solve_verified_target_root_unary(&kc, 1).unwrap()
+            } else {
+                encoding.solve_verified_target_root(&kc, 1).unwrap()
+            };
             assert!(matches!(result, SixPullbackSearch::Witness(_)));
             assert_eq!(stats.activations, 1);
             assert_eq!(stats.rootless, 0);
@@ -620,6 +729,10 @@ mod tests {
                 assert_eq!(stats.first_activations, 1);
                 assert_eq!(stats.first_rootless, 0);
                 assert!(stats.first_guarded_clauses > 0);
+            }
+            if unary_filter {
+                assert_eq!(stats.unary_blocks, 0);
+                assert!(stats.unary_checks >= 2);
             }
         } else {
             assert!(matches!(
@@ -654,7 +767,11 @@ mod tests {
             fix_field(&mut wrong.solver, start, x);
         }
         if target_root {
-            let (result, _) = wrong.solve_verified_target_root(&kc, 1).unwrap();
+            let (result, _) = if unary_filter {
+                wrong.solve_verified_target_root_unary(&kc, 1).unwrap()
+            } else {
+                wrong.solve_verified_target_root(&kc, 1).unwrap()
+            };
             assert!(matches!(result, SixPullbackSearch::Unsat));
         } else {
             assert!(matches!(
@@ -670,22 +787,27 @@ mod tests {
 
     #[test]
     fn exact_six_pullback_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(false, false, false);
+        fixed_witness_and_wrong_target(false, false, false, false);
     }
 
     #[test]
     fn exact_six_target_root_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(true, false, false);
+        fixed_witness_and_wrong_target(true, false, false, false);
     }
 
     #[test]
     fn exact_six_dual_endpoint_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(true, true, false);
+        fixed_witness_and_wrong_target(true, true, false, false);
     }
 
     #[test]
     fn exact_six_dual_endpoint_event_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(true, true, true);
+        fixed_witness_and_wrong_target(true, true, true, false);
+    }
+
+    #[test]
+    fn exact_six_dual_unary_fixed_witness_and_wrong_target() {
+        fixed_witness_and_wrong_target(true, true, true, true);
     }
 
     #[test]
@@ -730,5 +852,60 @@ mod tests {
         assert!(matches!(result, SixPullbackSearch::Unsat));
         assert_eq!(stats.first_activations, 1);
         assert_eq!(stats.first_rootless, 1);
+    }
+
+    #[test]
+    fn dual_unary_blocks_invalid_first_and_middle_sources() {
+        let kc = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let mut good = Vec::new();
+        let mut bad = None;
+        for bit in 0..DEGREE {
+            let seed = BigUint::one() << bit;
+            let x = basis.from_coordinates(&seed).unwrap();
+            if points_with_x(&kc.curve, &x).is_empty() {
+                bad.get_or_insert(seed);
+            }
+            if bad.is_some() {
+                break;
+            }
+        }
+        for tail in 1..DEGREE - 3 {
+            let seed = BigUint::one()
+                | (BigUint::one() << tail)
+                | (BigUint::one() << (tail + 1))
+                | (BigUint::one() << (tail + 2))
+                | (BigUint::one() << (tail + 3));
+            let x = basis.from_coordinates(&seed).unwrap();
+            if !points_with_x(&kc.curve, &x).is_empty() {
+                good.push(seed);
+            }
+            if good.len() == 2 {
+                break;
+            }
+        }
+        let bad = bad.expect("some weight-one abscissa has no rational lift");
+        assert_eq!(good.len(), 2);
+        for side in [0, 2] {
+            let mut encoding =
+                encode_pullback_six_dual_endpoint(&kc, kc.generator(), 0, 5).unwrap();
+            encoding.solver.lower_short_xors_to_cnf(4).unwrap();
+            encoding.solver.set_xor_local_propagation();
+            encoding
+                .fix_seed(0, if side == 0 { &bad } else { &good[0] })
+                .unwrap();
+            encoding.fix_seed(1, &good[1]).unwrap();
+            if side == 2 {
+                encoding.fix_seed(2, &bad).unwrap();
+            }
+            encoding.solver.conflict_budget = 1_000;
+            let (result, stats) = encoding.solve_verified_target_root_unary(&kc, 1).unwrap();
+            assert!(matches!(result, SixPullbackSearch::Unsat));
+            assert!(stats.unary_blocks >= 1);
+            assert!(stats.unary_checks >= 1);
+            if side == 2 {
+                assert!(stats.first_finite_pairs >= 1);
+            }
+        }
     }
 }

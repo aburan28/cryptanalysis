@@ -1,0 +1,22 @@
+{
+  "schema": "ecc2k130.dual_unary_stage/v1",
+  "stage": "invalid_final",
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/suite/target-dual-unary-cold/release/deps/cryptanalysis_suite-cf2329839714d407",
+    "--exact",
+    "cryptanalysis::cofactor_pullback_six_sat::tests::dual_unary_blocks_invalid_first_and_middle_sources",
+    "--nocapture"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 2.2046681750071,
+  "child_user_s": 1.9688080000000001,
+  "child_sys_s": 0.226793,
+  "peak_child_rss_kb": 288736,
+  "stdout_sha256": "78bfdc675a06a44319ca090a343425bf2b62ba1d53e2b5544e3bfc4f62e80959",
+  "stderr_sha256": "1b84fdbf15ef15ff69c3e8b2015d84eafc54f5519724021bfc82988604acd147",
+  "binary_sha256": "ec8869a753456a0b052b922342f1b77949251ffae1e52be855b3678df81342f4"
+}
