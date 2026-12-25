@@ -1415,6 +1415,29 @@ is a concrete target for a curve-adapted rank-generating algorithm,
 but each layer near `s=m` still contains `p^(g+o(1))` subsets in
 the polylogarithmic schedule. [pcc:unverified]
 
+An **exact row-span memoization screen** applies even before that
+correction band. For any `k<=m-2g`, let `A` be a `k`-subset and
+`P` a sampled point outside it. The residual bundle `L(-A)`
+has degree at least `2g`. Riemann--Roch gives
+
+`h^0(L(-A))=m-k-g+1` and
+`h^0(L(-A-P))=m-k-g`.
+
+Thus some section vanishes on `A` but not at `P`, so its
+evaluation row `e_P` is outside the span of the rows indexed by
+`A`. If two distinct `k`-subsets had the same row span, choosing
+`P` in one and outside the other would contradict this fact.
+Therefore the map from `k`-subsets to their row spans is
+injective for every `k<=m-2g`, on **every** smooth genus-`g`
+curve and for every target-conditioned degree-`m` line bundle.
+At `k=m-2g`, the square-log schedule has
+`binom(K,k)=p^(g-o(1))` different spans. An exact incremental
+algorithm that materializes one state per reachable row span
+cannot merge enough states at this layer to achieve `p^o(1)`
+work. This does not constrain a target-guided search that avoids
+most subsets or an implicit circuit representing all spans
+without materialization. [pcc:unverified]
+
 The same degree argument determines the **matroid connectivity**
 at every large cut, without a finite-panel extrapolation. Let
 `E_0` be the full set of `K` evaluation rows, let `rho` be its
@@ -2382,6 +2405,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
 | Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
+| Row-span injectivity through `k=m-2g` | None | Riemann--Roch dimensions after one more point, evaluation duality, and binomial scaling |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
