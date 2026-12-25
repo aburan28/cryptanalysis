@@ -1,0 +1,5 @@
+cargo clippy --release --lib --tests, final source, exit 0
+warnings mentioning cryptanalysis/lattice.rs: 0
+warning: `hashed-ecdl-tensor` (lib) generated 2 warnings
+warning: `cryptanalysis-suite` (lib) generated 25 warnings (run `cargo clippy --fix --lib -p cryptanalysis-suite -- ` to apply 22 suggestions)
+warning: `cryptanalysis-suite` (lib test) generated 31 warnings (25 duplicates) (run `cargo clippy --fix --lib -p cryptanalysis-suite --tests -- ` to apply 3 suggestions)

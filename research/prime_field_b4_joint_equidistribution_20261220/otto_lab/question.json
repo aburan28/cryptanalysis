@@ -1,0 +1,9 @@
+{
+  "type": "question",
+  "title": "Do t = 2 and t = 3 adaptive linear-combination tuples on ordinary prime-order elliptic curves obey Kohel-Shparlinski square-root cancellation?",
+  "decision_target": "Determine whether non-degenerate t = 2 and t = 3 random and adaptive (doubling/shifted) tuples ((a_j + b_j k) G) over E: y^2 = x^3 + 3x + b at p in {1009, 4099, 16411} exhibit square-root cancellation |S| = O(1/sqrt(r)) relative to the degenerate positive control (a_2, b_2) = -(a_1, b_1), or whether a counterexample tuple family breaks cancellation.",
+  "scope": {
+    "claim_ceiling": "Toy prime-order curves p in {1009, 4099, 16411}; numerical evidence for B4-GAP only; no coordinate-input ECDLP solver and no PCC claim.",
+    "curves": "y^2 = x^3 + 3x + b (ordinary, prime order r != p, j != 0, 1728)"
+  }
+}
