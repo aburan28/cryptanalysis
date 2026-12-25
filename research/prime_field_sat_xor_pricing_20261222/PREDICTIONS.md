@@ -1,0 +1,10 @@
+# Pre-Registered Predictions: SAT-XOR-PDP-PRICING-20261222
+
+Frozen prior to running any benchmark.
+
+- **P1 (Exactness & A/A Control):** `cadical` and `kissat` achieve `100%` exact SAT/UNSAT agreement with ground-truth Rust `S_m` enumeration on all non-timed-out instances. Duplicate A/A runs produce identical conflict counts (`0` conflict drift) and wall-time medians within `1.25x` `[pcc:unverified]`.
+- **P2 (Host Calibration Rate):** Host-calibrated `ns_per_conflict / ns_per_ec_add` (Jacobian `F_p` EC add) is strictly greater than `1.0` GAE per conflict (expected order `10^1` to `10^3` GAE/conflict due to CDCL clause-watching, memory traffic, and learning overhead compared to sub-100 ns Jacobian EC addition) `[pcc:unverified]`.
+- **P3 (Unpriced Illusion Collapse):** At `w = 0.0` GAE/op, SAT/CDCL appears artificially cheaper than direct `S_m` enumeration `C(|V|+m-1, m)` (cost `1` on UNSAT and `m` on SAT). At honest host-calibrated `w = ns_per_conflict / ns_per_ec_add`, total charged cost strictly exceeds direct `S_m` enumeration across all `|V| >= 12` cells for `m in {3, 4}` `[pcc:unverified]`.
+- **P4 (Conflict Scaling Exponent `alpha(m)`):** Because direct bit-blasted EC-PDP CNF gives the CDCL solver no algebraic shortcut over the group sum, conflict scaling `alpha(m)` will NOT achieve an upper 95% bootstrap CI strictly below `m - 1` for `m in {3, 4}` (expected `alpha(m) >= m - 1` on UNSAT instances, or noisy/flattening only if instances hit timeout censoring or trivial bit-width dominance — which must be diagnosed explicitly if observed) `[pcc:unverified]`.
+- **P5 (Algebraic Comparator):** `msolve` (`F4` over `F_p`) exhibits positive startup/basis overhead far exceeding direct `S_m` enumeration at small `|V|`, consistent with the prime-field PDP repricing verdict `[pcc:unverified]`.
+- **P6 (Formal Bound):** `lean/SatPricingBound.lean` compiles cleanly under `leanprover/lean4:v4.34.1` with `0 sorry` and standard axioms only, proving monotonicity in `w` and the exact domination threshold `[pcc:unverified]`.

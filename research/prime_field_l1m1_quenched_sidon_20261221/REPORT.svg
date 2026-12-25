@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" font-family="DejaVu Sans, sans-serif">
+  <rect width="920" height="560" fill="#f8fafc"/>
+  <text x="460" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">L1-M1-QUENCHED-SIDON: Sidon B_m Yield Ceiling &amp; Held-Out Coordinate Tilt G_hat [pcc:unverified]</text>
+  <text x="460" y="50" text-anchor="middle" font-size="11" fill="#475569">48 exact all-target censuses across p in {4099, 16411, 65537} (2 prime-order curves/prime, m in {2, 3})</text>
+
+  <!-- Panel A: Yield Ratio Y(V)/Y_Poisson vs lambda -->
+  <rect x="28" y="68" width="424" height="456" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="240" y="92" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#123d68">A. Mythos M1: Yield Ratio Y(V) / (1 - exp(-lambda))</text>
+  <text x="240" y="108" text-anchor="middle" font-size="9.5" fill="#64748b">Ceiling lambda/(1-e^-lambda) &lt;= e/(e-1) = 1.5820 vs Poisson 1.00 +- 4%</text>
+
+  <!-- Plot A frame: x in [80, 428] (lambda 0.0 -> 1.05, scale 331.4 px/unit), y in [125, 445] (ratio 0.70 -> 1.65, scale 336.8 px/unit) -->
+  <!-- +-4% Poisson band [0.96, 1.04] -> y from 445 - (1.04-0.70)*336.84 = 330.5 to 445 - (0.96-0.70)*336.84 = 357.4 -->
+  <rect x="80" y="330.5" width="348" height="26.9" fill="#dcfce7" opacity="0.8"/>
+  <line x1="80" y1="125" x2="80" y2="445" stroke="#334155" stroke-width="1.2"/>
+  <line x1="80" y1="445" x2="428" y2="445" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Gridlines & y labels (ratio: 0.80, 1.00, 1.20, 1.40, 1.582) -->
+  <line x1="80" y1="411.3" x2="428" y2="411.3" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="74" y="414.5" text-anchor="end" font-size="9" fill="#475569">0.80</text>
+  <line x1="80" y1="343.9" x2="428" y2="343.9" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="74" y="347.0" text-anchor="end" font-size="9" font-weight="bold" fill="#15803d">1.00</text>
+  <line x1="80" y1="276.6" x2="428" y2="276.6" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <text x="74" y="279.8" text-anchor="end" font-size="9" fill="#b45309">1.20</text>
+  <line x1="80" y1="209.2" x2="428" y2="209.2" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="74" y="212.4" text-anchor="end" font-size="9" fill="#475569">1.40</text>
+  <line x1="80" y1="147.9" x2="428" y2="147.9" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="74" y="151.0" text-anchor="end" font-size="9" font-weight="bold" fill="#dc2626">1.582</text>
+  <text x="424" y="143.0" text-anchor="end" font-size="8.5" fill="#dc2626">e / (e - 1) Sidon peak at lambda = 1</text>
+  <text x="424" y="272.5" text-anchor="end" font-size="8.5" fill="#b45309">Falsifier gate (&gt;= 1.20)</text>
+
+  <!-- x labels (lambda: 0.0, 0.25, 0.50, 0.75, 1.00) -->
+  <text x="80" y="460" text-anchor="middle" font-size="9" fill="#475569">0.00</text>
+  <line x1="162.9" y1="445" x2="162.9" y2="449" stroke="#334155"/>
+  <text x="162.9" y="460" text-anchor="middle" font-size="9" fill="#475569">0.25</text>
+  <line x1="245.7" y1="445" x2="245.7" y2="449" stroke="#334155"/>
+  <text x="245.7" y="460" text-anchor="middle" font-size="9" fill="#475569">0.50</text>
+  <line x1="328.6" y1="445" x2="328.6" y2="449" stroke="#334155"/>
+  <text x="328.6" y="460" text-anchor="middle" font-size="9" fill="#475569">0.75</text>
+  <line x1="411.4" y1="445" x2="411.4" y2="449" stroke="#334155"/>
+  <text x="411.4" y="460" text-anchor="middle" font-size="9" fill="#475569">1.00</text>
+  <text x="254" y="476" text-anchor="middle" font-size="10" fill="#1e293b">Mean multiplicity lambda = C(|V|, m) / r</text>
+
+  <!-- Theoretical Sidon ceiling curve lambda / (1 - exp(-lambda)) for lambda in [0, 1] -->
+  <polyline fill="none" stroke="#dc2626" stroke-width="2.0"
+    points="83.3,342.2 113.1,326.8 146.3,309.5 179.4,291.7 212.6,273.3 245.7,252.8 278.9,232.7 312.0,212.1 345.1,191.0 378.3,169.6 411.4,147.9 428.0,159.5"/>
+
+  <!-- Planted Sidon B_m oracle points (exact 0 collisions, sitting directly on ceiling curve!) -->
+  <!-- m=3 Sidon: lambda ~ 0.047..0.112, ratio ~ 1.024..1.057 -->
+  <polygon points="95.6,331.9 99.6,335.9 95.6,339.9 91.6,335.9" fill="#dc2626"/>
+  <polygon points="103.0,328.1 107.0,332.1 103.0,336.1 99.0,332.1" fill="#dc2626"/>
+  <polygon points="117.2,320.7 121.2,324.7 117.2,328.7 113.2,324.7" fill="#dc2626"/>
+  <!-- m=2 Sidon: lambda ~ 0.244..0.250, ratio ~ 1.127..1.130 -->
+  <polygon points="160.8,297.2 165.3,301.2 160.8,305.2 156.3,301.2" fill="#dc2626"/>
+  <polygon points="162.9,296.0 167.4,300.0 162.9,304.0 158.4,300.0" fill="#dc2626"/>
+
+  <!-- Coordinate bases x_interval (blue circles) & kummer_dickson (teal squares): all inside [0.989, 1.027] -->
+  <!-- m=3 coordinate points: lambda ~ 0.112, 0.140, 0.150 -->
+  <circle cx="117.2" cy="339.9" r="4.2" fill="#2563eb"/>
+  <circle cx="126.4" cy="345.5" r="4.2" fill="#2563eb"/>
+  <circle cx="129.8" cy="344.3" r="4.2" fill="#2563eb"/>
+  <rect x="113.5" y="337.0" width="7.4" height="7.4" fill="#0d9488"/>
+  <rect x="122.7" y="332.5" width="7.4" height="7.4" fill="#0d9488"/>
+  <rect x="126.1" y="340.3" width="7.4" height="7.4" fill="#0d9488"/>
+  <!-- m=2 coordinate points: lambda ~ 0.481, 0.491, 0.496 -->
+  <circle cx="239.5" cy="339.1" r="4.2" fill="#2563eb"/>
+  <circle cx="242.8" cy="343.4" r="4.2" fill="#2563eb"/>
+  <circle cx="244.3" cy="342.3" r="4.2" fill="#2563eb"/>
+  <rect x="235.8" y="333.7" width="7.4" height="7.4" fill="#0d9488"/>
+  <rect x="239.1" y="337.8" width="7.4" height="7.4" fill="#0d9488"/>
+  <rect x="240.6" y="338.8" width="7.4" height="7.4" fill="#0d9488"/>
+
+  <!-- random_negclosed (slate triangles): m=2 at ~1.005, m=3 depressed by {Q, R, -R} at 0.778, 0.892, 0.948 -->
+  <polygon points="109.7,414.6 113.9,422.0 105.5,422.0" fill="#64748b"/>
+  <polygon points="120.9,376.3 125.1,383.7 116.7,383.7" fill="#64748b"/>
+  <polygon points="129.8,357.6 134.0,365.0 125.6,365.0" fill="#64748b"/>
+  <polygon points="234.4,337.7 238.6,345.1 230.2,345.1" fill="#64748b"/>
+  <polygon points="241.5,338.2 245.7,345.6 237.3,345.6" fill="#64748b"/>
+  <polygon points="244.3,339.1 248.5,346.5 240.1,346.5" fill="#64748b"/>
+
+  <!-- Legend Panel A -->
+  <circle cx="92" cy="496" r="4" fill="#2563eb"/>
+  <text x="101" y="499" font-size="8.5" fill="#1e293b">x_interval (24/24 in +-2.7%)</text>
+  <rect x="236" y="492.3" width="7.4" height="7.4" fill="#0d9488"/>
+  <text x="248" y="499" font-size="8.5" fill="#1e293b">kummer_dickson (24/24 in +-2.7%)</text>
+  <polygon points="92,508 96,512 92,516 88,512" fill="#dc2626"/>
+  <text x="101" y="515" font-size="8.5" fill="#1e293b">sidon_bm oracle (0 collisions)</text>
+  <polygon points="240,508 244,515 236,515" fill="#64748b"/>
+  <text x="248" y="515" font-size="8.5" fill="#1e293b">random_negclosed ({Q,R,-R} dip at m=3)</text>
+
+  <!-- Panel B: Coordinate Tilt Gain G_hat & Quenched Poisson Convergence -->
+  <rect x="468" y="68" width="424" height="456" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="680" y="92" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#123d68">B. Cross-Math L1: Held-Out Coordinate Tilt Gain G_hat</text>
+  <text x="680" y="108" text-anchor="middle" font-size="9.5" fill="#64748b">Degree d in {1, 2, 3} polynomial/Legendre filters on disjoint x(Q) halves</text>
+
+  <!-- Top subplot B1: G_hat bars/lines from y=125 (G=3.5) to y=305 (G=0.8), scale 66.67 px/unit -->
+  <line x1="520" y1="125" x2="520" y2="305" stroke="#334155" stroke-width="1.2"/>
+  <line x1="520" y1="305" x2="868" y2="305" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- y=1.00 -> 305 - 0.20*66.67 = 291.7; y=1.10 -> 285.0; y=1.50 -> 258.3; y=2.50 -> 191.7; y=3.25 -> 141.7 -->
+  <line x1="520" y1="291.7" x2="868" y2="291.7" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="514" y="294.7" text-anchor="end" font-size="9" font-weight="bold" fill="#15803d">1.00</text>
+  <line x1="520" y1="258.3" x2="868" y2="258.3" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="514" y="261.3" text-anchor="end" font-size="9" fill="#b45309">1.50</text>
+  <text x="864" y="254.0" text-anchor="end" font-size="8.5" fill="#b45309">Breakthrough falsifier (G_hat &gt;= 1.50)</text>
+  <line x1="520" y1="191.7" x2="868" y2="191.7" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="514" y="194.7" text-anchor="end" font-size="9" fill="#475569">2.50</text>
+  <line x1="520" y1="141.7" x2="868" y2="141.7" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="514" y="144.7" text-anchor="end" font-size="9" fill="#475569">3.25</text>
+
+  <!-- Prime columns at x = 585 (p=4099), 695 (p=16411), 805 (p=65537) -->
+  <text x="585" y="319" text-anchor="middle" font-size="9" fill="#1e293b">p = 4099</text>
+  <text x="695" y="319" text-anchor="middle" font-size="9" fill="#1e293b">p = 16411</text>
+  <text x="805" y="319" text-anchor="middle" font-size="9" fill="#1e293b">p = 65537</text>
+
+  <!-- Calibrated planted_x_oracle G_hat(3) ~ 3.23, 3.21, 3.20 -->
+  <polyline fill="none" stroke="#7c3aed" stroke-width="2.0" points="585,143.1 695,144.6 805,144.7"/>
+  <circle cx="585" cy="143.1" r="4.3" fill="#7c3aed"/>
+  <circle cx="695" cy="144.6" r="4.3" fill="#7c3aed"/>
+  <circle cx="805" cy="144.7" r="4.3" fill="#7c3aed"/>
+  <text x="695" y="135" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">planted_x_oracle calibration (G_hat = 3.20..3.26)</text>
+
+  <!-- Coordinate bases max G_hat: 1.0099, 1.0006, 1.0009 (all flat on 1.00!) -->
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="585,291.0 695,291.6 805,291.6"/>
+  <circle cx="585" cy="291.0" r="4.0" fill="#2563eb"/>
+  <circle cx="695" cy="291.6" r="4.0" fill="#2563eb"/>
+  <circle cx="805" cy="291.6" r="4.0" fill="#2563eb"/>
+  <rect x="581.5" y="287.4" width="7" height="7" fill="#0d9488"/>
+  <rect x="691.5" y="288.1" width="7" height="7" fill="#0d9488"/>
+  <rect x="801.5" y="288.0" width="7" height="7" fill="#0d9488"/>
+  <text x="695" y="281.5" text-anchor="middle" font-size="8.5" fill="#1e40af">All 48 genuine cells: max G_hat = 1.0099 (&lt; 1.10 gate)</text>
+
+  <!-- Bottom subplot B2: TV(N_3, Poisson(lambda)) decay with p (y=355 -> 0.04, y=475 -> 0.00, scale 3000 px/unit) -->
+  <text x="680" y="344" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#155e75">Quenched m = 3 Total Variation Distance TV(N_3, Poisson(lambda))</text>
+  <line x1="520" y1="355" x2="520" y2="475" stroke="#334155" stroke-width="1.2"/>
+  <line x1="520" y1="475" x2="868" y2="475" stroke="#334155" stroke-width="1.2"/>
+
+  <line x1="520" y1="355" x2="868" y2="355" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <text x="514" y="358" text-anchor="end" font-size="9" fill="#dc2626">0.040</text>
+  <text x="864" y="366" text-anchor="end" font-size="8.5" fill="#dc2626">P2 gate (TV &lt;= 0.040)</text>
+  <line x1="520" y1="415" x2="868" y2="415" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="514" y="418" text-anchor="end" font-size="9" fill="#475569">0.020</text>
+  <text x="514" y="478" text-anchor="end" font-size="9" fill="#475569">0.000</text>
+
+  <!-- random_negclosed m=3 TV: 0.0251, 0.0140, 0.0079 -->
+  <polyline fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="3,2" points="585,399.7 695,433.0 805,451.3"/>
+  <polygon points="585,396 589,403 581,403" fill="#64748b"/>
+  <polygon points="695,429 699,436 691,436" fill="#64748b"/>
+  <polygon points="805,447 809,454 801,454" fill="#64748b"/>
+
+  <!-- x_interval m=3 TV: 0.0023, 0.0015, 0.0005 -->
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.0" points="585,468.1 695,470.5 805,473.5"/>
+  <circle cx="585" cy="468.1" r="3.8" fill="#2563eb"/>
+  <circle cx="695" cy="470.5" r="3.8" fill="#2563eb"/>
+  <circle cx="805" cy="473.5" r="3.8" fill="#2563eb"/>
+
+  <!-- kummer_dickson m=3 TV: 0.0022, 0.0058, 0.0001 -->
+  <polyline fill="none" stroke="#0d9488" stroke-width="2.0" points="585,468.4 695,457.6 805,474.7"/>
+  <rect x="581.5" y="464.9" width="7" height="7" fill="#0d9488"/>
+  <rect x="691.5" y="454.1" width="7" height="7" fill="#0d9488"/>
+  <rect x="801.5" y="471.2" width="7" height="7" fill="#0d9488"/>
+
+  <text x="585" y="490" text-anchor="middle" font-size="9" fill="#1e293b">p = 4099</text>
+  <text x="695" y="490" text-anchor="middle" font-size="9" fill="#1e293b">p = 16411</text>
+  <text x="805" y="490" text-anchor="middle" font-size="9" fill="#1e293b">p = 65537</text>
+  <text x="680" y="512" text-anchor="middle" font-size="8.5" fill="#334155">Coordinate TV(N_3, Poi) = 0.000045..0.0069; Otto H1 &amp; H2 corroborated (66/66 runs)</text>
+</svg>

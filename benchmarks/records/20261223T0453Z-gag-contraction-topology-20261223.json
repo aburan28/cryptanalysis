@@ -1,0 +1,116 @@
+{
+  "branch": "research/prime-gag-contraction-topology-20261223",
+  "closed_utc": "2026-12-23T04:59:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_gag_contraction_topology_20261223/native/target/release/gag_contraction_topology",
+        "--out",
+        "research/prime_field_gag_contraction_topology_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T04:53:51+00:00",
+      "wall_s": 60.076
+    }
+  ],
+  "commit": "35ae1905cf716d0d84753f1d53b5462e71b3eaab",
+  "commit_dirty": true,
+  "created_utc": "2026-12-23T04:53:51+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0453Z-gag-contraction-topology-20261223",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "p16381_best_gag_f4_blind_dlp_mean_ops30",
+      "note": "Pooled Stream A+A' best cold GAG F4 ECDLP arm (gag_f4_ic_monolithic, m=3, |B|=8) mean ops30 at p=16381 (r=16361): 192,718,347.25 vs matched cyclefree_pollard_rho 30,285.00 (6,363.5x slower) and engineered_mitm 4,407.50 (43,725.1x slower) [pcc:unverified]",
+      "reference": 30285.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 192718347.25
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 30,
+      "name": "fp3_n3m3_mono_over_chain_total_f4_cells_ratio",
+      "note": "Mean total msolve F4 matrix-cell ratio (monolithic S_4 / chain) across 30 planted Weil-descended E(F_{p^3}) n=m=3 instances over p in {307, 1009, 4099} (range [0.10655, 0.11403], replicating atlas 0.110x; peak cell ratio 0.17823; net wall ratio 0.34309) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.113419
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 24,
+      "name": "fp_m4_chain_over_mono_peak_f4_cells_ratio",
+      "note": "Pooled peak msolve F4 matrix-cell ratio (chain / monolithic S_5) on prime-field E(F_p) m=4 across p in {307, 1009, 4099, 16381} and |B| in {3, 4, 5} (monolithic S_5 is 301.36x larger due to degree-32 Macaulay overflow) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.003318
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 630,
+      "name": "msolve_enumeration_exact_matches",
+      "note": "Exact canonical lifted signed relation-set agreement between msolve 0.11.0 F4 presentations and group-law tuple enumeration across Panel 1 (480) and Panel 2 (150) (630/630 = 100.0%) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 630.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 710,
+      "name": "suite_wall_clock",
+      "note": "Full 710-run deterministic Panels 1+2+3 measurement suite wall-clock runtime (< 90 s budget) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 60.075
+    }
+  ],
+  "problem": "prime-ecdlp-gag-contraction-topology",
+  "raw": [
+    {
+      "bytes": 68464,
+      "path": "research/prime_field_gag_contraction_topology_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/34/34deb6d980043c364a6de5144dc2add572a31feaaf5aaf7a16783909f6b6398a",
+      "sha256": "34deb6d980043c364a6de5144dc2add572a31feaaf5aaf7a16783909f6b6398a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_gag_contraction_topology_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_gag_contraction_topology_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "gag-contraction-topology-20261223",
+  "status": "measured",
+  "summary": "Frozen falsifier NOT triggered (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): 710/710 runs in 60.075 s (630/630 exact msolve enumeration agreement, 80/80 verified blind ECDLP); Weil-descended E(F_{p^3}) n=m=3 monolithic S_4 uses 0.1134x total (0.1782x peak, 0.3431x net wall) F4 cells vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x); prime-field E(F_p) m=4 monolithic S_5 uses 301.36x MORE peak F4 cells than chain (tree 0.8555x); cold blind ECDLP at p=16381 is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than engineered_mitm [pcc:unverified]",
+  "validation": "research/prime_field_gag_contraction_topology_20261223/otto_lab/ledger.jsonl"
+}

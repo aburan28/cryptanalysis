@@ -1,0 +1,206 @@
+{
+  "curve_draws": 1,
+  "group": {
+    "factorization": [
+      {
+        "e": 1,
+        "q": "3"
+      },
+      {
+        "e": 1,
+        "q": "116959"
+      }
+    ],
+    "n": "350877",
+    "n_bits": 19,
+    "order": "2105262",
+    "order_bits": 22,
+    "order_phase": {
+      "annihilation_checks": 101,
+      "columns": 101,
+      "crt_primes": 9,
+      "group_ops": 3176,
+      "minors": 3,
+      "relations": 125,
+      "seconds": 0.327076263
+    },
+    "order_source": "relation lattice: gcd of sampled minors, checked to annihilate every factor-base place (a multiple of the exponent of <FB>, not #Jac)"
+  },
+  "group_ops_total": 599,
+  "index_calculus": {
+    "group_ops": 517,
+    "matches_planted": null,
+    "recovered": "171730",
+    "verified": true,
+    "via": "pohlig-hellman"
+  },
+  "instance": {
+    "d1": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          102,
+          48,
+          51
+        ],
+        [
+          0,
+          1,
+          0,
+          35,
+          75,
+          32
+        ],
+        [
+          0,
+          0,
+          1,
+          91,
+          5,
+          27
+        ]
+      ],
+      "mumford": {
+        "u": [
+          27,
+          31,
+          3,
+          1
+        ],
+        "v": [
+          97,
+          18,
+          88
+        ]
+      }
+    },
+    "d2": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          32,
+          84,
+          71
+        ],
+        [
+          0,
+          1,
+          0,
+          14,
+          89,
+          31
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          63,
+          23
+        ]
+      ],
+      "mumford": {
+        "u": [
+          30,
+          84,
+          92,
+          1
+        ],
+        "v": [
+          78,
+          11,
+          84
+        ]
+      }
+    },
+    "planted_k": null
+  },
+  "notes": [
+    "group order from the relation lattice: every factor-base place was checked to be killed by h, then the supplied D1 (h·D1 = 0 checked); N is the exact order of D1",
+    "Pohlig-Hellman over 2 prime power(s) of N",
+    "a digit solved by a sub-run counts that run's group_ops (factor base and relations, or rho's set-up and walk) in group_ops_here, the method's total and group_ops_total; the projections and BSGS are counted on the curve",
+    "the relations of the order phase are not reused by the Pohlig-Hellman sub-runs; its group operations are in group.order_phase, outside group_ops_total"
+  ],
+  "operation": "hec-run",
+  "pcc": "unverified",
+  "plan": null,
+  "pohlig_hellman": {
+    "bsgs_below": 16777216,
+    "note": "x mod q^e digit by digit in the subgroup of order q; CRT over the prime powers",
+    "subproblems": [
+      {
+        "digit": "1",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 3,
+        "q": "3",
+        "q_bits": 2,
+        "seconds": 0.000294855,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "54771",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 514,
+        "q": "116959",
+        "q_bits": 17,
+        "seconds": 0.034238376,
+        "solver": "bsgs",
+        "sub_run": null
+      }
+    ]
+  },
+  "rho": null,
+  "run_seed": 7,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 0.38824272,
+  "seed": 1,
+  "shape": {
+    "base_point": {
+      "arg": "62:0",
+      "projective": [
+        1,
+        0,
+        5
+      ]
+    },
+    "curve": "9*X^4 + 78*X^3Y + 59*X^3Z + 29*X^2Y^2 + 73*X^2YZ + 97*X^2Z^2 + 20*XY^3 + 49*XY^2Z + 7*XYZ^2 + 64*XZ^3 + 96*Y^4 + 15*Y^3Z + 8*Y^2Z^2 + 43*YZ^3 + 27*Z^4 = 0 over F_103 (working model 83*X^4 + 82*X^3Y + 88*X^3Z + 82*X^2Y^2 + 66*X^2YZ + 16*X^2Z^2 + 6*XY^3 + 39*XY^2Z + 43*XYZ^2 + 2*XZ^3 + 34*Y^4 + 89*Y^3Z + 4*Y^2Z^2 + 61*YZ^3 + 9*Z^4 = 0, Z = 0 free of rational points); base point P0 = (0, 102)",
+    "deg_f": 4,
+    "equation": "F(X, Y, Z) = 0, any smooth plane quartic (15 coefficients, no hyperflex needed): genus 3, non-hyperelliptic; any characteristic",
+    "ext_degree": 1,
+    "field": "F_103",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 4,
+    "model": "plane-quartic",
+    "modulus": null,
+    "p": 103,
+    "plane_quartic": true,
+    "q": "103",
+    "source": "custom"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "687d4258cde0547e0e91b6915852ec1f02109fe2cd3b426da53e3ba7c34b8be7",
+    "git_commit": "d1b74f521bcfaea24b90a1519ceec0da3aa0f7db",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

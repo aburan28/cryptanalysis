@@ -1,0 +1,34 @@
+[check] stable-syntheme table verified: True; Burnside sum = 720 (= 720)
+
+########## q = 3 ##########
+curve classes (complete enumeration): 69
+[V] LMFDB per-class curve counts match EXACTLY (sign 1)
+[V] LMFDB per-class curve counts match EXACTLY (sign -1)
+isogeny classes containing curves: 50
+directed kernel-edges: tier1=5, tier2=30, selfloops=15, delta0-kernels (non-Jacobian codomain: product or Weil restriction)=36, twist-ambiguous (a1=0 classes)=9
+anomalies: 0 []
+[check] reverse-edge consistency: 35/35
+[check] kernel accounting: unaccounted kernels = 40 (all should be delta=0, i.e. non-Jacobian codomains; total delta0 kernels = 36; negative accounting artifacts from ambiguity routing: 4)
+[prefer-nonselfloop] classes: 50; connected by (2,2) alone: 39 (78.0%); worst class Weil=[-2, 6]: 2 curves, 2 components (largest 1)
+[prefer-selfloop] classes: 50; connected by (2,2) alone: 37 (74.0%); worst class Weil=[-2, 6]: 2 curves, 2 components (largest 1)
+  connected fraction by class size (prefer-nonselfloop policy):
+  size 1   : 31/31 connected (100%)
+  size 2-3 : 8/19 connected (42%)
+
+########## q = 5 ##########
+curve classes (complete enumeration): 285
+[V] LMFDB per-class curve counts match EXACTLY (sign 1)
+[V] LMFDB per-class curve counts match EXACTLY (sign -1)
+isogeny classes containing curves: 115
+directed kernel-edges: tier1=29, tier2=170, selfloops=47, delta0-kernels (non-Jacobian codomain: product or Weil restriction)=88, twist-ambiguous (a1=0 classes)=63
+anomalies: 0 []
+[check] reverse-edge consistency: 195/199
+[check] kernel accounting: unaccounted kernels = 103 (all should be delta=0, i.e. non-Jacobian codomains; total delta0 kernels = 88; negative accounting artifacts from ambiguity routing: 19)
+[prefer-nonselfloop] classes: 115; connected by (2,2) alone: 53 (46.1%); worst class Weil=[-1, 3]: 5 curves, 5 components (largest 1)
+[prefer-selfloop] classes: 115; connected by (2,2) alone: 52 (45.2%); worst class Weil=[-1, 3]: 5 curves, 5 components (largest 1)
+  connected fraction by class size (prefer-nonselfloop policy):
+  size 1   : 34/34 connected (100%)
+  size 2-3 : 15/55 connected (27%)
+  size 4-8 : 4/26 connected (15%)
+
+[done] taskB v3
