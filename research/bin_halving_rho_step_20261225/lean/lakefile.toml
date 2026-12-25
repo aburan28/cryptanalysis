@@ -1,5 +1,0 @@
-name = "bin_halving_rho_step"
-defaultTargets = ["BinHalvingRhoStep"]
-
-[[lean_lib]]
-name = "BinHalvingRhoStep"
