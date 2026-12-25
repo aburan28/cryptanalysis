@@ -1,0 +1,46 @@
+{
+  "study_id": "PRIME-HGJ-BCJ-REPRESENTATION-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T19:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255304,
+  "streams": {
+    "panel1_subset_sum_instances": 202612255311,
+    "panel1_hgj_trials": 202612255312,
+    "panel1_bcj_trials": 202612255313,
+    "panel2_smooth_curves": 202612255321,
+    "panel2_smooth_targets": 202612255322,
+    "panel2_prime_curves": 202612255323,
+    "panel2_prime_targets": 202612255324,
+    "panel2_rep_audit": 202612255325,
+    "panel2_nonhom_solver": 202612255326,
+    "panel2_rho_walks": 202612255327
+  },
+  "panel1_params": {
+    "bit_lengths": [16, 20, 24, 28],
+    "instances_per_bit": 16,
+    "max_outer_trials": 512,
+    "solvers": ["mitm", "hgj_01", "bcj_signed"]
+  },
+  "panel2_smooth_params": {
+    "cofactors": [16, 32, 64, 128],
+    "curves_per_cofactor": 2,
+    "prime_subgroup_bits": 14,
+    "targets_per_curve": 4,
+    "reps_per_target": 512
+  },
+  "panel2_prime_schedule": {
+    "generic": [14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 21, 22],
+    "j0": [14, 15, 16, 17, 18, 19, 20, 21, 22]
+  },
+  "panel2_prime_params": {
+    "filters": ["mod_M_x", "interval_x", "hash_prefix_x", "legendre_sign_bucket"],
+    "filter_factors_r": [4, 8, 16, 32, 64],
+    "rep_families": ["hgj_01", "bcj_signed"],
+    "audit_reps_per_curve_family": 2048,
+    "e2e_targets_per_curve": 4,
+    "e2e_fixed_r": 8,
+    "rho_walk_width": 16,
+    "rho_max_restarts": 16
+  }
+}
