@@ -59,9 +59,12 @@ as `Q = kP` on the exact curve.
 - **Observed:** The retained cold full-rank experiment explicitly concludes
   that its toy-curve controls do not supply n=131 relation yield, rank, target
   descent, or an end-to-end attack. [pcc:unverified]
-- **Derived or proved:** No impossibility theorem is established. The counting
-  ceiling applies only to the frozen weight-two base, the three-summand model,
-  and uniformly distributed nonzero subgroup targets.
+- **Derived or proved:** No impossibility theorem is established. Each counting
+  ceiling applies only to its stated base family, summand count, and uniformly
+  distributed subgroup targets. In particular, the weight-at-most-four
+  five-summand ceiling of `0.01216` does not exclude a useful collector with
+  lower per-query cost; its actual base size, yield, and query cost remain
+  unknown. [pcc:unverified]
 - **Suspected explanation:** The frozen base is too sparse for practical random
   relation production. A wider or differently structured base may improve
   yield, but its decomposition cost and linear-algebra size may erase that gain.
