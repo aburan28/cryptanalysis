@@ -115,6 +115,12 @@ Sampling and storing the base, as well as drawing the thinning, cost
 set `q`, since `N/p^g=1+o(1)`. This is an existence/supply calculation,
 not an inversion-cost bound or a benchmark. [pcc:unverified]
 
+The independently sampled base can be conditioned to have distinct points:
+the probability of a duplicate is `O(B^2/p)=o(1)`. On a hyperelliptic curve,
+the same estimate excludes two sampled points with the same abscissa, so the
+distinct-root factor encoding loses only `o(1)` probability. The analogous
+statement holds for any fixed-degree map to `P^1`. [pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
