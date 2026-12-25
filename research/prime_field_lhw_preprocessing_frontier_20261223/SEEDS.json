@@ -1,0 +1,43 @@
+{
+  "experiment": "LHW-PREPROCESSING-FRONTIER-20261223",
+  "atlas_lead": "LEAD-RHO-lhw-preprocessing-frontier",
+  "idea_ref": "IDEA-20260930-79abd9",
+  "curve": {
+    "label": "mersenne61_ord",
+    "p": "2305843009213693951",
+    "a": "2305843009213693948",
+    "b": "111",
+    "n": "2305843010818082053",
+    "j_invariant": "1616729741622916372",
+    "gx": "1",
+    "gy": "509478702933351334"
+  },
+  "regimes": [
+    {"m": 32, "w": 4, "universe_size": 35960},
+    {"m": 32, "w": 5, "universe_size": 201376},
+    {"m": 32, "w": 6, "universe_size": 906192},
+    {"m": 40, "w": 4, "universe_size": 91390},
+    {"m": 40, "w": 5, "universe_size": 658008},
+    {"m": 40, "w": 6, "universe_size": 3838380}
+  ],
+  "storage_budgets_s": [64, 256, 1024, 4096],
+  "arms": [
+    "coppersmith_split_advice",
+    "weight_restricted_bl_dp",
+    "randomized_perm_split_advice",
+    "online_coppersmith_babystep_no_precomp"
+  ],
+  "n_targets_per_cell": 32,
+  "batch_width_w": 64,
+  "bl_dp_bits": 1,
+  "bl_max_chain": 16,
+  "bl_online_walk_cap": 4096,
+  "inv_weight_ops30": 30,
+  "seeds": {
+    "advice_masks_seed": 2026122301,
+    "bl_offline_seed": 2026122302,
+    "online_fallback_seed": 2026122303,
+    "stream_a_targets_seed": 2026122311,
+    "stream_a_prime_targets_seed": 2026122322
+  }
+}

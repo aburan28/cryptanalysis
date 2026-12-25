@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="820" height="340" fill="#ffffff"/>
+  <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">L5 Box Transport: Cyclic W1-Interval Cover Ratio c1(S) = cov(X(S), W1) / B</text>
+  <text x="410" y="40" text-anchor="middle" font-size="10" fill="#475569">Ordinary prime-order curves y^2 = x^3 + 3x + b over F_p (W1 = floor(p^(1/3)), [pcc:unverified])</text>
+
+  <!-- Plot area: x in [70, 790], y in [60, 275] -->
+  <!-- y=1.0 -> 65, y=0.0 -> 275 (scale: 210 px per 1.0) -->
+  <rect x="70" y="65" width="720" height="210" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Horizontal gridlines -->
+  <line x1="70" y1="65" x2="790" y2="65" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="69" text-anchor="end" font-size="10" fill="#334155">1.00</text>
+
+  <line x1="70" y1="107" x2="790" y2="107" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="111" text-anchor="end" font-size="10" fill="#334155">0.80</text>
+
+  <line x1="70" y1="149" x2="790" y2="149" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="153" text-anchor="end" font-size="10" fill="#334155">0.60</text>
+
+  <!-- P1 threshold at 0.50: y = 275 - 0.50*210 = 170 -->
+  <line x1="70" y1="170" x2="790" y2="170" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="784" y="165" text-anchor="end" font-size="9.5" font-weight="bold" fill="#0369a1">P1 floor: c1 = 0.50</text>
+
+  <line x1="70" y1="191" x2="790" y2="191" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="195" text-anchor="end" font-size="10" fill="#334155">0.40</text>
+
+  <line x1="70" y1="233" x2="790" y2="233" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="237" text-anchor="end" font-size="10" fill="#334155">0.20</text>
+
+  <!-- Falsifier line at 0.10: y = 275 - 0.10*210 = 254 -->
+  <line x1="70" y1="254" x2="790" y2="254" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="784" y="249" text-anchor="end" font-size="9.5" font-weight="bold" fill="#b91c1c">Falsifier: c1 &lt;= 0.10 (not fired)</text>
+
+  <text x="62" y="279" text-anchor="end" font-size="10" fill="#334155">0.00</text>
+  <text x="20" y="170" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a" transform="rotate(-90 20 170)">Cover ratio c1(S)</text>
+
+  <!-- Group 1: p = 100003 (center x = 190) -->
+  <!-- Bars width=28, gap=6: random(116), small_x(150), null(184), null_aa(218), identity(252) -->
+  <!-- p=100003: rand med 0.9762 (y=70.0, h=205.0), min 0.9048 (y=85.0) -->
+  <rect x="110" y="70.0" width="26" height="205.0" fill="#2563eb" rx="2"/>
+  <line x1="115" y1="85.0" x2="131" y2="85.0" stroke="#0f172a" stroke-width="2"/>
+  <!-- small_x med 0.9524 (y=75.0, h=200.0), min 0.9048 (y=85.0) -->
+  <rect x="142" y="75.0" width="26" height="200.0" fill="#7c3aed" rx="2"/>
+  <line x1="147" y1="85.0" x2="163" y2="85.0" stroke="#0f172a" stroke-width="2"/>
+  <!-- null med 0.9762 (y=70.0, h=205.0), min 0.9286 (y=80.0) -->
+  <rect x="174" y="70.0" width="26" height="205.0" fill="#64748b" rx="2"/>
+  <line x1="179" y1="80.0" x2="195" y2="80.0" stroke="#0f172a" stroke-width="2"/>
+  <!-- null_aa med 0.9762 (y=70.0, h=205.0) -->
+  <rect x="206" y="70.0" width="26" height="205.0" fill="#94a3b8" rx="2"/>
+  <!-- identity c1 0.0238 (y=270.0, h=5.0) -->
+  <rect x="238" y="270.0" width="26" height="5.0" fill="#16a34a" rx="1"/>
+  <text x="187" y="294" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">p = 100,003</text>
+  <text x="187" y="307" text-anchor="middle" font-size="9" fill="#475569">b=13, B=42, W1=46</text>
+
+  <!-- Group 2: p = 131071 (center x = 430) -->
+  <!-- rand med 1.0000 (y=65.0, h=210.0), min 0.9048 (y=85.0) -->
+  <rect x="350" y="65.0" width="26" height="210.0" fill="#2563eb" rx="2"/>
+  <line x1="355" y1="85.0" x2="371" y2="85.0" stroke="#0f172a" stroke-width="2"/>
+  <!-- small_x med 0.9762 (y=70.0, h=205.0), min 0.9286 (y=80.0) -->
+  <rect x="382" y="70.0" width="26" height="205.0" fill="#7c3aed" rx="2"/>
+  <line x1="387" y1="80.0" x2="403" y2="80.0" stroke="#0f172a" stroke-width="2"/>
+  <!-- null med 0.9762 (y=70.0, h=205.0), min 0.8810 (y=90.0) -->
+  <rect x="414" y="70.0" width="26" height="205.0" fill="#64748b" rx="2"/>
+  <line x1="419" y1="90.0" x2="435" y2="90.0" stroke="#0f172a" stroke-width="2"/>
+  <!-- null_aa med 0.9762 (y=70.0, h=205.0) -->
+  <rect x="446" y="70.0" width="26" height="205.0" fill="#94a3b8" rx="2"/>
+  <!-- identity c1 0.0238 (y=270.0, h=5.0) -->
+  <rect x="478" y="270.0" width="26" height="5.0" fill="#16a34a" rx="1"/>
+  <text x="427" y="294" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">p = 131,071</text>
+  <text x="427" y="307" text-anchor="middle" font-size="9" fill="#475569">b=2, B=42, W1=50</text>
+
+  <!-- Group 3: p = 199999 (center x = 670) -->
+  <!-- rand med 0.9844 (y=68.3, h=206.7), min 0.9375 (y=78.1) -->
+  <rect x="590" y="68.3" width="26" height="206.7" fill="#2563eb" rx="2"/>
+  <line x1="595" y1="78.1" x2="611" y2="78.1" stroke="#0f172a" stroke-width="2"/>
+  <!-- small_x med 0.9688 (y=71.6, h=203.4), min 0.9219 (y=81.4) -->
+  <rect x="622" y="71.6" width="26" height="203.4" fill="#7c3aed" rx="2"/>
+  <line x1="627" y1="81.4" x2="643" y2="81.4" stroke="#0f172a" stroke-width="2"/>
+  <!-- null med 0.9844 (y=68.3, h=206.7), min 0.9063 (y=84.7) -->
+  <rect x="654" y="68.3" width="26" height="206.7" fill="#64748b" rx="2"/>
+  <line x1="659" y1="84.7" x2="675" y2="84.7" stroke="#0f172a" stroke-width="2"/>
+  <!-- null_aa med 0.9844 (y=68.3, h=206.7) -->
+  <rect x="686" y="68.3" width="26" height="206.7" fill="#94a3b8" rx="2"/>
+  <!-- identity c1 0.0156 (y=271.7, h=3.3) -->
+  <rect x="718" y="271.7" width="26" height="3.3" fill="#16a34a" rx="1"/>
+  <text x="667" y="294" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">p = 199,999</text>
+  <text x="667" y="307" text-anchor="middle" font-size="9" fill="#475569">b=11, B=64, W1=58</text>
+
+  <!-- Legend -->
+  <rect x="82" y="320" width="12" height="10" fill="#2563eb" rx="1"/>
+  <text x="98" y="329" font-size="9.5" fill="#1e293b">Random S (N=200)</text>
+
+  <rect x="208" y="320" width="12" height="10" fill="#7c3aed" rx="1"/>
+  <text x="224" y="329" font-size="9.5" fill="#1e293b">Small-x S (N=20)</text>
+
+  <rect x="330" y="320" width="12" height="10" fill="#64748b" rx="1"/>
+  <text x="346" y="329" font-size="9.5" fill="#1e293b">Random-subset null (N=200)</text>
+
+  <rect x="502" y="320" width="12" height="10" fill="#94a3b8" rx="1"/>
+  <text x="518" y="329" font-size="9.5" fill="#1e293b">A/A null (N=200)</text>
+
+  <rect x="620" y="320" width="12" height="10" fill="#16a34a" rx="1"/>
+  <text x="636" y="329" font-size="9.5" fill="#1e293b">Identity S=O control</text>
+
+  <line x1="744" y1="325" x2="758" y2="325" stroke="#0f172a" stroke-width="2"/>
+  <text x="762" y="329" font-size="9.5" fill="#1e293b">Min</text>
+</svg>

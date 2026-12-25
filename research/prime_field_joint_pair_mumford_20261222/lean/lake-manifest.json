@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "joint_pair_mumford_projection",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

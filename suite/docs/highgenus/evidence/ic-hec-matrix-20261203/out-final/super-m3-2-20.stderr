@@ -1,0 +1,27 @@
+  superelliptic  g=2   skipped: usage: need m, n >= 2 with gcd(m, n) = 1 (m=3, n=3)
+  superelliptic  g=3   p=313 N=17 bits  B=1 |FB|=324 lines trials=490 verified=true (0.76s)
+  superelliptic  g=4   p=61 N=18 bits  B=1 |FB|=30 walk  trials=8570 verified=true (5.44s)
+  superelliptic  g=5   skipped: usage: need m, n >= 2 with gcd(m, n) = 1 (m=3, n=6)
+  superelliptic  g=6   p=43 N=28 bits  B=1 |FB|=66 lines trials=1141 verified=true (3.36s)
+  superelliptic  g=7   p=73 N=21 bits  B=2 |FB|=2836 lines trials=15018 verified=true (5.75s)
+  superelliptic  g=8   skipped: usage: need m, n >= 2 with gcd(m, n) = 1 (m=3, n=9)
+  superelliptic  g=9   p=5 N=14 bits  B=3 |FB|=52 walk  trials=6586 verified=true (22.59s)
+                       order phase: 2.00s, 2563 group ops, 721469 mulmods mod the CRT primes
+  superelliptic  g=10  p=5 N=18 bits  B=3 |FB|=51 walk  trials=36717 verified=true (32.82s)
+                       order phase: 4.47s, 3393 group ops, 733061 mulmods mod the CRT primes
+  superelliptic  g=11  skipped: usage: need m, n >= 2 with gcd(m, n) = 1 (m=3, n=12)
+  superelliptic  g=12  p=5 N=17 bits  B=3 |FB|=55 walk  trials=53485 verified=true (13.26s)
+                       order phase: 6.79s, 5956 group ops, 865012 mulmods mod the CRT primes
+  superelliptic  g=13  p=5 N=16 bits  B=3 |FB|=57 walk  trials=28338 verified=true (42.75s)
+                       order phase: 13.04s, 8728 group ops, 1156507 mulmods mod the CRT primes
+  superelliptic  g=14  skipped: usage: need m, n >= 2 with gcd(m, n) = 1 (m=3, n=15)
+  superelliptic  g=15  p=5 N=25 bits  B=4 |FB|=189 walk  trials=2524 verified=true (26.19s)
+                       order phase: 17.18s, 9361 group ops, 2909387 mulmods mod the CRT primes
+  superelliptic  g=16  p=5 N=37 bits  B=4 |FB|=222 walk  trials=46448 verified=true (59.06s)
+                       order phase: 37.67s, 16083 group ops, 14924375 mulmods mod the CRT primes
+  superelliptic  g=17  skipped: usage: need m, n >= 2 with gcd(m, n) = 1 (m=3, n=18)
+  superelliptic  g=18  p=5 N=16 bits  B=4 |FB|=195 walk  trials=141951 verified=true (182.22s)
+                       order phase: 159.77s, 76284 group ops, 26822365 mulmods mod the CRT primes
+  superelliptic  g=19  p=5 N=32 bits  B=4 |FB|=196 walk  trials=109786 verified=true (101.43s)
+                       order phase: 77.92s, 44726 group ops, 23699104 mulmods mod the CRT primes
+  superelliptic  g=20  skipped: usage: need m, n >= 2 with gcd(m, n) = 1 (m=3, n=21)

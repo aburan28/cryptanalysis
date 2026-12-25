@@ -1,0 +1,10 @@
+{
+  "name": "weight_v1",
+  "level": "key",
+  "description": "Weight structure of the private scalar d in the curve width W: NAF weight as a rounded z-score (uniform W-bit scalars: mean W/3, variance 2W/27), whether the NAF weight is below W/4 (the scalars Bouncy Castle's ECKeyPairGenerator rejects, minWeight = bitLength >>> 2), and the Hamming weight as a rounded z-score (mean W/2, variance W/4). For W = 256, W/4 = 64 lies 4.9 standard deviations below the NAF mean, so the rejection removes about 5e-7 of the scalars: this transformation is expected to see nothing, and measures that.",
+  "features": [
+    {"name": "naf_z", "fn": "naf_z", "input": "d", "cap": 4},
+    {"name": "naf_low", "fn": "naf_low", "input": "d"},
+    {"name": "hamming_z", "fn": "hamming_z", "input": "d", "cap": 4}
+  ]
+}

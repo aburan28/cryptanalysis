@@ -1,0 +1,247 @@
+schema: crypto.experiment/v1
+id: EXP-SEMAEV-SOLVING-DEGREE-LB-001
+experiment_tag: SEMAEV-SOLVING-DEGREE-LB-20261222
+version: 1
+title: "Prime-field Semaev point-decomposition Macaulay first-fall and F4 solving-degree lower-bound audit (unsym_semaev and sym_semaev vs Bardet-Faugere-Salvy semi_regular_random_ctrl and planted_syzygy_ctrl, closing LEAD-ICE-semaev-solver-degree-lower-bound)"
+status: completed
+owner: antigravity
+created: "2026-12-22"
+tags:
+  - prime-field-ecdlp
+  - semaev-summation-polynomials
+  - solving-degree-lower-bound
+  - semi-regular-degree
+  - macaulay-matrix-profiler
+  - elementary-symmetric-semaev
+  - groebner-f4-msolve
+  - lead-closure
+links:
+  atlas_lead: LEAD-ICE-semaev-solver-degree-lower-bound
+  protocol: research/prime_field_semaev_solving_degree_lb_20261222/PROTOCOL.md
+  predictions: research/prime_field_semaev_solving_degree_lb_20261222/PREDICTIONS.md
+  seeds: research/prime_field_semaev_solving_degree_lb_20261222/SEEDS.json
+  results: research/prime_field_semaev_solving_degree_lb_20261222/REPORT.md
+  prs:
+    - isogeny-labs/cryptanalysis#3402
+  prior_evidence:
+    - crypto:research/notes/index-calculus/PRIME_FIELD_IC_CLOSURE_20261112.md
+    - crypto:research/prime_field_ic_closure_20261112/finish/theorem/PROOF.md
+    - crypto:research/notes/index-calculus/RESEARCH_SYMMETRIZED_SEMAEV.md
+question:
+  summary: >-
+    Do prime-field Semaev point-decomposition polynomial systems — both unsymmetrized
+    (S_{m+1}(x_1, ..., x_m, x_R) = 0, M_B(x_1) = 0, ..., M_B(x_m) = 0) and elementary-symmetric
+    (Sym_m(e_1, ..., e_m; x_R) = 0, E_B^{(1)}(e) = ... = E_B^{(m)}(e) = 0) for factor-base size
+    d = |B| in {2..8} and arities m in {2, 3, 4} across ordinary (j != 0, 1728) and special CM
+    (j = 0, 1728) curves over 6 primes p in {4093, 6133, 8209, 12289, 16417, 28657} — exhibit ANY
+    non-trivial syzygy / first-fall or solving-degree drop below the Bardet-Faugere-Salvy
+    semi-regular degree d_{SR} and Macaulay bound d_{Mac} = deg_S + m(d - 1) - (m - 1), or do both
+    grow strictly linearly d_{solv} >= c_m * d matching semi_regular_random_ctrl?
+  questions:
+    - id: Q1
+      text: "Does d_{solv}(m, d) for unsym_semaev or sym_semaev achieve sub-linear OLS slope < 0.80 vs d across d = 3..8 at m = 3 or m = 4, or exhibit any sub-semi-regular degree drop below matched semi_regular_random_ctrl?"
+    - id: Q2
+      text: "What is the exact algebraic degree drop induced by elementary-symmetric reparameterization (x_1, ..., x_m) -> (e_1, ..., e_m), and are d_{FF}(m, d) and d_{solv}(m, d) invariant across ordinary (j != 0, 1728) vs CM (j = 0, 1728) curves, SAT vs UNSAT targets, and primes p?"
+    - id: Q3
+      text: "Does the planted curve-derived Riemann-Roch quadratic syzygy control (planted_syzygy_ctrl) trigger immediate non-trivial syzygy detection (d_{FF} <= 3 < d_{SR}) in the Rust Macaulay profiler and strict F4 solving-degree reduction in msolve?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Falsifier NOT triggered: sym_semaev matches semi_regular_random_ctrl with 0 degree drop across all 21 (m, d) cells (OLS slopes 1.000, 1.400, 2.000 at m = 2, 3, 4 across d = 3..8), while unsym_semaev has strictly higher solving degree (slopes >= 1.000..3.971 >> 0.80)."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Symmetrization collapses the summation generator's unweighted total degree from m * 2^{m-1} in {4, 12, 32} to 2^{m-1} in {2, 4, 8} while preserving factor-base degree d on E_B^{(1..m)}, after which sym_semaev behaves as a semi-regular sequence identically across ord, j = 0, j = 1728, SAT/UNSAT, and all 6 primes."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "planted_syzygy_ctrl triggers immediate non-trivial homogeneous syzygy detection at d_{FF} in {2, 3} << d_{SR} and drops msolve F4 d_{solv} strictly below d_{SR} across all m in {2, 3, 4} and d in {4..8} while preserving 100% SAT/UNSAT accuracy."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-semaev-solving-deg-lb-20261222
+  frozen:
+    - path: research/prime_field_semaev_solving_degree_lb_20261222/PROTOCOL.md
+      sha256: d1a893e8df426078d88b98fd3163a6a745d9a449db02619c3de034e279f2c1dd
+    - path: research/prime_field_semaev_solving_degree_lb_20261222/PREDICTIONS.md
+      sha256: 266297118d7f9e17015922865a6f634ac5dcc1aa8dd41cafeeed01e6ffa23dca
+    - path: research/prime_field_semaev_solving_degree_lb_20261222/SEEDS.json
+      sha256: 128c6c949f8e6d5c9d6e02254e176f6177a2a66c47fe51b2f1465cbc0fed289b
+paths:
+  root: research/prime_field_semaev_solving_degree_lb_20261222
+  out: research/prime_field_semaev_solving_degree_lb_20261222/results
+matrix:
+  axes:
+    p: [4093, 6133, 8209, 12289, 16417, 28657]
+    curve_class: [ord, j0, j1728]
+    m: [2, 3, 4]
+    d: [2, 3, 4, 5, 6, 7, 8]
+    regime: [SAT, UNSAT]
+    arm:
+      - unsym_semaev
+      - sym_semaev
+      - semi_regular_random_ctrl
+      - planted_syzygy_ctrl
+    stream: [A, A_prime]
+  id_template: "p{{p}}-{{curve_class}}-m{{m}}-d{{d}}-{{regime}}-{{arm}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_semaev_solving_degree_lb_20261222/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_semaev_solving_degree_lb_20261222/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_semaev_solving_degree_lb_20261222/native/target/release/semaev_solving_degree_lb
+      - --out
+      - research/prime_field_semaev_solving_degree_lb_20261222/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_semaev_solving_degree_lb_20261222/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.025
+metrics:
+  - id: exact-sat-unsat-consistency
+    kind: derived
+    unit: ratio
+    description: "Fraction of runs where algebraic evaluation + msolve SAT/UNSAT verdict exactly matches ground-truth curve decomposition status (required 1.0)."
+    primary: true
+  - id: macaulay-first-fall-deg
+    kind: counted
+    unit: degree
+    description: "Exact Macaulay first-fall degree d_{FF}(m, d) where homogeneous Macaulay matrix nullity first exceeds trivial Koszul syzygy rank."
+    primary: true
+  - id: f4-solving-deg
+    kind: counted
+    unit: degree
+    description: "Exact F4 solving degree d_{solv}(m, d) measured by msolve -v 2 --signature-f4 0."
+    primary: true
+  - id: ols-slope-dsolv-vs-d
+    kind: derived
+    unit: slope
+    description: "OLS linear slope cov(d, d_{solv}) / var(d) across d in {3, 4, 5, 6, 7, 8} (falsifier threshold < 0.80 at m = 3 or m = 4)."
+    primary: true
+  - id: sym-vs-semiregular-deg-drop
+    kind: derived
+    unit: degree
+    description: "Degree difference d_{solv}(semi_regular_random_ctrl) - d_{solv}(sym_semaev) (0 confirms zero non-trivial syzygy drop)."
+    primary: true
+  - id: max-f4-macaulay-cols
+    kind: counted
+    unit: cols
+    description: "Peak F4 Macaulay matrix column width reported by msolve -v 2."
+    primary: false
+outcome:
+  decision_rules:
+    - id: FALSIFIER-SUBLINEAR-SEMAEV-DEGREE
+      about: [Q1]
+      when: "unsym_semaev or sym_semaev achieves ols_slope_dsolv_vs_d < 0.80 across d = 3..8 at m = 3 or m = 4, OR sym_semaev achieves d_{solv}(sym_semaev) < d_{solv}(semi_regular_random_ctrl) across d = 3..8"
+      verdict: "falsifier-triggered (sub-linear or sub-semi-regular Semaev solving-degree drop discovered)"
+    - id: OBSTRUCTION-CONFIRMED-LEAD-CLOSED
+      about: [Q1, Q2, Q3]
+      when: "exact_sat_unsat_consistency == 1.0, planted_syzygy_ctrl achieves d_{FF} <= 3 < d_{SR} and d_{solv} < d_{SR}, sym_semaev matches semi_regular_random_ctrl with 0 degree drop and slopes >= 1.00 >> 0.80, and unsym_semaev grows linearly with slopes >= 1.00 >> 0.80"
+      verdict: "obstruction-confirmed (no sub-semi-regular syzygy drop exists in unsym_semaev or sym_semaev across ordinary or CM curves; solving degree grows strictly linearly in d = |B| and Macaulay width strictly exceeds MITM)"
+  invalidation:
+    - "Any SAT/UNSAT verification mismatch between ground-truth EC point addition and polynomial evaluation / msolve output."
+    - "Failure of planted_syzygy_ctrl to drop d_{FF} and d_{solv} below semi_regular_random_ctrl."
+    - "Any non-zero sorry or forbidden token in lean/SemaevSolvingDegreeLb.lean."
+  censoring:
+    - "Total measurement suite runtime exceeding 90 s."
+reporting:
+  results_file: research/prime_field_semaev_solving_degree_lb_20261222/REPORT.md
+  required_artifacts:
+    - research/prime_field_semaev_solving_degree_lb_20261222/results/measurements.json
+    - research/prime_field_semaev_solving_degree_lb_20261222/REPORT.md
+    - research/prime_field_semaev_solving_degree_lb_20261222/REPORT.svg
+    - research/prime_field_semaev_solving_degree_lb_20261222/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: completed
+  verdict: OBSTRUCTION-CONFIRMED-LEAD-CLOSED
+  falsifier_triggered: false
+  commit_1_freeze_sha: 0e5f124981e3af8b467068e6cec0f956f018cd83
+  commit_2_implement_sha: 6522bf452a790e85353fe0734833c14b3481b546
+  measurements_file: research/prime_field_semaev_solving_degree_lb_20261222/results/measurements.json
+  measurements_sha256: 7b739e5adc80d24174e8b0633b78ad45fc2386f66e44ff7c231f688671cc9521
+  benchrec_record: benchmarks/records/20261223T0236Z-semaev-solving-degree-lb-20261222.json
+  otto_ledger: research/prime_field_semaev_solving_degree_lb_20261222/otto_lab/ledger.jsonl
+  otto_entries: 18
+  lean_theorems: 39
+  lean_sorry_count: 0
+  summary_metrics:
+    total_runs: 2628
+    verified_runs: 2628
+    exact_sat_unsat_consistency: 1.0
+    sym_drop_below_semiregular_cells: 0
+    sym_prime_and_cm_curve_deviations: 0
+    planted_syzygy_detected_d4_to_8: "15/15"
+    elapsed_s: 52.6545
+    peak_rss_kb: 194476
+    ols_slopes_d3_to_8:
+      m2_unsym_semaev: 1.000000
+      m2_sym_semaev: 1.000000
+      m2_semi_regular_random_ctrl: 1.000000
+      m2_planted_syzygy_ctrl: 1.000000
+      m3_unsym_semaev: 1.742857
+      m3_sym_semaev: 1.457143
+      m3_semi_regular_random_ctrl: 1.457143
+      m3_planted_syzygy_ctrl: 1.000000
+      m4_unsym_semaev: 4.000000
+      m4_sym_semaev: 2.000000
+      m4_semi_regular_random_ctrl: 2.000000
+      m4_planted_syzygy_ctrl: 0.857143
+    d_solv_ladders_d2_to_8:
+      m2_unsym_semaev: [3, 5, 6, 7, 8, 9, 10]
+      m2_sym_semaev: [3, 4, 5, 6, 7, 8, 9]
+      m2_semi_regular_random_ctrl: [3, 4, 5, 6, 7, 8, 9]
+      m2_planted_syzygy_ctrl: [2, 3, 4, 5, 6, 7, 8]
+      m3_unsym_semaev: [4, 7, 10, 13, 14, 15, 16]
+      m3_sym_semaev: [4, 6, 7, 9, 10, 12, 13]
+      m3_semi_regular_random_ctrl: [4, 6, 7, 9, 10, 12, 13]
+      m3_planted_syzygy_ctrl: [4, 4, 5, 6, 7, 8, 9]
+      m4_unsym_semaev: [5, 9, 13, 17, 21, 25, 29]
+      m4_sym_semaev: [8, 9, 11, 13, 15, 17, 19]
+      m4_semi_regular_random_ctrl: [8, 9, 11, 13, 15, 17, 19]
+      m4_planted_syzygy_ctrl: [8, 8, 8, 8, 9, 11, 12]
+    d_ff_ladders_d2_to_8:
+      m2_sym_semaev: [3, 4, 5, 6, 7, 8, 9]
+      m3_sym_semaev: [4, 6, 7, 9, 10, 12, 13]
+      m4_sym_semaev: [8, 9, 11, 13, 15, 17, 19]
+      m4_planted_syzygy_ctrl: [3, 3, 3, 3, 3, 3, 3]
+  note: >-
+    All 2628/2628 dual Macaulay+msolve F4 runs verified 100% SAT/UNSAT exactness in 52.65 s [pcc:unverified].
+    Frozen falsifier NOT triggered (LEAD-ICE-semaev-solver-degree-lower-bound closed): sym_semaev
+    matches matched Bardet-Faugere-Salvy semi_regular_random_ctrl identically (0 degree drop across
+    all 21 (m, d) cells and 0/792 deviations across ord, j=0, j=1728, SAT/UNSAT, and 6 primes) with
+    strictly linear OLS slopes 1.000, 1.457, and 2.000 >> 0.80 at m=2,3,4, while quotient-reduced
+    unsym_semaev scales with slopes 1.000, 1.743, and 4.000 >> 0.80 and planted_syzygy_ctrl drops
+    d_FF to 2..3 (15/15 cells detected) [pcc:unverified].

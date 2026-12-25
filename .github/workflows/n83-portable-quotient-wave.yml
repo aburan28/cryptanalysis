@@ -1,0 +1,42 @@
+name: n83 portable quotient wave
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/n83-portable-quotient-wave.yml"
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  grouped-wave:
+    # Run 36684977689 is terminal. Its four successful receipts are archived;
+    # the remaining four jobs were cancelled before steps. Never repeat the
+    # frozen intervals on later PR synchronizations.
+    if: false
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        query_start:
+          - "2147483648"
+          - "2684354560"
+          - "3221225472"
+          - "3758096384"
+          - "4294967296"
+          - "4831838208"
+          - "5368709120"
+          - "5905580032"
+    uses: ./.github/workflows/n83-portable-quotient-segment.yml
+    with:
+      query_start: ${{ matrix.query_start }}
+      query_reps_log2: "29"
+      from_wave: true
