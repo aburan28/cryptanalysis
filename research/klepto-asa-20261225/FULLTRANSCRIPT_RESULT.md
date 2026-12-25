@@ -40,3 +40,14 @@ and a separate `shasum -a 256` invocation returned the frozen root
 `cmp -s` found the original and replay files byte-identical. This is
 deterministic replay by the same producer and executable, not independent
 verification of the ECDSA or Curve25519 arithmetic `[pcc:unverified]`.
+
+## OpenSSL signature check, 2026-12-25T16:14:01Z
+
+The separate Rust driver and command were pushed at `6122063a86` before
+execution. It checked the raw JSON against the frozen root, converted each
+pair to DER, and invoked OpenSSL 4.1.0 `dgst -sha256` with the secp256k1
+public point and frozen message. OpenSSL accepted all 300 signatures (150
+per arm) and rejected one deliberately corrupted signature. This is an
+independent backend check of ECDSA signature validity, not of Elligator
+inversion, DH agreement, GF(2) recovery, timing, or owner-known-key stealth
+`[pcc:unverified]`.
