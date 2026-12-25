@@ -1701,6 +1701,30 @@ would cost `p^o(1)` at the stated schedule. Constructing the
 determinant circuit or evaluating one Boolean assignment does
 not provide that solver. [pcc:unverified]
 
+An **implicit singular-sum output** still permits cheap witness
+extraction. For a regular witness `S`, suppose
+`rank E_S=d-1`. Factor `E_S=A*B` with `A` of full column
+rank `d-1` and `B` of full row rank `d-1`. Then
+
+`G(S)=B^T*(A^T diag(omega_i) A)*B`.
+
+The middle `(d-1) x (d-1)` determinant is a nonzero
+degree-`d-1` polynomial in the weights by Cauchy--Binet.
+With probability at least `1-(d-1)/Q`, it is invertible;
+then `rank G(S)=d-1` and `ker G(S)=ker E_S`. From the
+matrix sum `z(S)` alone, reconstruct `G`, compute its one-line
+kernel section `s`, and scan the `K` evaluation rows for
+zeros. Since `s` has divisor degree `m` and already vanishes
+at the `m` distinct points of `S`, the scan returns exactly
+`S`. This takes `d^(O(1))+O(Kd)=p^o(1)` operations, followed
+by direct Jacobian verification. A false singular matrix is
+rejected if the scan and class check fail. Thus a future
+implicit list-merger need not retain a subset decomposition
+for its **successful output**, provided it really reaches an
+`m`-subset sum on `Delta=0`. It still must find such a sum
+and certify empty targets within the total budget.
+[pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
