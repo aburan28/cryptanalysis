@@ -77,4 +77,3 @@ def generator(op,a,b):
         y=op.sqrt(rhs(op,x,a,b))
         if y is not None and y!=0:return x,min(y,op.p-y)
     raise AssertionError('no generator')
-
