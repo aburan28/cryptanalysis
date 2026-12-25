@@ -169,6 +169,15 @@ as `Q = kP` on the exact curve.
   count and rank are zero. This is a solver/resource obstruction under that
   cap, not evidence that the target has no six-point decomposition or that
   the factor base is unsuitable. [pcc:unverified]
+- **Event-driven XOR on dual endpoints:** The same exact circuit passed a
+  constructed six-point control with independent signed-row replay and an
+  altered-target UNSAT check under original-row parity propagation. Across
+  eight fresh coordinate-only [ordinary branches](../suite/docs/ic/runs/ecc2k130-dual-event-20261225/RESULT.md),
+  last telemetry snapshots showed 3,636–4,866 completed conflicts within
+  60 seconds, yet every branch timed out without a model. Verified relation
+  yield and independent rank were zero. This indicates more bounded SAT
+  exploration, not an index-calculus relation oracle or a matched speedup;
+  solver time remains the observed bottleneck. [pcc:unverified]
 - **Karatsuba product resource gate:** An optional exact GF(2^131) Boolean
   product uses 2,699 coefficient ANDs instead of 17,161, and passed four
   true-product SAT / flipped-output UNSAT pairs. The standalone gadget
