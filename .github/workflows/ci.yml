@@ -148,8 +148,8 @@ jobs:
 
       - name: Install valgrind
         run: |
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends valgrind
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends valgrind
 
       - name: Configure and build
         run: |
@@ -243,7 +243,7 @@ jobs:
         # GCC 14 on declares numeric_limits<__float128> - a type NVPTX does
         # not have.  The script retries against older installed GCCs; this
         # makes sure one exists on the runner.
-        run: sudo apt-get install -y -q g++-13 || true
+        run: sudo apt-get -o DPkg::Lock::Timeout=300 install -y -q g++-13 || true
 
       - name: Compile the kernel for sm_70/80/89/90
         run: ./scripts/build_cuda_kernel.sh --fetch

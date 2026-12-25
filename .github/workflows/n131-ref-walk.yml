@@ -71,7 +71,7 @@ jobs:
         run: |
           rustc --version
           grep -m1 -o pclmulqdq /proc/cpuinfo
-          sudo apt-get update -q && sudo apt-get install -y -q valgrind
+          sudo apt-get -o DPkg::Lock::Timeout=300 update -q && sudo apt-get -o DPkg::Lock::Timeout=300 install -y -q valgrind
           valgrind --version
       - name: Exactness gate (must pass before timing)
         run: python3 run.py exact "$OUT"

@@ -28,8 +28,8 @@ jobs:
         run: python3 tools/artifacts/artifacts.py pull --jobs 16 experiments
       - name: Install Macaulay2 1.22
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends macaulay2 python3-numpy
+          sudo apt-get -o DPkg::Lock::Timeout=300 update -qq
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y -qq --no-install-recommends macaulay2 python3-numpy
           M2 --version
       - name: Generate paired saturated ideals and verify the Boolean chart
         run: |

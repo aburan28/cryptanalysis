@@ -48,8 +48,8 @@ jobs:
       - name: Linux dependencies and CPU library
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libm4ri-dev libpng-dev pkg-config clang
+          sudo apt-get -o DPkg::Lock::Timeout=300 update
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y libm4ri-dev libpng-dev pkg-config clang
           python experiments/groebner-perf-20260924/round10/build.py --cpu-only
       - name: Mac dependencies and Metal host compilation
         if: runner.os == 'macOS'
