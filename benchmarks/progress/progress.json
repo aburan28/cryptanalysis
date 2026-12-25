@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T2023Z-prime-dixon-resultant-semaev",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,206 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 45.67,
+      "latest": 45.67,
+      "latest_derived": {},
+      "metric": "m2_b16_dixon_over_mitm_fmul",
+      "points": [
+        {
+          "commit": "4701219ed5c2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2023Z-prime-dixon-resultant-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55A prime-field Dixon/Bezout resultant matrix elimination for Semaev S_3/S_4: 8/8 bidegree-(2,2) pos control (2815.6x wall vs msolve), 40/40 m=2 (13.9x cell cut vs msolve, 45.7x slower than MITM at B=16), 18/18 m=3 raw+sym (980.1x cell cut via symmetric Dixon, 85.9x..6097x slower than MITM at B=8), 112/112 verified W=16 Pollard rho (12..18b), and 60-theorem zero-dep Lean 4 v4.34.1 barrier proof",
+          "value": 45.67
+        }
+      ],
+      "problem": "ecdlp:prime-dixon-resultant-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.5405,
+      "latest": 2.5405,
+      "latest_derived": {
+        "value_over_reference": 2.541517
+      },
+      "metric": "m2_dixon_fmul_slope",
+      "points": [
+        {
+          "commit": "4701219ed5c2",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 2.541517
+          },
+          "n": null,
+          "record": "20261225T2023Z-prime-dixon-resultant-semaev",
+          "reference": 0.9996,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 55A prime-field Dixon/Bezout resultant matrix elimination for Semaev S_3/S_4: 8/8 bidegree-(2,2) pos control (2815.6x wall vs msolve), 40/40 m=2 (13.9x cell cut vs msolve, 45.7x slower than MITM at B=16), 18/18 m=3 raw+sym (980.1x cell cut via symmetric Dixon, 85.9x..6097x slower than MITM at B=8), 112/112 verified W=16 Pollard rho (12..18b), and 60-theorem zero-dep Lean 4 v4.34.1 barrier proof",
+          "value": 2.5405
+        }
+      ],
+      "problem": "ecdlp:prime-dixon-resultant-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 980.1,
+      "latest": 980.1,
+      "latest_derived": {},
+      "metric": "m3_b8_sym_cell_compression",
+      "points": [
+        {
+          "commit": "4701219ed5c2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2023Z-prime-dixon-resultant-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55A prime-field Dixon/Bezout resultant matrix elimination for Semaev S_3/S_4: 8/8 bidegree-(2,2) pos control (2815.6x wall vs msolve), 40/40 m=2 (13.9x cell cut vs msolve, 45.7x slower than MITM at B=16), 18/18 m=3 raw+sym (980.1x cell cut via symmetric Dixon, 85.9x..6097x slower than MITM at B=8), 112/112 verified W=16 Pollard rho (12..18b), and 60-theorem zero-dep Lean 4 v4.34.1 barrier proof",
+          "value": 980.1
+        }
+      ],
+      "problem": "ecdlp:prime-dixon-resultant-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 5.3372,
+      "latest": 5.3372,
+      "latest_derived": {
+        "value_over_reference": 3.086157
+      },
+      "metric": "m3_raw_dixon_fmul_slope",
+      "points": [
+        {
+          "commit": "4701219ed5c2",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 3.086157
+          },
+          "n": null,
+          "record": "20261225T2023Z-prime-dixon-resultant-semaev",
+          "reference": 1.7294,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 55A prime-field Dixon/Bezout resultant matrix elimination for Semaev S_3/S_4: 8/8 bidegree-(2,2) pos control (2815.6x wall vs msolve), 40/40 m=2 (13.9x cell cut vs msolve, 45.7x slower than MITM at B=16), 18/18 m=3 raw+sym (980.1x cell cut via symmetric Dixon, 85.9x..6097x slower than MITM at B=8), 112/112 verified W=16 Pollard rho (12..18b), and 60-theorem zero-dep Lean 4 v4.34.1 barrier proof",
+          "value": 5.3372
+        }
+      ],
+      "problem": "ecdlp:prime-dixon-resultant-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 4.9568,
+      "latest": 4.9568,
+      "latest_derived": {
+        "value_over_reference": 2.866196
+      },
+      "metric": "m3_sym_dixon_fmul_slope",
+      "points": [
+        {
+          "commit": "4701219ed5c2",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 2.866196
+          },
+          "n": null,
+          "record": "20261225T2023Z-prime-dixon-resultant-semaev",
+          "reference": 1.7294,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 55A prime-field Dixon/Bezout resultant matrix elimination for Semaev S_3/S_4: 8/8 bidegree-(2,2) pos control (2815.6x wall vs msolve), 40/40 m=2 (13.9x cell cut vs msolve, 45.7x slower than MITM at B=16), 18/18 m=3 raw+sym (980.1x cell cut via symmetric Dixon, 85.9x..6097x slower than MITM at B=8), 112/112 verified W=16 Pollard rho (12..18b), and 60-theorem zero-dep Lean 4 v4.34.1 barrier proof",
+          "value": 4.9568
+        }
+      ],
+      "problem": "ecdlp:prime-dixon-resultant-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.9499,
+      "latest": 1.9499,
+      "latest_derived": {
+        "value_over_reference": 1e-06
+      },
+      "metric": "pollard_rho_18b_s",
+      "points": [
+        {
+          "commit": "4701219ed5c2",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 1e-06
+          },
+          "n": 16,
+          "record": "20261225T2023Z-prime-dixon-resultant-semaev",
+          "reference": 3202484.02,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 55A prime-field Dixon/Bezout resultant matrix elimination for Semaev S_3/S_4: 8/8 bidegree-(2,2) pos control (2815.6x wall vs msolve), 40/40 m=2 (13.9x cell cut vs msolve, 45.7x slower than MITM at B=16), 18/18 m=3 raw+sym (980.1x cell cut via symmetric Dixon, 85.9x..6097x slower than MITM at B=8), 112/112 verified W=16 Pollard rho (12..18b), and 60-theorem zero-dep Lean 4 v4.34.1 barrier proof",
+          "value": 1.9499
+        }
+      ],
+      "problem": "ecdlp:prime-dixon-resultant-semaev",
+      "unit": "S"
+    },
+    {
+      "better": "higher",
+      "first": 2815.6,
+      "latest": 2815.6,
+      "latest_derived": {},
+      "metric": "pos_control_wall_speedup",
+      "points": [
+        {
+          "commit": "4701219ed5c2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2023Z-prime-dixon-resultant-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55A prime-field Dixon/Bezout resultant matrix elimination for Semaev S_3/S_4: 8/8 bidegree-(2,2) pos control (2815.6x wall vs msolve), 40/40 m=2 (13.9x cell cut vs msolve, 45.7x slower than MITM at B=16), 18/18 m=3 raw+sym (980.1x cell cut via symmetric Dixon, 85.9x..6097x slower than MITM at B=8), 112/112 verified W=16 Pollard rho (12..18b), and 60-theorem zero-dep Lean 4 v4.34.1 barrier proof",
+          "value": 2815.6
+        }
+      ],
+      "problem": "ecdlp:prime-dixon-resultant-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 15.6964,
+      "latest": 15.6964,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "4701219ed5c2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2023Z-prime-dixon-resultant-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55A prime-field Dixon/Bezout resultant matrix elimination for Semaev S_3/S_4: 8/8 bidegree-(2,2) pos control (2815.6x wall vs msolve), 40/40 m=2 (13.9x cell cut vs msolve, 45.7x slower than MITM at B=16), 18/18 m=3 raw+sym (980.1x cell cut via symmetric Dixon, 85.9x..6097x slower than MITM at B=8), 112/112 verified W=16 Pollard rho (12..18b), and 60-theorem zero-dep Lean 4 v4.34.1 barrier proof",
+          "value": 15.6964
+        }
+      ],
+      "problem": "ecdlp:prime-dixon-resultant-semaev",
       "unit": "wall_s"
     },
     {
