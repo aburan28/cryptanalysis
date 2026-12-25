@@ -1,0 +1,78 @@
+{
+  "experiment_id": "SEMAEV-SOLVING-DEGREE-LB-20261222",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_lead": "LEAD-ICE-semaev-solver-degree-lower-bound",
+  "master_seed_hex": "0x5E4AE72026122201",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "arities_m": [2, 3, 4],
+  "panel1_degrees_d": [2, 3, 4, 5, 6, 7, 8],
+  "panel2_degrees_d": [3, 5, 8],
+  "worker_threads": 16,
+  "msolve_timeout_ms": 15000,
+  "domains": {
+    "stream_a_factor_base": "0x1111222233334444",
+    "stream_a_prime_factor_base": "0x5555666677778888",
+    "stream_a_targets": "0x9999AAAABBBBCCCC",
+    "stream_a_prime_targets": "0xDDDDEEEEFFFF0001",
+    "stream_a_random_ctrl": "0xCAFEBABE20261222",
+    "stream_a_prime_random_ctrl": "0xDEADBEEF20261222",
+    "planted_syzygy_ref": "0x5121612026122299"
+  },
+  "primes": [
+    {
+      "p": 4093,
+      "bits": 12,
+      "curves": [
+        {"class": "ord",   "a": 1, "b": 2, "j": 3570},
+        {"class": "j0",    "a": 0, "b": 7, "j": 0},
+        {"class": "j1728", "a": 5, "b": 0, "j": 1728}
+      ]
+    },
+    {
+      "p": 6133,
+      "bits": 13,
+      "curves": [
+        {"class": "ord",   "a": 1, "b": 2, "j": 1814},
+        {"class": "j0",    "a": 0, "b": 7, "j": 0},
+        {"class": "j1728", "a": 5, "b": 0, "j": 1728}
+      ]
+    },
+    {
+      "p": 8209,
+      "bits": 14,
+      "curves": [
+        {"class": "ord",   "a": 1, "b": 2, "j": 7098},
+        {"class": "j0",    "a": 0, "b": 7, "j": 0},
+        {"class": "j1728", "a": 5, "b": 0, "j": 1728}
+      ]
+    },
+    {
+      "p": 12289,
+      "bits": 14,
+      "curves": [
+        {"class": "ord",   "a": 1, "b": 2, "j": 7084},
+        {"class": "j0",    "a": 0, "b": 7, "j": 0},
+        {"class": "j1728", "a": 5, "b": 0, "j": 1728}
+      ]
+    },
+    {
+      "p": 16417,
+      "bits": 15,
+      "curves": [
+        {"class": "ord",   "a": 1, "b": 2, "j": 2407},
+        {"class": "j0",    "a": 0, "b": 7, "j": 0},
+        {"class": "j1728", "a": 5, "b": 0, "j": 1728}
+      ]
+    },
+    {
+      "p": 28657,
+      "bits": 15,
+      "curves": [
+        {"class": "ord",   "a": 1, "b": 2, "j": 20531},
+        {"class": "j0",    "a": 0, "b": 7, "j": 0},
+        {"class": "j1728", "a": 5, "b": 0, "j": 1728}
+      ]
+    }
+  ],
+  "falsifier": "d_{solv}(m, d) for unsym_semaev or sym_semaev achieves sub-linear OLS slope < 0.80 vs d across d = 3..8 at m = 3 or m = 4 (beating semi_regular_random_ctrl by growing sub-linearly in d), OR sym_semaev exhibits any genuine degree drop d_{solv}(sym_semaev) < d_{solv}(semi_regular_random_ctrl) across d = 3..8."
+}

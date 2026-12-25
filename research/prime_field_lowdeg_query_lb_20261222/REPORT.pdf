@@ -1,0 +1,49 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+7 0 obj << /Length 3062 >> stream
+BT /F2 15 Tf 40 755 Td (LOWDEG-QUERY-LOWER-BOUND-20261222 Summary Report) Tj ET
+BT /F1 9 Tf 40 738 Td (Exact degree-D algebraic-query and coordinate-lattice rank lower bound on E(F_p) [pcc:unverified]) Tj ET
+BT /F2 11 Tf 40 710 Td (1. Bivariate Weierstrass Interpolation (d_RR) & Univariate Saturation) Tj ET
+BT /F1 8.5 Tf 40 694 Td (Label     p     r  Type       dRR(k) dRR(m2) dRR(m3) dRR(half) dRR(null) degA(k) uni/m-1 annih(D<=16)) Tj ET
+BT /F3 8 Tf 40 680 Td (ord-101   101  109 ordinary     109     109     109       109       109       0  53/53             0) Tj ET
+BT /F3 8 Tf 40 667 Td (ord-257   257  281 ordinary     281     281     281       281       281       0 139/139            0) Tj ET
+BT /F3 8 Tf 40 654 Td (ord-509   509  503 ordinary     503     503     503       503       503       0 250/250            0) Tj ET
+BT /F3 8 Tf 40 641 Td (ord-1009 1009 1013 ordinary    1013    1013    1013      1013      1013       0 505/505            0) Tj ET
+BT /F3 8 Tf 40 628 Td (anom-257  257  257 anomalous    257     257     257       257       257      -1 127/127            0) Tj ET
+BT /F2 11 Tf 40 601 Td (2. Joint Monomial Trace Rank Deficiency (D = 1, 2, 4, 8; 30 trials)) Tj ET
+BT /F1 8.5 Tf 40 585 Td (All 5 curves show exact 0.00 rank deficiency on curve, null, and curve-only; planted control fires:) Tj ET
+BT /F3 8.5 Tf 48 571 Td (D=1  ncols= 4  rows= 64  curve_def=0.00  null_def=0.00  z=0.00  planted_def=1) Tj ET
+BT /F3 8.5 Tf 48 558 Td (D=2  ncols= 9  rows= 64  curve_def=0.00  null_def=0.00  z=0.00  planted_def=1) Tj ET
+BT /F3 8.5 Tf 48 545 Td (D=4  ncols=25  rows= 64  curve_def=0.00  null_def=0.00  z=0.00  planted_def=9) Tj ET
+BT /F3 8.5 Tf 48 532 Td (D=8  ncols=81  rows=162  curve_def=0.00  null_def=0.00  z=0.00  planted_def=49) Tj ET
+BT /F2 11 Tf 40 505 Td (3. Lattice Short-Vector Leakage (100 samples; 2D Gauss & 3D LLL)) Tj ET
+BT /F1 8.5 Tf 40 489 Td (Label    2D_curve 2D_null   2D_z  2D_plant  2D_pz | 3D_curve 3D_null   3D_z  3D_plant  3D_pz) Tj ET
+BT /F3 8 Tf 40 475 Td (ord-101    0.6868  0.7089  -0.93    0.1407 -23.70 |   0.7043  0.6867   0.99    0.3037 -21.66) Tj ET
+BT /F3 8 Tf 40 462 Td (ord-257    0.6528  0.7178  -2.82    0.0882 -27.31 |   0.6608  0.6863  -1.28    0.2224 -23.25) Tj ET
+BT /F3 8 Tf 40 449 Td (ord-509    0.6804  0.6928  -0.50    0.0627 -25.15 |   0.6532  0.6798  -1.28    0.1771 -24.20) Tj ET
+BT /F3 8 Tf 40 436 Td (ord-1009   0.6767  0.6720   0.19    0.0444 -25.75 |   0.6603  0.6810  -0.97    0.1406 -25.37) Tj ET
+BT /F3 8 Tf 40 423 Td (anom-257   0.6884  0.6652   0.88    0.0877 -21.98 |   0.6508  0.6957  -2.12    0.2211 -22.40) Tj ET
+BT /F2 11 Tf 40 392 Td (4. Pre-registered Falsifier & Formal Verification) Tj ET
+BT /F1 9 Tf 40 377 Td (Verdict: NOT FALSIFIED (F1=False, F2_primes=0, F2_triggered=False) [pcc:unverified]) Tj ET
+BT /F1 9 Tf 40 363 Td (Lean 4 (v4.34.1, zero-dep): poly_zero_of_many_roots, poly_eq_const_of_many_eq, lagrange_uniqueness.) Tj ET
+BT /F1 9 Tf 40 350 Td (Axioms: [propext, Quot.sound], 0 sorry. Rust crate: #![forbid(unsafe_code)], 5/5 tests, clippy clean.) Tj ET
+endstream endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000261 00000 n 
+0000000331 00000 n 
+0000000406 00000 n 
+0000000474 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+3588
+%%EOF

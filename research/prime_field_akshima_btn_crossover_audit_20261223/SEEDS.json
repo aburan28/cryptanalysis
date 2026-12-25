@@ -1,0 +1,188 @@
+{
+  "experiment_id": "AKSHIMA-BTN-CROSSOVER-AUDIT-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_leads": [
+    "LEAD-EXO-hashed-factor-base-tensor-ecdl"
+  ],
+  "source_papers": [
+    "Akshima-Bacho-Huang-Kiltz-Nishaburi-Nooripoor-Tittelbach-Wiedijk (Bochum/MPI-SP v0.2 & v1.0, 2026)",
+    "ePrint 2026/3020 (Liu-Zhang-Ren)",
+    "ePrint 2026/3145 (Saroha)",
+    "OpenAI Theorem D.1 (Ope26) & Anthropic network-counting (Cla26) — cited conditional premises only"
+  ],
+  "master_seed_hex": "0x20261223A45B7C01",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "streams": [
+    "A",
+    "A_prime"
+  ],
+  "panel1_toy_btn_ladder": {
+    "bit_rungs": [
+      10,
+      12,
+      14,
+      16,
+      18
+    ],
+    "instances_per_rung_per_stream": 3,
+    "instances_per_rung_total": 6,
+    "total_curve_instances": 30,
+    "calibration_primes": [
+      7,
+      11,
+      13,
+      17,
+      19,
+      23
+    ],
+    "hashed_fb_m2_factor": 1.35,
+    "hashed_fb_m3_rungs": [
+      10,
+      12,
+      14
+    ],
+    "hashed_fb_m3_factor": 1.85,
+    "rho_branches_w": 16,
+    "max_live_tensor_rank": 18,
+    "max_btn_vertices_cap": 8192
+  },
+  "panel2_fourier_and_partial": {
+    "fourier_bit_widths_d": [
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "boundary_values_per_operand": 5,
+    "random_pairs_per_d": 64,
+    "published_edge_slope_cap": 1100,
+    "published_degree_const_cap": 136,
+    "partial_contraction_bit_sizes": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      521
+    ],
+    "partial_contraction_arities_m": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "panel3_crossover_and_curves": {
+    "deployed_curves": [
+      {
+        "name": "Curve25519",
+        "field_bits": 255,
+        "subgroup_bits": 252,
+        "cofactor": 8
+      },
+      {
+        "name": "secp256k1",
+        "field_bits": 256,
+        "subgroup_bits": 256,
+        "cofactor": 1
+      },
+      {
+        "name": "P-256",
+        "field_bits": 256,
+        "subgroup_bits": 256,
+        "cofactor": 1
+      },
+      {
+        "name": "P-384",
+        "field_bits": 384,
+        "subgroup_bits": 384,
+        "cofactor": 1
+      },
+      {
+        "name": "P-521",
+        "field_bits": 521,
+        "subgroup_bits": 521,
+        "cofactor": 1
+      }
+    ],
+    "la_exponents_omega": [
+      2.0,
+      2.371552,
+      3.0
+    ],
+    "published_recursion_log2_s_divisor": 131072,
+    "crossover_constant_tuples": [
+      {
+        "label": "unit_optimistic_m2_no_la",
+        "c": 1.0,
+        "c_edge": 1.0,
+        "m": 2
+      },
+      {
+        "label": "unit_optimistic_m3_rel_floor",
+        "c": 1.0,
+        "c_edge": 1.0,
+        "m": 3
+      },
+      {
+        "label": "unit_optimistic_m5_sparse_la",
+        "c": 1.0,
+        "c_edge": 1.0,
+        "m": 5
+      },
+      {
+        "label": "unit_optimistic_m7_dense_la",
+        "c": 1.0,
+        "c_edge": 1.0,
+        "m": 7
+      },
+      {
+        "label": "minimal_circuit_m5",
+        "c": 1.0,
+        "c_edge": 100.0,
+        "m": 5
+      },
+      {
+        "label": "fourier_gadget_m5",
+        "c": 1.0,
+        "c_edge": 1100.0,
+        "m": 5
+      },
+      {
+        "label": "full_ec_encoding_m5",
+        "c": 1.0,
+        "c_edge": 12000.0,
+        "m": 5
+      }
+    ]
+  },
+  "arms": [
+    "hashed_fb_sumset_m2",
+    "hashed_fb_sumset_m3",
+    "btn_ec_add_circuit",
+    "btn_planted_chain_posctrl",
+    "cyclefree_pollard_rho",
+    "rho_aa_control",
+    "fourier_gadget_thm3",
+    "partial_contraction_hybrid",
+    "deployed_curves_audit",
+    "asymptotic_crossover_audit"
+  ],
+  "domains": {
+    "instance_gen_stream_a": "0x414B534820261201",
+    "instance_gen_stream_a_prime": "0x414B534820261202",
+    "hashed_fb_m2": "0x414B534820261211",
+    "hashed_fb_m3": "0x414B534820261212",
+    "btn_planted_chain": "0x414B534820261221",
+    "rho_w16": "0x414B534820261231",
+    "rho_aa": "0x414B534820261232",
+    "fourier_random_pairs": "0x414B534820261241"
+  },
+  "falsifier": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED holds iff: (1) 100% verified [x]P==Q on hashed_fb_sumset (30/30 m=2, 18/18 m=3) and Pollard rho (30/30 each), 100% live exact contraction match on btn_planted_chain_posctrl (30/30, tw=2) and 4b..5b calibration primes (6/6), and 0 wrong answers; (2) btn_ec_add_circuit min-fill treewidth grows linearly in b (slope >= 0.85) and exact BTN contraction lags W=16 Pollard rho by > 10^3x at 16b..18b; (3) fourier_gadget_thm3 passes 5/5 edge/degree bounds and 445/445 exact u64/u128 products while partial_contraction_hybrid yields 0 sub-rho configurations across 16..521b; and (4) deployed curves (Curve25519 >=149b call prefix / >=412b dense LA, secp256k1, P-256, P-384, P-521) stay strictly above Pollard rho with asymptotic crossover b* >> 2^16 (and s >= 2^{2^{17}} under published recursion guard), verified by >=24 0-sorry Lean 4 theorems."
+}

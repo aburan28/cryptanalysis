@@ -1,0 +1,15 @@
+{
+  "backing": [
+    "sha256:c954e6bbf69d389eba49e9432db48049d93c9c3a4025eac7ac49597ac7752591"
+  ],
+  "kind": "observation",
+  "scope": "HOMOTOPY-AND-AGSCORE-SEMAEV-20261221 Part B positive calibration control across p in {101, 257, 1009, 4099}.",
+  "statement": "The local-uniformizer Hasse-derivative Koetter-GS bivariate interpolator (D_w = 11, l = 3, 24x26 system) and Sylvester-resultant Cantor-Zassenhaus root extractor recover 100% of planted m=3 elliptic relations under oracle-posterior support multiplicity (strict score 12 > 11), corroborated by clean independent replay.",
+  "tags": [
+    "ecdlp",
+    "ag-codes",
+    "positive-control",
+    "calibration"
+  ],
+  "type": "fact"
+}

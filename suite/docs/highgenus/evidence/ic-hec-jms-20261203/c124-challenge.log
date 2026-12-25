@@ -1,0 +1,5 @@
+[wiedemann] 38124 live rows, 31180 unknowns, 1248857 entries (normal equations)
+[wiedemann] sequence 20000/62362 (372s)
+[wiedemann] sequence 40000/62362 (735s)
+[wiedemann] sequence 60000/62362 (1097s)
+[wiedemann] minimal polynomial degree 31180 of 31180 (1167s)

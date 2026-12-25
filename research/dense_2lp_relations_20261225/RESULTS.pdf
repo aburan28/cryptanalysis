@@ -1,0 +1,51 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 839 >>
+stream
+BT
+/F1 10 Tf
+45 800 Td
+14 TL
+(Dense two-large-prime relation collection) Tj T*
+([pcc:unverified]) Tj T*
+(dense complete-work exponent fails the strict subquadratic screen at the measured toy scope) Tj T*
+(dense2lp: exponent 2.149796, n=12, subquadratic=False) Tj T*
+(pair: exponent 3.533029, n=12, subquadratic=False) Tj T*
+(See results.json and REPORT.md for all rows, controls, ratios, and limits.) Tj T*
+ET
+0.2 0.2 0.2 RG 45 120 m 550 120 l S
+0.21 0.41 0.66 rg 90 120 70 120.00 re f
+BT /F1 9 Tf 0 0 0 rg 90 105 Td (pair) Tj ET
+BT /F1 9 Tf 0 0 0 rg 115 245.00 Td (12) Tj ET
+0.21 0.41 0.66 rg 250 120 70 0.00 re f
+BT /F1 9 Tf 0 0 0 rg 250 105 Td (1lp) Tj ET
+BT /F1 9 Tf 0 0 0 rg 275 125.00 Td (0) Tj ET
+0.21 0.41 0.66 rg 410 120 70 120.00 re f
+BT /F1 9 Tf 0 0 0 rg 410 105 Td (dense2lp) Tj ET
+BT /F1 9 Tf 0 0 0 rg 435 245.00 Td (12) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001131 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1201
+%%EOF

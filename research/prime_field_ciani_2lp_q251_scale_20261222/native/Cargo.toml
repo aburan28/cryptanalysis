@@ -1,0 +1,7 @@
+[package]
+name = "ciani_2lp_q251_scale"
+version = "0.1.0"
+edition = "2021"
+
+# Zero external dependencies — std only.
+[dependencies]

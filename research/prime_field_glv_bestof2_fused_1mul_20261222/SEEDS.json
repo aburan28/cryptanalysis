@@ -1,0 +1,68 @@
+{
+  "experiment_id": "GLV-BESTOF2-FUSED-1MUL-20261222",
+  "predecessor": "GLV-BESTOF2-LOWCOST-20261222",
+  "batch_width": 16,
+  "step_table_size": 32,
+  "dp_bits": 5,
+  "max_steps_per_walk": 640,
+  "n_solves_per_cell": 200,
+  "bootstrap_resamples": 10000,
+  "streams": {
+    "A": {
+      "target_seed": 2026122241,
+      "walk_seed": 2026122251
+    },
+    "A_prime": {
+      "target_seed": 2026122242,
+      "walk_seed": 2026122252
+    }
+  },
+  "curves": [
+    {
+      "bits": 20,
+      "p": 786547,
+      "b": 3,
+      "n": 787519,
+      "gx": 1,
+      "gy": 786545,
+      "omega": 400157,
+      "lambda": 665302
+    },
+    {
+      "bits": 22,
+      "p": 3145903,
+      "b": 3,
+      "n": 3144469,
+      "gx": 1,
+      "gy": 2,
+      "omega": 545872,
+      "lambda": 2615634
+    },
+    {
+      "bits": 24,
+      "p": 12583003,
+      "b": 2,
+      "n": 12586051,
+      "gx": 2,
+      "gy": 9597535,
+      "omega": 2894873,
+      "lambda": 2943210
+    },
+    {
+      "bits": 26,
+      "p": 50331793,
+      "b": 17,
+      "n": 50331571,
+      "gx": 1,
+      "gy": 22673031,
+      "omega": 11736506,
+      "lambda": 35983601
+    }
+  ],
+  "arms": [
+    "glv6_only",
+    "glv6_bestof2_full",
+    "glv6_bestof2_fused_1mul",
+    "glv6_bestof2_fused_1mul_k3"
+  ]
+}

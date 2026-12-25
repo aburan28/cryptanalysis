@@ -1,0 +1,13 @@
+{
+  "arm_a_verified": 5,
+  "msolve_agreement": true,
+  "unreduced_quotient_dim": 4096,
+  "frob_quotient_dim": 512,
+  "dlp_verified": 6,
+  "transfers_to_prime_field_fp": false,
+  "lean_file": "BinC2pnbGaudryN4.lean",
+  "lean_sha256": "fb9f0688e5c06289ae9e90f90add5b927964c4e20203f5218413791753d2a833",
+  "lean_theorems": 32,
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "08842396928e1f18455fcd8f69f217524597ed997d836aa7cec328ff7a410034"
+}

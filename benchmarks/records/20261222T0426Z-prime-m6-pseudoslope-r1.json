@@ -1,0 +1,104 @@
+{
+  "branch": "research/prime-m6-pseudoslope-20261221",
+  "closed_utc": "2026-12-22T04:45:26+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_m6_pseudoslope_20261221/native/target/release/m6-pseudoslope",
+        "--out",
+        "research/prime_field_m6_pseudoslope_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T04:26:34+00:00",
+      "wall_s": 824.421
+    }
+  ],
+  "commit": "a709e700f9c0c8470f8e5bd3848d9953fccc71f2",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T04:26:34+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0426Z-prime-m6-pseudoslope-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 40,
+      "name": "m2_d_pc_slope_per_bit",
+      "note": "m=2 bit-encoded Semaev S_3 UNSAT Dynamic Polynomial-Calculus refutation-degree slope across b in {3..7} (D_pc = 5,5,6,6,7 = floor((b+7)/2), R^2=0.8929, A/A gap 0.0000) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 40,
+      "name": "m2_d_nss_slope_per_bit",
+      "note": "m=2 bit-encoded Semaev S_3 UNSAT Static Boolean Nullstellensatz / Macaulay multiplier-degree slope across b in {3..7} (exact D_nss = 2b = 6..14, R^2=1.0000) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 40,
+      "name": "m3_d_nss_slope_per_bit",
+      "note": "m=3 bit-encoded Semaev S_4 UNSAT Static Boolean Nullstellensatz / Macaulay multiplier-degree slope across b in {3..7} (exact D_nss = 3b = 9..21, R^2=1.0000) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 80,
+      "name": "positive_control_parity_slope_per_bit",
+      "note": "Planted linear odd-parity (D_pc=1) and quadratic-XOR odd-parity (D_pc=2) positive controls across b in {3..7} at m=2,3 [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    }
+  ],
+  "problem": "ic:m6-pseudoslope",
+  "raw": [
+    {
+      "bytes": 78341,
+      "path": "research/prime_field_m6_pseudoslope_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/79/795ad846066390d39baa21098fcd8bda09276cc3486f29c6eb434d4748f2eff1",
+      "sha256": "795ad846066390d39baa21098fcd8bda09276cc3486f29c6eb434d4748f2eff1",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_m6_pseudoslope_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_m6_pseudoslope_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-pseudoslope-r1",
+  "status": "measured",
+  "summary": "Wave 7A Mythos M6 (M6-PSEUDO-SLOPE-20261221): measured multilinear Boolean-Macaulay / Polynomial-Calculus refutation-degree slope D_pc(b), exact Static Boolean Nullstellensatz degree D_nss(b), and msolve 0.11.0 F4 solving degree D_f4(b) on bit-encoded Semaev S_3 (m=2) and chained S_4 (m=3) across b in {3,4,5,6,7} (160 Galois-clean 12..20-bit targets + 80 parity controls), plus core Lean 4 BooleanMacaulay.lean (0 sorry, standard axioms only) and Otto lab audit. Falsifier (<=0.03/bit) did not fire: 0 oracle disagreements; parity controls collapse to constant D_pc in {1,2} (slope 0.0000/bit); m=2 D_pc grows as floor((b+7)/2) (5,5,6,6,7; slope 0.5000/bit, R^2=0.8929), m=2 D_nss = 2b (slope 2.0000/bit), m=3 D_nss = 3b (slope 3.0000/bit), and chained m=3 D_pc steps 7->8 (b=3->4) and exceeds 18,000 columns (F4>=9) at b=5 [pcc:unverified].",
+  "validation": null
+}

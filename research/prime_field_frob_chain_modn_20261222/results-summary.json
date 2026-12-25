@@ -1,0 +1,42 @@
+{
+  "experiment_id": "FROBENIUS-CHAIN-MOD-N-20261222",
+  "total_runs": 720,
+  "total_bijection_ok": 694,
+  "total_rc_ok": 720,
+  "suite_wall_sec": 99.259,
+  "falsifier": {
+    "m3_slope_frob": 2.428267,
+    "m3_slope_flat": 1.740313,
+    "m3_slope_point": 2.707950,
+    "m3_slope_reduction_vs_flat": -0.395305,
+    "m3_slope_reduction_vs_point": 0.103282,
+    "m3_k5_cols_frob": 947.350,
+    "m3_k5_cols_flat": 144.000,
+    "m3_k5_cols_point": 15493.000,
+    "m3_k5_ratio_vs_flat": 6.578819,
+    "m3_k5_ratio_vs_point": 0.061147,
+    "pass_vs_flat": false,
+    "pass_vs_point": true,
+    "passed": false
+  },
+  "pooled": [
+    {"m": 2, "k": 3, "arm": "frob_chain_mod_n", "mean_d_wall": 5.075, "mean_max_cols": 17.550, "mean_wall_ms": 36.012},
+    {"m": 2, "k": 3, "arm": "flat_sym_poly", "mean_d_wall": 7.000, "mean_max_cols": 22.875, "mean_wall_ms": 34.875},
+    {"m": 2, "k": 3, "arm": "point_level_chain", "mean_d_wall": 5.850, "mean_max_cols": 25.575, "mean_wall_ms": 34.938},
+    {"m": 2, "k": 4, "arm": "frob_chain_mod_n", "mean_d_wall": 7.450, "mean_max_cols": 66.250, "mean_wall_ms": 35.510},
+    {"m": 2, "k": 4, "arm": "flat_sym_poly", "mean_d_wall": 15.000, "mean_max_cols": 78.425, "mean_wall_ms": 36.378},
+    {"m": 2, "k": 4, "arm": "point_level_chain", "mean_d_wall": 5.975, "mean_max_cols": 62.075, "mean_wall_ms": 34.708},
+    {"m": 2, "k": 5, "arm": "frob_chain_mod_n", "mean_d_wall": 9.000, "mean_max_cols": 260.000, "mean_wall_ms": 35.361},
+    {"m": 2, "k": 5, "arm": "flat_sym_poly", "mean_d_wall": 31.000, "mean_max_cols": 288.000, "mean_wall_ms": 35.529},
+    {"m": 2, "k": 5, "arm": "point_level_chain", "mean_d_wall": 6.000, "mean_max_cols": 235.525, "mean_wall_ms": 36.658},
+    {"m": 3, "k": 3, "arm": "frob_chain_mod_n", "mean_d_wall": 6.100, "mean_max_cols": 32.700, "mean_wall_ms": 35.385},
+    {"m": 3, "k": 3, "arm": "flat_sym_poly", "mean_d_wall": 5.100, "mean_max_cols": 12.900, "mean_wall_ms": 34.831},
+    {"m": 3, "k": 3, "arm": "point_level_chain", "mean_d_wall": 7.000, "mean_max_cols": 362.900, "mean_wall_ms": 44.184},
+    {"m": 3, "k": 4, "arm": "frob_chain_mod_n", "mean_d_wall": 7.000, "mean_max_cols": 170.875, "mean_wall_ms": 37.401},
+    {"m": 3, "k": 4, "arm": "flat_sym_poly", "mean_d_wall": 10.000, "mean_max_cols": 45.000, "mean_wall_ms": 34.245},
+    {"m": 3, "k": 4, "arm": "point_level_chain", "mean_d_wall": 7.000, "mean_max_cols": 2797.500, "mean_wall_ms": 153.712},
+    {"m": 3, "k": 5, "arm": "frob_chain_mod_n", "mean_d_wall": 7.000, "mean_max_cols": 947.350, "mean_wall_ms": 52.145},
+    {"m": 3, "k": 5, "arm": "flat_sym_poly", "mean_d_wall": 19.000, "mean_max_cols": 144.000, "mean_wall_ms": 39.955},
+    {"m": 3, "k": 5, "arm": "point_level_chain", "mean_d_wall": 7.000, "mean_max_cols": 15493.000, "mean_wall_ms": 1708.161}
+  ]
+}
