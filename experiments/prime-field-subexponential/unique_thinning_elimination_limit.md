@@ -66,6 +66,24 @@ to twelve points the signed S-pair count rose from 38 to 191 and peak
 raw degree from 13 to 105, with no family-uniform work bound.
 [pcc:unverified]
 
+The [frozen five-point control](unique_thinning_m5_protocol.md) raised
+the genus-two section chart from two to three variables while keeping
+similar candidate density: `binom(11,5)=462` versus `binom(12,4)=495`.
+Its [JSON](unique_thinning_m5.json) records a completed signed basis
+with 334 S-pairs, maximum raw S-polynomial total degree 175 and 251
+terms. The basis `b-13, c0+14, c1+9` has linear rank three, certifying
+one geometric point of this chart; the independently enumerated signed
+base has exactly one representation of the selected target. The planted
+norm-root factor and Jacobian sum replayed exactly. All four
+[stage markers](unique_thinning_m5.stderr) appeared, and both artifacts
+replayed byte-for-byte. Their SHA-256 digests are
+`ecca70e2679df3a4eeecac39a3f5eb70f31cca09ce28aa23b7e1f9f1260cc9af`
+and
+`f6acfb0942cd20bd1fdaf4d0f6ce81af748e5a1235f3ad5122c312fecb1eee74`.
+One more section variable did not prevent completion on this toy panel,
+but these finite counts do not bound the growing-dimension solver.
+[pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json
