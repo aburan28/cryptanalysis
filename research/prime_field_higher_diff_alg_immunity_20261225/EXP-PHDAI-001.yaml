@@ -1,0 +1,200 @@
+schema: crypto.experiment/v1
+id: EXP-PHDAI-001
+version: 1
+title: Prime-field E(F_p) higher-order differentials, Courtois-Meier algebraic immunity, and k-error linear complexity
+status: draft
+owner: antigravity-wave52d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - higher-order-differentials
+  - algebraic-immunity
+  - riemann-roch
+  - berlekamp-massey
+  - k-error-linear-complexity
+  - lean4
+links:
+  protocol: research/prime_field_higher_diff_alg_immunity_20261225/PROTOCOL.md
+  results: research/prime_field_higher_diff_alg_immunity_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether prime-order E(F_p) scalar-multiplication sequences and bit-extraction
+    predicates exhibit higher-order differential bias/vanishing, sub-generic Boolean
+    Courtois-Meier algebraic immunity or L(dO) curve-ring annihilators, or Berlekamp-Massey
+    and k-error linear-complexity collapse relative to random nulls and polynomial,
+    planted-annihilator, LFSR, and anomalous Smart-lift positive controls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do field-additive F_p (d in {1,2,3,4,6,8,12}) or bitwise-XOR F_2 (d in {1..8})
+        higher-order differentials of x([k]G) on 32 prime-order E(F_p) curves (12..18b)
+        show excess vanishing, bias, or chi^2 non-uniformity vs random_sequence_null [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do LSB/MSB dlog predicates on X_E (b in {8,10,11,12}) admit lower Courtois-Meier
+        Boolean algebraic immunity than random_boolean_null, or do factor-base indicators
+        1_B on 12..18b curves admit nonzero L(dO) annihilators for d <= |B| [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do F_p and F_2 Berlekamp-Massey linear complexity L(s) and k-error linear
+        complexity (including Stamp-Martin) on 10..16b prime-order E(F_p) collapse below
+        Niederreiter's T/2 ceiling, in contrast to LFSR and anomalous #E(F_p)=p controls [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can discrete finite-difference annihilation, Courtois-Meier AI <= ceil(n/2),
+        L(dO) annihilator bounds, Berlekamp-Massey/k-error conservation, and the
+        Omega(sqrt(N)) birthday barrier be proved in zero-dep Lean 4 v4.34.1 (>= 35
+        theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Prime-order E(F_p) higher-order differentials match random_sequence_null with
+        vanishing < 0.002, pooled chi^2/df in [0.4, 2.2], and XOR bias < 0.035, while
+        degree-D polynomial positive controls vanish 100.0% at order D+1 [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q2]
+      text: >-
+        E(F_p) LSB/MSB dlog predicates match random_boolean_null AI across b in {8,10,11,12},
+        while planted degree-2 annihilators are detected at AI = 2 on 12/12 curves [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q2]
+      text: >-
+        All non-zero-sum natural factor bases have 0 nonzero L(dO) annihilators for
+        d <= |B| (AI_{L(O)} = |B|+1), while 96/96 zero-sum Abel-Jacobi controls drop
+        to exact nullity 1 at d = |B| [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Sub-periodic prime-order E(F_p) sequences maintain L(s)/(T/2) in [0.95, 1.05]
+        with zero k-error collapse, while degree-16 LFSRs give L=16 and 7/7 anomalous
+        Smart p-adic lift sequences give exact L=2 [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q3, Q4]
+      text: >-
+        Matched W=16 Pollard rho verifies 128/128 solves with S_rho in [1.0, 2.0], and
+        lean/HigherDiffAlgImmunity.lean builds cleanly in Lean 4 v4.34.1 with >= 35
+        theorems and 0 sorry [pcc:unverified].
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-higher-diff-alg-immunity-20261225
+paths:
+  root: research/prime_field_higher_diff_alg_immunity_20261225
+  out: research/prime_field_higher_diff_alg_immunity_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_higher_diff_alg_immunity_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_higher_diff_alg_immunity_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_higher_diff_alg_immunity_20261225/native/target/release/prime_higher_diff_ai
+      - --seeds
+      - research/prime_field_higher_diff_alg_immunity_20261225/SEEDS.json
+      - --out
+      - research/prime_field_higher_diff_alg_immunity_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_higher_diff_alg_immunity_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Polynomial positive controls vanish 100.0% at order D+1 while prime-order E(F_p)
+        higher-order differentials match random_sequence_null within preregistered bounds [pcc:unverified].
+      verdict: >-
+        Negative higher-order differential result: no low-degree polynomial or bitwise
+        differential structure detected on 12..18b prime-order E(F_p) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Planted deg-2 Boolean control has AI=2 on 12/12 curves and zero-sum L(|B|O)
+        control has nullity 1 on 96/96 cells, while E(F_p) matches random_boolean_null
+        and has 0 nonzero L(dO) annihilators for d <= |B| [pcc:unverified].
+      verdict: >-
+        Negative algebraic-immunity result: E(F_p) dlog predicates resist low-degree
+        Boolean annihilation and factor bases resist L(dO) annihilation below |B|+1 [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        LFSRs give L=16 and 7/7 anomalous Smart lifts give L=2, while prime-order E(F_p)
+        saturates Niederreiter T/2 without k-error collapse and loses to W=16 Pollard rho [pcc:unverified].
+      verdict: >-
+        Negative linear-complexity result: prime-order E(F_p) trajectories show no
+        low-order or k-error linear recurrence structure [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal algebraic-immunity, finite-difference, and complexity theorems certified
+        in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any discrepancy between iterative and binomial higher-order finite differences.
+    - Degree-D polynomial positive control fails 100% vanishing at order D+1.
+    - Planted degree-2 Boolean control fails AI=2 or zero-sum L(|B|O) fails nullity=1.
+    - LFSR control fails L=16, anomalous Smart lift fails L=2, or Stamp-Martin test fails.
+    - Any Pollard rho solve fails [x_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_higher_diff_alg_immunity_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_higher_diff_alg_immunity_20261225/REPORT.md
+    - research/prime_field_higher_diff_alg_immunity_20261225/REPORT.svg
+    - research/prime_field_higher_diff_alg_immunity_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-higher-diff-alg-immunity
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
