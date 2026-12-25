@@ -1673,6 +1673,35 @@ The field entries and more refined invariants may still
 carry information; this is not an AG-code decoding lower
 bound. [pcc:unverified]
 
+For **genus two**, the two remaining shortening sizes have
+an explicit Schur-square classification. At `t=k-2`, put
+`M=H(-S)`, a basepoint-free degree-four line bundle with
+`h^0(M)=3`. The multiplication map
+`Sym^2 H^0(M) -> H^0(2M)` has six-dimensional source.
+Its kernel is the space of conics containing the image of
+`C -> P^2` defined by `|M|`. A nonzero such conic forces
+the degree-four map to factor as the degree-two
+hyperelliptic map followed by a conic embedding; hence
+`M~=2H_hyp`, where `H_hyp=K_C` is the degree-two
+hyperelliptic pencil. In that case the kernel has dimension
+one and the Schur square has dimension five. Otherwise it
+has dimension six. At `t=k-1`, `deg M=3` and `h^0(M)=2`;
+the three products of two independent pencil sections are
+linearly independent, so the Schur square always has
+dimension three. These equalities require the remaining
+evaluation set to be larger than `2*deg M`, as above.
+
+If `S` is a proper prefix of a **regular witness** at
+`t=k-2`, its two omitted witness points `P,Q` satisfy
+`M~=K_C(P+Q)`. The five-dimensional exceptional case
+would require `P+Q~H_hyp`, i.e. a conjugate fiber.
+The oriented genus-two base excludes two points from one
+fiber. Thus every proper witness prefix has the generic
+Schur-square dimension, including the final `t=k-1`
+step. A dimension-only shortening walk obtains no
+positive witness signal before the full `k`-column rank
+drop; richer coordinate data remain open. [pcc:unverified]
+
 Two standard AG-code/subset-sum searches do not exploit that defect
 enough. First, choose `n=m-g` sampled positions uniformly and solve
 for a section vanishing there. On the unique-witness event, this
@@ -3442,7 +3471,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Schur-square compression and cross-point tensor screen | None | Section multiplication rank, evaluation injectivity, polar bilinear argument, and any compact operator for the high Hasse tensors |
 | Dual canonical-circuit criterion for target representations | None | AG-code residue/evaluation duality, Riemann--Roch rank at degrees `2g-1` and `2g-2`, and any fast no-circuit detector |
 | Adaptive planted rank-oracle circuit screen | None | Formal planted-matroid rank model, transcript independence before first hit, and query union bound |
-| Shortened-dual Schur-square dimension screen | None | AG-code shortening identification, normal generation above degree `2g`, and evaluation injectivity after squaring |
+| Shortened-dual Schur-square dimension screen, including genus-two boundary | None | AG-code shortening identification, normal generation above degree `2g`, evaluation injectivity after squaring, and degree-four conic/hyperelliptic classification |
 | Growing-degree completed-fiber supply and branch-versus-subset tradeoff | None | Uniform character/Cauchy estimate with growing degree, effective fiber sampling/factoring, and a joint solver across slot choices |
 | Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
 | Nonnegative factorial-tilt sampler screen | None | Universal moments, monotone ratio, Riemann--Roch lower bound, and operational section sampling |
