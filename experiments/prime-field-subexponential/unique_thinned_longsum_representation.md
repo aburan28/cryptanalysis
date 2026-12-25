@@ -512,6 +512,34 @@ the column representation; they can change the rank budget.
 It does not constrain nonlinear identities either.
 [pcc:unverified]
 
+One possible escape is that hyperelliptic conjugate points are not
+independent columns: with a rational Weierstrass origin `O`, the
+principal fiber identity gives `[iota(P)-O]=-[P-O]` in the Jacobian.
+This suggests an **orbit-aware fresh-pivot test** before applying the
+rank budget. Replace the two columns of each unramified involution
+orbit by one oriented column, with coefficient equal to the
+difference of the two original coefficients. If a row contains just
+one point from an orbit unused by older rows, that column is a
+nonzero pivot over every odd prime-order subgroup field. The finite
+fresh-pivot implication is the same as for ordinary point labels;
+the Lean lemma below checks its integer arithmetic version.
+
+Here is a conditional sampling gate for this idea. Suppose a row has
+at most `h` point slots, each old-orbit hit has conditional
+probability at most `A*|O_old|/M`, and each within-row conjugate-pair
+hit has probability at most `B/M`, uniformly after the adaptive
+history and target choice. Before row `j`, `|O_old|<=2h(j-1)`.
+The union bound for `Q` rows is therefore
+`O((A+B)*h^2*Q^2/M)` for an old-orbit hit or a conjugate pair.
+For `A,B,h,Q=p^o(1)` and `M=Theta(p)`, this is `p^(-1+o(1))`.
+Under these explicit marginal hypotheses, conjugate-pair identities
+alone leave fresh orbit columns and cannot close the rows. The next
+test is to derive the one- and conjugate-pair marginals for the
+actual *accepted*, target-conditioned split-divisor distribution,
+especially exceptional classes such as `gH`; the conditional gate
+does not assert them. Ramification and known-log columns also need
+to be removed before choosing pivots. [pcc:unverified]
+
 For **raw uniform-section sampling**, a closed row is rare
 uniformly in the residual class whenever `h>=g+1`. Let its
 degree-`h` residual divisor have to be reduced, split, and
@@ -3150,7 +3178,8 @@ have no **full geometric** Lean theorem. The proof map is:
 | Hyperelliptic `gH` and `K_C(P)` exceptional split counts | None | Hyperelliptic fiber count, pullback section-space identity, distinct-fiber bijection, and comparison with uniform-class mean |
 | Adaptive fresh-pivot screen outside lower-tail classes at degrees `2g-1,2g` | None | Parseval lower-tail cardinality, basepoint classification, projective evaluation probability, and conditional union bound |
 | Charged raw-section split-and-old-point screen | None | Non-basepoint evaluation kernel at old labels, projective counting, adaptive union bound, and density-cap scaling |
-| Closed-row rank budget and uniform-section full-old-support bound | None | Triangular rank over subgroup field, divisor/section uniqueness, Riemann--Roch section lower bound, and adaptive union bound |
+| Closed-row rank budget and uniform-section full-old-support bound | `CryptoLean.FreshPivot.zero_combination_has_zero_weights` checks the `c=0` integer point-label cancellation implication | General `R-c` rank over the subgroup field, divisor/section uniqueness, Riemann--Roch section lower bound, and adaptive union bound |
+| Hyperelliptic involution-orbit fresh-pivot screen | The same `CryptoLean.FreshPivot.zero_combination_has_zero_weights` applies after integer orbit-column conversion | Formal orbit-column transformation, subgroup-field rank, accepted-split conditional one- and conjugate-pair marginals, and exceptional classes |
 | Target-blind old-basepoint screen for residual degrees `g<=h<=2g-1` | None | Riemann--Roch basepoint criterion, Picard translation, effective-locus point count, and target-blind union bound |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
@@ -3180,7 +3209,16 @@ each with exit status zero. The same draft PR's commit
 `c15ed8c48453148ace286a2a5dd0ced38adb6c07` adds the
 `Init`-only incidence-capacity lemma; it compiled and passed
 `leanchecker --fresh CryptoLeanCore.IncidenceBuckets` with the
-same axiom set. The project pins Mathlib
+same axiom set. A further `Init`-only lemma,
+`CryptoLean.FreshPivot.zero_combination_has_zero_weights`, checks
+that a list of integer point-label rows with distinct chronological
+fresh pivots has no nonzero row-weight combination cancelling every
+point column. It compiled with Lean `v4.35.0` and passed
+`leanchecker --fresh CryptoLeanCore.FreshPivot`; its `#print axioms`
+reports only `propext`. The integer lemma covers the `c=0`
+formal-row implication, not the general `R-c` rank budget over a
+prime-order subgroup field or the geometric fresh-pivot premise.
+The project pins Mathlib
 `cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`. In this Cloud
 workspace, `elan toolchain install leanprover/lean4:v4.35.0`
 failed during extraction with `No space left on device` on a
