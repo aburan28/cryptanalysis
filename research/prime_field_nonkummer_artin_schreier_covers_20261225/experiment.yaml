@@ -1,0 +1,224 @@
+# Experiment Spec: NONKUMMER-ARTIN-SCHREIER-COVERS-20261225
+# Testing exact revisit_when of LEAD-TRF-small-genus-cover-general and extending LEAD-TRF-odd-prime-ghs-cover-floor
+schema: crypto.experiment/v1
+id: EXP-NONKUMMER-ARTIN-SCHREIER-COVERS-001
+version: 1
+title: "Odd-Characteristic Non-Kummer Cyclic ell-Covers (L(3O) Non-x-Line Functions) & Wild Artin-Schreier z^p - z = f(x, y) Genus Floors and Transfer Cost Audit"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - non-kummer-covers
+  - artin-schreier-covers
+  - hasse-arf-genus-floor
+  - weil-descent
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_nonkummer_artin_schreier_covers_20261225/PROTOCOL.md
+  results: research/prime_field_nonkummer_artin_schreier_covers_20261225/REPORT.md
+  predecessors:
+    - LEAD-TRF-small-genus-cover-general
+    - LEAD-TRF-odd-prime-ghs-cover-floor
+    - H-PEXT-d536a1
+    - EXP-PEXT-212d5c
+question:
+  summary: >-
+    Testing the exact revisit_when of LEAD-TRF-small-genus-cover-general ("a non-Kummer cover
+    family (Hess Artin-Schreier analogue, non-x-line function) is constructed in odd
+    characteristic") and extending LEAD-TRF-odd-prime-ghs-cover-floor: (1) do odd-prime cyclic
+    ell-covers (ell in {3, 5}) using genuine non-x-line functions f in L(3O) (y + c_1 x + c_0,
+    unramified at O for ell = 3) or L(2O) ever drop below g(C) >= ell >= 3 for non-isogeny
+    covers across 60 explicit F_p / F_{q^2} / F_{q^3} curves; (2) do wild odd-characteristic
+    Artin-Schreier covers z^p - z = f(x, y) (p in {3, 5, 7}, F_{p^n}, n in {2, 3, 4}) or their
+    Weil-descent Galois closures C_W / F_p beat Hasse-Arf genus floors (g >= p >= 3 generally,
+    g = 1 + 3(p-1)/2 on L(2O), and g(C_W) exponential in m_AS) across 48 explicit wild covers;
+    (3) do cold end-to-end pi_*-pushforward cover index-calculus solves beat W = 16 Pollard rho
+    over F_p (12b..18b) or rho + MITM/BSGS over F_{3^n} (n = 3..7) and F_{5^n} (n = 3..5); and
+    (4) does zero-dependency core Lean 4 formally prove the Riemann-Hurwitz, Hasse-Arf,
+    Deuring-Shafarevich, and Diem/Gaudry exponent floors with >= 26 theorems and 0 sorry?
+  questions:
+    - id: Q1
+      text: "Across 60 explicit odd-prime cyclic ell-covers (ell in {3, 5}, L(2O) and non-x-line L(3O)) over F_p, F_{q^2}, and F_{q^3}, do 100% satisfy exact Riemann-Hurwitz genus and L_E(T) | L_C(T) factorization, exhibit the exact ell=3 flex-tangent transition (g=4 -> g=3 -> g=1 unramified 3-isogeny), and obey g(C) >= ell >= 3 whenever R > 0?"
+    - id: Q2
+      text: "Across 48 explicit wild Artin-Schreier covers z^p - z = f(x, y) and Weil-descent Galois closures C_W / F_p (p in {3, 5, 7}, n in {2, 3, 4}), do 100% satisfy exact Hasse-Arf genus and Deuring-Shafarevich p-rank (deg(L_C(T) mod p)), with g >= p >= 3 generally, g = 1 + 3(p-1)/2 = 4, 7, 10 on L(2O), local reduction g = 4/3/1 at p = 3, and exponential Weil-descent genus growth?"
+    - id: Q3
+      text: "Across 1,920 pushforward checks and 480 cold E2E solves (288 on F_p 12b..18b, 192 on F_{3^n}/F_{5^n}), do 100% verify [x]P == Q with 0 rho A/A drift while cover IC strictly loses to W = 16 Pollard rho on F_p and to rho / MITM-BSGS on larger F_{p^n} rungs, certifying transfers_to_prime_field_fp: false?"
+    - id: Q4
+      text: "Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove the odd-prime cyclic ell-cover floor, Hasse-Arf wild Artin-Schreier genus floor, Weil-descent genus growth, and Diem/Gaudry IC exponent floor (2 - 2/g >= 4/3 > 1/2) with >= 26 theorems, 0 sorry, and standard axioms only?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "60/60 cyclic ell-covers pass exact Riemann-Hurwitz genus, palindromic L_C(T), and L_E(T) | L_C(T); every non-isogeny cover (R > 0) has g(C) >= ell >= 3 (0 genus-2 covers); flex-tangent L(3O) covers at ell = 3 have R = 0, g = 1, L_C(T) = L_E(T)."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "48/48 wild Artin-Schreier and Weil-descent Galois-closed covers match Hasse-Arf genus and Deuring-Shafarevich p-rank with 0 discrepancies; g = 4, 7, 10 on L(2O) (g > p) and g >= 7..40 on m_AS >= 2 Galois closures."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "1,920/1,920 pushforward checks and 480/480 cold E2E solves verify [x]P == Q with 0 rho A/A drift; cover IC strictly loses in ops30 to W = 16 rho on F_p (12b..18b) and on F_{3^n}/F_{5^n} large rungs; transfers_to_prime_field_fp is false."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "lean/NonKummerArtinSchreierCovers.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 26 kernel-checked theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-nonkummer-artin-schreier-covers-20261225
+  commit: "PENDING_IMPL_COMMIT"
+  frozen:
+    - path: research/prime_field_nonkummer_artin_schreier_covers_20261225/PROTOCOL.md
+      sha256: bef66e9f2e0641583d1453166d6f4278d41f933be0cd0ee4d36a269dec4fe1aa
+    - path: research/prime_field_nonkummer_artin_schreier_covers_20261225/PREDICTIONS.md
+      sha256: ad79f8fe2aa17769b712351f2d70960252c5464c4c17e60e36541367c8640506
+    - path: research/prime_field_nonkummer_artin_schreier_covers_20261225/SEEDS.json
+      sha256: c08f1e52a562bb978779c8d24748b3caa3fa1036a3f61c78a34a292737b15d45
+paths:
+  root: research/prime_field_nonkummer_artin_schreier_covers_20261225
+  out: research/prime_field_nonkummer_artin_schreier_covers_20261225/results
+matrix:
+  axes:
+    panel1_ell: [3, 5]
+    panel2_char: [3, 5, 7]
+    panel3_fp_rung: [12, 14, 16, 18]
+    panel3_fp_arm:
+      - cyclefree_pollard_rho
+      - cyclefree_pollard_rho_aa
+      - nonkummer_l3_cover_ic
+  id_template: "b{{panel3_fp_rung}}-{{panel3_fp_arm}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_nonkummer_artin_schreier_covers_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of cyclic ell-cover, Hasse-Arf Artin-Schreier, Weil-descent, and Diem/Gaudry exponent floors"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_nonkummer_artin_schreier_covers_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-nonkummer-artin-schreier-covers
+    title: "Execute Panel 1 (60 cyclic ell-covers), Panel 2 (48 wild Artin-Schreier & Weil-descent covers), and Panel 3 (1,920 pushforward checks & 480 cold E2E solves)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_nonkummer_artin_schreier_covers_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/prime_field_nonkummer_artin_schreier_covers_20261225/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_nonkummer_artin_schreier_covers_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_nonkummer_artin_schreier_covers_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.012
+metrics:
+  - id: panel1-exact-match-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 60 cyclic ell-covers matching Riemann-Hurwitz genus and L_E(T) | L_C(T) (required 1.0)."
+    source:
+      file: research/prime_field_nonkummer_artin_schreier_covers_20261225/results/measurements.json
+      path: panel1_exact_match_rate
+    primary: true
+  - id: panel1-min-nonisogeny-genus
+    kind: derived
+    unit: count
+    description: "Minimum genus across all non-isogeny (R > 0) odd-prime cyclic ell-covers (required >= 3, 0 genus-2 covers)."
+    source:
+      file: research/prime_field_nonkummer_artin_schreier_covers_20261225/results/measurements.json
+      path: panel1_min_nonisogeny_genus
+    primary: true
+  - id: panel2-exact-match-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 48 wild Artin-Schreier and Weil-descent Galois-closed covers matching Hasse-Arf genus and Deuring-Shafarevich p-rank (required 1.0)."
+    source:
+      file: research/prime_field_nonkummer_artin_schreier_covers_20261225/results/measurements.json
+      path: panel2_exact_match_rate
+    primary: true
+  - id: panel3-exact-solve-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 480 cold E2E solves verifying [x]P == Q across F_p and F_{p^n} (required 1.0)."
+    source:
+      file: research/prime_field_nonkummer_artin_schreier_covers_20261225/results/measurements.json
+      path: panel3_exact_solve_rate
+    primary: true
+  - id: panel3-min-fp-cover-vs-rho-ops30
+    kind: derived
+    unit: ratio
+    description: "Minimum ops30 ratio of nonkummer_l3_cover_ic over cold W = 16 cyclefree_pollard_rho across F_p 12b..18b rungs (> 1.0 confirms strict loss)."
+    source:
+      file: research/prime_field_nonkummer_artin_schreier_covers_20261225/results/measurements.json
+      path: panel3_min_fp_cover_vs_rho_ops30
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-NONKUMMER-OR-AS-SUBRHO
+      about: [Q1, Q2, Q3]
+      when: "Any non-isogeny Panel 1 cover has g(C) < ell or fails L_E | L_C, OR any Panel 2 wild cover violates Hasse-Arf / Deuring-Shafarevich or achieves g(C_W) <= m_AS, OR Panel 3 cover IC beats W=16 rho on F_p (18b or overall) or beats both rho and MITM-BSGS on largest F_{p^n} rungs"
+      verdict: "falsifier-triggered (unexpected low-genus odd-char non-Kummer/Artin-Schreier cover or sub-rho transfer)"
+    - id: CLOSED-OBSTRUCTED-PROOF-AND-EMPIRICAL
+      about: [Q1, Q2, Q3, Q4]
+      when: "60/60 Panel 1 exact, 48/48 Panel 2 exact, 1,920/1,920 pushforwards and 480/480 cold E2E solves exact (0 rho A/A drift) in < 40 s, FALSIFIER-NONKUMMER-OR-AS-SUBRHO is NOT triggered, and Lean 4 proves >= 26 theorems with 0 sorry"
+      verdict: "closed_obstructed (proof + three-panel empirical audit close LEAD-TRF-small-genus-cover-general's odd-characteristic non-Kummer/Artin-Schreier revisit_when; transfers_to_prime_field_fp = false)"
+  invalidation:
+    - "Any L_E(T) | L_C(T) or Hasse-Arf / Deuring-Shafarevich mismatch."
+    - "Any pushforward check or E2E solve failing verification, or non-zero rho A/A drift."
+    - "Any sorry or non-standard axiom in lean/NonKummerArtinSchreierCovers.lean."
+  censoring:
+    - "Full Panel 1 + Panel 2 + Panel 3 runtime must remain strictly < 40 s."
+reporting:
+  results_file: research/prime_field_nonkummer_artin_schreier_covers_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_nonkummer_artin_schreier_covers_20261225/results/measurements.json
+    - research/prime_field_nonkummer_artin_schreier_covers_20261225/REPORT.md
+    - research/prime_field_nonkummer_artin_schreier_covers_20261225/REPORT.svg
+    - research/prime_field_nonkummer_artin_schreier_covers_20261225/REPORT.pdf
+    - research/prime_field_nonkummer_artin_schreier_covers_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
