@@ -1,5 +1,9 @@
 # Synthetic ECDSA ASA study: result and limits
 
+The separate [parameterized challenger diagnostic](CHALLENGER_RESULT.md)
+reports the frozen `b=1,2,4` output and timing comparison, including raw and
+abstract padded byte-channel controls `[pcc:unverified]`.
+
 All empirical statements here are `[pcc:unverified]`. This is a synthetic,
 toy-only component study, not evidence of a deployed signer or a curve-constant
 trapdoor. The frozen protocol is in [PROTOCOL.md](PROTOCOL.md); the seed
@@ -113,7 +117,8 @@ or any SEC curve `[pcc:unverified]`.
 ## Evidence classification and publication block
 
 The Elligator range and reset calculations are identities/model bounds. The
-two-curve recovery is a planted component check. The 4,000-per-arm diagnostics
+two-curve recovery is a planted component check. Both the 4,000-per-arm
+two-bit diagnostic and the separate 1,024-per-arm parameterized diagnostics
 are inconclusive for full output indistinguishability. There is no natural
 deployed-system finding, end-to-end asymmetric SETUP, E transport, owner-key
 detection proof, saved-state resistance, or curve-constant break.
