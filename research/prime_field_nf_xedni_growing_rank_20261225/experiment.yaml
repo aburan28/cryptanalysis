@@ -1,6 +1,10 @@
 # Experiment Spec: NF-XEDNI-GROWING-RANK-20261225
 # Resolving remaining open crevices of LEAD-TRF-global-lift-small-height & LEAD-ICP-char0-lifting-xedni-smoothness
 # (Closure Note Prop 3 Number-Field Height Normalization, Prop 4 Silverman-Suzuki Growing Rank, Round 7-8 r=6..12 & Reused-Mask Audit)
+# Implementation Commit: 2894975d2853b7f0311a455876e02b006f20d3da
+# Otto Audit Status: accept (score 3968, 4 entries, head sha256:5366c0aaea5c234ee457b8241fd30d3e6320062e76eb1b480b2c0129c007e2f6) [pcc:unverified]
+# Lean 4 Verification: 40 theorems (0 sorry) in research/prime_field_nf_xedni_growing_rank_20261225/lean/NfXedniGrowingRank.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, Panel 1 3200 LLL lifts rel/f in [0.9613,1.0121] planted 80/80 blind_glob=0/1280 max_z=-0.01, Panel 2 768 trials planted 30/30 blind_r10_12_fits=0/256 r9_rho=4.51->T3=1.50 rho=256/256 drift=0 xedni/rho=1.36x-15.60x, Panel 3 256b r=2..32 s=32 27W/23C overdet R_min=46.73 Petsche gap>=2.75e13, runtime 18.176s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-NF-XEDNI-GROWING-RANK-001
 version: 1
@@ -72,8 +76,18 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-nf-xedni-growing-rank-20261225
-  commit: TBD
-  frozen: []
+  commit: 2894975d2853b7f0311a455876e02b006f20d3da
+  frozen:
+    - path: research/prime_field_nf_xedni_growing_rank_20261225/PROTOCOL.md
+      sha256: 6b237a88294f5e620d21f1dd6c70287958f9a6939bb0f75c36288fb618ad3132
+    - path: research/prime_field_nf_xedni_growing_rank_20261225/PREDICTIONS.md
+      sha256: e29a2b8d5e52f8dc6038226a69e76b679e08455965f8451dd2358f9801d839b0
+    - path: research/prime_field_nf_xedni_growing_rank_20261225/SEEDS.json
+      sha256: 2f99d20e173fc1a9ed636400c31a95d0054ec3a2dfe6ad5176ab6634331b6bd0
+    - path: research/prime_field_nf_xedni_growing_rank_20261225/native/Cargo.toml
+      sha256: 96c43983afa53eaf5a1bfee7b7b0f5f1322c4a1d0a459b05f7abd201fe14c26c
+    - path: research/prime_field_nf_xedni_growing_rank_20261225/lean/NfXedniGrowingRank.lean
+      sha256: b1a077a453ed93761014fa7f92f2cbaebde7b63717524af2601b5603e2c783db
 paths:
   root: research/prime_field_nf_xedni_growing_rank_20261225
   out: research/prime_field_nf_xedni_growing_rank_20261225/results

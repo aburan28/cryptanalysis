@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1544Z-nf-xedni-growing-rank-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11302,6 +11302,144 @@
         }
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.96132,
+      "latest": 0.96132,
+      "latest_derived": {},
+      "metric": "panel1_min_rel_slope_over_f",
+      "points": [
+        {
+          "commit": "2894975d2853",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 3200,
+          "record": "20261225T1544Z-nf-xedni-growing-rank-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NF-XEDNI-GROWING-RANK-20261225: Panel 1 3200 LLL lifts (rel/f 0.9613..1.0121, planted 80/80, blind glob 0/1280, max z=-0.01); Panel 2 768 trials (planted 30/30, blind r=10,12 cubic fits 0/256, r=9 rho 4.51->T3 1.50, rho 256/256 0 drift, xedni/rho 1.36x..15.60x); Panel 3 256b r=2..32 (s=32 27W/23C overdet, R_min=46.73, Petsche gap>=2.75e13); runtime 18.176s; Otto audit --reverify exit 0; Lean 4 40 theorems 0 sorry [pcc:unverified]",
+          "value": 0.96132
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel1_planted_detection_rate",
+      "points": [
+        {
+          "commit": "2894975d2853",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 80,
+          "record": "20261225T1544Z-nf-xedni-growing-rank-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NF-XEDNI-GROWING-RANK-20261225: Panel 1 3200 LLL lifts (rel/f 0.9613..1.0121, planted 80/80, blind glob 0/1280, max z=-0.01); Panel 2 768 trials (planted 30/30, blind r=10,12 cubic fits 0/256, r=9 rho 4.51->T3 1.50, rho 256/256 0 drift, xedni/rho 1.36x..15.60x); Panel 3 256b r=2..32 (s=32 27W/23C overdet, R_min=46.73, Petsche gap>=2.75e13); runtime 18.176s; Otto audit --reverify exit 0; Lean 4 40 theorems 0 sorry [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.359629,
+      "latest": 1.359629,
+      "latest_derived": {},
+      "metric": "panel2_min_xedni_vs_rho_ops30",
+      "points": [
+        {
+          "commit": "2894975d2853",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 768,
+          "record": "20261225T1544Z-nf-xedni-growing-rank-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NF-XEDNI-GROWING-RANK-20261225: Panel 1 3200 LLL lifts (rel/f 0.9613..1.0121, planted 80/80, blind glob 0/1280, max z=-0.01); Panel 2 768 trials (planted 30/30, blind r=10,12 cubic fits 0/256, r=9 rho 4.51->T3 1.50, rho 256/256 0 drift, xedni/rho 1.36x..15.60x); Panel 3 256b r=2..32 (s=32 27W/23C overdet, R_min=46.73, Petsche gap>=2.75e13); runtime 18.176s; Otto audit --reverify exit 0; Lean 4 40 theorems 0 sorry [pcc:unverified]",
+          "value": 1.359629
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel2_planted_detection_rate",
+      "points": [
+        {
+          "commit": "2894975d2853",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 30,
+          "record": "20261225T1544Z-nf-xedni-growing-rank-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NF-XEDNI-GROWING-RANK-20261225: Panel 1 3200 LLL lifts (rel/f 0.9613..1.0121, planted 80/80, blind glob 0/1280, max z=-0.01); Panel 2 768 trials (planted 30/30, blind r=10,12 cubic fits 0/256, r=9 rho 4.51->T3 1.50, rho 256/256 0 drift, xedni/rho 1.36x..15.60x); Panel 3 256b r=2..32 (s=32 27W/23C overdet, R_min=46.73, Petsche gap>=2.75e13); runtime 18.176s; Otto audit --reverify exit 0; Lean 4 40 theorems 0 sorry [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.504314,
+      "latest": 1.504314,
+      "latest_derived": {},
+      "metric": "panel2_r9_mean_rho_t3",
+      "points": [
+        {
+          "commit": "2894975d2853",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 128,
+          "record": "20261225T1544Z-nf-xedni-growing-rank-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NF-XEDNI-GROWING-RANK-20261225: Panel 1 3200 LLL lifts (rel/f 0.9613..1.0121, planted 80/80, blind glob 0/1280, max z=-0.01); Panel 2 768 trials (planted 30/30, blind r=10,12 cubic fits 0/256, r=9 rho 4.51->T3 1.50, rho 256/256 0 drift, xedni/rho 1.36x..15.60x); Panel 3 256b r=2..32 (s=32 27W/23C overdet, R_min=46.73, Petsche gap>=2.75e13); runtime 18.176s; Otto audit --reverify exit 0; Lean 4 40 theorems 0 sorry [pcc:unverified]",
+          "value": 1.504314
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 23.0,
+      "latest": 23.0,
+      "latest_derived": {},
+      "metric": "panel3_s32_cubic_overdet",
+      "points": [
+        {
+          "commit": "2894975d2853",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 31,
+          "record": "20261225T1544Z-nf-xedni-growing-rank-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NF-XEDNI-GROWING-RANK-20261225: Panel 1 3200 LLL lifts (rel/f 0.9613..1.0121, planted 80/80, blind glob 0/1280, max z=-0.01); Panel 2 768 trials (planted 30/30, blind r=10,12 cubic fits 0/256, r=9 rho 4.51->T3 1.50, rho 256/256 0 drift, xedni/rho 1.36x..15.60x); Panel 3 256b r=2..32 (s=32 27W/23C overdet, R_min=46.73, Petsche gap>=2.75e13); runtime 18.176s; Otto audit --reverify exit 0; Lean 4 40 theorems 0 sorry [pcc:unverified]",
+          "value": 23.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
       "unit": "count"
     },
     {
