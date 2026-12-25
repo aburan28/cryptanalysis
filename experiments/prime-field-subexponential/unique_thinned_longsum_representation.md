@@ -807,6 +807,24 @@ The next solver target is an output-sensitive operation on that
 compact circuit that also certifies empty final intersections,
 without materializing the partial flats. [pcc:unverified]
 
+The oriented linear system also has a **designed-distance AG-code
+formulation**. Let `E` be the degree-`m` residual divisor class after
+fixing the target degree-`g` divisor, and evaluate the
+`h^0(E)=m-g+1` dimensional section space at the `K` oriented points.
+For `m>2g-2` and `K>m`, this evaluation map is injective: a nonzero
+section has at most `m` zeros among distinct points. Its image is a
+length-`K`, dimension-`m-g+1` linear code with designed distance
+`K-m`; the Singleton upper bound is `K-m+g`, leaving a fixed defect
+of `g`. A regular target representation corresponds exactly to a
+projective codeword of weight `K-m`, with its `m` zero positions the
+witness. Under the unique signed event this projective minimum-weight
+word is unique. Thus a `K^(O(1))*2^(O(m))` algorithm that finds a
+designed-distance word in **these target-conditioned AG evaluation
+codes**, or certifies none exists, would furnish the missing inverter.
+This is a search-for-a-codeword problem; ordinary decoding from a
+supplied nearby received word does not solve it. The fixed Singleton
+defect is a structural lead, not a work bound. [pcc:unverified]
+
 ### Single-map paired-fiber output and trace target
 
 This paired base has constant-probability representation supply under

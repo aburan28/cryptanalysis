@@ -938,6 +938,13 @@ explicit asymptotic schedule. This screens component enumeration,
 while leaving compressed product-circuit solvers open.
 [pcc:unverified]
 
+The same oriented-point inversion is a target-conditioned AG-code
+minimum-weight search: a length-`K`, dimension-`m-g+1` evaluation
+code has designed distance `K-m` and Singleton bound `K-m+g`.
+A unique representation is its unique projective word at the designed
+distance. Finding or ruling out that word in `p^{o(1)}` total work is
+the still-open oracle target. [pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A
