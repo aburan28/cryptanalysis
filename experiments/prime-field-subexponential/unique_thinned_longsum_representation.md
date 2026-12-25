@@ -1771,6 +1771,32 @@ does not bound how many incoming points a valid pencil
 may offer, nor the cost of locating a useful near-witness
 `E`. [pcc:unverified]
 
+For a swap of `t` selected anchors at once, the same argument
+uses two effective divisors of degree `t+2`:
+
+`E+R_1+...+R_t ~ E'+R'_1+...+R'_t`.
+
+If the gonality `gamma>t+2`, they are equal as divisors;
+the update merely permutes points already in the residual
+and removed anchors. Thus a genuinely new effective-
+residual move needs `t>=gamma-2`. For a generic curve in
+each requested genus, the Brill--Noether gonality
+`gamma=floor((g+3)/2)` gives:
+
+| genus `g` | generic gonality | first swap size not excluded by gonality |
+| ---: | ---: | ---: |
+| 2 | 2 | 1 (no gonality obstruction) |
+| 3 | 3 | 1 |
+| 4 | 3 | 1 |
+| 5 | 4 | 2 |
+| 6 | 4 | 2 |
+| 7 | 5 | 3 |
+
+Reaching this size only permits a pencil; it does not find
+one containing the chosen residual and anchors, produce a
+new sampled point, or close a relation cycle. Special curves
+of lower gonality use their actual `gamma`. [pcc:unverified]
+
 Two standard AG-code/subset-sum searches do not exploit that defect
 enough. First, choose `n=m-g` sampled positions uniformly and solve
 for a section vanishing there. On the unique-witness event, this
@@ -3542,7 +3568,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Adaptive planted rank-oracle circuit screen | None | Formal planted-matroid rank model, transcript independence before first hit, and query union bound |
 | Shortened-dual Schur-square dimension screen, including genus-two boundary | None | AG-code shortening identification, normal generation above degree `2g`, evaluation injectivity after squaring, and degree-four conic/hyperelliptic classification |
 | Non-hyperelliptic near-witness Schur-square defect at `t=k-2` | None | Canonical multiplication surjectivity, two-point principal-parts dimension, generic degree-`2g` normal generation, and a fast prefix locator |
-| Degree-two residual one-swap limits across non-hyperelliptic genera | None | Pencil extraction from equivalent degree-three divisors, plane-quartic canonical lines, genus-four quadric rulings, and residual-divisor update identity |
+| Degree-two residual swap threshold across genera two through seven | None | Pencil extraction from equivalent degree-`t+2` divisors, generic gonality values, plane-quartic canonical lines, genus-four quadric rulings, and residual-divisor update identity |
 | Growing-degree completed-fiber supply and branch-versus-subset tradeoff | None | Uniform character/Cauchy estimate with growing degree, effective fiber sampling/factoring, and a joint solver across slot choices |
 | Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
 | Nonnegative factorial-tilt sampler screen | None | Universal moments, monotone ratio, Riemann--Roch lower bound, and operational section sampling |
