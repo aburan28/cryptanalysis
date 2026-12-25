@@ -151,12 +151,20 @@ struct Pool {
 }
 
 impl Pool {
-    fn build(curve: &PrimeCurve, count: usize, counters: &mut PoolCounters) -> Self {
+    /// Build the disjoint factor-base and large-prime pools in one scan.
+    /// The large-prime pool starts after the factor base; building it from
+    /// `x = 1` would make every large prime a factor-base point as well.
+    fn build_pair(
+        curve: &PrimeCurve,
+        factor_base_columns: usize,
+        large_prime_columns: usize,
+        counters: &mut PoolCounters,
+    ) -> (Self, Self) {
         let p = curve.p;
-        let mut columns = Vec::with_capacity(count);
-        let mut by_x = HashMap::with_capacity(count);
+        let total = factor_base_columns + large_prime_columns;
+        let mut columns = Vec::with_capacity(total);
         let mut x = 1u64;
-        while columns.len() < count && x < p {
+        while columns.len() < total && x < p {
             let rhs = curve.rhs(x);
             counters.legendre_tests += 1;
             if curve.legendre(rhs) >= 0 {
@@ -165,11 +173,23 @@ impl Pool {
                     let y = if y == 0 { 0 } else { y.min(p - y) };
                     let plus = PrimePoint::affine(x, y);
                     let minus = PrimePoint::affine(x, if y == 0 { 0 } else { p - y });
-                    by_x.insert(x, columns.len());
                     columns.push(Column { plus, minus });
                 }
             }
             x += 1;
+        }
+        let large = if large_prime_columns == 0 {
+            Vec::new()
+        } else {
+            columns.split_off(factor_base_columns.min(columns.len()))
+        };
+        (Self::from_columns(columns), Self::from_columns(large))
+    }
+
+    fn from_columns(columns: Vec<Column>) -> Self {
+        let mut by_x = HashMap::with_capacity(columns.len());
+        for (index, column) in columns.iter().enumerate() {
+            by_x.insert(column.plus.x, index);
         }
         Self { columns, by_x }
     }
@@ -409,6 +429,9 @@ impl TwoCore {
         self.rows.push(Some(row.clone()));
 
         if all_at_least_two {
+            // The row is now in the elimination; taking it out of the held
+            // set prevents a later core promotion from inserting it twice.
+            let row = self.rows[id].take().expect("the row was just pushed");
             if let Some(scalar) = self.echelon.insert(row, counters) {
                 return Some(scalar);
             }
@@ -579,6 +602,11 @@ fn cube_root_ceil(value: u64) -> usize {
 /// a supplied secret.  The scalar is returned only after `d*G == target` is
 /// checked with the counted group.
 ///
+/// The instance must have cofactor one: every factor-base and large-prime
+/// point has to lie in the same prime-order subgroup as `generator`.  The CLI
+/// rejects a cofactor above one; a caller with a smaller subgroup must filter
+/// the pools accordingly before using this function.
+///
 /// This function is a development control.  It does not claim a new exponent:
 /// the relation search is generic, and both modes are expected to inherit the
 /// usual square-root obstruction at cryptographic sizes.
@@ -603,15 +631,8 @@ pub fn solve_prime_unified(
     };
     let mut pool_counters = PoolCounters::default();
     let mut ops = GroupOps::default();
-    let factor_base = Pool::build(curve, base_size, &mut pool_counters);
-    let large_primes = if large_prime_columns == 0 {
-        Pool {
-            columns: Vec::new(),
-            by_x: HashMap::new(),
-        }
-    } else {
-        Pool::build(curve, large_prime_columns, &mut pool_counters)
-    };
+    let (factor_base, large_primes) =
+        Pool::build_pair(curve, base_size, large_prime_columns, &mut pool_counters);
 
     let mut rng = SplitMix64::new(config.seed ^ 0x5072_696D_6555_6E69);
     let mut full = Echelon::new(r);
@@ -815,6 +836,22 @@ mod tests {
             max_trials: 200_000,
             seed: 7,
         }
+    }
+
+    #[test]
+    fn the_large_prime_pool_starts_after_the_factor_base() {
+        let (curve, _, _, _) = toy();
+        let (factor_base, large_primes) =
+            Pool::build_pair(&curve, 40, 160, &mut PoolCounters::default());
+        assert_eq!(factor_base.len(), 40);
+        assert_eq!(large_primes.len(), 160);
+        assert!(
+            factor_base
+                .by_x
+                .keys()
+                .all(|x| !large_primes.by_x.contains_key(x)),
+            "a large prime is also a factor-base column"
+        );
     }
 
     #[test]

@@ -417,4 +417,38 @@ mod tests {
         assert!(report.verified, "{}", report.summary());
         assert_eq!(report.recovered, Some(inst.known_log));
     }
+
+    #[test]
+    fn plain_single_step_control_recovers() {
+        let inst = instance(CurveKind::Generic, 14);
+        let report = solve_prime_rho(
+            &inst.curve,
+            inst.target,
+            &RhoUnifiedConfig {
+                seed: 17,
+                fold: false,
+                best_of_two: false,
+                ..RhoUnifiedConfig::default()
+            },
+        );
+        assert!(report.verified, "{}", report.summary());
+        assert_eq!(report.recovered, Some(inst.known_log));
+    }
+
+    #[test]
+    fn folded_single_step_control_recovers() {
+        let inst = instance(CurveKind::J0, 14);
+        let report = solve_prime_rho(
+            &inst.curve,
+            inst.target,
+            &RhoUnifiedConfig {
+                seed: 19,
+                fold: true,
+                best_of_two: false,
+                ..RhoUnifiedConfig::default()
+            },
+        );
+        assert!(report.verified, "{}", report.summary());
+        assert_eq!(report.recovered, Some(inst.known_log));
+    }
 }

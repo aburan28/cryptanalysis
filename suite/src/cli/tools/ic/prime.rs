@@ -669,6 +669,12 @@ pub fn run(args: PrimeArgs, quiet: bool) -> Result<Value, String> {
             rep.ic.verified && rep.rho.verified
         }
         PrimeSolver::Unified => {
+            if inst.certificate.cofactor != 1 {
+                return Err(format!(
+                    "--solver unified needs a cofactor-one instance; this scaled instance has cofactor {}",
+                    inst.certificate.cofactor
+                ));
+            }
             let params = c.params("unified");
             let p = params
                 .p
