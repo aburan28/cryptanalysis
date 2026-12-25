@@ -1239,6 +1239,19 @@ The old coordinate families therefore fail this finite energy gate;
 the comparison carries no growing-field lower bound.
 [pcc:unverified]
 
+An exact theta-difference kernel has a stronger rank screen. For a
+subset `A subset J`, form the full `N` by `N` matrix
+`M_(x,y)=1_A(x-y)` over the complex numbers. Fourier
+diagonalization gives `rank(M)=#supp(hat(1_A))`, while the finite-
+group uncertainty inequality gives
+`#A*#supp(hat(1_A))>=N`. If `A` is a theta translate, then
+`#A=O_g(p^(g-1))` and `N=p^(g+o(1))`, so every exact separated
+factorization of this full difference kernel has rank
+`Omega_g(p)`. This excludes a `p^o(1)`-rank **global** theta
+lookup table. It does not bound an `H` by `H` submatrix on sampled
+Wagner lists, an approximate kernel, or a target-conditioned
+pair-selection algorithm. [pcc:unverified]
+
 There is an exact **matroid rank formulation** of the regular
 target-conditioned section search. Let `D` be the degree-`g` target
 divisor and let
