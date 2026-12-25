@@ -1,0 +1,29 @@
+{
+  "experiment_id": "SEMAEV-CACHE-ENG-20261222",
+  "master_seed_hex": "0x20261222CAFEBABE",
+  "domains": {
+    "stream_a_targets": "0x1111222233334444",
+    "stream_a_prime_targets": "0x9999AAAABBBBCCCC",
+    "ic_stream_a": "0x5555666677778888",
+    "ic_stream_a_prime": "0x5A5A6B6B7C7C8D8D",
+    "rho_stream_a": "0xAAAABBBBCCCCDDDD",
+    "rho_stream_a_prime": "0xA0A0B1B1C2C2D3D3"
+  },
+  "stream_a_targets_per_curve": 8,
+  "stream_a_prime_targets_per_curve": 4,
+  "arity_m": 5,
+  "width_regime": "wide",
+  "rho_batch_w": 16,
+  "arms": [
+    "m5_sorted_vec",
+    "m5_flat_oa_hash",
+    "m5_radix_two_pass",
+    "cyclefree_pollard_rho"
+  ],
+  "curves": [
+    {"id": "p262147", "p": 262147, "A": 1, "B": 6, "r": 262111, "gx": 2, "gy": 4, "dp_bits": 5},
+    {"id": "p1048583", "p": 1048583, "A": 1, "B": 104, "r": 1048601, "gx": 4, "gy": 49280, "dp_bits": 6},
+    {"id": "p4194319", "p": 4194319, "A": 1, "B": 57, "r": 4194389, "gx": 2, "gy": 1628463, "dp_bits": 7},
+    {"id": "p16777259", "p": 16777259, "A": 1, "B": 17, "r": 16781879, "gx": 1, "gy": 7999105, "dp_bits": 8}
+  ]
+}

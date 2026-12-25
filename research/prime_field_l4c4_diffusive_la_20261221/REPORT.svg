@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 530" width="820" height="530" font-family="DejaVu Sans, sans-serif">
+  <rect x="0" y="0" width="820" height="530" fill="#f8fafc"/>
+  <rect x="12" y="10" width="796" height="44" rx="6" fill="#0f172a"/>
+  <text x="24" y="30" fill="#ffffff" font-size="13.5" font-weight="bold">L4-C4: Driven-Diffusion Rank Stopping &amp; Correlated-Target Relation-Matrix LA [pcc:unverified]</text>
+  <text x="24" y="46" fill="#cbd5e1" font-size="9.5">8 L4 cells x 400 trajectories (3,200 runs) + 8 C4 cells x 80 full-rank matrices (640/640 blind DLPs solved) + Core Lean 4 + Otto Audit</text>
+
+  <!-- Panel A: L4 Rank Growth Curves -->
+  <rect x="14" y="64" width="388" height="218" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="26" y="82" fill="#123d68" font-size="11" font-weight="bold">A. L4 Rank Growth E[R(cB)]/(B-1) vs 1D Fokker-Planck &amp; Hypergraph</text>
+  <text x="26" y="95" fill="#475569" font-size="8.5">n=22, B=1024: Semaev IC matches ER hypergraph (&lt;=0.36%); 1D FP errs 12.3% at m=3 (&gt;10%)</text>
+
+  <!-- Axes Panel A: x: 58..378 (c=0..2.0 -> 160px per unit), y: 248..112 (r=0..1.0 -> 136px) -->
+  <line x1="58" y1="248" x2="380" y2="248" stroke="#64748b" stroke-width="1"/>
+  <line x1="58" y1="112" x2="58" y2="248" stroke="#64748b" stroke-width="1"/>
+  <!-- Gridlines -->
+  <line x1="218" y1="112" x2="218" y2="248" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="58" y1="180" x2="380" y2="180" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="58" y1="112" x2="380" y2="112" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="53" y="251" fill="#475569" font-size="8" text-anchor="end">0.0</text>
+  <text x="53" y="183" fill="#475569" font-size="8" text-anchor="end">0.5</text>
+  <text x="53" y="115" fill="#475569" font-size="8" text-anchor="end">1.0</text>
+  <text x="58" y="260" fill="#475569" font-size="8" text-anchor="middle">0</text>
+  <text x="138" y="260" fill="#475569" font-size="8" text-anchor="middle">0.5B</text>
+  <text x="218" y="260" fill="#0f172a" font-size="8" font-weight="bold" text-anchor="middle">t = B</text>
+  <text x="298" y="260" fill="#475569" font-size="8" text-anchor="middle">1.5B</text>
+  <text x="378" y="260" fill="#475569" font-size="8" text-anchor="middle">2.0B</text>
+  <text x="218" y="273" fill="#334155" font-size="8.5" text-anchor="middle">Collected Semaev relation hits t = c B</text>
+
+  <!-- m=3 empirical & ER (blue solid: (0,0)->(58,248), (0.25,0.250)->(98,214), (0.5,0.500)->(138,180), (0.75,0.751)->(178,146), (1.0,0.939)->(218,120.3), (1.5,0.989)->(298,113.5), (2.0,0.998)->(378,112.3)) -->
+  <polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="58,248 98,214 138,180 178,146 218,120.3 298,113.5 378,112.3"/>
+  <!-- m=3 1D FP ODE (blue dashed: (0.25,0.249)->(98,214.1), (0.5,0.485)->(138,182.0), (0.75,0.683)->(178,155.1), (1.0,0.823)->(218,136.1), (1.5,0.955)->(298,118.1), (2.0,0.989)->(378,113.5)) -->
+  <polyline fill="none" stroke="#60a5fa" stroke-width="1.7" stroke-dasharray="4,3" points="58,248 98,214.1 138,182.0 178,155.1 218,136.1 298,118.1 378,113.5"/>
+  <!-- m=2 empirical & ER (teal solid: (0.25,0.250)->(98,214), (0.5,0.500)->(138,180), (0.75,0.712)->(178,151.2), (1.0,0.837)->(218,134.2), (1.5,0.945)->(298,119.5), (2.0,0.981)->(378,114.6)) -->
+  <polyline fill="none" stroke="#0d9488" stroke-width="2.2" points="58,248 98,214 138,180 178,151.2 218,134.2 298,119.5 378,114.6"/>
+  <!-- m=2 1D FP tanh(c) (orange dashed: (0.25,0.245)->(98,214.7), (0.5,0.462)->(138,185.2), (0.75,0.635)->(178,161.6), (1.0,0.762)->(218,144.4), (1.5,0.905)->(298,124.9), (2.0,0.964)->(378,116.9)) -->
+  <polyline fill="none" stroke="#f59e0b" stroke-width="1.7" stroke-dasharray="4,3" points="58,248 98,214.7 138,185.2 178,161.6 218,144.4 298,124.9 378,116.9"/>
+
+  <!-- Callout at t=B -->
+  <circle cx="218" cy="120.3" r="3.2" fill="#1d4ed8"/>
+  <circle cx="218" cy="136.1" r="3.0" fill="#60a5fa"/>
+  <text x="225" y="129" fill="#1e3a8a" font-size="7.5" font-weight="bold">m=3 gap 12.3% (&gt;10%)</text>
+
+  <!-- Legend Panel A -->
+  <rect x="234" y="176" width="158" height="66" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>
+  <line x1="240" y1="188" x2="256" y2="188" stroke="#1d4ed8" stroke-width="2.2"/>
+  <text x="261" y="191" fill="#172033" font-size="7.6">m=3 EC Semaev / ER (0.22%)</text>
+  <line x1="240" y1="203" x2="256" y2="203" stroke="#60a5fa" stroke-width="1.7" stroke-dasharray="4,3"/>
+  <text x="261" y="206" fill="#172033" font-size="7.6">m=3 1D FP dr/dc=1-r^3</text>
+  <line x1="240" y1="218" x2="256" y2="218" stroke="#0d9488" stroke-width="2.2"/>
+  <text x="261" y="221" fill="#172033" font-size="7.6">m=2 EC Semaev / ER (0.36%)</text>
+  <line x1="240" y1="233" x2="256" y2="233" stroke="#f59e0b" stroke-width="1.7" stroke-dasharray="4,3"/>
+  <text x="261" y="236" fill="#172033" font-size="7.6">m=2 1D FP tanh(c) (8.98%)</text>
+
+  <!-- Panel B: L4 Optimal Stopping & Coupon Scaling -->
+  <rect x="416" y="64" width="390" height="218" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="428" y="82" fill="#123d68" font-size="11" font-weight="bold">B. L4 Bellman Stopping Savings &amp; B/p_hit Scaling Slope</text>
+  <text x="428" y="95" fill="#475569" font-size="8.5">Zero excess rows (1.000x online); &lt;10% nominal savings; log-log slope &gt;= 1.024</text>
+
+  <!-- Left mini-chart in Panel B: E[tau_q] / (B / p_hit) growth with B -->
+  <line x1="458" y1="244" x2="612" y2="244" stroke="#64748b" stroke-width="1"/>
+  <line x1="458" y1="118" x2="458" y2="244" stroke="#64748b" stroke-width="1"/>
+  <text x="453" y="247" fill="#475569" font-size="7.5" text-anchor="end">1.0</text>
+  <text x="453" y="197" fill="#475569" font-size="7.5" text-anchor="end">2.2</text>
+  <text x="453" y="147" fill="#475569" font-size="7.5" text-anchor="end">3.4</text>
+  <text x="478" y="256" fill="#475569" font-size="7.5" text-anchor="middle">256</text>
+  <text x="535" y="256" fill="#475569" font-size="7.5" text-anchor="middle">512</text>
+  <text x="592" y="256" fill="#475569" font-size="7.5" text-anchor="middle">1024</text>
+  <text x="535" y="270" fill="#334155" font-size="8" text-anchor="middle">Factor base B (tau_q / (B/p_hit))</text>
+
+  <!-- m=2 ratio: 2.59 -> y=177, 2.91 -> y=164, 3.32 -> y=147 -->
+  <polyline fill="none" stroke="#0d9488" stroke-width="2.2" points="478,177 535,164 592,147"/>
+  <circle cx="478" cy="177" r="3" fill="#0d9488"/>
+  <circle cx="535" cy="164" r="3" fill="#0d9488"/>
+  <circle cx="592" cy="147" r="3" fill="#0d9488"/>
+  <text x="532" y="143" fill="#0f766e" font-size="7.5" font-weight="bold">m=2 slope 1.024 (&gt;=1)</text>
+
+  <!-- m=3 ratio: 1.70 -> y=215, 1.93 -> y=205, 2.18 -> y=194 -->
+  <polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="478,215 535,205 592,194"/>
+  <circle cx="478" cy="215" r="3" fill="#1d4ed8"/>
+  <circle cx="535" cy="205" r="3" fill="#1d4ed8"/>
+  <circle cx="592" cy="194" r="3" fill="#1d4ed8"/>
+  <text x="532" y="224" fill="#1e3a8a" font-size="7.5" font-weight="bold">m=3 slope 1.180 (&gt;=1)</text>
+
+  <!-- Right mini-bars in Panel B: Scheduler query ratio at n=22, B=1024, m=3 -->
+  <rect x="628" y="114" width="166" height="154" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="711" y="129" fill="#0f172a" font-size="8.2" font-weight="bold" text-anchor="middle">Query Ratio (B=1024, m=3)</text>
+  <!-- Fixed completed: 1.127x -->
+  <text x="635" y="149" fill="#334155" font-size="7.4">Fixed (+top-up) 1.127x</text>
+  <rect x="635" y="153" width="146" height="11" rx="2" fill="#94a3b8"/>
+  <!-- Fixed nominal: 1.100x -->
+  <text x="635" y="179" fill="#334155" font-size="7.4">Fixed 1.10x nom 1.100x</text>
+  <rect x="635" y="183" width="142" height="11" rx="2" fill="#64748b"/>
+  <!-- Bellman t_opt: 1.000x (-9.10% vs nom, <10%) -->
+  <text x="635" y="209" fill="#1e3a8a" font-size="7.4" font-weight="bold">Bellman SDP 1.000x (-9.1%)</text>
+  <rect x="635" y="213" width="129" height="11" rx="2" fill="#2563eb"/>
+  <!-- Online pivot: 1.000x -->
+  <text x="635" y="239" fill="#0f766e" font-size="7.4">Online pivot 1.000x (0 excess)</text>
+  <rect x="635" y="243" width="129" height="11" rx="2" fill="#0d9488"/>
+
+  <!-- Panel C: C4 Correlated-Target LA Invariance & Planted-Banded Positive Control -->
+  <rect x="14" y="294" width="792" height="224" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="26" y="313" fill="#123d68" font-size="11" font-weight="bold">C. C4 / SUBEXP-3 Correlated-AP vs Erdos-Renyi Null Ratios &amp; Planted-Banded Control (n=17..23, 640/640 Blind DLPs)</text>
+  <text x="26" y="326" fill="#475569" font-size="8.5">All 8 cells of correlated_ap sit inside [0.80, 1.25]x kill band vs ER null; planted_banded (bw&lt;=7) reaches 39.6x GE &amp; 69.3x Krylov speedup</text>
+
+  <!-- Left chart in Panel C: AP / ER ratios inside [0.80, 1.25]x band across 8 cells -->
+  <!-- x: 64..496 (8 cells, spacing 54px), y: 478 (0.60x) .. 348 (1.40x) -> 162.5px per 1.0 ratio unit -->
+  <!-- y(1.25) = 478 - 0.65*162.5 = 372.4; y(1.00) = 478 - 0.40*162.5 = 413.0; y(0.80) = 478 - 0.20*162.5 = 445.5 -->
+  <rect x="64" y="372.4" width="436" height="73.1" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <line x1="64" y1="413" x2="500" y2="413" stroke="#059669" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="64" y1="445.5" x2="500" y2="445.5" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <line x1="64" y1="348" x2="64" y2="478" stroke="#64748b" stroke-width="1"/>
+  <line x1="64" y1="478" x2="500" y2="478" stroke="#64748b" stroke-width="1"/>
+
+  <text x="59" y="375" fill="#065f46" font-size="7.5" text-anchor="end">1.25x</text>
+  <text x="59" y="416" fill="#065f46" font-size="7.5" font-weight="bold" text-anchor="end">1.00x</text>
+  <text x="59" y="448" fill="#dc2626" font-size="7.5" font-weight="bold" text-anchor="end">0.80x</text>
+  <text x="494" y="441" fill="#dc2626" font-size="7.3" text-anchor="end">C4 falsifier floor (&lt; 0.80x)</text>
+  <text x="494" y="383" fill="#065f46" font-size="7.3" text-anchor="end">Invariance band [0.80, 1.25]x</text>
+
+  <!-- 8 cells x positions: 91, 145, 199, 253, 307, 361, 415, 469 -->
+  <text x="91" y="491" fill="#334155" font-size="7.2" text-anchor="middle">17/64/m2</text>
+  <text x="145" y="491" fill="#334155" font-size="7.2" text-anchor="middle">19/128/m2</text>
+  <text x="199" y="491" fill="#334155" font-size="7.2" text-anchor="middle">21/256/m2</text>
+  <text x="253" y="491" fill="#334155" font-size="7.2" text-anchor="middle">23/512/m2</text>
+  <text x="307" y="491" fill="#334155" font-size="7.2" text-anchor="middle">17/64/m3</text>
+  <text x="361" y="491" fill="#334155" font-size="7.2" text-anchor="middle">19/128/m3</text>
+  <text x="415" y="491" fill="#334155" font-size="7.2" text-anchor="middle">21/256/m3</text>
+  <text x="469" y="491" fill="#334155" font-size="7.2" text-anchor="middle">23/512/m3</text>
+  <text x="282" y="507" fill="#334155" font-size="8.2" text-anchor="middle">C4 Ladder Cell (n_bits / B / arity m): correlated_ap / erdos_renyi_null ratio</text>
+
+  <!-- AP/ER Markowitz GE ratios: 1.164(386.4), 1.117(394.0), 1.140(390.3), 1.050(404.9), 1.087(398.9), 1.027(408.6), 1.022(409.4), 0.965(418.7) -->
+  <polyline fill="none" stroke="#2563eb" stroke-width="1.8" points="91,386.4 145,394.0 199,390.3 253,404.9 307,398.9 361,408.6 415,409.4 469,418.7"/>
+  <circle cx="91" cy="386.4" r="3" fill="#2563eb"/><circle cx="145" cy="394.0" r="3" fill="#2563eb"/>
+  <circle cx="199" cy="390.3" r="3" fill="#2563eb"/><circle cx="253" cy="404.9" r="3" fill="#2563eb"/>
+  <circle cx="307" cy="398.9" r="3" fill="#2563eb"/><circle cx="361" cy="408.6" r="3" fill="#2563eb"/>
+  <circle cx="415" cy="409.4" r="3" fill="#2563eb"/><circle cx="469" cy="418.7" r="3" fill="#2563eb"/>
+
+  <!-- AP/ER Wiedemann Krylov deg ratios: ~0.986..1.002 -> y ~ 415.2..412.7 -->
+  <polyline fill="none" stroke="#d97706" stroke-width="1.8" points="91,415.2 145,413.5 199,413.1 253,413.0 307,412.7 361,412.7 415,413.1 469,413.0"/>
+  <circle cx="91" cy="415.2" r="2.6" fill="#d97706"/><circle cx="145" cy="413.5" r="2.6" fill="#d97706"/>
+  <circle cx="199" cy="413.1" r="2.6" fill="#d97706"/><circle cx="253" cy="413.0" r="2.6" fill="#d97706"/>
+  <circle cx="307" cy="412.7" r="2.6" fill="#d97706"/><circle cx="361" cy="412.7" r="2.6" fill="#d97706"/>
+  <circle cx="415" cy="413.1" r="2.6" fill="#d97706"/><circle cx="469" cy="413.0" r="2.6" fill="#d97706"/>
+
+  <!-- AP/ER mu_4 spectral ratios: ~0.987..1.009 -> y ~ 411.5..415.1 -->
+  <polyline fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3,2" points="91,411.8 145,413.8 199,413.4 253,412.1 307,411.5 361,415.2 415,414.1 469,412.6"/>
+
+  <!-- Legend Left Panel C -->
+  <line x1="72" y1="357" x2="88" y2="357" stroke="#2563eb" stroke-width="1.8"/><text x="92" y="360" fill="#172033" font-size="7.5">Markowitz GE muls (0.965x..1.164x)</text>
+  <line x1="238" y1="357" x2="254" y2="357" stroke="#d97706" stroke-width="1.8"/><text x="258" y="360" fill="#172033" font-size="7.5">Wiedemann Krylov deg (0.986x..1.002x)</text>
+  <line x1="418" y1="357" x2="434" y2="357" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3,2"/><text x="438" y="360" fill="#172033" font-size="7.5">M^T M mu_4</text>
+
+  <!-- Right Panel C: Planted Banded Positive Control & Verification Summary -->
+  <rect x="518" y="344" width="274" height="164" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="655" y="360" fill="#0f172a" font-size="8.6" font-weight="bold" text-anchor="middle">Planted Banded Control (bw &lt;= 7, m=3)</text>
+
+  <text x="528" y="378" fill="#334155" font-size="7.5">B=128: GE 6.63x | Krylov 16.08x</text>
+  <rect x="528" y="382" width="42" height="8" rx="2" fill="#2563eb"/>
+  <rect x="574" y="382" width="96" height="8" rx="2" fill="#d97706"/>
+
+  <text x="528" y="405" fill="#334155" font-size="7.5">B=256: GE 16.33x | Krylov 32.76x</text>
+  <rect x="528" y="409" width="82" height="8" rx="2" fill="#2563eb"/>
+  <rect x="614" y="409" width="132" height="8" rx="2" fill="#d97706"/>
+
+  <text x="528" y="432" fill="#334155" font-size="7.5" font-weight="bold">B=512: GE 39.61x | Krylov 66.57x (&gt;= 5x)</text>
+  <rect x="528" y="436" width="112" height="8" rx="2" fill="#1d4ed8"/>
+  <rect x="644" y="436" width="138" height="8" rx="2" fill="#b45309"/>
+
+  <line x1="528" y1="454" x2="782" y2="454" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="528" y="468" fill="#0f172a" font-size="7.6" font-weight="bold">Formal &amp; Harness Verification Gates:</text>
+  <text x="528" y="481" fill="#334155" font-size="7.3">• Blind DLP [x]G == Q: 640 / 640 (GE == Wiedemann)</text>
+  <text x="528" y="493" fill="#334155" font-size="7.3">• Lean 4 DiffusiveStopping: 9 theorems, 0 sorry</text>
+  <text x="528" y="505" fill="#334155" font-size="7.3">• Otto audit --reverify: 64 entries, 49/49 replayed, OK</text>
+</svg>

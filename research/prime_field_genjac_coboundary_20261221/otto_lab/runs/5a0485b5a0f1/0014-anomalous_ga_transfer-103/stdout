@@ -1,0 +1,1 @@
+arm=anomalous_ga_transfer seed=103 metrics={"mean_fp_muls": 1211, "recovery_ppm": 1000000, "remaining_entropy_ppm": 0}

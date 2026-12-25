@@ -1,0 +1,39 @@
+{
+  "field_p": 17,
+  "torsion_curve_order": 16,
+  "two_torsion_fixed_orbit": [
+    0,
+    0
+  ],
+  "same_x_multimap": [
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      11
+    ]
+  ],
+  "repeated_root_horizontal_line": {
+    "a": 3,
+    "b": 1,
+    "c": 3,
+    "double_x": 4,
+    "unique_roots": [
+      4,
+      9
+    ]
+  },
+  "leading_degree_drop": 2,
+  "projective_infinity_identity": true,
+  "all_equal_triple": [
+    1,
+    11
+  ],
+  "wrong_sign_rejected": true,
+  "wrong_map_rejected": true,
+  "cancellation_and_coincident_target": true,
+  "canonical_permutation_and_unit_scale": true,
+  "performance_evidence": false
+}
