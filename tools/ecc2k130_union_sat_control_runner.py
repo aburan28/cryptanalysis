@@ -16,6 +16,7 @@ FILTERS = {
     "verifier": "cryptanalysis::binary_semaev_s6::tests::projected_five_seed_witness_replays_signed_frobenius_row",
     "fixed": "cryptanalysis::projected_five_union_sat::tests::exact_union_five_s3_fixed_witness_replays",
     "mixed": "cryptanalysis::projected_five_union_sat::tests::exact_union_five_s3_mixed_xor_fixed_witness_replays",
+    "two_arm": "cryptanalysis::projected_five_union_sat::tests::exact_union_five_s3_two_arm_fixed_witness_replays",
 }
 
 
@@ -26,7 +27,7 @@ def cap_memory():
 
 def main():
     if len(sys.argv) != 2 or sys.argv[1] not in FILTERS:
-        raise SystemExit("usage: ecc2k130_union_sat_control_runner.py verifier|fixed|mixed")
+        raise SystemExit("usage: ecc2k130_union_sat_control_runner.py verifier|fixed|mixed|two_arm")
     name = sys.argv[1]
     OUT.mkdir(parents=True, exist_ok=True)
     stdout_path = OUT / f"{name}.stdout.txt"

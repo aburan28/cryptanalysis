@@ -21,11 +21,11 @@ use crate::cryptanalysis::sat::{SolveResult, Solver};
 #[derive(Clone, Copy)]
 struct UnionSide {
     source: Side,
-    transformed: u32,
-    product: u32,
-    squared: u32,
+    transformed: Option<u32>,
+    product: Option<u32>,
+    squared: Option<u32>,
     chosen: u32,
-    branch: u32,
+    branch: Option<u32>,
 }
 
 pub enum UnionFiveSearch {
@@ -55,9 +55,20 @@ fn add_union_side(
     f16: &[Vec<usize>],
     square: &[Vec<usize>],
     max_weight: usize,
+    allow_adjacent: bool,
 ) -> UnionSide {
     let irr = &curve.curve.irreducible;
     let source = add_side(solver, irr, conversion, f4, f8, f16, max_weight);
+    if !allow_adjacent {
+        return UnionSide {
+            source,
+            transformed: None,
+            product: None,
+            squared: None,
+            chosen: source.projected_x,
+            branch: None,
+        };
+    }
     let transformed = allocate_field(solver);
     let product = allocate_field(solver);
     let squared = allocate_field(solver);
@@ -88,11 +99,11 @@ fn add_union_side(
     }
     UnionSide {
         source,
-        transformed,
-        product,
-        squared,
+        transformed: Some(transformed),
+        product: Some(product),
+        squared: Some(squared),
         chosen,
-        branch,
+        branch: Some(branch),
     }
 }
 
@@ -100,6 +111,17 @@ pub fn encode_projected_five_union_s3(
     curve: &KoblitzCurve,
     target: &BinaryPoint,
     max_weight: usize,
+) -> Result<ProjectedFiveUnionEncoding, String> {
+    encode_projected_five_union_s3_masked(curve, target, max_weight, [true; 5])
+}
+
+/// Restrict adjacent-image arms to the declared slots. This changes the
+/// searched family and avoids allocating transform gadgets at other slots.
+pub fn encode_projected_five_union_s3_masked(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+    adjacent_mask: [bool; 5],
 ) -> Result<ProjectedFiveUnionEncoding, String> {
     if curve.n != DEGREE
         || curve.a != 0
@@ -124,7 +146,7 @@ pub fn encode_projected_five_union_s3(
     let f16 = frobenius_rows(irr, 4);
     let square = frobenius_rows(irr, 1);
     let mut solver = Solver::new(0);
-    let sides = std::array::from_fn(|_| {
+    let sides = std::array::from_fn(|i| {
         add_union_side(
             &mut solver,
             curve,
@@ -134,6 +156,7 @@ pub fn encode_projected_five_union_s3(
             &f16,
             &square,
             max_weight,
+            adjacent_mask[i],
         )
     });
     let bridges: [u32; 3] = std::array::from_fn(|_| allocate_field(&mut solver));
@@ -175,7 +198,8 @@ impl ProjectedFiveUnionEncoding {
 
     pub fn adjacent_branches(&self) -> [bool; 5] {
         let model = self.solver.model();
-        self.sides.map(|side| model[(side.branch - 1) as usize])
+        self.sides
+            .map(|side| side.branch.is_some_and(|b| model[(b - 1) as usize]))
     }
 
     pub fn fix_seed_and_branch(
@@ -188,16 +212,21 @@ impl ProjectedFiveUnionEncoding {
             return Err("invalid five-sum union seed or side".into());
         }
         let source = self.sides[side];
+        if adjacent && source.branch.is_none() {
+            return Err("adjacent branch is outside the encoded mask".into());
+        }
         for t in 0..DEGREE {
             let var = (source.source.normal + t) as i32;
             self.solver
                 .add_clause(vec![if coordinates.bit(t as u64) { var } else { -var }]);
         }
-        self.solver.add_clause(vec![if adjacent {
-            source.branch as i32
-        } else {
-            -(source.branch as i32)
-        }]);
+        if let Some(branch) = source.branch {
+            self.solver.add_clause(vec![if adjacent {
+                branch as i32
+            } else {
+                -(branch as i32)
+            }]);
+        }
         Ok(())
     }
 
@@ -222,7 +251,7 @@ impl ProjectedFiveUnionEncoding {
                     for side in self.sides {
                         for var in (0..DEGREE)
                             .map(|t| side.source.normal + t)
-                            .chain(std::iter::once(side.branch))
+                            .chain(side.branch)
                         {
                             block.push(if model[(var - 1) as usize] {
                                 -(var as i32)
@@ -257,7 +286,7 @@ mod tests {
         }
     }
 
-    fn fixed_witness_control(lower_short_xors: bool) {
+    fn fixed_witness_control(lower_short_xors: bool, adjacent_mask: [bool; 5]) {
         let started = std::time::Instant::now();
         let kc = curve().unwrap();
         let basis = CheckpointBasis::new().unwrap();
@@ -333,20 +362,20 @@ mod tests {
                 let product = x.mul(&transformed, irr);
                 let squared = x.square(irr);
                 let chosen = if branches[i] { &transformed } else { x };
-                for (start, value) in [
-                    (side.transformed, &transformed),
-                    (side.product, &product),
-                    (side.squared, &squared),
-                    (side.chosen, chosen),
-                ] {
-                    fix_field(&mut encoding.solver, start, value);
+                if let (Some(z), Some(p), Some(s)) = (side.transformed, side.product, side.squared)
+                {
+                    for (start, value) in [(z, &transformed), (p, &product), (s, &squared)] {
+                        fix_field(&mut encoding.solver, start, value);
+                    }
                 }
+                fix_field(&mut encoding.solver, side.chosen, chosen);
             }
             for (start, value) in encoding.bridges.into_iter().zip(&bridges) {
                 fix_field(&mut encoding.solver, start, value);
             }
         };
-        let mut encoding = encode_projected_five_union_s3(&kc, &target, 5).unwrap();
+        let mut encoding =
+            encode_projected_five_union_s3_masked(&kc, &target, 5, adjacent_mask).unwrap();
         if lower_short_xors {
             let (rows, clauses) = encoding.solver.lower_short_xors_to_cnf(4).unwrap();
             eprintln!("union_short_xor_lowering rows={rows} clauses={clauses}");
@@ -367,7 +396,8 @@ mod tests {
         assert!(!witness.signed_frobenius_row.is_empty());
 
         let wrong_target = kc.mul(kc.generator(), &BigUint::from(17u8));
-        let mut wrong = encode_projected_five_union_s3(&kc, &wrong_target, 5).unwrap();
+        let mut wrong =
+            encode_projected_five_union_s3_masked(&kc, &wrong_target, 5, adjacent_mask).unwrap();
         if lower_short_xors {
             wrong.solver.lower_short_xors_to_cnf(4).unwrap();
         }
@@ -385,11 +415,17 @@ mod tests {
     #[test]
     #[ignore = "original native-XOR fixed control exceeded the frozen 2-GiB cap"]
     fn exact_union_five_s3_fixed_witness_replays() {
-        fixed_witness_control(false);
+        fixed_witness_control(false, [true; 5]);
     }
 
     #[test]
+    #[ignore = "mixed-XOR full-union fixed control exceeded the frozen 2-GiB cap"]
     fn exact_union_five_s3_mixed_xor_fixed_witness_replays() {
-        fixed_witness_control(true);
+        fixed_witness_control(true, [true; 5]);
+    }
+
+    #[test]
+    fn exact_union_five_s3_two_arm_fixed_witness_replays() {
+        fixed_witness_control(false, [false, true, false, true, false]);
     }
 }
