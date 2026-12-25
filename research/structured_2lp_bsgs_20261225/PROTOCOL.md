@@ -13,7 +13,7 @@ rectangular baby-box/giant-box reporter. The reporter may reduce table/reporter 
 L^2, but the complete full-rank table/BSGS/multipoint families retain the independently
 assessed lower bound `Omega(sqrt(rB))=Omega(B^2)` for `r=Theta(B^3)` and at least B+1
 relations. No strict-subquadratic or sub-rho claim is permitted. Graph density and raw
-cycle counts are not speedup evidence.
+cycle counts are not speedup evidence `[pcc:unverified]`.
 
 Correctness is killed on any missed or extra reporter witness, projection/emission-order
 difference, failed replay, wrong target, or mathematical repeat mismatch. Incomplete or
@@ -79,7 +79,7 @@ No O(S) or O(Q0) setup enumeration is allowed. Preflight records exact M,S,G,Q0.
 Before any complete-work comparison, replace global tree scans by per-component,
 insertion-ordered edge lists and replace eager whole-component gauge/anchor relation
 updates by lazy component-link transforms. Evaluate expressions only on demand. A legacy
-differential harness must prove identical projected relations and emission order on
+differential harness must demonstrate identical projected relations and emission order on
 planted even/odd cycles, anchored joins, signed regauges, merges, duplicate cycles, and
 capped batches. Existing mutation, wrong-target/permutation, cap, rewire/ER, and final
 independent-replay controls remain binding.
@@ -118,3 +118,26 @@ within the task limit, deliver the implementation and controls with explicit pen
 Sources checked: dense PR #3452 head `46b124da37`, its protocol/report and Rust collector;
 the supplied independent agent-43 mathematical assessment; atlas prior art previously read
 for `LEAD-ICE-relation-graph-rank-large-prime` and `LEAD-ICP-residual-partial-relations`.
+
+
+## Pre-outcome amendment 2026-12-25: signed coverage and exact Q0
+
+No reporter or ladder outcome existed at this amendment. The coefficient coverage and
+preflight definitions are clarified as follows.
+
+`Q0` is the distinct valid coefficient-vector count, computed without enumeration as
+
+`Q0 = 4*m1*m2 + A(m1) + A(m2)`, where `A(m)=0` for `m<2` and
+`A(m)=2*(3*m-4)` otherwise.
+
+Baby coefficients remain `[0,bx) x [0,by)`. Giant origins are signed:
+`i` ranges from `floor(-X/bx)` through `floor(X/bx)`, and `j` ranges from
+`floor(-Y/by)` through `floor(Y/by)`. Thus `nx=floor(X/bx)-floor(-X/bx)+1`,
+`ny` is analogous, and `G=nx*ny`. Each origin is `(i*bx,j*by)`, and a recovered
+coefficient is the signed origin plus the nonnegative baby coefficient. This covers
+`[-X,X] x [-Y,Y]`, including negative and mixed-sign witnesses and nondividing edges.
+
+The exhaustive D1/C equality controls must include `(-X,-Y)`, `(-X,Y)`, `(X,-Y)`,
+mixed-sign cross-lane extremes, and negative same-lane axes. Any missed or extra
+witness remains a correctness kill. This amendment changes no arm, schedule, density,
+cap, accounting, or acceptance rule.
