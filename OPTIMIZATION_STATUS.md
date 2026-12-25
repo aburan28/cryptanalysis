@@ -787,6 +787,71 @@ sample count halved under a measured stability gate; algorithm, answer, S
 and verified replay unchanged). Ratchet: the in-memory IC pipeline is
 ~96.8% fewer instructions per run than increment 2 at the profiled size.
 
+## Increment 16 (2026-12-20): the SoA scan returns abscissae directly; the probe scans them contiguously (PR #3119, stacked on increment 15 / PR #3118)
+
+**Question:** at the inc15 profile the scan's collection and probe still
+cost ~21% together: `add_many_lazy_soa` 6.1% self (the per-point
+`FastPoint::affine(x, 0)` construction — three stores plus the extend
+machinery — feeding a `Vec<FastPoint>` the probe then scans stridedly)
+and `decompose` 15.0% (the per-point probe loop: load, infinity test,
+bound compare, two counter RMWs, ~7 instructions/point over 2.38M
+points).
+
+**Change:** the SoA path now returns the block's abscissae as a
+contiguous `u64` vector (`add_many_lazy_soa_x` — same kernel, same
+denominators, same slopes; the `FastPoint` construction is skipped
+entirely). The probe scans that vector in 64-point chunks: the counters
+amortise over the chunk (one add per chunk instead of two RMWs per
+point), the bound compare is a pure vectorisable scan, and only
+below-bound sums (~0.05% of points) take the scalar membership probe,
+`finish_lazy` completion and relation check. Counter semantics are
+exact: every point contributes one `x_test` and one lookup; a
+below-bound point whose abscissa is in `x_index` additionally
+contributes one `point_test` and one lookup — the totals match the old
+loop (S is bit-identical, which prices through the lookup counter).
+Degenerate blocks and non-SIMD hosts fall back to the old path
+unchanged.
+
+**Measured (degree 23, same toolchain, 3 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 15 | 242.7M – 243.3M | 1.119e3 | true |
+| **increment 16** | **199.8M – 199.9M** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~17.8%** | unchanged | |
+
+Degree 13: 29.5M – 29.8M (the calibration cuts of increments 14/15 land
+harder at the small degree). Cumulative from increment 2: ~7.68B →
+~199.8M ≈ **97.4%**.
+
+**Correctness:** the probe rewrite preserves the exact counter totals and
+the same relation-finding order (ascending offset, first hit wins). 241
+ic_framework/cli/ic_boundary tests pass (including the production
+controls' independent pair enumeration and the early-hit accounting
+assertion); the `KIC_SCAN_SIMD=0` scalar control still recovers the log
+(verified=true, S=1.119e3 — the fallback probe loop); clippy-neutral (42
+pre-existing `-D warnings`, 0 added, none in the changed files).
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `add_many_lazy_soa_x`
+  (Simd512 + FastCurve dispatch): the SoA path with abscissae returned
+  as a `u64` vector.
+- `suite/src/cryptanalysis/ic_framework/binary_subtract.rs` — `sums_x`
+  field; the decompose probe scans it in chunks with amortised counters
+  and a scalar tail for below-bound hits; the old loop remains for the
+  fallback and non-lazy paths.
+
+**Class:** engineering (instructions fell ~17.8%; the scan's output
+construction is skipped and the probe's bound scan vectorises; algorithm,
+answer, S and verified replay unchanged). Ratchet: the in-memory IC
+pipeline is ~97.4% fewer instructions per run than increment 2 at the
+profiled size.
+
+**Failed attempt recorded:** a first probe at increment 16 replaced the
+output construction with a zero-fill + per-point abscissa store — that
+*regressed* +5.2% (the struct fill is not a fast memset and the abscissa
+is then written twice); reverted before this increment.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
