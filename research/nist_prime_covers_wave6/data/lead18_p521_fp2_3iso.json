@@ -1,0 +1,20 @@
+{
+  "quads": [
+    {
+      "idx": 1,
+      "c0": "0x535d3aff1d3813e9be3906bfbb19c68436782719df798652e2c9f8c15086f41eb1161c1baee99f5177f3733e40b7a3a60ba92b20d0fe9c5fd74dd6969ef9ddf871",
+      "c1": "0xd04c703ccb145c9189310246b4bc57931c06fd47bd03b5cc76623c80200df942a36593f83b6d3c5db402427a21ace9b23d09d902a1fad24c8330a2051ea3419cb4",
+      "c2": "0x1"
+    },
+    {
+      "idx": 2,
+      "c0": "0x9016e02519f218cba49ffae9de51e656ce513266fdf034673e20e4ddce5e91e5273a5cde364e5c848c074f64c0653437ed83ccd7ee3282b0bfa4667e0b46873d8b",
+      "c1": "0x12fb38fc334eba36e76cefdb94b43a86ce3f902b842fc4a33899dc37fdff206bd5c9a6c07c492c3a24bfdbd85de53164dc2f626fd5e052db37ccf5dfae15cbe634b",
+      "c2": "0x1"
+    }
+  ],
+  "phi3_part": [
+    2,
+    2
+  ]
+}
