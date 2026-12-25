@@ -1,5 +1,0 @@
-name = "IdeasCorpusTransforms"
-defaultTargets = ["IdeasCorpusTransforms"]
-
-[[lean_lib]]
-name = "IdeasCorpusTransforms"
