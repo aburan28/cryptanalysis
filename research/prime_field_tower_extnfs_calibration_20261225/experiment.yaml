@@ -1,5 +1,9 @@
 # Experiment Spec: TOWER-EXTNFS-CALIBRATION-20261225
 # Resolving LEAD-TRF-pairing-target-field-recost (RQ-PAIR-f2e31f, H-PAIR-62e9cc, EXP-PAIR-513c28, GOAL-PAIR-001)
+# Implementation Commit: 1b5499d6fb94ac50f23f756431c3def65d5680b3
+# Otto Audit Status: accept (score 119, 4 entries, head sha256:bfc1eaa813ac94ce16957a5dd04250194ed513b9e066133529290cd204d0d7f4) [pcc:unverified]
+# Lean 4 Verification: 40 theorems (0 sorry) in research/prime_field_tower_extnfs_calibration_20261225/lean/TowerExtnfsCalibration.lean [pcc:unverified]
+# Empirical Verdict: CALIBRATED_AND_MEMORY_RECOSTED (falsifier_triggered=false, H-PAIR-62e9cc=(0,0,2,0,2), 12/12 towers, 119/119 F_121 s=108=12*9, 60/60 toy TNFS, 6/6 published anchors <=3.44b, BN254 M0=100.79b/M1=125.38b/M2=148.66b, BLS12-381 M0=121.56b/M1=152.83b/M2=183.43b, elapsed=17.849s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-TOWER-EXTNFS-CALIBRATION-001
 version: 1
@@ -56,7 +60,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-tower-extnfs-calibration-20261225
-  commit: "PENDING_COMMIT_2"
+  commit: 1b5499d6fb94ac50f23f756431c3def65d5680b3
   frozen:
     - path: research/prime_field_tower_extnfs_calibration_20261225/PROTOCOL.md
       sha256: 3d1f2f6481b6d83a0b64eff1880d163a5f7d655250774cdeffcdf1feca18cd5a
@@ -64,6 +68,8 @@ source:
       sha256: f98fdc15bf2684004cf2c809b5c876350c970959fcfb657a6beec1473477154c
     - path: research/prime_field_tower_extnfs_calibration_20261225/SEEDS.json
       sha256: 85308fc7a93996cd3860c2a390e9e1e2dbc5d78efc39eb3ed3d60d8abcb4319f
+    - path: research/prime_field_tower_extnfs_calibration_20261225/lean/TowerExtnfsCalibration.lean
+      sha256: 05befc84177f3044bff52f1ef578530785cfe8e88872f945bcab754393262d3e
 paths:
   root: research/prime_field_tower_extnfs_calibration_20261225
   out: research/prime_field_tower_extnfs_calibration_20261225/results

@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1614Z-tower-extnfs-calibration-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -10549,6 +10549,98 @@
       ],
       "problem": "kernel:suite_gf2_koblitz",
       "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 12.0,
+      "latest": 12.0,
+      "latest_derived": {},
+      "metric": "panel1_coprime_towers_verified",
+      "points": [
+        {
+          "commit": "1b5499d6fb94",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 12,
+          "record": "20261225T1614Z-tower-extnfs-calibration-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "H-PAIR-62e9cc verified ((0,0,2,0,2), 12/12 towers, 119/119 F_121 s=108=12*9), 60/60 toy TNFS cells (240/240 norm checks), 6/6 published anchors retrodicted <=3.44b (BN254 +0.99b), memory-charged recost (BLS12-381 M0=121.56b/M1=152.83b/M2=183.43b; BN254 M0=100.79b/M1=125.38b/M2=148.66b), 40 zero-sorry Lean 4 theorems, Otto audit accept",
+          "value": 12.0
+        }
+      ],
+      "problem": "pairing:tower_extnfs_calibration_20261225",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 119.0,
+      "latest": 119.0,
+      "latest_derived": {},
+      "metric": "panel1_f121_verified",
+      "points": [
+        {
+          "commit": "1b5499d6fb94",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 119,
+          "record": "20261225T1614Z-tower-extnfs-calibration-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "H-PAIR-62e9cc verified ((0,0,2,0,2), 12/12 towers, 119/119 F_121 s=108=12*9), 60/60 toy TNFS cells (240/240 norm checks), 6/6 published anchors retrodicted <=3.44b (BN254 +0.99b), memory-charged recost (BLS12-381 M0=121.56b/M1=152.83b/M2=183.43b; BN254 M0=100.79b/M1=125.38b/M2=148.66b), 40 zero-sorry Lean 4 theorems, Otto audit accept",
+          "value": 119.0
+        }
+      ],
+      "problem": "pairing:tower_extnfs_calibration_20261225",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 152.8284,
+      "latest": 152.8284,
+      "latest_derived": {},
+      "metric": "panel2_bls12_381_mesh_bits",
+      "points": [
+        {
+          "commit": "1b5499d6fb94",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 64,
+          "record": "20261225T1614Z-tower-extnfs-calibration-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "H-PAIR-62e9cc verified ((0,0,2,0,2), 12/12 towers, 119/119 F_121 s=108=12*9), 60/60 toy TNFS cells (240/240 norm checks), 6/6 published anchors retrodicted <=3.44b (BN254 +0.99b), memory-charged recost (BLS12-381 M0=121.56b/M1=152.83b/M2=183.43b; BN254 M0=100.79b/M1=125.38b/M2=148.66b), 40 zero-sorry Lean 4 theorems, Otto audit accept",
+          "value": 152.8284
+        }
+      ],
+      "problem": "pairing:tower_extnfs_calibration_20261225",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "lower",
+      "first": 3.4398,
+      "latest": 3.4398,
+      "latest_derived": {},
+      "metric": "panel2_max_retrodiction_err_bits",
+      "points": [
+        {
+          "commit": "1b5499d6fb94",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 6,
+          "record": "20261225T1614Z-tower-extnfs-calibration-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "H-PAIR-62e9cc verified ((0,0,2,0,2), 12/12 towers, 119/119 F_121 s=108=12*9), 60/60 toy TNFS cells (240/240 norm checks), 6/6 published anchors retrodicted <=3.44b (BN254 +0.99b), memory-charged recost (BLS12-381 M0=121.56b/M1=152.83b/M2=183.43b; BN254 M0=100.79b/M1=125.38b/M2=148.66b), 40 zero-sorry Lean 4 theorems, Otto audit accept",
+          "value": 3.4398
+        }
+      ],
+      "problem": "pairing:tower_extnfs_calibration_20261225",
+      "unit": "log2_gae"
     },
     {
       "better": "higher",
