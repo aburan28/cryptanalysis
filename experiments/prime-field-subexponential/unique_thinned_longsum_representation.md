@@ -1561,7 +1561,7 @@ For `k>=g+1`, summing `c_k<=(1+o(1))/N` over at most
 `M-1` partners per subset bounds the contribution by
 `(1+o(1))*M*(M-1)/N`. In the polylogarithmic constant-supply
 schedule, the displayed binomial identity above gives
-`M/N=Theta_g(K^(-g))=o(1)`. Therefore the expected collision-pair
+`M/N=Theta_g((m/K)^g)=o(1)`. Therefore the expected collision-pair
 count is `o(M)`, and Markov shows that `1-o_p(1)` of the
 `n`-subset sums are unique. On such a base, for **every target**
 and every selection of one section per subset, the `R_A` include
