@@ -1,0 +1,86 @@
+{
+  "branch": "claude/upbeat-darwin-pckteq",
+  "closed_utc": "2026-12-04T05:29:08+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "suite/docs/highgenus/evidence/hec-sparse-la-20261204/ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/ab_out"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-04T05:20:23+00:00",
+      "wall_s": 155.477
+    }
+  ],
+  "commit": "6b77747f3c9cbe5bdd5cc690f197fcea8d19a015",
+  "commit_dirty": true,
+  "created_utc": "2026-12-04T05:20:07+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+  },
+  "id": "20261204T0520Z-hec-sparse-la-wiedemann-ab",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 30,
+      "name": "wiedemann_over_dense_mulmods",
+      "note": "full-matrix iterative Wiedemann vs structured dense elimination, median over sizes nb=26..34 x3 seeds; both arms verified",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        121.0,
+        178.0
+      ],
+      "unit": "ratio",
+      "value": 143.0
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 30,
+      "name": "wiedemann_over_dense_la_wall",
+      "note": "linear-algebra wall-time ratio, same runs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        14.8,
+        25.7
+      ],
+      "unit": "ratio",
+      "value": 20.7
+    }
+  ],
+  "problem": "hec-g3-linear-algebra-dense-vs-wiedemann",
+  "raw": [
+    {
+      "bytes": 14296,
+      "path": "suite/docs/highgenus/evidence/hec-sparse-la-20261204/ab-runs.tar.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9a/9a983626a77b306a25558ae5acec128ab4c1289ea42bf890d43d8fce1d702029",
+      "sha256": "9a983626a77b306a25558ae5acec128ab4c1289ea42bf890d43d8fce1d702029",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "suite/docs/highgenus/evidence/hec-sparse-la-20261204/report.pdf",
+    "png": [],
+    "svg": [
+      "suite/docs/highgenus/evidence/hec-sparse-la-20261204/ab-chart.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "hec-sparse-la-wiedemann-ab",
+  "status": "measured",
+  "summary": "Genus-3 hyperelliptic IC linear algebra, dense structured elimination vs full-matrix iterative Wiedemann (30 runs, nb=26..34 x3 seeds, --source jacobi, fold off). Measured NEGATIVE: Wiedemann costs 143x more mulmods (121-178x) and 20.7x more LA wall; every run verified the planted logarithm on both arms. Wiedemann cost = 6*n*nnz to ~2%. Relations are dense (mean weight ~24). Lever rejected; successor = sparser relations via decomposition. [pcc:unverified]",
+  "validation": null
+}

@@ -1,0 +1,129 @@
+{
+  "branch": "research/prime-glv-bestof2-fused-1mul-20261222",
+  "closed_utc": "2026-12-22T21:37:37+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_field_glv_bestof2_fused_1mul_20261222/otto_lab/verify.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T21:37:29+00:00",
+      "wall_s": 0.014
+    }
+  ],
+  "commit": "d8320719b29d07b2e403cd26b14a12b074bf4682",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T21:37:29+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_glv_bestof2_fused_1mul_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2137Z-glv-bestof2-fused-1mul-20261222",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "fused_1mul_vs_glv6_steps_24_26",
+      "note": "pooled 24-26b steps ratio, [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.872299,
+        0.958817
+      ],
+      "unit": "ratio",
+      "value": 0.914861
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "fused_1mul_vs_glv6_wall_24_26",
+      "note": "pooled 24-26b wall ns/solve ratio, [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.011167,
+        1.046167
+      ],
+      "unit": "ratio",
+      "value": 1.028401
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "fused_1mul_vs_full_ops30_24_26",
+      "note": "pooled 24-26b ops30 ratio vs full, [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.825717,
+        0.905654
+      ],
+      "unit": "ratio",
+      "value": 0.865073
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "k3_vs_glv6_steps_24_26",
+      "note": "pooled 24-26b k=3 steps ratio, [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.772038,
+        0.851649
+      ],
+      "unit": "ratio",
+      "value": 0.811138
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6400,
+      "name": "exact_verification_rate",
+      "note": "6400/6400 [x]G == Q verified, [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-j0-rho",
+  "raw": [
+    {
+      "bytes": 13030,
+      "path": "research/prime_field_glv_bestof2_fused_1mul_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2c/2c8f6141b8fb9857364d92d2a9fecd9cbebbbf169b562f0ee7f7bf5147dfa522",
+      "sha256": "2c8f6141b8fb9857364d92d2a9fecd9cbebbbf169b562f0ee7f7bf5147dfa522",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_glv_bestof2_fused_1mul_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_glv_bestof2_fused_1mul_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "glv-bestof2-fused-1mul-20261222",
+  "status": "measured",
+  "summary": "GLV-BESTOF2-FUSED-1MUL-20261222: REFUTED_WALL. 6400/6400 verified, max restarts 0.1750. fused_1mul steps 0.9149 [0.8723,0.9588] (PASS), wall 1.0284 [1.0112,1.0462] (FAIL), ops30 vs full 0.8651 [0.8257,0.9057]; k3 steps 0.8111 [0.7720,0.8516] (0.4558*sqrt(n) at 26b) wall 1.0770 [pcc:unverified].",
+  "validation": null
+}

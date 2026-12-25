@@ -1,0 +1,2372 @@
+SPLIT ABELIAN SURFACES OVER FINITE FIELDS
+AND REDUCTIONS OF GENUS-2 CURVES
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+arXiv:1510.00481v3 [math.NT] 5 Oct 2016
+
+Dedicated to the memory of Professor Tom M. Apostol
+A BSTRACT. For prime powers q, let split(q ) denote the probability that a randomly-chosen principallypolarized abelian surface over the finite field F q is not simple. We show that there are positive constants c1 and c2 such that for all q,
+√
+c1 (log q )−3 (log log q )−4 < split(q ) q < c2 (log q )4 (log log q )2 ,
+and we obtain better estimates under the assumption of the generalized Riemann hypothesis. If A is
+a principally-polarized abelian surface over a number field K, let πsplit ( A/K, z) denote the number
+of prime ideals p of K of norm at most z such that A has good reduction at p and Ap is not simple.
+We
+√
+conjecture that for sufficiently general A, the counting function πsplit ( A/K, z) grows like z/ log z.
+We indicate why our theorem on the rate of growth of split(q ) gives us reason to hope that our
+conjecture is true.
+
+C ONTENTS
+1. Introduction
+2. Conjectures of Lang–Trotter type
+3. Split abelian surfaces over finite fields
+4. Endomorphism rings of elliptic curves over finite fields
+5. Gluing elliptic curves
+6. Ordinary split nonisotypic surfaces
+7. Ordinary split isotypic surfaces
+8. Almost ordinary split surfaces
+9. Supersingular split surfaces
+10. A lower bound for the number of split surfaces
+11. Numerical data, evidence for Conjecture 1.1, and further directions
+References
+
+1
+3
+4
+5
+9
+10
+14
+17
+20
+21
+23
+26
+
+1. I NTRODUCTION
+Let A/K be a principally-polarized absolutely simple abelian variety over a number field.
+Murty and Patankar have conjectured [37, 38] that if the absolute endomorphism ring of A is
+commutative, then the reduction Ap is simple for almost all primes p of OK . (See [1, 45] for work
+on this conjecture.) Given this, it makes sense to try to quantify the (conjecturally density zero) set
+Date: 4 October 2016.
+2010 Mathematics Subject Classification. Primary 14K15; Secondary 11G10, 11G20, 11G30.
+Key words and phrases. Abelian surface, curve, Jacobian, reduction, simplicity, reducibility, counting function.
+The first author was partially supported by grants from the Simons Foundation (204164) and the NSA (H98230-141-0161 and H98230-15-1-0247).
+1
+
+2
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+of primes of good reduction for which Ap is split; that is, for which Ap is isogenous to a product of
+abelian varieties of smaller dimension. Specifically, define the counting function
+πsplit ( A/K, z) = #{p : N (p) ≤ z and Ap is split}.
+Some upper bounds for the rate of growth of this function are available. For instance, a special
+case of [2, Thm. B, p. 42] states that if the image of the ℓ-adic Galois representation attached to the
+g-dimensional abelian variety A is the full group of symplectic similitudes, then
+2
+
+z(log log z)1+1/3(2g + g+1)
+πsplit ( A/K, z) ≪
+2
+(log z)1+1/6(2g + g+1)
+
+for all z ≥ 3;
+
+if one is willing to assume a generalized Riemann hypothesis, one can further show that
+(1)
+
+πsplit ( A/K, z) ≪ z
+
+1−
+
+1
+4g2 +3g +4
+
+2
+
+(log z) 4g2 +3g+4
+
+for all z ≥ 3.
+
+However, there is no reason to believe that even (1) does a very good job of capturing the actual
+behavior of the function πsplit ( A/K, z). The purpose of the present paper is to explain and support
+the following hope.
+Conjecture 1.1. Let A/K be a principally-polarizable abelian surface with absolute endomorphism ring
+∼ Z. Then there is a constant C A > 0 such that
+EndK A =
+√
+z
+πsplit ( A/K, z) ∼ C A
+as z → ∞.
+log z
+This statement bears some resemblance to the Lang–Trotter conjecture [32], whose enunciation
+we briefly recall. Let E/Q be an elliptic curve with EndQ E ∼
+= Z, and fix a nonzero integer a. Let
+π ( E, a, z) be the number of primes p < z such that E p (F p ) − ( p + 1) = a. Then Lang and Trotter
+√
+conjecture that π ( E, a, z) ∼ CE,a z/ log z as z → ∞, for some constant CE,a. They also give a
+conjectural formula for the constant CE,a, but we shall ignore such finer information here.
+In Section
+√ 2, we review a framework under which one might expect such counting functions to
+grow like z/ log z. Roughly speaking, the philosophy of Section 2 suggests that Conjecture 1.1
+should hold if the probability that a randomly-chosen principally-polarized abelian surface over
+F q is split varies like q−1/2 . The bulk of our paper is taken up with a proof of a theorem which
+says that, up to factors of log q, this is indeed the case.
+For every positive integer n we let An denote the moduli stack of principally-polarized ndimensional abelian varieties, so that for every field K the objects of An (K ) are the K-isomorphism
+classes of such principally-polarized varieties over K. For every n and K we also let An,split (K ) denote the subset of An (K ) consisting of the principally-polarized abelian varieties ( A, λ) for which
+A is not simple over K. This is perhaps an abuse of notation, because there is no geometricallydefined substack An,split giving rise to the sets An,split (K ); our definition of ‘split’ is sensitive to the
+field of definition.
+Theorem 1.2. We have
+1
+
+(log q)3 (log log q)4
+
+≪
+
+#A2,split (F q )
+≪ (log q)4 (log log q)2
+q5/2
+
+for all q.
+
+If the generalized Riemann hypothesis is true, we have
+#A2,split (F q )
+1
+≪ (log q)2 (log log q)4
+≪
+6
+(log q)(log log q)
+q5/2
+
+for all q.
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+3
+
+Since A2 is irreducible of dimension 3, Theorem 1.2 implies that, up to logarithmic factors,
+the chance that a randomly chosen principally-polarized abelian surface over F q is split varies
+like q−1/2 .
+The paper closes by presenting some numerical data, including evidence in favor of Conjecture 1.1. We also indicate what we believe to be true when one considers varieties that are geometrically split, and not just split over the base field.
+After the first-named author gave a preliminary report on this work, including some data obtained using sage, William Stein suggested contacting Andrew Sutherland for help with more
+extensive calculations. Sutherland provided us with the program smalljac [28], which we ran on
+our own computers to obtain data on the mod-p reductions of the curve y2 = x5 + x + 6 over Q;
+later, Sutherland kindly used his own computers, running a program based on the algorithm
+in [14], to provide us with reduction data for this curve for all primes up to 230 . It is a pleasure to
+acknowledge Sutherland’s assistance. The data presented in Sections 11.1 and 11.2 was obtained
+using gp and M AGMA.
+As we were writing up the various asymptotic estimates of number-theoretic functions that
+appear in this paper, the second-named author thought frequently of Professor Tom M. Apostol,
+in whose undergraduate Caltech course Math 160 he first became familiar with such computations. Not long after we completed this paper, Apostol passed away. We dedicate this work to his
+memory.
+Notation and conventions. If Z is a set of real numbers and f and g are real-valued functions
+on Z, we use the Vinogradov notation
+f ( z) ≪ g( z)
+
+for z ∈ Z
+
+to mean that there is a constant C such that | f (z)| ≤ C | g(z)| for all z ∈ Z. If Z contains arbitrarily
+large positive reals, we use
+f ( z) ∼ g( z)
+
+as z → ∞
+
+to mean that f (z)/g(z) → 1 as z → ∞, and we write f (z) ≍ g(z) to mean that there are positive
+constants C1 and C2 such that C1 | g(z)| ≤ | f (z)| ≤ C2 | g(z)| for all sufficiently large z.
+When we are working over a finite field F q , we will use without further comment the letter
+p to denote the prime divisor of q. This convention unfortunately conflicts with the standard
+use in analytic number theory of the letter p as a generic prime, for instance when writing Euler
+product representations of arithmetic functions. In such situations in this paper (see for example
+equation (4) in Section 4), we will instead use ℓ to denote a generic prime, and we explicitly allow
+the possibility that ℓ = p.
+A curve over a field K is a smooth, projective, irreducible variety over K of dimension one, and
+a Jacobian is the neutral component of the Picard scheme of such a curve.
+2. C ONJECTURES OF L ANG –T ROTTER TYPE
+Let M be a moduli space of PEL type [41]. Let K be a number field, let ∆ ∈ OK be nonzero, and
+let S be the set of primes of K that do not divide ∆. If p is a prime of K we let Fp denote its residue
+field. Equip each finite set M(Fp ) with the uniform probability measure, and let Ap be a random
+variable on M(Fp ). Suppose that for each p ∈ S a subset Tp ⊂ M(Fp ) is specified, with indicator
+function Ip . Let A = ∏p∈S Ap , and let
+π ( A, I, z) =
+
+#Tp
+#M(Fp )
+p∈S : N (p)< z
+
+∑
+
+4
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+be the expected value of ∑p∈S : N (p)≤z Ip ( Ap ). If #Tp /#M(Fp ) ≍ 1/ N (p)m , then Landau’s prime
+Rz
+ideal theorem [30, p. 670] yields the estimate π ( A, I, z) ≍ 2 x m dx
+log x . In particular, for m = 1/2 one
+√
+finds that π ( A, I, z) ≍ z/ log z.
+Henceforth, assume M and Tp are chosen so that the above holds with m = 1/2. Now suppose
+that A ∈ M(OK [1/∆]), and let
+π ( A, I, z) =
+
+∑
+
+Ip ( Ap ).
+
+p∈S : N (p)≤ z
+
+If one assumes that (A is sufficiently general, and thus) A is well-modeled by the random variable A, then one predicts that
+√
+z
+(2)
+π ( A, I, z) ≍
+.
+log z
+(By “sufficiently general” one might mean, for example, that the Mumford–Tate group of A is the
+same as the group attached to the Shimura variety M; but this will not be pursued here.)
+For instance, let A1 be the moduli stack of elliptic curves, and let a be a nonzero integer. On
+one hand, since A1 is irreducible and one-dimensional, we have the estimate #A1 (F q ) ≍ q. On the
+other hand, the number of isomorphism classes of elliptic curves over F q with trace of Frobenius
+a is the Kronecker classp
+number H ( a2 − 4q). Up to (at worst) logarithmic factors, the class number
+√
+H ( a2 − 4q) grows like | a2 − 4q| ∼ 2 q (see Lemma 4.4). In this case, the prediction (2) yields
+the Lang–Trotter conjecture.
+We interpret Theorem 1.2 as saying that the number of principally-polarized split abelian surfaces over F q is approximately q5/2 . This, combined with the fact that dim A2 = 3 and thus
+#A3 (F q ) ≍ q3 , is the inspiration behind Conjecture 1.1.
+In spite of the apparent depth and difficulty of the Lang–Trotter conjecture, we are certainly
+not the first to have attempted to formulate analogous conjectures in related contexts. In [36],
+Murty poses the problem of counting the primes p for which, in a given Galois representation
+ρ : Gal(K ) → GLr (Oλ ), the trace of Frobenius tr(ρ(σp )) is a given number a. The work of Bayer
+and González [5] is philosophically more similar to the present paper. Bayer and González consider a modular abelian variety A/Q and study the number of primes p such that the reduction
+A p has p-rank zero. Unfortunately, in most situations, both [5, Conj. 8.2, p. 69] and [36, Conj. 2.15,
+p. 199] predict a counting function π (z) which either grows like log log z or is absolutely bounded.
+In contrast, Conjecture 1.1 has the modest virtue of involving functions that grow visibly over the
+range of computationally-feasible values of z.
+3. S PLIT ABELIAN SURFACES OVER FINITE FIELDS
+In this section we articulate the proof of Theorem 1.2, which gives asymptotic upper and lower
+bounds on the number of principally-polarized abelian surfaces over finite fields such that the
+abelian surface is isogenous to a product of elliptic curves. There are several different types of
+such surfaces, each of which we analyze separately.
+First, there are the abelian surfaces over F q that are isogenous to a product E1 × E2 of two
+ordinary elliptic curves, with E1 and E2 lying in two different isogeny classes. We call this the
+ordinary split nonisotypic case.
+Proposition 3.1. The number Wq of principally-polarized ordinary split nonisotypic abelian surfaces
+over F q satisfies
+(
+q5/2 (log q)4 (log log q)2 for all q, unconditionally,
+Wq ≪
+q5/2 (log q)2 (log log q)4 for all q, under GRH.
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+5
+
+Second, there are the abelian surfaces over F q that are isogenous to the square of an ordinary
+elliptic curve. We call this the ordinary split isotypic case.
+Proposition 3.2. The number Xq of principally-polarized ordinary split isotypic abelian surfaces over F q
+satisfies
+(
+q2 (log q)2 |log log q| for all q, unconditionally,
+Xq ≪
+q2 (log q)(log log q)2 for all q, under GRH.
+Third, there are the abelian surfaces over F q that are isogenous to the product of two elliptic
+curves, exactly one of which is supersingular. We call this the almost ordinary split case.
+Proposition 3.3. The number Yq of principally-polarized almost ordinary split abelian surfaces over F q
+satisfies
+(
+q2 (log q)(log log q)2 for all q, unconditionally,
+Yq ≪
+q2 |log log q|3
+for all q, under GRH.
+And fourth, there are the abelian surfaces over F q that are isogenous to the product of two
+supersingular elliptic curves. We call this the supersingular split case.
+Proposition 3.4. The number Zq of principally-polarized supersingular split abelian surfaces over F q
+satisfies Zq ≪ q2 for all q.
+To prove the lower bound in Theorem 1.2, we estimate the number of ordinary split nonisotypic
+surfaces.
+Proposition 3.5. The number of Wq of principally-polarized ordinary split nonisotypic abelian surfaces
+over F q satisfies
+
+
+q5/2
+
+
+for all q, unconditionally,
+
+
+ (log q)3 (log log q)4
+Wq ≫
+
+
+
+q5/2
+
+
+for all q, under GRH.
+
+(log q)(log log q)6
+
+It is clear that together these propositions provide a proof of Theorem 1.2. We will prove the
+propositions in the following sections. We begin with some background information and results
+on endomorphism rings of elliptic curves over finite fields (Section 4) and a review of ‘gluing’
+elliptic curves together (Section 5).
+4. E NDOMORPHISM RINGS OF ELLIPTIC CURVES OVER FINITE FIELDS
+
+In this section we set notation and give some background information on endomorphism rings
+of elliptic curves over finite fields. With the exception of the concepts of ‘strata’ and of the ‘relative
+conductor’, most of the results on endomorphism rings we mention are standard (see [43, Ch. 4]
+and [40], and note that [40, Thm. 4.5, p. 194] corrects a small error in [43, Thm. 4.5, p. 541]).
+Let E be an elliptic curve over a finite field F q . The substitution x 7→ xq induces an endomorphism FrE ∈ End E called the Frobenius endomorphism. The characteristic polynomial of FrE
+(acting, say, on the ℓ-adic Tate module of E for some ℓ 6= p) is of the form f E ( T ) = T 2 − a( E) T + q
+for an integer a( E), the trace of Frobenius. Two elliptic curves E and E′ are isogenous if and only if
+√
+a( E) = a( E′ ), and Hasse [16, 17, 18] showed that | a( E)| ≤ 2 q. We will denote the isogeny class
+corresponding to a by
+I(Fq , a) = {E/Fq : a( E) = a}.
+
+6
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+The isogeny class I(F q , a) is called ordinary if gcd( a, q) = 1, and supersingular otherwise (see [43,
+p. 526 and Ch. 7]). The supersingular curves E are characterized by the property that E[ p](F q ) ∼
+=
+{0}.
+If E/F q is a supersingular elliptic curve, then EndFq E is a maximal order in Q p,∞ , the quaternion
+algebra over Q ramified exactly at { p, ∞}. There are two possibilities for End E itself. It may be
+that all of the geometric endomorphisms of E are already defined over F q , so that End E is a
+maximal order in Q p,∞ ; this happens when q is a square and a( E)2 = 4q. The other possibility is
+that End E is an order in an imaginary quadratic field; in this case, the discriminant of End E is
+either − p, −4p, −3, or −4. (See Table 1 in Section 8 for the exact conditions that determine the
+various cases.)
+Suppose I(F q , a) is an isogeny class with a2 6= 4q. Then Oa,q := Z [ T ]/( T 2 − aT + q) is an order
+p
+in the imaginary quadratic field K a,q := Q ( a2 − 4q ), and is isomorphic to the subring Z [FrE ] of
+End E for every E ∈ I(F q , a). An order O in K a,q occurs as End E for some E ∈ I(F q , a) if and only
+if O ⊇ Oa,q and O is maximal at p (see [43, Thm. 4.2, pp. 538–539] or [40, Thm. 4.3, p. 193]). Note
+that the maximality at p is automatic when I(F q , a) is ordinary, because in that case q is coprime
+to the discriminant a2 − 4q of Oa,q . If we let I(F q , a, O) denote the set of isomorphism classes of
+elliptic curves in I(F q , a) with endomorphism ring O , we can write I(F q , a) as a disjoint union
+
+I(Fq , a) =
+
+G
+
+O⊇O a,q
+
+I(Fq , a, O),
+
+where O ranges over all orders of K a,q that contain Oa,q and that are maximal at p. If a is coprime
+to q, or if a = 0 and q is not a square, then each of the sets I(F q , a, O) appearing in the equality
+above is a torsor for the class group Cl(O) of the order O . In particular, #I(F q , a, O) is equal to
+the class number h(O) of O (see [40, Thm. 4.5, p. 194]).
+We will refer to a nonempty set of the form I(F q , a, O) as a stratum of elliptic curves over F q .
+Given a stratum S , we will denote the associated trace by a(S) and the associated quadratic order
+by OS . If S and S ′ are two strata over F q , we say that S and S ′ are isogenous, and write S ∼ S ′ , if
+the elliptic curves in S are isogenous to those in S ′ — that is, if a(S) = a(S ′ ).
+For any imaginary quadratic order O we let ∆(O) denote the discriminant of O and ∆∗ (O) the
+associated fundamental discriminant — that is, the discriminant of the integral closure of O in its
+field of fractions. Then
+∆(O) = f(O)2 ∆∗ (O),
+where f(O) is the conductor of O . For a trace of Frobenius a with a2 6= 4q we will write ∆a,q , fa,q ,
+and ∆∗a,q for the corresponding quantities associated to Oa,q .
+Let E/F q be an elliptic curve whose endomorphism ring is a quadratic order. We define the
+relative conductor frel ( E) of E by
+f(Oa,q )
+;
+frel ( E) =
+f(End E)
+this quantity is also equal to the index of Oa,q ∼
+= Z [Fr E ] in End E. If E/Fq is a supersingular
+elliptic curve with endomorphism ring equal to an order in a quaternion algebra, we adopt the
+convention frel ( E) = 0. The relative conductor depends only on the stratum of E, so for a stratum
+S we may define frel (S) to be the relative conductor of any curve in S .
+Proposition 4.1. Let E/F q be an elliptic curve with End E a quadratic order.
+(a) The relative conductor frel ( E) is the largest integer r such that there exists an integer b with
+FrE −b
+∈ End E.
+r
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+7
+
+(b) The relative conductor frel ( E) is the largest integer r for which FrE acts as an integer on the group
+scheme E[r].
+(c) If E is ordinary, the relative conductor frel ( E) is the largest integer r, coprime to q, for which FrE
+acts as an integer on the group E[r](F q ).
+Proof. Let O be the maximal order containing End E and let ω be an element of O such that O =
+Z [ω ]. Write FrE = u + vω for integers u and v; then Z [Fr E ] = Z + vO , so v = f(Z [FrE ]).
+On one hand, suppose r is an integer for which there is an integer b with (FrE −b)/r ∈ End E.
+Then End E ⊇ Z + (v/r)O , so r is a divisor of the relative conductor. On the other hand, if s is the
+relative conductor of E, then End E = Z + (v/s)O = Z [(v/s)ω ], so (FrE −u)/s is an element of
+End E. This proves (a).
+If FrE acts as an integer b on the group scheme E[r], then the endomorphism FrE −b kills E[r].
+This implies that FrE −b factors through multiplication-by-r, which means that (FrE −b)/r lies in
+End E. Conversely, if (FrE −b)/r lies in End E, then FrE acts on E[r] as the integer b. Thus, (b)
+follows from (a).
+Suppose E is ordinary. The endomorphism FrE does not act as an integer on the group scheme
+E[ p], because it acts non-invertibly (consider the local part of E[ p]), but not as zero (consider the
+reduced part of E[ p]). Therefore, the integer defined by (b) will not change if we add the requirement that r be coprime to p. For integers r coprime to p, the group scheme E[r] is determined by
+
+the Galois module E[r](F q ). Thus, (c) follows from (b).
+Corollary 4.2. Let E/F q be an elliptic curve with relative conductor r, and let n be a positive integer. The
+largest divisor d of n such that FrE acts as an integer on E[d] is equal to gcd(n, r).
+Proof. When End E is a quadratic order, this follows immediately from Proposition 4.1. If the
+√
+endomorphism ring of E is an order in a quaternion algebra, then q is a square and FrE = ± q;
+that is, FrE is an integer, so that d = n = gcd(n, 0).
+
+Later in the paper we will need to have bounds on the sizes of the automorphism groups of
+schemes of the form E[n] for ordinary E and positive integers n. Our bounds will involve the
+Euler function ϕ(n) as well as the arithmetic function ψ defined by ψ(n) = n ∏ℓ|n (1 + 1/ℓ).
+Proposition 4.3. Let E be an elliptic curve over F q , let n be a positive integer, and let g = gcd(n, frel ( E)).
+If E is supersingular, assume that n is coprime to q. Then
+(3)
+
+ϕ(n) ≤
+
+# Aut E[n]
+≤ ψ ( n ).
+g2 ϕ ( n )
+
+Proof. Every term in the inequality is multiplicative in n, so it suffices to consider the case where
+n is a prime power ℓe .
+Suppose ℓ = p. In this case, E must be ordinary by assumption. Note that the relative conductor
+divides the discriminant a2 − 4q, where a = a( E) is coprime to p because E is ordinary. Therefore
+the relative conductor is coprime to p, so g = 1.
+The group scheme E[n] is the product of a reduced-local group scheme G1 and a local-reduced
+group scheme G2 , each of rank n. The group scheme G1 is geometrically isomorphic to Z/n,
+with Frobenius acting as multiplication by an integer (which is congruent to a modulo q). The
+automorphism group of G1 is (Z/n)× , and has cardinality ϕ(n).
+The group scheme G2 is geometrically isomorphic to µ n , the group scheme of n-th roots of
+unity, with Frobenius acting as power-raising by an integer. The automorphism group of G2 is
+also (Z/n)× , and has cardinality ϕ(n).
+Since there are no nontrivial morphisms between G1 and G2 , the automorphism group of E[n]
+is the product of the automorphism groups of G1 and G2 . Thus, when n is a power of p the middle
+term of (3) is equal to ϕ(n), and the two inequalities of (3) both hold.
+
+8
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+Now suppose ℓ 6= p. In this case, the group scheme E[n] can be understood completely in terms
+of its geometric points and the action of Frobenius on them. The group E[n](F q ) is isomorphic to
+(Z/n)2 , and if we fix such an isomorphism the Frobenius endomorphism is given by an element
+γ of GL2 (Z/n) whose trace is a and whose determinant is q. The automorphism group of E[n] is
+then isomorphic to the subgroup of GL2 (Z/n) consisting of those elements that commute with γ;
+that is, the centralizer Z (γ) of γ.
+Let r be the largest divisor of n such that FrE acts as an integer on E[r]; Proposition 4.1 shows
+that r = g. Then there is an integer d (uniquely determined modulo g) and a matrix β ∈ GL2 (Z/n)
+such that g · β ∈ g Mat2 (Z/n) ∼
+= Mat2 (Z/(n/g)) is cyclic and such that γ = d · I + g · β. (See
+[4, 44] for details.)
+Given this expression for γ, we can explicitly compute the centralizer Z (γ). If g = n then
+Z (γ) = GL2 (Z/n), so Z (γ) has order nψ(n) ϕ(n)2 . If g is a proper divisor of n then Z (γ) is the
+group of all α ∈ GL2 (Z/n) such that the image of α in GL2 (Z/(n/g)) ⊂ Mat2 (Z/(n/g)) lies in
+the Z/(n/g)-span of I and β. The order of this subgroup of GL2 (Z/(n/g)) is equal to ϕ(n/g)
+times
+
+
+ψ(n/g) if β mod ℓ has no eigenvalues in Z/ℓ;
+n/g
+if β mod ℓ has 1 eigenvalue in Z/ℓ;
+
+
+ϕ(n/g) if β mod ℓ has 2 eigenvalues in Z/ℓ,
+so the order of its preimage in GL2 (Z/n) is either g2 ψ(n) ϕ(n) or g2 nϕ(n) or g2 ϕ(n)2 . In every
+case we find that
+g2 ϕ(n)2 ≤ #Z (γ) ≤ g2 ψ(n) ϕ(n),
+
+which gives (3). (Alternative methods of calculating Z (γ) can be found in [44].)
+
+
+
+Later in the paper we would like to have estimates for the sizes of isogeny classes and strata;
+since these sizes are given by class numbers, we close this section by reviewing some bounds on
+class numbers.
+We denote the class number of an imaginary quadratic order O by h(O); this is the size of the
+group of equivalence classes of invertible fractional ideals of O . We let H (O) denote the Kronecker
+class number of O , defined by
+H (O) =
+
+h(O ′ ),
+∑
+′
+
+O ⊇O
+
+where the sum is over all quadratic orders that contain O . If ∆ is the discriminant of an imaginary
+quadratic order O , we write h(∆) and H (∆) for h(O) and H (O), respectively.
+Lemma 4.4. We have
+h( ∆) ≪
+
+(
+
+|∆|1/2 log |∆|
+|∆|1/2 log |∆| log log |∆|
+
+for fundamental ∆ < 0,
+for all ∆ < 0;
+
+H (∆) ≪ |∆| 1/2 log |∆|(log log |∆|)2
+If the generalized Riemann hypothesis is true, we have
+(
+|∆|1/2 log log |∆|
+h( ∆) ≪
+|∆|1/2 (log log |∆|)2
+H (∆) ≪ |∆| 1/2 (log log |∆|)3
+
+for all ∆ < 0.
+
+for fundamental ∆ < 0,
+for all ∆ < 0;
+for all ∆ < 0.
+
+Proof. The unconditional bound on h(∆) for fundamental ∆ comes from [9, Exer. 5.27, p. 301], and
+the conditional bound from [33, Thm. 1, p. 367].
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+9
+
+For an arbitrary negative discriminant ∆, write ∆ = f2 ∆∗ for a fundamental discriminant ∆∗ ,
+and let χ be the quadratic character modulo ∆∗ . Then
+
+
+
+
+χ(ℓ)
+1
+(4)
+h( ∆) = f h( ∆∗ ) ∏ 1 −
+≤ f h( ∆∗ ) ∏ 1 +
+≤ h( ∆∗ ) σ (f ),
+ℓ
+ℓ
+ℓ|f
+ℓ|f
+where σ is the sum-of-divisors function (and we recall that ℓ ranges over all prime divisors of f).
+Since σ(n) ≪ n log log n for n > 2 by [13, Thm. 323, p. 266], we find that
+h(∆) ≪ f h(∆∗ ) log log |∆|
+
+for all ∆ < 0.
+
+Combining this with the class number bounds for fundamental discriminants gives us the bounds
+for arbitrary discriminant.
+For Kronecker class numbers, note that
+
+
+
+
+
+
+1
+χ(ℓ)
+2 ∗
+∗
+∗
+H ( ∆) = ∑ h( f ∆ ) = ∑ f h( ∆ ) ∏ 1 −
+≤ h( ∆ ) ∑ f ∏ 1 +
+≤ f−1 h ( ∆ ∗ ) σ (f )2 ,
+ℓ
+ℓ
+ℓ|f
+f |f
+f |f
+f |f
+ℓ| f
+so that
+
+H (∆) ≪ f h(∆∗ )(log log |∆|)2
+This leads to the desired bounds on H (∆).
+
+for all ∆ < 0.
+
+
+
+5. G LUING ELLIPTIC CURVES
+In this section, we review work of Frey and Kani [11] that explains how to construct principallypolarized abelian surfaces from pairs of elliptic curves provided with some extra structure. First,
+we discuss isomorphisms of torsion subgroups of elliptic curves.
+Let E and F be elliptic curves over a field K and let n > 0 be an integer. We let Isom( E[n], F [n])
+denote the set of group scheme isomorphisms between the n-torsion subschemes of E and F. The
+Weil pairing gives us nondegenerate alternating pairings
+E [n ] × E [n ] → µ n
+
+and
+
+F [n ] × F [n ] → µ n
+
+from the n-torsion subschemes of E and of F to the n-torsion of the multiplicative group scheme.
+Via the Weil pairing, we get a map
+m : Isom( E[n], F [n]) → Aut µ ∼
+= (Z/nZ )× .
+
+n
+i
+×
+For every i ∈ (Z/nZ ) we let Isom ( E[n], F [n]) denote the set m−1 (i ), so that Isom1 ( E[n], F [n])
+
+consists of the group scheme isomorphisms that respect the Weil pairing, and Isom−1 ( E[n], F [n])
+consists of the anti-isometries from E[n] to F [n].
+If η is an anti-isometry from E[n] to F [n], then the graph G of η is a subgroup scheme of ( E ×
+F )[n] that is maximal isotropic with respect to the product of the Weil pairings. It follows from [35,
+Cor. to Thm. 2, p. 231] that n times the canonical principal polarization on E × F descends to a
+principal polarization λ on the abelian surface A := ( E × F )/G. In this situation, we say that the
+polarized surface ( A, λ) is obtained by gluing E and F together along their n-torsion subgroups
+via η.
+Frey and Kani [11] show that every principally-polarized abelian surface ( A, λ) that is isogenous to a product of two elliptic curves arises in this way; furthermore, if such an A is not isogenous to the square of an elliptic curve, then the E, F, n, and η that give rise to the polarized surface
+( A, λ) are unique up to isomorphism and up to interchanging the triple ( E, F, η ) with ( F, E, η −1 ).
+Frey and Kani also note that if the polarized surface ( A, λ) constructed in this way is the
+canonically-polarized Jacobian of a curve C, then there are minimal degree-n maps α : C → E
+and β : C → F such that α∗ β∗ = 0; here minimal means that α and β do not factor through nontrivial isogenies. Conversely, every pair of minimal degree-n maps α : C → E and β : C → F such that
+α∗ β∗ = 0 arises in this way.
+
+10
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+6. O RDINARY SPLIT NONISOTYPIC SURFACES
+In this section we will prove Proposition 3.1. The proof depends on three lemmas, whose proofs
+we postpone until the end of the section.
+Lemma 6.1. The number Wq of principally-polarized ordinary split nonisotypic abelian surfaces over F q
+is at most
+ψ ( n ),
+∑ ∑ h(OS )h(OS ′ ) frel (S) frel (S ′ )
+∑
+S S ′ 6∼S
+
+n |( a(S )− a(S ′))
+
+where the first sum is over ordinary strata S , and the second is over ordinary strata S ′ not isogenous to S .
+Lemma 6.2. We have
+
+∑ ψ(d) ≪ n(log log n)2
+
+for all n > 1.
+
+d|n
+
+Lemma 6.3. We have
+
+∑
+ordinary E/F q
+
+frel ( E) ≪
+
+(
+
+q(log q)2
+q(log q)|log log q|
+
+for all q, unconditionally,
+for all q, under GRH.
+
+Given these lemmas, the proof of Proposition 3.1 is straightforward.
+Proof of Proposition 3.1. From Lemmas 6.1 and 6.2 we find that
+Wq ≪ q1/2 (log log q)2 ∑ ∑ h(OS )h(OS ′ ) frel (S) frel (S ′ )
+
+for all q.
+
+S S ′ 6∼S
+
+Since
+
+
+
+′
+
+h(OS )h(OS ′ ) frel (S) frel (S ) < ∑ h(OS ) frel (S)
+∑ ∑
+′
+S S 6∼S
+
+we have
+Wq ≪ q
+
+1/2
+
+(log log q)
+
+2
+
+
+
+S
+
+∑
+ordinary E/F q
+
+frel ( E)
+
+2
+
+2
+
+=
+
+
+
+∑
+ordinary E/F q
+
+frel ( E)
+
+2
+
+,
+
+for all q.
+
+Combining this with Lemma 6.3, we find that we have
+(
+q5/2 (log q)4 (log log q)2 for all q, unconditionally,
+Wq ≪
+q5/2 (log q)2 (log log q)4 for all q, under GRH.
+
+
+
+Now we turn to Lemmas 6.1, 6.2, and 6.3. The proof of Lemma 6.1 itself requires some notation
+and a preparatory result.
+Fix an elliptic curve E/F q and a stratum S of elliptic curves over F q . For a positive integer n, let
+Isom( E, S , n) = {( E, E′ , η ) : E′ ∈ S , η ∈ Isom( E[n], E′ [n])}
+
+Isom−1 ( E, S , n) = {( E, E′ , η ) : E′ ∈ S , η ∈ Isom−1 ( E[n], E′ [n])}.
+Lemma 6.4. Suppose that either S is ordinary, or that a(S) = 0 and q is a nonsquare. If Isom−1 ( E, S , n)
+is nonempty then gcd(n, frel ( E)) = gcd(n, frel (S)), and we have
+# Isom−1 ( E, S , n) ≤ 2ψ(n)h(OS ) gcd(n, frel ( E)) gcd(n, frel (S)).
+
+In particular, if frel ( E) 6= 0, then
+
+# Isom−1 ( E, S , n) ≤ 2ψ(n)h(OS ) frel ( E) frel (S).
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+11
+
+Proof. Suppose that Isom−1 ( E, S , n) is nonempty. Then there is an E′ ∈ S for which there is an
+isomorphism E[n] ∼
+= E′ [n]. Corollary 4.2 then shows that gcd(n, frel ( E)) = gcd(n, frel ( E′ )) =
+gcd(n, frel (S)).
+The class group Cl(OS ) acts on S , and the assumption that either S is ordinary or that a(S) = 0
+and q is a nonsquare implies that S is a torsor for the class group. Define an action of Aut E[n] ×
+Cl(OS ) on the nonempty set Isom( E, S , n) by setting
+
+(α, [a]) ◦ ( E, E′ , η ) = ( E, [a] ∗ E′ , [a] ◦ η ◦ α−1 ).
+
+It is clear that Isom( E, S , n) is a torsor for Aut E[n] × Cl(OS ) under this action, so using Proposition 4.3 we find that
+
+# Isom( E, S , n) ≤ # Aut E[n] h(OS ) ≤ g2 ϕ(n)ψ(n)h(OS ),
+where g = gcd(n, frel ( E)). Therefore
+
+# Isom( E, S , n) ≤ ϕ(n)ψ(n)h(OS ) gcd(n, frel ( E)) gcd(n, frel (S)).
+
+In the preceding section we defined a map m : Isom( E[n], E′ [n]) → Aut µ n that sends a group
+scheme isomorphism to the automorphism of µ n induced by the Weil pairing. This gives rise to a
+map from Isom( E, S , n) to Aut µ n , which we continue to denote by m, that sends a triple ( E, E′ , η )
+to m(η ). We claim that the image of this map is a coset of a subgroup of Aut µ n of index at most 2.
+To see this, we use the theory of complex multiplication, the Galois-equivariance of the Weil
+pairing, and class field theory for the extension Q (ζ n )/Q as follows. Let K be the field of fractions
+of OS . Given [a] ∈ Cl(OS ) and ( E, E′ , η ) ∈ Isom( E, S , n), we have
+m((1, [a]) ◦ ( E, E′ , η )) = (N K/Q (a), Q (ζ n )/Q ) ◦ m(η ) ∈ Aut µ n ,
+
+where ( · , Q (ζ n )/Q ) denotes the Artin symbol for the extension Q (ζ n )/Q. Since the group of
+norms of idèle classes of K has index [K : Q ] = 2 in the group of idèle classes of Q, the image of
+the map m is a coset of a subgroup of index at most 2.
+Therefore, the number of elements in Isom−1 ( E, S , n) is at most 2/ϕ(n) times the number of
+elements in Isom( E, S , n), and we obtain the inequality in the lemma.
+
+Proof of Lemma 6.1. As we noted in Section 5, every principally-polarized ordinary split nonisotypic surface over F q is obtained in exactly two ways by gluing two ordinary nonisogenous curves
+E and E′ together along their n-torsion. Since we must then have E[n] ∼
+= E′ [n], the traces of Frobe′
+nius of E and E must be congruent to one another modulo n; that is, n | ( a( E) − a( E′ )). Summing
+over ordinary E and E′ , we find that
+2Wq = ∑ ∑
+E E′ 6∼ E
+
+=∑ ∑
+
+∑
+n |( a( E )− a( E ′))
+
+∑
+
+S ′ 6∼ E
+
+n |( a( E )− a(S ′))
+
+E S ′ 6∼ E
+
+n |( a( E )− a(S ′))
+
+E
+
+≤∑ ∑
+
+∑
+
+# Isom−1 ( E[n], E′ [n])
+# Isom−1 ( E, S ′ , n)
+2ψ(n)h(OS ′ ) frel ( E) frel (S ′ )
+
+≤ 2 ∑ ∑ h(OS ′ ) frel ( E) frel (S ′ )
+E S ′ 6∼ E
+
+∑
+
+which proves the lemma.
+
+ψ(n)
+
+n |( a( E )− a(S ′))
+
+= 2 ∑ ∑ h(OS )h(OS ′ ) frel (S) frel (S ′ )
+S S ′ 6∼S
+
+(by Lemma 6.4)
+
+∑
+
+ψ ( n ),
+
+n |( a(S )− a(S ′))
+
+
+
+12
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+Proof of Lemma 6.2. Denote the sum on the left by f (n), so that f is a multiplicative function. We
+calculate that f (n)/n ≤ ∏ ℓ|n (1 + 1ℓ )/(1 − 1ℓ ). Taking this inequality and multiplying by the square
+of the identity ϕ(n)/n = ∏ℓ|n (1 − 1ℓ ), we find that
+
+
+
+2
+f (n)
+ϕ(n) log log n
+1
+≤ ∏ 1 − 2 ≤ 1.
+n(log log n)2
+n
+ℓ
+ℓ|n
+Landau [31] showed that lim inf ϕ(n)(log log n)/n = e−γ , where γ is Euler’s constant. The lemma
+follows.
+
+Our proof of Lemma 6.3 requires an estimate from analytic number theory. Let C be the multiplicative arithmetic function defined on prime powers ℓe by C (ℓe ) = 2(1 + 1/ℓ).
+Lemma 6.5. We have
+
+∑ C(n) ≪ x log x
+
+for all x > 1.
+
+n≤ x
+
+Proof. Let D be the Dirichlet product ([3, §2.6]) of C with the Möbius function µ, so that
+C ( n ) = ∑ D ( d).
+d|n
+
+We compute that D is the multiplicative function defined on prime powers ℓe by
+(
+1 + 2/ℓ if e = 1,
+D (ℓe ) =
+0
+if e > 1.
+Then
+
+∑ C ( n ) = ∑ ∑ D ( d) = ∑ D ( d)
+n≤ x d|n
+
+n≤ x
+
+d≤ x
+
+jxk
+d
+
+so we need only show that ∑d≤ x D (d)/d ≪ log x for x > 1.
+Note that
+∞
+D (ℓi )
+2
+1
+∑ ℓ i = 1 + ℓ + ℓ2 ,
+i=0
+so that
+
+Taking logarithms, we find that
+
+D ( d)
+,
+d
+d≤ x
+
+≤x∑
+
+
+
+2
+D ( d)
+1
+∑ d ≤ ∏ 1 + ℓ + ℓ2 .
+ℓ≤ x
+d≤ x
+
+
+
+1
+2
+D ( d)
+≤ ∑ log 1 + + 2
+log ∑
+d
+ℓ ℓ
+ℓ≤ x
+d≤ x
+ 
+1
+1
+= ∑ +c+O
+ℓ
+x
+ℓ≤ x
+
+
+1
+′
+= log log x + c + O
+,
+log x
+
+where c and c′ are constants and where the last equality comes from [3, Thm. 4.12, p. 90]. Exponentiating, we find that ∑d≤ x D (d)/d ≪ log x for x ≥ 2, as desired.
+
+Proof of Lemma 6.3. First we compute a bound on the sum of the relative conductors of the elliptic
+curves in a fixed ordinary isogeny class. Let a be an integer, coprime to q, with a2 < 4q. Recall
+from Section 4 that we write ∆a,q := a2 − 4q = f2a,q ∆∗a,q , where ∆∗a,q is a fundamental discriminant.
+e a,q be the quadratic order of discriminant ∆∗a,q . As we noted in Section 4, the isogeny class
+Let O
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+13
+
+e a,q have discriminant f 2 ∆∗a,q
+I(Fq , a) is the union of strata S = I(Fq , a, O), where the orders O ⊆ O
+for the divisors f of fa,q . The curves in S have relative conductor fa,q / f , and the number of curves
+in S is equal to h(O). If we let χ denote the quadratic character modulo ∆∗a,q , then
+
+
+χ(ℓ)
+∗
+.
+h(O) = f h(∆a,q ) ∏ 1 −
+ℓ
+ℓ| f
+Thus,
+
+∑
+
+frel ( E) = ∑
+
+E ∈I (F q ,a)
+
+f |fa,q
+
+fa,q
+f
+
+f h(∆∗a,q )
+
+∏
+ℓ| f
+
+
+
+χ(ℓ)
+1−
+ℓ
+
+
+
+= fa,q h(∆∗a,q )
+
+∑∏
+f |f a,q ℓ| f
+
+
+
+χ(ℓ)
+1−
+ℓ
+
+
+
+.
+
+1/2
+
+Lemma 4.4 tells us that h(∆) ≪ |∆| log |∆| for all fundamental discriminants ∆ < 0. Combining
+2 ∆∗ | = 4q − a2 < 4q we see that there is a constant c such that for all q
+this with the fact that | f a,q
+a,q
+and a, we have
+frel ( E) < cq1/2 (log q) A(fa,q ),
+
+∑
+E ∈I (F q ,a)
+
+where A is the arithmetic function defined by
+
+
+ψ( d)
+1
+.
+=∑
+A(n) = ∑ ∏ 1 +
+ℓ
+d
+d|n
+d|n ℓ|d
+Additionally, if the generalized Riemann hypothesis is true we can use Lemma 4.4 to find that
+there is a constant c′ such that for all q and a we have
+
+∑
+E ∈I (F q,a)
+
+frel ( E) < c′ q1/2 |log log q| A(fa,q ).
+
+Thus, to prove the lemma it will suffice to show that we have
+
+∑ √ A(fa,q ) ≪ q1/2 log q
+
+(5)
+
+for all q.
+
+1≤ a ≤ 2 q
+gcd( a,q )=1
+
+Note that the sum on the left side of (5) is equal to
+
+∑√
+
+1≤ a ≤ 2 q
+gcd( a,q )=1
+
+∑
+d|f a,q
+
+ψ( d)
+√
+ψ( d)
+= ∑
+#{a : 1 ≤ a ≤ 2 q and gcd( a, q) = 1 and d | fa,q }.
+√
+d
+d
+1≤ d ≤ 2 q
+
+If d | fa,q then a2 ≡ 4q mod d2 , so let us first consider, for a fixed d, estimates for the number of a
+√
+in the interval [1, 2 q] with a2 ≡ 4q mod d2 .
+We have
+√
+√
+#{a : 1 ≤ a ≤ 2 q and a2 ≡ 4q mod d2 } ≤ #{a : 1 ≤ a ≤ d2 ⌈2 q/d2 ⌉ and a2 ≡ 4q mod d2 }
+√
+= ⌈2 q/d2 ⌉#{a : 1 ≤ a ≤ d2 and a2 ≡ 4q mod d2 }.
+Thus, if we let Bq denote the multiplicative arithmetic function given by
+Bq (n) = #{a : 1 ≤ a ≤ n2 and a2 ≡ 4q mod n2 }
+
+14
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+then we have
+
+∑ √ A(fa,q ) ≤
+
+1≤ a ≤ 2 q
+gcd( a,q )=1
+
+≤
+≤
+
+(6)
+
+∑√
+
+√
+ψ( d)
+#{a : 1 ≤ a ≤ 2 q and gcd( a, q) = 1 and d | fa,q }
+d
+
+∑√
+
+ψ( d) √
+⌈2 q/d2 ⌉ Bq (d)
+d
+
+∑√
+
+√
+2 q ψ( d)
+Bq ( d ) +
+d2
+d
+
+d ≤2 q
+gcd( d,q )=1
+
+d ≤2 q
+gcd( d,q )=1
+
+d ≤2 q
+gcd( d,q )=1
+
+∑√
+
+d ≤2 q
+gcd( d,q )=1
+
+ψ( d)
+Bq ( d ) .
+d
+
+If ℓ is a prime that does not divide q and if e > 0 then
+(
+2 if ℓ 6= 2
+e
+Bq (ℓ ) ≤
+8 if ℓ = 2,
+so
+
+ψ( d)
+Bq (d) ≤ 4C (d)
+d
+for all d coprime to q, where C is the function from Lemma 6.5. For every ǫ > 0 we have C (d) ≪ dǫ
+for all d, so
+(7)
+
+∑
+
+√
+d ≤2 q
+gcd( d,q )=1
+
+1 ψ( d)
+Bq ( d ) ≤ 4
+d2 d
+
+∑
+
+√
+d ≤2 q
+gcd( d,q )=1
+
+∞
+C ( d)
+C ( d)
+≤
+4
+<∞
+∑
+2
+d
+d2
+d =1
+
+This shows that the first term on the right side of (6) is ≪
+on the right side of (6), we compute that
+(8)
+
+∑√
+
+d ≤2 q
+gcd( d,q )=1
+
+√
+
+for all q.
+
+q for all q. To bound the second term
+
+ψ( d)
+Bq (d) ≤ 4 ∑ C (d) ≪ q1/2 log q
+√
+d
+d ≤2 q
+
+for all q,
+
+by Lemma 6.5. Combining (6) with (7) and (8) proves (5), and completes the proof of the lemma.
+
+7. O RDINARY SPLIT ISOTYPIC SURFACES
+In this section we will prove Proposition 3.2. As in the preceding section, we state several
+lemmas which lead to a quick proof of the proposition. Lemma 7.1 follows from Lemma 6.4. We
+postpone the proofs of Lemmas 7.2, 7.3, and 7.4 until the end of the section.
+Lemma 7.1. For every ordinary E/F q and positive integer n we have
+# Isom−1 ( E, E′ , n) ≤ 2ψ(n) frel ( E) ∑ frel ( E′ ).
+∑
+′
+′
+
+
+
+E ∼E
+
+E ∼E
+
+Lemma 7.2. Let E/F q be an elliptic curve and let C/F q be a smooth genus-2 curve with Jac C ∼ E2 . Then
+p
+there is a finite morphism C → E of degree at most 2q. If E is supersingular with all endomorphisms
+defined over F q , then there is a finite morphism C → E of degree at most q1/4 .
+Lemma 7.3. We have
+
+15
+
+∑ ψ(n) = 2π2 x2 + O( x log x).
+
+n≤ x
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+15
+
+For every pair of isogenous curves E and E′ over F q , we let s( E, E′ ) denote the degree of the
+smallest isogeny from E to E′ .
+Lemma 7.4. Let E/F q be an ordinary elliptic curve with frel ( E) = 1, and let S be a stratum of curves
+isogenous to E. Then
+ζ ( 3)
+1
+<
+,
+∑
+′
+2
+s( E, E )
+frel (S)2
+E ′ ∈S
+
+where ζ is the Riemann zeta function.
+
+Proof of Proposition 3.2. Proposition 3.2 gives an upper bound on the number of principally-polarized
+abelian surfaces isogenous to the square of an ordinary elliptic curve. We would like to instead
+consider Jacobians. This requires that we first dispose of those principally-polarized surfaces that
+are not Jacobians of smooth curves; according to [12, Thm. 3.1, p. 270], these are the polarized
+surfaces that are products of elliptic curves with the product polarization, together with the restrictions of scalars of polarized elliptic curves over the quadratic extension of our base field. But
+the restriction of scalars of an elliptic curve over F q2 with trace of Frobenius b is an abelian surface over F q with Weil polynomial x4 − bx2 + q2 , and such a surface is never isogenous to the
+square of an ordinary elliptic curve, because in that case its Weil polynomial would have to be
+( x2 − ax + q)2 where a is coprime to q. Therefore, to dispose of the non-Jacobians, we need only
+consider products of elliptic curves, with the product polarization.
+The number of elliptic curves in an ordinary isogeny class with trace of Frobenius equal to a
+is equal to the Kronecker class number H ( a2 − 4q) of the discriminant a2 − 4q (see [40, Thm. 4.6,
+pp. 194–195]). From Lemma 4.4 we know that H (∆) ≪ |∆|1/2 log |∆|(log log |∆|)2 for all negative
+discriminants ∆. Therefore the number of product surfaces E × E′ with E and E′ both in a fixed
+ordinary isogeny class over F q is ≪ q(log q)2 (log log q)4 ; summing over isogeny classes, we find
+that the number of product surfaces E × E′ with E and E′ ordinary and isogenous to one another
+is ≪ q3/2 (log q)2 (log log q)4 . Thus, the contribution of the non-Jacobians to the ordinary split isotypic polarized surfaces is much less than the bound claimed in Proposition 3.2. (Of course, for
+present purposes, it suffices to observe that the number of non-Jacobians is bounded by the square
+of the number of elliptic curves over F q ; but the estimate provided here is closer to the actual
+truth.)
+√
+Fix an integer a with | a| ≤ 2 q and gcd( a, q) = 1, and let Ea be an elliptic curve over F q with
+a( E) = a and with End Ea ∼
+= Oa,q , so that frel ( Ea ) = 1. Suppose C is a curve over Fq whose
+2
+Jacobian
+is isogenous to Ea . By Lemma 7.2 there is a morphism φ from C → Ea of degree at most
+p
+2q. We can write this map as a composition of a minimal map C → E (see Section 5) with an
+p
+isogeny E → Ea , and it follows that the degree of the minimal map C → E is at most 2q/s( E, Ea ).
+If we let Na denote the number of genus-2 curves with Jacobians isogenous to E2a , we find that
+p
+Na ≤ ∑ #{C with minimal maps to E of degree at most 2q/s( E, Ea )}
+E ∼ Ea
+
+≤ ∑
+
+E ∼ Ea
+
+(9)
+
+≤ ∑
+
+E ∼ Ea
+
+=2
+
+(10)
+
+≪
+
+
+
+
+
+n≤
+n≤
+
+√∑
+
+2q/s ( E,Ea)
+
+√∑
+
+# Isom−1 ( E, E′ , n)
+∑
+′
+
+E ∼E
+
+2ψ(n) frel ( E) ∑ frel ( E′ )
+
+
+frel ( E′ ) ∑ frel ( E)
+∑
+′
+
+E ∼ Ea
+
+E′ ∼ E
+
+2q/s ( E,Ea)
+
+
+
+E ∼ Ea
+
+n≤
+
+√∑
+
+2q/s ( E,Ea)
+
+2q
+
+frel ( E′ ) ∑ frel ( E)
+∑
+s( E, Ea )2
+′
+
+E ∼ Ea
+
+E ∼ Ea
+
+ψ(n)
+
+for all a and q.
+
+16
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+Here (9) follows from Lemma 7.1 and (10) follows from Lemma 7.3. Now we group the curves E
+isogenous to Ea by their strata. Recall that we have a2 − 4q = f2a,q ∆∗a,q , and that the strata of curves
+isogenous to Ea are indexed by the divisors f of fa,q . We find that
+
+
+1
+′
+Na ≪ q ∑ frel ( E ) ∑ frel (S) ∑
+for all a and q
+s( E, Ea )2
+S ∼ Ea
+E ∈S
+E ′ ∼ Ea
+
+
+1
+(11)
+for all a and q
+≪ q ∑ frel ( E′ ) ∑
+f
+E ′ ∼ Ea
+f |fa,q
+
+
+′
+(12)
+for all a and q,
+≪ q ∑ frel ( E ) |log log q|,
+E ′ ∼ Ea
+
+where (11) follows from Lemma 7.4 and (12) follows from the asymptotic upper bound [13, Thm. 323,
+p. 266]
+∑d|n d/n
+∑d|n 1/d
+∑d|n d
+= lim sup
+= lim sup
+.
+eγ = lim sup
+n log log n
+log log n
+log log n
+n >0
+n >0
+n >0
+Recall that Xq is the number of principally-polarized ordinary split isotypic abelian surfaces
+over F q . Then Xq is the sum over all a coprime to q of the Na (together with the negligible contribution from those abelian surfaces that are isomorphic, as principally-polarized abelian varieties,
+to products of isogenous elliptic curves), and we find that
+
+
+for all q.
+Xq ≪ q|log log q|
+∑ frel (E)
+ordinary E/F q
+
+Proposition 3.2 then follows from Lemma 6.3.
+
+
+
+Proof of Lemma 7.2. Choose a divisor of degree 1 on C, and let L be the additive group of morphisms from C to E that send the given divisor to the identity of E. Let E be the base extension of
+E from F q to the function field F of C. The Mordell–Weil lattice of E over F is the group E( F )/E(F q )
+provided with the pairing coming from the canonical height. The natural map L → E( F )/E(F q )
+is a bijection, and the quadratic form on L obtained from the height pairing on E( F ) is twice the
+degree map (see [42, Thm. III.4.3, pp. 217–218]). Let a = a( E), and let π and π be the roots in C
+of the characteristic polynomial of Frobenius for E, so that π + π = a. The Birch and SwinnertonDyer conjecture for constant elliptic curves over function fields (proved by Milne [34, Thm. 3,
+pp. 100–101]) shows that the determinant of the Mordell–Weil lattice is a divisor of
+(
+(π − π )4 = ( a2 − 4q)2 if π 6= π,
+q2
+if π = π;
+note that π = π if and only if E is supersingular with all of its endomorphisms rational over F q .
+The Z-rank of L is twice the Z-rank of End E. If π 6= π, so that End E is an imaginary quadratic
+order, then L is a Z-module of rank 4. Applying [8, Thm. 12.2.1, p. 260] we find that there is a
+nonzero element of L of degree at most
+1
+1/2
+γ4 | a2 − 4q| ,
+2
+√
+where γ4 is the Hermite constant for dimension 4. Using the fact that γ4 = 2 (see [19]), we obtain
+the bound in the lemma.
+If π = π then End E is an order in a quaternion algebra and L is a Z-module of rank 8. We find
+that there is a nonzero element of L with degree at most
+1
+γ8 q1/4 .
+2
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+17
+
+The value of γ8 was determined by Blichfeldt [6] to be 2, so there is a map from C to E of degree
+at most q1/4 .
+
+Proof of Lemma 7.3. First we note that
+n
+ψ(n) = ∑ |µ(d)| ,
+d
+d|n
+where µ is the Möbius function. Then, arguing as in the proof of [3, Thm. 3.7, p. 62], we see that
+
+∑ ψ(n) = ∑ |µ(d)|q = ∑ |µ(d)| ∑ q
+
+n≤ x
+
+d,q
+dq ≤ x
+
+d≤ x
+
+q ≤ x/d
+
+  
+ x 
+1 x 2
+= ∑ |µ(d)|
++O
+2 d
+d
+d≤ x
+!
+|µ(d)|
+1
+1 2
++O x ∑
+= x ∑
+2 d ≤ x d2
+d
+d≤ x
+1
+= cx2 + O( x log x),
+2
+
+where
+
+
+
+
+1 − 1/ℓ4
+|µ(d)|
+ζ ( 2)
+15
+1
+=
+c= ∑
+= ∏ 1+ 2 = ∏
+= 2.
+2
+2
+1
+−
+1/
+ℓ
+d
+ℓ
+ζ
+(
+4
+)
+π
+)
+(
+d =1
+ℓ
+ℓ
+∞
+
+
+
+Proof of Lemma 7.4. Let O = OS be the order corresponding to the stratum S . We claim that there
+e in S and an isogeny f : E → E
+e with the property that every isogeny from
+is an elliptic curve E
+E to an elliptic curve in S factors through f . One way to see this is via the theory of Deligne
+modules [10, 20]. If we let π be the Frobenius for E and let K be the quadratic field Q (π ), then
+the Deligne modules of the elements of S can be viewed as lattices in K with endomorphism rings
+equal to O , while the Deligne module for E can be viewed as a lattice Λ ⊂ K with End Λ = Z [π ].
+e is the elliptic curve corresponding to the Deligne module Λ ⊗ O , and the isogeny
+The curve E
+f corresponds to the inclusion Λ ⊂ Λ ⊗ O . In particular, we see that the degree of f is equal
+to frel (S).
+e to the other elements of S correspond to the invertible ideals a ⊂ O , with
+The isogenies from E
+different ideals giving rise to different isogenies. Let a1 , . . . , an be the (distinct) ideals corresponde to the elements of S , where n = #S . Then
+ing to the smallest isogenies from E
+n
+1
+1
+1
+1
+=
+<
+,
+∑
+∑
+∑
+′
+2
+2
+2
+2
+s( E, E )
+f (S) N (ai )
+frel (S) all a N (a)2
+i=1 rel
+E ′ ∈S
+
+where the final sum is over all invertible ideals a ⊆ O ; that is, the final sum is equal to ζ O (2),
+where ζ O is the zeta function for the order O .
+Kaneko [26, Proposition, p. 202] gives an explicit formula for ζ O (s) in terms of the zeta function
+for K and the conductor of O . It is not hard to check that for real s > 1, the Euler factor at ℓ for
+ζ O (s) is bounded above by 1/(1 − ℓ1−2s ), so that ζ O (s) < ζ (2s − 1), where ζ is the Riemann zeta
+function. In particular, ζ O (2) < ζ (3), and the lemma follows.
+
+8. A LMOST ORDINARY SPLIT SURFACES
+In this section we prove Proposition 3.3, which gives an upper bound on the number of principallypolarized almost ordinary split abelian surfaces. We base the proof on two lemmas, which we
+prove at the end of the section.
+
+18
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+Lemma 8.1. Let E0 be a supersingular elliptic curve over a finite field F q , with q a square, and suppose the
+Frobenius endomorphism on E0 is equal to multiplication by s, where s2 = q. Let S be a stratum of ordinary
+elliptic curves over F q , and suppose n is a positive integer such that Isom−1 ( E0 , S , n) is nonempty. Then
+(a) the integer n is coprime to q,
+(b) the relative conductor frel (S) is divisible by n, and
+(c) the trace a(S) satisfies 4a(S) ≡ 8s mod n2 .
+
+Lemma 8.2. We have
+ψ(n)
+15
+= 2 x + O(log x).
+π
+n≤ x n
+
+∑
+
+Proof of Proposition 3.3. In analogy with Section 6, we will bound the number Yq of principallypolarized almost ordinary split abelian surfaces over F q by estimating the number of surfaces
+obtained by gluing a supersingular E0 to an ordinary E along their n-torsion subgroups. The
+methods we use will depend on whether or not E0 has all of its endomorphisms defined over F q .
+Let Yq,1 denote the number of principally-polarized surfaces we get from E0 with all of the endomorphisms defined, and let Yq,2 denote the number we get from E0 with not all endomorphisms
+defined. We will show that Yq,1 and Yq,2 each satisfy the bound of Proposition 3.3.
+First let us bound Yq,1 ; that is, we consider the case where all of the endomorphisms of E0 are
+defined over F q . In this case, q is a square and the characteristic polynomial of E0 is ( T − 2s)2 ,
+where s2 = q; furthermore, [40, Thm. 4.6, pp. 194–195] tells us that there are
+
+
+
+
+
+√
+q
+1
+−3
+−4
+p+6−4
+−3
+≤
+12
+p
+p
+2
+√
+such curves for each of the two possible values of s, so at most q curves in total.
+Fix such an E0 and fix an integer n > 0. Suppose S is an ordinary stratum of elliptic curves over
+F q such that Isom−1 ( E0 , S , n) is nonempty. If n is even let m = n/2; otherwise let m = n. We see
+from Lemma 8.1 that the trace a(S) of S is an integer congruent to 2s modulo m2 , but not equal
+√
+to 2s. The number of such integers a in the Weil interval is at most ⌊4 q/m2 ⌋.
+Given such an integer a, write a2 − 4q = f2a,q ∆∗a,q for a fundamental discriminant ∆∗a,q . Let χ be
+the quadratic character modulo ∆∗a,q , and for each divisor d of fa,q /n let Sd be the stratum S with
+a(S) = a and f(S) = d. Using Lemma 6.4 we find that
+
+∑
+
+# Isom−1 ( E0 [n], E[n]) =
+
+∑
+S with
+a(S )= a and n |frel (S )
+
+E ∈I (F q ,a)
+
+∑
+
+=
+
+d|(fa,q /n )
+
+≤2
+
+# Isom−1 ( E0 , S , n)
+
+# Isom−1 ( E0 , Sd , n)
+
+∑
+d|(fa,q /n )
+
+ψ(n)h(OSd )n2
+
+
+ 2
+a − 4q
+,
+= 2ψ(n)n H
+n2
+2
+
+where H ( x) is the Kronecker class number. Thus,
+(
+2ψ(n)nq1/2 (log q)(log log q)2
+−1
+∑ # Isom (E0 [n], E[n]) ≪ 2ψ(n)nq1/2 |log log q|3
+E ∈I (F q,a)
+
+for all a and q, unconditionally,
+for all a and q, under GRH.
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+19
+
+√
+Summing over the ⌊4 q/m2 ⌋ possible values of a for a given n, and then summing over the
+√
+possible n < 4 q, and then summing over the possible curves E0 , we find that
+√
+4 q
+
+ψ(n)
+≪ q2 (log q)(log log q)2
+n
+n =1
+
+Yq,1 ≪ q3/2 (log q)(log log q)2 ∑
+
+for all q.
+
+If the generalized Riemann hypothesis holds, we get the better bound
+Yq,1 ≪ q2 |log log q|
+
+3
+
+for all q.
+
+Now we turn to estimating Yq,2 , the number of principally-polarized split surfaces isogenous to
+a surface of the form E0 × E, where E is ordinary and E0 is supersingular with not all endomorphisms defined. Using [40, Thms. 4.2, 4.3, and 4.5, pp. 194–195], we find that the possible strata of
+such curves E0 are as listed in Table 1.
+a(S)
+
+∆(OS )
+
+—
+
+0
+
+p ≡ 3 mod 4
+
+0
+p
+
+−4p
+
+Conditions on q Conditions on p
+q nonsquare
+
+p=2
+
+±
+
+p=3
+q square
+
+±
+
+—
+
+p
+
+2q
+3q
+
+0
+√
+
+−4
+−3
+
+−4
+
+± q
+
+—
+
+−p
+
+−3
+
+frel (S)
+#S
+p
+q/p
+h(−4p)
+p
+2 q/p
+h(− p)
+p
+q/2
+1
+p
+q/3
+1
+ 
+√
+q
+1 − −p4
+ 
+√
+q
+1 − −p3
+
+TABLE 1. The supersingular strata S over F q with not all endomorphisms defined
+over F q . Here q is a power of a prime p.
+Let E0 be a supersingular curve with not all endomorphisms defined. If we are to glue E0 to an
+ordinary elliptic curve E along the n-torsion of the two curves, then n must be coprime to q. In
+that case, the greatest common divisor of frel ( E0 ) and n is either 1 or 2, as we see from Table 1. It
+follows from Lemma 6.4 that for every ordinary stratum S , we have
+# Isom−1 ( E0 , S , n) ≤ 8ψ(n)h(OS ),
+
+so the total number of curves obtained from gluing E0 to an ordinary elliptic curve is bounded by
+8
+
+∑
+ordinary S
+
+h(OS )
+
+∑
+n |( a(S )− a( E0 ))
+
+ψ(n) ≪ q1/2 (log log q)2
+
+∑
+ordinary S
+
+h(OS )
+
+for all q
+
+by Lemma 6.2. This last sum is simply the number of ordinary elliptic curves over F q , which
+(one shows) is at most 2q + 4, so the number of curves obtained as above from a fixed E0 is ≪
+q3/2 (log log q)2 for all q.
+If q is a square there are at most 6 possible E0 , and we find that
+Yq,2 ≪ q3/2 (log log q)2
+
+for all square q.
+
+If q is not a square, then Lemma 4.4 shows that the number of possible E0 is ≪ q1/2 log q for all q
+unconditionally, and ≪ q1/2 |log log q| for all q under the generalized Riemann hypothesis. This
+leads to
+(
+q2 (log q)(log log q)2 for all q unconditionally,
+Yq,2 ≪
+3
+q2 |log log q|
+for all q under GRH,
+
+20
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+and completes the proof of Proposition 3.3.
+
+
+
+Proof of Lemma 8.1. Since Isom−1 ( E0 , S , n) is nonempty, there is an E ∈ S with E0 [n] ∼
+= E[n]. The
+p-torsion of E0 is a local-local group scheme, while E[ p] has no local-local part, so n must not be
+divisible by p. This proves (a).
+Lemma 6.4 shows that gcd(n, frel ( E0 )) = gcd(n, frel (S)). Since frel ( E0 ) = 0, we find that n |
+frel (S). This proves (b).
+Let a = a(S). From (b) we know that a2 − 4q ≡ 0 mod n2 , and we also know that a ≡ a( E0 ) =
+2s mod n. Since a − 2s ≡ 0 mod n we have
+0 ≡ a2 − 4as + 4s2 ≡ 4s2 − 4as + 4s2 ≡ 8s2 − 4as mod n2 .
+
+Since s is coprime to n by (a), we can divide through by s to obtain (c).
+
+
+
+Proof of Lemma 8.2. The proof is quite similar to that of Lemma 7.3. We have
+ψ(n)
+|µ(d)|
+|µ(d)|
+|µ(d)| j x k
+∑ n = ∑ d = ∑ d d = x ∑ d2 + O(log x) = cx + O(log x)
+n≤ x
+d≤ x
+d,q
+d≤ x
+dq ≤ x
+
+2
+2
+where c = ∑∞
+d=1 |µ ( d)| /d = 15/π .
+
+
+
+9. S UPERSINGULAR SPLIT SURFACES
+In this section we prove Proposition 3.4, which gives a bound on the number Zq of principallypolarized supersingular split abelian surfaces over F q .
+We must first introduce some terminology and some background results. Let A be an abelian
+surface over a finite field F q of characteristic p, and let α p denote the (unique) local-local group
+scheme of rank p over F q . The a-number of A is the dimension of the F q -vector space Hom(α p , A).
+If A has a-number 2 then A is called superspecial; all superspecial surfaces over F q are geometrically isomorphic to one another, and they are all geometrically isomorphic to the square of a
+supersingular elliptic curve. A supersingular surface A has a-number equal to either 1 or 2; if the
+a-number is 1, then A has a unique local-local subgroup scheme of rank p, and the quotient of A
+by this subgroup scheme is a superspecial surface.
+Let Ass
+2 denote the supersingular locus of the coarse moduli space of principally-polarized
+abelian surfaces. Koblitz [29, p. 193] shows that the only singularities of Ass
+2 are at the superspecial points, and from [39, Proof of Cor. 4.7, p. 117] we know that each irreducible component of
+Ass is a curve of genus 0. Also, every component contains a superspecial point. Therefore, the
+2,F p
+
+non-superspecial locus of Ass
+
+2,F p
+
+is a disjoint union of components, each of which is isomorphic to
+
+an open affine subset of A1 .
+Moreover, the number of irreducible components of Ass
+
+2,F p
+
+is equal to the class number H2 (1, p)
+
+of the non-principal genus of Q2p,∞ (see [27, Thm. 5.7, p. 133]). Hashimoto and Ibukiyama [15]
+(see also [24, Rmk. 2.17, p. 147]) provide a formula for H2 (1, p) which shows both that H2 (1, p) =
+p2 /2880 + O( p) and that H2 (1, p) ≤ p2 /4 for all p.
+For convenience, we also state the following lemma.
+Lemma 9.1. Let ( A, λ) be a principally-polarized abelian surface over F q that has a model over F q . Then
+the number of distinct F q -rational models of ( A, λ) is at most 1152.
+Proof. The size of the automorphism group of a principally-polarized abelian surface over a finite
+field is bounded by 1152 (by 72, if the characteristic is greater than 5); for Jacobians, this follows
+from Igusa’s enumeration of the possible automorphism groups [25, §8], and for products of polarized elliptic curves and for restrictions of scalars of elliptic curves it is an easy exercise. (We
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+21
+
+know from [12, Thm. 3.1, p. 270] that every principally-polarized abelian surface is of one of these
+three types.) By [7, Lemma 7.2, pp. 85–86], the number of F q -rational forms of such a polarized
+surface is bounded by this same number.
+
+With these preliminaries out of the way, we may proceed to the proof of Proposition 3.4. The
+proof splits into cases, depending on whether or not the base field is a prime field. First we
+consider the case where q ranges over the set of primes p.
+We may assume that p > 3. In that case, we see from Table 1 that there is only one isogeny class
+of supersingular elliptic curves, the isogeny class I(F p , 0) of trace-0 curves, which consists of 1 or
+2 strata.
+Pick a trace-0 elliptic curve E0 /F p whose endomorphism ring has discriminant −4p. If ( A, λ) is
+a principally-polarized abelian surface over F p with A isogenous to E02 , then either A is a product
+of elliptic curves with the product polarization, or A is the restriction of scalars of an elliptic curve
+over F p2 with trace −2p, or A is the Jacobian of a curve C. (See [12, Thm. 3.1, p. 270].) The number
+of elliptic curves in I(F p , 0) is H (−4p); using Lemma 4.4 we see that the number of products of
+such elliptic curves is ≪ p(log p)2 (log log p)4 ≪ p2 for all primes p. The number of supersingular
+elliptic curves over F p2 with trace −2p is equal to the number of supersingular j-invariants, which
+is is p/12 + O(1); therefore the number of restrictions of scalars of such curves is ≪ p. Thus, we
+may focus our attention on the case where ( A, λ) is the Jacobian of a curve C.
+p
+In this case, we know from Lemma 7.2 that C has a map of degree at most 2p < p to E0 ,
+so C has a minimal map of degree at most p to a curve E in I(F p , 0). We see that the polarized
+variety ( A, λ) can be obtained by gluing together two elliptic curves E and E′ in I(F p , 0) along
+their n-torsion, for some n < p. It follows that the a-number of A is 2, so A is superspecial. By [23,
+Rem. 3, p. 41], the number of principally-polarized superspecial abelian surfaces over F p which
+admit a model over F p is ≪ ph(− p), which in turn is ≪ p3/2 (log p)|log log p| by Lemma 4.4. By
+Lemma 9.1, we get the same bound for the number of superspecial curves over F p . This shows
+that Proposition 3.4 holds as q ranges over the set of primes.
+Now we let q range over the set of proper prime powers. Let q = pe for some prime p and e > 1.
+First we bound the number of principally-polarized superspecial split surfaces.
+By [23, Thm. 2, p. 41], the total number of superspecial curves over F q is equal to the class
+number H2 (1, p) ≤ p2 /4 mentioned above, so by Lemma 9.1 there are at most 1152p2 /4 = 288p2
+superspecial curves over F q . Similarly, the number of supersingular j-invariants is p/12 + O(1), so
+the number of distinct products of polarized supersingular elliptic curves over F q is also bounded
+by a constant times p2 ; by Lemma 9.1, this shows that the number of principally-polarized superspecial split abelian surfaces over F q that are not Jacobians is ≪ p2 . Since q ≥ p2 , the number of
+principally-polarized superspecial split surfaces is ≪ q.
+We are left with the task of estimating the number of non-superspecial supersingular split
+curves over F q . To do this, we appeal to a moduli space argument. As noted above, the coarse
+moduli space of non-superspecial supersingular curves is geometrically a union of p2 /2880 +
+O( p) components, each one an open subvariety of A1 . Thus, the number of F q -rational points on
+this moduli space is at most p2 q/2800 + O( pq). By Lemma 9.1, each rational point on the moduli
+space corresponds to at most 1152 curves over F q , so there are ≪ p2 q ≪ q2 principally-polarized
+supersingular split abelian surfaces over F q .
+
+10. A LOWER BOUND FOR THE NUMBER OF SPLIT SURFACES
+In this section we prove Proposition 3.5.
+Let ℓ be a prime coprime to q. We say that two elliptic curves E and F over F q are of the same
+symplectic type modulo ℓ if (in the notation of Section 5) the set Isom1 ( E[ℓ], F [ℓ]) is nonempty; that
+
+22
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+is, if there is an isomorphism E[ℓ] → F [ℓ] of group schemes that respects the Weil pairing. Clearly,
+if E and F have the same symplectic type modulo ℓ then their traces of Frobenius are congruent
+modulo ℓ, so for each residue class modulo ℓ, the elliptic curves whose traces lie in that residue
+class are distributed among some number of symplectic types.
+Lemma 10.1. Let ℓ be an odd prime coprime to q and let a ∈ Z/ℓ.
+(a) If a2 6≡ 4q mod ℓ then all elliptic curves E/F q with a( E) ≡ a mod ℓ are of the same symplectic
+type.
+(b) If a2 ≡ 4q mod ℓ, there are at most three symplectic types of elliptic curves with trace congruent
+to a. If we fix an ℓth root of unity ζ ∈ F q , these three types are determined as follows:
+1. Those E for which Frobenius acts as an integer on E[ℓ].
+2. Those E for which Frobenius does not act as an integer on E[ℓ], and for which the Weil pairing
+e( P, FrE ( P)) is of the form ζ x with x ∈ (Z/ℓ)× a square for all P ∈ E[ℓ](F q ) with FrE ( P) 6=
+( a/2) P.
+3. Those E for which Frobenius does not act as an integer on E[ℓ], and for which the Weil pairing
+e( P, FrE ( P)) is of the form ζ x with x ∈ (Z/ℓ)× a nonsquare for all P ∈ E[ℓ](F q ) with
+FrE ( P) 6= ( a/2) P.
+Corollary 10.2. For each odd ℓ coprime to q, there are at most ℓ + 4 symplectic types of elliptic curves
+modulo ℓ over F q .
+
+Proof of Lemma 10.1. Let E be an elliptic curve over F q and let G be the automorphism group of
+E[ℓ]. In Section 5 we defined a map m : G → Aut µ ℓ . If a2 6≡ 4q mod ℓ then m is surjective, so there
+is an isometry between E[ℓ] and F [ℓ] for any two curves E and F of trace a. Likewise, if Frobenius
+acts as a constant on E[ℓ] then m is surjective, so if Frobenius acts as a/2 on E[ℓ] and F [ℓ] then
+there is an isometry between those two group schemes.
+On the other hand, if Frobenius does not act semisimply then the image of m is a coset of a
+subgroup of index 2, that is, a coset of the subgroup of squares, and is an isometry between E[ℓ]
+and F [ℓ] for two such curves E and F if and only if the image of m is the same for both of them. 
+Lemma 10.3. Let ℓ be a prime coprime to q and with ℓ ≡ 1 mod 4. If two elliptic curves E and F over F q
+have the same symplectic type modulo ℓ, then there are at least ℓ − 1 elements of Isom−1 ( E[ℓ], F [ℓ]).
+Proof. Since E and F have the same symplectic type modulo ℓ there is an isometry η : E[ℓ] → F [ℓ].
+Let b be an integer with b2 ≡ −1 mod ℓ. Then bη is an anti-isometry, so Isom−1 ( E[ℓ], F [ℓ]) is
+nonempty. From Proposition 4.3 we know that # Aut E[ℓ] ≥ (ℓ − 1)2 , so # Isom1 ( E[ℓ], E[ℓ]) is at
+least ℓ − 1, and it follows that there are at least this many elements of Isom−1 ( E[ℓ], F [ℓ]).
+
+Proof of Proposition 3.5. Let c be a constant such that
+H ( ∆) < c|∆|
+
+1/2
+
+log |∆|(log log |∆|)2
+
+for all negative discriminants ∆; such a constant exists by Lemma 4.4. We will show that for every
+prime ℓ 6= p with ℓ ≡ 1 mod 4 and with
+(13)
+
+ℓ<
+
+q1/2
+1600c2 (log q)2 (log log q)4
+
+there are more than 2q2 /5 triples ( E1 , E2 , η ), where E1 and E2 are nonisogenous ordinary elliptic
+curves over F q and η : E1 [ℓ] → E2 [ℓ] is an anti-isometry. Dirichlet’s theorem shows that there are
+constants c′ ≥ 13, c′′ > 0 such that when q ≥ c′ the number of such primes ℓ is at least
+c′′ q1/2
+,
+(log q)3 (log log q)4
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+so for q ≥ c′ we will have at least
+
+23
+
+c′′ q5/2
+5(log q)3 (log log q)4
+
+distinct principally-polarized abelian surfaces, thus proving the unconditional part of Proposition 3.5.
+Let ℓ be a prime as above, let t ≤ ℓ + 4 be the number of symplectic types of curves modulo ℓ,
+and let S1 , . . . , St be the sets of ordinary curves of the t different symplectic types. We would like
+to count the number of pairs of curves ( E1 , E2 ) where E1 and E2 are not isogenous to one another
+but are of the same symplectic type. The number of ordered pairs ( E1 , E2 ) where E1 and E2 are of
+the same type is ∑ti=1 (#Si )2 . This sum is minimized when the elliptic curves are evenly distributed
+across the symplectic types. It is easy check that when q ≥ 13 there are always at least 5q/3
+ordinary elliptic curves over F q , so we see that
+ 2
+t
+5q
+125q2
+3q2
+25q2
+2
+∑ (#Si ) ≥ t 3t ≥ 9(ℓ + 4) ≥ 81ℓ > 2ℓ .
+i=1
+On the other hand, the number of ordered pairs ( E1 , E2 ) of ordinary elliptic curves that are
+isogenous to one another is
+√
+
+∑ √ H (a2 − 4q)2 .
+
+−2 q < a<2 q
+gcd( a,q )=1
+
+Using Lemma 4.4 and the definition of c, we see that each summand is at most
+c2 (4q)(log(4q))2 (log log(4q))4 < 400c2 q(log q)2 (log log q)4 .
+so the number of such ordered pairs is at most
+1600c2 q3/2 (log q)2 (log log q)4 ≤ q2 /ℓ.
+Thus, the number of ordered pairs ( E1 , E2 ) of nonisogenous curves that have the same symplectic
+type is at least (1/2)(q2 /ℓ). By Lemma 10.3, this gives us more than (1/2)(ℓ − 1)q2 /ℓ > 2q2 /5
+triples ( E1 , E2 , η ) where E1 and E2 are nonisogenous ordinary elliptic curves and η : E1 [ℓ] → E2 [ℓ]
+is an anti-isometry, as we wanted.
+If the generalized Riemann hypothesis holds, we modify our argument as follows. We take c to
+be a constant such that
+1/2
+H (∆) < c|∆| (log log |∆|)3
+for all negative discriminants ∆, and consider primes ℓ ≡ 1 mod 4 bounded by
+
+ℓ<
+
+q1/2
+1600c2 (log log q)6
+
+instead of by (13). Again we find that for each such ℓ we have more than 2q2 /5 triples ( E1 , E2 , η ),
+where E1 and E2 are nonisogenous ordinary elliptic curves and η : E1 [ℓ] → E2 [ℓ] is an antiisometry. Dirichlet’s theorem then leads to the desired estimate for Wq .
+
+11. N UMERICAL DATA , EVIDENCE FOR C ONJECTURE 1.1, AND FURTHER DIRECTIONS
+In this section we present summaries of some computations that help give some indication
+of the behavior of several of the quantities that we study and provide bounds for, and we give
+some evidence that seems to support Conjecture 1.1. We close with some thoughts about possible
+extensions of our results.
+
+24
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+11.1. The sum of the relative conductors. In Section 6 we proved Proposition 3.1, which gives an
+upper bound on the number of principally-polarized ordinary split nonisotypic abelian surfaces
+over a finite field F q . The key to the argument is Lemma 6.3, which gives an upper bound for the
+sum of the relative conductors of the ordinary elliptic curves over F q . The lemma shows that there
+is a constant c such that for all q this sum is at most cq(log q)2 . However, we suspect that the sum
+of the relative conductors grows more slowly than this; it is perhaps even O(q).
+We computed this sum for all prime powers q less than 107 . For q in the range (103 , 104 ), the
+sum lies between 2.07q and 4.27q; for q in the range (104 , 105 ), the sum lies between 2.14q and
+3.95q; for q in the range (105 , 106 ), the sum lies between 2.09q and 3.82q; and for q in the range
+(106 , 107 ), the sum lies between 2.10q and 3.77q. Note that as q ranges through these successive
+intervals, the upper bound on 1/q times the sum of the relative conductors decreases; this is why
+we are tempted to suspect that the sum of the relative conductors is O(q).
+11.2. The probability that a principally-polarized abelian surface is split. If S is a finite collection of geometric objects having finite automorphism groups, we define the weighted cardinality
+#′ S of S by
+1
+.
+#′ S = ∑
+# Aut s
+s∈S
+
+It is well-known that the weighted cardinality can lead to cleaner formulas than the usual cardinality. For instance, the weighted cardinality of the set of genus-2 curves over F q is equal to q3 ([7,
+Prop. 7.1, p. 87]). A principally-polarized abelian surface over a field is either a Jacobian, a product
+of polarized elliptic curves, or the restriction of scalars of a polarized elliptic curve over a quadratic
+extension of the base field ([12, Thm. 3.1, p. 270]). One can show that the weighted cardinality of
+the set of products of polarized elliptic curves over F q is q2 /2, as is the weighted cardinality of the
+set of restrictions of scalars. Thus, if we let A2 denote the moduli stack of principally-polarized
+abelian surfaces, then #′ A2 (F q ) = q3 + q2 .
+For each prime power q we let
+√
+√
+q · #′ A2,split (F q )
+q · #′ A2,split (F q )
+=
+.
+cq =
+#′ A 2 ( F q )
+q3 + q2
+
+For all primes q < 300 and for q = 521 we computed the exact value of cq by direct enumeration
+of curves and computation of zeta functions. For q ∈ {1031, 2053, 4099, 16411, 65537} (the smallest
+primes greater than 2i for i = 10, 11, 12, 14, 16) we computed approximations to cq by randomly
+sampling genus-2 curves (with probability inversely proportional to their automorphism groups),
+and then adjusting the probabilities to account for the non-Jacobians. We computed enough examples for each of these q to determine cq with a standard deviation of less 0.0005. The result of
+the computations is displayed in Figure 1; the (almost invisible) error bars on the rightmost five
+data points indicate the standard deviation. Note that the horizontal axis is log log q; even so, the
+graph looks sublinear. This encourages us to speculate that perhaps the cq are bounded away from
+0 and ∞.
+
+11.3. Reductions of a fixed surface. Let A/K be a principally-polarizable abelian surface over a
+number field such that the absolute endomorphism ring EndK A is isomorphic to Z, and recall the
+counting function πsplit ( A/K, z) introduced Section 1. Conjecture 1.1 states that πsplit ( A/K, z) ∼
+√
+C A z/ log z; we tested this against actual data on the splitting behavior of a particular surface A
+over Q.
+Let A be the Jacobian of the curve over Q with affine model y2 = x5 + x + 6. Using the methods
+of [14], Andrew Sutherland computed for us the primes p < 230 for which the mod-p reduction
+of A is split, thereby giving us the exact value of πsplit ( A/Q, z) for all z ≤ 230 . We numerically
+√
+√
+fit curves of the form a z/(log z)b and of the form c z/ log z to this function. For curves of the
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+25
+
+0.84
+0.83
+cq
+
+0.82
+0.81
+0.80
+1.0 1.2 1.4 1.6 1.8 2.0 2.2 2.4
+log log q
+
+F IGURE 1. The values of cq for the primes q with 17 ≤ q ≤ 293, together with
+q ∈ {521, 1031, 2053, 4099, 16411, 65537}. The values of cq for the five largest q were
+computed experimentally; the error bars indicate one standard deviation.
+
+7,000
+6,000
+5,000
+4,000
+πsplit ( A/Q, z)
+3,000
+2,000
+1,000
+0
+0
+
+2 · 108
+
+4 · 108
+
+6 · 108
+z
+
+8 · 108
+
+1 · 109
+
+F IGURE 2. The blue curve plots the function πsplit ( A/Q, z) for the Jacobian A of
+√
+the curve y2 = x5 + x + 6 over Q. The red curve is c z/ log z, with c ≈ 4.4651.
+
+√
+form a z/(log z)b , the best-fitting √
+exponent b was b ≈ 1.02269, reasonably close to our conjectural
+value of 1. For curves of the form c z/ log z, the best-fitting constant c was√
+c ≈ 4.4651. In Figure 2
+we present the actual data (in blue) alongside the best-fitting function c z/ log z (in red); the
+figure shows that the idealized function is in close agreement with the actual function.
+
+26
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+1.470
+
+1.465
+dq 1.460
+
+1.455
+
+1.6
+
+1.8
+
+2.0
+log log q
+
+2.2
+
+2.4
+
+F IGURE 3. The experimentally computed values of dq for the primes q in
+{131, 257, 521, 1031, 2053, 4099, 16411, 65537}. Error bars indicate one standard deviation.
+11.4. Further directions. We noted in Section 1 that our definition of A2,split (F q ) was perhaps
+not as natural as it could be — one could also ask about principally-polarized surfaces that split
+over F q , not just over F q itself. We suspect that a result like Theorem 1.2 holds for this more general
+type of splitting. To prove such a theorem, one would need to estimate the number of principallypolarized surfaces in several types of isogeny classes: the simple ordinary isogeny classes that are
+geometrically split (which are enumerated in [22, Thm. 6, p. 145]); and the supersingular isogeny
+classes (which are all geometrically split). There are a number of ways one could try to estimate
+the number of principally-polarized surfaces in these isogeny classes; for instance, the techniques
+of [21] might be of use. We will not speculate further on this here.
+Let A2,geom. split (F q ) denote the subset of A2 (F q ) consisting of those principally-polarized varieties that are not geometrically simple, and for each q let dq denote the ratio
+√
+√
+q · #′ A2,geom. split (F q )
+q · #′ A2,geom. split (F q )
+=
+.
+dq =
+#′ A 2 ( F q )
+q3 + q2
+While collecting the data presented in Section 11.2 we also collected data on dq by random sampling of curves. Figure 3 presents the results for q ∈ {131, 257, 521, 1031, 2053, 4099, 16411, 65537}.
+The figure suggests that perhaps dq is bounded away from 0 and ∞.
+R EFERENCES
+[1] Jeffrey D. Achter, Split reductions of simple abelian varieties, Math. Res. Lett. 16 (2009), no. 2, 199–213.
+MR 2496739 (2010d:14063)
+[2]
+, Explicit bounds for split reductions of simple abelian varieties, J. Théor. Nombres Bordeaux 24 (2012), no. 1, 41–
+55. MR 2914900
+[3] Tom M. Apostol, Introduction to analytic number theory, Springer-Verlag, New York-Heidelberg, 1976, Undergraduate Texts in Mathematics. MR 0434929 (55 #7892)
+[4] Nir Avni, Uri Onn, Amritanshu Prasad, and Leonid Vaserstein, Similarity classes of 3 × 3 matrices over a local principal ideal ring,
+Comm. Algebra 37 (2009), no. 8, 2601–2615. MR 2543507 (2010h:15025)
+[5] Pilar Bayer and Josep González, On the Hasse-Witt invariants of modular curves, Experiment. Math. 6 (1997), no. 1,
+57–76. MR 1464582 (98h:11074)
+[6] H. F. Blichfeldt, The minimum values of positive quadratic forms in six, seven and eight variables, Math. Z. 39 (1935),
+no. 1, 1–15. MR 1545485
+
+ABELIAN SURFACES AND REDUCTIONS OF CURVES
+
+27
+
+[7] Bradley W. Brock and Andrew Granville, More points than expected on curves over finite field extensions, Finite
+Fields Appl. 7 (2001), no. 1, 70–91, Dedicated to Professor Chao Ko on the occasion of his 90th birthday.
+MR 1803936 (2002d:11070)
+[8] J. W. S. Cassels, Rational quadratic forms, London Mathematical Society Monographs, vol. 13, Academic Press, Inc.
+[Harcourt Brace Jovanovich, Publishers], London-New York, 1978. MR 522835 (80m:10019)
+[9] Henri Cohen, A course in computational algebraic number theory, Graduate Texts in Mathematics, vol. 138, SpringerVerlag, Berlin, 1993. MR 1228206 (94i:11105)
+[10] Pierre Deligne, Variétés abéliennes ordinaires sur un corps fini, Invent. Math. 8 (1969), 238–243. MR 0254059 (40 #7270)
+[11] Gerhard Frey and Ernst Kani, Curves of genus 2 covering elliptic curves and an arithmetical application, Arithmetic algebraic geometry (Texel, 1989), Progr. Math., vol. 89, Birkhäuser Boston, Boston, MA, 1991, pp. 153–176.
+MR 1085258 (91k:14014)
+[12] Josep González, Jordi Guàrdia, and Victor Rotger, Abelian surfaces of GL2 -type as Jacobians of curves, Acta Arith. 116
+(2005), no. 3, 263–287. MR 2114780 (2005m:11107)
+[13] G. H. Hardy and E. M. Wright, An introduction to the theory of numbers, fourth ed., The Clarendon Press, Oxford
+University Press, New York, 1968.
+[14] David Harvey and Andrew V Sutherland, Computing Hasse–Witt matrices of hyperelliptic curves in average polynomial time, II,
+2014, arXiv:1410.5222 [math.NT]. To appear in Frobenius Distributions (D. Kohel, ed.).
+[15] Ki-ichiro Hashimoto and Tomoyoshi Ibukiyama, On class numbers of positive definite binary quaternion Hermitian
+forms. II, J. Fac. Sci. Univ. Tokyo Sect. IA Math. 28 (1981), no. 3, 695–699 (1982). MR 656045 (83m:10029)
+[16] Helmut Hasse, Zur Theorie der abstrakten elliptischen Funktionenkörper. I. Die Struktur der Gruppe der Divisorenklassen endlicher Ordnung.
+J. Reine Angew. Math. 175 (1936), 55–62.
+, Zur Theorie der abstrakten elliptischen Funktionenkörper. II. Automorphismen und Meromorphismen. Das Additionstheorem.,
+[17]
+J. Reine Angew. Math. 175 (1936), 69–88.
+[18]
+, Zur Theorie der abstrakten elliptischen Funktionenkörper. III. Die Struktur des Meromorphismenringes. Die Riemannsche Vermutung.
+J. Reine Angew. Math. 175 (1936), 193–208.
+[19] Ch. Hermite, Extraits de lettres de M. Ch. Hermite à M. Jacobi sur différents objets de la théorie des nombres, J. Reine
+Angew. Math. 40 (1850), 261–277.
+[20] Everett W. Howe, Principally polarized ordinary abelian varieties over finite fields, Trans. Amer. Math. Soc. 347 (1995),
+no. 7, 2361–2401. MR 1297531 (96i:11065)
+[21]
+, On the non-existence of certain curves of genus two, Compos. Math. 140 (2004), no. 3, 581–592.
+MR 2041770 (2005a:11088)
+[22] Everett W. Howe and Hui June Zhu, On the existence of absolutely simple abelian varieties of a given dimension over an arbitrary field,
+J. Number Theory 92 (2002), no. 1, 139–163. MR 1880590 (2003g:11063)
+[23] Tomoyoshi Ibukiyama and Toshiyuki Katsura, On the field of definition of superspecial polarized abelian varieties and type numbers,
+Compositio Math. 91 (1994), no. 1, 37–46. MR 1273924 (95d:14044)
+[24] Tomoyoshi Ibukiyama, Toshiyuki Katsura, and Frans Oort, Supersingular curves of genus two and class numbers,
+Compositio Math. 57 (1986), no. 2, 127–152. MR 827350 (87f:14026)
+[25] Jun-ichi Igusa, Arithmetic variety of moduli for genus two, Ann. of Math. (2) 72 (1960),
+612–649.
+MR 0114819 (22 #5637)
+[26] Masanobu Kaneko, A generalization of the Chowla-Selberg formula and the zeta functions of quadratic orders, Proc.
+Japan Acad. Ser. A Math. Sci. 66 (1990), no. 7, 201–203. MR 1078409 (91i:11166)
+[27] Toshiyuki Katsura and Frans Oort, Families of supersingular abelian surfaces, Compositio Math. 62 (1987), no. 2, 107–
+167. MR 898731 (88j:14053)
+[28] Kiran S. Kedlaya and Andrew V. Sutherland, Computing L-series of hyperelliptic curves, Algorithmic number theory,
+Lecture Notes in Comput. Sci., vol. 5011, Springer, Berlin, 2008, pp. 312–326. MR 2467855 (2010d:11070)
+[29] Neal Koblitz, p-adic variation of the zeta-function over families of varieties defined over finite fields, Compositio Math. 31
+(1975), no. 2, 119–218. MR 0414557 (54 #2658)
+[30] Edmund Landau, Neuer Beweis des Primzahlsatzes und Beweis des Primidealsatzes, Math. Ann. 56 (1903), no. 4, 645–
+670. MR 1511191
+[31]
+, Über den Verlauf der zahlentheoretischen funktion ϕ( x ), Arch. der Math. u. Phys. (3) 5 (1903), 86–91.
+[32] Serge Lang and Hale Trotter, Frobenius distributions in GL2 -extensions, Lecture Notes in Mathematics, Vol. 504,
+Springer-Verlag, Berlin-New York, 1976. MR 0568299√
+(58 #27900)
+[33] J. E. Littlewood, On the class-number of the corpus P ( − k), Proc. London Math. Soc. S2-27 (1927), no. 1, 358.
+MR 1575396
+[34] J. S. Milne,
+The Tate-Šafarevič group of a constant abelian variety,
+Invent. Math. 6 (1968),
+91–105.
+MR 0244264 (39 #5581)
+[35] David Mumford, Abelian varieties, second ed., Tata Institute of Fundamental Research Studies in Mathematics, No.
+5, Published for the Tata Institute of Fundamental Research, Bombay; Oxford University Press, London, 1974, With
+appendices by C. P. Ramanujam and Yuri Manin.
+
+28
+
+JEFFREY D. ACHTER AND EVERETT W. HOWE
+
+[36] V. Kumar Murty, Frobenius distributions and Galois representations, Automorphic forms, automorphic representations, and arithmetic (Fort Worth, TX, 1996), Proc. Sympos. Pure Math., vol. 66.1, Amer. Math. Soc., Providence,
+RI, 1999, pp. 193–211. MR 1703751 (2000h:11057)
+[37]
+, Splitting of abelian varieties: a new local-global problem, Algebra and number theory, Hindustan Book Agency,
+Delhi, 2005, pp. 258–268. MR 2193358 (2006h:11061)
+[38] V. Kumar Murty and Vijay M. Patankar, Splitting of abelian varieties, Int. Math. Res. Not. IMRN 2008 (2008), no. 12,
+Art. ID rnn033, 27. MR 2426750 (2009d:14062)
+[39] Frans Oort, Subvarieties of moduli spaces, Invent. Math. 24 (1974), 95–119. MR 0424813 (54 #12771)
+[40] René Schoof, Nonsingular plane cubic curves over finite fields, J. Combin. Theory Ser. A 46 (1987), no. 2, 183–211.
+MR 914657 (88k:14013)
+[41] Goro Shimura, Moduli and fibre systems of abelian varieties, Ann. of Math. (2) 83 (1966), 294–338.
+MR 0199190 (33 #7339)
+[42] Joseph H. Silverman, Advanced topics in the arithmetic of elliptic curves, Graduate Texts in Mathematics, vol. 151,
+Springer-Verlag, New York, 1994. MR 1312368 (96b:11074)
+[43] William C. Waterhouse, Abelian varieties over finite fields, Ann. Sci. École Norm. Sup. (4) 2 (1969), 521–560.
+MR 0265369 (42 #279)
+[44] Cassandra L. Williams, Conjugacy classes of matrix groups over local rings and an application to the enumeration of abelian varieties,
+ProQuest LLC, Ann Arbor, MI, 2012, Thesis (Ph.D.)–Colorado State University. MR 3078498
+[45] David Zywina, The splitting of reductions of an abelian variety, Int. Math. Res. Not. IMRN 2014 (2014), no. 18, 5042–
+5083. MR 3264675
+E-mail address: j.achter@colostate.edu
+D EPARTMENT OF M ATHEMATICS , C OLORADO S TATE U NIVERSITY, F ORT C OLLINS , CO 80523
+URL: http://www.math.colostate.edu/~ achter
+E-mail address: however@alumni.caltech.edu
+C ENTER FOR C OMMUNICATIONS R ESEARCH , 4320 W ESTERRA C OURT, S AN D IEGO , CA 92121-1967
+URL: http://www.alumni.caltech.edu/~ however
+
+

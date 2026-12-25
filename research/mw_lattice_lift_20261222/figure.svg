@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#26364a"/></marker>
+    <style>
+      .title { font: 700 28px sans-serif; fill: #162436; }
+      .head { font: 700 19px sans-serif; fill: #162436; }
+      .text { font: 16px sans-serif; fill: #26364a; }
+      .small { font: 14px sans-serif; fill: #41546b; }
+      .box { fill: #eef4fb; stroke: #456789; stroke-width: 2; rx: 12; }
+      .gate { fill: #fff5dc; stroke: #9c6b16; stroke-width: 2; rx: 12; }
+      .arrow { stroke: #26364a; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="white"/>
+  <text x="45" y="50" class="title">SA-23 explicit Mordell–Weil lattice lift</text>
+  <text x="45" y="80" class="small">Sources: SA-23 REPORT/AUDIT and ERRATA 8–9; corrected amendment and record in this directory</text>
+
+  <rect x="45" y="115" width="300" height="190" class="box"/>
+  <text x="65" y="148" class="head">1. Exact lattice setup</text>
+  <text x="65" y="180" class="text">Archived integral sections</text>
+  <text x="65" y="208" class="text">Shioda height pairing</text>
+  <text x="65" y="236" class="text">Bareiss + Hermite saturation</text>
+  <text x="65" y="264" class="text">Integral root coordinates</text>
+  <text x="65" y="292" class="small">Charge fresh U=7 discovery and closure</text>
+
+  <rect x="450" y="115" width="300" height="190" class="box"/>
+  <text x="470" y="148" class="head">2. Structured solver</text>
+  <text x="470" y="180" class="text">Exact rational LDL form</text>
+  <text x="470" y="208" class="text">Integer-only sphere bounds</text>
+  <text x="470" y="236" class="text">Full height 2χ enumeration</text>
+  <text x="470" y="264" class="text">No early target exit</text>
+  <text x="470" y="292" class="small">Absence requires complete closure</text>
+
+  <rect x="855" y="115" width="300" height="190" class="box"/>
+  <text x="875" y="148" class="head">3. Certificates</text>
+  <text x="875" y="180" class="text">Surface identity + degrees</text>
+  <text x="875" y="208" class="text">Exact fibre target match</text>
+  <text x="875" y="236" class="text">Planted + honest targets</text>
+  <text x="875" y="264" class="text">Negative + mutated controls</text>
+  <text x="875" y="292" class="small">Certificates inside cold work; all 3 arms</text>
+  <path d="M345 210 L445 210" class="arrow"/>
+  <path d="M750 210 L850 210" class="arrow"/>
+
+  <rect x="45" y="345" width="520" height="190" class="gate"/>
+  <text x="65" y="378" class="head">Prescribed-fibre and cold gate</text>
+  <text x="65" y="410" class="text">Pr = |sp_aff(S)|/#E_aff; #E_aff = p+O(1).</text>
+  <text x="65" y="438" class="text">1 ≤ |sp_aff(S)| ≤ S, so fixed-d α = 1.</text>
+  <text x="65" y="466" class="text">Cold OLS = 1.592875; bootstrap upper = 1.593410.</text>
+  <text x="65" y="494" class="text">Gate: AT_OR_ABOVE_1_2.</text>
+  <text x="65" y="522" class="small">Proxy 0.663698 is not an asymptotic bound.</text>
+
+  <rect x="610" y="345" width="545" height="310" class="box"/>
+  <text x="630" y="378" class="head">Development full-sphere counts [pcc:unverified]</text>
+  <text x="630" y="420" class="text">U=7: 88 nodes, 8 roots</text>
+  <rect x="630" y="432" width="20" height="20" fill="#5b8fc9"/>
+  <text x="630" y="485" class="text">U=12: 499 nodes, 34 roots</text>
+  <rect x="630" y="497" width="60" height="20" fill="#5b8fc9"/>
+  <text x="630" y="550" class="text">U=17: 26,864 nodes, 240 roots</text>
+  <rect x="630" y="562" width="420" height="20" fill="#5b8fc9"/>
+  <text x="630" y="620" class="small">Counts are diagnostics, not a wall-time or sub-rho claim.</text>
+
+  <text x="45" y="560" class="head">Control boundary</text>
+  <text x="45" y="590" class="text">At (p,d)=(17,18), every affine fibre point lifts.</text>
+  <text x="45" y="620" class="text">The non-liftable negative is inapplicable and the</text>
+  <text x="45" y="650" class="text">literal kill clause triggers. Old cold gate: UNDECIDED.</text>
+  <text x="45" y="685" class="small">All empirical statements are [pcc:unverified].</text>
+</svg>
