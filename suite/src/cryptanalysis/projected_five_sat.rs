@@ -66,6 +66,37 @@ pub(crate) fn add_variable_s3(
     }
 }
 
+/// Specialize S3(x,y,z) when z is a known abscissa. In characteristic two,
+/// `((x+y)z+xy)^2+xyz+1=0`; only `xy` needs a nonlinear multiplier.
+pub(crate) fn add_fixed_target_s3(
+    solver: &mut Solver,
+    x: u32,
+    y: u32,
+    z: &F2mElement,
+    irr: &IrreduciblePoly,
+) {
+    let pair_product = allocate_field(solver);
+    add_product(solver, x, y, Some(pair_product), false, irr);
+    let mut rows = vec![Vec::new(); DEGREE as usize];
+    for i in 0..DEGREE {
+        let basis = F2mElement::from_bit_positions(&[i], DEGREE);
+        let z_basis = basis.mul(z, irr);
+        let leaf_image = z_basis.square(irr).to_biguint();
+        let pair_image = basis.square(irr).add(&z_basis).to_biguint();
+        for (t, row) in rows.iter_mut().enumerate() {
+            if leaf_image.bit(t as u64) {
+                row.extend([x + i, y + i]);
+            }
+            if pair_image.bit(t as u64) {
+                row.push(pair_product + i);
+            }
+        }
+    }
+    for (t, row) in rows.iter().enumerate() {
+        solver.add_xor(row, t == 0);
+    }
+}
+
 /// Build five implicit projected normal-weight domains and four chained S3
 /// equations for a coordinate-input prime-subgroup target on ECC2K-130 K0.
 /// The circuit is sound only after independent group replay of a SAT model.
@@ -101,20 +132,14 @@ pub fn encode_projected_five_s3(
         add_side(&mut solver, irr, &conversion, &f4, &f8, &f16, max_weight)
     });
     let bridges: [u32; 3] = std::array::from_fn(|_| allocate_field(&mut solver));
-    let fixed_target = allocate_field(&mut solver);
-    let target_bits = target_x.to_biguint();
-    for t in 0..DEGREE {
-        let var = (fixed_target + t) as i32;
-        solver.add_clause(vec![if target_bits.bit(t as u64) { var } else { -var }]);
-    }
     for (x, y, z) in [
         (sides[0].projected_x, sides[1].projected_x, bridges[0]),
         (bridges[0], sides[2].projected_x, bridges[1]),
         (bridges[1], sides[3].projected_x, bridges[2]),
-        (bridges[2], sides[4].projected_x, fixed_target),
     ] {
         add_variable_s3(&mut solver, x, y, z, irr, &square);
     }
+    add_fixed_target_s3(&mut solver, bridges[2], sides[4].projected_x, target_x, irr);
     let priorities: Vec<u32> = sides
         .iter()
         .flat_map(|side| (0..DEGREE).map(move |t| side.normal + t))

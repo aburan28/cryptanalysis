@@ -11,7 +11,7 @@ use crate::cryptanalysis::binary_semaev_s6::{
 };
 use crate::cryptanalysis::ecc2k130_index_calculus::DEGREE;
 use crate::cryptanalysis::koblitz_index_calculus::KoblitzCurve;
-use crate::cryptanalysis::projected_five_sat::add_variable_s3;
+use crate::cryptanalysis::projected_five_sat::{add_fixed_target_s3, add_variable_s3};
 use crate::cryptanalysis::projected_s3_sat::{
     add_side, allocate_field, conversion_rows, model_field, Side,
 };
@@ -169,20 +169,14 @@ pub fn encode_projected_five_union_s3_masked(
         )
     });
     let bridges: [u32; 3] = std::array::from_fn(|_| allocate_field(&mut solver));
-    let fixed_target = allocate_field(&mut solver);
-    let target_bits = target_x.to_biguint();
-    for t in 0..DEGREE {
-        let var = (fixed_target + t) as i32;
-        solver.add_clause(vec![if target_bits.bit(t as u64) { var } else { -var }]);
-    }
     for (x, y, z) in [
         (sides[0].chosen, sides[1].chosen, bridges[0]),
         (bridges[0], sides[2].chosen, bridges[1]),
         (bridges[1], sides[3].chosen, bridges[2]),
-        (bridges[2], sides[4].chosen, fixed_target),
     ] {
         add_variable_s3(&mut solver, x, y, z, irr, &square);
     }
+    add_fixed_target_s3(&mut solver, bridges[2], sides[4].chosen, target_x, irr);
     let priorities: Vec<u32> = sides
         .iter()
         .flat_map(|side| (0..DEGREE).map(move |t| side.source.normal + t))
