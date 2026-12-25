@@ -1,6 +1,8 @@
 # Active research tasks
 
 ## Active items
+- [x] Negation-map sqrt(2) ceiling: `residual_walk::negation_rho_ops` + `examples/negmap_sqrt2`; after two rounds of AI deep review, measured at 1024 instances/size with paired per-instance geomean + bootstrap CI: pooled speedup 1.385 [1.353,1.419] = 98.0% of sqrt2 [95.7,100.3] (CI includes full sqrt2); S_base sits on sqrt(pi/2) (single-walk theory), S_neg approaches sqrt(pi/4). Per-size speedups do not resolve; restarts are not the mechanism. bench.record 20261225T1510Z-negmap-sqrt2 (measured, CIs recorded, pcc-hardened: 8192 logs self-verified [recovered]G==Q offline, binary+rustc pinned), benchrec gate OK [pcc:unverified] (Claude Code, completed 2026-12-20, branch research/negmap-sqrt2-curve-screen-20261219, PR #3099)
+- [x] Reusable curve-screening path in Rust: added j-invariant + rho automorphism-fold (√2/√4/√6) classification to `crax ecc-safety` (the one gap; anomalous/supersingular/embedding-degree/point-on-curve already existed), 11 unit controls, verified live on ECCp-131 (j generic, fold √2) [pcc:unverified] (Claude Code, completed 2026-12-20, branch research/negmap-sqrt2-curve-screen-20261219, PR #3099)
 - [ ] Extend the cryptanalysis CLI and CUDA rho to break ecdlp.live curve125 (p = 2^125-9, 123-bit prime-order subgroup): wide prime-order Pollard rho for q < 2^256, curve125 public-challenge fixture, Blackwell (sm_120) 2-limb device Montgomery rho kernel; recover d for the round-34945012 target Q and verify [d]G = Q (OpenCode, started 2026-12-19, branch opencode/curve125-wide-rho-20261219, PR #3093)
 - [ ] Prime-field IC experiment `prime_field_threeway_charged_comparison_20261217`: THREEWAY — The three-way charged comparison on one frozen toy set: structural smoothness representation vs descent vs ge (pi, started 2026-12-17, branch `research/prime-ic-exp-threeway-20261217`, PR #2996)
 - [ ] Prime-field IC experiment `prime_field_graeffe_sieve_filter_20261217`: GRAEFFE-FILTER — Graeffe numeric membership as a pre-filter in algebraic decomposition (depends on #2884) (pi, started 2026-12-17, branch `research/prime-ic-exp-graeffefilter-20261217`, PR #2995)
@@ -683,6 +685,13 @@
 
 ## Blocked / questions
 
+- negmap √2 (PR #3099): RESOLVED 2026-12-20 — owner asked for the formal
+  record; `bench.record/v1` 20261220T0047Z-negmap-sqrt2 is closed (measured,
+  8 metrics, raw.jsonl 25KB committed in Git so no S3 upload needed,
+  report.pdf+confirm.svg), progress report regenerated, `benchrec gate` OK.
+  Separately, the suite-wide `cargo clippy -- -D warnings` gate and the whole
+  CI matrix are pre-existing-red on `main` (main HEAD 5fbe7ee5: 25 fail / 3
+  skip / 0 pass), independent of this PR's Rust-only diff; not fixed here.
 - **Resolved 2026-12-12** (PR #2721 research gate): the owner approved withdrawing the two branch-local, unmerged claims; replacement claim PCC-20261212-bfea54 pins the evaluator and the exhaustive control record; `research-gate` passes locally.
 - pqbias (PR #2600, 2026-12-11): the Bouncy Castle driver is not built; fetching its jar from Maven Central was refused in the session. Owner: approve that download if the driver is wanted.
 
