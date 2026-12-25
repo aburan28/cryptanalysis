@@ -92,6 +92,68 @@ fn first_bridge_clauses(guard: &[i32], bridge: u32, roots: &[BigUint]) -> Vec<Ve
     clauses
 }
 
+/// Exact finite root domain, encoded without fresh variables so it can be
+/// inserted during SAT search. A few existing bridge bits identify each root.
+fn finite_bridge_clauses(guard: &[i32], bridge: u32, roots: &[BigUint]) -> Vec<Vec<i32>> {
+    if roots.is_empty() {
+        return vec![guard.to_vec()];
+    }
+    let mut anchors = Vec::new();
+    loop {
+        let signatures: BTreeSet<Vec<bool>> = roots
+            .iter()
+            .map(|root| anchors.iter().map(|&t| root.bit(t as u64)).collect())
+            .collect();
+        if signatures.len() == roots.len() {
+            break;
+        }
+        let next = (0..DEGREE)
+            .filter(|t| !anchors.contains(t))
+            .max_by_key(|&t| {
+                roots
+                    .iter()
+                    .map(|root| {
+                        let mut signature: Vec<_> =
+                            anchors.iter().map(|&a| root.bit(a as u64)).collect();
+                        signature.push(root.bit(t as u64));
+                        signature
+                    })
+                    .collect::<BTreeSet<_>>()
+                    .len()
+            })
+            .expect("distinct roots differ on a field bit");
+        anchors.push(next);
+    }
+    let mut clauses = Vec::new();
+    for pattern in 0..(1usize << anchors.len()) {
+        let mut mismatch = guard.to_vec();
+        for (i, &t) in anchors.iter().enumerate() {
+            let var = (bridge + t) as i32;
+            mismatch.push(if pattern & (1 << i) == 0 { var } else { -var });
+        }
+        let matched = roots.iter().find(|root| {
+            anchors
+                .iter()
+                .enumerate()
+                .all(|(i, &t)| root.bit(t as u64) == (pattern & (1 << i) != 0))
+        });
+        if let Some(root) = matched {
+            for t in 0..DEGREE {
+                if anchors.contains(&t) {
+                    continue;
+                }
+                let mut clause = mismatch.clone();
+                let var = (bridge + t) as i32;
+                clause.push(if root.bit(t as u64) { var } else { -var });
+                clauses.push(clause);
+            }
+        } else {
+            clauses.push(mismatch);
+        }
+    }
+    clauses
+}
+
 pub struct ProjectedFiveUnionEncoding {
     pub solver: Solver,
     sides: [UnionSide; 5],
@@ -147,7 +209,7 @@ fn add_union_side(
         source.projected_x,
         transformed,
         Some(product),
-        false,
+        0,
         irr,
     );
     add_linear_map(solver, source.projected_x, squared, square);
@@ -202,7 +264,7 @@ pub fn encode_projected_five_union_s3_masked(
         max_weight,
         adjacent_mask,
         add_product,
-        false,
+        0,
     )
 }
 
@@ -220,7 +282,7 @@ pub fn encode_projected_five_union_s3_masked_karatsuba(
         max_weight,
         adjacent_mask,
         add_product_karatsuba,
-        false,
+        0,
     )
 }
 
@@ -237,7 +299,7 @@ pub fn encode_projected_five_union_s3_masked_karatsuba32(
         max_weight,
         adjacent_mask,
         add_product_karatsuba32,
-        false,
+        0,
     )
 }
 
@@ -254,7 +316,7 @@ pub fn encode_projected_five_union_s3_masked_karatsuba128(
         max_weight,
         adjacent_mask,
         add_product_karatsuba128,
-        false,
+        0,
     )
 }
 
@@ -272,7 +334,24 @@ pub fn encode_projected_five_union_s3_lazy_first_bridge(
         max_weight,
         adjacent_mask,
         add_product_karatsuba128,
-        true,
+        1,
+    )
+}
+
+/// Exact three-leaf group-root theory replaces the first two S3 links.
+pub fn encode_projected_five_union_s3_lazy_three_leaf_bridge(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+    adjacent_mask: [bool; 5],
+) -> Result<ProjectedFiveUnionEncoding, String> {
+    encode_projected_five_union_s3_masked_with_product(
+        curve,
+        target,
+        max_weight,
+        adjacent_mask,
+        add_product_karatsuba128,
+        2,
     )
 }
 
@@ -282,7 +361,7 @@ fn encode_projected_five_union_s3_masked_with_product(
     max_weight: usize,
     adjacent_mask: [bool; 5],
     product_adder: ProductAdder,
-    lazy_first_bridge: bool,
+    lazy_prefix: usize,
 ) -> Result<ProjectedFiveUnionEncoding, String> {
     if curve.n != DEGREE
         || curve.a != 0
@@ -330,7 +409,7 @@ fn encode_projected_five_union_s3_masked_with_product(
     .into_iter()
     .enumerate()
     {
-        if i != 0 || !lazy_first_bridge {
+        if i >= lazy_prefix {
             add_variable_s3_with_product(&mut solver, x, y, z, irr, &square, product_adder);
         }
     }
@@ -591,6 +670,166 @@ impl ProjectedFiveUnionEncoding {
         drop(theory);
         Ok((outcome, stats))
     }
+
+    /// Replace the first two S3 links by the exact abscissae of three
+    /// projected group points. A model is accepted only after independent
+    /// five-point group, S6 and signed-row replay.
+    pub fn solve_verified_lazy_three_leaf_bridge(
+        &mut self,
+        curve: &KoblitzCurve,
+        max_models: usize,
+    ) -> Result<(UnionFiveSearch, LazyBridgeStats), String> {
+        if self.max_weight != 5 {
+            return Err("lazy three-leaf bridge requires the weight-five cap".into());
+        }
+        let basis = CheckpointBasis::new()?;
+        let sides = [self.sides[0], self.sides[1], self.sides[2]];
+        let bridge = self.bridges[1];
+        let mut trigger_vars: Vec<u32> = sides
+            .iter()
+            .flat_map(|side| {
+                (0..DEGREE)
+                    .map(move |t| side.source.normal + t)
+                    .chain(side.branch)
+            })
+            .collect();
+        trigger_vars.sort_unstable();
+        let mut priorities: Vec<u32> = self
+            .sides
+            .iter()
+            .flat_map(|side| (0..DEGREE).map(move |t| side.source.normal + t))
+            .collect();
+        priorities.extend(sides.iter().filter_map(|side| side.branch));
+        self.solver.set_branch_priority(&priorities);
+
+        let mut seen = HashSet::new();
+        let mut stats = LazyBridgeStats::default();
+        let mut theory = |assignment: &[Option<bool>]| {
+            let seeds: [BigUint; 3] = std::array::from_fn(|i| {
+                let mut seed = BigUint::default();
+                for t in 0..DEGREE {
+                    if assignment[(sides[i].source.normal + t - 1) as usize] == Some(true) {
+                        seed.set_bit(t as u64, true);
+                    }
+                }
+                seed
+            });
+            let branches: [bool; 3] = std::array::from_fn(|i| {
+                sides[i]
+                    .branch
+                    .is_some_and(|v| assignment[(v - 1) as usize] == Some(true))
+            });
+            if !seen.insert((seeds.clone(), branches)) {
+                return None;
+            }
+            let started = std::time::Instant::now();
+            let mut guard = Vec::new();
+            let mut choices: [Vec<BinaryPoint>; 3] = std::array::from_fn(|_| Vec::new());
+            for i in 0..3 {
+                let support_only = seeds[i].count_ones() == 5;
+                for t in 0..DEGREE {
+                    let bit = seeds[i].bit(t as u64);
+                    if !support_only || bit {
+                        let var = (sides[i].source.normal + t) as i32;
+                        guard.push(if bit { -var } else { var });
+                    }
+                }
+                if let Some(selector) = sides[i].branch {
+                    let var = selector as i32;
+                    guard.push(if branches[i] { -var } else { var });
+                }
+                let seed_x = basis
+                    .from_coordinates(&seeds[i])
+                    .expect("valid normal seed");
+                for lift in points_with_x(&curve.curve, &seed_x) {
+                    let source = curve.mul(&lift, &BigUint::from(4u8));
+                    if source == BinaryPoint::Infinity {
+                        continue;
+                    }
+                    let chosen = if branches[i] {
+                        curve.add(&source, &curve.frobenius(&source))
+                    } else {
+                        source
+                    };
+                    if chosen != BinaryPoint::Infinity {
+                        choices[i].push(chosen);
+                    }
+                }
+            }
+            let mut roots = BTreeSet::new();
+            for first in &choices[0] {
+                for second in &choices[1] {
+                    let pair = curve.add(first, second);
+                    for third in &choices[2] {
+                        if let BinaryPoint::Affine { x, .. } = curve.add(&pair, third) {
+                            roots.insert(x.to_biguint());
+                        }
+                    }
+                }
+            }
+            assert!(roots.len() <= 4, "three leaves have more than four x roots");
+            let roots: Vec<_> = roots.into_iter().collect();
+            let clauses = finite_bridge_clauses(&guard, bridge, &roots);
+            stats.activations += 1;
+            stats.blocked_pairs += usize::from(roots.is_empty());
+            stats.guarded_clauses += clauses.len();
+            stats.group_ns += started.elapsed().as_nanos() as u64;
+            if stats.activations <= 8 {
+                eprintln!(
+                    "lazy_three_leaf activation={} roots={} guard={} clauses={}",
+                    stats.activations,
+                    roots.len(),
+                    guard.len(),
+                    clauses.len()
+                );
+            }
+            Some(clauses)
+        };
+        let mut outcome = UnionFiveSearch::Exhausted;
+        for _ in 0..max_models {
+            match self
+                .solver
+                .solve_with_lazy_clauses(&trigger_vars, &mut theory)
+            {
+                SolveResult::Unsat => {
+                    outcome = UnionFiveSearch::Unsat;
+                    break;
+                }
+                SolveResult::Unknown => break,
+                SolveResult::Sat => {
+                    let seeds = self.seed_coordinates();
+                    let branches = self.adjacent_branches();
+                    if let Some(witness) = verify_projected_five_sum_with_adjacent(
+                        &self.target,
+                        &seeds,
+                        &branches,
+                        self.max_weight as u32,
+                    )? {
+                        outcome = UnionFiveSearch::Witness(Box::new(witness));
+                        break;
+                    }
+                    let model = self.solver.model();
+                    let mut block = Vec::with_capacity(5 * (DEGREE as usize + 1));
+                    for side in self.sides {
+                        for var in (0..DEGREE)
+                            .map(|t| side.source.normal + t)
+                            .chain(side.branch)
+                        {
+                            block.push(if model[(var - 1) as usize] {
+                                -(var as i32)
+                            } else {
+                                var as i32
+                            });
+                        }
+                    }
+                    self.solver.reset_search();
+                    self.solver.add_clause(block);
+                }
+            }
+        }
+        drop(theory);
+        Ok((outcome, stats))
+    }
 }
 
 #[cfg(test)]
@@ -617,6 +856,44 @@ mod tests {
             }]);
         }
         solver.solve()
+    }
+
+    fn finite_clause_control(roots: &[BigUint], candidate: &BigUint) -> SolveResult {
+        let mut solver = Solver::new(DEGREE + 1);
+        solver.add_clause(vec![1]);
+        for clause in finite_bridge_clauses(&[-1], 2, roots) {
+            solver.add_clause(clause);
+        }
+        for t in 0..DEGREE {
+            let variable = (2 + t) as i32;
+            solver.add_clause(vec![if candidate.bit(t as u64) {
+                variable
+            } else {
+                -variable
+            }]);
+        }
+        solver.solve()
+    }
+
+    #[test]
+    fn lazy_three_leaf_finite_roots_reject_mixtures() {
+        let roots: Vec<BigUint> = [0u8, 3, 5, 6].into_iter().map(BigUint::from).collect();
+        for root in &roots {
+            assert!(matches!(
+                finite_clause_control(&roots, root),
+                SolveResult::Sat
+            ));
+        }
+        for nonroot in [1u8, 2, 4, 7] {
+            assert!(matches!(
+                finite_clause_control(&roots, &BigUint::from(nonroot)),
+                SolveResult::Unsat
+            ));
+        }
+        assert!(matches!(
+            finite_clause_control(&[], &BigUint::default()),
+            SolveResult::Unsat
+        ));
     }
 
     #[test]
@@ -755,6 +1032,12 @@ mod tests {
                 encode_projected_five_union_s3_masked_karatsuba128(&kc, &target, 5, adjacent_mask)
             }
             129 => encode_projected_five_union_s3_lazy_first_bridge(&kc, &target, 5, adjacent_mask),
+            130 => encode_projected_five_union_s3_lazy_three_leaf_bridge(
+                &kc,
+                &target,
+                5,
+                adjacent_mask,
+            ),
             _ => panic!("unknown product backend"),
         }
         .unwrap();
@@ -774,8 +1057,13 @@ mod tests {
             started.elapsed().as_secs_f64()
         );
         fixed(&mut encoding);
-        let positive = if backend == 129 {
-            let (result, stats) = encoding.solve_verified_lazy_first_bridge(&kc, 1).unwrap();
+        let positive = if backend == 129 || backend == 130 {
+            let (result, stats) = if backend == 129 {
+                encoding.solve_verified_lazy_first_bridge(&kc, 1)
+            } else {
+                encoding.solve_verified_lazy_three_leaf_bridge(&kc, 1)
+            }
+            .unwrap();
             assert!(stats.activations > 0);
             eprintln!("lazy_bridge_positive_stats={stats:?}");
             result
@@ -816,6 +1104,12 @@ mod tests {
                 5,
                 adjacent_mask,
             ),
+            130 => encode_projected_five_union_s3_lazy_three_leaf_bridge(
+                &kc,
+                &wrong_target,
+                5,
+                adjacent_mask,
+            ),
             _ => panic!("unknown product backend"),
         }
         .unwrap();
@@ -823,8 +1117,13 @@ mod tests {
             wrong.solver.lower_short_xors_to_cnf(4).unwrap();
         }
         fixed(&mut wrong);
-        let negative = if backend == 129 {
-            let (result, stats) = wrong.solve_verified_lazy_first_bridge(&kc, 1).unwrap();
+        let negative = if backend == 129 || backend == 130 {
+            let (result, stats) = if backend == 129 {
+                wrong.solve_verified_lazy_first_bridge(&kc, 1)
+            } else {
+                wrong.solve_verified_lazy_three_leaf_bridge(&kc, 1)
+            }
+            .unwrap();
             eprintln!(
                 "lazy_bridge_negative_unsat={} stats={stats:?}",
                 matches!(result, UnionFiveSearch::Unsat)
@@ -880,5 +1179,10 @@ mod tests {
     #[test]
     fn exact_union_five_s3_lazy_first_bridge_fixed_witness_replays() {
         fixed_witness_control(true, [false, true, false, true, false], 129);
+    }
+
+    #[test]
+    fn exact_union_five_s3_lazy_three_leaf_bridge_fixed_witness_replays() {
+        fixed_witness_control(true, [false, true, false, true, false], 130);
     }
 }
