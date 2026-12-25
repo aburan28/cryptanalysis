@@ -909,7 +909,10 @@ unique witness survives a coloring with probability
 `(m!/m^m)*(1+o(1))=p^{-o(1)}`; `p^{o(1)}` trials suffice for constant
 retention probability. The expanded Bezout bound remains
 `p^{g+o(1)}`, and no `p^{o(1)}` solver for either positive or empty
-colored systems is known. [pcc:unverified]
+colored systems is known. On an oriented point base, each factor is
+a linear section evaluation, so the same oracle becomes a colorful
+intersection problem for affine hyperplanes with one solution on the
+signed unique event. [pcc:unverified]
 
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation

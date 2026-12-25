@@ -762,6 +762,24 @@ the direct Bezout bound is at most `(d*ceil(K/m))^m=p^(g+o(1))`
 under the explicit schedule above.
 [pcc:unverified]
 
+The **oriented-point specialization** is sharper. In the original
+thinned signed base, or after orienting each fresh split fiber, store
+only one rational point `P_i` per slot and replace `b_i(s)` by the
+affine linear evaluation `ell_i(s)=s(P_i)`. The same balanced coloring
+then gives `m` products of linear forms, with at most
+`ceil(K/m)` factors in each and `O(K)` arithmetic-circuit gates.
+On the signed unique event, a colorful system has exactly one regular
+chart solution: the chosen witness. Equivalently, the oracle must find
+one affine hyperplane from each color class whose intersection contains
+the normalized section, or certify that no such colorful intersection
+exists; a proposed tuple is checked by ordinary linear algebra. The
+tangent argument above still
+applies, and the direct Bezout bound is
+`ceil(K/m)^m=p^(g+o(1))`. This is a precise small-input oracle
+problem for every fixed genus; it does not give an algorithm for
+finding the common zero or certifying the many empty colorings.
+[pcc:unverified]
+
 ### Single-map paired-fiber output and trace target
 
 This paired base has constant-probability representation supply under
