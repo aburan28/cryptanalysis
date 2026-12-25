@@ -1,0 +1,8 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "e9fef3da6568463d7d96a13f0cc952e8f0deaacb842c9848a92b4dda3fc19cbb",
+  "lean_file": "ModularSymbolsConductorFloor.lean",
+  "lean_sha256": "7d981636f1f95dc571cfa57a409665c597e7d386c1f46aff8358b67874d7eb81",
+  "lean_theorems": 90,
+  "falsifier_triggered": false
+}
