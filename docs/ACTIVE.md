@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Prime-field IC experiment `prime_field_smt_bv_decomposition_20261217`: S2 — Bit-vector decomposition systems: native SMT(QF_BV) versus a Rust bit-blaster feeding CDCL (tool-blocked arm: no SM (pi, started 2026-12-17, branch `research/prime-ic-exp-s2-20261217`, PR #2989)
 - [ ] Prime-field IC experiment `prime_field_sat_kfirst_cnf_20261217`: S1 — k-first CNF for the scalar: staged assumptions and propagation-ordered encodings (follow-up to B3, crypto#8111) (pi, started 2026-12-17, branch `research/prime-ic-exp-s1-20261217`, PR #2988)
 - [ ] Prime-field IC lead `prime_field_presentation_gap_20261215`: frozen protocol, Rust implementation, measurement, Lean proof and report (Claude Code, started 2026-12-15, branch `research/prime-presentation-gap-20261215`, PR #2983)
 - [x] Audit polarization and Serre descent with abstract Lean proofs (Codex, 2026-12-17, branch codex/abstract-descent-audit, draft #2981, conditional proof review)
