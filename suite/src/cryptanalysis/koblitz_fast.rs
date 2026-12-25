@@ -2394,28 +2394,53 @@ mod simd512 {
             let n = mx.len();
             let padded = n.div_ceil(8) * 8;
             let BatchScratch { qx, qy, .. } = scratch;
+            // Increment 20: for a whole number of vectors — the common
+            // case — every slot is written before anything reads it: the
+            // extraction writes the addend copies and the denominators,
+            // the kernel's forward pass overwrites the prefix-product
+            // buffer.  The four fill passes (the profile's
+            // __memset_avx512) are redundant; size the buffers and let
+            // the writers cover them.  A ragged block keeps the fills —
+            // its padding lanes need the harmless values.
             qx.clear();
             qy.clear();
-            // Size the scratch to whole vectors first: the extraction
-            // writes through raw pointers (no capacity growth), and the
-            // padding region must already hold its harmless values.
-            qx.resize(padded, 0);
-            qy.resize(padded, 0);
-            // `lambdas` is the denominator buffer: padding lanes keep 1
-            // (a harmless factor for the batch inversion); the
-            // extraction overwrites the real lanes.
             lambdas.clear();
-            lambdas.resize(padded, 1);
-            // `out_x` is the prefix-product buffer: the forward pass
-            // overwrites every slot, so the fill value is immaterial.
             out_x.clear();
-            out_x.resize(padded, 0);
-            if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, lambdas) } {
-                // Nothing computed: the caller's buffers go back empty,
-                // so a fallback path that appends to them starts clean.
-                out_x.clear();
-                lambdas.clear();
-                return false;
+            if padded == n {
+                qx.reserve(padded);
+                qy.reserve(padded);
+                lambdas.reserve(padded);
+                out_x.reserve(padded);
+                if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, lambdas) } {
+                    out_x.clear();
+                    lambdas.clear();
+                    return false;
+                }
+                // SAFETY: the extraction wrote every slot of all four
+                // buffers (whole vectors: no padding lanes exist).
+                unsafe {
+                    qx.set_len(padded);
+                    qy.set_len(padded);
+                    lambdas.set_len(padded);
+                    out_x.set_len(padded);
+                }
+            } else {
+                // Size the scratch to whole vectors first: the extraction
+                // writes through raw pointers (no capacity growth), and
+                // the padding region must already hold its harmless
+                // values.
+                qx.resize(padded, 0);
+                qy.resize(padded, 0);
+                lambdas.resize(padded, 1);
+                out_x.resize(padded, 0);
+                if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, lambdas) } {
+                    // Nothing computed: the caller's buffers go back
+                    // empty, so a fallback path that appends to them
+                    // starts clean.
+                    out_x.clear();
+                    lambdas.clear();
+                    return false;
+                }
             }
             // SAFETY: a `Simd512` is only built after detecting avx512f
             // and vpclmulqdq; every slice holds `padded` words.
