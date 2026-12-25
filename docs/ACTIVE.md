@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Generate and assess at least 12 novel non-generic ECDLP algorithms and specialized faster Groebner-basis mechanisms with plausibility arguments and discriminating experiments (OpenCode, branch opencode/non-generic-ecdlp-breakthroughs-20261218, Conductor T-14037).
 - [ ] Mythos-designed complex-height, integral/differential, and cost-derived ML relation-oracle experiments (OpenCode, branch opencode/high-risk-relation-oracles-20261218, Conductor T-14032).
 - [ ] Mythos-designed large-prime, PKM, torsion-presentation, and cost-distinct isogeny experiments (OpenCode, branch opencode/membership-transport-20261218, Conductor T-14031).
 - [ ] Use Mythos 5.1 to design and review controlled Rust experiments for j=0/1728 automorphism-orbit index calculus, Frobenius-invariant bases, arithmetic speedups, and matched rho baselines (OpenCode, started 2026-12-18, branch opencode/special-endomorphism-ic-20261218, Conductor T-14029).
