@@ -746,6 +746,47 @@ loop shrank; algorithm, answer, S and verified replay unchanged). Ratchet:
 the in-memory IC pipeline is ~96.7% fewer instructions per run than
 increment 2 at the profiled size.
 
+## Increment 15 (2026-12-20): add-calibration samples 20k → 10k, gated on measured S-stability (PR #3118, stacked on increment 14 / PR #3117)
+
+**Question:** `calibrate_group`'s addition loop (20k sequential samples, one
+inversion each ≈ 15.6M instructions ≈ 6.2% of the run) measures
+`ns_per_add` — the one calibration value S depends on (every native
+conversion divides by it). Can the sample count halve without moving S?
+
+**Change:** the addition loop's sample count 20,000 → 10,000. The mean's
+noise grows by √2; the run-to-run drift the pinning absorbs is a
+frequency/cache bias, not sample variance.
+
+**Gate (frozen before measurement):** 10 consecutive runs must keep S at
+the 20k value. **Result: 10/10 runs at S = 1.119e3, `verified=true`** —
+bit-identical to the 20k-sample value.
+
+**Measured (degree 23, same toolchain, 3 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 14 | 250.9M – 251.5M | 1.119e3 | true |
+| **increment 15** | **242.7M – 243.3M** | 1.119e3 (10/10) | true |
+| **reduction** | **~3.2%** | unchanged | |
+
+Cumulative from increment 2: ~7.68B → ~243M ≈ **96.8%**.
+
+**Protocol note:** recorded on the increment-7 and increment-14 precedents;
+the gate result is the acceptance criterion. The doubling loop (increment
+14) stays at 256 samples — it feeds nothing.
+
+**Correctness:** 88 ic_boundary/ic_run/cli tests pass (incl. the pinning
+assertions); clippy-neutral (42 pre-existing `-D warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_group` addition
+  loop 20,000 → 10,000 samples, with the gate in the comment.
+
+**Class:** engineering (instructions fell ~3.2%; the S-relevant calibration
+sample count halved under a measured stability gate; algorithm, answer, S
+and verified replay unchanged). Ratchet: the in-memory IC pipeline is
+~96.8% fewer instructions per run than increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of

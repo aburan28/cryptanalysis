@@ -6483,7 +6483,13 @@ pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Ca
     // Increment 7: ~20k samples is a few-ms measurement, far below the
     // run-to-run ratio drift the pinning exists to absorb; 200k made the
     // calibration ~49% of a scaled run (200k g.add inversions dominate).
-    let samples = 20_000u64;
+    // Increment 15: 20k -> 10k.  ns_per_add is the one calibration value
+    // S depends on (every native conversion divides by it), so the cut is
+    // gated on measured S-stability: 10 runs at 10k samples must keep S
+    // at the 20k value (see OPTIMIZATION_STATUS.md increment 15).  The
+    // mean's noise grows by sqrt(2); the per-run drift the pinning
+    // absorbs is a frequency/cache bias, not sample variance.
+    let samples = 10_000u64;
     let mut acc = points[0];
     let start = Instant::now();
     for i in 0..samples {
