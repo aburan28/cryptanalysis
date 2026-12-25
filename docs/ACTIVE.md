@@ -617,6 +617,7 @@
 
 ## Blocked / questions
 
+- PR #3447 has a local second-moment proof draft and passing focused checks, but GitHub did not start its parity job because an Actions budget prevents further use. Keep it draft pending required CI and independent review; no inversion-cost theorem is claimed. [pcc:unverified]
 - **Resolved 2026-12-12** (PR #2721 research gate): the owner approved withdrawing the two branch-local, unmerged claims; replacement claim PCC-20261212-bfea54 pins the evaluator and the exhaustive control record; `research-gate` passes locally.
 - pqbias (PR #2600, 2026-12-11): the Bouncy Castle driver is not built; fetching its jar from Maven Central was refused in the session. Owner: approve that download if the driver is wanted.
 
