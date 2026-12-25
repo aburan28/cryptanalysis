@@ -1146,6 +1146,18 @@ pub trait CountedGroup {
     fn identity(&self) -> Self::Elt;
     fn is_identity(&self, p: &Self::Elt) -> bool;
     fn add(&self, ops: &mut GroupOps, p: Self::Elt, q: Self::Elt) -> Self::Elt;
+    /// The pair-table key of `p + q` (`key(p+q) >> 1`), or `None` for the
+    /// point at infinity. Default: one counted addition, then the key.
+    /// Binary groups override with an abscissa-only path — the pair table
+    /// keys every sum by its abscissa alone and never uses the ordinate.
+    fn add_key(&self, ops: &mut GroupOps, p: Self::Elt, q: Self::Elt) -> Option<u64> {
+        let s = self.add(ops, p, q);
+        if self.is_identity(&s) {
+            None
+        } else {
+            Some(self.key(&s) >> 1)
+        }
+    }
     /// One counted addition per pair, with a complete scalar default.
     fn add_pairwise(
         &self,
@@ -3164,6 +3176,10 @@ impl CountedGroup for BinaryGroup<'_> {
         ops.adds += 1;
         self.0.add(p, q)
     }
+    fn add_key(&self, ops: &mut GroupOps, p: FastPoint, q: FastPoint) -> Option<u64> {
+        ops.adds += 1;
+        self.0.add_abscissa_key(p, q)
+    }
     fn add_pairwise(
         &self,
         ops: &mut GroupOps,
@@ -4233,11 +4249,9 @@ impl PairTable {
                         continue;
                     }
                 }
-                let s = g.add(&mut ops, fb.points[i], fb.points[j]);
-                if g.is_identity(&s) {
-                    continue;
+                if let Some(key) = g.add_key(&mut ops, fb.points[i], fb.points[j]) {
+                    map.entry(key).or_insert((i as u32, j as u32));
                 }
-                map.entry(g.key(&s) >> 1).or_insert((i as u32, j as u32));
             }
         }
         Self {
@@ -4295,11 +4309,9 @@ impl PairTable {
                             continue;
                         }
                     }
-                    let s = g.add(&mut ops, fb.points[i], fb.points[j]);
-                    if g.is_identity(&s) {
-                        continue;
+                    if let Some(key) = g.add_key(&mut ops, fb.points[i], fb.points[j]) {
+                        map.entry(key).or_insert((i as u32, j as u32));
                     }
-                    map.entry(g.key(&s) >> 1).or_insert((i as u32, j as u32));
                 }
             }
         }

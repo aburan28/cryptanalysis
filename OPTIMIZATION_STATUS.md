@@ -107,6 +107,48 @@ to the chain (the degenerate `n = 1` group is left to it).
 unchanged). Ratchet: the in-memory IC pipeline is ~58% fewer instructions per
 run at the profiled size.
 
+## Increment 4 (2026-12-19): abscissa-only pair-table build (PR #3097, stacked on increment 3 / PR #3095)
+
+**Question:** the increment-3 profile put `PairTable::build_filtered` + its
+`FastCurve::add` callees at ~66% of the run. `build_filtered` keys every pair
+sum by `g.key(&s) >> 1` — and `FastPoint::pack()` is `((x+1)<<1)|sign`, so
+`>> 1` is the **abscissa plus one**; the ordinate `y3` (one field
+multiplication per pair in `add_with_lambda`) is computed and then discarded.
+
+**Optimization:** `FastCurve::add_abscissa_key(p, q)` mirrors `add`'s exact
+degenerate case analysis (infinity, `P + (-P) = O`, doubling) but stops at the
+abscissa, returning `Some(x3 + 1)` / `None` for O. A `CountedGroup::add_key`
+method (default: one counted addition + `key >> 1`; `BinaryGroup` overrides
+with the abscissa-only path, still counting the addition) lets
+`build_filtered` / `build_negation_folded_filtered` skip the wasted ordinate.
+The probe is unchanged (`g.key(&target) >> 1` is the same `x + 1`). Same pair
+table, same map, same additions counted.
+
+**Measured (perf stat instruction counts, 3 alternating pairs,
+non-overlapping; baseline = increment 3):**
+
+| arm | instructions (n=23 analogue) |
+|---|---|
+| increment 3 (baseline) | ~3.214B (3,208M – 3,223M) |
+| increment 4 (candidate) | ~2.878B (2,872M – 2,883M) |
+| **reduction** | **~10.5%** |
+
+Cumulative over increments 3–4 from increment 2: ~7.68B → ~2.88B ≈ **62%**.
+
+**Correctness:** the IC run recovers the same log — `S = 4.117e3`,
+`verified=true` (scalar replay); 105 ic_boundary + 34 koblitz_fast + 25
+semaev_decomp tests pass; compiles clean.
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `FastCurve::add_abscissa_key`.
+- `suite/src/cryptanalysis/ic_boundary.rs` — `CountedGroup::add_key` (default
+  + `BinaryGroup` override); `build_filtered` / `build_negation_folded_filtered`
+  use `add_key`.
+
+**Class:** engineering (instructions fell ~10.5%, algorithm, pair table and
+answers unchanged). Ratchet: the in-memory IC pipeline is ~62% fewer
+instructions per run than increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
