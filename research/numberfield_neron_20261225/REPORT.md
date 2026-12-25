@@ -112,7 +112,8 @@ diagnostics, not timings. `[pcc:unverified]`
 ## Qualification and reproducibility
 
 At code commit `4e0a8492bb4262495d115fba93dc0c32b778e5f7`, Rust 1.101.0,
-`cargo test --release --lib numberfield_neron` passed 4/4 tests. Two complete release invocations produced
+`cargo test --release --lib numberfield_neron` passed 4/4 tests, and the unchanged rational
+`cargo test --release --lib neron_degeneration` passed 8/8. Two complete release invocations produced
 byte-identical 25,750-byte JSON files with SHA-256
 `b5f61ca36127975a947889bcffb10e8697e9a0f192fbb0cb8ea8c0008f26bee9`. Frozen input hashes are
 `f74ed7109825f7948df899212c4b067593a9eb457ff81df401c6def957a691ba` (`INPUTS.json`),
@@ -126,7 +127,7 @@ findings and has no finding in `numberfield_neron.rs`; the touched Rust files pa
 stops on the inherited `pcc/keyring.json` parity difference. `benchrec.py gate` stops on the pre-existing
 `20261104T0352Z-descent-walks-k0n53.json` integrity-exclusion finding; this change
 adds no benchmark. Current GitHub jobs did not start because of the repository Actions budget, as stated in their
-annotations. `[pcc:unverified]`
+annotations. Exact commands, the resolved rustup-shim failure, and executable hashes are in `BUILD-RECEIPT.md` `[pcc:unverified]`.
 
 ## Lean proof map
 
