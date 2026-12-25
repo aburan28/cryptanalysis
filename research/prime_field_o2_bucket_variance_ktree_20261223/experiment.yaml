@@ -3,9 +3,10 @@ id: EXP-PRIME-O2-BUCKET-VARIANCE-KTREE-001
 experiment_tag: PRIME-O2-BUCKET-VARIANCE-KTREE-20261223
 version: 1
 title: "O2 agreement-kernel relative bucket variance W across 13..20-bit prime-order curves (exact 64-bit NTT & 2M-pair jackknife calibration) and end-to-end 4-list Wagner k-tree ECDLP audit against BSGS and W=16 cycle-free Pollard rho"
-status: planned
+status: completed
 owner: antigravity
 created: "2026-12-23"
+completed: "2026-12-25"
 tags:
   - prime-field-ecdlp
   - wagner-k-tree
@@ -179,6 +180,42 @@ reporting:
     - research/prime_field_o2_bucket_variance_ktree_20261223/REPORT.svg
     - research/prime_field_o2_bucket_variance_ktree_20261223/REPORT.pdf
   visuals: true
+results:
+  verdict: SMALL-W-CONFIRMED-KTREE-BARRIER-CLOSED
+  falsifier_triggered: false
+  stage0_windows_passed: true
+  direct_12b_13b_mismatches: 0
+  ladder_cells_count: 1008
+  total_ecdlp_solves: 1024
+  total_ecdlp_verified: 1024
+  elapsed_s: 57.991
+  benchrec_record: benchmarks/records/20261225T1442Z-prime-o2-bucket-variance-ktree.json
+  otto_audit_reverify: pass
+  otto_ledger_entries: 18
+  lean_theorem_count: 34
+  lean_sorry_count: 0
+  metrics:
+    stage0-interval-x-m-delta: 1.00232
+    stage0-interval-x-g: 1.08409
+    stage0-residue-x-g: 1.08398
+    stage0-sha256-str-x-g: 1.08207
+    stage0-planted-dlog-g: 20.01225
+    a-eff-interval-x: -0.5400
+    a-eff-interval-x-ci95: [-0.6589, -0.4211]
+    a-eff-residue-x: -0.4721
+    a-eff-residue-x-ci95: [-0.6323, -0.3119]
+    a-eff-quad-char-signed-y: -0.1358
+    a-eff-quad-char-signed-y-ci95: [-0.3542, 0.0826]
+    a-eff-planted-selective-b0: 2.2370
+    quasigroup-g-20b: 1.27054
+    mle-g-20b: 1.27749
+    posctrl-v-unif-ratio-20b: 27093330.0
+    posctrl-selective-w-ratio-20b: 11667.0
+    ktree-interval-x-vs-rho-20b-ratio: 561.300
+    ktree-planted-dlog-vs-rho-20b-ratio: 0.693
+    ktree-interval-x-ops30-slope: 0.8823
+    ktree-planted-dlog-ops30-slope: 0.2144
+    ktree-planted-dlog-diag-5-12-ops30-slope: 0.3290
 agent:
   executor_model: gemini-3-pro
   autonomy:

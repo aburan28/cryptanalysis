@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1442Z-prime-o2-bucket-variance-ktree",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11302,6 +11302,121 @@
         }
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 561.3,
+      "latest": 561.3,
+      "latest_derived": {},
+      "metric": "ktree_interval_x_vs_rho_20b",
+      "points": [
+        {
+          "commit": "c05e97650615",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T1442Z-prime-o2-bucket-variance-ktree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SMALL-W-CONFIRMED-KTREE-BARRIER-CLOSED: Stage-0 exact N^2 reproduces H-ECDLP-2ade73 (M*delta=1.00232, G=1.08409); 13..20b 24-curve 64-bit NTT gives a_eff=-0.5400 (interval_x), -0.4721 (residue_x), -0.1358 (quad_char_signed_y) all <0.50; 20b 4-list Wagner k-tree interval_x loses 561.30x vs W=16 Pollard rho while planted_dlog hits 0.693x (1024/1024 solves, 34 Lean theorems, 58.139s clean-tree).",
+          "value": 561.3
+        }
+      ],
+      "problem": "prime-field-ecdlp-o2-bucket-variance-ktree",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.693,
+      "latest": 0.693,
+      "latest_derived": {},
+      "metric": "ktree_planted_dlog_vs_rho_20b",
+      "points": [
+        {
+          "commit": "c05e97650615",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T1442Z-prime-o2-bucket-variance-ktree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SMALL-W-CONFIRMED-KTREE-BARRIER-CLOSED: Stage-0 exact N^2 reproduces H-ECDLP-2ade73 (M*delta=1.00232, G=1.08409); 13..20b 24-curve 64-bit NTT gives a_eff=-0.5400 (interval_x), -0.4721 (residue_x), -0.1358 (quad_char_signed_y) all <0.50; 20b 4-list Wagner k-tree interval_x loses 561.30x vs W=16 Pollard rho while planted_dlog hits 0.693x (1024/1024 solves, 34 Lean theorems, 58.139s clean-tree).",
+          "value": 0.693
+        }
+      ],
+      "problem": "prime-field-ecdlp-o2-bucket-variance-ktree",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.08409,
+      "latest": 1.08409,
+      "latest_derived": {},
+      "metric": "stage0_interval_x_g",
+      "points": [
+        {
+          "commit": "c05e97650615",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 65287,
+          "record": "20261225T1442Z-prime-o2-bucket-variance-ktree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SMALL-W-CONFIRMED-KTREE-BARRIER-CLOSED: Stage-0 exact N^2 reproduces H-ECDLP-2ade73 (M*delta=1.00232, G=1.08409); 13..20b 24-curve 64-bit NTT gives a_eff=-0.5400 (interval_x), -0.4721 (residue_x), -0.1358 (quad_char_signed_y) all <0.50; 20b 4-list Wagner k-tree interval_x loses 561.30x vs W=16 Pollard rho while planted_dlog hits 0.693x (1024/1024 solves, 34 Lean theorems, 58.139s clean-tree).",
+          "value": 1.08409
+        }
+      ],
+      "problem": "prime-field-ecdlp-o2-bucket-variance-ktree",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 57.991,
+      "latest": 57.991,
+      "latest_derived": {},
+      "metric": "suite_wall_s",
+      "points": [
+        {
+          "commit": "c05e97650615",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1008,
+          "record": "20261225T1442Z-prime-o2-bucket-variance-ktree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SMALL-W-CONFIRMED-KTREE-BARRIER-CLOSED: Stage-0 exact N^2 reproduces H-ECDLP-2ade73 (M*delta=1.00232, G=1.08409); 13..20b 24-curve 64-bit NTT gives a_eff=-0.5400 (interval_x), -0.4721 (residue_x), -0.1358 (quad_char_signed_y) all <0.50; 20b 4-list Wagner k-tree interval_x loses 561.30x vs W=16 Pollard rho while planted_dlog hits 0.693x (1024/1024 solves, 34 Lean theorems, 58.139s clean-tree).",
+          "value": 57.991
+        }
+      ],
+      "problem": "prime-field-ecdlp-o2-bucket-variance-ktree",
+      "unit": "wall_s"
+    },
+    {
+      "better": "neutral",
+      "first": 1024.0,
+      "latest": 1024.0,
+      "latest_derived": {},
+      "metric": "verified_ecdlp_solves",
+      "points": [
+        {
+          "commit": "c05e97650615",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1024,
+          "record": "20261225T1442Z-prime-o2-bucket-variance-ktree",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "SMALL-W-CONFIRMED-KTREE-BARRIER-CLOSED: Stage-0 exact N^2 reproduces H-ECDLP-2ade73 (M*delta=1.00232, G=1.08409); 13..20b 24-curve 64-bit NTT gives a_eff=-0.5400 (interval_x), -0.4721 (residue_x), -0.1358 (quad_char_signed_y) all <0.50; 20b 4-list Wagner k-tree interval_x loses 561.30x vs W=16 Pollard rho while planted_dlog hits 0.693x (1024/1024 solves, 34 Lean theorems, 58.139s clean-tree).",
+          "value": 1024.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-o2-bucket-variance-ktree",
       "unit": "count"
     },
     {
