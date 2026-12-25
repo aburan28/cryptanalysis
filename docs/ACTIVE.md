@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Screen a memory-assisted pair-sum collision table as an explicit six-summand relation routine on ordinary prime-field curves, with cold table/query costs, natural holdouts and matched rho (Codex, started 2026-12-24, branch codex/prime-pair-collision-20261224, PR #3441) [pcc:unverified]
 - [x] Screen polynomial-height rational lifts with growing denominator as an explicit six-summand prime-field relation source, charging enumeration, root/reduction work, matched cold rho and family-disjoint holdouts (Codex, started 2026-12-24, branch codex/prime-rational-height-lift-20261224, PR #3440) [pcc:unverified]
 - [x] Screen bounded-height integral lifts of prime-field points as a six-summand relation filter: 2/65 development true relations passed; two untouched final families had B=1 versus N=10/11, 64 arbitrary logs recovered cold by both rho controls, with charged integer/root/field work, independent replay, GCS evidence and scoped failure ledger (Codex, 2026-12-24, branch codex/prime-integral-lift-20261224, PR #3439) [pcc:unverified]
 - [x] Screen a linear-cost Cauchy-Binet second moment of six-point Riemann-Roch minors as a prime-field ECDLP decomposition selector: exact census found zero useful flags, false negatives and positives; 64 family-disjoint coordinate-only cold logs recovered by plain and negation rho, with GCS evidence and a persistent failure-term ledger (Codex, 2026-12-24, branch codex/prime-m6-gram-moment-20261224, PR #3437) [pcc:unverified]
