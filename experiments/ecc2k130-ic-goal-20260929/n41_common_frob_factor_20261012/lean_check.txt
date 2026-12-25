@@ -1,2 +1,0 @@
-'common_factor_two' does not depend on any axioms
-'common_factor_five' does not depend on any axioms
