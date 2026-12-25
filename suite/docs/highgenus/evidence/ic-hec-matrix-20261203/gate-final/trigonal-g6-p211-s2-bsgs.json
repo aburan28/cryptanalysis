@@ -1,0 +1,134 @@
+{
+  "bound_lines": 1,
+  "bound_walk": 1,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "178406958208279136",
+  "line_relations": {
+    "degree": 2,
+    "note": "lines leave fewer points to split than a reduced divisor has: use --relations lines (the auto choice)",
+    "residual_degree": 5,
+    "walk_degree": 6
+  },
+  "operation": "hec-inspect",
+  "order": null,
+  "order_bits": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "plan_lattice": {
+    "fb_cap": 2000,
+    "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+    "order_bits": 46.326595132243106,
+    "places_by_degree": [
+      0,
+      202
+    ]
+  },
+  "plan_lines": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 45333244.0,
+        "products": 426693596.86014146,
+        "trials": 188320.11408299883,
+        "walk_trial_products": 2139.9191415869172
+      },
+      "line_capacity": 150.64905037552225,
+      "line_smooth_probability": 0.0066908037173879255,
+      "places_estimate": 202.0,
+      "predicted_trials": 132212.94145060098,
+      "score": 225740.66431643514,
+      "use_lines": false,
+      "walk_smooth_probability": 0.0012000842347641867
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 1493641003540116.0,
+        "products": 2755605797.939302,
+        "trials": 104358.6311735508,
+        "walk_trial_products": 2695.8382831738345
+      },
+      "line_capacity": 174190.3243662083,
+      "line_smooth_probability": 0.2145486170929639,
+      "places_estimate": 22366.0,
+      "predicted_trials": 69638.58133478352,
+      "score": 554057354418.0203,
+      "use_lines": true,
+      "walk_smooth_probability": 0.10556196134329975
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 45333244.0,
+        "products": 426693596.86014146,
+        "trials": 188320.11408299883,
+        "walk_trial_products": 2139.9191415869172
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 202.0,
+      "predicted_trials": 132212.94145060098,
+      "score": 225740.66431643514,
+      "use_lines": false,
+      "walk_smooth_probability": 0.0012000842347641867
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 1493641003540116.0,
+        "products": 3196343399.264767,
+        "trials": 212102.9177090138,
+        "walk_trial_products": 2695.8382831738345
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 22366.0,
+      "predicted_trials": 141477.73001391476,
+      "score": 554057517906.1656,
+      "use_lines": false,
+      "walk_smooth_probability": 0.10556196134329975
+    }
+  ],
+  "reduced_factor_base": null,
+  "rho": null,
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^3 = (x^6 + 177*x^5 + 62*x^4 + 82*x^3 + 199*x^2 + 129*x + 67) (x + 9)^2 over F_211",
+    "deg_f": 8,
+    "equation": "y^3 = f1(x) f2(x)^2, any genus (non-hyperelliptic for g >= 5)",
+    "ext_degree": 1,
+    "field": "F_211",
+    "genus": 6,
+    "h": null,
+    "line_degree": 2,
+    "line_residual_degree": 5,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "trigonal",
+    "modulus": null,
+    "p": 211,
+    "plane_quartic": false,
+    "q": "211",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "ff2935f9fefc72283fa04ae99498d7ad8e4c0511aac29efe45f98d0228d81d12",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": null
+}

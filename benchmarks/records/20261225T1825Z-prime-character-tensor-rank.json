@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-character-tensor-rank-20261225",
+  "closed_utc": "2026-12-25T18:29:51+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_character_tensor_rank_20261225/native/target/release/prime_char_tensor",
+        "--seeds",
+        "research/prime_field_character_tensor_rank_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-character-tensor-rank/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T18:25:38+00:00",
+      "wall_s": 25.171
+    }
+  ],
+  "commit": "272c3c1ccdc85ee6828acf87bace287f46a0d765",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T18:25:37+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-character-tensor-rank"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1825Z-prime-character-tensor-rank",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_kloosterman_norm",
+      "note": "Max |K_E(a,b)|/sqrt(p) across 768 sums on 48 curves (12..18b); log-log slope +0.0063",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.568
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_c_over_sqrt_p_h1",
+      "note": "Max full-spectrum |C_E(u)|/sqrt(p) on 36 h=1 curves; saturates Deligne/GOS 2*sqrt(p)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.0168
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_d_over_sqrt_p",
+      "note": "Max full-spectrum |D_E(u,a)|/sqrt(p) across 48 curves; below Artin-Schreier 3*sqrt(p)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.9641
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "mul_pos_control_min_z",
+      "note": "Min Z-score of F_p* positive control (100.0% coherence across all 48 primes)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 139.41
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "strassen_over_null_dense",
+      "note": "Dense (10..11b, B=48..64) natural E(F_p) Strassen R_lb / nnz-matched random_sparse_tensor_null",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9013
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "planted_ap_max_comm_rank",
+      "note": "Max Strassen commutator rank across all 70 planted_group_ap cells",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "pollard_rho_18b_s",
+      "note": "18b W=16 cycle-free Pollard rho S_rho (192/192 verified overall) vs m=3 target MITM N^(1/6)=7.59",
+      "reference": 7.59,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "S",
+      "value": 1.627
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1+2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 25.171
+    }
+  ],
+  "problem": "ecdlp:prime-character-tensor-rank",
+  "raw": [
+    {
+      "bytes": 379512,
+      "path": "benchmarks/20261225-prime-character-tensor-rank/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/28/2806d78fa5fdd58888b621e3f260d3be303c311e368f17eaf9e50eadadc03c94",
+      "sha256": "2806d78fa5fdd58888b621e3f260d3be303c311e368f17eaf9e50eadadc03c94",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_character_tensor_rank_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_character_tensor_rank_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-character-tensor-rank",
+  "status": "measured",
+  "summary": "Wave 50B prime-field E(F_p) character/Kloosterman sums (48 curves, 12..18b, Deligne/GOS 2*sqrt(p) & 3*sqrt(p) super-cancellation, F_p* pos control 139..1286 sigma) and m=3 Strassen tensor rank (490 cells, 10..16b, planted AP comm=0 vs E(F_p) R_lb/null=0.901, 192/192 verified W=16 Pollard rho) + 77 Lean 4 theorems",
+  "validation": null
+}

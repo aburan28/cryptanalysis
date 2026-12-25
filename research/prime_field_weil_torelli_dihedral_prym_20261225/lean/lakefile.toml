@@ -1,0 +1,6 @@
+name = "weil_torelli_dihedral_prym"
+version = "0.1.0"
+defaultTargets = ["WeilTorelliDihedralPrym"]
+
+[[lean_lib]]
+name = "WeilTorelliDihedralPrym"

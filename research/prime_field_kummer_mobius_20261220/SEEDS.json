@@ -1,0 +1,16 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "KUMMOB-20261220",
+  "root_seed": 2026122002,
+  "primes_gb": [12289, 786433, 5767169],
+  "primes_rank": [12289, 786433],
+  "gb_sizes": [8, 16, 32],
+  "gb_targets_per_cell": 2,
+  "msolve_timeout_secs": 30,
+  "rank_total_sizes": [64, 128],
+  "rank_seeds_per_cell": 10,
+  "rank_trials_p12289": 2000,
+  "rank_trials_p786433": 10000,
+  "num_mobius_conjugates": 4,
+  "curve_selection_rule": "y^2 = x^3 + 3x + B over F_p with smallest B >= 1 such that 4*3^3 + 27*B^2 != 0 (mod p), j != 0, 1728, #E(F_p) != p, and #E(F_p) is prime for p in {12289, 786433}."
+}
