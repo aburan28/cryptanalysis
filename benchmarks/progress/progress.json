@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1402Z-corpus-final5-scalar-sunit-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,152 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.033586,
+      "latest": 1.033586,
+      "latest_derived": {},
+      "metric": "idea003_min_correspondence_kappa_plus_delta",
+      "points": [
+        {
+          "commit": "f6337ab3a198",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 80,
+          "record": "20261225T1402Z-corpus-final5-scalar-sunit-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "All final 5 active ideas-corpus hypotheses falsified (ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED) across 292 curves and 500/500 verified solves in 2.122 s while every planted positive control passed at 100%: IDEA-003 biquadratic/bicubic kappa+delta >= 1.034 vs 80/80 oracle Cheon O(N^0.24) (5.84x < rho @ 18b); IDEA-008 80/80 ordinary self-Weil e_N=1 & Delta_18b = 0.581 > 0.50 vs 20/20 supersingular distortion controls; IDEA-007 180/180 planted SLP accept & 180/180 corrupt reject, 0 lattice shortcuts, lambda_hat = 0.6223 (22.42x > rho @ 18b); IDEA-009 1,440/1,440 Tr_k(i(R))=[k]R!=O across 144 ordinary (E,k) pairs with 0 public commuting distortion transfers vs 24/24 controls; IDEA-011 60/60 verified I_H solves with >= (N-1)/2 orbit evals & slope 1.0313 (199.80x > rho @ 18b) vs sublinear F_N^* slope 0.1944 [pcc:unverified]",
+          "value": 1.033586
+        }
+      ],
+      "problem": "prime-ecdlp-corpus-final5-scalar-sunit",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 67577.6,
+      "latest": 67577.6,
+      "latest_derived": {
+        "value_over_reference": 22.421234
+      },
+      "metric": "idea007_cold_sunit_18b_gae",
+      "points": [
+        {
+          "commit": "f6337ab3a198",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 22.421234
+          },
+          "n": 12,
+          "record": "20261225T1402Z-corpus-final5-scalar-sunit-20261223",
+          "reference": 3014.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "All final 5 active ideas-corpus hypotheses falsified (ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED) across 292 curves and 500/500 verified solves in 2.122 s while every planted positive control passed at 100%: IDEA-003 biquadratic/bicubic kappa+delta >= 1.034 vs 80/80 oracle Cheon O(N^0.24) (5.84x < rho @ 18b); IDEA-008 80/80 ordinary self-Weil e_N=1 & Delta_18b = 0.581 > 0.50 vs 20/20 supersingular distortion controls; IDEA-007 180/180 planted SLP accept & 180/180 corrupt reject, 0 lattice shortcuts, lambda_hat = 0.6223 (22.42x > rho @ 18b); IDEA-009 1,440/1,440 Tr_k(i(R))=[k]R!=O across 144 ordinary (E,k) pairs with 0 public commuting distortion transfers vs 24/24 controls; IDEA-011 60/60 verified I_H solves with >= (N-1)/2 orbit evals & slope 1.0313 (199.80x > rho @ 18b) vs sublinear F_N^* slope 0.1944 [pcc:unverified]",
+          "value": 67577.6
+        }
+      ],
+      "problem": "prime-ecdlp-corpus-final5-scalar-sunit",
+      "unit": "gae"
+    },
+    {
+      "better": "neutral",
+      "first": 80.0,
+      "latest": 80.0,
+      "latest_derived": {},
+      "metric": "idea008_ordinary_self_weil_degenerate",
+      "points": [
+        {
+          "commit": "f6337ab3a198",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 80,
+          "record": "20261225T1402Z-corpus-final5-scalar-sunit-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "All final 5 active ideas-corpus hypotheses falsified (ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED) across 292 curves and 500/500 verified solves in 2.122 s while every planted positive control passed at 100%: IDEA-003 biquadratic/bicubic kappa+delta >= 1.034 vs 80/80 oracle Cheon O(N^0.24) (5.84x < rho @ 18b); IDEA-008 80/80 ordinary self-Weil e_N=1 & Delta_18b = 0.581 > 0.50 vs 20/20 supersingular distortion controls; IDEA-007 180/180 planted SLP accept & 180/180 corrupt reject, 0 lattice shortcuts, lambda_hat = 0.6223 (22.42x > rho @ 18b); IDEA-009 1,440/1,440 Tr_k(i(R))=[k]R!=O across 144 ordinary (E,k) pairs with 0 public commuting distortion transfers vs 24/24 controls; IDEA-011 60/60 verified I_H solves with >= (N-1)/2 orbit evals & slope 1.0313 (199.80x > rho @ 18b) vs sublinear F_N^* slope 0.1944 [pcc:unverified]",
+          "value": 80.0
+        }
+      ],
+      "problem": "prime-ecdlp-corpus-final5-scalar-sunit",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1440.0,
+      "latest": 1440.0,
+      "latest_derived": {},
+      "metric": "idea009_trace_excluded_points",
+      "points": [
+        {
+          "commit": "f6337ab3a198",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1440,
+          "record": "20261225T1402Z-corpus-final5-scalar-sunit-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "All final 5 active ideas-corpus hypotheses falsified (ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED) across 292 curves and 500/500 verified solves in 2.122 s while every planted positive control passed at 100%: IDEA-003 biquadratic/bicubic kappa+delta >= 1.034 vs 80/80 oracle Cheon O(N^0.24) (5.84x < rho @ 18b); IDEA-008 80/80 ordinary self-Weil e_N=1 & Delta_18b = 0.581 > 0.50 vs 20/20 supersingular distortion controls; IDEA-007 180/180 planted SLP accept & 180/180 corrupt reject, 0 lattice shortcuts, lambda_hat = 0.6223 (22.42x > rho @ 18b); IDEA-009 1,440/1,440 Tr_k(i(R))=[k]R!=O across 144 ordinary (E,k) pairs with 0 public commuting distortion transfers vs 24/24 controls; IDEA-011 60/60 verified I_H solves with >= (N-1)/2 orbit evals & slope 1.0313 (199.80x > rho @ 18b) vs sublinear F_N^* slope 0.1944 [pcc:unverified]",
+          "value": 1440.0
+        }
+      ],
+      "problem": "prime-ecdlp-corpus-final5-scalar-sunit",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 624976.9,
+      "latest": 624976.9,
+      "latest_derived": {
+        "value_over_reference": 199.800799
+      },
+      "metric": "idea011_elliptic_period_18b_gae",
+      "points": [
+        {
+          "commit": "f6337ab3a198",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 199.800799
+          },
+          "n": 12,
+          "record": "20261225T1402Z-corpus-final5-scalar-sunit-20261223",
+          "reference": 3128.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "All final 5 active ideas-corpus hypotheses falsified (ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED) across 292 curves and 500/500 verified solves in 2.122 s while every planted positive control passed at 100%: IDEA-003 biquadratic/bicubic kappa+delta >= 1.034 vs 80/80 oracle Cheon O(N^0.24) (5.84x < rho @ 18b); IDEA-008 80/80 ordinary self-Weil e_N=1 & Delta_18b = 0.581 > 0.50 vs 20/20 supersingular distortion controls; IDEA-007 180/180 planted SLP accept & 180/180 corrupt reject, 0 lattice shortcuts, lambda_hat = 0.6223 (22.42x > rho @ 18b); IDEA-009 1,440/1,440 Tr_k(i(R))=[k]R!=O across 144 ordinary (E,k) pairs with 0 public commuting distortion transfers vs 24/24 controls; IDEA-011 60/60 verified I_H solves with >= (N-1)/2 orbit evals & slope 1.0313 (199.80x > rho @ 18b) vs sublinear F_N^* slope 0.1944 [pcc:unverified]",
+          "value": 624976.9
+        }
+      ],
+      "problem": "prime-ecdlp-corpus-final5-scalar-sunit",
+      "unit": "gae"
+    },
+    {
+      "better": "lower",
+      "first": 2.122,
+      "latest": 2.122,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "f6337ab3a198",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 292,
+          "record": "20261225T1402Z-corpus-final5-scalar-sunit-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "All final 5 active ideas-corpus hypotheses falsified (ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED) across 292 curves and 500/500 verified solves in 2.122 s while every planted positive control passed at 100%: IDEA-003 biquadratic/bicubic kappa+delta >= 1.034 vs 80/80 oracle Cheon O(N^0.24) (5.84x < rho @ 18b); IDEA-008 80/80 ordinary self-Weil e_N=1 & Delta_18b = 0.581 > 0.50 vs 20/20 supersingular distortion controls; IDEA-007 180/180 planted SLP accept & 180/180 corrupt reject, 0 lattice shortcuts, lambda_hat = 0.6223 (22.42x > rho @ 18b); IDEA-009 1,440/1,440 Tr_k(i(R))=[k]R!=O across 144 ordinary (E,k) pairs with 0 public commuting distortion transfers vs 24/24 controls; IDEA-011 60/60 verified I_H solves with >= (N-1)/2 orbit evals & slope 1.0313 (199.80x > rho @ 18b) vs sublinear F_N^* slope 0.1944 [pcc:unverified]",
+          "value": 2.122
+        }
+      ],
+      "problem": "prime-ecdlp-corpus-final5-scalar-sunit",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

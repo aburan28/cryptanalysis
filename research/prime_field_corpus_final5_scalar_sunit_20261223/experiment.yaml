@@ -3,7 +3,7 @@ id: EXP-CORPUS-FINAL5-SCALAR-SUNIT-001
 experiment_tag: CORPUS-FINAL5-SCALAR-SUNIT-20261223
 version: 1
 title: "Four-module empirical & Lean-4 preflight completing 100% coverage of the final 5 active ideas-corpus rows (ECDLP-IDEA-003, ECDLP-IDEA-008, ECDLP-IDEA-007, ECDLP-IDEA-009, ECDLP-IDEA-011)"
-status: planned
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -196,3 +196,67 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED
+  falsifier_triggered: true
+  commit_1_freeze_sha: 3d14eec9bef6bfcc7113591bd95a4a6d8c9beb3a
+  commit_2_implement_sha: f6337ab3a1988fea65c8f6848e9fb4c256744f97
+  measurements_file: research/prime_field_corpus_final5_scalar_sunit_20261223/results/measurements.json
+  measurements_sha256: c9b10da4d92536bb8986251ff28fb5ad93c7e5557302daa1b802d5f89c99b154
+  benchrec_record: benchmarks/records/20261225T1402Z-corpus-final5-scalar-sunit-20261223.json
+  otto_ledger: research/prime_field_corpus_final5_scalar_sunit_20261223/otto_lab/ledger.jsonl
+  otto_entries: 25
+  lean_theorems: 33
+  lean_sorry_count: 0
+  summary_metrics:
+    elapsed_s: 2.122
+    peak_rss_kb: 4740
+    idea003_ordinary_curves: 80
+    idea003_cheon_oracle_verified: "80/80 (1.000000)"
+    idea003_cheon_steps_slope: 0.240360
+    idea003_cheon_ops_slope: 0.291321
+    idea003_cheon_speedup_over_rho_18b: 5.835
+    idea003_min_biquad_kappa_plus_delta: 1.033586
+    idea003_min_bicubic_kappa_plus_delta: 1.090242
+    idea008_ordinary_self_weil_degenerate: "80/80 (1.000000)"
+    idea008_ss_distortion_controls_passed: "20/20 (1.000000)"
+    idea008_mean_depth_18b: 11.625000
+    idea008_mean_decay_delta_18b: 0.581250
+    idea007_ordinary_curves: 60
+    idea007_planted_slp_accepted: "180/180 (1.000000)"
+    idea007_corrupted_slp_rejected: "180/180 (1.000000)"
+    idea007_evaluation_lattice_shortcuts: 0
+    idea007_verified_cold_ecdlp_solves: "180/180 (1.000000)"
+    idea007_sunit_lambda_slope: 0.622260
+    idea007_bare_mitm_lambda_slope: 0.663534
+    idea007_sunit_over_rho_18b: 22.421229
+    idea009_ordinary_ek_pairs: 144
+    idea009_trace_excluded_points: "1440/1440 (1.000000)"
+    idea009_public_distortion_transfers: 0
+    idea009_ss_distortion_controls_passed: "12/12 (1.000000)"
+    idea009_mnt_k3_oracle_controls_passed: "12/12 (1.000000)"
+    idea011_smooth_curves: 60
+    idea011_verified_elliptic_period_solves: "60/60 (1.000000)"
+    idea011_verified_fp_star_solves: "60/60 (1.000000)"
+    idea011_even_sym_and_h_inv_ok: "60/60 (1.000000)"
+    idea011_telescoping_bound_ok: "60/60 (1.000000)"
+    idea011_orbit_evals_slope: 0.971205
+    idea011_period_ec_ops_slope: 1.031330
+    idea011_fp_star_ops_slope: 0.194370
+    idea011_period_over_rho_18b: 199.800805
+  note: >-
+    All five final active rows of LEAD-EXO-ideas-corpus-algebraic-transforms (292 evaluated
+    curves + 500/500 verified solves) completed in 2.122 s (peak RSS 4,740 KiB) [pcc:unverified].
+    All five sub-rho hypotheses falsified (ALL-FIVE-FINAL-CORPUS-HYPOTHESES-FALSIFIED) while
+    every planted positive control passed at 100%: (M1) IDEA-003 oracle Cheon verifies 80/80
+    (slope 0.240 steps / 0.291 ops, 5.84x < rho at 18b) vs biquadratic/bicubic kappa+delta >= 1.034;
+    IDEA-008 ordinary rational self-Weil pairing is 80/80 degenerate (= 1) and addition-chain
+    decay reaches Delta_18b = 0.581 > 0.50 vs 20/20 supersingular distortion controls;
+    (M2) IDEA-007 Miller SLP verifier passes 180/180 planted / rejects 180/180 corrupted with
+    0 evaluation-lattice shortcuts and lambda_hat = 0.6223 > 0.50 (22.42x > rho at 18b);
+    (M3) IDEA-009 verifies Tr_k(i(R)) = [k]R != O on 1,440/1,440 points across 144 ordinary
+    (E,k) pairs (k in {2,3,5}) with 0 public commuting distortion transfers vs 12/12 supersingular
+    and 12/12 MNT k=3 oracle controls; (M4) IDEA-011 Couveignes-Lercier I_H refinement recovers
+    60/60 targets (0 symmetry violations) with >= (N-1)/2 orbit evals and slope 1.0313 (199.80x >
+    rho at 18b) vs sublinear F_N^* control (slope 0.1944) [pcc:unverified].
