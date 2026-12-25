@@ -713,6 +713,7 @@ pub fn run(args: PrimeArgs, quiet: bool) -> Result<Value, String> {
                     large_prime_multiplier: 4,
                     max_trials: args.max_trials,
                     seed: args.seed,
+                    target_walk: false,
                 },
             );
             report["result"] = json!({

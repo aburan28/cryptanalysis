@@ -22,7 +22,7 @@
 //!
 //! `[pcc:unverified]`
 
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{HashMap, VecDeque};
 use std::time::Instant;
 
 use crate::cryptanalysis::ic_boundary::CountedGroup;
@@ -64,6 +64,10 @@ pub struct UnifiedConfig {
     pub max_trials: u64,
     /// SplitMix64 seed for public `(a, b)` target coefficients.
     pub seed: u64,
+    /// Advance a public target walk instead of drawing two fresh scalar
+    /// multiplications per trial.  The full-rank and composed arms receive
+    /// the same stream when their seeds match.
+    pub target_walk: bool,
 }
 
 impl Default for UnifiedConfig {
@@ -74,6 +78,7 @@ impl Default for UnifiedConfig {
             large_prime_multiplier: 4,
             max_trials: 2_000_000,
             seed: 1,
+            target_walk: false,
         }
     }
 }
@@ -328,14 +333,16 @@ fn combine(
 #[derive(Clone, Debug, Default)]
 struct Echelon {
     modulus: u64,
-    pivots: HashMap<usize, Row>,
+    pivots: Vec<Option<Row>>,
+    rank: usize,
 }
 
 impl Echelon {
-    fn new(modulus: u64) -> Self {
+    fn new(modulus: u64, columns: usize) -> Self {
         Self {
             modulus,
-            pivots: HashMap::new(),
+            pivots: vec![None; columns],
+            rank: 0,
         }
     }
 
@@ -352,7 +359,7 @@ impl Echelon {
                 let inverse = inv_mod(row.b, r).expect("prime modulus");
                 return Some(mul_mod(neg_mod(row.a, r), inverse, r));
             };
-            if let Some(pivot) = self.pivots.get(&column).cloned() {
+            if let Some(pivot) = self.pivots.get(column).cloned().flatten() {
                 let factor = neg_mod(coefficient, r);
                 row = combine(&row, 1, &pivot, factor, r, counters);
                 continue;
@@ -366,13 +373,14 @@ impl Echelon {
             counters.muls += 2;
             row.a = mul_mod(row.a, inverse, r);
             row.b = mul_mod(row.b, inverse, r);
-            self.pivots.insert(column, row);
+            self.pivots[column] = Some(row);
+            self.rank += 1;
             return None;
         }
     }
 
     fn rank(&self) -> usize {
-        self.pivots.len()
+        self.rank
     }
 
     fn flush(
@@ -393,7 +401,7 @@ impl Echelon {
 struct TwoCore {
     echelon: Echelon,
     rows: Vec<Option<Row>>,
-    adjacency: Vec<HashSet<usize>>,
+    adjacency: Vec<Vec<usize>>,
     degree: Vec<usize>,
     in_core: Vec<bool>,
 }
@@ -401,9 +409,9 @@ struct TwoCore {
 impl TwoCore {
     fn new(modulus: u64, columns: usize) -> Self {
         Self {
-            echelon: Echelon::new(modulus),
+            echelon: Echelon::new(modulus, columns),
             rows: Vec::new(),
-            adjacency: vec![HashSet::new(); columns],
+            adjacency: vec![Vec::new(); columns],
             degree: vec![0; columns],
             in_core: vec![false; columns],
         }
@@ -417,7 +425,7 @@ impl TwoCore {
         let mut newly_core = Vec::new();
         let mut all_at_least_two = true;
         for &(column, _) in &row.coeffs {
-            self.adjacency[column].insert(id);
+            self.adjacency[column].push(id);
             self.degree[column] += 1;
             if self.degree[column] == 2 && !self.in_core[column] {
                 newly_core.push(column);
@@ -445,7 +453,8 @@ impl TwoCore {
                     continue;
                 }
                 self.in_core[column] = true;
-                for &id in &self.adjacency[column].clone() {
+                let ids = self.adjacency[column].clone();
+                for id in ids {
                     if let Some(row) = &self.rows[id] {
                         if row.coeffs.iter().all(|&(c, _)| self.degree[c] >= 2) {
                             promoted.push(id);
@@ -549,6 +558,104 @@ impl SplitMix64 {
     }
 }
 
+/// A public target walk `R = aG + bQ`, advanced by one counted addition.
+///
+/// The jump table is fixed per run; a restart redraws only the starting
+/// coefficients.  This removes the two scalar multiplications per trial of
+/// the independent sampler while keeping both comparison arms on the same
+/// public target stream.
+struct TargetWalk {
+    point: PrimePoint,
+    a: u64,
+    b: u64,
+    jumps: Vec<(PrimePoint, u64, u64)>,
+    rng: SplitMix64,
+    steps: u64,
+    cap: u64,
+}
+
+impl TargetWalk {
+    fn new(
+        curve: &PrimeCurve,
+        generator: PrimePoint,
+        target: PrimePoint,
+        r: u64,
+        seed: u64,
+        ops: &mut GroupOps,
+    ) -> Self {
+        let mut rng = SplitMix64::new(seed ^ 0x7461_7267_6574_5f77);
+        let mut jumps = Vec::with_capacity(16);
+        while jumps.len() < 16 {
+            let u = 1 + rng.below(r - 1);
+            let v = 1 + rng.below(r - 1);
+            let left = curve.mul(ops, generator, u);
+            let right = curve.mul(ops, target, v);
+            let point = curve.add(ops, left, right);
+            if !point.infinity {
+                jumps.push((point, u, v));
+            }
+        }
+        let mut walk = Self {
+            point: PrimePoint::INFINITY,
+            a: 0,
+            b: 0,
+            jumps,
+            rng,
+            steps: 0,
+            cap: ((r as f64).sqrt() * 4.0) as u64 + 1024,
+        };
+        walk.restart(curve, generator, target, r, ops);
+        walk
+    }
+
+    fn restart(
+        &mut self,
+        curve: &PrimeCurve,
+        generator: PrimePoint,
+        target: PrimePoint,
+        r: u64,
+        ops: &mut GroupOps,
+    ) {
+        self.a = 1 + self.rng.below(r - 1);
+        self.b = 1 + self.rng.below(r - 1);
+        let left = curve.mul(ops, generator, self.a);
+        let right = curve.mul(ops, target, self.b);
+        self.point = curve.add(ops, left, right);
+        self.steps = 0;
+    }
+
+    fn next(
+        &mut self,
+        curve: &PrimeCurve,
+        generator: PrimePoint,
+        target: PrimePoint,
+        r: u64,
+        ops: &mut GroupOps,
+    ) -> Option<(PrimePoint, u64, u64)> {
+        loop {
+            if self.steps >= self.cap || self.point.infinity {
+                self.restart(curve, generator, target, r, ops);
+            }
+            let current = (self.point, self.a, self.b);
+            let index = partition_key(curve.key(&self.point)) % self.jumps.len();
+            let (jump, u, v) = self.jumps[index];
+            self.point = curve.add(ops, self.point, jump);
+            self.a = add_mod(self.a, u, r);
+            self.b = add_mod(self.b, v, r);
+            self.steps += 1;
+            if !current.0.infinity {
+                return Some(current);
+            }
+        }
+    }
+}
+
+fn partition_key(key: u64) -> usize {
+    let mut z = key.wrapping_mul(0x9E37_79B9_7F4A_7C15);
+    z ^= z >> 30;
+    z as usize
+}
+
 fn add_mod(a: u64, b: u64, modulus: u64) -> u64 {
     let sum = u128::from(a) + u128::from(b);
     if sum >= u128::from(modulus) {
@@ -634,8 +741,11 @@ pub fn solve_prime_unified(
     let (factor_base, large_primes) =
         Pool::build_pair(curve, base_size, large_prime_columns, &mut pool_counters);
 
-    let mut rng = SplitMix64::new(config.seed ^ 0x5072_696D_6555_6E69);
-    let mut full = Echelon::new(r);
+    let mut random_rng = SplitMix64::new(config.seed ^ 0x5072_696D_6555_6E69);
+    let mut target_walk = config
+        .target_walk
+        .then(|| TargetWalk::new(curve, generator, target, r, config.seed, &mut ops));
+    let mut full = Echelon::new(r, factor_base.len());
     let mut core = TwoCore::new(r, factor_base.len());
     let mut lp1 = Lp1Table::new(r);
     let mut matrix = MatrixCounters::default();
@@ -652,11 +762,18 @@ pub fn solve_prime_unified(
 
     while trials < config.max_trials {
         trials += 1;
-        let a = 1 + rng.below(r - 1);
-        let b = 1 + rng.below(r - 1);
-        let left = curve.mul(&mut ops, generator, a);
-        let right = curve.mul(&mut ops, target, b);
-        let point = curve.add(&mut ops, left, right);
+        let (point, a, b) = if let Some(walk) = target_walk.as_mut() {
+            match walk.next(curve, generator, target, r, &mut ops) {
+                Some(target) => target,
+                None => continue,
+            }
+        } else {
+            let a = 1 + random_rng.below(r - 1);
+            let b = 1 + random_rng.below(r - 1);
+            let left = curve.mul(&mut ops, generator, a);
+            let right = curve.mul(&mut ops, target, b);
+            (curve.add(&mut ops, left, right), a, b)
+        };
         if point.infinity {
             continue;
         }
@@ -835,6 +952,7 @@ mod tests {
             large_prime_multiplier: 4,
             max_trials: 200_000,
             seed: 7,
+            target_walk: false,
         }
     }
 
@@ -921,6 +1039,22 @@ mod tests {
             composed.summary()
         );
         assert_eq!(baseline.recovered, composed.recovered);
+    }
+
+    #[test]
+    fn target_walk_control_recovers() {
+        let (curve, generator, target, order) = toy();
+        let report = solve_prime_unified(
+            &curve,
+            generator,
+            target,
+            order,
+            &UnifiedConfig {
+                target_walk: true,
+                ..config(UnifiedMode::TwoCoreLp1)
+            },
+        );
+        assert!(report.verified, "{}", report.summary());
     }
 
     #[test]
