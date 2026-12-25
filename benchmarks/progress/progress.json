@@ -25,14 +25,19 @@
       "reason": "The raw outputs, entry directory and report PDF are absent. The record is pinned in benchmarks/evidence-loss.json and excluded from comparisons; its report.pdf is a loss note.",
       "record": "benchmarks/records/20261121T2238Z-mitm-coset-filter-ratchet.json",
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
+    },
+    {
+      "reason": "Closed historical evidence retained unchanged. Its cold interval omitted closure enumeration and output certification, and U=7 discovery was unresolved; its 1.401260 value is only the OLS slope of discovery-inclusive lower-bound medians and its cold gate is undecided. Corrected measurements use a separate record and raw paths.",
+      "record": "benchmarks/records/20261223T0030Z-mw-lattice-lift.json",
+      "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
-  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
+  "latest_record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 108,
+    "measured": 110,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1747,6 +1752,170 @@
       ],
       "problem": "ecdlp:rho-plain-negmap",
       "unit": "S"
+    },
+    {
+      "better": "neutral",
+      "first": 3.0,
+      "latest": 3.0,
+      "latest_derived": {},
+      "metric": "certificate_counter_witnesses",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 3.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 38.9298474775,
+      "latest": 38.9298474775,
+      "latest_derived": {},
+      "metric": "complete_cold_median_u17",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 38.9298474775
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.5928754980877462,
+      "latest": 1.5928754980877462,
+      "latest_derived": {},
+      "metric": "complete_cold_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 2000,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.5924945156122436,
+            1.593410135343845
+          ],
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 1.5928754980877462
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 24.0,
+      "latest": 24.0,
+      "latest_derived": {},
+      "metric": "corrected_invalid_control_rows",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 24.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.8253954896299731,
+      "latest": 0.8253954896299731,
+      "latest_derived": {},
+      "metric": "enumeration_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 0.8253954896299731
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 14.0,
+      "latest": 14.0,
+      "latest_derived": {},
+      "metric": "output_certificate_operations_per_match",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 14.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.9832860412019693,
+      "latest": 0.9832860412019693,
+      "latest_derived": {},
+      "metric": "solver_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 0.9832860412019693
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
@@ -11077,152 +11246,6 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 94.5666,
-      "latest": 94.5666,
-      "latest_derived": {
-        "value_over_reference": 9.951446
-      },
-      "metric": "btn_18b_log2_ops30_total",
-      "points": [
-        {
-          "commit": "2bd2123ab5e4",
-          "date": "2026-12-25",
-          "derived": {
-            "value_over_reference": 9.951446
-          },
-          "n": 6,
-          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
-          "reference": 9.5028,
-          "reference_kind": "matched_rho",
-          "spread": null,
-          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
-          "value": 94.5666
-        }
-      ],
-      "problem": "prime-ecdlp-akshima-btn-crossover",
-      "unit": "log2_gae"
-    },
-    {
-      "better": "lower",
-      "first": 5.9,
-      "latest": 5.9,
-      "latest_derived": {},
-      "metric": "btn_tw_minfill_slope",
-      "points": [
-        {
-          "commit": "2bd2123ab5e4",
-          "date": "2026-12-25",
-          "derived": {},
-          "n": 30,
-          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
-          "value": 5.9
-        }
-      ],
-      "problem": "prime-ecdlp-akshima-btn-crossover",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 414.9546,
-      "latest": 414.9546,
-      "latest_derived": {
-        "value_over_reference": 3.29329
-      },
-      "metric": "curve25519_dense_la_bits",
-      "points": [
-        {
-          "commit": "2bd2123ab5e4",
-          "date": "2026-12-25",
-          "derived": {
-            "value_over_reference": 3.29329
-          },
-          "n": 1,
-          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
-          "reference": 126.0,
-          "reference_kind": "matched_rho",
-          "spread": null,
-          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
-          "value": 414.9546
-        }
-      ],
-      "problem": "prime-ecdlp-akshima-btn-crossover",
-      "unit": "log2_gae"
-    },
-    {
-      "better": "higher",
-      "first": 445.0,
-      "latest": 445.0,
-      "latest_derived": {},
-      "metric": "fourier_thm3_exact_matches",
-      "points": [
-        {
-          "commit": "2bd2123ab5e4",
-          "date": "2026-12-25",
-          "derived": {},
-          "n": 445,
-          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
-          "value": 445.0
-        }
-      ],
-      "problem": "prime-ecdlp-akshima-btn-crossover",
-      "unit": "count"
-    },
-    {
-      "better": "higher",
-      "first": 48.0,
-      "latest": 48.0,
-      "latest_derived": {},
-      "metric": "hashed_fb_verified_solves",
-      "points": [
-        {
-          "commit": "2bd2123ab5e4",
-          "date": "2026-12-25",
-          "derived": {},
-          "n": 48,
-          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
-          "value": 48.0
-        }
-      ],
-      "problem": "prime-ecdlp-akshima-btn-crossover",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 8.513,
-      "latest": 8.513,
-      "latest_derived": {},
-      "metric": "suite_wall_clock",
-      "points": [
-        {
-          "commit": "2bd2123ab5e4",
-          "date": "2026-12-25",
-          "derived": {},
-          "n": 30,
-          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
-          "value": 8.513
-        }
-      ],
-      "problem": "prime-ecdlp-akshima-btn-crossover",
-      "unit": "wall_s"
     },
     {
       "better": "lower",
