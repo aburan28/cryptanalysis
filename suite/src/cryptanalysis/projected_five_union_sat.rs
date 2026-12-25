@@ -50,6 +50,9 @@ pub struct LazyBridgeStats {
     pub activations: usize,
     pub target_activations: usize,
     pub target_roots: usize,
+    pub leaf_checks: usize,
+    pub blocked_leaves: usize,
+    pub leaf_guarded_clauses: usize,
     pub blocked_pairs: usize,
     pub guarded_clauses: usize,
     pub group_ns: u64,
@@ -102,8 +105,24 @@ fn target_root_abscissae(
     seed: &BigUint,
     adjacent: bool,
 ) -> Vec<BigUint> {
-    let seed_x = basis.from_coordinates(seed).expect("valid normal seed");
     let mut roots = BTreeSet::new();
+    for chosen in finite_chosen_leaf_points(curve, basis, seed, adjacent) {
+        if let BinaryPoint::Affine { x, .. } = curve.add(target, &point_neg(&chosen)) {
+            roots.insert(x.to_biguint());
+        }
+    }
+    assert!(roots.len() <= 2, "last leaf has more than two target roots");
+    roots.into_iter().collect()
+}
+
+fn finite_chosen_leaf_points(
+    curve: &KoblitzCurve,
+    basis: &CheckpointBasis,
+    seed: &BigUint,
+    adjacent: bool,
+) -> Vec<BinaryPoint> {
+    let seed_x = basis.from_coordinates(seed).expect("valid normal seed");
+    let mut choices = Vec::new();
     for lift in points_with_x(&curve.curve, &seed_x) {
         let source = curve.mul(&lift, &BigUint::from(4u8));
         if source == BinaryPoint::Infinity {
@@ -114,12 +133,30 @@ fn target_root_abscissae(
         } else {
             source
         };
-        if let BinaryPoint::Affine { x, .. } = curve.add(target, &point_neg(&chosen)) {
-            roots.insert(x.to_biguint());
+        if chosen != BinaryPoint::Infinity {
+            choices.push(chosen);
         }
     }
-    assert!(roots.len() <= 2, "last leaf has more than two target roots");
-    roots.into_iter().collect()
+    choices
+}
+
+/// Negation of the current support and selector assignment. Under the
+/// at-most-five circuit, five chosen one-bits determine every zero-bit.
+fn leaf_block_guard(side: UnionSide, seed: &BigUint, adjacent: bool) -> Vec<i32> {
+    let exact_weight_five = seed.count_ones() == 5;
+    let mut guard = Vec::new();
+    for t in 0..DEGREE {
+        let bit = seed.bit(t as u64);
+        if !exact_weight_five || bit {
+            let var = (side.source.normal + t) as i32;
+            guard.push(if bit { -var } else { var });
+        }
+    }
+    if let Some(selector) = side.branch {
+        let var = selector as i32;
+        guard.push(if adjacent { -var } else { var });
+    }
+    guard
 }
 
 /// Exact finite root domain, encoded without fresh variables so it can be
@@ -737,7 +774,7 @@ impl ProjectedFiveUnionEncoding {
         curve: &KoblitzCurve,
         max_models: usize,
     ) -> Result<(UnionFiveSearch, LazyBridgeStats), String> {
-        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, false, false)
+        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, false, false, false)
     }
 
     pub fn solve_verified_target_root_bridge(
@@ -745,7 +782,7 @@ impl ProjectedFiveUnionEncoding {
         curve: &KoblitzCurve,
         max_models: usize,
     ) -> Result<(UnionFiveSearch, LazyBridgeStats), String> {
-        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, true, false)
+        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, true, false, false)
     }
 
     pub fn solve_verified_target_root_tiered(
@@ -753,7 +790,15 @@ impl ProjectedFiveUnionEncoding {
         curve: &KoblitzCurve,
         max_models: usize,
     ) -> Result<(UnionFiveSearch, LazyBridgeStats), String> {
-        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, true, true)
+        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, true, true, false)
+    }
+
+    pub fn solve_verified_target_root_leaf_filtered(
+        &mut self,
+        curve: &KoblitzCurve,
+        max_models: usize,
+    ) -> Result<(UnionFiveSearch, LazyBridgeStats), String> {
+        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, true, true, true)
     }
 
     fn solve_verified_lazy_three_leaf_bridge_inner(
@@ -762,12 +807,14 @@ impl ProjectedFiveUnionEncoding {
         max_models: usize,
         target_root: bool,
         tiered: bool,
+        leaf_filter: bool,
     ) -> Result<(UnionFiveSearch, LazyBridgeStats), String> {
         if self.max_weight != 5 {
             return Err("lazy three-leaf bridge requires the weight-five cap".into());
         }
         let basis = CheckpointBasis::new()?;
         let sides = [self.sides[0], self.sides[1], self.sides[2]];
+        let leaf_sides = [self.sides[0], self.sides[1], self.sides[2], self.sides[3]];
         let bridge = self.bridges[1];
         let last = self.sides[4];
         let target = self.target.clone();
@@ -822,6 +869,7 @@ impl ProjectedFiveUnionEncoding {
 
         let mut seen = HashSet::new();
         let mut seen_target = HashSet::new();
+        let mut seen_leaf: [HashSet<(BigUint, bool)>; 4] = std::array::from_fn(|_| HashSet::new());
         let mut stats = LazyBridgeStats::default();
         let mut theory = |assignment: &[Option<bool>]| {
             let mut target_clauses = Vec::new();
@@ -867,18 +915,79 @@ impl ProjectedFiveUnionEncoding {
                         );
                     }
                 }
-                if sides.iter().any(|side| {
+            }
+            if leaf_filter {
+                let mut blocked_this_frontier = false;
+                for (i, side) in leaf_sides.iter().enumerate() {
+                    if (0..DEGREE)
+                        .any(|t| assignment[(side.source.normal + t - 1) as usize].is_none())
+                        || side
+                            .branch
+                            .is_some_and(|v| assignment[(v - 1) as usize].is_none())
+                    {
+                        continue;
+                    }
+                    let mut seed = BigUint::default();
+                    for t in 0..DEGREE {
+                        if assignment[(side.source.normal + t - 1) as usize] == Some(true) {
+                            seed.set_bit(t as u64, true);
+                        }
+                    }
+                    let adjacent = side
+                        .branch
+                        .is_some_and(|v| assignment[(v - 1) as usize] == Some(true));
+                    if !seen_leaf[i].insert((seed.clone(), adjacent)) {
+                        continue;
+                    }
+                    let started = std::time::Instant::now();
+                    let finite =
+                        !finite_chosen_leaf_points(curve, &basis, &seed, adjacent).is_empty();
+                    stats.leaf_checks += 1;
+                    if stats.leaf_checks <= 8 {
+                        eprintln!(
+                            "lazy_leaf check={} side={} weight={} finite={}",
+                            stats.leaf_checks,
+                            i,
+                            seed.count_ones(),
+                            finite
+                        );
+                    }
+                    if !finite {
+                        let clause = leaf_block_guard(*side, &seed, adjacent);
+                        stats.blocked_leaves += 1;
+                        stats.leaf_guarded_clauses += 1;
+                        stats.guarded_clauses += 1;
+                        blocked_this_frontier = true;
+                        if stats.blocked_leaves <= 8 {
+                            eprintln!(
+                                "lazy_leaf block={} side={} weight={} guard={}",
+                                stats.blocked_leaves,
+                                i,
+                                seed.count_ones(),
+                                clause.len()
+                            );
+                        }
+                        target_clauses.push(clause);
+                    }
+                    stats.group_ns += started.elapsed().as_nanos() as u64;
+                }
+                if blocked_this_frontier {
+                    return Some(target_clauses);
+                }
+            }
+            if target_root
+                && sides.iter().any(|side| {
                     (0..DEGREE).any(|t| assignment[(side.source.normal + t - 1) as usize].is_none())
                         || side
                             .branch
                             .is_some_and(|v| assignment[(v - 1) as usize].is_none())
-                }) {
-                    return if target_clauses.is_empty() {
-                        None
-                    } else {
-                        Some(target_clauses)
-                    };
-                }
+                })
+            {
+                return if target_clauses.is_empty() {
+                    None
+                } else {
+                    Some(target_clauses)
+                };
             }
             let seeds: [BigUint; 3] = std::array::from_fn(|i| {
                 let mut seed = BigUint::default();
@@ -1108,6 +1217,97 @@ mod tests {
         ));
     }
 
+    #[test]
+    fn leaf_rationality_guard_blocks_only_impossible_assigned_support() {
+        use crate::cryptanalysis::projected_weight_sat::add_at_most;
+
+        let side = UnionSide {
+            source: Side {
+                normal: 1,
+                projected_x: 1,
+            },
+            transformed: None,
+            product: None,
+            squared: None,
+            chosen: 1,
+            branch: Some(DEGREE + 1),
+        };
+        let solve_candidate = |blocked: &BigUint, candidate: &BigUint, selector: bool| {
+            let mut solver = Solver::new(DEGREE + 1);
+            add_at_most(&mut solver, &(1..=DEGREE).collect::<Vec<_>>(), 5);
+            solver.add_clause(leaf_block_guard(side, blocked, true));
+            for t in 0..DEGREE {
+                let var = (t + 1) as i32;
+                solver.add_clause(vec![if candidate.bit(t as u64) { var } else { -var }]);
+            }
+            solver.add_clause(vec![if selector {
+                (DEGREE + 1) as i32
+            } else {
+                -((DEGREE + 1) as i32)
+            }]);
+            solver.solve()
+        };
+        let five = (0..5).fold(BigUint::default(), |mut n, t| {
+            n.set_bit(t, true);
+            n
+        });
+        let mut another_five = five.clone();
+        another_five.set_bit(0, false);
+        another_five.set_bit(5, true);
+        assert_eq!(leaf_block_guard(side, &five, true).len(), 6);
+        assert_eq!(solve_candidate(&five, &five, true), SolveResult::Unsat);
+        assert_eq!(solve_candidate(&five, &five, false), SolveResult::Sat);
+        assert_eq!(
+            solve_candidate(&five, &another_five, true),
+            SolveResult::Sat
+        );
+
+        let mut four = five;
+        four.set_bit(4, false);
+        assert_eq!(
+            leaf_block_guard(side, &four, true).len(),
+            DEGREE as usize + 1
+        );
+        assert_eq!(solve_candidate(&four, &four, true), SolveResult::Unsat);
+        assert_eq!(
+            solve_candidate(&four, &another_five, true),
+            SolveResult::Sat
+        );
+    }
+
+    #[test]
+    fn leaf_rationality_exactly_distinguishes_weight_five_lifts() {
+        let kc = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let mut rational = None;
+        let mut nonrational = None;
+        for tail in 1..DEGREE - 3 {
+            let seed = (0..5).fold(BigUint::default(), |mut n, offset| {
+                n.set_bit(
+                    if offset == 0 {
+                        0
+                    } else {
+                        (tail + offset - 1) as u64
+                    },
+                    true,
+                );
+                n
+            });
+            let x = basis.from_coordinates(&seed).unwrap();
+            let lifts = points_with_x(&kc.curve, &x);
+            if lifts.is_empty() {
+                assert!(finite_chosen_leaf_points(&kc, &basis, &seed, false).is_empty());
+                nonrational = Some(seed);
+            } else if !finite_chosen_leaf_points(&kc, &basis, &seed, false).is_empty() {
+                rational = Some(seed);
+            }
+            if rational.is_some() && nonrational.is_some() {
+                break;
+            }
+        }
+        assert!(rational.is_some() && nonrational.is_some());
+    }
+
     fn fix_field(solver: &mut Solver, first: u32, value: &F2mElement) {
         let bits = value.to_biguint();
         for t in 0..DEGREE {
@@ -1164,7 +1364,7 @@ mod tests {
         }
         let target = partial;
         let bridges: [F2mElement; 3] = bridges.try_into().unwrap();
-        if backend == 131 || backend == 132 {
+        if (131..=133).contains(&backend) {
             let roots = target_root_abscissae(&kc, &basis, &target, &seeds[4], branches[4]);
             assert!(roots.contains(&bridges[2].to_biguint()));
             assert!(matches!(
@@ -1232,6 +1432,9 @@ mod tests {
             132 => {
                 encode_projected_five_union_s3_target_root_bridge(&kc, &target, 5, adjacent_mask)
             }
+            133 => {
+                encode_projected_five_union_s3_target_root_bridge(&kc, &target, 5, adjacent_mask)
+            }
             _ => panic!("unknown product backend"),
         }
         .unwrap();
@@ -1253,6 +1456,7 @@ mod tests {
         fixed(&mut encoding);
         let batch32 = backend == 131
             || backend == 132
+            || backend == 133
             || backend == 130 && std::env::var_os("ECC2K130_XOR_BATCH32").is_some();
         let control_polarity = if batch32 {
             std::env::var("ECC2K130_XOR_CONTROL").ok()
@@ -1268,20 +1472,26 @@ mod tests {
                 .enable_telemetry(std::time::Duration::from_secs(1));
         }
         if control_polarity.as_deref() != Some("negative") {
-            let positive = if backend == 129 || backend == 130 || backend == 131 || backend == 132 {
+            let positive = if (129..=133).contains(&backend) {
                 let (result, stats) = if backend == 129 {
                     encoding.solve_verified_lazy_first_bridge(&kc, 1)
                 } else if backend == 131 {
                     encoding.solve_verified_target_root_bridge(&kc, 1)
                 } else if backend == 132 {
                     encoding.solve_verified_target_root_tiered(&kc, 1)
+                } else if backend == 133 {
+                    encoding.solve_verified_target_root_leaf_filtered(&kc, 1)
                 } else {
                     encoding.solve_verified_lazy_three_leaf_bridge(&kc, 1)
                 }
                 .unwrap();
                 assert!(stats.activations > 0);
-                if backend == 131 || backend == 132 {
+                if (131..=133).contains(&backend) {
                     assert!(stats.target_activations > 0);
+                }
+                if backend == 133 {
+                    assert!(stats.leaf_checks >= 4);
+                    assert_eq!(stats.blocked_leaves, 0);
                 }
                 eprintln!("lazy_bridge_positive_stats={stats:?}");
                 if batch32 {
@@ -1347,6 +1557,12 @@ mod tests {
                 5,
                 adjacent_mask,
             ),
+            133 => encode_projected_five_union_s3_target_root_bridge(
+                &kc,
+                &wrong_target,
+                5,
+                adjacent_mask,
+            ),
             _ => panic!("unknown product backend"),
         }
         .unwrap();
@@ -1362,13 +1578,15 @@ mod tests {
                 .solver
                 .enable_telemetry(std::time::Duration::from_secs(1));
         }
-        let negative = if backend == 129 || backend == 130 || backend == 131 || backend == 132 {
+        let negative = if (129..=133).contains(&backend) {
             let (result, stats) = if backend == 129 {
                 wrong.solve_verified_lazy_first_bridge(&kc, 1)
             } else if backend == 131 {
                 wrong.solve_verified_target_root_bridge(&kc, 1)
             } else if backend == 132 {
                 wrong.solve_verified_target_root_tiered(&kc, 1)
+            } else if backend == 133 {
+                wrong.solve_verified_target_root_leaf_filtered(&kc, 1)
             } else {
                 wrong.solve_verified_lazy_three_leaf_bridge(&kc, 1)
             }
@@ -1446,5 +1664,10 @@ mod tests {
     #[test]
     fn exact_union_five_s3_target_root_tiered_fixed_witness_replays() {
         fixed_witness_control(true, [false, true, false, true, false], 132);
+    }
+
+    #[test]
+    fn exact_union_five_s3_target_root_leaf_filtered_fixed_witness_replays() {
+        fixed_witness_control(true, [false, true, false, true, false], 133);
     }
 }
