@@ -12,6 +12,7 @@
  * (ca_wide_batch_add, ca_wide_jac_batch_affine).  Every result is checked
  * by a scalar multiplication before it is returned.
  */
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -601,6 +602,306 @@ done:
     }
     add_stats(st, ops, tab.count, t0);
     ca_htab_free(&tab);
+    free(M);
+    free(mc);
+    free(md);
+    free(P);
+    free(madd);
+    free(wa);
+    free(wb);
+    free(hs);
+    free(since);
+    free(scratch);
+    return rc;
+}
+
+/* ---- Pollard rho in a prime-order subgroup of order q < 2^256 ------------- */
+
+/* r = (a + b) mod q with a, b < q < 2^256: one carry, one conditional
+ * subtraction. */
+void wrho_addmod_q(ca_u256 *r, const ca_u256 *a, const ca_u256 *b, const ca_u256 *q)
+{
+    uint64_t carry = ca_u256_add(r, a, b);
+    if (carry || ca_u256_cmp(r, q) >= 0) ca_u256_sub(r, r, q);
+}
+
+/* r = (a - b) mod q with a, b < q < 2^256. */
+void wrho_submod_q(ca_u256 *r, const ca_u256 *a, const ca_u256 *b, const ca_u256 *q)
+{
+    if (ca_u256_sub(r, a, b)) ca_u256_add(r, r, q);
+}
+
+/* Uniform element of [0, m) for m < 2^256, by rejection: draw 256 bits and
+ * keep them while below floor(2^256 / m) * m, so every residue of [0, m)
+ * occurs equally often.  The rejection probability is below m / 2^256. */
+void wrho_rng_below_q(ca_rng *rng, ca_u256 *r, const ca_u256 *m)
+{
+    ca_u256 all_ones, k, lim;
+    all_ones.w[0] = all_ones.w[1] = all_ones.w[2] = all_ones.w[3] = UINT64_MAX;
+    ca_u256_divmod(&all_ones, m, &k, NULL); /* k = floor((2^256 - 1) / m) */
+    ca_u256_mul(&lim, &k, m);               /* lim = floor(2^256 / m) * m <= 2^256 - 1 */
+    do {
+        for (int i = 0; i < 4; i++) r->w[i] = ca_rng_next(rng);
+    } while (ca_u256_cmp(r, &lim) >= 0);
+    ca_u256_divmod(r, m, NULL, r);
+}
+
+int wrho_tab_init(wrho_tab *t, size_t expected)
+{
+    if (expected > SIZE_MAX / 8) {
+        t->e = NULL;
+        t->cap = t->count = 0;
+        return -1;
+    }
+    size_t cap = 16;
+    while (cap < expected * 2) cap <<= 1;
+    t->e = calloc(cap, sizeof(wrho_ent));
+    if (!t->e) return -1;
+    t->cap = cap;
+    t->count = 0;
+    t->max_count = cap / 2 + cap / 4;
+    return 0;
+}
+
+void wrho_tab_free(wrho_tab *t)
+{
+    free(t->e);
+    t->e = NULL;
+    t->cap = t->count = 0;
+}
+
+/* Returns 0 when the entry was inserted, 1 when a different entry with the
+ * same key was found (its payloads are written to *oa, *ob), -1 on OOM. */
+int wrho_tab_insert(wrho_tab *t, uint64_t key, const ca_u256 *a, const ca_u256 *b,
+                           ca_u256 *oa, ca_u256 *ob)
+{
+    if (key == 0) key = 1;
+    if (t->count >= t->max_count) {
+        wrho_ent *ne = calloc(t->cap * 2, sizeof(wrho_ent));
+        if (!ne) return -1;
+        wrho_ent *oe = t->e;
+        size_t ocap = t->cap;
+        t->e = ne;
+        t->cap *= 2;
+        t->count = 0;
+        t->max_count = t->cap / 2 + t->cap / 4;
+        const size_t mask = t->cap - 1;
+        for (size_t i = 0; i < ocap; i++) {
+            if (!oe[i].key) continue;
+            size_t j = (size_t)ca_mix64(oe[i].key) & mask;
+            while (t->e[j].key) j = (j + 1) & mask;
+            t->e[j] = oe[i];
+            t->count++;
+        }
+        free(oe);
+    }
+    const size_t mask = t->cap - 1;
+    size_t i = (size_t)ca_mix64(key) & mask;
+    for (;;) {
+        wrho_ent *e = &t->e[i];
+        if (e->key == 0) {
+            e->key = key;
+            e->a = *a;
+            e->b = *b;
+            t->count++;
+            return 0;
+        }
+        if (e->key == key) {
+            if (oa) *oa = e->a;
+            if (ob) *ob = e->b;
+            return 1;
+        }
+        i = (i + 1) & mask;
+    }
+}
+
+size_t wrho_tab_bytes(const wrho_tab *t)
+{
+    return t->cap * sizeof(wrho_ent);
+}
+
+/* Shared collision resolution for the wide rho (CPU solver and GPU driver):
+ * two walks stored at the same point satisfy [oa]G + [ob]T = [wa]G + [wb]T,
+ * hence x = (oa - wa) / (wb - ob) solves x*base == target when the division
+ * is possible and the candidate verifies.  Returns 1 and writes *x. */
+int cw_rho_resolve_collision(const ca_wgroup *g, const ca_welem *base, const ca_welem *target,
+                             const ca_u256 *q, const ca_u256 *oa, const ca_u256 *ob,
+                             const ca_u256 *wa, const ca_u256 *wb, ca_u256 *x)
+{
+    if (cw_eq(oa, wa) && cw_eq(ob, wb)) return 0;
+    ca_u256 num, den, inv, cand;
+    wrho_submod_q(&num, oa, wa, q);
+    wrho_submod_q(&den, wb, ob, q);
+    if (cw_is_zero(&den)) return 0;
+    if (ca_u256_invmod(&inv, &den, q) != CA_OK) return 0;
+    ca_u256_mulmod(&cand, &num, &inv, q);
+    if (!verify(g, base, target, &cand)) return 0;
+    *x = cand;
+    return 1;
+}
+
+static void wrho_start(const ca_wgroup *g, ca_welem *P, ca_u256 *a, ca_u256 *b,
+                       const ca_welem *base, const ca_welem *target, const ca_u256 *q,
+                       ca_rng *rng)
+{
+    wrho_rng_below_q(rng, a, q);
+    ca_u256 qminus1, one;
+    cw_zero(&qminus1);
+    ca_u256_from_u64(&one, 1);
+    wrho_submod_q(&qminus1, q, &one, q);
+    wrho_rng_below_q(rng, b, &qminus1);
+    wrho_addmod_q(b, b, &one, q);
+    ca_welem t1, t2;
+    ca_wgroup_mul(g, &t1, base, a);
+    ca_wgroup_mul(g, &t2, target, b);
+    ca_wgroup_op(g, P, &t1, &t2);
+}
+
+ca_status ca_wrho_solve_u256(const ca_wgroup *g, const ca_welem *base, const ca_welem *target,
+                             const ca_u256 *q, const ca_rho_params *params, ca_u256 *x,
+                             ca_stats *st)
+{
+    if (!check_inputs(g, base, target) || !x || !q) return CA_ERR_INVALID;
+    ca_u256 two;
+    ca_u256_from_u64(&two, 2);
+    if (ca_u256_cmp(q, &two) < 0) return CA_ERR_INVALID;
+    ca_rho_params def;
+    if (!params) {
+        ca_rho_params_default(&def);
+        params = &def;
+    }
+    double t0 = ca_now();
+    uint64_t ops = 0;
+    if (ca_wgroup_is_identity(g, target)) {
+        cw_zero(x);
+        add_stats(st, 0, 0, t0);
+        return CA_OK;
+    }
+    uint32_t r = params->r ? params->r : 32;
+    uint32_t W =
+        params->walks_per_thread ? params->walks_per_thread : (g->kind == CA_GROUP_EC ? 128u : 16u);
+    if (W > 65536) W = 65536;
+    double qd = 0;
+    for (int i = 3; i >= 0; i--) qd = qd * 4294967296.0 + (double)q->w[i]; /* ~ 2^256 max */
+    double expected = 1.2533 * (sqrt(qd) + 1);
+    int dp = params->dp_bits;
+    if (dp < 0) {
+        double per = expected / (32.0 * W);
+        dp = 0;
+        while (per >= 2.0 && dp < 40) {
+            per /= 2;
+            dp++;
+        }
+    }
+    {
+        int lgq = ca_u256_bits(q);
+        int dp_cap = lgq / 2 - 2;
+        if (dp_cap < 0) dp_cap = 0;
+        if (dp > dp_cap) dp = dp_cap;
+    }
+    if (dp < 0) dp = 0;
+    const uint64_t dp_mask = dp ? (UINT64_C(1) << dp) - 1 : 0;
+    double guard_d = 64.0 * expected + 64.0 * W * (double)(UINT64_C(1) << dp) + 1048576.0;
+    const uint64_t guard = guard_d < 0x1p63 ? (uint64_t)guard_d : UINT64_MAX;
+
+    ca_welem *M = malloc(r * sizeof(ca_welem));
+    ca_u256 *mc = malloc(r * sizeof(ca_u256)), *md = malloc(r * sizeof(ca_u256));
+    ca_welem *P = malloc(W * sizeof(ca_welem));
+    const ca_welem **madd = malloc(W * sizeof(*madd));
+    ca_u256 *wa = malloc(W * sizeof(ca_u256)), *wb = malloc(W * sizeof(ca_u256));
+    uint64_t *hs = malloc(W * sizeof(uint64_t)), *since = calloc(W, sizeof(uint64_t));
+    ca_u256 *scratch = malloc(2 * (size_t)W * sizeof(ca_u256));
+    wrho_tab tab;
+    ca_status rc = CA_ERR_NOT_FOUND;
+    if (!M || !mc || !md || !P || !madd || !wa || !wb || !hs || !since || !scratch ||
+        wrho_tab_init(&tab, (size_t)(expected / (double)(UINT64_C(1) << dp)) + 4096) != 0) {
+        free(M);
+        free(mc);
+        free(md);
+        free(P);
+        free(madd);
+        free(wa);
+        free(wb);
+        free(hs);
+        free(since);
+        free(scratch);
+        wrho_tab_free(&tab);
+        return CA_ERR_NOMEM;
+    }
+    ca_rng rng;
+    ca_rng_seed(&rng, ca_seed_or_random(params->seed));
+    for (uint32_t j = 0; j < r; j++) {
+        wrho_start(g, &M[j], &mc[j], &md[j], base, target, q, &rng);
+        ops += 768; /* two scalar multiplications of ~256-bit scalars */
+    }
+    for (uint32_t w = 0; w < W; w++) {
+        wrho_start(g, &P[w], &wa[w], &wb[w], base, target, q, &rng);
+        hs[w] = ca_wgroup_hash(g, &P[w]);
+        ops += 768;
+    }
+    const uint64_t max_ops = params->max_ops;
+    uint64_t dps = 0, restarts = 0;
+    for (;;) {
+        for (uint32_t w = 0; w < W; w++) {
+            uint32_t j = (uint32_t)((hs[w] >> 32) % r);
+            madd[w] = &M[j];
+            wrho_addmod_q(&wa[w], &wa[w], &mc[j], q);
+            wrho_addmod_q(&wb[w], &wb[w], &md[j], q);
+        }
+        ca_wide_batch_add(g, P, madd, W, scratch);
+        ops += W;
+        for (uint32_t w = 0; w < W; w++) {
+            uint64_t h = ca_wgroup_hash(g, &P[w]);
+            hs[w] = h;
+            since[w]++;
+            int restart = 0;
+            if ((h & dp_mask) == 0) {
+                dps++;
+                ca_u256 oa, ob;
+                int found = wrho_tab_insert(&tab, h, &wa[w], &wb[w], &oa, &ob);
+                if (found < 0) {
+                    rc = CA_ERR_NOMEM;
+                    goto done;
+                }
+                if (found == 1) {
+                    ops += 256;
+                    if (cw_rho_resolve_collision(g, base, target, q, &oa, &ob, &wa[w], &wb[w],
+                                                 x)) {
+                        rc = CA_OK;
+                        goto done;
+                    }
+                }
+                restart = 1; /* a fresh walk after every distinguished point */
+            } else if (since[w] > (UINT64_C(20) << dp) + 1000) {
+                restart = 1;
+                restarts++;
+            }
+            if (restart) {
+                wrho_start(g, &P[w], &wa[w], &wb[w], base, target, q, &rng);
+                hs[w] = ca_wgroup_hash(g, &P[w]);
+                since[w] = 0;
+                ops += 768;
+            }
+        }
+        if (max_ops && ops >= max_ops) {
+            rc = CA_ERR_LIMIT;
+            break;
+        }
+        if (!max_ops && ops >= guard) {
+            ca_set_error("rho: no collision after %llu operations (is the target in <base>?)",
+                         (unsigned long long)ops);
+            rc = CA_ERR_NOT_FOUND;
+            break;
+        }
+    }
+done:
+    if (st) {
+        st->iterations += dps;
+        st->collisions += restarts;
+        st->bytes_peak = ca_max_u64(st->bytes_peak, wrho_tab_bytes(&tab));
+    }
+    add_stats(st, ops, tab.count, t0);
+    wrho_tab_free(&tab);
     free(M);
     free(mc);
     free(md);

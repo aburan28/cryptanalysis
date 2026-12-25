@@ -12,8 +12,9 @@ use std::time::Instant;
 
 use crate::highgenus::fp::Fe;
 use crate::highgenus::pipeline::{
-    default_source, inspect_any, instance_any, prepare, run_spec, verify_any, CurveSpec, Model,
-    OrderMethod, RelationSource, RunParams, Source, GENUS_RANGE, LATTICE_FB_CAP, PH_BSGS_BITS,
+    default_source, inspect_any, instance_any, prepare, run_spec, verify_any, BoundSelector,
+    CurveSpec, Model, OrderMethod, RelationSource, RunParams, Source, GENUS_RANGE, LATTICE_FB_CAP,
+    PH_BSGS_BITS,
 };
 
 #[derive(Args, Clone, Debug)]
@@ -290,6 +291,40 @@ struct IcArgs {
     /// refused with the reason otherwise. Off by default.
     #[arg(long)]
     rho_automorphism: bool,
+    /// Kummer-level (sign-invariant) smoothness screen before signed divisor
+    /// reconstruction (G2-M). Off by default.
+    #[arg(long)]
+    kummer_filter: bool,
+    /// Maximum degree of a large prime place (0 = factor-base bound B; G2-R).
+    /// Setting > B admits higher-degree places (e.g. degree 2 over B = 1) as
+    /// large primes.
+    #[arg(long, default_value_t = 0)]
+    lp_max_deg: usize,
+    /// Maximum number of distinct large-prime vertices admitted (0 = uncapped;
+    /// G2-R / G5-C).
+    #[arg(long, default_value_t = 0)]
+    lp_cap: usize,
+    /// Rank-aware involution & Picard orbit folding (G2-C / G3-C): enables
+    /// automorphism folding on both walk and line relations, targets
+    /// representative-columns + extra, and reports exact folded rank mod N.
+    #[arg(long)]
+    rank_fold: bool,
+    /// Montgomery-batched degree-1 line intersections (G3-M) for plane quartics
+    /// (plane-quartic, c34, picard, quartic-y4). Off by default.
+    #[arg(long)]
+    batch_lines: bool,
+    /// Exact staged smoothness rejection (G8-R): squarefree fast-path and early
+    /// irreducibility rejection on remaining degree < 2*(d+1). Off by default.
+    #[arg(long)]
+    staged_smooth: bool,
+    /// Frobenius-orbit column folding over a proper subfield (G8-C): folds
+    /// Frob_p orbits when Frob_p(D1) = [lambda]D1; declines cleanly otherwise.
+    #[arg(long)]
+    frobenius_fold: bool,
+    /// Automatic factor-base bound selector: proxy (static score, default) |
+    /// measured (small calibration sample per candidate bound; G9-C).
+    #[arg(long, default_value = "proxy")]
+    bound_selector: String,
 }
 
 #[derive(Args, Clone, Debug)]
@@ -548,6 +583,14 @@ fn params_of(ic: &IcArgs, seed: u64) -> Result<RunParams, String> {
         explicit_add: ic.explicit_add,
         rho_predict_only: ic.rho_predict_only,
         rho_automorphism: ic.rho_automorphism,
+        kummer_filter: ic.kummer_filter,
+        lp_max_deg: ic.lp_max_deg,
+        lp_cap: ic.lp_cap,
+        rank_fold: ic.rank_fold,
+        batch_lines: ic.batch_lines,
+        staged_smooth: ic.staged_smooth,
+        frobenius_fold: ic.frobenius_fold,
+        bound_selector: BoundSelector::parse(&ic.bound_selector)?,
     })
 }
 

@@ -1,6 +1,7 @@
 name: Bounded bielliptic quartic diagnostic
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
@@ -11,7 +12,6 @@ on:
       - 'tools/check_bielliptic_quartic.*'
       - 'research/bielliptic_quartic_20261005/**'
       - 'experiments/bielliptic-quartic/**'
-      - '.github/workflows/bielliptic-quartic.yml'
   push:
     branches: [main]
     paths:
@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   replay:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7

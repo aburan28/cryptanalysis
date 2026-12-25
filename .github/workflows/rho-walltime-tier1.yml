@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   paired-walltime:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 90
     env:
       EXP: experiments/rho-walltime-20261031
@@ -124,4 +124,4 @@ jobs:
           name: rho-walltime-tier1-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/rho-walltime/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7

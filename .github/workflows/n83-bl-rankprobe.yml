@@ -44,7 +44,7 @@ env:
 
 jobs:
   bl-rankprobe:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7
@@ -133,11 +133,13 @@ jobs:
           python3 "$EXPERIMENT/make_targets.py" --check
           sha256sum "$EXPERIMENT/protocol.json" "$EXPERIMENT/schedule.json" | tee "$N83_RECEIPT_DIR/frozen.sha256"
 
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUSTUP_TOOLCHAIN }}
       - name: Install the pinned toolchain, build and test both crates
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustc --version | tee "$N83_RECEIPT_DIR/rustc.txt"
           (cd "$RANKPROBE/lift2" && CARGO_TARGET_DIR="$N83_IC_TARGET" cargo test --release --locked 2>&1 \
             | tee "$N83_RECEIPT_DIR/cargo-test-lift2.txt")
@@ -231,7 +233,7 @@ jobs:
           name: n83-bl-rankprobe-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-bl-rankprobe/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
 
       - name: Preserve the BL table
         if: always()
@@ -240,5 +242,5 @@ jobs:
           name: n83-bl-rankprobe-table-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-bl-rankprobe-table/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
           compression-level: 0

@@ -118,12 +118,39 @@ impl EccSafetyArgs {
     }
 }
 
+/// Automorphism classification: the `j`-invariant and the `√m` fold
+/// factor a Pollard-rho walk keeps over `F_p` (see
+/// [`CurveParams::rho_automorphism_fold`]). Informational — it does not
+/// gate `all_pass`; a `j = 0` curve is not unsafe, it merely offers a
+/// `√6` rho speedup instead of the generic `√2`.
+#[derive(Serialize)]
+struct AutInfo {
+    /// `j`-invariant in decimal, or `null` for a singular curve.
+    j_invariant: Option<String>,
+    /// `2`, `4` or `6`; `null` for a singular curve.
+    rho_automorphism_fold: Option<u32>,
+    /// The `√m` factor as a float, for reporting against `√2` accounting.
+    rho_speedup: Option<f64>,
+}
+
+impl AutInfo {
+    fn of(curve: &CurveParams) -> Self {
+        let fold = curve.rho_automorphism_fold();
+        Self {
+            j_invariant: curve.j_invariant().map(|j| j.to_str_radix(10)),
+            rho_automorphism_fold: fold,
+            rho_speedup: fold.map(|m| (m as f64).sqrt()),
+        }
+    }
+}
+
 #[derive(Serialize)]
 struct EccSafetyOut<'a> {
     status: &'static str,
     all_pass: bool,
     failed_checks: Vec<&'static str>,
     report: &'a SafetyReport,
+    automorphism: AutInfo,
 }
 
 fn check_line(name: &str, c: &SafetyCheck) -> String {
@@ -134,7 +161,7 @@ fn check_line(name: &str, c: &SafetyCheck) -> String {
     }
 }
 
-fn text_report(r: &SafetyReport) -> String {
+fn text_report(r: &SafetyReport, aut: &AutInfo) -> String {
     let mut lines = vec![
         format!(
             "ecc-safety: {}",
@@ -155,6 +182,16 @@ fn text_report(r: &SafetyReport) -> String {
         check_line("no_weil_descent", &r.no_weil_descent),
         check_line("orbit_brittleness", &r.orbit_brittleness),
     ];
+    let aut_line = match (aut.rho_automorphism_fold, aut.rho_speedup) {
+        (Some(m), Some(s)) => format!(
+            "  automorphism: j={} fold=√{} ({:.4}× rho speedup)",
+            aut.j_invariant.as_deref().unwrap_or("?"),
+            m,
+            s
+        ),
+        _ => "  automorphism: singular curve — rho does not apply".to_string(),
+    };
+    lines.push(aut_line);
     let failed = r.failed_checks();
     if !failed.is_empty() {
         lines.push(format!("failed: {}", failed.join(", ")));
@@ -168,13 +205,15 @@ pub fn run(out: Out, a: &EccSafetyArgs) -> CmdResult {
     let report = curve.analyse(&a.options());
     let failed = report.failed_checks();
     let status = if failed.is_empty() { "ok" } else { "fail" };
+    let aut = AutInfo::of(&curve);
     let payload = EccSafetyOut {
         status,
         all_pass: report.all_pass(),
         failed_checks: failed,
         report: &report,
+        automorphism: aut,
     };
-    out.emit(&payload, || text_report(&report))?;
+    out.emit(&payload, || text_report(&report, &payload.automorphism))?;
     Ok(())
 }
 
@@ -289,6 +328,18 @@ mod tests {
             report.non_singular
         );
         assert!(report.failed_checks().contains(&"non_singular"));
+    }
+
+    #[test]
+    fn secp256k1_reports_j0_fold_six() {
+        let cli = TestCli::try_parse_from(secp256k1_argv()).unwrap();
+        let TestCmd::EccSafety(a) = cli.command;
+        let curve = a.curve().unwrap();
+        let aut = AutInfo::of(&curve);
+        assert_eq!(aut.j_invariant.as_deref(), Some("0"));
+        assert_eq!(aut.rho_automorphism_fold, Some(6));
+        // √6 ≈ 2.449 — the full j=0 speedup, not the generic √2.
+        assert!((aut.rho_speedup.unwrap() - 6f64.sqrt()).abs() < 1e-12);
     }
 
     #[test]

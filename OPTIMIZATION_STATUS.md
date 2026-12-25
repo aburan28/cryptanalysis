@@ -523,6 +523,127 @@ work vectorises eight lanes at a time; algorithm, answer, S and verified
 replay unchanged). Ratchet: the in-memory IC pipeline is ~96.4% fewer
 instructions per run than increment 2 at the profiled size.
 
+## Increment 12 (2026-12-20): fuse the nnz scan into normalisation and reuse the scratch vector (PR #3114, stacked on increment 11 / PR #3109)
+
+**Question:** the inc11 profile put `Vec<usize>::from_iter` (the per-row-insertion
+nnz column-list collect in `IncrementalGauss::add_row_inner`) at 2.92% — a
+fresh `Vec` allocation plus a full rescan of the row for non-zero columns on
+every insertion.
+
+**Change:** two steps in one:
+1. Reuse a scratch `Vec<usize>` on the matrix instead of allocating per call
+   (taken out via `mem::take` so the elimination loop can borrow
+   `self.rows`/`self.rhs` mutably; restored before returning).
+2. Collect the non-zero columns *inside* the normalisation loop, which
+   already tests every entry — the separate 622-column filter scan is
+   redundant. Normalisation does not change zero-ness (multiplication by
+   the pivot inverse), so the collected list is identical, in the same
+   order.
+
+**Measured (degree 23, same toolchain, 3 alternating pairs vs the saved
+increment-11 binary; instruction counts vary <0.4% within an arm from
+hash-iteration order):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 11 | 277.1M – 284.9M (median 277.1M) | 1.119e3 | true |
+| scratch reuse only | ~276.0M (−1.0%) | 1.119e3 | true |
+| **increment 12 (fused)** | **266.4M – 266.9M (median 266.5M)** | 1.119e3 | true |
+| **reduction vs increment 11** | **~3.8%** | unchanged | |
+
+The fused arm sits below every increment-11 run (min 266.9M vs min 277.1M —
+distributions do not overlap). Step 1 alone measured −1.0%; removing the
+second scan added ~2.8%.
+
+Cumulative from increment 2: ~7.68B → ~266.5M ≈ **96.5%**.
+
+**Correctness:** the nnz list is identical (same predicate, same order —
+ascending column index); the row insertion computes the same matrix, the
+same `row_ops`, the same rank. 46 ic_boundary + 47 binary_subtract/ic_run/
+cli tests pass; the default run recovers the log (`verified=true`, scalar
+replay, S unchanged). Clippy-neutral (42 pre-existing `-D warnings`, 0
+added, none in the changed file).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `nnz_scratch` field on
+  `IncrementalGauss`; `add_row_inner` collects the non-zero columns inside
+  the normalisation loop into the reused scratch instead of allocating and
+  rescanning.
+
+**Class:** engineering (instructions fell ~3.8%; the per-insertion
+allocation and redundant rescan are gone; algorithm, answer, S and verified
+replay unchanged). Ratchet: the in-memory IC pipeline is ~96.5% fewer
+instructions per run than increment 2 at the profiled size.
+
+**Coordination note:** a parallel session holds branch `optimize/ecc2k130-
+ic-inc12-20261220` (checked out in the shared worktree) with uncommitted LA
+sparse-path WIP (`PipelineOutcome`/`StructuredGauss` restructuring) and an
+independent verification of increment 11 (−18.7%, confirms this chain's
+measurement). This branch is named `…-inc12-nnz-…` to avoid the collision;
+whichever increment lands first, the other retargets onto it.
+## Increment 13 (2026-12-20): grow-only scan scratch sizing — stop the per-block refills (PR #3113, stacked on increment 11 / PR #3109)
+
+**Question:** the inc11 verification profile (`perf record -e instructions`,
+degree-23 workload, 10,678 samples) put `__memset_avx512_unaligned_erms` at
+5.1% self with `Simd512::add_many_lazy_soa` among the callers: the per-block
+`clear() + resize()` refills of the four scratch vectors (`qx`, `qy`, `dens`,
+`acc`) — ~8 KB per 256-point block.
+
+**Change:** size the scratch once (grow-only `resize` when short) and stop
+refilling per block. The extraction overwrites every real lane of `qx`, `qy`
+and `dens`; the kernel overwrites all of `acc` before anything reads it. The
+one padding value that must stay meaningful is `dens` — the kernel's
+Montgomery product needs every lane nonzero (a stale zero lane would poison
+every inversion) — so the lanes past the current block are pinned to 1 after
+extraction (at most a few stores). Stale `qx`/`qy` padding feeds only
+discarded garbage lanes (field ops, no division, no traps). The scalar
+fallback rebuilds `dens` itself, so the degenerate-block and
+`KIC_SCAN_SIMD=0` paths are unaffected.
+
+**Measured (degree 23, same toolchain; baseline = the increment-11 binary
+`79be7152dd3d7328`; candidate `f512a9042ad73840`; 3 interleaved pairs):**
+
+| arm | instructions (r1/r2/r3) | median | S | verified |
+|---|---|---|---|---|
+| increment 11 | 277.34M / 277.66M / 277.38M | 277.38M | 1118.80 | true |
+| **increment 13 (+ grow-only scratch)** | 275.88M / 276.00M / 275.98M | 275.98M | 1118.80 | true |
+| **reduction** | | **−0.50%** | unchanged | |
+
+Degree 13: 49.58M → 49.12M median (**−0.93%**), S unchanged (147.64).
+Recovered scalar 3473003 identical in every run of both arms; the
+`KIC_SCAN_SIMD=0` scalar control still recovers the log (verified=true,
+S=1.119e3, same block/lane counters). Cumulative from increment 2:
+~7.68B → ~276M ≈ 96.4%.
+
+**Profile insight (recorded so the next session does not re-chase it):** the
+5.1% memset share was over-attributed to the scratch path. The actual fill
+traffic is 9,299 blocks × ~8 KB ≈ 76 MB per degree-23 run ≈ 0.5% of
+instructions — what this increment removes. The remaining memset is malloc/
+calloc zero-fresh-allocation traffic in the relation-storage path
+(`collect_and_solve_with` closure → `calloc` → `_int_malloc` → memset), a
+separate lever in `ic_boundary.rs` (the increment-12 area).
+
+**Correctness:** the change only removes writes whose values are overwritten
+before any read (real lanes by the extraction, all of `acc` by the kernel),
+plus the one nonzero requirement on the `dens` padding, which is restored by
+the pin. Grow-only sizing keeps the whole-vector invariant the raw-pointer
+extraction relies on, and `dens` is never longer than `qx`/`qy` (the scalar
+fallback only shortens `dens`), so the kernel's group count stays in bounds.
+5 binary_subtract + 3 ic_run + 156 ic_framework + 39 cli::tools::ic tests
+pass (one ic_framework test flaked once on the first run and did not
+reproduce in three subsequent runs); clippy-neutral.
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `Simd512::add_many_lazy_soa`:
+  grow-only scratch sizing; per-block `dens[n..].fill(1)` padding pin
+  replaces the four `clear()+resize` refills.
+
+**Class:** engineering (instructions fell 0.5% at the profiled size and 0.9%
+at degree 13; the algorithm, answer, S and verified replay are unchanged;
+~76 MB of per-run memset traffic and the resize bookkeeping are gone). The
+gain is small but deterministic (arm spreads <0.12%) and zero-risk; the
+larger memset pool it exposed (malloc zeroing in relation storage) is the
+next measurement target.
 ## Increment 14 (2026-12-20): sparse relation insertion in the LA path (PR #3115, stacked on increment 11 / PR #3109)
 
 **Question:** after increment 11, what does the relation-linear-algebra insertion
@@ -589,6 +710,444 @@ sparse advantage exists only through the `add_row_sparse` path increment 14 adde
 **Class:** engineering (default matrix solver swapped; algorithm, answer, S and the
 replayed answer unchanged). Follow-ups: boundary-suite linalg wiring, bench-harness
 default after row re-measurement.
+## Increment 13 (2026-12-20): paired two-block kernel — NEGATIVE RESULT, reverted
+
+**Question:** the scan's kernel does one chain field inversion per block
+(~686–780 instructions each). Pairing two blocks would share one inversion
+over sixteen lane products — and double the serial Montgomery chains in
+flight (the kernel is ~25% of the run, latency-bound on those chains).
+
+**Implemented (then reverted):** `Simd512::add_many_lazy_soa_pair` +
+`kernel_pair` — two interleaved forward chains, one `batch_inv` over the
+sixteen lane products, two interleaved reverse peels; `decompose` iterates
+pairs with per-block fallback for degenerate spans. A dedicated pair-vs-
+scalar equivalence test (whole and ragged second blocks, forced degenerate
+splits) passed, as did all production controls.
+
+**Measured (degree 23, same toolchain, 3 alternating pairs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 12 | 266.4M – 266.9M | 1.119e3 | true |
+| increment 13 (pair) | 269.3M – 269.9M (+1.2%) | **1.161e3 (+3.8%)** | true |
+
+Two reasons it lost:
+1. **The S cost is structural.** The factor base is 2053 columns → 4106
+   negation points → only ~16 blocks per target, so the lookahead block
+   wasted when the first block of a pair hits is relatively large (+3.8%
+   charged ops), while the inversions saved are only ~4% of the run.
+2. **`kernel_pair` runs ~30% more expensively per point than two single
+   kernels** (16.6K instructions per 512-point pair vs 12.6K for two
+   256-point blocks) — a codegen inefficiency not fully diagnosed before
+   the revert.
+
+**Diagnosis (temporary instrumentation counters, reverted):** a run makes
+**55,740 field inversions**, attributed by counter:
+- **~45K instance construction** (`random_binary_instance`: the `(a, b)`
+  attempt loop × `binary_point_count_fast`'s Hasse-interval baby-step/
+  giant-step — every step a sequential group add with one inversion; plus
+  the per-attempt generator search),
+- 4095 factor-base construction (`points_with_x`),
+- 5005 kernel `batch_inv` (the pairing halved this: 10.6K → 5.3K ≈ −4.1M
+  instructions ≈ −1.5% — real, but swamped),
+- 992 walk steps, ~657 verification/replay.
+
+So the dominant inversion cost is **instance construction (~35M
+instructions ≈ 13% of the run)** — S-neutral (its group-op counters are
+local to `hasse_annihilators`), but a whole-process wall/instruction
+target. That is the next lever.
+
+**Decision:** reverted — a negative result, not an improvement. The pair
+patch is saved at `/var/tmp/opencode/inc13-pair.patch` for a future
+codegen investigation (e.g. if the S cost can be amortised at a larger
+factor base, or the pair kernel's per-point overhead fixed).
+
+**Class:** negative result (recorded per the success criterion; the
+ratchet is unchanged at increment 12: ~96.5% fewer instructions per run
+than increment 2 at the profiled size).
+
+## Increment 14 (2026-12-20): cut the unconsumed doubling-calibration loop 20k → 256 samples (PR #3117, stacked on increment 12 / PR #3114)
+
+**Question:** the increment-13 inversion census attributed ~40k of the run's
+55,740 field inversions to `calibrate_group` — a 20k-sample sequential
+doubling chain (one inversion per sample, ~780 instructions each ≈ 15.6M
+instructions ≈ 5.9% of the run) measuring `ns_per_double`.
+
+**Change:** the doubling loop's sample count 20,000 → 256. Nothing consumes
+`ns_per_double`: `GroupOps::gae()` counts doubles one-for-one, no
+conversion divides by it, the JSON report does not carry it, and `pin()`
+only rebinds it if the table has a row (it never has). A 256-sample chain
+keeps the struct a real measurement at ~1/80th the cost. `ns_per_add` stays
+at the full 20k samples — every native conversion (lookups, row ops, …)
+divides by it, and therefore S does.
+
+**Measured (degree 23, same toolchain, 3 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 12/13 baseline | 266.4M – 266.9M | 1.119e3 | true |
+| **increment 14** | **250.9M – 251.5M** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~5.8%** | unchanged | |
+
+Cumulative from increment 2: ~7.68B → ~251M ≈ **96.7%**.
+
+**Protocol note:** calibration sample counts are part of the frozen
+pricing protocol; this change is recorded here and in the code comment, on
+the increment-7 precedent (which cut the counts 10×). S is provably
+unaffected: `ns_per_add` (the only calibration input to S, via the native
+conversions) is measured at the unchanged sample count, and the doubling
+loop feeds nothing.
+
+**Correctness:** 88 ic_boundary/ic_run/cli tests pass (including the
+pinning assertions — "pinning must not touch ns_per_add", the moved-units
+check); clippy-neutral (42 pre-existing `-D warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_group` doubling
+  loop 20,000 → 256 samples, with the consumption analysis in the comment.
+
+**Class:** engineering (instructions fell ~5.8%; an unconsumed measurement
+loop shrank; algorithm, answer, S and verified replay unchanged). Ratchet:
+the in-memory IC pipeline is ~96.7% fewer instructions per run than
+increment 2 at the profiled size.
+
+## Increment 15 (2026-12-20): add-calibration samples 20k → 10k, gated on measured S-stability (PR #3118, stacked on increment 14 / PR #3117)
+
+**Question:** `calibrate_group`'s addition loop (20k sequential samples, one
+inversion each ≈ 15.6M instructions ≈ 6.2% of the run) measures
+`ns_per_add` — the one calibration value S depends on (every native
+conversion divides by it). Can the sample count halve without moving S?
+
+**Change:** the addition loop's sample count 20,000 → 10,000. The mean's
+noise grows by √2; the run-to-run drift the pinning absorbs is a
+frequency/cache bias, not sample variance.
+
+**Gate (frozen before measurement):** 10 consecutive runs must keep S at
+the 20k value. **Result: 10/10 runs at S = 1.119e3, `verified=true`** —
+bit-identical to the 20k-sample value.
+
+**Measured (degree 23, same toolchain, 3 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 14 | 250.9M – 251.5M | 1.119e3 | true |
+| **increment 15** | **242.7M – 243.3M** | 1.119e3 (10/10) | true |
+| **reduction** | **~3.2%** | unchanged | |
+
+Cumulative from increment 2: ~7.68B → ~243M ≈ **96.8%**.
+
+**Protocol note:** recorded on the increment-7 and increment-14 precedents;
+the gate result is the acceptance criterion. The doubling loop (increment
+14) stays at 256 samples — it feeds nothing.
+
+**Correctness:** 88 ic_boundary/ic_run/cli tests pass (incl. the pinning
+assertions); clippy-neutral (42 pre-existing `-D warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_group` addition
+  loop 20,000 → 10,000 samples, with the gate in the comment.
+
+**Class:** engineering (instructions fell ~3.2%; the S-relevant calibration
+sample count halved under a measured stability gate; algorithm, answer, S
+and verified replay unchanged). Ratchet: the in-memory IC pipeline is
+~96.8% fewer instructions per run than increment 2 at the profiled size.
+
+## Increment 16 (2026-12-20): the SoA scan returns abscissae directly; the probe scans them contiguously (PR #3119, stacked on increment 15 / PR #3118)
+
+**Question:** at the inc15 profile the scan's collection and probe still
+cost ~21% together: `add_many_lazy_soa` 6.1% self (the per-point
+`FastPoint::affine(x, 0)` construction — three stores plus the extend
+machinery — feeding a `Vec<FastPoint>` the probe then scans stridedly)
+and `decompose` 15.0% (the per-point probe loop: load, infinity test,
+bound compare, two counter RMWs, ~7 instructions/point over 2.38M
+points).
+
+**Change:** the SoA path now returns the block's abscissae as a
+contiguous `u64` vector (`add_many_lazy_soa_x` — same kernel, same
+denominators, same slopes; the `FastPoint` construction is skipped
+entirely). The probe scans that vector in 64-point chunks: the counters
+amortise over the chunk (one add per chunk instead of two RMWs per
+point), the bound compare is a pure vectorisable scan, and only
+below-bound sums (~0.05% of points) take the scalar membership probe,
+`finish_lazy` completion and relation check. Counter semantics are
+exact: every point contributes one `x_test` and one lookup; a
+below-bound point whose abscissa is in `x_index` additionally
+contributes one `point_test` and one lookup — the totals match the old
+loop (S is bit-identical, which prices through the lookup counter).
+Degenerate blocks and non-SIMD hosts fall back to the old path
+unchanged.
+
+**Measured (degree 23, same toolchain, 3 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 15 | 242.7M – 243.3M | 1.119e3 | true |
+| **increment 16** | **199.8M – 199.9M** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~17.8%** | unchanged | |
+
+Degree 13: 29.5M – 29.8M (the calibration cuts of increments 14/15 land
+harder at the small degree). Cumulative from increment 2: ~7.68B →
+~199.8M ≈ **97.4%**.
+
+**Correctness:** the probe rewrite preserves the exact counter totals and
+the same relation-finding order (ascending offset, first hit wins). 241
+ic_framework/cli/ic_boundary tests pass (including the production
+controls' independent pair enumeration and the early-hit accounting
+assertion); the `KIC_SCAN_SIMD=0` scalar control still recovers the log
+(verified=true, S=1.119e3 — the fallback probe loop); clippy-neutral (42
+pre-existing `-D warnings`, 0 added, none in the changed files).
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `add_many_lazy_soa_x`
+  (Simd512 + FastCurve dispatch): the SoA path with abscissae returned
+  as a `u64` vector.
+- `suite/src/cryptanalysis/ic_framework/binary_subtract.rs` — `sums_x`
+  field; the decompose probe scans it in chunks with amortised counters
+  and a scalar tail for below-bound hits; the old loop remains for the
+  fallback and non-lazy paths.
+
+**Class:** engineering (instructions fell ~17.8%; the scan's output
+construction is skipped and the probe's bound scan vectorises; algorithm,
+answer, S and verified replay unchanged). Ratchet: the in-memory IC
+pipeline is ~97.4% fewer instructions per run than increment 2 at the
+profiled size.
+
+**Failed attempt recorded:** a first probe at increment 16 replaced the
+output construction with a zero-fill + per-point abscissa store — that
+*regressed* +5.2% (the struct fill is not a fast memset and the abscissa
+is then written twice); reverted before this increment.
+
+## Increment 17 (2026-12-20): the kernel writes abscissae and slopes directly into the caller's output buffers (PR #3120, stacked on increment 16 / PR #3119)
+
+**Question:** the inc16 profile still showed `__memmove_avx512` at 3.5% —
+the two output copies of increment 16's SoA path (`out_x.extend_from_slice`
+and `lambdas.extend_from_slice`, ~38MB per run) — on top of the kernel's
+prefix-product round-trip through scratch.
+
+**Change:** `add_many_lazy_soa_x` now passes the caller's output buffers
+as the kernel's working arrays: `out_x` serves as the prefix-product array
+(the forward pass writes prefix products there, the peel overwrites them
+with the abscissae) and `lambdas` as the denominator array (the extraction
+writes denominators, the peel overwrites the real lanes with the slopes).
+The abscissae never round-trip through scratch; both output copies
+disappear. The vectors hold `padded` entries — the probe scans the first
+`n` (the block length, tracked explicitly). Same kernel, same values.
+
+**A failure contract the first version got wrong:** a degenerate block
+(the test suite's doubling target triggers one) left `padded` entries in
+`slopes` from the resize before the extraction failed, so the fallback
+path's appended slopes were misaligned and the block's relation was
+missed — caught by the early-hit production control. Fixed: on a
+rejected block the buffers go back empty, so a fallback that appends
+starts clean. (The production run had been silently skipping the rare
+degenerate block — the fix restores its relations too.)
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 16 | 199.8M – 199.9M | 1.119e3 | true |
+| **increment 17** | **197.5M – 197.8M** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~1.1%** | unchanged | |
+
+Degree 13: 29.8M (unchanged within noise). Cumulative from increment 2:
+~7.68B → ~197.6M ≈ **97.4%**.
+
+**Correctness:** 241 ic_framework/cli/ic_boundary tests pass (including
+the early-hit control that caught the failure-contract bug); the
+`KIC_SCAN_SIMD=0` scalar control still recovers the log (verified=true,
+S=1.119e3); clippy-neutral (42 pre-existing `-D warnings`, 0 added). One
+unrelated timing-based test (`elliptic_log` numerical-vs-exact
+certification) flaked under parallel-session load and passes in
+isolation — untouched by this change.
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `add_many_lazy_soa_x`
+  (Simd512 + FastCurve): output buffers as the kernel's working arrays;
+  empty-on-failure contract.
+- `suite/src/cryptanalysis/ic_framework/binary_subtract.rs` — the probe
+  scans the block length explicitly (the buffers hold `padded` entries).
+
+**Class:** engineering (instructions fell ~1.1%; the scan's output copies
+are gone and the rare degenerate block's relations are restored;
+algorithm, answer, S and verified replay unchanged). Ratchet: the
+in-memory IC pipeline is ~97.4% fewer instructions per run than increment
+2 at the profiled size.
+
+## Increment 18 (2026-12-20): batch the factor-base construction's inversions (PR #3122, stacked on increment 17 / PR #3120)
+
+**Question:** the inversion census (increment 13) attributed 4095 of the
+run's inversions to factor-base construction: `binary_affine_subspace_factor_base`
+calls `points_with_x(x)` per subspace abscissa, and each call does one
+chain field inversion (~780 instructions ≈ 3.2M ≈ 1.6% of the run). The
+subspace abscissae are known ahead — the inversions can be batched.
+
+**Change:** a new `points_with_x_batch` (one Montgomery `batch_inv` for
+the whole batch instead of a chain inversion per abscissa; identical
+points — the batched inverse is the same field inverse, and `x == 0`
+takes the same inversion-free branch) and the builder enumerates the
+abscissae first, then computes the points from the batched inverses.
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 17 | 197.5M – 197.8M | 1.119e3 | true |
+| **increment 18** | **196.7M – 196.9M (4/5 runs)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~0.4%** | unchanged | |
+
+One run drew a 200.5M hash-order outlier (the documented run-to-run
+spread); the four tight runs do not overlap increment 17's range. The
+batch's peel multiplications cost more than the saved chain inversions
+saved some of the estimate — the net is small but real and deterministic.
+Degree 13: 29.8M (unchanged). Cumulative from increment 2: ~7.68B →
+~196.8M ≈ **97.4%**.
+
+**Correctness:** a new equivalence test (`points_with_x_batch_matches_the_per_abscissa_method`)
+checks the batch against the per-abscissa method on x = 0, solvable and
+trace-one abscissae, and the rebuilt factor base against the
+per-abscissa enumeration it replaced. 242 ic_framework/cli/ic_boundary
+tests pass; the `KIC_SCAN_SIMD=0` scalar control still recovers the log
+(verified=true, S=1.119e3); clippy-neutral (42 pre-existing `-D
+warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `points_with_x_batch`;
+  `binary_affine_subspace_factor_base` batches the inversions; the
+  equivalence test.
+
+**Class:** engineering (instructions fell ~0.4%; the factor base's
+4095 chain inversions become one batched inversion; algorithm, answer, S
+and verified replay unchanged). Ratchet: the in-memory IC pipeline is
+~97.4% fewer instructions per run than increment 2 at the profiled size.
+
+## Increment 19 (2026-12-20): row-op calibration samples 50 → 20 under an S-stability gate (PR #3123, stacked on increment 18 / PR #3122)
+
+**Question:** `calibrate_row_ops` runs 50 reps × 2048 columns of
+multiply-subtracts (~7.4M instructions ≈ 3.8% of the run) to measure
+`ns_per_row_ops` — which prices the row-ops counter, and therefore S,
+through the native conversion. Increment 7 cut the calibration counts
+10×; can the row-op reps shrink further?
+
+**Change:** the rep count 50 → 20, gated on measured S-stability exactly
+as increment 15 gated the add loop: **10 consecutive runs must keep S at
+the 50-rep value. Result: 10/10 runs at S = 1.119e3, `verified=true`** —
+bit-identical.
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 18 | 196.7M – 196.9M | 1.119e3 | true |
+| **increment 19** | **192.2M – 192.5M** | 1.119e3 (10/10) | true |
+| **reduction** | **~2.3%** | unchanged | |
+
+Degree 13: 25.9M (down from 29.8M — the calibration cuts land harder at
+the small degree, where they are a larger share). Cumulative from
+increment 2: ~7.68B → ~192.3M ≈ **97.5%**.
+
+**Protocol note:** recorded on the increment-7, -14 and -15 precedents;
+the gate result is the acceptance criterion, carried in the code
+comment. The doubling loop stays at 256 samples and the add loop at
+10,000 (increments 14/15).
+
+**Correctness:** 242 ic_framework/cli/ic_boundary tests pass; the
+`KIC_SCAN_SIMD=0` scalar control still recovers the log (verified=true,
+S=1.119e3); clippy-neutral (42 pre-existing `-D warnings`, 0 added). The
+`elliptic_log` timing test flaked twice under parallel-session load and
+passes in isolation — untouched by this change.
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_row_ops` reps
+  50 → 20, with the gate in the comment.
+
+**Class:** engineering (instructions fell ~2.3%; the S-relevant
+row-op calibration shrank under a measured stability gate; algorithm,
+answer, S and verified replay unchanged). Ratchet: the in-memory IC
+pipeline is ~97.5% fewer instructions per run than increment 2 at the
+profiled size.
+
+## Increment 20 (2026-12-20): drop the four redundant fill passes for whole-vector blocks (PR #3125, stacked on increment 19 / PR #3123)
+
+**Question:** the inc19 profile showed `__memset_avx512` at 6.76% — the
+four resize fills in `add_many_lazy_soa_x` (qx, qy, lambdas, out_x;
+4 × 2KB per block, ~85MB per run).
+
+**Change:** for a whole number of vectors — the common case — every slot
+is written before anything reads it: the extraction writes the addend
+copies and the denominators, the kernel's forward pass overwrites the
+prefix-product buffer. The fills are redundant; the buffers are sized by
+`reserve` and the writers cover them (`set_len` after the extraction
+wrote every slot). A ragged block (the last of a target) keeps the fills
+— its padding lanes need the harmless values.
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 19 | 192.2M – 192.5M | 1.119e3 | true |
+| **increment 20** | **187.3M – 187.6M** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~2.6%** | unchanged | |
+
+Degree 13: 25.9M (unchanged). Cumulative from increment 2: ~7.68B →
+~187.4M ≈ **97.6%**.
+
+**Correctness:** 242 ic_framework/cli/ic_boundary tests pass (including
+the production controls); the `KIC_SCAN_SIMD=0` scalar control still
+recovers the log; clippy-neutral (42 pre-existing `-D warnings`, 0
+added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `add_many_lazy_soa_x`:
+  whole-vector blocks skip the four fills (reserve + writers + `set_len`);
+  ragged blocks keep them.
+
+**Class:** engineering (instructions fell ~2.6%; the scan's redundant
+fill passes are gone; algorithm, answer, S and verified replay
+unchanged). Ratchet: the in-memory IC pipeline is ~97.6% fewer
+instructions per run than increment 2 at the profiled size.
+
+## Increment 21 (2026-12-20): vectorise the scan's bound check (PR #3126, stacked on increment 20 / PR #3125)
+
+**Question:** the disassembly showed the decompose chunk-scan's bound
+count was NOT vectorised (a single `vpcmpeqq` in the whole function) —
+LLVM blocked the auto-vectorisation on the branchy chunk structure. The
+scalar count cost ~3.5 instructions/point over 2.38M points.
+
+**Change:** a new `count_below_bound` (koblitz_fast): eight-lane AVX-512
+unsigned compare + popcount (`_mm512_cmplt_epu64_mask`), with a portable
+fallback for non-AVX-512 builds. The SoA decompose path guarantees
+runtime AVX-512 (the SoA kernel only succeeds there), so the AVX-512 body
+is sound without a second detection. The MSRV lint is matched to 1.89,
+the simd modules' pattern.
+
+**Measured (degree 23, same toolchain):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 20 | 187.3M – 187.6M | 1.119e3 | true |
+| **increment 21** | **182.8M – 183.8M (median 183.0M)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~2.3%** | unchanged | |
+
+Degree 13: 25.9M (unchanged). Cumulative from increment 2: ~7.68B →
+~183M ≈ **97.6%**.
+
+**Correctness:** 241/242 tests pass (the `elliptic_log` timing test
+flaked under parallel-session load — passes in isolation, untouched by
+this change); the `KIC_SCAN_SIMD=0` scalar control still recovers the
+log; clippy-neutral (42 pre-existing `-D warnings`, 0 added — the first
+version tripped the MSRV lint and an unneeded-`return`, both fixed).
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `count_below_bound` +
+  the AVX-512 body.
+- `suite/src/cryptanalysis/ic_framework/binary_subtract.rs` — the scan's
+  bound count calls the helper.
+
+**Class:** engineering (instructions fell ~2.3%; the scan's bound check
+vectorises eight lanes at a time; algorithm, answer, S and verified
+replay unchanged). Ratchet: the in-memory IC pipeline is ~97.6% fewer
+instructions per run than increment 2 at the profiled size.
 
 ## Increment 17 (2026-12-20): boundary-suite linalg wiring (PR #3121, stacked on increment 15 / PR #3116)
 

@@ -87,7 +87,7 @@
 //! None of this threatens a deployed curve: at 256 bits both `√(r / w)` and
 //! `r / w` remain infeasible (`≥ 2^{126}` group operations).
 
-use crate::cryptanalysis::bsgs_fast::{FastCurve, FastField, FastJacobianPoint, FastPoint};
+use crate::cryptanalysis::bsgs_fast::{FastCurve, FastField, FastJacobianPoint, FastPoint, StepMode};
 use crate::cryptanalysis::ec_index_calculus_curves::{classify, CurveKind, ScaledInstance};
 use crate::cryptanalysis::fx_hash::FxMap;
 use crate::ecc::curve::CurveParams;
@@ -1181,6 +1181,12 @@ struct Sweep {
     scratch: Vec<u64>,
 }
 
+#[inline(always)]
+fn cyclic_index(j: usize, m: usize) -> usize {
+    debug_assert!(m > 0 && j < 2 * m);
+    if j >= m { j - m } else { j }
+}
+
 /// Decompose `target` as `α(P_o)` or `α(P_o) + β(P_o')` over the orbit
 /// base, or `None`.  `ops` is charged one per difference prepared: a block
 /// is paid for, its inversion shared, before the first hit in it is found.
@@ -1228,7 +1234,7 @@ fn decompose(
         }
         for start in (0..m).step_by(SWEEP_BLOCK) {
             let len = SWEEP_BLOCK.min(m - start);
-            let rep_at = |i: usize| (rep_off + start + i) % m;
+            let rep_at = |i: usize| cyclic_index(rep_off + start + i, m);
             sweep.den.clear();
             sweep.den.extend((0..len).map(|i| {
                 let d = f.sub(ra.x, fb.reps[rep_at(i)].x);
@@ -1874,11 +1880,15 @@ impl AddingWalk {
             a,
         }
     }
-    fn advance(&mut self, c: &OrbitCurve, table: &RhoJumps) {
-        let (jump, u) = table.jumps[partition(self.point.x)];
-        self.point = c.fast.add(self.point, jump);
-        self.a = add_r(self.a, u, c.r);
-    }
+}
+
+/// The affine probe-walk step whose denominator is folded into the first
+/// block of the probe's batch inversion: one field inversion serves both
+/// the step and the peel instead of two.
+struct PendingStep {
+    mode: StepMode,
+    den: u64,
+    inv: u64,
 }
 
 /// Process one affine probe against the large-prime table.  Both walk
@@ -1893,6 +1903,7 @@ fn collect_large_prime_probe(
     anchors: &mut FxMap<u64, Anchor>,
     den: &mut [u64],
     scratch: &mut [u64],
+    step: &mut Option<PendingStep>,
     rep: &mut LogsReport,
 ) -> bool {
     let f = &c.fast.f;
@@ -1903,11 +1914,29 @@ fn collect_large_prime_probe(
     }
     for start in (0..m).step_by(SWEEP_BLOCK) {
         let block = &fb.reps[start..(start + SWEEP_BLOCK).min(m)];
+        let len = block.len();
         for (i, q) in block.iter().enumerate() {
             let d = f.sub(pt.x, q.x);
             den[i] = if d == 0 { f.one() } else { d };
         }
-        f.batch_inv(&mut den[..block.len()], &mut scratch[..block.len()]);
+        // Fold the pending walk step's denominator into the first block so
+        // one inversion serves both the step and the peel.
+        let batch = if start == 0 {
+            if let Some(s) = step.as_ref() {
+                den[len] = s.den;
+                len + 1
+            } else {
+                len
+            }
+        } else {
+            len
+        };
+        f.batch_inv(&mut den[..batch], &mut scratch[..batch]);
+        if start == 0 {
+            if let Some(s) = step.as_mut() {
+                s.inv = den[len];
+            }
+        }
         rep.oracle_ops += block.len() as u64;
         for (i, q) in block.iter().enumerate() {
             let o = (start + i) as u32;
@@ -2026,8 +2055,8 @@ impl<'t> LargePrimeCollector<'t> {
             norm_scratch: vec![0u64; lanes],
             rows: Vec::new(),
             anchors: FxMap::default(),
-            den: vec![0u64; SWEEP_BLOCK],
-            scratch: vec![0u64; SWEEP_BLOCK],
+            den: vec![0u64; SWEEP_BLOCK + 1],
+            scratch: vec![0u64; SWEEP_BLOCK + 1],
         }
     }
 
@@ -2069,16 +2098,27 @@ impl<'t> LargePrimeCollector<'t> {
     ) {
         while self.rows.len() < want && rep.oracle_ops < opts.max_ops {
             rep.trials += 1;
-            let walk = self.walk.as_ref().expect("affine collector has one walk");
+            let (point, a) = {
+                let walk = self.walk.as_ref().expect("affine collector has one walk");
+                (walk.point, walk.a)
+            };
+            let (jump, u) = self.table.jumps[partition(point.x)];
+            let (mode, step_den) = c.fast.step_mode(point, jump);
+            let mut step = Some(PendingStep {
+                mode,
+                den: step_den,
+                inv: 0,
+            });
             let returned = collect_large_prime_probe(
                 c,
                 fb,
-                walk.point,
-                walk.a,
+                point,
+                a,
                 &mut self.rows,
                 &mut self.anchors,
                 &mut self.den,
                 &mut self.scratch,
+                &mut step,
                 rep,
             );
             if returned {
@@ -2086,10 +2126,13 @@ impl<'t> LargePrimeCollector<'t> {
                 rep.probe_ops += scalar_mul_ops(c.r);
                 rep.walk_restarts += 1;
             } else {
-                self.walk
+                let p = step.expect("pending step");
+                let walk = self
+                    .walk
                     .as_mut()
-                    .expect("affine collector has one walk")
-                    .advance(c, self.table);
+                    .expect("affine collector has one walk");
+                walk.point = c.fast.step_finish(point, jump, p.mode, p.inv);
+                walk.a = add_r(a, u, c.r);
                 rep.probe_ops += 1;
             }
         }
@@ -2126,6 +2169,7 @@ impl<'t> LargePrimeCollector<'t> {
                     &mut self.anchors,
                     &mut self.den,
                     &mut self.scratch,
+                    &mut None,
                     rep,
                 );
                 if returned {
@@ -3270,17 +3314,44 @@ fn descend_with(
     // Brent: `saved` is refreshed at every power of two, so a walk that has
     // come round to a probe it made meets it again within one lap.
     let (mut saved, mut lap, mut since) = (point, 1u64, 0u64);
-    let (mut den, mut scratch) = (vec![0u64; SWEEP_BLOCK], vec![0u64; SWEEP_BLOCK]);
+    let (mut den, mut scratch) = (
+        vec![0u64; SWEEP_BLOCK + 1],
+        vec![0u64; SWEEP_BLOCK + 1],
+    );
     'probes: while m > 0 && rep.oracle_ops < opts.max_descent_ops {
         rep.trials += 1;
+        let (jump, u) = db.jumps.jumps[partition(point.x)];
+        let (mode, step_den) = c.fast.step_mode(point, jump);
+        let mut step = Some(PendingStep {
+            mode,
+            den: step_den,
+            inv: 0,
+        });
         let (mut start, mut len) = (0, DESCENT_FIRST_BLOCK);
         while !point.infinity && start < m {
             let block = &peel[start..(start + len).min(m)];
+            let block_len = block.len();
             for (i, (p, _)) in block.iter().enumerate() {
                 let d = f.sub(point.x, p.x);
                 den[i] = if d == 0 { f.one() } else { d };
             }
-            f.batch_inv(&mut den[..block.len()], &mut scratch[..block.len()]);
+            // Fold the pending walk step's denominator into the first block.
+            let batch = if start == 0 {
+                if let Some(s) = step.as_ref() {
+                    den[block_len] = s.den;
+                    block_len + 1
+                } else {
+                    block_len
+                }
+            } else {
+                block_len
+            };
+            f.batch_inv(&mut den[..batch], &mut scratch[..batch]);
+            if start == 0 {
+                if let Some(s) = step.as_mut() {
+                    s.inv = den[block_len];
+                }
+            }
             rep.oracle_ops += block.len() as u64;
             // a + d ≡ log R, and log R is ±x_o or x_o + log D.  A plain
             // descent stops at the first hit; a recording one finishes the
@@ -3322,8 +3393,8 @@ fn descend_with(
             start += block.len();
             len = (len * 2).min(SWEEP_BLOCK);
         }
-        let (jump, u) = db.jumps.jumps[partition(point.x)];
-        point = c.fast.add(point, jump);
+        let p = step.expect("pending step");
+        point = c.fast.step_finish(point, jump, p.mode, p.inv);
         a = add_r(a, u, r);
         rep.probe_ops += 1;
         since += 1;
@@ -3948,6 +4019,22 @@ mod tests {
         // Representatives are distinct orbits.
         let xs: std::collections::HashSet<_> = fb.reps.iter().map(|p| p.x).collect();
         assert_eq!(xs.len(), fb.len());
+    }
+
+    #[test]
+    fn cyclic_index_matches_modulo_at_block_boundaries() {
+        for m in 1..=300usize {
+            for rep_off in [0, 1, m / 2, m - 1] {
+                for start in [0, 1, m / 2, m - 1] {
+                    let len = 256.min(m - start);
+                    for i in [0, 1, len / 2, len - 1].into_iter().filter(|&i| i < len) {
+                        let j = rep_off + start + i;
+                        assert!(j < 2 * m);
+                        assert_eq!(cyclic_index(j, m), j % m, "m={m} j={j}");
+                    }
+                }
+            }
+        }
     }
 
     #[test]

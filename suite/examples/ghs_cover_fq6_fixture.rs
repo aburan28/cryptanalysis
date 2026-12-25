@@ -59,6 +59,8 @@ fn main() {
                 && checks.cover_degree == 4
                 && checks.order_e_fp6 == checks.order_jac_h_fp2
                 && checks.divides
+                && checks.l_poly_available
+                && checks.weil_restriction_l_poly_matches
                 && checks.dlp_roundtrip_ok
                 && emc.coeffs_in_fp2
                 && emc.matches;

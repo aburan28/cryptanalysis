@@ -261,6 +261,29 @@ int caw_rho(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9]
     return rc;
 }
 
+int caw_rho_u256(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9],
+                 const uint64_t q[4], const ca_ffi_options *o, uint64_t x[4], ca_stats *st)
+{
+    ca_clear_error();
+    ca_welem b, t;
+    int rc = wsolve_setup(ctx, base, target, &b, &t);
+    if (rc != CA_OK) return rc;
+    ca_u256 qq = load4(q);
+    ca_rho_params p;
+    ca_rho_params_default(&p);
+    if (o) {
+        p.r = o->rho_r;
+        p.dp_bits = o->rho_dp_bits;
+        p.walks_per_thread = o->rho_walks_per_thread;
+        p.seed = o->seed;
+        p.max_ops = o->max_ops;
+    }
+    ca_u256 xx;
+    rc = ca_wrho_solve_u256(&ctx->g, &b, &t, &qq, &p, &xx, st);
+    if (rc == CA_OK) put(x, &xx);
+    return rc;
+}
+
 int caw_dlog(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9],
              const ca_ffi_options *o, uint64_t x[4], ca_stats *st)
 {
