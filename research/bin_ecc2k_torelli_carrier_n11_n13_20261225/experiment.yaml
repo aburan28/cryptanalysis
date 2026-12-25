@@ -1,5 +1,9 @@
 # Experiment Spec: BIN-ECC2K-TORELLI-CARRIER-N11-N13-20261225
 # Resolving open_next_step atlas lead LEAD-ICB-ecc2k130-jacobian-carrier (H-FROB-f3d248, IDEA-20261002-8f26ce, KR-IC-a4dd54, KR-IC-5ea2f8)
+# Implementation Commit: 19e422acf26164c342966321cd8a83d60aa4a487
+# Otto Audit Status: accept (score 8550000, 4 entries, head sha256:d3b096d15653290da3122b0b00f86d8eb2a0447983c5ccb357de420d585e7499) [pcc:unverified]
+# Lean 4 Verification: 45 theorems (0 sorry) in research/bin_ecc2k_torelli_carrier_n11_n13_20261225/lean/Ecc2kTorelliCarrier.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_CONFIRMED_RARITY (falsifier_triggered=false, Panel 1 exact 1536/1536 hyp7 carriers + 16/24 random hyp7 hits + 0/282144 early-exit FNs, Panel 2 0/8400000 faithful hyperelliptic carriers [CP95<=3.74e-7 exact, <=7.49e-6 excess], Panel 3 0/150000 non-hyperelliptic trigonal carriers [CP95<=2.00e-5], runtime 2.505s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-BIN-ECC2K-TORELLI-CARRIER-001
 version: 1
@@ -66,14 +70,18 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/bin-ecc2k-torelli-carrier-n11-n13-20261225
-  commit: PENDING
+  commit: 19e422acf26164c342966321cd8a83d60aa4a487
   frozen:
     - path: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/PROTOCOL.md
-      sha256: PENDING
+      sha256: 9e7fdf52795a32a2c6246d2d0ceeff8642e747ac24264d485c26d11b01e0df1e
     - path: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/PREDICTIONS.md
-      sha256: PENDING
+      sha256: fd1a7fc7b15f2beac477d82fc96ecb769fe211cb98028ef6acdf56d75fe9678d
     - path: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/SEEDS.json
-      sha256: PENDING
+      sha256: 96bb1e5c559cf44bd7bb47ad62c3ad9e0d389fd1dc3793acd16134da789b3bd3
+    - path: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/native/Cargo.toml
+      sha256: df5cfbb8754f26425b97fb1579324ae129fd438ab68c54ee09de0c6e25f18b4f
+    - path: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/lean/Ecc2kTorelliCarrier.lean
+      sha256: a0c779a8bd582e18244d2a284d32d4536dd42b3a48fbdb276f76e7e7e846875a
 paths:
   root: research/bin_ecc2k_torelli_carrier_n11_n13_20261225
   out: research/bin_ecc2k_torelli_carrier_n11_n13_20261225/results

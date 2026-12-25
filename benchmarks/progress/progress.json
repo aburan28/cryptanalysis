@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1525Z-bin-ecc2k-torelli-carrier-n11-n13-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -5473,6 +5473,121 @@
       ],
       "problem": "ic:bench-cell-wall-phase3",
       "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 45.0,
+      "latest": 45.0,
+      "latest_derived": {},
+      "metric": "lean4_theorems",
+      "points": [
+        {
+          "commit": "19e422acf261",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 45,
+          "record": "20261225T1525Z-bin-ecc2k-torelli-carrier-n11-n13-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_CONFIRMED_RARITY for LEAD-ICB-ecc2k130-jacobian-carrier: exact 1536/1536 hyp7 + 16/24 random hyp7 + 0/282144 early-exit FNs; 0/8.4M faithful hyperelliptic and 0/150k non-hyperelliptic trigonal carriers at n=11,13 in 2.505s; 45 zero-sorry Lean 4 theorems.",
+          "value": 45.0
+        }
+      ],
+      "problem": "ic:ecc2k-torelli-carrier-n11-n13",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 3072.0,
+      "latest": 3072.0,
+      "latest_derived": {},
+      "metric": "panel1_hyp7_exhaustive_carriers",
+      "points": [
+        {
+          "commit": "19e422acf261",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 25165824,
+          "record": "20261225T1525Z-bin-ecc2k-torelli-carrier-n11-n13-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_CONFIRMED_RARITY for LEAD-ICB-ecc2k130-jacobian-carrier: exact 1536/1536 hyp7 + 16/24 random hyp7 + 0/282144 early-exit FNs; 0/8.4M faithful hyperelliptic and 0/150k non-hyperelliptic trigonal carriers at n=11,13 in 2.505s; 45 zero-sorry Lean 4 theorems.",
+          "value": 3072.0
+        }
+      ],
+      "problem": "ic:ecc2k-torelli-carrier-n11-n13",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 40.0,
+      "latest": 40.0,
+      "latest_derived": {},
+      "metric": "panel1_hyp7_random_hits",
+      "points": [
+        {
+          "commit": "19e422acf261",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 262144,
+          "record": "20261225T1525Z-bin-ecc2k-torelli-carrier-n11-n13-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_CONFIRMED_RARITY for LEAD-ICB-ecc2k130-jacobian-carrier: exact 1536/1536 hyp7 + 16/24 random hyp7 + 0/282144 early-exit FNs; 0/8.4M faithful hyperelliptic and 0/150k non-hyperelliptic trigonal carriers at n=11,13 in 2.505s; 45 zero-sorry Lean 4 theorems.",
+          "value": 40.0
+        }
+      ],
+      "problem": "ic:ecc2k-torelli-carrier-n11-n13",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel2_faithful_hyper_carriers",
+      "points": [
+        {
+          "commit": "19e422acf261",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 8400000,
+          "record": "20261225T1525Z-bin-ecc2k-torelli-carrier-n11-n13-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_CONFIRMED_RARITY for LEAD-ICB-ecc2k130-jacobian-carrier: exact 1536/1536 hyp7 + 16/24 random hyp7 + 0/282144 early-exit FNs; 0/8.4M faithful hyperelliptic and 0/150k non-hyperelliptic trigonal carriers at n=11,13 in 2.505s; 45 zero-sorry Lean 4 theorems.",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:ecc2k-torelli-carrier-n11-n13",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel3_faithful_trigonal_carriers",
+      "points": [
+        {
+          "commit": "19e422acf261",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 150000,
+          "record": "20261225T1525Z-bin-ecc2k-torelli-carrier-n11-n13-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_CONFIRMED_RARITY for LEAD-ICB-ecc2k130-jacobian-carrier: exact 1536/1536 hyp7 + 16/24 random hyp7 + 0/282144 early-exit FNs; 0/8.4M faithful hyperelliptic and 0/150k non-hyperelliptic trigonal carriers at n=11,13 in 2.505s; 45 zero-sorry Lean 4 theorems.",
+          "value": 0.0
+        }
+      ],
+      "problem": "ic:ecc2k-torelli-carrier-n11-n13",
+      "unit": "count"
     },
     {
       "better": "lower",
