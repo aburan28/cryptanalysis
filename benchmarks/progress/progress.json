@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261217T0816Z-zhang-stage-b-crt",
+  "latest_record": "20261225T1447Z-sigma-geom512-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 103,
+    "measured": 104,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -9564,6 +9564,75 @@
       ],
       "problem": "ic:relation-phase-threads",
       "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0397,
+      "latest": 1.0397,
+      "latest_derived": {},
+      "metric": "sigma_walk_geometry_speedup",
+      "points": [
+        {
+          "commit": "243979d534d5",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 3,
+          "record": "20261225T1447Z-sigma-geom512-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ECC2K-130 IC sigma-walk kernel: 512x1 block geometry beats the campaign fleet's 2x256 preset by +3.97% median (2454.0 -> 2551.5 M it/s, 3 interleaved pairs on RTX PRO 6000 Max-Q under identical load; every pair positive). Points identical (sorted DP-record set hashes, both devices), hosttest 2862 checks + 48/48 known answers, health 10,209,264 reports fault-free with 88/88 golden-model re-walks. Shipped as the new Makefile sigma preset; CHAIN_FIRST/unroll2/prefetch variants measured neutral or negative and not shipped. CPU chain (ca-icx) re-profiled with perf on rustc 1.101.0: floor verdict of ticks 193-200 confirmed, no increment.",
+          "value": 1.0397
+        }
+      ],
+      "problem": "kernel:ecc2k130_sigma_walk",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 2454000000.0,
+      "latest": 2454000000.0,
+      "latest_derived": {},
+      "metric": "sigma_walk_throughput_baseline",
+      "points": [
+        {
+          "commit": "243979d534d5",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 3,
+          "record": "20261225T1447Z-sigma-geom512-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ECC2K-130 IC sigma-walk kernel: 512x1 block geometry beats the campaign fleet's 2x256 preset by +3.97% median (2454.0 -> 2551.5 M it/s, 3 interleaved pairs on RTX PRO 6000 Max-Q under identical load; every pair positive). Points identical (sorted DP-record set hashes, both devices), hosttest 2862 checks + 48/48 known answers, health 10,209,264 reports fault-free with 88/88 golden-model re-walks. Shipped as the new Makefile sigma preset; CHAIN_FIRST/unroll2/prefetch variants measured neutral or negative and not shipped. CPU chain (ca-icx) re-profiled with perf on rustc 1.101.0: floor verdict of ticks 193-200 confirmed, no increment.",
+          "value": 2454000000.0
+        }
+      ],
+      "problem": "kernel:ecc2k130_sigma_walk",
+      "unit": "ops_per_s"
+    },
+    {
+      "better": "higher",
+      "first": 2551500000.0,
+      "latest": 2551500000.0,
+      "latest_derived": {},
+      "metric": "sigma_walk_throughput_geom512",
+      "points": [
+        {
+          "commit": "243979d534d5",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 3,
+          "record": "20261225T1447Z-sigma-geom512-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ECC2K-130 IC sigma-walk kernel: 512x1 block geometry beats the campaign fleet's 2x256 preset by +3.97% median (2454.0 -> 2551.5 M it/s, 3 interleaved pairs on RTX PRO 6000 Max-Q under identical load; every pair positive). Points identical (sorted DP-record set hashes, both devices), hosttest 2862 checks + 48/48 known answers, health 10,209,264 reports fault-free with 88/88 golden-model re-walks. Shipped as the new Makefile sigma preset; CHAIN_FIRST/unroll2/prefetch variants measured neutral or negative and not shipped. CPU chain (ca-icx) re-profiled with perf on rustc 1.101.0: floor verdict of ticks 193-200 confirmed, no increment.",
+          "value": 2551500000.0
+        }
+      ],
+      "problem": "kernel:ecc2k130_sigma_walk",
+      "unit": "ops_per_s"
     },
     {
       "better": "higher",
