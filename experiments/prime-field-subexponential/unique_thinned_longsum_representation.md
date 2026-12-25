@@ -907,7 +907,7 @@ enumeration fits a subexponential budget. Its combinatorial number
 of colored full tuples is about `H^t`, far above `N`; uniqueness is
 intentionally abandoned. This restores the candidate-count budget,
 not an algorithm: the lists' sums may collide or correlate, and
-and an exact nested additive filtration of index `H` is absent on a
+an exact nested additive filtration of index `H` is absent on a
 prime-order Jacobian subgroup. A coordinate-aware controlled-carry
 filter would need proved closure, retained-list concentration,
 target success, and charged setup. [pcc:unverified]
@@ -949,6 +949,53 @@ filter** with controlled carry or another verifiable closure law,
 plus its full setup and pair-enumeration cost, would be the needed
 oracle. This screens the naive hash replacement; it does not rule
 out a geometric approximate filtration. [pcc:unverified]
+
+The failure of a random bucket has an exact sumset form. Let
+`A subset J(F_p)` include each class independently with probability
+`1/H`, where `H=p^o(1)` and `N=#J=p^(g+o(1))`. For a fixed target
+`x`, the involution `a -> x-a` partitions all but at most
+`#J[2]<=2^(2g)` elements into disjoint pairs. Each pair lies wholly
+in `A` with probability `1/H^2`, independently across pairs.
+Therefore
+
+`Pr(x notin A+A) <= exp(-(N-2^(2g))/(2H^2))`.
+
+A union bound over `N` targets gives `A+A=J(F_p)` with probability
+`1-o(1)`. A random hash bucket of subexponential index has maximal
+sumset, so it cannot act as a controlled-carry region for later
+merges. This is a statement about independent random buckets; a
+structured coordinate bucket could behave differently.
+[pcc:unverified]
+
+The earlier projective degree/point bound also constrains an exact
+**algebraic** bucket. If a bucket `A` has at least `c*N/H` classes
+for fixed `c>0` and is contained in the zero set on `J` of a
+nonzero degree-`d` polynomial in the fixed `3 Theta` embedding,
+then `c*N/H <= O_g(d*p^(g-1))`, hence
+`d=Omega_g(p/H)=p^(1-o(1))`. The same applies to each nonzero
+equation in a conjunction defining `A`. This rules out
+bounded-degree equations for a subexponential-index bucket, but
+does not rule out high-degree compact circuits, coordinate
+inequalities, or other efficiently evaluable predicates.
+[pcc:unverified]
+
+The obvious prime-order controlled-carry bucket is circular. Let
+`G` generate a cyclic subgroup of known prime order `N`, and write
+`P=[d]G` with `0<=d<N`. The label
+`h(P)=floor(H*d/N)` partitions discrete logs into `H` intervals;
+adding two labels has only the usual bounded integer carry. But an
+oracle evaluating `h` on arbitrary group inputs already recovers
+`d` in `O(log N)` oracle calls. The first label confines `d` to an
+interval of length at most `ceil(N/H)`. For each subsequent query
+`h(P+[k]G)`, choose known `k` to move one bucket boundary to the
+midpoint of the current candidate interval. Because the interval
+is at most one bucket wide and `N/H->infinity`, its two halves give
+different labels and no other boundary lies inside. Repeating
+halves the interval until one integer remains. Thus a
+`p^o(1)`-time implementation of these exact discrete-log buckets
+would itself be a `p^o(1)` DLP algorithm. This does not exclude a
+different approximate filtration derived directly from curve
+coordinates. [pcc:unverified]
 
 An alternative **high-multiplicity oracle** avoids colorings. In the
 oriented point chart with affine coordinates `s in F_p^n`, put
