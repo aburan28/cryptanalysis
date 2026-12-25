@@ -4,15 +4,21 @@ name: CT200 exact-public48 Rust release typecheck (NO BENCHMARK)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct200-public48-native-typecheck.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct192-public48-norm/**'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT200_NATIVE_TYPECHECK_PROTOCOL.md'
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   native-typecheck-only:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 15
     steps:
       - name: Exact source HEAD checkout, no merge-ref substitution
@@ -135,12 +141,13 @@ jobs:
           rustfmt --edition 2021 --emit stdout "$d/derived/lib.rs" >/dev/null
           rustfmt --edition 2021 --emit stdout "$d/src/main.rs" >/dev/null
           sha256sum "$d/derived/lib.rs" "$d/src/main.rs" | tee ct200-evidence/new-source-sha256.txt
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
       - name: Actual Rust 1.99.1 release SEMANTIC TYPECHECK, no binary execution
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal
-          rustup default 1.99.1
           { rustc -Vv; cargo -V; } | tee ct200-evidence/rust-toolchain.txt
           d=experiments/chained-transfer-public-target/primitive-pricing-01/ct192-public48-norm
           timeout 360s cargo check --release --manifest-path "$d/Cargo.toml" \
@@ -153,4 +160,4 @@ jobs:
         with:
           name: ct200-public48-typecheck-source-and-failure
           path: ct200-evidence/
-          retention-days: 30
+          retention-days: 7

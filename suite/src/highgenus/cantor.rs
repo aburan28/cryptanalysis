@@ -64,6 +64,10 @@ pub struct HyperellipticCurve {
     /// field operations and time of the per-trial smoothness test change.
     /// Off by default.
     fast_smooth: Cell<bool>,
+    /// Exact staged smoothness test (`--staged-smooth`, G8-R): uses
+    /// [`Poly::is_smooth_staged`] with squarefree fast-path and early
+    /// irreducibility rejection. Off by default.
+    staged_smooth: Cell<bool>,
     /// Use the explicit genus-3 addition and doubling formulas
     /// ([`super::explicit_add`]) for the generic weight-3 case of
     /// `y² = f(x)`, `deg f = 7`, `h = 0`, instead of generic Cantor
@@ -155,6 +159,7 @@ impl HyperellipticCurve {
             ops: Cell::new(0),
             fast_places: Cell::new(false),
             fast_smooth: Cell::new(false),
+            staged_smooth: Cell::new(false),
             explicit_add: Cell::new(false),
             explicit_fallbacks: Cell::new(0),
         })
@@ -268,6 +273,17 @@ impl HyperellipticCurve {
     /// path to [`Poly::is_1_smooth_fast`] (see [`Self::fast_smooth_applies`]).
     pub fn set_fast_smooth(&self, on: bool) {
         self.fast_smooth.set(on);
+    }
+
+    /// Switch the per-trial smoothness test to [`Poly::is_smooth_staged`]
+    /// (`--staged-smooth`, G8-R).
+    pub fn set_staged_smooth(&self, on: bool) {
+        self.staged_smooth.set(on);
+    }
+
+    /// Whether the exact staged smoothness test is enabled.
+    pub fn staged_smooth_enabled(&self) -> bool {
+        self.staged_smooth.get()
     }
 
     /// Whether the fast `1`-smoothness test is on and applies to this curve:

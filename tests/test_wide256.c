@@ -435,6 +435,86 @@ static void test_rho_subgroup(void)
     }
 }
 
+/* ---- rho with 256-bit scalar arithmetic (stepping-stone scale) ------------ */
+
+/* fp-j0-b80 from the challenge corpus (challenges/ecc/curves/fp-j0-b80.json):
+ * y^2 = x^3 + 1 over the 80-bit prime 0x80000000000000e7e4ef, 32-bit prime
+ * subgroup 0xd45d87bf, published generator and target, known log 0x13da.
+ * p >= 2^64 forces the two-limb wide field arithmetic while the small order
+ * keeps the walk short. */
+static void test_rho_u256(void)
+{
+    ca_u256 p = U("0x80000000000000e7e4ef");
+    ca_u256 a, b, q, cof;
+    ca_u256_from_u64(&a, 0);
+    ca_u256_from_u64(&b, 1);
+    q = U("0xd45d87bf");
+    ca_u256_from_u64(&cof, UINT64_C(0x9a4cd4da9d44));
+    ca_wgroup g;
+    CHECK(ca_wgroup_ec_init(&g, &p, &a, &b, &q) == CA_OK);
+    g.cofactor = cof;
+    const uint64_t gw[CA_WELEM_WORDS] = {0xe96ced26c67e4fc4ULL, 0x2d63ULL, 0, 0,
+                                         0x92280f3b60fba508ULL, 0xd36ULL, 0, 0, 0};
+    const uint64_t tw[CA_WELEM_WORDS] = {0xc808c27f1f1075a9ULL, 0x7e28ULL, 0, 0,
+                                         0xff317da8f25e2c15ULL, 0x7303ULL, 0, 0, 0};
+    ca_welem G, T;
+    CHECK(ca_wgroup_encode(&g, &G, gw) == 1);
+    CHECK(ca_wgroup_encode(&g, &T, tw) == 1);
+    /* the published subgroup order really annihilates the published generator */
+    ca_welem inf;
+    ca_wgroup_identity(&g, &inf);
+    ca_welem nG;
+    ca_wgroup_mul(&g, &nG, &G, &q);
+    CHECK(ca_wgroup_equal(&g, &nG, &inf));
+    ca_rho_params rp;
+    ca_rho_params_default(&rp);
+    rp.seed = 0x1234;
+    ca_u256 x;
+    ca_stats st = {0};
+    double t0 = ca_now();
+    CHECK(ca_wrho_solve_u256(&g, &G, &T, &q, &rp, &x, &st) == CA_OK);
+    CHECK_EQ_U64(x.w[0], 0x13da);
+    CHECK_EQ_U64(x.w[1], 0);
+    printf("u256 rho on fp-j0-b80 (q ~ 2^31.9): %.2f sqrt(q) ops in %.2fs\n",
+           (double)st.group_ops / sqrt((double)0xd45d87bf), ca_now() - t0);
+}
+
+/* ecdlp.live curve125 (public challenge curve: the CFRG NUMS Montgomery
+ * v^2 = u^3 + 163634 u^2 + u over p = 2^125 - 9 in short Weierstrass form,
+ * cofactor 4, 123-bit prime subgroup).  A full solve costs about
+ * 1.25 sqrt(q) ~ 2^61.6 steps and belongs to the GPU driver, so this caps
+ * the walk: it checks the u256 machinery runs at the challenge scale (u256
+ * scalar arithmetic, walk starts, batched additions, DP table) and stops at
+ * the requested operation limit. */
+static void test_rho_u256_curve125_capped(void)
+{
+    ca_u256 p = U("0x1ffffffffffffffffffffffffffffff7");
+    ca_u256 a = U("0x15555555555555555555555341571e0f");
+    ca_u256 b = U("0x0f684bda12f684bda1308f79f3c0fd9b");
+    ca_u256 q = U("0x07fffffffffffffff86372349fbba0eb");
+    ca_wgroup g;
+    CHECK(ca_wgroup_ec_init(&g, &p, &a, &b, &q) == CA_OK);
+    ca_u256_from_u64(&g.cofactor, 4);
+    const uint64_t gw[CA_WELEM_WORDS] = {0x5555555555562a79ULL, 0x1555555555555555ULL, 0, 0,
+                                         0x4c6bca2f90249a7eULL, 0xb976324a6df18efULL, 0, 0, 0};
+    ca_welem G;
+    CHECK(ca_wgroup_encode(&g, &G, gw) == 1);
+    /* a known-scalar target keeps the test independent of the day's beacon */
+    ca_u256 k = U("0x0123456789abcdef0123456789abcdef");
+    ca_welem T;
+    ca_wgroup_mul(&g, &T, &G, &k);
+    ca_rho_params rp;
+    ca_rho_params_default(&rp);
+    rp.seed = 7;
+    rp.max_ops = UINT64_C(1) << 22;
+    ca_u256 x;
+    ca_stats st = {0};
+    CHECK(ca_wrho_solve_u256(&g, &G, &T, &q, &rp, &x, &st) == CA_ERR_LIMIT);
+    CHECK(st.group_ops >= (UINT64_C(1) << 22));
+    printf("u256 rho at curve125 scale: %llu ops before the cap\n",
+           (unsigned long long)st.group_ops);
+}
+
 /* ---- refusals ------------------------------------------------------------------ */
 
 static void test_refusals(void)
@@ -470,6 +550,8 @@ int main(void)
     test_supersingular_full();
     test_intervals();
     test_rho_subgroup();
+    test_rho_u256();
+    test_rho_u256_curve125_capped();
     test_refusals();
     TEST_MAIN_END();
 }

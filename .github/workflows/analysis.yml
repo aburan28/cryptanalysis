@@ -26,7 +26,7 @@ jobs:
   # --------------------------------------------------------- clang-tidy ----
   clang-tidy:
     name: clang-tidy
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
@@ -37,8 +37,8 @@ jobs:
         # package), so tolerate a failing third-party repo on update and let
         # the install be the real gate.
         run: |
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends clang-tidy
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends clang-tidy
 
       - name: Generate the compilation database
         run: |
@@ -53,7 +53,7 @@ jobs:
   # ----------------------------------------------------------- cppcheck ----
   cppcheck:
     name: cppcheck
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -61,8 +61,8 @@ jobs:
       - name: Install cppcheck
         # See the clang-tidy job: a flaky bundled apt repo must not fail update.
         run: |
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends cppcheck
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends cppcheck
 
       - name: Run cppcheck
         # ca_modarith.h is a hash-pinned source of the PQC assay
@@ -80,7 +80,7 @@ jobs:
   # ------------------------------------------------------- gcc analyzer ----
   gcc-analyzer:
     name: gcc -fanalyzer
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
@@ -98,7 +98,7 @@ jobs:
   # ------------------------------------------------------------- format ----
   format:
     name: clang-format (changed lines)
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -108,8 +108,8 @@ jobs:
 
       - name: Install clang-format
         run: |
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends clang-format
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends clang-format
 
       - name: Check the lines this change touches
         # Only the touched lines, not the whole tree: the sources predate
@@ -153,15 +153,15 @@ jobs:
   # --------------------------------------------------------- shell + yml ----
   lint-scripts:
     name: shellcheck + actionlint
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 
       - name: shellcheck
         run: |
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends shellcheck
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends shellcheck
           shellcheck scripts/*.sh deploy/*/*.sh usecases/ecc2k130/deploy/helm/check.sh
           python3 -m unittest discover -s tests -p test_checkpoint_quoting.py -v
 
@@ -178,15 +178,15 @@ jobs:
   # ----------------------------------------------------------- coverage ----
   coverage:
     name: coverage
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
       - name: Install gcovr
         run: |
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends gcovr
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends gcovr
 
       - name: Build instrumented and run the suite
         run: |
@@ -230,4 +230,4 @@ jobs:
           name: coverage
           path: coverage-html/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7

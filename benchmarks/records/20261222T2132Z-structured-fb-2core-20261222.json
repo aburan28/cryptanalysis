@@ -1,0 +1,118 @@
+{
+  "branch": "research/prime-structured-fb-2core-20261222",
+  "closed_utc": "2026-12-22T21:33:15+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd research/prime_field_structured_fb_2core_20261222/native && ./target/release/structured-fb-2core"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T21:32:56+00:00",
+      "wall_s": 19.187
+    }
+  ],
+  "commit": "dd682a2f1e1bc5719ea6fe7213e3f298328963c8",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T21:32:56+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_structured_fb_2core_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2132Z-structured-fb-2core-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p20_fb_scalar_ap_yield_ratio_a",
+      "note": "Stream A p=20 K=128 vs fb_random [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0391
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p20_fb_scalar_ap_yield_ratio_ap",
+      "note": "Stream A' p=20 K=128 vs fb_random [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0301
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p20_fb_random_ops30_a",
+      "note": "ops30=ceil(total_fp_ops/30), Stream A p=20 K=128 [pcc:unverified]",
+      "reference": 3999.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 45843.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p20_fb_random_ops30_ap",
+      "note": "ops30=ceil(total_fp_ops/30), Stream A' p=20 K=128 [pcc:unverified]",
+      "reference": 3071.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 46582.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p20_planted_control_yield_ratio_a",
+      "note": "Positive control Stream A vs fb_random [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 12.2344
+    }
+  ],
+  "problem": "ecdlp:structured-fb-2core",
+  "raw": [
+    {
+      "bytes": 15883,
+      "path": "research/prime_field_structured_fb_2core_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f7/f790f855a13cf04f87452a10ab5f2800ae66f337c3bc5563e95e6ff9a9658188",
+      "sha256": "f790f855a13cf04f87452a10ab5f2800ae66f337c3bc5563e95e6ff9a9658188",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_structured_fb_2core_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_structured_fb_2core_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "structured-fb-2core-20261222",
+  "status": "measured",
+  "summary": "H0_NOT_REJECTED across 576/576 verified solves in 19.9756s; fb_scalar_ap drops m=2 yield to 0.0391x/0.0301x of fb_random at p=20 bits; fb_x_window and fb_doubling_chain match fb_random; control_planted_linear passed; rho W=16 is 11.46x-16.79x cheaper in ops30 [pcc:unverified]",
+  "validation": null
+}
