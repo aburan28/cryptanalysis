@@ -69,3 +69,20 @@ matched signed-Frobenius Pollard-rho speedup. No public-target relation,
 ECC2K-130 scalar or `p^{o(1)}` algorithm was obtained. The next test
 must target the algebraic search structure or target coupling, not just
 raise the conflict budget without evidence. [pcc:unverified]
+
+## Repository checks
+
+The Rust 1.88 release [ca-icx build](ca-icx-build.receipt.json) passed
+after the frozen queries in 364.858 s wall, 929.079 s child user,
+32.127 s child system and 4,035,724 KB peak RSS. Its receipt SHA-256
+is `4fc3804c4d7a39f8fe3c1ab2791f98c21088bddce65ac4cde4c7d2ed4c5b0bda`.
+The required [whole-suite Clippy](clippy.receipt.json) exited 101 after
+105.220 s on 167 existing library diagnostics, with none in the changed
+SAT or three-leaf module; lint stopped before the example. Its complete
+log remains under `.resume/xor-batch32-qa/`, SHA-256
+`c0ef27bad9803b85e2c69a17871422ca05da2b781a59888a8cf2b44657075b2e`.
+The receipt SHA-256 is
+`48887e2ecfa459b409760d1f0825bfa4f32b9573b496ef8a6f8af2189083bdde`.
+The research and artifact prepush gates passed. These checks add
+470.078 s wall and 1,779 committed bytes to the costs above, without
+changing the target outcomes. [pcc:unverified]
