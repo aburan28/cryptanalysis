@@ -1478,7 +1478,9 @@ mod tests {
             128 => {
                 encode_projected_five_union_s3_masked_karatsuba128(&kc, &target, 5, adjacent_mask)
             }
-            134 => encode_projected_five_union_s3_correlated_source(&kc, &target, 5, adjacent_mask),
+            134 | 135 => {
+                encode_projected_five_union_s3_correlated_source(&kc, &target, 5, adjacent_mask)
+            }
             129 => encode_projected_five_union_s3_lazy_first_bridge(&kc, &target, 5, adjacent_mask),
             130 => encode_projected_five_union_s3_lazy_three_leaf_bridge(
                 &kc,
@@ -1505,6 +1507,9 @@ mod tests {
                 "union_short_xor_lowering rows={rows} clauses={clauses} conversion_s={:.3}",
                 conversion_started.elapsed().as_secs_f64()
             );
+        }
+        if backend == 135 {
+            encoding.solver.set_xor_local_propagation();
         }
         eprintln!(
             "union_circuit vars={} clauses={} xors={} build_s={:.3}",
@@ -1593,7 +1598,7 @@ mod tests {
                 5,
                 adjacent_mask,
             ),
-            134 => encode_projected_five_union_s3_correlated_source(
+            134 | 135 => encode_projected_five_union_s3_correlated_source(
                 &kc,
                 &wrong_target,
                 5,
@@ -1634,6 +1639,9 @@ mod tests {
         .unwrap();
         if lower_short_xors {
             wrong.solver.lower_short_xors_to_cnf(4).unwrap();
+        }
+        if backend == 135 {
+            wrong.solver.set_xor_local_propagation();
         }
         fixed(&mut wrong);
         if batch32 {
@@ -1761,6 +1769,11 @@ mod tests {
             );
         }
         fixed_witness_control(true, [false, true, false, true, false], 134);
+    }
+
+    #[test]
+    fn exact_union_five_s3_event_xor_fixed_witness_replays() {
+        fixed_witness_control(true, [false, true, false, true, false], 135);
     }
 
     #[test]
