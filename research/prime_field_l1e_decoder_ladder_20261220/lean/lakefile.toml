@@ -1,0 +1,6 @@
+name = "fft_decoder"
+version = "0.1.0"
+defaultTargets = ["FftDecoder"]
+
+[[lean_lib]]
+name = "FftDecoder"

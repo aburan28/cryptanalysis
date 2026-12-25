@@ -1,0 +1,7 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "REPORT.pdf": {"sha256": "c0c5a5839a0375c74c1569ad8cd0591990a519e4bdbb66c185615897f2b7199a", "bytes": 104313, "store": "gcs"},
+  "pullback_gate.png": {"sha256": "2ab2bb97eb231c2c7c8a9ff9dbcd1cd491f4b144d049f35047de01241596b09e", "bytes": 95459, "store": "gcs"}
+ }
+}

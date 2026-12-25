@@ -1,0 +1,10 @@
+ℹ [2/3] Built D3TangentPullback (5.2s)
+info: D3TangentPullback.lean:136:0: 'D3TangentPullback.pushforward_append' depends on axioms: [propext]
+info: D3TangentPullback.lean:137:0: 'D3TangentPullback.dlogSum_append' depends on axioms: [propext]
+info: D3TangentPullback.lean:138:0: 'D3TangentPullback.pushforwardDlog_append' depends on axioms: [propext]
+info: D3TangentPullback.lean:139:0: 'D3TangentPullback.pushforwardDlog_eq_sum' depends on axioms: [propext]
+info: D3TangentPullback.lean:140:0: 'D3TangentPullback.pushforward_galois_invariant' does not depend on any axioms
+info: D3TangentPullback.lean:141:0: 'D3TangentPullback.relation_preserved_mod_r' depends on axioms: [propext]
+info: D3TangentPullback.lean:142:0: 'D3TangentPullback.cofactor_scales_relation_mod_r' depends on axioms: [propext]
+info: D3TangentPullback.lean:143:0: 'D3TangentPullback.blind_recovery_mod_r' depends on axioms: [propext, Quot.sound]
+Build completed successfully (3 jobs).

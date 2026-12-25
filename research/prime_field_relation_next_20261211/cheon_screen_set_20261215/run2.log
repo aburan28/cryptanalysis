@@ -1,0 +1,5 @@
+Command: exp compute -- ./suite/target/release/cheon-screen-set-replay --input research/prime_field_relation_next_20261211/cheon_screen_set_20261215/input.json --output /var/tmp/opencode/screenset-run2.json
+Date (UTC): 2026-12-16 (sequential after run1; completed 09:43:35 -0800)
+Wall: ~53 s
+Exit: 0 (all hard controls passed)
+Output SHA-256: fb8c9e7e17bb147e8926b01bf9542c881de7a44a8be60ce92e9537076b83c616 (byte-identical to run1)

@@ -1,0 +1,5 @@
+# Persistent negative-results ledger
+
+| Date | Mechanism | Evidence class | Exact failure term | Scope |
+|---|---|---|---|---|
+| 2026-12-22 | Native-field additive x-coordinate character: retain a six-sum only if `sum x(P_i) mod p == x(sum P_i)` | Scoped negative; 64 frozen toy arms, 16 natural same-Q cold 3+3/rho log recoveries and independent arithmetic replay | An x-only character on an odd-prime-order group is necessarily trivial, so the nontrivial checksum is not sound. For an arm with `T` retained full points, the exact uniform shifted-source yield is `T/r`, expected independent probes `r/T` (infinite for `T=0`); 44/64 arms had `T=0`. The implemented explicit all-multiset screen additionally costs `Theta(B^6)=Theta(r)` at `B=Theta(r^(1/6))`, while direct 3+3 lookup costs `Theta(B^3)=Theta(r^(1/2))` entries. | The finite retention counts are toy-only and do not prove an asymptotic `T` law. This excludes this checksum and explicit enumeration architecture, not all nonhomomorphic coordinate circuits or implicit decomposition oracles. See `REPORT.md`. [pcc:unverified] |

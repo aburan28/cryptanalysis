@@ -1,0 +1,188 @@
+{
+  "branch": "research/prime-m7-asym-split-20261222",
+  "closed_utc": "2026-12-22T22:35:29+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import json; d=json.load(open('research/prime_field_m7_asym_split_20261222/results/measurements.json')); assert d['verified_solves']==d['total_solves']==192"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T22:35:28+00:00",
+      "wall_s": 0.016
+    }
+  ],
+  "commit": "c7c8729e69f491cf9fbf1f2c9a4efa4668b86703",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T22:35:19+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2235Z-m7-asym-split-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "m5_asym_3_2_p26_mean_wall_s",
+      "note": "Stream A+A' p=67108879 (26b) mean total wall_s [pcc:unverified]",
+      "reference": 0.000736,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.006207
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "m6_asym_4_2_p26_mean_wall_s",
+      "note": "Stream A+A' p=67108879 (26b) mean total wall_s [pcc:unverified]",
+      "reference": 0.000736,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.006243
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "m7_asym_4_3_p26_mean_wall_s",
+      "note": "Stream A+A' p=67108879 (26b) mean total wall_s [pcc:unverified]",
+      "reference": 0.000736,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.018533
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "rho_w16_p26_mean_wall_s",
+      "note": "Stream A+A' p=67108879 (26b) mean total wall_s [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.000736
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "m5_asym_3_2_p26_mean_ops30",
+      "note": "Stream A+A' p=67108879 (26b) mean ops30 (inv_w=30) [pcc:unverified]",
+      "reference": 133410.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 1889191.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "m6_asym_4_2_p26_mean_ops30",
+      "note": "Stream A+A' p=67108879 (26b) mean ops30 (inv_w=30) [pcc:unverified]",
+      "reference": 133410.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 1768392.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "m7_asym_4_3_p26_mean_ops30",
+      "note": "Stream A+A' p=67108879 (26b) mean ops30 (inv_w=30) [pcc:unverified]",
+      "reference": 133410.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 5686836.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "m5_asym_3_2_p26_table_bytes",
+      "note": "table_bytes_est at p=67108879 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 2264248.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "m6_asym_4_2_p26_table_bytes",
+      "note": "table_bytes_est at p=67108879 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 3620416.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "m7_asym_4_3_p26_table_bytes",
+      "note": "table_bytes_est at p=67108879 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 733888.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 192,
+      "name": "verified_solves",
+      "note": "192/192 verified [x]G == Q [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 192.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-asymmetric-split",
+  "raw": [
+    {
+      "bytes": 80646,
+      "path": "research/prime_field_m7_asym_split_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/de/de30bc3fb72dcd41e59de02235fdaa65d9dfdf728e1204363be3eb0a8998cb34",
+      "sha256": "de30bc3fb72dcd41e59de02235fdaa65d9dfdf728e1204363be3eb0a8998cb34",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_m7_asym_split_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_m7_asym_split_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m7-asym-split-20261222",
+  "status": "measured",
+  "summary": "M7-ASYMMETRIC-SPLIT-20261222: negative falsifier verdict; m6_asym_4_2 (6.243 ms) is ~5.6x faster than PR #3380 balanced m6 (34.90 ms) and ties m5_asym_3_2 (6.207 ms) at 26b, while m7_asym_4_3 (18.533 ms) minimizes table memory (733888 B) but loses on search trials (488.3 vs 147.1); rho W=16 leads at 0.736 ms. 192/192 verified [x]G == Q [pcc:unverified].",
+  "validation": null
+}

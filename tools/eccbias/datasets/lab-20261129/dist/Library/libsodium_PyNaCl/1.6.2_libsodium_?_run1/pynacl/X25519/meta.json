@@ -1,0 +1,12 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "source": {
+    "category": "Library",
+    "curve": "X25519",
+    "generator": "pynacl",
+    "name": "libsodium (PyNaCl)",
+    "version": "1.6.2 (libsodium ?) run1"
+  }
+}
