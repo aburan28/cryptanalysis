@@ -533,7 +533,7 @@ mod tests {
         }
     }
 
-    fn fixed_witness_and_wrong_target(target_root: bool, dual_endpoint: bool) {
+    fn fixed_witness_and_wrong_target(target_root: bool, dual_endpoint: bool, event_xor: bool) {
         let started = std::time::Instant::now();
         let kc = curve().unwrap();
         let basis = CheckpointBasis::new().unwrap();
@@ -588,6 +588,9 @@ mod tests {
             encode_pullback_six_s3(&kc, &target, branch, 5).unwrap()
         };
         let (lowered, clauses) = encoding.solver.lower_short_xors_to_cnf(4).unwrap();
+        if event_xor {
+            encoding.solver.set_xor_local_propagation();
+        }
         eprintln!("six_lowered_xors={lowered} added_clauses={clauses}");
         eprintln!(
             "six_circuit vars={} clauses={} xors={}",
@@ -635,6 +638,9 @@ mod tests {
             encode_pullback_six_s3(&kc, &wrong_target, branch, 5).unwrap()
         };
         wrong.solver.lower_short_xors_to_cnf(4).unwrap();
+        if event_xor {
+            wrong.solver.set_xor_local_propagation();
+        }
         let source_wires = wrong.source_wires();
         let bridge_wires = wrong.bridge_wires();
         for i in 0..6 {
@@ -664,17 +670,22 @@ mod tests {
 
     #[test]
     fn exact_six_pullback_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(false, false);
+        fixed_witness_and_wrong_target(false, false, false);
     }
 
     #[test]
     fn exact_six_target_root_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(true, false);
+        fixed_witness_and_wrong_target(true, false, false);
     }
 
     #[test]
     fn exact_six_dual_endpoint_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(true, true);
+        fixed_witness_and_wrong_target(true, true, false);
+    }
+
+    #[test]
+    fn exact_six_dual_endpoint_event_fixed_witness_and_wrong_target() {
+        fixed_witness_and_wrong_target(true, true, true);
     }
 
     #[test]
