@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Test target-pinned conic residual intersection for six-summand ordinary prime-field ECDLP: scientific report and negative ledger complete; draft PR awaits the repository benchmark-record gate on historical raw files (Codex, started 2026-12-22, branch codex/prime-m6-conic-residual-20261222, Conductor T-14147, PR #3331). [pcc:unverified]
 - [x] Test adaptive quadratic preimage-tree factor bases for explicit ordinary prime-field six-summand decomposition, including cold split cost, natural relation yield, exact Fp ledger and rho controls (Codex, started 2026-12-22, branch codex/prime-m6-quadratic-tree-20261222, PR #3325) [pcc:unverified]
 - [x] Screen fixed-triple bivariate S6 resultants for natural six-summand point decomposition, including output degree, root recovery, field costs, exact per-trial yield and independent replay (Codex, started 2026-12-22, branch codex/prime-m6-bivar-resultant-20261222, PR #3324) [pcc:unverified]
 - [x] Screen iterated resultant norms for six-summand point decomposition: explicit symmetric-power factor visiting has a conditional Omega(N^6/p_rel) cold N-row floor; corrected repeated-abscissa resultants, exact natural support and independent Sage/affine replay are recorded, with no candidate DLP solve (Codex, started and completed 2026-12-22, branch codex/prime-m6-resultant-norm-20261222, PR #3323) [pcc:unverified]
@@ -826,6 +827,8 @@
 - [x] Rule out the P-224 contact symmetry route and certify a conditional rank criterion (Codex, started 2026-12-13, branch codex/p224-actual-polynomial-20261213) PR #2768
 
 ## Blocked / questions
+
+- PR #3331: local `benchrec check` cannot regenerate global progress in this sparse checkout: 3,186 errors across 172 historical records, dominated by unavailable historical raw/report files (for example `prime_orbit_relation_filter_20261219`) and a stale global progress report. The new invalid and measured records were individually closed and schema-checked in an isolated root; keep the PR draft until the repository gate passes. [pcc:unverified]
 
 - negmap √2 (PR #3099): RESOLVED 2026-12-20 — owner asked for the formal
   record; `bench.record/v1` 20261220T0047Z-negmap-sqrt2 is closed (measured,
