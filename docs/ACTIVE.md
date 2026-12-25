@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Screen fixed-triple bivariate S6 resultants for natural six-summand point decomposition, including output degree, root recovery, field costs, exact per-trial yield and independent replay (Codex, started 2026-12-22, branch codex/prime-m6-bivar-resultant-20261222, PR #3324) [pcc:unverified]
 - [x] Screen iterated resultant norms for six-summand point decomposition: explicit symmetric-power factor visiting has a conditional Omega(N^6/p_rel) cold N-row floor; corrected repeated-abscissa resultants, exact natural support and independent Sage/affine replay are recorded, with no candidate DLP solve (Codex, started and completed 2026-12-22, branch codex/prime-m6-resultant-norm-20261222, PR #3323) [pcc:unverified]
 - [x] Screen dual-line collinearity for cold ordinary prime-field six-summand relations: explicit per-third-pair route is a scoped negative; 19/128 toy relation hits matched direct 3+3 at 14.74-48.56 times its cold Fp cost (Codex, started 2026-12-22, branch codex/prime-m6-dual-line-20261222, PR #3315, Conductor T-14122/T-14123). [pcc:unverified]
 - [x] Screen multiplier-closed factor bases for cold prime-field six-summand relations (Codex, started and completed 2026-12-22, branch codex/prime-m6-multiplier-20261222, PR #3311, Conductor T-14114/T-14115/T-14116). Exact support rose under scalar closure, but the explicit 3+3 lookup has an `Omega(sqrt(r))` cold one-match floor; all 12 toy arms and four held-out rho logs passed independent replay. The broader cube-root goal remains open. [pcc:unverified]
