@@ -67,30 +67,30 @@ Public linear redundancy on either route retains the consistency
 distinguisher below. A new construction would need a new security argument
 for its transport and recovery, not just a different curve encoding.
 
-### Full-group Elligator control to test next
+### Full-group Elligator control
 
 The [stealth-TLS Elligator analysis, Section 4.2](https://opencryptology.org/2023/651/versions/20230511T232127Z.pdf#page=15)
 already identifies a full-group base or added low-order point as ways to
-avoid the prime-subgroup fingerprint. A sharper synthetic control would draw
-`e` uniformly modulo the prime-subgroup order `l`, draw `T` uniformly from
-the eight-element torsion group, and form `E=[e]G+T`. Since the subgroup and
-torsion orders are coprime and together cover the full Curve25519 group,
-`E` is uniform over that group *before* Elligator rejection. Reject until
-`inverse(E)` succeeds. If `direct` and `inverse` are a bijection between the
-canonical representative set and their point image, conditioning a uniform
-group point on that image makes the retained representative exactly uniform.
-Adding independent two-bit padding would then give the abstract byte-law
-distance `36/2^256` already calculated above `[pcc:unverified]`.
+avoid the prime-subgroup fingerprint. The [Rust fixed control](FULLGROUP_RESULT.md)
+uses rejection sampling for `e` modulo the prime-subgroup order `l`, samples
+`T` from the eight-element torsion group, and forms `E=[e]G+T`. The subgroup
+and torsion orders are coprime and together cover the full Curve25519 group, so
+`E` is uniform over that group *before* Elligator rejection. It rejects until
+`inverse(E)` succeeds. The result file gives an algebraic proof sketch that
+the direct map is a bijection from canonical representatives to its image;
+under that condition, retained representatives are exactly uniform and
+independent two-bit padding has byte-law distance `36/2^256`
+`[pcc:unverified]`.
 
-This is a conditional distribution argument, not a completed signer or a
-new Elligator claim. It needs a complete direct/inverse image proof including
-exceptional points, an unbiased scalar and torsion sampler, measured inverse
-rejection and projective costs, and a separate DH check: for a holder scalar
-divisible by eight, `[a]E=[ae]G` because `[a]T=O`, while the signer derives
-the same point from `e` and the holder public key. Conditioning on Elligator
-success may change the `e` law, so key secrecy needs its own argument. Even
-exactly uniform representative bytes would not put `E` into a signature-only
-output alphabet; the framing and timing obligations above remain
+This remains a synthetic correctness control, not a completed signer or a
+new Elligator claim. Four frozen seeded cases, 24 fixed DH controls, one
+published vector, and field edge cases passed in Rust. The image argument
+still needs independent verification, and the implementation needs complete
+projective and timing costs. For a holder scalar divisible by eight,
+`[a]E=[ae]G` because `[a]T=O`; the fixed controls checked that equality.
+Conditioning on Elligator success may change the `e` law, so key secrecy
+needs its own argument. Uniform representative bytes still do not put `E`
+into a signature-only output alphabet; framing and timing remain open
 `[pcc:unverified]`.
 
 ### Full-transcript detector contract
