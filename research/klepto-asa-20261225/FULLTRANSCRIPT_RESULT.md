@@ -15,3 +15,18 @@ The raw JSON is not committed because repository data files belong in the
 artifact store, which currently returns 403. This is a fixed correctness
 control with source-and-seed replay after reveal, not a raw-custodied
 benchmark `[pcc:unverified]`.
+
+## Seed reveal and scoped fixed-case result, 2026-12-25T16:08:05Z
+
+The output-root commit `515aa9016b` was pushed before this reveal. The
+synthetic 32-byte planting seed is `f4a806bb18227827d993fcfd24beb2ade973f6a66131a707beb9ad2b73230a12`; its SHA-256 matches the
+manifest commitment. This is a synthetic replay key, not a production key.
+The frozen JSON contains 150 honest and 150 candidate signatures under the
+same response schema. The candidate used 662 nonce candidates,
+2 full-group point attempts, and 3 masked scalar draws; the
+retained torsion index was 6. The holder row rank was 256, and the
+recovered public key matched in original order, reverse order, and after
+removing the first ten generated signatures (rank 256). The wrong holder
+had rank 254 and did not match the signing public key. These are one planted
+correctness control, not independent samples or an asymmetric-exclusivity
+proof `[pcc:unverified]`.
