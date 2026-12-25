@@ -1642,6 +1642,52 @@ target classes is required, using the fixed-degree extension
 failure probability `p^(-1+o(1))`. Neither statement
 constructs the target's section basis or searches the subsets.
 [pcc:unverified]
+
+There is also a **prime-field-only signed-panel classifier**.
+Assume `p` is odd. For one panel choose independent signs
+`sigma_i in {-1,+1} subset F_p` and put
+
+`G_sigma(S)=sum_(i in S) sigma_i*e_i*e_i^T`.
+
+If `rank E_S<d`, its determinant is zero for every sign
+assignment. If `rank E_S=d`, Cauchy--Binet makes
+`f_S(sigma)=det G_sigma(S)` a nonzero multilinear polynomial
+of degree `d` in the `m` signs. A nonzero multilinear
+polynomial of degree at most `d` is nonzero on at least
+`2^(m-d)` points of the sign cube: induct on the number
+of variables, splitting into the coefficient of the last
+variable and the constant part. If the coefficient is
+nonzero, its degree is at most `d-1` and at least one
+of the two evaluations is nonzero wherever that
+coefficient is; if it is zero, both evaluations copy
+the lower-dimensional polynomial. Consequently
+
+`Pr_sigma(det G_sigma(S) != 0) >= 2^(-d)`
+
+for every full-rank `S`, without an extension field.
+Draw `t=ceil((g+2)*2^d*log p)` independent sign panels and
+declare `S` singular only if **all** `t` determinants
+vanish. A union bound over `binom(K,m)=p^(g+o(1))`
+subsets makes the probability of any false singular
+declaration at most `p^(-2+o(1))`. Taking
+`t=ceil((2g+2)*2^d*log p)` gives the same bound
+simultaneously over all `N=p^(g+o(1))` target classes.
+Since `d=O(log p/loglog p)`, we have
+`t*K*d^(O(1))=p^o(1)` setup and supplied-subset test
+work, including every panel. [pcc:unverified]
+
+This trades one constant-degree extension-field panel for
+`p^o(1)` binary panels over the prime field. Their states
+remain additive, but the combined state has `t*D`
+prime-field coordinates. Small signs do not make the
+evaluation coordinates small integers, and a literal
+full-state Wagner match is even larger. A useful follow-on
+would need a signed-panel filter that retains the planted
+singular subset while discarding enough partial sums, with
+all panel preparation and empty-case work charged. The
+classifier alone does not supply such a filter.
+[pcc:unverified]
+
 The **effective additive matrix space is only linear in `m`**.
 For `m>=2g+1`, normal generation makes the section-product map
 `Sym^2 H^0(L) -> H^0(L^2)` surjective. Its dual sends evaluation
@@ -1799,10 +1845,11 @@ literature-priority claims. [pcc:unverified]
    and a compressed character transform to the weight-`m`
    sum distribution. Bound all transform states by `p^o(1)`;
    the full transform over `F_Q^D` is too large.
-7. **Restricted-weight panel.** Correlate weights to support
-   a small-carry merge rule. Reprove simultaneous
-   discrimination of all nonwitness subsets under the new
-   distribution; the current proof uses independence.
+7. **Restricted-weight panel.** The signed-panel construction
+   above already gives a simultaneous classifier with binary
+   weights and `p^o(1)` panels. Find a merge rule that uses
+   that alphabet without materializing the `t*D`-coordinate
+   state; small signs alone do not control field carries.
 8. **Secant-geometry search.** Intersect the join of partial
    sums of evaluation functionals with `Delta=0` using an
    output-sensitive algorithm. Include empty intersections
