@@ -1,0 +1,6 @@
+name = "BinTauHornerCouveignes"
+version = "0.1.0"
+defaultTargets = ["BinTauHornerCouveignes"]
+
+[[lean_lib]]
+name = "BinTauHornerCouveignes"
