@@ -1,0 +1,15 @@
+[package]
+name = "prime-field-ic-lab"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Toy prime-field ECDLP index-calculus panel over the ic bench reports"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde_json = "1.0"
+
+[profile.release]
+overflow-checks = true

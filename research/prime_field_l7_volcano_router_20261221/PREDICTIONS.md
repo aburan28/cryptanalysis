@@ -1,0 +1,15 @@
+# Pre-Registered Predictions (`L7-VOLCANO-ROUTER-20261221`)
+
+Frozen before any Rust/Lean code or empirical run on branch `research/prime-l7-volcano-router-20261221` `[pcc:unverified]`.
+
+- **P1 (exact rational volcano structure & blind DLP transport parity):** All `5` ordinary `F_p`-isogeny classes match their theoretical Deuring–Kohel vertex counts (`8, 10, 5, 5, 7`, total `35` vertices) and per-conductor multiplicities (`0` mismatches), every Vélu/Kohel edge (`l in {2, 3, 5, 7}`) satisfies the exact Weierstrass morphism polynomial identity and `#E(E_v) == #E(E_{v_0})`, and `100%` of blind target descents (`700 / 700` primary + `700 / 700` A/A replicate runs) recover the exact secret scalar `k_s mod r` `[pcc:unverified]`.
+- **P2 (target-descent tree depth invariance across the isogeny volcano):** Because `#E_v(F_p)`, prime subgroup order `r`, `|F(E_v)| = B_0`, and `|L_LP(E_v)| = B_1` are invariant across each `F_p`-isogeny class and coordinate-ordered small-`x` discrete logs equidistribute in `Z/rZ` independently of `f(E_v)` and `j(E_v) in {0, 1728, ...}`, per-vertex mean `m = 3` Semaev descent-tree depth satisfies `max_v mean_depth(v) / min_v mean_depth(v) < 2.0` (predicted band `[1.00, 1.65]`) on at least `4` of the `5` classes (predicted `5 / 5`) `[pcc:unverified]`.
+- **P3 (absence of `>= 2.0x` total priced `F_p` operation gain from crater or volcano routing):** Routing from the floor challenge vertex `v_0` (`f(v_0) = f_max`) to the crater (`f = 1`) or to the A/A-calibrated Dijkstra vertex yields total priced `F_p` cost ratio `cost(v_0) / min_v cost(v) < 2.0` (predicted band `[0.95, 1.50]`) on `>= 4 / 5` classes, with no consistent conductor trend (`|rho_Spearman(depth, f)| < 0.5` on `>= 3 / 5` classes) `[pcc:unverified]`.
+- **P4 (positive and negative controls):**
+  - *Negative A/A control:* Pooled unrouted `v_0` total descent `F_p` operations between primary (`20` targets/class) and A/A (`20` disjoint targets/class) arms agree within `<= 20%` (`|effect_ppm| <= 200000`) `[pcc:unverified]`.
+  - *Positive `planted_weighted_volcano` control:* With planted terminal oracle cost `tau_planted(v) = 20000 * f(E_v)` starting from floor `v_0`, the priced Dijkstra router selects the exact global optimum (`0` edges from optimum on `5 / 5` classes) and cuts total cost by `>= 2.0x` (`effect_ppm >= 500000`, theoretical `~4.8x` to `8.9x` per class) `[pcc:unverified]`.
+- **P5 (formal core Lean 4 verification):** `lean/VolcanoRouting.lean` compiles under `leanprover/lean4:v4.34.1` (`lake build` exit `0`, `0 sorry`, standard axioms only) and passes Otto `V1-lean` and `otto audit --reverify` (`exit 0`) `[pcc:unverified]`.
+
+## Falsifier
+
+If `max_v mean_depth(v) / min_v mean_depth(v) >= 2.0` on `>= 2` of the `5` classes with `|rho_Spearman| >= 0.5` against conductor `f(E_v)` or `ISO1` transfer price **and** routing cuts total priced descent `F_p` ops (`ISO1` transfer + descent) by `>= 2.0x`, `H_0` (P2/P3) is falsified and `L7-volcano-router` remains open as an active routing lever `[pcc:unverified]`.
