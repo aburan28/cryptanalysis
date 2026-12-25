@@ -1223,13 +1223,14 @@ each has a check that could retire it. [pcc:unverified]
    support. Ordinary information-set decoding retains the
    `p^(g+o(1))` intersection cost here. [pcc:unverified]
 
-7. **Target homotopy with certified branch transport.** Start at a
-   target with a known regular representation, deform its Mumford
-   coefficients toward the requested target, and transport the
-   solution through a finite algebra using modular composition.
-   Measure the algebraic branch degree and exceptional fibers, and
-   include paths ending at empty targets. A path whose degree tracks
-   the full incidence cover gives no saving.
+7. **Target homotopy with certified branch transport (retired in its
+   fixed-base form).** The proposed transport from a known target
+   representation to a requested one has no witness branch: each
+   fixed `m`-subset has one fixed sum. Even allowing the base to move,
+   an ordinary algebraic continuation remains on the graph of its
+   starting subset, as proved below. A replacement would need a
+   target-dependent way to change subset branches with `p^o(1)`
+   charged work; no such step is known. [pcc:unverified]
 
 8. **Structured abscissae with retained unique density.** Choose
    the subexponential sampled `x_i` from additive progressions so
@@ -1263,6 +1264,31 @@ free solver on the slice, needs `Omega(p)` trials on the unique
 instances; it cannot supply the missing `p^o(1)` inverter. A
 target-dependent slice would need its own proved construction cost.
 [pcc:unverified]
+
+The fixed-base homotopy screen is exact. For a base
+`P_1,...,P_K`, its represented-target set is
+`S={-sum_(i in I) P_i : I subset {1,...,K}, |I|=m}`. Each subset
+labels one constant target class, so a nonconstant algebraic path of
+target classes cannot carry a representation with fixed base.
+Interpolating Mumford coefficients does not change this: intermediate
+coefficients may not even define Jacobian classes, and the valid
+intermediates are representable only when they lie in `S`.
+[pcc:unverified]
+
+Moving the base does not give generic branch switching. Over the
+algebraic closure, let `B=C^K` parameterize ordered point bases and
+write `Phi_I:B->J`, `Phi_I(P_1,...,P_K)=-sum_(i in I)P_i`.
+The incidence set in `B x J` is the finite union of the graphs
+`Gamma_I=graph(Phi_I)`. Each graph is irreducible, and distinct
+subsets give distinct graphs: varying a point in their symmetric
+difference changes one sum but not the other. Consequently any
+irreducible algebraic path lying in this incidence set is contained
+in a single `Gamma_I`; it cannot generically transport a known
+subset `I` to a different unknown subset. Paths deliberately routed
+through graph intersections would need a separately costed rule for
+choosing and reaching those intersections. This screens the
+specified homotopy construction, not every possible dynamic-base
+algorithm. [pcc:unverified]
 
 ## Exact limit for index calculus
 
