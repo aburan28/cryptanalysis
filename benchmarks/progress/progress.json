@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,260 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 1.3603,
+      "latest": 1.3603,
+      "latest_derived": {},
+      "metric": "p1_40b_ops_speedup",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 2,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 1.3603
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.3308,
+      "latest": 0.3308,
+      "latest_derived": {},
+      "metric": "p1_ps_ops_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.3128,
+            0.3489
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.3308
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.5086,
+      "latest": 0.5086,
+      "latest_derived": {},
+      "metric": "p1_td_ops_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.4973,
+            0.52
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.5086
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.6239,
+      "latest": 0.6239,
+      "latest_derived": {},
+      "metric": "p2_fme_bsgs_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.5966,
+            0.6511
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.6239
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.681,
+      "latest": 0.681,
+      "latest_derived": {},
+      "metric": "p2_fme_gcd_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.6596,
+            0.7024
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.681
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.5231,
+      "latest": 0.5231,
+      "latest_derived": {},
+      "metric": "p2_hash_bsgs_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.4744,
+            0.5718
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.5231
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.542,
+      "latest": 0.542,
+      "latest_derived": {},
+      "metric": "p2_rho_w16_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 80,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.461,
+            0.623
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.542
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.6169,
+      "latest": 0.6169,
+      "latest_derived": {},
+      "metric": "p2_s3_m2_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.4872,
+            0.7466
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.6169
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9648,
+      "latest": 0.9648,
+      "latest_derived": {},
+      "metric": "p2_sub_sqrt_ops30_slope",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.9206,
+            1.009
+          ],
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 0.9648
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.952,
+      "latest": 1.952,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "76cd2d981f74",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2018Z-prime-pollard-strassen-fme-gcd",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54C Pollard-Strassen FME & Half-GCD obstruction: P1 20/20 balanced 24..40b semiprimes PS ops slope 0.3308 vs TD 0.5086 (1.36x ops win at 40b); P2 20/20 NTT-friendly 14..22b prime-order E(F_p) curves (120/120 matched + 80/80 rho verified, 33758 S_3=0 roots) fme_bsgs 0.6239 (17.2x), fme_gcd 0.6810 (36.5x), s3_fme_m2 0.6169 (31.2x), sub_sqrt B=N^(1/4) 0.9648 (223.8x) all lose strictly to hash_bsgs (0.5231) and O(1)-RAM W=16 Pollard rho (0.5420, 608 B); P3 78 Lean 4 theorems (0 sorry)",
+          "value": 1.952
+        }
+      ],
+      "problem": "ecdlp:prime-pollard-strassen-fme-gcd",
       "unit": "wall_s"
     },
     {
