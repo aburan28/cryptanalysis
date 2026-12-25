@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Reproduce ECDSA ASA reset falsification (Codex, started 2026-12-25, branch research/klepto-asa-20261225, PR #6). [pcc:unverified]
 - [x] Prove the split group structure and conjugation laws for normalized six-vector transformations (Codex, started 2026-12-12, branch codex/chebyshev-effective-group, PR #2650, follows #2649).
 - [x] Normalize six-vector transformations and count distinct fixing maps in Lean (Codex, started 2026-12-12, branch codex/chebyshev-effective-tuples, PR #2649, follows #2648).
 - [x] Classify equal orbit sizes across weights for Klein and matching actions in Lean (Codex, started 2026-12-12, branch codex/chebyshev-size-coincidences, PR #2648, follows #2647).
@@ -313,6 +314,7 @@
 - [x] CT313 retain bounded failed-native capture bytes and separate SHA-bound refusal receipts (ChatGPT, started 2026-11-22, branch research/ct302-full-native-log-admission-20261121, PR #1912): four nonzero/timeout/overflow/spawn mocks, independent source-only failure receipt checker and four SHA tamper refusals; [source CI #45045972591](https://github.com/isogeny-labs/cryptanalysis/actions/runs/45045972591) passed at d1a31e2b. No native model execution, complete solver, authenticated S3 or PCC.
 
 ## Blocked / questions
+- Synthetic ECDSA ASA study (draft PR #6): S3 artifact upload receives 403 `AllAccessDisabled`, so frozen raw JSON lacks the repository-required receipt. The benchmark-record gate also fails on pre-existing `20261104T0352Z-descent-walks-k0n53.json` commands 3 and 4. Root, seed reveal, source and replay are pushed; retain draft status until those gates can be satisfied. [pcc:unverified]
 - pqbias (PR #2600, 2026-12-11): the Bouncy Castle driver is not built; fetching its jar from Maven Central was refused in the session. Owner: approve that download if the driver is wanted.
 
 - PR #2303 awaits the required PCC gate. The artifact-store download step received AWS `InvalidAccessKeyId` on this PR and also fails on the base commit. Restore the repository artifact-store credentials, then rerun the gate. [pcc:unverified]
