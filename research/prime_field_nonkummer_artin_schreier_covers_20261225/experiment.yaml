@@ -1,5 +1,9 @@
 # Experiment Spec: NONKUMMER-ARTIN-SCHREIER-COVERS-20261225
 # Testing exact revisit_when of LEAD-TRF-small-genus-cover-general and extending LEAD-TRF-odd-prime-ghs-cover-floor
+# Implementation Commit: aa0d019e66b82026303087d7a8d9349aaea7b9ed
+# Otto Audit Status: accept (score 2400, 4 entries, head sha256:763e9e6f780667d2d1f1d6d74a5fc452e671538dd6f5f4bdb402584529192ac8) [pcc:unverified]
+# Lean 4 Verification: 36 theorems (0 sorries) in research/prime_field_nonkummer_artin_schreier_covers_20261225/lean/NonKummerArtinSchreierCovers.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, transfers_to_prime_field_fp=false, Panel 1 60/60 exact 0 genus-2 6/6 flex 3-isogenies, Panel 2 48/48 exact Hasse-Arf+Deuring-Shafarevich, Panel 3 1920/1920 pushforwards + 480/480 exact solves 0 rho_aa drift F_p cover_ic/rho=1.41x-9.28x, runtime 21.571s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-NONKUMMER-ARTIN-SCHREIER-COVERS-001
 version: 1
@@ -66,7 +70,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-nonkummer-artin-schreier-covers-20261225
-  commit: "PENDING_IMPL_COMMIT"
+  commit: aa0d019e66b82026303087d7a8d9349aaea7b9ed
   frozen:
     - path: research/prime_field_nonkummer_artin_schreier_covers_20261225/PROTOCOL.md
       sha256: bef66e9f2e0641583d1453166d6f4278d41f933be0cd0ee4d36a269dec4fe1aa
@@ -74,6 +78,10 @@ source:
       sha256: ad79f8fe2aa17769b712351f2d70960252c5464c4c17e60e36541367c8640506
     - path: research/prime_field_nonkummer_artin_schreier_covers_20261225/SEEDS.json
       sha256: c08f1e52a562bb978779c8d24748b3caa3fa1036a3f61c78a34a292737b15d45
+    - path: research/prime_field_nonkummer_artin_schreier_covers_20261225/native/Cargo.toml
+      sha256: 76411555c876e1116d42303c76204ad8beed9dc4a005108a4d9ef084c27d28d3
+    - path: research/prime_field_nonkummer_artin_schreier_covers_20261225/lean/NonKummerArtinSchreierCovers.lean
+      sha256: 0b41ab4851350228e074f1b687efcf498517f2ba050546dd616ae946658f0285
 paths:
   root: research/prime_field_nonkummer_artin_schreier_covers_20261225
   out: research/prime_field_nonkummer_artin_schreier_covers_20261225/results

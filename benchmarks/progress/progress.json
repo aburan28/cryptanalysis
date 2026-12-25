@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1549Z-nonkummer-artin-schreier-covers-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11302,6 +11302,144 @@
         }
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 60.0,
+      "latest": 60.0,
+      "latest_derived": {},
+      "metric": "panel1_exact_covers",
+      "points": [
+        {
+          "commit": "aa0d019e66b8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 60,
+          "record": "20261225T1549Z-nonkummer-artin-schreier-covers-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NONKUMMER-ARTIN-SCHREIER-COVERS-20261225: CLOSED_OBSTRUCTED (falsifier=false, transfers_to_prime_field_fp=false); Panel 1 60/60 exact (0 genus-2, 6/6 flex 3-isogenies); Panel 2 48/48 exact Hasse-Arf + Deuring-Shafarevich (x-line g=4/7/10, Weil g=7..40); Panel 3 1920/1920 pushforwards + 480/480 exact solves (0 rho A/A drift, F_p cover IC/rho=1.41x-9.28x, F_{3^7}/F_{5^5}=6.89x-7.99x vs rho); 21.571s; Otto audit --reverify exit 0 (score 2400); Lean 4 36 theorems 0 sorries [pcc:unverified]",
+          "value": 60.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 48.0,
+      "latest": 48.0,
+      "latest_derived": {},
+      "metric": "panel2_exact_wild_covers",
+      "points": [
+        {
+          "commit": "aa0d019e66b8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T1549Z-nonkummer-artin-schreier-covers-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NONKUMMER-ARTIN-SCHREIER-COVERS-20261225: CLOSED_OBSTRUCTED (falsifier=false, transfers_to_prime_field_fp=false); Panel 1 60/60 exact (0 genus-2, 6/6 flex 3-isogenies); Panel 2 48/48 exact Hasse-Arf + Deuring-Shafarevich (x-line g=4/7/10, Weil g=7..40); Panel 3 1920/1920 pushforwards + 480/480 exact solves (0 rho A/A drift, F_p cover IC/rho=1.41x-9.28x, F_{3^7}/F_{5^5}=6.89x-7.99x vs rho); 21.571s; Otto audit --reverify exit 0 (score 2400); Lean 4 36 theorems 0 sorries [pcc:unverified]",
+          "value": 48.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 480.0,
+      "latest": 480.0,
+      "latest_derived": {},
+      "metric": "panel3_exact_solves",
+      "points": [
+        {
+          "commit": "aa0d019e66b8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 480,
+          "record": "20261225T1549Z-nonkummer-artin-schreier-covers-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NONKUMMER-ARTIN-SCHREIER-COVERS-20261225: CLOSED_OBSTRUCTED (falsifier=false, transfers_to_prime_field_fp=false); Panel 1 60/60 exact (0 genus-2, 6/6 flex 3-isogenies); Panel 2 48/48 exact Hasse-Arf + Deuring-Shafarevich (x-line g=4/7/10, Weil g=7..40); Panel 3 1920/1920 pushforwards + 480/480 exact solves (0 rho A/A drift, F_p cover IC/rho=1.41x-9.28x, F_{3^7}/F_{5^5}=6.89x-7.99x vs rho); 21.571s; Otto audit --reverify exit 0 (score 2400); Lean 4 36 theorems 0 sorries [pcc:unverified]",
+          "value": 480.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 7.994483,
+      "latest": 7.994483,
+      "latest_derived": {},
+      "metric": "panel3_f37_as_ic_vs_rho_ops30",
+      "points": [
+        {
+          "commit": "aa0d019e66b8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 8,
+          "record": "20261225T1549Z-nonkummer-artin-schreier-covers-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NONKUMMER-ARTIN-SCHREIER-COVERS-20261225: CLOSED_OBSTRUCTED (falsifier=false, transfers_to_prime_field_fp=false); Panel 1 60/60 exact (0 genus-2, 6/6 flex 3-isogenies); Panel 2 48/48 exact Hasse-Arf + Deuring-Shafarevich (x-line g=4/7/10, Weil g=7..40); Panel 3 1920/1920 pushforwards + 480/480 exact solves (0 rho A/A drift, F_p cover IC/rho=1.41x-9.28x, F_{3^7}/F_{5^5}=6.89x-7.99x vs rho); 21.571s; Otto audit --reverify exit 0 (score 2400); Lean 4 36 theorems 0 sorries [pcc:unverified]",
+          "value": 7.994483
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 9.279755,
+      "latest": 9.279755,
+      "latest_derived": {},
+      "metric": "panel3_fp_18b_cover_vs_rho_ops30",
+      "points": [
+        {
+          "commit": "aa0d019e66b8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 24,
+          "record": "20261225T1549Z-nonkummer-artin-schreier-covers-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NONKUMMER-ARTIN-SCHREIER-COVERS-20261225: CLOSED_OBSTRUCTED (falsifier=false, transfers_to_prime_field_fp=false); Panel 1 60/60 exact (0 genus-2, 6/6 flex 3-isogenies); Panel 2 48/48 exact Hasse-Arf + Deuring-Shafarevich (x-line g=4/7/10, Weil g=7..40); Panel 3 1920/1920 pushforwards + 480/480 exact solves (0 rho A/A drift, F_p cover IC/rho=1.41x-9.28x, F_{3^7}/F_{5^5}=6.89x-7.99x vs rho); 21.571s; Otto audit --reverify exit 0 (score 2400); Lean 4 36 theorems 0 sorries [pcc:unverified]",
+          "value": 9.279755
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1920.0,
+      "latest": 1920.0,
+      "latest_derived": {},
+      "metric": "panel3_pushforwards_verified",
+      "points": [
+        {
+          "commit": "aa0d019e66b8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1920,
+          "record": "20261225T1549Z-nonkummer-artin-schreier-covers-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "NONKUMMER-ARTIN-SCHREIER-COVERS-20261225: CLOSED_OBSTRUCTED (falsifier=false, transfers_to_prime_field_fp=false); Panel 1 60/60 exact (0 genus-2, 6/6 flex 3-isogenies); Panel 2 48/48 exact Hasse-Arf + Deuring-Shafarevich (x-line g=4/7/10, Weil g=7..40); Panel 3 1920/1920 pushforwards + 480/480 exact solves (0 rho A/A drift, F_p cover IC/rho=1.41x-9.28x, F_{3^7}/F_{5^5}=6.89x-7.99x vs rho); 21.571s; Otto audit --reverify exit 0 (score 2400); Lean 4 36 theorems 0 sorries [pcc:unverified]",
+          "value": 1920.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
       "unit": "count"
     },
     {
