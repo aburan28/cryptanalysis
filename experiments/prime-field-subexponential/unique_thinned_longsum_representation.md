@@ -384,6 +384,94 @@ nonzero `Q` meets these all-point multiplicity and termwise degree
 conditions. This still leaves subset-selective interpolation and
 nonstandard certificates open. [pcc:unverified]
 
+A different shortcut, solving many small random subbases, also loses the
+witness. In the explicit regime above, a typical thinned base has
+`K=qB=exp(b-O(log L))` points, while `m*b=gL+o(L)`. Conditional on a
+fixed unique witness, a uniformly chosen subbase of size
+`r<=K^(1-delta)` for fixed `delta>0` contains it with probability
+`(r)_m/(K)_m<= (r/K)^m <= p^(-g*delta+o(1))`.
+Even `p^o(1)` independent restrictions therefore have vanishing
+success. This screens random size reduction by a fixed exponent;
+the near-full pooling decision reduction above uses a different
+retention regime. [pcc:unverified]
+
+### Ten coordinate-aware oracle leads
+
+Each lead below targets a random masked, unique genus-two instance in
+`K^(O(1))*2^(O(m))=p^o(1)` total work, including its setup. A
+successful existence test must meet the near-full-pool error requirement
+above, or a witness extractor must directly return and verify `(H,C)`.
+These are proposed proof obligations, not established algorithms.
+
+1. **Sparse locator in the curve quotient.** Introduce an unknown
+   polynomial `E` whose roots are the nonwitness abscissae, and work
+   modulo `Q_0` so the quadratic curve equation is removed before
+   interpolating. Check whether the norm constraint reduces the large
+   locator kernel to a searchable family without enumerating supports.
+2. **Norm-factor subresultants.** Write the full sampled product as
+   `A=E*U`, with `deg U=m`, and use the chart's explicit norm polynomial
+   to eliminate `(H,C)` by subresultants. The gate is a compressed
+   algorithm for the degree-`m` factor `U`, rather than listing the
+   `binom(K,m)` factors of `A`.
+3. **Conjugate-branch syndrome.** Couple the marked `t_i` with its
+   hyperelliptic conjugate on `Q_0` in a single parity-check system.
+   A useful syndrome must isolate sampled signs and indices together;
+   the existing Cornacchia reconstruction only becomes easy after
+   those signs are supplied.
+4. **Target-conditioned rank circuit.** Encode the homogeneous
+   equations `C(x_i)=t_i H(x_i)` as a determinant or exterior-algebra
+   circuit, then evaluate whether any `m`-row subsystem has a kernel
+   with the required normalization. The circuit and extraction must
+   avoid a `binom(K,m)`-size expansion.
+5. **Curve-adapted displacement operator.** Search for a low-rank
+   update law for the target-conditioned evaluation matrix, using both
+   branches of `Q_0`. Previously tested generic shift operators did
+   not compress the signed residual tables; a new operator needs an
+   explicit rank bound growing only polynomially in `m`.
+6. **Coefficient-first norm recursion.** Solve the highest norm
+   coefficients before introducing sampled indices, then update a
+   small state as roots are admitted. The finite `m=6` elimination
+   timeouts leave this open, but the state count must be
+   `K^(O(1))*2^(O(m))`, not the number of candidate subsets.
+7. **Sparse algebraic counting circuit.** Build a circuit for the
+   weighted representation count on the quotient curve, then use
+   derivatives to reveal a unique support. Uniform-character Monte
+   Carlo has variance of order `#J`; this lead needs a different,
+   explicitly bounded circuit construction.
+8. **Shared elimination across masked targets.** Precompute a module
+   for the fixed sampled base and specialize it to many masked
+   targets. Charge the module construction and every specialization;
+   exhibit a bound that survives the random-target distribution, not
+   only a chosen easy target.
+9. **Near-full-pool algebraic decisions.** Exploit the pooling reduction
+   by deciding existence on subbases that retain each witness with
+   constant probability. The exact task is error
+   `o(1/(m log B))` on the promised random pool distribution; small
+   random subbases fail by the calculation above.
+10. **Theta-translate aggregation.** Express one-step partial sums as
+    theta-divisor membership across many target translates and seek a
+    batched evaluation circuit. Individual random theta hits cost
+    about `p`, so the proof must compress the whole batch without
+    materializing that many tests.
+
+The first two are the closest algebraic successors to the interpolation
+limit. None currently has a proved end-to-end work bound. Even a
+genus-two oracle would not by itself settle every fixed genus or the
+elliptic-quotient obstruction for a universal hyperelliptic claim.
+[pcc:unverified]
+
+The first lead has an immediate linearization screen. Setting
+`A=E*C` and `B_1=E*H` makes the all-point conditions
+`A(x_i)=t_i*B_1(x_i)` linear. In either parity chart, the two
+degree-bounded polynomials together have `2K-m-1` coefficients,
+before normalization, but there are only `K` evaluation equations.
+Their kernel therefore has dimension at least `K-m-1`. A
+Berlekamp--Welch-style linear solve alone cannot isolate the witness;
+the shared factor `E`, norm equation, or a further curve-specific
+constraint must cut down that kernel. This is a dimension screen for
+the linearization, not a lower bound for the nonlinear lead.
+[pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
