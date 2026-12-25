@@ -1,0 +1,107 @@
+{
+  "branch": "research/prime-xedni-ff-deg2-20261220",
+  "closed_utc": "2026-12-20T23:43:25+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_xedni_ff_deg2_20261220/native/target/release/xedni-ff-deg2",
+        "--out",
+        "research/prime_field_xedni_ff_deg2_20261220/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-20T23:41:44+00:00",
+      "wall_s": 0.457
+    }
+  ],
+  "commit": "a47a4eea5c328aa75e51a43e7bb52460bd6cae57",
+  "commit_dirty": false,
+  "created_utc": "2026-12-20T23:41:44+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261220T2341Z-prime-xedni-ff-deg2-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 4,
+      "name": "deg2_bounded_b_prescribed_alpha",
+      "note": "Arm B nonlinear deg-2 variety (deg(b) <= 3, size (2p-1)p^6) prescribed-fibre exponent at t=0 over p in {5,7,11,13}, exact P=p^-3 [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 8,
+      "name": "two_section_deg1_alpha",
+      "note": "Arm C two-section linear S2 lift exponent over p in {5,7,11,13,17,19,23,29} (mean of two A/A sets, gap 0.0225; exact 1/p for p=2 mod 3, ~4/p for p=1 mod 3) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.1449
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 7,
+      "name": "two_section_deg2_alpha",
+      "note": "Arm D two-section deg-2 S2 lift finite-size hit slope over p in {5..23} (mean of two A/A sets, gap 0.0216); flattened by 1-exp(-3/p) saturation while exact upper bound total_s2_solutions/p^3 <= 3.3/p = O(p^-1) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6835
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 4,
+      "name": "two_param_existential_alpha",
+      "note": "Arm E two-parameter surface E(t,s) existential (t0,s0) in F_p^2 exponent over p in {5,7,11,13}, asymptotically 1.0 [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9661
+    }
+  ],
+  "problem": "ic:xedni-ff-deg2",
+  "raw": [
+    {
+      "bytes": 9817,
+      "path": "research/prime_field_xedni_ff_deg2_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3c/3c55aef672c94d31ccdc233bd1a3318334a8cd544b80fb8b4bdddfc9f8487587",
+      "sha256": "3c55aef672c94d31ccdc233bd1a3318334a8cd544b80fb8b4bdddfc9f8487587",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_xedni_ff_deg2_20261220/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_xedni_ff_deg2_20261220/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-xedni-ff-deg2-r1",
+  "status": "measured",
+  "summary": "Exact exhaustive enumeration of five elliptic-surface section families (XEDNI-FF-DEG2-20261220) plus core Lean 4 SectionFibre.lean (0 sorry, standard axioms only). No family reaches alpha < 1/2 (falsifier did not fire; 0 identity violations; 4/4 brute-force cross-checks exact). Prescribed single-section alpha=3.0000 exact across Arms A/B/E; existential single-parameter 1.99/1.99; two-parameter existential 0.9661; two-section deg-1 1.1449; two-section deg-2 finite-size hit slope 0.6835 (missed P3/P5 0.80/0.85 band due to 1-exp(-3/p) saturation at p<=11, while exact solution density total_s2_solutions/p^3 <= 3.3/p proves asymptotic O(p^-1)) [pcc:unverified].",
+  "validation": null
+}

@@ -1,0 +1,7 @@
+name = "prymWitnessRank"
+version = "0.1.0"
+defaultTargets = ["PrymWitnessRank"]
+
+# Core Lean 4 only (zero external dependencies, no Mathlib).
+[[lean_lib]]
+name = "PrymWitnessRank"
