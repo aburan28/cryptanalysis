@@ -1,0 +1,8 @@
+  hyperelliptic  g=20  p=3 N=27 bits  Pohlig-Hellman: 5 digit(s) for IC, 0 by sub-run (largest q 14 bits, |FB|=null) verified=true (0.64s)
+                       order phase: 0.49s, 2501 group ops, 984608 mulmods mod the CRT primes
+                       in additions (c_J = 13467 products): IC 237, rho 237
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (0 of them): 1.00 / 1.00 / 1.00 (not ranked)
+  hyperelliptic  g=24  p=3 N=35 bits  Pohlig-Hellman: 7 digit(s) for IC, 0 by sub-run (largest q 16 bits, |FB|=null) verified=true (1.61s)
+                       order phase: 1.41s, 5138 group ops, 11771000 mulmods mod the CRT primes
+                       in additions (c_J = 21504 products): IC 458, rho 458
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (0 of them): 1.00 / 1.00 / 1.00 (not ranked)

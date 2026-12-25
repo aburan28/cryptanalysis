@@ -1,0 +1,30 @@
+{
+  "study_id": "EXP-WEIL-TORELLI-DIHEDRAL-PRYM-001",
+  "frozen_date": "2026-12-25",
+  "arm_a": {
+    "n2_exhaustive_q": [2, 3, 5, 7],
+    "n3_exhaustive_q": [2, 3],
+    "n3_sampled_q": [5, 7],
+    "q5_quartic_sample_size": 100000,
+    "q5_quartic_seed": 20261225051,
+    "q5_quartic_aa_seed": 20261225052,
+    "q7_hyper_sample_size": 100000,
+    "q7_hyper_seed": 20261225071,
+    "q7_quartic_sample_size": 40000,
+    "q7_quartic_seed": 20261225072
+  },
+  "arm_b": {
+    "rungs_bits": [12, 14, 16, 18],
+    "curves_per_rung": 12,
+    "curve_gen_seed": 20261225101,
+    "target_scalar_seed": 20261225202,
+    "rho_primary_seed": 20261225303,
+    "rho_aa_seed": 20261225404,
+    "bielliptic_ic_seed": 20261225505,
+    "s3_ic_seed": 20261225606,
+    "splitting_probe_seed": 20261225707,
+    "splitting_probes_per_curve": 2000,
+    "planted_control_seed": 20261225808,
+    "planted_control_count": 12
+  }
+}

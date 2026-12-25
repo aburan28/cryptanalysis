@@ -1,0 +1,52 @@
+{
+  "experiment_id": "SAT-XOR-PDP-PRICING-20261222",
+  "timestamp_utc": "2026-12-22T07:45:29Z",
+  "ec_calib": {
+    "warmup_iters": 50000,
+    "measure_iters": 1000000,
+    "by_prime": [
+      {
+        "p": 4099,
+        "ns_per_ec_add_affine": 65.376,
+        "ns_per_ec_add_jacobian": 23.6527,
+        "ns_per_ec_double_jacobian": 22.5094
+      },
+      {
+        "p": 16411,
+        "ns_per_ec_add_affine": 74.4196,
+        "ns_per_ec_add_jacobian": 25.2359,
+        "ns_per_ec_double_jacobian": 21.9065
+      },
+      {
+        "p": 65537,
+        "ns_per_ec_add_affine": 80.742,
+        "ns_per_ec_add_jacobian": 35.8286,
+        "ns_per_ec_double_jacobian": 24.3654
+      }
+    ],
+    "mean_ns_per_ec_add_affine": 73.5125,
+    "mean_ns_per_ec_add_jacobian": 28.2391,
+    "mean_ns_per_ec_double_jacobian": 22.9271
+  },
+  "startup_ns": {
+    "cadical": {
+      "runs": 50,
+      "median_ns": 694119.0,
+      "mean_ns": 769401.98,
+      "min_ns": 626246,
+      "max_ns": 1925640
+    },
+    "kissat": {
+      "runs": 50,
+      "median_ns": 611704.0,
+      "mean_ns": 648979.74,
+      "min_ns": 534157,
+      "max_ns": 1322088
+    }
+  },
+  "versions": {
+    "cadical": "2.1.3",
+    "kissat": "4.0.3-2",
+    "msolve": "msolve library for polynomial system solving, version 0.11.0"
+  }
+}

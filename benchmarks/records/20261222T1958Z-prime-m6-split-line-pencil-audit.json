@@ -1,0 +1,182 @@
+{
+  "branch": "codex/prime-m6-split-line-pencil-20261222",
+  "closed_utc": "2026-12-22T20:06:40+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_split_line_pencil_20261222/audit.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T19:58:29+00:00",
+      "wall_s": 0.816
+    },
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_split_line_pencil_20261222/exceptions.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T19:58:41+00:00",
+      "wall_s": 0.029
+    },
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_split_line_pencil_20261222/render_report.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T20:01:23+00:00",
+      "wall_s": 0.747
+    },
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_split_line_pencil_20261222/target_rank.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T20:03:28+00:00",
+      "wall_s": 0.044
+    }
+  ],
+  "commit": "4c5a54c0e0ac250f4c056e014ef8ea94bf64b05c",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T19:58:18+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_split_line_pencil_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1958Z-prime-m6-split-line-pencil-audit",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "replayed_probes",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4096.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "verified_cold_logs",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "wrong_rows_rejected",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 199.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "single_target_rowspan_determined_structured",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 8.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "single_target_rowspan_determined_random",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "prime-m6-split-line-pencil",
+  "raw": [
+    {
+      "bytes": 2362,
+      "path": "research/prime_m6_split_line_pencil_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/40/4000b4aafd1e570ca0bb94de5e863621c16735149765cd4543cc4cfb53c0725d",
+      "sha256": "4000b4aafd1e570ca0bb94de5e863621c16735149765cd4543cc4cfb53c0725d",
+      "uploaded": false
+    },
+    {
+      "bytes": 627,
+      "path": "research/prime_m6_split_line_pencil_20261222/exceptions.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/55/554ae651b950d95b0faf896f8190243203f8540ca967230bc08d875d65bff369",
+      "sha256": "554ae651b950d95b0faf896f8190243203f8540ca967230bc08d875d65bff369",
+      "uploaded": false
+    },
+    {
+      "bytes": 7988,
+      "path": "research/prime_m6_split_line_pencil_20261222/target-rank.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e4/e4074847d45b83939fc001f65413ffdef57d01598d049319f3c038ca72e946f5",
+      "sha256": "e4074847d45b83939fc001f65413ffdef57d01598d049319f3c038ca72e946f5",
+      "uploaded": false
+    },
+    {
+      "bytes": 2018,
+      "path": "research/prime_m6_split_line_pencil_20261222/summary.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f7/f7462966b3ca52c831564c74c0b20bb07574e6ae18c43e97eff28a004b811c31",
+      "sha256": "f7462966b3ca52c831564c74c0b20bb07574e6ae18c43e97eff28a004b811c31",
+      "uploaded": false
+    },
+    {
+      "bytes": 1595,
+      "path": "research/prime_m6_split_line_pencil_20261222/factordb-recheck.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/af/af8672bf7ca06b8ff918ce193d43603cbacbd6bdbc40a60f794dcfb5f4e9e6e0",
+      "sha256": "af8672bf7ca06b8ff918ce193d43603cbacbd6bdbc40a60f794dcfb5f4e9e6e0",
+      "uploaded": false
+    },
+    {
+      "bytes": 2263,
+      "path": "research/prime_m6_split_line_pencil_20261222/source-hashes.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e9/e9cf79a0b6f04ddcece93039b58c321f9683cb97c5b7c13b96e4972ecebfb430",
+      "sha256": "e9cf79a0b6f04ddcece93039b58c321f9683cb97c5b7c13b96e4972ecebfb430",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_split_line_pencil_20261222/cost-comparison.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_split_line_pencil_20261222/cost-comparison.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-split-line-pencil-audit",
+  "status": "measured",
+  "summary": "Independent complete curve, line, six-support, 4096-source, row, log and exceptional-case replay; per-Q native rank audit.",
+  "validation": "research/prime_m6_split_line_pencil_20261222/audit.json"
+}
