@@ -33,8 +33,8 @@ def cap_memory():
 
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in {"build", "control"}:
-        raise SystemExit("usage: ecc2k130_cyclic_window_runner.py build|control")
+    if len(sys.argv) != 2 or sys.argv[1] not in {"build", "rebuild", "control"}:
+        raise SystemExit("usage: ecc2k130_cyclic_window_runner.py build|rebuild|control")
     stage = sys.argv[1]
     OUT.mkdir(parents=True, exist_ok=True)
     stdout = OUT / f"{stage}.stdout.txt"
@@ -42,9 +42,11 @@ def main():
     receipt = OUT / f"{stage}.receipt.json"
     if any(path.exists() for path in (stdout, stderr, receipt)):
         raise FileExistsError(f"{stage} already attempted")
-    if stage == "build":
-        if TARGET.exists():
+    if stage in {"build", "rebuild"}:
+        if stage == "build" and TARGET.exists():
             raise FileExistsError("cold target already exists")
+        if stage == "rebuild" and not TARGET.exists():
+            raise FileNotFoundError("failed cold-build target is missing")
         command = [
             "/workspace/.cargo/bin/cargo", "+1.88.0", "build", "--release",
             "--example", "ecc2k130_cyclic_window_control", "--manifest-path",

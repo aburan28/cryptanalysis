@@ -233,7 +233,7 @@ fn encode_projected_five_s3_with_source(
         .flat_map(|starts| {
             starts
                 .iter()
-                .flat_map(|start| (0..DEGREE).map(|t| start + t))
+                .flat_map(|start| (0..DEGREE).map(move |t| *start + t))
         })
         .collect();
     priorities.extend(
