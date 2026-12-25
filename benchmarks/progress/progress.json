@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1903Z-prime-fiber-product-shared-x",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,190 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.1454,
+      "latest": 1.1454,
+      "latest_derived": {},
+      "metric": "aux_transfer_over_vieta_8n",
+      "points": [
+        {
+          "commit": "d436bdc3a1ba",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1903Z-prime-fiber-product-shared-x",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51B prime-field fiber products C = E x_{P^1} E_aux (32/32 Kani-Rosen V4 pairs 12..18b, 30,851 SSA/MOV verified, zero MI leakage vs 302+ sigma isomorphic pos controls, 68 vs 59.37 Vieta 8/N E_aux rels & 60 Vieta-QR ctrl, exact 0/32,000 Jac(H) 4-divisor transfers proved via F_p^3, 4.63x F_C trials/rel penalty vs F_E, 128/128 verified W=16 Pollard rho) + 70 Lean 4 theorems",
+          "value": 1.1454
+        }
+      ],
+      "problem": "ecdlp:prime-fiber-product-shared-x",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "jac_h_4div_transfer_hits",
+      "points": [
+        {
+          "commit": "d436bdc3a1ba",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1903Z-prime-fiber-product-shared-x",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51B prime-field fiber products C = E x_{P^1} E_aux (32/32 Kani-Rosen V4 pairs 12..18b, 30,851 SSA/MOV verified, zero MI leakage vs 302+ sigma isomorphic pos controls, 68 vs 59.37 Vieta 8/N E_aux rels & 60 Vieta-QR ctrl, exact 0/32,000 Jac(H) 4-divisor transfers proved via F_p^3, 4.63x F_C trials/rel penalty vs F_E, 128/128 verified W=16 Pollard rho) + 70 Lean 4 theorems",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-fiber-product-shared-x",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 32.0,
+      "latest": 32.0,
+      "latest_derived": {},
+      "metric": "kani_rosen_exact_pairs",
+      "points": [
+        {
+          "commit": "d436bdc3a1ba",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1903Z-prime-fiber-product-shared-x",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51B prime-field fiber products C = E x_{P^1} E_aux (32/32 Kani-Rosen V4 pairs 12..18b, 30,851 SSA/MOV verified, zero MI leakage vs 302+ sigma isomorphic pos controls, 68 vs 59.37 Vieta 8/N E_aux rels & 60 Vieta-QR ctrl, exact 0/32,000 Jac(H) 4-divisor transfers proved via F_p^3, 4.63x F_C trials/rel penalty vs F_E, 128/128 verified W=16 Pollard rho) + 70 Lean 4 theorems",
+          "value": 32.0
+        }
+      ],
+      "problem": "ecdlp:prime-fiber-product-shared-x",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.9179,
+      "latest": 0.9179,
+      "latest_derived": {},
+      "metric": "mean_abs_mi_z",
+      "points": [
+        {
+          "commit": "d436bdc3a1ba",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1903Z-prime-fiber-product-shared-x",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51B prime-field fiber products C = E x_{P^1} E_aux (32/32 Kani-Rosen V4 pairs 12..18b, 30,851 SSA/MOV verified, zero MI leakage vs 302+ sigma isomorphic pos controls, 68 vs 59.37 Vieta 8/N E_aux rels & 60 Vieta-QR ctrl, exact 0/32,000 Jac(H) 4-divisor transfers proved via F_p^3, 4.63x F_C trials/rel penalty vs F_E, 128/128 verified W=16 Pollard rho) + 70 Lean 4 theorems",
+          "value": 0.9179
+        }
+      ],
+      "problem": "ecdlp:prime-fiber-product-shared-x",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.249203,
+      "latest": 0.249203,
+      "latest_derived": {},
+      "metric": "mean_shared_x_density",
+      "points": [
+        {
+          "commit": "d436bdc3a1ba",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1903Z-prime-fiber-product-shared-x",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51B prime-field fiber products C = E x_{P^1} E_aux (32/32 Kani-Rosen V4 pairs 12..18b, 30,851 SSA/MOV verified, zero MI leakage vs 302+ sigma isomorphic pos controls, 68 vs 59.37 Vieta 8/N E_aux rels & 60 Vieta-QR ctrl, exact 0/32,000 Jac(H) 4-divisor transfers proved via F_p^3, 4.63x F_C trials/rel penalty vs F_E, 128/128 verified W=16 Pollard rho) + 70 Lean 4 theorems",
+          "value": 0.249203
+        }
+      ],
+      "problem": "ecdlp:prime-fiber-product-shared-x",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 302.5,
+      "latest": 302.5,
+      "latest_derived": {},
+      "metric": "pos_ctrl_min_z8",
+      "points": [
+        {
+          "commit": "d436bdc3a1ba",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1903Z-prime-fiber-product-shared-x",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51B prime-field fiber products C = E x_{P^1} E_aux (32/32 Kani-Rosen V4 pairs 12..18b, 30,851 SSA/MOV verified, zero MI leakage vs 302+ sigma isomorphic pos controls, 68 vs 59.37 Vieta 8/N E_aux rels & 60 Vieta-QR ctrl, exact 0/32,000 Jac(H) 4-divisor transfers proved via F_p^3, 4.63x F_C trials/rel penalty vs F_E, 128/128 verified W=16 Pollard rho) + 70 Lean 4 theorems",
+          "value": 302.5
+        }
+      ],
+      "problem": "ecdlp:prime-fiber-product-shared-x",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 4.631,
+      "latest": 4.631,
+      "latest_derived": {},
+      "metric": "shared_x_e2e_tpr_penalty",
+      "points": [
+        {
+          "commit": "d436bdc3a1ba",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1903Z-prime-fiber-product-shared-x",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51B prime-field fiber products C = E x_{P^1} E_aux (32/32 Kani-Rosen V4 pairs 12..18b, 30,851 SSA/MOV verified, zero MI leakage vs 302+ sigma isomorphic pos controls, 68 vs 59.37 Vieta 8/N E_aux rels & 60 Vieta-QR ctrl, exact 0/32,000 Jac(H) 4-divisor transfers proved via F_p^3, 4.63x F_C trials/rel penalty vs F_E, 128/128 verified W=16 Pollard rho) + 70 Lean 4 theorems",
+          "value": 4.631
+        }
+      ],
+      "problem": "ecdlp:prime-fiber-product-shared-x",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.116,
+      "latest": 1.116,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "d436bdc3a1ba",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1903Z-prime-fiber-product-shared-x",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51B prime-field fiber products C = E x_{P^1} E_aux (32/32 Kani-Rosen V4 pairs 12..18b, 30,851 SSA/MOV verified, zero MI leakage vs 302+ sigma isomorphic pos controls, 68 vs 59.37 Vieta 8/N E_aux rels & 60 Vieta-QR ctrl, exact 0/32,000 Jac(H) 4-divisor transfers proved via F_p^3, 4.63x F_C trials/rel penalty vs F_E, 128/128 verified W=16 Pollard rho) + 70 Lean 4 theorems",
+          "value": 1.116
+        }
+      ],
+      "problem": "ecdlp:prime-fiber-product-shared-x",
       "unit": "wall_s"
     },
     {
