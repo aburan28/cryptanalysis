@@ -1,0 +1,30 @@
+{
+  "experiment": "INVERTIBLE-HINT-MAX-AGREEMENT-20261222",
+  "lead_id": "LEAD-EXO-invertible-hint-subset",
+  "frozen_date": "2026-12-22",
+  "prng": "SplitMix64",
+  "primes": [101, 257, 509, 1009, 2053],
+  "null_permutations_per_cell": 16,
+  "planted_alpha": 0.65,
+  "planted_degrees": [1, 2, 3],
+  "planted_dlp_trials_per_cell": 32,
+  "window_alphas": [0.60, 0.75],
+  "tuple_voting_samples_high_deg": 16384,
+  "implicit_pencil_samples": 4096,
+  "streams": {
+    "A": {
+      "root_seed_hex": "0x20261222494e5641",
+      "curve_domain_tag_hex": "0x43555256455f5341",
+      "null_domain_tag_hex": "0x4e554c4c5f50524d",
+      "plant_domain_tag_hex": "0x504c414e545f3635",
+      "pencil_domain_tag_hex": "0x50454e43494c5f41"
+    },
+    "A_prime": {
+      "root_seed_hex": "0x20261222494e5642",
+      "curve_domain_tag_hex": "0x43555256455f4150",
+      "null_domain_tag_hex": "0x4e554c4c5f415052",
+      "plant_domain_tag_hex": "0x504c414e545f4150",
+      "pencil_domain_tag_hex": "0x50454e43494c5f42"
+    }
+  }
+}

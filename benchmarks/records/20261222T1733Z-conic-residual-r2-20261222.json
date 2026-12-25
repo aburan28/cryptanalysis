@@ -1,0 +1,103 @@
+{
+  "branch": "codex/prime-m6-conic-residual-20261222",
+  "closed_utc": "2026-12-22T17:41:56+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_conic_residual_20261222/probe.py",
+        "run"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T17:34:06+00:00",
+      "wall_s": 3.586
+    }
+  ],
+  "commit": "6c93f29681f1a417dd7ab4e710f38859230733ac",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T17:33:57+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1733Z-conic-residual-r2-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 35000,
+      "name": "conic_successes",
+      "note": "15+8+7 target-pinned full-point residual hits across three independent ordinary prime-order curves; diagnostic only",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 30.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-conic-screen",
+  "raw": [
+    {
+      "bytes": 2995,
+      "path": "research/prime_m6_conic_residual_20261222/raw.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/bb/bb2fe1ad094ec157ea43393179ee9b7e0f73c586658688879ae09d1dcb9089c6",
+      "sha256": "bb2fe1ad094ec157ea43393179ee9b7e0f73c586658688879ae09d1dcb9089c6",
+      "uploaded": false
+    },
+    {
+      "bytes": 10236,
+      "path": "research/prime_m6_conic_residual_20261222/curve-selection.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/76/76cb51436e59967a2cc5f903ec9e62827be75c0af91e10ba2e9bb91f395338f8",
+      "sha256": "76cb51436e59967a2cc5f903ec9e62827be75c0af91e10ba2e9bb91f395338f8",
+      "uploaded": false
+    },
+    {
+      "bytes": 206,
+      "path": "research/prime_m6_conic_residual_20261222/OUTPUT_FREEZE.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/89/8986dcc2fe5494a4b440e15ce5dd3e31e7608cdafc27ab9b24274b458524a1aa",
+      "sha256": "8986dcc2fe5494a4b440e15ce5dd3e31e7608cdafc27ab9b24274b458524a1aa",
+      "uploaded": false
+    },
+    {
+      "bytes": 2608284,
+      "path": "research/prime_m6_conic_residual_20261222/audit-trials.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ed/ed0f5f394062625c00a32247a7e3c0861f606dc3414d868b98f1d4f83193c907",
+      "sha256": "ed0f5f394062625c00a32247a7e3c0861f606dc3414d868b98f1d4f83193c907",
+      "uploaded": false
+    },
+    {
+      "bytes": 1290,
+      "path": "research/prime_m6_conic_residual_20261222/audit-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/96/96f02cacfe08014fa268a9d2dc20e62736c874eb152ffefac237b5e9a12be129",
+      "sha256": "96f02cacfe08014fa268a9d2dc20e62736c874eb152ffefac237b5e9a12be129",
+      "uploaded": false
+    },
+    {
+      "bytes": 826,
+      "path": "research/prime_m6_conic_residual_20261222/exceptions.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fc/fc498060f998d9bcb442d84cfa7838b370d3429a947437d43dee228f3e01cb87",
+      "sha256": "fc498060f998d9bcb442d84cfa7838b370d3429a947437d43dee228f3e01cb87",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_conic_residual_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_conic_residual_20261222/cost-boundary.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "conic-residual-r2-20261222",
+  "status": "measured",
+  "summary": "Toy conic residual diagnostic; matched cold rho recovers three coordinate-only logs; no candidate ECDLP performance claim.",
+  "validation": null
+}

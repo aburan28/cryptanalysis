@@ -1,0 +1,7 @@
+E: Elliptic Curve defined by y^2 = x^3 - 3*x + 21 over Rational Field
+conductor: 188784
+torsion: 1
+rank (proof=False): 0
+gens: []
+analytic rank: 0
+elapsed 0.8214151859283447

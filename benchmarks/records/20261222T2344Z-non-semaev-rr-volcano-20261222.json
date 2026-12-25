@@ -1,0 +1,140 @@
+{
+  "branch": "research/prime-non-semaev-rr-volcano-20261222",
+  "closed_utc": "2026-12-22T23:44:04+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import json; d=json.load(open('research/prime_field_non_semaev_rr_volcano_20261222/results/measurements.json')); assert d['verified_solves']==d['total_solves']==1456 and d['census_cells']==176"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T23:44:03+00:00",
+      "wall_s": 0.018
+    }
+  ],
+  "commit": "3f9cbcba80232b7e6b05a0cff0cba3be28db4df0",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T23:44:03+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2344Z-non-semaev-rr-volcano-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "rr_pade_d4_m2_p22_median_ops30",
+      "note": "Generic 22b Stream A+A' median ops30 for L(4O) Hermite m0=2 RR Pade [pcc:unverified]",
+      "reference": 22421.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 29850436.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "rr_pade_d8_m2_p22_median_ops30",
+      "note": "Generic 22b Stream A+A' median ops30 for L(8O) Hermite m0=2 RR Pade [pcc:unverified]",
+      "reference": 22421.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 118424578.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "semaev_m5_asym_3_2_p22_median_ops30",
+      "note": "Generic 22b Stream A+A' median ops30 for engineered m=5 (3+2) Semaev MITM [pcc:unverified]",
+      "reference": 22421.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 606550.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "cyclefree_pollard_rho_p22_median_ops30",
+      "note": "Generic 22b Stream A+A' median ops30 for cyclefree_pollard_rho (W=16) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 22421.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "volcano_d11_rr_unfolded_p22_median_ops30",
+      "note": "Strict-prime-order D=11 22b unfolded RR Pade median ops30 [pcc:unverified]",
+      "reference": 24144.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 25357095.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "volcano_d11_rr_phi_folded_p22_median_ops30",
+      "note": "Strict-prime-order D=11 22b phi_11-folded |B|/2-column RR Pade median ops30 [pcc:unverified]",
+      "reference": 24144.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 17550178.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "volcano_d11_glv2d_kangaroo_p22_median_ops30",
+      "note": "Strict-prime-order D=11 22b GLV-2D Z[lambda] Kangaroo median ops30 [pcc:unverified]",
+      "reference": 24144.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 62115.0
+    }
+  ],
+  "problem": "prime-ecdlp-non-semaev",
+  "raw": [
+    {
+      "bytes": 689881,
+      "path": "research/prime_field_non_semaev_rr_volcano_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6c/6c8cc2c7caf7b165cb33cb182b47067d2ac2b663df313e69c02cd7bba58733bb",
+      "sha256": "6c8cc2c7caf7b165cb33cb182b47067d2ac2b663df313e69c02cd7bba58733bb",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_non_semaev_rr_volcano_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_non_semaev_rr_volcano_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "non-semaev-rr-volcano-20261222",
+  "status": "measured",
+  "summary": "Falsifier NOT triggered (1456/1456 verified): O(d^3) RR osculating Pade eliminates Semaev polynomials with a 2^delta curve-rationality boost and phi_D-folding cuts D=11 22b RR ops30 by 1.44x (26.61% mean), while rho remains >=621x lower in ops30 at 22b [pcc:unverified]",
+  "validation": "research/prime_field_non_semaev_rr_volcano_20261222/otto_lab/ledger.jsonl"
+}

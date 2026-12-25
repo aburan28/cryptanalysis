@@ -1,0 +1,11 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "3403efc9007486b1c64f91289e38616790eb325ac5c51e0e90c8bdb020ffbbfc",
+  "lean_file": "NfXedniGrowingRank.lean",
+  "lean_sha256": "b1a077a453ed93761014fa7f92f2cbaebde7b63717524af2601b5603e2c783db",
+  "panel1_lifts": 3200,
+  "panel2_honest_trials": 768,
+  "panel3_ranks": 31,
+  "lean_theorems": 40,
+  "falsifier_triggered": false
+}

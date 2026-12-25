@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="350" viewBox="0 0 840 350">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#1e293b} .t{font-size:11.5px;font-weight:bold} .a{font-size:9.5px;fill:#475569} .l{font-size:9px}</style>
+<text x="228.0" y="24" text-anchor="middle" class="t">Elliptic-curve group_ops vs r (O(r^1/3) illusion)</text>
+<line x1="64" y1="48" x2="64" y2="285" stroke="#334155"/>
+<line x1="64" y1="285" x2="392" y2="285" stroke="#334155"/>
+<line x1="77.0" y1="285" x2="77.0" y2="290" stroke="#334155"/>
+<text x="77.0" y="302" text-anchor="middle" class="a">2^10</text>
+<line x1="138.7" y1="285" x2="138.7" y2="290" stroke="#334155"/>
+<text x="138.7" y="302" text-anchor="middle" class="a">2^12</text>
+<line x1="186.0" y1="285" x2="186.0" y2="290" stroke="#334155"/>
+<text x="186.0" y="302" text-anchor="middle" class="a">2^14</text>
+<line x1="260.6" y1="285" x2="260.6" y2="290" stroke="#334155"/>
+<text x="260.6" y="302" text-anchor="middle" class="a">2^16</text>
+<line x1="311.4" y1="285" x2="311.4" y2="290" stroke="#334155"/>
+<text x="311.4" y="302" text-anchor="middle" class="a">2^18</text>
+<line x1="380.7" y1="285" x2="380.7" y2="290" stroke="#334155"/>
+<text x="380.7" y="302" text-anchor="middle" class="a">2^20</text>
+<text x="228.0" y="319" text-anchor="middle" class="a">Prime group order r (~2^k)</text>
+<line x1="60" y1="285.0" x2="64" y2="285.0" stroke="#334155"/>
+<line x1="64" y1="285.0" x2="392" y2="285.0" stroke="#e2e8f0"/>
+<text x="57" y="288.0" text-anchor="end" class="a">10^1</text>
+<line x1="60" y1="206.0" x2="64" y2="206.0" stroke="#334155"/>
+<line x1="64" y1="206.0" x2="392" y2="206.0" stroke="#e2e8f0"/>
+<text x="57" y="209.0" text-anchor="end" class="a">10^2</text>
+<line x1="60" y1="127.0" x2="64" y2="127.0" stroke="#334155"/>
+<line x1="64" y1="127.0" x2="392" y2="127.0" stroke="#e2e8f0"/>
+<text x="57" y="130.0" text-anchor="end" class="a">10^3</text>
+<line x1="60" y1="48.0" x2="64" y2="48.0" stroke="#334155"/>
+<line x1="64" y1="48.0" x2="392" y2="48.0" stroke="#e2e8f0"/>
+<text x="57" y="51.0" text-anchor="end" class="a">10^4</text>
+<polyline points="77.0,199.4 138.7,187.4 186.0,173.9 260.6,155.1 311.4,129.4 380.7,102.7" fill="none" stroke="#475569" stroke-width="1.9"/>
+<circle cx="77.0" cy="199.4" r="2.7" fill="#475569"/>
+<circle cx="138.7" cy="187.4" r="2.7" fill="#475569"/>
+<circle cx="186.0" cy="173.9" r="2.7" fill="#475569"/>
+<circle cx="260.6" cy="155.1" r="2.7" fill="#475569"/>
+<circle cx="311.4" cy="129.4" r="2.7" fill="#475569"/>
+<circle cx="380.7" cy="102.7" r="2.7" fill="#475569"/>
+<polyline points="77.0,242.0 138.7,220.5 186.0,203.9 260.6,172.0 311.4,154.5 380.7,125.7" fill="none" stroke="#16a34a" stroke-width="1.9"/>
+<circle cx="77.0" cy="242.0" r="2.7" fill="#16a34a"/>
+<circle cx="138.7" cy="220.5" r="2.7" fill="#16a34a"/>
+<circle cx="186.0" cy="203.9" r="2.7" fill="#16a34a"/>
+<circle cx="260.6" cy="172.0" r="2.7" fill="#16a34a"/>
+<circle cx="311.4" cy="154.5" r="2.7" fill="#16a34a"/>
+<circle cx="380.7" cy="125.7" r="2.7" fill="#16a34a"/>
+<polyline points="77.0,251.1 138.7,234.8 186.0,219.4 260.6,199.7 311.4,186.9 380.7,168.8" fill="none" stroke="#dc2626" stroke-width="1.9"/>
+<circle cx="77.0" cy="251.1" r="2.7" fill="#dc2626"/>
+<circle cx="138.7" cy="234.8" r="2.7" fill="#dc2626"/>
+<circle cx="186.0" cy="219.4" r="2.7" fill="#dc2626"/>
+<circle cx="260.6" cy="199.7" r="2.7" fill="#dc2626"/>
+<circle cx="311.4" cy="186.9" r="2.7" fill="#dc2626"/>
+<circle cx="380.7" cy="168.8" r="2.7" fill="#dc2626"/>
+<polyline points="77.0,251.1 138.7,234.8 186.0,219.4 260.6,199.7 311.4,186.9 380.7,168.8" fill="none" stroke="#2563eb" stroke-width="1.9" stroke-dasharray="5,3"/>
+<circle cx="77.0" cy="251.1" r="2.7" fill="#2563eb"/>
+<circle cx="138.7" cy="234.8" r="2.7" fill="#2563eb"/>
+<circle cx="186.0" cy="219.4" r="2.7" fill="#2563eb"/>
+<circle cx="260.6" cy="199.7" r="2.7" fill="#2563eb"/>
+<circle cx="311.4" cy="186.9" r="2.7" fill="#2563eb"/>
+<circle cx="380.7" cy="168.8" r="2.7" fill="#2563eb"/>
+<rect x="72" y="56" width="176" height="70" fill="#ffffff" fill-opacity="0.93" stroke="#cbd5e1"/>
+<line x1="78" y1="67" x2="93" y2="67" stroke="#475569" stroke-width="2"/>
+<text x="98" y="70" class="l">Rho-Brent (20-part)</text>
+<line x1="78" y1="82" x2="93" y2="82" stroke="#16a34a" stroke-width="2"/>
+<text x="98" y="85" class="l">Batched sqrt(r) BSGS</text>
+<line x1="78" y1="97" x2="93" y2="97" stroke="#dc2626" stroke-width="2"/>
+<text x="98" y="100" class="l">Cuberoot S3 Subproduct</text>
+<line x1="78" y1="112" x2="93" y2="112" stroke="#2563eb" stroke-width="2"/>
+<text x="98" y="115" class="l">Cuberoot S3 Rank-3 M3</text>
+<text x="642.0" y="24" text-anchor="middle" class="t">Total charged F_p field ops vs r (2*B^2 barrier)</text>
+<line x1="476" y1="48" x2="476" y2="285" stroke="#334155"/>
+<line x1="476" y1="285" x2="808" y2="285" stroke="#334155"/>
+<line x1="489.1" y1="285" x2="489.1" y2="290" stroke="#334155"/>
+<text x="489.1" y="302" text-anchor="middle" class="a">2^10</text>
+<line x1="551.6" y1="285" x2="551.6" y2="290" stroke="#334155"/>
+<text x="551.6" y="302" text-anchor="middle" class="a">2^12</text>
+<line x1="599.5" y1="285" x2="599.5" y2="290" stroke="#334155"/>
+<text x="599.5" y="302" text-anchor="middle" class="a">2^14</text>
+<line x1="675.0" y1="285" x2="675.0" y2="290" stroke="#334155"/>
+<text x="675.0" y="302" text-anchor="middle" class="a">2^16</text>
+<line x1="726.4" y1="285" x2="726.4" y2="290" stroke="#334155"/>
+<text x="726.4" y="302" text-anchor="middle" class="a">2^18</text>
+<line x1="796.5" y1="285" x2="796.5" y2="290" stroke="#334155"/>
+<text x="796.5" y="302" text-anchor="middle" class="a">2^20</text>
+<text x="642.0" y="319" text-anchor="middle" class="a">Prime group order r (~2^k)</text>
+<line x1="472" y1="285.0" x2="476" y2="285.0" stroke="#334155"/>
+<line x1="476" y1="285.0" x2="808" y2="285.0" stroke="#e2e8f0"/>
+<text x="469" y="288.0" text-anchor="end" class="a">10^2</text>
+<line x1="472" y1="237.6" x2="476" y2="237.6" stroke="#334155"/>
+<line x1="476" y1="237.6" x2="808" y2="237.6" stroke="#e2e8f0"/>
+<text x="469" y="240.6" text-anchor="end" class="a">10^3</text>
+<line x1="472" y1="190.2" x2="476" y2="190.2" stroke="#334155"/>
+<line x1="476" y1="190.2" x2="808" y2="190.2" stroke="#e2e8f0"/>
+<text x="469" y="193.2" text-anchor="end" class="a">10^4</text>
+<line x1="472" y1="142.8" x2="476" y2="142.8" stroke="#334155"/>
+<line x1="476" y1="142.8" x2="808" y2="142.8" stroke="#e2e8f0"/>
+<text x="469" y="145.8" text-anchor="end" class="a">10^5</text>
+<line x1="472" y1="95.4" x2="476" y2="95.4" stroke="#334155"/>
+<line x1="476" y1="95.4" x2="808" y2="95.4" stroke="#e2e8f0"/>
+<text x="469" y="98.4" text-anchor="end" class="a">10^6</text>
+<line x1="472" y1="48.0" x2="476" y2="48.0" stroke="#334155"/>
+<line x1="476" y1="48.0" x2="808" y2="48.0" stroke="#e2e8f0"/>
+<text x="469" y="51.0" text-anchor="end" class="a">10^7</text>
+<polyline points="489.1,217.5 551.6,210.5 599.5,202.6 675.0,191.5 726.4,176.2 796.5,160.2" fill="none" stroke="#475569" stroke-width="1.9"/>
+<circle cx="489.1" cy="217.5" r="2.7" fill="#475569"/>
+<circle cx="551.6" cy="210.5" r="2.7" fill="#475569"/>
+<circle cx="599.5" cy="202.6" r="2.7" fill="#475569"/>
+<circle cx="675.0" cy="191.5" r="2.7" fill="#475569"/>
+<circle cx="726.4" cy="176.2" r="2.7" fill="#475569"/>
+<circle cx="796.5" cy="160.2" r="2.7" fill="#475569"/>
+<polyline points="489.1,246.8 551.6,236.4 599.5,227.7 675.0,210.5 726.4,200.6 796.5,184.2" fill="none" stroke="#16a34a" stroke-width="1.9"/>
+<circle cx="489.1" cy="246.8" r="2.7" fill="#16a34a"/>
+<circle cx="551.6" cy="236.4" r="2.7" fill="#16a34a"/>
+<circle cx="599.5" cy="227.7" r="2.7" fill="#16a34a"/>
+<circle cx="675.0" cy="210.5" r="2.7" fill="#16a34a"/>
+<circle cx="726.4" cy="200.6" r="2.7" fill="#16a34a"/>
+<circle cx="796.5" cy="184.2" r="2.7" fill="#16a34a"/>
+<polyline points="489.1,224.1 551.6,200.5 599.5,175.1 675.0,136.8 726.4,119.0 796.5,88.4" fill="none" stroke="#dc2626" stroke-width="1.9"/>
+<circle cx="489.1" cy="224.1" r="2.7" fill="#dc2626"/>
+<circle cx="551.6" cy="200.5" r="2.7" fill="#dc2626"/>
+<circle cx="599.5" cy="175.1" r="2.7" fill="#dc2626"/>
+<circle cx="675.0" cy="136.8" r="2.7" fill="#dc2626"/>
+<circle cx="726.4" cy="119.0" r="2.7" fill="#dc2626"/>
+<circle cx="796.5" cy="88.4" r="2.7" fill="#dc2626"/>
+<polyline points="489.1,232.5 551.6,206.4 599.5,192.2 675.0,158.8 726.4,152.5 796.5,113.2" fill="none" stroke="#2563eb" stroke-width="1.9"/>
+<circle cx="489.1" cy="232.5" r="2.7" fill="#2563eb"/>
+<circle cx="551.6" cy="206.4" r="2.7" fill="#2563eb"/>
+<circle cx="599.5" cy="192.2" r="2.7" fill="#2563eb"/>
+<circle cx="675.0" cy="158.8" r="2.7" fill="#2563eb"/>
+<circle cx="726.4" cy="152.5" r="2.7" fill="#2563eb"/>
+<circle cx="796.5" cy="113.2" r="2.7" fill="#2563eb"/>
+<rect x="484" y="56" width="176" height="70" fill="#ffffff" fill-opacity="0.93" stroke="#cbd5e1"/>
+<line x1="490" y1="67" x2="505" y2="67" stroke="#475569" stroke-width="2"/>
+<text x="510" y="70" class="l">Rho-Brent (20-part)</text>
+<line x1="490" y1="82" x2="505" y2="82" stroke="#16a34a" stroke-width="2"/>
+<text x="510" y="85" class="l">Batched sqrt(r) BSGS</text>
+<line x1="490" y1="97" x2="505" y2="97" stroke="#dc2626" stroke-width="2"/>
+<text x="510" y="100" class="l">Cuberoot S3 Subproduct</text>
+<line x1="490" y1="112" x2="505" y2="112" stroke="#2563eb" stroke-width="2"/>
+<text x="510" y="115" class="l">Cuberoot S3 Rank-3 M3</text>
+</svg>

@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="700" viewBox="0 0 980 700" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="980" height="700" fill="#ffffff"/>
+<text x="40.00" y="34.00" font-size="17" text-anchor="start" fill="#191919" font-weight="600">Graeffe membership for Kummer / Dickson tower factor bases</text>
+<text x="40.00" y="54.00" font-size="11" text-anchor="start" fill="#666666">Exact F_p multiplications per membership call (deterministic counters, not timings) and symbolic degree growth. Every number [pcc:unverified].</text>
+<text x="90.00" y="84.00" font-size="13" text-anchor="start" fill="#191919" font-weight="600">A. Cost vs degree m (K1, Kummer, t = 8)</text>
+<line x1="90.00" y1="310.00" x2="420.00" y2="310.00" stroke="#e6e6e6" stroke-width="1"/>
+<text x="83.00" y="313.50" font-size="10" text-anchor="end" fill="#666666">1e1</text>
+<line x1="90.00" y1="243.33" x2="420.00" y2="243.33" stroke="#e6e6e6" stroke-width="1"/>
+<text x="83.00" y="246.83" font-size="10" text-anchor="end" fill="#666666">1e2</text>
+<line x1="90.00" y1="176.67" x2="420.00" y2="176.67" stroke="#e6e6e6" stroke-width="1"/>
+<text x="83.00" y="180.17" font-size="10" text-anchor="end" fill="#666666">1e3</text>
+<line x1="90.00" y1="110.00" x2="420.00" y2="110.00" stroke="#e6e6e6" stroke-width="1"/>
+<text x="83.00" y="113.50" font-size="10" text-anchor="end" fill="#666666">1e4</text>
+<line x1="90.00" y1="110.00" x2="90.00" y2="310.00" stroke="#c4c4c4" stroke-width="1"/>
+<line x1="90.00" y1="310.00" x2="420.00" y2="310.00" stroke="#c4c4c4" stroke-width="1"/>
+<line x1="90.00" y1="310.00" x2="90.00" y2="314.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="90.00" y="326.00" font-size="10" text-anchor="middle" fill="#666666">2</text>
+<line x1="145.00" y1="310.00" x2="145.00" y2="314.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="145.00" y="326.00" font-size="10" text-anchor="middle" fill="#666666">3</text>
+<line x1="200.00" y1="310.00" x2="200.00" y2="314.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="200.00" y="326.00" font-size="10" text-anchor="middle" fill="#666666">4</text>
+<line x1="255.00" y1="310.00" x2="255.00" y2="314.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="255.00" y="326.00" font-size="10" text-anchor="middle" fill="#666666">5</text>
+<line x1="310.00" y1="310.00" x2="310.00" y2="314.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="310.00" y="326.00" font-size="10" text-anchor="middle" fill="#666666">6</text>
+<line x1="420.00" y1="310.00" x2="420.00" y2="314.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="420.00" y="326.00" font-size="10" text-anchor="middle" fill="#666666">8</text>
+<text x="255.00" y="342.00" font-size="11" text-anchor="middle" fill="#666666">degree m of C</text>
+<text x="46.00" y="100.00" font-size="11" text-anchor="start" fill="#666666">F_p muls</text>
+<polyline points="90.00,222.27 145.00,194.03 200.00,174.04 255.00,160.32 310.00,149.10 420.00,131.53" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.00" cy="222.27" r="2.00" fill="#ffffff"/>
+<circle cx="90.00" cy="222.27" r="4.00" fill="#00b894"/>
+<circle cx="90.00" cy="222.27" r="2.20" fill="#ffffff"/>
+<circle cx="145.00" cy="194.03" r="2.00" fill="#ffffff"/>
+<circle cx="145.00" cy="194.03" r="4.00" fill="#00b894"/>
+<circle cx="145.00" cy="194.03" r="2.20" fill="#ffffff"/>
+<circle cx="200.00" cy="174.04" r="2.00" fill="#ffffff"/>
+<circle cx="200.00" cy="174.04" r="4.00" fill="#00b894"/>
+<circle cx="200.00" cy="174.04" r="2.20" fill="#ffffff"/>
+<circle cx="255.00" cy="160.32" r="2.00" fill="#ffffff"/>
+<circle cx="255.00" cy="160.32" r="4.00" fill="#00b894"/>
+<circle cx="255.00" cy="160.32" r="2.20" fill="#ffffff"/>
+<circle cx="310.00" cy="149.10" r="2.00" fill="#ffffff"/>
+<circle cx="310.00" cy="149.10" r="4.00" fill="#00b894"/>
+<circle cx="310.00" cy="149.10" r="2.20" fill="#ffffff"/>
+<circle cx="420.00" cy="131.53" r="2.00" fill="#ffffff"/>
+<circle cx="420.00" cy="131.53" r="4.00" fill="#00b894"/>
+<circle cx="420.00" cy="131.53" r="2.20" fill="#ffffff"/>
+<text x="427.00" y="135.03" font-size="10" text-anchor="start" fill="#191919">rootfind</text>
+<polyline points="90.00,269.86 145.00,244.52 200.00,226.97 255.00,213.52 310.00,202.62 420.00,185.54" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.00" cy="269.86" r="2.00" fill="#ffffff"/>
+<circle cx="90.00" cy="269.86" r="4.00" fill="#f47230"/>
+<circle cx="90.00" cy="269.86" r="2.20" fill="#ffffff"/>
+<circle cx="145.00" cy="244.52" r="2.00" fill="#ffffff"/>
+<circle cx="145.00" cy="244.52" r="4.00" fill="#f47230"/>
+<circle cx="145.00" cy="244.52" r="2.20" fill="#ffffff"/>
+<circle cx="200.00" cy="226.97" r="2.00" fill="#ffffff"/>
+<circle cx="200.00" cy="226.97" r="4.00" fill="#f47230"/>
+<circle cx="200.00" cy="226.97" r="2.20" fill="#ffffff"/>
+<circle cx="255.00" cy="213.52" r="2.00" fill="#ffffff"/>
+<circle cx="255.00" cy="213.52" r="4.00" fill="#f47230"/>
+<circle cx="255.00" cy="213.52" r="2.20" fill="#ffffff"/>
+<circle cx="310.00" cy="202.62" r="2.00" fill="#ffffff"/>
+<circle cx="310.00" cy="202.62" r="4.00" fill="#f47230"/>
+<circle cx="310.00" cy="202.62" r="2.20" fill="#ffffff"/>
+<circle cx="420.00" cy="185.54" r="2.00" fill="#ffffff"/>
+<circle cx="420.00" cy="185.54" r="4.00" fill="#f47230"/>
+<circle cx="420.00" cy="185.54" r="2.20" fill="#ffffff"/>
+<line x1="425.00" y1="185.54" x2="425.00" y2="175.54" stroke="#f47230" stroke-width="1"/>
+<text x="427.00" y="179.04" font-size="10" text-anchor="start" fill="#191919">qring</text>
+<polyline points="90.00,251.66 145.00,234.86 200.00,221.85 255.00,211.24 310.00,202.27 420.00,187.66" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.00" cy="251.66" r="2.00" fill="#ffffff"/>
+<circle cx="90.00" cy="251.66" r="4.00" fill="#257de0"/>
+<circle cx="90.00" cy="251.66" r="2.20" fill="#ffffff"/>
+<circle cx="145.00" cy="234.86" r="2.00" fill="#ffffff"/>
+<circle cx="145.00" cy="234.86" r="4.00" fill="#257de0"/>
+<circle cx="145.00" cy="234.86" r="2.20" fill="#ffffff"/>
+<circle cx="200.00" cy="221.85" r="2.00" fill="#ffffff"/>
+<circle cx="200.00" cy="221.85" r="4.00" fill="#257de0"/>
+<circle cx="200.00" cy="221.85" r="2.20" fill="#ffffff"/>
+<circle cx="255.00" cy="211.24" r="2.00" fill="#ffffff"/>
+<circle cx="255.00" cy="211.24" r="4.00" fill="#257de0"/>
+<circle cx="255.00" cy="211.24" r="2.20" fill="#ffffff"/>
+<circle cx="310.00" cy="202.27" r="2.00" fill="#ffffff"/>
+<circle cx="310.00" cy="202.27" r="4.00" fill="#257de0"/>
+<circle cx="310.00" cy="202.27" r="2.20" fill="#ffffff"/>
+<circle cx="420.00" cy="187.66" r="2.00" fill="#ffffff"/>
+<circle cx="420.00" cy="187.66" r="4.00" fill="#257de0"/>
+<circle cx="420.00" cy="187.66" r="2.20" fill="#ffffff"/>
+<line x1="425.00" y1="187.66" x2="425.00" y2="197.66" stroke="#257de0" stroke-width="1"/>
+<text x="427.00" y="201.16" font-size="10" text-anchor="start" fill="#191919">graeffe</text>
+<text x="570.00" y="84.00" font-size="13" text-anchor="start" fill="#191919" font-weight="600">B. Cost vs tower depth t (K1, m = 8)</text>
+<line x1="570.00" y1="310.00" x2="870.00" y2="310.00" stroke="#e6e6e6" stroke-width="1"/>
+<text x="563.00" y="313.50" font-size="10" text-anchor="end" fill="#666666">1e2</text>
+<line x1="570.00" y1="210.00" x2="870.00" y2="210.00" stroke="#e6e6e6" stroke-width="1"/>
+<text x="563.00" y="213.50" font-size="10" text-anchor="end" fill="#666666">1e3</text>
+<line x1="570.00" y1="110.00" x2="870.00" y2="110.00" stroke="#e6e6e6" stroke-width="1"/>
+<text x="563.00" y="113.50" font-size="10" text-anchor="end" fill="#666666">1e4</text>
+<line x1="570.00" y1="110.00" x2="570.00" y2="310.00" stroke="#c4c4c4" stroke-width="1"/>
+<line x1="570.00" y1="310.00" x2="870.00" y2="310.00" stroke="#c4c4c4" stroke-width="1"/>
+<line x1="570.00" y1="310.00" x2="570.00" y2="314.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="570.00" y="326.00" font-size="10" text-anchor="middle" fill="#666666">3</text>
+<line x1="630.00" y1="310.00" x2="630.00" y2="314.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="630.00" y="326.00" font-size="10" text-anchor="middle" fill="#666666">4</text>
+<line x1="750.00" y1="310.00" x2="750.00" y2="314.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="750.00" y="326.00" font-size="10" text-anchor="middle" fill="#666666">6</text>
+<line x1="870.00" y1="310.00" x2="870.00" y2="314.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="870.00" y="326.00" font-size="10" text-anchor="middle" fill="#666666">8</text>
+<text x="720.00" y="342.00" font-size="11" text-anchor="middle" fill="#666666">tower depth t</text>
+<text x="526.00" y="100.00" font-size="11" text-anchor="start" fill="#666666">F_p muls</text>
+<polyline points="570.00,142.90 630.00,142.28 750.00,142.56 870.00,142.29" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="570.00" cy="142.90" r="2.00" fill="#ffffff"/>
+<circle cx="570.00" cy="142.90" r="4.00" fill="#00b894"/>
+<circle cx="570.00" cy="142.90" r="2.20" fill="#ffffff"/>
+<circle cx="630.00" cy="142.28" r="2.00" fill="#ffffff"/>
+<circle cx="630.00" cy="142.28" r="4.00" fill="#00b894"/>
+<circle cx="630.00" cy="142.28" r="2.20" fill="#ffffff"/>
+<circle cx="750.00" cy="142.56" r="2.00" fill="#ffffff"/>
+<circle cx="750.00" cy="142.56" r="4.00" fill="#00b894"/>
+<circle cx="750.00" cy="142.56" r="2.20" fill="#ffffff"/>
+<circle cx="870.00" cy="142.29" r="2.00" fill="#ffffff"/>
+<circle cx="870.00" cy="142.29" r="4.00" fill="#00b894"/>
+<circle cx="870.00" cy="142.29" r="2.20" fill="#ffffff"/>
+<text x="877.00" y="145.79" font-size="10" text-anchor="start" fill="#191919">rootfind</text>
+<polyline points="570.00,265.91 630.00,253.42 750.00,235.81 870.00,223.31" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="570.00" cy="265.91" r="2.00" fill="#ffffff"/>
+<circle cx="570.00" cy="265.91" r="4.00" fill="#f47230"/>
+<circle cx="570.00" cy="265.91" r="2.20" fill="#ffffff"/>
+<circle cx="630.00" cy="253.42" r="2.00" fill="#ffffff"/>
+<circle cx="630.00" cy="253.42" r="4.00" fill="#f47230"/>
+<circle cx="630.00" cy="253.42" r="2.20" fill="#ffffff"/>
+<circle cx="750.00" cy="235.81" r="2.00" fill="#ffffff"/>
+<circle cx="750.00" cy="235.81" r="4.00" fill="#f47230"/>
+<circle cx="750.00" cy="235.81" r="2.20" fill="#ffffff"/>
+<circle cx="870.00" cy="223.31" r="2.00" fill="#ffffff"/>
+<circle cx="870.00" cy="223.31" r="4.00" fill="#f47230"/>
+<circle cx="870.00" cy="223.31" r="2.20" fill="#ffffff"/>
+<line x1="875.00" y1="223.31" x2="875.00" y2="213.31" stroke="#f47230" stroke-width="1"/>
+<text x="877.00" y="216.81" font-size="10" text-anchor="start" fill="#191919">qring</text>
+<polyline points="570.00,265.44 630.00,254.37 750.00,238.23 870.00,226.49" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="570.00" cy="265.44" r="2.00" fill="#ffffff"/>
+<circle cx="570.00" cy="265.44" r="4.00" fill="#257de0"/>
+<circle cx="570.00" cy="265.44" r="2.20" fill="#ffffff"/>
+<circle cx="630.00" cy="254.37" r="2.00" fill="#ffffff"/>
+<circle cx="630.00" cy="254.37" r="4.00" fill="#257de0"/>
+<circle cx="630.00" cy="254.37" r="2.20" fill="#ffffff"/>
+<circle cx="750.00" cy="238.23" r="2.00" fill="#ffffff"/>
+<circle cx="750.00" cy="238.23" r="4.00" fill="#257de0"/>
+<circle cx="750.00" cy="238.23" r="2.20" fill="#ffffff"/>
+<circle cx="870.00" cy="226.49" r="2.00" fill="#ffffff"/>
+<circle cx="870.00" cy="226.49" r="4.00" fill="#257de0"/>
+<circle cx="870.00" cy="226.49" r="2.20" fill="#ffffff"/>
+<line x1="875.00" y1="226.49" x2="875.00" y2="236.49" stroke="#257de0" stroke-width="1"/>
+<text x="877.00" y="239.99" font-size="10" text-anchor="start" fill="#191919">graeffe</text>
+<text x="90.00" y="394.00" font-size="13" text-anchor="start" fill="#191919" font-weight="600">C. Graeffe step form (K1, t = 8)</text>
+<line x1="90.00" y1="610.00" x2="420.00" y2="610.00" stroke="#e6e6e6" stroke-width="1"/>
+<text x="83.00" y="613.50" font-size="10" text-anchor="end" fill="#666666">1e1</text>
+<line x1="90.00" y1="515.00" x2="420.00" y2="515.00" stroke="#e6e6e6" stroke-width="1"/>
+<text x="83.00" y="518.50" font-size="10" text-anchor="end" fill="#666666">1e2</text>
+<line x1="90.00" y1="420.00" x2="420.00" y2="420.00" stroke="#e6e6e6" stroke-width="1"/>
+<text x="83.00" y="423.50" font-size="10" text-anchor="end" fill="#666666">1e3</text>
+<line x1="90.00" y1="420.00" x2="90.00" y2="610.00" stroke="#c4c4c4" stroke-width="1"/>
+<line x1="90.00" y1="610.00" x2="420.00" y2="610.00" stroke="#c4c4c4" stroke-width="1"/>
+<line x1="90.00" y1="610.00" x2="90.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="90.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">2</text>
+<line x1="145.00" y1="610.00" x2="145.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="145.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">3</text>
+<line x1="200.00" y1="610.00" x2="200.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="200.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">4</text>
+<line x1="255.00" y1="610.00" x2="255.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="255.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">5</text>
+<line x1="310.00" y1="610.00" x2="310.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="310.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">6</text>
+<line x1="420.00" y1="610.00" x2="420.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="420.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">8</text>
+<text x="255.00" y="642.00" font-size="11" text-anchor="middle" fill="#666666">degree m of C</text>
+<text x="46.00" y="410.00" font-size="11" text-anchor="start" fill="#666666">F_p muls</text>
+<polyline points="90.00,526.87 145.00,502.93 200.00,484.39 255.00,469.26 310.00,456.48 420.00,435.67" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.00" cy="526.87" r="2.00" fill="#ffffff"/>
+<circle cx="90.00" cy="526.87" r="4.00" fill="#257de0"/>
+<circle cx="90.00" cy="526.87" r="2.20" fill="#ffffff"/>
+<circle cx="145.00" cy="502.93" r="2.00" fill="#ffffff"/>
+<circle cx="145.00" cy="502.93" r="4.00" fill="#257de0"/>
+<circle cx="145.00" cy="502.93" r="2.20" fill="#ffffff"/>
+<circle cx="200.00" cy="484.39" r="2.00" fill="#ffffff"/>
+<circle cx="200.00" cy="484.39" r="4.00" fill="#257de0"/>
+<circle cx="200.00" cy="484.39" r="2.20" fill="#ffffff"/>
+<circle cx="255.00" cy="469.26" r="2.00" fill="#ffffff"/>
+<circle cx="255.00" cy="469.26" r="4.00" fill="#257de0"/>
+<circle cx="255.00" cy="469.26" r="2.20" fill="#ffffff"/>
+<circle cx="310.00" cy="456.48" r="2.00" fill="#ffffff"/>
+<circle cx="310.00" cy="456.48" r="4.00" fill="#257de0"/>
+<circle cx="310.00" cy="456.48" r="2.20" fill="#ffffff"/>
+<circle cx="420.00" cy="435.67" r="2.00" fill="#ffffff"/>
+<circle cx="420.00" cy="435.67" r="4.00" fill="#257de0"/>
+<circle cx="420.00" cy="435.67" r="2.20" fill="#ffffff"/>
+<text x="427.00" y="439.17" font-size="10" text-anchor="start" fill="#191919">full convolution</text>
+<polyline points="90.00,558.31 145.00,540.42 200.00,523.19 255.00,510.69 310.00,498.55 420.00,479.57" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.00" cy="558.31" r="2.00" fill="#ffffff"/>
+<circle cx="90.00" cy="558.31" r="4.00" fill="#f47230"/>
+<circle cx="90.00" cy="558.31" r="2.20" fill="#ffffff"/>
+<circle cx="145.00" cy="540.42" r="2.00" fill="#ffffff"/>
+<circle cx="145.00" cy="540.42" r="4.00" fill="#f47230"/>
+<circle cx="145.00" cy="540.42" r="2.20" fill="#ffffff"/>
+<circle cx="200.00" cy="523.19" r="2.00" fill="#ffffff"/>
+<circle cx="200.00" cy="523.19" r="4.00" fill="#f47230"/>
+<circle cx="200.00" cy="523.19" r="2.20" fill="#ffffff"/>
+<circle cx="255.00" cy="510.69" r="2.00" fill="#ffffff"/>
+<circle cx="255.00" cy="510.69" r="4.00" fill="#f47230"/>
+<circle cx="255.00" cy="510.69" r="2.20" fill="#ffffff"/>
+<circle cx="310.00" cy="498.55" r="2.00" fill="#ffffff"/>
+<circle cx="310.00" cy="498.55" r="4.00" fill="#f47230"/>
+<circle cx="310.00" cy="498.55" r="2.20" fill="#ffffff"/>
+<circle cx="420.00" cy="479.57" r="2.00" fill="#ffffff"/>
+<circle cx="420.00" cy="479.57" r="4.00" fill="#f47230"/>
+<circle cx="420.00" cy="479.57" r="2.20" fill="#ffffff"/>
+<text x="427.00" y="483.07" font-size="10" text-anchor="start" fill="#191919">symmetric</text>
+<text x="570.00" y="394.00" font-size="13" text-anchor="start" fill="#191919" font-weight="600">D. Symbolic total degree in e_0..e_3 (m = 4)</text>
+<line x1="570.00" y1="610.00" x2="870.00" y2="610.00" stroke="#e6e6e6" stroke-width="1"/>
+<text x="563.00" y="613.50" font-size="10" text-anchor="end" fill="#666666">1</text>
+<line x1="570.00" y1="515.00" x2="870.00" y2="515.00" stroke="#e6e6e6" stroke-width="1"/>
+<text x="563.00" y="518.50" font-size="10" text-anchor="end" fill="#666666">1e1</text>
+<line x1="570.00" y1="420.00" x2="870.00" y2="420.00" stroke="#e6e6e6" stroke-width="1"/>
+<text x="563.00" y="423.50" font-size="10" text-anchor="end" fill="#666666">1e2</text>
+<line x1="570.00" y1="420.00" x2="570.00" y2="610.00" stroke="#c4c4c4" stroke-width="1"/>
+<line x1="570.00" y1="610.00" x2="870.00" y2="610.00" stroke="#c4c4c4" stroke-width="1"/>
+<line x1="570.00" y1="610.00" x2="570.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="570.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">0</text>
+<line x1="620.00" y1="610.00" x2="620.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="620.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">1</text>
+<line x1="670.00" y1="610.00" x2="670.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="670.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">2</text>
+<line x1="720.00" y1="610.00" x2="720.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="720.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">3</text>
+<line x1="770.00" y1="610.00" x2="770.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="770.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">4</text>
+<line x1="820.00" y1="610.00" x2="820.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="820.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">5</text>
+<line x1="870.00" y1="610.00" x2="870.00" y2="614.00" stroke="#c4c4c4" stroke-width="1"/>
+<text x="870.00" y="626.00" font-size="10" text-anchor="middle" fill="#666666">6</text>
+<text x="720.00" y="642.00" font-size="11" text-anchor="middle" fill="#666666">tower level k</text>
+<text x="526.00" y="410.00" font-size="11" text-anchor="start" fill="#666666">total degree</text>
+<polyline points="570.00,610.00 620.00,610.00 670.00,610.00 720.00,543.60 770.00,504.18 820.00,471.07 870.00,440.39" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="570.00" cy="610.00" r="2.00" fill="#ffffff"/>
+<circle cx="570.00" cy="610.00" r="4.00" fill="#f47230"/>
+<circle cx="570.00" cy="610.00" r="2.20" fill="#ffffff"/>
+<circle cx="620.00" cy="610.00" r="2.00" fill="#ffffff"/>
+<circle cx="620.00" cy="610.00" r="4.00" fill="#f47230"/>
+<circle cx="620.00" cy="610.00" r="2.20" fill="#ffffff"/>
+<circle cx="670.00" cy="610.00" r="2.00" fill="#ffffff"/>
+<circle cx="670.00" cy="610.00" r="4.00" fill="#f47230"/>
+<circle cx="670.00" cy="610.00" r="2.20" fill="#ffffff"/>
+<circle cx="720.00" cy="543.60" r="2.00" fill="#ffffff"/>
+<circle cx="720.00" cy="543.60" r="4.00" fill="#f47230"/>
+<circle cx="720.00" cy="543.60" r="2.20" fill="#ffffff"/>
+<circle cx="770.00" cy="504.18" r="2.00" fill="#ffffff"/>
+<circle cx="770.00" cy="504.18" r="4.00" fill="#f47230"/>
+<circle cx="770.00" cy="504.18" r="2.20" fill="#ffffff"/>
+<circle cx="820.00" cy="471.07" r="2.00" fill="#ffffff"/>
+<circle cx="820.00" cy="471.07" r="4.00" fill="#f47230"/>
+<circle cx="820.00" cy="471.07" r="2.20" fill="#ffffff"/>
+<circle cx="870.00" cy="440.39" r="2.00" fill="#ffffff"/>
+<circle cx="870.00" cy="440.39" r="4.00" fill="#f47230"/>
+<circle cx="870.00" cy="440.39" r="2.20" fill="#ffffff"/>
+<line x1="875.00" y1="440.39" x2="875.00" y2="430.39" stroke="#f47230" stroke-width="1"/>
+<text x="877.00" y="433.89" font-size="10" text-anchor="start" fill="#191919">qring tower</text>
+<polyline points="570.00,610.00 620.00,581.40 670.00,552.80 720.00,524.21 770.00,495.61 820.00,467.01 870.00,438.41" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="570.00" cy="610.00" r="2.00" fill="#ffffff"/>
+<circle cx="570.00" cy="610.00" r="4.00" fill="#257de0"/>
+<circle cx="570.00" cy="610.00" r="2.20" fill="#ffffff"/>
+<circle cx="620.00" cy="581.40" r="2.00" fill="#ffffff"/>
+<circle cx="620.00" cy="581.40" r="4.00" fill="#257de0"/>
+<circle cx="620.00" cy="581.40" r="2.20" fill="#ffffff"/>
+<circle cx="670.00" cy="552.80" r="2.00" fill="#ffffff"/>
+<circle cx="670.00" cy="552.80" r="4.00" fill="#257de0"/>
+<circle cx="670.00" cy="552.80" r="2.20" fill="#ffffff"/>
+<circle cx="720.00" cy="524.21" r="2.00" fill="#ffffff"/>
+<circle cx="720.00" cy="524.21" r="4.00" fill="#257de0"/>
+<circle cx="720.00" cy="524.21" r="2.20" fill="#ffffff"/>
+<circle cx="770.00" cy="495.61" r="2.00" fill="#ffffff"/>
+<circle cx="770.00" cy="495.61" r="4.00" fill="#257de0"/>
+<circle cx="770.00" cy="495.61" r="2.20" fill="#ffffff"/>
+<circle cx="820.00" cy="467.01" r="2.00" fill="#ffffff"/>
+<circle cx="820.00" cy="467.01" r="4.00" fill="#257de0"/>
+<circle cx="820.00" cy="467.01" r="2.20" fill="#ffffff"/>
+<circle cx="870.00" cy="438.41" r="2.00" fill="#ffffff"/>
+<circle cx="870.00" cy="438.41" r="4.00" fill="#257de0"/>
+<circle cx="870.00" cy="438.41" r="2.20" fill="#ffffff"/>
+<line x1="875.00" y1="438.41" x2="875.00" y2="448.41" stroke="#257de0" stroke-width="1"/>
+<text x="877.00" y="451.91" font-size="10" text-anchor="start" fill="#191919">Graeffe tower</text>
+<text x="40.00" y="660.00" font-size="10" text-anchor="start" fill="#666666">Legend: graeffe = protocol arm A (full convolution of C(x)C(-x)); qring = the adjacent lead's quotient-ring tower; rootfind = Cantor-Zassenhaus split + per-root tower.</text>
+<text x="40.00" y="676.00" font-size="10" text-anchor="start" fill="#666666">Series are directly labelled at their right-hand ends; the complete numeric table is in REPORT.md. A component multiplication count is not an end-to-end or sub-rho claim.</text>
+</svg>

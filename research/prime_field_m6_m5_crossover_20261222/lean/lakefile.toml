@@ -1,0 +1,5 @@
+name = "M6M5Crossover"
+defaultTargets = ["M6M5Crossover"]
+
+[[lean_lib]]
+name = "M6M5Crossover"

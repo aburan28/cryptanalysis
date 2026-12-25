@@ -1,0 +1,9 @@
+{
+  "schema": "prime-m6-translated-rr-seeds/v1",
+  "randomness": "none",
+  "source_law": "exact uniform source over the r-element prime-order group; exact six-distinct-subset support",
+  "received_word_law": "deterministic g_R(P)=x(P-R) for generic R, evaluated on F union {-R}",
+  "query_rule": "coordinate-only first even-y point in upper x third, with no scalar or log input",
+  "exceptional_policy": "R=O or R in F or -F is explicitly excluded from this affine word chart and charged to fallback",
+  "panel": "PANEL.json"
+}

@@ -1,0 +1,37 @@
+{
+  "experiment_id": "SPLIT-GRAPH-SECANT-E2E-20261222",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_lead": "LEAD-ICP-split-graph-secant-presentation",
+  "master_seed_hex": "0x5ECA20261222E2E1",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "inv_weight": 30,
+  "rho_batch_w": 16,
+  "rho_r_steps": 32,
+  "probe_reseed_interval": 256,
+  "max_probes_cap": 100000,
+  "max_rho_batches_cap": 100000,
+  "stream_a_targets": 8,
+  "stream_a_prime_targets": 4,
+  "panel2_tree_census_probes": 32,
+  "degrees": [3, 4, 5, 8],
+  "domains": {
+    "stream_a_targets": "0x1122334455667788",
+    "stream_a_prime_targets": "0x99AABBCCDDEEFF00",
+    "fb_graph_stream_a": "0x5ECA0001A5A5F0F0",
+    "fb_graph_stream_a_prime": "0x5ECA00025A5A0F0F",
+    "probe_walk_stream_a": "0x3141592653589793",
+    "probe_walk_stream_a_prime": "0x2718281828459045",
+    "cz_splitter_stream": "0xC7A55E7712345678",
+    "rho_stream_a": "0xABABCDCD12345678",
+    "rho_stream_a_prime": "0xA1A1B2B2C3C3D4D4",
+    "panel2_tree_census": "0x77EE20261222CAFE"
+  },
+  "curves": [
+    {"id": "p101",  "bits": 7,  "p": 101,  "a": 1, "b": 46, "r": 109,  "gx": 2, "gy": 37,   "dp_bits": 2},
+    {"id": "p257",  "bits": 9,  "p": 257,  "a": 1, "b": 7,  "r": 281,  "gx": 1, "gy": 254,  "dp_bits": 2},
+    {"id": "p641",  "bits": 10, "p": 641,  "a": 1, "b": 20, "r": 661,  "gx": 0, "gy": 473,  "dp_bits": 3},
+    {"id": "p1601", "bits": 11, "p": 1601, "a": 1, "b": 48, "r": 1553, "gx": 1, "gy": 1213, "dp_bits": 3},
+    {"id": "p4093", "bits": 12, "p": 4093, "a": 1, "b": 22, "r": 4049, "gx": 4, "gy": 1121, "dp_bits": 4}
+  ],
+  "falsifier": "split_graph_secant_elim achieves empirical cold scaling slope < 0.50 (log ops30 / log p across p in {101, 257, 641, 1601, 4093}) AND beats both engineered_mitm and cyclefree_pollard_rho in cold ops30 and wall-clock ns/solve at p = 4093 with 100% [x]G == Q."
+}
