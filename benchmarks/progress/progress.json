@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1648Z-bin-first-fall-degree-audit-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -690,6 +690,121 @@
         }
       ],
       "problem": "ecdlp:EC1N83Ce1h35c7ced6b497",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "counterexample_n4_deg2_new_classes",
+      "points": [
+        {
+          "commit": "90b3e86403be",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1648Z-bin-first-fall-degree-audit-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-RESOLVED-OBSTRUCTED: n=n'=4 counterexample certified (0 deg-2 new classes, d_fake=2<d_true=3<d_F4=4<d_reg=5), Nagao Lemma 4 & Prop 5 refuted (U-4 0 false pos, recomb 2->3, coset shifts), 101/128 gap ladder d_F4>d_true_ff with 9/10 m=3 n=11 hitting d_F4=5>4, omega=9/4 keeps n=131 +8.16b above rho (0 F_p transfer), 43 Lean 4 theorems (0 sorry), Otto audit --reverify exit 0 [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:bin_first_fall_degree_audit",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.789062,
+      "latest": 0.789062,
+      "latest_derived": {},
+      "metric": "gap_ladder_df4_gt_dtrue_rate",
+      "points": [
+        {
+          "commit": "90b3e86403be",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 128,
+          "record": "20261225T1648Z-bin-first-fall-degree-audit-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-RESOLVED-OBSTRUCTED: n=n'=4 counterexample certified (0 deg-2 new classes, d_fake=2<d_true=3<d_F4=4<d_reg=5), Nagao Lemma 4 & Prop 5 refuted (U-4 0 false pos, recomb 2->3, coset shifts), 101/128 gap ladder d_F4>d_true_ff with 9/10 m=3 n=11 hitting d_F4=5>4, omega=9/4 keeps n=131 +8.16b above rho (0 F_p transfer), 43 Lean 4 theorems (0 sorry), Otto audit --reverify exit 0 [pcc:unverified].",
+          "value": 0.789062
+        }
+      ],
+      "problem": "ecdlp:bin_first_fall_degree_audit",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 5.0,
+      "latest": 5.0,
+      "latest_derived": {},
+      "metric": "gap_ladder_max_d_f4",
+      "points": [
+        {
+          "commit": "90b3e86403be",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 128,
+          "record": "20261225T1648Z-bin-first-fall-degree-audit-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-RESOLVED-OBSTRUCTED: n=n'=4 counterexample certified (0 deg-2 new classes, d_fake=2<d_true=3<d_F4=4<d_reg=5), Nagao Lemma 4 & Prop 5 refuted (U-4 0 false pos, recomb 2->3, coset shifts), 101/128 gap ladder d_F4>d_true_ff with 9/10 m=3 n=11 hitting d_F4=5>4, omega=9/4 keeps n=131 +8.16b above rho (0 F_p transfer), 43 Lean 4 theorems (0 sorry), Otto audit --reverify exit 0 [pcc:unverified].",
+          "value": 5.0
+        }
+      ],
+      "problem": "ecdlp:bin_first_fall_degree_audit",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 43.0,
+      "latest": 43.0,
+      "latest_derived": {},
+      "metric": "lean4_proved_theorems",
+      "points": [
+        {
+          "commit": "90b3e86403be",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1648Z-bin-first-fall-degree-audit-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-RESOLVED-OBSTRUCTED: n=n'=4 counterexample certified (0 deg-2 new classes, d_fake=2<d_true=3<d_F4=4<d_reg=5), Nagao Lemma 4 & Prop 5 refuted (U-4 0 false pos, recomb 2->3, coset shifts), 101/128 gap ladder d_F4>d_true_ff with 9/10 m=3 n=11 hitting d_F4=5>4, omega=9/4 keeps n=131 +8.16b above rho (0 F_p transfer), 43 Lean 4 theorems (0 sorry), Otto audit --reverify exit 0 [pcc:unverified].",
+          "value": 43.0
+        }
+      ],
+      "problem": "ecdlp:bin_first_fall_degree_audit",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.665,
+      "latest": 0.665,
+      "latest_derived": {},
+      "metric": "nagao_lemma4_inside_violation_rate",
+      "points": [
+        {
+          "commit": "90b3e86403be",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 400,
+          "record": "20261225T1648Z-bin-first-fall-degree-audit-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-RESOLVED-OBSTRUCTED: n=n'=4 counterexample certified (0 deg-2 new classes, d_fake=2<d_true=3<d_F4=4<d_reg=5), Nagao Lemma 4 & Prop 5 refuted (U-4 0 false pos, recomb 2->3, coset shifts), 101/128 gap ladder d_F4>d_true_ff with 9/10 m=3 n=11 hitting d_F4=5>4, omega=9/4 keeps n=131 +8.16b above rho (0 F_p transfer), 43 Lean 4 theorems (0 sorry), Otto audit --reverify exit 0 [pcc:unverified].",
+          "value": 0.665
+        }
+      ],
+      "problem": "ecdlp:bin_first_fall_degree_audit",
       "unit": "ratio"
     },
     {
