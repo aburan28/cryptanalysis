@@ -1627,11 +1627,11 @@ static int run_bench(int device, double target_secs)
 
 // Batched Zhang Section 4 sphere-sum kernel: evaluates all points across
 // `num_buckets` independent sphere queries in ONE launch, XOR-accumulating
-// Omega((idx, -1)) into `d_bucket_sums[bucket * 3 + 0..2]`.
+// all 5 uint32_t limbs of Omega((idx, -1)) into `d_bucket_sums[bucket * 5 + 0..4]`.
 __global__ void ecdlp_net_sphere_batched_kernel(const Net131Context *__restrict__ d_ctx,
                                                 const U131 *__restrict__ d_indices,
                                                 const uint16_t *__restrict__ d_buckets, uint32_t n,
-                                                unsigned long long *__restrict__ d_bucket_sums)
+                                                uint32_t *__restrict__ d_bucket_sums)
 {
     const uint32_t tid = blockIdx.x * blockDim.x + threadIdx.x;
     if (tid >= n) return;
@@ -1641,9 +1641,12 @@ __global__ void ecdlp_net_sphere_batched_kernel(const Net131Context *__restrict_
     if (__builtin_expect(p131_is_zero(w0), 0)) {
         const P131 om = net131_omega_from_triple(*d_ctx, idx, wm1, w0, wp1);
         const uint32_t b = uint32_t(d_buckets[tid]);
-        if (om.v[0]) atomicXor(&d_bucket_sums[b * 3u + 0u], (unsigned long long)om.v[0]);
-        if (om.v[1]) atomicXor(&d_bucket_sums[b * 3u + 1u], (unsigned long long)om.v[1]);
-        if (om.v[2]) atomicXor(&d_bucket_sums[b * 3u + 2u], (unsigned long long)om.v[2]);
+#pragma unroll
+        for (int limb = 0; limb < 4; ++limb) {
+            if (om.v[limb]) atomicXor(&d_bucket_sums[b * 5u + uint32_t(limb)], om.v[limb]);
+        }
+        const uint32_t top = om.v[4] & 7u;
+        if (top) atomicXor(&d_bucket_sums[b * 5u + 4u], top);
     }
 }
 
@@ -1724,7 +1727,7 @@ static SphereSolveStats gpu_sphere_solve_coord_only(const PolyPoint &G, const Po
     }
 
     Net131Context *d_ctx = nullptr;
-    unsigned long long *d_sums = nullptr;
+    uint32_t *d_sums = nullptr;
     U131 *d_idx = nullptr;
     uint16_t *d_bkt = nullptr;
     size_t d_cap = 0;
@@ -1735,7 +1738,7 @@ static SphereSolveStats gpu_sphere_solve_coord_only(const PolyPoint &G, const Po
 
     std::vector<U131> pts;
     std::vector<uint16_t> bkts;
-    std::vector<unsigned long long> h_sums;
+    std::vector<uint32_t> h_sums;
 
     auto run_batched_buckets = [&](uint32_t num_buckets) -> std::vector<P131> {
         std::vector<P131> res(num_buckets, p131_zero());
@@ -1752,24 +1755,24 @@ static SphereSolveStats gpu_sphere_solve_coord_only(const PolyPoint &G, const Po
         if (num_buckets > d_sum_buckets) {
             if (d_sums) cudaFree(d_sums);
             d_sum_buckets = std::max<size_t>(num_buckets, 64);
-            CUDA_CHECK(cudaMalloc(&d_sums, sizeof(unsigned long long) * 3 * d_sum_buckets));
+            CUDA_CHECK(cudaMalloc(&d_sums, sizeof(uint32_t) * 5 * d_sum_buckets));
         }
         CUDA_CHECK(
             cudaMemcpy(d_idx, pts.data(), sizeof(U131) * pts.size(), cudaMemcpyHostToDevice));
         CUDA_CHECK(
             cudaMemcpy(d_bkt, bkts.data(), sizeof(uint16_t) * bkts.size(), cudaMemcpyHostToDevice));
-        CUDA_CHECK(cudaMemset(d_sums, 0, sizeof(unsigned long long) * 3 * num_buckets));
+        CUDA_CHECK(cudaMemset(d_sums, 0, sizeof(uint32_t) * 5 * num_buckets));
         const uint32_t n = uint32_t(pts.size());
         const uint32_t tpb = 128u;
         const uint32_t blocks = (n + tpb - 1u) / tpb;
         ecdlp_net_sphere_batched_kernel<<<blocks, tpb>>>(d_ctx, d_idx, d_bkt, n, d_sums);
         CUDA_CHECK(cudaGetLastError());
-        h_sums.resize(size_t(num_buckets) * 3);
-        CUDA_CHECK(cudaMemcpy(h_sums.data(), d_sums, sizeof(unsigned long long) * 3 * num_buckets,
+        h_sums.resize(size_t(num_buckets) * 5);
+        CUDA_CHECK(cudaMemcpy(h_sums.data(), d_sums, sizeof(uint32_t) * 5 * num_buckets,
                               cudaMemcpyDeviceToHost));
         for (uint32_t b = 0; b < num_buckets; ++b) {
-            res[b] = P131{{uint64_t(h_sums[b * 3u + 0u]), uint64_t(h_sums[b * 3u + 1u]),
-                           uint64_t(h_sums[b * 3u + 2u])}};
+            res[b] = P131{{h_sums[b * 5u + 0u], h_sums[b * 5u + 1u], h_sums[b * 5u + 2u],
+                           h_sums[b * 5u + 3u], h_sums[b * 5u + 4u] & 7u}};
         }
         return res;
     };
