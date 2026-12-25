@@ -1,0 +1,33 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "GEN-JAC-COBOUNDARY-AND-MOV",
+  "root_seed": 2026122101,
+  "ordinary_primes": [1009, 10007, 65537],
+  "ordinary_curves_per_prime": 4,
+  "ordinary_targets_per_curve": 16,
+  "hasse_exhaustive_prime": 17,
+  "hasse_sampled_prime": 1009,
+  "hasse_sampled_curves": 256,
+  "anomalous_prime": 1009,
+  "anomalous_curves": 4,
+  "anomalous_targets_per_curve": 32,
+  "kemb1_fermat_boundary_prime": 65537,
+  "kemb1_ladder": [
+    {"p": 10007, "r": 5003, "cofactor": 2, "fb_bound": 23},
+    {"p": 65543, "r": 32771, "cofactor": 2, "fb_bound": 43},
+    {"p": 262147, "r": 43691, "cofactor": 6, "fb_bound": 59},
+    {"p": 1048589, "r": 262147, "cofactor": 4, "fb_bound": 79},
+    {"p": 4194287, "r": 2097143, "cofactor": 2, "fb_bound": 107}
+  ],
+  "kemb1_targets_per_prime": 32,
+  "kemb2_ladder": [
+    {"p": 1009, "r": 101},
+    {"p": 10007, "r": 139},
+    {"p": 65537, "r": 331},
+    {"p": 262147, "r": 65537}
+  ],
+  "kemb2_targets_per_prime": 16,
+  "otto_seeds_primary": [101, 102, 103, 104],
+  "otto_seeds_aa": [201, 202, 203, 204],
+  "prng": "SplitMix64 deterministic stream keyed by (root_seed, regime_tag, p, replicate_or_seed)"
+}

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#1f2937}.title{font-size:14px;font-weight:bold}.sub{font-size:11px;fill:#4b5563}.lbl{font-size:9px}.tick{font-size:9px;fill:#4b5563}</style>
+<text x="480" y="24" text-anchor="middle" class="title">GRAEFFE-FILTER (1:200 Stream): Saving vs Unfiltered CZ and Symmetric Graeffe / QRing Ratio</text>
+<text x="480" y="40" text-anchor="middle" class="sub">18 cells (K1 p=12289, K3 p=40961, D1 p=8191; m in {3,4}, t in {4,5,6}); 0 mismatches across 87,480 squarefree candidates</text>
+<rect x="65" y="70" width="410" height="290" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="270.0" y="62" text-anchor="middle" class="sub" font-weight="bold">F_p Mul Saving vs Unfiltered CZ (%) [1:200]</text>
+<line x1="65" y1="360.0" x2="475" y2="360.0" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+<text x="59" y="363.0" text-anchor="end" class="tick">70%</text>
+<line x1="65" y1="311.7" x2="475" y2="311.7" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+<text x="59" y="314.7" text-anchor="end" class="tick">75%</text>
+<line x1="65" y1="263.3" x2="475" y2="263.3" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+<text x="59" y="266.3" text-anchor="end" class="tick">80%</text>
+<line x1="65" y1="215.0" x2="475" y2="215.0" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+<text x="59" y="218.0" text-anchor="end" class="tick">85%</text>
+<line x1="65" y1="166.7" x2="475" y2="166.7" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+<text x="59" y="169.7" text-anchor="end" class="tick">90%</text>
+<line x1="65" y1="118.3" x2="475" y2="118.3" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+<text x="59" y="121.3" text-anchor="end" class="tick">95%</text>
+<line x1="65" y1="70.0" x2="475" y2="70.0" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+<text x="59" y="73.0" text-anchor="end" class="tick">100%</text>
+<circle cx="76.4" cy="144.4" r="3.2" fill="#059669"/>
+<circle cx="99.2" cy="138.8" r="3.2" fill="#059669"/>
+<circle cx="121.9" cy="158.0" r="3.2" fill="#059669"/>
+<circle cx="144.7" cy="151.0" r="3.2" fill="#059669"/>
+<circle cx="167.5" cy="170.0" r="3.2" fill="#059669"/>
+<circle cx="190.3" cy="161.6" r="3.2" fill="#059669"/>
+<circle cx="213.1" cy="136.8" r="3.2" fill="#059669"/>
+<circle cx="235.8" cy="132.5" r="3.2" fill="#059669"/>
+<circle cx="258.6" cy="148.8" r="3.2" fill="#059669"/>
+<circle cx="281.4" cy="142.1" r="3.2" fill="#059669"/>
+<circle cx="304.2" cy="159.5" r="3.2" fill="#059669"/>
+<circle cx="326.9" cy="152.6" r="3.2" fill="#059669"/>
+<circle cx="349.7" cy="155.3" r="3.2" fill="#059669"/>
+<circle cx="372.5" cy="149.9" r="3.2" fill="#059669"/>
+<circle cx="395.3" cy="171.7" r="3.2" fill="#059669"/>
+<circle cx="418.1" cy="165.5" r="3.2" fill="#059669"/>
+<circle cx="440.8" cy="188.7" r="3.2" fill="#059669"/>
+<circle cx="463.6" cy="181.4" r="3.2" fill="#059669"/>
+<polyline fill="none" stroke="#059669" stroke-width="1.8" points="76.4,144.4 99.2,138.8 121.9,158.0 144.7,151.0 167.5,170.0 190.3,161.6 213.1,136.8 235.8,132.5 258.6,148.8 281.4,142.1 304.2,159.5 326.9,152.6 349.7,155.3 372.5,149.9 395.3,171.7 418.1,165.5 440.8,188.7 463.6,181.4"/>
+<circle cx="76.4" cy="183.6" r="3.2" fill="#2563eb"/>
+<circle cx="99.2" cy="193.5" r="3.2" fill="#2563eb"/>
+<circle cx="121.9" cy="211.8" r="3.2" fill="#2563eb"/>
+<circle cx="144.7" cy="223.0" r="3.2" fill="#2563eb"/>
+<circle cx="167.5" cy="235.9" r="3.2" fill="#2563eb"/>
+<circle cx="190.3" cy="249.8" r="3.2" fill="#2563eb"/>
+<circle cx="213.1" cy="171.2" r="3.2" fill="#2563eb"/>
+<circle cx="235.8" cy="181.8" r="3.2" fill="#2563eb"/>
+<circle cx="258.6" cy="196.5" r="3.2" fill="#2563eb"/>
+<circle cx="281.4" cy="207.0" r="3.2" fill="#2563eb"/>
+<circle cx="304.2" cy="219.2" r="3.2" fill="#2563eb"/>
+<circle cx="326.9" cy="231.8" r="3.2" fill="#2563eb"/>
+<circle cx="349.7" cy="146.6" r="3.2" fill="#2563eb"/>
+<circle cx="372.5" cy="151.2" r="3.2" fill="#2563eb"/>
+<circle cx="395.3" cy="162.8" r="3.2" fill="#2563eb"/>
+<circle cx="418.1" cy="169.6" r="3.2" fill="#2563eb"/>
+<circle cx="440.8" cy="180.6" r="3.2" fill="#2563eb"/>
+<circle cx="463.6" cy="188.3" r="3.2" fill="#2563eb"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.8" points="76.4,183.6 99.2,193.5 121.9,211.8 144.7,223.0 167.5,235.9 190.3,249.8 213.1,171.2 235.8,181.8 258.6,196.5 281.4,207.0 304.2,219.2 326.9,231.8 349.7,146.6 372.5,151.2 395.3,162.8 418.1,169.6 440.8,180.6 463.6,188.3"/>
+<circle cx="76.4" cy="232.0" r="3.2" fill="#d97706"/>
+<circle cx="99.2" cy="221.8" r="3.2" fill="#d97706"/>
+<circle cx="121.9" cy="269.7" r="3.2" fill="#d97706"/>
+<circle cx="144.7" cy="256.3" r="3.2" fill="#d97706"/>
+<circle cx="167.5" cy="301.6" r="3.2" fill="#d97706"/>
+<circle cx="190.3" cy="286.5" r="3.2" fill="#d97706"/>
+<circle cx="213.1" cy="214.8" r="3.2" fill="#d97706"/>
+<circle cx="235.8" cy="207.7" r="3.2" fill="#d97706"/>
+<circle cx="258.6" cy="249.1" r="3.2" fill="#d97706"/>
+<circle cx="281.4" cy="236.9" r="3.2" fill="#d97706"/>
+<circle cx="304.2" cy="278.0" r="3.2" fill="#d97706"/>
+<circle cx="326.9" cy="264.7" r="3.2" fill="#d97706"/>
+<circle cx="349.7" cy="212.4" r="3.2" fill="#d97706"/>
+<circle cx="372.5" cy="202.2" r="3.2" fill="#d97706"/>
+<circle cx="395.3" cy="243.3" r="3.2" fill="#d97706"/>
+<circle cx="418.1" cy="232.4" r="3.2" fill="#d97706"/>
+<circle cx="440.8" cy="273.6" r="3.2" fill="#d97706"/>
+<circle cx="463.6" cy="260.7" r="3.2" fill="#d97706"/>
+<polyline fill="none" stroke="#d97706" stroke-width="1.8" points="76.4,232.0 99.2,221.8 121.9,269.7 144.7,256.3 167.5,301.6 190.3,286.5 213.1,214.8 235.8,207.7 258.6,249.1 281.4,236.9 304.2,278.0 326.9,264.7 349.7,212.4 372.5,202.2 395.3,243.3 418.1,232.4 440.8,273.6 463.6,260.7"/>
+<line x1="201.7" y1="70" x2="201.7" y2="360" stroke="#9ca3af" stroke-dasharray="4,3"/>
+<line x1="338.3" y1="70" x2="338.3" y2="360" stroke="#9ca3af" stroke-dasharray="4,3"/>
+<text x="76.4" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 76.4 372)">m3t4</text>
+<text x="99.2" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 99.2 372)">m4t4</text>
+<text x="121.9" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 121.9 372)">m3t5</text>
+<text x="144.7" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 144.7 372)">m4t5</text>
+<text x="167.5" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 167.5 372)">m3t6</text>
+<text x="190.3" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 190.3 372)">m4t6</text>
+<text x="213.1" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 213.1 372)">m3t4</text>
+<text x="235.8" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 235.8 372)">m4t4</text>
+<text x="258.6" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 258.6 372)">m3t5</text>
+<text x="281.4" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 281.4 372)">m4t5</text>
+<text x="304.2" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 304.2 372)">m3t6</text>
+<text x="326.9" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 326.9 372)">m4t6</text>
+<text x="349.7" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 349.7 372)">m3t4</text>
+<text x="372.5" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 372.5 372)">m4t4</text>
+<text x="395.3" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 395.3 372)">m3t5</text>
+<text x="418.1" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 418.1 372)">m4t5</text>
+<text x="440.8" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 440.8 372)">m3t6</text>
+<text x="463.6" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 463.6 372)">m4t6</text>
+<text x="133.3" y="402" text-anchor="middle" class="sub" font-weight="bold">K1 (Kummer)</text>
+<text x="270.0" y="402" text-anchor="middle" class="sub" font-weight="bold">K3 (Kummer)</text>
+<text x="406.7" y="402" text-anchor="middle" class="sub" font-weight="bold">D1 (Dickson)</text>
+<rect x="77" y="339" width="10" height="10" fill="#059669"/>
+<text x="91" y="347" class="lbl">graeffe_sym + CZ</text>
+<rect x="209" y="339" width="10" height="10" fill="#2563eb"/>
+<text x="223" y="347" class="lbl">qring + CZ</text>
+<rect x="341" y="339" width="10" height="10" fill="#d97706"/>
+<text x="355" y="347" class="lbl">graeffe_std + CZ</text>
+<rect x="530" y="70" width="400" height="290" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="730.0" y="62" text-anchor="middle" class="sub" font-weight="bold">Cost Ratio: graeffe_sym_cz / qring_cz (&lt; 1.0 = sym wins)</text>
+<line x1="530" y1="360.0" x2="930" y2="360.0" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="524" y="363.0" text-anchor="end" class="tick">0.4x</text>
+<line x1="530" y1="287.5" x2="930" y2="287.5" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="524" y="290.5" text-anchor="end" class="tick">0.6x</text>
+<line x1="530" y1="215.0" x2="930" y2="215.0" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="524" y="218.0" text-anchor="end" class="tick">0.8x</text>
+<line x1="530" y1="142.5" x2="930" y2="142.5" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+<text x="524" y="145.5" text-anchor="end" class="tick">1.0x</text>
+<line x1="530" y1="70.0" x2="930" y2="70.0" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="524" y="73.0" text-anchor="end" class="tick">1.2x</text>
+<rect x="533.0" y="142.5" width="16.2" height="125.0" fill="#059669" opacity="0.85"/>
+<text x="541.1" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 541.1 372)">m3t4</text>
+<rect x="555.2" y="142.5" width="16.2" height="160.6" fill="#059669" opacity="0.85"/>
+<text x="563.3" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 563.3 372)">m4t4</text>
+<rect x="577.4" y="142.5" width="16.2" height="137.3" fill="#059669" opacity="0.85"/>
+<text x="585.6" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 585.6 372)">m3t5</text>
+<rect x="599.7" y="142.5" width="16.2" height="170.5" fill="#059669" opacity="0.85"/>
+<text x="607.8" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 607.8 372)">m4t5</text>
+<rect x="621.9" y="142.5" width="16.2" height="144.0" fill="#059669" opacity="0.85"/>
+<text x="630.0" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 630.0 372)">m3t6</text>
+<rect x="644.1" y="142.5" width="16.2" height="177.8" fill="#059669" opacity="0.85"/>
+<text x="652.2" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 652.2 372)">m4t6</text>
+<rect x="666.3" y="142.5" width="16.2" height="123.2" fill="#059669" opacity="0.85"/>
+<text x="674.4" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 674.4 372)">m3t4</text>
+<rect x="688.6" y="142.5" width="16.2" height="159.7" fill="#059669" opacity="0.85"/>
+<text x="696.7" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 696.7 372)">m4t4</text>
+<rect x="710.8" y="142.5" width="16.2" height="136.5" fill="#059669" opacity="0.85"/>
+<text x="718.9" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 718.9 372)">m3t5</text>
+<rect x="733.0" y="142.5" width="16.2" height="171.6" fill="#059669" opacity="0.85"/>
+<text x="741.1" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 741.1 372)">m4t5</text>
+<rect x="755.2" y="142.5" width="16.2" height="144.9" fill="#059669" opacity="0.85"/>
+<text x="763.3" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 763.3 372)">m3t6</text>
+<rect x="777.4" y="142.5" width="16.2" height="177.5" fill="#059669" opacity="0.85"/>
+<text x="785.6" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 785.6 372)">m4t6</text>
+<rect x="799.7" y="101.2" width="16.2" height="41.3" fill="#dc2626" opacity="0.85"/>
+<text x="807.8" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 807.8 372)">m3t4</text>
+<rect x="821.9" y="142.5" width="16.2" height="5.8" fill="#059669" opacity="0.85"/>
+<text x="830.0" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 830.0 372)">m4t4</text>
+<rect x="844.1" y="107.7" width="16.2" height="34.8" fill="#dc2626" opacity="0.85"/>
+<text x="852.2" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 852.2 372)">m3t5</text>
+<rect x="866.3" y="142.5" width="16.2" height="14.9" fill="#059669" opacity="0.85"/>
+<text x="874.4" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 874.4 372)">m4t5</text>
+<rect x="888.6" y="115.7" width="16.2" height="26.8" fill="#dc2626" opacity="0.85"/>
+<text x="896.7" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 896.7 372)">m3t6</text>
+<rect x="910.8" y="142.5" width="16.2" height="21.2" fill="#059669" opacity="0.85"/>
+<text x="918.9" y="372" text-anchor="middle" class="lbl" transform="rotate(-45 918.9 372)">m4t6</text>
+<line x1="663.3" y1="70" x2="663.3" y2="360" stroke="#9ca3af" stroke-dasharray="4,3"/>
+<line x1="796.7" y1="70" x2="796.7" y2="360" stroke="#9ca3af" stroke-dasharray="4,3"/>
+<text x="596.7" y="402" text-anchor="middle" class="sub" font-weight="bold">K1 (12/12 sym win)</text>
+<text x="730.0" y="402" text-anchor="middle" class="sub" font-weight="bold">K3 (Kummer)</text>
+<text x="863.3" y="402" text-anchor="middle" class="sub" font-weight="bold">D1 (m=4 sym win)</text>
+</svg>
