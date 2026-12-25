@@ -981,7 +981,7 @@ pub fn retained_sites(
         let ki = k as usize;
         let mut center_eff = p_a[ki].clone();
         for j in (ki + 1)..n {
-            center_eff += (BigRational::from_integer(BigInt::from(coeffs[j])) - &p_a[j]) * &l[j][ki];
+            center_eff -= (BigRational::from_integer(BigInt::from(coeffs[j])) - &p_a[j]) * &l[j][ki];
         }
         let mut partial = BigRational::zero();
         for i in (ki + 1)..n {
@@ -2518,7 +2518,7 @@ impl FastTransport {
             let ki = k as usize;
             let mut center_eff = p_a[ki];
             for j in (ki + 1)..n {
-                center_eff += ((coeffs[j] as f64) - p_a[j]) * l[j * n + ki];
+                center_eff -= ((coeffs[j] as f64) - p_a[j]) * l[j * n + ki];
             }
             let mut partial = 0.0;
             for i in (ki + 1)..n {
@@ -3628,6 +3628,54 @@ mod tests {
         let err = ((fast.value.re - cert.value.re).powi(2) + (fast.value.im - cert.value.im).powi(2)).sqrt();
         assert!(err < 1e-3, "fast vs certified err {err}");
         assert!(cert.max_quadrature_err <= 1e-4, "bound {}", cert.max_quadrature_err);
+    }
+
+    #[test]
+    fn skew_ldl_ellipsoid_enumerates_all_off_diagonal_sites() {
+        let gq_im = |y: QRat| GaussianQ::new(BigRational::zero(), y);
+        let tau = vec![
+            vec![gq_im(qrat(1, 1)), gq_im(qrat(1, 2))],
+            vec![gq_im(qrat(1, 2)), gq_im(qrat(1, 1))],
+        ];
+        let p = ThetaStateQ {
+            a: vec![BigRational::zero(), BigRational::zero()],
+            w: vec![BigRational::zero(), BigRational::zero()],
+            phi: BigRational::zero(),
+        };
+        let bound = qrat(31, 10);
+        let sites_rat = retained_sites(&tau, &p, &bound).unwrap();
+        let mut expected = Vec::new();
+        for y0 in -5i64..=5 {
+            for y1 in -5i64..=5 {
+                let ell = (y0 * y0 + y0 * y1 + y1 * y1) as f64;
+                if ell <= 3.1 {
+                    expected.push(vec![y0, y1]);
+                }
+            }
+        }
+        assert_eq!(expected.len(), 13);
+        assert!(sites_rat.contains(&vec![-1, 2]), "retained_sites must include (-1, 2)");
+        assert_eq!(sites_rat.len(), expected.len());
+
+        let ftr = FastTransport {
+            dim: 2,
+            tau_re: vec![0.0; 4],
+            tau_im: vec![1.0, 0.5, 0.5, 1.0],
+            ldl_l: vec![1.0, 0.0, 0.5, 1.0],
+            ldl_d: vec![1.0, 0.75],
+            a0: vec![0.0, 0.0],
+            m_a: vec![0.0; 4],
+            w0: vec![0.0, 0.0],
+            m_w: vec![0.0; 4],
+            phi0_mod1: 0.0,
+            g_phi: vec![0.0, 0.0],
+            q_phi: vec![0.0; 4],
+            prefactor: C64::new(1.0, 0.0),
+        };
+        let mut sites_fast = Vec::new();
+        ftr.retained_sites_f64(&[0.0, 0.0], 3.1, &mut sites_fast);
+        assert!(sites_fast.contains(&vec![-1, 2]), "FastTransport must include (-1, 2)");
+        assert_eq!(sites_fast.len(), expected.len());
     }
 
 }
