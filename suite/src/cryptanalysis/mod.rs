@@ -133,6 +133,7 @@ pub mod coleman_integration;
 pub mod coordinate_descent;
 pub mod coordinate_quotients;
 pub mod coordinate_search;
+pub mod cover_search;
 pub mod crossbred;
 pub mod curve_catalog;
 pub mod degree_reduction;
