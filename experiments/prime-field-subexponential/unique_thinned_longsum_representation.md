@@ -335,6 +335,55 @@ not rule out selecting anchors from the target, exploiting
 special curve families, or eliminating the residual points
 symbolically. [pcc:unverified]
 
+The first lower residual degree also has an exact **canonical
+basepoint classification**. Let `L` have degree `2g-1` and let
+`P` be a rational point. Riemann--Roch gives
+`h^0(L)=g`, while
+
+`h^0(L(-P))=g-1+h^0(K_C tensor L^(-1)(P))`.
+
+The final bundle has degree zero and has a nonzero section
+exactly when it is trivial. Thus `P` is a basepoint of `L`
+if and only if `L ~= K_C(P)`. In that case the natural map
+`H^0(K_C)->H^0(K_C(P))` is an isomorphism, so every residual
+section contains `P`. The map `P -> K_C(P)` is injective for
+`g>=1`; hence the rational basepoint locus in `Pic^(2g-1)`
+has exactly `M=#C(F_p)=p^(1+o(1))` classes among
+`N=#J(F_p)=p^(g+o(1))`. [pcc:unverified]
+
+For any target-blind anchor divisor `A` of degree
+`m-(2g-1)`, a uniform independent target makes `L_T(-A)`
+uniform in `Pic^(2g-1)`. Its chance of having *some* rational
+basepoint is `M/N=p^(1-g+o(1))`. If the useful basepoint
+must lie in an old-label set `O` of size `U=p^o(1)` fixed
+independently of the target and disjoint from `A`,
+the chance is exactly `U/N=p^(-g+o(1))`. Even `Q=p^o(1)`
+precommitted target-blind choices have negligible chance by a
+union bound.
+For genus two these two probabilities have orders `p^-1`
+and `U/p^2`, respectively. A target-conditioned anchor
+selector remains open: forcing `L_T(-A) ~= K_C(P)` asks for
+an `m-2g+1`-point subset sum in the target class shifted by
+`K_C(P)`, which is a near-full-length inversion problem.
+This classifies deterministic basepoint reuse at this degree;
+it does not bound accidental split-divisor overlap in
+non-basepoint bundles. [pcc:unverified]
+
+For a genus-two hyperelliptic curve in odd characteristic, this
+exceptional class would make **completion** cheap once its
+anchor is supplied. Every section of `K_C(P)` has divisor
+`P+Q+iota(Q)`, a fixed `P` plus a canonical degree-two fiber.
+Among the `p+1` rational fibers of the degree-two map, the
+number of unramified split fibers is
+`(p+1)/2+O_g(sqrt(p))` by the curve point-count bound; the
+finitely many branch fibers and the fibers meeting the
+`m-3=p^o(1)` forced anchors or `P` do not change the
+limiting fraction. Thus a uniform section
+of `K_C(P)` gives a reduced rational triple with probability
+`1/2+O_g(p^(-1/2))`. The unresolved step is finding the
+target-conditioned `m-3` old-point anchor with `p^o(1)` work.
+[pcc:unverified]
+
 ### Local algebra of a regular hyperelliptic witness
 
 There is a further geometric consequence when `C` is hyperelliptic in odd
@@ -2714,6 +2763,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Uniform fresh-section split count and private-column screen | None | Curve-character bound, Cauchy coefficient estimate, divisor/section bijection, and accepted-divisor overlap |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
+| Canonical basepoint locus at residual degree `2g-1` | None | Riemann--Roch classification, Abel--Jacobi point injectivity, Picard uniformity, and genus-two split-fiber count |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
 | Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
@@ -3047,7 +3097,9 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
 5. **Degree-`2g` residual atlas.** The uniform collision screen now
    reaches residual degree `2g+1`. Classify the split degree-`2g`
    residual bundles and their point marginals by the exceptional
-   Riemann--Roch strata. An algorithm still needs to choose the
+   Riemann--Roch strata. At degree `2g-1`, the only deterministic
+   basepoint locus is `K_C(P)`, now screened for target-blind
+   anchors as above. An algorithm still needs to choose the
    `m-2g` forced old points in `p^o(1)` work; a favorable residual
    stratum alone does not solve this anchor search. [pcc:unverified]
 
