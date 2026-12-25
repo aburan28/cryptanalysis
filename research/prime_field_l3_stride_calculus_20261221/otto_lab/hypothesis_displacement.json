@@ -1,0 +1,93 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:0a89140c40bde52fb94cacb709b0f828566b294942f26951ee14d854bd221a23",
+  "title": "Paley QR difference-set expander strides lower cyclic displacement rank rank(Z M - M Z) and queries-to-full-rank by >=25% vs IID random strides",
+  "claim": "Stepping m=3 IC queries along cyclic translates of a Paley quadratic-residue difference set reduces cyclic displacement rank rank(Z M - M Z) and queries_to_full_rank by at least 25% against IID random strides.",
+  "mechanism": "Cyclic block-design incidence matrices of Paley difference sets have zero cyclic displacement; if factor-base triples inherit partial shift equivariance or faster coupon coverage from QR difference-set translates, displacement_rank and queries_to_full_rank decrease.",
+  "novelty_status": "speculative",
+  "prior_art": "Paley 1933 difference sets; Kailath-Kung-Morf 1979 displacement rank.",
+  "arms": {
+    "random": {
+      "command": ["python3", "run_arm.py", "random"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "description": "Baseline IID random strides"
+    },
+    "paley": {
+      "command": ["python3", "run_arm.py", "paley"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "description": "Paley QR difference-set expander strides"
+    },
+    "random_aa": {
+      "command": ["python3", "run_arm.py", "random_aa"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "description": "Negative A/A control on disjoint seed offset +1000"
+    },
+    "planted_circulant": {
+      "command": ["python3", "run_arm.py", "planted_circulant"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "description": "Positive control: planted cyclic-circulant B x B matrices"
+    }
+  },
+  "baseline": "random",
+  "predictions": [
+    {
+      "metric": "displacement_rank",
+      "arm": "paley",
+      "relative_to": "random",
+      "direction": "decrease",
+      "minimum_effect_ppm": 250000,
+      "kill_below_ppm": 150000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "queries_to_full_rank",
+      "arm": "paley",
+      "relative_to": "random",
+      "direction": "decrease",
+      "minimum_effect_ppm": 250000,
+      "kill_below_ppm": 150000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "queries_to_full_rank",
+      "arm": "random_aa",
+      "relative_to": "random",
+      "max_abs_effect_ppm": 150000,
+      "aggregate": "sum"
+    },
+    {
+      "kind": "positive",
+      "metric": "displacement_rank",
+      "arm": "planted_circulant",
+      "relative_to": "random",
+      "direction": "decrease",
+      "minimum_effect_ppm": 950000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "Factor-base points are ordered by canonical x-coordinate rather than unknown log_G(P_i).",
+    "Arrival order of linearly independent rows depends on online smoothness hits."
+  ],
+  "falsification_criterion": "Refuted if Paley strides reduce displacement_rank or queries_to_full_rank by less than 15% relative to random.",
+  "interpretation_limits": "Toy prime-order curves p <= 131071 and unsigned m=3 MITM relations only.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any statement about curves of cryptographic size",
+      "any sub-rho or PCC claim"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 40
+  },
+  "code": {
+    "run_arm.py": "fc069590df3c63a01cc9f94adf8de04365d671af184556a6b9283f74df51e8f0"
+  },
+  "author": "antigravity",
+  "created_at": "2026-12-21T17:20:05+00:00"
+}

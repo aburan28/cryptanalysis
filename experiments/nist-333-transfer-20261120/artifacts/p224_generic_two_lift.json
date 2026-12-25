@@ -1,0 +1,125 @@
+{
+  "checks": {
+    "accepted_field_has_odd_characteristic": true,
+    "accepted_plane_quartic_is_nonsingular": true,
+    "destination_level_2_bridge_has_exact_rank_eight": true,
+    "destination_lift_space_has_dimension_eight": true,
+    "disc_U_chart_factor_removal_rejected": true,
+    "divisor_chart_determinant_identity_verified_symbolically": true,
+    "level_2_kummer_quotient_hypotheses_are_exposed": true,
+    "localized_graph_open_is_nonempty": true,
+    "non_isotropic_kernel_mutation_rejected": true,
+    "riemann_roch_uniqueness_hypotheses_are_exposed": true,
+    "selected_order_27_kernel_is_maximal_isotropic": true,
+    "singular_bridge_mutation_rejected": true,
+    "v2_chart_factor_removal_rejected": true
+  },
+  "complexity_reduction_established": false,
+  "curve": "P-224",
+  "destination_bridge_gate": {
+    "decoded_bridge_rank": 8,
+    "diagonal_restriction_rank": 112,
+    "interpretation": "Tian's eight good functions and the retained level-2 Weil coordinates give the same projective Kummer map on the bridge chart",
+    "lift_space_dimension": 8,
+    "symmetric_triple_products": 120
+  },
+  "divisor_chart_identity": {
+    "consequence": "disc(U)*v2 != 0 iff the three affine support points have distinct x coordinates and are non-collinear",
+    "linear_identity_zero": true,
+    "omega_factorization": "-v2*(x1-x2)*(x1-x3)*(x2-x3)",
+    "omega_squared": "v2^2*disc(U)",
+    "square_identity_zero": true
+  },
+  "exceptional_atlas_constructed": false,
+  "field": {
+    "characteristic": "26959946667150639794667015087019630673557916260026308143510066298881",
+    "coefficient_field": "accepted P-224 degree-six field",
+    "geometric_statement_over": "an algebraic closure of the coefficient field",
+    "odd_characteristic": true
+  },
+  "finite_consistency_controls": {
+    "retained_fixture_count": 23,
+    "translated_edges": 23,
+    "used_as_generic_degree_proof": false
+  },
+  "format": "nist-p224-generic-two-lift-certificate-v1",
+  "generic_fiber_proof": {
+    "generic_classes": [
+      "D",
+      "-D"
+    ],
+    "generic_ordered_root_fiber_cardinality": 12,
+    "generic_symmetric_divisor_fiber_cardinality": 2,
+    "generic_two_lift_structure_verified": true,
+    "steps": [
+      {
+        "name": "chart",
+        "statement": "disc(U)*v2 != 0 gives three distinct, non-collinear support points by omega^2=v2^2*disc(U)"
+      },
+      {
+        "name": "riemann_roch",
+        "statement": "for genus 3 and deg(D)=3, l(D)-l(K-D)=1; non-collinearity makes K-D non-effective, so l(D)=1"
+      },
+      {
+        "name": "unique_effective_representative",
+        "statement": "the Abel map from the non-collinear degree-three chart to Pic^3 is injective"
+      },
+      {
+        "name": "kummer_quotient",
+        "statement": "the |2Theta| morphism on the principally polarized Jacobian has geometric fibers equal to inversion orbits"
+      },
+      {
+        "name": "generic_intersection",
+        "statement": "intersect the chart with its inverse and remove J[2]; both signs are represented and are distinct on a dense open"
+      }
+    ],
+    "uses_finite_root_census_to_infer_degree": false
+  },
+  "generic_sign_selected": false,
+  "generic_two_lift_structure_verified": true,
+  "input_sha256": {
+    "P224_GENERIC_TWO_LIFT_PROTOCOL.md": "c84de22c6231888eaf8cccf9653f30fa3dca284c22ac53d2113fd10879e954e0",
+    "evidence.json": "09e9574645c8a3598309ad0abdab747e112d2bd694861f6fac13931cd2c1e9e7",
+    "p224_descended_quartic.json": "9443194d25b7090998946b1486276ba245b88c254668e1a04cb701d7dcad1365",
+    "p224_destination_weil_bridge.json": "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84",
+    "p224_symbolic_tian_graph.json": "c6c3beba7773a103641ab3277e3e8e76edc372d08412729afb2b9be60ce6c2eb",
+    "p224_tian_sign_obstruction.json": "25d15449283c623e2c9dd8a2133050dc7610e4f45a68a5f4aaf4ac16d6b43b49",
+    "p224_translated_kummer_replay.json": "e5ba99d66bc1944be0c11b1f0091f1957fb09110c9bae3411bf572b43d25351c",
+    "symmetric_lift_space.json": "bb356afc5fc90c8f7ee5ea98eacfb4d6a35dd62321b07f80e26675bd69f6bc5e"
+  },
+  "mutation_controls": {
+    "missing_disc_U_factor_rejected": true,
+    "missing_v2_factor_rejected": true,
+    "non_isotropic_kernel_rejected": true,
+    "singular_bridge_rank": 7,
+    "singular_bridge_rejected": true
+  },
+  "polarization_gate": {
+    "kernel_cardinality": 27,
+    "kernel_rank_over_F3": 3,
+    "maximal_isotropic": true,
+    "quotient_principal_polarization_available": true,
+    "symplectic_gram_mod_3": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "polarized_dual_composition_verified": false,
+  "rational_translated_kummer_formula_verified": false,
+  "scope": "theorem-backed generic unordered {D,-D} fiber on the dense main-chart intersection, conditional on the retained producer-unverified level-2 bridge; no rational sign, exceptional chart, transpose, composition, P-256 map, point-count certificate, DLP reduction, or speed claim",
+  "selected_kernel_in_signed_backend_verified": false,
+  "standing": "producer-unverified"
+}

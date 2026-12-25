@@ -1,0 +1,2 @@
+dlp workers: 2 started 00:50:07Z
+dlp phase stopped by me at 01:23:58Z with 38 dlp relation lines (workers 11/12 targets 14 not fully reached)

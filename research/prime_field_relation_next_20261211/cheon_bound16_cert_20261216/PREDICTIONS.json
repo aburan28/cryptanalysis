@@ -1,0 +1,38 @@
+{
+  "schema": "cheon-bound16-cert.predictions/v1",
+  "study_id": "CHEON-BOUND16-CERT-20261216",
+  "frozen_before_outcomes": true,
+  "hypothesis_under_test": {
+    "id": "bound-16 cert-prime interaction (singleton-cert successor)",
+    "statement_scope": "The dependency screen's witness box scales with the relation bound, so bound 16 changes the rejection structure; the frozen theorems (subset monotonicity, bound monotonicity of rejections, box-containment monotonicity of relation counts) are checked against the frozen bound-8 evidence, and the cert-prime x survivor-set interaction (the p=43 inconclusive amplification) is measured without a frozen bet. No claim about the original 32-pair corpus, which stays VLT1 ciphertext remotely."
+  },
+  "predictions": [
+    {
+      "id": "P1",
+      "prediction": "Losslessness and bound monotonicity of relation counts: arms F, G and H produce identical relation rows to arm A on every prime; every arm's certified relation count at bound 16 is at least its frozen bound-8 count (box containment plus the frozen instrument's exhaustive enumeration), per prime and per arm against the frozen singleton-cert evidence.",
+      "falsifier": "Any row difference between arms, or any prime/arm where the bound-16 relation count is below the frozen bound-8 count."
+    },
+    {
+      "id": "P2",
+      "prediction": "Subset monotonicity and bound monotonicity of rejections: rejections(F) >= rejections(A), rejections(G) >= rejections(A) and rejections(H) >= rejections(A) on every prime; and rejections(arm, bound 16) <= rejections(arm, bound 8) against the frozen bound-8 evidence, per arm on every prime (theorem-backed: a cell rejected at the wider bound is also rejected at the narrower bound).",
+      "falsifier": "Any prime violating a monotonicity inequality, or any prime/arm where the bound-16 rejection count exceeds the frozen bound-8 count."
+    },
+    {
+      "id": "P3",
+      "prediction": "Tail reduction: tail(F) <= tail(A), tail(G) <= tail(A) and tail(H) <= tail(A) on every prime, strict wherever the rejection count strictly increases.",
+      "falsifier": "Any prime violating the inequality, or a strict rejection increase without a strict tail decrease."
+    },
+    {
+      "id": "P4",
+      "prediction": "The stack: tail(H) < tail(A) on every prime with at least one dependency-screen rejection or one certification-screen firing on arm H; tails equal on primes with neither.",
+      "falsifier": "Any active prime where arm H's tail is not strictly below arm A's, or any inactive prime with unequal tails."
+    },
+    {
+      "id": "P5",
+      "prediction": "Targets: identical recovery sets across arms A and H on every prime; every returned candidate coordinate-checked and correct.",
+      "falsifier": "Any recovery-set difference or invalid candidate."
+    }
+  ],
+  "measured_without_bet": "The interaction itself: the per-prime comparison of tail(G) versus tail(F) and the certification screen's inconclusive/skip counts at bound 16 are recorded as a measurement either way; the survivor-set composition at the wider box has no frozen direction.",
+  "decision": "The stack H is adopted for the tail at bound 16 only if P1-P4 hold on every cell; H's dominance over G is measurement only. Any other outcome is a disclosed negative or invalid run. The screen set changes certification cost, never relation output. Any incomplete run is inconclusive, not negative."
+}

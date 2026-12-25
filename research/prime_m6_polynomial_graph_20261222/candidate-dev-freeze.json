@@ -1,0 +1,7 @@
+{
+  "schema": "polynomial-graph-dev-freeze/v1",
+  "output_sha256": "2f1ddaca4c3d38cdfbca82cff115d6f97643e21dde2c19729018a857f7e94850",
+  "source_sha256": "81acc382f23acd299e7141fe46351568d0610969136bcec42b3d44f5a0a9d879",
+  "frozen_at_utc": "2026-12-22T17:59:44Z",
+  "source_commit": "2727d6b265"
+}

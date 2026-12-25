@@ -1,0 +1,13 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "manifest.json": {
+   "sha256": "1e7563254f2cdbf5847171f9368a3ca45ab9c1a3e818d15daa110c2e71b3f7a0",
+   "bytes": 291123
+  },
+  "summary.json": {
+   "sha256": "d2815d986d3460c6c63e2cfecef66b1463fd7a0cb3ed55a087dc80037873a915",
+   "bytes": 26862
+  }
+ }
+}

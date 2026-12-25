@@ -1,0 +1,18 @@
+{
+  "schema": "m31-three-one-full-manifest/v1",
+  "commit": "2ae84c6bfab3c636804f240e98c023fd58e84ff0",
+  "host": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (Homebrew)",
+  "source_sha256": {
+    "experiments/prime-field-auxiliary-ic/m31-three-one-table/full.rs": "f8d569c3cd42d3cf5c07fb20a1ea3a353d3f87d27a8be0479b3401c5d5be01e5",
+    "experiments/prime-field-auxiliary-ic/m31-three-one-table/full_run.py": "f0c9b989492e6fa89e4f8b3de0a99d46334dc4a879efb16267b1dc0995490197",
+    "experiments/prime-field-auxiliary-ic/m31-three-one-table/FULL_PROTOCOL.md": "b9c8c8a0eaa0d59bd6d9a7f6a27d219d493c26b0e7d518a0f6905c28df8bbf68",
+    "crates/prime-field-auxiliary-ic/src/solve.rs": "1187905dae67ebb295749d90433167b49db8f70188b0a0b3e5de9ab4bbc7267a",
+    "crates/prime-field-auxiliary-ic/src/field.rs": "a7ed21f1a3cd689cf12b1732dec53f2e4397f2d0dda4521b3f7a55902df7f7a2",
+    "crates/prime-field-auxiliary-ic/src/pair_index.rs": "3b6f02840297a6e0a36e65bd60db636335dfa102b78a92fb1706903819a1fedd"
+  },
+  "compile_env": {
+    "M31_PAIRED_FILTER": "1"
+  },
+  "binary_sha256": "f319eda51f80a86a7e692275b716bd923fdaff775183b03881c4ed4f659e8ad0"
+}

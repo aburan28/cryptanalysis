@@ -1,0 +1,7 @@
+m,k,arm,target,sat_msolve,d_wall,max_rows,max_cols,wall_ms,rc
+2,3,frob_chain_mod_n,1,true,3,12,16,28.689,0
+2,3,flat_sym_poly,1,true,7,19,21,34.862,0
+2,3,point_level_chain,1,true,2,5,8,39.139,0
+2,4,frob_chain_mod_n,1,true,3,16,23,24.660,0
+2,4,flat_sym_poly,1,true,15,51,54,24.079,0
+2,4,point_level_chain,1,true,2,5,8,39.784,0

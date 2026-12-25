@@ -1,0 +1,65 @@
+{
+  "experiment": "BIN-QUADRATISED-CHAIN-CLOSURE-20261225",
+  "atlas_lead": "LEAD-ICE-quadratised-chain-representation",
+  "arms": [
+    "arm1_chained_s3_cubic",
+    "arm2_generic_quad_w",
+    "arm3_geometric_mu_e2",
+    "arm4_chained_s3_plus_trace"
+  ],
+  "fields": {
+    "7": [1, 0],
+    "9": [4, 0],
+    "11": [2, 0],
+    "13": [4, 3, 1, 0],
+    "15": [1, 0],
+    "17": [3, 0],
+    "19": [5, 2, 1, 0]
+  },
+  "panel1_census": {
+    "n_values": [7, 9, 11],
+    "koblitz_pairs": [[0, 1], [1, 1]],
+    "random_b_per_n": 1,
+    "lift_verify_stride": 97,
+    "line_norm_samples_per_curve": 1000
+  },
+  "panel2_sizes": {
+    "n_values": [13, 15, 17, 19],
+    "m_values": [3, 4],
+    "l_values": [4, 5],
+    "koblitz_a_values": [0, 1],
+    "koblitz_b": 1,
+    "max_bit_flips": 32
+  },
+  "panel3_rust_closure": {
+    "cells": [
+      {"n": 13, "m": 3, "l": 3, "a": 0, "b": 1, "unsat_draws": 6, "sat_draws": 2},
+      {"n": 13, "m": 3, "l": 3, "a": 1, "b": 1, "unsat_draws": 6, "sat_draws": 2},
+      {"n": 15, "m": 3, "l": 3, "a": 0, "b": 1, "unsat_draws": 6, "sat_draws": 2},
+      {"n": 17, "m": 3, "l": 3, "a": 0, "b": 1, "unsat_draws": 6, "sat_draws": 2},
+      {"n": 19, "m": 3, "l": 3, "a": 0, "b": 1, "unsat_draws": 6, "sat_draws": 2},
+      {"n": 11, "m": 4, "l": 2, "a": 0, "b": 1, "unsat_draws": 6, "sat_draws": 2}
+    ],
+    "max_degree_scan": 5,
+    "max_mutant_rounds": 100000
+  },
+  "panel4_msolve_scaling": {
+    "cross_check_panel3": true,
+    "scaling_cells": [
+      {"n": 11, "m": 3, "l": 4, "a": 0, "b": 1, "unsat_draws": 4, "sat_draws": 2},
+      {"n": 13, "m": 3, "l": 4, "a": 0, "b": 1, "unsat_draws": 4, "sat_draws": 2},
+      {"n": 13, "m": 3, "l": 4, "a": 1, "b": 1, "unsat_draws": 3, "sat_draws": 1},
+      {"n": 15, "m": 3, "l": 4, "a": 0, "b": 1, "unsat_draws": 2, "sat_draws": 1},
+      {"n": 13, "m": 4, "l": 2, "a": 0, "b": 1, "unsat_draws": 2, "sat_draws": 1}
+    ],
+    "msolve_threads_per_call": 4,
+    "worker_concurrency": 8
+  },
+  "seeds": {
+    "panel1_curve_seed": 2026122531,
+    "panel1_line_norm_seed": 2026122532,
+    "panel2_size_seed": 2026122541,
+    "panel3_draw_seed": 2026122551,
+    "panel4_scaling_seed": 2026122561
+  }
+}

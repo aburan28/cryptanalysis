@@ -1,0 +1,11 @@
+{
+  "question_id": "sha256:2855a54b3264d67d96ad7b2644664eee62ff51b55e003b5379c43d10be33c0ab",
+  "statement": "G-equivariance of Boolean clause evaluation eval (g . C) v = eval C (g^-1 . v) implies soundness of G-orbit clause propagation for any G-invariant Boolean system",
+  "type": "objective",
+  "verifier": {
+    "kind": "lean",
+    "preamble": "structure Lit (V : Type) where\n  var : V\n  pol : Bool\n\nabbrev Clause (V : Type) := List (Lit V)\nabbrev Assign (V : Type) := V \u2192 Bool\n\ndef evalLit {V : Type} (l : Lit V) (v : Assign V) : Bool :=\n  if l.pol then v l.var else !(v l.var)\n\ndef evalClause {V : Type} (c : Clause V) (v : Assign V) : Bool :=\n  c.any (fun l => evalLit l v)\n\nstructure GroupAction (G : Type) (V : Type) where\n  one : G\n  mul : G \u2192 G \u2192 G\n  inv : G \u2192 G\n  act : G \u2192 V \u2192 V\n  act_one : \u2200 x : V, act one x = x\n  act_mul : \u2200 g h : G, \u2200 x : V, act (mul g h) x = act g (act h x)\n  mul_left_inv : \u2200 g : G, mul (inv g) g = one\n  mul_right_inv : \u2200 g : G, mul g (inv g) = one\n\ndef actLit {G V : Type} (A : GroupAction G V) (g : G) (l : Lit V) : Lit V :=\n  { var := A.act g l.var, pol := l.pol }\n\ndef actClause {G V : Type} (A : GroupAction G V) (g : G) (c : Clause V) : Clause V :=\n  c.map (actLit A g)\n\ndef actAssign {G V : Type} (A : GroupAction G V) (g : G) (v : Assign V) : Assign V :=\n  fun x => v (A.act (A.inv g) x)\n\ndef ClauseSoundFor {V : Type} (Phi : Assign V \u2192 Bool) (c : Clause V) : Prop :=\n  \u2200 v : Assign V, Phi v = true \u2192 evalClause c v = true\n\ndef SystemInvariant {G V : Type} (A : GroupAction G V) (Phi : Assign V \u2192 Bool) : Prop :=\n  \u2200 g : G, \u2200 v : Assign V, Phi (actAssign A g v) = Phi v\n",
+    "statement": "theorem equivariant_orbit_sound {G V : Type} (A : GroupAction G V)\n    (Phi : Assign V \u2192 Bool) (hInv : SystemInvariant A Phi)\n    (c : Clause V) (hSound : ClauseSoundFor Phi c) (g : G) :\n    (\u2200 v : Assign V, evalClause (actClause A g c) v = evalClause c (actAssign A (A.inv g) v)) \u2227\n    ClauseSoundFor Phi (actClause A g c)",
+    "timeout_seconds": 120
+  }
+}

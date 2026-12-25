@@ -1,0 +1,160 @@
+{
+  "f": {
+    "F": [
+      21363,
+      9478,
+      19380,
+      25724,
+      19473,
+      1072,
+      26186,
+      24231,
+      22263,
+      18564,
+      27140,
+      10473,
+      17402,
+      3568,
+      4424
+    ],
+    "base_point": [
+      0,
+      1,
+      15187
+    ],
+    "monomials": "X^4, X^3Y, X^3Z, X^2Y^2, X^2YZ, X^2Z^2, XY^3, XY^2Z, XYZ^2, XZ^3, Y^4, Y^3Z, Y^2Z^2, YZ^3, Z^4",
+    "to_input": [
+      [
+        11936,
+        18420,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "working_F": [
+      14420,
+      26840,
+      1651,
+      20591,
+      17597,
+      1801,
+      2601,
+      26373,
+      20390,
+      10704,
+      5152,
+      16114,
+      25653,
+      28292,
+      21363
+    ]
+  },
+  "field": 30011,
+  "instance": {
+    "d1": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          22379,
+          28550,
+          17560
+        ],
+        [
+          0,
+          1,
+          0,
+          2608,
+          9010,
+          5089
+        ],
+        [
+          0,
+          0,
+          1,
+          22256,
+          27131,
+          2249
+        ]
+      ]
+    },
+    "d2": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          206,
+          21194,
+          28154
+        ],
+        [
+          0,
+          1,
+          0,
+          432,
+          14898,
+          25337
+        ],
+        [
+          0,
+          0,
+          1,
+          6196,
+          25959,
+          16255
+        ]
+      ]
+    },
+    "n": "30941",
+    "n_bits": 15,
+    "planted_k": "14760"
+  },
+  "note": null,
+  "operation": "hec-instance",
+  "order": "27210801431724",
+  "order_source": "baby-step giant-step in the Hasse-Weil interval narrowed by point counts over F_{q^d}, d < g (exact #Jac: the only multiple of the sampled classes' order lcm in the interval)",
+  "schema": "ic.hec.instance/v1",
+  "schema_version": 1,
+  "shape": {
+    "curve": "21363*X^4 + 9478*X^3Y + 19380*X^3Z + 25724*X^2Y^2 + 19473*X^2YZ + 1072*X^2Z^2 + 26186*XY^3 + 24231*XY^2Z + 22263*XYZ^2 + 18564*XZ^3 + 27140*Y^4 + 10473*Y^3Z + 17402*Y^2Z^2 + 3568*YZ^3 + 4424*Z^4 = 0 over F_30011 (working model 14420*X^4 + 26840*X^3Y + 1651*X^3Z + 20591*X^2Y^2 + 17597*X^2YZ + 1801*X^2Z^2 + 2601*XY^3 + 26373*XY^2Z + 20390*XYZ^2 + 10704*XZ^3 + 5152*Y^4 + 16114*Y^3Z + 25653*Y^2Z^2 + 28292*YZ^3 + 21363*Z^4 = 0, Z = 0 free of rational points); base point P0 = (0, 6614) [order by BSGS: counts over F_{q^d}, d <= 1; interval width 27229580520; 1 class(es); 342157 group operations (341986 counted by the engine); 26.25s]",
+    "deg_f": 4,
+    "equation": "F(X, Y, Z) = 0, any smooth plane quartic (15 coefficients, no hyperflex needed): genus 3, non-hyperelliptic; any characteristic",
+    "ext_degree": 1,
+    "field": "F_30011",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 4,
+    "model": "plane-quartic",
+    "modulus": null,
+    "p": 30011,
+    "plane_quartic": true,
+    "q": "30011",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "179f75446579dddc07e40230047cd77f0110fb74ffdb90afd64eaab5eee2f6fc",
+    "git_commit": "68ac6e9b01b488a1e7a0dc0a06b7580a0e148245",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

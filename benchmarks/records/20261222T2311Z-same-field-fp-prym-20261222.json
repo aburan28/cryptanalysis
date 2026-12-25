@@ -1,0 +1,118 @@
+{
+  "branch": "research/prime-same-field-fp-prym-20261222",
+  "closed_utc": "2026-12-22T23:16:06+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_same_field_fp_prym_20261222/native/target/release/same_field_fp_prym",
+        "--out",
+        "research/prime_field_same_field_fp_prym_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T23:11:50+00:00",
+      "wall_s": 26.029
+    }
+  ],
+  "commit": "e6d030ac4070712227c386b7596b1c11bb2b05de",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T23:11:50+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_same_field_fp_prym_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2311Z-same-field-fp-prym-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 192,
+      "name": "exact_recovery_rate",
+      "note": "192/192 verified [x]G == Q across 32 cells",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "c19_hlp_g2_ops30_ratio_vs_rho",
+      "note": "g=2 HLP (2,2)-gluing vs rho at p=524287 (88466718.42 vs 87033.42 ops30)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1016.4684
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "c19_ciani_g3_ops30_ratio_vs_rho",
+      "note": "g=3 Ciani Diem secant sieve vs rho at p=524287 (192364402.33 vs 87033.42 ops30)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2210.2361
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "hlp_g2_local_slope_17_19",
+      "note": "d log(ops30)/d log(p) 17->19 bits (> 0.50 falsifier threshold)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.768876
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "ciani_g3_local_slope_17_19",
+      "note": "d log(ops30)/d log(p) 17->19 bits (> 0.50 falsifier threshold)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.984242
+    }
+  ],
+  "problem": "ecdlp-prime",
+  "raw": [
+    {
+      "bytes": 22034,
+      "path": "research/prime_field_same_field_fp_prym_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f3/f30d1dc1641d014aea6424f09a67454d707d83a2f2d91fd368daed529eb5da67",
+      "sha256": "f30d1dc1641d014aea6424f09a67454d707d83a2f2d91fd368daed529eb5da67",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_same_field_fp_prym_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_same_field_fp_prym_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "same-field-fp-prym-20261222",
+  "status": "measured",
+  "summary": "SAME-FIELD-FP-PRYM-GLUING-20261222: 192/192 exact [x]G==Q in 26.03s; falsifier NOT triggered (hlp_g2 slope 0.7689, 1016.47x rho ops30 at 19b; ciani_g3 slope 0.9842, 2210.24x rho ops30 at 19b); pi_* asymmetric secants restore 100% E-rank vs 0% involutive",
+  "validation": null
+}

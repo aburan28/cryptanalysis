@@ -1,0 +1,18 @@
+{
+  "label": "local development check, not a benchmark record, [pcc:unverified]",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "item": "item 6, RSAORC round-3 verification",
+  "frozen_before_any_run": true,
+  "prng": "none",
+  "base_seed": null,
+  "streams": {},
+  "note": "Analysis-only verification. No timing run is made, no server is started, no random draw is taken: every script in this directory is deterministic (numpy average ranks, closed-form normal tail, no permutation or bootstrap step). Input data are the stored raw files and results.json of the repair run (base seed 20261203, streams in repair/seeds.json) and of the original run (base seed 20261129, streams in seeds.json); those manifests are not modified. If a later step adds a randomised check, it must add a named stream here before it runs.",
+  "inputs": {
+    "results_v1": "research/rsa_classical_leads_20261129/rsaorc/results.json",
+    "results_repair": "research/rsa_classical_leads_20261129/rsaorc/repair/results.json",
+    "results_md_round3": "research/rsa_classical_leads_20261129/rsaorc/RESULTS.md",
+    "results_md_round2_proxy": "scratchpad RESULTS.old (coordinator copy made 05:36:37 before the regeneration; not in Git)",
+    "make_results_new": "tools/rsa_oracle/make_results.py",
+    "make_results_old_proxy": "scratchpad make_results.old"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "experiment_id": "CHAR0-XEDNI-HEIGHT-20261222",
+  "planted_control_passed": 4,
+  "lll_kappa_hits_ge_2": 0,
+  "slope_lll_coeff_ppm": 719522,
+  "slope_2d_coeff_ppm": 1030577,
+  "q_integral_frac_ppm_all_primes": 1000000
+}
