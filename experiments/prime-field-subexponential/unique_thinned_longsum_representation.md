@@ -1401,6 +1401,27 @@ Thus random derivative-index trials alone retain a positive
 exponent; the full coefficient values or shared circuit structure
 would have to guide selection. [pcc:unverified]
 
+**Overprovisioning does not rescue target-blind prefix lists.**
+Fix any indexed base of size `K`, any `m<=K`, and let
+`n=m-g>=0`. A chosen `n`-prefix `I` has only
+`binom(K-n,g)` possible `g`-point completions. Their group sums
+form at most that many target classes. For a uniform independent
+target in a Jacobian group of order `N`, the probability that
+`I` lies in *any* representation is therefore at most
+`binom(K-n,g)/N`. A list of `Q` prefixes chosen using all base
+coordinates but independently of the target covers at most
+`Q*binom(K-n,g)/N` of target classes, even if most targets
+have many representations. With `K,Q=p^o(1)` and
+`N=p^(g+o(1))`, this is `p^(-g+o(1))`; explicit
+target-blind prefix coverage of a constant fraction needs
+`Q>=N/binom(K-n,g)=p^(g-o(1))`. The same conclusion holds
+after conditioning on a constant-density set of represented
+targets, including the overprovisioned reusable-base regime.
+This bound is independent of the thinning schedule and curve
+model. It leaves target-conditioned prefix selection and an
+implicit representation of exponentially many prefixes open.
+[pcc:unverified]
+
 Riemann--Roch confines **all** rank deviations from the uniform
 rank-`r` matroid to a narrow cardinality band. For any row subset
 `A` of size `s<=m-2g+1`, the line bundle `L(-A)` has degree at
@@ -2451,6 +2472,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
 | Row-span injectivity through `k=m-2g` | None | Riemann--Roch dimensions after one more point, evaluation duality, and binomial scaling |
 | Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
+| Target-blind prefix coverage with abundant representations | None | Completion-count union bound and Jacobian-order asymptotics |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
