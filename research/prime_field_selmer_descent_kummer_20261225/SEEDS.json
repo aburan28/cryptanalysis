@@ -1,0 +1,51 @@
+{
+  "study_id": "PRIME-SELMER-DESCENT-KUMMER-LIFT-20261225",
+  "wave": "50D",
+  "prng": "SplitMix64",
+  "seeds": {
+    "panel1_prime_curves": 502026122501,
+    "panel1_cover_verify": 502026122502,
+    "panel1_lift_targets": 502026122503,
+    "panel2_prime_curves": 502026122504,
+    "panel2_cofactor2_curves": 502026122505,
+    "panel2_cofactor3_curves": 502026122506,
+    "panel2_kummer_samples": 502026122507,
+    "panel3_rho_targets": 502026122508,
+    "panel3_cd_e2e_targets": 502026122509,
+    "panel3_c3_e2e_targets": 502026122510,
+    "panel3_null_fb_samples": 502026122511
+  },
+  "panel1_eq_positive_controls": [
+    {"name": "E01_mordell_m2", "A": 0, "B": -2, "xR": 3, "yR": 5},
+    {"name": "E02_mordell_17", "A": 0, "B": 17, "xR": -2, "yR": 3},
+    {"name": "E03_37a1_sw", "A": -1, "B": 1, "xR": 1, "yR": 1},
+    {"name": "E04_cong5", "A": -25, "B": 0, "xR": -4, "yR": 6},
+    {"name": "E05_cong6", "A": -36, "B": 0, "xR": -3, "yR": 9},
+    {"name": "E06_m4_4", "A": -4, "B": 4, "xR": 2, "yR": 2},
+    {"name": "E07_m7_10", "A": -7, "B": 10, "xR": 1, "yR": 2},
+    {"name": "E08_p7_1", "A": 7, "B": 1, "xR": 0, "yR": 1},
+    {"name": "E09_p3_5", "A": 3, "B": 5, "xR": -1, "yR": 1},
+    {"name": "E10_p2_1", "A": 2, "B": 1, "xR": 0, "yR": 1}
+  ],
+  "panel1_bit_counts": {
+    "12": 6,
+    "14": 6,
+    "16": 7,
+    "18": 7,
+    "20": 6
+  },
+  "panel2_counts": {
+    "prime_order_by_bits": {"12": 4, "14": 5, "16": 5, "18": 5, "20": 5},
+    "cofactor2_by_bits": {"12": 2, "14": 2, "16": 3, "18": 3, "20": 2},
+    "cofactor3_by_bits": {"12": 2, "14": 2, "16": 3, "18": 3, "20": 2}
+  },
+  "panel3_config": {
+    "bits": [12, 14, 16, 18],
+    "curves_per_bit": 2,
+    "rho_trials_per_curve": 30,
+    "rho_walks": 16,
+    "descent_e2e_trials_per_curve": 10,
+    "fb_hit_trials_per_curve": 2000,
+    "fb_null_replicates": 5
+  }
+}
