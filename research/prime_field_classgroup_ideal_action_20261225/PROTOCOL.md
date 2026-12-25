@@ -1,4 +1,4 @@
-# Protocol: Imaginary Quadratic Ideal Class Group `Cl(O)` Subexponential `L(1/2)` Smoothness vs Prime-Field `E(F_p)` DLP (`PRIME-CLASSGROUP-IDEAL-ACTION-20261225`)
+# Protocol: Imaginary Quadratic Ideal Class Group `Cl(O)` Subexponential `L(1/2)` Smoothness vs Prime-Field `E(F_p)` DLP (`PRIME-CLASSGROUP-IDEAL-ACTION-20261225`) `[pcc:unverified]`
 
 - **Study ID:** `PRIME-CLASSGROUP-IDEAL-ACTION-20261225`
 - **Expspec ID:** `EXP-PCGIA-001`
@@ -9,13 +9,13 @@
 
 ## 1. Research Questions
 
-The ideal class group $\mathrm{Cl}(\mathcal{O})$ of the imaginary quadratic endomorphism ring $\mathcal{O} = \mathrm{End}(E)$ of an ordinary elliptic curve $E/\mathbb{F}_p$ (discriminant $\Delta = t_E^2 - 4p < 0$) genuinely admits subexponential $L_\Delta(1/2)$ index calculus via $B$-smooth binary quadratic forms (Hafner–McCurley), and acts freely and transitively on the isogeny graph $\mathrm{Ell}_{\mathcal{O}}(\mathbb{F}_p)$ via Vélu $\ell$-isogenies. We test rigorously whether $\mathrm{Cl}(\mathcal{O})$'s subexponential smoothness can be transferred to solve the prime-order $E(\mathbb{F}_p)$ discrete logarithm problem $Q = [k]P$:
+The ideal class group $\mathrm{Cl}(\mathcal{O})$ of the imaginary quadratic endomorphism ring $\mathcal{O} = \mathrm{End}(E)$ of an ordinary elliptic curve $E/\mathbb{F}_p$ (discriminant $\Delta = t_E^2 - 4p < 0$) genuinely admits subexponential $L_\Delta(1/2)$ index calculus via $B$-smooth binary quadratic forms (Hafner–McCurley), and acts freely and transitively on the isogeny graph $\mathrm{Ell}_{\mathcal{O}}(\mathbb{F}_p)$ via Vélu $\ell$-isogenies. We test rigorously whether $\mathrm{Cl}(\mathcal{O})$'s subexponential smoothness can be transferred to solve the prime-order $E(\mathbb{F}_p)$ discrete logarithm problem $Q = [k]P$ `[pcc:unverified]`:
 
 - **Q1 (Positive Control — Live $L_\Delta(1/2)$ Index Calculus in $\mathrm{Cl}(\Delta)$):** Does an exact zero-dependency binary quadratic form index-calculus solver on `16` negative fundamental discriminants ($|\Delta| \in [2^{15}, 2^{28})$, prime class numbers $h(\Delta)$) verify exact Gauss group laws, solve `100%` of target DLPs $G^k = H$ in $\mathrm{Cl}(\Delta)$, and exhibit an empirical OLS log-log scaling exponent strictly $< 0.50$ relative to $h(\Delta)$, directly beating matched $W = 16$ Pollard $\rho$ in $\mathrm{Cl}(\Delta)$ `[pcc:unverified]`?
 - **Q2 (Three Concrete $\mathrm{Cl}(\mathcal{O}) \leftrightarrow E(\mathbb{F}_p)$ Transfer Bridges):** Across `32` prime-order ordinary elliptic curves (`12..20b`, covering both maximal $v = 1$ and non-maximal $v > 1$ volcano orders) and `24` isogeny-rich prime-order curves (`12..18b`), can any of three transfer bridges — (B1) Frobenius-ideal endomorphism rings $\mathbb{Z}[\pi] \subseteq \mathcal{O}$, (B2) $\mathrm{Ell}_{\mathcal{O}}(\mathbb{F}_p)$ smooth-ideal Vélu isogeny walks and closed class-group relation loops, or (B3) smooth-norm principal-ideal search (single-sided and multiplicative MITM) — extract secret-scalar information or beat matched $W = 16$ cycle-free Pollard $\rho$ on arbitrary prime-field ECDLP targets `[pcc:unverified]`?
 - **Q3 (Machine-Checked Structural Obstructions):** Can binary quadratic form $\mathrm{SL}_2(\mathbb{Z})$ discriminant invariance and Gauss norm reduction, Frobenius fixed-point scalar collapse, isogeny-walk equivariance and class-group loop $k$-independence, and the blind smooth-ideal MITM cardinality birthday floor $|S_1| \cdot |S_2| \ge N \implies (|S_1| + |S_2|)^2 \ge 4N$ be formalized with `>= 35` theorems in zero-dependency Lean 4 (`v4.34.1`, `0 sorry`, standard axioms only) `[pcc:unverified]`?
 
-## 2. Panel 1 — Positive Control: Live Subexponential $L_\Delta(1/2)$ Index Calculus in $\mathrm{Cl}(\Delta)$ (`16..28b`)
+## 2. Panel 1 — Positive Control: Live Subexponential $L_\Delta(1/2)$ Index Calculus in $\mathrm{Cl}(\Delta)$ (`16..28b`) `[pcc:unverified]`
 
 ### 2.1 Discriminant Corpus (`16` Fundamental Discriminants)
 Deterministic selection from `SEEDS.json` across bit lengths $b \in \{16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28\}$ (`2` discriminants each at `16, 20, 24` bits and `1` each at the remaining `10` bit lengths, total `16` discriminants `[pcc:unverified]`):
@@ -58,9 +58,9 @@ Deterministic selection from `SEEDS.json` across bit lengths $b \in \{16, 17, 18
 
 ### 3.3 Bridge (B3): Smooth-Norm Principal-Ideal Search vs Matched $W = 16$ Pollard $\rho$ (`12..18b`)
 - **Corpus (`96` ECDLP instances):** All `24` curves of (B2) (`12..18b`) × `4` deterministic scalar-blind targets $Q = [k]P$ per curve (`96` arbitrary targets), plus `24` planted $B$-smooth-$k$ positive-check targets (`1` per curve) `[pcc:unverified]`.
-- **Three exact arms (all `100%` verified `[k_rec]P == Q`):**
+- **Three exact arms (all `100%` verified `[k_rec]P == Q`) `[pcc:unverified]`:**
   1. `pollard_rho_w16`: Matched $W = 16$ cycle-free Teske adding walk with Brent cycle detection and deterministic restart on degenerate collisions.
-  2. `smooth_single_blind`: Single-sided enumerator of $B$-smooth integers / principal-ideal norms modulo $N$ (starting from $L_N(1/2)$ smoothness tier $B_0$ and expanding smoothness tiers without duplicates until $[s]P == Q$). Also verified on the `24` planted smooth-$k$ targets to confirm the enumerator genuinely prioritizes $B$-smooth scalars!
+  2. `smooth_single_blind`: Single-sided enumerator of $B$-smooth integers / principal-ideal norms modulo $N$ (starting from $L_N(1/2)$ smoothness tier $B_0$ and expanding smoothness tiers without duplicates until $[s]P == Q$). Also verified on the `24` planted smooth-$k$ targets to confirm the enumerator genuinely prioritizes $B$-smooth scalars `[pcc:unverified]`!
   3. `smooth_mitm`: Multiplicative smooth-norm meet-in-the-middle search with baby-step table $S_1$ of size $M = \lceil \sqrt{N} \rceil$ ($B$-smooth products, growing $B$ lazily to reach size $M$) and giant-step smooth probes $[s_2^{-1} \bmod N] Q \in S_1 P$.
 - **Cost accounting:** Exact `group_ops` (EC point additions/doublings), `ops30` (group ops + table/inversion overhead scaled into canonical 30-op units), raw ideal-step count (generous 1-op-per-probe lower bound), and wall-clock time, with OLS log-log scaling exponents and `95%` CIs across `12..18b` `[pcc:unverified]`.
 

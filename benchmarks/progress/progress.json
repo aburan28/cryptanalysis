@@ -32,17 +32,208 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1915Z-prime-classgroup-ideal-action",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "b1_non_scalar_deviations",
+      "points": [
+        {
+          "commit": "655675bd54ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 40960,
+          "record": "20261225T1915Z-prime-classgroup-ideal-action",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52A CLOSED_OBSTRUCTION: Cl(Delta) L(1/2) positive control passes (IC slope 0.1688 < 0.50, beats rho 5/6 at 24..28b), while all 3 E(F_p) transfer bridges fail (B1 0 non-scalar DOF, B2 0.000000 bits on 24/24 loops & max|Z|=2.914, B3 Pollard rho beats smooth MITM 90.07x and single smooth 564.20x on 24/24 curves); 62 Lean 4 theorems (0 sorry).",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "b2_max_loop_bits_leaked",
+      "points": [
+        {
+          "commit": "655675bd54ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 96,
+          "record": "20261225T1915Z-prime-classgroup-ideal-action",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52A CLOSED_OBSTRUCTION: Cl(Delta) L(1/2) positive control passes (IC slope 0.1688 < 0.50, beats rho 5/6 at 24..28b), while all 3 E(F_p) transfer bridges fail (B1 0 non-scalar DOF, B2 0.000000 bits on 24/24 loops & max|Z|=2.914, B3 Pollard rho beats smooth MITM 90.07x and single smooth 564.20x on 24/24 curves); 62 Lean 4 theorems (0 sorry).",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.9136,
+      "latest": 2.9136,
+      "latest_derived": {},
+      "metric": "b2_max_orbit_mi_z",
+      "points": [
+        {
+          "commit": "655675bd54ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 24,
+          "record": "20261225T1915Z-prime-classgroup-ideal-action",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52A CLOSED_OBSTRUCTION: Cl(Delta) L(1/2) positive control passes (IC slope 0.1688 < 0.50, beats rho 5/6 at 24..28b), while all 3 E(F_p) transfer bridges fail (B1 0 non-scalar DOF, B2 0.000000 bits on 24/24 loops & max|Z|=2.914, B3 Pollard rho beats smooth MITM 90.07x and single smooth 564.20x on 24/24 curves); 62 Lean 4 theorems (0 sorry).",
+          "value": 2.9136
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 90.0652,
+      "latest": 90.0652,
+      "latest_derived": {},
+      "metric": "b3_mitm_ops_vs_rho",
+      "points": [
+        {
+          "commit": "655675bd54ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 96,
+          "record": "20261225T1915Z-prime-classgroup-ideal-action",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52A CLOSED_OBSTRUCTION: Cl(Delta) L(1/2) positive control passes (IC slope 0.1688 < 0.50, beats rho 5/6 at 24..28b), while all 3 E(F_p) transfer bridges fail (B1 0 non-scalar DOF, B2 0.000000 bits on 24/24 loops & max|Z|=2.914, B3 Pollard rho beats smooth MITM 90.07x and single smooth 564.20x on 24/24 curves); 62 Lean 4 theorems (0 sorry).",
+          "value": 90.0652
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.8534,
+      "latest": 1.8534,
+      "latest_derived": {},
+      "metric": "b3_pollard_rho_s_factor",
+      "points": [
+        {
+          "commit": "655675bd54ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 96,
+          "record": "20261225T1915Z-prime-classgroup-ideal-action",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52A CLOSED_OBSTRUCTION: Cl(Delta) L(1/2) positive control passes (IC slope 0.1688 < 0.50, beats rho 5/6 at 24..28b), while all 3 E(F_p) transfer bridges fail (B1 0 non-scalar DOF, B2 0.000000 bits on 24/24 loops & max|Z|=2.914, B3 Pollard rho beats smooth MITM 90.07x and single smooth 564.20x on 24/24 curves); 62 Lean 4 theorems (0 sorry).",
+          "value": 1.8534
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 564.1975,
+      "latest": 564.1975,
+      "latest_derived": {},
+      "metric": "b3_single_ops_vs_rho",
+      "points": [
+        {
+          "commit": "655675bd54ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 96,
+          "record": "20261225T1915Z-prime-classgroup-ideal-action",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52A CLOSED_OBSTRUCTION: Cl(Delta) L(1/2) positive control passes (IC slope 0.1688 < 0.50, beats rho 5/6 at 24..28b), while all 3 E(F_p) transfer bridges fail (B1 0 non-scalar DOF, B2 0.000000 bits on 24/24 loops & max|Z|=2.914, B3 Pollard rho beats smooth MITM 90.07x and single smooth 564.20x on 24/24 curves); 62 Lean 4 theorems (0 sorry).",
+          "value": 564.1975
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.1688,
+      "latest": 0.1688,
+      "latest_derived": {
+        "value_over_reference": 0.337263
+      },
+      "metric": "cl_delta_ic_slope",
+      "points": [
+        {
+          "commit": "655675bd54ff",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.337263
+          },
+          "n": 16,
+          "record": "20261225T1915Z-prime-classgroup-ideal-action",
+          "reference": 0.5005,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.0049,
+            0.3326
+          ],
+          "summary": "Wave 52A CLOSED_OBSTRUCTION: Cl(Delta) L(1/2) positive control passes (IC slope 0.1688 < 0.50, beats rho 5/6 at 24..28b), while all 3 E(F_p) transfer bridges fail (B1 0 non-scalar DOF, B2 0.000000 bits on 24/24 loops & max|Z|=2.914, B3 Pollard rho beats smooth MITM 90.07x and single smooth 564.20x on 24/24 curves); 62 Lean 4 theorems (0 sorry).",
+          "value": 0.1688
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 62.0,
+      "latest": 62.0,
+      "latest_derived": {},
+      "metric": "lean4_theorem_count",
+      "points": [
+        {
+          "commit": "655675bd54ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1915Z-prime-classgroup-ideal-action",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52A CLOSED_OBSTRUCTION: Cl(Delta) L(1/2) positive control passes (IC slope 0.1688 < 0.50, beats rho 5/6 at 24..28b), while all 3 E(F_p) transfer bridges fail (B1 0 non-scalar DOF, B2 0.000000 bits on 24/24 loops & max|Z|=2.914, B3 Pollard rho beats smooth MITM 90.07x and single smooth 564.20x on 24/24 curves); 62 Lean 4 theorems (0 sorry).",
+          "value": 62.0
+        }
+      ],
+      "problem": "ecdlp-prime",
+      "unit": "count"
+    },
     {
       "better": "lower",
       "first": 8.976,
