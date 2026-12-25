@@ -1,0 +1,24 @@
+{
+  "schema": "ecc2k130.weight4_dual_stage/v1",
+  "stage": "panel",
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/suite/target-weight4-dual-cold/release/examples/ecc2k130_weight4_dual",
+    "panel",
+    "/workspace/scratch/cryptanalysis/suite/docs/ic/runs/ecc2k130-weight4-dual-20261225/panel.json"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 0.02345854099257849,
+  "child_user_s": 0.006401,
+  "child_sys_s": 0.011533999999999999,
+  "peak_child_rss_kb": 6772,
+  "binary_sha256": "ba72acd181111060e1b309de9e1c192f3f407f1a422fbd930115f687045f80d7",
+  "panel_sha256": "cbd6940a97694260d034ac260a34562f398d80eb161baf92bc2495b18055a2d9",
+  "stdout_sha256": "cbd6940a97694260d034ac260a34562f398d80eb161baf92bc2495b18055a2d9",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "result_sha256": "cbd6940a97694260d034ac260a34562f398d80eb161baf92bc2495b18055a2d9",
+  "result_bytes": 720
+}
