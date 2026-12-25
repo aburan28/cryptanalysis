@@ -1271,6 +1271,29 @@ The old coordinate families therefore fail this finite energy gate;
 the comparison carries no growing-field lower bound.
 [pcc:unverified]
 
+A [separately frozen quadratic-character control](wagner_character_energy_protocol.md)
+tests a high-degree, short-circuit coordinate label outside the
+low-degree rational-function screen: three Legendre-symbol bits of
+fixed affine forms in the Mumford coefficients define eight buckets.
+The script and protocol were pushed before the single capped run;
+the Git checkpoint gate passed. On the public `p=53`, prime-order
+`2719` fixture, all eight buckets are nonempty, with sizes
+`303–367`. Their median normalized energy is `0.129701` and
+median doubling is `7.985746`; the paired balanced hash gives
+`0.129491 / 7.997059`, while the hidden-scalar interval gives
+`0.666670 / 1.997059`. On the `p=31`, order-`179` replication,
+the character family gives `0.196325 / 6.247024`, close to the
+hash's `0.192359 / 6.5`, while the interval gives
+`0.667355 / 1.954545`. The [raw JSON](wagner_character_energy.json),
+stderr, exit status, and replay were preserved; the original JSON
+SHA-256 is `8be09ced0bec1d995797566394b5b8b1856b5c9d594449a44569ed41e08b469c`.
+Stdout, stderr, and status replayed byte-for-byte. The frozen
+random-like prediction held, so this particular Legendre bucket
+does not supply the high additive energy needed for the
+controlled-carry route on these toys. The finite panel does not
+rule out other high-degree coordinate circuits, larger fields,
+adaptive filters, or an asymptotic construction. [pcc:unverified]
+
 An exact theta-difference kernel has a stronger rank screen. For a
 subset `A subset J`, form the full `N` by `N` matrix
 `M_(x,y)=1_A(x-y)` over the complex numbers. Fourier
