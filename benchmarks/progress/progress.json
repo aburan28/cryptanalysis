@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+  "latest_record": "20261225T1836Z-bin-tau-horner-couveignes-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 110,
-    "open": 0
+    "measured": 112,
+    "open": 6
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -953,6 +953,282 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 0.4351,
+      "latest": 0.4351,
+      "latest_derived": {},
+      "metric": "ols_slope_2lp",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 0.4351
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9105,
+      "latest": 0.9105,
+      "latest_derived": {},
+      "metric": "q83_2lp_vs_full_fpm_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 0.9105
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 41.97,
+      "latest": 41.97,
+      "latest_derived": {},
+      "metric": "q83_2lp_vs_rho_fpm_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 41.97
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.4181,
+      "latest": 0.4181,
+      "latest_derived": {},
+      "metric": "q83_pure_ic_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 0.4181
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 11.29,
+      "latest": 11.29,
+      "latest_derived": {},
+      "metric": "q83_s3_vs_2lp_fpm_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 11.29
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.589229,
+      "latest": 0.589229,
+      "latest_derived": {},
+      "metric": "koblitz_m2_horner_vs_sb_lookup",
+      "points": [
+        {
+          "commit": "bc8591ea7f3f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1836Z-bin-tau-horner-couveignes-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 49D complete (22.48s, commit_dirty=false): closed LEAD-ICB-tau-horner-chain (non-tau-specific ~1/m lookup / ~1.0x full-SB, +9.2..+11.9b above rho), confirmed w=2 stable Hamming ball 6.1x-51.6x orbit-repeat rate, and completed exact g=1..6 F_2 Weil census (6/6 LMFDB match, g=6: 164937 unfiltered, 617 mod-131, 381 mod-163; no sub-rho base; transfers_to_prime_field_fp=false) [pcc:unverified]",
+          "value": 0.589229
+        }
+      ],
+      "problem": "ecdlp:koblitz-tau-horner-couveignes",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.90151,
+      "latest": 0.90151,
+      "latest_derived": {},
+      "metric": "koblitz_m3_horner_vs_sb_full",
+      "points": [
+        {
+          "commit": "bc8591ea7f3f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1836Z-bin-tau-horner-couveignes-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 49D complete (22.48s, commit_dirty=false): closed LEAD-ICB-tau-horner-chain (non-tau-specific ~1/m lookup / ~1.0x full-SB, +9.2..+11.9b above rho), confirmed w=2 stable Hamming ball 6.1x-51.6x orbit-repeat rate, and completed exact g=1..6 F_2 Weil census (6/6 LMFDB match, g=6: 164937 unfiltered, 617 mod-131, 381 mod-163; no sub-rho base; transfers_to_prime_field_fp=false) [pcc:unverified]",
+          "value": 0.90151
+        }
+      ],
+      "problem": "ecdlp:koblitz-tau-horner-couveignes",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.296651,
+      "latest": 0.296651,
+      "latest_derived": {},
+      "metric": "koblitz_m3_horner_vs_sb_lookup",
+      "points": [
+        {
+          "commit": "bc8591ea7f3f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1836Z-bin-tau-horner-couveignes-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 49D complete (22.48s, commit_dirty=false): closed LEAD-ICB-tau-horner-chain (non-tau-specific ~1/m lookup / ~1.0x full-SB, +9.2..+11.9b above rho), confirmed w=2 stable Hamming ball 6.1x-51.6x orbit-repeat rate, and completed exact g=1..6 F_2 Weil census (6/6 LMFDB match, g=6: 164937 unfiltered, 617 mod-131, 381 mod-163; no sub-rho base; transfers_to_prime_field_fp=false) [pcc:unverified]",
+          "value": 0.296651
+        }
+      ],
+      "problem": "ecdlp:koblitz-tau-horner-couveignes",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 22.481,
+      "latest": 22.481,
+      "latest_derived": {},
+      "metric": "wall_total_s",
+      "points": [
+        {
+          "commit": "bc8591ea7f3f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1836Z-bin-tau-horner-couveignes-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 49D complete (22.48s, commit_dirty=false): closed LEAD-ICB-tau-horner-chain (non-tau-specific ~1/m lookup / ~1.0x full-SB, +9.2..+11.9b above rho), confirmed w=2 stable Hamming ball 6.1x-51.6x orbit-repeat rate, and completed exact g=1..6 F_2 Weil census (6/6 LMFDB match, g=6: 164937 unfiltered, 617 mod-131, 381 mod-163; no sub-rho base; transfers_to_prime_field_fp=false) [pcc:unverified]",
+          "value": 22.481
+        }
+      ],
+      "problem": "ecdlp:koblitz-tau-horner-couveignes",
+      "unit": "wall_s"
+    },
+    {
+      "better": "neutral",
+      "first": 617.0,
+      "latest": 617.0,
+      "latest_derived": {},
+      "metric": "weil_g6_mod131_hits",
+      "points": [
+        {
+          "commit": "bc8591ea7f3f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1836Z-bin-tau-horner-couveignes-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 49D complete (22.48s, commit_dirty=false): closed LEAD-ICB-tau-horner-chain (non-tau-specific ~1/m lookup / ~1.0x full-SB, +9.2..+11.9b above rho), confirmed w=2 stable Hamming ball 6.1x-51.6x orbit-repeat rate, and completed exact g=1..6 F_2 Weil census (6/6 LMFDB match, g=6: 164937 unfiltered, 617 mod-131, 381 mod-163; no sub-rho base; transfers_to_prime_field_fp=false) [pcc:unverified]",
+          "value": 617.0
+        }
+      ],
+      "problem": "ecdlp:koblitz-tau-horner-couveignes",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 381.0,
+      "latest": 381.0,
+      "latest_derived": {},
+      "metric": "weil_g6_mod163_hits",
+      "points": [
+        {
+          "commit": "bc8591ea7f3f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1836Z-bin-tau-horner-couveignes-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 49D complete (22.48s, commit_dirty=false): closed LEAD-ICB-tau-horner-chain (non-tau-specific ~1/m lookup / ~1.0x full-SB, +9.2..+11.9b above rho), confirmed w=2 stable Hamming ball 6.1x-51.6x orbit-repeat rate, and completed exact g=1..6 F_2 Weil census (6/6 LMFDB match, g=6: 164937 unfiltered, 617 mod-131, 381 mod-163; no sub-rho base; transfers_to_prime_field_fp=false) [pcc:unverified]",
+          "value": 381.0
+        }
+      ],
+      "problem": "ecdlp:koblitz-tau-horner-couveignes",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 164937.0,
+      "latest": 164937.0,
+      "latest_derived": {},
+      "metric": "weil_g6_unfiltered",
+      "points": [
+        {
+          "commit": "bc8591ea7f3f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1836Z-bin-tau-horner-couveignes-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 49D complete (22.48s, commit_dirty=false): closed LEAD-ICB-tau-horner-chain (non-tau-specific ~1/m lookup / ~1.0x full-SB, +9.2..+11.9b above rho), confirmed w=2 stable Hamming ball 6.1x-51.6x orbit-repeat rate, and completed exact g=1..6 F_2 Weil census (6/6 LMFDB match, g=6: 164937 unfiltered, 617 mod-131, 381 mod-163; no sub-rho base; transfers_to_prime_field_fp=false) [pcc:unverified]",
+          "value": 164937.0
+        }
+      ],
+      "problem": "ecdlp:koblitz-tau-horner-couveignes",
+      "unit": "count"
     },
     {
       "better": "lower",
