@@ -1,1 +1,0 @@
-'MacaulaySound.constant_one_certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

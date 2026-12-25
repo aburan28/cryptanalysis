@@ -1,5 +1,0 @@
-name = "gfp5_cover_floor"
-defaultTargets = ["Gfp5CoverFloor"]
-
-[[lean_lib]]
-name = "Gfp5CoverFloor"
