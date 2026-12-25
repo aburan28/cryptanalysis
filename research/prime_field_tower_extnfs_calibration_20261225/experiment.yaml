@@ -1,0 +1,203 @@
+# Experiment Spec: TOWER-EXTNFS-CALIBRATION-20261225
+# Resolving LEAD-TRF-pairing-target-field-recost (RQ-PAIR-f2e31f, H-PAIR-62e9cc, EXP-PAIR-513c28, GOAL-PAIR-001)
+schema: crypto.experiment/v1
+id: EXP-TOWER-EXTNFS-CALIBRATION-001
+version: 1
+title: "Certified Coprime Tower-Field F_121 & GF(p^12) exTNFS Calibration, Published-Record Retrodiction, and Memory-Charged BLS12-381 / BN254 Target-Field Recost"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - pairing-cryptography
+  - tower-number-field-sieve
+  - extnfs
+  - coprime-tower-splits
+  - memory-charged-cost-model
+  - record-retrodiction
+  - lead-atlas-closure
+links:
+  protocol: research/prime_field_tower_extnfs_calibration_20261225/PROTOCOL.md
+  results: research/prime_field_tower_extnfs_calibration_20261225/REPORT.md
+  predecessors:
+    - LEAD-TRF-pairing-target-field-recost
+    - RQ-PAIR-f2e31f
+    - H-PAIR-62e9cc
+    - EXP-PAIR-513c28
+    - GOAL-PAIR-001
+question:
+  summary: >-
+    Resolving LEAD-TRF-pairing-target-field-recost (H-PAIR-62e9cc, RQ-PAIR-f2e31f, GOAL-PAIR-001):
+    do exact coprime tower splits n in {4,5,6,8,12} yield (0,0,2,0,2) with 100% certified tower
+    isomorphisms and dual-route (BSGS + degree-1 index calculus) F_121 discrete-log verification
+    (s = 12t, 119/119 full group); does a transparent Dickman-rho memory-charged exTNFS engine
+    retrodict 6 published finite-field DLP anchors within 5.0 bits; and what are the memory-free
+    vs memory-charged (ops, RAM_TiB) security curves and sensitivity rankings for BN254, BLS12-381,
+    BW6-761, and MNT6-753 (with secp256k1 and P-256 certified inapplicable)?
+  questions:
+    - id: Q1
+      text: "Does Panel 1 satisfy H-PAIR-62e9cc / EXP-PAIR-513c28 (coprime tuple (0,0,2,0,2), certified tower isomorphisms & Frobenius/norm maps, dual-route BSGS + degree-1 IC F_121 DLP with g^s=2 and s=12t plus 119/119 full-group recovery) and calibrate exact resultant norms on toy GF(p^6) and GF(p^12) across 5 exTNFS polynomial selection families?"
+    - id: Q2
+      text: "Does a transparent Dickman-rho 3-phase exTNFS cost engine (Sieve + Block Wiedemann LA + Schirokauer Descent) retrodict 6 published finite-field DLP anchors within 5.0 bits, and what are the median / 10th-90th percentile (ops, RAM_TiB) estimates and sensitivity rankings for BN254, BLS12-381, BW6-761, MNT6-753 under ops-only, mesh M^{1/2}*T, and AT M*T models (with secp256k1/P-256 certified non-pairing inapplicable)?"
+    - id: Q3
+      text: "Does a zero-dependency core Lean 4 formalization prove coprime tower splits, Phi_6/Phi_12 cyclotomic torus divisibility, F_121^* group/subgroup/CRT soundness, exTNFS constant ordering, memory-charging dominance, and non-pairing embedding-degree inapplicability with >= 26 theorems and 0 sorry?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Ordered coprime splits match (0,0,2,0,2) across both enumerators; 100% of coprime towers pass isomorphism/Frobenius/norm checks while prime-power splits fail base irreducibility preservation; BSGS and degree-1 IC agree on F_121 g^s=2, s=12t, and 119/119 full-group recovery; toy GF(p^6)/GF(p^12) exact resultant norms pass 100% algebraic checks."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "All 6 published anchors retrodict within 5.0 bits; memory charging (mesh M^{1/2}*T and AT M*T) adds +15 to +70+ bits and is the dominant sensitivity lever above polynomial-selection tails and Galois automorphisms; all 4 pairing curves pass BigUint p^k==1 (mod r) and Phi_k(p)==0 (mod r), while secp256k1 and P-256 fail p^k==1 (mod r) for all 1<=k<=1024."
+      confidence: 0.95
+    - id: P3
+      about: [Q3]
+      text: "lean/TowerExtnfsCalibration.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 26 theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-tower-extnfs-calibration-20261225
+  commit: "PENDING_COMMIT_2"
+  frozen:
+    - path: research/prime_field_tower_extnfs_calibration_20261225/PROTOCOL.md
+      sha256: 3d1f2f6481b6d83a0b64eff1880d163a5f7d655250774cdeffcdf1feca18cd5a
+    - path: research/prime_field_tower_extnfs_calibration_20261225/PREDICTIONS.md
+      sha256: f98fdc15bf2684004cf2c809b5c876350c970959fcfb657a6beec1473477154c
+    - path: research/prime_field_tower_extnfs_calibration_20261225/SEEDS.json
+      sha256: 85308fc7a93996cd3860c2a390e9e1e2dbc5d78efc39eb3ed3d60d8abcb4319f
+paths:
+  root: research/prime_field_tower_extnfs_calibration_20261225
+  out: research/prime_field_tower_extnfs_calibration_20261225/results
+matrix:
+  axes:
+    panel1_degrees: [4, 5, 6, 8, 12]
+    panel1_primes: [5, 7, 11]
+    panel2_curve: [BN254, BLS12-381, BW6-761, MNT6-753, secp256k1, P-256]
+    panel2_cost_model: [ops_only, mesh_sqrtM_T, at_M_T]
+  id_template: "{{panel2_curve}}-{{panel2_cost_model}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_tower_extnfs_calibration_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs (coprime towers, Phi_12 torus, F_121 DLP/CRT, exTNFS & memory bounds)"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_tower_extnfs_calibration_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-tower-extnfs-calibration
+    title: "Execute Panel 1 (H-PAIR-62e9cc, F_121 BSGS+IC, toy GF(p^6)/GF(p^12) TNFS) and Panel 2 (retrodiction, memory-charged exTNFS sweeps, sensitivity table)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_tower_extnfs_calibration_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/prime_field_tower_extnfs_calibration_20261225/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_tower_extnfs_calibration_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_tower_extnfs_calibration_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.012
+metrics:
+  - id: panel1-f121-full-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 119 non-trivial F_121^* targets verified g^x == h by degree-1 index calculus + CRT (required 1.0)."
+    source:
+      file: research/prime_field_tower_extnfs_calibration_20261225/results/measurements.json
+      path: panel1_f121_full_recovery_rate
+    primary: true
+  - id: panel1-tower-iso-pass-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of coprime tower splits across p in {5,7,11} and n in {6,12} passing isomorphism, Frobenius, and norm checks (required 1.0)."
+    source:
+      file: research/prime_field_tower_extnfs_calibration_20261225/results/measurements.json
+      path: panel1_tower_iso_pass_rate
+    primary: true
+  - id: panel2-max-retrodiction-abs-residual-bits
+    kind: derived
+    unit: bits
+    description: "Maximum |log2(pred_ops) - log2(pub_ops)| residual across all 6 published DLP anchors (admissibility band <= 5.0 bits)."
+    source:
+      file: research/prime_field_tower_extnfs_calibration_20261225/results/measurements.json
+      path: panel2_max_retrodiction_abs_residual_bits
+    primary: true
+  - id: panel2-bls12-381-mesh-bits
+    kind: derived
+    unit: bits
+    description: "BLS12-381 median SexTNFS cost under mesh RAM-latency model M^{1/2}*T (paired with peak RAM TiB)."
+    source:
+      file: research/prime_field_tower_extnfs_calibration_20261225/results/measurements.json
+      path: panel2_bls12_381_mesh_bits
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-TOWER-EXTNFS-CALIBRATION
+      about: [Q1, Q2]
+      when: "panel1_f121_full_recovery_rate < 1.0, OR panel1_tower_iso_pass_rate < 1.0, OR h_pair_62e9cc_pass == false, OR panel2_max_retrodiction_abs_residual_bits > 5.0, OR non_pairing_controls_pass == false"
+      verdict: "falsifier-triggered"
+    - id: CALIBRATED-AND-MEMORY-RECOSTED
+      about: [Q1, Q2, Q3]
+      when: "panel1_f121_full_recovery_rate == 1.0, panel1_tower_iso_pass_rate == 1.0, h_pair_62e9cc_pass == true, panel2_max_retrodiction_abs_residual_bits <= 5.0, non_pairing_controls_pass == true, runtime < 35 s, and Lean 4 proves >= 26 theorems with 0 sorry"
+      verdict: "calibrated_recost_certified (H-PAIR-62e9cc verified + 6-record retrodiction + memory-charged BLS12-381/BN254/BW6-761/MNT6-753 recost + Lean 4 proofs)"
+  invalidation:
+    - "Any disagreement between independent split enumerators or F_121 BSGS vs index calculus."
+    - "Any failure of exact BigUint p^k == 1 (mod r) on pairing curves or false positive on secp256k1/P-256."
+    - "Any sorry or non-standard axiom in lean/TowerExtnfsCalibration.lean."
+  censoring:
+    - "Full Panel 1 + Panel 2 runtime must remain strictly < 40 s."
+reporting:
+  results_file: research/prime_field_tower_extnfs_calibration_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_tower_extnfs_calibration_20261225/results/measurements.json
+    - research/prime_field_tower_extnfs_calibration_20261225/REPORT.md
+    - research/prime_field_tower_extnfs_calibration_20261225/REPORT.svg
+    - research/prime_field_tower_extnfs_calibration_20261225/REPORT.pdf
+    - research/prime_field_tower_extnfs_calibration_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
