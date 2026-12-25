@@ -4162,6 +4162,45 @@ feedback walks, nonrational-place factor bases, special
 degenerate fibers, or target-conditioned structured bases.
 [pcc:unverified]
 
+### Finite feedback graph and ruling audit
+
+The frozen deterministic graph control
+`genus5_pair_feedback_protocol.md` examines all 1,128 unordered
+pairs of the same 48 `F_31` points on the diagonal curve.
+The corrected `genus5_pair_feedback_graph.py` records 4,664
+eligible pair-to-quadric candidates, 4,000 directed split
+transitions, and 2,000 undirected complementary-pair edges.
+Among 1,128 possible pair states, 992 are active. There are
+96 components: 40 of size four, eight of size eight, and 48
+of size sixteen. The graph cycle rank is 1,104 and its shortest
+simple cycle has length three. Raw output is
+`genus5_pair_feedback_graph.json`; v1 raw output, both run
+status records, and the ruling-label amendment are retained.
+Both versions passed exact-byte replay, and the corrected graph
+topology matches v1 exactly. These are toy-curve counts; the
+diagonal discriminant splits into five rational lines and does
+not model a smooth generic plane quintic. [pcc:unverified]
+
+A graph edge must carry an **oriented pencil label**
+`(lambda,ruling)`, not merely the singular quadric parameter
+`lambda`. A rank-four quadric has two ruling families, giving
+degree-four classes `L_(lambda,0)` and `L_(lambda,1)` with
+`L_(lambda,0)+L_(lambda,1)=K_C`. The corrected control has
+78 distinct quadric parameters and 156 oriented pencil labels.
+Its sampled four-cycle alternates two quadrics `A`, `B` and
+uses both rulings of each, so the alternating edge relation is
+
+`L_(A,0)+L_(A,1)-L_(B,0)-L_(B,1)=K_C-K_C=0`.
+
+An independent plane-span check verified that the two planes
+for each repeated quadric are in opposite rulings. This sampled
+four-cycle is a canonical identity, not a new DLP relation.
+The graph also has triangles and many other cycles; this check
+does not classify their oriented label relations. Any proposed
+feedback improvement must charge the growing set of pencil
+classes, find genuinely new closed relations, and show positive
+target coverage on generic curves. [pcc:unverified]
+
 ### Ten follow-on designs for the genus-five oracle
 
 These are proposed designs and falsifiable cost questions, not
