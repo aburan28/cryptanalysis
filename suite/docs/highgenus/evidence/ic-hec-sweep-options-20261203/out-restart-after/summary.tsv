@@ -1,0 +1,7 @@
+picard-24-32	0	3.88	run --model picard --n-bits 24,32
+quartic-y4-24-32	0	4.93	run --model quartic-y4 --n-bits 24,32
+x9-g4-24-32	0	0.32	run --genus 4 --n-bits 24,32
+picard-default	0	0.72	run --model picard
+quartic-y4-default	0	1.19	run --model quartic-y4
+x9-g4-default	0	0.23	run --genus 4
+picard-full-24-32	0	3.82	run --model picard --n-bits 24,32 --subgroup full

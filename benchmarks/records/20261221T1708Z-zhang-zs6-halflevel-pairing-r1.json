@@ -1,0 +1,107 @@
+{
+  "branch": "research/zhang-zs6-halflevel-pairing-20261221",
+  "closed_utc": "2026-12-21T17:12:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/zhang_zs6_halflevel_pairing_20261221/native/target/release/zs6-halflevel-pairing",
+        "--out",
+        "research/zhang_zs6_halflevel_pairing_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T17:08:42+00:00",
+      "wall_s": 47.924
+    }
+  ],
+  "commit": "7a4fd6b8681a601d1ee52be7da50146fe379e21f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T17:08:42+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1708Z-zhang-zs6-halflevel-pairing-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6,
+      "name": "carry_coupled_box_eta",
+      "note": "Arm C full-box integer quadratic-congruence phase SVD rank scaling exponent R_eps ~ Y^eta at eps=1e-9 across B in {5,10,17}, g in {1,2} (4 seeds mean, Otto median 1.0000, A/A gap 0.001619) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.985054
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6,
+      "name": "carry_coupled_sphere_eta",
+      "note": "Arm D joint sphere-cutoff + carry-coupled quadratic-congruence SVD rank scaling exponent R_eps ~ Y^eta at eps=1e-9 (ranks [4,10,16,22,100,286], A/A gap 0.000000) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.037171
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6,
+      "name": "two_branch_net_eta",
+      "note": "Arm E Zhang Section 5.3/6.1 two-branch parallelogram congruence + Lemma 6.1 digit-weight kernel SVD rank scaling exponent R_eps ~ Y^eta at eps=1e-9 [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.037171
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6,
+      "name": "pr2970_readback_constant_c",
+      "note": "PR #2970 constant-map read-back L_q[1/2, c] constant with fewer-levels obstructed (e_out=10, e_node=6.0000, rho=2, c=sqrt(12)=3.464102; 0/72 lattice routes below sqrt(6) survive) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.464102
+    }
+  ],
+  "problem": "ecdlp:zhang-zs6-halflevel-pairing",
+  "raw": [
+    {
+      "bytes": 19549,
+      "path": "research/zhang_zs6_halflevel_pairing_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/31/310c5f6589cd4d253c5ad6f2aa310ac023a076d9c96ffe297bb4dd7fc51eb34b",
+      "sha256": "310c5f6589cd4d253c5ad6f2aa310ac023a076d9c96ffe297bb4dd7fc51eb34b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/zhang_zs6_halflevel_pairing_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/zhang_zs6_halflevel_pairing_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "zhang-zs6-halflevel-pairing-r1",
+  "status": "measured",
+  "summary": "Exact two-branch radix-B carry-coupled SVD rank, 3^g carry-conditioning separation audit, Otto lab (28/28 runs, 3/3 controls pass, 3 candidates refuted, audit pass), and core Lean 4 HalfLevelPolarization.lean (0 sorry, standard axioms only) across A in {2,3,4} (B in {5,10,17}), g in {1,2} (Y in {5..289}). O(Y^{<=0.5}) falsifier did NOT fire (eta_mean=0.985054 on K_box, Otto median 1.0000; eta_mean=1.037171 on K_full and K_net). 3^g carry conditioning separates digit-additive K_digit across g=2 levels with rank 3 and error <=8.003e-16 (and g-axis 1D DFT rank-1 (u,v) error <=8.876e-15), whereas literal (c, J_u)-only rank-1 (u,v) separation fails (error 0.3941..0.8492) and cross-level 2 B d0 (d1 + B c1) jumps g=2 across-level rank from 3 to 2B-1 in {9,19,33} (and 21..286 on K_net), closing fewer-levels and leaving c=sqrt(12)=3.464102 with 0/72 sub-sqrt(6) routes surviving [pcc:unverified].",
+  "validation": null
+}

@@ -1,0 +1,109 @@
+{
+  "arms": {
+    "c5_plain_macaulay": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "c5_plain_macaulay"
+      ],
+      "description": "C5 baseline storing K=16 plain target-transferable Macaulay clauses",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "c5_plain_macaulay_aa": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "c5_plain_macaulay_aa"
+      ],
+      "description": "Independent-seed A/A negative control for c5_plain_macaulay",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "l6_orbit_equivariant": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "l6_orbit_equivariant"
+      ],
+      "description": "L6 equivariant Orbit Propagator storing K=16 G-orbit representatives plus sound S_3 online nogood orbits",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "planted_control": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "planted_control"
+      ],
+      "description": "Synthetic S_3 x Z/B Z-invariant circular pigeonhole SAT positive control",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "baseline": "c5_plain_macaulay",
+  "budget": {
+    "max_runs": 12,
+    "wall_clock_seconds_per_run": 120
+  },
+  "claim": "Canonizing universal x_R-independent AMO syzygies under S_3 x Z/B Z compresses all 3*C(B,2) clauses into floor(B/2) <= K=16 orbit representatives, increasing fired clauses per conflict by >= 50%",
+  "claim_ceiling": {
+    "forbids": [
+      "sub-rho ECDLP runtime claim",
+      "asymptotic exponent improvement claim"
+    ],
+    "tier": "toy"
+  },
+  "code": {
+    "run_arm.py": "5e8dbbece7f6025382b6b41570f3a17b7a708508a47de36cba6e010d5576e18a"
+  },
+  "confounders": [
+    "Seed-to-seed variance in planted SAT witness depth bounded by A/A negative control",
+    "Online S_3 nogood firings tracked separately from transferable_macaulay_fired"
+  ],
+  "controls": [
+    {
+      "arm": "c5_plain_macaulay_aa",
+      "kind": "negative",
+      "max_abs_effect_ppm": 250000,
+      "metric": "conflicts",
+      "relative_to": "c5_plain_macaulay"
+    },
+    {
+      "arm": "planted_control",
+      "direction": "decrease",
+      "kind": "positive",
+      "metric": "conflicts",
+      "minimum_effect_ppm": 800000,
+      "relative_to": "c5_plain_macaulay"
+    }
+  ],
+  "falsification_criterion": "Refuted if fired_per_1000_conflicts increase is below 25% (250,000 ppm)",
+  "mechanism": "Stabilizer-quotient G-orbit expansion covers 100% of intra-slot AMO binary clauses at K=16 whereas C5 plain storage covers only 16 clauses",
+  "novelty_status": "adaptation",
+  "predictions": [
+    {
+      "arm": "l6_orbit_equivariant",
+      "direction": "increase",
+      "kill_below_ppm": 250000,
+      "metric": "fired_per_1000_conflicts",
+      "minimum_effect_ppm": 500000,
+      "relative_to": "c5_plain_macaulay"
+    }
+  ],
+  "question_id": "sha256:2855a54b3264d67d96ad7b2644664eee62ff51b55e003b5379c43d10be33c0ab",
+  "title": "L6 equivariant G-orbit propagator fires >= 1.5x more transferable Macaulay clauses per conflict than C5 at K=16",
+  "type": "hypothesis"
+}
