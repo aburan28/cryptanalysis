@@ -1,4 +1,0 @@
-'SharedGrid.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SharedGrid.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SharedGrid.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SharedGrid.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
