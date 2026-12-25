@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380" y="28" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111827">CIANI-1LP-2LP-SCALE-20261222: Mean Cold FPM vs log2(r)</text>
+<text x="380" y="46" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#4b5563">Strictly ordinary F_{q^3} curves (j != 0, 1728), |B U L| &lt; 0.45 sqrt(r), Stream A + A' [pcc:unverified]</text>
+<line x1="78" y1="345.5" x2="728" y2="345.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="349.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#374151">15</text>
+<line x1="78" y1="295.5" x2="728" y2="295.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="299.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#374151">17</text>
+<line x1="78" y1="245.5" x2="728" y2="245.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="249.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#374151">19</text>
+<line x1="78" y1="195.5" x2="728" y2="195.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="199.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#374151">21</text>
+<line x1="78" y1="145.5" x2="728" y2="145.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="149.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#374151">23</text>
+<line x1="78" y1="95.5" x2="728" y2="95.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="99.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#374151">25</text>
+<line x1="120.9" y1="58" x2="120.9" y2="358" stroke="#f3f4f6" stroke-width="1"/>
+<text x="120.9" y="374" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">11.9b</text>
+<text x="120.9" y="387" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#6b7280">q=31</text>
+<line x1="420.3" y1="58" x2="420.3" y2="358" stroke="#f3f4f6" stroke-width="1"/>
+<text x="420.3" y="374" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">14.7b</text>
+<text x="420.3" y="387" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#6b7280">q=47</text>
+<line x1="443.8" y1="58" x2="443.8" y2="358" stroke="#f3f4f6" stroke-width="1"/>
+<text x="443.8" y="374" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">14.9b</text>
+<text x="443.8" y="387" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#6b7280">q=67</text>
+<line x1="685.1" y1="58" x2="685.1" y2="358" stroke="#f3f4f6" stroke-width="1"/>
+<text x="685.1" y="374" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">17.1b</text>
+<text x="685.1" y="387" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#6b7280">q=83</text>
+<rect x="78" y="58" width="650" height="300" fill="none" stroke="#9ca3af" stroke-width="1"/>
+<text x="403.0" y="406" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#111827">Subgroup size log2(r)</text>
+<text x="20" y="208.0" text-anchor="middle" transform="rotate(-90 20 208.0)" font-family="sans-serif" font-size="11" fill="#111827">log2(mean total FPM)</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="120.9,171.8 420.3,146.0 443.8,96.5 685.1,79.2"/>
+<circle cx="120.9" cy="171.8" r="3.2" fill="#dc2626"/>
+<circle cx="420.3" cy="146.0" r="3.2" fill="#dc2626"/>
+<circle cx="443.8" cy="96.5" r="3.2" fill="#dc2626"/>
+<circle cx="685.1" cy="79.2" r="3.2" fill="#dc2626"/>
+<line x1="90" y1="73" x2="108" y2="73" stroke="#dc2626" stroke-width="2"/>
+<text x="114" y="76" font-family="sans-serif" font-size="10" fill="#111827">native_s3 (s=0.72)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="120.9,221.3 420.3,180.8 443.8,171.5 685.1,163.2"/>
+<circle cx="120.9" cy="221.3" r="3.2" fill="#2563eb"/>
+<circle cx="420.3" cy="180.8" r="3.2" fill="#2563eb"/>
+<circle cx="443.8" cy="171.5" r="3.2" fill="#2563eb"/>
+<circle cx="685.1" cy="163.2" r="3.2" fill="#2563eb"/>
+<line x1="295" y1="73" x2="313" y2="73" stroke="#2563eb" stroke-width="2"/>
+<text x="319" y="76" font-family="sans-serif" font-size="10" fill="#111827">ciani_full_only (s=0.45)</text>
+<polyline fill="none" stroke="#0891b2" stroke-width="2" stroke-dasharray="5,3" points="120.9,222.0 420.3,187.1 443.8,171.5 685.1,166.6"/>
+<circle cx="120.9" cy="222.0" r="3.2" fill="#0891b2"/>
+<circle cx="420.3" cy="187.1" r="3.2" fill="#0891b2"/>
+<circle cx="443.8" cy="171.5" r="3.2" fill="#0891b2"/>
+<circle cx="685.1" cy="166.6" r="3.2" fill="#0891b2"/>
+<line x1="500" y1="73" x2="518" y2="73" stroke="#0891b2" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="524" y="76" font-family="sans-serif" font-size="10" fill="#111827">ciani_1lp_2core (s=0.44)</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" points="120.9,222.0 420.3,187.1 443.8,171.5 685.1,166.6"/>
+<circle cx="120.9" cy="222.0" r="3.2" fill="#16a34a"/>
+<circle cx="420.3" cy="187.1" r="3.2" fill="#16a34a"/>
+<circle cx="443.8" cy="171.5" r="3.2" fill="#16a34a"/>
+<circle cx="685.1" cy="166.6" r="3.2" fill="#16a34a"/>
+<line x1="90" y1="89" x2="108" y2="89" stroke="#16a34a" stroke-width="2"/>
+<text x="114" y="92" font-family="sans-serif" font-size="10" fill="#111827">ciani_2lp_gain_2core (s=0.44)</text>
+<polyline fill="none" stroke="#9333ea" stroke-width="2" points="120.9,323.5 420.3,307.4 443.8,241.1 685.1,301.4"/>
+<circle cx="120.9" cy="323.5" r="3.2" fill="#9333ea"/>
+<circle cx="420.3" cy="307.4" r="3.2" fill="#9333ea"/>
+<circle cx="443.8" cy="241.1" r="3.2" fill="#9333ea"/>
+<circle cx="685.1" cy="301.4" r="3.2" fill="#9333ea"/>
+<line x1="295" y1="89" x2="313" y2="89" stroke="#9333ea" stroke-width="2"/>
+<text x="319" y="92" font-family="sans-serif" font-size="10" fill="#111827">cyclefree_pollard_rho (s=0.22)</text>
+</svg>
