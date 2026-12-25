@@ -278,6 +278,7 @@ pub mod legacy_curve_attacks;
 pub mod m31_p256_resultant_multiradix_ic;
 pub mod matrix_f5_f2;
 pub mod mazur_tate_sigma;
+pub mod membership_transport;
 pub mod md5_chosen_prefix;
 pub mod md5_differential;
 pub mod md5_hashclash_ffi;
