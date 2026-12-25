@@ -115,3 +115,20 @@ digest independently against the output file, then commit only the output
 root and a scoped result note. Do not commit the raw output or reveal the
 seed until the output-root commit is pushed. This command freezes a local
 correctness control; no population benchmark is run `[pcc:unverified]`.
+
+## Pre-verifier command, 2026-12-25T16:12:45Z
+
+After the output root and seed reveal, build the separately sourced Rust
+`klepto_fulltranscript_openssl_verify` example and push it before execution.
+It must first check the frozen raw JSON hash, then ask the host OpenSSL
+`dgst -sha256` implementation to verify all 300 `(r,s)` pairs against the
+published secp256k1 public point and manifest message. A deliberately
+corrupted first signature must be rejected. Run after the checkpoint gate:
+
+```sh
+/Users/adamburan/cryptanalysis/suite/target/release/examples/klepto_fulltranscript_openssl_verify --raw /tmp/klepto_fulltranscript_output_20261225.json
+```
+
+This independent backend checks ECDSA validity only. It cannot certify the
+Curve25519 transport, holder decoder, or full-output stealth
+`[pcc:unverified]`.
