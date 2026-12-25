@@ -250,6 +250,7 @@ pub mod prime_fp_m3_ir;
 pub mod prime_fp_trail_truth;
 pub mod p256_isogeny_cover;
 pub mod p256_structural;
+pub mod pairing_ghs_attacks;
 pub mod pc_degree_avg;
 pub mod pc_degree_harness;
 pub mod petit_quisquater;
