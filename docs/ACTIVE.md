@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Screen the rank-four second displacement of the elliptic x-addition kernel and an explicit batch-inverted pair matrix for six-sum relations, charging output, roots, memory and natural cold rho (Codex, started 2026-12-25, branch codex/prime-displacement-pair-20261225, PR #3442) [pcc:unverified]
 - [x] Screen a memory-assisted pair-sum collision table as an explicit six-summand relation routine on ordinary prime-field curves, with cold table/query costs, natural holdouts and matched rho (Codex, started 2026-12-24, branch codex/prime-pair-collision-20261224, PR #3441) [pcc:unverified]
 - [x] Screen polynomial-height rational lifts with growing denominator as an explicit six-summand prime-field relation source, charging enumeration, root/reduction work, matched cold rho and family-disjoint holdouts (Codex, started 2026-12-24, branch codex/prime-rational-height-lift-20261224, PR #3440) [pcc:unverified]
 - [x] Screen bounded-height integral lifts of prime-field points as a six-summand relation filter: 2/65 development true relations passed; two untouched final families had B=1 versus N=10/11, 64 arbitrary logs recovered cold by both rho controls, with charged integer/root/field work, independent replay, GCS evidence and scoped failure ledger (Codex, 2026-12-24, branch codex/prime-integral-lift-20261224, PR #3439) [pcc:unverified]
