@@ -3,6 +3,9 @@
 The separate [parameterized challenger diagnostic](CHALLENGER_RESULT.md)
 reports the frozen `b=1,2,4` output and timing comparison, including raw and
 abstract padded byte-channel controls `[pcc:unverified]`.
+The [Elligator2 point-source control](ELLIGATOR_RESULT.md) checks the actual
+Curve25519 map, a prime-subgroup detector, torsion mixing and X25519 DH
+agreement `[pcc:unverified]`.
 
 All empirical statements here are `[pcc:unverified]`. This is a synthetic,
 toy-only component study, not evidence of a deployed signer or a curve-constant
@@ -162,7 +165,9 @@ start by pinning its actual tuple and source, not assuming SEC 2 provenance.
 ## Evidence classification and publication block
 
 The Elligator range and reset calculations are identities/model bounds. The
-two-curve recovery is a planted component check. Both the 4,000-per-arm
+two-curve recovery and Elligator2 DH agreement are planted component checks.
+The prime-subgroup fingerprint is a natural structural mechanism in the
+synthetic point-source game. Both the 4,000-per-arm
 two-bit diagnostic and the separate 1,024-per-arm parameterized diagnostics
 are inconclusive for full output indistinguishability. There is no natural
 deployed-system finding, end-to-end asymmetric SETUP, E transport, owner-key
