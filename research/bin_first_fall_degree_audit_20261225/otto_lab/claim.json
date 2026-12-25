@@ -1,0 +1,9 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "034aa5d7209d4fa3ad801b192e1508af6f3a11e9a5077cb0bdcc18c731f25800",
+  "lean_file": "FirstFallDegreeAudit.lean",
+  "lean_sha256": "dbe2f059764633d5944a24312ba70745c669fe051fe1d4ec08933bb5d175eeeb",
+  "lean_theorems": 43,
+  "gap_instances": 128,
+  "falsifier_triggered": false
+}

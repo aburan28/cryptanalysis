@@ -1,0 +1,5 @@
+name = "bin-ffd-audit"
+defaultTargets = ["FirstFallDegreeAudit"]
+
+[[lean_lib]]
+name = "FirstFallDegreeAudit"
