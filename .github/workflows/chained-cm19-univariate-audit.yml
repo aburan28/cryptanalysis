@@ -46,7 +46,7 @@ jobs:
         run: bash research/chained_cm19_univariate_audit_20261123/run_ci_C.sh "$RUNNER_TEMP/cm19-audit-ci"
       - name: Retain complete original CI outputs and binaries
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cm19-complete-packet-core-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/cm19-audit-ci

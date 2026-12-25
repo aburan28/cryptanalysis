@@ -75,7 +75,7 @@ jobs:
         run: bash research/chained_genus2_arithmetic_20261124/run_ci_B.sh "$RUNNER_TEMP/chained-genus2-ci"
       - name: Retain complete new CI originals and full class and Cayley tables
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: actual-genus2-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/chained-genus2-ci
