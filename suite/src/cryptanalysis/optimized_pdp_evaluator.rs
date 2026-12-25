@@ -2074,6 +2074,54 @@ impl<const L: usize> MontFpN<L> {
         a == b
     }
 
+    /// 4-way lane-interleaved CIOS Montgomery product: computes
+    /// `[a0*b0, a1*b1, a2*b2, a3*b3] * R^{-1} mod p` simultaneously so the CPU
+    /// pipeline / auto-vectorizer can overlap independent `u128` multiplies.
+    #[inline]
+    pub fn mul_4way(
+        self,
+        a: [[u64; L]; 4],
+        b: [[u64; L]; 4],
+        ops: &mut MultiOps,
+    ) -> [[u64; L]; 4] {
+        ops.m += 4;
+        let mut t = [[0u64; 6]; 4];
+        for i in 0..L {
+            for lane in 0..4 {
+                let mut carry = 0u128;
+                let ai = a[lane][i] as u128;
+                for j in 0..L {
+                    let prod = t[lane][j] as u128 + ai * b[lane][j] as u128 + carry;
+                    t[lane][j] = prod as u64;
+                    carry = prod >> 64;
+                }
+                let sum = t[lane][L] as u128 + carry;
+                t[lane][L] = sum as u64;
+                t[lane][L + 1] = (sum >> 64) as u64;
+            }
+            for lane in 0..4 {
+                let m = t[lane][0].wrapping_mul(self.inv_neg) as u128;
+                let mut carry = (t[lane][0] as u128 + m * self.modulus[0] as u128) >> 64;
+                for j in 1..L {
+                    let prod = t[lane][j] as u128 + m * self.modulus[j] as u128 + carry;
+                    t[lane][j - 1] = prod as u64;
+                    carry = prod >> 64;
+                }
+                let sum = t[lane][L] as u128 + carry;
+                t[lane][L - 1] = sum as u64;
+                t[lane][L] = t[lane][L + 1] + (sum >> 64) as u64;
+            }
+        }
+        let mut out = [[0u64; L]; 4];
+        for lane in 0..4 {
+            out[lane].copy_from_slice(&t[lane][..L]);
+            if t[lane][L] != 0 || limbs_ge(&out[lane], &self.modulus) {
+                out[lane] = limbs_sub(&out[lane], &self.modulus).0;
+            }
+        }
+        out
+    }
+
     /// Fermat inversion `a^{p-2} mod p`. Charged as `1I` without double-counting
     /// internal squarings/multiplications.
     pub fn inv(self, a: [u64; L], ops: &mut MultiOps) -> Option<[u64; L]> {
@@ -2282,6 +2330,82 @@ pub fn a2_aff_triple_mont<const L: usize>(
     let m10 = fp.equal(rho[1], tau[0], ops);
     let m11 = fp.equal(rho[1], tau[1], ops);
     m00 || m01 || m10 || m11
+}
+
+/// 4-way interleaved `A1` Horner evaluation (`16M + 16A + 4E` for 4 `t` values
+/// = exact Table 1 `4M + 4A + 1E` per `t`). Returns a 4-bit mask of zeros.
+#[inline]
+pub fn horner_eval_quartic_4way_mont<const L: usize>(
+    fp: MontFpN<L>,
+    poly: &[[u64; L]; 5],
+    ts: [[u64; L]; 4],
+    ops: &mut MultiOps,
+) -> u8 {
+    let mut vals = [poly[4]; 4];
+    for i in (0..4).rev() {
+        vals = fp.mul_4way(vals, ts, ops);
+        for lane in 0..4 {
+            vals[lane] = fp.add(vals[lane], poly[i], ops);
+        }
+    }
+    let zero = fp.zero();
+    let mut mask = 0u8;
+    for lane in 0..4 {
+        if fp.equal(vals[lane], zero, ops) {
+            mask |= 1u8 << lane;
+        }
+    }
+    mask
+}
+
+/// 4-way lane-interleaved `A2-proj` evaluator (`8M + 16E` for 4 triples = exact
+/// Table 1 `2M + 4E` per G-triple). Returns a 4-bit mask of matching lanes.
+#[inline]
+pub fn a2_proj_4way_mont<const L: usize>(
+    fp: MontFpN<L>,
+    u: [[u64; L]; 2],
+    v: [u64; L],
+    taus: [[[u64; L]; 2]; 4],
+    ops: &mut MultiOps,
+) -> u8 {
+    let vs = [v; 4];
+    let t0 = [taus[0][0], taus[1][0], taus[2][0], taus[3][0]];
+    let t1 = [taus[0][1], taus[1][1], taus[2][1], taus[3][1]];
+    let rhs0 = fp.mul_4way(t0, vs, ops);
+    let rhs1 = fp.mul_4way(t1, vs, ops);
+    let mut mask = 0u8;
+    for lane in 0..4 {
+        let hit = fp.equal(u[0], rhs0[lane], ops)
+            | fp.equal(u[1], rhs0[lane], ops)
+            | fp.equal(u[0], rhs1[lane], ops)
+            | fp.equal(u[1], rhs1[lane], ops);
+        if hit {
+            mask |= 1u8 << lane;
+        }
+    }
+    mask
+}
+
+/// 4-way lane-interleaved `A2-aff` evaluator (`16E` for 4 triples = exact Table 1
+/// `4E` per G-triple). Returns a 4-bit mask of matching lanes.
+#[inline]
+pub fn a2_aff_4way_mont<const L: usize>(
+    fp: MontFpN<L>,
+    rho: [[u64; L]; 2],
+    taus: [[[u64; L]; 2]; 4],
+    ops: &mut MultiOps,
+) -> u8 {
+    let mut mask = 0u8;
+    for lane in 0..4 {
+        let hit = fp.equal(rho[0], taus[lane][0], ops)
+            | fp.equal(rho[0], taus[lane][1], ops)
+            | fp.equal(rho[1], taus[lane][0], ops)
+            | fp.equal(rho[1], taus[lane][1], ops);
+        if hit {
+            mask |= 1u8 << lane;
+        }
+    }
+    mask
 }
 
 // ===========================================================================
@@ -2836,5 +2960,81 @@ mod multi_limb_and_structure_tests {
         assert!((adj[2] - 0.09).abs() < 1e-12);
         assert!((adj[1] - 0.09).abs() < 1e-12); // monotonicity enforced
         assert!((adj[3] - 0.20).abs() < 1e-12);
+    }
+
+    #[test]
+    fn four_way_interleaved_evaluators_match_scalar_on_l2_and_l4() {
+        fn check_field<const L: usize>(fp: MontFpN<L>, a_u64: u64, b_u64: u64) {
+            let mut setup = MultiOps::default();
+            let a = fp.from_u64(a_u64);
+            let b = fp.from_u64(b_u64);
+            let four_b = fp.double(fp.double(b, &mut setup), &mut setup);
+            let a_sq = fp.square(a, &mut setup);
+            let s3_a = s3_mont(fp, a, four_b, fp.from_u64(11), fp.from_u64(23), &mut setup);
+            let (b2, b1, b0) = b_polynomials_mont(fp, a, b, a_sq, fp.from_u64(37), &mut setup);
+            let quartic = horner_quartic_mont(fp, s3_a, b2, b1, b0, &mut setup);
+
+            let ts = [
+                fp.from_u64(41),
+                fp.from_u64(43),
+                fp.from_u64(47),
+                fp.from_u64(53),
+            ];
+            let mut ops_s = MultiOps::default();
+            let mut expected_h = 0u8;
+            for (lane, &t) in ts.iter().enumerate() {
+                if horner_eval_quartic_mont(fp, &quartic, t, &mut ops_s) {
+                    expected_h |= 1u8 << lane;
+                }
+            }
+            let mut ops_4 = MultiOps::default();
+            let actual_h = horner_eval_quartic_4way_mont(fp, &quartic, ts, &mut ops_4);
+            assert_eq!(actual_h, expected_h);
+            assert_eq!(ops_4, ops_s);
+
+            // Plant matches in lanes 1 and 3 for both A2-proj and A2-aff.
+            let v = fp.from_u64(7919);
+            let rho = [fp.from_u64(101), fp.from_u64(211)];
+            let u = [
+                fp.mul(rho[0], v, &mut setup),
+                fp.mul(rho[1], v, &mut setup),
+            ];
+            let taus = [
+                [fp.from_u64(301), fp.from_u64(302)],
+                [fp.from_u64(101), fp.from_u64(303)], // lane 1 hit on rho[0]
+                [fp.from_u64(304), fp.from_u64(305)],
+                [fp.from_u64(306), fp.from_u64(211)], // lane 3 hit on rho[1]
+            ];
+
+            let mut p_ops_s = MultiOps::default();
+            let mut expected_p = 0u8;
+            for (lane, &tau) in taus.iter().enumerate() {
+                if a2_proj_triple_mont(fp, u, v, tau, &mut p_ops_s) {
+                    expected_p |= 1u8 << lane;
+                }
+            }
+            let mut p_ops_4 = MultiOps::default();
+            let actual_p = a2_proj_4way_mont(fp, u, v, taus, &mut p_ops_4);
+            assert_eq!(actual_p, 0b1010);
+            assert_eq!(actual_p, expected_p);
+            assert_eq!(p_ops_4, p_ops_s);
+
+            let mut a_ops_s = MultiOps::default();
+            let mut expected_a = 0u8;
+            for (lane, &tau) in taus.iter().enumerate() {
+                if a2_aff_triple_mont(fp, rho, tau, &mut a_ops_s) {
+                    expected_a |= 1u8 << lane;
+                }
+            }
+            let mut a_ops_4 = MultiOps::default();
+            let actual_a = a2_aff_4way_mont(fp, rho, taus, &mut a_ops_4);
+            assert_eq!(actual_a, 0b1010);
+            assert_eq!(actual_a, expected_a);
+            assert_eq!(a_ops_4, a_ops_s);
+        }
+
+        check_field(MontFpN::<2>::prime_127(), 1, 7);
+        check_field(MontFpN::<4>::secp256k1(), 0, 7);
+        check_field(MontFpN::<4>::nist_p256(), 1, 7);
     }
 }
