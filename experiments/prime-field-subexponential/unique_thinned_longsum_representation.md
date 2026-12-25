@@ -139,6 +139,38 @@ probability at least `1/4-o(1)`. The sampled and kept bases both
 have only `Theta((log p)^2)` points. This is still a supply result,
 not an inverter. [pcc:unverified]
 
+There is a separate **fresh-section relation screen**. Suppose one
+tries to bypass the fixed-base inverter by sampling a uniform
+projective section of a target-conditioned degree-`m` line bundle
+`L_T` until its full zero divisor consists of `m` distinct rational
+points. Grant, as an explicit hypothesis, that this acceptance event
+has probability `q_T>=p^-o(1)` for every target used. This may make
+one decomposition cheap, but the resulting point labels are not a
+shared factor base. For `m>=2g`, `L_T` is basepoint-free. With
+`r=h^0(L_T)`, a fixed rational point `P` is a zero of a uniform
+projective section with probability exactly
+
+`(p^(r-1)-1)/(p^r-1) < 1/p`.
+
+Two independent sections, possibly for different targets, thus
+have a common rational zero with probability at most
+`#C(F_p)/p^2=O_g(1/p)`. Conditioning each on its independent
+acceptance event raises this bound by at most `(q_T*q_U)^(-1)`,
+so it remains `p^(-1+o(1))`. For `R=p^o(1)` independently
+accepted split divisors, a union bound over their pairs shows that
+all their rational zero labels are disjoint with probability
+`1-o(1)`. This conclusion is conditional on the stated
+split-acceptance bound; no uniform splitting theorem is claimed
+here. [pcc:unverified]
+
+With disjoint labels, each resulting relation row has private point
+variables. Any linear combination that cancels every point variable
+must have zero coefficient on every row, so these rows alone cannot
+yield an equation among the target logarithms. This is a limit of
+independent fresh-section sampling, not of a method that forces
+reuse, supplies known point logarithms, or eliminates the points
+symbolically with additional structure. [pcc:unverified]
+
 ### Local algebra of a regular hyperelliptic witness
 
 There is a further geometric consequence when `C` is hyperelliptic in odd
@@ -2083,12 +2115,13 @@ decoding, target-dependent nonzero received values, or methods
 that extract `f` without forcing `Q(f)=0` by its zero count.
 [pcc:unverified]
 
-**Formalization status for the new directional, residual-divisor,
-anchor, and interpolation bounds:** the written implications above
+**Formalization status for the new fresh-section, directional,
+residual-divisor, anchor, and interpolation bounds:** the written implications above
 have no **full geometric** Lean theorem. The proof map is:
 
 | Result | Lean declaration | Missing formal bridge |
 | --- | --- | --- |
+| Fresh-section disjointness and private-column screen | None | Evaluation probabilities, conditional pair bound, and relation-matrix independence |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
