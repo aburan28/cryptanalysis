@@ -593,6 +593,29 @@ An output-sensitive solver still needs a bound on intermediate
 elimination degrees, or a way to work with the circuit without
 expanding those varieties. [pcc:unverified]
 
+One exact output-sensitive reduction turns this gap into a trace
+computation target. Let `R` be the coordinate algebra of the **regular
+saturated** norm-factor scheme, with `Y<=2^(2m)<p` reduced rational
+points and chart coordinates `z_1,...,z_n`, `n=m-g`. Choose a uniform
+linear form `ell=sum_i alpha_i*z_i`. With probability at least
+`1-Y*(Y-1)/(2p)`, its values on the points are distinct. If one can
+compute the exact traces
+
+`Tr_R(ell^j)` for `0<=j<=Y`, and
+`Tr_R(z_i*ell^j)` for every `i` and `0<=j<Y`,
+
+then `Tr_R(1)=Y` gives the output count, Newton identities recover
+`P(T)=prod_(z in V)(T-ell(z))` from the first power sums, and
+finite-field factorization lists its `Y` distinct roots. For each `i`,
+the mixed traces form a Vandermonde system with unknowns `z_i` at
+those roots; solving it recovers every section. Verification by
+`U_(H,C)|A` and Jacobian addition completes extraction in
+`poly(K,m,Y,log p)=p^o(1)` further work. Thus a method that constructs
+these traces in `p^o(1)` **total** work, including saturation and
+quotient setup, would provide the missing inverter on this positive-
+density regular regime. No such trace algorithm is supplied; the
+small final degree alone does not compute the traces. [pcc:unverified]
+
 The full norm-factor condition has a small **equation circuit**. Because
 `U_(H,C)` is monic in `X`, polynomial long division computes
 `R_(H,C)(X)=A(X) mod U_(H,C)(X)` with `O(K*m)` additions and
