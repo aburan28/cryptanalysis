@@ -1,0 +1,14 @@
+{
+ "p": "1550031797834347859248576414813139942411",
+ "B": 11573024410699,
+ "k_lo": 133934894011057163946317692,
+ "k_hi": 133934894011057163959925350,
+ "dmax": 1000000,
+ "d1_scanned": true,
+ "squarefree_D_scanned": 607925,
+ "candidates_checked": 89047161,
+ "mod_violations": 0,
+ "elapsed_seconds": 27.5,
+ "hits": [],
+ "verdict": "NO HIT: A2 stays closed at every size (Dmax reached)"
+}

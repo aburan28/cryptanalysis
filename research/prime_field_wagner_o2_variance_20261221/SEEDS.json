@@ -1,0 +1,15 @@
+{
+  "experiment_id": "WAGNER-KTREE-O2-VARIANCE-20261221",
+  "prng": "splitmix64",
+  "master_seed": "0x5741474E45525F4F325F32303236",
+  "variance_seed_base": "0x1029384756AFBECD",
+  "wagner_seed_base": "0xDEADBEEFCAFE2026",
+  "rho_seed_base": "0x0F1E2D3C4B5A6978",
+  "primes": [4099, 16411, 65537, 262147],
+  "bucket_counts": [4, 8, 16, 32],
+  "pairs_small_p": 65536,
+  "pairs_large_p": 131072,
+  "join_primes": [4099, 16411, 65537],
+  "join_trials_per_prime": 8,
+  "join_buckets_M": 16
+}

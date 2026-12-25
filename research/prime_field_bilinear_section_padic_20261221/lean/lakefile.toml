@@ -1,0 +1,6 @@
+name = "BilinearSection"
+defaultTargets = ["BilinearSection"]
+
+[[lean_lib]]
+name = "BilinearSection"
+roots = ["BilinearSection"]

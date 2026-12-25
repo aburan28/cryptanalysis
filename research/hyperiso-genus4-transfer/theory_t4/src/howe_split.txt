@@ -1,0 +1,570 @@
+Estimating the number of genus-2 curves over
+       a finite field with split Jacobians
+                (corrected slides)
+
+           Jeffrey D. Achter1                Everett W. Howe2
+
+                            1 Colorado State University
+
+              2 Center for Communications Research, La Jolla
+
+
+
+   SIAM Conference on Applied Algebraic Geometry
+           Fort Collins, 1–4 August 2013
+
+
+
+     Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   1 of 19
+Questions with nice answers
+
+  Curves
+  How many genus-2 curves are there over Fq ?
+                                   X                  1
+                                                           = q3.
+                                                   # Aut C
+                             genus-2 C/Fq
+
+  (Brock/Granville, Finite Fields Appl., 2001)
+
+  Principally-polarized abelian surfaces
+  How many principally-polarized abelian surfaces (A, λ) are
+  there over Fq ?
+                           X             1
+                                                 = q3 + q2.
+                                     # Aut(A, λ)
+                        (A,λ)/Fq
+
+
+           Jeffrey D. Achter and Everett W. Howe      Genus-2 curves with split Jacobians   2 of 19
+Why such nice answers?
+
+
+  Curves and principally-polarized surfaces are parametrized by
+  nice moduli splaces.
+  What about objects without nice moduli spaces?
+  For example. . .
+
+  Curves with nonsimple Jacobians
+  How many genus-2 curves C are there over Fq such that Jac C
+  is nonsimple?
+
+  Likewise, we could ask about principally-polarized surfaces
+  where the surface is not simple.
+
+
+
+
+          Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   3 of 19
+Main result
+
+
+   Theorem
+   There exist positive constants c and d such that for all q,
+
+            #{genus-2 curves C/Fq with Jac C nonsimple}
+
+                  c q 5/2
+   is at least            and at most d q 5/2 (log q)10 (log log q)2 .
+                 (log q)5
+
+   Informal interpretation
+   A randomly chosen genus-2 curve C/Fq has roughly one
+            √
+   chance in q of having nonsimple Jacobian.
+
+
+
+
+             Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   4 of 19
+Does this make sense?
+
+  Let’s compare to the probability that an isogeny class is split.
+
+  Isogeny classes
+  The number of isogeny classes of abelian surfaces over Fq ,
+  with q = pe , is
+                          32 (p − 1) 3/2
+                       ∼            q .
+                           3    p
+  (DiPippo/Howe, J. Number Theory, 1998)
+
+  Split isogeny classes
+  The number of split isogeny class of abelian surfaces over Fq ,
+  with q = pe , is
+                              (p − 1)2
+                          ∼8           q.
+                                 p2
+
+
+           Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   5 of 19
+Types of split surfaces
+
+   Split surfaces can be isogenous to. . .
+    1   E1 × E2 , with E1 and E2 ordinary and nonisogenous
+    2   E 2 , with E ordinary
+    3   E1 × E2 , with E1 , E2 nonisogenous, but at least one
+        supersingular
+    4   E 2 , with E supersingular
+
+   How many of each type?
+    1   We will see. . .
+    2   O(q 2 (log q)··· )
+    3   O(q 2 (log q)··· ), probably less
+    4   O(q 2 ) . . . and there are this many when q = p2
+
+   So the ordinary nonisogenous case is the critical one.
+             Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   6 of 19
+How curves with nonsimple Jacobians arise
+
+
+  Given:
+      Two elliptic curves E1 , E2 over a field k
+      An isomorphism ψ : E1 [n] → E2 [n] for some n > 0, such
+      that ψ is an anti-isometry with respect to the Weil pairing
+
+
+
+
+  We will produce:
+  A genus-2 curve C (possibly degenerate) with Jac C ∼ E1 × E2 .
+
+
+
+           Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   7 of 19
+How curves with nonsimple Jacobians arise
+
+
+  Given:
+      Two elliptic curves E1 , E2 over a field k
+      An isomorphism ψ : E1 [n] → E2 [n] for some n > 0, such
+      that ψ is an anti-isometry with respect to the Weil pairing
+
+                        E1 [n] × E1 [n]
+                                                   Weil          /µ
+                                                                     n
+
+
+
+
+  We will produce:
+  A genus-2 curve C (possibly degenerate) with Jac C ∼ E1 × E2 .
+
+
+
+           Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   7 of 19
+How curves with nonsimple Jacobians arise
+
+
+  Given:
+      Two elliptic curves E1 , E2 over a field k
+      An isomorphism ψ : E1 [n] → E2 [n] for some n > 0, such
+      that ψ is an anti-isometry with respect to the Weil pairing
+
+                        E1 [n] × E1 [n]
+                                                   Weil          /µ
+                                                                     n
+
+
+
+                        E2 [n] × E2 [n]
+                                                   Weil          /µ
+                                                                     n
+
+
+  We will produce:
+  A genus-2 curve C (possibly degenerate) with Jac C ∼ E1 × E2 .
+
+
+
+           Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   7 of 19
+How curves with nonsimple Jacobians arise
+
+
+  Given:
+      Two elliptic curves E1 , E2 over a field k
+      An isomorphism ψ : E1 [n] → E2 [n] for some n > 0, such
+      that ψ is an anti-isometry with respect to the Weil pairing
+
+                        E1 [n] × E1 [n]
+                                                   Weil          /µ
+                                                                     n
+
+                            ψ×ψ
+                                    
+                        E2 [n] × E2 [n]
+                                                   Weil          /µ
+                                                                     n
+
+
+  We will produce:
+  A genus-2 curve C (possibly degenerate) with Jac C ∼ E1 × E2 .
+
+
+
+           Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   7 of 19
+How curves with nonsimple Jacobians arise
+
+
+  Given:
+      Two elliptic curves E1 , E2 over a field k
+      An isomorphism ψ : E1 [n] → E2 [n] for some n > 0, such
+      that ψ is an anti-isometry with respect to the Weil pairing
+
+                        E1 [n] × E1 [n]
+                                                   Weil          /µ
+                                                                        n
+
+                            ψ×ψ                                         inv.
+                                                                   
+                        E2 [n] × E2 [n]
+                                                   Weil          /µ
+                                                                        n
+
+
+  We will produce:
+  A genus-2 curve C (possibly degenerate) with Jac C ∼ E1 × E2 .
+
+
+
+           Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   7 of 19
+Completing a diagram
+
+
+
+  We have:
+     Graph(ψ) ⊂ (E1 × E2 )[n], a maximal isotropic subgroup
+     A = (E1 × E2 )/ Graph(ψ)
+     α : E1 × E2 → A, the natural map
+
+
+
+
+         Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   8 of 19
+Completing a diagram
+
+
+
+  We have:
+     Graph(ψ) ⊂ (E1 × E2 )[n], a maximal isotropic subgroup
+     A = (E1 × E2 )/ Graph(ψ)
+     α : E1 × E2 → A, the natural map
+
+                                          mult. by n
+                        E1 × E2                        /E
+                                                        c1 × E
+                                                             c2
+
+
+
+
+         Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   8 of 19
+Completing a diagram
+
+
+
+  We have:
+     Graph(ψ) ⊂ (E1 × E2 )[n], a maximal isotropic subgroup
+     A = (E1 × E2 )/ Graph(ψ)
+     α : E1 × E2 → A, the natural map
+
+                                          mult. by n
+                        E1 × E2                        /E
+                                                        c1 × E
+                                                             c2
+                            α
+                                
+                             A
+
+
+
+
+         Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   8 of 19
+Completing a diagram
+
+
+
+  We have:
+     Graph(ψ) ⊂ (E1 × E2 )[n], a maximal isotropic subgroup
+     A = (E1 × E2 )/ Graph(ψ)
+     α : E1 × E2 → A, the natural map
+
+                                          mult. by n
+                        E1 × E2                        /E
+                                                        c1 × E
+                                                           O 2
+                                                             c
+                            α                                    α
+                                
+                                                                 b
+
+                             A                                A
+                                                              b
+
+
+
+
+         Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   8 of 19
+Completing a diagram
+
+
+
+  We have:
+     Graph(ψ) ⊂ (E1 × E2 )[n], a maximal isotropic subgroup
+     A = (E1 × E2 )/ Graph(ψ)
+     α : E1 × E2 → A, the natural map
+
+                                          mult. by n
+                        E1 × E2                            /E
+                                                            c1 × E
+                                                               O 2
+                                                                 c
+                            α                                        α
+                                
+                                                                     b
+
+                             A
+                                                 λ               /A
+                                                                  b
+
+
+
+
+         Jeffrey D. Achter and Everett W. Howe       Genus-2 curves with split Jacobians   8 of 19
+Completing a diagram
+
+
+
+  We have:
+     Graph(ψ) ⊂ (E1 × E2 )[n], a maximal isotropic subgroup
+     A = (E1 × E2 )/ Graph(ψ)
+     α : E1 × E2 → A, the natural map
+
+                                          mult. by n
+                        E1 × E2                            /E
+                                                            c1 × E
+                                                               O 2
+                                                                 c
+                            α                                        α
+                                
+                                                                     b
+
+                          Jac C
+                                                 λ           / Jac
+                                                               \   C
+
+
+
+
+         Jeffrey D. Achter and Everett W. Howe       Genus-2 curves with split Jacobians   8 of 19
+An old story
+
+   Theorem
+       Every genus-2 curve C with non-simple Jacobian arises in
+       this manner, perhaps in several ways.
+       If Jac C is nonsimple but is not isogenous to E 2 , then the
+       E1 , E2 , n, and ψ giving C are unique up to
+
+                           (E1 , E2 , n, ψ) 7→ (E2 , E1 , n, ψ −1 ).
+
+   This is close to work of Kani, J. Reine Angew. Math. (1997).
+   But the results go back at least to Kowalevski’s dissertation
+   (1874, published in Acta Math. in 1884), using unpublished
+   result of Weierstrass (her advisor).
+   Also, independenly, to Picard, Bull. Math. Soc. France (1883).
+
+
+            Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   9 of 19
+Rephrasing the question
+
+
+  Don’t count curves. . .
+  Instead, count quadruples (E1 , E2 , n, ψ), where
+      E1 and E2 are nonisogenous elliptic curves over Fq
+      n > 1 is an integer
+      ψ : E1 [n] → E2 [n] is an anti-isometry
+
+  Note that the existence of an isomorphism E1 [n] → E2 [n]
+  implies that
+                     trace E1 ≡ trace E2 mod n.
+
+  Thus, for a given E1 and E2 , only certain n are possible.
+
+
+
+           Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   10 of 19
+How not to prove the theorem
+
+
+  A reasonable strategy?
+      We claim there are ∼ q 5/2 curves with nonsimple Jacobian.
+      There are ∼ q 2 pairs (E1 , E2 ).
+      Should we try to show that each (E1 , E2 ) gives about q 1/2
+      curves?
+
+
+  This won’t work: Consider
+                         log #{Jac C coming from E1 , E2 }
+         lim sup max                                       .
+          q→∞ E1 ,E2 /Fq              log q
+
+  Can prove this is equal to 3/4.
+
+
+           Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   11 of 19
+Why some pairs of elliptic curves produce many C
+
+  Given E1 and E2 , let’s count anti-isometries E1 [`] → E2 [`].
+  For there to be any anti-isometries, the Galois modules E1 [`]
+  and E2 [`] must be isomorphic.
+  Say the characteristic polynomials of Frobenius on these
+  modules are both f = x 2 − tx + q ∈ F` [x]. In that case. . .
+
+  . . .the number of anti-isometries E1 [`] → E2 [`] is:
+  
+  
+  
+  `+1          if f is irreducible,
+  
+  ` − 1        if f has two distinct roots in F` ,
+  
+  
+  `3 − `       if disc f = 0 and Frobenius acts as an integer,
+  
+  0 or 2`      if disc f = 0 and Frobenius does not act as an integer.
+
+
+
+             Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   12 of 19
+The relative conductor
+
+   Suppose the Frobenius π acts as an integer t on E[`].
+   Then (π − t)/` is an endomorphism of E,
+   So ` divides the index [End E : Z[π]].
+
+   We define the relative conductor of E/Fq to be
+
+                              rcond E = [End E : Z[π]].
+
+
+   Theorem
+   The number of anti-isometries E1 [n] → E2 [n] is at most
+
+                 2ν(n) ψ(n)(rcond E1 )(rcond E2 ),
+                                       Q
+   where ν(n) = #{p | n} and ψ(n) = n p|n (1 + 1/p).
+
+
+            Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   13 of 19
+Strata
+
+
+   Definition
+   A stratum (for a quadratic order R) is the set of all elliptic curves
+   over Fq having endomorphism ring R.
+
+   We can get rid of the annoying 2ν(n) by summing over strata.
+
+   Theorem
+   Let S1 and S2 be two nonisogenous strata. The sum of the
+   number of anti-isometries E1 [n] → E2 [n] for all E1 ∈ S1 and
+   E2 ∈ S2 is bounded by
+
+                    #S1 #S2 ψ(n) (rcond S1 )(rcond S2 ).
+
+
+
+            Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   14 of 19
+Summing over n . . .
+
+
+
+   Summing over all n dividing the difference of the traces gives:
+
+   Theorem
+   There exists a constant c such that for all nonisogenous strata
+   S1 and S2 , the number of Jac C coming from all E1 ∈ S1 and
+   E2 ∈ S2 is at most
+
+           c#S1 #S2 (rcond S1 )(rcond S2 )q 1/2 (log log q)2 .
+
+
+
+
+            Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   15 of 19
+Summing over strata. . .
+
+   The total number of C coming from ordinary nonisogenous
+   elliptic curves is at most:
+                         X
+    c q 1/2 (log log q)2    #S1 #S2 (rcond S1 )(rcond S2 )
+                           S1 ,S2
+                                                                 X                               2
+                            ≤ (c/2)q 1/2 (log log q)2                     #S · rcond S
+                                                                      S
+                                                                 X                      2
+                            = (c/2)q 1/2 (log log q)2                     rcond E             .
+                                                                      E
+
+   Our goal is to give an upper bound of the form
+
+                            d q 5/2 (log q)10 (log log q)2 .
+
+
+
+           Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians                 16 of 19
+The sum of the relative conductors
+
+   So our main result follows from:
+   Theorem
+   There is a constant c such that for all q,
+                     X
+                             rcond E < c q (log q)5 .
+                      ordinary E/Fq
+
+
+   Why is this reasonable?
+       rcond E can only be as large as the conductor of Z[π].
+       On average, the rings Z[π] have small conductor.
+       Even when Z[π] has large conductor, relative few curves in
+       the isogeny class have large relative conductor.
+
+
+            Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   17 of 19
+Some data
+
+
+
+  We can estimate probability that a random genus-2 curve over
+  Fq has split Jacobian by sampling.
+                                √
+  For q = 101, probability is c/ q, with c = 0.796 ± 0.009.
+                                 √
+  For q = 1009, probability is c/ q, with c = 0.80 ± 0.05.
+                                         √
+  Perhaps suggests true probability is c/ q, with no log powers?
+
+
+
+
+          Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   18 of 19
+Application
+
+
+
+
+   Fix a genus-2 C over Q. Consider
+
+         f (x) = #{p < x such that C/Fp has split Jacobian}.
+
+
+   If the suggestion on preceding
+                               √ slide is correct,
+   we expect f (x) to grow like x/ log x.
+   This agrees well with tests on C : y 2 = x 5 + x + 6.
+
+
+
+
+            Jeffrey D. Achter and Everett W. Howe   Genus-2 curves with split Jacobians   19 of 19
+

@@ -1,0 +1,9 @@
+{
+  "type": "objective",
+  "statement": "Verify CHAR0-XEDNI-HEIGHT-20261222 results-summary.json invariants and zero-sorry Lean 4 theorem declarations in XedniHeight.lean (v2).",
+  "verifier": {
+    "kind": "certificate",
+    "checker": "check_results.py",
+    "checker_sha256": "920298071d8f8353b3c2a47e9dfe569cbe7a894796d2fd2849f9b7da11b9ad37"
+  }
+}

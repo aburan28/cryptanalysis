@@ -1,0 +1,216 @@
+{
+  "branch": "claude/zs-lane-20261221",
+  "closed_utc": "2026-12-22T01:43:24+00:00",
+  "commands": [
+    {
+      "argv": [
+        "suite/target/release/examples/zhang_gaussian_sum",
+        "b",
+        "--m",
+        "1,2,3,4,5,6",
+        "--log2",
+        "8,16,24,32",
+        "--out",
+        "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs5-gaussian-sum/results.jsonl",
+        "--commit",
+        "a2540a3bfa8a2e68e46ecc5077cfd879f70649f3+dirty"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T23:30:16+00:00",
+      "wall_s": 2.44
+    },
+    {
+      "argv": [
+        "suite/target/release/examples/zhang_gaussian_sum",
+        "a",
+        "--s",
+        "1,2",
+        "--eps-exp",
+        "2,4",
+        "--reps",
+        "3",
+        "--out",
+        "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs5-gaussian-sum/results.jsonl",
+        "--commit",
+        "a2540a3bfa8a2e68e46ecc5077cfd879f70649f3+dirty"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T23:30:18+00:00",
+      "wall_s": 41.088
+    },
+    {
+      "argv": [
+        "suite/target/release/examples/zhang_gaussian_sum",
+        "a",
+        "--s",
+        "3",
+        "--eps-exp",
+        "2,4",
+        "--reps",
+        "3",
+        "--out",
+        "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs5-gaussian-sum/results.jsonl",
+        "--commit",
+        "a2540a3bfa8a2e68e46ecc5077cfd879f70649f3+dirty"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T23:30:59+00:00",
+      "wall_s": 3755.634
+    }
+  ],
+  "commit": "a2540a3bfa8a2e68e46ecc5077cfd879f70649f3",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T23:30:08+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+  },
+  "id": "20261221T2330Z-zhang-zs5-gaussian-sum",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 6,
+      "name": "ring_ops_per_level_s1",
+      "note": "mean ring ops per recursion level, s=1, 6 cells (eps 2^-2,2^-4 x 3 reps), P=48 [value corrected from a mistyped entry before close; computed from results.jsonl]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        173163.0,
+        183975.0
+      ],
+      "unit": "count",
+      "value": 177561.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 6,
+      "name": "ring_ops_per_level_s2",
+      "note": "s=2, 6 cells [value corrected from a mistyped entry before close; computed from results.jsonl]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        14225045.0,
+        15323404.0
+      ],
+      "unit": "count",
+      "value": 14700191.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 6,
+      "name": "ring_ops_per_level_s3",
+      "note": "s=3, 6 cells [value corrected from a mistyped entry before close; computed from results.jsonl]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        832327207.0,
+        1043566832.0
+      ],
+      "unit": "count",
+      "value": 932185607.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 18,
+      "name": "fit_slope_log2_ring_ops_per_level_per_s",
+      "note": "OLS slope of log2(ring_ops/level) on s, 95% interval; acceptance c<=2, kill c>=2 lower end: killed",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        6.102,
+        6.252
+      ],
+      "unit": "count",
+      "value": 6.177
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 18,
+      "name": "fit_slope_log2_ring_ops_per_tcall_per_rank",
+      "note": "slope on r=2s",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.978,
+        2.038
+      ],
+      "unit": "count",
+      "value": 2.008
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1,
+      "name": "log2_paths_enumerated_m1_log2_2b0_8",
+      "note": "Lemma 9.2 enumerated paths, m=1, log2(2B0)=8; target 20",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 21.82
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 18,
+      "name": "max_rel_err_vs_direct",
+      "note": "worst rel err vs direct enumeration; gate 2^-40 = 9.1e-13",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4.25e-15
+    }
+  ],
+  "problem": "kernel:zhang_gaussian_sum",
+  "raw": [
+    {
+      "bytes": 26627,
+      "path": "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs5-gaussian-sum/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/48/48e5a1c03d16fbecfb968c4782e98699910f2970ebdf7c29122560873d7c1864",
+      "sha256": "48e5a1c03d16fbecfb968c4782e98699910f2970ebdf7c29122560873d7c1864",
+      "uploaded": false
+    },
+    {
+      "bytes": 7905,
+      "path": "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs5-gaussian-sum/seeds.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e33d8d23d8e74cc918e0e91818725894884b4dc701ece5347d6e8a763a0e546b",
+      "sha256": "e33d8d23d8e74cc918e0e91818725894884b4dc701ece5347d6e8a763a0e546b",
+      "uploaded": false
+    },
+    {
+      "bytes": 607,
+      "path": "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs5-gaussian-sum/replay-s2-e2-rep0.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ae/ae6eba860e525d47c5204b7f1368e77d85e33beea439da5e4c2d80796b66c963",
+      "sha256": "ae6eba860e525d47c5204b7f1368e77d85e33beea439da5e4c2d80796b66c963",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs5-gaussian-sum/RESULT.pdf",
+    "png": [],
+    "svg": [
+      "ecdlp-ideas/zhang-l-half-sphere-sums-20261216/zs5-gaussian-sum/figures/zs5-ring-ops-per-level.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "zhang-zs5-gaussian-sum",
+  "status": "measured",
+  "summary": "ZS-5: Appendix A recursion measured at s=1..3 (18 cells, rel err <= 4.3e-15 vs direct): log2(ring ops per level) = 11.33 + 6.18 s (slope 95% half-width 0.075; acceptance c<=2 not met, kill met); Lemma 9.2 box schedule counted for m=1..6 x log2(2B0)=8..32 (24 cells), enumerated paths 2^21.8 at m=1 (target 2^20 refuted). Raw files in Git; S3 upload blocked (no AWS credentials in this session).",
+  "validation": null
+}

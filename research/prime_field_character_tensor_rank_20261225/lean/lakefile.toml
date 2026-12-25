@@ -1,0 +1,6 @@
+name = "characterTensorRank"
+version = "0.1.0"
+defaultTargets = ["CharacterTensorRank"]
+
+[[lean_lib]]
+name = "CharacterTensorRank"
