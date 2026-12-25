@@ -1,0 +1,19 @@
+  hyperelliptic  g=3   p=617 N=28 bits  B=1 |FB|=560 walk  trials=2086 verified=true (0.27s)
+                       in additions (c_J = 234 products): IC 11989, rho 26922
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (414697 of them): 0.45 / 1.99 / 15.85 (not ranked)
+  hyperelliptic  g=4   p=397 N=35 bits  Pohlig-Hellman: 2 digit(s) for IC, 1 by sub-run (largest q 27 bits, |FB|=450) verified=true (0.28s)
+                       in additions (c_J = 413 products): IC 14317, rho 4240
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (445082 of them): 3.38 / 13.87 / 108.35 (IC above rho)
+  hyperelliptic  g=5   p=199 N=30 bits  Pohlig-Hellman: 2 digit(s) for IC, 1 by sub-run (largest q 29 bits, |FB|=275) verified=true (0.41s)
+                       in additions (c_J = 720 products): IC 13857, rho 49450
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (263663 of them): 0.28 / 0.81 / 5.61 (not ranked)
+  picard         g=3   p=9001 N=35 bits  Pohlig-Hellman: 2 digit(s) for IC, 1 by sub-run (largest q 27 bits, |FB|=9072) verified=true (4.87s)
+                       in additions (c_J = 19706 products): IC 5630, rho 3235
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (468808404 of them): 1.74 / 14493.72 / 144921.59 (IC above rho)
+  picard         g=4   skipped: usage: picard curves are plane quartics of genus 3
+  picard         g=5   skipped: usage: picard curves are plane quartics of genus 3
+  quartic-y4     g=3   p=8677 N=40 bits  Pohlig-Hellman: 2 digit(s) for IC, 1 by sub-run (largest q 27 bits, |FB|=8688) verified=true (7.82s)
+                       in additions (c_J = 39397 products): IC 4761, rho 6370
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (605526383 of them): 0.75 / 9507.22 / 95065.46 (not ranked)
+  quartic-y4     g=4   skipped: usage: quartic-y4 curves are plane quartics of genus 3
+  quartic-y4     g=5   skipped: usage: quartic-y4 curves are plane quartics of genus 3

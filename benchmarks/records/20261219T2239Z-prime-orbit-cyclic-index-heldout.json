@@ -1,0 +1,175 @@
+{
+  "branch": "research/prime-fast-relations-20261219",
+  "closed_utc": "2026-12-19T22:43:29+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_orbit_relation_filter_20261219/run_pairs.py",
+        "--baseline",
+        "suite/target/release/examples/prime_orbit_relation_filter_b9781cd06",
+        "--candidate",
+        "suite/target/release/examples/prime_orbit_relation_filter_a02698b5e",
+        "--baseline-rev",
+        "b9781cd06fb53f6873f9148eac4db22d05cee31d",
+        "--candidate-rev",
+        "a02698b5e83a147c655391a58fbb7a57ebe1567a",
+        "--cpu",
+        "16",
+        "--seeds",
+        "research/prime_orbit_relation_filter_20261219/SEEDS-V2-HELDOUT.json",
+        "--amendment",
+        "research/prime_orbit_relation_filter_20261219/AMENDMENT-2.md",
+        "--out",
+        "research/prime_orbit_relation_filter_20261219/data-v2-heldout"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-19T22:39:39+00:00",
+      "wall_s": 36.397
+    }
+  ],
+  "commit": "876adb89a36f602c642518d89f3c1d03de7a2933",
+  "commit_dirty": true,
+  "created_utc": "2026-12-19T22:39:26+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 18,
+      "name": "cyclic_over_baseline_relation_ratio",
+      "note": "Fresh-seed full-decomposition held-out direction replication; 8.11 percent stage reduction; shared-host exploratory; original 10 percent gate still missed",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.9096419286863037,
+        0.9282245098106374
+      ],
+      "unit": "ratio",
+      "value": 0.9188862461469576
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 216,
+      "name": "semantic_mismatches",
+      "note": "All non-timing fields and recovered targets agree; three large-prime replay controls also agree",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+  "raw": [
+    {
+      "bytes": 526229,
+      "path": "research/prime_orbit_relation_filter_20261219/data-v2-heldout/rows.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a0/a02f818d1224a2ff4e529facfc5095ffea3b0dbde99697f3c734de71a76f1413",
+      "sha256": "a02f818d1224a2ff4e529facfc5095ffea3b0dbde99697f3c734de71a76f1413",
+      "uploaded": false
+    },
+    {
+      "bytes": 3253,
+      "path": "research/prime_orbit_relation_filter_20261219/data-v2-heldout/manifest.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0f/0f1a39fad9127c2c318f8a9a6746e9ef13b6b54e8b6dd29a2b438e1c7359ca5b",
+      "sha256": "0f1a39fad9127c2c318f8a9a6746e9ef13b6b54e8b6dd29a2b438e1c7359ca5b",
+      "uploaded": false
+    },
+    {
+      "bytes": 8740,
+      "path": "research/prime_orbit_relation_filter_20261219/data-v2-heldout/analysis.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/65/6580de562a0f8001f4d29f0a332594b44327962c1b490affafb725c4a090cfb2",
+      "sha256": "6580de562a0f8001f4d29f0a332594b44327962c1b490affafb725c4a090cfb2",
+      "uploaded": false
+    },
+    {
+      "bytes": 910,
+      "path": "research/prime_orbit_relation_filter_20261219/data-v2-heldout/replay-full-baseline.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d1/d10d52a9634ccecfe1eeb3fc020067c49ed99f2e6f2dc64b838ec562489a4603",
+      "sha256": "d10d52a9634ccecfe1eeb3fc020067c49ed99f2e6f2dc64b838ec562489a4603",
+      "uploaded": false
+    },
+    {
+      "bytes": 911,
+      "path": "research/prime_orbit_relation_filter_20261219/data-v2-heldout/replay-full-candidate.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b8/b84f7c3313e00cd5096fd38bea0aee60232c258d7940f2d7d2c3826619cfdb24",
+      "sha256": "b84f7c3313e00cd5096fd38bea0aee60232c258d7940f2d7d2c3826619cfdb24",
+      "uploaded": false
+    },
+    {
+      "bytes": 930,
+      "path": "research/prime_orbit_relation_filter_20261219/data-v2-heldout/replay-generic-lp-baseline.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/64/644cf6a5f0894558b4ae23ee4226ff1039c1325ee89f729d5b9d92753c13139b",
+      "sha256": "644cf6a5f0894558b4ae23ee4226ff1039c1325ee89f729d5b9d92753c13139b",
+      "uploaded": false
+    },
+    {
+      "bytes": 930,
+      "path": "research/prime_orbit_relation_filter_20261219/data-v2-heldout/replay-generic-lp-candidate.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e2/e2aa2f90b81e2639da6fb0b833a088a0ddd0bd741a19cf3f0aea7c451cea254c",
+      "sha256": "e2aa2f90b81e2639da6fb0b833a088a0ddd0bd741a19cf3f0aea7c451cea254c",
+      "uploaded": false
+    },
+    {
+      "bytes": 908,
+      "path": "research/prime_orbit_relation_filter_20261219/data-v2-heldout/replay-j0-lp-baseline.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/82/826316240b52904c56c9650fabb692cb00e86d05a5dc0363f21563dc157b1716",
+      "sha256": "826316240b52904c56c9650fabb692cb00e86d05a5dc0363f21563dc157b1716",
+      "uploaded": false
+    },
+    {
+      "bytes": 909,
+      "path": "research/prime_orbit_relation_filter_20261219/data-v2-heldout/replay-j0-lp-candidate.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1b/1b836ea7d948c50b2078b4a9fed71d439e1233c202d39cbd40a998f8c498593a",
+      "sha256": "1b836ea7d948c50b2078b4a9fed71d439e1233c202d39cbd40a998f8c498593a",
+      "uploaded": false
+    },
+    {
+      "bytes": 910,
+      "path": "research/prime_orbit_relation_filter_20261219/data-v2-heldout/replay-j1728-lp-baseline.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/34/34b5890346fb56df761ad6a10f140d36be3482cdf612f6b78e4d9177ea8f0bc3",
+      "sha256": "34b5890346fb56df761ad6a10f140d36be3482cdf612f6b78e4d9177ea8f0bc3",
+      "uploaded": false
+    },
+    {
+      "bytes": 911,
+      "path": "research/prime_orbit_relation_filter_20261219/data-v2-heldout/replay-j1728-lp-candidate.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/20/203079679bda15bfa0dd0861a396ffbea2dfae7eb7cb862c630c8b4dc811d82c",
+      "sha256": "203079679bda15bfa0dd0861a396ffbea2dfae7eb7cb862c630c8b4dc811d82c",
+      "uploaded": false
+    },
+    {
+      "bytes": 2284,
+      "path": "research/prime_orbit_relation_filter_20261219/HARDWARE.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/bd/bd14007ca4df658930a014df8f02df815cec8a5910bc2ea3b503b41c18b3f79a",
+      "sha256": "bd14007ca4df658930a014df8f02df815cec8a5910bc2ea3b503b41c18b3f79a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_orbit_relation_filter_20261219/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_orbit_relation_filter_20261219/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-orbit-cyclic-index-heldout",
+  "status": "measured",
+  "summary": "Fresh-seed direction replication: exact parity, 216/216 successful; candidate/baseline 0.918886 [0.909642,0.928225], all 18 cells and all kinds improve. 8.11 percent exploratory relation-stage reduction; original 10 percent gate remains missed.",
+  "validation": null
+}

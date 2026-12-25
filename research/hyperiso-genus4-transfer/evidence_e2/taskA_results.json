@@ -1,0 +1,8 @@
+{
+ "pass_i": 60,
+ "pass_ii": 40,
+ "fail_control_a": 19,
+ "fail_control_b": 13,
+ "total": 60,
+ "mismatches": []
+}

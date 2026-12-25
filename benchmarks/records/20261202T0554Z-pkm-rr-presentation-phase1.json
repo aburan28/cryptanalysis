@@ -1,0 +1,145 @@
+{
+  "branch": "aburan28/practical-einstein-ly6kso",
+  "closed_utc": "2026-12-02T14:44:07+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "tools/lead_sweep.py",
+        "run",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/lead-rr-presentation.json",
+        "--phase",
+        "1",
+        "--jobs",
+        "2",
+        "--cryptanalysis",
+        "/home/user/cryptanalysis",
+        "--out-root",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/runs"
+      ],
+      "cwd": "../workspace",
+      "exit": 0,
+      "started_utc": "2026-12-02T05:54:51+00:00",
+      "wall_s": 11467.513
+    }
+  ],
+  "commit": "b08e7bf1c1ab8b670b9fe21ba8fa25d97d9f7614",
+  "commit_dirty": true,
+  "created_utc": "2026-12-02T05:54:50+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+  },
+  "id": "20261202T0554Z-pkm-rr-presentation-phase1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 134,
+      "name": "raw_over_rr_max_cols_m2",
+      "note": "paired geomean of raw/rr widest F4 matrix (max_cols) over completed rows at m = 2, 95% bootstrap CI (lead_sweep verdict.json); presentation-stage metric, no matched-rho analogue",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.4355618864498907,
+        1.7268574386503335
+      ],
+      "unit": "ratio",
+      "value": 1.574222445689296
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 42,
+      "name": "raw_over_rr_max_cols_m3",
+      "note": "m = 3; rr lost 3 isogeny t = 4 random rows that raw completed (gate: lost cell)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.1799022423688232,
+        1.477361658930015
+      ],
+      "unit": "ratio",
+      "value": 1.3235785222008676
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 18,
+      "name": "raw_over_rr_max_cols_m4",
+      "note": "m = 4; rr wider than raw",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5039937913292832,
+        0.7895259431927295
+      ],
+      "unit": "ratio",
+      "value": 0.6427142617143455
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "rr_completed_rows_m5_to_m9",
+      "note": "neither arm completed a row at m >= 5 (60 s budget per row, 5.985 GiB per-job ceiling; m = 8, 9 OOM-killed in both arms)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "pkm-tower-presentation-max-cols",
+  "raw": [
+    {
+      "bytes": 33940,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rr-presentation-20261202/20261202T055451Z-phase1/cells.tar.xz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/80/8022b923e1384c2a9e526150801e03f49b2bcdb735a8aa712576be3ee6c36c8e",
+      "sha256": "8022b923e1384c2a9e526150801e03f49b2bcdb735a8aa712576be3ee6c36c8e",
+      "uploaded": false
+    },
+    {
+      "bytes": 28017,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rr-presentation-20261202/20261202T055451Z-phase1/verdict.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ec/ec1604a74d6c0989cb2723ea005bf46c79cb2dbd4a909af463180d73d7c4b8cd",
+      "sha256": "ec1604a74d6c0989cb2723ea005bf46c79cb2dbd4a909af463180d73d7c4b8cd",
+      "uploaded": false
+    },
+    {
+      "bytes": 1402,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rr-presentation-20261202/20261202T055451Z-phase1/SUMMARY.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/38/3884a01329220adb9e5a9d3a940a27a0af365b46f0a7b2f36c822c88987fa983",
+      "sha256": "3884a01329220adb9e5a9d3a940a27a0af365b46f0a7b2f36c822c88987fa983",
+      "uploaded": false
+    },
+    {
+      "bytes": 17574,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rr-presentation-20261202/20261202T055451Z-phase1/manifest.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/67/678babaa0add29a037017917197ee094d9ab3200501e76be7227900ca4f8b0ef",
+      "sha256": "678babaa0add29a037017917197ee094d9ab3200501e76be7227900ca4f8b0ef",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/relation_leads_20261202/l1_rr_presentation/figures/l1_report_phase1.pdf",
+    "png": [
+      "research/relation_leads_20261202/l1_rr_presentation/figures/l1_ratio_phase1.png"
+    ],
+    "svg": [
+      "research/relation_leads_20261202/l1_rr_presentation/figures/l1_ratio_phase1.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "pkm-rr-presentation-phase1",
+  "status": "measured",
+  "summary": "L1 rr presentation, lead-sweep phase 1 (p = 786433, m = 2..9): runner verdict FAIL (lost 3 m = 3 isogeny t = 4 rows to the 60 s row budget). Paired raw/rr max_cols 1.57 [1.44, 1.73] (m = 2), 1.32 (m = 3), 0.64 [0.50, 0.79] (m = 4); no row completed at m >= 5 in either arm; no reach gain. [pcc:unverified]; presentation-stage metric, no speed or rho claim.",
+  "validation": null
+}

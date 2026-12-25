@@ -1,0 +1,7 @@
+  three-point    g=5   p=89 N=18 bits  B=1 |FB|=90 walk  trials=10946 verified=true (128.77s)
+Sweep: 1 cell(s) run, 1 verified, 0 skipped, 0 failed in 128.8s; all verified: true
+Report saved: three.json
+
+real	2m8.900s
+user	2m7.911s
+sys	0m0.306s

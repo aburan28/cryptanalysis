@@ -1,0 +1,13 @@
+{
+  "schema": "m31-three-one-table-summary/v1",
+  "build_ms": 153.298333,
+  "probe_total_ms": 1.370416,
+  "probe_mean_us": 4.2825500000000005,
+  "projected_517_ms": 155.51241135,
+  "process_wall_ms": 286.901917,
+  "process_cpu_ms": 142.259,
+  "attempted": 5019560,
+  "entries": 4932383,
+  "hits": 94,
+  "cost_gate": true
+}

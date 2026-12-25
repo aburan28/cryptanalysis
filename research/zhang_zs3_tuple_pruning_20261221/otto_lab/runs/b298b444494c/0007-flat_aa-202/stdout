@@ -1,0 +1,1 @@
+arm=flat_aa seed=202 metrics={"gamma_fe_milli": 3977, "gamma_g1_milli": 3977, "gamma_g2_milli": 3977, "pruning_gain_index": 1023}

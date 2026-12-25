@@ -1,0 +1,73 @@
+{
+  "branch": "codex/prime-m6-displacement-rank-20261221",
+  "closed_utc": "2026-12-21T19:18:28+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "/usr/bin/time -l -o experiments/prime-m6-displacement-rank-20261221/rss.txt /tmp/prime-m6-displacement-screen > experiments/prime-m6-displacement-rank-20261221/raw.txt"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T19:15:25+00:00",
+      "wall_s": 0.298
+    }
+  ],
+  "commit": "ff23e6846cf0e34e227436d5510b1c752cbb3757",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T19:15:10+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T1915Z-prime-m6-displacement-rank",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 192,
+      "name": "min_displacement_rank_ratio",
+      "note": "Both specified operators have rank B in all toy target/base cells; no ECDLP performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    }
+  ],
+  "problem": "kernel:prime_m6_displacement_rank",
+  "raw": [
+    {
+      "bytes": 64626,
+      "path": "experiments/prime-m6-displacement-rank-20261221/raw.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/61/61a1bbefd27a4140b3df46d7435255ec0bddbaa1a7a6a8d4b8de76d0c5e9b867",
+      "sha256": "61a1bbefd27a4140b3df46d7435255ec0bddbaa1a7a6a8d4b8de76d0c5e9b867",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "experiments/prime-m6-displacement-rank-20261221/rss.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d9/d935489ee2396a380d44894913c772babe1e5fdff8fbdcc8235be084feb358b9",
+      "sha256": "d935489ee2396a380d44894913c772babe1e5fdff8fbdcc8235be084feb358b9",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "experiments/prime-m6-displacement-rank-20261221/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-displacement-rank",
+  "status": "measured",
+  "summary": "Diagonal Cauchy and one-step shift displacement ranks equal B on all 192 toy target/base cells; no ECDLP performance claim",
+  "validation": null
+}
