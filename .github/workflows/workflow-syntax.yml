@@ -1,0 +1,71 @@
+name: Workflow syntax
+# Every workflow must parse and must declare its triggers.
+#
+# This exists because the `pull_request` path filters no longer name workflow
+# files. Editing a workflow used to re-run that workflow's own job, which is
+# what made a change across the suite trigger the whole suite -- 357 checks
+# from one push, against a fleet that cannot absorb one such fan-out. The
+# `push: branches: [main]` filters keep their workflow entries, so a workflow
+# edit still gets one full run at merge; this job is what checks it at
+# pull-request time.
+#
+# actionlint is deliberately not run here yet: this repository has 12
+# pre-existing `constant expression "false" in condition` findings that would
+# make this red on arrival. That is separate work.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.workflow_ref || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  parse:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyyaml==6.0.3
+      - name: Every workflow parses and declares triggers
+        run: |
+          python3 - <<'PY'
+          import glob, sys, yaml
+
+          bad = []
+          files = sorted(glob.glob('.github/workflows/*.yml')
+                         + glob.glob('.github/workflows/*.yaml'))
+          for path in files:
+              try:
+                  doc = yaml.safe_load(open(path))
+              except yaml.YAMLError as err:
+                  bad.append('%s: %s' % (path, str(err).replace('\n', ' ')))
+                  continue
+              if not isinstance(doc, dict):
+                  bad.append('%s: not a mapping' % path)
+                  continue
+              # YAML 1.1 reads a bare `on` as the boolean True.
+              if True not in doc and 'on' not in doc:
+                  bad.append('%s: declares no triggers' % path)
+          print('%d workflow file(s) checked' % len(files))
+          for item in bad:
+              print('  ' + item)
+          sys.exit(1 if bad else 0)
+          PY

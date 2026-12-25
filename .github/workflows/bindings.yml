@@ -30,7 +30,7 @@ jobs:
 
   rust:
     name: Rust (stable)
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
       run:
@@ -63,7 +63,7 @@ jobs:
     # slice::as_chunks.  Both numbers
     # are declared in the manifests and re-checked here.
     name: Rust MSRV ${{ matrix.rust }} (${{ matrix.label }})
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -125,7 +125,7 @@ jobs:
         # GCC 14 on declares numeric_limits<__float128> - a type NVPTX does not
         # have.  The script retries against older installed GCCs; this makes
         # sure one exists on the runner.
-        run: sudo apt-get install -y -q g++-13 || true
+        run: sudo apt-get -o DPkg::Lock::Timeout=300 install -y -q g++-13 || true
       - name: Fetch the CUDA pieces and compile the kernel
         run: ./scripts/build_cuda_kernel.sh --fetch --arch sm_70
       - name: Build cryptanalysis-cuda with the PTX embedded
@@ -143,7 +143,7 @@ jobs:
 
   rust-supply-chain:
     name: Rust supply chain (cargo-deny)
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -164,7 +164,7 @@ jobs:
 
   go:
     name: Go ${{ matrix.go }}
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -209,7 +209,7 @@ jobs:
 
   go-lint:
     name: Go lint (golangci-lint)
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -267,7 +267,7 @@ jobs:
 
   python-package:
     name: Python packaging (pip install .)
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -305,7 +305,7 @@ jobs:
 
   python-lint:
     name: Python lint (ruff + mypy)
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       RUFF_VERSION: "0.15.8"

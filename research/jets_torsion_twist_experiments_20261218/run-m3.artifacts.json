@@ -1,0 +1,13 @@
+{
+  "schema": "artifact-pointer/v1",
+  "path": "run-m3",
+  "archive": "jets-m3-results-20261218.tar.gz",
+  "sha256": "cbfb460d0eab44aecc223896468bd05a1fe526009f999d20c848e1b1cbb6cc43",
+  "replay_blake3": "ea48d79a93896c3c74ec17313edcc63fb148aeeda1b18a5ff2c28cb787666433",
+  "source_commit": "1c94a361c8d820ca4637840b0cd1491200d6c2d7",
+  "locations": [
+    "gs://setec-astronomy/checkpoints/cryptanalysis/opencode__jets-torsion-twist-experiments-20261218/jets-m3-results-20261218.tar.gz",
+    "/Volumes/data/checkpoints/cryptanalysis/opencode__jets-torsion-twist-experiments-20261218/jets-m3-results-20261218.tar.gz"
+  ],
+  "note": "Raw 27 MiB run directory archived outside Git; extract to obtain run-m3/."
+}

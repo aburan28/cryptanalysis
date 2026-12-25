@@ -231,6 +231,9 @@ CA_API int caw_kangaroo(const caw_ctx *ctx, const uint64_t base[9], const uint64
                         uint64_t x[4], ca_stats *st);
 CA_API int caw_rho(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9], uint64_t q,
                    const ca_ffi_options *o, uint64_t x[4], ca_stats *st);
+/* The same rho for a prime subgroup order q < 2^256 given in limbs. */
+CA_API int caw_rho_u256(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9],
+                        const uint64_t q[4], const ca_ffi_options *o, uint64_t x[4], ca_stats *st);
 CA_API int caw_dlog(const caw_ctx *ctx, const uint64_t base[9], const uint64_t target[9],
                     const ca_ffi_options *o, uint64_t x[4], ca_stats *st);
 

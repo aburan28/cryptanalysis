@@ -284,6 +284,88 @@
     it does not supply a rational odd section, exceptional charts, kernel
     equality, a transpose, or either multiplier-three composition.
     [pcc:unverified]
+42. An anchored-Kummer protocol then froze `A=pi(P)` before scoring the finite
+    lattice. The sign rule compares `K(D+A)` with the source-predicted
+    `K(pi(X+P))`; simultaneous acceptance of `D` and `-D` would force `2D=0`
+    or `2A=0`. A hash-bound derived replay covers all 23 retained coefficient
+    vectors using signed anchors `+P` (12), `-P` (8), `-Q` (2), and
+    `-(P+Q+R)` (1). All 18 prior exact relation endpoints replay and anchor
+    sign, neighbor-step, and isolated-source mutations fail. This reuses prior
+    exact group arithmetic and makes no fresh arithmetic claim. It narrows the
+    global blocker to an independent generic `{D,-D}` certificate, an exact
+    translated Kummer implementation, and exceptional/addition charts before
+    the transpose. [pcc:unverified]
+43. A second protocol froze the finite translated-Kummer replay before any new
+    candidate-plus-anchor additions. The clean six-worker run reconstructed all
+    46 raw Tian source candidates at rank 14, executed 46 exact destination
+    additions, and compared each result against both neighbor signs. Every one
+    of the 23 edges had exactly one match: the frozen selected source, landing
+    on the selected neighbor. The isolated `(2,2,1)` edge passed under
+    `-(P+Q+R)`. A wrong-neighbor mutation matched nothing; each sign-flip
+    mutation selected only the inverse source and inverse neighbor, so the
+    selected-source/selected-neighbor gate rejected it. The 16,415.70-second
+    run had 52 cache misses and no hits. This closes the finite translated
+    comparison only; it does not certify the generic `{D,-D}` fiber, supply a
+    rational formula or exceptional chart, verify the selected kernel in the
+    signed backend, or construct the transpose/compositions. [pcc:unverified]
+44. A generic unordered-fiber protocol then removed the finite root census
+    from the degree argument. Exact symbolic expansion gives
+    `omega=-v2*(x1-x2)*(x1-x3)*(x2-x3)` and
+    `omega^2=v2^2*disc(U)`, so the localized divisor chart is the
+    distinct-support, non-collinear locus. Riemann--Roch makes its effective
+    degree-three representative unique, and the decoded rank-eight level-2
+    bridge identifies Tian's good functions with the Kummer inversion
+    quotient. On the dense intersection with the inverse chart away from
+    two-torsion, the symmetric fiber is exactly `{D,-D}` and the ordered fiber
+    has twelve roots. Singular-bridge, non-isotropic-kernel, and missing
+    `disc(U)`/`v2` mutations reject. This remains producer-unverified and does
+    not give a rational sign, exceptional chart, selected-kernel equality in
+    the signed backend, transpose, composition, or speedup. [pcc:unverified]
+45. The first rational translated-class protocol froze one fixed-minor
+    schedule per Tian orientation at `Q`. Both reference schedules had 14
+    choices and agreed with ordinary Khuri--Makdisi arithmetic, but the first
+    panel worker stopped at an internal fixed-order Gaussian pivot. A corrected
+    evaluator implemented the same fixed rational inverse as
+    `adj(M)/det(M)`, allowing row exchanges only inside the already selected
+    minor. The full replay then proved that the issue was partly real: the `Q`
+    chart passes 22/24 translations exactly, while both `P` rows have zero
+    fixed determinants (columns 29 and 27). The negative artifact is retained;
+    all three mandatory mutations reject. [pcc:unverified]
+46. Two executor reclaims exposed an operational defect: reference and worker
+    receipts were durable, but serial mutation controls were not. The v3
+    wrapper replayed the exact v2 producer hash, reference state, input hashes,
+    worker state, and every task digest before admitting 21 receipts; it then
+    completed the last three tasks and persisted both serial controls. It also
+    corrected the schedule-swap diagnostic: the selected and alternate
+    schedules have identical fixed row/pivot choices, while their reference
+    determinant digests naturally differ. This changed no arithmetic result.
+    [pcc:unverified]
+47. The atlas follow-up routed the 22 passing rows through the `Q` chart,
+    derived a secondary 14-minor chart at `P:selected` that equals both
+    ordinary `P+P` and the frozen `two_P` neighbor, and executed
+    `P:alternate` as the identity exception `-P+P=0`. The selected `2P` class
+    is not identity, the secondary duplicate-column mutation rejects, all 23
+    non-identity rows have rank 14 and ordinary-backend agreement, and all 12
+    selected rows match their frozen neighbors. This is a rational formula on
+    the candidate-plus-anchor graph, not source-only Tian divisor recovery or
+    a global exceptional atlas. [pcc:unverified]
+48. The selected-kernel signed-backend execution required three retained
+    corrections. The first run rejected the evidence schema because it
+    treated the keyed `curves` object as a list. The second bound the shared
+    P-224 matrix instead of the zero-scalar-diagonal-incidence alternate used
+    by the quotient theta engine. The third evaluated all 27 corrected kernel
+    elements and proved their direct quotient images equal, but an unregistered
+    check incorrectly demanded equality of noncanonical rank-14 matrix
+    digests even though actual divisor-class equality passed. Protocol v3
+    admits those hash-bound receipts by class equality. The final execution
+    revalidated all 27 direct fibers, returned exact destination zero for all
+    27 strict lookups, replayed `0+0=0` and `-0=0`, rejected a transverse
+    3-torsion point and three mutations, and passed in 479.42 wall seconds.
+    The artifact SHA-256 is
+    `4ad9b3ef4c40902b6ed0de4052c1c8355033e4cf23a332c5be868228fadda39f`.
+    This closes only the exact selected-kernel exceptional branch, not the
+    source-only signed map, global homomorphism, transpose, compositions, or
+    complexity claim. [pcc:unverified]
 
 ## Reconstruction work that remains
 
@@ -303,14 +385,21 @@ input now present in `artifacts/evidence.json`; current status is shown inline:
 6. Gröbner recovery — producer-supplied for those fixtures; formal-point
    interpolation of the global homomorphism remains open;
 7. exceptional-point, generic homomorphism, kernel, and polarized-dual
-   verification — a three-basis actual-group-law replay now passes on the
-   retained 23-fixture lattice only.
+   verification — the generic unordered fiber is certified as `{D,-D}`; a
+   three-basis replay, fresh translated-Kummer replay, candidate-consuming
+   rational translated-class atlas, and one exact identity branch pass on the
+   retained panel, but source-only divisor/sign recovery, the remaining
+   exceptions and transpose remain open. The selected kernel is now exact in
+   its dedicated strict signed-backend exceptional branch only.
 
 The present artifacts now supply the accepted P-224 finite-field quartic,
 exact normalization audits, descent/marking certificates, a generic bridge,
-23 exact signed effective-divisor pairs, and a finite three-basis destination
-group replay. The active construction blocker is promoting that finite result
-to a generic signed source-to-Jacobian map, exceptional coverage, and its
+23 exact signed effective-divisor pairs, a finite three-basis destination
+group replay, fresh finite translated-Kummer execution, and a
+candidate-consuming rational translated-class atlas with one identity branch,
+and an exact selected-kernel-to-zero signed-backend branch. The active
+construction blocker is deriving source-only Tian divisor recovery and sign
+selection, extending the exceptional atlas, then attaching the
 transpose/composition verification.
 
 Because this specialization starts from `E^3`, the eventual reconstruction must
@@ -335,3 +424,17 @@ question.
    for the NIST finite-field fibers.  Elliptic subvarieties involving
    non-scalar elements of `End(E)`, the finite-field theta nulls, descent, and
    the Serre obstruction remain open.
+
+## 2026-12-13 — PR #2585 interrupted symmetric run
+
+At revision `50bda4b38`, the operator read the expected orientation digest for
+`two_P_plus_R` before selection. The fixture remains useful for regression
+checks only. The frozen protocol's input restriction was breached. A later
+comparison inside the verifier cannot restore blinding. [pcc:unverified]
+
+On reconnection, no Julia process remained. The local directory
+`runs/source-only-symmetric-recovery/` held metadata (SHA-256
+`80a0110ee25e02d73b4b880f7521c66ebdb1142f8cd22d2a89ed5abb3e1ed75a`)
+and the two emitted scripts. No basis, solver logs, execution receipt or
+result survived. Termination cause and mathematical outcome are unknown.
+The one-hour limit alone does not establish a timeout. [pcc:unverified]

@@ -4,12 +4,18 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct145_frobenius_trace_canary.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT145_FROBENIUS_TRACE_AUDIT.md'
-      - '.github/workflows/ct145-frobenius-source.yml'
   workflow_dispatch:
+
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   source-only:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 3
     permissions:
       contents: read

@@ -11,7 +11,6 @@ on:
       - 'bindings/rust/Cargo.lock'
       - 'crates/hashed-ecdl-tensor/**'
       - 'crates/prime-field-auxiliary-ic/**'
-      - '.github/workflows/hashed-ecdl-tensor.yml'
   push:
     branches: [main]
     paths:
@@ -34,7 +33,7 @@ concurrency:
 
 jobs:
   msrv-core:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     defaults:
       run:
@@ -51,7 +50,9 @@ jobs:
             include
             cuda
       - name: Install the declared minimum Rust version
-        run: rustup toolchain install 1.85.0 --profile minimal
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.0
       - uses: actions/cache@v6
         with:
           path: |
@@ -68,7 +69,7 @@ jobs:
         run: cargo +1.85.0 check --locked --all-targets
 
   native:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     defaults:
       run:
@@ -84,9 +85,12 @@ jobs:
             src
             include
             cuda
-      - name: Install stable Rust with formatting and lint tools
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt,clippy
+      - name: Pin RUSTUP_TOOLCHAIN for later steps
         run: |
-          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
           echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
       - uses: actions/cache@v6
         with:

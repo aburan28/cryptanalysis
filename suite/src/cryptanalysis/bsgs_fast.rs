@@ -359,7 +359,7 @@ impl FastJacobianPoint {
 /// steps that need no inverse contribute `1` to the batch, and the batch
 /// is then always invertible.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum StepMode {
+pub(crate) enum StepMode {
     /// Generic affine addition.
     Add,
     /// `P == A`, so the step is a doubling.
@@ -583,7 +583,7 @@ impl FastCurve {
     /// Classify `P + A` and produce the denominator to invert.  The modes
     /// that need no inverse report `1`, so a batch is always invertible.
     #[inline]
-    fn step_mode(&self, p: FastPoint, a: FastPoint) -> (StepMode, u64) {
+    pub(crate) fn step_mode(&self, p: FastPoint, a: FastPoint) -> (StepMode, u64) {
         if p.infinity {
             return (StepMode::FromInfinity, self.f.one());
         }
@@ -606,7 +606,7 @@ impl FastCurve {
 
     /// Finish a classified step given `inv = 1/den`.
     #[inline]
-    fn step_finish(&self, p: FastPoint, a: FastPoint, mode: StepMode, inv: u64) -> FastPoint {
+    pub(crate) fn step_finish(&self, p: FastPoint, a: FastPoint, mode: StepMode, inv: u64) -> FastPoint {
         match mode {
             StepMode::FromInfinity => {
                 if p.infinity {

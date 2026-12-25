@@ -11,7 +11,7 @@
   `940bd475a`); every Rust-suite verification claim that relies on CI.
 - **Next action owner:** the highgenus decomposition research thread (test
   re-aim); the repository owner (whether to add a suite-test CI job)
-- **Last updated:** 2026-12-15
+- **Last updated:** 2026-12-21
 
 ## Problem
 
@@ -126,11 +126,23 @@ failure as a known pre-existing one).
   seeded second index-calculus run. If instead the order candidate shifted in
   an unintended way, revisit `lattice_index` (least likely: the k = 7 replay
   verifies).
-- [ ] Owner decides on the CI gap: add a workflow running `cargo test
-  --release --lib` (or `cargo nextest run --release`) in `suite/` on PRs
-  touching `suite/**`. Land the test fix first, or mark the job non-required
-  until green (at recording time the known pre-existing failures are the one
-  above and the OpenSSL-header one, the latter host-environmental).
+- [ ] Owner decides on the CI gap. **Addendum 2026-12-21: the workflow already
+  exists and is switched off, so this is a re-enable rather than a new job.**
+  `.github/workflows/suite.yml` carries a `Test` step that runs exactly
+  `cargo test --release --lib` with `working-directory: suite`, inside its
+  `Rust MSRV 1.87` job, and it triggers on `push` and `pull_request` to `main`
+  with no path filter. The GitHub API reports that workflow as
+  `state: "disabled_manually"`, last updated `2026-10-12T22:02:45Z`, and its
+  newest run of 4,492 total is `2026-10-12T21:58:23Z` — so nothing in it has
+  run for over two months, which is the mechanism behind this record's
+  "no CI workflow runs the Rust suite's tests". Two caveats before re-enabling.
+  First, the step is `--lib` only, so re-enabling would still not run the
+  suite's **binary** or **integration** tests; `make suite-test` runs a bare
+  `cargo test --release`, which covers all targets, so the Makefile and CI
+  disagree about what "the suite's tests" means. Second, `main` is carrying
+  dozens of failing checks independently of this, so the job would go red at
+  once and should land non-required, exactly as this item already advises.
+  `[pcc:unverified]`
 
 Meeting the first condition resolves the red test and removes the stale claim;
 meeting the second makes any future deterministic Rust-side regression visible

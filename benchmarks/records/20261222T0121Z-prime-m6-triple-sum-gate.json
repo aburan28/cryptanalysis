@@ -1,0 +1,77 @@
+{
+  "branch": "research/prime-m6-triple-sum-20261222",
+  "closed_utc": "2026-12-22T01:22:06+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_triple_sum_gate > research/prime_m6_triple_sum_materialization_20261222/raw.csv"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T01:21:44+00:00",
+      "wall_s": 0.032
+    }
+  ],
+  "commit": "de4674929c83c700f82d409b941d32a8d42d33d5",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T01:21:06+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0121Z-prime-m6-triple-sum-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "largest_flat_yield_adjusted_query_fp",
+      "note": "Fp M/S/A count, component-only exact-support expectation; r=524497; not a DLP-to-rho result",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 17551236.0
+    }
+  ],
+  "problem": "prime-field-six-summand-decomposition",
+  "raw": [
+    {
+      "bytes": 2283,
+      "path": "research/prime_m6_triple_sum_materialization_20261222/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d1/d1567251e56daaf478990866e771885f69953ddbc4e56c2d67d9dd158f711056",
+      "sha256": "d1567251e56daaf478990866e771885f69953ddbc4e56c2d67d9dd158f711056",
+      "uploaded": false
+    },
+    {
+      "bytes": 563,
+      "path": "research/prime_m6_triple_sum_materialization_20261222/audit.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/be/be98c168634793e8c86876864e59d7c4f70a43c7df744cb620a2abead947f505",
+      "sha256": "be98c168634793e8c86876864e59d7c4f70a43c7df744cb620a2abead947f505",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_triple_sum_materialization_20261222/REPORT.pdf",
+    "png": [
+      "research/prime_m6_triple_sum_materialization_20261222/cost_vs_yield.png"
+    ],
+    "svg": [
+      "research/prime_m6_triple_sum_materialization_20261222/cost_vs_yield.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-triple-sum-gate",
+  "status": "measured",
+  "summary": "Exact materialized triple-sum support and Fp-cost component census; scoped one-row architecture negative, no DLP speed claim",
+  "validation": "research/prime_m6_triple_sum_materialization_20261222/audit.csv"
+}

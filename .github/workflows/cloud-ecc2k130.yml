@@ -53,7 +53,7 @@ defaults:
 jobs:
   cloud:
     name: ${{ inputs.action }}
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     # long can run for many hours; bench/doctor/sync stay short.
     timeout-minutes: ${{ inputs.action == 'long' && 1560 || 60 }}
     env:
