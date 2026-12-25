@@ -1,0 +1,43 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx,amsmath}
+\title{Cayley--Bacharach and a shifted Xedni chord origin}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Correction.} A previous Phase-2a note asserted that the
+all-ones relation stays zero after replacing the flex origin with a chord
+origin. If a nine-point complete-intersection divisor has flex-origin sum
+$\sum_i P_i=O_0$, then at a chord origin $O$ the same vector sums to
+$\sum_i(P_i-O)=-9O$. It is a chord-origin relation only when $9O=O_0$.
+This condition does not follow from Cayley--Bacharach.
+
+\section*{Exact finite-field control}
+On $E/\mathrm F_{29}:y^2=x^3+x+12$, let $G=(2,14)$ of order $23$. Choose
+points with multipliers $(1,2,3,4,5,6,7,8,10)$. They are distinct and sum
+to $46G=O_0$. Their nine-row plane-cubic incidence matrix has rank eight,
+so its kernel has dimension two. The chord through $G$ and $2G$ has residual
+origin $O=20G=(3,19)$, distinct from the selected points. Yet
+\[
+\sum_{i=1}^{9}(P_i-O)=-9(20G)=4G\ne O_0.
+\]
+The executable certificate is \texttt{chord\_shift\_control.py}; it checks
+the curve, exact order, nine points, incidence rank, chord law, and both sums.
+
+\section*{Recovery consequence}
+The flex-origin all-ones identity carries no logarithm of a planted target
+when the forced ninth point already contains that target. A chord-origin
+all-ones relation is an extra condition and must be certified independently.
+For any proposed second relation, substitute the target dependence of every
+forced point before testing invertibility and replaying a recovered scalar.
+No natural panel or end-to-end ECDLP performance was measured here.
+
+\begin{center}
+\includegraphics[width=0.82\textwidth,height=0.32\textheight,keepaspectratio]{pipeline_diagram.pdf}
+\end{center}
+\noindent\textbf{Source and scope.} See \texttt{README.md} and
+\texttt{research/xedni\_scaling\_20261118/README.md}. The original note's
+source equations are corrected, not attributed to JKSST. Producer-side
+standing: \texttt{[pcc:unverified]}.
+\end{document}
