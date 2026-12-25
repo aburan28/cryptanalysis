@@ -1311,6 +1311,23 @@ choosing and reaching those intersections. This screens the
 specified homotopy construction, not every possible dynamic-base
 algorithm. [pcc:unverified]
 
+There is also a degree screen for a **single global target
+polynomial**. Average the unique-witness probability over the random
+base and uniform target. Since it is at least `1/4-o(1)`, some fixed
+base has at least `(1/4-o(1))*#J(F_p)=Theta(p^g)` distinct
+representable target classes. Embed the principally polarized
+Jacobian using `3 Theta`; for fixed `g`, its projective degree is
+`3^g*g!`, independent of `p`. If a homogeneous polynomial `F` of
+degree `d` restricts nontrivially to `J` and vanishes on every one
+of those target classes, then `J intersect V(F)` has degree at most
+`d*3^g*g!` and dimension `g-1`. The projective degree/point bound
+gives at most `O_g(d*p^(g-1))` rational points there. Therefore
+`d=Omega_g(p)`. In particular a degree-`p^o(1)` global hypersurface
+cannot be the complete membership predicate on that base. This
+does not lower-bound circuit size: repeated squaring can produce
+degree `p` with `O(log p)` gates, and a target-conditioned system
+need not be one global hypersurface. [pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
