@@ -1296,6 +1296,24 @@ cannot give it constant width; a DP explicitly tabulating all
 the balanced cut. This is a width result, not a lower bound on
 symbolic or circuit-compressed algorithms. [pcc:unverified]
 
+Nor can a change of section basis make this evaluation matrix
+sparse in the constant-witness, `m=o(log p)` regime. Every nonzero
+column is the evaluation of a nonzero section of the degree-`m`
+line bundle `L`, so it can vanish at no more than `m` of the `K`
+distinct sampled points. In **every** basis the `K` by `r`
+matrix therefore has at least `r*(K-m)` nonzero entries, a density
+of at least `1-m/K`. To have `binom(K,m)=Theta(N)` with
+`N=p^(g+o(1))`, the inequality
+
+`binom(K,m) <= (e*K/m)^m`
+
+forces `log(e*K/m)>=(g+o(1))*log p/m`. When `m=o(log p)`, this
+implies `K/m->infinity`, so the evaluation-matrix density tends
+to one. This excludes a bounded-degree row/column incidence graph
+obtained solely by changing the global Riemann--Roch basis. It
+does not exclude a sparse auxiliary-variable circuit or a fast
+transform for a dense structured matrix. [pcc:unverified]
+
 The rank corrections in that band admit an exact Brill--Noether
 description. Write `s=m-t`, where `0<=t<=2g-2`, and let
 `W_h subset Pic^h(C)` be the classes with a nonzero section.
