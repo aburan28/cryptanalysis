@@ -1,0 +1,135 @@
+{
+  "artifacts": [
+    {
+      "bytes": 11013,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/PROTOCOL.md",
+      "remote_uri": null,
+      "sha256": "f3d7e089daccc48186eae45e15469245398ed995de246e6fdcd91c12279f4045"
+    },
+    {
+      "bytes": 722,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/SEEDS.json",
+      "remote_uri": null,
+      "sha256": "48a387fe80fb954a81056feb61611c7b7918b0b84219f58eead3e29d0980859a"
+    },
+    {
+      "bytes": 841,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/S3Discriminant.lean",
+      "remote_uri": null,
+      "sha256": "e102606fd761d3c8ff6f9d2be3f8861f767fca62537025a88c648a1bf2bbaed1"
+    },
+    {
+      "bytes": 8222,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/run_ladder.py",
+      "remote_uri": null,
+      "sha256": "9606383d2316911684d9f9e2a108abedabcc9ddd25135ffdc0e9de22d05b2cfb"
+    },
+    {
+      "bytes": 2819,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/combine_runs.py",
+      "remote_uri": null,
+      "sha256": "fde1743c7ada812da68ba5989d86cf3b3acddac5096a188f170b15c7004b5a5b"
+    },
+    {
+      "bytes": 13094,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/fit_results.py",
+      "remote_uri": null,
+      "sha256": "4cded73898d6101708765dc2b1aa089f8de8d810c3bb3f441a9e4c79c49a1f12"
+    },
+    {
+      "bytes": 36492,
+      "kind": "source",
+      "path": "suite/src/cryptanalysis/quasilinear_relations.rs",
+      "remote_uri": null,
+      "sha256": "acc9324e97cdbaa8bdf84c73156e65615a9fb089f0f5ac536da329660af6fd53"
+    },
+    {
+      "bytes": 36246,
+      "kind": "source",
+      "path": "suite/examples/quasilinear_relations.rs",
+      "remote_uri": null,
+      "sha256": "146336808384387afa87f3b9ce01db03fabeffd0d4f928d985ad36ef98939fc9"
+    },
+    {
+      "bytes": 176645,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/data/final-20261224T2214Z/fit.json",
+      "remote_uri": null,
+      "sha256": "bea2fd64d6105a00487e2a5fc0fd81ecb6cc313767bb5076727f7f482256a73e"
+    },
+    {
+      "bytes": 20311,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/data/final-20261224T2214Z/fit.md",
+      "remote_uri": null,
+      "sha256": "a95258ea362d4a4e3e3af342cb543097767adf4d45cc0faa9deefea0049cf0e2"
+    },
+    {
+      "bytes": 1268,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/data/final-20261224T2214Z/fit.svg",
+      "remote_uri": null,
+      "sha256": "19a190de66e752fedf17b100d4471168d1dfe431c8a8a8ad5ebf8be7af87e669"
+    },
+    {
+      "bytes": 1241,
+      "kind": "source",
+      "path": "research/quasilinear_relations_20261224/data/final-20261224T2214Z/fit.pdf",
+      "remote_uri": null,
+      "sha256": "41a03a4e02b189d19d916d2fdcbf44305010f0d3012f552411f7f8756f9243fb"
+    },
+    {
+      "bytes": 176645,
+      "kind": "run",
+      "path": "fit.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224/final-20261224T2214Z/fit.json",
+      "sha256": "bea2fd64d6105a00487e2a5fc0fd81ecb6cc313767bb5076727f7f482256a73e"
+    },
+    {
+      "bytes": 20311,
+      "kind": "run",
+      "path": "fit.md",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224/final-20261224T2214Z/fit.md",
+      "sha256": "a95258ea362d4a4e3e3af342cb543097767adf4d45cc0faa9deefea0049cf0e2"
+    },
+    {
+      "bytes": 1241,
+      "kind": "run",
+      "path": "fit.pdf",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224/final-20261224T2214Z/fit.pdf",
+      "sha256": "41a03a4e02b189d19d916d2fdcbf44305010f0d3012f552411f7f8756f9243fb"
+    },
+    {
+      "bytes": 1268,
+      "kind": "run",
+      "path": "fit.svg",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224/final-20261224T2214Z/fit.svg",
+      "sha256": "19a190de66e752fedf17b100d4471168d1dfe431c8a8a8ad5ebf8be7af87e669"
+    },
+    {
+      "bytes": 1701,
+      "kind": "run",
+      "path": "manifest.json",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224/final-20261224T2214Z/manifest.json",
+      "sha256": "f3f920cbaf3640b81d6640e1a43dd75d51bde89cd534dac95e9e5dcfb35886b7"
+    },
+    {
+      "bytes": 445508,
+      "kind": "run",
+      "path": "rows.jsonl",
+      "remote_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224/final-20261224T2214Z/rows.jsonl",
+      "sha256": "c796732755fbaa1d8a66971cf4b8401ac1e86ea2f9945f0879d74f902fedec1d"
+    }
+  ],
+  "claim_status": "[pcc:unverified]",
+  "hash": "SHA-256",
+  "run": "final-20261224T2214Z",
+  "schema": "quasilinear-relations-artifacts/v1",
+  "study": "QUASILINEAR-RELATIONS-20261224"
+}

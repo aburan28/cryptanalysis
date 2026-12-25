@@ -4,13 +4,20 @@
   "commands": [
     {
       "argv": [
-        "suite/target/release/examples/quasilinear_relations",
-        "controls"
+        "python3",
+        "research/quasilinear_relations_20261224/run_ladder.py",
+        "--bits",
+        "16",
+        "--seed",
+        "11",
+        "--repeat",
+        "--out",
+        "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z"
       ],
       "cwd": ".",
       "exit": 0,
-      "started_utc": "2026-12-24T21:57:45+00:00",
-      "wall_s": 0.001
+      "started_utc": "2026-12-24T21:51:02+00:00",
+      "wall_s": 2438.011
     }
   ],
   "commit": "50de77122a6e704d03398451be3120b295481e64",
@@ -26,112 +33,9 @@
     "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
   },
   "id": "20261224T2150Z-quasilinear-smoke",
-  "metrics": [
-    {
-      "baseline": null,
-      "better": "lower",
-      "n": 1,
-      "name": "total_charged_work",
-      "note": "",
-      "reference": null,
-      "reference_kind": null,
-      "spread": null,
-      "unit": "fmul",
-      "value": 13686574.0
-    },
-    {
-      "baseline": null,
-      "better": "lower",
-      "n": 1,
-      "name": "ratio_vs_rho",
-      "note": "",
-      "reference": 1.0,
-      "reference_kind": "matched_rho",
-      "spread": null,
-      "unit": "ratio",
-      "value": 852.6397956640917
-    }
-  ],
+  "metrics": [],
   "problem": "ecdlp:quasilinear-relations-smoke",
-  "raw": [
-    {
-      "bytes": 15164,
-      "path": "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z/rows.jsonl",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/77/773a1bab64d71a2fc52f0fa1b89cb380f646b559247b530978fa9b7c528b9aee",
-      "sha256": "773a1bab64d71a2fc52f0fa1b89cb380f646b559247b530978fa9b7c528b9aee",
-      "uploaded": false
-    },
-    {
-      "bytes": 932,
-      "path": "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z/manifest.json",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fa/fa6a8be131712cebeab28dda1eb27154888a0ad10202724d1329ce73dc9318d3",
-      "sha256": "fa6a8be131712cebeab28dda1eb27154888a0ad10202724d1329ce73dc9318d3",
-      "uploaded": false
-    },
-    {
-      "bytes": 335,
-      "path": "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z/controls.log",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b6/b6acaa11e177605e862fce6cd61ed52738db346914488f7e382ead1949c1026f",
-      "sha256": "b6acaa11e177605e862fce6cd61ed52738db346914488f7e382ead1949c1026f",
-      "uploaded": false
-    },
-    {
-      "bytes": 7404,
-      "path": "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z/b16-s11-beta0.33333333-pair.log",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d7/d756c13b8c843ff70e8877ffe2e545c425be43bc842fe3fb8a5395d17705f75c",
-      "sha256": "d756c13b8c843ff70e8877ffe2e545c425be43bc842fe3fb8a5395d17705f75c",
-      "uploaded": false
-    },
-    {
-      "bytes": 22641,
-      "path": "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z/b16-s11-beta0.33333333-pair.replay.json",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5c/5c81898342577c156ba3270172af491a2a15f744115dcd21d69675d1da09cbf8",
-      "sha256": "5c81898342577c156ba3270172af491a2a15f744115dcd21d69675d1da09cbf8",
-      "uploaded": false
-    },
-    {
-      "bytes": 7427,
-      "path": "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z/b16-s11-beta0.33333333-pair.repeat.log",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2f/2f124c294305a8773891ac81d4468d0b124eb5567875f6336092e8e07dd2081b",
-      "sha256": "2f124c294305a8773891ac81d4468d0b124eb5567875f6336092e8e07dd2081b",
-      "uploaded": false
-    },
-    {
-      "bytes": 22641,
-      "path": "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z/b16-s11-beta0.33333333-pair.repeat.replay.json",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5c/5c81898342577c156ba3270172af491a2a15f744115dcd21d69675d1da09cbf8",
-      "sha256": "5c81898342577c156ba3270172af491a2a15f744115dcd21d69675d1da09cbf8",
-      "uploaded": false
-    },
-    {
-      "bytes": 1053,
-      "path": "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z/fit.json",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/95/95e954c02027433a8995153e00ac4cfb91d8f566724802b5db5294d480f1fb11",
-      "sha256": "95e954c02027433a8995153e00ac4cfb91d8f566724802b5db5294d480f1fb11",
-      "uploaded": false
-    },
-    {
-      "bytes": 550,
-      "path": "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z/fit.md",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b4/b40de934bc781197547991d927a70c8bc368f83b6c278eafbb30d503cfa71868",
-      "sha256": "b40de934bc781197547991d927a70c8bc368f83b6c278eafbb30d503cfa71868",
-      "uploaded": false
-    },
-    {
-      "bytes": 731,
-      "path": "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z/fit.svg",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d6/d68d52cfa45a67c952305c3bab0546bd240121d6131eff63b6c64f32fafb72b1",
-      "sha256": "d68d52cfa45a67c952305c3bab0546bd240121d6131eff63b6c64f32fafb72b1",
-      "uploaded": false
-    },
-    {
-      "bytes": 805,
-      "path": "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z/fit.pdf",
-      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/07/07a48f385bbca629b8e0b394e84d068955c479e67d1d446dbb7ef937f7d73307",
-      "sha256": "07a48f385bbca629b8e0b394e84d068955c479e67d1d446dbb7ef937f7d73307",
-      "uploaded": false
-    }
-  ],
+  "raw": [],
   "repo": "cryptanalysis",
   "reports": {
     "pdf": null,
