@@ -8,6 +8,31 @@ from collections import defaultdict
 from pathlib import Path
 
 
+WORK_CAP = 100_000_000
+
+
+def admitted(row):
+    replay = row.get("replay") or {}
+    work = row.get("complete_work")
+    return (
+        row.get("complete") is True
+        and row.get("repeatable") is True
+        and row.get("replay_repeatable") is True
+        and row.get("timed_out") is False
+        and type(work) is int
+        and 0 < work <= WORK_CAP
+        and row.get("rank") == row.get("b", 0) + 1
+        and row.get("correct") is True
+        and row.get("failed_replay") == 0
+        and row.get("failed_partial_replay") == 0
+        and replay.get("failed") == 0
+        and replay.get("partials_failed") == 0
+        and replay.get("target_replayed") is True
+        and replay.get("replayed") == replay.get("relations")
+        and replay.get("partials_replayed") == replay.get("partials")
+    )
+
+
 def fit(points):
     points = [(b, w) for b, w in points if b > 1 and w > 0]
     if len({b for b, _ in points}) < 2:
@@ -35,9 +60,9 @@ def write_svg(path, rows):
     arms = ["pair", "1lp", "dense2lp"]
     width, height = 900, 390
     bars = []
-    maximum = max((sum(1 for row in rows if row["arm"] == arm and row["complete"]) for arm in arms), default=1) or 1
+    maximum = max((sum(1 for row in rows if row["arm"] == arm and admitted(row)) for arm in arms), default=1) or 1
     for index, arm in enumerate(arms):
-        count = sum(1 for row in rows if row["arm"] == arm and row["complete"])
+        count = sum(1 for row in rows if row["arm"] == arm and admitted(row))
         x = 100 + index * 250
         bar_height = int(190 * count / maximum)
         bars.append(f'<rect x="{x}" y="{245 - bar_height}" width="110" height="{bar_height}" fill="#3568a8"/>')
@@ -46,7 +71,7 @@ def write_svg(path, rows):
     path.write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
 <rect width="100%" height="100%" fill="white"/><text x="30" y="35" font-family="sans-serif" font-size="20">Dense 2LP: complete rank B+1 cells</text>
 <line x1="50" y1="245" x2="850" y2="245" stroke="black"/>{''.join(bars)}
-<text x="30" y="315" font-family="sans-serif" font-size="12">Source: rows.jsonl and results.json; incomplete cells excluded from fits.</text>
+<text x="30" y="315" font-family="sans-serif" font-size="12">Source: rows.jsonl and results.json; rows failing clean admission are excluded.</text>
 <text x="30" y="340" font-family="sans-serif" font-size="12">[pcc:unverified]</text></svg>''')
 
 
@@ -62,7 +87,7 @@ def write_pdf(path, result):
         stream_lines.append(f"({escaped}) Tj T*")
     stream_lines.append("ET")
     counts = {
-        arm: sum(1 for row in result["rows"] if row["arm"] == arm and row.get("complete"))
+        arm: sum(1 for row in result["rows"] if row["arm"] == arm and admitted(row))
         for arm in ["pair", "1lp", "dense2lp"]
     }
     maximum = max(counts.values(), default=1) or 1
@@ -116,7 +141,7 @@ def main():
             rows.append(report)
     points = defaultdict(list)
     for row in rows:
-        if row.get("complete"):
+        if admitted(row):
             points[row["arm"]].append((row["b"], row["complete_work"]))
     fits = {arm: fit(values) for arm, values in points.items()}
     pair = {(row["bits"], row["seed"]): row for row in rows if row["arm"] == "pair"}
@@ -124,13 +149,13 @@ def main():
     for row in rows:
         row["ratio_vs_pair"] = None
         row["ratio_vs_1lp"] = None
-        if row["arm"] == "dense2lp" and row.get("complete"):
+        if row["arm"] == "dense2lp" and admitted(row):
             for key, reference, name in [(pair, "pair", "ratio_vs_pair"), (one, "1lp", "ratio_vs_1lp")]:
                 baseline = key.get((row["bits"], row["seed"]))
-                if baseline and baseline.get("complete") and baseline["complete_work"] > 0:
+                if baseline and admitted(baseline) and baseline["complete_work"] > 0:
                     row[name] = row["complete_work"] / baseline["complete_work"]
     dense_fit = fits.get("dense2lp")
-    dense_complete = [row for row in rows if row["arm"] == "dense2lp" and row.get("complete")]
+    dense_complete = [row for row in rows if row["arm"] == "dense2lp" and admitted(row)]
     if not dense_complete:
         decision = "no dense cell completed; scaling and incumbent ratios are censored"
     elif dense_fit is None:
@@ -142,7 +167,7 @@ def main():
     result = {
         "schema": "dense-2lp-relations-fit/v1",
         "source_run": str(args.run),
-        "eligibility": "complete rank B+1, correct held-out target, zero independent replay failures",
+        "eligibility": "complete rank B+1, correct held-out target, both repeatability checks, zero replay failures, no timeout, and complete_work within cap",
         "ratio_definition": "dense complete_work / reference complete_work; above 1 is worse",
         "fits": fits,
         "decision": decision,
@@ -154,7 +179,7 @@ def main():
     lines = [
         "# Dense two-large-prime relation results",
         "",
-        "All outcomes are `[pcc:unverified]`. Only complete cells enter fits or paired complete-work ratios.",
+        "All outcomes are `[pcc:unverified]`. Only clean, repeatable, replayed, cap-compliant complete cells enter fits or paired complete-work ratios.",
         "",
         f"Decision: {decision}.",
         "",
