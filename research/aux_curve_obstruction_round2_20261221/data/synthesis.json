@@ -1,0 +1,46 @@
+{
+ "description": "Cross-arity synthesis, tower control, random target, sparse f4_fp_tower; * = timed out (D_max is a lower read). [pcc:unverified]",
+ "per_cell_Dmax_iso_over_torus": {
+  "m2": {
+   "t2": "5/4",
+   "t3": "5/4",
+   "t4": "5/4",
+   "t5": "5/4",
+   "t6": "5/5",
+   "t7": "5/5",
+   "t8": "5/5",
+   "t9": "5/5",
+   "t10*": "5/5"
+  },
+  "m3": {
+   "t2": "6/5",
+   "t3": "6/6",
+   "t4": "6/6",
+   "t5*": "6/6"
+  },
+  "m4": {
+   "t2": "6/6",
+   "t3": "7/7",
+   "t4*": "7/7"
+  }
+ },
+ "m4_instance_robustness": {
+  "curves_per_cell": "6 distinct seeds (planted+random within a seed share the same curve); 12 runs, 6 curves",
+  "Dmax": {
+   "t2": {
+    "isogeny": "6 on all 6 curves",
+    "torus": "6 on all 6 curves"
+   },
+   "t3": {
+    "isogeny": "7 on all 6 curves",
+    "torus": "7 on all 6 curves"
+   }
+  },
+  "caveat": "max_cols_to_solution is bit-identical across all seeds (959/9453 iso, 1080/9451 tor), so the seed does not perturb the monomial support. D_max is a function of (m,t,presentation) on this instrument, not of the curve. This is a structural fact (curve cannot confound D_max), NOT a sampled robustness result. Detection power is shown separately by the round-1 m=2 small-t +1 gap (5 vs 4).",
+  "post_hoc": "This 6-seed sweep is a post-hoc addition, not in the frozen PROTOCOL."
+ },
+ "CORRECTION_20261221": "After a tier-2 review: the plateau=m+3 and no-t-growth/LFD claims do NOT extend to m=4. At m=4 D_max rises 6(t=2)->7(t=3), t=4 censored; no plateau observed, consistent with D=t+4. The plateau/LFD reading is from round-1 m=2 (flat over t=2..9) and m=3 only.",
+ "what_round2_establishes": "At m=4 the isogeny and Dickson presentations reach EQUAL D_max at t=2 (6) and t=3 (7), gap 0, across 6 distinct curves per cell. Extends the presentation-equivalence (no auxiliary advantage) to m=4; does NOT establish a plateau at m=4.",
+ "protocol_deviation": "PROTOCOL stop criterion (gap AND width-exponent match) not met: width exponent not evaluable at m=4 (two depths, different degrees). Only gap>=0 was checked.",
+ "conclusion": "At m=4 the two presentations reach equal D_max (gap 0) at t=2,3. No auxiliary-curve solving-degree advantage. No plateau observed at m=4; no LFD bound; no width claim. [pcc:unverified]"
+}
