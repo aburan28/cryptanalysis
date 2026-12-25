@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Test target-dependent polynomial graph factor bases `P_i=[i]G+[i^d]Q` for explicit six-sum prime-field ECDLP relations: 24 frozen toy arms and matched same-Q rho recovered four natural target logs; explicit dictionary has scoped negative `Omega(S+r/S)>=Omega(sqrt(r))` cold gate and `Theta(r)` current tuple enumeration; report, independent replay and persistent negative ledger in draft PR #3333 (Codex, completed 2026-12-22, branch codex/prime-m6-polynomial-graph-20261222, Conductor T-14148). [pcc:unverified]
 - [ ] Test target-pinned conic residual intersection for six-summand ordinary prime-field ECDLP: scientific report and negative ledger complete; draft PR awaits the repository benchmark-record gate on historical raw files (Codex, started 2026-12-22, branch codex/prime-m6-conic-residual-20261222, Conductor T-14147, PR #3331). [pcc:unverified]
 - [x] Test adaptive quadratic preimage-tree factor bases for explicit ordinary prime-field six-summand decomposition, including cold split cost, natural relation yield, exact Fp ledger and rho controls (Codex, started 2026-12-22, branch codex/prime-m6-quadratic-tree-20261222, PR #3325) [pcc:unverified]
 - [x] Screen fixed-triple bivariate S6 resultants for natural six-summand point decomposition, including output degree, root recovery, field costs, exact per-trial yield and independent replay (Codex, started 2026-12-22, branch codex/prime-m6-bivar-resultant-20261222, PR #3324) [pcc:unverified]
