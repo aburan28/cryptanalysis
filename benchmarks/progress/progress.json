@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T2016Z-prime-eclcg-dualec-barrier",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,167 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.8343,
+      "latest": 1.8343,
+      "latest_derived": {},
+      "metric": "dual_ec_stream_max_abs_z",
+      "points": [
+        {
+          "commit": "1664adaa6a2c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 24,
+          "record": "20261225T2016Z-prime-eclcg-dualec-barrier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55B EC-LCG LLL state recovery (24/24 at l=2,4; 21/24 at l=6 across 20..32b) vs translation-invariant ECDLP trajectory/S_3-diff LLL (32 curves 14..22b, max |Z|=0.664, 0.000000 alg. MI) & Dual_EC_DRBG trapdoor (96/96 <=2^t) vs trapdoor-free L=64 streams (max |Z|=1.834) & W=16 Pollard rho (96/96, S_rho=2.253) + 63 Lean 4 theorems",
+          "value": 1.8343
+        }
+      ],
+      "problem": "ecdlp:prime-eclcg-dualec-barrier",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "dual_ec_trapdoor_recovery_rate",
+      "points": [
+        {
+          "commit": "1664adaa6a2c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 96,
+          "record": "20261225T2016Z-prime-eclcg-dualec-barrier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55B EC-LCG LLL state recovery (24/24 at l=2,4; 21/24 at l=6 across 20..32b) vs translation-invariant ECDLP trajectory/S_3-diff LLL (32 curves 14..22b, max |Z|=0.664, 0.000000 alg. MI) & Dual_EC_DRBG trapdoor (96/96 <=2^t) vs trapdoor-free L=64 streams (max |Z|=1.834) & W=16 Pollard rho (96/96, S_rho=2.253) + 63 Lean 4 theorems",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-eclcg-dualec-barrier",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.6643,
+      "latest": 0.6643,
+      "latest_derived": {},
+      "metric": "ecdlp_traj_max_abs_z",
+      "points": [
+        {
+          "commit": "1664adaa6a2c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 2048,
+          "record": "20261225T2016Z-prime-eclcg-dualec-barrier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55B EC-LCG LLL state recovery (24/24 at l=2,4; 21/24 at l=6 across 20..32b) vs translation-invariant ECDLP trajectory/S_3-diff LLL (32 curves 14..22b, max |Z|=0.664, 0.000000 alg. MI) & Dual_EC_DRBG trapdoor (96/96 <=2^t) vs trapdoor-free L=64 streams (max |Z|=1.834) & W=16 Pollard rho (96/96, S_rho=2.253) + 63 Lean 4 theorems",
+          "value": 0.6643
+        }
+      ],
+      "problem": "ecdlp:prime-eclcg-dualec-barrier",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "eclcg_l2_l4_recovery_rate",
+      "points": [
+        {
+          "commit": "1664adaa6a2c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T2016Z-prime-eclcg-dualec-barrier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55B EC-LCG LLL state recovery (24/24 at l=2,4; 21/24 at l=6 across 20..32b) vs translation-invariant ECDLP trajectory/S_3-diff LLL (32 curves 14..22b, max |Z|=0.664, 0.000000 alg. MI) & Dual_EC_DRBG trapdoor (96/96 <=2^t) vs trapdoor-free L=64 streams (max |Z|=1.834) & W=16 Pollard rho (96/96, S_rho=2.253) + 63 Lean 4 theorems",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-eclcg-dualec-barrier",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.875,
+      "latest": 0.875,
+      "latest_derived": {},
+      "metric": "eclcg_l6_recovery_rate",
+      "points": [
+        {
+          "commit": "1664adaa6a2c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 24,
+          "record": "20261225T2016Z-prime-eclcg-dualec-barrier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55B EC-LCG LLL state recovery (24/24 at l=2,4; 21/24 at l=6 across 20..32b) vs translation-invariant ECDLP trajectory/S_3-diff LLL (32 curves 14..22b, max |Z|=0.664, 0.000000 alg. MI) & Dual_EC_DRBG trapdoor (96/96 <=2^t) vs trapdoor-free L=64 streams (max |Z|=1.834) & W=16 Pollard rho (96/96, S_rho=2.253) + 63 Lean 4 theorems",
+          "value": 0.875
+        }
+      ],
+      "problem": "ecdlp:prime-eclcg-dualec-barrier",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.2535,
+      "latest": 2.2535,
+      "latest_derived": {},
+      "metric": "pollard_rho_mean_s",
+      "points": [
+        {
+          "commit": "1664adaa6a2c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 96,
+          "record": "20261225T2016Z-prime-eclcg-dualec-barrier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55B EC-LCG LLL state recovery (24/24 at l=2,4; 21/24 at l=6 across 20..32b) vs translation-invariant ECDLP trajectory/S_3-diff LLL (32 curves 14..22b, max |Z|=0.664, 0.000000 alg. MI) & Dual_EC_DRBG trapdoor (96/96 <=2^t) vs trapdoor-free L=64 streams (max |Z|=1.834) & W=16 Pollard rho (96/96, S_rho=2.253) + 63 Lean 4 theorems",
+          "value": 2.2535
+        }
+      ],
+      "problem": "ecdlp:prime-eclcg-dualec-barrier",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 7.307,
+      "latest": 7.307,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "1664adaa6a2c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2016Z-prime-eclcg-dualec-barrier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 55B EC-LCG LLL state recovery (24/24 at l=2,4; 21/24 at l=6 across 20..32b) vs translation-invariant ECDLP trajectory/S_3-diff LLL (32 curves 14..22b, max |Z|=0.664, 0.000000 alg. MI) & Dual_EC_DRBG trapdoor (96/96 <=2^t) vs trapdoor-free L=64 streams (max |Z|=1.834) & W=16 Pollard rho (96/96, S_rho=2.253) + 63 Lean 4 theorems",
+          "value": 7.307
+        }
+      ],
+      "problem": "ecdlp:prime-eclcg-dualec-barrier",
       "unit": "wall_s"
     },
     {
