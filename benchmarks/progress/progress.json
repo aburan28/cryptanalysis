@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261223T0619Z-padic-valuation-jet-ramification-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,148 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "idea004_lift_invariant_nonzero_jets",
+      "points": [
+        {
+          "commit": "6a7018cc7d54",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 640,
+          "record": "20261223T0619Z-padic-valuation-jet-ramification-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (TRIPLE-PADIC-OBSTRUCTION-CONFIRMED-FLAT-VALUATION-JET-ANNIHILATION-FIBER-INVARIANCE): 10.139 s clean-tree run (720/720 exact IDEA-436 Hensel torsion lifts, 0/46,080 intermediate valuations, 0/47,520 GGM mismatches, D2 |Z|=0.6776, 24/24 anomalous recoveries; 0/640 nonzero IDEA-004 lift-invariant jets across h=1..4 vs 100% raw lift noise, 160/160 dual-number controls; 0/360 [p]-division and 0/2,560 [ell]-division IDEA-160 mismatches, 0.000000 bits MI vs 640/640 and 0.999937 bits Lubin-Tate controls; 480/480 verified cold 12b..20b solves, padic scaling exponent 0.9776 losing 274.43x in ops30 and 144.02x in wall time to W=16 Pollard rho at 20b) [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-ecdlp-padic-valuation-jet-ramification",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "idea160_functorial_fiber_mi_bits",
+      "points": [
+        {
+          "commit": "6a7018cc7d54",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 2920,
+          "record": "20261223T0619Z-padic-valuation-jet-ramification-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (TRIPLE-PADIC-OBSTRUCTION-CONFIRMED-FLAT-VALUATION-JET-ANNIHILATION-FIBER-INVARIANCE): 10.139 s clean-tree run (720/720 exact IDEA-436 Hensel torsion lifts, 0/46,080 intermediate valuations, 0/47,520 GGM mismatches, D2 |Z|=0.6776, 24/24 anomalous recoveries; 0/640 nonzero IDEA-004 lift-invariant jets across h=1..4 vs 100% raw lift noise, 160/160 dual-number controls; 0/360 [p]-division and 0/2,560 [ell]-division IDEA-160 mismatches, 0.000000 bits MI vs 640/640 and 0.999937 bits Lubin-Tate controls; 480/480 verified cold 12b..20b solves, padic scaling exponent 0.9776 losing 274.43x in ops30 and 144.02x in wall time to W=16 Pollard rho at 20b) [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-ecdlp-padic-valuation-jet-ramification",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "idea436_intermediate_valuations",
+      "points": [
+        {
+          "commit": "6a7018cc7d54",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 46080,
+          "record": "20261223T0619Z-padic-valuation-jet-ramification-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (TRIPLE-PADIC-OBSTRUCTION-CONFIRMED-FLAT-VALUATION-JET-ANNIHILATION-FIBER-INVARIANCE): 10.139 s clean-tree run (720/720 exact IDEA-436 Hensel torsion lifts, 0/46,080 intermediate valuations, 0/47,520 GGM mismatches, D2 |Z|=0.6776, 24/24 anomalous recoveries; 0/640 nonzero IDEA-004 lift-invariant jets across h=1..4 vs 100% raw lift noise, 160/160 dual-number controls; 0/360 [p]-division and 0/2,560 [ell]-division IDEA-160 mismatches, 0.000000 bits MI vs 640/640 and 0.999937 bits Lubin-Tate controls; 480/480 verified cold 12b..20b solves, padic scaling exponent 0.9776 losing 274.43x in ops30 and 144.02x in wall time to W=16 Pollard rho at 20b) [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-ecdlp-padic-valuation-jet-ramification",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 7455488.0,
+      "latest": 7455488.0,
+      "latest_derived": {
+        "value_over_reference": 274.431774
+      },
+      "metric": "p20b_padic_torsion_valuation_median_ops30",
+      "points": [
+        {
+          "commit": "6a7018cc7d54",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 274.431774
+          },
+          "n": 32,
+          "record": "20261223T0619Z-padic-valuation-jet-ramification-20261223",
+          "reference": 27167.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (TRIPLE-PADIC-OBSTRUCTION-CONFIRMED-FLAT-VALUATION-JET-ANNIHILATION-FIBER-INVARIANCE): 10.139 s clean-tree run (720/720 exact IDEA-436 Hensel torsion lifts, 0/46,080 intermediate valuations, 0/47,520 GGM mismatches, D2 |Z|=0.6776, 24/24 anomalous recoveries; 0/640 nonzero IDEA-004 lift-invariant jets across h=1..4 vs 100% raw lift noise, 160/160 dual-number controls; 0/360 [p]-division and 0/2,560 [ell]-division IDEA-160 mismatches, 0.000000 bits MI vs 640/640 and 0.999937 bits Lubin-Tate controls; 480/480 verified cold 12b..20b solves, padic scaling exponent 0.9776 losing 274.43x in ops30 and 144.02x in wall time to W=16 Pollard rho at 20b) [pcc:unverified]",
+          "value": 7455488.0
+        }
+      ],
+      "problem": "prime-ecdlp-padic-valuation-jet-ramification",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.977569,
+      "latest": 0.977569,
+      "latest_derived": {},
+      "metric": "padic_valuation_search_ops_exponent",
+      "points": [
+        {
+          "commit": "6a7018cc7d54",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 160,
+          "record": "20261223T0619Z-padic-valuation-jet-ramification-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (TRIPLE-PADIC-OBSTRUCTION-CONFIRMED-FLAT-VALUATION-JET-ANNIHILATION-FIBER-INVARIANCE): 10.139 s clean-tree run (720/720 exact IDEA-436 Hensel torsion lifts, 0/46,080 intermediate valuations, 0/47,520 GGM mismatches, D2 |Z|=0.6776, 24/24 anomalous recoveries; 0/640 nonzero IDEA-004 lift-invariant jets across h=1..4 vs 100% raw lift noise, 160/160 dual-number controls; 0/360 [p]-division and 0/2,560 [ell]-division IDEA-160 mismatches, 0.000000 bits MI vs 640/640 and 0.999937 bits Lubin-Tate controls; 480/480 verified cold 12b..20b solves, padic scaling exponent 0.9776 losing 274.43x in ops30 and 144.02x in wall time to W=16 Pollard rho at 20b) [pcc:unverified]",
+          "value": 0.977569
+        }
+      ],
+      "problem": "prime-ecdlp-padic-valuation-jet-ramification",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 10.139,
+      "latest": 10.139,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "6a7018cc7d54",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 480,
+          "record": "20261223T0619Z-padic-valuation-jet-ramification-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen falsifier NOT triggered (TRIPLE-PADIC-OBSTRUCTION-CONFIRMED-FLAT-VALUATION-JET-ANNIHILATION-FIBER-INVARIANCE): 10.139 s clean-tree run (720/720 exact IDEA-436 Hensel torsion lifts, 0/46,080 intermediate valuations, 0/47,520 GGM mismatches, D2 |Z|=0.6776, 24/24 anomalous recoveries; 0/640 nonzero IDEA-004 lift-invariant jets across h=1..4 vs 100% raw lift noise, 160/160 dual-number controls; 0/360 [p]-division and 0/2,560 [ell]-division IDEA-160 mismatches, 0.000000 bits MI vs 640/640 and 0.999937 bits Lubin-Tate controls; 480/480 verified cold 12b..20b solves, padic scaling exponent 0.9776 losing 274.43x in ops30 and 144.02x in wall time to W=16 Pollard rho at 20b) [pcc:unverified]",
+          "value": 10.139
+        }
+      ],
+      "problem": "prime-ecdlp-padic-valuation-jet-ramification",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

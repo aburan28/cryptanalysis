@@ -3,7 +3,7 @@ id: EXP-PADIC-VALUATION-JET-RAMIFICATION-001
 experiment_tag: PADIC-VALUATION-JET-RAMIFICATION-20261223
 version: 1
 title: "ECDLP-IDEA-436 Canonical Prime-to-p Torsion Lift Coordinate-Valuation Profile & GGM-Simulability Gate, ECDLP-IDEA-004 Order-h (h in {1..4}) Witt/Infinitesimal Deformation-Jet Cocycle Audit, and ECDLP-IDEA-160 Functorial Local Ramification & Division-Fiber Invariance vs BSGS & Pollard Rho (12..20-Bit Cold ECDLP)"
-status: active
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -187,3 +187,68 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: TRIPLE-PADIC-OBSTRUCTION-CONFIRMED-FLAT-VALUATION-JET-ANNIHILATION-FIBER-INVARIANCE
+  falsifier_triggered: false
+  commit_1_freeze_sha: 714014a7dbd015e7aa95c33e386aa9f2200c4bfe
+  commit_2_implement_sha: 6a7018cc7d545ca04754dcff54950bfabab0af71
+  measurements_file: research/prime_field_padic_valuation_jet_ramification_20261223/results/measurements.json
+  measurements_sha256: 912038bdafc96bf9f0264350ba9a533937bced2ebf333467aa2541575146e01a
+  benchrec_record: benchmarks/records/20261223T0619Z-padic-valuation-jet-ramification-20261223.json
+  otto_ledger: research/prime_field_padic_valuation_jet_ramification_20261223/otto_lab/ledger.jsonl
+  otto_entries: 20
+  lean_theorems: 32
+  lean_sorry_count: 0
+  summary_metrics:
+    elapsed_s: 10.139229
+    peak_rss_kb: 3728
+    idea436_ordinary_curves: 144
+    idea436_cells: 720
+    idea436_torsion_lift_failures: 0
+    idea436_kernel_perturb_failures: 0
+    idea436_total_probes: 47520
+    idea436_intermediate_valuations: 0
+    idea436_ggm_simulator_mismatches: 0
+    idea436_d2_parity_z_abs: 0.677644
+    idea436_d2_mi_bits: 0.000018
+    anomalous_1query_recoveries: 24
+    idea004_ordinary_curves: 160
+    idea004_cells: 640
+    idea004_total_triples: 6400
+    idea004_raw_lift_sensitive_cells: 640
+    idea004_raw_additivity_failed_cells: 640
+    idea004_lift_invariant_nonzero_jets: 0
+    idea004_lift_invariant_nonzero_triples: 0
+    idea004_dual_control_recoveries: 160
+    idea160_small_p_generators_tested: 360
+    idea160_small_p_newton_polygon_mismatches: 0
+    idea160_small_p_radical_ddf_mismatches: 0
+    idea160_ell_fibers_tested: 2560
+    idea160_ell_ddf_mismatches: 0
+    idea160_functorial_fiber_mi_bits: 0.0
+    idea160_lubin_tate_control_recoveries: 640
+    idea160_lubin_tate_mi_bits: 0.999937
+    e2e_verified_solves: 480
+    padic_valuation_search_ops_exponent: 0.977569
+    bsgs_plain_ops_exponent: 0.503070
+    cyclefree_pollard_rho_ops_exponent: 0.225943
+    p20b_padic_median_ops30: 7455488
+    p20b_bsgs_median_ops30: 48045
+    p20b_rho_median_ops30: 27167
+    p20b_padic_median_ms: 14.4740
+    p20b_bsgs_median_ms: 0.1739
+    p20b_rho_median_ms: 0.1005
+    e2e_20b_padic_over_rho_ops30: 274.4318
+    e2e_20b_padic_over_rho_wall_ms: 144.0199
+  note: >-
+    All deterministic gates and sweeps completed in 10.139 s (peak RSS 3,728 KiB) with 720/720 exact
+    IDEA-436 scalar-blind Hensel torsion lifts, 0/46,080 intermediate valuations and 0/47,520 GGM
+    simulator mismatches (D2 |Z| = 0.6776; 24/24 anomalous 1-query recoveries), 0/640 nonzero
+    lift-invariant IDEA-004 jets across h = 1..4 vs 100.0% raw lift noise (160/160 dual-number
+    controls), 0/360 [p]-division and 0/2,560 [ell]-division IDEA-160 mismatches (0.000000 bits
+    scalar MI vs 640/640 and 0.999937 bits on Lubin-Tate controls), and 480/480 verified cold
+    12b..20b ECDLP solves [pcc:unverified]. Frozen falsifier NOT triggered: at 20b (p = 1,048,583),
+    W=16 cyclefree_pollard_rho (27,167 ops30, 0.1005 ms) beats bsgs_plain (48,045 ops30, 0.1739 ms)
+    and beats padic_torsion_valuation_search (7,455,488 ops30, 14.4740 ms; scaling exponent 0.9776)
+    by 274.43x in median ops30 and 144.02x in median wall time [pcc:unverified].
