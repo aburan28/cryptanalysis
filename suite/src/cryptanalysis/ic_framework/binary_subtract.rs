@@ -26,6 +26,10 @@ pub struct BinarySubtractOracle {
     x_tests: u64,
     completed: u64,
     point_tests: u64,
+    /// `max(factor-base abscissa) + 1`, computed in `prepare` from the base's
+    /// `x_index` (the same map the per-point membership probe uses). A sum
+    /// abscissa at or above this is a guaranteed miss, so the probe is skipped.
+    abscissa_bound: u64,
 }
 
 impl Default for BinarySubtractOracle {
@@ -49,6 +53,7 @@ impl BinarySubtractOracle {
             x_tests: 0,
             completed: 0,
             point_tests: 0,
+            abscissa_bound: u64::MAX,
         }
     }
 }
@@ -130,6 +135,16 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
         self.x_tests = 0;
         self.completed = 0;
         self.point_tests = 0;
+        // Increment 9: abscissa bound from the base's x_index — the same map
+        // the per-point membership probe uses — so it is the source of truth
+        // even when a caller rebuilds the base (the test harness's `replace`
+        // updates x_index but not the derived abscissa_list). Computed once
+        // here so the per-point skip in `decompose` is a cheap unsigned compare.
+        self.abscissa_bound = fb
+            .x_index
+            .keys()
+            .max()
+            .map_or(u64::MAX, |&x| x.saturating_add(1));
         self.prepared = true;
         Ok(())
     }
@@ -169,6 +184,13 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
             "prepare must bind the current base"
         );
         let curve = ctx.group.0;
+        // Increment 9: skip the per-point membership probe for sum abscissae
+        // at or above the base's maximum abscissa + 1 (a guaranteed miss). The
+        // prefix-subspace base keeps every abscissa below 2^dimension, so nearly
+        // every probe here is a miss and the cheap unsigned compare replaces the
+        // fasthash+probe for almost all of them. The bound is computed in
+        // `prepare` from x_index (the probe's source of truth).
+        let abscissa_bound = self.abscissa_bound;
         for from in (0..self.minus.len()).step_by(self.block) {
             let to = (from + self.block).min(self.minus.len());
             self.sums.clear();
@@ -196,7 +218,7 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
                 let full = if self.lazy && !sum.infinity {
                     self.x_tests += 1;
                     counters.lookups += 1;
-                    if !fb.x_index.contains_key(&sum.x) {
+                    if sum.x >= abscissa_bound || !fb.x_index.contains_key(&sum.x) {
                         continue;
                     }
                     let slope = self.slopes[offset];

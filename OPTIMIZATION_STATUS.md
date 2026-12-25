@@ -375,6 +375,53 @@ rises ~1.4% as the documented cost of coarser early termination; algorithm,
 answer and verified replay unchanged). Ratchet: the in-memory IC pipeline is
 ~94% fewer instructions per run than increment 2 at the profiled size.
 
+## Increment 9 (2026-12-19): skip guaranteed-miss abscissa probes in the scan (PR #3105, stacked on increment 8 / PR #3104)
+
+**Question:** after increment 8 the top symbol is `BinarySubtractOracle::decompose`
+(~26%) — the per-point `fb.x_index.contains_key(&sum.x)` membership probe. The
+factor base is a 12-dimensional prefix subspace, so every base abscissa is
+< 2^12 = 4096, but the sum abscissa `sum.x` (of `target − P_i`) is effectively
+uniform over the 23-bit field: ~99.9% of the per-point probes are on abscissae
+that cannot be in the base.
+
+**Change:** compute `abscissa_bound = max(x_index key) + 1` once in `prepare`
+(from `x_index`, the same map the probe uses — the source of truth, so it stays
+correct even when a caller rebuilds the base without refreshing the derived
+`abscissa_list`), store it on the oracle, and in `decompose` skip the probe
+whenever `sum.x >= abscissa_bound` (a guaranteed miss). The cheap unsigned
+compare replaces the fasthash + probe for almost every point.
+
+**Measured (degree 23, same toolchain, 3 runs; baseline = increment 8 default
+block=128 without the skip):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 8 (block=128, no skip) | ~425M | 1.097e3 | true |
+| **increment 9 (+ abscissa-bound skip)** | **~359M (357M – 359M)** | 1.097e3 | true |
+| **reduction** | **~15.5%** | unchanged | |
+
+Cumulative from increment 2: ~7.68B → ~359M ≈ **95%**.
+
+**Correctness:** the skip is an exact short-circuit — `sum.x >= bound` implies
+`sum.x` is not an `x_index` key, so `contains_key` would return false anyway.
+The first attempt derived the bound from `abscissa_list`, which the test
+harness's `replace()` rebuilds `x_index` without refreshing, so two
+production_controls tests failed; computing it from `x_index` in `prepare`
+fixed them. 5 binary_subtract production_controls + 42 cli/ic_run + 156
+ic_framework tests pass; clippy-neutral (42 pre-existing `-D warnings`, 0 added,
+none in the changed file).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_framework/binary_subtract.rs` — `abscissa_bound`
+  field computed in `prepare` from `x_index`; the per-point membership probe is
+  skipped for `sum.x >= abscissa_bound`.
+
+**Class:** engineering (instructions fell ~15.5%; the scan's membership probes
+are now a cheap bound check for the ~99.9% that are guaranteed misses;
+algorithm, answer, S and verified replay unchanged). Ratchet: the in-memory IC
+pipeline is ~95% fewer instructions per run than increment 2 at the profiled
+size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
