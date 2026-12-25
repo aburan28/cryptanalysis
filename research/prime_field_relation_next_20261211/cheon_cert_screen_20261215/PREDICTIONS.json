@@ -1,0 +1,37 @@
+{
+  "schema": "cheon-cert-screen.predictions/v1",
+  "study_id": "CHEON-CERT-SCREEN-20261215",
+  "frozen_before_outcomes": true,
+  "hypothesis_under_test": {
+    "id": "cert-screen + third-prime (tail-screen successor)",
+    "statement_scope": "The rational tail's fixed certification cost can be replaced by a sound mod-prime Mazur screen for most cells, and a third dependency-screen prime moves the rejection rate toward a uniform cut. No claim about the original 32-pair corpus, which stays VLT1 ciphertext remotely."
+  },
+  "predictions": [
+    {
+      "id": "P1",
+      "prediction": "Continuity and losslessness: arm A (the frozen tail-screen configuration) equals the frozen tail-screen results row-for-row; arms B and C produce identical relation rows and target recovery sets to arm A on every prime.",
+      "falsifier": "Any row or recovery-set difference between arms, or any difference of arm A against the frozen tail-screen reference."
+    },
+    {
+      "id": "P2",
+      "prediction": "The screen fires: on cells where the dependency screen passed, the certification screen proves non-torsion on both points for at least 90% of cells.",
+      "falsifier": "A firing rate below 90% on any prime with at least one dependency-screen pass."
+    },
+    {
+      "id": "P3",
+      "prediction": "Tail reduction: arm B's rational tail is strictly below arm A's on every non-vacuous cell where the certification screen fired at least once; cells with zero firings have an equal tail.",
+      "falsifier": "Any cell with firings whose tail is not strictly reduced, or any cell without firings whose tail differs."
+    },
+    {
+      "id": "P4",
+      "prediction": "Third prime: arm C's cumulative rejection rate is at least arm A's on every cell and at least 60% on p=103 (the frozen two-prime screen reached 44.2% there).",
+      "falsifier": "Any cell where arm C's rejection rate is below arm A's, or p=103 below 60%."
+    },
+    {
+      "id": "P5",
+      "prediction": "Targets: identical recovery sets across arms A and B on every prime; every returned candidate coordinate-checked and correct.",
+      "falsifier": "Any recovery-set difference or invalid candidate."
+    }
+  ],
+  "decision": "The certification screen is adopted for the tail only if P1-P3 hold on every cell; the third prime is adopted for the uniform cut only if P4 holds. Any other outcome is a disclosed negative or invalid run. The screen changes certification cost, never relation output. Any incomplete run is inconclusive, not negative."
+}

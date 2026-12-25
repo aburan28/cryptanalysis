@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="315" viewBox="0 0 870 315">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="435" y="19" font-family="DejaVu Sans, sans-serif" font-size="11.0" font-weight="bold" fill="#0f172a" text-anchor="middle">PRIME-SIGNED-GAIN-GRAPH-CONSTRUCTOR-20261223: Known-Label Constructors, Zaslavsky Cycle Balance &amp; 2LP Rewire Null</text>
+<rect x="44" y="45" width="250" height="215" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="169.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e3a8a" text-anchor="middle">A. Known-Label E2E ECDLP Cost (ops30, log10)</text>
+<line x1="44" y1="260.0" x2="294" y2="260.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="40" y="262.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">10^3</text>
+<line x1="44" y1="217.0" x2="294" y2="217.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="40" y="219.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">10^4</text>
+<line x1="44" y1="174.0" x2="294" y2="174.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="40" y="176.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">10^5</text>
+<line x1="44" y1="131.0" x2="294" y2="131.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="40" y="133.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">10^6</text>
+<line x1="44" y1="88.0" x2="294" y2="88.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="40" y="90.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">10^7</text>
+<line x1="44" y1="45.0" x2="294" y2="45.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="40" y="47.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">10^8</text>
+<line x1="60.0" y1="45" x2="60.0" y2="260" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="60.0" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">12b</text>
+<line x1="114.5" y1="45" x2="114.5" y2="260" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="114.5" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">14b</text>
+<line x1="169.0" y1="45" x2="169.0" y2="260" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="169.0" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">16b</text>
+<line x1="223.5" y1="45" x2="223.5" y2="260" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="223.5" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">18b</text>
+<line x1="278.0" y1="45" x2="278.0" y2="260" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="278.0" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">20b</text>
+<text x="169.0" y="284" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#1e293b" text-anchor="middle">Prime Ladder (12b .. 20b)</text>
+<polyline fill="none" stroke="#b91c1c" stroke-width="1.8" points="60.0,169.5 114.5,154.3 169.0,130.8 223.5,103.6 278.0,72.5"/>
+<circle cx="60.0" cy="169.5" r="2.2" fill="#b91c1c"/>
+<circle cx="114.5" cy="154.3" r="2.2" fill="#b91c1c"/>
+<circle cx="169.0" cy="130.8" r="2.2" fill="#b91c1c"/>
+<circle cx="223.5" cy="103.6" r="2.2" fill="#b91c1c"/>
+<circle cx="278.0" cy="72.5" r="2.2" fill="#b91c1c"/>
+<rect x="49" y="48.0" width="154" height="9.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="52" y1="52.5" x2="64" y2="52.5" stroke="#b91c1c" stroke-width="1.8"/>
+<text x="68" y="55.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#0f172a">poly_tree H(Z) (23.0M @ 20b)</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2" points="60.0,185.1 114.5,180.8 169.0,176.6 223.5,171.3 278.0,162.9"/>
+<circle cx="60.0" cy="185.1" r="2.2" fill="#ea580c"/>
+<circle cx="114.5" cy="180.8" r="2.2" fill="#ea580c"/>
+<circle cx="169.0" cy="176.6" r="2.2" fill="#ea580c"/>
+<circle cx="223.5" cy="171.3" r="2.2" fill="#ea580c"/>
+<circle cx="278.0" cy="162.9" r="2.2" fill="#ea580c"/>
+<rect x="49" y="58.5" width="154" height="9.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="52" y1="63.0" x2="64" y2="63.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2"/>
+<text x="68" y="65.5" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#0f172a">hash_pair_dict (181k @ 20b)</text>
+<polyline fill="none" stroke="#7c3aed" stroke-width="1.8" points="60.0,203.9 114.5,199.9 169.0,188.5 223.5,180.9 278.0,165.1"/>
+<circle cx="60.0" cy="203.9" r="2.2" fill="#7c3aed"/>
+<circle cx="114.5" cy="199.9" r="2.2" fill="#7c3aed"/>
+<circle cx="169.0" cy="188.5" r="2.2" fill="#7c3aed"/>
+<circle cx="223.5" cy="180.9" r="2.2" fill="#7c3aed"/>
+<circle cx="278.0" cy="165.1" r="2.2" fill="#7c3aed"/>
+<rect x="49" y="69.0" width="154" height="9.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="52" y1="73.5" x2="64" y2="73.5" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="68" y="76.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#0f172a">cubic_prony_4seed (161k @ 20b)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,2" points="60.0,240.7 114.5,228.0 169.0,215.1 223.5,205.5 278.0,191.9"/>
+<circle cx="60.0" cy="240.7" r="2.2" fill="#2563eb"/>
+<circle cx="114.5" cy="228.0" r="2.2" fill="#2563eb"/>
+<circle cx="169.0" cy="215.1" r="2.2" fill="#2563eb"/>
+<circle cx="223.5" cy="205.5" r="2.2" fill="#2563eb"/>
+<circle cx="278.0" cy="191.9" r="2.2" fill="#2563eb"/>
+<rect x="49" y="79.5" width="154" height="9.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="52" y1="84.0" x2="64" y2="84.0" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,2"/>
+<text x="68" y="86.5" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#0f172a">multitarget_bsgs (38.4k @ 20b)</text>
+<polyline fill="none" stroke="#15803d" stroke-width="1.8" points="60.0,244.4 114.5,236.7 169.0,225.9 223.5,216.4 278.0,202.1"/>
+<circle cx="60.0" cy="244.4" r="2.2" fill="#15803d"/>
+<circle cx="114.5" cy="236.7" r="2.2" fill="#15803d"/>
+<circle cx="169.0" cy="225.9" r="2.2" fill="#15803d"/>
+<circle cx="223.5" cy="216.4" r="2.2" fill="#15803d"/>
+<circle cx="278.0" cy="202.1" r="2.2" fill="#15803d"/>
+<rect x="49" y="90.0" width="154" height="9.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="52" y1="94.5" x2="64" y2="94.5" stroke="#15803d" stroke-width="1.8"/>
+<text x="68" y="97.0" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#0f172a">pollard_rho W=16 (22.2k @ 20b)</text>
+<rect x="330" y="45" width="250" height="215" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="455.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e3a8a" text-anchor="middle">B. Zaslavsky Cycle Imbalance Rate (48 Curves)</text>
+<line x1="330" y1="260.0" x2="580" y2="260.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="326" y="262.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">0%</text>
+<line x1="330" y1="210.2" x2="580" y2="210.2" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="326" y="212.8" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">25%</text>
+<line x1="330" y1="160.5" x2="580" y2="160.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="326" y="163.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">50%</text>
+<line x1="330" y1="110.8" x2="580" y2="110.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="326" y="113.2" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">75%</text>
+<line x1="330" y1="61.0" x2="580" y2="61.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="326" y="63.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">100%</text>
+<rect x="338.8" y="258.5" width="10" height="1.5" fill="#15803d" opacity="0.86"/>
+<rect x="351.8" y="258.5" width="10" height="1.5" fill="#15803d" opacity="0.90"/>
+<text x="350.8" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#1e293b" text-anchor="middle">Scalar</text>
+<text x="350.8" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#475569" text-anchor="middle">Ctrl</text>
+<rect x="380.5" y="61.0" width="10" height="199.0" fill="#2563eb" opacity="0.86"/>
+<rect x="393.5" y="61.0" width="10" height="199.0" fill="#b91c1c" opacity="0.90"/>
+<text x="392.5" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#1e293b" text-anchor="middle">Chord</text>
+<text x="392.5" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#475569" text-anchor="middle">Slope</text>
+<rect x="422.2" y="61.2" width="10" height="198.8" fill="#2563eb" opacity="0.86"/>
+<rect x="435.2" y="61.0" width="10" height="199.0" fill="#b91c1c" opacity="0.90"/>
+<text x="434.2" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#1e293b" text-anchor="middle">Miller</text>
+<text x="434.2" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#475569" text-anchor="middle">Ratio</text>
+<rect x="463.8" y="258.5" width="10" height="1.5" fill="#15803d" opacity="0.86"/>
+<rect x="476.8" y="61.0" width="10" height="199.0" fill="#b91c1c" opacity="0.90"/>
+<text x="475.8" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#1e293b" text-anchor="middle">x(v-u)</text>
+<text x="475.8" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#475569" text-anchor="middle">Step</text>
+<rect x="505.5" y="61.2" width="10" height="198.8" fill="#2563eb" opacity="0.86"/>
+<rect x="518.5" y="61.0" width="10" height="199.0" fill="#b91c1c" opacity="0.90"/>
+<text x="517.5" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#1e293b" text-anchor="middle">Semaev</text>
+<text x="517.5" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#475569" text-anchor="middle">S_3</text>
+<rect x="547.2" y="61.0" width="10" height="199.0" fill="#2563eb" opacity="0.86"/>
+<rect x="560.2" y="61.0" width="10" height="199.0" fill="#b91c1c" opacity="0.90"/>
+<text x="559.2" y="271" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#1e293b" text-anchor="middle">PGL_2</text>
+<text x="559.2" y="279" font-family="DejaVu Sans, sans-serif" font-size="6.1" fill="#475569" text-anchor="middle">Mobius</text>
+<rect x="338" y="50" width="184" height="23" fill="#ffffff" fill-opacity="0.90" stroke="#e2e8f0" stroke-width="0.6"/>
+<rect x="342" y="54" width="8" height="6" fill="#2563eb"/>
+<text x="354" y="59" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#0f172a">Commuting diamonds (x(v-u): 0%)</text>
+<rect x="342" y="63" width="8" height="6" fill="#b91c1c"/>
+<text x="354" y="68" font-family="DejaVu Sans, sans-serif" font-size="6.4" fill="#0f172a">Relation cycles (5/5 coord: 100%)</text>
+<rect x="616" y="45" width="238" height="215" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="735.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#1e3a8a" text-anchor="middle">C. 2LP Cycle Rank vs Rewire Null (delta)</text>
+<line x1="616" y1="260.0" x2="854" y2="260.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="612" y="262.5" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">0</text>
+<line x1="616" y1="215.9" x2="854" y2="215.9" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="612" y="218.4" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">25</text>
+<line x1="616" y1="171.7" x2="854" y2="171.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="612" y="174.2" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">50</text>
+<line x1="616" y1="127.6" x2="854" y2="127.6" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="612" y="130.1" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">75</text>
+<line x1="616" y1="83.5" x2="854" y2="83.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="612" y="86.0" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#475569" text-anchor="end">100</text>
+<line x1="656.9" y1="45" x2="656.9" y2="260" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="659.9" y="83" font-family="DejaVu Sans, sans-serif" font-size="6.2" fill="#dc2626">delta=1/4</text>
+<text x="647.4" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">0.20</text>
+<text x="722.9" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">0.60</text>
+<text x="817.1" y="272" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#475569" text-anchor="middle">1.10</text>
+<text x="735.0" y="284" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#1e293b" text-anchor="middle">2LP Edge Density delta = |E_2LP| / |L|</text>
+<polyline fill="none" stroke="#0f172a" stroke-width="1.9" points="647.4,260.0 722.9,254.0 817.1,76.2"/>
+<polyline fill="none" stroke="#15803d" stroke-width="1.7" stroke-dasharray="4,2" points="647.4,259.9 722.9,253.3 817.1,78.0"/>
+<circle cx="647.4" cy="260.0" r="2.5" fill="#0f172a"/>
+<circle cx="722.9" cy="254.0" r="2.5" fill="#0f172a"/>
+<circle cx="817.1" cy="76.2" r="2.5" fill="#0f172a"/>
+<line x1="624" y1="53" x2="636" y2="53" stroke="#0f172a" stroke-width="1.9"/>
+<text x="640" y="55.3" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#0f172a">22b Elliptic 2LP (z=+0.37 @ 0.60)</text>
+<line x1="624" y1="62.5" x2="636" y2="62.5" stroke="#15803d" stroke-width="1.7" stroke-dasharray="4,2"/>
+<text x="640" y="64.8" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#475569">22b Config-Model Rewire Null</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.9" points="647.4,260.0 722.9,255.8 817.1,152.5"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="1.7" stroke-dasharray="4,2" points="647.4,259.9 722.9,255.4 817.1,151.5"/>
+<circle cx="647.4" cy="260.0" r="2.5" fill="#2563eb"/>
+<circle cx="722.9" cy="255.8" r="2.5" fill="#2563eb"/>
+<circle cx="817.1" cy="152.5" r="2.5" fill="#2563eb"/>
+<line x1="624" y1="74" x2="636" y2="74" stroke="#2563eb" stroke-width="1.9"/>
+<text x="640" y="76.3" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#0f172a">20b Elliptic 2LP (z=+0.37 @ 0.60)</text>
+<line x1="624" y1="83.5" x2="636" y2="83.5" stroke="#ea580c" stroke-width="1.7" stroke-dasharray="4,2"/>
+<text x="640" y="85.8" font-family="DejaVu Sans, sans-serif" font-size="6.3" fill="#475569">20b Config-Model Rewire Null</text>
+</svg>

@@ -1,0 +1,7 @@
+C155 subgroup, 155 bits; Mod192 vs ModWide
+commit 6f574c20a, one 4-core x86-64 container, rustc 1.97.0, seeds 900+fb
+cargo test --release --lib mod192_vs_modwide_bench -- --ignored --nocapture
+
+fb   400 [elimination] mulmods        51734  Mod192   0.005s  ModWide   0.007s  speedup 1.33x
+fb  3000 [wiedemann dim 779] mulmods     77754810  Mod192   1.045s  ModWide   2.434s  speedup 2.33x
+fb  8000 [wiedemann dim 1965] mulmods    565831968  Mod192   5.270s  ModWide  12.396s  speedup 2.35x
