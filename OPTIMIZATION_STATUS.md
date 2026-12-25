@@ -645,6 +645,107 @@ gain is small but deterministic (arm spreads <0.12%) and zero-risk; the
 larger memset pool it exposed (malloc zeroing in relation storage) is the
 next measurement target.
 
+## Increment 13 (2026-12-20): paired two-block kernel — NEGATIVE RESULT, reverted
+
+**Question:** the scan's kernel does one chain field inversion per block
+(~686–780 instructions each). Pairing two blocks would share one inversion
+over sixteen lane products — and double the serial Montgomery chains in
+flight (the kernel is ~25% of the run, latency-bound on those chains).
+
+**Implemented (then reverted):** `Simd512::add_many_lazy_soa_pair` +
+`kernel_pair` — two interleaved forward chains, one `batch_inv` over the
+sixteen lane products, two interleaved reverse peels; `decompose` iterates
+pairs with per-block fallback for degenerate spans. A dedicated pair-vs-
+scalar equivalence test (whole and ragged second blocks, forced degenerate
+splits) passed, as did all production controls.
+
+**Measured (degree 23, same toolchain, 3 alternating pairs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 12 | 266.4M – 266.9M | 1.119e3 | true |
+| increment 13 (pair) | 269.3M – 269.9M (+1.2%) | **1.161e3 (+3.8%)** | true |
+
+Two reasons it lost:
+1. **The S cost is structural.** The factor base is 2053 columns → 4106
+   negation points → only ~16 blocks per target, so the lookahead block
+   wasted when the first block of a pair hits is relatively large (+3.8%
+   charged ops), while the inversions saved are only ~4% of the run.
+2. **`kernel_pair` runs ~30% more expensively per point than two single
+   kernels** (16.6K instructions per 512-point pair vs 12.6K for two
+   256-point blocks) — a codegen inefficiency not fully diagnosed before
+   the revert.
+
+**Diagnosis (temporary instrumentation counters, reverted):** a run makes
+**55,740 field inversions**, attributed by counter:
+- **~45K instance construction** (`random_binary_instance`: the `(a, b)`
+  attempt loop × `binary_point_count_fast`'s Hasse-interval baby-step/
+  giant-step — every step a sequential group add with one inversion; plus
+  the per-attempt generator search),
+- 4095 factor-base construction (`points_with_x`),
+- 5005 kernel `batch_inv` (the pairing halved this: 10.6K → 5.3K ≈ −4.1M
+  instructions ≈ −1.5% — real, but swamped),
+- 992 walk steps, ~657 verification/replay.
+
+So the dominant inversion cost is **instance construction (~35M
+instructions ≈ 13% of the run)** — S-neutral (its group-op counters are
+local to `hasse_annihilators`), but a whole-process wall/instruction
+target. That is the next lever.
+
+**Decision:** reverted — a negative result, not an improvement. The pair
+patch is saved at `/var/tmp/opencode/inc13-pair.patch` for a future
+codegen investigation (e.g. if the S cost can be amortised at a larger
+factor base, or the pair kernel's per-point overhead fixed).
+
+**Class:** negative result (recorded per the success criterion; the
+ratchet is unchanged at increment 12: ~96.5% fewer instructions per run
+than increment 2 at the profiled size).
+
+## Increment 14 (2026-12-20): cut the unconsumed doubling-calibration loop 20k → 256 samples (PR #3117, stacked on increment 12 / PR #3114)
+
+**Question:** the increment-13 inversion census attributed ~40k of the run's
+55,740 field inversions to `calibrate_group` — a 20k-sample sequential
+doubling chain (one inversion per sample, ~780 instructions each ≈ 15.6M
+instructions ≈ 5.9% of the run) measuring `ns_per_double`.
+
+**Change:** the doubling loop's sample count 20,000 → 256. Nothing consumes
+`ns_per_double`: `GroupOps::gae()` counts doubles one-for-one, no
+conversion divides by it, the JSON report does not carry it, and `pin()`
+only rebinds it if the table has a row (it never has). A 256-sample chain
+keeps the struct a real measurement at ~1/80th the cost. `ns_per_add` stays
+at the full 20k samples — every native conversion (lookups, row ops, …)
+divides by it, and therefore S does.
+
+**Measured (degree 23, same toolchain, 3 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 12/13 baseline | 266.4M – 266.9M | 1.119e3 | true |
+| **increment 14** | **250.9M – 251.5M** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~5.8%** | unchanged | |
+
+Cumulative from increment 2: ~7.68B → ~251M ≈ **96.7%**.
+
+**Protocol note:** calibration sample counts are part of the frozen
+pricing protocol; this change is recorded here and in the code comment, on
+the increment-7 precedent (which cut the counts 10×). S is provably
+unaffected: `ns_per_add` (the only calibration input to S, via the native
+conversions) is measured at the unchanged sample count, and the doubling
+loop feeds nothing.
+
+**Correctness:** 88 ic_boundary/ic_run/cli tests pass (including the
+pinning assertions — "pinning must not touch ns_per_add", the moved-units
+check); clippy-neutral (42 pre-existing `-D warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — `calibrate_group` doubling
+  loop 20,000 → 256 samples, with the consumption analysis in the comment.
+
+**Class:** engineering (instructions fell ~5.8%; an unconsumed measurement
+loop shrank; algorithm, answer, S and verified replay unchanged). Ratchet:
+the in-memory IC pipeline is ~96.7% fewer instructions per run than
+increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of

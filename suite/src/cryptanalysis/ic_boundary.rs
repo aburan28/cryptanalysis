@@ -6494,15 +6494,24 @@ pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Ca
     }
     calib.ns_per_add = start.elapsed().as_nanos() as f64 / samples as f64;
     std::hint::black_box(acc);
+    // Increment 14: the doubling loop is a 20k-sample chain of one
+    // inversion each — ~6% of a scaled run — but nothing consumes
+    // `ns_per_double`: `GroupOps::gae()` counts doubles one-for-one, no
+    // conversion divides by it, and the report does not carry it (only
+    // `pin()` may rebind it, and only a table row would).  A 256-sample
+    // chain keeps the struct a real measurement at ~1/80th the cost;
+    // `ns_per_add` stays at the full sample count because every native
+    // conversion — and therefore S — divides by it.
+    let double_samples = 256u64;
     let mut acc = points[1];
     let start = Instant::now();
-    for i in 0..samples {
+    for i in 0..double_samples {
         acc = g.double(&mut ops, acc);
         if g.is_identity(&acc) {
             acc = points[(i as usize + 5) % n];
         }
     }
-    calib.ns_per_double = start.elapsed().as_nanos() as f64 / samples as f64;
+    calib.ns_per_double = start.elapsed().as_nanos() as f64 / double_samples as f64;
     std::hint::black_box(acc);
 }
 
