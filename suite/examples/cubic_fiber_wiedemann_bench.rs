@@ -3,6 +3,10 @@
 //!
 //! Reads `research/cuberoot_wiedemann_la_20261221/SEEDS.json` and writes
 //! compact results to `research/cuberoot_wiedemann_la_20261221/results-summary.json`.
+//!
+//! Records exact Wiedemann round/attempt counts, `nnz / R` row weights, zero
+//! inversion double-counting (`la_muls` only), and exact per-curve threshold
+//! win counts (`< 0.65`, `< 0.75`, `< 1.0`).
 
 use cryptanalysis_suite::cryptanalysis::cubic_fiber_cuberoot_ic::{
     cube_root_target_m, eval_point_split, generate_ordinary_prime_curve, AffinePt, FactorBaseMode,
@@ -46,6 +50,11 @@ struct ArmMetrics {
     u_unknowns: usize,
     peak_table_entries: usize,
     probes_tried: u64,
+    wiedemann_rounds: usize,
+    wiedemann_attempts: usize,
+    final_rows: usize,
+    final_nnz: usize,
+    mean_row_weight: f64,
     fb_build_muls: u64,
     pair_table_muls: u64,
     rel_collect_muls: u64,
@@ -63,6 +72,8 @@ struct RatioStats {
     min: f64,
     max: f64,
     wins_below_1: usize,
+    wins_below_075: usize,
+    wins_below_065: usize,
     total: usize,
 }
 
@@ -73,6 +84,12 @@ struct RungSummary {
     mean_m_fiber: f64,
     mean_u_fiber: f64,
     mean_u_tree: f64,
+    mean_rounds_fiber: f64,
+    mean_rounds_tree: f64,
+    mean_rounds_std_m: f64,
+    mean_row_wt_fiber: f64,
+    mean_row_wt_tree: f64,
+    mean_row_wt_std_m: f64,
     gmean_fiber_la: f64,
     gmean_tree_la: f64,
     gmean_std_m_la: f64,
@@ -96,6 +113,7 @@ struct AdaptiveCRow {
     c: f64,
     mean_m: f64,
     mean_u: f64,
+    mean_rounds: f64,
     mean_peak_table: f64,
     gmean_cold_muls: f64,
     gmean_rel_muls: f64,
@@ -126,12 +144,13 @@ fn gmean(vals: &[f64]) -> f64 {
 fn ratio_stats(vals: &[f64]) -> RatioStats {
     let min = vals.iter().copied().fold(f64::INFINITY, f64::min);
     let max = vals.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-    let wins_below_1 = vals.iter().filter(|&&v| v < 1.0).count();
     RatioStats {
         gmean: gmean(vals),
         min,
         max,
-        wins_below_1,
+        wins_below_1: vals.iter().filter(|&&v| v < 1.0).count(),
+        wins_below_075: vals.iter().filter(|&&v| v < 0.75).count(),
+        wins_below_065: vals.iter().filter(|&&v| v < 0.65).count(),
         total: vals.len(),
     }
 }
@@ -176,7 +195,7 @@ fn run_arm(
     w_seed: u64,
     targets: &[(u64, u64, u64)],
 ) -> ArmMetrics {
-    let prep = prepare_cube_ic_wiedemann(
+    let (prep, diag) = prepare_cube_ic_wiedemann(
         curve, mode, target_m, oversample, fb_seed, probe_seed, w_seed,
     )
     .unwrap_or_else(|e| panic!("prepare_cube_ic_wiedemann({mode:?}, M={target_m}) failed: {e}"));
@@ -188,26 +207,38 @@ fn run_arm(
         let out = eval_point_split(&prep, qx, qy, probe_seed.wrapping_add(100_000 + idx as u64))
             .unwrap_or_else(|| panic!("eval_point failed for {mode:?} target {idx}"));
         assert_eq!(out.scalar, secret_d);
-        desc_sum += out.descent_ops.total_work_muls();
-        ver_sum += out.verify_ops.total_work_muls();
+        desc_sum += out.descent_ops.mul_total();
+        ver_sum += out.verify_ops.mul_total();
     }
     let nt = targets.len() as f64;
-    let off_tot = rep.total_offline_ledger();
-    let offline_work_muls = off_tot.total_work_muls();
+    let fb_build_muls = rep.fb_build.mul_total();
+    let pair_table_muls = rep.pair_table.mul_total();
+    let rel_collect_muls = rep.rel_collect.mul_total();
+    // Exact zero-double-counting LA muls (inv_r already charges its pow_r muls into la_muls).
+    let la_muls = rep.linear_algebra.la_muls;
+    let la_cert_muls = rep.linear_algebra.mul_total();
+    let offline_work_muls =
+        fb_build_muls + pair_table_muls + rel_collect_muls + la_muls + la_cert_muls;
     let mean_online_descent_muls = desc_sum as f64 / nt;
     let mean_online_verify_muls = ver_sum as f64 / nt;
-    let cold_work_muls = offline_work_muls as f64 + mean_online_descent_muls + mean_online_verify_muls;
+    let cold_work_muls =
+        offline_work_muls as f64 + mean_online_descent_muls + mean_online_verify_muls;
 
     ArmMetrics {
         m_points: rep.m_points,
         u_unknowns: rep.u_unknowns,
         peak_table_entries: rep.peak_table_entries,
         probes_tried: rep.probes_tried,
-        fb_build_muls: rep.fb_build.mul_total(),
-        pair_table_muls: rep.pair_table.mul_total(),
-        rel_collect_muls: rep.rel_collect.mul_total(),
-        la_muls: rep.linear_algebra.la_muls + rep.linear_algebra.la_invs,
-        la_cert_muls: rep.linear_algebra.mul_total(),
+        wiedemann_rounds: diag.rounds,
+        wiedemann_attempts: diag.total_attempts,
+        final_rows: diag.final_rows,
+        final_nnz: diag.final_nnz,
+        mean_row_weight: diag.final_nnz as f64 / diag.final_rows.max(1) as f64,
+        fb_build_muls,
+        pair_table_muls,
+        rel_collect_muls,
+        la_muls,
+        la_cert_muls,
         offline_work_muls,
         mean_online_descent_muls,
         mean_online_verify_muls,
@@ -227,6 +258,12 @@ fn main() {
         let mut m_f = Vec::new();
         let mut u_f = Vec::new();
         let mut u_t = Vec::new();
+        let mut rds_f = Vec::new();
+        let mut rds_t = Vec::new();
+        let mut rds_sm = Vec::new();
+        let mut wt_f = Vec::new();
+        let mut wt_t = Vec::new();
+        let mut wt_sm = Vec::new();
         let mut f_la = Vec::new();
         let mut t_la = Vec::new();
         let mut sm_la = Vec::new();
@@ -293,7 +330,6 @@ fn main() {
                 w_seed,
                 &targets,
             );
-            // Matched-M baseline: StandardCube3IC with M_std == M_fiber
             let arm_sm = run_arm(
                 &curve,
                 FactorBaseMode::Standard,
@@ -304,7 +340,6 @@ fn main() {
                 w_seed,
                 &targets,
             );
-            // Matched-U baseline: StandardCube3IC with M_std == U_fiber
             let arm_su = run_arm(
                 &curve,
                 FactorBaseMode::Standard,
@@ -320,6 +355,12 @@ fn main() {
             m_f.push(arm_f.m_points as f64);
             u_f.push(arm_f.u_unknowns as f64);
             u_t.push(arm_t.u_unknowns as f64);
+            rds_f.push(arm_f.wiedemann_rounds as f64);
+            rds_t.push(arm_t.wiedemann_rounds as f64);
+            rds_sm.push(arm_sm.wiedemann_rounds as f64);
+            wt_f.push(arm_f.mean_row_weight);
+            wt_t.push(arm_t.mean_row_weight);
+            wt_sm.push(arm_sm.mean_row_weight);
             f_la.push(arm_f.la_muls as f64);
             t_la.push(arm_t.la_muls as f64);
             sm_la.push(arm_sm.la_muls as f64);
@@ -345,6 +386,12 @@ fn main() {
             mean_m_fiber: m_f.iter().sum::<f64>() / nc,
             mean_u_fiber: u_f.iter().sum::<f64>() / nc,
             mean_u_tree: u_t.iter().sum::<f64>() / nc,
+            mean_rounds_fiber: rds_f.iter().sum::<f64>() / nc,
+            mean_rounds_tree: rds_t.iter().sum::<f64>() / nc,
+            mean_rounds_std_m: rds_sm.iter().sum::<f64>() / nc,
+            mean_row_wt_fiber: wt_f.iter().sum::<f64>() / nc,
+            mean_row_wt_tree: wt_t.iter().sum::<f64>() / nc,
+            mean_row_wt_std_m: wt_sm.iter().sum::<f64>() / nc,
             gmean_fiber_la: gmean(&f_la),
             gmean_tree_la: gmean(&t_la),
             gmean_std_m_la: gmean(&sm_la),
@@ -362,26 +409,29 @@ fn main() {
             fiber_vs_std_u_rel: ratio_stats(&r_f_su_rel),
         };
         eprintln!(
-            "[WIEDEMANN b={:2}] F/StdM LA={:.3}({}/{}) Cold={:.3}({}/{}) | T/StdM LA={:.3}({}/{}) Cold={:.3}({}/{}) | F/StdU Cold={:.3}({}/{}) Rel={:.3}({}/{})",
+            "[WIEDEMANN b={:2}] M={:.2} U={:.1}/{:.1} rds={:.2}/{:.2}/{:.2} wt={:.2}/{:.2}/{:.2} | F/StdM LA={:.3}[{:.3},{:.3}](<0.75:{}/4) Cold={:.3} | T/StdM LA={:.3}[{:.3},{:.3}](<0.65:{}/4) Cold={:.3} | F/StdU Cold={:.3} Rel={:.3}",
             rs.bits,
+            rs.mean_m_fiber,
+            rs.mean_u_fiber,
+            rs.mean_u_tree,
+            rs.mean_rounds_fiber,
+            rs.mean_rounds_tree,
+            rs.mean_rounds_std_m,
+            rs.mean_row_wt_fiber,
+            rs.mean_row_wt_tree,
+            rs.mean_row_wt_std_m,
             rs.fiber_vs_std_m_la.gmean,
-            rs.fiber_vs_std_m_la.wins_below_1,
-            rs.fiber_vs_std_m_la.total,
+            rs.fiber_vs_std_m_la.min,
+            rs.fiber_vs_std_m_la.max,
+            rs.fiber_vs_std_m_la.wins_below_075,
             rs.fiber_vs_std_m_cold.gmean,
-            rs.fiber_vs_std_m_cold.wins_below_1,
-            rs.fiber_vs_std_m_cold.total,
             rs.tree_vs_std_m_la.gmean,
-            rs.tree_vs_std_m_la.wins_below_1,
-            rs.tree_vs_std_m_la.total,
+            rs.tree_vs_std_m_la.min,
+            rs.tree_vs_std_m_la.max,
+            rs.tree_vs_std_m_la.wins_below_065,
             rs.tree_vs_std_m_cold.gmean,
-            rs.tree_vs_std_m_cold.wins_below_1,
-            rs.tree_vs_std_m_cold.total,
             rs.fiber_vs_std_u_cold.gmean,
-            rs.fiber_vs_std_u_cold.wins_below_1,
-            rs.fiber_vs_std_u_cold.total,
             rs.fiber_vs_std_u_rel.gmean,
-            rs.fiber_vs_std_u_rel.wins_below_1,
-            rs.fiber_vs_std_u_rel.total,
         );
         rung_summaries.push(rs);
     }
@@ -416,13 +466,13 @@ fn main() {
         );
     }
 
-    // Adaptive-c Pareto sweep for CubicFiberIC
     let ac = &seeds.adaptive_c_sweep;
     let mut adaptive_c_rows = Vec::new();
     for &bits in &ac.bit_rungs {
         for &c_val in &ac.c_values {
             let mut ms = Vec::new();
             let mut us = Vec::new();
+            let mut rds = Vec::new();
             let mut peaks = Vec::new();
             let mut colds = Vec::new();
             let mut rels = Vec::new();
@@ -461,6 +511,7 @@ fn main() {
                 );
                 ms.push(arm.m_points as f64);
                 us.push(arm.u_unknowns as f64);
+                rds.push(arm.wiedemann_rounds as f64);
                 peaks.push(arm.peak_table_entries as f64);
                 colds.push(arm.cold_work_muls);
                 rels.push(arm.rel_collect_muls as f64);
@@ -473,6 +524,7 @@ fn main() {
                 c: c_val,
                 mean_m: ms.iter().sum::<f64>() / nc,
                 mean_u: us.iter().sum::<f64>() / nc,
+                mean_rounds: rds.iter().sum::<f64>() / nc,
                 mean_peak_table: peaks.iter().sum::<f64>() / nc,
                 gmean_cold_muls: gmean(&colds),
                 gmean_rel_muls: gmean(&rels),
@@ -480,11 +532,12 @@ fn main() {
                 gmean_online_descent_muls: gmean(&descs),
             };
             eprintln!(
-                "[ADAPT-C b={:2} c={:.1}] M={:5.1} U={:5.1} peak={:7.0} cold={:9.0} rel={:8.0} la={:8.0} desc={:5.0}",
+                "[ADAPT-C b={:2} c={:.1}] M={:5.1} U={:5.1} rds={:.2} peak={:7.0} cold={:9.0} rel={:8.0} la={:8.0} desc={:5.0}",
                 row.bits,
                 row.c,
                 row.mean_m,
                 row.mean_u,
+                row.mean_rounds,
                 row.mean_peak_table,
                 row.gmean_cold_muls,
                 row.gmean_rel_muls,
