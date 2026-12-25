@@ -3,8 +3,9 @@ use std::fs;
 
 use cryptanalysis_suite::cryptanalysis::quasilinear_relations::{
     batch_invert, build_disjoint_pool, generate_instance, record_s3_trace, s3_coefficients,
-    s3_on_curve_trace, scalar_inverse, solve_sge_wiedemann, Arm, FactorBase, LinearAlgebraStats,
-    PublicInstance, Relation,
+    s3_on_curve_trace, scalar_inverse, solve_sge_wiedemann, verify_relation_capped, Arm,
+    FactorBase, LinearAlgebraError, LinearAlgebraStats, PublicInstance, Relation, Work,
+    DEFAULT_WORK_CAP,
 };
 use cryptanalysis_suite::cryptanalysis::residual_walk;
 use serde::{Deserialize, Serialize};
@@ -24,6 +25,11 @@ struct Report {
     trace_muls_per_trial: Option<f64>,
     eligible_sub_rho: bool,
     complete: bool,
+    status: String,
+    cap: u64,
+    cap_exceeded: bool,
+    candidate_generation_defect: bool,
+    la_status: String,
     rank: usize,
     indep_rank: usize,
     independent: usize,
@@ -34,18 +40,129 @@ struct Report {
     raw_hits: u64,
     quadratics: u64,
     split_discriminants: u64,
+    root_tests: u64,
+    root_base_memberships: u64,
+    pool_root_memberships: u64,
+    full_relations: u64,
+    full_independent: u64,
+    pool_cycle_relations: u64,
+    pool_cycle_independent: u64,
+    multipoint_comparisons: u64,
+    multipoint_mismatches: u64,
+    identity_control_pass: bool,
     pool_accepted: u64,
     pool_occupancy: usize,
+    pool_components: usize,
+    pool_cycle_rank: u64,
+    pool_trivial_collisions: u64,
+    pool_nontrivial_collisions: u64,
     collection_work: u64,
     la_work: u64,
     linear_algebra: Option<LinearAlgebraStats>,
     total_work: u64,
+    independent_replay_work: u64,
+    factor_base_reconstruction_work: u64,
+    final_target_replay_work: u64,
     rho_work: u64,
     rho_correct: bool,
     ratio_vs_rho: Option<f64>,
     work: cryptanalysis_suite::cryptanalysis::quasilinear_relations::OperationCounts,
     relations: Vec<Relation>,
     replay: ReplayOutcome,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum RelationOrigin {
+    Pair,
+    Full,
+    Pool,
+}
+
+#[derive(Clone, Debug, Default, Serialize)]
+struct PoolStats {
+    accepted: u64,
+    occupancy: usize,
+    components: usize,
+    cycle_rank: u64,
+    trivial_collisions: u64,
+    nontrivial_collisions: u64,
+}
+
+#[derive(Clone, Debug, Hash, PartialEq, Eq)]
+enum PoolNode {
+    Base(usize),
+    Residual(residual_walk::Pt),
+}
+
+#[derive(Debug)]
+struct PoolTracker {
+    partials: HashMap<residual_walk::Pt, Relation>,
+    nodes: HashMap<PoolNode, usize>,
+    parent: Vec<usize>,
+    stats: PoolStats,
+}
+
+impl PoolTracker {
+    fn new() -> Self {
+        Self {
+            partials: HashMap::new(),
+            nodes: HashMap::new(),
+            parent: Vec::new(),
+            stats: PoolStats::default(),
+        }
+    }
+
+    fn node(&mut self, work: &Work, node: PoolNode) -> usize {
+        work.probe();
+        if let Some(&index) = self.nodes.get(&node) {
+            return index;
+        }
+        let index = self.parent.len();
+        self.parent.push(index);
+        self.nodes.insert(node, index);
+        self.stats.components += 1;
+        index
+    }
+
+    fn root(&mut self, mut index: usize) -> usize {
+        while self.parent[index] != index {
+            index = self.parent[index];
+        }
+        index
+    }
+
+    fn insert(
+        &mut self,
+        work: &Work,
+        r: u64,
+        base_index: usize,
+        residual: residual_walk::Pt,
+        relation: Relation,
+    ) -> Option<Relation> {
+        let base = self.node(work, PoolNode::Base(base_index));
+        let residual_node = self.node(work, PoolNode::Residual(residual));
+        let base_root = self.root(base);
+        let residual_root = self.root(residual_node);
+        work.filter();
+        if base_root != residual_root {
+            self.parent[base_root] = residual_root;
+            self.stats.components -= 1;
+        }
+        self.stats.accepted += 1;
+        work.probe();
+        let previous = self.partials.insert(residual, relation.clone());
+        self.stats.occupancy = self.partials.len();
+        self.stats.cycle_rank =
+            self.stats.accepted - (self.nodes.len() - self.stats.components) as u64;
+        let previous = previous?;
+        work.filter();
+        if previous == relation {
+            self.stats.trivial_collisions += 1;
+            return None;
+        }
+        self.stats.nontrivial_collisions += 1;
+        Some(Relation::subtract(work, r, &relation, &previous))
+    }
 }
 
 struct Collector {
@@ -57,16 +174,30 @@ struct Collector {
     independent: usize,
     duplicates: usize,
     failed_replay: usize,
+    candidate_generation_defect: bool,
+    status: String,
+    la_status: String,
+    cap: u64,
+    full_relations: u64,
+    full_independent: u64,
+    pool_cycle_relations: u64,
+    pool_cycle_independent: u64,
+    multipoint_comparisons: u64,
+    multipoint_mismatches: u64,
     la_work: u64,
     la_stats: Option<LinearAlgebraStats>,
     trace_fp_muls: u64,
     trace_trials: u64,
     pool_accepted: u64,
     pool_occupancy: usize,
+    root_tests: u64,
+    root_base_memberships: u64,
+    pool_root_memberships: u64,
+    pool_stats: PoolStats,
 }
 
 impl Collector {
-    fn new(public: PublicInstance, base: FactorBase) -> Self {
+    fn new(public: PublicInstance, base: FactorBase, cap: u64) -> Self {
         Self {
             rank: cryptanalysis_suite::cryptanalysis::quasilinear_relations::RankSystem::new(
                 public.curve.r,
@@ -79,50 +210,125 @@ impl Collector {
             independent: 0,
             duplicates: 0,
             failed_replay: 0,
+            candidate_generation_defect: false,
+            status: "running".to_string(),
+            la_status: "not_run".to_string(),
+            cap,
+            full_relations: 0,
+            full_independent: 0,
+            pool_cycle_relations: 0,
+            pool_cycle_independent: 0,
+            multipoint_comparisons: 0,
+            multipoint_mismatches: 0,
             la_work: 0,
             la_stats: None,
             trace_fp_muls: 0,
             trace_trials: 0,
             pool_accepted: 0,
             pool_occupancy: 0,
+            root_tests: 0,
+            root_base_memberships: 0,
+            pool_root_memberships: 0,
+            pool_stats: PoolStats::default(),
         }
     }
 
-    fn push(&mut self, relation: Relation) {
+    fn over_cap(&self) -> bool {
+        self.public.curve.work.f_mul_eq() > self.cap
+    }
+
+    fn mark_cap(&mut self) {
+        self.status = "cap_exceeded".to_string();
+        self.la_status = "cap_exceeded".to_string();
+    }
+
+    fn push(&mut self, relation: Relation, origin: RelationOrigin) -> bool {
+        if self.over_cap() {
+            self.mark_cap();
+            return false;
+        }
         if relation.coeffs.is_empty() && relation.da == 0 && relation.db == 0 {
             self.duplicates += 1;
-            return;
+            return false;
         }
-        if !cryptanalysis_suite::cryptanalysis::quasilinear_relations::verify_relation(
-            &self.public,
-            &self.base,
-            &relation,
-        ) {
-            self.failed_replay += 1;
-            return;
+        match verify_relation_capped(&self.public, &self.base, &relation, self.cap) {
+            Err(_) => {
+                self.mark_cap();
+                return false;
+            }
+            Ok(false) => {
+                self.failed_replay += 1;
+                if origin == RelationOrigin::Pool {
+                    self.candidate_generation_defect = true;
+                    self.status = "candidate_generation_defect".to_string();
+                }
+                return false;
+            }
+            Ok(true) => {}
         }
-        let (row, rhs) = relation.row(self.public.curve.r, self.base.len() + 1);
+        match origin {
+            RelationOrigin::Full => self.full_relations += 1,
+            RelationOrigin::Pool => self.pool_cycle_relations += 1,
+            RelationOrigin::Pair => {}
+        }
+        let (row, rhs) = relation.row(
+            &self.public.curve.work,
+            self.public.curve.r,
+            self.base.len() + 1,
+        );
         self.relations.push(relation);
         if self.rank.insert(&self.public.curve.work, row, rhs) {
             self.independent += 1;
+            match origin {
+                RelationOrigin::Full => self.full_independent += 1,
+                RelationOrigin::Pool => self.pool_cycle_independent += 1,
+                RelationOrigin::Pair => {}
+            }
         } else {
             self.duplicates += 1;
+        }
+        if self.over_cap() {
+            self.mark_cap();
+            return false;
         }
         if self.rank.rank() == self.base.len() + 1 && self.recovered.is_none() {
             let before = self.public.curve.work.snapshot();
             let hub = ((self.base.len() as f64).powf(0.60).ceil() as usize).max(1);
-            if let Some((solution, stats)) = solve_sge_wiedemann(
+            match solve_sge_wiedemann(
                 &self.public.curve.work,
                 self.public.curve.r,
                 &self.relations,
                 self.base.len(),
                 hub,
                 0x534745,
+                self.cap,
             ) {
-                self.la_stats = Some(stats);
-                let d = solution[self.base.len()];
-                if self.public.curve.mul_point(&self.public.curve.g, d) == self.public.q {
-                    self.recovered = Some(d);
+                Ok((solution, stats)) => {
+                    self.la_stats = Some(stats);
+                    self.la_status = "ok".to_string();
+                    let d = solution[self.base.len()];
+                    match self
+                        .public
+                        .curve
+                        .mul_point_capped(&self.public.curve.g, d, self.cap)
+                    {
+                        Ok(point) if point == self.public.q => self.recovered = Some(d),
+                        Ok(_) => {
+                            self.status = "recovery_failed".to_string();
+                            self.la_status = "recovery_failed".to_string();
+                        }
+                        Err(_) => self.mark_cap(),
+                    }
+                }
+                Err(error) => {
+                    self.la_status = match error {
+                        LinearAlgebraError::CapExceeded => "cap_exceeded",
+                        LinearAlgebraError::Singular => "singular",
+                        LinearAlgebraError::ExhaustedAttempts => "exhausted_attempts",
+                        LinearAlgebraError::Inconsistent => "inconsistent",
+                    }
+                    .to_string();
+                    self.status = self.la_status.clone();
                 }
             }
             self.la_work = self
@@ -133,6 +339,7 @@ impl Collector {
                 .saturating_sub(before)
                 .f_mul_eq();
         }
+        true
     }
 }
 
@@ -194,7 +401,7 @@ fn splitmix(
 
 fn pair_arm(public: PublicInstance, b: usize, cap: u64) -> Collector {
     let base = FactorBase::build(&public.curve, b).expect("frozen factor base");
-    let mut collector = Collector::new(public, base);
+    let mut collector = Collector::new(public, base, cap);
     let mut table: HashMap<cryptanalysis_suite::cryptanalysis::residual_walk::Pt, Relation> =
         HashMap::new();
     'outer: for i in 0..b {
@@ -203,8 +410,13 @@ fn pair_arm(public: PublicInstance, b: usize, cap: u64) -> Collector {
                 if i == j && sign == -1 {
                     continue;
                 }
-                let mut current =
-                    Relation::new(collector.public.curve.r, 0, 0, vec![(i, 1), (j, sign)]);
+                let mut current = Relation::new(
+                    &collector.public.curve.work,
+                    collector.public.curve.r,
+                    0,
+                    0,
+                    vec![(i, 1), (j, sign)],
+                );
                 let right = collector
                     .public
                     .curve
@@ -216,22 +428,41 @@ fn pair_arm(public: PublicInstance, b: usize, cap: u64) -> Collector {
                 collector.public.curve.work.filter();
                 if point.y > collector.public.curve.p - point.y {
                     point = collector.public.curve.neg(&point);
-                    current =
-                        Relation::new(collector.public.curve.r, 0, 0, vec![(i, -1), (j, -sign)]);
+                    current = Relation::new(
+                        &collector.public.curve.work,
+                        collector.public.curve.r,
+                        0,
+                        0,
+                        vec![(i, -1), (j, -sign)],
+                    );
                 }
                 if let Some((index, base_sign)) =
                     collector.base.lookup(&collector.public.curve, &point)
                 {
-                    let base_relation =
-                        Relation::new(collector.public.curve.r, 0, 0, vec![(index, base_sign)]);
-                    let closed =
-                        Relation::subtract(collector.public.curve.r, &current, &base_relation);
-                    collector.push(closed);
+                    let base_relation = Relation::new(
+                        &collector.public.curve.work,
+                        collector.public.curve.r,
+                        0,
+                        0,
+                        vec![(index, base_sign)],
+                    );
+                    let closed = Relation::subtract(
+                        &collector.public.curve.work,
+                        collector.public.curve.r,
+                        &current,
+                        &base_relation,
+                    );
+                    collector.push(closed, RelationOrigin::Pair);
                 }
                 collector.public.curve.work.probe();
                 if let Some(previous) = table.insert(point, current.clone()) {
-                    let closed = Relation::subtract(collector.public.curve.r, &current, &previous);
-                    collector.push(closed);
+                    let closed = Relation::subtract(
+                        &collector.public.curve.work,
+                        collector.public.curve.r,
+                        &current,
+                        &previous,
+                    );
+                    collector.push(closed, RelationOrigin::Pair);
                 }
                 if collector.rank.rank() == b || collector.public.curve.work.f_mul_eq() > cap {
                     break 'outer;
@@ -247,18 +478,26 @@ fn semaev_step(
     walk: &Walk,
     hub_size: usize,
     pool: Option<&FactorBase>,
-    partials: &mut HashMap<residual_walk::Pt, Relation>,
+    pool_tracker: &mut PoolTracker,
     factored_discriminant: bool,
 ) -> (u64, u64, u64) {
     let mut hits = 0;
     let mut quadratics = 0;
     let mut splits = 0;
+    if collector.over_cap() {
+        collector.mark_cap();
+        return (hits, quadratics, splits);
+    }
     if walk.point.inf {
         return (hits, quadratics, splits);
     }
     let mut equations = Vec::new();
     let mut denominators = Vec::new();
     for i in 0..hub_size {
+        if collector.over_cap() {
+            collector.mark_cap();
+            break;
+        }
         let point = collector.base.points[i];
         collector.public.curve.work.filter();
         if point.x == walk.point.x {
@@ -320,7 +559,13 @@ fn semaev_step(
         let after = collector.public.curve.work.snapshot();
         collector.trace_fp_muls += after.fp_mul + after.fp_sqr - before.fp_mul - before.fp_sqr;
         for x in roots {
+            if collector.over_cap() {
+                collector.mark_cap();
+                break;
+            }
+            collector.root_tests += 1;
             if let Some(j) = collector.base.lookup_x(&collector.public.curve, x) {
+                collector.root_base_memberships += 1;
                 if j < i {
                     continue;
                 }
@@ -339,13 +584,18 @@ fn semaev_step(
                     } else {
                         continue;
                     };
-                    collector.push(Relation::new(
-                        collector.public.curve.r,
-                        walk.a,
-                        walk.b,
-                        vec![(i, si), (j, sj)],
-                    ));
-                    hits += 1;
+                    if collector.push(
+                        Relation::new(
+                            &collector.public.curve.work,
+                            collector.public.curve.r,
+                            walk.a,
+                            walk.b,
+                            vec![(i, si), (j, sj)],
+                        ),
+                        RelationOrigin::Full,
+                    ) {
+                        hits += 1;
+                    }
                 }
             } else if let Some(pool) = pool {
                 let Some(pool_index) = pool.lookup_x(&collector.public.curve, x) else {
@@ -364,18 +614,26 @@ fn semaev_step(
                     {
                         continue;
                     }
-                    collector.pool_accepted += 1;
-                    let current =
-                        Relation::new(collector.public.curve.r, walk.a, walk.b, vec![(i, -si)]);
-                    collector.public.curve.work.probe();
-                    if let Some(previous) = partials.insert(rest, current.clone()) {
-                        collector.push(Relation::subtract(
-                            collector.public.curve.r,
-                            &current,
-                            &previous,
-                        ));
+                    collector.pool_root_memberships += 1;
+                    let current = Relation::new(
+                        &collector.public.curve.work,
+                        collector.public.curve.r,
+                        walk.a,
+                        walk.b,
+                        vec![(i, si)],
+                    );
+                    if let Some(closed) = pool_tracker.insert(
+                        &collector.public.curve.work,
+                        collector.public.curve.r,
+                        i,
+                        rest,
+                        current,
+                    ) {
+                        collector.push(closed, RelationOrigin::Pool);
                     }
-                    collector.pool_occupancy = partials.len();
+                    collector.pool_accepted = pool_tracker.stats.accepted;
+                    collector.pool_occupancy = pool_tracker.stats.occupancy;
+                    collector.pool_stats = pool_tracker.stats.clone();
                 }
             }
         }
@@ -388,11 +646,11 @@ fn semaev_arm(public: PublicInstance, b: usize, cap: u64) -> (Collector, u64, u6
     let pool_size = (b as f64).powf(1.10).ceil() as usize;
     let pool = build_disjoint_pool(&public.curve, &base, pool_size).expect("frozen pool");
     let hub_size = (b as f64).powf(0.60).ceil() as usize;
-    let mut collector = Collector::new(public, base);
+    let mut collector = Collector::new(public, base, cap);
     let mut walk = Walk::new(&collector.public, 0x73656d61);
     let mut totals = (0, 0, 0);
-    let mut partials = HashMap::new();
-    while collector.rank.rank() < b + 1 && collector.public.curve.work.f_mul_eq() <= cap {
+    let mut partials = PoolTracker::new();
+    while collector.rank.rank() < b + 1 && !collector.over_cap() && collector.status == "running" {
         walk.step(&collector.public);
         let current = semaev_step(
             &mut collector,
@@ -594,14 +852,26 @@ impl ProductTree {
     }
 }
 
+fn direct_product_eval(
+    curve: &cryptanalysis_suite::cryptanalysis::quasilinear_relations::CountedCurve,
+    base: &FactorBase,
+    x: u64,
+) -> u64 {
+    let mut value = 1;
+    for point in &base.points {
+        value = curve.mul_f(value, curve.sub_f(x, point.x));
+    }
+    value
+}
+
 fn multipoint_arm(public: PublicInstance, b: usize, cap: u64) -> (Collector, u64) {
     let base = FactorBase::build(&public.curve, b).expect("frozen factor base");
     let base_tree = ProductTree::from_points(&public.curve, &base.points);
     let polynomial = base_tree.root().clone();
-    let mut collector = Collector::new(public, base);
+    let mut collector = Collector::new(public, base, cap);
     let mut walk = Walk::new(&collector.public, 0x6d756c74);
     let mut hits = 0;
-    while collector.rank.rank() < b + 1 && collector.public.curve.work.f_mul_eq() <= cap {
+    while collector.rank.rank() < b + 1 && !collector.over_cap() && collector.status == "running" {
         let mut states = Vec::new();
         while states.len() < b && collector.public.curve.work.f_mul_eq() <= cap {
             walk.step(&collector.public);
@@ -614,18 +884,42 @@ fn multipoint_arm(public: PublicInstance, b: usize, cap: u64) -> (Collector, u64
         }
         let points: Vec<_> = states.iter().map(|state| state.point).collect();
         let values = ProductTree::evaluate_many(&collector.public.curve, &polynomial, &points);
+        let mut direct = Vec::new();
+        for point in &points {
+            if collector.over_cap() {
+                collector.mark_cap();
+                break;
+            }
+            direct.push(direct_product_eval(
+                &collector.public.curve,
+                &collector.base,
+                point.x,
+            ));
+        }
+        for (&tree, &naive) in values.iter().zip(&direct) {
+            collector.multipoint_comparisons += 1;
+            if tree != naive {
+                collector.multipoint_mismatches += 1;
+                collector.status = "control_failed".to_string();
+            }
+        }
         for (state, value) in states.into_iter().zip(values) {
             if value == 0 {
                 if let Some((index, sign)) =
                     collector.base.lookup(&collector.public.curve, &state.point)
                 {
-                    collector.push(Relation::new(
-                        collector.public.curve.r,
-                        state.a,
-                        state.b,
-                        vec![(index, sign)],
-                    ));
-                    hits += 1;
+                    if collector.push(
+                        Relation::new(
+                            &collector.public.curve.work,
+                            collector.public.curve.r,
+                            state.a,
+                            state.b,
+                            vec![(index, sign)],
+                        ),
+                        RelationOrigin::Full,
+                    ) {
+                        hits += 1;
+                    }
                 }
             }
         }
@@ -637,11 +931,10 @@ fn partial_arm(public: PublicInstance, b: usize, cap: u64) -> (Collector, u64, u
     let base = FactorBase::build(&public.curve, b).expect("frozen factor base");
     let pool_size = ((b as f64).powf(1.10).ceil() as usize).max(1);
     let pool = build_disjoint_pool(&public.curve, &base, pool_size).expect("frozen pool");
-    let mut collector = Collector::new(public, base);
+    let mut collector = Collector::new(public, base, cap);
     let mut walk = Walk::new(&collector.public, 0x706f6f6c);
-    let mut table = HashMap::new();
-    let mut accepted = 0;
-    while collector.rank.rank() < b + 1 && collector.public.curve.work.f_mul_eq() <= cap {
+    let mut tracker = PoolTracker::new();
+    while collector.rank.rank() < b + 1 && !collector.over_cap() && collector.status == "running" {
         walk.step(&collector.public);
         let index = splitmix(&collector.public.curve.work, &mut walk.state) as usize % b;
         let residual = collector
@@ -651,32 +944,45 @@ fn partial_arm(public: PublicInstance, b: usize, cap: u64) -> (Collector, u64, u
         if pool.lookup(&collector.public.curve, &residual).is_none() {
             continue;
         }
-        accepted += 1;
-        collector.public.curve.work.probe();
-        if let Some(previous) = table.insert(
+        let current = Relation::new(
+            &collector.public.curve.work,
+            collector.public.curve.r,
+            walk.a,
+            walk.b,
+            vec![(index, 1)],
+        );
+        if let Some(closed) = tracker.insert(
+            &collector.public.curve.work,
+            collector.public.curve.r,
+            index,
             residual,
-            Relation::new(collector.public.curve.r, walk.a, walk.b, vec![(index, 1)]),
+            current,
         ) {
-            let closed = Relation::subtract(
-                collector.public.curve.r,
-                &Relation::new(collector.public.curve.r, walk.a, walk.b, vec![(index, 1)]),
-                &previous,
-            );
-            collector.push(closed);
+            collector.push(closed, RelationOrigin::Pool);
         }
+        collector.pool_stats = tracker.stats.clone();
     }
-    (collector, accepted, table.len())
+    let accepted = tracker.stats.accepted;
+    let occupancy = tracker.stats.occupancy;
+    (collector, accepted, occupancy)
 }
 
 fn rho_reference(public: PublicInstance, cap: u64) -> Collector {
     let base = FactorBase::build(&public.curve, 1).expect("rho base");
-    let mut collector = Collector::new(public, base);
+    let mut collector = Collector::new(public, base, cap);
     let mut table = HashMap::new();
     let mut walk = Walk::new(&collector.public, 0x72686f);
-    let mut current = Relation::new(collector.public.curve.r, walk.a, walk.b, Vec::new());
+    let mut current = Relation::new(
+        &collector.public.curve.work,
+        collector.public.curve.r,
+        walk.a,
+        walk.b,
+        Vec::new(),
+    );
     collector.public.curve.work.filter();
     if walk.point.y > collector.public.curve.p - walk.point.y {
         current = Relation::new(
+            &collector.public.curve.work,
             collector.public.curve.r,
             collector.public.curve.r - walk.a,
             collector.public.curve.r - walk.b,
@@ -703,6 +1009,7 @@ fn rho_reference(public: PublicInstance, cap: u64) -> Collector {
             walk.point
         };
         current = Relation::new(
+            &collector.public.curve.work,
             collector.public.curve.r,
             if sign == -1 {
                 collector.public.curve.r - walk.a
@@ -718,7 +1025,12 @@ fn rho_reference(public: PublicInstance, cap: u64) -> Collector {
         );
         collector.public.curve.work.probe();
         if let Some(previous) = table.insert(key, current.clone()) {
-            let relation = Relation::subtract(collector.public.curve.r, &current, &previous);
+            let relation = Relation::subtract(
+                &collector.public.curve.work,
+                collector.public.curve.r,
+                &current,
+                &previous,
+            );
             if relation.db == 0 {
                 continue;
             }
@@ -731,14 +1043,20 @@ fn rho_reference(public: PublicInstance, cap: u64) -> Collector {
             };
             collector.public.curve.work.scalar();
             let d = ((rhs as u128 * inverse as u128) % collector.public.curve.r as u128) as u64;
-            if collector
+            match collector
                 .public
                 .curve
-                .mul_point(&collector.public.curve.g, d)
-                == collector.public.q
+                .mul_point_capped(&collector.public.curve.g, d, cap)
             {
-                collector.recovered = Some(d);
-                break;
+                Ok(point) if point == collector.public.q => {
+                    collector.recovered = Some(d);
+                    break;
+                }
+                Ok(_) => {}
+                Err(_) => {
+                    collector.mark_cap();
+                    break;
+                }
             }
         }
     }
@@ -777,44 +1095,304 @@ struct ReplayOutcome {
     relations: usize,
     replayed: usize,
     failed: usize,
+    factor_base_reconstructed: bool,
     target_replayed: bool,
+    cap_exceeded: bool,
+}
+
+#[derive(Clone, Debug, Default, Serialize)]
+struct ReplayWork {
+    factor_base_reconstruction: u64,
+    relation_replay: u64,
+    final_target_replay: u64,
+    total: u64,
+}
+
+struct ReplayCurve<'a> {
+    p: u64,
+    a: u64,
+    b: u64,
+    work: &'a Work,
+    cap: u64,
+}
+
+impl ReplayCurve<'_> {
+    fn add_f(&self, a: u64, b: u64) -> u64 {
+        self.work.count_add();
+        ((a as u128 + b as u128) % self.p as u128) as u64
+    }
+
+    fn sub_f(&self, a: u64, b: u64) -> u64 {
+        self.work.count_add();
+        if a >= b {
+            a - b
+        } else {
+            self.p - (b - a)
+        }
+    }
+
+    fn mul_f(&self, a: u64, b: u64) -> u64 {
+        self.work.count_mul();
+        ((a as u128 * b as u128) % self.p as u128) as u64
+    }
+
+    fn sqr_f(&self, a: u64) -> u64 {
+        self.work.count_sqr();
+        ((a as u128 * a as u128) % self.p as u128) as u64
+    }
+
+    fn inv_f(&self, a: u64) -> u64 {
+        self.work.count_inv();
+        residual_walk::inv_mod(a, self.p)
+    }
+
+    fn pow_f(&self, mut base: u64, mut exponent: u64) -> u64 {
+        let mut acc = 1 % self.p;
+        base %= self.p;
+        while exponent > 0 {
+            if exponent & 1 == 1 {
+                acc = self.mul_f(acc, base);
+            }
+            base = self.sqr_f(base);
+            exponent >>= 1;
+        }
+        acc
+    }
+
+    fn sqrt_f(&self, value: u64) -> Option<u64> {
+        let n = value % self.p;
+        if n == 0 {
+            return Some(0);
+        }
+        if self.pow_f(n, (self.p - 1) / 2) != 1 {
+            return None;
+        }
+        if self.p % 4 == 3 {
+            return Some(self.pow_f(n, (self.p + 1) / 4));
+        }
+        let mut q = self.p - 1;
+        let mut s = 0u32;
+        while q % 2 == 0 {
+            q /= 2;
+            s += 1;
+        }
+        let mut z = 2u64;
+        while self.pow_f(z, (self.p - 1) / 2) != self.p - 1 {
+            z += 1;
+        }
+        let mut m = s;
+        let mut c = self.pow_f(z, q);
+        let mut t = self.pow_f(n, q);
+        let mut root = self.pow_f(n, q.div_ceil(2));
+        loop {
+            if t == 1 {
+                return Some(root);
+            }
+            let mut i = 0u32;
+            let mut tt = t;
+            while tt != 1 {
+                tt = self.sqr_f(tt);
+                i += 1;
+                if i == m {
+                    return None;
+                }
+            }
+            let mut b = c;
+            for _ in 0..(m - i - 1) {
+                b = self.sqr_f(b);
+            }
+            m = i;
+            c = self.sqr_f(b);
+            t = self.mul_f(t, c);
+            root = self.mul_f(root, b);
+        }
+    }
+
+    fn neg(&self, point: residual_walk::Pt) -> residual_walk::Pt {
+        if point.inf || point.y == 0 {
+            point
+        } else {
+            residual_walk::Pt::affine(point.x, self.p - point.y)
+        }
+    }
+
+    fn add(&self, u: residual_walk::Pt, v: residual_walk::Pt) -> residual_walk::Pt {
+        self.work.filter();
+        if u.inf {
+            return v;
+        }
+        if v.inf {
+            return u;
+        }
+        if u.x == v.x {
+            if self.add_f(u.y, v.y) == 0 {
+                return residual_walk::Pt::INFINITY;
+            }
+            if u.y == 0 {
+                return residual_walk::Pt::INFINITY;
+            }
+            let num = self.add_f(self.mul_f(3 % self.p, self.sqr_f(u.x)), self.a);
+            let den = self.add_f(u.y, u.y);
+            let lambda = self.mul_f(num, self.inv_f(den));
+            let x = self.sub_f(self.sub_f(self.sqr_f(lambda), u.x), u.x);
+            let y = self.sub_f(self.mul_f(lambda, self.sub_f(u.x, x)), u.y);
+            return residual_walk::Pt::affine(x, y);
+        }
+        let lambda = self.mul_f(self.sub_f(v.y, u.y), self.inv_f(self.sub_f(v.x, u.x)));
+        let x = self.sub_f(self.sub_f(self.sqr_f(lambda), u.x), v.x);
+        let y = self.sub_f(self.mul_f(lambda, self.sub_f(u.x, x)), u.y);
+        residual_walk::Pt::affine(x, y)
+    }
+
+    fn mul(&self, point: residual_walk::Pt, scalar: u64) -> Option<residual_walk::Pt> {
+        let mut acc = residual_walk::Pt::INFINITY;
+        if scalar == 0 || point.inf {
+            return Some(acc);
+        }
+        let top = 63 - scalar.leading_zeros();
+        for i in (0..=top).rev() {
+            if self.work.f_mul_eq() > self.cap {
+                return None;
+            }
+            acc = self.add(acc, acc);
+            if (scalar >> i) & 1 == 1 {
+                acc = self.add(acc, point);
+            }
+        }
+        (self.work.f_mul_eq() <= self.cap).then_some(acc)
+    }
+
+    fn lift(&self, x: u64) -> Option<residual_walk::Pt> {
+        let rhs = self.add_f(
+            self.add_f(self.mul_f(self.sqr_f(x), x), self.mul_f(self.a, x)),
+            self.b,
+        );
+        let y = self.sqrt_f(rhs)?;
+        Some(residual_walk::Pt::affine(x, y.min(self.p - y)))
+    }
 }
 
 impl ReplayDocument {
     fn verify(&self) -> ReplayOutcome {
-        let curve =
-            residual_walk::Curve::new(self.p, self.a, self.b, self.r, point(self.g.clone()));
-        let instance = residual_walk::Instance {
-            curve,
-            q: point(self.q.clone()),
-            d: 0,
-            aut: None,
+        self.verify_counted(&Work::default(), u64::MAX).0
+    }
+
+    fn verify_counted(&self, work: &Work, cap: u64) -> (ReplayOutcome, ReplayWork) {
+        let started = work.snapshot();
+        let curve = ReplayCurve {
+            p: self.p,
+            a: self.a,
+            b: self.b,
+            work,
+            cap,
         };
-        let base = residual_walk::FactorBase::build(&instance.curve, self.factor_base.len());
-        let expected: Vec<_> = self.factor_base.iter().cloned().map(point).collect();
-        assert_eq!(base.points, expected);
         let mut outcome = ReplayOutcome {
             relations: self.relations.len(),
             ..ReplayOutcome::default()
         };
+        let mut reconstructed = Vec::new();
+        let mut x = 1;
+        while reconstructed.len() < self.factor_base.len() && x < self.p {
+            if work.f_mul_eq() > cap {
+                outcome.cap_exceeded = true;
+                break;
+            }
+            if let Some(point) = curve.lift(x) {
+                if point.y != 0 {
+                    work.probe();
+                    reconstructed.push(point);
+                }
+            }
+            x += 1;
+        }
+        let expected: Vec<_> = self.factor_base.iter().cloned().map(point).collect();
+        outcome.factor_base_reconstructed = reconstructed == expected;
+        if !outcome.factor_base_reconstructed {
+            outcome.failed = self.relations.len();
+            let after_base = work.snapshot();
+            let base_work = after_base.saturating_sub(started).f_mul_eq();
+            return (
+                outcome,
+                ReplayWork {
+                    factor_base_reconstruction: base_work,
+                    relation_replay: 0,
+                    final_target_replay: 0,
+                    total: base_work,
+                },
+            );
+        }
+        let after_base = work.snapshot();
         for relation in &self.relations {
-            let relation = residual_walk::Relation {
-                da: relation.da,
-                db: relation.db,
-                coeffs: relation.coeffs.clone(),
-                factored: None,
-            };
-            if relation.verify(&instance, &base) {
+            if work.f_mul_eq() > cap {
+                outcome.cap_exceeded = true;
+                break;
+            }
+            let mut acc = residual_walk::Pt::INFINITY;
+            let mut valid = true;
+            for (point, scalar) in [
+                (point(self.g.clone()), relation.da),
+                (point(self.q.clone()), relation.db),
+            ] {
+                match curve.mul(point, scalar) {
+                    Some(value) => acc = curve.add(acc, value),
+                    None => {
+                        outcome.cap_exceeded = true;
+                        valid = false;
+                        break;
+                    }
+                }
+            }
+            if !valid {
+                break;
+            }
+            for &(index, coefficient) in &relation.coeffs {
+                let Some(&base_point) = reconstructed.get(index) else {
+                    valid = false;
+                    break;
+                };
+                let signed = if coefficient >= 0 {
+                    base_point
+                } else {
+                    curve.neg(base_point)
+                };
+                match curve.mul(signed, coefficient.unsigned_abs()) {
+                    Some(value) => acc = curve.add(acc, curve.neg(value)),
+                    None => {
+                        outcome.cap_exceeded = true;
+                        valid = false;
+                        break;
+                    }
+                }
+            }
+            if outcome.cap_exceeded {
+                break;
+            }
+            if valid && acc.inf {
                 outcome.replayed += 1;
             } else {
                 outcome.failed += 1;
             }
         }
-        outcome.target_replayed = self
-            .recovered
-            .map(|d| instance.curve.mul(&instance.curve.g, d) == instance.q)
-            .unwrap_or(false);
-        outcome
+        let after_relations = work.snapshot();
+        if let Some(d) = self.recovered {
+            if !outcome.cap_exceeded {
+                match curve.mul(point(self.g.clone()), d) {
+                    Some(value) => outcome.target_replayed = value == point(self.q.clone()),
+                    None => outcome.cap_exceeded = true,
+                }
+            }
+        }
+        let finished = work.snapshot();
+        let base_work = after_base.saturating_sub(started).f_mul_eq();
+        let relation_work = after_relations.saturating_sub(after_base).f_mul_eq();
+        let target_work = finished.saturating_sub(after_relations).f_mul_eq();
+        let breakdown = ReplayWork {
+            factor_base_reconstruction: base_work,
+            relation_replay: relation_work,
+            final_target_replay: target_work,
+            total: finished.saturating_sub(started).f_mul_eq(),
+        };
+        (outcome, breakdown)
     }
 }
 
@@ -834,20 +1412,112 @@ fn replay_point(point: residual_walk::Pt) -> ReplayPoint {
     }
 }
 
+#[derive(Clone, Debug, Serialize)]
+struct TraceArmReport {
+    trace_variant: &'static str,
+    work: u64,
+    trace_muls_per_trial: Option<f64>,
+    hits: u64,
+    quadratics: u64,
+    splits: u64,
+    full_relations: u64,
+    full_independent: u64,
+    rank: usize,
+    walk_fingerprint: u64,
+    status: String,
+}
+
+fn trace_arm(
+    instance: &residual_walk::Instance,
+    b: usize,
+    factored: bool,
+    queries: usize,
+) -> TraceArmReport {
+    let public = PublicInstance::from_raw(instance);
+    let base = FactorBase::build(&public.curve, b).expect("frozen trace base");
+    let mut collector = Collector::new(public, base, DEFAULT_WORK_CAP);
+    let mut walk = Walk::new(&collector.public, 0x73656d61);
+    let mut pool = PoolTracker::new();
+    let mut totals = (0, 0, 0);
+    let mut fingerprint = 0xcbf29ce484222325u64;
+    for _ in 0..queries {
+        if collector.over_cap() || collector.status != "running" || collector.rank.rank() == b + 1 {
+            break;
+        }
+        walk.step(&collector.public);
+        for value in [walk.point.x, walk.point.y, walk.a, walk.b] {
+            fingerprint ^= value;
+            fingerprint = fingerprint.wrapping_mul(0x100000001b3);
+        }
+        collector.public.curve.work.hash();
+        let current = semaev_step(&mut collector, &walk, b, None, &mut pool, factored);
+        totals.0 += current.0;
+        totals.1 += current.1;
+        totals.2 += current.2;
+    }
+    TraceArmReport {
+        trace_variant: if factored {
+            "s3_on_curve_factored_v2"
+        } else {
+            "s3_generic_sqrt_v1"
+        },
+        work: collector.public.curve.work.f_mul_eq(),
+        trace_muls_per_trial: (collector.trace_trials > 0)
+            .then_some(collector.trace_fp_muls as f64 / collector.trace_trials as f64),
+        hits: totals.0,
+        quadratics: totals.1,
+        splits: totals.2,
+        full_relations: collector.full_relations,
+        full_independent: collector.full_independent,
+        rank: collector.rank.rank(),
+        walk_fingerprint: fingerprint,
+        status: collector.status,
+    }
+}
+
+fn trace_cell(bits: u32, seed: u64, beta: f64, queries: usize) -> serde_json::Value {
+    let instance = generate_instance(bits, seed);
+    let b = ((instance.curve.n as f64).powf(beta).ceil() as usize).max(1);
+    let generic = trace_arm(&instance, b, false, queries);
+    let factored = trace_arm(&instance, b, true, queries);
+    let identical = generic.walk_fingerprint == factored.walk_fingerprint
+        && generic.quadratics == factored.quadratics
+        && generic.splits == factored.splits
+        && generic.full_relations == factored.full_relations
+        && generic.full_independent == factored.full_independent;
+    serde_json::json!({
+        "schema": "quasilinear-relations-trace-ablation/v3",
+        "bits": bits,
+        "seed": seed,
+        "beta": beta,
+        "b": b,
+        "queries_requested": queries,
+        "collector": "full_base_no_hub_no_pool",
+        "identical_queries_and_results": identical,
+        "generic": generic,
+        "factored": factored,
+        "factored_over_generic_total_work": (generic.work > 0).then_some(factored.work as f64 / generic.work as f64),
+        "stage_diagnostic_only": true,
+    })
+}
+
 fn run_cell(bits: u32, seed: u64, beta: f64, arm: Arm) -> (Report, ReplayDocument) {
     let instance = generate_instance(bits, seed);
     let public = PublicInstance::from_raw(&instance);
     let r = public.curve.r;
     let b = ((r as f64).powf(beta).ceil() as usize).max(1);
-    let cap = 2_000_000_000;
-    let (collector, hits, quadratics, splits, accepted, occupancy) = match arm {
+    let cap = DEFAULT_WORK_CAP;
+    let (mut collector, hits, quadratics, splits, accepted, occupancy) = match arm {
         Arm::PairIncumbent => {
             let mut collector = pair_arm(public, b, cap);
             let before = collector.public.curve.work.snapshot();
             let mut walk = Walk::new(&collector.public, 0x70616972);
             let mut totals = (0, 0, 0);
-            let mut partials = HashMap::new();
-            while collector.rank.rank() < b + 1 && collector.public.curve.work.f_mul_eq() <= cap {
+            let mut partials = PoolTracker::new();
+            while collector.rank.rank() < b + 1
+                && !collector.over_cap()
+                && collector.status == "running"
+            {
                 walk.step(&collector.public);
                 let current = semaev_step(&mut collector, &walk, b, None, &mut partials, false);
                 totals.0 += current.0;
@@ -872,7 +1542,6 @@ fn run_cell(bits: u32, seed: u64, beta: f64, arm: Arm) -> (Report, ReplayDocumen
             (collector, hits, quadratics, splits, accepted, occupancy)
         }
     };
-    let work = collector.public.curve.work.snapshot();
     let replay = ReplayDocument {
         p: work_p(&collector),
         a: collector.public.curve.a,
@@ -898,18 +1567,48 @@ fn run_cell(bits: u32, seed: u64, beta: f64, arm: Arm) -> (Report, ReplayDocumen
             .collect(),
         recovered: collector.recovered,
     };
-    let replay_outcome = replay.verify();
+    let (replay_outcome, replay_work) = replay.verify_counted(&collector.public.curve.work, cap);
+    let work = collector.public.curve.work.snapshot();
     let correct = collector.recovered.map(|d| d == instance.d);
+    let identity_control_pass = quadratics == splits;
+    let complete = collector.rank.rank() == b + 1
+        && replay_outcome.factor_base_reconstructed
+        && replay_outcome.target_replayed
+        && replay_outcome.replayed == replay_outcome.relations
+        && replay_outcome.failed == 0
+        && !replay_outcome.cap_exceeded
+        && collector.failed_replay == 0
+        && !collector.candidate_generation_defect
+        && collector.multipoint_mismatches == 0
+        && identity_control_pass
+        && collector.la_status == "ok"
+        && correct == Some(true)
+        && work.f_mul_eq() <= cap;
+    collector.status = if complete {
+        "complete".to_string()
+    } else if work.f_mul_eq() > cap || replay_outcome.cap_exceeded {
+        "cap_exceeded".to_string()
+    } else if collector.candidate_generation_defect {
+        "candidate_generation_defect".to_string()
+    } else if replay_outcome.failed > 0 || !replay_outcome.factor_base_reconstructed {
+        "replay_failed".to_string()
+    } else if collector.multipoint_mismatches > 0 || !identity_control_pass {
+        "control_failed".to_string()
+    } else if collector.status == "running" {
+        "incomplete".to_string()
+    } else {
+        collector.status.clone()
+    };
     let rho = rho_reference(PublicInstance::from_raw(&instance), cap);
     let rho_work = rho.public.curve.work.snapshot().f_mul_eq();
     let rho_correct = rho.recovered == Some(instance.d);
     let report = Report {
-        schema: "quasilinear-relations-row/v2",
+        schema: "quasilinear-relations-row/v3",
         arm,
         trace_variant: match arm {
             Arm::SemaevSlice => "s3_on_curve_factored_v2",
-            Arm::PairIncumbent => "s3_generic_sqrt",
-            _ => "none",
+            Arm::PairIncumbent => "s3_generic_sqrt_v1",
+            _ => "none_v1",
         },
         bits,
         seed,
@@ -921,9 +1620,12 @@ fn run_cell(bits: u32, seed: u64, beta: f64, arm: Arm) -> (Report, ReplayDocumen
         trace_muls_per_trial: (collector.trace_trials > 0)
             .then_some(collector.trace_fp_muls as f64 / collector.trace_trials as f64),
         eligible_sub_rho: (b as u128).pow(8) <= (r as u128).pow(3),
-        complete: collector.rank.rank() == b + 1
-            && replay_outcome.target_replayed
-            && correct == Some(true),
+        complete,
+        status: collector.status.clone(),
+        cap,
+        cap_exceeded: work.f_mul_eq() > cap || replay_outcome.cap_exceeded,
+        candidate_generation_defect: collector.candidate_generation_defect,
+        la_status: collector.la_status.clone(),
         rank: collector.rank.rank(),
         indep_rank: collector.rank.rank(),
         independent: collector.independent,
@@ -934,15 +1636,32 @@ fn run_cell(bits: u32, seed: u64, beta: f64, arm: Arm) -> (Report, ReplayDocumen
         raw_hits: hits,
         quadratics,
         split_discriminants: splits,
+        root_tests: collector.root_tests,
+        root_base_memberships: collector.root_base_memberships,
+        pool_root_memberships: collector.pool_root_memberships,
+        full_relations: collector.full_relations,
+        full_independent: collector.full_independent,
+        pool_cycle_relations: collector.pool_cycle_relations,
+        pool_cycle_independent: collector.pool_cycle_independent,
+        multipoint_comparisons: collector.multipoint_comparisons,
+        multipoint_mismatches: collector.multipoint_mismatches,
+        identity_control_pass,
         pool_accepted: accepted,
         pool_occupancy: occupancy,
+        pool_components: collector.pool_stats.components,
+        pool_cycle_rank: collector.pool_stats.cycle_rank,
+        pool_trivial_collisions: collector.pool_stats.trivial_collisions,
+        pool_nontrivial_collisions: collector.pool_stats.nontrivial_collisions,
         collection_work: work.f_mul_eq().saturating_sub(collector.la_work),
         la_work: collector.la_work,
         linear_algebra: collector.la_stats.clone(),
         total_work: work.f_mul_eq(),
+        independent_replay_work: replay_work.total,
+        factor_base_reconstruction_work: replay_work.factor_base_reconstruction,
+        final_target_replay_work: replay_work.final_target_replay,
         rho_work,
         rho_correct,
-        ratio_vs_rho: (rho_work > 0 && collector.rank.rank() == b + 1 && correct == Some(true))
+        ratio_vs_rho: (rho_work > 0 && complete)
             .then_some(work.f_mul_eq() as f64 / rho_work as f64),
         work,
         relations: collector.relations.clone(),
@@ -984,6 +1703,13 @@ fn main() {
                 fs::write(path, serde_json::to_vec(&report).unwrap()).unwrap();
             }
         }
+        Some("trace-cell") => {
+            let bits = args[2].parse().unwrap();
+            let seed = args[3].parse().unwrap();
+            let beta = args[4].parse().unwrap();
+            let queries = args[5].parse().unwrap();
+            println!("{}", serde_json::to_string(&trace_cell(bits, seed, beta, queries)).unwrap());
+        }
         Some("replay") => {
             let bytes = fs::read(&args[2]).unwrap();
             let replay: ReplayDocument = serde_json::from_slice(&bytes).unwrap();
@@ -1006,8 +1732,147 @@ fn main() {
             assert_eq!(values[0], direct);
             let trace = record_s3_trace();
             assert_eq!(trace.d_solv, 2);
-            println!("{{\"controls\":\"pass\",\"d_solv\":2}}");
+            let trace_control = trace_cell(12, 11, 1.0 / 3.0, 4);
+            assert_eq!(trace_control["identical_queries_and_results"], true);
+            println!("{{\"controls\":\"pass\",\"d_solv\":2,\"trace_ablation\":\"pass\"}}");
         }
-        _ => panic!("usage: cell BITS SEED BETA ARM [REPLAY_JSON] | replay FILE | controls"),
+        _ => panic!("usage: cell BITS SEED BETA ARM [REPLAY_JSON] | trace-cell BITS SEED BETA QUERIES | replay FILE | controls"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use cryptanalysis_suite::cryptanalysis::quasilinear_relations::verify_relation;
+
+    #[test]
+    fn pool_collisions_replay_for_both_signs_and_distinct_states() {
+        for si in [1i64, -1i64] {
+            let sj = -si;
+            let instance = generate_instance(12, 11);
+            let public = PublicInstance::from_raw(&instance);
+            let base = FactorBase::build(&public.curve, 4).unwrap();
+            let first_point = public.curve.combine(&public.q, 3, 2);
+            let signed_i = public.curve.mul_signed(&base.points[0], si);
+            let signed_j = public.curve.mul_signed(&base.points[1], sj);
+            let residual = public.curve.sub_point(&first_point, &signed_i);
+            let second_point = public.curve.add_point(&residual, &signed_j);
+            let second_rhs = public
+                .curve
+                .sub_point(&second_point, &public.curve.mul_point(&public.q, 2));
+            let mut cursor = residual_walk::Pt::INFINITY;
+            let mut second_a = None;
+            for candidate in 0..public.curve.r {
+                if cursor == second_rhs {
+                    second_a = Some(candidate);
+                    break;
+                }
+                cursor = public.curve.add_point(&cursor, &public.curve.g);
+            }
+            let second_a = second_a.expect("constructed state remains in the subgroup");
+            let first = Relation::new(&public.curve.work, public.curve.r, 3, 2, vec![(0, si)]);
+            let second = Relation::new(
+                &public.curve.work,
+                public.curve.r,
+                second_a,
+                2,
+                vec![(1, sj)],
+            );
+            let mut tracker = PoolTracker::new();
+            assert!(tracker
+                .insert(
+                    &public.curve.work,
+                    public.curve.r,
+                    0,
+                    residual,
+                    first.clone()
+                )
+                .is_none());
+            assert!(tracker
+                .insert(
+                    &public.curve.work,
+                    public.curve.r,
+                    0,
+                    residual,
+                    first.clone()
+                )
+                .is_none());
+            assert_eq!(tracker.stats.trivial_collisions, 1);
+            let closed = tracker
+                .insert(
+                    &public.curve.work,
+                    public.curve.r,
+                    1,
+                    residual,
+                    second.clone(),
+                )
+                .unwrap();
+            assert!(!closed.coeffs.is_empty());
+            assert!(verify_relation(&public, &base, &closed));
+            assert_eq!(tracker.stats.nontrivial_collisions, 1);
+            assert_eq!(tracker.stats.components, 1);
+            assert!(tracker.stats.cycle_rank >= 1);
+
+            let wrong_first =
+                Relation::new(&public.curve.work, public.curve.r, 3, 2, vec![(0, -si)]);
+            let wrong_second = Relation::new(
+                &public.curve.work,
+                public.curve.r,
+                second_a,
+                2,
+                vec![(1, -sj)],
+            );
+            let mut wrong_tracker = PoolTracker::new();
+            wrong_tracker.insert(&public.curve.work, public.curve.r, 0, residual, wrong_first);
+            let wrong = wrong_tracker
+                .insert(
+                    &public.curve.work,
+                    public.curve.r,
+                    1,
+                    residual,
+                    wrong_second,
+                )
+                .unwrap();
+            assert!(!verify_relation(&public, &base, &wrong));
+        }
+    }
+
+    #[test]
+    fn bad_pool_candidate_marks_generation_defect() {
+        let instance = generate_instance(12, 23);
+        let public = PublicInstance::from_raw(&instance);
+        let base = FactorBase::build(&public.curve, 4).unwrap();
+        let mut collector = Collector::new(public, base, DEFAULT_WORK_CAP);
+        let invalid = Relation::new(
+            &collector.public.curve.work,
+            collector.public.curve.r,
+            0,
+            0,
+            vec![(0, 2)],
+        );
+        assert!(!collector.push(invalid, RelationOrigin::Pool));
+        assert_eq!(collector.failed_replay, 1);
+        assert!(collector.candidate_generation_defect);
+        assert_eq!(collector.status, "candidate_generation_defect");
+    }
+
+    #[test]
+    fn multipoint_matches_direct_on_many_walked_inputs() {
+        let instance = generate_instance(12, 37);
+        let public = PublicInstance::from_raw(&instance);
+        let base = FactorBase::build(&public.curve, 5).unwrap();
+        let tree = ProductTree::from_points(&public.curve, &base.points);
+        let mut walk = Walk::new(&public, 0x6d756c74);
+        let mut points = Vec::new();
+        for _ in 0..12 {
+            walk.step(&public);
+            if !walk.point.inf {
+                points.push(walk.point);
+            }
+        }
+        let values = ProductTree::evaluate_many(&public.curve, tree.root(), &points);
+        for (point, value) in points.iter().zip(values) {
+            assert_eq!(value, direct_product_eval(&public.curve, &base, point.x));
+        }
     }
 }

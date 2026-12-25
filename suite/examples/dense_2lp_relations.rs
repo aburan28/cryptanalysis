@@ -128,8 +128,13 @@ fn pair_arm(public: PublicInstance, b: usize, bits: u32, seed: u64) -> BaseColle
                 if i == j && sign == -1 {
                     continue;
                 }
-                let mut current =
-                    Relation::new(collector.public.curve.r, 0, 0, vec![(i, 1), (j, sign)]);
+                let mut current = Relation::new(
+                    &collector.public.curve.work,
+                    collector.public.curve.r,
+                    0,
+                    0,
+                    vec![(i, 1), (j, sign)],
+                );
                 let right = collector
                     .public
                     .curve
@@ -141,15 +146,26 @@ fn pair_arm(public: PublicInstance, b: usize, bits: u32, seed: u64) -> BaseColle
                 collector.public.curve.work.filter();
                 if point.y > collector.public.curve.p - point.y {
                     point = collector.public.curve.neg(&point);
-                    current =
-                        Relation::new(collector.public.curve.r, 0, 0, vec![(i, -1), (j, -sign)]);
+                    current = Relation::new(
+                        &collector.public.curve.work,
+                        collector.public.curve.r,
+                        0,
+                        0,
+                        vec![(i, -1), (j, -sign)],
+                    );
                 }
                 if let Some((index, base_sign)) =
                     collector.base.lookup(&collector.public.curve, &point)
                 {
-                    let base_relation =
-                        Relation::new(collector.public.curve.r, 0, 0, vec![(index, base_sign)]);
+                    let base_relation = Relation::new(
+                        &collector.public.curve.work,
+                        collector.public.curve.r,
+                        0,
+                        0,
+                        vec![(index, base_sign)],
+                    );
                     collector.push(Relation::subtract(
+                        &collector.public.curve.work,
                         collector.public.curve.r,
                         &current,
                         &base_relation,
@@ -159,6 +175,7 @@ fn pair_arm(public: PublicInstance, b: usize, bits: u32, seed: u64) -> BaseColle
                 collector.public.curve.work.probe();
                 if let Some(previous) = table.insert(point, current.clone()) {
                     collector.push(Relation::subtract(
+                        &collector.public.curve.work,
                         collector.public.curve.r,
                         &current,
                         &previous,
@@ -244,6 +261,7 @@ fn semaev_full_step(collector: &mut BaseCollector, walk: &Walk) {
                     continue;
                 };
                 collector.push(Relation::new(
+                    &collector.public.curve.work,
                     collector.public.curve.r,
                     walk.a,
                     walk.b,
@@ -285,10 +303,23 @@ fn one_lp_arm(
         collector.public.curve.work.probe();
         if let Some(previous) = table.insert(
             residual,
-            Relation::new(collector.public.curve.r, walk.a, walk.b, vec![(index, 1)]),
+            Relation::new(
+                &collector.public.curve.work,
+                collector.public.curve.r,
+                walk.a,
+                walk.b,
+                vec![(index, 1)],
+            ),
         ) {
-            let current = Relation::new(collector.public.curve.r, walk.a, walk.b, vec![(index, 1)]);
+            let current = Relation::new(
+                &collector.public.curve.work,
+                collector.public.curve.r,
+                walk.a,
+                walk.b,
+                vec![(index, 1)],
+            );
             collector.push(Relation::subtract(
+                &collector.public.curve.work,
                 collector.public.curve.r,
                 &current,
                 &previous,

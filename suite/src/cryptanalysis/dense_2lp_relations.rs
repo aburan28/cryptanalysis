@@ -19,8 +19,9 @@ pub struct PartialRelation {
 }
 
 impl PartialRelation {
-    fn residual_mod(&self, r: u64) -> Relation {
+    fn residual_mod(&self, work: &Work, r: u64) -> Relation {
         Relation::new(
+            work,
             r,
             self.da,
             self.db,
@@ -77,7 +78,7 @@ fn factor_mod(r: u64, factor: i64) -> u64 {
 
 fn scale_relation(work: &Work, r: u64, relation: &Relation, factor: i64) -> Relation {
     if factor == 0 {
-        return Relation::new(r, 0, 0, Vec::new());
+        return Relation::new(work, r, 0, 0, Vec::new());
     }
     let factor = factor_mod(r, factor);
     work.scalar();
@@ -94,7 +95,7 @@ fn scale_relation(work: &Work, r: u64, relation: &Relation, factor: i64) -> Rela
             (index, value)
         })
         .collect();
-    Relation::new(r, da, db, coeffs)
+    Relation::new(work, r, da, db, coeffs)
 }
 
 fn add_scaled(
@@ -111,7 +112,7 @@ fn add_scaled(
     let db = ((left.db as u128 + right.db as u128) % r as u128) as u64;
     let mut coeffs = left.coeffs.clone();
     coeffs.extend(right.coeffs);
-    let combined = Relation::new(r, da, db, coeffs);
+    let combined = Relation::new(work, r, da, db, coeffs);
     let mut normalized = Vec::with_capacity(combined.coeffs.len());
     for &(index, coefficient) in &combined.coeffs {
         work.scalar();
@@ -120,7 +121,7 @@ fn add_scaled(
             normalized.push((index, value as i64));
         }
     }
-    Relation::new(r, combined.da, combined.db, normalized)
+    Relation::new(work, r, combined.da, combined.db, normalized)
 }
 
 #[derive(Clone, Debug)]
@@ -153,13 +154,13 @@ pub struct SignedLpGraph {
 }
 
 impl SignedLpGraph {
-    pub fn new(r: u64, vertices: usize) -> Self {
+    pub fn new(work: &Work, r: u64, vertices: usize) -> Self {
         Self {
             r,
             gamma: vec![1; vertices],
             anchor: vec![1; vertices],
             expressions: (0..vertices)
-                .map(|_| Relation::new(r, 0, 0, Vec::new()))
+                .map(|_| Relation::new(work, r, 0, 0, Vec::new()))
                 .collect(),
             component: (0..vertices).collect(),
             components: (0..vertices).map(|index| vec![index]).collect(),
@@ -181,7 +182,7 @@ impl SignedLpGraph {
         work.cycle_path();
         let left = partial.su * self.gamma[u];
         let right = partial.sv * self.gamma[v];
-        let residual = partial.residual_mod(self.r);
+        let residual = partial.residual_mod(work, self.r);
         let eliminated = add_scaled(work, self.r, &residual, &self.expressions[u], -left);
         Some(add_scaled(
             work,
@@ -260,7 +261,7 @@ impl SignedLpGraph {
             work.cycle_path();
             let left = partial.su * self.gamma[u];
             let right = partial.sv * self.gamma[v];
-            let residual = partial.residual_mod(self.r);
+            let residual = partial.residual_mod(work, self.r);
             let eliminated = add_scaled(work, self.r, &residual, &self.expressions[u], -left);
             let eliminated = add_scaled(work, self.r, &eliminated, &self.expressions[v], -right);
             let anchor_coefficient = left * self.anchor[u] + right * self.anchor[v];
@@ -296,7 +297,12 @@ impl SignedLpGraph {
         let right = partial.sv * self.gamma[v];
         self.regauge(work, component_v, left * right);
         let normalized = left;
-        let residual = scale_relation(work, self.r, &partial.residual_mod(self.r), normalized);
+        let residual = scale_relation(
+            work,
+            self.r,
+            &partial.residual_mod(work, self.r),
+            normalized,
+        );
         let anchor_u = self.anchor[u];
         let anchor_v = self.anchor[v];
         let expression_u = self.expressions[u].clone();
@@ -411,7 +417,11 @@ impl BaseCollector {
             self.failed_replay += 1;
             return false;
         }
-        let (row, rhs) = relation.row(self.public.curve.r, self.base.len() + 1);
+        let (row, rhs) = relation.row(
+            &self.public.curve.work,
+            self.public.curve.r,
+            self.base.len() + 1,
+        );
         self.relations.push(relation);
         if !self.rank.insert(&self.public.curve.work, row, rhs) {
             self.duplicates += 1;
@@ -446,7 +456,7 @@ pub struct Dense2lpCollector {
 
 impl Dense2lpCollector {
     pub fn new(public: PublicInstance, base: FactorBase, pool: FactorBase) -> Self {
-        let graph = SignedLpGraph::new(public.curve.r, pool.len());
+        let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
         Self {
             base: BaseCollector::new(public, base),
             pool,
@@ -874,7 +884,13 @@ mod tests {
     fn trivial_projection_has_no_rank_credit() {
         let (public, base, _) = fixture();
         let mut collector = BaseCollector::new(public, base);
-        assert!(!collector.push(Relation::new(collector.public.curve.r, 0, 0, Vec::new())));
+        assert!(!collector.push(Relation::new(
+            &collector.public.curve.work,
+            collector.public.curve.r,
+            0,
+            0,
+            Vec::new(),
+        )));
         assert_eq!(collector.trivial, 1);
         assert_eq!(collector.rank.rank(), 0);
     }
@@ -903,7 +919,13 @@ mod tests {
         let base_log = (0..public.curve.r)
             .find(|&scalar| public.curve.mul_point(&public.curve.g, scalar) == base.points[0])
             .unwrap();
-        let valid = Relation::new(public.curve.r, base_log, 0, vec![(0, 1)]);
+        let valid = Relation::new(
+            &public.curve.work,
+            public.curve.r,
+            base_log,
+            0,
+            vec![(0, 1)],
+        );
         let mut collector = BaseCollector::new(public, base);
         assert!(collector.push(valid.clone()));
         let rank = collector.rank.rank();

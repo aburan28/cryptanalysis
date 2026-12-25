@@ -158,6 +158,22 @@ impl Work {
         Self::bump(&self.fp_inv);
     }
 
+    pub fn count_mul(&self) {
+        Self::bump(&self.fp_mul);
+    }
+
+    pub fn count_sqr(&self) {
+        Self::bump(&self.fp_sqr);
+    }
+
+    pub fn count_add(&self) {
+        Self::bump(&self.fp_add);
+    }
+
+    pub fn count_inv(&self) {
+        Self::bump(&self.fp_inv);
+    }
+
     pub fn scalar(&self) {
         Self::bump(&self.scalar_ops);
     }
@@ -234,6 +250,17 @@ fn inv_raw(a: u64, modulus: u64) -> Option<u64> {
         Some(modulus - old_s)
     } else {
         Some(old_s)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct WorkCapExceeded;
+
+fn cap_guard(work: &Work, cap: u64) -> Result<(), WorkCapExceeded> {
+    if work.f_mul_eq() > cap {
+        Err(WorkCapExceeded)
+    } else {
+        Ok(())
     }
 }
 
@@ -433,6 +460,28 @@ impl CountedCurve {
         acc
     }
 
+    pub fn mul_point_capped(
+        &self,
+        point: &Pt,
+        scalar: u64,
+        cap: u64,
+    ) -> Result<Pt, WorkCapExceeded> {
+        let mut acc = Pt::INFINITY;
+        if scalar == 0 || point.inf {
+            return Ok(acc);
+        }
+        let top = 63 - scalar.leading_zeros();
+        for i in (0..=top).rev() {
+            cap_guard(&self.work, cap)?;
+            acc = self.double(&acc);
+            if (scalar >> i) & 1 == 1 {
+                acc = self.add_point(&acc, point);
+            }
+            cap_guard(&self.work, cap)?;
+        }
+        Ok(acc)
+    }
+
     pub fn mul_signed(&self, point: &Pt, coefficient: i64) -> Pt {
         if coefficient >= 0 {
             self.mul_point(point, coefficient as u64)
@@ -561,10 +610,14 @@ pub struct Relation {
 }
 
 impl Relation {
-    pub fn new(r: u64, da: u64, db: u64, mut coeffs: Vec<(usize, i64)>) -> Self {
+    pub fn new(work: &Work, r: u64, da: u64, db: u64, mut coeffs: Vec<(usize, i64)>) -> Self {
+        work.scalar();
+        work.scalar();
+        work.filter();
         coeffs.sort_unstable_by_key(|term| term.0);
         let mut combined: Vec<(usize, i64)> = Vec::new();
         for (index, coefficient) in coeffs {
+            work.scalar();
             if let Some(last) = combined.last_mut() {
                 if last.0 == index {
                     last.1 += coefficient;
@@ -581,10 +634,13 @@ impl Relation {
         }
     }
 
-    pub fn subtract(r: u64, left: &Self, right: &Self) -> Self {
+    pub fn subtract(work: &Work, r: u64, left: &Self, right: &Self) -> Self {
+        work.scalar();
+        work.scalar();
         let mut coeffs = left.coeffs.clone();
         coeffs.extend(right.coeffs.iter().map(|&(i, c)| (i, -c)));
         Self::new(
+            work,
             r,
             sub_raw(left.da, right.da, r),
             sub_raw(left.db, right.db, r),
@@ -592,9 +648,10 @@ impl Relation {
         )
     }
 
-    pub fn row(&self, r: u64, columns: usize) -> (Vec<u64>, u64) {
+    pub fn row(&self, work: &Work, r: u64, columns: usize) -> (Vec<u64>, u64) {
         let mut row = vec![0; columns];
         for &(index, coefficient) in &self.coeffs {
+            work.scalar();
             let magnitude = coefficient.unsigned_abs() % r;
             row[index] = if coefficient >= 0 {
                 magnitude
@@ -602,28 +659,54 @@ impl Relation {
                 (r - magnitude) % r
             };
         }
+        work.scalar();
+        work.scalar();
         row[columns - 1] = (r - self.db % r) % r;
         (row, self.da % r)
     }
 }
 
 pub fn verify_relation(instance: &PublicInstance, base: &FactorBase, relation: &Relation) -> bool {
+    verify_relation_capped(instance, base, relation, u64::MAX).unwrap_or(false)
+}
+
+pub fn verify_relation_capped(
+    instance: &PublicInstance,
+    base: &FactorBase,
+    relation: &Relation,
+    cap: u64,
+) -> Result<bool, WorkCapExceeded> {
     instance.curve.work.replay();
     if !instance.curve.is_on_curve(&instance.q) {
-        return false;
+        return Ok(false);
     }
-    let mut acc = instance
+    let a = instance
         .curve
-        .combine(&instance.q, relation.da, relation.db);
+        .mul_point_capped(&instance.curve.g, relation.da, cap)?;
+    let b = instance
+        .curve
+        .mul_point_capped(&instance.q, relation.db, cap)?;
+    let mut acc = instance.curve.add_point(&a, &b);
     for &(index, coefficient) in &relation.coeffs {
+        cap_guard(&instance.curve.work, cap)?;
         let Some(point) = base.points.get(index) else {
-            return false;
+            return Ok(false);
         };
-        acc = instance
-            .curve
-            .sub_point(&acc, &instance.curve.mul_signed(point, coefficient));
+        let signed = if coefficient >= 0 {
+            instance
+                .curve
+                .mul_point_capped(point, coefficient as u64, cap)?
+        } else {
+            instance.curve.mul_point_capped(
+                &instance.curve.neg(point),
+                coefficient.unsigned_abs(),
+                cap,
+            )?
+        };
+        acc = instance.curve.sub_point(&acc, &signed);
     }
-    acc.inf
+    cap_guard(&instance.curve.work, cap)?;
+    Ok(acc.inf)
 }
 
 #[derive(Debug)]
@@ -893,18 +976,35 @@ fn splitmix(work: &Work, state: &mut u64) -> u64 {
     z ^ (z >> 31)
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LinearAlgebraError {
+    CapExceeded,
+    Singular,
+    ExhaustedAttempts,
+    Inconsistent,
+}
+
+impl From<WorkCapExceeded> for LinearAlgebraError {
+    fn from(_: WorkCapExceeded) -> Self {
+        Self::CapExceeded
+    }
+}
+
 fn berlekamp_massey(
     work: &Work,
     r: u64,
     sequence: &[u64],
     stats: &mut LinearAlgebraStats,
-) -> Option<Vec<u64>> {
+    cap: u64,
+) -> Result<Option<Vec<u64>>, LinearAlgebraError> {
     let mut c = vec![1u64];
     let mut b = vec![1u64];
     let mut length = 0usize;
     let mut shift = 1usize;
     let mut previous_delta = 1u64;
     for (index, &value) in sequence.iter().enumerate() {
+        cap_guard(work, cap)?;
         stats.bm_steps += 1;
         let mut delta = value;
         for j in 1..=length.min(c.len() - 1).min(index) {
@@ -919,7 +1019,9 @@ fn berlekamp_massey(
             shift += 1;
             continue;
         }
-        let inverse = scalar_inv(work, r, previous_delta)?;
+        let Some(inverse) = scalar_inv(work, r, previous_delta) else {
+            return Ok(None);
+        };
         let factor = scalar_mul(work, r, delta, inverse);
         let old_c = c.clone();
         if c.len() < b.len() + shift {
@@ -942,7 +1044,8 @@ fn berlekamp_massey(
             shift += 1;
         }
     }
-    Some(c)
+    cap_guard(work, cap)?;
+    Ok(Some(c))
 }
 
 fn wiedemann(
@@ -953,22 +1056,37 @@ fn wiedemann(
     columns: usize,
     seed: u64,
     stats: &mut LinearAlgebraStats,
-) -> Option<Vec<u64>> {
+    cap: u64,
+) -> Result<Vec<u64>, LinearAlgebraError> {
     if columns == 0 {
-        return Some(Vec::new());
+        return Ok(Vec::new());
     }
     if rows.len() < columns || rows.len() != rhs.len() {
-        return None;
+        return Err(LinearAlgebraError::Singular);
     }
     for attempt in 0..8u64 {
+        cap_guard(work, cap)?;
         stats.wiedemann_attempts += 1;
         let square = rows.len() == columns;
+        let mut rng = seed ^ attempt.wrapping_mul(0xD1B5_4A32_D192_ED03);
+        let row_weights: Vec<u64> = if square {
+            vec![1; rows.len()]
+        } else {
+            (0..rows.len())
+                .map(|_| splitmix(work, &mut rng) % (r - 1) + 1)
+                .collect()
+        };
+        let weighted_rhs: Vec<u64> = rhs
+            .iter()
+            .zip(&row_weights)
+            .map(|(&value, &weight)| scalar_mul(work, r, value, weight))
+            .collect();
         let (operator_rows, operator_rhs) = if square {
-            (rows.to_vec(), rhs.to_vec())
+            (rows.to_vec(), weighted_rhs)
         } else {
             (
                 Vec::new(),
-                sparse_transpose_vec(work, r, rows, rhs, columns),
+                sparse_transpose_vec(work, r, rows, &weighted_rhs, columns),
             )
         };
         let apply = |vector: &[u64], work: &Work, stats: &mut LinearAlgebraStats| {
@@ -977,18 +1095,25 @@ fn wiedemann(
                 sparse_mat_vec(work, r, &operator_rows, vector)
             } else {
                 let product = sparse_mat_vec(work, r, rows, vector);
-                sparse_transpose_vec(work, r, rows, &product, columns)
+                let weighted: Vec<u64> = product
+                    .iter()
+                    .zip(&row_weights)
+                    .map(|(&value, &weight)| scalar_mul(work, r, value, weight))
+                    .collect();
+                sparse_transpose_vec(work, r, rows, &weighted, columns)
             }
         };
-        let mut rng = seed ^ attempt.wrapping_mul(0xD1B5_4A32_D192_ED03);
         let projection: Vec<u64> = (0..columns).map(|_| splitmix(work, &mut rng) % r).collect();
         let mut sequence = Vec::with_capacity(2 * columns + 1);
         let mut vector = operator_rhs.clone();
         for _ in 0..=2 * columns {
+            cap_guard(work, cap)?;
             sequence.push(dot(work, r, &projection, &vector));
             vector = apply(&vector, work, stats);
         }
-        let mut connection = berlekamp_massey(work, r, &sequence, stats)?;
+        let Some(mut connection) = berlekamp_massey(work, r, &sequence, stats, cap)? else {
+            continue;
+        };
         while connection.len() > 1 && connection.last() == Some(&0) {
             connection.pop();
         }
@@ -997,10 +1122,13 @@ fn wiedemann(
             continue;
         }
         let minimal: Vec<u64> = connection.iter().rev().copied().collect();
-        let leading_inverse = scalar_inv(work, r, minimal[0])?;
+        let Some(leading_inverse) = scalar_inv(work, r, minimal[0]) else {
+            continue;
+        };
         let mut solution = vec![0; columns];
         vector = operator_rhs.clone();
         for coefficient in minimal.iter().skip(1) {
+            cap_guard(work, cap)?;
             for (output, &v) in solution.iter_mut().zip(&vector) {
                 *output = scalar_add(work, r, *output, scalar_mul(work, r, *coefficient, v));
             }
@@ -1009,12 +1137,13 @@ fn wiedemann(
         for output in &mut solution {
             *output = scalar_mul(work, r, *output, (r - leading_inverse) % r);
         }
+        cap_guard(work, cap)?;
         let check = sparse_mat_vec(work, r, rows, &solution);
         if check == rhs {
-            return Some(solution);
+            return Ok(solution);
         }
     }
-    None
+    Err(LinearAlgebraError::ExhaustedAttempts)
 }
 
 pub fn solve_sge_wiedemann(
@@ -1024,7 +1153,9 @@ pub fn solve_sge_wiedemann(
     base_size: usize,
     hub_size: usize,
     seed: u64,
-) -> Option<(Vec<u64>, LinearAlgebraStats)> {
+    cap: u64,
+) -> Result<(Vec<u64>, LinearAlgebraStats), LinearAlgebraError> {
+    cap_guard(work, cap)?;
     let columns = base_size + 1;
     let mut rows: Vec<SparseRow> = relations
         .iter()
@@ -1033,6 +1164,7 @@ pub fn solve_sge_wiedemann(
                 .coeffs
                 .iter()
                 .map(|&(index, coefficient)| {
+                    work.scalar();
                     let magnitude = coefficient.unsigned_abs() % r;
                     (
                         index,
@@ -1065,6 +1197,7 @@ pub fn solve_sge_wiedemann(
         ..LinearAlgebraStats::default()
     };
     loop {
+        cap_guard(work, cap)?;
         let mut column_weights = vec![0usize; columns];
         for row in &rows {
             for &(column, _) in &row.entries {
@@ -1087,11 +1220,16 @@ pub fn solve_sge_wiedemann(
             .iter()
             .enumerate()
             .filter(|(_, row)| row.entries.iter().any(|entry| entry.0 == column))
-            .min_by_key(|(_, row)| row.entries.len())?;
+            .min_by_key(|(_, row)| row.entries.len())
+            .ok_or(LinearAlgebraError::Singular)?;
         let mut pivot = rows.remove(pivot_index);
-        let pivot_position = pivot.entries.iter().position(|entry| entry.0 == column)?;
+        let pivot_position = pivot
+            .entries
+            .iter()
+            .position(|entry| entry.0 == column)
+            .ok_or(LinearAlgebraError::Singular)?;
         let pivot_value = pivot.entries[pivot_position].1;
-        let inverse = scalar_inv(work, r, pivot_value)?;
+        let inverse = scalar_inv(work, r, pivot_value).ok_or(LinearAlgebraError::Singular)?;
         for entry in &mut pivot.entries {
             entry.1 = scalar_mul(work, r, entry.1, inverse);
         }
@@ -1099,6 +1237,7 @@ pub fn solve_sge_wiedemann(
         let pivot_entries = pivot.entries.clone();
         let pivot_rhs = pivot.rhs;
         for row in &mut rows {
+            cap_guard(work, cap)?;
             let Some(position) = row.entries.iter().position(|entry| entry.0 == column) else {
                 continue;
             };
@@ -1120,7 +1259,7 @@ pub fn solve_sge_wiedemann(
             row.entries.retain(|entry| entry.1 != 0);
             row.entries.sort_unstable_by_key(|entry| entry.0);
             if row.entries.len() > 16 {
-                return None;
+                return Err(LinearAlgebraError::Singular);
             }
         }
         active[column] = false;
@@ -1160,6 +1299,7 @@ pub fn solve_sge_wiedemann(
             core_columns.len(),
             seed,
             &mut stats,
+            cap,
         )?;
     }
     let mut solution = vec![0; columns];
@@ -1167,6 +1307,7 @@ pub fn solve_sge_wiedemann(
         solution[column] = core_solution[index];
     }
     for elimination in eliminations.iter().rev() {
+        cap_guard(work, cap)?;
         let mut value = elimination.row.rhs;
         for &(column, coefficient) in &elimination.row.entries {
             if column != elimination.column {
@@ -1181,12 +1322,14 @@ pub fn solve_sge_wiedemann(
         solution[elimination.column] = value;
     }
     for relation in relations {
-        let (row, rhs) = relation.row(r, columns);
+        cap_guard(work, cap)?;
+        let (row, rhs) = relation.row(work, r, columns);
         if dot(work, r, &row, &solution) != rhs {
-            return None;
+            return Err(LinearAlgebraError::Inconsistent);
         }
     }
-    Some((solution, stats))
+    cap_guard(work, cap)?;
+    Ok((solution, stats))
 }
 
 #[cfg(test)]
@@ -1249,7 +1392,7 @@ mod tests {
         let public = PublicInstance::from_raw(&raw);
         let base = FactorBase::build(&public.curve, 3).unwrap();
         let point = public.curve.add_point(&public.curve.g, &public.q);
-        let relation = Relation::new(public.curve.r, 1, 1, vec![(0, 1)]);
+        let relation = Relation::new(&public.curve.work, public.curve.r, 1, 1, vec![(0, 1)]);
         let expected = public
             .curve
             .add_point(&point, &public.curve.neg(&base.points[0]));
@@ -1258,7 +1401,13 @@ mod tests {
         } else {
             assert!(!verify_relation(&public, &base, &relation));
         }
-        let valid = Relation::new(public.curve.r, 0, 0, vec![(0, 1), (0, -1)]);
+        let valid = Relation::new(
+            &public.curve.work,
+            public.curve.r,
+            0,
+            0,
+            vec![(0, 1), (0, -1)],
+        );
         assert!(verify_relation(&public, &base, &valid));
     }
 
@@ -1267,10 +1416,11 @@ mod tests {
         let r = 101;
         let work = Work::default();
         let relations = vec![
-            Relation::new(r, 7, r - 1, vec![(0, 2)]),
-            Relation::new(r, 11, r - 3, vec![(0, 1)]),
+            Relation::new(&work, r, 7, r - 1, vec![(0, 2)]),
+            Relation::new(&work, r, 11, r - 3, vec![(0, 1)]),
         ];
-        let (solution, stats) = solve_sge_wiedemann(&work, r, &relations, 1, 1, 19).unwrap();
+        let (solution, stats) =
+            solve_sge_wiedemann(&work, r, &relations, 1, 1, 19, u64::MAX).unwrap();
         assert_eq!(solution, [2, 3]);
         assert_eq!(stats.peeled_columns, 0);
         assert!(stats.spmv > 0);
@@ -1283,15 +1433,89 @@ mod tests {
         let work = Work::default();
         let expected = [17, 29, 43, 71];
         let relations = vec![
-            Relation::new(r, 17, 0, vec![(0, 1)]),
-            Relation::new(r, 29, 0, vec![(1, 1)]),
-            Relation::new(r, 43, 0, vec![(2, 1)]),
-            Relation::new(r, 59, r - 1, vec![(0, 1), (1, 1), (2, 1)]),
+            Relation::new(&work, r, 17, 0, vec![(0, 1)]),
+            Relation::new(&work, r, 29, 0, vec![(1, 1)]),
+            Relation::new(&work, r, 43, 0, vec![(2, 1)]),
+            Relation::new(&work, r, 59, r - 1, vec![(0, 1), (1, 1), (2, 1)]),
         ];
-        let (solution, stats) = solve_sge_wiedemann(&work, r, &relations, 3, 2, 7).unwrap();
+        let (solution, stats) =
+            solve_sge_wiedemann(&work, r, &relations, 3, 2, 7, u64::MAX).unwrap();
         assert_eq!(solution, expected);
         assert_eq!(solution[3], 71);
         assert!(work.f_mul_eq() > 0);
         assert_eq!(stats.input_columns, 4);
+    }
+
+    #[test]
+    fn wiedemann_handles_a_zero_eigenvalue() {
+        let work = Work::default();
+        let rows = vec![
+            SparseRow {
+                entries: vec![],
+                rhs: 0,
+            },
+            SparseRow {
+                entries: vec![(1, 1)],
+                rhs: 1,
+            },
+        ];
+        let rhs = vec![0, 1];
+        let mut stats = LinearAlgebraStats::default();
+        let solution = wiedemann(&work, 101, &rows, &rhs, 2, 9, &mut stats, u64::MAX).unwrap();
+        assert_eq!(solution[1], 1);
+        assert_eq!(sparse_mat_vec(&work, 101, &rows, &solution), rhs);
+    }
+
+    #[test]
+    fn wiedemann_handles_singular_rectangular_normal_equations() {
+        let work = Work::default();
+        let rows = vec![
+            SparseRow {
+                entries: vec![(0, 1)],
+                rhs: 3,
+            },
+            SparseRow {
+                entries: vec![(0, 2)],
+                rhs: 1,
+            },
+            SparseRow {
+                entries: vec![(1, 1)],
+                rhs: 4,
+            },
+        ];
+        let rhs = vec![3, 1, 4];
+        let mut stats = LinearAlgebraStats::default();
+        let solution = wiedemann(&work, 5, &rows, &rhs, 2, 17, &mut stats, u64::MAX).unwrap();
+        assert_eq!(solution, [3, 4]);
+    }
+
+    #[test]
+    fn wiedemann_reports_exhaustion_and_cap() {
+        let work = Work::default();
+        let rows = vec![SparseRow {
+            entries: vec![],
+            rhs: 1,
+        }];
+        let rhs = vec![1];
+        let mut stats = LinearAlgebraStats::default();
+        assert_eq!(
+            wiedemann(&work, 101, &rows, &rhs, 1, 7, &mut stats, u64::MAX),
+            Err(LinearAlgebraError::ExhaustedAttempts)
+        );
+        work.scalar();
+        assert_eq!(
+            wiedemann(&work, 101, &rows, &rhs, 1, 7, &mut stats, 0),
+            Err(LinearAlgebraError::CapExceeded)
+        );
+    }
+
+    #[test]
+    fn relation_bookkeeping_is_charged() {
+        let work = Work::default();
+        let relation = Relation::new(&work, 101, 103, 205, vec![(0, 2), (0, -1)]);
+        let before = work.f_mul_eq();
+        let _ = relation.row(&work, 101, 2);
+        assert!(before > 0);
+        assert!(work.f_mul_eq() > before);
     }
 }
