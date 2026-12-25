@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Frozen orchestration for quasilinear_relations_20261224; arithmetic stays in Rust."""
+"""Frozen orchestration for corrected protocol v3; arithmetic stays in Rust."""
 
 import argparse
 import hashlib
@@ -19,6 +19,7 @@ SEEDS = [11, 23, 37, 53, 71]
 ARMS = ["pair", "multipoint", "partial", "semaev"]
 MAIN_BETAS = [1 / 3, 0.4]
 EXTRA_BETAS = [0.25, 0.45]
+WORK_CAP = 2_000_000_000
 
 
 def sha256(path):
@@ -47,8 +48,7 @@ def invoke(command, timeout, log_path):
 
     def limits():
         resource.setrlimit(resource.RLIMIT_CPU, (timeout, timeout + 1))
-        memory = 2 * 1024 ** 3
-        resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
+        resource.setrlimit(resource.RLIMIT_AS, (2 * 1024 ** 3, 2 * 1024 ** 3))
 
     try:
         result = subprocess.run(
@@ -123,18 +123,31 @@ def main():
     parser.add_argument("--seed", type=int, action="append")
     parser.add_argument("--repeat", action="store_true")
     parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--protocol", type=Path, default=STUDY / "PROTOCOL-V3.md")
+    parser.add_argument("--trace-controls", action="store_true")
     args = parser.parse_args()
     if args.out.exists() and any(args.out.iterdir()):
         raise SystemExit("output directory must be empty; every rerun gets a new path")
+    if args.protocol.resolve() != (STUDY / "PROTOCOL-V3.md").resolve():
+        raise SystemExit("corrected runs must use PROTOCOL-V3.md")
     args.out.mkdir(parents=True, exist_ok=True)
     rows_path = args.out / "rows.jsonl"
+    source_paths = [
+        ROOT / "suite/src/cryptanalysis/quasilinear_relations.rs",
+        ROOT / "suite/examples/quasilinear_relations.rs",
+        STUDY / "run_ladder.py",
+    ]
+    source_hashes = {str(path.relative_to(ROOT)): sha256(path) for path in source_paths}
     manifest = {
-        "schema": "quasilinear-relations-run/v1",
+        "schema": "quasilinear-relations-run/v3",
         "study": "QUASILINEAR-RELATIONS-20261224",
+        "protocol": str(args.protocol.relative_to(ROOT)),
+        "work_cap": WORK_CAP,
         "binary": str(args.binary),
         "binary_sha256": sha256(args.binary),
-        "protocol_sha256": sha256(STUDY / "PROTOCOL.md"),
+        "protocol_sha256": sha256(args.protocol),
         "seeds_sha256": sha256(STUDY / "SEEDS.json"),
+        "source_sha256": source_hashes,
         "repeatability": bool(args.repeat),
         **hardware_manifest(),
         "started_unix": time.time(),
@@ -157,8 +170,7 @@ def main():
         if args.repeat:
             repeat_replay = args.out / f"{tag}.repeat.replay.json"
             repeat_command = [str(args.binary), "cell", str(bits), str(seed), repr(beta), arm, str(repeat_replay)]
-            repeated = invoke(repeat_command, args.timeout, args.out / f"{tag}.repeat.log")
-            reports.append(repeated)
+            reports.append(invoke(repeat_command, args.timeout, args.out / f"{tag}.repeat.log"))
         row = {"cell": {"bits": bits, "seed": seed, "beta": beta, "arm": arm}, "runs": []}
         for index, current in enumerate(reports):
             entry = {
@@ -171,16 +183,36 @@ def main():
                 "stderr": current["stderr"],
             }
             try:
-                entry["report"] = json.loads(current["stdout"])
+                report = json.loads(current["stdout"])
+                report.update({
+                    "run_schema": manifest["schema"],
+                    "binary_sha256": manifest["binary_sha256"],
+                    "protocol_sha256": manifest["protocol_sha256"],
+                    "seeds_sha256": manifest["seeds_sha256"],
+                    "source_sha256": source_hashes,
+                })
+                entry["report"] = report
             except (json.JSONDecodeError, TypeError):
                 entry["report"] = None
                 entry["stdout"] = current["stdout"]
             row["runs"].append(entry)
-        if len(reports) == 2 and all(item["report"] is not None for item in row["runs"]):
-            first = json.dumps(row["runs"][0]["report"], sort_keys=True, separators=(",", ":"))
-            second = json.dumps(row["runs"][1]["report"], sort_keys=True, separators=(",", ":"))
-            row["mathematical_json_equal"] = first == second
-            row["replay_json_equal"] = replay.read_bytes() == (args.out / f"{tag}.repeat.replay.json").read_bytes()
+        if len(reports) == 2:
+            first_report, second_report = (item["report"] for item in row["runs"])
+            repeat_replay = args.out / f"{tag}.repeat.replay.json"
+            if first_report is not None and second_report is not None:
+                first = json.dumps(first_report, sort_keys=True, separators=(",", ":"))
+                second = json.dumps(second_report, sort_keys=True, separators=(",", ":"))
+                row["mathematical_json_equal"] = first == second
+                row["replay_json_equal"] = replay.exists() and repeat_replay.exists() and replay.read_bytes() == repeat_replay.read_bytes()
+                row["repeatability_status"] = "compared"
+            elif all(item["timed_out"] for item in row["runs"]):
+                row["mathematical_json_equal"] = None
+                row["replay_json_equal"] = None
+                row["repeatability_status"] = "both_censored"
+            else:
+                row["mathematical_json_equal"] = False
+                row["replay_json_equal"] = False
+                row["repeatability_status"] = "mismatched_censoring"
         with rows_path.open("a") as handle:
             handle.write(json.dumps(row, sort_keys=True) + "\n")
         report = row["runs"][0]["report"]
@@ -188,10 +220,31 @@ def main():
             print(f"{tag}: no report (exit={row['runs'][0]['exit_code']}, timeout={row['runs'][0]['timed_out']})", flush=True)
         else:
             print(
-                f"{tag}: rank={report.get('rank')}/{report['b'] + 1} complete={report.get('complete')} "
+                f"{tag}: status={report.get('status')} rank={report.get('rank')}/{report['b'] + 1} "
                 f"work={report.get('total_work')} rho={report.get('ratio_vs_rho')}",
                 flush=True,
             )
+    if args.trace_controls:
+        trace_path = args.out / "trace_controls.jsonl"
+        for bits in args.bits:
+            betas = list(MAIN_BETAS) + (list(EXTRA_BETAS) if bits == 24 else [])
+            for seed in selected_seeds:
+                for beta in betas:
+                    tag = f"trace-b{bits}-s{seed}-beta{beta:.8f}"
+                    command = [str(args.binary), "trace-cell", str(bits), str(seed), repr(beta), "32"]
+                    outcome = invoke(command, args.timeout, args.out / f"{tag}.log")
+                    if outcome["exit_code"] != 0 or outcome["timed_out"]:
+                        raise SystemExit(f"trace control failed: {tag}")
+                    trace = json.loads(outcome["stdout"])
+                    trace.update({
+                        "binary_sha256": manifest["binary_sha256"],
+                        "protocol_sha256": manifest["protocol_sha256"],
+                        "seeds_sha256": manifest["seeds_sha256"],
+                    })
+                    if not trace.get("identical_queries_and_results"):
+                        raise SystemExit(f"trace control mismatch: {tag}")
+                    with trace_path.open("a") as handle:
+                        handle.write(json.dumps(trace, sort_keys=True) + "\n")
     manifest["finished_unix"] = time.time()
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
 

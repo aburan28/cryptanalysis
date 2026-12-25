@@ -1,67 +1,164 @@
 #!/usr/bin/env python3
-"""Fit only preregistered complete cells and emit the exact requested result tuple."""
+"""Admit clean corrected v3 rows and analyze total charged work only from those rows."""
 
 import argparse
 import json
 import math
-from collections import defaultdict
+import statistics
+from collections import Counter, defaultdict
 from pathlib import Path
+
+from combine_runs import ALIASES, ROW_SCHEMA, RUN_SCHEMA, TRACE, WORK_CAP, clean_report
+
+
+def t_critical(df):
+    table = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447,
+             7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228, 11: 2.201, 12: 2.179,
+             13: 2.160, 14: 2.145, 15: 2.131, 16: 2.120, 17: 2.110, 18: 2.101,
+             19: 2.093, 20: 2.086, 21: 2.080, 22: 2.074, 23: 2.069, 24: 2.064,
+             25: 2.060, 26: 2.056, 27: 2.052, 28: 2.048, 29: 2.045, 30: 2.042}
+    return table.get(df, 1.96)
 
 
 def fit(points):
     points = [(b, w) for b, w in points if b > 1 and w > 0]
-    if len({b for b, _ in points}) < 2:
-        return None
+    distinct_b = len({b for b, _ in points})
+    if len(points) < 3 or distinct_b < 2:
+        return {"fit": None, "samples": len(points), "distinct_b": distinct_b,
+                "reason": "requires at least three admitted points and two distinct B values"}
     xs = [math.log(b) for b, _ in points]
     ys = [math.log(w) for _, w in points]
     mean_x = sum(xs) / len(xs)
     mean_y = sum(ys) / len(ys)
     denominator = sum((x - mean_x) ** 2 for x in xs)
-    if denominator == 0:
-        return None
     slope = sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys)) / denominator
     intercept = mean_y - slope * mean_x
-    residual = sum((y - intercept - slope * x) ** 2 for x, y in zip(xs, ys))
-    return {"exponent": slope, "intercept": intercept, "samples": len(points), "rss": residual}
+    residuals = [y - intercept - slope * x for x, y in zip(xs, ys)]
+    rss = sum(value * value for value in residuals)
+    standard_error = None
+    ci = None
+    if len(points) > 2 and denominator > 0:
+        standard_error = math.sqrt((rss / (len(points) - 2)) / denominator)
+        delta = t_critical(len(points) - 2) * standard_error
+        ci = [slope - delta, slope + delta]
+    return {
+        "exponent": slope,
+        "intercept": intercept,
+        "samples": len(points),
+        "distinct_b": distinct_b,
+        "rss": rss,
+        "slope_standard_error": standard_error,
+        "exponent_ci95": ci,
+        "bits": sorted({point[2] for point in points}) if len(points[0]) > 2 else None,
+    }
 
 
-def write_svg(path, rows, decision):
-    arms = sorted({row["arm"] for row in rows if row.get("arm")})
-    counts = {arm: sum(1 for row in rows if row.get("arm") == arm and row.get("complete")) for arm in arms}
-    width, height = 900, 360
+def fit_ladder(points):
+    clean = [(b, w, bits) for b, w, bits in points if b > 1 and w > 0]
+    result = fit([(b, w) for b, w, _ in clean])
+    result["bits"] = sorted({bits for _, _, bits in clean})
+    result["censoring_label"] = (
+        "censored_16_24_complete_cell_subset"
+        if result["bits"] and max(result["bits"]) < 28
+        else "complete_cell_subset_with_28_bit_evidence" if result["bits"] else "no_admitted_fit"
+    )
+    return result
+
+
+def median_range(values):
+    values = sorted(values)
+    if not values:
+        return {"samples": 0, "median": None, "min": None, "max": None}
+    return {"samples": len(values), "median": statistics.median(values),
+            "min": values[0], "max": values[-1]}
+
+
+def sign_test_p(wins, losses):
+    n = wins + losses
+    if n == 0:
+        return None
+    return sum(math.comb(n, k) for k in range(wins, n + 1)) / (2 ** n)
+
+
+def paired_aggregate(records):
+    pair = {(r["bits"], r["seed"], r["beta"]): r for r in records
+            if r["arm"] == "pair" and r["admitted"]}
+    pairs = []
+    for row in records:
+        if row["arm"] != "semaev" or not row["admitted"]:
+            continue
+        baseline = pair.get((row["bits"], row["seed"], row["beta"]))
+        if baseline is None or baseline["cap"] != row["cap"]:
+            continue
+        ratio = row["total_work"] / baseline["total_work"]
+        pairs.append({"bits": row["bits"], "seed": row["seed"], "beta": row["beta"],
+                      "ratio": ratio, "candidate_work": row["total_work"],
+                      "pair_work": baseline["total_work"]})
+    ratios = [p["ratio"] for p in pairs]
+    wins = sum(ratio < 1 for ratio in ratios)
+    losses = sum(ratio > 1 for ratio in ratios)
+    ties = len(ratios) - wins - losses
+    p_value = sign_test_p(wins, losses)
+    aggregate = median_range(ratios)
+    aggregate.update({
+        "label": "whole_pipeline_A3_vs_A0_total_charged_work",
+        "wins": wins,
+        "losses": losses,
+        "ties": ties,
+        "one_sided_exact_sign_test_p": p_value,
+        "aggregate_improvement_gate": bool(
+            len(ratios) >= 5 and aggregate["median"] is not None and aggregate["median"] < 1
+            and wins * 3 >= 2 * len(ratios) and p_value is not None and p_value < 0.05
+        ),
+        "rule": "both arms clean/admitted on identical bits/seed/beta/cap; no positive-any-cell decision",
+        "pairs": pairs,
+    })
+    return aggregate
+
+
+def report_is_clean(report, binary, protocol_hashes, seed_hashes):
+    manifest = {
+        "binary_sha256": binary,
+        "protocol_sha256": report.get("protocol_sha256"),
+        "seeds_sha256": report.get("seeds_sha256"),
+        "work_cap": WORK_CAP,
+    }
+    return (
+        report.get("protocol_sha256") in protocol_hashes
+        and report.get("seeds_sha256") in seed_hashes
+        and clean_report(report, manifest)
+    )
+
+
+def write_svg(path, records, decision):
+    arms = sorted(TRACE)
+    counts = {arm: sum(r["arm"] == arm and r["admitted"] for r in records) for arm in arms}
     maximum = max(counts.values(), default=1) or 1
     bars = []
     for index, arm in enumerate(arms):
         x = 80 + index * 190
-        bar_height = int(180 * counts[arm] / maximum)
-        bars.append(f'<rect x="{x}" y="{230 - bar_height}" width="100" height="{bar_height}" fill="#3568a8"/>')
-        bars.append(f'<text x="{x + 50}" y="255" text-anchor="middle">{arm}</text>')
-        bars.append(f'<text x="{x + 50}" y="{220 - bar_height}" text-anchor="middle">{counts[arm]}</text>')
+        height = int(180 * counts[arm] / maximum)
+        bars.append(f'<rect x="{x}" y="{230-height}" width="100" height="{height}" fill="#3568a8"/>')
+        bars.append(f'<text x="{x+50}" y="255" text-anchor="middle">{arm}</text>')
+        bars.append(f'<text x="{x+50}" y="{220-height}" text-anchor="middle">{counts[arm]}</text>')
     text = decision.replace("&", "&amp;").replace("<", "&lt;")
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
-<rect width="100%" height="100%" fill="white"/><text x="30" y="35" font-family="sans-serif" font-size="20">Complete rank B+1 cells by arm</text>
+    path.write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<rect width="900" height="360" fill="white"/><text x="30" y="35" font-family="sans-serif" font-size="20">Clean admitted rank B+1 cells by arm</text>
 <line x1="50" y1="230" x2="850" y2="230" stroke="black"/>{''.join(bars)}
-<text x="30" y="300" font-family="sans-serif" font-size="12">Source: results.json; [pcc:unverified]</text>
-<text x="30" y="325" font-family="sans-serif" font-size="12">{text[:130]}</text></svg>'''
-    path.write_text(svg)
+<text x="30" y="300" font-family="sans-serif" font-size="12">Source: corrected v3 results.json; [pcc:unverified]</text>
+<text x="30" y="325" font-family="sans-serif" font-size="12">{text[:130]}</text></svg>''')
 
 
 def write_pdf(path, result):
-    lines = ["Quasilinear relation ladder", "[pcc:unverified]", result["decision"]]
-    for arm, fit in sorted(result["relation_ladder_fits"].items()):
-        if fit:
-            lines.append(f"{arm}: growing-r relation exponent {fit['exponent']:.6f}, n={fit['samples']}")
-    for arm, fit in sorted(result["la_ladder_fits"].items()):
-        if fit:
-            lines.append(f"{arm}: growing-r LA exponent {fit['exponent']:.6f}, n={fit['samples']}")
-    for arm, fit in sorted(result["relation_fits"].items()):
-        if fit:
-            lines.append(f"{arm}: relation exponent {fit['exponent']:.6f}, n={fit['samples']}")
-    for arm, fit in sorted(result["la_fits"].items()):
-        if fit:
-            lines.append(f"{arm}: LA exponent {fit['exponent']:.6f}, n={fit['samples']}")
-    lines.append("See the companion Markdown and JSON for every exact row and ratio.")
-    stream_lines = ["BT", "/F1 11 Tf", "50 790 Td", "14 TL"]
+    lines = ["Corrected quasilinear relation panel v3", "[pcc:unverified]", result["decision"]]
+    for arm, fitted in sorted(result["total_work_ladder_fits"].items()):
+        if fitted.get("exponent") is not None:
+            lines.append(f"{arm}: total-work exponent {fitted['exponent']:.6f}, n={fitted['samples']}, CI95={fitted['exponent_ci95']}")
+            lines.append(f"  {fitted['censoring_label']}")
+    paired = result["whole_pipeline_paired"]
+    lines.append(f"Paired A3/A0: n={paired['samples']}, median={paired['median']}, range={paired['min']}..{paired['max']}")
+    lines.append("See companion JSON and Markdown for all rows, censors, and exact ratios.")
+    stream_lines = ["BT", "/F1 10 Tf", "40 800 Td", "13 TL"]
     for line in lines:
         escaped = line.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
         stream_lines.append(f"({escaped}) Tj T*")
@@ -82,11 +179,11 @@ def write_pdf(path, result):
         data.extend(obj)
         data.extend(b"\nendobj\n")
     xref = len(data)
-    data.extend(f"xref\n0 {len(objects) + 1}\n".encode())
+    data.extend(f"xref\n0 {len(objects)+1}\n".encode())
     data.extend(b"0000000000 65535 f \n")
     for offset in offsets[1:]:
         data.extend(f"{offset:010d} 00000 n \n".encode())
-    data.extend(f"trailer << /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode())
+    data.extend(f"trailer << /Size {len(objects)+1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode())
     path.write_bytes(data)
 
 
@@ -95,153 +192,189 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    combined = json.loads((args.run / "manifest.json").read_text())
+    if combined.get("schema") != "quasilinear-relations-combined/v3":
+        raise SystemExit("fitter admits only corrected combined/v3")
+    if combined.get("missing") or combined.get("extra") or combined.get("expected_cells") != 200:
+        raise SystemExit("fitter requires exactly the corrected 200-cell panel")
+    sources = combined["baseline_sources"] + combined["semaev_sources"]
+    protocol_hashes = {source["protocol_sha256"] for source in sources}
+    seed_hashes = {source["seeds_sha256"] for source in sources}
+    if len(protocol_hashes) != 1 or len(seed_hashes) != 1:
+        raise SystemExit("protocol/seed mixing")
     records = []
+    status_counts = Counter()
     with (args.run / "rows.jsonl").open() as handle:
         for line in handle:
             raw = json.loads(line)
-            run = raw["runs"][0]
-            report = run.get("report")
+            cell = raw["cell"]
+            arm = cell["arm"]
+            if arm not in TRACE or len(raw.get("runs", [])) != 2:
+                raise SystemExit(f"invalid arm/repeats: {cell}")
+            binary = combined["binary_by_arm"][arm]
+            clean_runs = []
+            for index, run in enumerate(raw["runs"]):
+                if run.get("repeat_index") != index:
+                    raise SystemExit(f"repeat index mismatch: {cell}")
+                report = run.get("report")
+                if report is None:
+                    clean_runs.append(False)
+                    continue
+                if ALIASES.get(report.get("arm"), report.get("arm")) != arm:
+                    raise SystemExit(f"arm mismatch: {cell}")
+                if report.get("schema") != ROW_SCHEMA or report.get("run_schema") != RUN_SCHEMA:
+                    raise SystemExit(f"schema mismatch: {cell}")
+                if report.get("trace_variant") != TRACE[arm] or report.get("binary_sha256") != binary:
+                    raise SystemExit(f"trace/binary mismatch: {cell}")
+                if any(report.get(key) != cell[key] for key in ("bits", "seed", "beta")):
+                    raise SystemExit(f"cell mismatch: {cell}")
+                if report.get("cap") != WORK_CAP:
+                    raise SystemExit(f"cap mismatch: {cell}")
+                if report.get("total_work", 0) > WORK_CAP and report.get("status") != "cap_exceeded":
+                    raise SystemExit(f"over-cap status mismatch: {cell}")
+                clean_runs.append(
+                    run.get("exit_code") == 0 and not run.get("timed_out")
+                    and report_is_clean(report, binary, protocol_hashes, seed_hashes)
+                )
+            report = raw["runs"][0].get("report")
+            admitted = all(clean_runs) and raw.get("mathematical_json_equal") is True and raw.get("replay_json_equal") is True
             if report is None:
-                report = {
-                    **raw["cell"],
-                    "complete": False,
-                    "status": "timeout" if run["timed_out"] else "no_report",
-                }
-            report["timed_out"] = run["timed_out"]
-            aliases = {
-                "pair_incumbent": "pair",
-                "multipoint": "multipoint",
-                "partial_pool": "partial",
-                "semaev_slice": "semaev",
-            }
-            report["arm"] = aliases.get(report.get("arm", raw["cell"]["arm"]), report.get("arm", raw["cell"]["arm"]))
+                report = {**cell, "status": "timeout" if raw["runs"][0]["timed_out"] else "no_report",
+                          "complete": False, "b": None, "rank": 0}
+            report["arm"] = arm
+            report["admitted"] = admitted
             report["mathematical_json_equal"] = raw.get("mathematical_json_equal")
             report["replay_json_equal"] = raw.get("replay_json_equal")
+            report["repeatability_status"] = raw.get("repeatability_status")
+            report["rejection_reason"] = None if admitted else (
+                "censored" if report.get("status") in ("cap_exceeded", "timeout", "no_report")
+                else "repeatability" if not admitted and report.get("status") == "complete"
+                else report.get("status", "invalid")
+            )
+            status_counts[report.get("status", "no_report")] += 1
             records.append(report)
-    pair = {(r["bits"], r["seed"], r["beta"]): r for r in records if r.get("arm") == "pair"}
-    partial = {(r["bits"], r["seed"], r["beta"]): r for r in records if r.get("arm") == "partial"}
-    fit_points = defaultdict(list)
+    if len(records) != 200:
+        raise SystemExit(f"expected 200 records, got {len(records)}")
+
+    total_points = defaultdict(list)
+    collection_points = defaultdict(list)
     la_points = defaultdict(list)
-    ladder_fit_points = defaultdict(list)
-    ladder_la_points = defaultdict(list)
+    fixed_points = defaultdict(list)
     for row in records:
-        if not row.get("complete") or not row.get("eligible_sub_rho"):
+        if not row["admitted"]:
             continue
-        if row.get("beta") == 1 / 3:
-            ladder_fit_points[row["arm"]].append((row["b"], row["collection_work"]))
+        if row.get("beta") == 1 / 3 and row.get("eligible_sub_rho"):
+            total_points[row["arm"]].append((row["b"], row["total_work"], row["bits"]))
+            collection_points[row["arm"]].append((row["b"], row["collection_work"], row["bits"]))
             if row.get("la_work", 0) > 0:
-                ladder_la_points[row["arm"]].append((row["b"], row["la_work"]))
-        if row.get("bits") != 24:
+                la_points[row["arm"]].append((row["b"], row["la_work"], row["bits"]))
+        if row.get("bits") == 24:
+            fixed_points[(row["arm"], row["seed"])].append((row["b"], row["total_work"]))
+    total_fits = {arm: fit_ladder(total_points.get(arm, [])) for arm in TRACE}
+    collection_fits = {arm: fit_ladder(collection_points.get(arm, [])) for arm in TRACE}
+    la_fits = {arm: fit_ladder(la_points.get(arm, [])) for arm in TRACE}
+    fixed_fits = {f"{arm}:seed{seed}": fit(points) for (arm, seed), points in sorted(fixed_points.items())}
+    paired = paired_aggregate(records)
+    eligible_paired = paired_aggregate([r for r in records if r.get("beta") == 1 / 3 and r.get("eligible_sub_rho")])
+    pair_lookup = {(r["bits"], r["seed"], r["beta"]): r for r in records if r["arm"] == "pair" and r["admitted"]}
+    partial_lookup = {(r["bits"], r["seed"], r["beta"]): r for r in records if r["arm"] == "partial" and r["admitted"]}
+    pair_ratios = defaultdict(list)
+    rho_ratios = defaultdict(list)
+    for row in records:
+        row["ratio_vs_pair"] = None
+        row["ratio_vs_walk_partial"] = None
+        if not row["admitted"]:
+            row["ratio_vs_rho"] = None
             continue
-        if row.get("beta") not in (0.25, 1 / 3):
-            continue
-        fit_points[row["arm"]].append((row["b"], row["collection_work"]))
-        if row.get("la_work", 0) > 0:
-            la_points[row["arm"]].append((row["b"], row["la_work"]))
-    relation_fits = {arm: fit(points) for arm, points in fit_points.items()}
-    la_fits = {arm: fit(points) for arm, points in la_points.items()}
-    relation_ladder_fits = {arm: fit(points) for arm, points in ladder_fit_points.items()}
-    la_ladder_fits = {arm: fit(points) for arm, points in ladder_la_points.items()}
-    output_rows = []
-    for row in sorted(records, key=lambda r: (r["bits"], r["seed"], r["beta"], r.get("arm", ""))):
-        arm = row.get("arm")
-        baseline = pair.get((row["bits"], row["seed"], row["beta"]))
-        walk_partial = partial.get((row["bits"], row["seed"], row["beta"]))
-        ratio_pair = None
-        ratio_partial = None
-        if row.get("complete") and baseline and baseline.get("complete") and baseline.get("total_work", 0) > 0:
-            ratio_pair = row["total_work"] / baseline["total_work"]
-        if row.get("complete") and walk_partial and walk_partial.get("complete") and walk_partial.get("total_work", 0) > 0:
-            ratio_partial = row["total_work"] / walk_partial["total_work"]
-        relation_fit = relation_ladder_fits.get(arm)
-        la_fit = la_ladder_fits.get(arm)
-        fixed_relation_fit = relation_fits.get(arm)
-        fixed_la_fit = la_fits.get(arm)
-        exact = {
-            "bits": row["bits"],
-            "seed": row.get("seed"),
-            "beta": row.get("beta"),
-            "arm": arm,
-            "B": row.get("b"),
-            "d_solv": row.get("d_solv", 2),
-            "trace_muls_per_trial": row.get("trace_muls_per_trial"),
-            "indep_rank": row.get("indep_rank", row.get("rank", 0)),
-            "complete": row.get("complete", False),
-            "eligible_sub_rho": row.get("eligible_sub_rho", False),
-            "rel_eta": relation_fit["exponent"] - 1 if relation_fit else None,
-            "la_kappa": la_fit["exponent"] if la_fit else None,
-            "fixed_p_rel_eta": fixed_relation_fit["exponent"] - 1 if fixed_relation_fit else None,
-            "fixed_p_la_kappa": fixed_la_fit["exponent"] if fixed_la_fit else None,
-            "collection_work": row.get("collection_work"),
-            "la_work": row.get("la_work"),
-            "total_work": row.get("total_work"),
-            "ratio_vs_pair": ratio_pair,
-            "ratio_vs_walk_partial": ratio_partial,
-            "ratio_vs_rho": row.get("ratio_vs_rho") if row.get("complete") and row.get("rho_correct") else None,
-            "rho_correct": row.get("rho_correct"),
-            "witness_failures": row.get("failed_replay"),
-            "repeatable": row.get("mathematical_json_equal"),
-            "quadratics": row.get("quadratics"),
-            "raw_hits": row.get("raw_hits"),
-            "observed_acceptance": (
-                row.get("raw_hits", 0) / row["quadratics"]
-                if row.get("quadratics", 0) > 0
-                else None
-            ),
-            "predicted_acceptance_2B_over_p": (2 * row["b"] / row["p"]) if row.get("b") and row.get("p") else None,
-            "splitting_wall_p_over_B_squared": (row["p"] / (row["b"] ** 2)) if row.get("b") and row.get("p") else None,
+        baseline = pair_lookup.get((row["bits"], row["seed"], row["beta"]))
+        if baseline:
+            row["ratio_vs_pair"] = row["total_work"] / baseline["total_work"]
+            pair_ratios[row["arm"]].append(row["ratio_vs_pair"])
+        partial = partial_lookup.get((row["bits"], row["seed"], row["beta"]))
+        if partial:
+            row["ratio_vs_walk_partial"] = row["total_work"] / partial["total_work"]
+        if row.get("rho_correct") and row.get("rho_work", 0) > 0:
+            row["ratio_vs_rho"] = row["total_work"] / row["rho_work"]
+            rho_ratios[row["arm"]].append(row["ratio_vs_rho"])
+    ratio_vs_pair = {arm: median_range(values) for arm, values in pair_ratios.items()}
+    ratio_vs_rho = {arm: median_range(values) for arm, values in rho_ratios.items()}
+    admitted_counts = {arm: sum(r["arm"] == arm and r["admitted"] for r in records) for arm in TRACE}
+    censoring = {}
+    for arm in TRACE:
+        by_bits = {}
+        for bits in (16, 20, 24, 28):
+            eligible = [r for r in records if r["arm"] == arm and r["bits"] == bits
+                        and r.get("beta") == 1 / 3 and r.get("eligible_sub_rho")]
+            by_bits[str(bits)] = {"eligible_cells": len(eligible),
+                                  "admitted": sum(r["admitted"] for r in eligible),
+                                  "censored_or_invalid": sum(not r["admitted"] for r in eligible)}
+        censoring[arm] = by_bits
+    paired_label = "aggregate gate met" if paired["aggregate_improvement_gate"] else "aggregate gate not met"
+    decision = (f"whole-pipeline paired total-work comparison over {paired['samples']} clean pairs: {paired_label}; "
+                "growing-r fits remain complete-cell censored and do not establish an asymptotic splitting wall")
+    trace_summary = {"samples": 0, "control_pass": False, "total_work_factored_over_generic": median_range([])}
+    trace_path = args.run / "trace_controls.jsonl"
+    if trace_path.exists():
+        trace_rows = [json.loads(line) for line in trace_path.open()]
+        for trace in trace_rows:
+            if trace.get("schema") != "quasilinear-relations-trace-ablation/v3":
+                raise SystemExit("trace schema mismatch")
+            if trace.get("protocol_sha256") not in protocol_hashes or trace.get("seeds_sha256") not in seed_hashes:
+                raise SystemExit("trace custody mismatch")
+            if not trace.get("identical_queries_and_results") or trace.get("collector") != "full_base_no_hub_no_pool":
+                raise SystemExit("trace control mismatch")
+        ratios = [trace["factored_over_generic_total_work"] for trace in trace_rows]
+        trace_summary = {
+            "samples": len(trace_rows),
+            "control_pass": all(trace["identical_queries_and_results"] for trace in trace_rows),
+            "label": "isolated_same_collector_full_base_no_hub_no_pool_stage_diagnostic",
+            "total_work_factored_over_generic": median_range(ratios),
         }
-        output_rows.append(exact)
-    semaev_fit = relation_ladder_fits.get("semaev")
-    complete_semaev = [r for r in output_rows if r["arm"] == "semaev" and r["complete"] and r["eligible_sub_rho"]]
-    wins = [r for r in complete_semaev if r["ratio_vs_pair"] is not None and r["ratio_vs_pair"] < 1]
-    if wins and semaev_fit and semaev_fit["exponent"] < 2:
-        decision = "fixed-degree trace replay beats the paired incumbent at the measured eligible scope"
-    elif wins and semaev_fit:
-        decision = "trace replay wins as a constant-factor improvement, but the growing-r p/B^m splitting wall prevents a subquadratic claim"
-    elif wins:
-        decision = "trace replay wins paired cells, but the growing-r exponent remains unavailable or censored"
-    elif complete_semaev:
-        decision = "fixed-degree trace replay does not clear the incumbent/subquadratic gate; the p/B^m splitting-density wall is observed at the measured scope"
-    else:
-        decision = "no eligible Semaev cell completed rank B+1; scaling and ratio claims remain censored"
     result = {
-        "schema": "quasilinear-relations-fit/v1",
-        "eligibility": "complete == true and B <= r^(3/8); growing-r beta=1/3 ladder fits are primary, with fixed-p 24-bit beta in {0.25,1/3} fits separate",
-        "ratio_definition": "candidate_work / reference_work; values above 1 are worse than the reference",
-        "relation_fits": relation_fits,
-        "la_fits": la_fits,
-        "relation_ladder_fits": relation_ladder_fits,
-        "la_ladder_fits": la_ladder_fits,
+        "schema": "quasilinear-relations-fit/v3",
+        "source_rows_sha256": __import__("hashlib").sha256((args.run / "rows.jsonl").read_bytes()).hexdigest(),
+        "admission": "both repeats clean; exact schema/trace/binary/protocol/seed; cap/replay/repeatability/no-defect guards",
+        "primary_metric": "total_charged_work",
+        "admitted_counts": admitted_counts,
+        "status_counts": dict(sorted(status_counts.items())),
+        "censoring": censoring,
+        "total_work_ladder_fits": total_fits,
+        "supplementary_collection_fits": collection_fits,
+        "supplementary_la_fits": la_fits,
+        "fixed_p_within_instance_total_work_fits": fixed_fits,
+        "whole_pipeline_paired": paired,
+        "eligible_whole_pipeline_paired": eligible_paired,
+        "total_work_ratio_vs_pair": ratio_vs_pair,
+        "uncensored_total_work_ratio_vs_rho": ratio_vs_rho,
+        "isolated_trace_ablation": trace_summary,
         "decision": decision,
         "claim_status": "[pcc:unverified]",
-        "rows": output_rows,
+        "independent_replicates": 0,
+        "rows": records,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, indent=2, sort_keys=True))
+    args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     lines = [
-        "# Quasilinear relation ladder results",
-        "",
-        "All outcomes are `[pcc:unverified]`. Primary exponents use complete eligible growing-r beta=1/3 cells; fixed-24-bit fits are supplementary.",
-        "",
-        f"Decision: {decision}.",
-        "",
-        "| bits | seed | beta | arm | B | d_solv | trace muls/trial | rank | rel_eta | la_kappa | ratio pair | ratio partial | ratio rho | complete |",
-        "|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+        "# Corrected quasilinear relation panel v3", "",
+        "All outcomes are `[pcc:unverified]`. Primary fits use total charged work and clean admitted cells only.", "",
+        f"Decision: {decision}.", "",
+        f"Admitted counts: `{json.dumps(admitted_counts, sort_keys=True)}`.", "",
+        f"Whole-pipeline A3/A0 pairs: {paired['samples']}; median={paired['median']}; range={paired['min']}..{paired['max']}; wins/losses/ties={paired['wins']}/{paired['losses']}/{paired['ties']}.", "",
+        "Repeated runs are repeatability checks; independent replicates: 0.", "",
+        "| bits | seed | beta | arm | B | rank | status | admitted | total work | LA work | replay work | ratio rho | failed replay | pool cycles |",
+        "|---:|---:|---:|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|",
     ]
-    for row in output_rows:
+    for row in sorted(records, key=lambda r: (r["bits"], r["seed"], r["beta"], r["arm"])):
         def fmt(value):
             return "null" if value is None else (f"{value:.6g}" if isinstance(value, float) else str(value))
-        lines.append(
-            f"| {row['bits']} | {row['seed']} | {fmt(row['beta'])} | {row['arm']} | {fmt(row['B'])} | "
-            f"{row['d_solv']} | {fmt(row['trace_muls_per_trial'])} | {row['indep_rank']} | "
-            f"{fmt(row['rel_eta'])} | {fmt(row['la_kappa'])} | {fmt(row['ratio_vs_pair'])} | "
-            f"{fmt(row['ratio_vs_walk_partial'])} | {fmt(row['ratio_vs_rho'])} | {row['complete']} |"
-        )
+        lines.append(f"| {row['bits']} | {row['seed']} | {fmt(row.get('beta'))} | {row['arm']} | {fmt(row.get('b'))} | {fmt(row.get('rank'))} | {row.get('status')} | {row['admitted']} | {fmt(row.get('total_work'))} | {fmt(row.get('la_work'))} | {fmt(row.get('independent_replay_work'))} | {fmt(row.get('ratio_vs_rho'))} | {fmt(row.get('failed_replay'))} | {fmt(row.get('pool_nontrivial_collisions'))} |")
     args.out.with_suffix(".md").write_text("\n".join(lines) + "\n")
-    write_svg(args.out.with_suffix(".svg"), output_rows, decision)
+    write_svg(args.out.with_suffix(".svg"), records, decision)
     write_pdf(args.out.with_suffix(".pdf"), result)
-    print(json.dumps({"decision": decision, "relation_ladder_fits": relation_ladder_fits, "la_ladder_fits": la_ladder_fits, "fixed_p_relation_fits": relation_fits, "fixed_p_la_fits": la_fits}, indent=2))
+    print(json.dumps({"decision": decision, "admitted_counts": admitted_counts,
+                      "total_work_ladder_fits": total_fits,
+                      "whole_pipeline_paired": {k: v for k, v in paired.items() if k != "pairs"},
+                      "uncensored_total_work_ratio_vs_rho": ratio_vs_rho}, indent=2))
 
 
 if __name__ == "__main__":

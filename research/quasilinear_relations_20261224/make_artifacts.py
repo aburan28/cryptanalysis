@@ -23,17 +23,20 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("--fit", type=Path)
     parser.add_argument("--remote-prefix", default="gs://clyde-frog/quasilinear-relations-20261224")
-    parser.add_argument("--out", type=Path, default=STUDY / "ARTIFACTS.json")
+    parser.add_argument("--out", type=Path, default=STUDY / "ARTIFACTS-V3.json")
+    parser.add_argument("--binary", type=Path, default=ROOT / "suite/target/release/examples/quasilinear_relations")
     args = parser.parse_args()
     run = args.run.resolve()
     files = []
     sources = [
         STUDY / "PROTOCOL.md",
+        STUDY / "PROTOCOL-V3.md",
         STUDY / "SEEDS.json",
         STUDY / "S3Discriminant.lean",
         STUDY / "run_ladder.py",
         STUDY / "combine_runs.py",
         STUDY / "fit_results.py",
+        STUDY / "test_analysis.py",
         STUDY / "S3Discriminant.lean",
         STUDY / "S3-LEAN.txt",
         ROOT / "suite/src/cryptanalysis/quasilinear_relations.rs",
@@ -47,6 +50,7 @@ def main():
     for path in sorted(run.rglob("*")):
         if path.is_file() and "__pycache__" not in path.parts:
             files.append((path, "run", path.relative_to(run).as_posix()))
+    files.append((args.binary, "binary", str(args.binary.resolve())))
     artifacts = []
     for path, kind, name in files:
         artifacts.append({
@@ -57,9 +61,11 @@ def main():
             "remote_uri": f"{args.remote_prefix}/{run.name}/{name}" if kind == "run" else None,
         })
     document = {
-        "schema": "quasilinear-relations-artifacts/v1",
+        "schema": "quasilinear-relations-artifacts/v3",
         "study": "QUASILINEAR-RELATIONS-20261224",
         "run": run.name,
+        "protocol": "research/quasilinear_relations_20261224/PROTOCOL-V3.md",
+        "historical_manifests_preserved": True,
         "hash": "SHA-256",
         "claim_status": "[pcc:unverified]",
         "artifacts": artifacts,
