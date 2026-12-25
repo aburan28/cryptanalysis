@@ -1,0 +1,215 @@
+{
+  "track": "Track 25 (Phase 6) \u2014 30-Theorem Lean 4.36.0 Formalization Audit",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "source_file": "workspace:docs/notes/prime-ecdlp-cuberoot-pure-ic-42b-20261209/lean4/PureICPrimeECDLP.lean",
+  "source_lines": 503,
+  "source_sha256": "d3789205e2760dc05323c077703abd54889598e13be3cb3f51fabeb542e92a8e",
+  "olean_sha256": "a7fc446271722e424ae316efc691cd1829fb5fface7a6595743cb85a6629a186",
+  "theorem_count": 30,
+  "zero_axiom_constructive_theorems": 15,
+  "sorryAx_count": 0,
+  "custom_axiom_count": 0,
+  "lake_build_exit_code": 0,
+  "lake_build_seconds": 0.2008,
+  "leanchecker_exit_code": 0,
+  "leanchecker_seconds": 2.4827,
+  "leanchecker_fresh_kernel_replay_verified": true,
+  "theorems": [
+    {
+      "theorem": "thm01_cold_la_ceiling",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm02_cold_smoothness_arity_floor",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm03_cold_strict_sub_sixth_forces_m7",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm04_batch_online_la_ceiling",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm05_batch_arity_floor_m3",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm06_sub_sqrt_sieve_three_quarters_floor",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm07_p256_m8_t33_nvars",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm08_choose_270_8_exact_certificate",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm09_multilin_cols_270_8_gt_2pow49",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm10_signed_m8_probe_calls_gt_2pow39",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm11_hornA_linear_cols_exceeds_p256_cuberoot",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm12_hornA_sparse_f4_D8_exceeds_p256_squareroot",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm13_hornA_sparse_f4_D10_exceeds_2pow156",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm14_hornA_m6_t44_D7_exceeds_p256_squareroot",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm15_hornB_eliminated_kummer_degree_explosion",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm16_telescoping_tower_weight_cancellation",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm17_telescoped_socle_table_certificates",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm18_kummer_pigeonhole_t2_vs_t3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm19_dsu_path_compression_sound",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm20_zero_fill_in_2lp_arbitrary_depth",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm21_frustrated_2lp_cycle_pin_mod_odd",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm22_balanced_2lp_cycle_cancels_root",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm23_cofactor_coset_gauge_invariance",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm24_newton_parabola_cuberoot_percolation",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm25_newton_parabola_fourth_root_identity",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm26_nist_p256_forbids_fp_hessian_and_montgomery",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm27_curve25519_forbids_fp_twisted_hessian",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm28_hessian_u_degree_and_split_rank_inflation",
+      "axioms": [],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm29_banded_treewidth_la_strictly_worsens",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "uses_sorryAx": false
+    },
+    {
+      "theorem": "thm30_semaev_quartic_variety_split_ranks",
+      "axioms": [],
+      "uses_sorryAx": false
+    }
+  ]
+}

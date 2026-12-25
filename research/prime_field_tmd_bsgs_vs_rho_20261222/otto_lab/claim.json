@@ -1,0 +1,8 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "5b9f57b5f3f968851a1d0d9dbebb7270663eda12c0bc559149b0d1e503fa100a",
+  "lean_file": "BsgsAmGm.lean",
+  "lean_sha256": "7e839ac8cf6aa2d45c9865c59d393bd9c56354d98af395f5e53ba255d504617f",
+  "exact_solves": 1920,
+  "falsifier_triggered": true
+}

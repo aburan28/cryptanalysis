@@ -1,0 +1,13 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study_id": "mu4-known-answer-local-20261207",
+  "master_seed_hex": "0x000000000000002a",
+  "seed_width_bits": 64,
+  "seed_encoding": "unsigned u64, decimal CLI value 42",
+  "replicates": [{"id": "r01", "seed_hex": "0x000000000000002a", "purpose": "single functional smoke test"}],
+  "replay": {"id": "r01-replay", "seed_hex": "0x000000000000002a", "relationship": "intentional identical-seed repeat, not an independent replicate"},
+  "prng": {"name": "StdRng (ChaCha12)", "rand_version": "0.8.8", "rand_chacha_version": "0.3.1", "rand_core_version": "0.6.4", "initialization": "StdRng::seed_from_u64(42)"},
+  "streams": [{"phase": "relation_collection", "logical_stream": "single sequential stream", "seed_derivation": "identity: u64 master seed 42; no shards or derived child streams", "replicate_id": "r01"}],
+  "other_randomness": "The curve and generator use deterministic construction at degree 9; the factor-base divisor and subspace are constructed deterministically for k=1; the public target scalar is fixed at 3, so the random-target stream is disabled. The mu4 enumerator is deterministic. No randomised solver or analysis is requested.",
+  "pairing": "No A/B or performance comparison is performed. Replay uses the same input and seed for repeatability only."
+}

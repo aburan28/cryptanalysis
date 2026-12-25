@@ -1,0 +1,101 @@
+{
+  "type": "hypothesis",
+  "title": "LP-2CORE-CYCLEBASIS-20261222: 1LP and 2LP cycle-basis enrichment vs full_only_2core and Pollard rho",
+  "claim": "At p=4194319 (m=2), lp1_2core reduces total charged F_p+F_r+table operations relative to full_only_2core while failing to beat cyclefree_pollard_rho.",
+  "mechanism": "1LP collisions cancel the large prime in F_r; 2LP union-find cycle basis cancels pairs of large primes via signed tree potentials.",
+  "novelty_status": "adaptation",
+  "prior_art": "PR #3251 streaming 2-core col_G-pivot extraction; LP-2CORE-CYCLEBASIS-20261222 PROTOCOL.md",
+  "falsification_criterion": "Either lp1_2core or lp2_2core beats cyclefree_pollard_rho at p>=1048583 or achieves OLS scaling slope < 0.50.",
+  "claim_ceiling": {
+    "tier": "18-to-23-bit prime-order curves",
+    "forbids": [
+      "General claims about cryptographic-scale curves",
+      "Sub-rho asymptotic claims"
+    ]
+  },
+  "confounders": [
+    "full_only_2core m=2 hits 5M-trial cap on 5/80 targets; cyclefree_pollard_rho p=1048583 m=2 hits 200k-step cap on 1/20 targets."
+  ],
+  "interpretation_limits": "Single-host measurement on 4 prime-order curves up to 23 bits; all empirical numbers [pcc:unverified].",
+  "baseline": "full_only_2core",
+  "code": {
+    "check_results.py": "833d3f9fa9c06bb3f10c35bb9c6fa9d8cbdef54b65096cb70bae7f868cca7f4a"
+  },
+  "arms": {
+    "full_only_2core": {
+      "command": [
+        "python3",
+        "check_results.py",
+        "--arm",
+        "full_only_2core"
+      ],
+      "seeds": [
+        1
+      ]
+    },
+    "lp1_2core": {
+      "command": [
+        "python3",
+        "check_results.py",
+        "--arm",
+        "lp1_2core"
+      ],
+      "seeds": [
+        1
+      ]
+    },
+    "lp2_2core": {
+      "command": [
+        "python3",
+        "check_results.py",
+        "--arm",
+        "lp2_2core"
+      ],
+      "seeds": [
+        1
+      ]
+    },
+    "aa": {
+      "command": [
+        "python3",
+        "check_results.py",
+        "--arm",
+        "aa"
+      ],
+      "seeds": [
+        1
+      ]
+    }
+  },
+  "predictions": [
+    {
+      "arm": "lp1_2core",
+      "metric": "p4194319_m2_total_charged",
+      "relative_to": "full_only_2core",
+      "direction": "decrease",
+      "minimum_effect_ppm": 200000,
+      "kill_below_ppm": 50000
+    },
+    {
+      "arm": "lp2_2core",
+      "metric": "p4194319_m2_total_charged",
+      "relative_to": "full_only_2core",
+      "direction": "decrease",
+      "minimum_effect_ppm": 200000,
+      "kill_below_ppm": 50000
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "arm": "aa",
+      "metric": "p4194319_m2_total_charged",
+      "relative_to": "full_only_2core",
+      "max_abs_effect_ppm": 10000
+    }
+  ],
+  "budget": {
+    "max_runs": 8,
+    "wall_clock_seconds_per_run": 60
+  }
+}

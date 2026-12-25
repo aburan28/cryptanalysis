@@ -1,0 +1,89 @@
+{
+  "branch": "codex/prime-m6-coordinate-character-20261222",
+  "closed_utc": "2026-12-22T18:33:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_coordinate_character_20261222/screen.py",
+        "dev"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T18:32:28+00:00",
+      "wall_s": 0.738
+    }
+  ],
+  "commit": "a00e00bd5f5a77317f401bca22875e63d16281bf",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T18:32:18+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1832Z-coordinate-character-dev-repeat-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 8,
+      "name": "retained_true_tuples_p22961_primary",
+      "note": "Repeatability of frozen development scientific fields; RSS differs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-coordinate-character",
+  "raw": [
+    {
+      "bytes": 51228,
+      "path": "research/prime_m6_coordinate_character_20261222/candidate-dev-repeat.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/41/410675704bb9dcf89cc1b8571248f8f13b578dc8e0162f6003cdc716f92f627f",
+      "sha256": "410675704bb9dcf89cc1b8571248f8f13b578dc8e0162f6003cdc716f92f627f",
+      "uploaded": false
+    },
+    {
+      "bytes": 325,
+      "path": "research/prime_m6_coordinate_character_20261222/candidate-dev-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a5/a5a8e44a2e3e5aa7e67db1af0007648ce5ea241c0b54313220b680d213cdbf85",
+      "sha256": "a5a8e44a2e3e5aa7e67db1af0007648ce5ea241c0b54313220b680d213cdbf85",
+      "uploaded": false
+    },
+    {
+      "bytes": 7121,
+      "path": "research/prime_m6_coordinate_character_20261222/summary.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2a/2aafa4eabe3c5c41dd4a9076e7067dda891ba8e1aa355f0a81343d2369316dd3",
+      "sha256": "2aafa4eabe3c5c41dd4a9076e7067dda891ba8e1aa355f0a81343d2369316dd3",
+      "uploaded": false
+    },
+    {
+      "bytes": 11210,
+      "path": "research/prime_m6_coordinate_character_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3f/3fcae095d129bcb82434d75c8cc7d7b428d9d8d92bf9c04a65ca626068681509",
+      "sha256": "3fcae095d129bcb82434d75c8cc7d7b428d9d8d92bf9c04a65ca626068681509",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_coordinate_character_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_coordinate_character_20261222/support.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "coordinate-character-dev-repeat-20261222",
+  "status": "measured",
+  "summary": "Post-freeze repeat; all scientific fields match original development output, RSS differs",
+  "validation": null
+}

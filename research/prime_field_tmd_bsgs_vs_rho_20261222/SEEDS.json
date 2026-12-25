@@ -1,0 +1,72 @@
+{
+  "experiment": "TMD-BSGS-VS-RHO-20261222",
+  "n_solves_per_cell": 48,
+  "batch_width_w": 16,
+  "inv_weights": [10, 30],
+  "bsgs_c_m_values": [
+    {"arm": "bsgs_m1_16", "num": 1, "den": 16},
+    {"arm": "bsgs_m1_4", "num": 1, "den": 4},
+    {"arm": "bsgs_m1", "num": 1, "den": 1},
+    {"arm": "bsgs_m4", "num": 4, "den": 1}
+  ],
+  "seeds": {
+    "stream_a_secrets": 2026122211,
+    "stream_a_solver": 2026122212,
+    "stream_aa_secrets": 2026122213,
+    "stream_aa_solver": 2026122214
+  },
+  "curves": [
+    {
+      "label": "c20",
+      "bits": 20,
+      "p": 1048583,
+      "a": 2,
+      "b": 22,
+      "n": 1048799,
+      "gx": 1,
+      "gy": 1048578,
+      "j": 271195,
+      "trace": -215,
+      "rho_dp_bits": 5
+    },
+    {
+      "label": "c22",
+      "bits": 22,
+      "p": 4194319,
+      "a": 2,
+      "b": 47,
+      "n": 4194217,
+      "gx": 1,
+      "gy": 610707,
+      "j": 962287,
+      "trace": 103,
+      "rho_dp_bits": 6
+    },
+    {
+      "label": "c24",
+      "bits": 24,
+      "p": 16777259,
+      "a": 1,
+      "b": 17,
+      "n": 16781879,
+      "gx": 1,
+      "gy": 8778154,
+      "j": 15848891,
+      "trace": -4619,
+      "rho_dp_bits": 6
+    },
+    {
+      "label": "c26",
+      "bits": 26,
+      "p": 67108879,
+      "a": 2,
+      "b": 35,
+      "n": 67098323,
+      "gx": 2,
+      "gy": 64448332,
+      "j": 25510173,
+      "trace": 10557,
+      "rho_dp_bits": 7
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "branch": "research/prime-full-width-arity-grid-20261222",
+  "closed_utc": "2026-12-22T21:20:10+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_field_full_width_arity_grid_20261222/analyze_and_report.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T21:20:10+00:00",
+      "wall_s": 0.181
+    }
+  ],
+  "commit": "622c4e6bfc4a1ab4f0039bd1a0f9ebbd0b3a133e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T21:20:02+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_full_width_arity_grid_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2120Z-prime-full-width-arity-grid",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "best_ic_over_rho_ops30_gap_p1048583",
+      "note": "ic_plain_mitm m=5 wide / cyclefree_pollard_rho ops30 gap at p=1048583 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 25.7
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 8,
+      "name": "m2_wide_2core_lp1_ops30_ratio_p1048583",
+      "note": "ic_plain_mitm / ic_2core_lp1 ops30 ratio at m=2 wide p=1048583 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 16.97
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 40,
+      "name": "m5_wide_plain_total_ops30_slope",
+      "note": "OLS log-log slope vs log2(r) on Stream A (small-B precomp amortization) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.438
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 40,
+      "name": "cyclefree_rho_total_ops30_slope",
+      "note": "OLS log-log slope vs log2(r) on Stream A [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.454
+    }
+  ],
+  "problem": "ecdlp:prime_full_width_arity_grid",
+  "raw": [
+    {
+      "bytes": 523729,
+      "path": "research/prime_field_full_width_arity_grid_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9f/9f4d823c29a8deec8b944fbc6e53302cc7c4b0e7e318e53177462a079db3aefb",
+      "sha256": "9f4d823c29a8deec8b944fbc6e53302cc7c4b0e7e318e53177462a079db3aefb",
+      "uploaded": false
+    },
+    {
+      "bytes": 64584,
+      "path": "research/prime_field_full_width_arity_grid_20261222/results/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fb/fbaf45cd532d99ec3c74ce1fac8fe4f498d9b254111c5bec04b56325ba508833",
+      "sha256": "fbaf45cd532d99ec3c74ce1fac8fe4f498d9b254111c5bec04b56325ba508833",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_full_width_arity_grid_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_full_width_arity_grid_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-full-width-arity-grid",
+  "status": "measured",
+  "summary": "Full (m, |B|, p) arity-width grid: 1180/1180 blind solves verified in 11.828s; falsifier not triggered; best 20b gap 25.7x ops30 (5.8x wall) at m=5 wide [pcc:unverified]",
+  "validation": null
+}

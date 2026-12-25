@@ -1,0 +1,9 @@
+{
+  "track": "Track 4 Part 1: NIST P-256 Modular Level Obstruction & Non-Special Heegner Class-Poly Export",
+  "low_conductor_modular_curves_tested": 11,
+  "p256_j_matches": 0,
+  "p256_fp_isogeny_matches": 0,
+  "semicubical_conductor_lower_bound_p256": "N(E_lift) = Omega(p256^(6/5)) >= 2^307.2 (Theorem 7a)",
+  "exported_x011_nonspecial_heegner_discriminants": 148,
+  "cumulative_heegner_class_number": 1071
+}

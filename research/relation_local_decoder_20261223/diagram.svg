@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#243447"/></marker>
+    <style>
+      .box { fill:#f4f7fb; stroke:#315b7d; stroke-width:2; rx:14; }
+      .kill { fill:#fff1ee; stroke:#a43b2a; stroke-width:2; rx:14; }
+      .good { fill:#eef8ef; stroke:#39713d; stroke-width:2; rx:14; }
+      .ref { fill:#f5f0fa; stroke:#70518c; stroke-width:2; rx:14; }
+      .t { font-family:DejaVu Sans,Arial,sans-serif; font-size:20px; fill:#172536; text-anchor:middle; }
+      .small { font-size:16px; }
+      .tiny { font-size:13px; }
+      .title { font-size:28px; font-weight:bold; }
+      .a { stroke:#243447; stroke-width:2.5; fill:none; marker-end:url(#arrow); }
+    </style>
+  </defs>
+  <text class="t title" x="600" y="42">RLD-20261223-v1: local relation-word recovery</text>
+  <rect class="box" x="35" y="85" width="250" height="110"/><text class="t" x="160" y="120">Coordinate-only input</text><text class="t small" x="160" y="150">E, G, Q=(x,y), public r</text><text class="t small" x="160" y="175">solver receives no d</text>
+  <rect class="box" x="350" y="75" width="270" height="130"/><text class="t" x="485" y="110">Base line b=0</text><text class="t small" x="485" y="140">F(s,0)=χ(s), s=0,1,2</text><text class="t small" x="485" y="165">interpolate quadratic H</text><text class="t small" x="485" y="190">held-out s=3,4</text>
+  <rect class="kill" x="690" y="80" width="220" height="105"/><text class="t" x="800" y="118">Mismatch</text><text class="t small" x="800" y="148">high-degree kill</text><text class="t small" x="800" y="172">no enumeration fallback</text>
+  <rect class="box" x="350" y="275" width="270" height="130"/><text class="t" x="485" y="310">Root/list recovery</text><text class="t small" x="485" y="340">H(D)=enc(Q)</text><text class="t small" x="485" y="365">H(1+D)=F(1,1)</text><text class="t small" x="485" y="390">intersect algebraic roots</text>
+  <rect class="good" x="690" y="275" width="245" height="130"/><text class="t" x="812" y="310">Exact certificate</text><text class="t small" x="812" y="340">independent affine replay</text><text class="t small" x="812" y="365">transcript + [d]G=Q</text><text class="t small" x="812" y="390">all work charged</text>
+  <rect class="ref" x="80" y="285" width="205" height="110"/><text class="t" x="182" y="320">Direct join only</text><text class="t small" x="182" y="350">enumerate s∈Fᵣ</text><text class="t small" x="182" y="375">x → {s,−s}</text>
+  <rect class="box" x="350" y="485" width="585" height="105"/><text class="t" x="642" y="520">Frozen admission gate</text><text class="t small" x="642" y="550">exact ∧ queries&lt;r ∧ scalar-muls&lt;r ∧ units&lt;direct</text><text class="t small" x="642" y="575">synthetic positives never admit escalation</text>
+  <path class="a" d="M285 140 L350 140"/><path class="a" d="M620 125 L690 125"/><path class="a" d="M485 205 L485 275"/><path class="a" d="M620 340 L690 340"/><path class="a" d="M812 405 L780 485"/><path class="a" d="M182 395 L350 525"/>
+  <text class="t tiny" x="1060" y="125">Codeword: C(a,b)=χ(a+bd)</text><text class="t tiny" x="1060" y="150">χ(s)=enc([s]G)</text><text class="t tiny" x="1060" y="175">Recovery word: (H,d)</text>
+</svg>
