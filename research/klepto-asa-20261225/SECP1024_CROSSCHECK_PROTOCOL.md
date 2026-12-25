@@ -55,3 +55,14 @@ rustc --edition=2021 -C opt-level=2 -L dependency="$RUST_DEPS" --extern cryptana
 This fallback checks the frozen example against a prebuilt Rust ECC library.
 It does not certify a fresh build of that library or its full source parity
 with this branch `[pcc:unverified]`.
+
+## Pre-execution toolchain amendment, 2026-12-25T18:43:31Z
+
+The direct `rustc` command above also exited 1 before compiling the
+example: the selected release rlibs were built with a different Rust
+compiler than the host default `rustc 1.100.1`. The installed
+`rustc +1.99.1` is the compiler available for those earlier artifacts.
+After pushing this amendment and passing the checkpoint gate, rerun the
+same direct compile command with only `rustc` replaced by
+`rustc +1.99.1`; if it succeeds, run the same frozen verifier command.
+The two failed builds remain part of the result `[pcc:unverified]`.
