@@ -985,6 +985,43 @@ This does not produce the filter, show simultaneous occupancy for
 all buckets, or control correlations after the first adaptive
 merge. [pcc:unverified]
 
+An **overprovisioned leaf base** strengthens that pairwise statement
+without enumerating its candidate universe. Keep the same
+`alpha=1/3`, `t~m^(1/8)`, `r=m/t`, and `H`, but sample
+`K_c=ceil(r*N^(1/r))` independent curve points per color. Then
+`log K_c=O_g(L^(5/12))=o(L)`, so all `t*K_c` point samples still cost
+`p^o(1)`. Stirling gives
+`M=binom(K_c,r)=N*exp(r+O(log r))`, which can be polynomial in `p`;
+the algorithm samples only `H=p^o(1)` distinct random `r`-subsets
+per color, without enumerating `M`. Independent subset draws repeat
+with probability at most `H^2/M=p^(-g+o(1))`, so rejection to enforce
+distinctness keeps their generation at `p^o(1)` work.
+[pcc:unverified]
+
+For any two distinct sampled subsets `I,J` in one color and any
+two classes `x,y in J(F_p)`, the joint probability of their sums is
+
+`Pr(S_I=x, S_J=y)=(1+o(1))/N^2`, uniformly in `x,y`.
+
+Indeed, if `k=|I\J|>=2g+2`, condition on the shared sum. Each
+residual `k`-point sum has the **pointwise** Fourier bound
+`|nu^{*k}(z)-1/N|<=delta^k`, with
+`N*delta^(2g+2)=O_g(p^(-1))`; the two residual sums are
+independent. For `1<=k<=2g+1`, at most
+`(r*K_c)^(O_g(1))` subsets are this close to a fixed `I`.
+Their selection probability is at most that count divided by
+`M-1`. Since one complete `r`-sum has point probability
+`(1+o(1))/N`, the near-overlap contribution relative to `1/N^2`
+is at most
+`N*(r*K_c)^(O_g(1))/M
+ = exp(-r+O_g(log K_c+log r))=o(1)`.
+Here `r=Theta_g(L^(7/12))` dominates `log K_c`. Thus distinct
+leaf outputs are pairwise uniform even at single-class resolution,
+**averaged over the random base and subset choices**. A fixed
+sampled base is not asserted to produce independent uniform
+outputs, and this pairwise fact alone does not control the adaptive
+multi-level filter. [pcc:unverified]
+
 Even with larger lists, a fresh arbitrary hash of each pair sum does
 not maintain the previous level's bucket constraint after addition.
 If each of the two final retained lists has at most `H` elements and
