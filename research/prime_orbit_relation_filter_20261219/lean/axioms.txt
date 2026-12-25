@@ -1,0 +1,2 @@
+'cyclic_index_eq_mod' depends on axioms: [propext, Quot.sound]
+'block_index_lt_two_mul' depends on axioms: [propext, Quot.sound]

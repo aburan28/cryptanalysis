@@ -1,0 +1,68 @@
+{
+  "schema": "picard-fold-relations-validation/v1",
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "rows_120",
+      "pass": true,
+      "detail": 120
+    },
+    {
+      "name": "unique_cells",
+      "pass": true,
+      "detail": 120
+    },
+    {
+      "name": "exit_zero",
+      "pass": true,
+      "detail": "120 processes"
+    },
+    {
+      "name": "logs_verified",
+      "pass": true,
+      "detail": "120 planted matches"
+    },
+    {
+      "name": "paired_instances",
+      "pass": true,
+      "detail": "same N, instance and curve shape"
+    },
+    {
+      "name": "deterministic_counts",
+      "pass": true,
+      "detail": "five repetitions per cell"
+    },
+    {
+      "name": "both_arms_folded",
+      "pass": true,
+      "detail": "LA columns below factor-base size"
+    },
+    {
+      "name": "reduced_rows",
+      "pass": true,
+      "detail": "candidate fewer rows in all 12 cells"
+    },
+    {
+      "name": "one_round",
+      "pass": true,
+      "detail": "candidate one LA round in all 60 runs"
+    },
+    {
+      "name": "summary_gate",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "semantic_replays",
+      "pass": true,
+      "detail": "21/27-bit baseline/reduced pairs"
+    }
+  ],
+  "pins": {
+    "raw_sha256": "d45f211b864ca536b6966917b52bbfff8cd6b6695d839e4f7c4fd37e0b5e5519",
+    "summary_sha256": "a70e99a79b213daf134ba71080519e97181d5a67a4e2847623aa8776ff44eac2",
+    "replay_sha256": "5322ab86b10ef0e42e0bcc7018693f63c1ccf265ec45e94f7212da027f4a3c90"
+  },
+  "standing": "producer structural validation; not independent PCC verification",
+  "pcc": "unverified"
+}

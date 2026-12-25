@@ -1,0 +1,19 @@
+{
+  "schema": "picard-fold-scaling-environment/v1",
+  "study": "picard-fold-scaling-20261209",
+  "captured_utc": "2026-12-10T07:31:07.563499+00:00",
+  "source_commit": "588714416ef2a804c167b673fb5259b2a9a3a6b9",
+  "source_status": "?? benchmarks/records/20261210T0727Z-picard-fold-scaling.json\n?? suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/environment.json\n?? suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/runs.jsonl",
+  "binary": "/home/adamburan/cryptanalysis-picard-study/suite/target/release/ca-ic",
+  "binary_sha256": "a6488d426af73f6b0e044105d91ef59c5d1b460f22377b94f622edfe39f07109",
+  "seeds_sha256": "3181199011829c9dec3690513d760028faeb11a693892126b68406bc48b024b5",
+  "prereg_sha256": "bb27657167abaf45b2b1c30e4de447ac408dbbd6cf9ce1d554f5e48105f63423",
+  "amendment_sha256": "407a5e7f4923c42508c53be60ab7069a89a16efde6e33ff1fd7724ad08a00340",
+  "cargo_lock_sha256": "31885c67a6b231c7ba2f1bf6a8d70130362042e43a1f426c9f3f29df8d6b64fb",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "platform": "Linux wrx90 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux",
+  "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+  "cpus_online": 64,
+  "thread_environment": {}
+}

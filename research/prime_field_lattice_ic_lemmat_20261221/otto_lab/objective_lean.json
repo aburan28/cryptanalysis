@@ -1,0 +1,9 @@
+{
+  "type": "objective",
+  "statement": "Lean 4 zero-dependency proof LemmaTFloor.lean verifies both 4*r <= (B+T)^2 and r^2 <= (B^2+T)^3 whenever r <= B*T, with exit 0 and 0 sorry.",
+  "verifier": {
+    "kind": "certificate",
+    "checker": "verify_lemma_t.py",
+    "checker_sha256": "56f9f1d472af14b242196c5449939ebd98ef5ead88f70b860462bed4153f7a9f"
+  }
+}
