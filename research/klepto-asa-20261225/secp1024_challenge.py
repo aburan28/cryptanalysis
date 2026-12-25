@@ -6,12 +6,13 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from typing import Optional
 
 
 SOURCE = Path(__file__).resolve().parents[2] / "suite/src/cryptanalysis/klepto_asa/secp1024_tuple.rs"
 SOURCE_SHA256 = "a6c6ed92da7b5e70e2a990c7cd3a817965724d72c8c7bc6fae234db0aca5cc14"
 DOMAIN = b"paper-secp1024-b7-coordinate-target-v1|"
-Point = tuple[int, int] | None
+Point = Optional[tuple[int, int]]
 
 
 def load_tuple() -> tuple[int, int, Point]:

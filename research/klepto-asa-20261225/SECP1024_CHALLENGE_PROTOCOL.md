@@ -61,3 +61,15 @@ commit/hash, UTC time, exact outputs and file root in
 `SECP1024_CHALLENGE_RESULT.md`. Do not call the practice run a trapdoor
 test. A live challenge requires the external claimant commitment and a
 new witnessed seed `[pcc:unverified]`.
+
+## Pre-arithmetic compatibility amendment, 2026-12-25T18:32:52Z
+
+The first frozen `selftest` invocation on source commit `18887cdc52`
+exited 1 before `load_tuple` or any curve arithmetic. Host Python 3.9.6
+raised `TypeError: unsupported operand type(s) for |: 'types.GenericAlias'
+and 'NoneType'` while evaluating the `Point` type alias. The sole source
+change is `typing.Optional[tuple[int,int]]` in place of the newer union
+syntax. Preserve that failure as an execution result. After the amended
+source is committed and pushed, rerun the same two commands above in the
+same order; the challenge law, seed, and assertions are unchanged
+`[pcc:unverified]`.
