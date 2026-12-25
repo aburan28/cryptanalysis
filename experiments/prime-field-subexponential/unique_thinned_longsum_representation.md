@@ -1593,6 +1593,36 @@ This is a search-for-a-codeword problem; ordinary decoding from a
 supplied nearby received word does not solve it. The fixed Singleton
 defect is a structural lead, not a work bound. [pcc:unverified]
 
+The **dual canonical-circuit formulation** makes that defect
+exact. Let `B=sum_(i=1)^K P_i`, let `L` be the target-conditioned
+degree-`m` line bundle, and put `k=K-m`. The dual AG-code
+line bundle is `H=K_C+B-L`, of degree `k+2g-2` and
+section-space dimension `k+g-1`. Standard residue/evaluation
+duality gives a parity-check matrix for the code above by
+evaluating `H^0(H)` at the `P_i`, up to nonzero column
+scalings. If `A` has `t<k` columns, then `H(-A)` has
+degree at least `2g-1`, so Riemann--Roch gives
+`h^0(H(-A))=k+g-1-t`: **every** such column set is
+independent. At `t=k`, the residual bundle has degree
+`2g-2`, and Riemann--Roch gives
+
+`h^0(H(-A))=g-1+h^0(K_C-H+A)`.
+
+The final degree-zero term is one precisely when
+`H(-A)~=K_C`, and zero otherwise. Thus the `k` columns
+drop rank by exactly one precisely when
+`L~=B-A`, meaning the complementary `m` points form the
+target representation. This is an exact critical-degree
+criterion on every smooth curve, not a decoding algorithm.
+The complement identity above shows that searching for this
+size-`k` circuit is the same short long-sum inversion problem.
+It nevertheless gives a concrete alternative solver target:
+detect a canonical-bundle rank drop in a
+`(k+g-1) x K` structured parity-check matrix in
+`p^o(1)` work, including the no-circuit case, without
+enumerating `binom(K,k)=p^(g+o(1))` subsets.
+[pcc:unverified]
+
 Two standard AG-code/subset-sum searches do not exploit that defect
 enough. First, choose `n=m-g` sampled positions uniformly and solve
 for a section vanishing there. On the unique-witness event, this
@@ -3360,6 +3390,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
 | Row-span injectivity through `k=m-2g` | None | Riemann--Roch dimensions after one more point, evaluation duality, and binomial scaling |
 | Schur-square compression and cross-point tensor screen | None | Section multiplication rank, evaluation injectivity, polar bilinear argument, and any compact operator for the high Hasse tensors |
+| Dual canonical-circuit criterion for target representations | None | AG-code residue/evaluation duality, Riemann--Roch rank at degrees `2g-1` and `2g-2`, and any fast no-circuit detector |
 | Growing-degree completed-fiber supply and branch-versus-subset tradeoff | None | Uniform character/Cauchy estimate with growing degree, effective fiber sampling/factoring, and a joint solver across slot choices |
 | Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
 | Nonnegative factorial-tilt sampler screen | None | Universal moments, monotone ratio, Riemann--Roch lower bound, and operational section sampling |
