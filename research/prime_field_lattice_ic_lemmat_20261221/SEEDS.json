@@ -1,0 +1,12 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "LATTICE-IC-LEMMA-T-20261221",
+  "root_seed": 2026122101,
+  "core_primes": [43, 97, 101],
+  "scaling_primes": [1009, 4099, 16411, 65537],
+  "rank2_control_prime": 5,
+  "rank2_control_degree": 2,
+  "targets_per_prime": 3,
+  "aa_seed_offset": 100000,
+  "otto_seeds": [2026122101, 2026122102, 2026122103, 2026122104, 2026122105, 2026122106]
+}

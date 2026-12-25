@@ -1,0 +1,73 @@
+{
+  "cells": {
+    "bkk_positive_control_lifting|A": {
+      "min_mv_ratio_micro": 500000,
+      "torus_witness_mismatches": 0
+    },
+    "bkk_positive_control_lifting|A_prime": {
+      "min_mv_ratio_micro": 500000,
+      "torus_witness_mismatches": 0
+    },
+    "cold_velu_selected_pure_ic_18b|A": {
+      "mean_18b_ops": 127190,
+      "verified_solves": 2
+    },
+    "cold_velu_selected_pure_ic_18b|A_prime": {
+      "mean_18b_ops": 111374,
+      "verified_solves": 2
+    },
+    "elliptic_4ary_addition|A": {
+      "curves": 48,
+      "spinor_pass_ppm": 0
+    },
+    "elliptic_4ary_addition|A_prime": {
+      "curves": 48,
+      "spinor_pass_ppm": 0
+    },
+    "elliptic_cremona_saturated|A": {
+      "min_mv_ratio_micro": 1000000,
+      "torus_witness_mismatches": 0
+    },
+    "elliptic_cremona_saturated|A_prime": {
+      "min_mv_ratio_micro": 1000000,
+      "torus_witness_mismatches": 0
+    },
+    "elliptic_net_ratio_seq|A": {
+      "annihilator_slope_micro": 1000000,
+      "curves": 56,
+      "r_over_n_ppm": 1000000
+    },
+    "elliptic_net_ratio_seq|A_prime": {
+      "annihilator_slope_micro": 1000000,
+      "curves": 56,
+      "r_over_n_ppm": 1000000
+    },
+    "planted_order4_lrs_ctrl|A": {
+      "annihilator_slope_micro": 0,
+      "curves": 56,
+      "r_over_n_ppm": 1464
+    },
+    "planted_order4_lrs_ctrl|A_prime": {
+      "annihilator_slope_micro": 0,
+      "curves": 56,
+      "r_over_n_ppm": 1564
+    },
+    "planted_planar_matchgate|A": {
+      "curves": 48,
+      "spinor_pass_ppm": 1000000
+    },
+    "planted_planar_matchgate|A_prime": {
+      "curves": 48,
+      "spinor_pass_ppm": 1000000
+    },
+    "pollard_rho_w16_18b|A": {
+      "mean_18b_ops": 740,
+      "verified_solves": 2
+    },
+    "pollard_rho_w16_18b|A_prime": {
+      "mean_18b_ops": 1160,
+      "verified_solves": 2
+    }
+  },
+  "experiment_id": "IDEAS-CORPUS-TRANSFORMS-20261223"
+}

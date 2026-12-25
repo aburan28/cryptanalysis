@@ -1,0 +1,6 @@
+name = "weil_res_parity"
+version = "0.1.0"
+defaultTargets = ["WeilResParity"]
+
+[[lean_lib]]
+name = "WeilResParity"

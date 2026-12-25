@@ -1,0 +1,98 @@
+{
+  "study_id": "NON-WEIERSTRASS-SUMMATION-MODELS-20261222",
+  "schema_version": 1,
+  "master_seed_stream_a": "0x4E5753554D323241",
+  "master_seed_stream_a_prime": "0x4E5753554D323242",
+  "planted_form_lattice_seed": "0x5341313945445738",
+  "planted_univariate_hg_seed": "0x484753334E573232",
+  "algebraic_census_seed": "0x43454E535553364D",
+  "blind_targets_per_stream": 8,
+  "planted_trials_per_cell": 32,
+  "dlp_curves": [
+    {
+      "id": "c16_ed4r",
+      "bits": 16,
+      "p": 65519,
+      "edwards_a": 1,
+      "edwards_d": 19,
+      "group_order": 65788,
+      "cofactor": 4,
+      "subgroup_r": 16447,
+      "mont_A": 50957,
+      "mont_B": 50959,
+      "weier_a": 60046,
+      "weier_b": 59459,
+      "fb_size": 6,
+      "dp_bits": 4
+    },
+    {
+      "id": "c18_ed4r",
+      "bits": 18,
+      "p": 262139,
+      "edwards_a": 1,
+      "edwards_d": 262117,
+      "group_order": 262204,
+      "cofactor": 4,
+      "subgroup_r": 65551,
+      "mont_A": 125369,
+      "mont_B": 125371,
+      "weier_a": 16380,
+      "weier_b": 155675,
+      "fb_size": 8,
+      "dp_bits": 5
+    },
+    {
+      "id": "c20_ed4r",
+      "bits": 20,
+      "p": 1048571,
+      "edwards_a": 1,
+      "edwards_d": 1048566,
+      "group_order": 1047044,
+      "cofactor": 4,
+      "subgroup_r": 261761,
+      "mont_A": 699046,
+      "mont_B": 699048,
+      "weier_a": 961191,
+      "weier_b": 951482,
+      "fb_size": 11,
+      "dp_bits": 6
+    },
+    {
+      "id": "c22_ed4r",
+      "bits": 22,
+      "p": 4194287,
+      "edwards_a": 1,
+      "edwards_d": 4194255,
+      "group_order": 4195588,
+      "cofactor": 4,
+      "subgroup_r": 1048897,
+      "mont_A": 1652293,
+      "mont_B": 1652295,
+      "weier_a": 4106894,
+      "weier_b": 1315645,
+      "fb_size": 16,
+      "dp_bits": 7
+    }
+  ],
+  "form_lattice_small_coeff_triple": {
+    "p62": 4611686018427387847,
+    "edwards_a": 8,
+    "edwards_d": 4,
+    "mont_A": 6,
+    "mont_B": 1,
+    "weier_a_signed": -11,
+    "weier_b_signed": 14,
+    "betas": [0.095, 0.105, 0.110, 0.115, 0.120, 0.125, 0.130, 0.140]
+  },
+  "extra_census_models": {
+    "jacobi_quartic": {
+      "p": 65519,
+      "e": 2,
+      "d": 3
+    },
+    "hesse_cubic": {
+      "p": 65521,
+      "c": 2
+    }
+  }
+}

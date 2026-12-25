@@ -1,0 +1,58 @@
+{
+  "experiment_id": "GLV-BESTOF2-LOWCOST-20261222",
+  "predecessor": "GLV-BESTOF2-STACK-20261222",
+  "batch_width": 16,
+  "step_table_size": 32,
+  "dp_bits": 5,
+  "max_steps_per_walk": 640,
+  "n_solves_per_cell": 200,
+  "bootstrap_resamples": 10000,
+  "streams": {
+    "A": {
+      "target_seed": 2026122221,
+      "walk_seed": 2026122231
+    },
+    "A_prime": {
+      "target_seed": 2026122222,
+      "walk_seed": 2026122232
+    }
+  },
+  "curves": [
+    {
+      "bits": 20,
+      "p": 786547,
+      "b": 3,
+      "n": 787519,
+      "gx": 1,
+      "gy": 786545,
+      "omega": 400157,
+      "lambda": 665302
+    },
+    {
+      "bits": 22,
+      "p": 3145903,
+      "b": 3,
+      "n": 3144469,
+      "gx": 1,
+      "gy": 2,
+      "omega": 545872,
+      "lambda": 2615634
+    },
+    {
+      "bits": 24,
+      "p": 12583003,
+      "b": 2,
+      "n": 12586051,
+      "gx": 2,
+      "gy": 9597535,
+      "omega": 2894873,
+      "lambda": 2943210
+    }
+  ],
+  "arms": [
+    "glv6_only",
+    "glv6_bestof2_full",
+    "glv6_bestof2_cheap_x",
+    "glv6_bestof2_shared_batch"
+  ]
+}
