@@ -1,0 +1,16 @@
+{
+  "schema": "lead-testing.lead/v1",
+  "id": "LEAD-pkm-sym-reference-20261202",
+  "title": "Reference rerun of the symmetrised presentation (current pilot flag --tower-presentation sym), for a same-run descriptive comparison with the rr presentation; its raw baseline arm replays the rr sweep's",
+  "hypothesis": "Descriptive reference arm, not a new lead: the symmetrised presentation on the same registry cells and pilot build as the rr sweep, so rr and sym can be paired on identical targets; the duplicated raw baseline arm must reproduce the rr sweep's raw max_cols exactly.",
+  "prior_art": [
+    "workspace docs/lead-testing/leads/pkm-sym-presentation.json (the original sym lead; its flag --presentation sym is no longer accepted by the pilot, which now selects sym through this study's --tower-presentation)",
+    "workspace docs/notes/pkm-sym-presentation-20261127/REPORT.md"
+  ],
+  "kind": "pkm",
+  "pkm": {
+    "args": ["--tower-presentation", "sym"],
+    "m_max": 4
+  },
+  "pkm_m_max_why": "As in the original sym lead: the dense linear fit of S~_{m+1} did not build S~_6 in 300 s and was OOM-killed building S~_7 (2026-11-27 probe)."
+}

@@ -1,0 +1,5 @@
+{
+  "expected_theorem_count": 18,
+  "lean_source_sha256": "e3251fd8d2ee7fafc90c6ae9e36def3458f0e5a538c912093168ec66c3449afe",
+  "toolchain": "leanprover/lean4:v4.34.1"
+}

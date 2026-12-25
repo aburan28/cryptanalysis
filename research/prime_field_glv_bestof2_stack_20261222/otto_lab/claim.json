@@ -1,0 +1,15 @@
+{
+  "experiment_id": "GLV-BESTOF2-STACK-20261222",
+  "total_solves": 8000,
+  "total_verified": 8000,
+  "verdict": "INCONCLUSIVE_WALL",
+  "glv6_bestof2_vs_glv6_steps_ppm": 917476,
+  "glv6_bestof2_vs_glv6_steps_ci_lo_ppm": 879567,
+  "glv6_bestof2_vs_glv6_steps_ci_hi_ppm": 957197,
+  "glv6_bestof2_vs_glv6_wall_ppm": 994193,
+  "glv6_bestof2_vs_glv6_wall_ci_lo_ppm": 973300,
+  "glv6_bestof2_vs_glv6_wall_ci_hi_ppm": 1014853,
+  "stack_ratio_steps_ppm": 966726,
+  "stack_ratio_wall_ppm": 1031901,
+  "max_mean_restarts_glv6_bestof2_ppm": 375000
+}

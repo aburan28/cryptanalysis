@@ -1,0 +1,11 @@
+ℹ [2/3] Built BestOfKIndegree (474ms)
+info: BestOfKIndegree.lean:167:0: 'BestOfKIndegree.lamMinus_eq_lamPlus_neg' does not depend on any axioms
+info: BestOfKIndegree.lean:168:0: 'BestOfKIndegree.xMinus_eq_xPlus_neg' does not depend on any axioms
+info: BestOfKIndegree.lean:169:0: 'BestOfKIndegree.yMinus_eq_yPlus_neg' does not depend on any axioms
+info: BestOfKIndegree.lean:170:0: 'BestOfKIndegree.lamPlus_mul_denom' does not depend on any axioms
+info: BestOfKIndegree.lean:171:0: 'BestOfKIndegree.lamMinus_mul_denom' does not depend on any axioms
+info: BestOfKIndegree.lean:172:0: 'BestOfKIndegree.xMinus_sub_xPlus_int' depends on axioms: [propext, Quot.sound]
+info: BestOfKIndegree.lean:173:0: 'BestOfKIndegree.collision_factor_ge' depends on axioms: [propext, Quot.sound]
+info: BestOfKIndegree.lean:174:0: 'BestOfKIndegree.collision_factor_strict_gt' depends on axioms: [propext, Quot.sound]
+info: BestOfKIndegree.lean:175:0: 'BestOfKIndegree.collision_factor_strict_mono' depends on axioms: [propext, Quot.sound]
+Build completed successfully (3 jobs).

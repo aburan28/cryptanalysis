@@ -1,0 +1,70 @@
+{
+  "schema": "prime-m6-triple-sum-panel/v1",
+  "source_pr": "https://github.com/isogeny-labs/cryptanalysis/pull/3238",
+  "source_panel_sha256": "9588b2c3db944ebbd83611c8749363537460df8d4c187ec3f5d8d223aa355227",
+  "source_analysis_sha256": "6dead4cbe8f927d62db9e45bf30c2b081117535b05433d3c56db10299577ffb7",
+  "factordb_rechecked_date_utc": "2026-12-22",
+  "curves": [
+    {
+      "p": 4099,
+      "a": 3368,
+      "b": 1303,
+      "r": 4073,
+      "n_base": 9,
+      "distinct_six_support": 84,
+      "p_fid": 4099,
+      "r_fid": 4073,
+      "p_status": "P",
+      "r_status": "P"
+    },
+    {
+      "p": 65519,
+      "a": 35217,
+      "b": 65113,
+      "r": 65831,
+      "n_base": 14,
+      "distinct_six_support": 2926,
+      "p_fid": 65519,
+      "r_fid": 65831,
+      "p_status": "P",
+      "r_status": "P"
+    },
+    {
+      "p": 131071,
+      "a": 35095,
+      "b": 108302,
+      "r": 131009,
+      "n_base": 15,
+      "distinct_six_support": 4972,
+      "p_fid": 131071,
+      "r_fid": 131009,
+      "p_status": "P",
+      "r_status": "P"
+    },
+    {
+      "p": 524287,
+      "a": 45093,
+      "b": 323012,
+      "r": 524497,
+      "n_base": 19,
+      "distinct_six_support": 26007,
+      "p_fid": 524287,
+      "r_fid": 524497,
+      "p_status": "P",
+      "r_status": "P"
+    }
+  ],
+  "source_pr_list_decode": "https://github.com/isogeny-labs/cryptanalysis/pull/3240",
+  "factor_base_rule": "first N even-y points from x in [0,floor(p/3)), excluding the first even-y group generator",
+  "query_rule": "first even-y point from x in [floor(2p/3),p); coordinate only, no scalar used",
+  "exceptional_policy": "for each arm exclude R=O, -R in F, or R in [m]F; count full uniform-law mass",
+  "source_pr_translated": "https://github.com/isogeny-labs/cryptanalysis/pull/3241",
+  "multiplication_law": "m0=max(2,minimal positive m with 7+2*m*m>=ceil(sqrt(7*(N+1)))); arms m0 and m0+1",
+  "source_pr_materialization_baseline": "https://github.com/isogeny-labs/workspace/pull/354",
+  "arms": [
+    "flat even-y low-third x base",
+    "scalar progression iG for i=1..N, structural low-doubling control only"
+  ],
+  "target_rule": "first 32 even-y points with x in upper third; coordinate-only, no scalar input",
+  "needed_relations": "N+1, one useful row per successful uniform-source query"
+}

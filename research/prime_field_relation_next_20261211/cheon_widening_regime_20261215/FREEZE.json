@@ -1,0 +1,22 @@
+{
+  "schema": "cheon-widening-regime.freeze/v1",
+  "study_id": "CHEON-WIDENING-REGIME-20261215",
+  "frozen_at": "2026-12-15",
+  "base_commit": "4243f4d4080ea2eba3ee2d27eeb45791501ba3df",
+  "predecessor_studies": [
+    "CHEON-H-XEDN-4A5B50-FIXEDBASE-20261211",
+    "CHEON-SILENT-SELECTOR-20261214",
+    "CHEON-TAIL-SCREEN-20261214"
+  ],
+  "before_outcomes": true,
+  "sha256": {
+    "PROTOCOL.md": "012cf1b8a287e57b756cba62f7607a7a4edc960a59eb9e503a4fb19edf6f6010",
+    "PREDICTIONS.json": "ca395b893bf904675d8de6dbe11717c1e4ae5fa6d68cd40470b955c88dde7b3e",
+    "seed_manifest.json": "4b030796c23426f5969547363a5a332e57178db498de4babcba1d016303c1e32",
+    "input.json": "14a29710fccd06ad0f9c2f2b1debc4e828a917302cadd4b21d04229d245b4ed8",
+    "research_notes/prime_field_relation_next_20261211/cheon_widening_regime_20261215.md": "e293e035a96c158f29f745c1c909f6d71bf27a8bd397f2fa0c8fe3031ed3a916"
+  },
+  "amendments": [],
+  "outcome_rows_at_freeze": 0,
+  "amendment_rule": "Any protocol, corpus, parameter, prediction or cost-boundary change requires a dated pre-outcome amendment and new hashes; post-outcome changes cannot redefine the frozen gates."
+}
