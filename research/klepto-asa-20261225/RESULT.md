@@ -367,6 +367,13 @@ rechecked 2026-12-25T16:33:23Z. The Rust control found no tuple-level
 contradiction; an historical-origin or secret-shortcut claim still needs its
 own independent observable `[pcc:unverified]`.
 
+The companion's forward `generate.py` selects the smallest prime-order
+coefficient. Since the paper's audited `b=3` and `b=7` curves share the
+stated prime order at its chosen field, that literal rule cannot select
+the labeled `b=7` tuple without an additional isomorphism normalization.
+This is a scoped rule mismatch, not a historical or security verdict
+`[pcc:unverified]`.
+
 ## Evidence classification and publication block
 
 The Elligator range and reset calculations are identities/model bounds. The

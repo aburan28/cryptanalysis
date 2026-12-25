@@ -45,3 +45,17 @@ The required release `ca-icx` build also passed. Strict repository Clippy
 exited 101 on 31 diagnostics outside the new tuple module, including
 existing `highgenus`, `isogeny`, and CLI code. This remains a PR readiness
 blocker, not a failed tuple assertion `[pcc:unverified]`.
+
+## Literal companion-rule mismatch
+
+The companion repository's [`generate.py`](https://github.com/rickmark/curve-walk/blob/61229fcff367c8c3d134a7abcde627832532d4ee/generate.py)
+tests coefficients in ascending order and sets `b` to
+`prime_order_coefficients[0]`, the smallest eligible value at a chosen
+field. This audit checks that the paper's `b=3` and `b=7` points both have
+the same stated prime-order group under the certified-prime assumptions.
+At this `p`, eligible `b=3` is smaller than `b=7`; the literal forward rule
+therefore cannot output the paper's labeled `b=7` tuple. An additional
+isomorphism-representative rule could choose `7`, but that rule would need
+to be stated and dated independently. This is a scoped incompatibility
+between a modern example rule and the synthetic tuple, not evidence of
+malicious parameter generation `[pcc:unverified]`.
