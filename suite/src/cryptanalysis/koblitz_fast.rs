@@ -2292,26 +2292,47 @@ mod simd512 {
             let n = mx.len();
             let padded = n.div_ceil(8) * 8;
             let BatchScratch { dens, acc, qx, qy } = scratch;
-            dens.clear();
-            qx.clear();
-            qy.clear();
-            // Size the scratch to whole vectors first: the extraction below
-            // writes through raw pointers (no capacity growth), and the
-            // padding region must already hold its harmless values.
-            qx.resize(padded, 0);
-            qy.resize(padded, 0);
-            dens.resize(padded, 1);
-            acc.clear();
-            acc.resize(padded, 0);
+            // Increment 13: size the scratch once and never refill it per
+            // block.  The extraction overwrites every real lane of `qx`,
+            // `qy` and `dens`, and the kernel overwrites all of `acc`
+            // before anything reads it, so the per-block `clear()+resize`
+            // refills of four whole vectors (~8 KB per block at 256) bought
+            // nothing but memset traffic.  The one padding value that must
+            // stay meaningful is `dens`: the kernel's Montgomery product
+            // needs every lane nonzero (a stale zero lane would poison
+            // every inversion), so the lanes past the current block are
+            // pinned to 1 after extraction — at most a few stores, instead
+            // of refilling whole vectors.  Stale `qx`/`qy` padding feeds
+            // only discarded garbage lanes (field ops, no division, no
+            // traps).  Grow-only sizing keeps the whole-vector invariant
+            // the raw-pointer extraction relies on, and `dens` is never
+            // longer than `qx`/`qy` (the scalar fallback only shortens
+            // `dens`), so the kernel's group count stays in bounds.
+            if qx.len() < padded {
+                qx.resize(padded, 0);
+            }
+            if qy.len() < padded {
+                qy.resize(padded, 0);
+            }
+            if dens.len() < padded {
+                dens.resize(padded, 1);
+            }
+            if acc.len() < padded {
+                acc.resize(padded, 0);
+            }
             // Increment 11: eight-lane copy + denominator formation
             // replaces the per-point push loop.  Degenerate lanes are
             // flagged before any kernel work, so the scratch writes of a
-            // rejected block are harmless (the caller clears them).
+            // rejected block are harmless (the fallback path rebuilds
+            // `dens` from scratch).
             if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, dens) } {
                 return false;
             }
+            // Pin every `dens` lane past the current block to 1: they may
+            // hold the previous block's slopes (possibly zero).
+            dens[n..].fill(1);
             // SAFETY: a `Simd512` is only built after detecting avx512f
-            // and vpclmulqdq; every slice holds `padded` words.
+            // and vpclmulqdq; every slice holds at least `padded` words.
             unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
             // `acc` now holds the abscissae and `dens` the slopes.
             out.reserve(n);
