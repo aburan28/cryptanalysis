@@ -187,6 +187,12 @@ as `Q = kP` on the exact curve.
   remained zero. The repeated early source-support behavior and absence of
   a model leave a joint decomposition-search obstruction, not a proved
   coverage obstruction or an asymptotic result. [pcc:unverified]
+- **Exact-width symmetrized S4 component:** A Rust GF(2^131) coefficient/Horner
+  circuit passed fixed constructed-group SAT, independently nonroot UNSAT and
+  a deterministic algebraic-tuple control. Its isolated 153,474-variable,
+  445,043-clause, 7,024-XOR size after short-XOR lowering is larger than the
+  prior entire dual-endpoint six-source circuit. The [bounded screen](../suite/docs/ic/runs/ecc2k130-s4-circuit-20261225/RESULT.md)
+  has no integrated ordinary-target query or relation yield. [pcc:unverified]
 - **Karatsuba product resource gate:** An optional exact GF(2^131) Boolean
   product uses 2,699 coefficient ANDs instead of 17,161, and passed four
   true-product SAT / flipped-output UNSAT pairs. The standalone gadget
