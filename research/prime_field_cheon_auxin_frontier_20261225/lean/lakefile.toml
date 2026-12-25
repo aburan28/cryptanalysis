@@ -1,5 +1,0 @@
-name = "cheon_auxin_frontier"
-defaultTargets = ["CheonAuxinFrontier"]
-
-[[lean_lib]]
-name = "CheonAuxinFrontier"
