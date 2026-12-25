@@ -1,0 +1,50 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 660 >>
+stream
+BT
+/F1 10 Tf
+45 800 Td
+14 TL
+(Structured two-lane 2LP BSGS) Tj T*
+([pcc:unverified]) Tj T*
+(Admitted D0/D1/C: 12/12/3) Tj T*
+(Compression eligible: False) Tj T*
+(d0 complete exponent 1.972269, n=12) Tj T*
+(d1 complete exponent 2.035565, n=12) Tj T*
+(d1 reporter exponent 2.194802, n=12) Tj T*
+(No strict-subquadratic or sub-rho claim; see REPORT.md and results.json.) Tj T*
+ET
+0.2 0.2 0.2 RG 45 120 m 550 120 l S
+0.21 0.41 0.66 rg 90 120 70 120.00 re f
+BT /F1 9 Tf 0 0 0 rg 90 105 Td (d0) Tj ET
+0.21 0.41 0.66 rg 250 120 70 120.00 re f
+BT /F1 9 Tf 0 0 0 rg 250 105 Td (d1) Tj ET
+0.21 0.41 0.66 rg 410 120 70 30.00 re f
+BT /F1 9 Tf 0 0 0 rg 410 105 Td (c) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000952 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1022
+%%EOF

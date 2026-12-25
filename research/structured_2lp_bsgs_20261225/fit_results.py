@@ -133,6 +133,7 @@ def main():
             run = raw["runs"][0]
             row = run.get("report") or {**raw["cell"], "complete": False}
             row["timed_out"] = run["timed_out"]
+            row["source_shard"] = raw["source_shard"]
             row["repeatable"] = raw.get("mathematical_json_equal")
             row["replay_repeatable"] = raw.get("replay_json_equal")
             row["admitted"] = admitted(row)
@@ -148,14 +149,16 @@ def main():
         stem = f"b{key[0]}-s{key[1]}"
         c_doc = json.loads((shard / f"{stem}-c.replay.json").read_text())
         d1_doc = json.loads((shard / f"{stem}-d1.replay.json").read_text())
+        comparable = len(d1_doc["partials"]) >= len(c_doc["partials"]) and len(d1_doc["relations"]) >= len(c_doc["relations"])
         checks = {
             "bits": key[0],
             "seed": key[1],
+            "status": "checked" if comparable else "reference_censored",
             "public_inputs_equal": all(c_doc[field] == d1_doc[field] for field in ["p", "a", "b", "r", "g", "q", "factor_base", "pool"]),
-            "partial_prefix": c_doc["partials"] == d1_doc["partials"][:len(c_doc["partials"])],
-            "relation_prefix": c_doc["relations"] == d1_doc["relations"][:len(c_doc["relations"])],
+            "partial_prefix": (c_doc["partials"] == d1_doc["partials"][:len(c_doc["partials"])]) if comparable else None,
+            "relation_prefix": (c_doc["relations"] == d1_doc["relations"][:len(c_doc["relations"])]) if comparable else None,
         }
-        checks["pass"] = checks["public_inputs_equal"] and checks["partial_prefix"] and checks["relation_prefix"]
+        checks["pass"] = checks["public_inputs_equal"] and (not comparable or (checks["partial_prefix"] and checks["relation_prefix"]))
         prefix_checks.append(checks)
     if not all(check["pass"] for check in prefix_checks):
         result = {"schema": "structured-2lp-bsgs-fit/v1", "correctness": "FAILED_D1_C_PREFIX", "prefix_checks": prefix_checks, "claim_status": "[pcc:unverified]"}
@@ -167,11 +170,21 @@ def main():
         if not row["admitted"]:
             continue
         complete_points[row["arm"]].append((row["b"], row["complete_work"]))
-        if row.get("reporter_work", 0) > 0:
+        if (row.get("reporter_work") or 0) > 0:
             reporter_points[row["arm"]].append((row["b"], row["reporter_work"]))
+    complete_fits = {arm: fit(points) for arm, points in complete_points.items()}
+    reporter_fits = {arm: fit(points) for arm, points in reporter_points.items()}
+    admitted_rungs = {arm: {row["bits"] for row in rows if row["arm"] == arm and row["admitted"]} for arm in ["d0", "d1", "c"]}
+    for arm, rungs in admitted_rungs.items():
+        if len(rungs) < 2:
+            complete_fits[arm] = None
+            reporter_fits[arm] = None
+    d0 = {(row["bits"], row["seed"]): row for row in rows if row["arm"] == "d0" and row["admitted"]}
     d1 = {(row["bits"], row["seed"]): row for row in rows if row["arm"] == "d1" and row["admitted"]}
     c = {(row["bits"], row["seed"]): row for row in rows if row["arm"] == "c" and row["admitted"]}
     keys = sorted(set(d1) & set(c))
+    d1_d0_keys = sorted(set(d0) & set(d1))
+    c_d0_keys = sorted(set(d0) & set(c))
     complete_pairs = [(c[key]["complete_work"], d1[key]["complete_work"]) for key in keys]
     reporter_pairs = [(c[key]["reporter_work"], d1[key]["reporter_work"]) for key in keys if c[key].get("reporter_work", 0) > 0 and d1[key].get("reporter_work", 0) > 0]
     compression_rungs = sorted({row["bits"] for row in rows if row["arm"] == "c" and (row.get("reporter_preflight") or {}).get("m", 10**18) <= (row.get("reporter_preflight") or {}).get("s", 0) / 2})
@@ -179,14 +192,17 @@ def main():
         "schema": "structured-2lp-bsgs-fit/v1",
         "claim_status": "[pcc:unverified]",
         "d1_c_prefix_checks": prefix_checks,
-        "correctness": "all D1/C public inputs and C prefixes match",
+        "correctness": "all comparable D1/C public inputs and C prefixes match; setup-censored references are explicit",
         "admission": "rank B+1, correct target, complete replay, within cap, repeat and replay equality",
-        "complete_fits": {arm: fit(points) for arm, points in complete_points.items()},
-        "reporter_fits": {arm: fit(points) for arm, points in reporter_points.items()},
+        "complete_fits": complete_fits,
+        "reporter_fits": reporter_fits,
         "c_vs_d1_complete": paired_summary(complete_pairs),
         "c_vs_d1_reporter": paired_summary(reporter_pairs),
+        "d1_vs_d0_complete": paired_summary([(d1[key]["complete_work"], d0[key]["complete_work"]) for key in d1_d0_keys]),
+        "c_vs_d0_complete": paired_summary([(c[key]["complete_work"], d0[key]["complete_work"]) for key in c_d0_keys]),
         "compression_rungs_m_at_most_half_s": compression_rungs,
-        "compression_eligible": len(compression_rungs) >= 3,
+        "admitted_c_rungs": sorted(admitted_rungs["c"]),
+        "compression_eligible": len(compression_rungs) >= 3 and len(admitted_rungs["c"]) >= 3,
         "lower_bound": "Omega(sqrt(rB))=Omega(B^2) for r=Theta(B^3); no strict-subquadratic or sub-rho claim",
         "rows": rows,
     }
@@ -197,7 +213,7 @@ def main():
         "",
         "All outcomes are `[pcc:unverified]`. Only admitted cells enter fits or paired ratios.",
         "",
-        f"Compression eligibility (at least three M<=S/2 rungs): {result['compression_eligible']}; rungs {compression_rungs}.",
+        f"Compression eligibility (at least three admitted M<=S/2 rungs): {result['compression_eligible']}; preflight rungs {compression_rungs}; admitted C rungs {result['admitted_c_rungs']}.",
         "",
         "## Fits",
         "",
@@ -213,7 +229,7 @@ def main():
         lines.append(f"| {row['bits']} | {row['seed']} | {row['arm']} | {row.get('b')} | {row.get('pool_size')} | {fmt(pre.get('m'))} | {fmt(pre.get('s'))} | {fmt(pre.get('g'))} | {fmt(pre.get('q0'))} | {fmt(row.get('rank'))} | {fmt(row.get('reporter_work'))} | {fmt(row.get('complete_work'))} | {row['admitted']} |")
     args.out.with_suffix(".md").write_text("\n".join(lines) + "\n")
     write_visuals(result, args.out)
-    print(json.dumps({key: result[key] for key in ["complete_fits", "reporter_fits", "c_vs_d1_complete", "c_vs_d1_reporter", "compression_rungs_m_at_most_half_s"]}, indent=2))
+    print(json.dumps({key: result[key] for key in ["complete_fits", "reporter_fits", "c_vs_d1_complete", "c_vs_d1_reporter", "d1_vs_d0_complete", "c_vs_d0_complete", "compression_rungs_m_at_most_half_s"]}, indent=2))
 
 
 if __name__ == "__main__":
