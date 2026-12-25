@@ -5,11 +5,17 @@ on:
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct156_*'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct155_projective_bsgs.cpp'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct153_original_cold_reference.cpp'
-      - '.github/workflows/ct156-signed-source.yml'
   workflow_dispatch:
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   ct156-source-only:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

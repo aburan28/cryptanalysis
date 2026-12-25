@@ -4,7 +4,6 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - .github/workflows/p192-antipodal-residual-artifact.yml
       - research/p192_bielliptic_line_sweep_20261128/p192_antipodal_residual_reuse.py
       - experiments/p192-bielliptic-line-sweep/p192_antipodal_residual_reuse.py
   workflow_dispatch:
@@ -12,9 +11,16 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   antipodal-pilot:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
@@ -57,4 +63,4 @@ jobs:
           name: p192-antipodal-residual-${{ github.run_id }}
           path: ${{ runner.temp }}/p192-antipodal-residual/
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7

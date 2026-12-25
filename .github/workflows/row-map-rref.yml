@@ -1,6 +1,7 @@
 name: Row map Metal RREF
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -14,7 +15,6 @@ on:
       - 'experiments/groebner-perf-20260924/round30/**'
       - 'experiments/groebner-perf-20260924/round29/active*'
       - 'experiments/groebner-perf-20260924/round7/local*'
-      - '.github/workflows/row-map-rref.yml'
 
 permissions:
   contents: read
@@ -109,6 +109,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: row-map-rref-${{ matrix.threads }}
           path: ${{ runner.temp }}/row-map-rref
           if-no-files-found: error

@@ -178,6 +178,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: n83-portable-R${{ inputs.query_reps_log2 || '29' }}-start-${{ inputs.query_start || '1207959552' }}
           path: ${{ runner.temp }}/n83-segment/*.json
           if-no-files-found: warn

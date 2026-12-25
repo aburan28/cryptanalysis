@@ -57,6 +57,14 @@ path = "src/bin/koblitz_pdp_prepare.rs"
 name = "ca-curves"
 path = "src/bin/curves.rs"
 
+[[bin]]
+name = "ca-ecdlp-l12"
+path = "src/bin/ecdlp_l12.rs"
+
+[[bin]]
+name = "ca-ecc2k130-l12"
+path = "src/bin/ecc2k130_l12.rs"
+
 [[example]]
 name = "s4_shared_grid"
 path = "research/s4_shared_grid_20261212/compare.rs"
@@ -109,6 +117,7 @@ num-integer = "0.1"
 num-rational = "0.4"
 # Also the source of OS randomness (`rand::rngs::OsRng`).
 rand = { version = "0.8", features = ["small_rng"] }
+rand_chacha = "0.3"
 # Constant-time equality for MAC/tag verification.
 subtle = "2.5"
 hex = "0.4"
@@ -120,6 +129,7 @@ rayon = "1.10"
 # BLAKE3 is a dependency rather than a reimplementation: its Merkle-tree
 # construction is not what any attack here studies.
 blake3 = "1.5"
+rand_chacha = "0.3"
 sha1 = "0.10"
 sha2 = "0.10"
 sha3 = "0.10"

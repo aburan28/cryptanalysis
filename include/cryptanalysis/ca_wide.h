@@ -208,6 +208,18 @@ CA_API ca_status ca_wkangaroo_solve(const ca_wgroup *g, const ca_welem *base,
 CA_API ca_status ca_wrho_solve(const ca_wgroup *g, const ca_welem *base, const ca_welem *target,
                                uint64_t q, const ca_rho_params *params, uint64_t *x, ca_stats *st);
 
+/* The same search when the prime subgroup order q is wider than 2^64
+ * (q < 2^256): the walk scalars and the answer are ca_u256.  q must be at
+ * least 2 and the target must lie in <base>; the answer is verified by a
+ * scalar multiplication before it is returned.  The per-step cost is the
+ * same as ca_wrho_solve's, so a run is practical only while 1.25 sqrt(q)
+ * field operations fit the budget: this is the reference solver for
+ * 100-160-bit stepping-stone curves (for example the ecdlp.live curve125
+ * challenge, q ~ 2^123) and the cross-check for the GPU wide rho. */
+CA_API ca_status ca_wrho_solve_u256(const ca_wgroup *g, const ca_welem *base,
+                                    const ca_welem *target, const ca_u256 *q,
+                                    const ca_rho_params *params, ca_u256 *x, ca_stats *st);
+
 typedef struct ca_wdlog_params {
     /* prime factors up to this use BSGS, larger ones rho (0 => 2^36) */
     uint64_t bsgs_max_prime;
