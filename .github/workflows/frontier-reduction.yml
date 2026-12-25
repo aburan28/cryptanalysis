@@ -17,8 +17,7 @@ jobs:
       matrix:
         include:
           - {os: ubuntu-latest, cxx: g++}
-          - {os: macos-latest, cxx: clang++}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (startsWith(matrix.os, 'macos') && fromJSON(vars.MACOS_RUNS_ON || '["self-hosted","macOS","isogeny-mac"]') || (vars.RUNS_ON || 'wrx90')) }}
     timeout-minutes: 15
     env:
       CXX: ${{ matrix.cxx }}

@@ -2,7 +2,6 @@ name: CT151 source-only Frobenius Hom certificate
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct151-frobenius-hom-certificate.yml'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/ct151_frobenius_hom_certificate.py'
       - 'experiments/chained-transfer-public-target/norm-point-reuse-01/CT151_FROBENIUS_HOM_*'
   workflow_dispatch:
@@ -10,9 +9,16 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   exact-integer-certificate:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4

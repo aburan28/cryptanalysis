@@ -72,6 +72,42 @@ pub trait IndexCalculusCurve: JacobianGroup {
     /// (`--fast-places`): the same places and the same random draws. A no-op
     /// for a curve without one.
     fn set_fast_places(&self, _on: bool) {}
+    /// Use the fast per-trial `1`-smoothness test where the curve supports one
+    /// (`--fast-smooth`): the same accept/reject decision and the same random
+    /// draws. A no-op for a curve without one.
+    fn set_fast_smooth(&self, _on: bool) {}
+    /// Use the exact staged smoothness test (`--staged-smooth`, G8-R): the same
+    /// accept/reject decision as `is_smooth`. A no-op for a curve without one.
+    fn set_staged_smooth(&self, _on: bool) {}
+    /// Kummer-level (sign-invariant) smoothness screen before signed divisor
+    /// reconstruction (`--kummer-filter`, G2-M). Returns `Some(true)` if the
+    /// sign-invariant projection is `bound`-smooth, `Some(false)` to reject
+    /// before touching signed coordinates, or `None` if the curve has no
+    /// Kummer projection.
+    fn kummer_filter_smooth(&self, _e: &Self::Elem, _bound: usize) -> Option<bool> {
+        None
+    }
+    /// Reconstruct signed divisor places for an element that has already passed
+    /// [`Self::kummer_filter_smooth`], avoiding a redundant smoothness test on
+    /// survivors (`--kummer-filter`, G2-M). Defaults to [`Self::decompose`].
+    fn decompose_after_kummer(
+        &self,
+        e: &Self::Elem,
+        bound: usize,
+        rng: &mut impl RngCore,
+    ) -> Option<Vec<(PlaceKey, u32)>> {
+        self.decompose(e, bound, rng)
+    }
+    /// Use the explicit genus-3 addition and doubling formulas for the group
+    /// law where the curve has them (`--explicit-add`): the same divisors and
+    /// the same group-operation count. A no-op for a curve without them.
+    fn set_explicit_add(&self, _on: bool) {}
+    /// Number of group operations that fell back from the explicit genus-3
+    /// formulas to the generic Cantor path (non-generic configuration). Zero
+    /// when `--explicit-add` is off or the curve has no explicit path.
+    fn explicit_fallbacks(&self) -> u64 {
+        0
+    }
     /// All places of degree `≤ bound`, as canonical group elements.
     fn enumerate_places(
         &self,
@@ -117,6 +153,65 @@ impl IndexCalculusCurve for HyperellipticCurve {
 
     fn set_fast_places(&self, on: bool) {
         HyperellipticCurve::set_fast_places(self, on);
+    }
+
+    fn set_fast_smooth(&self, on: bool) {
+        HyperellipticCurve::set_fast_smooth(self, on);
+    }
+
+    fn set_staged_smooth(&self, on: bool) {
+        HyperellipticCurve::set_staged_smooth(self, on);
+    }
+
+    fn kummer_filter_smooth(&self, e: &Divisor, bound: usize) -> Option<bool> {
+        let k = &self.field;
+        if e.is_identity() {
+            return Some(true);
+        }
+        // Sign-invariant Kummer support check: screens Mumford u(x) alone
+        // without reconstructing signed y-residues v(x) mod π.
+        let smooth = if bound == 1 && self.fast_smooth_applies() {
+            e.u.is_1_smooth_fast(k).unwrap_or_else(|| {
+                if self.staged_smooth_enabled() {
+                    e.u.is_smooth_staged(bound, k)
+                } else {
+                    e.u.is_smooth(bound, k)
+                }
+            })
+        } else if self.staged_smooth_enabled() {
+            e.u.is_smooth_staged(bound, k)
+        } else {
+            e.u.is_smooth(bound, k)
+        };
+        Some(smooth)
+    }
+
+    fn decompose_after_kummer(
+        &self,
+        e: &Divisor,
+        _bound: usize,
+        rng: &mut impl RngCore,
+    ) -> Option<Vec<(PlaceKey, u32)>> {
+        let k = &self.field;
+        if e.is_identity() {
+            return Some(Vec::new());
+        }
+        // `kummer_filter_smooth` already certified that `e.u` is `bound`-smooth;
+        // go directly to factoring `e.u` and reconstructing signed residues `v mod π`.
+        let mut out = Vec::new();
+        for (pi, c) in e.u.factor(k, rng) {
+            let r = e.v.rem(&pi, k);
+            out.push((PlaceKey { pi, r }, c as u32));
+        }
+        Some(out)
+    }
+
+    fn set_explicit_add(&self, on: bool) {
+        HyperellipticCurve::set_explicit_add(self, on);
+    }
+
+    fn explicit_fallbacks(&self) -> u64 {
+        HyperellipticCurve::explicit_fallbacks(self)
     }
 
     fn enumerate_places(
@@ -169,7 +264,27 @@ impl IndexCalculusCurve for HyperellipticCurve {
         if e.is_identity() {
             return Some(Vec::new());
         }
-        if !e.u.is_smooth(bound, k) {
+        // The fast test (`--fast-smooth`) returns the same boolean as
+        // `is_smooth(bound, k)` for degree-1 smoothness, without the generic
+        // Frobenius where a discriminant settles the factorization type, and
+        // draws no randomness. `factor` below is unchanged, so the random
+        // stream and every relation are identical. Falls back when the fast
+        // path declines (`None`): a non-squarefree u, degree > 3, or a field
+        // it does not cover.
+        let smooth = if bound == 1 && self.fast_smooth_applies() {
+            e.u.is_1_smooth_fast(k).unwrap_or_else(|| {
+                if self.staged_smooth_enabled() {
+                    e.u.is_smooth_staged(bound, k)
+                } else {
+                    e.u.is_smooth(bound, k)
+                }
+            })
+        } else if self.staged_smooth_enabled() {
+            e.u.is_smooth_staged(bound, k)
+        } else {
+            e.u.is_smooth(bound, k)
+        };
+        if !smooth {
             return None;
         }
         let mut out = Vec::new();
@@ -334,6 +449,10 @@ pub struct IcParams {
     /// row is scaled so its first coefficient is 1 (rows that differ by a unit
     /// are one relation). Takes precedence over `fold_conjugate`. Off by default.
     pub fold_orbit: Option<Arc<OrbitFold>>,
+    /// Screen the sign-invariant Kummer projection (`u(x)` support) before
+    /// reconstructing signed divisor places (`--kummer-filter`, G2-M). Off by
+    /// default.
+    pub kummer_filter: bool,
     pub seed: u64,
 }
 
@@ -348,6 +467,7 @@ impl Default for IcParams {
             weight_cap: 0,
             fold_conjugate: false,
             fold_orbit: None,
+            kummer_filter: false,
             seed: 1,
         }
     }
@@ -361,6 +481,24 @@ pub struct Relation {
     pub beta: BigUint,
 }
 
+/// Singleton-pruned large-prime graph and cycle-yield diagnostics (G3-R, G5-C).
+#[derive(Clone, Debug, Default, serde::Serialize)]
+pub struct LpGraphDiagnostics {
+    /// Total distinct large-prime vertices admitted to the pool.
+    pub total_lp_vertices: usize,
+    /// Relations touching at least one large-prime column.
+    pub relations_with_lp: usize,
+    /// Large-prime vertices remaining after iterative degree-1 singleton peeling.
+    pub pruned_vertices: usize,
+    /// Large-prime relations remaining after singleton peeling.
+    pub pruned_edges: usize,
+    /// Connected components among the surviving large-prime vertices.
+    pub connected_components: usize,
+    /// Excess cycle rank (`pruned_edges - pruned_vertices + connected_components`
+    /// clamped at 0) available for recombination.
+    pub cycle_rank: usize,
+}
+
 /// Places outside the factor base admitted as large primes. Each gets an
 /// extra column `base + i` of the linear system the first time it occurs in
 /// an accepted relation; the sparse solve removes the ones that stay
@@ -370,22 +508,52 @@ pub struct Relation {
 pub struct LargePrimes {
     /// Largest number of distinct large places in one relation.
     pub max_per_relation: usize,
+    /// Maximum degree of a large prime place (`0` = same as `fb.bound`).
+    /// Setting `max_degree > fb.bound` (e.g. degree-2 large primes over a
+    /// degree-1 factor base, G2-R) lets higher-degree places enter the LP pool.
+    pub max_degree: usize,
+    /// Maximum number of distinct large-prime vertices admitted (`0` = uncapped,
+    /// G2-R / G5-C). Once full, relations referencing already-seen large primes
+    /// are still accepted while relations needing unseen large primes are dropped.
+    pub pool_cap: usize,
     /// First extra column (the factor-base size).
     pub base: usize,
     pub keys: Vec<PlaceKey>,
     pub index: HashMap<PlaceKey, usize>,
     /// Accepted relations by their number of distinct large places.
     pub accepted_by_count: Vec<u64>,
+    /// Relations rejected for exceeding `max_per_relation` distinct large primes.
+    pub rejected_by_count: u64,
+    /// Relations rejected because admitting their unseen large primes would
+    /// exceed `pool_cap`.
+    pub rejected_by_cap: u64,
 }
 
 impl LargePrimes {
     pub fn new(base: usize, max_per_relation: usize) -> Self {
+        Self::with_limits(base, max_per_relation, 0, 0)
+    }
+
+    /// Construct a large-prime registry with explicit degree and pool-size caps.
+    pub fn with_limits(
+        base: usize,
+        max_per_relation: usize,
+        max_degree: usize,
+        pool_cap: usize,
+    ) -> Self {
         Self {
             max_per_relation,
+            max_degree,
+            pool_cap,
             base,
             accepted_by_count: vec![0; max_per_relation + 1],
             ..Default::default()
         }
+    }
+
+    /// Effective smoothness bound for decomposition: `max(fb_bound, max_degree)`.
+    pub fn decomp_bound(&self, fb_bound: usize) -> usize {
+        fb_bound.max(self.max_degree)
     }
 
     /// Number of columns: factor base plus large primes seen so far.
@@ -401,6 +569,115 @@ impl LargePrimes {
         self.keys.push(key.clone());
         self.index.insert(key.clone(), c);
         c
+    }
+
+    /// Compute singleton-pruned graph and cycle-yield diagnostics on the
+    /// large-prime columns touched by `relations` (G3-R, G5-C).
+    ///
+    /// A 1-LP relation `{v}` is modelled as an edge `{v, R}` to a distinguished
+    /// factor-base root vertex `R = n_lp` (never peeled), so `cycle_rank =
+    /// E - V_graph + C` accurately counts eliminated full relations for both
+    /// 1-LP and 2-LP graphs (for example, two 1-LP relations on a single LP `v`
+    /// form two parallel `{v, R}` edges with `V_graph = 2, E = 2, C = 1` and
+    /// `cycle_rank = 1`).
+    pub fn graph_diagnostics(&self, relations: &[Relation]) -> LpGraphDiagnostics {
+        let n_lp = self.keys.len();
+        let root = n_lp;
+        let mut lp_edges: Vec<Vec<usize>> = Vec::new();
+        for rel in relations {
+            let mut lps: Vec<usize> = rel
+                .coeffs
+                .iter()
+                .filter_map(|&(col, c)| (c != 0).then(|| col.checked_sub(self.base)).flatten())
+                .filter(|&v| v < n_lp)
+                .collect();
+            if !lps.is_empty() {
+                lps.sort_unstable();
+                lps.dedup();
+                if lps.len() == 1 {
+                    // Connect 1-LP relation to the shared factor-base root vertex.
+                    lps.push(root);
+                }
+                lp_edges.push(lps);
+            }
+        }
+        let relations_with_lp = lp_edges.len();
+        if n_lp == 0 || relations_with_lp == 0 {
+            return LpGraphDiagnostics {
+                total_lp_vertices: n_lp,
+                relations_with_lp,
+                ..Default::default()
+            };
+        }
+        // Build incidence lists over 0..=n_lp (root = n_lp is never peeled).
+        let n_verts = n_lp + 1;
+        let mut deg = vec![0usize; n_verts];
+        let mut v_to_edges: Vec<Vec<usize>> = vec![Vec::new(); n_verts];
+        for (ei, verts) in lp_edges.iter().enumerate() {
+            for &v in verts {
+                deg[v] += 1;
+                v_to_edges[v].push(ei);
+            }
+        }
+        let mut edge_alive = vec![true; relations_with_lp];
+        let mut queue: VecDeque<usize> = (0..n_lp).filter(|&v| deg[v] == 1).collect();
+        while let Some(v) = queue.pop_front() {
+            if deg[v] != 1 {
+                continue;
+            }
+            for &ei in &v_to_edges[v] {
+                if !edge_alive[ei] {
+                    continue;
+                }
+                edge_alive[ei] = false;
+                for &u in &lp_edges[ei] {
+                    if deg[u] > 0 {
+                        deg[u] -= 1;
+                        if u < n_lp && deg[u] == 1 {
+                            queue.push_back(u);
+                        }
+                    }
+                }
+            }
+        }
+        let pruned_vertices = (0..n_lp).filter(|&v| deg[v] > 0).count();
+        let root_alive = deg[root] > 0;
+        let v_graph = pruned_vertices + usize::from(root_alive);
+        let pruned_edges = edge_alive.iter().filter(|&&a| a).count();
+        // Count connected components over surviving vertices (including root if alive).
+        let mut visited = vec![false; n_verts];
+        let mut components = 0usize;
+        for start in 0..n_verts {
+            if deg[start] == 0 || visited[start] {
+                continue;
+            }
+            components += 1;
+            let mut bfs = VecDeque::new();
+            visited[start] = true;
+            bfs.push_back(start);
+            while let Some(v) = bfs.pop_front() {
+                for &ei in &v_to_edges[v] {
+                    if !edge_alive[ei] {
+                        continue;
+                    }
+                    for &u in &lp_edges[ei] {
+                        if deg[u] > 0 && !visited[u] {
+                            visited[u] = true;
+                            bfs.push_back(u);
+                        }
+                    }
+                }
+            }
+        }
+        let cycle_rank = (pruned_edges + components).saturating_sub(v_graph);
+        LpGraphDiagnostics {
+            total_lp_vertices: n_lp,
+            relations_with_lp,
+            pruned_vertices,
+            pruned_edges,
+            connected_components: components,
+            cycle_rank,
+        }
     }
 }
 
@@ -552,7 +829,18 @@ pub fn resolve_places<E>(
     distinct.sort_by(|a, b| (&a.pi.c, &a.r.c).cmp(&(&b.pi.c, &b.r.c)));
     distinct.dedup();
     if distinct.len() > lp.max_per_relation {
+        lp.rejected_by_count += 1;
         return None;
+    }
+    if lp.pool_cap > 0 {
+        let new_keys = distinct
+            .iter()
+            .filter(|k| !lp.index.contains_key(*k))
+            .count();
+        if lp.keys.len() + new_keys > lp.pool_cap {
+            lp.rejected_by_cap += 1;
+            return None;
+        }
     }
     lp.accepted_by_count[distinct.len()] += 1;
     for (key, c) in large {
@@ -572,6 +860,10 @@ pub struct SearchStats {
     pub walk_ops: u64,
     pub setup_ops: u64,
     pub walks: u64,
+    /// Kummer-level filter trials, rejections, and survivors (`--kummer-filter`, G2-M).
+    pub kummer_tested: u64,
+    pub kummer_rejected: u64,
+    pub kummer_survivors: u64,
 }
 
 impl SearchStats {
@@ -844,7 +1136,27 @@ pub fn collect_relations_lp<C: IndexCalculusCurve>(
                     curve.group_ops() - walk0
                 );
             }
-            if let Some(dec) = curve.decompose(&x, fb.bound, rng) {
+            let decomp_bound = lp
+                .as_deref()
+                .map_or(fb.bound, |l| l.decomp_bound(fb.bound));
+            let dec_opt = if params.kummer_filter {
+                match curve.kummer_filter_smooth(&x, decomp_bound) {
+                    Some(true) => {
+                        stats.kummer_tested += 1;
+                        stats.kummer_survivors += 1;
+                        curve.decompose_after_kummer(&x, decomp_bound, rng)
+                    }
+                    Some(false) => {
+                        stats.kummer_tested += 1;
+                        stats.kummer_rejected += 1;
+                        None
+                    }
+                    None => curve.decompose(&x, decomp_bound, rng),
+                }
+            } else {
+                curve.decompose(&x, decomp_bound, rng)
+            };
+            if let Some(dec) = dec_opt {
                 stats.smooth += 1;
                 // Relation: Σ (c_P − e_P) P = α D₁ + β D₂.
                 let mut coeffs: HashMap<usize, i64> = expo.iter().map(|(&i, &e)| (i, -e)).collect();
@@ -1037,8 +1349,28 @@ pub fn collect_relations_decomp<C: IndexCalculusCurve>(
                     curve.group_ops() - walk0
                 );
             }
-            // 1-smoothness oracle: R splits over the degree-`fb.bound` places.
-            if let Some(dec) = curve.decompose(&x, fb.bound, rng) {
+            // 1-smoothness oracle: R splits over the degree-`decomp_bound` places.
+            let decomp_bound = lp
+                .as_deref()
+                .map_or(fb.bound, |l| l.decomp_bound(fb.bound));
+            let dec_opt = if params.kummer_filter {
+                match curve.kummer_filter_smooth(&x, decomp_bound) {
+                    Some(true) => {
+                        stats.kummer_tested += 1;
+                        stats.kummer_survivors += 1;
+                        curve.decompose_after_kummer(&x, decomp_bound, rng)
+                    }
+                    Some(false) => {
+                        stats.kummer_tested += 1;
+                        stats.kummer_rejected += 1;
+                        None
+                    }
+                    None => curve.decompose(&x, decomp_bound, rng),
+                }
+            } else {
+                curve.decompose(&x, decomp_bound, rng)
+            };
+            if let Some(dec) = dec_opt {
                 stats.smooth += 1;
                 // Relation: Σ (+cᵢ) Pᵢ = α·D₁ + β·D₂.
                 let places: Vec<(PlaceKey, i64)> =
@@ -2847,5 +3179,84 @@ mod tests {
                 assert_eq!(ds_off.walk_ops, ds_on.walk_ops);
             }
         }
+    }
+
+    #[test]
+    fn kummer_filter_has_zero_false_negatives_and_positives() {
+        let mut rng = StdRng::seed_from_u64(2026);
+        for (p, g) in [(19u64, 2u32), (17, 3)] {
+            let field = Fp::new(p).unwrap();
+            let curve = HyperellipticCurve::random(field, g, &mut rng).unwrap();
+            let fb = build_factor_base(&curve, 1, &mut rng).unwrap();
+            let mut cur = fb.places[0].elem.clone();
+            for bound in [1usize, 2] {
+                for step in 0..250 {
+                    let pick = &fb.places[(step * 7 + 3) % fb.len()].elem;
+                    cur = curve.add(&cur, pick);
+                    let kf = curve.kummer_filter_smooth(&cur, bound);
+                    let dec = curve.decompose(&cur, bound, &mut rng).is_some();
+                    assert_eq!(
+                        kf,
+                        Some(dec),
+                        "p={p} g={g} bound={bound} step={step} u={:?}",
+                        cur.u
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn large_primes_cap_and_graph_diagnostics() {
+        let f = Fp::new(101).unwrap();
+        let pk = |a: u64| PlaceKey {
+            pi: Poly::from_coeffs(vec![a, 1], &f),
+            r: Poly::from_coeffs(vec![1], &f),
+        };
+        let fb: FactorBase<Divisor> = FactorBase {
+            places: Vec::new(),
+            index: HashMap::new(),
+            bound: 1,
+        };
+        let mut lp = LargePrimes::with_limits(0, 2, 2, 3);
+        assert_eq!(lp.decomp_bound(1), 2);
+        // Admit 3 vertices: 0, 1, 2 forming a triangle (3 edges, 3 vertices => cycle_rank = 1).
+        let e01 = resolve_places(&fb, Some(&mut lp), vec![(pk(1), 1), (pk(2), 1)]).unwrap();
+        let e12 = resolve_places(&fb, Some(&mut lp), vec![(pk(2), 1), (pk(3), 1)]).unwrap();
+        let e20 = resolve_places(&fb, Some(&mut lp), vec![(pk(3), 1), (pk(1), 1)]).unwrap();
+        // Attempting to admit a 4th unseen vertex must be rejected by pool_cap = 3.
+        assert!(resolve_places(&fb, Some(&mut lp), vec![(pk(4), 1)]).is_none());
+        assert_eq!(lp.rejected_by_cap, 1);
+        assert_eq!(lp.keys.len(), 3);
+        // Exceeding max_per_relation = 2 must be rejected by count.
+        assert!(
+            resolve_places(&fb, Some(&mut lp), vec![(pk(1), 1), (pk(2), 1), (pk(3), 1)]).is_none()
+        );
+        assert_eq!(lp.rejected_by_count, 1);
+
+        let mk_rel = |coeffs: Vec<(usize, i64)>| Relation {
+            coeffs,
+            alpha: BigUint::zero(),
+            beta: BigUint::zero(),
+        };
+        let rels = vec![mk_rel(e01), mk_rel(e12), mk_rel(e20)];
+        let diag = lp.graph_diagnostics(&rels);
+        assert_eq!(diag.total_lp_vertices, 3);
+        assert_eq!(diag.relations_with_lp, 3);
+        assert_eq!(diag.pruned_vertices, 3);
+        assert_eq!(diag.pruned_edges, 3);
+        assert_eq!(diag.connected_components, 1);
+        assert_eq!(diag.cycle_rank, 1);
+
+        // Two 1-LP relations on a single LP vertex must yield cycle_rank == 1
+        // (edges {v, R} and {v, R} to the shared factor-base root R).
+        let mut lp1 = LargePrimes::with_limits(0, 1, 2, 0);
+        let r1 = resolve_places(&fb, Some(&mut lp1), vec![(pk(7), 1)]).unwrap();
+        let r2 = resolve_places(&fb, Some(&mut lp1), vec![(pk(7), 1)]).unwrap();
+        let diag1 = lp1.graph_diagnostics(&[mk_rel(r1), mk_rel(r2)]);
+        assert_eq!(diag1.pruned_vertices, 1);
+        assert_eq!(diag1.pruned_edges, 2);
+        assert_eq!(diag1.connected_components, 1);
+        assert_eq!(diag1.cycle_rank, 1);
     }
 }

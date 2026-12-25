@@ -4,11 +4,17 @@ on:
     paths:
       - 'experiments/chained-transfer-public-target/ct130-prime31/ct134_pullback.py'
       - 'experiments/chained-transfer-public-target/ct130-prime31/CT134_*'
-      - '.github/workflows/ct134-source-cm-pullback.yml'
   workflow_dispatch:
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   cm-pullback:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -52,4 +58,4 @@ jobs:
         with:
           name: ct134-scope-source-runs
           path: ct134-artifacts/
-          retention-days: 30
+          retention-days: 7

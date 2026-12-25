@@ -2,7 +2,6 @@ name: CT190 block-effect falsification source-only
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct190-block-fixed-effect-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct190_block_fixed_effect_diagnostic.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct190_block_fixed_effect_diagnostic.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT190_BLOCK_FIXED_EFFECT_PROTOCOL.md'
@@ -12,9 +11,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   source-only:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4

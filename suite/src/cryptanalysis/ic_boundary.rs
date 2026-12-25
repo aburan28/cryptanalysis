@@ -1146,6 +1146,18 @@ pub trait CountedGroup {
     fn identity(&self) -> Self::Elt;
     fn is_identity(&self, p: &Self::Elt) -> bool;
     fn add(&self, ops: &mut GroupOps, p: Self::Elt, q: Self::Elt) -> Self::Elt;
+    /// The pair-table key of `p + q` (`key(p+q) >> 1`), or `None` for the
+    /// point at infinity. Default: one counted addition, then the key.
+    /// Binary groups override with an abscissa-only path — the pair table
+    /// keys every sum by its abscissa alone and never uses the ordinate.
+    fn add_key(&self, ops: &mut GroupOps, p: Self::Elt, q: Self::Elt) -> Option<u64> {
+        let s = self.add(ops, p, q);
+        if self.is_identity(&s) {
+            None
+        } else {
+            Some(self.key(&s) >> 1)
+        }
+    }
     /// One counted addition per pair, with a complete scalar default.
     fn add_pairwise(
         &self,
@@ -2897,8 +2909,14 @@ impl PrimeInstance {
 pub fn roster_prime_instance(bits: u32) -> Option<PrimeInstance> {
     let (_, c) = bench_curves().into_iter().find(|(b, _)| *b == bits)?;
     let p = c.p.to_u64()?;
-    let curve = PrimeCurve::new(p, c.a.to_u64()?, c.b.to_u64()?).ok()?;
+    let a = c.a.to_u64()?;
+    let b = c.b.to_u64()?;
+    let curve = PrimeCurve::new(p, a, b).ok()?;
     let n = c.n.to_u64()?;
+    crate::cryptanalysis::ic_curve_safety::verify_ordinary_u64_with_order(
+        p, a, b, n, c.h as u64, None,
+    )
+    .ok()?;
     Some(PrimeInstance {
         name: c.name.to_string(),
         curve,
@@ -2952,10 +2970,22 @@ pub fn find_prime_order_curve(bits: u32, seed: u64) -> Result<PrimeInstance, Str
             if disc == 0 {
                 continue;
             }
-            let Some(order) = curve.try_point_count_fast() else {
-                continue;
+            let order = if p <= 5_000_000 {
+                crate::cryptanalysis::ic_curve_safety::count_points_qr_bitset(p, a, b)
+            } else {
+                let Some(ord) = curve.try_point_count_fast() else {
+                    continue;
+                };
+                ord
             };
             if !is_prime_u64(order) {
+                continue;
+            }
+            if crate::cryptanalysis::ic_curve_safety::verify_ordinary_u64_with_order(
+                p, a, b, order, 1, None,
+            )
+            .is_err()
+            {
                 continue;
             }
             // Any point generates.
@@ -3145,6 +3175,10 @@ impl CountedGroup for BinaryGroup<'_> {
     fn add(&self, ops: &mut GroupOps, p: FastPoint, q: FastPoint) -> FastPoint {
         ops.adds += 1;
         self.0.add(p, q)
+    }
+    fn add_key(&self, ops: &mut GroupOps, p: FastPoint, q: FastPoint) -> Option<u64> {
+        ops.adds += 1;
+        self.0.add_abscissa_key(p, q)
     }
     fn add_pairwise(
         &self,
@@ -4215,11 +4249,9 @@ impl PairTable {
                         continue;
                     }
                 }
-                let s = g.add(&mut ops, fb.points[i], fb.points[j]);
-                if g.is_identity(&s) {
-                    continue;
+                if let Some(key) = g.add_key(&mut ops, fb.points[i], fb.points[j]) {
+                    map.entry(key).or_insert((i as u32, j as u32));
                 }
-                map.entry(g.key(&s) >> 1).or_insert((i as u32, j as u32));
             }
         }
         Self {
@@ -4277,11 +4309,9 @@ impl PairTable {
                             continue;
                         }
                     }
-                    let s = g.add(&mut ops, fb.points[i], fb.points[j]);
-                    if g.is_identity(&s) {
-                        continue;
+                    if let Some(key) = g.add_key(&mut ops, fb.points[i], fb.points[j]) {
+                        map.entry(key).or_insert((i as u32, j as u32));
                     }
-                    map.entry(g.key(&s) >> 1).or_insert((i as u32, j as u32));
                 }
             }
         }
@@ -8935,8 +8965,10 @@ mod tests {
 
     #[test]
     fn the_prime_order_search_keeps_its_curves() {
-        // Pins the curves the O(p) count chose before the Hasse-interval
-        // count replaced it; a changed curve would move every bench row.
+        // Pins the ordinary non-special curves (`j != 0, 1728`, non-anomalous `#E != p`,
+        // non-isogenous, non-MOV) chosen by the exact `O(p)` reference scan.
+        // Note: at `(12, 1)` the first prime-order draw `(2707, 17, 1931)` is anomalous
+        // (`#E(F_2707) == 2707 == p`, `t == 1`) and must be rejected.
         for (bits, seed) in [
             (12u32, 1u64),
             (14, 7),
@@ -8946,8 +8978,20 @@ mod tests {
             let inst = find_prime_order_curve(bits, seed).unwrap();
             assert_eq!(inst.curve.point_count(), inst.group_order);
             assert!(is_prime_u64(inst.group_order));
+            assert_ne!(inst.group_order, inst.curve.p, "anomalous curve forbidden");
+            assert!(
+                crate::cryptanalysis::ic_curve_safety::verify_ordinary_u64_with_order(
+                    inst.curve.p,
+                    inst.curve.a,
+                    inst.curve.b,
+                    inst.group_order,
+                    1,
+                    None,
+                )
+                .is_ok()
+            );
             let mut rng = StdRng::seed_from_u64(seed ^ (bits as u64) << 40);
-            // The same draw sequence, counted exactly, lands on the same curve.
+            // The same draw sequence, counted and checked exactly, lands on the same curve.
             let reference = loop {
                 let p = loop {
                     let cand = (rng.gen::<u64>() & ((1u64 << bits) - 1)) | (1u64 << (bits - 1)) | 1;
@@ -8965,7 +9009,16 @@ mod tests {
                         mulmod(27, mulmod(b, b, p), p),
                         p,
                     );
-                    if disc == 0 || !is_prime_u64(curve.point_count()) {
+                    if disc == 0 {
+                        continue;
+                    }
+                    let ord = curve.point_count();
+                    if !is_prime_u64(ord)
+                        || crate::cryptanalysis::ic_curve_safety::verify_ordinary_u64_with_order(
+                            p, a, b, ord, 1, None,
+                        )
+                        .is_err()
+                    {
                         continue;
                     }
                     hit = Some(curve);

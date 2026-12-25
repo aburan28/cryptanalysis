@@ -30,7 +30,7 @@ env:
 jobs:
   rust:
     name: Rust (stable)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 45
     defaults:
       run:
@@ -187,7 +187,7 @@ jobs:
     # runner has a GPU: this says the kernel builds and what it costs, not
     # how fast it is.  The emulator step of `rust` checks its answers.
     name: F4 kernel compile
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -242,7 +242,7 @@ jobs:
     # Optional `fplll` feature: the system libfplll (LGPL-2.1+), linked
     # dynamically through suite/csrc/fplll_shim.cpp.  Off in every other job.
     name: Rust + fplll (feature)
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 45
     defaults:
       run:
@@ -273,7 +273,7 @@ jobs:
         working-directory: .
         run: tools/bootstrap_crypto_analysis_core.sh
       - name: Install libfplll
-        run: sudo apt-get update && sudo apt-get install -y libfplll-dev libgmp-dev libmpfr-dev
+        run: sudo apt-get -o DPkg::Lock::Timeout=300 update && sudo apt-get -o DPkg::Lock::Timeout=300 install -y libfplll-dev libgmp-dev libmpfr-dev
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
@@ -289,7 +289,7 @@ jobs:
     # The floor declared in suite/Cargo.toml, re-checked here so that it
     # cannot drift from what actually compiles.
     name: Rust MSRV 1.87
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 45
     defaults:
       run:
@@ -365,7 +365,7 @@ jobs:
 
   rust-supply-chain:
     name: Rust supply chain (cargo-deny)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -406,7 +406,7 @@ jobs:
     # The stdlib-only engine `ca-ic fixed` drives, with the optional SAT back
     # ends installed so that the tests covering that path run too.
     name: Python engine ${{ matrix.python }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     strategy:
       fail-fast: false

@@ -1,13 +1,13 @@
 name: Producer coefficient transform
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
       - 'experiments/groebner-perf-20260924/round67/**'
       - 'experiments/groebner-perf-20260924/round40/fixtures/**'
       - 'experiments/groebner-perf-20260924/round51/producer.cpp'
-      - '.github/workflows/producer-coefficient-transform.yml'
   push:
     branches: [main]
     paths:
@@ -29,8 +29,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+        os: [ubuntu-latest]
+    runs-on: ${{ (startsWith(matrix.os, 'macos') && fromJSON(vars.MACOS_RUNS_ON || '["self-hosted","macOS","isogeny-mac"]') || (vars.RUNS_ON || 'wrx90')) }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -89,4 +89,4 @@ jobs:
           name: producer-coefficient-transform-${{ matrix.os }}
           path: ${{ runner.temp }}/producer-transform-*
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

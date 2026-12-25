@@ -53,7 +53,7 @@ pub(crate) struct ScreenStats {
 }
 
 impl ScreenStats {
-    fn to_json(self) -> Value {
+    pub(crate) fn to_json(self) -> Value {
         json!({
             "cells_screened": self.cells_screened,
             "cells_rejected": self.cells_rejected,
@@ -85,7 +85,7 @@ impl ScreenRuntime {
 
 /// Modular addition on `Y^2 = X^3 + a*X^2 + b*X` mod `ell` (odd prime,
 /// good reduction).  `None` is the point at infinity.
-fn mod_add(
+pub(crate) fn mod_add(
     p: Option<(u64, u64)>,
     q: Option<(u64, u64)>,
     a: u64,
@@ -178,20 +178,22 @@ fn search_box_mod_prime(
     b: u64,
     torsion_xs: &[u64],
     ell: u64,
+    relation_bound: i64,
     stats: &mut ScreenStats,
 ) -> Result<Option<(i64, i64, Option<u64>)>, String> {
-    let mut pa: Vec<Option<(u64, u64)>> = vec![None; 9];
+    let bound_us = (relation_bound as usize) + 1;
+    let mut pa: Vec<Option<(u64, u64)>> = vec![None; bound_us];
     pa[1] = Some(p_pt);
-    for i in 2..=8usize {
+    for i in 2..bound_us {
         pa[i] = mod_add(pa[i - 1], Some(p_pt), a, b, ell, stats)?;
     }
-    let mut qa: Vec<Option<(u64, u64)>> = vec![None; 9];
+    let mut qa: Vec<Option<(u64, u64)>> = vec![None; bound_us];
     qa[1] = Some(q_pt);
-    for i in 2..=8usize {
+    for i in 2..bound_us {
         qa[i] = mod_add(qa[i - 1], Some(q_pt), a, b, ell, stats)?;
     }
-    for ai in 1..=8i64 {
-        for bi in -8i64..=8 {
+    for ai in 1..=relation_bound {
+        for bi in -relation_bound..=relation_bound {
             if bi == 0 {
                 continue;
             }
@@ -230,6 +232,7 @@ pub(crate) fn screen_cell(
     py: i64,
     qx: i64,
     qy: i64,
+    relation_bound: i64,
     rt: &mut ScreenRuntime,
 ) -> Result<bool, String> {
     rt.stats.cells_screened += 1;
@@ -268,7 +271,16 @@ pub(crate) fn screen_cell(
                     .ok_or_else(|| "screen torsion abscissa exceeds u64".to_string())
             })
             .collect::<Result<_, _>>()?;
-        match search_box_mod_prime(p, q, coeff_a, coeff_b, &torsion_xs, ell, &mut rt.stats)? {
+        match search_box_mod_prime(
+            p,
+            q,
+            coeff_a,
+            coeff_b,
+            &torsion_xs,
+            ell,
+            relation_bound,
+            &mut rt.stats,
+        )? {
             Some(_witness) => {
                 rt.stats.cells_passed += 1;
                 rt.stats.witnesses += 1;
@@ -595,6 +607,7 @@ mod tests {
                 py,
                 qx,
                 qy,
+                8,
                 &mut rt,
             )
             .expect("screen_cell failed");

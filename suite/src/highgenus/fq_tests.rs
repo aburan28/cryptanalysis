@@ -311,3 +311,59 @@ fn field_operation_timings() {
         );
     }
 }
+
+/// `--fast-fq-mul` ([`set_fast_small_k`]): the specialised `k = 2` product must
+/// return exactly the generic product for every input, so the flag changes
+/// time and nothing else. Covers several `p` at `k = 2` (where the fast path
+/// applies), `k = 3` and `p = 3` (where it does not and the generic path must
+/// still be taken), and asserts the flag is off by default.
+#[test]
+fn fast_small_k_product_matches_the_generic_product() {
+    use super::fpext::{fast_small_k, set_fast_small_k};
+    assert!(!fast_small_k(), "the fast small-k product must default to off");
+    let mut rng = StdRng::seed_from_u64(20261215);
+    let cases: Vec<(u64, u32)> = vec![
+        (5, 2),
+        (7, 2),
+        (101, 2),
+        (163, 2),
+        (197, 2),
+        (65_537, 2),
+        (2_147_483_647, 2), // 2^31 - 1: just under the guard
+        (3, 2),             // characteristic 3 keeps its own kernel
+        (101, 3),           // k != 2 keeps the generic path
+        (5, 4),
+    ];
+    let mut compared = 0usize;
+    for (p, k) in cases {
+        let f = ext(p, k);
+        let mut pairs = Vec::new();
+        for _ in 0..400 {
+            pairs.push((f.random(&mut rng), f.random(&mut rng)));
+        }
+        // Edge inputs as well as random ones.
+        pairs.push((Fe::ZERO, f.random(&mut rng)));
+        pairs.push((Fe::ONE, f.random(&mut rng)));
+        pairs.push((f.random(&mut rng), Fe::ZERO));
+        pairs.push((f.random(&mut rng), Fe::ONE));
+        set_fast_small_k(false);
+        let generic: Vec<Fe> = pairs.iter().map(|&(a, b)| f.mul(a, b)).collect();
+        set_fast_small_k(true);
+        let fast: Vec<Fe> = pairs.iter().map(|&(a, b)| f.mul(a, b)).collect();
+        set_fast_small_k(false);
+        for (i, ((a, b), (g, q))) in pairs.iter().zip(generic.iter().zip(fast.iter())).enumerate() {
+            assert_eq!(g, q, "p={p} k={k} case {i}: {a:?} * {b:?}");
+            compared += 1;
+        }
+        // The product is still the field's product: a * a^-1 = 1 under the flag.
+        set_fast_small_k(true);
+        for &(a, _) in pairs.iter().take(50) {
+            if !a.is_zero() {
+                assert_eq!(f.mul(a, f.inv(a).unwrap()), Fe::ONE, "p={p} k={k} inverse");
+            }
+        }
+        set_fast_small_k(false);
+    }
+    assert!(compared >= 4000, "{compared} products compared");
+    assert!(!fast_small_k(), "the flag must be left off");
+}
