@@ -108,6 +108,8 @@ def main():
             raw = json.loads(line)
             run = raw["runs"][0]
             report = run.get("report") or {**raw["cell"], "complete": False, "status": "timeout" if run["timed_out"] else "no_report"}
+            if report.get("arm") == "one_lp":
+                report["arm"] = "1lp"
             report["timed_out"] = run["timed_out"]
             report["repeatable"] = raw.get("mathematical_json_equal")
             report["replay_repeatable"] = raw.get("replay_json_equal")

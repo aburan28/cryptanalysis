@@ -18,24 +18,27 @@ def sha256(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("run", type=Path)
-    parser.add_argument("remote", help="gs:// prefix used for this exact run directory")
+    parser.add_argument("runs", type=Path, nargs="+")
+    parser.add_argument("remote", help="gs:// parent prefix containing each named run directory")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     remote = args.remote.rstrip("/")
     files = []
-    for path in sorted(p for p in args.run.rglob("*") if p.is_file()):
-        relative = path.relative_to(args.run).as_posix()
-        files.append({
-            "path": relative,
-            "bytes": path.stat().st_size,
-            "sha256": sha256(path),
-            "location": f"{remote}/{relative}",
-        })
+    for run in args.runs:
+        run_remote = f"{remote}/{run.name}"
+        for path in sorted(p for p in run.rglob("*") if p.is_file()):
+            relative = path.relative_to(run).as_posix()
+            files.append({
+                "run": run.name,
+                "path": relative,
+                "bytes": path.stat().st_size,
+                "sha256": sha256(path),
+                "location": f"{run_remote}/{relative}",
+            })
     manifest = {
         "schema": "dense-2lp-relations-artifacts/v1",
         "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "run": str(args.run),
+        "runs": [str(run) for run in args.runs],
         "remote": remote,
         "protocol": "research/dense_2lp_relations_20261225/PROTOCOL.md",
         "seeds": "research/dense_2lp_relations_20261225/SEEDS.json",
