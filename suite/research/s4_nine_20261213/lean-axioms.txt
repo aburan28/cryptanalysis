@@ -1,2 +1,0 @@
-'Nine.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Nine.margin' depends on axioms: [propext, Classical.choice, Quot.sound]

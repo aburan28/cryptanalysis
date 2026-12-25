@@ -1,3 +1,0 @@
-'Support14.minimumCount' depends on axioms: [propext, Quot.sound]
-'Support14.support14' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Support14.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

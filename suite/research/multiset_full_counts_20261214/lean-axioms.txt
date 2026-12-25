@@ -1,3 +1,0 @@
-'FullCounts.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FullCounts.cancel' depends on axioms: [propext, Quot.sound]
-'FullCounts.nine' depends on axioms: [propext, Quot.sound]

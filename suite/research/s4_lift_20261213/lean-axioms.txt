@@ -1,2 +1,0 @@
-'Lift.suffix' depends on axioms: [propext]
-'Lift.combine' depends on axioms: [propext]

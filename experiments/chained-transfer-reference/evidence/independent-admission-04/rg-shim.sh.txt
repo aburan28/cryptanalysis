@@ -1,3 +1,0 @@
-#!/bin/sh
-printf "unexpected rg invocation\n" >&2
-exit 127

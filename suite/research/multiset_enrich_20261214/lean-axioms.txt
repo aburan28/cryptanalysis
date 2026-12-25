@@ -1,4 +1,0 @@
-'Enrich.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Enrich.five' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Enrich.four' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Enrich.redundant' does not depend on any axioms

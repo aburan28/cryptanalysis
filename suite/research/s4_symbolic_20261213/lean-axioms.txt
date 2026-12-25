@@ -1,3 +1,0 @@
-'Symbolic.image' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Symbolic.exactKernel' does not depend on any axioms
-'Symbolic.stable' does not depend on any axioms

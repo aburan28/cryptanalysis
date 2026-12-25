@@ -1,3 +1,0 @@
-'Omissions.deficit' depends on axioms: [propext, Quot.sound]
-'Omissions.cycle' depends on axioms: [propext, Quot.sound]
-'Omissions.quota' depends on axioms: [propext, Quot.sound]
