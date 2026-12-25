@@ -1,0 +1,7 @@
+{
+  "schema": "ecc2k130.pullback_build_correction/v1",
+  "replaces_field": "cached_ca_icx_release_build_s_reported",
+  "incorrect_value_in_build_receipt": 2.51,
+  "correct_value_from_caicx_build_stderr": 3.53,
+  "reason": "manual transcription error detected before report commit"
+}

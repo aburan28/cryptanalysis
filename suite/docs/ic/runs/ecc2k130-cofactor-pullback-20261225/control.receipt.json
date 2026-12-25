@@ -1,0 +1,13 @@
+{
+  "exit": 0,
+  "timeout": false,
+  "stdout": "\nrunning 1 test\ntest cryptanalysis::cofactor_pullback_sat::tests::exact_cofactor_pullback_four_branches_and_fixed_five_witness ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4268 filtered out; finished in 6.51s\n\n",
+  "stderr": "pullback_lowered_xors=2986 added_clauses=12226\npullback_circuit vars=143272 clauses=407426 xors=7142\npullback_fixed_control_total_s=6.461\n",
+  "wall_s": 6.5200934919994324,
+  "user_s": 3.911355,
+  "system_s": 2.580365,
+  "maxrss_kib": 720368,
+  "cap_s": 120,
+  "as_limit_bytes": 4294967296,
+  "binary_sha256": "004253563eefc65d272139936a4e5c5810ca774601628567585e84ac035dbf3b"
+}

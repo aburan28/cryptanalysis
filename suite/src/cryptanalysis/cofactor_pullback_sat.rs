@@ -5,7 +5,7 @@
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
 
-use crate::binary_ecc::{curve::point_neg, BinaryPoint, F2mElement};
+use crate::binary_ecc::{BinaryPoint, F2mElement};
 use crate::cryptanalysis::binary_semaev_s6::{
     verify_projected_five_sum_with_adjacent, ProjectedFiveWitness,
 };
@@ -261,6 +261,7 @@ impl PullbackFiveEncoding {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::binary_ecc::curve::point_neg;
     use crate::cryptanalysis::ecc2k130_index_calculus::curve;
 
     fn fix_field(solver: &mut Solver, start: u32, value: &F2mElement) {
