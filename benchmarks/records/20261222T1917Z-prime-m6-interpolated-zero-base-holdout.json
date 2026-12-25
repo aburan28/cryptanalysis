@@ -1,0 +1,82 @@
+{
+  "branch": "codex/prime-m6-interpolated-zero-base-20261222",
+  "closed_utc": "2026-12-22T19:29:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_interpolated_zero_base_20261222/screen.py",
+        "holdout"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T19:17:11+00:00",
+      "wall_s": 0.382
+    }
+  ],
+  "commit": "619c46c4bd9ce337245d90628b7576e38139cfe7",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T19:17:07+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_interpolated_zero_base_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1917Z-prime-m6-interpolated-zero-base-holdout",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1024,
+      "name": "favorable_one_row_fp_ops_p512009",
+      "note": "Measured setup plus mean scanned query divided by exact S/r; optimistic lower proxy, excludes source and LA/descent",
+      "reference": 1492134.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 336038.00864783354
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1024,
+      "name": "full_six_hits_p512009",
+      "note": "Raw masked source hits; not an attack success count",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 9.0
+    }
+  ],
+  "problem": "kernel:rr_interpolated_zero_base",
+  "raw": [
+    {
+      "bytes": 564074,
+      "path": "research/prime_m6_interpolated_zero_base_20261222/candidate-holdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2d/2d8c210b3f63dd27286b2a21edd240c5b7c8c5ac7e7a9c522c48e3d3002b8b44",
+      "sha256": "2d8c210b3f63dd27286b2a21edd240c5b7c8c5ac7e7a9c522c48e3d3002b8b44",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_interpolated_zero_base_20261222/cost-comparison.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_interpolated_zero_base_20261222/cost-comparison.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-interpolated-zero-base-holdout",
+  "status": "measured",
+  "summary": "Untouched holdout ordinary family; one interpolated base and 1024 frozen natural-target probes.",
+  "validation": "research/prime_m6_interpolated_zero_base_20261222/candidate-holdout.json"
+}

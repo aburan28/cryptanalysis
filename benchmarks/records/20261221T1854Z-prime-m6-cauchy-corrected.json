@@ -1,0 +1,97 @@
+{
+  "branch": "codex/prime-m6-cauchy-displacement-20261221",
+  "closed_utc": "2026-12-21T18:58:11+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "/usr/bin/time -l -o experiments/prime-m6-cauchy-displacement-20261221/rss-corrected.txt /tmp/prime-m6-cauchy-screen > experiments/prime-m6-cauchy-displacement-20261221/raw-corrected.txt"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T18:54:54+00:00",
+      "wall_s": 0.187
+    }
+  ],
+  "commit": "4222b451d653ebfb7b9f33a67799d4aa83e6076b",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T18:54:24+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T1854Z-prime-m6-cauchy-corrected",
+  "metrics": [
+    {
+      "baseline": 75594.5,
+      "better": "lower",
+      "n": 6272,
+      "name": "cauchy_b_hits_proxy_r2621",
+      "note": "M+S toy component proxy, no ECDLP end-to-end claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 123734.67
+    },
+    {
+      "baseline": 1779842.67,
+      "better": "lower",
+      "n": 34848,
+      "name": "cauchy_b_hits_proxy_r33547",
+      "note": "M+S toy component proxy, no ECDLP end-to-end claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4529791.33
+    },
+    {
+      "baseline": 1215437.54,
+      "better": "lower",
+      "n": 51200,
+      "name": "cauchy_b_hits_proxy_r63647",
+      "note": "M+S toy component proxy, no ECDLP end-to-end claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3344236.77
+    }
+  ],
+  "problem": "kernel:prime_m6_cauchy_displacement",
+  "raw": [
+    {
+      "bytes": 50424,
+      "path": "experiments/prime-m6-cauchy-displacement-20261221/raw-corrected.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/cf/cfddff51102a0b109e80df1eb004c0199c38deb5d5698fb450e259d91d9d8b7f",
+      "sha256": "cfddff51102a0b109e80df1eb004c0199c38deb5d5698fb450e259d91d9d8b7f",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "experiments/prime-m6-cauchy-displacement-20261221/rss-corrected.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f1/f1a05db82c32270276184d313920e0cf4b3f500be64fbdc38a70c4e863cada8a",
+      "sha256": "f1a05db82c32270276184d313920e0cf4b3f500be64fbdc38a70c4e863cada8a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "experiments/prime-m6-cauchy-displacement-20261221/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-cauchy-corrected",
+  "status": "measured",
+  "summary": "Corrected exceptional-cell counters; existing metrics semantically replay the initial panel",
+  "validation": null
+}

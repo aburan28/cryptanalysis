@@ -1,0 +1,115 @@
+{
+  "branch": "research/prime-ciani-1lp-2lp-scale-20261222",
+  "closed_utc": "2026-12-22T21:14:30+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_ciani_1lp_2lp_scale_20261222/native/target/release/ciani_1lp_2lp_scale",
+        "--max-q",
+        "83",
+        "--out",
+        "research/prime_field_ciani_1lp_2lp_scale_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T21:11:50+00:00",
+      "wall_s": 30.922
+    }
+  ],
+  "commit": "6285c0a31d9c79222ef0cffbbbff65157177fa94",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T21:14:11+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_ciani_1lp_2lp_scale_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "q83_2lp_vs_full_fpm_ratio",
+      "note": "mean 2lp/full FPM at q=83 (Stream A + A')",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9105
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "q83_2lp_vs_rho_fpm_ratio",
+      "note": "mean 2lp/rho FPM at q=83 (Stream A + A')",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 41.97
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "q83_s3_vs_2lp_fpm_ratio",
+      "note": "mean native_s3/2lp FPM at q=83 (Stream A + A')",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 11.29
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "q83_pure_ic_ratio",
+      "note": "max |B U L|/sqrt(r) at q=83 (< 0.45 Pure IC)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4181
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ols_slope_2lp",
+      "note": "OLS log2(mean total FPM) vs log2(r) for ciani_2lp_gain_2core",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4351
+    }
+  ],
+  "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+  "raw": [],
+  "raw_files": [
+    "research/prime_field_ciani_1lp_2lp_scale_20261222/results/measurements.json"
+  ],
+  "repo": "cryptanalysis",
+  "report": "research/prime_field_ciani_1lp_2lp_scale_20261222/REPORT.md",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-ciani-1lp-2lp-scale",
+  "status": "measured",
+  "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+  "svg": "research/prime_field_ciani_1lp_2lp_scale_20261222/REPORT.svg",
+  "validation": null
+}

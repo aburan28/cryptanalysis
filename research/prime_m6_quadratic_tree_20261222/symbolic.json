@@ -1,0 +1,34 @@
+{
+  "candidate_sha256": "8bebb692bd9cde1ac4559eb190476804f1b0785bccf96c413af6b53e3f2f2e2a",
+  "rows": [
+    {
+      "curve_lifts": 13,
+      "degree": 16,
+      "r": 4073,
+      "rational_distinct_roots": 16,
+      "squarefree": true
+    },
+    {
+      "curve_lifts": 22,
+      "degree": 32,
+      "r": 65831,
+      "rational_distinct_roots": 32,
+      "squarefree": true
+    },
+    {
+      "curve_lifts": 23,
+      "degree": 32,
+      "r": 131009,
+      "rational_distinct_roots": 32,
+      "squarefree": true
+    },
+    {
+      "curve_lifts": 22,
+      "degree": 32,
+      "r": 524497,
+      "rational_distinct_roots": 32,
+      "squarefree": true
+    }
+  ],
+  "schema": "prime-m6-quadratic-tree-sage/1"
+}

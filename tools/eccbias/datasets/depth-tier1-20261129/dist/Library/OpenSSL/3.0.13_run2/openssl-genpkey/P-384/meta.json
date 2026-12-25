@@ -1,0 +1,14 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "records_total": 100000,
+  "sampled": true,
+  "source": {
+    "category": "Library",
+    "curve": "P-384",
+    "generator": "openssl-genpkey",
+    "name": "OpenSSL",
+    "version": "3.0.13 run2"
+  }
+}

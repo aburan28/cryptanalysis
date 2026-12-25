@@ -1,0 +1,315 @@
+{
+  "attempts": [
+    {
+      "candidate_id": "CV1D2h8c3ac37bd062",
+      "disposition": "verified_candidate",
+      "family": "prime_quadratic_pullback_v1",
+      "parameters": {
+        "prime_subfield_shift": 0
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "CV1D2h8c3ac37bd062",
+      "catalog_record_status": "not_asserted_present_in_catalog",
+      "certificate": {
+        "construction": "prime_quadratic_pullback_v1",
+        "degree": 2,
+        "f": [
+          "0x1",
+          "0x0",
+          "0x1",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x1"
+        ],
+        "genus": 2,
+        "h": [],
+        "x": [
+          "0x0",
+          "0x0",
+          "0x1"
+        ],
+        "y_0": [],
+        "y_v": [
+          "0x1"
+        ]
+      },
+      "companion_quotient": {
+        "catalog_record_status": "not_promoted_to_ec1_icv1_or_cv1",
+        "certificate": {
+          "failed_search_semantics": "unsupported_does_not_establish_nonexistence",
+          "support_boundary": "companion_quotient_geometry_and_runtime_are_currently_prime_field_only"
+        },
+        "cross_map_boundary": {
+          "composites": [
+            {
+              "composite": "pi2_*_after_pi1^*",
+              "value": "unsupported_non_prime_field_companion_backend"
+            },
+            {
+              "composite": "pi1_*_after_pi2^*",
+              "value": "unsupported_non_prime_field_companion_backend"
+            }
+          ],
+          "transport_disposition": "not_evaluated",
+          "value": "unsupported_non_prime_field_companion_backend"
+        },
+        "declared_field_scope": {
+          "base_characteristic": "5",
+          "basis_policy": "exact_recorded_power_basis_no_change_of_basis",
+          "extension_degree": 2,
+          "kind": "odd_polynomial_basis_extension",
+          "label": "fpk-5-2-3999857d",
+          "modulus_low_coefficients": [
+            "1",
+            "1"
+          ]
+        },
+        "disposition": "unsupported_non_prime_field_companion_backend",
+        "map": null,
+        "relation_to_primary_candidate": "same_genus_2_source_companion_lane_unavailable",
+        "source_cover_uid": "urn:hc-model:1:sha256:59623382603b96f98b26bd11fea9fbc460c392c4023c6f9275ac384b39866ccc",
+        "statuses": {
+          "arbitrary_class_pushforward": "unsupported_non_prime_field_companion_backend",
+          "cross_factor_composition": "unsupported_non_prime_field_companion_backend",
+          "defining_equation_identity": "unsupported_non_prime_field_companion_backend",
+          "dlp_advantage": "not_evaluated",
+          "explicit_construction": "unsupported_non_prime_field_companion_backend",
+          "field_of_definition": "unsupported_non_prime_field_companion_backend",
+          "infinity_behavior": "unsupported_non_prime_field_companion_backend",
+          "jacobian_factor_decomposition": "unsupported_non_prime_field_companion_backend",
+          "map_degree": "unsupported_non_prime_field_companion_backend",
+          "map_separability": "unsupported_non_prime_field_companion_backend",
+          "runtime_replay": "unsupported_non_prime_field_companion_backend",
+          "same_factor_push_pull": "unsupported_non_prime_field_companion_backend",
+          "smoothness_and_genus": "unsupported_non_prime_field_companion_backend",
+          "solver_evidence": "not_evaluated",
+          "subgroup_transfer_from_primary_target": "not_evaluated"
+        },
+        "target": null
+      },
+      "family": "prime_quadratic_pullback_v1",
+      "field_of_definition": {
+        "extension_field": {
+          "basis": {
+            "elements": [
+              "1",
+              "t"
+            ],
+            "kind": "ordered_power_basis"
+          },
+          "basis_policy": "exact_recorded_polynomial_basis_no_change_of_basis",
+          "degree": 2,
+          "modulus": {
+            "low_coefficients": [
+              "1",
+              "1"
+            ],
+            "shape": "t^k + low(t)"
+          },
+          "runtime_validation": "proved_irreducible_recorded_quadratic_and_constructor_replayed"
+        },
+        "field": "fpk-5-2-3999857d",
+        "prime_proof": {
+          "configured_bases": [
+            2,
+            325,
+            9375,
+            28178,
+            450775,
+            9780504,
+            1795265022
+          ],
+          "exclusive_upper_bound_decimal": "18446744073709551616",
+          "method": "deterministic_u64",
+          "status": "proved_u64",
+          "theorem_reference": "deterministic-Miller-Rabin-complete-u64-seven-witness-set",
+          "value_decimal": "5"
+        },
+        "relation": "same_as_target"
+      },
+      "map": {
+        "map_id": "CV1D2h8c3ac37bd062",
+        "map_uid": "urn:curve-cover-map:1:sha256:8c3ac37bd062ca89b8dcca1602e271a1fa31215849b899351a6c438e631d2d51",
+        "record": {
+          "degree": 2,
+          "schema_version": "curve-cover-map/v1",
+          "source_cover_uid": "urn:hc-model:1:sha256:59623382603b96f98b26bd11fea9fbc460c392c4023c6f9275ac384b39866ccc",
+          "target_model_json": "{\"a\":[\"1\",\"0\"],\"b\":[\"1\",\"0\"],\"field\":\"fpk-5-2-3999857d\",\"form\":\"y^2=x^3+a*x+b\",\"k\":\"2\",\"modulus\":[\"1\",\"1\"],\"p\":\"5\",\"v\":\"1\"}",
+          "target_model_map": null,
+          "target_model_sha256": "c461dcb9245b51a5ccd02d7c445c7f4d4071f1ec948923699e3c9c1ce8edf2cf",
+          "x": [
+            "0x0",
+            "0x0",
+            "0x1"
+          ],
+          "y_0": [],
+          "y_v": [
+            "0x1"
+          ]
+        }
+      },
+      "parameters": {
+        "prime_subfield_shift": 0
+      },
+      "source": {
+        "cover_id": "HC1G2h59623382603b",
+        "cover_uid": "urn:hc-model:1:sha256:59623382603b96f98b26bd11fea9fbc460c392c4023c6f9275ac384b39866ccc",
+        "record": {
+          "f": [
+            "0x1",
+            "0x0",
+            "0x1",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x1"
+          ],
+          "field": {
+            "label": "fpk-5-2-3999857d",
+            "modulus": [
+              "1",
+              "1"
+            ],
+            "p": "5"
+          },
+          "form": "v^2+h(u)*v=f(u)",
+          "genus": 2,
+          "h": [],
+          "schema_version": "hyperelliptic-model/v1"
+        }
+      },
+      "statuses": {
+        "arbitrary_class_pushforward": "runtime_k2_constructor_replayed_operations_not_replayed_by_sweep",
+        "composition_identities": "runtime_k2_constructor_replayed_operations_not_replayed_by_sweep",
+        "defining_equation_identity": "verified_exact_polynomial_identity",
+        "dlp_advantage": "not_evaluated",
+        "explicit_construction": "verified",
+        "jacobian_arithmetic": "exact_basis_k2_balanced_backend_available_not_replayed_by_sweep",
+        "map_degree": "verified_by_family_checker",
+        "smoothness_and_genus": "verified_by_family_checker",
+        "solver_evidence": "not_evaluated",
+        "subgroup_transfer": "not_verified_by_sweep",
+        "transfer_runtime_constructor": "runtime_k2_transfer_constructor_replayed"
+      },
+      "subgroup_obligations": [],
+      "target": {
+        "icv1": null,
+        "icv1_slug": null,
+        "model": {
+          "a": [
+            "1",
+            "0"
+          ],
+          "b": [
+            "1",
+            "0"
+          ],
+          "field": "fpk-5-2-3999857d",
+          "form": "y^2=x^3+a*x+b",
+          "k": "2",
+          "modulus": [
+            "1",
+            "1"
+          ],
+          "p": "5",
+          "v": "1"
+        },
+        "model_sha256": "c461dcb9245b51a5ccd02d7c445c7f4d4071f1ec948923699e3c9c1ce8edf2cf"
+      }
+    }
+  ],
+  "claim_boundary": "construction and equation verification do not establish subgroup preservation, a Jacobian solver, or a DLP advantage",
+  "record_state": "bounded_search_result",
+  "registry_sha256": "57bb99abf09a4e7b3f4cba00eac88cbca7524123c0bc0426d98b92a396f41885",
+  "request": {
+    "bounds": {
+      "max_attempts": 1,
+      "max_degree": 2,
+      "max_field_bits": 5,
+      "max_genus": 2,
+      "prime_shift_end": 0,
+      "prime_shift_start": 0
+    },
+    "families": [
+      "prime_quadratic_pullback_v1"
+    ],
+    "schema": "curve-transfer-sweep-request/v1",
+    "selector": {
+      "kind": "model",
+      "value": {
+        "a": [
+          "1",
+          "0"
+        ],
+        "b": [
+          "1",
+          "0"
+        ],
+        "field": "fpk-5-2-3999857d",
+        "form": "y^2=x^3+a*x+b",
+        "k": "2",
+        "modulus": [
+          "1",
+          "1"
+        ],
+        "p": "5",
+        "v": "1"
+      }
+    }
+  },
+  "resolved_target": {
+    "icv1": null,
+    "icv1_slug": null,
+    "model": {
+      "a": [
+        "1",
+        "0"
+      ],
+      "b": [
+        "1",
+        "0"
+      ],
+      "field": "fpk-5-2-3999857d",
+      "form": "y^2=x^3+a*x+b",
+      "k": "2",
+      "modulus": [
+        "1",
+        "1"
+      ],
+      "p": "5",
+      "v": "1"
+    },
+    "model_json": "{\"a\":[\"1\",\"0\"],\"b\":[\"1\",\"0\"],\"field\":\"fpk-5-2-3999857d\",\"form\":\"y^2=x^3+a*x+b\",\"k\":\"2\",\"modulus\":[\"1\",\"1\"],\"p\":\"5\",\"v\":\"1\"}",
+    "model_sha256": "c461dcb9245b51a5ccd02d7c445c7f4d4071f1ec948923699e3c9c1ce8edf2cf",
+    "registry_status": "unregistered_exact_model",
+    "representations": [],
+    "standard_names": []
+  },
+  "schema_version": "curve-transfer-sweep/v1",
+  "search_space": {
+    "exhaustiveness": "exhaustive_only_within_declared_families_and_finite_bounds",
+    "failure_semantics": "zero candidates means no verified candidate was found in this search space; it is not a proof of nonexistence",
+    "implemented_family_boundary": "same-field binary cubic and odd-characteristic quadratic pullback constructors; each admitted direct-prime quadratic source also has one nested deterministic companion quotient outcome without an additional attempt, with bounded legacy runtime replay and structured unsupported outcomes elsewhere; extension arithmetic is exact recorded-basis GF(p^2) only"
+  },
+  "summary": {
+    "companion_quotients": {
+      "exact_constructions": 0,
+      "nested_map_count": 0,
+      "primary_candidates_with_outcome": 1,
+      "runtime_dispositions": {
+        "unsupported_non_prime_field_companion_backend": 1
+      },
+      "runtime_replayed": 0,
+      "structured_unsupported": 1
+    },
+    "incompatible_families": 0,
+    "parameter_points_attempted": 1,
+    "rejected_invalid_candidates": 0,
+    "verified_candidates": 1,
+    "verified_candidates_semantics": "counts_primary_source_candidates_only; nested_companion_quotient_maps_do_not_increment_this_counter"
+  }
+}

@@ -1,0 +1,5 @@
+name = "NonSemaevRrVolcano"
+defaultTargets = ["NonSemaevRrVolcano"]
+
+[[lean_lib]]
+name = "NonSemaevRrVolcano"

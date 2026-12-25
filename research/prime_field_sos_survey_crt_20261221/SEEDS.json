@@ -1,0 +1,54 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "SOS-SHERALI-ADAMS-AND-SURVEY-CRT-20261221",
+  "root_seed": 2026122101,
+  "aa_replicate_seed_offset": 1000000,
+  "part_a_sa_growth": {
+    "bit_widths_and_primes": [
+      {"n": 5, "p": 31},
+      {"n": 6, "p": 61},
+      {"n": 7, "p": 127},
+      {"n": 8, "p": 251},
+      {"n": 9, "p": 347},
+      {"n": 10, "p": 509},
+      {"n": 11, "p": 1021}
+    ],
+    "unsat_instances_per_cell": 10,
+    "planted_sat_controls_per_cell": 2
+  },
+  "part_a_g33_008_p347": {
+    "prime": 347,
+    "m": 3,
+    "factor_base_sizes": [6, 8, 10],
+    "encodings": ["one_hot", "binary", "unary"],
+    "degrees_tested": [4, 6],
+    "z_split_degrees_tested": [1, 2, 3, 4, 5, 6],
+    "unsat_instances_per_fb": 5,
+    "planted_sat_controls_per_fb": 2
+  },
+  "part_b_survey_propagation": {
+    "primes": [101, 251, 347, 1009],
+    "factor_base_sizes": [8, 12, 16],
+    "planted_sat_per_cell": 15,
+    "random_unsat_per_cell": 15,
+    "positive_control_3sat": {
+      "n_vars": 60,
+      "n_clauses": 228,
+      "alpha": 3.8,
+      "instances": 30,
+      "seed_base": 20261221500
+    }
+  },
+  "part_c_multi_curve_crt": {
+    "curve_counts_J": [2, 3],
+    "bit_scales": [
+      {"bits": 9, "p_min": 461, "fb_size": 10},
+      {"bits": 10, "p_min": 977, "fb_size": 12},
+      {"bits": 11, "p_min": 1973, "fb_size": 15},
+      {"bits": 12, "p_min": 3989, "fb_size": 18}
+    ],
+    "regimes": ["non_wrapping_w_eq_r1", "wrapped_w_eq_32_r1"],
+    "challenges_per_cell": 20,
+    "heldout_seed_base": 20261221900
+  }
+}

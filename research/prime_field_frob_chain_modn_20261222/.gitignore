@@ -1,0 +1,3 @@
+native/target/
+lean/.lake/
+.tmp_input.ms

@@ -1,0 +1,47 @@
+{
+  "schema": "prime-m6-translated-rr-audit/v1",
+  "raw_sha256": "16265f19d4c806ba863909c3d590bf5a7a437731d11264f5fe445f1d880e48ae",
+  "independent_rows": [
+    {
+      "p": 4099,
+      "r": 4073,
+      "support": 84,
+      "generic_support": 84,
+      "generic_witnesses_checked": 84,
+      "max_witness_matches": 1,
+      "captured_sources": 0,
+      "theorem_excluded": false
+    },
+    {
+      "p": 65519,
+      "r": 65831,
+      "support": 2926,
+      "generic_support": 2910,
+      "generic_witnesses_checked": 0,
+      "max_witness_matches": null,
+      "captured_sources": null,
+      "theorem_excluded": true
+    },
+    {
+      "p": 131071,
+      "r": 131009,
+      "support": 4972,
+      "generic_support": 4971,
+      "generic_witnesses_checked": 0,
+      "max_witness_matches": null,
+      "captured_sources": null,
+      "theorem_excluded": true
+    },
+    {
+      "p": 524287,
+      "r": 524497,
+      "support": 26007,
+      "generic_support": 26004,
+      "generic_witnesses_checked": 0,
+      "max_witness_matches": null,
+      "captured_sources": null,
+      "theorem_excluded": true
+    }
+  ],
+  "status": "PASS"
+}
