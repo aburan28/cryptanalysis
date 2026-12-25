@@ -1,0 +1,17 @@
+[package]
+name = "eccbias-gen"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# RustCrypto + dalek, exact versions so a run names what it measured (Cargo.lock is committed)
+[dependencies]
+p256 = { version = "=0.13.2", features = ["ecdsa", "pkcs8"] }
+k256 = { version = "=0.13.4", features = ["ecdsa", "pkcs8"] }
+ed25519-dalek = { version = "=2.1.1", features = ["rand_core"] }
+x25519-dalek = { version = "=2.0.1", features = ["static_secrets"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3

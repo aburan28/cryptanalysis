@@ -1,0 +1,8 @@
+{
+  "type": "fact",
+  "kind": "dead_end",
+  "backing": ["sha256:6947af5e9412f0722b88a14708a6becccb3560c7f90b5404b14078d488f513bb"],
+  "scope": "F_97 prime cyclic subgroup, 6 seeds, toy tier, LLL ops charged explicitly.",
+  "statement": "On F_97, 2D Gauss + 3D LLL short-vector relation construction (gauss_lll_sv) drops independent-relation density per charged op by 77.4% (-773986 ppm) relative to matched small-x decomposition (native_s3_pure_ic).",
+  "tags": ["lattice-ic", "gauss-lll", "dead-end"]
+}
