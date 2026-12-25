@@ -1879,6 +1879,69 @@ below. It does **not** screen a target-conditioned oracle
 biased toward the exceptionally extendable seeds.
 [pcc:unverified]
 
+The false-seed burden also holds **on random positive unique
+instances**, not only in the incidence average. Work in the
+independent-point version of the thinned model, conditional on
+a typical kept size `K` with `K/m^2 -> infinity` and
+`binom(K,m)/N=1/2+o(1)`. Plant a witness `S` of size `m`, set
+`T=sum_(i in S)[P_i-P_0]`, and condition on its point values.
+The other `M=K-m` point values remain independent uniform
+curve points. Let `Z` count dependent `d`-subsets drawn
+**entirely outside** `S`. Put
+
+`b=binom(M,d)=p^(g+o(1))`,
+`theta=#W_(g-1)(F_p)/N=p^(-1+o(1))`.
+
+For a sum of `k>=2g+2` independent curve points, the
+character bound at the start of this note gives pointwise
+relative error `O_g(N*delta^k)=O_g(1/p)` from uniform on
+`J`. Hence every outside `d`-subset is dependent with
+probability `theta*(1+O_g(1/p))`, uniformly in the planted
+witness and its target, and
+
+`E[Z | S,P_S]=b*theta*(1+O_g(1/p))
+             =p^(g-1+o(1))`.
+
+For two outside `d`-subsets with `k` points unique to each,
+condition on their common point sum. If `k>=2g+2`, their
+remaining sums are independent and each hits a translate of
+`W_(g-1)` with probability `theta*(1+O_g(1/p))`. Their joint
+hit probability is `theta^2*(1+O_g(1/p))`. For
+`1<=k<=2g+1`, the joint probability is at most
+`theta*(1+O_g(1/p))`; there are at most
+
+`b*sum_(k=1)^(2g+1) binom(d,k)*binom(M-d,k)
+ =b*p^o(1)`
+
+such ordered pairs. Including the diagonal gives
+
+`E[Z^2 | S,P_S]
+ <=b^2*theta^2*(1+O_g(1/p))+b*theta*p^o(1)`.
+
+Because `b*theta=p^(g-1+o(1)) -> infinity` for every
+fixed `g>=2`, the relative variance tends to zero.
+Therefore `Z=(1+o_p(1))*b*theta` conditional on any planted
+witness values. In particular, with probability `1-o(1)` a
+planted positive target has at least `p^(g-1-o(1))`
+dependent seeds disjoint from its witness. On the event of
+a unique full witness, at most `binom(m,d)=p^o(1)` dependent
+seeds can be good, so a uniform dependent-seed draw has
+success probability at most `p^(-(g-1)+o(1))` on that
+instance. [pcc:unverified]
+
+Finally, the planted law has density `X_m/E[X_m]` relative
+to the independent-base/uniform-target law, as used in the
+group-only oracle screen above. On `X_m=1` this density is
+constant, so the two laws **conditioned on uniqueness** are
+identical. The earlier second-moment bound gives uniqueness
+probability bounded below under both laws. Conditioning the
+`o(1)` failure probability above on uniqueness therefore
+preserves `o(1)`. The false-seed statement holds with high
+probability for a uniform target conditioned to have one
+witness on a random kept base. It still does not rule out a
+target-conditioned algorithm that selects the rare good
+seeds by their coordinate structure. [pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
