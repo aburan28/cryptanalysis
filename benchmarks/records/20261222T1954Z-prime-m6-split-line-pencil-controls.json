@@ -1,0 +1,201 @@
+{
+  "branch": "codex/prime-m6-split-line-pencil-20261222",
+  "closed_utc": "2026-12-22T20:06:40+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_split_line_pencil_20261222/solve_controls.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T19:54:41+00:00",
+      "wall_s": 2.21
+    }
+  ],
+  "commit": "44d1e29931529e460aaac8fb699fce789456d14f",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T19:54:31+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_split_line_pencil_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1954Z-prime-m6-split-line-pencil-controls",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_bsgs_mean_fp_ops_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1823.5
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_rho_mean_fp_ops_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 57961.5
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "rho_max_retry_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_bsgs_mean_fp_ops_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3557.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_rho_mean_fp_ops_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 87526.5
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "rho_max_retry_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_bsgs_mean_fp_ops_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 5842.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_rho_mean_fp_ops_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 331773.75
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "rho_max_retry_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 25.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_bsgs_mean_fp_ops_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 12121.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cold_rho_mean_fp_ops_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3066335.25
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "rho_max_retry_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 147.0
+    }
+  ],
+  "problem": "prime-m6-split-line-pencil",
+  "raw": [
+    {
+      "bytes": 11326,
+      "path": "research/prime_m6_split_line_pencil_20261222/controls.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/00/0047c00d846f85ab34d94cfea3ed474e57c0d725dc92a68e6d38066e6906d049",
+      "sha256": "0047c00d846f85ab34d94cfea3ed474e57c0d725dc92a68e6d38066e6906d049",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_split_line_pencil_20261222/cost-comparison.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_split_line_pencil_20261222/cost-comparison.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-split-line-pencil-controls",
+  "status": "measured",
+  "summary": "Sixteen natural target logs recovered cold by BSGS and matched negation-aware rho with all restarts charged.",
+  "validation": "research/prime_m6_split_line_pencil_20261222/controls.json"
+}

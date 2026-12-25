@@ -1,0 +1,6 @@
+hec-g12-random	0	--genus 12 --n-bits 16,24
+hec-g6-jacobi	0	--genus 6
+hec-g3-random	0	--genus 3 --n-bits 30,40
+pq-f103-custom	0	--model plane-quartic --field 103 --quartic 9,78,59,29,73,97,20,49,7,64,96,15,8,43,27
+pq-f31-random	0	--model plane-quartic --field 31
+trigonal-g4	0	--model trigonal --genus 4

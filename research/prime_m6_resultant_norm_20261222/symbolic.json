@@ -1,0 +1,51 @@
+{
+  "candidate_sha256": "4d3058625f4b1425ee423acfe0dd0bc832ca3bf7ea36f0d04471ac6d56a7af86",
+  "rows": [
+    {
+      "degree_drops": 1210,
+      "factors": 2002,
+      "norm_value": 0,
+      "pair_cache": 55,
+      "permutation_checks": 4,
+      "r": 4073,
+      "triple_cache": 220,
+      "values_sha256": "0f107cdf07d58b8dd1970f0630890692d7da0d5e93b0c0183adf464de402cbea",
+      "zeros": 8
+    },
+    {
+      "degree_drops": 6951,
+      "factors": 15504,
+      "norm_value": 0,
+      "pair_cache": 136,
+      "permutation_checks": 4,
+      "r": 65831,
+      "triple_cache": 816,
+      "values_sha256": "951d2deb602f86d6518ddedf83a11586f9fdaec3a0cea7f2630a8bf86ea95d8e",
+      "zeros": 1
+    },
+    {
+      "degree_drops": 10830,
+      "factors": 26334,
+      "norm_value": 0,
+      "pair_cache": 171,
+      "permutation_checks": 4,
+      "r": 131009,
+      "triple_cache": 1140,
+      "values_sha256": "74e1a8ef9014884953a6c50557862675e8ad507ab5fe8ffbe596be79c404d7b8",
+      "zeros": 1
+    },
+    {
+      "degree_drops": 27600,
+      "factors": 80730,
+      "norm_value": 0,
+      "pair_cache": 276,
+      "permutation_checks": 4,
+      "r": 524497,
+      "triple_cache": 2300,
+      "values_sha256": "81869f72bc176a122c91d69247547aab7a66eb7006a115b034e4242374eba920",
+      "zeros": 5
+    }
+  ],
+  "schema": "prime-m6-resultant-norm-symbolic/1",
+  "wall_s": 5.21517083299841
+}

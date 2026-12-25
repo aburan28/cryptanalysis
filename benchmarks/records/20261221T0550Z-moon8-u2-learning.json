@@ -1,0 +1,130 @@
+{
+  "branch": "research/prime-moon8-u2-learning-20261220",
+  "closed_utc": "2026-12-21T05:54:02+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_moon8_u2_learning_20261220/native/target/release/moon8_u2_learning",
+        "--out",
+        "research/prime_field_moon8_u2_learning_20261220/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T05:50:25+00:00",
+      "wall_s": 2.571
+    }
+  ],
+  "commit": "d931d976cc5e179f2a0163e6f2a61c605af5d9b2",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T05:50:25+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_moon8_u2_learning_20261220"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T0550Z-moon8-u2-learning",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_abs_z_e2",
+      "note": "15/16 cells |z_E2|<3; single boundary -3.1798 (p_emp=0.0488) at (262147,0.5,combined) in negative direction; falsifier NOT fired [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.1798
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_abs_z_m",
+      "note": "16/16 cells |z_M|<3 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.4036
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "min_planted_z_e2",
+      "note": "16/16 planted AP positive control cells z_E2 >= 130.35 (threshold >= 5) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 130.3466
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "total_group_ops",
+      "note": "Full 16-cell suite (42 subsets per p,beta) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 7118338.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "total_field_muls",
+      "note": "Exact field multiplications across full 16-cell suite [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 21373027.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_time",
+      "note": "Single-threaded Rust release wall time [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 2.5697
+    }
+  ],
+  "problem": "research:moon8_u2_learning",
+  "raw": [
+    {
+      "bytes": 12938,
+      "path": "research/prime_field_moon8_u2_learning_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6f/6f7a7980d3bd8fe9c1a6253df334c2cfb658b592b4468622a80c3fcdc1086ffb",
+      "sha256": "6f7a7980d3bd8fe9c1a6253df334c2cfb658b592b4468622a80c3fcdc1086ffb",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_moon8_u2_learning_20261220/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_moon8_u2_learning_20261220/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "moon8-u2-learning",
+  "status": "measured",
+  "summary": "MOON-8 unsupervised U^2-energy spectral maximisation across 16 (p,beta,span) cells: falsifier NOT fired (16/16 |z_M|<3, 15/16 |z_E2|<3, single negative-direction boundary -3.18 at 262147/0.5/combined), planted AP control passes 16/16 (min z_E2=+130.35), A/A passes 16/16 (0 excursions), Otto audit intact (85 entries, 2/2 refuted), Lean 4 U2Energy.lean 0 sorry [pcc:unverified]",
+  "validation": null
+}

@@ -1,0 +1,1137 @@
+{
+  "experiment_id": "BESTOFK-W32-HIGHPOWER-20261222",
+  "total_solves": 24000,
+  "total_ok": 24000,
+  "total_fruitless": 0,
+  "curves": {
+    "65537": {
+      "kind": "curve",
+      "p": 65537,
+      "a": 1,
+      "b": 125,
+      "gx": 2,
+      "gy": 4558,
+      "order": 65537,
+      "dp_bits": 3
+    },
+    "262147": {
+      "kind": "curve",
+      "p": 262147,
+      "a": 1,
+      "b": 6,
+      "gx": 0,
+      "gy": 54149,
+      "order": 262111,
+      "dp_bits": 4
+    },
+    "1048583": {
+      "kind": "curve",
+      "p": 1048583,
+      "a": 1,
+      "b": 104,
+      "gx": 0,
+      "gy": 944764,
+      "order": 1048601,
+      "dp_bits": 5
+    }
+  },
+  "aa_ratios": {
+    "65537": 1.0,
+    "262147": 1.0,
+    "1048583": 1.0
+  },
+  "pooled_ops_ratio": {
+    "10": {
+      "1": [
+        1.0792384091081522,
+        1.0220283179864444,
+        1.139890897800226
+      ],
+      "4": [
+        0.882146088460052,
+        0.8516530120881721,
+        0.9145285012931911
+      ],
+      "8": [
+        0.9370709405038465,
+        0.9064164666027357,
+        0.9687513806400619
+      ],
+      "16": [
+        0.9333075828494355,
+        0.9047260034420413,
+        0.9627843873320202
+      ],
+      "32": [
+        0.9744408550076009,
+        0.9453870188302081,
+        1.0039104132112668
+      ],
+      "64": [
+        1.0264740284049567,
+        0.9972813117393962,
+        1.0571840174420957
+      ],
+      "256": [
+        1.0966411898798811,
+        1.0656940853527317,
+        1.1286777311107956
+      ]
+    },
+    "30": {
+      "1": [
+        0.9917219313307973,
+        0.9383645920089578,
+        1.0488833206432273
+      ],
+      "4": [
+        0.8112282266413893,
+        0.7833537713135958,
+        0.8407646952638527
+      ],
+      "8": [
+        0.8808187926728664,
+        0.8517157128000559,
+        0.9107775931768294
+      ],
+      "16": [
+        0.8973473978133427,
+        0.870389120635198,
+        0.9255836394991186
+      ],
+      "32": [
+        0.9528178112860713,
+        0.9246288447885134,
+        0.9821339965815584
+      ],
+      "64": [
+        1.0141973337395604,
+        0.9854212630168935,
+        1.0444652864425439
+      ],
+      "256": [
+        1.0931673503669208,
+        1.0622165433806905,
+        1.1248044324988882
+      ]
+    }
+  },
+  "pooled_step_speedup": {
+    "1": [
+      1.0697626415811705,
+      1.0123776862236011,
+      1.1322139257961283
+    ],
+    "4": [
+      1.4262383217338857,
+      1.3769638933973887,
+      1.4768824807163634
+    ],
+    "8": [
+      1.3776819361683508,
+      1.3334594399393733,
+      1.4246110321101562
+    ],
+    "16": [
+      1.404380734505444,
+      1.3614010779396537,
+      1.4484133732654174
+    ],
+    "32": [
+      1.356311317155692,
+      1.315869044848552,
+      1.3979408328577085
+    ],
+    "64": [
+      1.293164647444731,
+      1.2565500718800928,
+      1.3309220337884526
+    ],
+    "256": [
+      1.2144682410875958,
+      1.1801722965719197,
+      1.2495794549883523
+    ]
+  },
+  "overall_step_speedup_gmean": 1.3003888789926494,
+  "theory_step_speedup": 1.1547005383792515,
+  "breakeven_w": {
+    "10": 32,
+    "30": 32
+  },
+  "falsifier": {
+    "pass_primes_w16_iw10_lt_097": 1,
+    "pass_primes_w32_iw10_lt_097": 0,
+    "upper_ci_ge_100_w16_iw10": 1,
+    "upper_ci_ge_100_w32_iw10": 2,
+    "verdict": "INCONCLUSIVE"
+  },
+  "cells": {
+    "p65537_w1_iw10": {
+      "p": 65537,
+      "w": 1,
+      "inv_weight": 10,
+      "ops_ratio": 0.9312149305158465,
+      "ops_ci95": [
+        0.8489665408466741,
+        1.020030661849051
+      ],
+      "step_speedup": 1.2398786553947045,
+      "step_ci95": [
+        1.1345839325666898,
+        1.3561562621195877
+      ],
+      "plain_total_ops": 2168552,
+      "bo2_total_ops": 2019388,
+      "plain_total_steps": 166755,
+      "bo2_total_steps": 134493,
+      "plain_doublings": 275,
+      "bo2_doublings": 67,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 9
+    },
+    "p262147_w1_iw10": {
+      "p": 262147,
+      "w": 1,
+      "inv_weight": 10,
+      "ops_ratio": 1.050241803088751,
+      "ops_ci95": [
+        0.9520181654631448,
+        1.160051972681354
+      ],
+      "step_speedup": 1.0993176723195552,
+      "step_ci95": [
+        0.995913647118713,
+        1.2153900888632585
+      ],
+      "plain_total_ops": 4380217,
+      "bo2_total_ops": 4600287,
+      "plain_total_steps": 336887,
+      "bo2_total_steps": 306451,
+      "plain_doublings": 21,
+      "bo2_doublings": 107,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 15
+    },
+    "p1048583_w1_iw10": {
+      "p": 1048583,
+      "w": 1,
+      "inv_weight": 10,
+      "ops_ratio": 1.285324979981396,
+      "ops_ci95": [
+        1.1622203813556589,
+        1.4172329125690821
+      ],
+      "step_speedup": 0.8981727789413626,
+      "step_ci95": [
+        0.8162702915505794,
+        0.9914502950297054
+      ],
+      "plain_total_ops": 9578590,
+      "bo2_total_ops": 12311601,
+      "plain_total_steps": 736737,
+      "bo2_total_steps": 820262,
+      "plain_doublings": 25,
+      "bo2_doublings": 187,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 5
+    },
+    "p65537_w1_iw30": {
+      "p": 65537,
+      "w": 1,
+      "inv_weight": 30,
+      "ops_ratio": 0.8556914572360317,
+      "ops_ci95": [
+        0.7812590165406407,
+        0.9380184799963054
+      ],
+      "step_speedup": 1.2398786553947045,
+      "step_ci95": [
+        1.1345468035351534,
+        1.3565704931554095
+      ],
+      "plain_total_ops": 5503652,
+      "bo2_total_ops": 4709428,
+      "plain_total_steps": 166755,
+      "bo2_total_steps": 134493,
+      "plain_doublings": 275,
+      "bo2_doublings": 67,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 9
+    },
+    "p262147_w1_iw30": {
+      "p": 262147,
+      "w": 1,
+      "inv_weight": 30,
+      "ops_ratio": 0.96507002140771,
+      "ops_ci95": [
+        0.8743906375983952,
+        1.0644793013112914
+      ],
+      "step_speedup": 1.0993176723195552,
+      "step_ci95": [
+        0.9954881223916674,
+        1.2150080006729642
+      ],
+      "plain_total_ops": 11117957,
+      "bo2_total_ops": 10729607,
+      "plain_total_steps": 336887,
+      "bo2_total_steps": 306451,
+      "plain_doublings": 21,
+      "bo2_doublings": 107,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 15
+    },
+    "p1048583_w1_iw30": {
+      "p": 1048583,
+      "w": 1,
+      "inv_weight": 30,
+      "ops_ratio": 1.1811192049793262,
+      "ops_ci95": [
+        1.0714527398242328,
+        1.3008644081582947
+      ],
+      "step_speedup": 0.8981727789413626,
+      "step_ci95": [
+        0.8159240033872207,
+        0.9918654766783662
+      ],
+      "plain_total_ops": 24313330,
+      "bo2_total_ops": 28716941,
+      "plain_total_steps": 736737,
+      "bo2_total_steps": 820262,
+      "plain_doublings": 25,
+      "bo2_doublings": 187,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 5
+    },
+    "p65537_w4_iw10": {
+      "p": 65537,
+      "w": 4,
+      "inv_weight": 10,
+      "ops_ratio": 0.8691155375204668,
+      "ops_ci95": [
+        0.8210637704960574,
+        0.9205223175994529
+      ],
+      "step_speedup": 1.4477341182913472,
+      "step_ci95": [
+        1.3672098694329793,
+        1.534222840893456
+      ],
+      "plain_total_ops": 1311271,
+      "bo2_total_ops": 1139646,
+      "plain_total_steps": 169188,
+      "bo2_total_steps": 116864,
+      "plain_doublings": 8,
+      "bo2_doublings": 21,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 12
+    },
+    "p262147_w4_iw10": {
+      "p": 262147,
+      "w": 4,
+      "inv_weight": 10,
+      "ops_ratio": 0.8888443521126966,
+      "ops_ci95": [
+        0.8338698593994176,
+        0.9471079624743821
+      ],
+      "step_speedup": 1.4154437064895575,
+      "step_ci95": [
+        1.3284211358125086,
+        1.5088508070713516
+      ],
+      "plain_total_ops": 2741804,
+      "bo2_total_ops": 2437037,
+      "plain_total_steps": 353776,
+      "bo2_total_steps": 249940,
+      "plain_doublings": 5,
+      "bo2_doublings": 11,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 7
+    },
+    "p1048583_w4_iw10": {
+      "p": 1048583,
+      "w": 4,
+      "inv_weight": 10,
+      "ops_ratio": 0.8886245494261086,
+      "ops_ci95": [
+        0.8344875828381368,
+        0.9487533792247682
+      ],
+      "step_speedup": 1.4157771311597556,
+      "step_ci95": [
+        1.3272773459839415,
+        1.508993751962237
+      ],
+      "plain_total_ops": 5595919,
+      "bo2_total_ops": 4972671,
+      "plain_total_steps": 722052,
+      "bo2_total_steps": 510004,
+      "plain_doublings": 2,
+      "bo2_doublings": 10,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 9
+    },
+    "p65537_w4_iw30": {
+      "p": 65537,
+      "w": 4,
+      "inv_weight": 30,
+      "ops_ratio": 0.7992997032035751,
+      "ops_ci95": [
+        0.7548217796231046,
+        0.8455915302877084
+      ],
+      "step_speedup": 1.4477341182913472,
+      "step_ci95": [
+        1.3675807127714084,
+        1.5341173346965542
+      ],
+      "plain_total_ops": 2157371,
+      "bo2_total_ops": 1724386,
+      "plain_total_steps": 169188,
+      "bo2_total_steps": 116864,
+      "plain_doublings": 8,
+      "bo2_doublings": 21,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 12
+    },
+    "p262147_w4_iw30": {
+      "p": 262147,
+      "w": 4,
+      "inv_weight": 30,
+      "ops_ratio": 0.8173650079454037,
+      "ops_ci95": [
+        0.7670607999530614,
+        0.8706978201257382
+      ],
+      "step_speedup": 1.4154437064895575,
+      "step_ci95": [
+        1.328272763711622,
+        1.5077874029542373
+      ],
+      "plain_total_ops": 4510784,
+      "bo2_total_ops": 3686957,
+      "plain_total_steps": 353776,
+      "bo2_total_steps": 249940,
+      "plain_doublings": 5,
+      "bo2_doublings": 11,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 7
+    },
+    "p1048583_w4_iw30": {
+      "p": 1048583,
+      "w": 4,
+      "inv_weight": 30,
+      "ops_ratio": 0.8171531657024452,
+      "ops_ci95": [
+        0.767531730474764,
+        0.8715216634160963
+      ],
+      "step_speedup": 1.4157771311597556,
+      "step_ci95": [
+        1.3263287508794634,
+        1.5103238045258944
+      ],
+      "plain_total_ops": 9206219,
+      "bo2_total_ops": 7522891,
+      "plain_total_steps": 722052,
+      "bo2_total_steps": 510004,
+      "plain_doublings": 2,
+      "bo2_doublings": 10,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 9
+    },
+    "p65537_w8_iw10": {
+      "p": 65537,
+      "w": 8,
+      "inv_weight": 10,
+      "ops_ratio": 0.9542166005080842,
+      "ops_ci95": [
+        0.8997899241790824,
+        1.0125135620520773
+      ],
+      "step_speedup": 1.3529750111842527,
+      "step_ci95": [
+        1.2761839121597385,
+        1.4341246677846753
+      ],
+      "plain_total_ops": 1164374,
+      "bo2_total_ops": 1111065,
+      "plain_total_steps": 169360,
+      "bo2_total_steps": 125176,
+      "plain_doublings": 3,
+      "bo2_doublings": 12,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 7
+    },
+    "p262147_w8_iw10": {
+      "p": 262147,
+      "w": 8,
+      "inv_weight": 10,
+      "ops_ratio": 0.8888048142182353,
+      "ops_ci95": [
+        0.8400637376848621,
+        0.9412949721061871
+      ],
+      "step_speedup": 1.452491092079765,
+      "step_ci95": [
+        1.3699900213540617,
+        1.5378542153250458
+      ],
+      "plain_total_ops": 2555929,
+      "bo2_total_ops": 2271722,
+      "plain_total_steps": 371768,
+      "bo2_total_steps": 255952,
+      "plain_doublings": 3,
+      "bo2_doublings": 14,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 8
+    },
+    "p1048583_w8_iw10": {
+      "p": 1048583,
+      "w": 8,
+      "inv_weight": 10,
+      "ops_ratio": 0.9702061976302281,
+      "ops_ci95": [
+        0.9165890462577948,
+        1.0282485331217084
+      ],
+      "step_speedup": 1.3305881126483685,
+      "step_ci95": [
+        1.2549953740468072,
+        1.412199366906513
+      ],
+      "plain_total_ops": 4913975,
+      "bo2_total_ops": 4767569,
+      "plain_total_steps": 714760,
+      "bo2_total_steps": 537176,
+      "plain_doublings": 0,
+      "bo2_doublings": 10,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 9
+    },
+    "p65537_w8_iw30": {
+      "p": 65537,
+      "w": 8,
+      "inv_weight": 30,
+      "ops_ratio": 0.8969734871529391,
+      "ops_ci95": [
+        0.8460310808049331,
+        0.9504170912103859
+      ],
+      "step_speedup": 1.3529750111842527,
+      "step_ci95": [
+        1.2749087078343861,
+        1.4356852575544359
+      ],
+      "plain_total_ops": 1587834,
+      "bo2_total_ops": 1424245,
+      "plain_total_steps": 169360,
+      "bo2_total_steps": 125176,
+      "plain_doublings": 3,
+      "bo2_doublings": 12,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 7
+    },
+    "p262147_w8_iw30": {
+      "p": 262147,
+      "w": 8,
+      "inv_weight": 30,
+      "ops_ratio": 0.8354491538869613,
+      "ops_ci95": [
+        0.7890824449429114,
+        0.8843102889096552
+      ],
+      "step_speedup": 1.452491092079765,
+      "step_ci95": [
+        1.3722052586008215,
+        1.5374335425366834
+      ],
+      "plain_total_ops": 3485409,
+      "bo2_total_ops": 2911882,
+      "plain_total_steps": 371768,
+      "bo2_total_steps": 255952,
+      "plain_doublings": 3,
+      "bo2_doublings": 14,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 8
+    },
+    "p1048583_w8_iw30": {
+      "p": 1048583,
+      "w": 8,
+      "inv_weight": 30,
+      "ops_ratio": 0.9119270244557613,
+      "ops_ci95": [
+        0.8607071548308348,
+        0.9660554567735501
+      ],
+      "step_speedup": 1.3305881126483685,
+      "step_ci95": [
+        1.256312071260802,
+        1.409515530931232
+      ],
+      "plain_total_ops": 6700875,
+      "bo2_total_ops": 6110709,
+      "plain_total_steps": 714760,
+      "bo2_total_steps": 537176,
+      "plain_doublings": 0,
+      "bo2_doublings": 10,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 9
+    },
+    "p65537_w16_iw10": {
+      "p": 65537,
+      "w": 16,
+      "inv_weight": 10,
+      "ops_ratio": 0.8996171942032265,
+      "ops_ci95": [
+        0.8553377800100126,
+        0.9467296965828418
+      ],
+      "step_speedup": 1.4570754716981131,
+      "step_ci95": [
+        1.3830920249645065,
+        1.5353727538537218
+      ],
+      "plain_total_ops": 1272708,
+      "bo2_total_ops": 1144950,
+      "plain_total_steps": 197696,
+      "bo2_total_steps": 135680,
+      "plain_doublings": 5,
+      "bo2_doublings": 13,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 9
+    },
+    "p262147_w16_iw10": {
+      "p": 262147,
+      "w": 16,
+      "inv_weight": 10,
+      "ops_ratio": 0.9339545538880974,
+      "ops_ci95": [
+        0.8839151657480103,
+        0.9860879990891875
+      ],
+      "step_speedup": 1.4033026709520116,
+      "step_ci95": [
+        1.3280383361789334,
+        1.4822988467680553
+      ],
+      "plain_total_ops": 2608628,
+      "bo2_total_ops": 2436340,
+      "plain_total_steps": 405184,
+      "bo2_total_steps": 288736,
+      "plain_doublings": 32,
+      "bo2_doublings": 11,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 8
+    },
+    "p1048583_w16_iw10": {
+      "p": 1048583,
+      "w": 16,
+      "inv_weight": 10,
+      "ops_ratio": 0.9675889312903906,
+      "ops_ci95": [
+        0.9166243039061738,
+        1.0218248809248722
+      ],
+      "step_speedup": 1.354631562048483,
+      "step_ci95": [
+        1.2820177968128899,
+        1.4286473411110892
+      ],
+      "plain_total_ops": 5214700,
+      "bo2_total_ops": 5045686,
+      "plain_total_steps": 810048,
+      "bo2_total_steps": 597984,
+      "plain_doublings": 2,
+      "bo2_doublings": 14,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 14
+    },
+    "p65537_w16_iw30": {
+      "p": 65537,
+      "w": 16,
+      "inv_weight": 30,
+      "ops_ratio": 0.8650475548841787,
+      "ops_ci95": [
+        0.8214469545704978,
+        0.9111734066969733
+      ],
+      "step_speedup": 1.4570754716981131,
+      "step_ci95": [
+        1.383685648975992,
+        1.5345594302132486
+      ],
+      "plain_total_ops": 1519928,
+      "bo2_total_ops": 1314810,
+      "plain_total_steps": 197696,
+      "bo2_total_steps": 135680,
+      "plain_doublings": 5,
+      "bo2_doublings": 13,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 9
+    },
+    "p262147_w16_iw30": {
+      "p": 262147,
+      "w": 16,
+      "inv_weight": 30,
+      "ops_ratio": 0.8978518160005238,
+      "ops_ci95": [
+        0.8496224754286557,
+        0.9491841233098274
+      ],
+      "step_speedup": 1.4033026709520116,
+      "step_ci95": [
+        1.3279335236201222,
+        1.4805732145649841
+      ],
+      "plain_total_ops": 3115748,
+      "bo2_total_ops": 2797480,
+      "plain_total_steps": 405184,
+      "bo2_total_steps": 288736,
+      "plain_doublings": 32,
+      "bo2_doublings": 11,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 8
+    },
+    "p1048583_w16_iw30": {
+      "p": 1048583,
+      "w": 16,
+      "inv_weight": 30,
+      "ops_ratio": 0.9303303197212275,
+      "ops_ci95": [
+        0.8815577326864379,
+        0.9828889484329448
+      ],
+      "step_speedup": 1.354631562048483,
+      "step_ci95": [
+        1.2838277374163816,
+        1.4310417753410438
+      ],
+      "plain_total_ops": 6227300,
+      "bo2_total_ops": 5793446,
+      "plain_total_steps": 810048,
+      "bo2_total_steps": 597984,
+      "plain_doublings": 2,
+      "bo2_doublings": 14,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 14
+    },
+    "p65537_w32_iw10": {
+      "p": 65537,
+      "w": 32,
+      "inv_weight": 10,
+      "ops_ratio": 1.0523550808048252,
+      "ops_ci95": [
+        0.9989995531929382,
+        1.1110590381462533
+      ],
+      "step_speedup": 1.255849635596471,
+      "step_ci95": [
+        1.191302125347777,
+        1.324659858579302
+      ],
+      "plain_total_ops": 1303140,
+      "bo2_total_ops": 1371366,
+      "plain_total_steps": 209536,
+      "bo2_total_steps": 166848,
+      "plain_doublings": 11,
+      "bo2_doublings": 10,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 3
+    },
+    "p262147_w32_iw10": {
+      "p": 262147,
+      "w": 32,
+      "inv_weight": 10,
+      "ops_ratio": 0.9498965237318647,
+      "ops_ci95": [
+        0.9021954397808221,
+        1.0014476343884708
+      ],
+      "step_speedup": 1.3914088026138767,
+      "step_ci95": [
+        1.3192659781367133,
+        1.4663380972609945
+      ],
+      "plain_total_ops": 2881337,
+      "bo2_total_ops": 2736972,
+      "plain_total_steps": 463328,
+      "bo2_total_steps": 332992,
+      "plain_doublings": 2,
+      "bo2_doublings": 15,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 13
+    },
+    "p1048583_w32_iw10": {
+      "p": 1048583,
+      "w": 32,
+      "inv_weight": 10,
+      "ops_ratio": 0.9256096036757747,
+      "ops_ci95": [
+        0.8782735331544566,
+        0.9747309721921662
+      ],
+      "step_speedup": 1.4278604561267878,
+      "step_ci95": [
+        1.3560871772497227,
+        1.5037095500466318
+      ],
+      "plain_total_ops": 5880665,
+      "bo2_total_ops": 5443200,
+      "plain_total_steps": 945632,
+      "bo2_total_steps": 662272,
+      "plain_doublings": 2,
+      "bo2_doublings": 12,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 10
+    },
+    "p65537_w32_iw30": {
+      "p": 65537,
+      "w": 32,
+      "inv_weight": 30,
+      "ops_ratio": 1.028951698365776,
+      "ops_ci95": [
+        0.9772564976446877,
+        1.0851058157911555
+      ],
+      "step_speedup": 1.255849635596471,
+      "step_ci95": [
+        1.1898771943669106,
+        1.3242004258100608
+      ],
+      "plain_total_ops": 1434320,
+      "bo2_total_ops": 1475846,
+      "plain_total_steps": 209536,
+      "bo2_total_steps": 166848,
+      "plain_doublings": 11,
+      "bo2_doublings": 10,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 3
+    },
+    "p262147_w32_iw30": {
+      "p": 262147,
+      "w": 32,
+      "inv_weight": 30,
+      "ops_ratio": 0.9288653236231207,
+      "ops_ci95": [
+        0.8799216275072089,
+        0.9789883402553342
+      ],
+      "step_speedup": 1.3914088026138767,
+      "step_ci95": [
+        1.3208700968427924,
+        1.467325929353591
+      ],
+      "plain_total_ops": 3170957,
+      "bo2_total_ops": 2945392,
+      "plain_total_steps": 463328,
+      "bo2_total_steps": 332992,
+      "plain_doublings": 2,
+      "bo2_doublings": 15,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 13
+    },
+    "p1048583_w32_iw30": {
+      "p": 1048583,
+      "w": 32,
+      "inv_weight": 30,
+      "ops_ratio": 0.9050693594057226,
+      "ops_ci95": [
+        0.8595444588457343,
+        0.9532627699291655
+      ],
+      "step_speedup": 1.4278604561267878,
+      "step_ci95": [
+        1.3556197021356815,
+        1.5032273187112
+      ],
+      "plain_total_ops": 6471725,
+      "bo2_total_ops": 5857360,
+      "plain_total_steps": 945632,
+      "bo2_total_steps": 662272,
+      "plain_doublings": 2,
+      "bo2_doublings": 12,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 10
+    },
+    "p65537_w64_iw10": {
+      "p": 65537,
+      "w": 64,
+      "inv_weight": 10,
+      "ops_ratio": 1.0298800076065338,
+      "ops_ci95": [
+        0.9762841284234686,
+        1.0851149629963017
+      ],
+      "step_speedup": 1.288881309686221,
+      "step_ci95": [
+        1.2225191560951985,
+        1.3570693720229559
+      ],
+      "plain_total_ops": 1477677,
+      "bo2_total_ops": 1521830,
+      "plain_total_steps": 241856,
+      "bo2_total_steps": 187648,
+      "plain_doublings": 11,
+      "bo2_doublings": 15,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 4
+    },
+    "p262147_w64_iw10": {
+      "p": 262147,
+      "w": 64,
+      "inv_weight": 10,
+      "ops_ratio": 1.0270438274659632,
+      "ops_ci95": [
+        0.9778524335394431,
+        1.0782373103147833
+      ],
+      "step_speedup": 1.2924619864121643,
+      "step_ci95": [
+        1.2337621522244613,
+        1.3573889692556782
+      ],
+      "plain_total_ops": 3124114,
+      "bo2_total_ops": 3208602,
+      "plain_total_steps": 511360,
+      "bo2_total_steps": 395648,
+      "plain_doublings": 3,
+      "bo2_doublings": 12,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 9
+    },
+    "p1048583_w64_iw10": {
+      "p": 1048583,
+      "w": 64,
+      "inv_weight": 10,
+      "ops_ratio": 1.0225117137583417,
+      "ops_ci95": [
+        0.9726185724062779,
+        1.0739162054192017
+      ],
+      "step_speedup": 1.2981675994786475,
+      "step_ci95": [
+        1.235236463572664,
+        1.3648085333877378
+      ],
+      "plain_total_ops": 6620420,
+      "bo2_total_ops": 6769457,
+      "plain_total_steps": 1083648,
+      "bo2_total_steps": 834752,
+      "plain_doublings": 1,
+      "bo2_doublings": 10,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 10
+    },
+    "p65537_w64_iw30": {
+      "p": 65537,
+      "w": 64,
+      "inv_weight": 30,
+      "ops_ratio": 1.0175689759166051,
+      "ops_ci95": [
+        0.9657300651685592,
+        1.072715482968279
+      ],
+      "step_speedup": 1.288881309686221,
+      "step_ci95": [
+        1.2234891852190664,
+        1.3570919646003345
+      ],
+      "plain_total_ops": 1553477,
+      "bo2_total_ops": 1580770,
+      "plain_total_steps": 241856,
+      "bo2_total_steps": 187648,
+      "plain_doublings": 11,
+      "bo2_doublings": 15,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 4
+    },
+    "p262147_w64_iw30": {
+      "p": 262147,
+      "w": 64,
+      "inv_weight": 30,
+      "ops_ratio": 1.0147711279078335,
+      "ops_ci95": [
+        0.9659500183925038,
+        1.0653252161485547
+      ],
+      "step_speedup": 1.2924619864121643,
+      "step_ci95": [
+        1.2297016688255835,
+        1.3565824568587288
+      ],
+      "plain_total_ops": 3283974,
+      "bo2_total_ops": 3332482,
+      "plain_total_steps": 511360,
+      "bo2_total_steps": 395648,
+      "plain_doublings": 3,
+      "bo2_doublings": 12,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 9
+    },
+    "p1048583_w64_iw30": {
+      "p": 1048583,
+      "w": 64,
+      "inv_weight": 30,
+      "ops_ratio": 1.0102652936882461,
+      "ops_ci95": [
+        0.9609538531891869,
+        1.0610053083815125
+      ],
+      "step_speedup": 1.2981675994786475,
+      "step_ci95": [
+        1.235307976666179,
+        1.3650469860667225
+      ],
+      "plain_total_ops": 6959080,
+      "bo2_total_ops": 7030517,
+      "plain_total_steps": 1083648,
+      "bo2_total_steps": 834752,
+      "plain_doublings": 1,
+      "bo2_doublings": 10,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 10
+    },
+    "p65537_w256_iw10": {
+      "p": 65537,
+      "w": 256,
+      "inv_weight": 10,
+      "ops_ratio": 1.1230109530841579,
+      "ops_ci95": [
+        1.0722612428613025,
+        1.1768329038851495
+      ],
+      "step_speedup": 1.1859344894026975,
+      "step_ci95": [
+        1.131038957821123,
+        1.2432692547357926
+      ],
+      "plain_total_ops": 1899465,
+      "bo2_total_ops": 2133120,
+      "plain_total_steps": 315136,
+      "bo2_total_steps": 265728,
+      "plain_doublings": 4,
+      "bo2_doublings": 5,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 0
+    },
+    "p262147_w256_iw10": {
+      "p": 262147,
+      "w": 256,
+      "inv_weight": 10,
+      "ops_ratio": 1.104332146410354,
+      "ops_ci95": [
+        1.049868086667104,
+        1.1631181971686133
+      ],
+      "step_speedup": 1.2060164083865086,
+      "step_ci95": [
+        1.1456199794451223,
+        1.269339250762398
+      ],
+      "plain_total_ops": 4082826,
+      "bo2_total_ops": 4508796,
+      "plain_total_steps": 677376,
+      "bo2_total_steps": 561664,
+      "plain_doublings": 6,
+      "bo2_doublings": 13,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 6
+    },
+    "p1048583_w256_iw10": {
+      "p": 1048583,
+      "w": 256,
+      "inv_weight": 10,
+      "ops_ratio": 1.0634325651106238,
+      "ops_ci95": [
+        1.0109483475959087,
+        1.118425642037342
+      ],
+      "step_speedup": 1.2524043599059629,
+      "step_ci95": [
+        1.1910551251866994,
+        1.3174110856579935
+      ],
+      "plain_total_ops": 9041996,
+      "bo2_total_ops": 9615553,
+      "plain_total_steps": 1500160,
+      "bo2_total_steps": 1197824,
+      "plain_doublings": 2,
+      "bo2_doublings": 16,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 14
+    },
+    "p65537_w256_iw30": {
+      "p": 65537,
+      "w": 256,
+      "inv_weight": 30,
+      "ops_ratio": 1.119436222985035,
+      "ops_ci95": [
+        1.0673364555191085,
+        1.1740670387458938
+      ],
+      "step_speedup": 1.1859344894026975,
+      "step_ci95": [
+        1.1319293260728343,
+        1.2423061386779295
+      ],
+      "plain_total_ops": 1924165,
+      "bo2_total_ops": 2153980,
+      "plain_total_steps": 315136,
+      "bo2_total_steps": 265728,
+      "plain_doublings": 4,
+      "bo2_doublings": 5,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 0
+    },
+    "p262147_w256_iw30": {
+      "p": 262147,
+      "w": 256,
+      "inv_weight": 30,
+      "ops_ratio": 1.1008422419875306,
+      "ops_ci95": [
+        1.0451340730830287,
+        1.1598717905686882
+      ],
+      "step_speedup": 1.2060164083865086,
+      "step_ci95": [
+        1.1454206669881783,
+        1.2691597625209778
+      ],
+      "plain_total_ops": 4135866,
+      "bo2_total_ops": 4552936,
+      "plain_total_steps": 677376,
+      "bo2_total_steps": 561664,
+      "plain_doublings": 6,
+      "bo2_doublings": 13,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 6
+    },
+    "p1048583_w256_iw30": {
+      "p": 1048583,
+      "w": 256,
+      "inv_weight": 30,
+      "ops_ratio": 1.0600723684813886,
+      "ops_ci95": [
+        1.0082118305444172,
+        1.1152661446969436
+      ],
+      "step_speedup": 1.2524043599059629,
+      "step_ci95": [
+        1.1914688595632597,
+        1.3192613448885768
+      ],
+      "plain_total_ops": 9159236,
+      "bo2_total_ops": 9709453,
+      "plain_total_steps": 1500160,
+      "bo2_total_steps": 1197824,
+      "plain_doublings": 2,
+      "bo2_doublings": 16,
+      "plain_db_zero": 0,
+      "bo2_db_zero": 14
+    }
+  }
+}

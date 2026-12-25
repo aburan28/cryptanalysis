@@ -1,0 +1,9 @@
+{
+  "type": "objective",
+  "statement": "LargePrimeCycle.lean proves lp1_collision_cancellation and cycle_space_rank_identity in zero-dependency Lean 4 v4.34.1 with zero sorry.",
+  "verifier": {
+    "kind": "certificate",
+    "checker": "verify_lean.py",
+    "checker_sha256": "644c1ada64cb543181eb3d375293085924c77a2425126403c224e193124f5e53"
+  }
+}

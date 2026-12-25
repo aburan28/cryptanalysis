@@ -1,0 +1,31 @@
+{
+  "experiment_id": "SEMAEV-SEARCH-OPT-20261222",
+  "master_seed_hex": "0x20261222DEADC0DE",
+  "domains": {
+    "stream_a_targets": "0x1212343456567878",
+    "stream_a_prime_targets": "0x9A9ABCBCDEF01234",
+    "ic_stream_a": "0x565678789A9ABCBC",
+    "ic_stream_a_prime": "0x5B5B6C6C7D7D8E8E",
+    "rho_stream_a": "0xABABCDCD12345678",
+    "rho_stream_a_prime": "0xA1A1B2B2C3C3D4D4"
+  },
+  "stream_a_targets_per_curve": 8,
+  "stream_a_prime_targets_per_curve": 4,
+  "arity_m": 5,
+  "width_regime": "wide",
+  "rho_batch_w": 16,
+  "baseline_chunk_size": 64,
+  "fused_chunk_size": 256,
+  "arms": [
+    "m5_baseline_radix",
+    "m5_fused_oa_batch",
+    "m5_fused_oa_batch_2core",
+    "cyclefree_pollard_rho"
+  ],
+  "curves": [
+    {"id": "p1048583", "p": 1048583, "A": 1, "B": 104, "r": 1048601, "gx": 4, "gy": 49280, "dp_bits": 6},
+    {"id": "p4194319", "p": 4194319, "A": 1, "B": 57, "r": 4194389, "gx": 2, "gy": 1628463, "dp_bits": 7},
+    {"id": "p16777259", "p": 16777259, "A": 1, "B": 17, "r": 16781879, "gx": 1, "gy": 7999105, "dp_bits": 8},
+    {"id": "p67108879", "p": 67108879, "A": 1, "B": 70, "r": 67103587, "gx": 1, "gy": 2026705, "dp_bits": 9}
+  ]
+}

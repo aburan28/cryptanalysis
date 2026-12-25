@@ -1,0 +1,24 @@
+{
+  "decision_target": "Determine whether either LEAD-ICE-homotopy-semaev (G33-004) or LEAD-ICP-public-score-list-decoder (G33-001) achieves lower charged F_p operations per valid m=3 relation than direct E(F_p) point-join on held-out prime-order curves.",
+  "scope": {
+    "leads": [
+      "LEAD-ICE-homotopy-semaev",
+      "LEAD-ICP-public-score-list-decoder"
+    ],
+    "part_a_primes": [
+      101,
+      151,
+      1009,
+      16411,
+      65537
+    ],
+    "part_b_primes": [
+      101,
+      257,
+      1009,
+      4099
+    ]
+  },
+  "title": "Do precommitted moving-coordinate t-homotopy Semaev covers (G33-004) or public non-histogram reliability scores for elliptic AG list decoding (G33-001) beat direct E(F_p) MITM point-join?",
+  "type": "question"
+}

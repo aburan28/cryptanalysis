@@ -1,0 +1,6 @@
+name = "BmtWslpUnifiedIc"
+version = "0.1.0"
+defaultTargets = ["BmtWslpUnifiedIc"]
+
+[[lean_lib]]
+name = "BmtWslpUnifiedIc"

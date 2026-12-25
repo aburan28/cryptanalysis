@@ -1,0 +1,18 @@
+{
+  "track": "Track 3: CM-Norm (O_{-11}), Split-Ideal Ratio & Cubic 4-Div Norm Pure IC",
+  "rules_enforced": "j != 0, 1728; D0 != -3, -4; D_aux = -11; Pure Index Calculus Only",
+  "scales": [
+    {"bits": 14, "p": 8209, "b0": 37, "n": 8311, "B": 20, "ic0_samples": 307, "ic1_norm_samples": 689, "ic2_ratio_samples": 384, "ic3_4div_samples": 709, "ic0_total_ops": 157940, "ic1_norm_total_ops": 302738, "ic2_ratio_total_ops": 191818, "ic3_4div_total_ops": 319647, "ic1_over_ic0_ops": 1.9168, "ic2_over_ic0_ops": 1.2145, "ic3_over_ic0_ops": 2.0239, "verified_dlogs": "20/20"},
+    {"bits": 15, "p": 16417, "b0": 80, "n": 16421, "B": 25, "ic0_samples": 496, "ic1_norm_samples": 482, "ic2_ratio_samples": 280, "ic3_4div_samples": 851, "ic0_total_ops": 275157, "ic1_norm_total_ops": 275314, "ic2_ratio_total_ops": 173516, "ic3_4div_total_ops": 477636, "ic1_over_ic0_ops": 1.0006, "ic2_over_ic0_ops": 0.6306, "ic3_over_ic0_ops": 1.7359, "verified_dlogs": "20/20"},
+    {"bits": 16, "p": 32783, "b0": 30, "n": 32833, "B": 32, "ic0_samples": 1300, "ic1_norm_samples": 1068, "ic2_ratio_samples": 659, "ic3_4div_samples": 710, "ic0_total_ops": 799507, "ic1_norm_total_ops": 657395, "ic2_ratio_total_ops": 467357, "ic3_4div_total_ops": 489834, "ic1_over_ic0_ops": 0.8223, "ic2_over_ic0_ops": 0.5846, "ic3_over_ic0_ops": 0.6127, "verified_dlogs": "20/20"},
+    {"bits": 17, "p": 65563, "b0": 9, "n": 65981, "B": 40, "ic0_samples": 1738, "ic1_norm_samples": 1306, "ic2_ratio_samples": 2377, "ic3_4div_samples": 1195, "ic0_total_ops": 1254321, "ic1_norm_total_ops": 996346, "ic2_ratio_total_ops": 1711360, "ic3_4div_total_ops": 941765, "ic1_over_ic0_ops": 0.7943, "ic2_over_ic0_ops": 1.3644, "ic3_over_ic0_ops": 0.7508, "verified_dlogs": "20/20"},
+    {"bits": 18, "p": 131101, "b0": 14, "n": 130631, "B": 51, "ic0_samples": 1795, "ic1_norm_samples": 2769, "ic2_ratio_samples": 3362, "ic3_4div_samples": 3494, "ic0_total_ops": 1490116, "ic1_norm_total_ops": 2329024, "ic2_ratio_total_ops": 2845183, "ic3_4div_total_ops": 2960314, "ic1_over_ic0_ops": 1.5630, "ic2_over_ic0_ops": 1.9094, "ic3_over_ic0_ops": 1.9866, "verified_dlogs": "20/20"},
+    {"bits": 19, "p": 262271, "b0": 25, "n": 262651, "B": 64, "ic0_samples": 5982, "ic1_norm_samples": 4655, "ic2_ratio_samples": 6369, "ic3_4div_samples": 4023, "ic0_total_ops": 6208605, "ic1_norm_total_ops": 4671454, "ic2_ratio_total_ops": 6539732, "ic3_4div_total_ops": 4119266, "ic1_over_ic0_ops": 0.7524, "ic2_over_ic0_ops": 1.0533, "ic3_over_ic0_ops": 0.6635, "verified_dlogs": "20/20"},
+    {"bits": 20, "p": 524309, "b0": 13, "n": 523571, "B": 81, "ic0_samples": 9066, "ic1_norm_samples": 8933, "ic2_ratio_samples": 4894, "ic3_4div_samples": 7244, "ic0_total_ops": 10832696, "ic1_norm_total_ops": 10826296, "ic2_ratio_total_ops": 5755350, "ic3_4div_total_ops": 8718856, "ic1_over_ic0_ops": 0.9994, "ic2_over_ic0_ops": 0.5313, "ic3_over_ic0_ops": 0.8049, "verified_dlogs": "20/20"},
+    {"bits": 21, "p": 1048589, "b0": 4, "n": 1049051, "B": 102, "ic0_samples": 16681, "ic1_norm_samples": 10806, "ic2_ratio_samples": 15351, "ic3_4div_samples": 20056, "ic0_total_ops": 24884021, "ic1_norm_total_ops": 15564825, "ic2_ratio_total_ops": 21928218, "ic3_4div_total_ops": 29507509, "ic1_over_ic0_ops": 0.6255, "ic2_over_ic0_ops": 0.8812, "ic3_over_ic0_ops": 1.1858, "verified_dlogs": "20/20"}
+  ],
+  "summary": {
+    "total_verified_dlogs": "160/160",
+    "ols_log2_ops_slopes_L14_21": {"IC0_Pure_Semaev": 1.0347, "IC1_CM_NormForm": 0.9067, "IC2_CM_SplitIdeal_Ratio": 1.0176, "IC3_Fp3_4DivNorm": 0.9250}
+  }
+}

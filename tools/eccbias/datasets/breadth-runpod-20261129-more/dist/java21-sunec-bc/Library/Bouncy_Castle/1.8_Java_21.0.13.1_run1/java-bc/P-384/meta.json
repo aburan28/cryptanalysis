@@ -1,0 +1,14 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "records_total": 100000,
+  "sampled": true,
+  "source": {
+    "category": "Library",
+    "curve": "P-384",
+    "generator": "java-bc",
+    "name": "Bouncy Castle",
+    "version": "1.8 (Java 21.0.13.1) run1"
+  }
+}
