@@ -1,0 +1,104 @@
+{
+  "cells": {
+    "p20b_cubic_prony|A": {
+      "e2e_mean_ops30": 148254,
+      "verified_instances": 8
+    },
+    "p20b_cubic_prony|A_prime": {
+      "e2e_mean_ops30": 174073,
+      "verified_instances": 8
+    },
+    "p20b_hash_pair|A": {
+      "e2e_mean_ops30": 180100,
+      "full_label_mean_ops30": 504464,
+      "verified_instances": 8
+    },
+    "p20b_hash_pair|A_prime": {
+      "e2e_mean_ops30": 181811,
+      "full_label_mean_ops30": 512244,
+      "verified_instances": 8
+    },
+    "p20b_multitarget_bsgs|A": {
+      "e2e_mean_ops30": 38247,
+      "full_label_mean_ops30": 148342,
+      "verified_instances": 8
+    },
+    "p20b_multitarget_bsgs|A_prime": {
+      "e2e_mean_ops30": 38548,
+      "full_label_mean_ops30": 149582,
+      "verified_instances": 8
+    },
+    "p20b_pollard_rho|A": {
+      "e2e_mean_ops30": 20208,
+      "verified_instances": 8
+    },
+    "p20b_pollard_rho|A_prime": {
+      "e2e_mean_ops30": 24266,
+      "verified_instances": 8
+    },
+    "p20b_poly_tree|A": {
+      "e2e_mean_ops30": 22524984,
+      "full_label_mean_ops30": 81384488,
+      "verified_instances": 8
+    },
+    "p20b_poly_tree|A_prime": {
+      "e2e_mean_ops30": 23461429,
+      "full_label_mean_ops30": 83438302,
+      "verified_instances": 8
+    },
+    "p22b_1lp_2core|A": {
+      "verified_instances": 4,
+      "whole_solve_ops30": 565041
+    },
+    "p22b_1lp_2core|A_prime": {
+      "verified_instances": 4,
+      "whole_solve_ops30": 545135
+    },
+    "p22b_2lp_gaingraph|A": {
+      "verified_instances": 4,
+      "whole_solve_ops30": 642842
+    },
+    "p22b_2lp_gaingraph|A_prime": {
+      "verified_instances": 4,
+      "whole_solve_ops30": 598562
+    },
+    "p22b_pollard_rho|A": {
+      "verified_instances": 4,
+      "whole_solve_ops30": 40863
+    },
+    "p22b_pollard_rho|A_prime": {
+      "verified_instances": 4,
+      "whole_solve_ops30": 62050
+    },
+    "panel2_best_coord_gain|A": {
+      "balanced_relation_ppm": 1,
+      "source_recall_ppm": 1
+    },
+    "panel2_best_coord_gain|A_prime": {
+      "balanced_relation_ppm": 1,
+      "source_recall_ppm": 1
+    },
+    "panel2_planted_scalar|A": {
+      "balanced_relation_ppm": 1000000,
+      "source_recall_ppm": 1000000
+    },
+    "panel2_planted_scalar|A_prime": {
+      "balanced_relation_ppm": 1000000,
+      "source_recall_ppm": 1000000
+    },
+    "panel3_elliptic_2lp_cycles|A": {
+      "sum_cycle_rank_x100": 22475
+    },
+    "panel3_elliptic_2lp_cycles|A_prime": {
+      "sum_cycle_rank_x100": 21425
+    },
+    "panel3_rewire_null_cycles|A": {
+      "sum_cycle_rank_x100": 22284
+    },
+    "panel3_rewire_null_cycles|A_prime": {
+      "sum_cycle_rank_x100": 21564
+    }
+  },
+  "experiment_id": "PRIME-SIGNED-GAIN-GRAPH-CONSTRUCTOR-20261223",
+  "measurements_sha256": "99de2d31a0e51e36ccea4bac06e7ace78c759d17b97ee800c1c51d0334240d66"
+}

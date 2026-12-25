@@ -1,0 +1,1 @@
+{"schema":"curve-transfer-sweep-request/v1","selector":{"kind":"model","value":{"v":"1","form":"y^2=x^3+a*x+b","p":"5","k":"2","field":"fpk-5-2-3999857d","modulus":["1","1"],"a":["1","0"],"b":["1","0"]}},"families":["prime_quadratic_pullback_v1"],"bounds":{"prime_shift_start":0,"prime_shift_end":0,"max_attempts":1,"max_field_bits":5,"max_genus":2,"max_degree":2}}

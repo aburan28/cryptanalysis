@@ -1,0 +1,6 @@
+{
+  "schema": "conic-output-freeze/v1",
+  "raw_sha256": "bb2fe1ad094ec157ea43393179ee9b7e0f73c586658688879ae09d1dcb9089c6",
+  "frozen_at_utc": "2026-12-22T17:36:05Z",
+  "candidate_commit": "6c93f29681f1"
+}

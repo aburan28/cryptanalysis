@@ -1,0 +1,5 @@
+name = "PadicValuationJetRamification"
+defaultTargets = ["PadicValuationJetRamification"]
+
+[[lean_lib]]
+name = "PadicValuationJetRamification"
