@@ -40,8 +40,8 @@ def limit_memory():
 
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in {"build", "rebuild", "control"}:
-        raise SystemExit("usage: ecc2k130_six_pullback_runner.py build|rebuild|control")
+    if len(sys.argv) != 2 or sys.argv[1] not in {"build", "rebuild", "control", "control2"}:
+        raise SystemExit("usage: ecc2k130_six_pullback_runner.py build|rebuild|control|control2")
     stage = sys.argv[1]
     OUT.mkdir(parents=True, exist_ok=True)
     stdout, stderr, receipt = (OUT / f"{stage}.{suffix}"
@@ -74,13 +74,13 @@ def main():
         os.fsync(out.fileno())
         os.fsync(err.fileno())
     after = resource.getrusage(resource.RUSAGE_CHILDREN)
-    if stage != "control" and done.returncode == 0:
+    if stage in {"build", "rebuild"} and done.returncode == 0:
         binary = test_binary()
     report = {
         "schema": "ecc2k130.six_pullback_stage/v1", "stage": stage, "command": command,
         "returncode": done.returncode,
-        "wall_cap_s": 120 if stage == "control" else None,
-        "address_space_cap_bytes": CAP if stage == "control" else None,
+        "wall_cap_s": 120 if stage.startswith("control") else None,
+        "address_space_cap_bytes": CAP if stage.startswith("control") else None,
         "wall_s": time.monotonic() - started,
         "child_user_s": after.ru_utime - before.ru_utime,
         "child_sys_s": after.ru_stime - before.ru_stime,

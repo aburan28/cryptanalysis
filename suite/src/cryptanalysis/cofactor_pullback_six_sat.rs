@@ -31,7 +31,8 @@ pub struct SixPullbackWitness {
 pub enum SixPullbackSearch {
     Witness(Box<SixPullbackWitness>),
     Unsat,
-    Exhausted,
+    Unknown,
+    Rejected,
 }
 
 pub struct SixPullbackEncoding {
@@ -217,7 +218,7 @@ impl SixPullbackEncoding {
         for _ in 0..max_models {
             match self.solver.solve() {
                 SolveResult::Unsat => return Ok(SixPullbackSearch::Unsat),
-                SolveResult::Unknown => return Ok(SixPullbackSearch::Exhausted),
+                SolveResult::Unknown => return Ok(SixPullbackSearch::Unknown),
                 SolveResult::Sat => {
                     let model = self.solver.model();
                     let seeds = self.seeds.map(|start| model_field(&model, start));
@@ -246,7 +247,7 @@ impl SixPullbackEncoding {
                 }
             }
         }
-        Ok(SixPullbackSearch::Exhausted)
+        Ok(SixPullbackSearch::Rejected)
     }
 }
 
