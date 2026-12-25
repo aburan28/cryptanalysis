@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310">
+  <rect width="760" height="310" fill="#f8fafc"/>
+  <text x="380" y="26" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">SYMMETRIC-SEMAEV-RESULTANT-20261222: Stream A Median ops30 (log10 scale)</text>
+  <text x="380" y="44" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">Ordinary prime-order curves (j != 0, 1728), 8 blind solves/cell, 100% [x]G == Q [pcc:unverified]</text>
+
+  <!-- Grid lines: log10 ops30 from 4.0 (10k) to 6.0 (1M) mapped to y=245..65 -->
+  <line x1="80" y1="245" x2="720" y2="245" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="72" y="249" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">10k</text>
+  <line x1="80" y1="200" x2="720" y2="200" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="72" y="204" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">31.6k</text>
+  <line x1="80" y1="155" x2="720" y2="155" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="72" y="159" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">100k</text>
+  <line x1="80" y1="110" x2="720" y2="110" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="72" y="114" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">316k</text>
+  <line x1="80" y1="65" x2="720" y2="65" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="72" y="69" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">1M</text>
+
+  <!-- Group 1: p = 14 bits (x center 190) -->
+  <!-- y = 245 - (log10(val) - 4.0) * 90 -->
+  <rect x="115" y="208" width="26" height="37" fill="#0f766e"/>
+  <rect x="145" y="207" width="26" height="38" fill="#0284c7"/>
+  <rect x="175" y="228" width="26" height="17" fill="#2563eb"/>
+  <rect x="205" y="203" width="26" height="42" fill="#d97706"/>
+  <rect x="235" y="217" width="26" height="28" fill="#dc2626"/>
+  <text x="188" y="264" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#0f172a">p = 14 bits</text>
+
+  <!-- Group 2: p = 16 bits (x center 400) -->
+  <rect x="325" y="193" width="26" height="52" fill="#0f766e"/>
+  <rect x="355" y="178" width="26" height="67" fill="#0284c7"/>
+  <rect x="385" y="200" width="26" height="45" fill="#2563eb"/>
+  <rect x="415" y="174" width="26" height="71" fill="#d97706"/>
+  <rect x="445" y="137" width="26" height="108" fill="#dc2626"/>
+  <text x="398" y="264" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#0f172a">p = 16 bits</text>
+
+  <!-- Group 3: p = 18 bits (x center 610) -->
+  <rect x="535" y="172" width="26" height="73" fill="#0f766e"/>
+  <rect x="565" y="147" width="26" height="98" fill="#0284c7"/>
+  <rect x="595" y="171" width="26" height="74" fill="#2563eb"/>
+  <rect x="625" y="144" width="26" height="101" fill="#d97706"/>
+  <rect x="655" y="72" width="26" height="173" fill="#dc2626"/>
+  <text x="608" y="264" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#0f172a">p = 18 bits</text>
+
+  <!-- Value label above 18b sym_resultant_s4 -->
+  <text x="668" y="67" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="bold" fill="#991b1b">844k</text>
+  <text x="608" y="166" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#1e3a8a">66k</text>
+  <text x="548" y="167" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#134e4a">65k</text>
+
+  <!-- Legend -->
+  <rect x="95" y="280" width="11" height="11" fill="#0f766e"/>
+  <text x="110" y="290" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">cyclefree_pollard_rho</text>
+  <rect x="235" y="280" width="11" height="11" fill="#0284c7"/>
+  <text x="250" y="290" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">m3_mitm_join</text>
+  <rect x="340" y="280" width="11" height="11" fill="#2563eb"/>
+  <text x="355" y="290" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">m4_mitm_join</text>
+  <rect x="445" y="280" width="11" height="11" fill="#d97706"/>
+  <text x="460" y="290" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">sym_s3_quad</text>
+  <rect x="550" y="280" width="11" height="11" fill="#dc2626"/>
+  <text x="565" y="290" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#1e293b">sym_resultant_s4 (12.8x m4)</text>
+</svg>

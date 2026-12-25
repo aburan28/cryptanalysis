@@ -1,0 +1,5 @@
+name = "same_field_prym_gluing"
+defaultTargets = ["SameFieldPrymGluing"]
+
+[[lean_lib]]
+name = "SameFieldPrymGluing"

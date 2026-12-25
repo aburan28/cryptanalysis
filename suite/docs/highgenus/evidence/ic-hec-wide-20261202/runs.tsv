@@ -1,0 +1,15 @@
+case	exit	wall_s	command
+rho-g2-p64-n28	0	0.15	ca-ic hec rho --source supersingular --genus 2 --p-bits 64 --n-bits 24,28
+rho-g2-p128-n28	0	1.28	ca-ic hec rho --source supersingular --genus 2 --p-bits 128 --n-bits 24,28
+rho-g5-p256-n22	0	6.47	ca-ic hec rho --source supersingular --genus 5 --p-bits 256 --n-bits 20,22
+rho-picard-p256-n20	0	40.3	ca-ic hec rho --source supersingular --model picard --p-bits 256 --n-bits 18,20
+rho-y4-p96-n20	0	25.24	ca-ic hec rho --source supersingular --model quartic-y4 --p-bits 96 --n-bits 18,20
+inspect-g8-p256-n240	0	12.05	ca-ic hec inspect --source supersingular --genus 8 --p-bits 256 --n-bits 200,240
+inspect-picard-p128-n112	0	8.21	ca-ic hec inspect --source supersingular --model picard --p-bits 128 --n-bits 100,112
+inspect-g30-p256-n240	0	280.98	ca-ic hec inspect --source supersingular --genus 30 --p-bits 256 --n-bits 200,240
+ic-jacobi-g6-n65	0	16.68	ca-ic hec run --genus 6 --n-bits 64,160
+ic-ss-g2-p13	0	0.78	ca-ic hec run --source supersingular --genus 2 --p-bits 13 --n-bits 12,25 --rho
+ic-ss-picard-p12	0	1.81	ca-ic hec run --source supersingular --model picard --p-bits 12 --n-bits 8,13 --rho
+refuse-ic-g2-p128	1	0.51	ca-ic hec run --source supersingular --genus 2 --p-bits 128 --n-bits 24,28
+refuse-rho-g3-n100	1	1.17	ca-ic hec rho --source supersingular --genus 3 --p-bits 128 --n-bits 90,100
+refuse-bound-p64	1	0.12	ca-ic hec run --source supersingular --genus 2 --p-bits 64 --n-bits 30,40 --bound 1

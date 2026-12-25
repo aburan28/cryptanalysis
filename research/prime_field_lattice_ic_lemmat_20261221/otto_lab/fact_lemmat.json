@@ -1,0 +1,8 @@
+{
+  "type": "fact",
+  "kind": "theorem",
+  "backing": [],
+  "scope": "Zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) in research/prime_field_lattice_ic_lemmat_20261221/lean/LemmaTFloor.lean.",
+  "statement": "For all natural numbers r, B, T with r <= B * T, both 4 * r <= (B + T)^2 and r^2 <= (B^2 + T)^3 (and tightly 4 * r^2 <= (B^2 + T)^3) hold.",
+  "tags": ["lemma-t", "lattice-ic", "lower-bound"]
+}
