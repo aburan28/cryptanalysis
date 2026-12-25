@@ -34,7 +34,7 @@ pub struct ProjectedFiveSatEncoding {
 /// Append S3(x,y,z)=0 as `((x+y)z+xy)^2+xyz+1=0` over the exact
 /// binary field. Squaring the combined term saves one field register and
 /// 131 parity rows compared with squaring three terms separately.
-fn add_variable_s3(
+pub(crate) fn add_variable_s3(
     solver: &mut Solver,
     x: u32,
     y: u32,

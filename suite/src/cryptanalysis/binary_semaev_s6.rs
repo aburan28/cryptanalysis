@@ -10,7 +10,9 @@ use num_traits::{One, Zero};
 
 use crate::binary_ecc::{curve::point_neg, BinaryPoint, F2mElement, IrreduciblePoly};
 use crate::cryptanalysis::binary_semaev_s4::AnfPoly;
-use crate::cryptanalysis::ecc2k130_index_calculus::{self, CheckpointBasis, DEGREE};
+use crate::cryptanalysis::ecc2k130_index_calculus::{
+    self, adjacent_frobenius_sum_x, CheckpointBasis, DEGREE,
+};
 use crate::cryptanalysis::koblitz_index_calculus::{points_with_x, KoblitzCurve};
 
 fn s4_coefficients(x: [&F2mElement; 3], irr: &IrreduciblePoly) -> [F2mElement; 5] {
@@ -120,6 +122,7 @@ pub fn five_bit_descent(
 pub struct ProjectedFiveWitness {
     pub points: [BinaryPoint; 5],
     pub signed_frobenius_row: Vec<(BigUint, BigUint)>,
+    pub adjacent_branches: [bool; 5],
 }
 
 fn signed_frobenius_term(
@@ -174,6 +177,17 @@ pub fn verify_projected_five_sum(
     seeds: &[BigUint; 5],
     max_weight: u32,
 ) -> Result<Option<ProjectedFiveWitness>, String> {
+    verify_projected_five_sum_with_adjacent(target, seeds, &[false; 5], max_weight)
+}
+
+/// Verify five seeds whose selected leaves may be `P+Frob(P)`. The returned
+/// signed row remains on the original projected factor-log columns.
+pub fn verify_projected_five_sum_with_adjacent(
+    target: &BinaryPoint,
+    seeds: &[BigUint; 5],
+    adjacent_branches: &[bool; 5],
+    max_weight: u32,
+) -> Result<Option<ProjectedFiveWitness>, String> {
     if max_weight > DEGREE {
         return Err("normal-weight cap exceeds field degree".into());
     }
@@ -186,8 +200,9 @@ pub fn verify_projected_five_sum(
     }
     let basis = CheckpointBasis::new()?;
     let mut choices = Vec::with_capacity(5);
+    let mut source_choices = Vec::with_capacity(5);
     let mut projected_xs = Vec::with_capacity(5);
-    for seed in seeds {
+    for (seed, adjacent) in seeds.iter().zip(adjacent_branches) {
         if seed.bits() > u64::from(DEGREE) || seed.count_ones() > u64::from(max_weight) {
             return Err("seed exceeds normal-coordinate width or weight cap".into());
         }
@@ -200,8 +215,27 @@ pub fn verify_projected_five_sum(
         let Some(BinaryPoint::Affine { x, .. }) = projected.first() else {
             return Ok(None);
         };
-        projected_xs.push(x.clone());
-        choices.push(projected);
+        let chosen_x = if *adjacent {
+            adjacent_frobenius_sum_x(x, &curve)?
+        } else {
+            x.clone()
+        };
+        projected_xs.push(chosen_x);
+        let chosen: Vec<_> = projected
+            .iter()
+            .map(|point| {
+                if *adjacent {
+                    curve.add(point, &curve.frobenius(point))
+                } else {
+                    point.clone()
+                }
+            })
+            .collect();
+        if chosen.iter().any(|point| *point == BinaryPoint::Infinity) {
+            return Err("adjacent branch produced identity".into());
+        }
+        source_choices.push(projected);
+        choices.push(chosen);
     }
     for mask in 0..32usize {
         let points: [BinaryPoint; 5] = std::array::from_fn(|i| {
@@ -232,8 +266,14 @@ pub fn verify_projected_five_sum(
             return Err("exact group witness failed the independent S6 check".into());
         }
         let mut columns: BTreeMap<BigUint, (BigUint, BinaryPoint)> = BTreeMap::new();
-        for point in &points {
-            let (key, coefficient, representative) = signed_frobenius_term(&curve, point)?;
+        for (i, point) in points.iter().enumerate() {
+            let source = &source_choices[i][((mask >> i) & 1).min(source_choices[i].len() - 1)];
+            let fold_point = if adjacent_branches[i] { source } else { point };
+            let (key, mut coefficient, representative) = signed_frobenius_term(&curve, fold_point)?;
+            if adjacent_branches[i] {
+                coefficient =
+                    coefficient * (&curve.lambda + BigUint::one()) % &curve.subgroup_order;
+            }
             let entry = columns
                 .entry(key)
                 .or_insert_with(|| (BigUint::zero(), representative));
@@ -253,6 +293,7 @@ pub fn verify_projected_five_sum(
         return Ok(Some(ProjectedFiveWitness {
             points,
             signed_frobenius_row: row,
+            adjacent_branches: *adjacent_branches,
         }));
     }
     Ok(None)
@@ -398,5 +439,36 @@ mod tests {
         assert!(verify_projected_five_sum(&public_target, &seeds, 5)
             .unwrap()
             .is_none());
+
+        let adjacent_branches = [false, true, false, true, false];
+        let adjacent_points: [BinaryPoint; 5] = std::array::from_fn(|i| {
+            if adjacent_branches[i] {
+                curve.add(&points[i], &curve.frobenius(&points[i]))
+            } else {
+                points[i].clone()
+            }
+        });
+        let adjacent_target = adjacent_points
+            .iter()
+            .fold(BinaryPoint::Infinity, |acc, point| curve.add(&acc, point));
+        let adjacent = verify_projected_five_sum_with_adjacent(
+            &adjacent_target,
+            &seeds,
+            &adjacent_branches,
+            5,
+        )
+        .unwrap()
+        .expect("adjacent five-sum witness");
+        assert_eq!(adjacent.points, adjacent_points);
+        assert_eq!(adjacent.adjacent_branches, adjacent_branches);
+        assert!(!adjacent.signed_frobenius_row.is_empty());
+        assert!(verify_projected_five_sum_with_adjacent(
+            &public_target,
+            &seeds,
+            &adjacent_branches,
+            5,
+        )
+        .unwrap()
+        .is_none());
     }
 }

@@ -1,0 +1,378 @@
+//! Exact two-arm ECC2K-130 five-summand SAT candidate circuit. Each leaf
+//! chooses a projected normal-weight point or its adjacent-Frobenius image.
+//! A model is accepted only after S6, direct group and original-column row
+//! replay. This encoding has no established ordinary-target relation yield.
+
+use num_bigint::BigUint;
+
+use crate::binary_ecc::{BinaryPoint, F2mElement};
+use crate::cryptanalysis::binary_semaev_s6::{
+    verify_projected_five_sum_with_adjacent, ProjectedFiveWitness,
+};
+use crate::cryptanalysis::ecc2k130_index_calculus::DEGREE;
+use crate::cryptanalysis::koblitz_index_calculus::KoblitzCurve;
+use crate::cryptanalysis::projected_five_sat::add_variable_s3;
+use crate::cryptanalysis::projected_s3_sat::{
+    add_side, allocate_field, conversion_rows, model_field, Side,
+};
+use crate::cryptanalysis::projected_weight_sat::{add_linear_map, add_product, frobenius_rows};
+use crate::cryptanalysis::sat::{SolveResult, Solver};
+
+#[derive(Clone, Copy)]
+struct UnionSide {
+    source: Side,
+    transformed: u32,
+    product: u32,
+    squared: u32,
+    chosen: u32,
+    branch: u32,
+}
+
+pub enum UnionFiveSearch {
+    Witness(Box<ProjectedFiveWitness>),
+    Unsat,
+    Exhausted,
+}
+
+pub struct ProjectedFiveUnionEncoding {
+    pub solver: Solver,
+    sides: [UnionSide; 5],
+    #[cfg(test)]
+    bridges: [u32; 3],
+    target: BinaryPoint,
+    max_weight: usize,
+}
+
+/// The original projected x is nonzero for any rational source in this base.
+/// `x*z=x²+1` then forces `z=x+1/x` without an inversion gadget. Models
+/// without a rational source are filtered by independent group replay.
+fn add_union_side(
+    solver: &mut Solver,
+    curve: &KoblitzCurve,
+    conversion: &[Vec<usize>],
+    f4: &[Vec<usize>],
+    f8: &[Vec<usize>],
+    f16: &[Vec<usize>],
+    square: &[Vec<usize>],
+    max_weight: usize,
+) -> UnionSide {
+    let irr = &curve.curve.irreducible;
+    let source = add_side(solver, irr, conversion, f4, f8, f16, max_weight);
+    let transformed = allocate_field(solver);
+    let product = allocate_field(solver);
+    let squared = allocate_field(solver);
+    add_product(
+        solver,
+        source.projected_x,
+        transformed,
+        Some(product),
+        false,
+        irr,
+    );
+    add_linear_map(solver, source.projected_x, squared, square);
+    for t in 0..DEGREE {
+        solver.add_xor(&[product + t, squared + t], t == 0);
+    }
+    let chosen = allocate_field(solver);
+    let branch = *solver.add_vars(1).start();
+    let b = branch as i32;
+    for t in 0..DEGREE {
+        let p = (source.projected_x + t) as i32;
+        let z = (transformed + t) as i32;
+        let c = (chosen + t) as i32;
+        // branch=0 => chosen=p; branch=1 => chosen=z.
+        solver.add_clause(vec![b, -p, c]);
+        solver.add_clause(vec![b, p, -c]);
+        solver.add_clause(vec![-b, -z, c]);
+        solver.add_clause(vec![-b, z, -c]);
+    }
+    UnionSide {
+        source,
+        transformed,
+        product,
+        squared,
+        chosen,
+        branch,
+    }
+}
+
+pub fn encode_projected_five_union_s3(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+) -> Result<ProjectedFiveUnionEncoding, String> {
+    if curve.n != DEGREE
+        || curve.a != 0
+        || curve.cofactor != BigUint::from(4u8)
+        || curve.curve.b != F2mElement::one(DEGREE)
+        || max_weight > DEGREE as usize
+    {
+        return Err("five-sum union SAT requires ECC2K-130 K0".into());
+    }
+    let BinaryPoint::Affine { x: target_x, .. } = target else {
+        return Err("five-sum union target must be nonzero".into());
+    };
+    if !curve.curve.is_on_curve(target)
+        || curve.mul(target, &curve.subgroup_order) != BinaryPoint::Infinity
+    {
+        return Err("five-sum union target must be in the prime subgroup".into());
+    }
+    let irr = &curve.curve.irreducible;
+    let conversion = conversion_rows()?;
+    let f4 = frobenius_rows(irr, 2);
+    let f8 = frobenius_rows(irr, 3);
+    let f16 = frobenius_rows(irr, 4);
+    let square = frobenius_rows(irr, 1);
+    let mut solver = Solver::new(0);
+    let sides = std::array::from_fn(|_| {
+        add_union_side(
+            &mut solver,
+            curve,
+            &conversion,
+            &f4,
+            &f8,
+            &f16,
+            &square,
+            max_weight,
+        )
+    });
+    let bridges: [u32; 3] = std::array::from_fn(|_| allocate_field(&mut solver));
+    let fixed_target = allocate_field(&mut solver);
+    let target_bits = target_x.to_biguint();
+    for t in 0..DEGREE {
+        let var = (fixed_target + t) as i32;
+        solver.add_clause(vec![if target_bits.bit(t as u64) { var } else { -var }]);
+    }
+    for (x, y, z) in [
+        (sides[0].chosen, sides[1].chosen, bridges[0]),
+        (bridges[0], sides[2].chosen, bridges[1]),
+        (bridges[1], sides[3].chosen, bridges[2]),
+        (bridges[2], sides[4].chosen, fixed_target),
+    ] {
+        add_variable_s3(&mut solver, x, y, z, irr, &square);
+    }
+    let priorities: Vec<u32> = sides
+        .iter()
+        .flat_map(|side| (0..DEGREE).map(move |t| side.source.normal + t))
+        .collect();
+    solver.set_branch_priority(&priorities);
+    Ok(ProjectedFiveUnionEncoding {
+        solver,
+        sides,
+        #[cfg(test)]
+        bridges,
+        target: target.clone(),
+        max_weight,
+    })
+}
+
+impl ProjectedFiveUnionEncoding {
+    pub fn seed_coordinates(&self) -> [BigUint; 5] {
+        let model = self.solver.model();
+        self.sides
+            .map(|side| model_field(&model, side.source.normal))
+    }
+
+    pub fn adjacent_branches(&self) -> [bool; 5] {
+        let model = self.solver.model();
+        self.sides.map(|side| model[(side.branch - 1) as usize])
+    }
+
+    pub fn fix_seed_and_branch(
+        &mut self,
+        side: usize,
+        coordinates: &BigUint,
+        adjacent: bool,
+    ) -> Result<(), String> {
+        if side >= 5 || coordinates.bits() > u64::from(DEGREE) {
+            return Err("invalid five-sum union seed or side".into());
+        }
+        let source = self.sides[side];
+        for t in 0..DEGREE {
+            let var = (source.source.normal + t) as i32;
+            self.solver
+                .add_clause(vec![if coordinates.bit(t as u64) { var } else { -var }]);
+        }
+        self.solver.add_clause(vec![if adjacent {
+            source.branch as i32
+        } else {
+            -(source.branch as i32)
+        }]);
+        Ok(())
+    }
+
+    pub fn solve_verified(&mut self, max_models: usize) -> Result<UnionFiveSearch, String> {
+        for _ in 0..max_models {
+            match self.solver.solve() {
+                SolveResult::Unsat => return Ok(UnionFiveSearch::Unsat),
+                SolveResult::Unknown => return Ok(UnionFiveSearch::Exhausted),
+                SolveResult::Sat => {
+                    let seeds = self.seed_coordinates();
+                    let branches = self.adjacent_branches();
+                    if let Some(witness) = verify_projected_five_sum_with_adjacent(
+                        &self.target,
+                        &seeds,
+                        &branches,
+                        self.max_weight as u32,
+                    )? {
+                        return Ok(UnionFiveSearch::Witness(Box::new(witness)));
+                    }
+                    let model = self.solver.model();
+                    let mut block = Vec::with_capacity(5 * (DEGREE as usize + 1));
+                    for side in self.sides {
+                        for var in (0..DEGREE)
+                            .map(|t| side.source.normal + t)
+                            .chain(std::iter::once(side.branch))
+                        {
+                            block.push(if model[(var - 1) as usize] {
+                                -(var as i32)
+                            } else {
+                                var as i32
+                            });
+                        }
+                    }
+                    self.solver.reset_search();
+                    self.solver.add_clause(block);
+                }
+            }
+        }
+        Ok(UnionFiveSearch::Exhausted)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::cryptanalysis::ecc2k130_index_calculus::{
+        adjacent_frobenius_sum_x, curve, CheckpointBasis,
+    };
+    use crate::cryptanalysis::koblitz_index_calculus::points_with_x;
+    use num_traits::One;
+
+    fn fix_field(solver: &mut Solver, first: u32, value: &F2mElement) {
+        let bits = value.to_biguint();
+        for t in 0..DEGREE {
+            let var = (first + t) as i32;
+            solver.add_clause(vec![if bits.bit(t as u64) { var } else { -var }]);
+        }
+    }
+
+    #[test]
+    fn exact_union_five_s3_fixed_witness_replays() {
+        let started = std::time::Instant::now();
+        let kc = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let irr = &kc.curve.irreducible;
+        let branches = [false, true, false, true, false];
+        let mut seeds = Vec::new();
+        let mut projected = Vec::new();
+        for tail in 1..DEGREE - 3 {
+            let seed = BigUint::one()
+                | (BigUint::one() << tail)
+                | (BigUint::one() << (tail + 1))
+                | (BigUint::one() << (tail + 2))
+                | (BigUint::one() << (tail + 3));
+            let x = basis.from_coordinates(&seed).unwrap();
+            if let Some(lift) = points_with_x(&kc.curve, &x).first() {
+                let point = kc.mul(lift, &BigUint::from(4u8));
+                if point != BinaryPoint::Infinity {
+                    seeds.push(seed);
+                    projected.push(point);
+                }
+            }
+            if seeds.len() == 5 {
+                break;
+            }
+        }
+        let seeds: [BigUint; 5] = seeds.try_into().unwrap();
+        let projected: [BinaryPoint; 5] = projected.try_into().unwrap();
+        let chosen_points: [BinaryPoint; 5] = std::array::from_fn(|i| {
+            if branches[i] {
+                kc.add(&projected[i], &kc.frobenius(&projected[i]))
+            } else {
+                projected[i].clone()
+            }
+        });
+        let mut partial = BinaryPoint::Infinity;
+        let mut bridges = Vec::new();
+        for (i, point) in chosen_points.iter().enumerate() {
+            partial = kc.add(&partial, point);
+            if (1..4).contains(&i) {
+                let BinaryPoint::Affine { x, .. } = &partial else {
+                    panic!("constructed partial sum is infinity")
+                };
+                bridges.push(x.clone());
+            }
+        }
+        let target = partial;
+        let bridges: [F2mElement; 3] = bridges.try_into().unwrap();
+        let fixed = |encoding: &mut ProjectedFiveUnionEncoding| {
+            for (i, seed) in seeds.iter().enumerate() {
+                encoding.fix_seed_and_branch(i, seed, branches[i]).unwrap();
+                let side = encoding.sides[i];
+                let u = basis.from_coordinates(seed).unwrap();
+                let u4 = u.square(irr).square(irr);
+                let u8 = u4.square(irr);
+                let source_product = u4.mul(&u8, irr);
+                let denominator = source_product.add(&u4);
+                let BinaryPoint::Affine { x, .. } = &projected[i] else {
+                    unreachable!()
+                };
+                let projected_product = x.mul(&denominator, irr);
+                for (start, value) in [
+                    (side.source.normal + DEGREE, &u),
+                    (side.source.normal + 2 * DEGREE, &u4),
+                    (side.source.normal + 3 * DEGREE, &u8),
+                    (side.source.normal + 4 * DEGREE, &source_product),
+                    (side.source.normal + 5 * DEGREE, &denominator),
+                    (side.source.normal + 6 * DEGREE, x),
+                    (side.source.normal + 7 * DEGREE, &projected_product),
+                ] {
+                    fix_field(&mut encoding.solver, start, value);
+                }
+                let transformed = adjacent_frobenius_sum_x(x, &kc).unwrap();
+                let product = x.mul(&transformed, irr);
+                let squared = x.square(irr);
+                let chosen = if branches[i] { &transformed } else { x };
+                for (start, value) in [
+                    (side.transformed, &transformed),
+                    (side.product, &product),
+                    (side.squared, &squared),
+                    (side.chosen, chosen),
+                ] {
+                    fix_field(&mut encoding.solver, start, value);
+                }
+            }
+            for (start, value) in encoding.bridges.into_iter().zip(&bridges) {
+                fix_field(&mut encoding.solver, start, value);
+            }
+        };
+        let mut encoding = encode_projected_five_union_s3(&kc, &target, 5).unwrap();
+        eprintln!(
+            "union_circuit vars={} clauses={} xors={} build_s={:.3}",
+            encoding.solver.n_vars(),
+            encoding.solver.n_original_clauses(),
+            encoding.solver.n_xors(),
+            started.elapsed().as_secs_f64()
+        );
+        fixed(&mut encoding);
+        let UnionFiveSearch::Witness(witness) = encoding.solve_verified(1).unwrap() else {
+            panic!("fixed union witness failed");
+        };
+        assert_eq!(witness.points, chosen_points);
+        assert_eq!(witness.adjacent_branches, branches);
+        assert!(!witness.signed_frobenius_row.is_empty());
+
+        let wrong_target = kc.mul(kc.generator(), &BigUint::from(17u8));
+        let mut wrong = encode_projected_five_union_s3(&kc, &wrong_target, 5).unwrap();
+        fixed(&mut wrong);
+        assert!(matches!(
+            wrong.solve_verified(1).unwrap(),
+            UnionFiveSearch::Unsat
+        ));
+        eprintln!(
+            "union_fixed_control_total_s={:.3}",
+            started.elapsed().as_secs_f64()
+        );
+    }
+}
