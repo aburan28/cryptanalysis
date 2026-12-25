@@ -440,6 +440,34 @@ methods using non-split sections symbolically. At degree
 with `P` old, whose anchor-selection condition is the
 shorter-sum inversion below. [pcc:unverified]
 
+The remaining **old-basepoint exception** is rare for
+target-blind anchors throughout `g<=h<=2g-1`. For a
+degree-`h` residual bundle `L`, Riemann--Roch gives
+
+`h^0(L)=h-g+1+h^0(K_C tensor L^(-1))`,
+`h^0(L(-P))=h-g+h^0(K_C tensor L^(-1)(P))`.
+
+If an old rational point `P` is a basepoint, these dimensions
+are equal, so `K_C tensor L^(-1)(P)` has a nonzero section.
+Its degree is `d=2g-1-h`, between `0` and `g-1` in this
+range. For a uniform residual class independent of `P`,
+the map `L -> K_C tensor L^(-1)(P)` is a bijection of
+Picard torsors. The basepoint probability is therefore at
+most
+
+`#W_d(F_p)/N <= O_g(p^d/N)
+ = O_g(p^(g-1-h)) <= O_g(1/p)`.
+
+The first inequality counts effective degree-`d` divisor
+classes by the `O_g(p^d)` rational points of `Sym^d(C)`.
+For `Q,U=p^o(1)` precommitted target-blind anchors and old
+labels, a union bound makes the chance of **any** old-label
+basepoint `p^(-1+o(1))`, even if the residual degrees vary
+over `g<=h<=2g-1`. At `h=2g-1` the condition reduces
+exactly to `L ~= K_C(P)` as below. Target-conditioned
+anchor selection and old labels correlated with the target
+remain outside this screen. [pcc:unverified]
+
 Suppose a procedure keeps an initial set of `U_0=p^o(1)` known
 point labels and makes `R=p^o(1)` relation calls. At each call
 it may choose the target class, old points to force, and residual
@@ -3007,6 +3035,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Hyperelliptic `gH` and `K_C(P)` exceptional split counts | None | Hyperelliptic fiber count, pullback section-space identity, distinct-fiber bijection, and comparison with uniform-class mean |
 | Adaptive fresh-pivot screen outside lower-tail classes at degrees `2g-1,2g` | None | Parseval lower-tail cardinality, basepoint classification, projective evaluation probability, and conditional union bound |
 | Charged raw-section split-and-old-point screen | None | Non-basepoint evaluation kernel at old labels, projective counting, adaptive union bound, and density-cap scaling |
+| Target-blind old-basepoint screen for residual degrees `g<=h<=2g-1` | None | Riemann--Roch basepoint criterion, Picard translation, effective-locus point count, and target-blind union bound |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
 | Canonical basepoint locus, shorter-sum equivalence, and fixed-base coverage at residual degree `2g-1` | None | Riemann--Roch classification, line-bundle class identity, Abel--Jacobi point injectivity, Picard uniformity, binomial coverage, and genus-two split-fiber count |
@@ -3346,14 +3375,13 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
    one explicit exception with controlled point marginals;
    identify the `O_g(1)` possible lower-tail classes that
    escape an ideal accepted-split screen. Charged uniform raw
-   draws are now screened whenever no old label is a basepoint.
-   At degree
-   `2g-1`, the only deterministic
-   basepoint locus is `K_C(P)`, and the original square-log base
-   covers only `o(1)` of targets through this route. An algorithm
-   on a larger base still needs to choose the
-   `m-2g` forced old points in `p^o(1)` work; a favorable residual
-   stratum alone does not solve this anchor search. [pcc:unverified]
+   draws are screened whenever no old label is a basepoint.
+   At degree `2g-1`, the only basepoint locus is `K_C(P)`;
+   target-blind old-basepoint choices are rare throughout
+   `g<=h<=2g-1`. A useful construction needs a
+   target-conditioned anchor selector with `p^o(1)` total
+   cost and a relation cycle after its fixed points are removed.
+   [pcc:unverified]
 
 6. **Collective unforced old-point targeting.** After choosing any
    forced anchors, let `U=p^o(1)` label the other old points.
