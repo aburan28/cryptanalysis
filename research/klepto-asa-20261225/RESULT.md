@@ -94,6 +94,13 @@ PRF game, giving a detector both `sk` and the embedded PRF key lets it test
 `1/4 - 2^(-tau-1)` for trial cap `tau`, up to signature-collision terms.
 This also explains why the *public-index* consistency test below does not
 apply to their hidden-index construction `[pcc:unverified]`.
+Their output game does not charge elapsed time. If candidate-signature
+count is visible, its ideal one-output TV from one honest attempt is `1/2`.
+For 2,048 outputs, a fixed batch of 51 attempts per output makes the
+union bound `2048*2^-51 = 2^-40` on any missed one-bit match, at a cost of
+104,448 candidate signing calls. This counts signing calls only; it is
+not a full timing, memory, or implementation-cost result
+`[pcc:unverified]`.
 
 ### Full-group Elligator control
 
