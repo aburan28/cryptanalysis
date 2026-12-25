@@ -3,7 +3,7 @@ id: EXP-LANGE-WINTERHOF-INTERP-BOUND-001
 experiment_tag: LANGE-WINTERHOF-INTERP-BOUND-20261223
 version: 1
 title: "Lange-Winterhof polynomial interpolation degree and sparsity lower bounds for prime-field ECDL/ECDH, adaptive degree-D coordinate-test bias audit (16b..22b), cold interpolation vs W=16 batched Pollard rho, and zero-dep Lean 4 formalization"
-status: frozen
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -188,3 +188,58 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: LANGE-WINTERHOF-AND-LOWDEG-QUERY-BARRIERS-CONFIRMED
+  falsifier_triggered: false
+  commit_1_freeze_sha: 69858db721
+  commit_2_implement_sha: ffa98bbe0f
+  measurements_file: research/prime_field_lange_winterhof_interp_bound_20261223/results/measurements.json
+  measurements_sha256: ac495792d3592f817a4f874328c5d83a2c3c9b6d4a2c5b2b8f46d715c3201da5
+  benchrec_record: benchmarks/records/20261225T1515Z-lange-winterhof-interp-bound-20261223.json
+  otto_ledger: research/prime_field_lange_winterhof_interp_bound_20261223/otto_lab/ledger.jsonl
+  otto_entries: 18
+  lean_theorems: 32
+  lean_sorry_count: 0
+  summary_metrics:
+    total_elapsed_s: 24.594
+    panel1_curves: 48
+    panel1_cells: 288
+    panel1_planted_exact: "288/288"
+    panel1_biv_g0_const_exact: "288/288"
+    panel1_lw_sat_ecdl: "288/288"
+    panel1_lw_sat_biv_g1: "288/288"
+    panel1_lw_sat_ecdh: "288/288"
+    panel1_min_deg_ratio: 1.0
+    panel1_min_sparsity_ratio: 0.988688
+    panel2_ordinary_curves: 22
+    panel2_ordinary_tests: 924
+    panel2_ordinary_exceed_5_weil: 0
+    panel2_max_ordinary_weil_ratio: 4.703081
+    panel2_max_ordinary_z_score: 3.325552
+    panel2_posctrl_detected: "24/24"
+    panel2_posctrl_min_z: 141.057
+    panel2_posctrl_min_weil_ratio: 24.937
+    panel3_instances: 32
+    panel3_wrong_answers: 0
+    panel3_ecdl_interp_alpha_ops30: 1.996717
+    panel3_ecdl_interp_ci95: [1.993058, 2.000178]
+    panel3_ecdh_interp_alpha_ops30: 1.997350
+    panel3_ecdh_interp_ci95: [1.994073, 2.000686]
+    panel3_bsgs_alpha_ops30: 0.266498
+    panel3_rho_w16_alpha_ops30: 0.178086
+    panel3_rho_aa_pooled_ratio: 1.001788
+    panel3_rho_aa_ci95: [0.974505, 1.030535]
+    panel3_ecdl_interp_over_rho_18b_ops30_ratio: 159864.2
+  note: >-
+    All three panels completed in 24.594 s across 64 threads with 0 wrong answers [pcc:unverified].
+    Panel 1 (48 curves, 10b..16b, 288 subset cells): 288/288 planted degree-4 controls recovered exact
+    degree 4, 288/288 bivariate g_0 equal constant N/2 (deg 0), and 288/288 ordinary ECDL univariate,
+    bivariate g_1, and ECDH square subsets saturated Lange-Winterhof >= floor((M-2s-1)/4) with exact
+    full degree |S|-1 (min ratio 1.000000) and dense monomial support (min sparsity 0.9887) [pcc:unverified].
+    Panel 2 (22 ordinary curves 16b..22b, 924 exhaustive tests): 0/924 exceeded 5.0*D/sqrt(N)
+    (max rho_Weil=4.7031, max |z|=3.3256; adaptive 4-tuple max rho_Weil=2.1657), while 24/24 planted
+    cofactor-2 Kummer and degree-D mask controls triggered 141.1..1669.4 sigma [pcc:unverified].
+    Panel 3 (32 instances 12b..18b): cold ECDL/ECDH interpolation scaled as N^{1.997} (159,864x slower
+    than W=16 batched Pollard rho at 18b; A/A ratio 1.0018 [0.9745, 1.0305]) [pcc:unverified].
+    Lean 4 formalization proves 32 zero-dep theorems (0 sorry, standard axioms only) [pcc:unverified].

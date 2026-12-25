@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1515Z-lange-winterhof-interp-bound-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,154 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 288.0,
+      "latest": 288.0,
+      "latest_derived": {},
+      "metric": "panel1_lw_bound_saturation_cells",
+      "points": [
+        {
+          "commit": "ffa98bbe0f37",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 288,
+          "record": "20261225T1515Z-lange-winterhof-interp-bound-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LANGE-WINTERHOF-AND-LOWDEG-QUERY-BARRIERS-CONFIRMED: 24.59s suite (0 wrong answers); P1 288/288 exact full-degree |S|-1 saturation (min sparsity 0.9887) & 288/288 planted deg-4; P2 0/924 ordinary 16..22b tests > 5*D/sqrt(N) (max 4.703) vs 24/24 planted/cofactor-2 controls (141..1669 sigma); P3 alpha=1.9967 (159,864x worse than W=16 rho at 18b, A/A 1.0018); 32 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 288.0
+        }
+      ],
+      "problem": "prime-ecdlp-lange-winterhof-interp",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 4.703081,
+      "latest": 4.703081,
+      "latest_derived": {},
+      "metric": "panel2_max_ordinary_weil_ratio",
+      "points": [
+        {
+          "commit": "ffa98bbe0f37",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 924,
+          "record": "20261225T1515Z-lange-winterhof-interp-bound-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LANGE-WINTERHOF-AND-LOWDEG-QUERY-BARRIERS-CONFIRMED: 24.59s suite (0 wrong answers); P1 288/288 exact full-degree |S|-1 saturation (min sparsity 0.9887) & 288/288 planted deg-4; P2 0/924 ordinary 16..22b tests > 5*D/sqrt(N) (max 4.703) vs 24/24 planted/cofactor-2 controls (141..1669 sigma); P3 alpha=1.9967 (159,864x worse than W=16 rho at 18b, A/A 1.0018); 32 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 4.703081
+        }
+      ],
+      "problem": "prime-ecdlp-lange-winterhof-interp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 11269065915.5,
+      "latest": 11269065915.5,
+      "latest_derived": {
+        "value_over_reference": 159864.181008
+      },
+      "metric": "panel3_ecdl_interp_18b_median_ops30",
+      "points": [
+        {
+          "commit": "ffa98bbe0f37",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 159864.181008
+          },
+          "n": 8,
+          "record": "20261225T1515Z-lange-winterhof-interp-bound-20261223",
+          "reference": 70491.5,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "LANGE-WINTERHOF-AND-LOWDEG-QUERY-BARRIERS-CONFIRMED: 24.59s suite (0 wrong answers); P1 288/288 exact full-degree |S|-1 saturation (min sparsity 0.9887) & 288/288 planted deg-4; P2 0/924 ordinary 16..22b tests > 5*D/sqrt(N) (max 4.703) vs 24/24 planted/cofactor-2 controls (141..1669 sigma); P3 alpha=1.9967 (159,864x worse than W=16 rho at 18b, A/A 1.0018); 32 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 11269065915.5
+        }
+      ],
+      "problem": "prime-ecdlp-lange-winterhof-interp",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 1.996717,
+      "latest": 1.996717,
+      "latest_derived": {},
+      "metric": "panel3_ecdl_interp_exponent_alpha",
+      "points": [
+        {
+          "commit": "ffa98bbe0f37",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 32,
+          "record": "20261225T1515Z-lange-winterhof-interp-bound-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.993058,
+            2.000178
+          ],
+          "summary": "LANGE-WINTERHOF-AND-LOWDEG-QUERY-BARRIERS-CONFIRMED: 24.59s suite (0 wrong answers); P1 288/288 exact full-degree |S|-1 saturation (min sparsity 0.9887) & 288/288 planted deg-4; P2 0/924 ordinary 16..22b tests > 5*D/sqrt(N) (max 4.703) vs 24/24 planted/cofactor-2 controls (141..1669 sigma); P3 alpha=1.9967 (159,864x worse than W=16 rho at 18b, A/A 1.0018); 32 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 1.996717
+        }
+      ],
+      "problem": "prime-ecdlp-lange-winterhof-interp",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1.001788,
+      "latest": 1.001788,
+      "latest_derived": {},
+      "metric": "panel3_rho_aa_pooled_ratio",
+      "points": [
+        {
+          "commit": "ffa98bbe0f37",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 32,
+          "record": "20261225T1515Z-lange-winterhof-interp-bound-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.974505,
+            1.030535
+          ],
+          "summary": "LANGE-WINTERHOF-AND-LOWDEG-QUERY-BARRIERS-CONFIRMED: 24.59s suite (0 wrong answers); P1 288/288 exact full-degree |S|-1 saturation (min sparsity 0.9887) & 288/288 planted deg-4; P2 0/924 ordinary 16..22b tests > 5*D/sqrt(N) (max 4.703) vs 24/24 planted/cofactor-2 controls (141..1669 sigma); P3 alpha=1.9967 (159,864x worse than W=16 rho at 18b, A/A 1.0018); 32 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 1.001788
+        }
+      ],
+      "problem": "prime-ecdlp-lange-winterhof-interp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 24.594,
+      "latest": 24.594,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "ffa98bbe0f37",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 102,
+          "record": "20261225T1515Z-lange-winterhof-interp-bound-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LANGE-WINTERHOF-AND-LOWDEG-QUERY-BARRIERS-CONFIRMED: 24.59s suite (0 wrong answers); P1 288/288 exact full-degree |S|-1 saturation (min sparsity 0.9887) & 288/288 planted deg-4; P2 0/924 ordinary 16..22b tests > 5*D/sqrt(N) (max 4.703) vs 24/24 planted/cofactor-2 controls (141..1669 sigma); P3 alpha=1.9967 (159,864x worse than W=16 rho at 18b, A/A 1.0018); 32 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 24.594
+        }
+      ],
+      "problem": "prime-ecdlp-lange-winterhof-interp",
+      "unit": "wall_s"
     },
     {
       "better": "lower",
