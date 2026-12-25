@@ -61,7 +61,7 @@ pub struct LazyBridgeStats {
 /// Guarded exact consequences for a bridge with zero, one or two possible
 /// abscissae. The two-root case uses a differing anchor bit, so the clauses
 /// enforce one whole root rather than an arbitrary bitwise mixture.
-fn first_bridge_clauses(guard: &[i32], bridge: u32, roots: &[BigUint]) -> Vec<Vec<i32>> {
+pub(crate) fn first_bridge_clauses(guard: &[i32], bridge: u32, roots: &[BigUint]) -> Vec<Vec<i32>> {
     assert!(roots.len() <= 2);
     if roots.is_empty() {
         return vec![guard.to_vec()];
