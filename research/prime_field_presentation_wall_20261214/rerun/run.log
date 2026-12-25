@@ -1,9 +1,0 @@
-cell p786433-m3-N16-random-qrs-planted-r2 -> D=6 width=13495 status=timeout (300.0s)
-cell p5767169-m3-N16-flat-qrs-planted-r0 -> D=6 width=13495 status=timeout (300.0s)
-cell p5767169-m3-N16-kernel-qrs-planted-r0 -> D=6 width=18685 status=ok (262.0s)
-cell p5767169-m3-N16-kernel-qrs-random-r0 -> D=6 width=13701 status=ok (64.7s)
-cell p5767169-m3-N16-random-dense-planted-r0 -> D=20 width=20349 status=ok (1.2s)
-cell p5767169-m3-N16-random-qrs-planted-r0 -> D=6 width=13495 status=timeout (300.1s)
-cell p5767169-m3-N16-random-qrs-planted-r1 -> D=6 width=18685 status=ok (231.4s)
-cell p5767169-m3-N16-random-qrs-planted-r2 -> D=6 width=18685 status=ok (232.6s)
-wrote 8 cells to rerun

@@ -1,2 +1,0 @@
-'Frontier.depth' depends on axioms: [propext, Quot.sound]
-'Frontier.size' depends on axioms: [propext, Quot.sound]
