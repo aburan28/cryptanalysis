@@ -422,6 +422,15 @@ signed points with the same 1,181,807 factor-log columns. The complete
 hash-checked run took 450.555 s wall and 280,488 KB peak child RSS.
 There were no direct overlap relations, decomposition queries, or measured
 ordinary-target yield. [pcc:unverified]
+A [two-arm S3 circuit control](runs/ecc2k130-adjacent-union-sat-20261225/RESULT.md)
+now encodes `x*z=x²+1` for selected adjacent-Frobenius leaves and folds
+accepted rows onto the original log columns. A constructed exact-group/S6
+witness and altered-target negative control passed at a separately declared
+4-GiB cap (11.617 s wall, 2,470,128 KB peak child RSS). The full five-arm
+native and mixed-XOR controls and the masked two-arm control each failed at
+the initial 2-GiB address-space cap before a solver verdict. The passing
+control is planted; it establishes no ordinary-target relation yield or
+practical query cost. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation

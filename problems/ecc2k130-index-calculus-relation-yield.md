@@ -134,6 +134,16 @@ as `Q = kP` on the exact curve.
   columns. It took 450.555 s wall and 280,488 KB peak child RSS. There were
   zero direct overlap rows; the larger base has no measured ordinary-target
   decomposition yield. [pcc:unverified]
+- **Two-arm adjacent-union SAT control:** The exact Rust S3 circuit selects
+  original or adjacent-Frobenius leaves and verifies candidates by rational
+  lifting, S6, group addition and a signed row on the original columns. Three
+  prospectively capped fixed-wire tests (full native XOR, full mixed XOR,
+  masked two-arm) exhausted a 2-GiB address-space cap before SAT/UNSAT. A
+  separately frozen 4-GiB test of the same masked two-arm binary passed its
+  planted positive and altered-target negative controls in 11.617 s wall,
+  2,470,128 KB peak child RSS. No ordinary-target query or relation yield was
+  measured; the full union circuit remains unvalidated under that cap.
+  [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]

@@ -21,8 +21,11 @@ use crate::cryptanalysis::sat::{SolveResult, Solver};
 #[derive(Clone, Copy)]
 struct UnionSide {
     source: Side,
+    #[cfg(test)]
     transformed: Option<u32>,
+    #[cfg(test)]
     product: Option<u32>,
+    #[cfg(test)]
     squared: Option<u32>,
     chosen: u32,
     branch: Option<u32>,
@@ -62,8 +65,11 @@ fn add_union_side(
     if !allow_adjacent {
         return UnionSide {
             source,
+            #[cfg(test)]
             transformed: None,
+            #[cfg(test)]
             product: None,
+            #[cfg(test)]
             squared: None,
             chosen: source.projected_x,
             branch: None,
@@ -99,8 +105,11 @@ fn add_union_side(
     }
     UnionSide {
         source,
+        #[cfg(test)]
         transformed: Some(transformed),
+        #[cfg(test)]
         product: Some(product),
+        #[cfg(test)]
         squared: Some(squared),
         chosen,
         branch: Some(branch),

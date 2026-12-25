@@ -231,7 +231,7 @@ pub fn verify_projected_five_sum_with_adjacent(
                 }
             })
             .collect();
-        if chosen.iter().any(|point| *point == BinaryPoint::Infinity) {
+        if chosen.contains(&BinaryPoint::Infinity) {
             return Err("adjacent branch produced identity".into());
         }
         source_choices.push(projected);
