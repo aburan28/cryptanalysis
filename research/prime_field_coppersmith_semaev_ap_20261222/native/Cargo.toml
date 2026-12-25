@@ -1,0 +1,6 @@
+[package]
+name = "coppersmith-semaev-ap"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

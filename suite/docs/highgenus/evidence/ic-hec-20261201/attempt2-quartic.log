@@ -1,0 +1,8 @@
+  picard         g=3   p=313 N=17 bits  B=1 |FB|=324 lines trials=490 verified=true (0.94s)
+  quartic-y4     g=3   p=313 N=17 bits  B=1 |FB|=324 lines trials=568 verified=true (1.17s)
+Sweep: 2 cell(s) run, 2 verified, 0 skipped, 0 failed in 2.1s; all verified: true
+Report saved: hec2-quartic.json
+
+real	0m2.260s
+user	0m2.112s
+sys	0m0.353s

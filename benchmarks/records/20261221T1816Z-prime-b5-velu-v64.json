@@ -1,0 +1,155 @@
+{
+  "branch": "research/prime-b5-velu-v64-20261221",
+  "closed_utc": "2026-12-21T21:28:08+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_b5_velu_v64_20261221/native/target/release/prime_b5_velu_v64",
+        "run-all",
+        "--out-dir",
+        "research/prime_field_b5_velu_v64_20261221/data"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T18:16:32+00:00",
+      "wall_s": 4441.157
+    }
+  ],
+  "commit": "bed4606d39c16f89259fa94f7b985acbe4a3d141",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T18:16:32+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1816Z-prime-b5-velu-v64",
+  "metrics": [
+    {
+      "baseline": 1.026847,
+      "better": "lower",
+      "n": 80,
+      "name": "arm1_s3_velu_log2_col_slope",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.064753
+    },
+    {
+      "baseline": 1.026847,
+      "better": "lower",
+      "n": 80,
+      "name": "arm1_s3_xdbl_log2_col_slope",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.958454
+    },
+    {
+      "baseline": 2.060525,
+      "better": "lower",
+      "n": 60,
+      "name": "arm1_s4_velu_log2_col_slope",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.877572
+    },
+    {
+      "baseline": 2.060525,
+      "better": "lower",
+      "n": 60,
+      "name": "arm1_s4_xdbl_log2_col_slope",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.24859
+    },
+    {
+      "baseline": 1534790.0,
+      "better": "lower",
+      "n": 8,
+      "name": "arm2_20bit_w4_priced_fp_ops",
+      "note": "",
+      "reference": 117651.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 1028397.0
+    },
+    {
+      "baseline": 4669779.0,
+      "better": "lower",
+      "n": 8,
+      "name": "arm2_22bit_w4_priced_fp_ops",
+      "note": "",
+      "reference": 116167.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 3056603.0
+    },
+    {
+      "baseline": 16956946.0,
+      "better": "lower",
+      "n": 8,
+      "name": "arm2_24bit_w4_priced_fp_ops",
+      "note": "",
+      "reference": 147167.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 9319269.0
+    }
+  ],
+  "problem": "prime_b5_velu_v64",
+  "raw": [
+    {
+      "bytes": 40945,
+      "path": "research/prime_field_b5_velu_v64_20261221/data/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c9/c9fbc6d5a1e31f1eddf72d9f9fced97da5f0a876cd5e58ffc88b3c1f20d1f875",
+      "sha256": "c9fbc6d5a1e31f1eddf72d9f9fced97da5f0a876cd5e58ffc88b3c1f20d1f875",
+      "uploaded": false
+    },
+    {
+      "bytes": 34275,
+      "path": "research/prime_field_b5_velu_v64_20261221/data/arm1-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c9/c96425dafa7aa6704c65c70b06e9fbecb4d2e7c440ad50309e8e70f0f944da5e",
+      "sha256": "c96425dafa7aa6704c65c70b06e9fbecb4d2e7c440ad50309e8e70f0f944da5e",
+      "uploaded": false
+    },
+    {
+      "bytes": 6565,
+      "path": "research/prime_field_b5_velu_v64_20261221/data/arm2-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/35/3513cb4f376b2734de58bfd9598c60234ac90174ca194f335c83b83725078bd9",
+      "sha256": "3513cb4f376b2734de58bfd9598c60234ac90174ca194f335c83b83725078bd9",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_b5_velu_v64_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_b5_velu_v64_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-b5-velu-v64",
+  "status": "measured",
+  "summary": "B5-A5-VELU-V64-AND-CHAINED-XDBL-20261221: pre-registered falsifier refuted (H0 obstruction confirmed). Arm 1 (1400 primary msolve runs + 60 param cross-checks at p=131713 and p=65537): 280/280 SAT/UNSAT bijection across velu_chain, xdbl_chain, and flat_kernel_poly; log2-col slopes (velu 1.0648/1.8776, xdbl 0.9585/2.2486) fail the >15% reduction gate vs random_split_poly (1.0268/2.4299) and squaring_chain (1.3024/2.0605). Arm 2 (96/96 exact blind [x_secret]G=Q solves across w in {0,2,4,6} on 20, 22, 24-bit prime-order curves): ENC-0.2 / matched DP rho priced F_p ops span 4.85x-11.66x (20b), 14.51x-30.86x (22b), and 32.57x-63.32x (24b), never <1.0x.",
+  "validation": null
+}

@@ -1,0 +1,5 @@
+name = "SplitGraphSecantE2e"
+defaultTargets = ["SplitGraphSecantE2e"]
+
+[[lean_lib]]
+name = "SplitGraphSecantE2e"

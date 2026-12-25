@@ -1,0 +1,119 @@
+{
+  "branch": "research/mw-lattice-lift-20261222",
+  "closed_utc": "2026-12-23T00:42:51+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "suite/Cargo.toml",
+        "--example",
+        "mw_lattice_lift",
+        "--",
+        "benchmarks/20261222-mw-lattice-lift/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T00:30:56+00:00",
+      "wall_s": 193.165
+    }
+  ],
+  "commit": "a308a2a52f4fa8e21c042b21e6adbc65329813fd",
+  "commit_dirty": true,
+  "created_utc": "2026-12-23T00:30:44+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261222-mw-lattice-lift"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0030Z-mw-lattice-lift",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "enumeration_slope_bits_per_unknown",
+      "note": "OLS log2 exact recursion nodes at U=7,12,17; diagnostic only",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8253954896299731
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "solver_slope_bits_per_unknown",
+      "note": "OLS log2 median full-enumeration wall seconds at U=7,12,17; development shared host",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0215179854615517
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cold_slope_bits_per_unknown",
+      "note": "Includes archived discovery and all setup; fails the frozen <1.2 gate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.4012600241516247
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cold_median_u17",
+      "note": "Lower bound includes 38.67 s archived discovery",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 38.9133140865
+    }
+  ],
+  "problem": "ecdlp:sa23-mw-lattice-lift",
+  "raw": [
+    {
+      "bytes": 33627,
+      "path": "benchmarks/20261222-mw-lattice-lift/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e9/e949fc6fb60621f0f961f23aed9f85ac9b6553a977b8a546d56fb3ce8c3a8996",
+      "sha256": "e949fc6fb60621f0f961f23aed9f85ac9b6553a977b8a546d56fb3ce8c3a8996",
+      "uploaded": false
+    },
+    {
+      "bytes": 6092,
+      "path": "benchmarks/20261222-mw-lattice-lift/hardware.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/16/16cea5578fcb6c436c2688d3df60e848209c80329a58141771090b2c9b5d18c8",
+      "sha256": "16cea5578fcb6c436c2688d3df60e848209c80329a58141771090b2c9b5d18c8",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/mw_lattice_lift_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/mw_lattice_lift_20261222/figure.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "mw-lattice-lift",
+  "status": "measured",
+  "summary": "Exact SA-23 MW lattice: solver slope 1.021518, discovery-inclusive cold slope 1.401260; cold <1.2 reopening gate fails",
+  "validation": null
+}

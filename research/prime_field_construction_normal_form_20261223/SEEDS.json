@@ -1,0 +1,47 @@
+{
+  "experiment_id": "CONSTRUCTION-NORMAL-FORM-BIAS-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_leads": [
+    "LEAD-ICP-construction-normal-form"
+  ],
+  "master_seed_hex": "0xC04F024B20261223",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "part_a_catalog_size": 64,
+  "part_a_test_primes": [101, 257],
+  "part_a_targets_per_cell": 4,
+  "part_a_universal_5chart_curves": [
+    {"p": 101, "stream": "A",       "hesse_mu": 30, "group_order": 84,  "prime_sub_n": 7},
+    {"p": 101, "stream": "A_prime", "hesse_mu": 32, "group_order": 84,  "prime_sub_n": 7},
+    {"p": 257, "stream": "A",       "hesse_mu": 22, "group_order": 228, "prime_sub_n": 19},
+    {"p": 257, "stream": "A_prime", "hesse_mu": 4,  "group_order": 264, "prime_sub_n": 11}
+  ],
+  "part_b_replicates_per_stream": 16,
+  "part_b_rho_walks_per_point": 8,
+  "part_b_bootstrap_iters": 64,
+  "part_b_subrho_flag_threshold": 0.48,
+  "part_b_dynamic_range_min_ratio": 16.0,
+  "part_b_min_sigma_separation": 4.0,
+  "part_b_prime_ladder_8_to_28b": [
+    {"bits":  8, "p":       251, "a": 1, "b":   4, "n":       271, "gx": 7, "gy": 75},
+    {"bits": 10, "p":      1021, "a": 1, "b":   6, "n":       991, "gx": 2, "gy": 1017},
+    {"bits": 12, "p":      4093, "a": 1, "b":  22, "n":      4049, "gx": 4, "gy": 1121},
+    {"bits": 14, "p":     16381, "a": 1, "b":  61, "n":     16361, "gx": 1, "gy": 3303},
+    {"bits": 16, "p":     65521, "a": 1, "b":  35, "n":     65761, "gx": 2, "gy": 36051},
+    {"bits": 18, "p":    262139, "a": 1, "b":  52, "n":    261439, "gx": 3, "gy": 249411},
+    {"bits": 20, "p":   1048573, "a": 1, "b":  14, "n":   1048193, "gx": 1, "gy": 1048569},
+    {"bits": 22, "p":   4194301, "a": 1, "b":  23, "n":   4190411, "gx": 1, "gy": 4194296},
+    {"bits": 24, "p":  16777213, "a": 1, "b":  11, "n":  16781357, "gx": 4, "gy": 15946371},
+    {"bits": 26, "p":  67108859, "a": 1, "b": 157, "n":  67103507, "gx": 1, "gy": 22170993},
+    {"bits": 28, "p": 268435399, "a": 1, "b":  13, "n": 268427431, "gx": 2, "gy": 50135032}
+  ],
+  "domains": {
+    "stream_a_part_a_fixtures": "0x1111C04F20261223",
+    "stream_a_prime_part_a_fixtures": "0x2222C04F20261223",
+    "stream_a_part_b_rho_walks": "0x3333C04F20261223",
+    "stream_a_prime_part_b_rho_walks": "0x4444C04F20261223",
+    "stream_a_part_b_synthetic": "0x5555C04F20261223",
+    "stream_a_prime_part_b_synthetic": "0x6666C04F20261223",
+    "bootstrap_resample_salt": "0x7777B00720261223"
+  },
+  "falsifier": "est_single_cell or est_narrow_ols_12_20 exhibits > 25% false-sub-rho rate (alpha_hat < 0.48) on true alpha >= 0.50 additive-overhead work models while est_aic_two_term_debiased achieves 0% false-sub-rho rate and 100% recovery on the planted alpha = 0.40 oracle, AND normal-form quotienting compresses 64 proposals by >= 2.5x with 0 solution-set mismatches on F_{101}, F_{257} (refuting uncalibrated narrow-window / single-cell exponent estimators and unquotiented duplicate rewritings; conversely LEAD-ICP-construction-normal-form is falsified if any intra-fiber mismatch occurs, compression < 2.5x, uncalibrated false-sub-rho <= 25%, or debiased estimator fails 0% false-sub-rho / 100% planted 0.40 recovery)."
+}

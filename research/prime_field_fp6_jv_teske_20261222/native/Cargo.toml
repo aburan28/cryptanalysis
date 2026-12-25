@@ -1,0 +1,11 @@
+[package]
+name = "fp6_jv_teske"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Zero external dependencies
+
+[profile.release]
+opt-level = 3
+lto = "thin"

@@ -1,0 +1,52 @@
+{
+  "experiment": "RHO-TAGTRACE-VS-BATCHED-20261222",
+  "lead": "LEAD-RHO-cheaper-step-primitives",
+  "master_seed": "0x2026122252484f54",
+  "n_solves_per_cell": 200,
+  "batch_widths": [1, 8, 16, 32, 64, 256],
+  "inv_weights": [10, 30],
+  "r_steps": 32,
+  "sync_interval": 8,
+  "tag_table_size": 4096,
+  "curves": [
+    {
+      "name": "p65537",
+      "p": 65537,
+      "bits": 17,
+      "a": 2,
+      "b": 25,
+      "n": 65371,
+      "gx": 2,
+      "gy": 13243,
+      "dp_bits": 4
+    },
+    {
+      "name": "p262147",
+      "p": 262147,
+      "bits": 19,
+      "a": 1,
+      "b": 6,
+      "n": 262111,
+      "gx": 2,
+      "gy": 4,
+      "dp_bits": 5
+    },
+    {
+      "name": "p1048583",
+      "p": 1048583,
+      "bits": 21,
+      "a": 2,
+      "b": 22,
+      "n": 1048799,
+      "gx": 1,
+      "gy": 1048578,
+      "dp_bits": 6
+    }
+  ],
+  "aa_control": {
+    "curve": "p262147",
+    "batch_width": 16,
+    "n_solves": 200,
+    "seed_offset": 0
+  }
+}
