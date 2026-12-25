@@ -270,6 +270,7 @@ fn check_case(e: u64, torsion_index: u8, holder_scalar: u64, g: &Point, torsion:
 mod tests {
     use super::*;
     use rand::{rngs::StdRng, SeedableRng};
+    use sha2::{Digest, Sha256};
 
     #[test]
     fn published_elligator_direct_inverse_vector() {
@@ -304,6 +305,48 @@ mod tests {
         let highest = rep_count() - BigUint::one();
         assert_eq!(inverse(&direct(&highest)), Some(highest));
         assert_eq!(direct(&rep_count()), None);
+    }
+
+    #[test]
+    fn cross_language_elligator_digest() {
+        let mut reps = vec![
+            BigUint::zero(),
+            BigUint::one(),
+            rep_count() - BigUint::one(),
+        ];
+        let mut counter = 0u32;
+        let mut rejected = 0u32;
+        while reps.len() < 131 {
+            let mut source = Sha256::new();
+            source.update(b"klepto-asa-map-v1|");
+            source.update(counter.to_be_bytes());
+            let digest = source.finalize();
+            counter += 1;
+            let mut bytes = digest.to_vec();
+            bytes[31] &= 0x3f;
+            let candidate = BigUint::from_bytes_le(&bytes);
+            if candidate < rep_count() {
+                reps.push(candidate);
+            } else {
+                rejected += 1;
+            }
+        }
+        assert_eq!(counter, 128);
+        assert_eq!(rejected, 0);
+        let mut transcript = Sha256::new();
+        for rep in reps {
+            let point = direct(&rep).expect("canonical representative maps to point");
+            assert_eq!(inverse(&Some(point.clone())), Some(rep.clone()));
+            for value in [&rep, &point.x, &point.y] {
+                let mut bytes = value.to_bytes_le();
+                bytes.resize(32, 0);
+                transcript.update(bytes);
+            }
+        }
+        assert_eq!(
+            hex::encode(transcript.finalize()),
+            "7e5e965faeefe1ca1af4fcb5e1f08a26405bb3c5ae56f6e65ef8ef52a77b3dbf"
+        );
     }
 
     #[test]
