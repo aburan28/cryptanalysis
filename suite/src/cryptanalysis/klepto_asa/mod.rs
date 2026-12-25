@@ -182,26 +182,33 @@ pub struct FullgroupSample {
     pub torsion_index: u8,
     pub representative: BigUint,
     pub attempts: u32,
+    pub scalar_draws: u32,
 }
 
-fn sample_scalar<R: RngCore>(rng: &mut R) -> BigUint {
+fn sample_scalar<R: RngCore>(rng: &mut R) -> (BigUint, u32) {
     let order = subgroup_order();
+    let mut draws = 0u32;
     loop {
+        draws = draws.checked_add(1).expect("scalar draw counter overflow");
         let mut bytes = [0u8; 32];
         rng.fill_bytes(&mut bytes);
         bytes[31] &= 0x1f;
         let candidate = BigUint::from_bytes_le(&bytes);
         if candidate < order {
-            return candidate;
+            return (candidate, draws);
         }
     }
 }
 
 fn sample_with_base<R: RngCore>(rng: &mut R, g: &Point, torsion: &Point) -> FullgroupSample {
     let mut attempts = 0u32;
+    let mut scalar_draws = 0u32;
     loop {
         attempts = attempts.checked_add(1).expect("attempt counter overflow");
-        let scalar = sample_scalar(rng);
+        let (scalar, draws) = sample_scalar(rng);
+        scalar_draws = scalar_draws
+            .checked_add(draws)
+            .expect("scalar draw counter overflow");
         let mut torsion_byte = [0u8; 1];
         rng.fill_bytes(&mut torsion_byte);
         let torsion_index = torsion_byte[0] & 7;
@@ -215,6 +222,7 @@ fn sample_with_base<R: RngCore>(rng: &mut R, g: &Point, torsion: &Point) -> Full
                 torsion_index,
                 representative,
                 attempts,
+                scalar_draws,
             };
         }
     }
@@ -332,7 +340,10 @@ mod tests {
                 multiply(&holder_scalar, &point),
                 multiply(&sample.scalar, &holder)
             );
-            println!("case={case} attempts={}", sample.attempts);
+            println!(
+                "case={case} attempts={} scalar_draws={} torsion_index={}",
+                sample.attempts, sample.scalar_draws, sample.torsion_index
+            );
         }
     }
 }

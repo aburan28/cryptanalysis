@@ -51,3 +51,14 @@ these four deterministic cases are correctness controls, not a sample for
 uniformity or timing inference. The exact Cargo.lock revision and source
 commit precede the run. No independent replicate or population claim follows
 from this extension `[pcc:unverified]`.
+
+## Ledger amendment, 2026-12-25T14:59:29Z
+
+The first sampler run passed all three Rust tests and printed inverse-point
+attempt counts `1, 2, 7, 2`. It did not print the number of scalar rejection
+draws or torsion indices, although the protocol called for retaining
+rejections. Before any rerun, the Rust source is amended to count scalar
+draws without changing the byte stream, and to print each retained torsion
+index. The rerun must preserve the four inverse attempt counts above, pass
+the same assertions, and report the additional fields. It is a replay and
+ledger repair, not an independent sample `[pcc:unverified]`.
