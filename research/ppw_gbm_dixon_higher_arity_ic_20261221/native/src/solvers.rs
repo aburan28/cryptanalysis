@@ -271,7 +271,7 @@ pub(crate) fn extract_fp_solutions_from_gb(
         }
     }
     enum_stair(0, n_vars, max_exp, [0u8; 4], &lms, &mut staircase);
-    if staircase.is_empty() || staircase.len() > 64 {
+    if staircase.is_empty() || staircase.len() > 254 {
         return Vec::new();
     }
     let s_dim = staircase.len();
@@ -698,6 +698,7 @@ pub fn ug_f4_solve(
                 }
             }
         }
+        tuples.sort();
         (inc, max_d, max_c, steps, tuples)
     });
     EliminationOutcome {
@@ -731,6 +732,7 @@ pub fn wp_f4_solve(
                 }
             }
         }
+        tuples.sort();
         (inc, max_w, max_c, steps, tuples)
     });
     EliminationOutcome {

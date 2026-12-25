@@ -31,6 +31,15 @@ impl FieldOpCounts {
     pub fn fermat_total(self, p: u64) -> u64 {
         self.adds + self.muls + self.invs * fermat_inv_muls(p)
     }
+
+    #[inline]
+    pub fn plus(self, other: Self) -> Self {
+        Self {
+            adds: self.adds + other.adds,
+            muls: self.muls + other.muls,
+            invs: self.invs + other.invs,
+        }
+    }
 }
 
 /// Exact multiplication count of binary square-and-multiply `a^(p - 2) mod p`.
@@ -44,19 +53,48 @@ pub fn fermat_inv_muls(p: u64) -> u64 {
     (bits - 1) + (ones - 1)
 }
 
-/// Execute `f` while counting every `addmod`, `submod`, `mulmod`, and `invmod` call.
+/// RAII panic-safe and nesting-safe counted execution scope.
 pub fn with_op_counting<R>(f: impl FnOnce() -> R) -> (R, FieldOpCounts) {
+    struct OpGuard {
+        was_active: bool,
+        prev_adds: u64,
+        prev_muls: u64,
+        prev_invs: u64,
+    }
+    impl Drop for OpGuard {
+        fn drop(&mut self) {
+            let cur_adds = ADDS.with(|c| c.get());
+            let cur_muls = MULS.with(|c| c.get());
+            let cur_invs = INVS.with(|c| c.get());
+            COUNTING_ACTIVE.with(|a| a.set(self.was_active));
+            if self.was_active {
+                ADDS.with(|c| c.set(self.prev_adds + cur_adds));
+                MULS.with(|c| c.set(self.prev_muls + cur_muls));
+                INVS.with(|c| c.set(self.prev_invs + cur_invs));
+            } else {
+                ADDS.with(|c| c.set(self.prev_adds));
+                MULS.with(|c| c.set(self.prev_muls));
+                INVS.with(|c| c.set(self.prev_invs));
+            }
+        }
+    }
+    let guard = OpGuard {
+        was_active: COUNTING_ACTIVE.with(|a| a.get()),
+        prev_adds: ADDS.with(|c| c.get()),
+        prev_muls: MULS.with(|c| c.get()),
+        prev_invs: INVS.with(|c| c.get()),
+    };
     COUNTING_ACTIVE.with(|a| a.set(true));
     ADDS.with(|c| c.set(0));
     MULS.with(|c| c.set(0));
     INVS.with(|c| c.set(0));
     let out = f();
-    COUNTING_ACTIVE.with(|a| a.set(false));
     let counts = FieldOpCounts {
         adds: ADDS.with(|c| c.get()),
         muls: MULS.with(|c| c.get()),
         invs: INVS.with(|c| c.get()),
     };
+    drop(guard);
     (out, counts)
 }
 
@@ -67,12 +105,9 @@ pub fn addmod(a: u64, b: u64, p: u64) -> u64 {
             ADDS.with(|c| c.set(c.get() + 1));
         }
     });
-    let s = (a % p) + (b % p);
-    if s >= p {
-        s - p
-    } else {
-        s
-    }
+    let pu = p as u128;
+    let s = ((a as u128) % pu) + ((b as u128) % pu);
+    (if s >= pu { s - pu } else { s }) as u64
 }
 
 #[inline]
@@ -97,6 +132,11 @@ pub fn negmod(a: u64, p: u64) -> u64 {
     if r == 0 {
         0
     } else {
+        COUNTING_ACTIVE.with(|act| {
+            if act.get() {
+                ADDS.with(|c| c.set(c.get() + 1));
+            }
+        });
         p - r
     }
 }
@@ -211,14 +251,14 @@ pub fn legendre_symbol(a: u64, p: u64) -> i32 {
     if r == 0 {
         return 0;
     }
-    if powmod_uncounted(r, (p - 1) / 2, p) == 1 {
+    if powmod(r, (p - 1) / 2, p) == 1 {
         1
     } else {
         -1
     }
 }
 
-/// Deterministic Tonelli-Shanks canonical square root in `[0, (p - 1) / 2]`.
+/// Deterministic Tonelli-Shanks canonical square root in `[0, (p - 1) / 2]` (counted under `with_op_counting`).
 pub fn sqrt_mod_p_det(a: u64, p: u64) -> Option<u64> {
     let r0 = a % p;
     if r0 == 0 {
@@ -228,7 +268,7 @@ pub fn sqrt_mod_p_det(a: u64, p: u64) -> Option<u64> {
         return None;
     }
     if p % 4 == 3 {
-        let r = powmod_uncounted(r0, (p + 1) / 4, p);
+        let r = powmod(r0, (p + 1) / 4, p);
         return Some(r.min(p - r));
     }
     let mut q = p - 1;
@@ -239,21 +279,21 @@ pub fn sqrt_mod_p_det(a: u64, p: u64) -> Option<u64> {
         z += 1;
     }
     let mut m = s;
-    let mut c = powmod_uncounted(z, q, p);
-    let mut t = powmod_uncounted(r0, q, p);
-    let mut r = powmod_uncounted(r0, q.div_ceil(2), p);
+    let mut c = powmod(z, q, p);
+    let mut t = powmod(r0, q, p);
+    let mut r = powmod(r0, q.div_ceil(2), p);
     while t != 1 {
         let mut i = 1u32;
-        let mut tmp = (((t as u128) * (t as u128)) % (p as u128)) as u64;
+        let mut tmp = mulmod(t, t, p);
         while tmp != 1 {
-            tmp = (((tmp as u128) * (tmp as u128)) % (p as u128)) as u64;
+            tmp = mulmod(tmp, tmp, p);
             i += 1;
         }
-        let b = powmod_uncounted(c, 1u64 << (m - i - 1), p);
+        let b = powmod(c, 1u64 << (m - i - 1), p);
         m = i;
-        c = (((b as u128) * (b as u128)) % (p as u128)) as u64;
-        t = (((t as u128) * (c as u128)) % (p as u128)) as u64;
-        r = (((r as u128) * (b as u128)) % (p as u128)) as u64;
+        c = mulmod(b, b, p);
+        t = mulmod(t, c, p);
+        r = mulmod(r, b, p);
     }
     Some(r.min(p - r))
 }
@@ -605,12 +645,9 @@ fn count_points_qr_bitset(p: u64, a: u64, b: u64) -> u64 {
 }
 
 impl CertifiedOrdinaryCurveFp {
-    pub fn new(p: u64, a_in: u64, b_in: u64) -> Result<Self, String> {
+    fn build_from_verified_card(p: u64, a_in: u64, b_in: u64, n: u64) -> Result<Self, String> {
         if !is_prime_u64(p) || p <= 3 {
             return Err(format!("p={p} must be a prime > 3"));
-        }
-        if p > 2_000_000 {
-            return Err(format!("p={p} exceeds QR point-count cap 2,000,000"));
         }
         let a = a_in % p;
         let b = b_in % p;
@@ -630,19 +667,19 @@ impl CertifiedOrdinaryCurveFp {
                 "excluded curve 2- or 3-isogenous to j in {{0, 1728}} (j={j_inv} mod {p})"
             ));
         }
-        let n = count_points_qr_bitset(p, a, b);
         if !is_prime_u64(n) {
             return Err(format!("group order n={n} is not prime"));
         }
         if n == p {
             return Err(format!("excluded anomalous curve n == p == {p}"));
         }
-        let trace = (p as i64) + 1 - (n as i64);
-        if trace == 0 || trace.unsigned_abs().is_multiple_of(p) {
+        let trace_i128 = (p as i128) + 1 - (n as i128);
+        let trace = trace_i128 as i64;
+        if trace_i128 == 0 || trace_i128.unsigned_abs().is_multiple_of(p as u128) {
             return Err(format!("excluded supersingular curve t={trace} mod {p}"));
         }
         let four_p = 4u128 * (p as u128);
-        let t2 = (trace as i128 * trace as i128) as u128;
+        let t2 = (trace_i128 * trace_i128) as u128;
         if t2 >= four_p {
             return Err("Hasse bound violated".to_string());
         }
@@ -654,7 +691,7 @@ impl CertifiedOrdinaryCurveFp {
                 "excluded curve Tate F_p-isogenous to j in {{0, 1728}} (4p - t^2 = {d_pos})"
             ));
         }
-        let max_k = 25u32.min((n - 2) as u32);
+        let max_k = 25u32.min((n - 2).min(25) as u32);
         let mut acc = 1u64;
         for k in 1..=max_k {
             acc = (((acc as u128) * ((p % n) as u128)) % (n as u128)) as u64;
@@ -683,6 +720,47 @@ impl CertifiedOrdinaryCurveFp {
             j_invariant: j_inv,
             safety_witness,
         })
+    }
+
+    pub fn new(p: u64, a_in: u64, b_in: u64) -> Result<Self, String> {
+        if !is_prime_u64(p) || p <= 3 {
+            return Err(format!("p={p} must be a prime > 3"));
+        }
+        if p > 2_000_000 {
+            return Err(format!(
+                "p={p} exceeds toy QR census cap; use from_hasse_verified_order for M31/large primes"
+            ));
+        }
+        let n = count_points_qr_bitset(p, a_in % p, b_in % p);
+        Self::build_from_verified_card(p, a_in, b_in, n)
+    }
+
+    /// Admit M31 (`p = 2147483647`) and arbitrary 60-bit strictly ordinary prime-order curves in
+    /// `O(log n)` operations via Hasse-interval prime-order uniqueness (`[n]G == O` and `2*n > p + 1 + ceil(2*sqrt(p))`)
+    /// without any `0..p` census or QR bitset!
+    pub fn from_hasse_verified_order(
+        p: u64,
+        a_in: u64,
+        b_in: u64,
+        n: u64,
+        gen_g: (u64, u64),
+    ) -> Result<Self, String> {
+        let curve = Self::build_from_verified_card(p, a_in, b_in, n)?;
+        if !curve.on_curve(Some(gen_g)) || (gen_g.1 % p) == 0 {
+            return Err("generator G must be a non-2-torsion affine point on E".to_string());
+        }
+        let mut two_sqrt_p_ceil = ((4u128 * (p as u128)) as f64).sqrt() as u128;
+        while two_sqrt_p_ceil * two_sqrt_p_ceil < 4u128 * (p as u128) {
+            two_sqrt_p_ceil += 1;
+        }
+        let hasse_upper = (p as u128) + 1 + two_sqrt_p_ceil;
+        if 2u128 * (n as u128) <= hasse_upper {
+            return Err("2*n must exceed Hasse upper bound for k=1 uniqueness".to_string());
+        }
+        if curve.scalar_mul(Some(gen_g), n).is_some() {
+            return Err("[n]G != O: supplied n is not the order of G".to_string());
+        }
+        Ok(curve)
     }
 
     pub fn assert_pure_ic_fb_bound(&self, b_size: usize) {
@@ -719,26 +797,30 @@ impl CertifiedOrdinaryCurveFp {
     }
 
     pub fn add(&self, p1: AffinePoint, p2: AffinePoint) -> AffinePoint {
-        let (Some((x1, y1)), Some((x2, y2))) = (p1, p2) else {
+        let (Some((x1_in, y1_in)), Some((x2_in, y2_in))) = (p1, p2) else {
             return p1.or(p2);
         };
         let p = self.p;
+        let x1 = x1_in % p;
+        let y1 = y1_in % p;
+        let x2 = x2_in % p;
+        let y2 = y2_in % p;
         if x1 == x2 {
-            if (y1 + y2).is_multiple_of(p) {
+            if ((y1 as u128) + (y2 as u128)).is_multiple_of(p as u128) || y1 == 0 {
                 return None;
             }
-            let num = (3 * ((x1 * x1) % p) + self.a) % p;
-            let den = powmod_uncounted((2 * y1) % p, p - 2, p);
-            let lam = (((num as u128) * (den as u128)) % (p as u128)) as u64;
-            let x3 = (lam * lam + 2 * p - (x1 + x2) % p) % p;
-            let y3 = (lam * ((x1 + p - x3) % p) + p - y1) % p;
+            let num = addmod(mulmod(3 % p, mulmod(x1, x1, p), p), self.a, p);
+            let den = invmod(addmod(y1, y1, p), p);
+            let lam = mulmod(num, den, p);
+            let x3 = submod(submod(mulmod(lam, lam, p), x1, p), x2, p);
+            let y3 = submod(mulmod(lam, submod(x1, x3, p), p), y1, p);
             Some((x3, y3))
         } else {
-            let num = (y2 + p - y1) % p;
-            let den = powmod_uncounted((x2 + p - x1) % p, p - 2, p);
-            let lam = (((num as u128) * (den as u128)) % (p as u128)) as u64;
-            let x3 = (lam * lam + 2 * p - (x1 + x2) % p) % p;
-            let y3 = (lam * ((x1 + p - x3) % p) + p - y1) % p;
+            let num = submod(y2, y1, p);
+            let den = invmod(submod(x2, x1, p), p);
+            let lam = mulmod(num, den, p);
+            let x3 = submod(submod(mulmod(lam, lam, p), x1, p), x2, p);
+            let y3 = submod(mulmod(lam, submod(x1, x3, p), p), y1, p);
             Some((x3, y3))
         }
     }

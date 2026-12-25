@@ -3,13 +3,13 @@
 
   <!-- Header -->
   <rect x="24" y="20" width="1152" height="84" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="48" y="54" fill="#f8fafc" font-size="21" font-weight="700">PPW-GBM &amp; (3,2,1)-Cayley–Dixon Higher-Arity (m = 4, 5) Pure Index Calculus</text>
-  <text x="48" y="82" fill="#94a3b8" font-size="13.5">Strictly Ordinary Prime-Field Curves (j != 0, 1728) • Zero BSGS / Rho / MITM • 10 Kernel-Checked Lean 4 Theorems (0 sorry) • 8/8 Cold [x]G == Q Solves</text>
+  <text x="48" y="54" fill="#f8fafc" font-size="20.5" font-weight="700">PPW-GBM &amp; (3,2,1)-Cayley–Dixon Higher-Arity (m = 4, 5) Pure Index Calculus</text>
+  <text x="48" y="82" fill="#94a3b8" font-size="13.0">Strictly Ordinary Prime-Field Curves (incl. M31 p = 2^31 - 1, j != 0, 1728) • 12 Lean 4 Lemmas (0 sorry) • 8/8 Full-Cold [x]G == Q Solves</text>
 
-  <!-- Panel A: m = 4 (S_5) Elimination Scaling on E/F_7681 -->
+  <!-- Panel A: Like-for-Like UNSAT m = 4 (S_5) Elimination Scaling on E/F_7681 -->
   <rect x="24" y="122" width="564" height="296" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="44" y="152" fill="#38bdf8" font-size="15.5" font-weight="700">Panel A — m = 4 (S_5) Elimination Ops on E/F_7681 (log10 F_p ops)</text>
-  <text x="44" y="172" fill="#94a3b8" font-size="12">PPW-GBM cuts B = 16 by 6.58x UNSAT / 9.09x SAT and B = 20 by 6.03x UNSAT / 10.37x SAT vs UG-F4</text>
+  <text x="44" y="152" fill="#38bdf8" font-size="15.2" font-weight="700">Panel A — Like-for-Like UNSAT m = 4 (S_5) Ops on E/F_7681 (log10 ops)</text>
+  <text x="44" y="172" fill="#94a3b8" font-size="11.8">All 3 series plot UNSAT unit-inv ops • PPW-GBM: 1.59x (B=6) to 6.58x (B=16) vs UG-F4 (10.37x SAT at B=20)</text>
 
   <!-- Axes Panel A -->
   <line x1="84" y1="368" x2="554" y2="368" stroke="#475569" stroke-width="1.5"/>
@@ -31,150 +31,149 @@
   <text x="446" y="388" fill="#cbd5e1" font-size="11.5">B=16</text>
   <text x="518" y="388" fill="#cbd5e1" font-size="11.5">B=20</text>
 
-  <!-- UG-F4 SAT curve (red/orange): log10 = 3.38, 4.23, 5.06, 5.90, 6.67, 7.23, 8.09 -->
-  <polyline fill="none" stroke="#f87171" stroke-width="2.5" points="108,328 178,304 248,280 318,256 388,234 458,218 530,193"/>
-  <!-- Cayley-Dixon-4 curve (amber dashed): log10 = 3.29, 4.57, 5.51, 6.28, 6.97, 7.51 -->
-  <polyline fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6,4" points="108,331 178,294 248,267 318,245 388,225 458,210"/>
-  <!-- PPW-GBM SAT/UNSAT curve (emerald): log10 = 2.30, 3.55, 4.54, 5.28, 5.83, 6.27, 7.08 -->
-  <polyline fill="none" stroke="#34d399" stroke-width="3" points="108,359 178,323 248,295 318,274 388,258 458,245 530,222"/>
+  <!-- UG-F4 UNSAT curve (coral): 324, 11230, 101291, 499703, 2387138, 12159360, 72009738 -->
+  <polyline fill="none" stroke="#f87171" stroke-width="2.5" points="108,353 178,309 248,282 318,262 388,242 458,222 530,200"/>
+  <!-- Cayley-Dixon-4 UNSAT curve (amber dashed): 2543, 41324, 340796, 1959023, 9570716, 33043839 -->
+  <polyline fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6,4" points="108,328 178,293 248,267 318,245 388,225 458,210"/>
+  <!-- PPW-GBM UNSAT curve (emerald): 204, 3588, 34665, 191634, 670529, 1849177, 11936240 -->
+  <polyline fill="none" stroke="#34d399" stroke-width="3" points="108,359 178,324 248,295 318,274 388,258 458,246 530,222"/>
 
-  <circle cx="458" cy="218" r="4" fill="#f87171"/>
-  <circle cx="458" cy="245" r="4.5" fill="#34d399"/>
-  <circle cx="530" cy="193" r="4" fill="#f87171"/>
+  <circle cx="458" cy="222" r="4" fill="#f87171"/>
+  <circle cx="458" cy="246" r="4.5" fill="#34d399"/>
+  <circle cx="530" cy="200" r="4" fill="#f87171"/>
   <circle cx="530" cy="222" r="4.5" fill="#34d399"/>
-  <text x="466" y="253" fill="#34d399" font-size="11" font-weight="700">9.09x</text>
-  <text x="488" y="236" fill="#34d399" font-size="11" font-weight="700">10.37x</text>
+  <text x="466" y="254" fill="#34d399" font-size="11" font-weight="700">6.58x U</text>
+  <text x="486" y="236" fill="#34d399" font-size="11" font-weight="700">6.03x U</text>
 
   <!-- Legend Panel A -->
-  <line x1="94" y1="405" x2="116" y2="405" stroke="#f87171" stroke-width="2.5"/>
-  <text x="122" y="409" fill="#cbd5e1" font-size="11">UG-F4 (unweighted)</text>
-  <line x1="252" y1="405" x2="274" y2="405" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6,4"/>
-  <text x="280" y="409" fill="#cbd5e1" font-size="11">Cayley-Dixon-4 (3-eq Bezout)</text>
-  <line x1="454" y1="405" x2="476" y2="405" stroke="#34d399" stroke-width="3"/>
-  <text x="482" y="409" fill="#34d399" font-size="11" font-weight="700">PPW-GBM</text>
+  <line x1="76" y1="405" x2="98" y2="405" stroke="#f87171" stroke-width="2.5"/>
+  <text x="104" y="409" fill="#cbd5e1" font-size="11">UG-F4 UNSAT</text>
+  <line x1="224" y1="405" x2="246" y2="405" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="252" y="409" fill="#cbd5e1" font-size="11">Cayley-Dixon-4 UNSAT</text>
+  <line x1="418" y1="405" x2="440" y2="405" stroke="#34d399" stroke-width="3"/>
+  <text x="446" y="409" fill="#34d399" font-size="11" font-weight="700">PPW-GBM UNSAT</text>
 
   <!-- Panel B: m = 5 (S_6, 5-Summand) Elimination Collapse -->
   <rect x="612" y="122" width="564" height="296" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="632" y="152" fill="#a78bfa" font-size="15.5" font-weight="700">Panel B — m = 5 (S_6, 5-Summand) UNSAT Elimination on E/F_7681</text>
-  <text x="632" y="172" fill="#94a3b8" font-size="12">Weights (4,3,2,1): W_max(5, B) = 2B - 7 • Up to 7.08x cold reduction (85.70M -&gt; 12.10M ops at B = 14)</text>
+  <text x="632" y="152" fill="#a78bfa" font-size="15.2" font-weight="700">Panel B — m = 5 (S_6, 5-Summand) UNSAT Elimination on E/F_7681</text>
+  <text x="632" y="172" fill="#94a3b8" font-size="11.8">Weights (4,3,2,1): W_max(5,B) = 2B - 7 (B &gt;= 10) • 4.36x–7.08x UNSAT reduction (5.25x wall at B=14)</text>
 
-  <!-- Grouped horizontal bars for m = 5 B = 8, 10, 12, 14 -->
   <text x="634" y="212" fill="#e2e8f0" font-size="12" font-weight="600">B = 8</text>
   <rect x="692" y="198" width="160" height="12" rx="3" fill="#f87171"/>
-  <text x="860" y="209" fill="#fca5a5" font-size="11">UG-F4: 11,377 ops</text>
+  <text x="860" y="209" fill="#fca5a5" font-size="11">UG-F4: 11,377 ops (484us)</text>
   <rect x="692" y="213" width="37" height="12" rx="3" fill="#34d399"/>
-  <text x="737" y="224" fill="#6ee7b7" font-size="11" font-weight="700">PPW-GBM: 2,604 ops (4.37x)</text>
+  <text x="737" y="224" fill="#6ee7b7" font-size="11" font-weight="700">PPW-GBM: 2,608 ops (96us, 4.36x ops / 5.0x wall)</text>
 
   <text x="634" y="262" fill="#e2e8f0" font-size="12" font-weight="600">B = 10</text>
   <rect x="692" y="248" width="230" height="12" rx="3" fill="#f87171"/>
-  <text x="930" y="259" fill="#fca5a5" font-size="11">UG-F4: 865.7k ops</text>
+  <text x="930" y="259" fill="#fca5a5" font-size="11">UG-F4: 865.7k ops (16.6ms)</text>
   <rect x="692" y="263" width="43" height="12" rx="3" fill="#34d399"/>
-  <text x="743" y="274" fill="#6ee7b7" font-size="11" font-weight="700">PPW-GBM: 159.6k ops (5.43x)</text>
+  <text x="743" y="274" fill="#6ee7b7" font-size="11" font-weight="700">PPW-GBM: 159.6k ops (5.43x UNSAT / 5.43x SAT)</text>
 
   <text x="634" y="312" fill="#e2e8f0" font-size="12" font-weight="600">B = 12</text>
   <rect x="692" y="298" width="290" height="12" rx="3" fill="#f87171"/>
-  <text x="990" y="309" fill="#fca5a5" font-size="11">UG-F4: 8.88M ops</text>
+  <text x="990" y="309" fill="#fca5a5" font-size="11">UG-F4: 8.88M ops (120.8ms)</text>
   <rect x="692" y="313" width="63" height="12" rx="3" fill="#34d399"/>
-  <text x="763" y="324" fill="#6ee7b7" font-size="11" font-weight="700">PPW-GBM: 1.94M ops (4.59x UNSAT / 5.82x SAT)</text>
+  <text x="763" y="324" fill="#6ee7b7" font-size="11" font-weight="700">PPW-GBM: 1.94M ops (4.59x U / 5.82x S; WP-F4: 1.71M U)</text>
 
   <text x="634" y="362" fill="#e2e8f0" font-size="12" font-weight="600">B = 14</text>
   <rect x="692" y="348" width="350" height="12" rx="3" fill="#f87171"/>
   <text x="1048" y="359" fill="#fca5a5" font-size="11">UG-F4: 85.70M</text>
   <rect x="692" y="363" width="50" height="12" rx="3" fill="#34d399"/>
-  <text x="750" y="374" fill="#6ee7b7" font-size="11" font-weight="700">PPW-GBM: 12.10M ops (7.08x speedup, -73.6M ops/trial)</text>
+  <text x="750" y="374" fill="#6ee7b7" font-size="11" font-weight="700">PPW-GBM: 12.10M ops (7.08x ops / 5.25x wall: 1.26s -&gt; 0.24s)</text>
 
-  <!-- Panel C: Pigeonhole Monic Anchor & Exact C(B-2, 3) Weighted Bezout Table -->
+  <!-- Panel C: Constructive Top-Form Regular Sequence & Multi-Probe Cayley-Dixon Table -->
   <rect x="24" y="436" width="564" height="300" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="44" y="466" fill="#fbbf24" font-size="15.5" font-weight="700">Panel C — Pigeonhole Monic Anchors &amp; Exact C(B-2, 3) Bezout Law</text>
-  <text x="44" y="486" fill="#94a3b8" font-size="12">Lean 4 Theorems 6–10: Zero roots at P(3,2,1)_inf • W_max(4,B) = 1.5B - 3 vs Macaulay 3B + 5</text>
+  <text x="44" y="466" fill="#fbbf24" font-size="15.2" font-weight="700">Panel C — Top-Form Regular Sequence &amp; Multi-Probe Dixon Degrees</text>
+  <text x="44" y="486" fill="#94a3b8" font-size="11.6">P_top = z^h(z+V), H_top = zK(z) -&gt; (X,V,U)=(0,0,0) • 5-Probe + Holdout Actual deg(elim_u2)</text>
 
   <rect x="44" y="502" width="524" height="28" rx="4" fill="#334155"/>
   <text x="58" y="520" fill="#f8fafc" font-size="11.5" font-weight="700">B</text>
   <text x="105" y="520" fill="#f8fafc" font-size="11.5" font-weight="700">u1 Anchor</text>
   <text x="200" y="520" fill="#f8fafc" font-size="11.5" font-weight="700">C(B-2, 3)</text>
-  <text x="285" y="520" fill="#f8fafc" font-size="11.5" font-weight="700">Dixon (rk, deg)</text>
-  <text x="405" y="520" fill="#f8fafc" font-size="11.5" font-weight="700">PPW W_max</text>
-  <text x="495" y="520" fill="#f8fafc" font-size="11.5" font-weight="700">S_5 Mac LB</text>
+  <text x="282" y="520" fill="#f8fafc" font-size="11.5" font-weight="700">Actual Dixon (rk, deg)</text>
+  <text x="420" y="520" fill="#f8fafc" font-size="11.5" font-weight="700">PPW W_max</text>
+  <text x="500" y="520" fill="#f8fafc" font-size="11.5" font-weight="700">S_5 Mac LB</text>
 
   <text x="58" y="550" fill="#e2e8f0" font-size="12">6</text>
   <text x="105" y="550" fill="#38bdf8" font-size="12">R0~ : u1^1</text>
   <text x="212" y="550" fill="#fbbf24" font-size="12" font-weight="700">4</text>
-  <text x="295" y="550" fill="#34d399" font-size="12">2x2, deg 4 (exact)</text>
-  <text x="430" y="550" fill="#34d399" font-size="12" font-weight="700">4</text>
-  <text x="515" y="550" fill="#f87171" font-size="12">23</text>
+  <text x="290" y="550" fill="#34d399" font-size="12">2x2, deg 4 (GB=4)</text>
+  <text x="442" y="550" fill="#34d399" font-size="12" font-weight="700">4</text>
+  <text x="518" y="550" fill="#f87171" font-size="12">23</text>
 
   <text x="58" y="578" fill="#e2e8f0" font-size="12">8</text>
   <text x="105" y="578" fill="#38bdf8" font-size="12">R2  : u1^2</text>
   <text x="208" y="578" fill="#fbbf24" font-size="12" font-weight="700">20</text>
-  <text x="295" y="578" fill="#34d399" font-size="12">6x6, deg 20 (exact)</text>
-  <text x="430" y="578" fill="#34d399" font-size="12" font-weight="700">8</text>
-  <text x="515" y="578" fill="#f87171" font-size="12">29</text>
+  <text x="290" y="578" fill="#34d399" font-size="12">6x6, deg 20 (GB=20)</text>
+  <text x="442" y="578" fill="#34d399" font-size="12" font-weight="700">8</text>
+  <text x="518" y="578" fill="#f87171" font-size="12">29</text>
 
   <text x="54" y="606" fill="#e2e8f0" font-size="12">10</text>
   <text x="105" y="606" fill="#38bdf8" font-size="12">R3  : u1^2</text>
   <text x="208" y="606" fill="#fbbf24" font-size="12" font-weight="700">56</text>
-  <text x="290" y="606" fill="#34d399" font-size="12">10x10, deg 56 (exact)</text>
-  <text x="426" y="606" fill="#34d399" font-size="12" font-weight="700">12</text>
-  <text x="515" y="606" fill="#f87171" font-size="12">35</text>
+  <text x="286" y="606" fill="#34d399" font-size="12">10x10, deg 56 (GB=56)</text>
+  <text x="438" y="606" fill="#34d399" font-size="12" font-weight="700">12</text>
+  <text x="518" y="606" fill="#f87171" font-size="12">35</text>
 
   <text x="54" y="634" fill="#e2e8f0" font-size="12">12</text>
   <text x="105" y="634" fill="#38bdf8" font-size="12">R0~ : u1^3</text>
   <text x="204" y="634" fill="#fbbf24" font-size="12" font-weight="700">120</text>
   <text x="290" y="634" fill="#cbd5e1" font-size="12">17x17, deg 121 (+1)</text>
-  <text x="426" y="634" fill="#34d399" font-size="12" font-weight="700">15</text>
-  <text x="515" y="634" fill="#f87171" font-size="12">41</text>
+  <text x="438" y="634" fill="#34d399" font-size="12" font-weight="700">15</text>
+  <text x="518" y="634" fill="#f87171" font-size="12">41</text>
 
   <text x="54" y="662" fill="#e2e8f0" font-size="12">14</text>
   <text x="105" y="662" fill="#38bdf8" font-size="12">R2  : u1^4</text>
   <text x="204" y="662" fill="#fbbf24" font-size="12" font-weight="700">220</text>
   <text x="290" y="662" fill="#cbd5e1" font-size="12">27x27, deg 222 (+2)</text>
-  <text x="426" y="662" fill="#34d399" font-size="12" font-weight="700">18</text>
-  <text x="515" y="662" fill="#f87171" font-size="12">47</text>
+  <text x="438" y="662" fill="#34d399" font-size="12" font-weight="700">18</text>
+  <text x="518" y="662" fill="#f87171" font-size="12">47</text>
 
   <text x="54" y="690" fill="#e2e8f0" font-size="12">16</text>
   <text x="105" y="690" fill="#38bdf8" font-size="12">R3  : u1^4</text>
   <text x="204" y="690" fill="#fbbf24" font-size="12" font-weight="700">364</text>
   <text x="286" y="690" fill="#34d399" font-size="12">35x35, deg 364 (exact)</text>
-  <text x="426" y="690" fill="#34d399" font-size="12" font-weight="700">21</text>
-  <text x="515" y="690" fill="#f87171" font-size="12">53</text>
+  <text x="438" y="690" fill="#34d399" font-size="12" font-weight="700">21</text>
+  <text x="518" y="690" fill="#f87171" font-size="12">53</text>
 
   <text x="54" y="718" fill="#e2e8f0" font-size="12">20</text>
   <text x="105" y="718" fill="#38bdf8" font-size="12">R2  : u1^6</text>
   <text x="204" y="718" fill="#fbbf24" font-size="12" font-weight="700">816</text>
   <text x="295" y="718" fill="#94a3b8" font-size="12">(PPW-GBM: 648 pivs)</text>
-  <text x="426" y="718" fill="#34d399" font-size="12" font-weight="700">27</text>
-  <text x="515" y="718" fill="#f87171" font-size="12">65</text>
+  <text x="438" y="718" fill="#34d399" font-size="12" font-weight="700">27</text>
+  <text x="518" y="718" fill="#f87171" font-size="12">65</text>
 
-  <!-- Panel D: Paired Cold End-to-End [x]G == Q Pure-IC ECDLP Solves -->
+  <!-- Panel D: Paired Full-Cold End-to-End [x]G == Q Pure-IC ECDLP Solves -->
   <rect x="612" y="436" width="564" height="300" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="632" y="466" fill="#34d399" font-size="15.5" font-weight="700">Panel D — Paired Cold End-to-End [x]G == Q Pure-IC Solves (8/8 Verified)</text>
-  <text x="632" y="486" fill="#94a3b8" font-size="12">Free Abel–Jacobi Principal-Divisor Row + PPW-GBM vs UG-F4 + Z/nZ LA (|B| &lt; 0.48 sqrt(n))</text>
+  <text x="632" y="466" fill="#34d399" font-size="15.2" font-weight="700">Panel D — Full-Cold End-to-End [x]G == Q Solves (8/8 Verified)</text>
+  <text x="632" y="486" fill="#94a3b8" font-size="11.6">Complete Cold Ops (Base+Walk+Sys+Elim+LA+Verify) • Identical Stream Hash • Wall-Clock</text>
 
   <!-- Card 1 -->
   <rect x="632" y="504" width="252" height="100" rx="8" fill="#0f172a" stroke="#334155"/>
-  <text x="646" y="526" fill="#38bdf8" font-size="12.5" font-weight="700">m = 4 (S_5) • E/F_1031 (n=1061, B=10)</text>
-  <text x="646" y="548" fill="#cbd5e1" font-size="11.5">UG-F4: 7.54M  -&gt;  PPW-GBM: 2.82M Fermat</text>
-  <text x="646" y="570" fill="#34d399" font-size="13" font-weight="700">2.68x Cold Speedup • x = 719 PASS</text>
-  <text x="646" y="590" fill="#94a3b8" font-size="11">70 trials • 13 relations • j = 847</text>
+  <text x="646" y="526" fill="#38bdf8" font-size="12.2" font-weight="700">m = 4 (S_5) • E/F_1031 (n=1061, B=10)</text>
+  <text x="646" y="548" fill="#cbd5e1" font-size="11.2">UG: 7.61M (73ms) -&gt; PPW: 2.89M (48ms)</text>
+  <text x="646" y="570" fill="#34d399" font-size="12.5" font-weight="700">2.63x TotalCold (1.52x Wall) • x=719</text>
+  <text x="646" y="590" fill="#94a3b8" font-size="10.8">70 trials • 13 rels • LA=884 • PASS</text>
 
   <!-- Card 2 -->
   <rect x="904" y="504" width="252" height="100" rx="8" fill="#0f172a" stroke="#334155"/>
-  <text x="918" y="526" fill="#38bdf8" font-size="12.5" font-weight="700">m = 4 (S_5) • E/F_2017 (n=2027, B=14)</text>
-  <text x="918" y="548" fill="#cbd5e1" font-size="11.5">UG-F4: 109.5M -&gt; PPW-GBM: 37.8M Fermat</text>
-  <text x="918" y="570" fill="#34d399" font-size="13" font-weight="700">2.90x Cold Speedup • x = 1387 PASS</text>
-  <text x="918" y="590" fill="#94a3b8" font-size="11">33 trials • 20 relations • j = 1400</text>
+  <text x="918" y="526" fill="#38bdf8" font-size="12.2" font-weight="700">m = 4 (S_5) • E/F_2017 (n=2027, B=14)</text>
+  <text x="918" y="548" fill="#cbd5e1" font-size="11.2">UG: 109.7M (1.12s) -&gt; PPW: 37.9M (0.62s)</text>
+  <text x="918" y="570" fill="#34d399" font-size="12.5" font-weight="700">2.89x TotalCold (1.80x Wall) • x=1387</text>
+  <text x="918" y="590" fill="#94a3b8" font-size="10.8">33 trials • 20 rels • LA=8,502 • PASS</text>
 
   <!-- Card 3 -->
   <rect x="632" y="618" width="252" height="100" rx="8" fill="#0f172a" stroke="#4c1d95"/>
-  <text x="646" y="640" fill="#a78bfa" font-size="12.5" font-weight="700">m = 5 (S_6) • E/F_1031 (n=1061, B=10)</text>
-  <text x="646" y="662" fill="#cbd5e1" font-size="11.5">UG-F4: 76.30M -&gt; PPW-GBM: 15.32M Fermat</text>
-  <text x="646" y="684" fill="#34d399" font-size="13" font-weight="700">4.98x Cold Speedup • x = 883 PASS</text>
-  <text x="646" y="704" fill="#94a3b8" font-size="11">87 trials • 18 relations • 5-summand Pure-IC</text>
+  <text x="646" y="640" fill="#a78bfa" font-size="12.2" font-weight="700">m = 5 (S_6) • E/F_1031 (n=1061, B=10)</text>
+  <text x="646" y="662" fill="#cbd5e1" font-size="11.2">UG: 76.39M (0.71s) -&gt; PPW: 15.41M (0.30s)</text>
+  <text x="646" y="684" fill="#34d399" font-size="12.5" font-weight="700">4.96x TotalCold (2.39x Wall) • x=883</text>
+  <text x="646" y="704" fill="#94a3b8" font-size="10.8">87 trials • 18 rels • LA=15,329 • PASS</text>
 
   <!-- Card 4 -->
   <rect x="904" y="618" width="252" height="100" rx="8" fill="#0f172a" stroke="#4c1d95"/>
-  <text x="918" y="640" fill="#a78bfa" font-size="12.5" font-weight="700">m = 5 (S_6) • E/F_2017 (n=2027, B=12)</text>
-  <text x="918" y="662" fill="#cbd5e1" font-size="11.5">UG-F4: 492.4M -&gt; PPW-GBM: 122.6M Fermat</text>
-  <text x="918" y="684" fill="#34d399" font-size="13" font-weight="700">4.02x Cold Speedup • x = 1511 PASS</text>
-  <text x="918" y="704" fill="#94a3b8" font-size="11">49 trials • 24 relations • -369.8M Fermat ops</text>
+  <text x="918" y="640" fill="#a78bfa" font-size="12.2" font-weight="700">m = 5 (S_6) • E/F_2017 (n=2027, B=12)</text>
+  <text x="918" y="662" fill="#cbd5e1" font-size="11.2">UG: 492.5M (4.72s) -&gt; PPW: 122.7M (2.22s)</text>
+  <text x="918" y="684" fill="#34d399" font-size="12.5" font-weight="700">4.01x TotalCold (2.13x Wall) • x=1511</text>
+  <text x="918" y="704" fill="#94a3b8" font-size="10.8">49 trials • 24 rels • LA=35,029 • PASS</text>
 </svg>

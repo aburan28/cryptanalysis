@@ -1,11 +1,25 @@
 /-
   Pole-Deficit Weighted Quasihomogeneous Elimination (`PPW-GBM`) and
-  `(3, 2, 1)`-Weighted Cayley–Dixon Bézoutian Formalization for `m >= 4` Pure-IC.
+  `(3, 2, 1)`-Weighted Cayley–Dixon Higher-Arity (`m >= 4`) Pure-IC:
+  Ring-identity and arithmetic/recurrence sanity lemmas (`import Lean`, zero external dependencies).
 
-  Build note: This module uses `import Lean` under `leanprover/lean4:v4.35.0-rc4`
-  with the workspace `mathlib` pin (`021c46bdd042f67b538b9f9871d556a93713a9a9`)
-  so all ten algebraic lemmas compile natively in seconds via `Lean.Grind.CommRing`
-  and `omega` with zero `sorry` and zero `Pi` instance shadowing.
+  Scope note:
+  - Lemmas 1–7 machine-check exact commutative-ring identities (`Lean.Grind.CommRing`)
+    for `m = 4` target-point cancellation, `m = 4` and `m = 5` `v_0 | c_0(w)` boundary
+    factorizations, `3 x 3` Cayley–Dixon determinant row-vanishing, trivariate linear
+    maximal-ideal substitution, the `(X = 0, U = 0)` and `(X = 0, V = 0)` factorizations
+    of the actual `RR-Padé-4` top monic divisor `K(z) = z^3 + (2V - U^2)z^2 + (V^2 - 2XU)z - X^2`
+    used in the constructive regular-sequence proof of `dim A_3 = C(B - 2, 3)`, and the
+    explicit `B = 6` top-form collapse `(U^2 - V = 0, -2 y_R X = 0, U^4 - 3 V U^2 + V^2 + 2 X U = 0)
+    => U^4 = 0` (showing why the actual `RR-Padé-4` top forms avoid the `(1, 1, 1)` root of
+    generic anchor counterexamples).
+  - Lemmas 8–12 machine-check closed-form integer recurrence and divisibility properties
+    (`omega` / `decide`) for the `(3, 2, 1)` weight sequence `(B - 4, B - 3, B - 2, B)`,
+    unique `3`-divisibility among three consecutive integers, even-`B` `2`-divisibility,
+    `6 | (B - 4)(B - 3)(B - 2)` (`C(B - 2, 3) = 4..816`), and the inequality `2 * W_max < Ordered Macaulay`
+    for `even B >= 10`.
+  - Audited via `tools/lean/AuditHeckeAxioms.lean` (`0` `sorry`, `0` user/trusted axioms;
+    only Lean kernel axioms `[propext, Classical.choice, Quot.sound]` appear).
 -/
 import Lean
 
@@ -15,7 +29,7 @@ section AlgebraicIdentities
 
 variable {K : Type} [Lean.Grind.CommRing K]
 
-/-- Theorem 1 (`m = 4` `z^0` Target-Point Cancellation):
+/-- Lemma 1 (`m = 4` `z^0` Target-Point Cancellation):
     For `U_w(z) = -y_R * v_0 + u_1 * z + u_2 * z^2` and `V_w(z) = v_0 + z`,
     evaluating `U_w(0)^2 - f(x_R) * V_w(0)^2` on `y_R^2 = f(x_R)` vanishes
     identically, proving `z | (U_w(z)^2 - f(z + x_R) * V_w(z)^2)`. -/
@@ -25,22 +39,18 @@ theorem m4_witness_norm_vanishes_at_neg_target
     (-yR * v0) ^ 2 - f0 * v0 ^ 2 = 0 := by
   grind
 
-/-- Theorem 2 (`m = 4` Boundary Factor `v_0 | c_0(w)`):
-    In the shifted degree-4 monic witness norm `-z * N_tilde_w(z) = U_w(z)^2 - f(z + x_R) V_w(z)^2`
-    with `f(z + x_R) = z^3 + a2 * z^2 + a1 * z + yR^2`, the `z^1` coefficient of
-    `f(z + x_R) V_w(z)^2 - U_w(z)^2` equals `v0 * (a1 * v0 + 2 * yR^2 + 2 * yR * u1)`,
-    which is identically divisible by the chart-boundary variable `v0`. -/
+/-- Lemma 2 (`m = 4` Boundary Factor `v_0 | c_0(w)`):
+    In `-z * N_tilde_w(z) = U_w(z)^2 - f(z + x_R) V_w(z)^2`, the `z^1` coefficient of
+    `f(z + x_R) V_w(z)^2 - U_w(z)^2` equals `v0 * (a1 * v0 + 2 * yR^2 + 2 * yR * u1)`. -/
 theorem m4_witness_norm_c0_divisible_by_v0
     (yR a1 u1 v0 : K) :
     (a1 * v0 ^ 2 + yR ^ 2 * (2 * v0)) - (-(2 * yR * v0 * u1))
       = v0 * (a1 * v0 + 2 * yR ^ 2 + 2 * yR * u1) := by
   grind
 
-/-- Theorem 3 (`m = 5` Boundary Factor `v_0 | c_0(w)`):
-    For `m = 5` (`S_6`) with `U_w(z) = -y_R * v_0 + u_1 * z + u_2 * z^2 + z^3` and
-    `V_w(z) = v_0 + v_1 * z`, the `z^1` coefficient of `f(z + x_R) V_w(z)^2 - U_w(z)^2`
-    equals `v0 * (a1 * v0 + 2 * yR^2 * v1 + 2 * yR * u1)`, proving `v_0 | c_0(w)`
-    and `v_0 | R_0(w)` at arity `m = 5`. -/
+/-- Lemma 3 (`m = 5` Boundary Factor `v_0 | c_0(w)`):
+    At `m = 5` (`S_6`), the `z^1` coefficient of `f(z + x_R) V_w(z)^2 - U_w(z)^2`
+    equals `v0 * (a1 * v0 + 2 * yR^2 * v1 + 2 * yR * u1)`. -/
 theorem m5_witness_norm_c0_divisible_by_v0
     (yR a1 u1 v0 v1 : K) :
     (a1 * v0 ^ 2 + yR ^ 2 * (2 * v0 * v1)) - (-(2 * yR * v0 * u1))
@@ -54,10 +64,8 @@ def det3
   - a12 * (a21 * a33 - a23 * a31)
   + a13 * (a21 * a32 - a22 * a31)
 
-/-- Theorem 4 (Cayley–Dixon Rank-Drop / Common-Root Annihilation):
-    If `(u1_star, v0_star)` is a common root of `(g_1, g_2, g_3)`, then the
-    `3 x 3` Cayley–Dixon numerator determinant vanishes identically along
-    `(bu1, bv0) = (u1_star, v0_star)` for all `(u1, v0)`. -/
+/-- Lemma 4 (`3 x 3` Determinant Common-Root Row Annihilation):
+    If `(g1_bb, g2_bb, g3_bb) = (0, 0, 0)`, then the `3 x 3` determinant vanishes. -/
 theorem cayley_dixon_numerator_annihilates_common_root
     (g1_uv g2_uv g3_uv g1_bv g2_bv g3_bv g1_bb g2_bb g3_bb : K)
     (h1 : g1_bb = 0) (h2 : g2_bb = 0) (h3 : g3_bb = 0) :
@@ -65,12 +73,9 @@ theorem cayley_dixon_numerator_annihilates_common_root
   unfold det3
   grind
 
-/-- Theorem 5 (Trivariate Maximal-Ideal Decomposition & Witness Short-Circuit):
-    Every trivariate monomial `u1 * v0 * u2` (and by linearity every polynomial)
-    decomposes modulo `<u1 - a1, v0 - a0, u2 - a2>` into its evaluation `a1 * a0 * a2`
-    plus an explicit ideal member; more generally, if `f - f_eval = c1 * (u1 - a1) + c0 * (v0 - a0) + c2 * (u2 - a2)`,
-    then `u1 - a1 = 0`, `v0 - a0 = 0`, `u2 - a2 = 0` forces `f = f_eval`, so `f_eval != 0`
-    refutes common-root existence (`1 in I` over a field). -/
+/-- Lemma 5 (Trivariate Linear Maximal-Ideal Substitution Identity):
+    If `f - f_eval = c1 * (u1 - a1) + c0 * (v0 - a0) + c2 * (u2 - a2)` and
+    `u1 - a1 = v0 - a0 = u2 - a2 = 0`, then `f = f_eval`. -/
 theorem maximal_ideal_linear_short_circuit_refutation
     (f f_eval u1 v0 u2 a1 a0 a2 c1 c0 c2 : K)
     (h_decomp : f - f_eval = c1 * (u1 - a1) + c0 * (v0 - a0) + c2 * (u2 - a2))
@@ -78,15 +83,45 @@ theorem maximal_ideal_linear_short_circuit_refutation
     f = f_eval := by
   grind
 
+/-- Lemma 6 (`RR-Padé-4` Top Monic Divisor Cascade Factorizations):
+    For the top `(3, 2, 1; wt(z)=2)` divisor `K(z) = z^3 + (2V - U^2)z^2 + (V^2 - 2XU)z - X^2`:
+    (a) at `X = 0, U = 0`, `K(z) = z * (z + V)^2`;
+    (b) at `X = 0`, `K(z) = z * (z^2 + (2V - U^2)z + V^2)`;
+    (c) at `X = 0, V = 0`, `z * K(z) = z^3 * (z - U^2)`. -/
+theorem m4_top_divisor_cascade_factorizations
+    (z V U : K) :
+    (z ^ 3 + (2 * V - (0 : K) ^ 2) * z ^ 2 + (V ^ 2 - 2 * (0 : K) * (0 : K)) * z - (0 : K) ^ 2
+      = z * (z + V) ^ 2)
+    ∧ (z ^ 3 + (2 * V - U ^ 2) * z ^ 2 + (V ^ 2 - 2 * (0 : K) * U) * z - (0 : K) ^ 2
+      = z * (z ^ 2 + (2 * V - U ^ 2) * z + V ^ 2))
+    ∧ (z * (z ^ 3 + (2 * (0 : K) - U ^ 2) * z ^ 2 + ((0 : K) ^ 2 - 2 * (0 : K) * U) * z - (0 : K) ^ 2)
+      = z ^ 3 * (z - U ^ 2)) := by
+  refine ⟨?_, ?_, ?_⟩ <;> grind
+
+/-- Lemma 7 (`B = 6` Actual `RR-Padé-4` Top Weighted Forms Force `U^4 = 0`):
+    At `B = 6` (`h = 3`), dividing `P_top(z) = z^3(z + V)` by `H_top(z) = z K(z)` gives quotient
+    `Q_top(z) = 1`, `R_{3,top} = U^2 - V`, `R_{2,top} = -V^2 + 2XU + V(U^2 - 2V)` after next step
+    (specifically at `X = 0`, `z^3(z + V) = 1 * (z^4 + (2V - U^2)z^3 + V^2 z^2) + (U^2 - V)z^3 - V^2 z^2`),
+    so `X = 0`, `U^2 - V = 0`, and `-V^2 = 0` force `U^4 = 0` (hence `U = V = X = 0` over any reduced ring),
+    ruling out nontrivial weighted-projective roots at `B = 6`. -/
+theorem m4_b6_top_forms_force_u4_zero
+    (z X V U : K)
+    (hX : X = 0)
+    (hR3 : U ^ 2 - V = 0)
+    (hR2 : 2 * X * U - V ^ 2 = 0) :
+    (z ^ 3 * (z + V)
+      = 1 * (z ^ 4 + (2 * V - U ^ 2) * z ^ 3 + (V ^ 2 - 2 * X * U) * z ^ 2 - X ^ 2 * z)
+        + (U ^ 2 - V) * z ^ 3 + (2 * X * U - V ^ 2) * z ^ 2 + X ^ 2 * z)
+    ∧ U ^ 4 = 0 := by
+  refine ⟨?_, ?_⟩ <;> grind
+
 end AlgebraicIdentities
 
-section WeightedDegreeAndBezoutLaws
+section WeightedDegreeArithmeticSanity
 
-/-- Theorem 6 (`m = 4` Inductive `(3, 2, 1)`-Weighted Remainder Degree Law):
-    Starting from `deg_z(P_w) = B / 2 + 1` with initial coefficient `(3,2,1)`-weight
-    at most `B / 2 + 2`, reducing `B / 2 - 2` steps where `wdeg(c_3, c_2, c_1, c_0) <= (2, 4, 6, 5)`
-    yields exact remainder weight bounds `(R_3, R_2, R_1, R_0_tilde) = (B - 4, B - 2, B, B - 3)`
-    for every even `B >= 6`. -/
+/-- Lemma 8 (`m = 4` `(3, 2, 1)`-Weight Recurrence Arithmetic):
+    Closed-form recurrence step count `steps = (halfB + 1) - 3` gives
+    `(w_r3, w_r0_tilde, w_r2, w_r1) = (B - 4, B - 3, B - 2, B)` for all even `B >= 6`. -/
 theorem m4_weighted_remainder_degree_bounds
     (halfB : Nat) (hB : halfB >= 3) :
     let B := 2 * halfB
@@ -99,10 +134,8 @@ theorem m4_weighted_remainder_degree_bounds
     w_r3 = B - 4 ∧ w_r0_tilde = B - 3 ∧ w_r2 = B - 2 ∧ w_r1 = B := by
   omega
 
-/-- Theorem 7 (Pigeonhole Monic `u_1`-Anchor Theorem):
-    For every `B >= 6`, among the three lowest `(3, 2, 1)`-weighted remainder degrees
-    `(B - 4, B - 3, B - 2)` of `(R_3, R_0_tilde, R_2)`, exact modular trichotomy ensures
-    that uniquely one of the three weights is divisible by `3 = wt(u_1)`. -/
+/-- Lemma 9 (Unique `3`-Divisibility Among `(B - 4, B - 3, B - 2)`):
+    For every `B >= 6`, uniquely one integer in `(B - 4, B - 3, B - 2)` is divisible by `3`. -/
 theorem pigeonhole_monic_u1_anchor_exists_unique
     (B : Nat) (hB : B >= 6) :
     ((B - 4) % 3 = 0 ∧ (B - 3) % 3 ≠ 0 ∧ (B - 2) % 3 ≠ 0)
@@ -110,9 +143,8 @@ theorem pigeonhole_monic_u1_anchor_exists_unique
     ∨ ((B - 4) % 3 ≠ 0 ∧ (B - 3) % 3 ≠ 0 ∧ (B - 2) % 3 = 0) := by
   omega
 
-/-- Theorem 8 (Even-`B` Monic `v_0`-Anchor Theorem):
-    For every even factor-base size `B = 2 * halfB >= 6`, both `wdeg(R_3) = B - 4`
-    and `wdeg(R_2) = B - 2` are strictly positive and divisible by `2 = wt(v_0)`. -/
+/-- Lemma 10 (Even-`B` `2`-Divisibility of `B - 4` and `B - 2`):
+    For every even `B = 2 * halfB >= 6`, `B - 4 >= 2` and both `B - 4` and `B - 2` are even. -/
 theorem even_b_monic_v0_anchors
     (halfB : Nat) (hB : halfB >= 3) :
     let B := 2 * halfB
@@ -125,10 +157,9 @@ private theorem prod_three_consecutive_mod_six (n : Nat) :
   have h : n % 6 = 0 ∨ n % 6 = 1 ∨ n % 6 = 2 ∨ n % 6 = 3 ∨ n % 6 = 4 ∨ n % 6 = 5 := by omega
   rcases h with h | h | h | h | h | h <;> simp [h]
 
-/-- Theorem 9 (`(3, 2, 1)`-Weighted Bézout Binomial Quotient Dimension):
-    For every `B >= 6`, the `(3, 2, 1)`-weighted Bézout numerator `(B - 4) * (B - 3) * (B - 2)`
-    of the anchor triple `(R_3, R_0_tilde, R_2)` is divisible by `3 * 2 * 1 = 6` and equals
-    `6 * C(B - 2, 3)`. -/
+/-- Lemma 11 (`6`-Divisibility & Binomial Values `(B - 4)(B - 3)(B - 2) / 6 = C(B - 2, 3)`):
+    `6 | (B - 4)(B - 3)(B - 2)` for all `B >= 6`, evaluating to `4, 20, 56, 120, 220, 364, 816`
+    at `B = 6, 8, 10, 12, 14, 16, 20`. -/
 theorem weighted_bezout_binomial_quotient_dim
     (B : Nat) (_hB : B >= 6) :
     let n := B - 4
@@ -143,11 +174,8 @@ theorem weighted_bezout_binomial_quotient_dim
   exact ⟨prod_three_consecutive_mod_six (B - 4),
     by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
-/-- Theorem 10 (Pole-Deficit Weighted Regularity Compression vs Ordered Semaev Macaulay Bound):
-    For every even `B = 2 * halfB >= 10`, the pole-deficit weighted regularity bounds
-    `W_max(4, B) = 3 * halfB - 3` (`m = 4`) and `W_max(5, B) = 4 * halfB - 7` (`m = 5`)
-    stay strictly below the ordered Semaev Macaulay degree floors `3 * B + 5` and `4 * B + 6`
-    by more than a factor of `2`. -/
+/-- Lemma 12 (Empirical Regularity Fit `3*(B/2) - 3` and `4*(B/2) - 7` vs Ordered Macaulay Arithmetic
+    for `even B >= 10`): -/
 theorem ppw_gbm_regularity_strictly_below_ordered_macaulay
     (halfB : Nat) (hB : halfB >= 5) :
     let B := 2 * halfB
@@ -156,6 +184,6 @@ theorem ppw_gbm_regularity_strictly_below_ordered_macaulay
     2 * w4 < 3 * B + 5 ∧ 2 * w5 < 4 * B + 6 := by
   omega
 
-end WeightedDegreeAndBezoutLaws
+end WeightedDegreeArithmeticSanity
 
 end PpwGbmDixonIc

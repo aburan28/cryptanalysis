@@ -434,6 +434,7 @@ pub fn ppw_gbm_solve(
                 }
             }
         }
+        tuples.sort();
         (inc, max_w, npiv, nsp, tuples)
     });
     EliminationOutcome {

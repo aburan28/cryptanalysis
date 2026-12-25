@@ -1,11 +1,13 @@
 //! Solver 3: Non-Macaulay `(3, 2, 1)`-Weighted Cayley-Dixon Bézoutian Eliminant
 //! (`Cayley-Dixon-4`) on the minimal-weight anchor triple `(R_3, R_0_tilde, R_2)`
-//! achieving exact weighted Bézout quotient dimension `C(B - 2, 3)`.
+//! with multi-point generic minor selection, single-pass row/column pivot tracking,
+//! holdout-node interpolant verification, actual determinant-degree reporting, and
+//! lossless 4-equation `ppw_gbm_core` fallback on degenerate/vanishing minors.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use crate::fp_curve::{
-    addmod, cz_rational_roots, invmod, lagrange_interpolate, mulmod, negmod, submod,
+    addmod, cz_rational_roots, invmod, lagrange_interpolate, mulmod, negmod, submod, uni_eval,
     with_op_counting, CertifiedOrdinaryCurveFp,
 };
 use crate::ppw_gbm::ppw_gbm_core;
@@ -162,15 +164,18 @@ fn build_cayley_dixon_bivariate(
     (rows, cols, mat)
 }
 
-fn select_maximal_square_minor(mat: &[Vec<u64>], p: u64) -> (Vec<usize>, Vec<usize>) {
+/// Single-pass Gaussian elimination tracking original row indices alongside pivot columns.
+fn select_maximal_square_minor_single_pass(mat: &[Vec<u64>], p: u64) -> (Vec<usize>, Vec<usize>) {
     let r_len = mat.len();
     let c_len = mat.first().map(|r| r.len()).unwrap_or(0);
     let mut work: Vec<Vec<u64>> = mat.to_vec();
+    let mut row_perm: Vec<usize> = (0..r_len).collect();
     let mut piv_cols = Vec::new();
     let mut r = 0usize;
     for c in 0..c_len {
         if let Some(piv) = (r..r_len).find(|&i| work[i][c] != 0) {
             work.swap(r, piv);
+            row_perm.swap(r, piv);
             piv_cols.push(c);
             let iv = invmod(work[r][c], p);
             for j in c..c_len {
@@ -188,31 +193,8 @@ fn select_maximal_square_minor(mat: &[Vec<u64>], p: u64) -> (Vec<usize>, Vec<usi
             r += 1;
         }
     }
-    let rk = piv_cols.len();
-    let mut sel_rows = Vec::with_capacity(rk);
-    let mut basis: BTreeMap<usize, Vec<u64>> = BTreeMap::new();
-    for (ri, orig_row) in mat.iter().enumerate() {
-        let mut vec: Vec<u64> = piv_cols.iter().map(|&c| orig_row[c]).collect();
-        for (&pc, prow) in &basis {
-            if vec[pc] != 0 {
-                let f = vec[pc];
-                for j in pc..rk {
-                    vec[j] = submod(vec[j], mulmod(f, prow[j], p), p);
-                }
-            }
-        }
-        if let Some(lead) = (0..rk).find(|&j| vec[j] != 0) {
-            let iv = invmod(vec[lead], p);
-            for v in &mut vec[lead..] {
-                *v = mulmod(*v, iv, p);
-            }
-            basis.insert(lead, vec);
-            sel_rows.push(ri);
-            if sel_rows.len() == rk {
-                break;
-            }
-        }
-    }
+    let mut sel_rows = row_perm[..piv_cols.len()].to_vec();
+    sel_rows.sort_unstable();
     (sel_rows, piv_cols)
 }
 
@@ -247,6 +229,71 @@ fn det_mod_p(mut mat: Vec<Vec<u64>>, p: u64) -> u64 {
     det
 }
 
+fn eval_selected_minor_at_tau(
+    r0t: &MultiMap,
+    r2: &MultiMap,
+    r3: &MultiMap,
+    sel_row_labels: &[(u8, u8)],
+    sel_col_labels: &[(u8, u8)],
+    tau: u64,
+    p: u64,
+) -> u64 {
+    let rk = sel_row_labels.len();
+    let (rows_k, cols_k, mat_k) = build_cayley_dixon_bivariate(
+        &specialize_u2_biv(r0t, tau, p),
+        &specialize_u2_biv(r2, tau, p),
+        &specialize_u2_biv(r3, tau, p),
+        p,
+    );
+    let r_map: HashMap<(u8, u8), usize> = rows_k
+        .into_iter()
+        .enumerate()
+        .map(|(i, lbl)| (lbl, i))
+        .collect();
+    let c_map: HashMap<(u8, u8), usize> = cols_k
+        .into_iter()
+        .enumerate()
+        .map(|(j, lbl)| (lbl, j))
+        .collect();
+    let mut sub_mat = vec![vec![0u64; rk]; rk];
+    for (ri, r_lbl) in sel_row_labels.iter().enumerate() {
+        if let Some(&orig_r) = r_map.get(r_lbl) {
+            for (ci, c_lbl) in sel_col_labels.iter().enumerate() {
+                if let Some(&orig_c) = c_map.get(c_lbl) {
+                    sub_mat[ri][ci] = mat_k[orig_r][orig_c];
+                }
+            }
+        }
+    }
+    det_mod_p(sub_mat, p)
+}
+
+fn fallback_via_ppw_gbm_4eq(
+    curve: &CertifiedOrdinaryCurveFp,
+    base: &PrincipalPadeBase,
+    sys: &RrPadeHigherSystem,
+) -> (bool, u32, usize, usize, Vec<Vec<usize>>) {
+    let (inc, w_max, pivs, spolys, gb) = ppw_gbm_core(
+        &sys.remainders_asc,
+        &sys.pole_deficit_weights,
+        sys.n_vars,
+        curve.p,
+    );
+    let mut tuples = Vec::new();
+    if !inc {
+        for sol in extract_fp_solutions_from_gb(&gb, &sys.pole_deficit_weights, sys.n_vars, curve.p)
+        {
+            if let Some(t) = lift_witness_vector_to_fb_tuple(curve, base, sys, &sol) {
+                if !tuples.contains(&t) {
+                    tuples.push(t);
+                }
+            }
+        }
+    }
+    tuples.sort();
+    (inc, w_max, pivs, spolys, tuples)
+}
+
 /// Non-Macaulay `(3, 2, 1)`-weighted Cayley-Dixon Bézoutian eliminant on `(R_3, R_0_tilde, R_2)`.
 pub fn cayley_dixon_m4_solve(
     curve: &CertifiedOrdinaryCurveFp,
@@ -255,24 +302,49 @@ pub fn cayley_dixon_m4_solve(
 ) -> EliminationOutcome {
     assert_eq!(sys.arity_m, 4);
     let p = curve.p;
-    let ((det_deg_bound, minor_rk, nodes, tuples), counts) = with_op_counting(|| {
+    let ((inconsistent, actual_deg, minor_rk, nodes, tuples), counts) = with_op_counting(|| {
         let r0t = &sys.remainders_asc[0];
         let r2 = &sys.remainders_asc[2];
         let r3 = &sys.remainders_asc[3];
-        let w_sum =
-            sys.weighted_degrees_asc[0] + sys.weighted_degrees_asc[2] + sys.weighted_degrees_asc[3]
-                - 5;
+        let w_sum = (sys.weighted_degrees_asc[0]
+            + sys.weighted_degrees_asc[2]
+            + sys.weighted_degrees_asc[3])
+            .saturating_sub(5);
 
-        let (rows0, cols0, mat0) = build_cayley_dixon_bivariate(
-            &specialize_u2_biv(r0t, 17 % p, p),
-            &specialize_u2_biv(r2, 17 % p, p),
-            &specialize_u2_biv(r3, 17 % p, p),
-            p,
-        );
-        let (sr, sc) = select_maximal_square_minor(&mat0, p);
-        let rk = sr.len();
-        let sel_row_labels: Vec<(u8, u8)> = sr.iter().map(|&i| rows0[i]).collect();
-        let sel_col_labels: Vec<(u8, u8)> = sc.iter().map(|&j| cols0[j]).collect();
+        // Probe 5 distinct specialization points and retain the minor achieving maximal generic rank.
+        let mut probe_taus = Vec::with_capacity(5);
+        for raw_tau in [1u64, 2, 3, 5, 17, 23, 29] {
+            let t = raw_tau % p;
+            if !probe_taus.contains(&t) {
+                probe_taus.push(t);
+            }
+            if probe_taus.len() == 5 {
+                break;
+            }
+        }
+
+        let mut best_rk = 0usize;
+        let mut sel_row_labels: Vec<(u8, u8)> = Vec::new();
+        let mut sel_col_labels: Vec<(u8, u8)> = Vec::new();
+        for &tau_p in &probe_taus {
+            let (rows_p, cols_p, mat_p) = build_cayley_dixon_bivariate(
+                &specialize_u2_biv(r0t, tau_p, p),
+                &specialize_u2_biv(r2, tau_p, p),
+                &specialize_u2_biv(r3, tau_p, p),
+                p,
+            );
+            let (sr, sc) = select_maximal_square_minor_single_pass(&mat_p, p);
+            if sr.len() > best_rk {
+                best_rk = sr.len();
+                sel_row_labels = sr.iter().map(|&i| rows_p[i]).collect();
+                sel_col_labels = sc.iter().map(|&j| cols_p[j]).collect();
+            }
+        }
+
+        if best_rk == 0 {
+            return fallback_via_ppw_gbm_4eq(curve, base, sys);
+        }
+
         let sum_r_wt: u32 = sel_row_labels
             .iter()
             .map(|&(i, j)| 3 * (i as u32) + 2 * (j as u32))
@@ -281,48 +353,40 @@ pub fn cayley_dixon_m4_solve(
             .iter()
             .map(|&(i, j)| 3 * (i as u32) + 2 * (j as u32))
             .sum();
-        let det_deg_bound = (rk as u32) * w_sum - sum_r_wt - sum_c_wt;
+        let det_deg_bound = ((best_rk as u32) * w_sum).saturating_sub(sum_r_wt + sum_c_wt);
         let num_nodes = (det_deg_bound as usize) + 1;
-        assert!(
-            num_nodes < (p as usize),
-            "prime p={p} must exceed Dixon interpolation nodes {num_nodes}"
-        );
+        if num_nodes + 1 >= (p as usize) {
+            return fallback_via_ppw_gbm_4eq(curve, base, sys);
+        }
 
         let mut xs = Vec::with_capacity(num_nodes);
         let mut ys = Vec::with_capacity(num_nodes);
         for k in 0..num_nodes {
             let tau = (k as u64 + 1) % p;
-            let (rows_k, cols_k, mat_k) = build_cayley_dixon_bivariate(
-                &specialize_u2_biv(r0t, tau, p),
-                &specialize_u2_biv(r2, tau, p),
-                &specialize_u2_biv(r3, tau, p),
-                p,
-            );
-            let r_map: HashMap<(u8, u8), usize> = rows_k
-                .into_iter()
-                .enumerate()
-                .map(|(i, lbl)| (lbl, i))
-                .collect();
-            let c_map: HashMap<(u8, u8), usize> = cols_k
-                .into_iter()
-                .enumerate()
-                .map(|(j, lbl)| (lbl, j))
-                .collect();
-            let mut sub_mat = vec![vec![0u64; rk]; rk];
-            for (ri, r_lbl) in sel_row_labels.iter().enumerate() {
-                if let Some(&orig_r) = r_map.get(r_lbl) {
-                    for (ci, c_lbl) in sel_col_labels.iter().enumerate() {
-                        if let Some(&orig_c) = c_map.get(c_lbl) {
-                            sub_mat[ri][ci] = mat_k[orig_r][orig_c];
-                        }
-                    }
-                }
-            }
+            let det_v =
+                eval_selected_minor_at_tau(r0t, r2, r3, &sel_row_labels, &sel_col_labels, tau, p);
             xs.push(tau);
-            ys.push(det_mod_p(sub_mat, p));
+            ys.push(det_v);
         }
 
         let elim_u2 = lagrange_interpolate(&xs, &ys, p);
+        let holdout_tau = (num_nodes as u64 + 1) % p;
+        let holdout_det = eval_selected_minor_at_tau(
+            r0t,
+            r2,
+            r3,
+            &sel_row_labels,
+            &sel_col_labels,
+            holdout_tau,
+            p,
+        );
+
+        // Guard against identically vanishing minor determinant or degree-bound mismatch:
+        if elim_u2.is_empty() || uni_eval(&elim_u2, holdout_tau, p) != holdout_det {
+            return fallback_via_ppw_gbm_4eq(curve, base, sys);
+        }
+
+        let actual_deg = elim_u2.len().saturating_sub(1) as u32;
         let cand_u2_roots = cz_rational_roots(&elim_u2, p);
 
         let mut tuples = Vec::new();
@@ -348,13 +412,20 @@ pub fn cayley_dixon_m4_solve(
                 }
             }
         }
-        (det_deg_bound, rk, num_nodes, tuples)
+        tuples.sort();
+        (
+            tuples.is_empty(),
+            actual_deg,
+            best_rk,
+            num_nodes + 1,
+            tuples,
+        )
     });
 
     EliminationOutcome {
         solver_name: "Cayley-Dixon-4",
-        inconsistent: tuples.is_empty(),
-        max_degree_metric: det_deg_bound,
+        inconsistent,
+        max_degree_metric: actual_deg,
         max_cols_or_pivots: minor_rk,
         steps_or_nodes: nodes,
         fb_witness_tuples: tuples,
