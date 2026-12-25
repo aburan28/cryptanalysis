@@ -1,0 +1,19 @@
+[package]
+name = "hard-weak-gluing"
+version = "0.1.0"
+edition = "2024"
+description = "Wave 49C: Hard-to-weak split-Jacobian (2,2) Richelot gluing on prime-field E(F_p)"
+
+[lib]
+name = "hard_weak_gluing"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hard-weak-gluing"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
