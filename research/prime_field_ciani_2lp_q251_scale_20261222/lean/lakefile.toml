@@ -1,0 +1,6 @@
+name = "ciani_amortized"
+defaultTargets = ["CianiAmortized"]
+
+[[lean_lib]]
+name = "CianiAmortized"
+roots = ["CianiAmortized"]

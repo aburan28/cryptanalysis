@@ -1,0 +1,69 @@
+{
+  "branch": "codex/prime-m6-interpolated-zero-base-20261222",
+  "closed_utc": "2026-12-22T19:29:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_interpolated_zero_base_20261222/solve_controls.py"
+      ],
+      "cwd": ".",
+      "exit": 1,
+      "started_utc": "2026-12-22T19:17:35+00:00",
+      "wall_s": 0.956
+    }
+  ],
+  "commit": "77e6c80f308b62a67cf761ee8a23f14d3b433926",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T19:17:31+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_interpolated_zero_base_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1917Z-prime-m6-interpolated-zero-base-controls",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_retry_cap_first_run",
+      "note": "First control run exited 1 at first holdout target; corrected new run retained separately",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 128.0
+    }
+  ],
+  "problem": "kernel:rr_interpolated_zero_base",
+  "raw": [
+    {
+      "bytes": 1223,
+      "path": "research/prime_m6_interpolated_zero_base_20261222/control-failure.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1e/1eca44d12c6fcbc68e006539ea089cd5a7b07c09ce7ca9aab667fad8af28d119",
+      "sha256": "1eca44d12c6fcbc68e006539ea089cd5a7b07c09ce7ca9aab667fad8af28d119",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_interpolated_zero_base_20261222/cost-comparison.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_interpolated_zero_base_20261222/cost-comparison.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-interpolated-zero-base-controls",
+  "status": "invalid",
+  "summary": "Initial rho control censored at 128 deterministic restarts after 12 successful logs; no candidate failure inferred.",
+  "validation": "research/prime_m6_interpolated_zero_base_20261222/control-failure.json"
+}

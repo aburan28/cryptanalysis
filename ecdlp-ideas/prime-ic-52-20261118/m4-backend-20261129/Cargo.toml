@@ -1,0 +1,16 @@
+[package]
+name = "m4-backend"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+license = "MIT"
+publish = false
+description = "Standalone m=4 (four-point) index-calculus relation finder for prime-field ECDLP; measures candidates/relation and the m=4 yield exponent."
+
+[dependencies]
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

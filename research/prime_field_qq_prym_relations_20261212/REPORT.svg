@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" width="980" height="620" font-family="DejaVu">
+  <rect x="0" y="0" width="980" height="620" fill="#f8fafc"/>
+  <rect x="16" y="14" width="948" height="58" rx="8" fill="#0f172a"/>
+  <text x="34" y="40" fill="#ffffff" font-size="17" font-weight="bold">Prime-Field ECDLP Index Calculus: Algebraic Relation Solving vs Prym/Gluing Routes</text>
+  <text x="34" y="60" fill="#cbd5e1" font-size="11.5">Study PRIME-FIELD-QQ-HORNER-GCD-AND-PRYM-20261212 (PR #2736) · Public Toy &amp; Historical Fixtures · All Figures [pcc:unverified]</text>
+
+  <!-- Panel 1: Left Top - Split-Graph Solve+Witness Speedup -->
+  <rect x="16" y="86" width="464" height="252" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="30" y="110" fill="#123d68" font-size="13.5" font-weight="bold">1. Split-Graph Solve+Witness Speedup vs F4 Sharing (m = 2)</text>
+  <text x="30" y="127" fill="#475569" font-size="10.5">Exact root/witness/rank parity across 972 historical + 2,748 fresh target groups [pcc:unverified]</text>
+
+  <!-- Axes Panel 1 -->
+  <line x1="64" y1="294" x2="454" y2="294" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="64" y1="146" x2="64" y2="294" stroke="#64748b" stroke-width="1.2"/>
+  <text x="32" y="297" fill="#475569" font-size="9.5">0x</text>
+  <line x1="60" y1="244" x2="454" y2="244" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="32" y="247" fill="#475569" font-size="9.5">5x</text>
+  <line x1="60" y1="194" x2="454" y2="194" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="27" y="197" fill="#475569" font-size="9.5">10x</text>
+  <line x1="60" y1="144" x2="454" y2="144" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="27" y="147" fill="#475569" font-size="9.5">15x</text>
+
+  <!-- Bars Panel 1 (scale: 10px per 1x; baseline y=294) -->
+  <!-- p17-d2: qq 4.17x (42px), pseudo 5.40x (54px) -->
+  <rect x="78" y="252" width="16" height="42" fill="#2563eb"/>
+  <rect x="96" y="240" width="16" height="54" fill="#0d9488"/>
+  <text x="95" y="310" fill="#1e293b" font-size="9" text-anchor="middle">p17-d2</text>
+  <text x="95" y="235" fill="#0f766e" font-size="8.5" text-anchor="middle">5.4x</text>
+
+  <!-- p131-d3: qq 7.32x (73px), pseudo 10.25x (103px) -->
+  <rect x="140" y="221" width="16" height="73" fill="#2563eb"/>
+  <rect x="158" y="191" width="16" height="103" fill="#0d9488"/>
+  <text x="157" y="310" fill="#1e293b" font-size="9" text-anchor="middle">p131-d3</text>
+  <text x="157" y="186" fill="#0f766e" font-size="8.5" text-anchor="middle">10.2x</text>
+
+  <!-- p137-d4: qq 9.40x (94px), pseudo 12.03x (120px) -->
+  <rect x="202" y="200" width="16" height="94" fill="#2563eb"/>
+  <rect x="220" y="174" width="16" height="120" fill="#0d9488"/>
+  <text x="219" y="310" fill="#1e293b" font-size="9" text-anchor="middle">p137-d4</text>
+  <text x="219" y="169" fill="#0f766e" font-size="8.5" text-anchor="middle">12.0x</text>
+
+  <!-- p127-d5: qq 10.60x (106px), pseudo 12.70x (127px) -->
+  <rect x="264" y="188" width="16" height="106" fill="#2563eb"/>
+  <rect x="282" y="167" width="16" height="127" fill="#0d9488"/>
+  <text x="281" y="310" fill="#1e293b" font-size="9" text-anchor="middle">fp127-d5</text>
+  <text x="281" y="162" fill="#0f766e" font-size="8.5" text-anchor="middle">12.7x</text>
+
+  <!-- p163-d6: qq 12.58x (126px), pseudo 13.92x (139px) -->
+  <rect x="326" y="168" width="16" height="126" fill="#2563eb"/>
+  <rect x="344" y="155" width="16" height="139" fill="#0d9488"/>
+  <text x="343" y="310" fill="#1e293b" font-size="9" text-anchor="middle">p163-d6</text>
+  <text x="343" y="150" fill="#0f766e" font-size="8.5" text-anchor="middle">13.9x</text>
+
+  <!-- p173-d6: qq 12.34x (123px), pseudo 14.08x (141px) -->
+  <rect x="388" y="171" width="16" height="123" fill="#2563eb"/>
+  <rect x="406" y="153" width="16" height="141" fill="#0d9488"/>
+  <text x="405" y="310" fill="#1e293b" font-size="9" text-anchor="middle">p173-d6</text>
+  <text x="405" y="148" fill="#0f766e" font-size="8.5" text-anchor="middle">14.1x</text>
+
+  <!-- Legend Panel 1 -->
+  <rect x="82" y="321" width="11" height="9" fill="#2563eb"/>
+  <text x="98" y="329" fill="#334155" font-size="9.5">qq-horner-gcd (monic)</text>
+  <rect x="242" y="321" width="11" height="9" fill="#0d9488"/>
+  <text x="258" y="329" fill="#334155" font-size="9.5">qq-horner-pseudogcd (inversion-free)</text>
+
+  <!-- Panel 2: Right Top - Algebraic Mechanism Comparison -->
+  <rect x="496" y="86" width="468" height="252" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="510" y="110" fill="#123d68" font-size="13.5" font-weight="bold">2. Why Quotient-Horner Succeeds Where Prym/Gluing Fails</text>
+
+  <!-- Positive box -->
+  <rect x="510" y="124" width="440" height="96" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.1"/>
+  <text x="522" y="142" fill="#065f46" font-size="11" font-weight="bold">KEEP — Direct Split-Graph Quotient-Horner on E(F_p) (Lean-proved)</text>
+  <text x="522" y="159" fill="#1e293b" font-size="10">• m = 2: 1 shared Horner h(T) mod Q_m(T) (deg 2d-2) + 3 univariate pseudo-GCDs.</text>
+  <text x="522" y="175" fill="#1e293b" font-size="10">• m = 3: Parabola uY = -su + (X-r)(X+w) =&gt; monic cubic Q_{u,w}(X) | (h^2 - f);</text>
+  <text x="530" y="190" fill="#1e293b" font-size="10">lc_w(E_2) = (-1)^{d-2}(d-1) eps h_d u != 0 =&gt; Collins PRS (2.27x-2.76x vs 2-var F4).</text>
+  <text x="522" y="207" fill="#065f46" font-size="10" font-weight="bold">• Preserves H2 split-graph degree win: candidate/control = 0.46x (d=3) -&gt; 0.35x (d=6).</text>
+
+  <!-- Falsified box -->
+  <rect x="510" y="229" width="440" height="97" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.1"/>
+  <text x="522" y="247" fill="#991b1b" font-size="11" font-weight="bold">FALSIFIED — Prym Varieties &amp; (2,2)/(3,3) Gluing Over Prime F_p</text>
+  <text x="522" y="264" fill="#1e293b" font-size="10">• Ambient J(C): Tate product #J(F_p) = #E · #Prym (127x-163x order inflation).</text>
+  <text x="522" y="280" fill="#1e293b" font-size="10">• Pushforward pi_{1*}(div h) = div(N_{C/E}(h)): 0 new F_r-rank, ~50% single-cover lift</text>
+  <text x="530" y="295" fill="#1e293b" font-size="10">loss (100% with twist C_t U C_t^(eta) yet still 0 new rank), 2.8x-5.3x higher ops/rel.</text>
+  <text x="522" y="312" fill="#991b1b" font-size="10" font-weight="bold">• Parasitic Prym annihilation pi_2(D) = O_{E2} suppresses supply by 144x-653x!</text>
+
+  <!-- Panel 3: Left Bottom - Parasitic Prym Annihilation & Cost/Rel -->
+  <rect x="16" y="352" width="464" height="252" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="30" y="376" fill="#123d68" font-size="13.5" font-weight="bold">3. Track B: Parasitic Prym Supply Suppression (192,192 6-subsets)</text>
+  <text x="30" y="393" fill="#475569" font-size="10.5">Unconstrained E-zero 6-subsets vs L(3H) principal survivors on C_t [pcc:unverified]</text>
+
+  <!-- Table-like visual inside Panel 3 -->
+  <rect x="30" y="408" width="436" height="24" fill="#1e496f"/>
+  <text x="40" y="424" fill="#ffffff" font-size="9.5" font-weight="bold">Cell</text>
+  <text x="125" y="424" fill="#ffffff" font-size="9.5" font-weight="bold">E-zero (pi_1=0)</text>
+  <text x="232" y="424" fill="#ffffff" font-size="9.5" font-weight="bold">C_t Principal</text>
+  <text x="322" y="424" fill="#ffffff" font-size="9.5" font-weight="bold">Suppression</text>
+  <text x="404" y="424" fill="#ffffff" font-size="9.5" font-weight="bold">Dual ΔRank</text>
+
+  <rect x="30" y="432" width="436" height="24" fill="#f1f5f9"/>
+  <text x="40" y="448" fill="#1e293b" font-size="9.5">fresh-p131-d3</text>
+  <text x="145" y="448" fill="#1e293b" font-size="9.5">1,370</text>
+  <text x="255" y="448" fill="#dc2626" font-size="9.5" font-weight="bold">6</text>
+  <text x="332" y="448" fill="#dc2626" font-size="9.5" font-weight="bold">228.3x</text>
+  <text x="415" y="448" fill="#1e293b" font-size="9.5">0.000</text>
+
+  <rect x="30" y="456" width="436" height="24" fill="#ffffff"/>
+  <text x="40" y="472" fill="#1e293b" font-size="9.5">fresh-p137-d4</text>
+  <text x="145" y="472" fill="#1e293b" font-size="9.5">1,442</text>
+  <text x="252" y="472" fill="#dc2626" font-size="9.5" font-weight="bold">10</text>
+  <text x="332" y="472" fill="#dc2626" font-size="9.5" font-weight="bold">144.2x</text>
+  <text x="415" y="472" fill="#1e293b" font-size="9.5">0.000</text>
+
+  <rect x="30" y="480" width="436" height="24" fill="#f1f5f9"/>
+  <text x="40" y="496" fill="#1e293b" font-size="9.5">fresh-p157-d5</text>
+  <text x="145" y="496" fill="#1e293b" font-size="9.5">1,306</text>
+  <text x="255" y="496" fill="#dc2626" font-size="9.5" font-weight="bold">2</text>
+  <text x="332" y="496" fill="#dc2626" font-size="9.5" font-weight="bold">653.0x</text>
+  <text x="415" y="496" fill="#1e293b" font-size="9.5">0.000</text>
+
+  <text x="30" y="528" fill="#1e293b" font-size="10" font-weight="bold">Charged field ops per independent mod-r relation:</text>
+  <text x="30" y="546" fill="#0f766e" font-size="10">• Direct qq-horner-gcd: 32.5k (d=3), 34.3k (d=4), 65.5k (d=5) — 100% rank.</text>
+  <text x="30" y="563" fill="#991b1b" font-size="10">• Bielliptic g=2 Prym C_t: 91.5k (d=3), 164.5k (d=4), 346.3k (d=5) — 2.8x-5.3x worse.</text>
+  <text x="30" y="580" fill="#991b1b" font-size="10">• Bielliptic g=3 quartic C_4: 0/6 rank at d=3 (starved), 7/8 incomplete rank at d=4.</text>
+
+  <!-- Panel 4: Right Bottom - Track C Coordinate-Only DLP & Track D m=3 -->
+  <rect x="496" y="352" width="468" height="252" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="510" y="376" fill="#123d68" font-size="13.5" font-weight="bold">4. Track C End-to-End DLP &amp; Track D Higher-Arity (m = 3)</text>
+  <text x="510" y="393" fill="#475569" font-size="10.5">eval_point(E, G, Q): 138/138 on p=131 &amp; 16/16 on p=1009 recovered [pcc:unverified]</text>
+
+  <rect x="510" y="408" width="440" height="24" fill="#1e496f"/>
+  <text x="518" y="424" fill="#ffffff" font-size="9.2" font-weight="bold">Coordinate-Only Arm</text>
+  <text x="676" y="424" fill="#ffffff" font-size="9.2" font-weight="bold">p131 Mean Ops</text>
+  <text x="772" y="424" fill="#ffffff" font-size="9.2" font-weight="bold">p1009 Mean Ops</text>
+  <text x="875" y="424" fill="#ffffff" font-size="9.2" font-weight="bold">p1009 S_grp</text>
+
+  <rect x="510" y="432" width="440" height="22" fill="#ecfdf5"/>
+  <text x="518" y="447" fill="#065f46" font-size="9.2" font-weight="bold">ic-qq-horner-pseudogcd</text>
+  <text x="684" y="447" fill="#065f46" font-size="9.2" font-weight="bold">23,995 (4.97x)</text>
+  <text x="776" y="447" fill="#065f46" font-size="9.2" font-weight="bold">283,441 (4.86x)</text>
+  <text x="885" y="447" fill="#1e293b" font-size="9.2">15.64</text>
+
+  <rect x="510" y="454" width="440" height="22" fill="#ffffff"/>
+  <text x="518" y="469" fill="#1d4ed8" font-size="9.2">ic-qq-horner-gcd</text>
+  <text x="684" y="469" fill="#1e293b" font-size="9.2">28,068 (4.25x)</text>
+  <text x="776" y="469" fill="#1e293b" font-size="9.2">314,717 (4.38x)</text>
+  <text x="885" y="469" fill="#1e293b" font-size="9.2">15.64</text>
+
+  <rect x="510" y="476" width="440" height="22" fill="#f1f5f9"/>
+  <text x="518" y="491" fill="#475569" font-size="9.2">ic-degree-preserving-f4</text>
+  <text x="684" y="491" fill="#475569" font-size="9.2">119,220 (1.00x)</text>
+  <text x="776" y="491" fill="#475569" font-size="9.2">1,377,943 (1.00x)</text>
+  <text x="885" y="491" fill="#475569" font-size="9.2">15.64</text>
+
+  <rect x="510" y="498" width="440" height="22" fill="#ffffff"/>
+  <text x="518" y="513" fill="#334155" font-size="9.2" font-weight="bold">matched-negation-rho</text>
+  <text x="684" y="513" fill="#334155" font-size="9.2">970 (ref)</text>
+  <text x="776" y="513" fill="#334155" font-size="9.2">2,440 (ref)</text>
+  <text x="885" y="513" fill="#334155" font-size="9.2" font-weight="bold">2.75</text>
+
+  <rect x="510" y="528" width="440" height="66" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="520" y="545" fill="#1e3a8a" font-size="10" font-weight="bold">Track D — Higher-Arity m = 3 Cubic-Quotient Horner (cq-horner-m3):</text>
+  <text x="520" y="561" fill="#1e293b" font-size="9.6">• 100% triple bijection vs exhaustive C(2d,3) curve-law ground truth across 442 targets.</text>
+  <text x="520" y="576" fill="#1e293b" font-size="9.6">• Beats 2-var F4+FGLM by 2.46x (p131-d3), 2.76x (p149-d3), 2.27x (p137-d4) &amp; boosts</text>
+  <text x="528" y="590" fill="#1e293b" font-size="9.6">split-graph relation supply by 1.56x (d=3: 72-&gt;112) and 1.86x (d=4: 128-&gt;238)!</text>
+</svg>

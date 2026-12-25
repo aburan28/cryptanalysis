@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 960" width="820" height="960">
+  <rect x="0" y="0" width="820" height="960" fill="#f8fafc"/>
+  <rect x="16" y="14" width="788" height="62" rx="8" fill="#0f172a"/>
+  <text x="32" y="40" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">SOS-SHERALI-ADAMS-AND-SURVEY-CRT-20261221: Final 4 Prime-Field Leads Closed [pcc:unverified]</text>
+  <text x="32" y="61" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#cbd5e1">Falsifier Verdict: FALSE across Part A (G33-008 + IDEA-c6732a), Part B (G33-005), and Part C (G33-011) [pcc:unverified]</text>
+
+  <!-- Panel A: Sherali-Adams level growth -->
+  <rect x="16" y="90" width="386" height="276" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="30" y="114" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#123d68">A1. Exact Rational SA Level Growth (n = 5..11)</text>
+  <text x="30" y="131" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">0 solver timeouts; slopes 0.571/bit (carry) &amp; 0.943/bit (S3 box)</text>
+  <line x1="62" y1="322" x2="376" y2="322" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="62" y1="150" x2="62" y2="322" stroke="#64748b" stroke-width="1.2"/>
+  <!-- Horizontal grid y = 3, 6, 9, 11 -->
+  <line x1="62" y1="275" x2="376" y2="275" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="34" y="279" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">d=3</text>
+  <line x1="62" y1="228" x2="376" y2="228" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="34" y="232" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">d=6</text>
+  <line x1="62" y1="181" x2="376" y2="181" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="34" y="185" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">d=9</text>
+  <!-- x labels n=5..11 at x = 78 + (n-5)*46 -->
+  <text x="71" y="338" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">n=5</text>
+  <text x="117" y="338" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">6</text>
+  <text x="163" y="338" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">7</text>
+  <text x="209" y="338" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">8</text>
+  <text x="255" y="338" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">9</text>
+  <text x="298" y="338" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">10</text>
+  <text x="344" y="338" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">11</text>
+  <!-- Carry l* polyline: 5.0, 5.0, 6.0, 7.0, 7.0, 8.0, 8.0 (y = 322 - d*15.6) -->
+  <polyline fill="none" stroke="#0284c7" stroke-width="2.4" points="78,244 124,244 170,228 216,213 262,213 308,197 354,197"/>
+  <circle cx="78" cy="244" r="3.5" fill="#0284c7"/>
+  <circle cx="124" cy="244" r="3.5" fill="#0284c7"/>
+  <circle cx="170" cy="228" r="3.5" fill="#0284c7"/>
+  <circle cx="216" cy="213" r="3.5" fill="#0284c7"/>
+  <circle cx="262" cy="213" r="3.5" fill="#0284c7"/>
+  <circle cx="308" cy="197" r="3.5" fill="#0284c7"/>
+  <circle cx="354" cy="197" r="3.5" fill="#0284c7"/>
+  <!-- S3 Box l* polyline: 3.9, 5.1, 5.8, 7.3, 7.9, 8.7, 9.6 -->
+  <polyline fill="none" stroke="#dc2626" stroke-width="2.4" points="78,261 124,242 170,231 216,208 262,199 308,186 354,172"/>
+  <circle cx="78" cy="261" r="3.5" fill="#dc2626"/>
+  <circle cx="124" cy="242" r="3.5" fill="#dc2626"/>
+  <circle cx="170" cy="231" r="3.5" fill="#dc2626"/>
+  <circle cx="216" cy="208" r="3.5" fill="#dc2626"/>
+  <circle cx="262" cy="199" r="3.5" fill="#dc2626"/>
+  <circle cx="308" cy="186" r="3.5" fill="#dc2626"/>
+  <circle cx="354" cy="172" r="3.5" fill="#dc2626"/>
+  <rect x="74" y="148" width="10" height="10" fill="#dc2626"/>
+  <text x="89" y="157" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">S3 box mean l* (R2=0.990)</text>
+  <rect x="234" y="148" width="10" height="10" fill="#0284c7"/>
+  <text x="249" y="157" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">Carry PDP l* (R2=0.941)</text>
+  <text x="68" y="356" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#7c2d12">Moments at l*(11): 1,981..2,036 vs 2,048 box evals (&gt;96% hypercube)</text>
+
+  <!-- Panel A2: G33-008 p=347 exact cell -->
+  <rect x="418" y="90" width="386" height="276" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="432" y="114" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#123d68">A2. G33-008 Exact p = 347 Degree-4/6 Cell</text>
+  <text x="432" y="131" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">Exact Rat + LDL^T PSD check on |V| in {6, 8, 10} UNSAT targets</text>
+  <rect x="432" y="146" width="356" height="58" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="444" y="166" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#991b1b">15 / 15 UNSAT Targets Fool Coupled SA_4/SoS_4 &amp; Elim SA_6/SoS_6</text>
+  <text x="444" y="184" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#7f1d1d">Exact M_2 &gt;= 0 and M_3 &gt;= 0 verified via rational LDL^T across all encodings;</text>
+  <text x="444" y="198" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#7f1d1d">integer quotient E[Q] = E[f_3] / 347 absorbs modular wrap without contradiction.</text>
+
+  <text x="432" y="224" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#1e293b">Moment Basis Size vs Direct S_3 Enumeration (|V| = 10, Enum = 220):</text>
+  <rect x="432" y="234" width="18" height="18" fill="#16a34a"/>
+  <text x="458" y="247" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">Direct C(|V|+2, 3) enumeration: 220 triples (1.0x baseline)</text>
+  <rect x="432" y="258" width="52" height="18" fill="#d97706"/>
+  <text x="492" y="271" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">Binary x-only d=4: 794 moments (3.61x); with 9-bit z: 7,315 (33.25x)</text>
+  <rect x="432" y="282" width="145" height="18" fill="#dc2626"/>
+  <text x="585" y="295" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">One-hot x-only d=4: 31,931 (145.1x)</text>
+  <rect x="432" y="306" width="245" height="18" fill="#7f1d1d"/>
+  <text x="440" y="319" font-family="DejaVu Sans, sans-serif" font-size="9.3" font-weight="bold" fill="#ffffff">Coupled quotient d=6: 83.3M..379.3M (3.78e5x..1.72e6x)</text>
+  <text x="432" y="352" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#475569">Prior p = 347 timeout was pure SDP blowup; relaxation is both fooled &amp; costlier.</text>
+
+  <!-- Panel B: Survey Propagation & Belief Propagation on Semaev-CNF -->
+  <rect x="16" y="380" width="788" height="248" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="30" y="404" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#123d68">B. G33-005 Survey Propagation &amp; Belief Propagation Decimation on Bit-Blasted m = 3 Semaev-CNF</text>
+  <text x="30" y="421" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">360 Semaev-CNF instances (p in {101, 251, 347, 1009}, |V| in {8, 12, 16}; 5,622..10,802 vars, 24,633..47,677 clauses) vs 30 planted 3-SAT controls</text>
+
+  <!-- Positive control vs Semaev bars -->
+  <rect x="34" y="438" width="352" height="172" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="48" y="458" font-family="DejaVu Sans, sans-serif" font-size="10.8" font-weight="bold" fill="#0f172a">Backtrack-Free Guided Decimation Witness Recovery</text>
+  <text x="48" y="482" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Planted 3-SAT Control (alpha=3.80) - BP:</text>
+  <rect x="48" y="488" width="290" height="14" fill="#0284c7"/>
+  <text x="343" y="499" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#0284c7">96.7%</text>
+
+  <text x="48" y="518" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Planted 3-SAT Control (alpha=3.80) - SP:</text>
+  <rect x="48" y="524" width="300" height="14" fill="#16a34a"/>
+  <text x="352" y="535" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#16a34a">100%</text>
+
+  <text x="48" y="554" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Planted SAT Semaev-CNF (180 targets) - BP:</text>
+  <rect x="48" y="560" width="3" height="14" fill="#dc2626"/>
+  <text x="58" y="571" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#dc2626">0.00% (0 / 180)</text>
+
+  <text x="48" y="589" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Planted SAT Semaev-CNF (180 targets) - SP:</text>
+  <rect x="48" y="594" width="5" height="12" fill="#dc2626"/>
+  <text x="60" y="604" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#dc2626">0.56% (1 / 180; &lt;&lt; 50% gate)</text>
+
+  <!-- Semaev-CNF mechanism & cost box -->
+  <rect x="404" y="438" width="384" height="172" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="418" y="458" font-family="DejaVu Sans, sans-serif" font-size="10.8" font-weight="bold" fill="#0f172a">Why Carry Loops Trap SP/BP on Mod-p Semaev Circuits</text>
+  <text x="418" y="480" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">1. WP converges 100% to trivial 0-warning fixed point (width-3 XOR clauses).</text>
+  <text x="418" y="499" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">2. Damped BP &amp; SP convergence = 0.00% across all 12 (p, |V|) cells; cyclic</text>
+  <text x="418" y="514" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">   full-adder parity chains maintain ~8.5%..9.8% frustrated survey edges.</text>
+  <text x="418" y="533" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">3. Uninformed decimation picks conflicting selector/slope bits, forcing</text>
+  <text x="418" y="548" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">   residual CDCL across all 180 SAT &amp; 180 UNSAT instances (0 false-SAT).</text>
+  <text x="418" y="572" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#991b1b">Charged Ops / Unordered S_3 Enumeration: 21,064x to 230,167x slower!</text>
+  <text x="418" y="592" font-family="DejaVu Sans, sans-serif" font-size="9.3" fill="#475569">Even at p = 101, |V| = 16: 17.19M CNF ops vs 816 direct curve triples.</text>
+
+  <!-- Panel C: Multi-Curve Shared-Scalar CRT Semaev vs Sequential CRT BSGS -->
+  <rect x="16" y="642" width="788" height="302" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="30" y="666" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#123d68">C. G33-011 Multi-Curve Shared-Scalar CRT Semaev vs Sequential CRT &amp; Single-Curve BSGS/Rho</text>
+  <text x="30" y="683" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">320 primary + 320 A/A challenges across 9..12-bit coprime curve tuples (J in {2, 3}); 100% exact scalar recovery; A/A max drift = 2.31%</text>
+
+  <!-- Subbox C1: Product hit law -->
+  <rect x="34" y="698" width="366" height="230" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="48" y="718" font-family="DejaVu Sans, sans-serif" font-size="10.8" font-weight="bold" fill="#0f172a">C1. Coprime Simultaneous Hit-Rate Decay Law</text>
+  <text x="48" y="736" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Empirical p_joint / prod(p_j) = 0.9431..1.0644 across all 16 cells:</text>
+  <text x="48" y="760" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">9-bit (r1=463):   J=2 p_joint = 12.16%  |  J=3 p_joint = 4.32%</text>
+  <text x="48" y="780" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">10-bit (r1=983):  J=2 p_joint = 6.24%   |  J=3 p_joint = 1.65%</text>
+  <text x="48" y="800" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">11-bit (r1=1999): J=2 p_joint = 4.51%   |  J=3 p_joint = 0.88%</text>
+  <text x="48" y="820" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b">12-bit (r1=3917): J=2 p_joint = 2.38%   |  J=3 p_joint = 0.33%</text>
+  <rect x="48" y="838" width="338" height="76" rx="5" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="58" y="857" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#1e40af">Core Lean 4 Verified (lean/SosSurveyCrt.lean, 0 sorry):</text>
+  <text x="58" y="874" font-family="DejaVu Sans, sans-serif" font-size="9.0" fill="#1e3a8a">- sa_uniform_fools_inconsistent_parity (SA level &gt;= k for k-XOR)</text>
+  <text x="58" y="890" font-family="DejaVu Sans, sans-serif" font-size="9.0" fill="#1e3a8a">- second_curve_redundant_below_min (0 CRT reduction when k &lt; r_1)</text>
+  <text x="58" y="906" font-family="DejaVu Sans, sans-serif" font-size="9.0" fill="#1e3a8a">- multi_curve_product_hit_law (joint hits = prod H_j over prod N_j)</text>
+
+  <!-- Subbox C2: Charged op comparison -->
+  <rect x="416" y="698" width="372" height="230" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="430" y="718" font-family="DejaVu Sans, sans-serif" font-size="10.8" font-weight="bold" fill="#0f172a">C2. Charged Group/Field Ops (Joint CRT vs Baselines)</text>
+  <text x="430" y="738" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#155e75">Non-Wrapping Regime (W = r_1; E_2..E_J give ZERO reduction):</text>
+  <text x="430" y="756" font-family="DejaVu Sans, sans-serif" font-size="9.3" fill="#334155">- 9-bit J=2:  Joint 5,410.3 vs Single-curve 34.8 ops (155.7x slower)</text>
+  <text x="430" y="773" font-family="DejaVu Sans, sans-serif" font-size="9.3" fill="#334155">- 12-bit J=2: Joint 74,461.1 vs Single-curve 92.1 ops (808.5x slower)</text>
+  <text x="430" y="790" font-family="DejaVu Sans, sans-serif" font-size="9.3" fill="#334155">- 12-bit J=3: Joint 722,943.1 vs Single-curve 97.6 ops (7,407.2x slower)</text>
+
+  <text x="430" y="816" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#155e75">Wrapped Regime (W = 32 * r_1 &gt; r_1; Sequential CRT wins):</text>
+  <text x="430" y="834" font-family="DejaVu Sans, sans-serif" font-size="9.3" fill="#334155">- 9-bit J=2:  Joint 6,426.9 vs Seq-CRT 62.4 ops (103.1x slower)</text>
+  <text x="430" y="851" font-family="DejaVu Sans, sans-serif" font-size="9.3" fill="#334155">- 12-bit J=2: Joint 75,897.4 vs Seq-CRT 121.9 ops (622.6x slower)</text>
+  <text x="430" y="868" font-family="DejaVu Sans, sans-serif" font-size="9.3" fill="#334155">- 12-bit J=3: Joint 811,544.4 vs Seq-CRT 130.4 ops (6,223.5x slower)</text>
+
+  <rect x="430" y="882" width="344" height="34" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="440" y="903" font-family="DejaVu Sans, sans-serif" font-size="9.6" font-weight="bold" fill="#991b1b">Joint / Best Baseline = 103.08x..7,407.20x across all 16/16 cells</text>
+</svg>

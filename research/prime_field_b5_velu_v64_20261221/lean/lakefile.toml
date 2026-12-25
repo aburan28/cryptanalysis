@@ -1,0 +1,6 @@
+name = "VeluChainTower"
+defaultTargets = ["VeluChainTower"]
+
+[[lean_lib]]
+name = "VeluChainTower"
+roots = ["VeluChainTower"]
