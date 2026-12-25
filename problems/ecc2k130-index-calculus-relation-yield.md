@@ -113,6 +113,19 @@ as `Q = kP` on the exact curve.
   unrestricted public-Q query timed out at 30.048 s wall, 746,028 KB peak
   RSS, without a verdict; setup took 2.446 s. This censored run is no
   relation or speed result. [pcc:unverified]
+- **Exact weight-five projected-base census:** Cyclic-gap necklace enumeration
+  and 37 cursor shards processed all 2,364,078 normal-coordinate Frobenius
+  x-orbits at weight at most five. Exactly 1,181,808 lifted rationally, one
+  projected to the identity, and 1,181,807 distinct projected columns
+  remained. An audit found no projected abscissa in `F₂`, so the signed
+  Frobenius-closed base has exactly 309,633,434 points. Cold shard collection
+  took 546.910 s aggregate wall at 11,648 KB peak child RSS; dedup took
+  2.461 s and 126,124 KB peak RSS. Complete artifacts occupy 133,704,268
+  bytes. The weight-three prefix matched its independent 1,392-column
+  census. `|F|^5/N ≈ 4181.86` is the exact average ordered representation
+  count over uniform targets, not a measured ordinary-target yield. The
+  1,181,807 factor-base columns still require independent relations and rank;
+  this census supplies neither. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]

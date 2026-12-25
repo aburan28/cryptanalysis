@@ -267,6 +267,125 @@ fn canonical_frobenius_coordinate(coordinates: &BigUint, onb: &Onb) -> BigUint {
     best
 }
 
+/// A stable normal-coordinate key for one projected abscissa's Frobenius
+/// orbit. Equal keys can be deduplicated across independently written census
+/// shards without materializing the base's signed points.
+pub fn projected_normal_orbit_key(
+    conversion: &CheckpointBasis,
+    projected_x: &F2mElement,
+) -> Result<BigUint, String> {
+    Ok(canonical_frobenius_coordinate(
+        &conversion.to_coordinates(projected_x)?,
+        &Onb::new(DEGREE),
+    ))
+}
+
+/// Visit all positive compositions of `total` into `parts` entries, stopping
+/// when `visit` returns false. The gap tuple describes positions on the
+/// 131-cycle of normal-coordinate Frobenius rather than field elements.
+fn visit_positive_gaps<F: FnMut(&[u32]) -> bool>(
+    total: u32,
+    parts: usize,
+    depth: usize,
+    gaps: &mut [u32; 5],
+    visit: &mut F,
+) -> bool {
+    if depth + 1 == parts {
+        gaps[depth] = total;
+        return visit(&gaps[..parts]);
+    }
+    for gap in 1..=total - (parts - depth - 1) as u32 {
+        gaps[depth] = gap;
+        if !visit_positive_gaps(total - gap, parts, depth + 1, gaps, visit) {
+            return false;
+        }
+    }
+    true
+}
+
+fn canonical_gap_rotation(gaps: &[u32]) -> bool {
+    (1..gaps.len()).all(|shift| {
+        (0..gaps.len())
+            .map(|i| gaps[(i + shift) % gaps.len()])
+            .cmp(gaps.iter().copied())
+            != std::cmp::Ordering::Less
+    })
+}
+
+/// Return a deterministic cursor slice of Frobenius-orbit representatives
+/// whose normal-coordinate Hamming weight is at most five. The zero element
+/// is index zero. All other orbits have length 131 because 131 is prime and
+/// weights 1..5 are not fixed by a nontrivial cycle rotation.
+///
+/// Positive cyclic gap compositions give exactly one representative per
+/// orbit, so no exponentially large seed table or hash set is required.
+pub fn normal_weight_orbit_slice(
+    max_weight: usize,
+    start: usize,
+    limit: usize,
+) -> Result<Vec<(usize, BigUint)>, String> {
+    if max_weight > 5 || limit == 0 {
+        return Err("normal orbit slice requires weight <= 5 and positive limit".into());
+    }
+    let onb = Onb::new(DEGREE);
+    let mut permutation = [0usize; DEGREE as usize];
+    for (bit, slot) in permutation.iter_mut().enumerate() {
+        let basis = BigUint::one() << bit;
+        let image = onb.to_coords(&onb.frobenius(&onb.encode_coords(&basis)));
+        if image.count_ones() != 1 {
+            return Err("normal-coordinate Frobenius is not a permutation".into());
+        }
+        *slot = image.bits() as usize - 1;
+    }
+    let mut cycle = [0usize; DEGREE as usize];
+    let mut seen = [false; DEGREE as usize];
+    let mut bit = 0usize;
+    for slot in &mut cycle {
+        if seen[bit] {
+            return Err("normal-coordinate Frobenius cycle closed early".into());
+        }
+        seen[bit] = true;
+        *slot = bit;
+        bit = permutation[bit];
+    }
+    if bit != 0 {
+        return Err("normal-coordinate Frobenius cycle did not close".into());
+    }
+
+    let mut output = Vec::with_capacity(limit.min(4096));
+    if start == 0 {
+        output.push((0, BigUint::zero()));
+        if output.len() == limit {
+            return Ok(output);
+        }
+    }
+    let mut ordinal = 1usize;
+    for weight in 1..=max_weight {
+        let mut gaps = [0u32; 5];
+        let completed = visit_positive_gaps(DEGREE, weight, 0, &mut gaps, &mut |gaps| {
+            if !canonical_gap_rotation(gaps) {
+                return true;
+            }
+            if ordinal >= start {
+                let mut coordinates = BigUint::zero();
+                let mut cycle_index = 0usize;
+                for &gap in gaps {
+                    coordinates.set_bit(cycle[cycle_index] as u64, true);
+                    cycle_index += gap as usize;
+                }
+                debug_assert_eq!(cycle_index, DEGREE as usize);
+                output.push((ordinal, coordinates));
+            }
+            ordinal += 1;
+            output.len() < limit
+        });
+        if !completed {
+            break;
+        }
+    }
+    Ok(output)
+}
+
 fn weight_two_candidate_coordinates() -> BTreeSet<BigUint> {
     let onb = Onb::new(DEGREE);
     let mut candidates = BTreeSet::new();
@@ -525,6 +644,33 @@ pub fn validated_profile() -> Result<(KoblitzCurve, BinaryPoint, FrobeniusFactor
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn gap_necklace_orbits_match_weight_three_reference_and_resume() {
+        let all = normal_weight_orbit_slice(3, 0, 3_000).unwrap();
+        assert_eq!(all.len(), 2_862);
+        assert_eq!(all[0], (0, BigUint::zero()));
+        let onb = Onb::new(DEGREE);
+        let actual: BTreeSet<BigUint> = all
+            .iter()
+            .map(|(_, coordinates)| canonical_frobenius_coordinate(coordinates, &onb))
+            .collect();
+        assert_eq!(actual, weight_three_candidate_coordinates());
+        let first = normal_weight_orbit_slice(3, 0, 7).unwrap();
+        let second = normal_weight_orbit_slice(3, 7, 7).unwrap();
+        let combined: Vec<_> = first.into_iter().chain(second).collect();
+        assert_eq!(combined, all[..14]);
+
+        let curve = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let BinaryPoint::Affine { x, .. } = curve.generator() else {
+            unreachable!()
+        };
+        assert_eq!(
+            projected_normal_orbit_key(&basis, x).unwrap(),
+            projected_normal_orbit_key(&basis, &curve.frobenius_x(x)).unwrap()
+        );
+    }
 
     #[test]
     fn checkpoint_basis_roundtrips_and_matches_public_point_keys() {

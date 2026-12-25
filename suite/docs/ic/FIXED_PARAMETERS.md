@@ -393,6 +393,27 @@ with altered-target negative control passed. The unrestricted public-Q run
 again reached a 30 s external cap without a verdict (30.048 s wall,
 746,028 KB peak RSS, including 2.446 s of setup). This one run does not
 establish a timing improvement, relation yield, or noncoverage. [pcc:unverified]
+The exact projected normal-weight-at-most-five census now uses cyclic-gap
+necklaces and 37 resumable cursor shards, avoiding materialization of all
+309,694,088 candidate abscissae. All 2,364,078 candidate Frobenius x-orbits
+were processed on ECC2K-130: 1,181,808 had rational lifts, one projected
+to the identity, and the remaining 1,181,807 gave distinct projected
+Frobenius columns. No projected key belongs to the proper subfield `F₂`, so
+every nonidentity x-orbit has length 131 and two rational signs. The base
+therefore has exactly 309,633,434 signed points and 1,181,807 columns.
+All shard indices, end markers and SHA-256s were validated, and the weight-three
+prefix reproduced the independent 1,392-column census. The 37 cold shard
+runs took 546.910 s aggregate wall, 541.937 s child user and 1.828 s child
+sys, with 11,648 KB peak child RSS; the global dedup merge took 2.461 s
+and peaked at 126,124 KB RSS. Shards and manifests/audit occupy
+133,704,268 bytes. The ordered five-tuple count divided by the subgroup
+order is about 4,181.86, which is the average representation count over
+uniform targets, not a measured relation yield or per-target coverage
+probability. No ordinary-target relation or independent relation rank was
+found by this census. [pcc:unverified]
+The [census run report](runs/ecc2k130-weight5-census-20261225/README.md)
+contains the shard manifests, checksums, reproduction commands, and archival
+limit.
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation
