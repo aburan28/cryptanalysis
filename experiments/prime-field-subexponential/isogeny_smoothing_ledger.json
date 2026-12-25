@@ -1,0 +1,317 @@
+{
+  "formula": "Pr[success on one of M models] <= M*p^(-beta); M<=branching^depth",
+  "graph_model": {
+    "branching": 15,
+    "description": "genus-two (2,2)-isogeny upper envelope",
+    "edge_degree": 4
+  },
+  "ledger": {
+    "1024": {
+      "0.25": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.12890625,
+          "depth": 66,
+          "model_count_log_p": 0.25181130792008033,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.0625,
+          "depth": 32,
+          "model_count_log_p": 0.12209033111276621,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.1279096688872338
+        }
+      },
+      "0.5": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.2578125,
+          "depth": 132,
+          "model_count_log_p": 0.5036226158401607,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.0625,
+          "depth": 32,
+          "model_count_log_p": 0.12209033111276621,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.37790966888723376
+        }
+      },
+      "1.0": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.513671875,
+          "depth": 263,
+          "model_count_log_p": 1.0034299088330474,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.0625,
+          "depth": 32,
+          "model_count_log_p": 0.12209033111276621,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.8779096688872338
+        }
+      }
+    },
+    "128": {
+      "0.25": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.140625,
+          "depth": 9,
+          "model_count_log_p": 0.27470324500372395,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.1875,
+          "depth": 12,
+          "model_count_log_p": 0.3662709933382986,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.0
+        }
+      },
+      "0.5": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.265625,
+          "depth": 17,
+          "model_count_log_p": 0.5188839072292564,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.1875,
+          "depth": 12,
+          "model_count_log_p": 0.3662709933382986,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.1337290066617014
+        }
+      },
+      "1.0": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.515625,
+          "depth": 33,
+          "model_count_log_p": 1.0072452316803213,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.1875,
+          "depth": 12,
+          "model_count_log_p": 0.3662709933382986,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.6337290066617014
+        }
+      }
+    },
+    "2048": {
+      "0.25": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.12890625,
+          "depth": 132,
+          "model_count_log_p": 0.25181130792008033,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.044921875,
+          "depth": 46,
+          "model_count_log_p": 0.08775242548730071,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.16224757451269928
+        }
+      },
+      "0.5": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.2568359375,
+          "depth": 263,
+          "model_count_log_p": 0.5017149544165237,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.044921875,
+          "depth": 46,
+          "model_count_log_p": 0.08775242548730071,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.4122475745126993
+        }
+      },
+      "1.0": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.5126953125,
+          "depth": 525,
+          "model_count_log_p": 1.0015222474094103,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.044921875,
+          "depth": 46,
+          "model_count_log_p": 0.08775242548730071,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.9122475745126993
+        }
+      }
+    },
+    "256": {
+      "0.25": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.1328125,
+          "depth": 17,
+          "model_count_log_p": 0.2594419536146282,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.125,
+          "depth": 16,
+          "model_count_log_p": 0.24418066222553242,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.005819337774467581
+        }
+      },
+      "0.5": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.2578125,
+          "depth": 33,
+          "model_count_log_p": 0.5036226158401607,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.125,
+          "depth": 16,
+          "model_count_log_p": 0.24418066222553242,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.2558193377744676
+        }
+      },
+      "1.0": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.515625,
+          "depth": 66,
+          "model_count_log_p": 1.0072452316803213,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.125,
+          "depth": 16,
+          "model_count_log_p": 0.24418066222553242,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.7558193377744675
+        }
+      }
+    },
+    "4096": {
+      "0.25": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.12841796875,
+          "depth": 263,
+          "model_count_log_p": 0.25085747720826185,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.03125,
+          "depth": 64,
+          "model_count_log_p": 0.061045165556383105,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.18895483444361688
+        }
+      },
+      "0.5": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.25634765625,
+          "depth": 525,
+          "model_count_log_p": 0.5007611237047052,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.03125,
+          "depth": 64,
+          "model_count_log_p": 0.061045165556383105,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.4389548344436169
+        }
+      },
+      "1.0": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.51220703125,
+          "depth": 1049,
+          "model_count_log_p": 1.000568416697592,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.03125,
+          "depth": 64,
+          "model_count_log_p": 0.061045165556383105,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.9389548344436169
+        }
+      }
+    },
+    "512": {
+      "0.25": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.12890625,
+          "depth": 33,
+          "model_count_log_p": 0.25181130792008033,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.08984375,
+          "depth": 23,
+          "model_count_log_p": 0.17550485097460142,
+          "relation_exponent_before": 0.25,
+          "union_bound_relation_exponent_after": 0.07449514902539858
+        }
+      },
+      "0.5": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.2578125,
+          "depth": 66,
+          "model_count_log_p": 0.5036226158401607,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.08984375,
+          "depth": 23,
+          "model_count_log_p": 0.17550485097460142,
+          "relation_exponent_before": 0.5,
+          "union_bound_relation_exponent_after": 0.32449514902539855
+        }
+      },
+      "1.0": {
+        "minimum_depth_to_cancel_beta": {
+          "composite_isogeny_degree_log_p": 0.515625,
+          "depth": 132,
+          "model_count_log_p": 1.0072452316803213,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.0
+        },
+        "sqrt_log_p_depth": {
+          "composite_isogeny_degree_log_p": 0.08984375,
+          "depth": 23,
+          "model_count_log_p": 0.17550485097460142,
+          "relation_exponent_before": 1.0,
+          "union_bound_relation_exponent_after": 0.8244951490253986
+        }
+      }
+    }
+  },
+  "schema": "prime-field-isogeny-smoothing-ledger/v1",
+  "scope": [
+    "The union bound requires no independence but assumes the per-model event is at most p^(-beta).",
+    "A structurally exceptional model with a larger success rate must be proved separately and is not ruled out.",
+    "Isogenous varieties retain their Frobenius polynomial, group order, and embedding-degree data.",
+    "No wall time is measured and no performance claim is made."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "all_systems_solved": true,
+  "artifacts": [
+    {
+      "divisor_orbit_count": 2,
+      "name": "three_Q",
+      "path": "p224_weight_four_rational_root_three_q.json",
+      "role": "training",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 2,
+      "sha256": "7789b2b3af0f3b9c65e2d1d45ec386bd5fa6d15c730be488f6745c104afa60d1"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "four_P",
+      "path": "p224_weight_four_rational_root_four_p.json",
+      "role": "training",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 2,
+      "sha256": "250557aa8bd0ff14c3129b3ad2e2e4e899b3cf4feff7d20f05d05fa0b6293b78"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "three_R",
+      "path": "p224_weight_four_rational_root_three_r.json",
+      "role": "heldout",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 3,
+      "sha256": "a8744068695e052c0f3732d65d009c93542c1628212d8afeb80560cef8ecf9dc"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "P_plus_three_R",
+      "path": "p224_weight_four_rational_root_p_plus_three_r.json",
+      "role": "heldout",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 3,
+      "sha256": "ba1063339c348ff4078dacc73a422c4f5e4155e738c114ca536a01c800090d52"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "Q_plus_two_R",
+      "path": "p224_weight_four_rational_root_q_plus_two_r.json",
+      "role": "heldout",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 1,
+      "sha256": "4c30e37afb266443ed0d6e6d69671dc36dda568280a8d2df25a8ac24d6d5ea71"
+    },
+    {
+      "divisor_orbit_count": 2,
+      "name": "two_P_plus_two_Q_plus_R",
+      "path": "p224_weight_four_rational_root_two_p_plus_two_q_plus_r.json",
+      "role": "heldout",
+      "root_count": 12,
+      "root_field_degree_over_fp6": 3,
+      "sha256": "c208b728508629a3f5b8e9668d906731d9d274dbbc43f8c44660b586b5561680"
+    }
+  ],
+  "checks": {
+    "all_72_destination_kummer_images_reencoded": true,
+    "all_72_good_images_reencoded": true,
+    "all_72_roots_descend_to_fp6_divisors": true,
+    "all_72_roots_pass_curve_incidence": true,
+    "all_72_roots_replay_original_equations": true,
+    "all_six_systems_have_complete_bases_and_roots": true,
+    "fresh_heldout_roles_remain_frozen": true,
+    "two_six_permutation_orbits_per_fixture": true
+  },
+  "curve": "P-224",
+  "divisor_sign_candidate_count": 12,
+  "format": "nist-p224-weight-four-rational-root-acquisition-v1",
+  "fresh_heldout_fixture_count": 4,
+  "input_sha256": {
+    "WEIGHT_FOUR_RATIONAL_PROTOCOL.md": "9ee50b57a56fcd2c854139b28b4807fd338701626abf240ed2258a0cb2f2ab96",
+    "p224_weight_four_rational_source_fixtures.json": "9a03ab792405cedf737e1dccdebd2c4fe1866f3c73b2ad75d28d601d57878dd5",
+    "p224_weight_four_rational_tian_systems.json": "769cfe4aea28c2ed775da21dc30e9db60dc97a448cc4ade44d2dcf72f2bd0148"
+  },
+  "new_training_fixture_count": 2,
+  "root_field_degree_histogram": {
+    "1": 1,
+    "2": 2,
+    "3": 3
+  },
+  "scope": "complete exact root acquisition for two new training and four fresh held-out fixtures; sign orientation, interpolation, symbolic global identity, exceptional charts, transpose, composition, DLP reduction, and speed claims remain open",
+  "signed_destination_fixtures_oriented": false,
+  "standing": "producer-unverified",
+  "two_sign_candidates_acquired_per_fixture": true,
+  "verified_root_count": 72,
+  "weight_four_rational_interpolation_verified": false
+}
