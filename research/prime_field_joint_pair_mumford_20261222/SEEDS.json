@@ -1,0 +1,177 @@
+{
+  "experiment": "JOINT-PAIR-MUMFORD-PROJECTION-20261222",
+  "atlas_lead": "LEAD-EXO-split-jacobian-projection",
+  "n_solves_per_cell": 4,
+  "n_mi_samples_per_stream": 512,
+  "n_smoothness_probes_per_stream": 32768,
+  "rho_batch_width_w": 16,
+  "sieve_batch_width": 128,
+  "num_pair_shifts": 256,
+  "inv_weight": 30,
+  "pure_ic_max_fb_ratio": 0.45,
+  "arms": [
+    "self_glued_g2",
+    "twist_glued_g2",
+    "ec_m5_ic",
+    "cyclefree_pollard_rho"
+  ],
+  "seeds": {
+    "stream_a_secrets": 2026122281,
+    "stream_a_solver": 2026122282,
+    "stream_aa_secrets": 2026122283,
+    "stream_aa_solver": 2026122284,
+    "mi_and_smoothness_panel_a": 2026122285,
+    "mi_and_smoothness_panel_aa": 2026122286,
+    "planted_g2_ctrl_a": 2026122287,
+    "planted_g2_ctrl_aa": 2026122288
+  },
+  "curves": [
+    {
+      "label": "c16",
+      "bits": 16,
+      "p": 65521,
+      "palindromic_b": 35,
+      "twist_nonresidue_d": 17,
+      "target_e": {
+        "a": 21421,
+        "b": 23398,
+        "t_shift": 21829,
+        "j": 11052,
+        "order": 65822,
+        "cofactor": 2,
+        "r": 32911,
+        "trace": -300,
+        "gx": 22163,
+        "gy": 16657
+      },
+      "aux_quintic": {
+        "c1": 3,
+        "c0": 5
+      },
+      "fb_k": 74,
+      "rho_dp_bits": 4
+    },
+    {
+      "label": "c18",
+      "bits": 18,
+      "p": 262139,
+      "palindromic_b": 38,
+      "twist_nonresidue_d": 2,
+      "target_e": {
+        "a": 174266,
+        "b": 34628,
+        "t_shift": 174747,
+        "j": 39807,
+        "order": 261614,
+        "cofactor": 2,
+        "r": 130807,
+        "trace": 526,
+        "gx": 245277,
+        "gy": 86744
+      },
+      "aux_quintic": {
+        "c1": 3,
+        "c0": 5
+      },
+      "fb_k": 146,
+      "rho_dp_bits": 4
+    },
+    {
+      "label": "c19",
+      "bits": 19,
+      "p": 524287,
+      "palindromic_b": 17,
+      "twist_nonresidue_d": 3,
+      "target_e": {
+        "a": 174661,
+        "b": 387973,
+        "t_shift": 174757,
+        "j": 139810,
+        "order": 523426,
+        "cofactor": 2,
+        "r": 261713,
+        "trace": 862,
+        "gx": 180782,
+        "gy": 141966
+      },
+      "aux_quintic": {
+        "c1": 3,
+        "c0": 5
+      },
+      "fb_k": 206,
+      "rho_dp_bits": 5
+    },
+    {
+      "label": "c20",
+      "bits": 20,
+      "p": 1048573,
+      "palindromic_b": 32,
+      "twist_nonresidue_d": 2,
+      "target_e": {
+        "a": 349173,
+        "b": 75146,
+        "t_shift": 349514,
+        "j": 533836,
+        "order": 1048438,
+        "cofactor": 2,
+        "r": 524219,
+        "trace": 136,
+        "gx": 386538,
+        "gy": 492826
+      },
+      "aux_quintic": {
+        "c1": 3,
+        "c0": 5
+      },
+      "fb_k": 290,
+      "rho_dp_bits": 5
+    }
+  ],
+  "planted_g2_controls": [
+    {
+      "label": "g2_ctrl_16b",
+      "q": 251,
+      "c1": 2,
+      "c0": 14,
+      "jac_order_r": 60727,
+      "jac_bits": 16,
+      "fb_b": 28,
+      "d0": {
+        "u1": 247,
+        "u0": 3,
+        "v1": 27,
+        "v0": 18
+      }
+    },
+    {
+      "label": "g2_ctrl_18b",
+      "q": 509,
+      "c1": 1,
+      "c0": 13,
+      "jac_order_r": 242059,
+      "jac_bits": 18,
+      "fb_b": 44,
+      "d0": {
+        "u1": 500,
+        "u0": 20,
+        "v1": 494,
+        "v0": 218
+      }
+    },
+    {
+      "label": "g2_ctrl_20b",
+      "q": 1021,
+      "c1": 2,
+      "c0": 21,
+      "jac_order_r": 1041983,
+      "jac_bits": 20,
+      "fb_b": 68,
+      "d0": {
+        "u1": 1007,
+        "u0": 48,
+        "v1": 183,
+        "v0": 996
+      }
+    }
+  ]
+}

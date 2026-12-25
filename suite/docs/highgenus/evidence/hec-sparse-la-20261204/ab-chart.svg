@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="460" height="240" preserveAspectRatio="xMinYMin meet" viewBox="0 0 460 240" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="460" height="240"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-240)" style="clip-path: url(#clip)">
+		<g transform="">
+			<path d="M 58,44 L 444,44 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="41.891999999999996" y="41.0" style="font-family: Times-Roman; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,82) scale(1,-1)">1e5</text>
+			<path d="M 58,78.4 L 444,78.4 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="41.891999999999996" y="75.4" style="font-family: Times-Roman; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,150) scale(1,-1)">1e6</text>
+			<path d="M 58,112.8 L 444,112.8 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="41.891999999999996" y="109.8" style="font-family: Times-Roman; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,219) scale(1,-1)">1e7</text>
+			<path d="M 58,147.2 L 444,147.2 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="41.891999999999996" y="144.2" style="font-family: Times-Roman; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,288) scale(1,-1)">1e8</text>
+			<path d="M 58,181.6 L 444,181.6 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="41.891999999999996" y="178.6" style="font-family: Times-Roman; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,357) scale(1,-1)">1e9</text>
+			<path d="M 58,216 L 444,216 Z" style="stroke: rgb(88%,90%,94%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="38.391999999999996" y="213.0" style="font-family: Times-Roman; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,426) scale(1,-1)">1e10</text>
+			<rect x="70.352" y="44" width="23.159999999999997" height="28.101492074522724" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(16%,42%,69%); fill-rule: evenodd;"/>
+			<rect x="96.512" y="44" width="23.159999999999997" height="101.37484851200517" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,33%,12%); fill-rule: evenodd;"/>
+			<text x="88.012" y="33" style="font-family: Times-Roman; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,66) scale(1,-1)">nb26</text>
+			<text x="88.512" y="147.37484851200517" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(75%,33%,12%); stroke:none;" transform="translate(0,294) scale(1,-1)">135x</text>
+			<rect x="147.552" y="44" width="23.159999999999997" height="38.20428603429416" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(16%,42%,69%); fill-rule: evenodd;"/>
+			<rect x="173.712" y="44" width="23.159999999999997" height="115.64343755900518" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,33%,12%); fill-rule: evenodd;"/>
+			<text x="165.212" y="33" style="font-family: Times-Roman; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,66) scale(1,-1)">nb28</text>
+			<text x="165.712" y="161.64343755900518" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(75%,33%,12%); stroke:none;" transform="translate(0,323) scale(1,-1)">178x</text>
+			<rect x="224.752" y="44" width="23.159999999999997" height="56.01657919373072" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(16%,42%,69%); fill-rule: evenodd;"/>
+			<rect x="250.912" y="44" width="23.159999999999997" height="132.07804482967242" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,33%,12%); fill-rule: evenodd;"/>
+			<text x="242.412" y="33" style="font-family: Times-Roman; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,66) scale(1,-1)">nb30</text>
+			<text x="242.912" y="178.07804482967242" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(75%,33%,12%); stroke:none;" transform="translate(0,356) scale(1,-1)">163x</text>
+			<rect x="301.952" y="44" width="23.160000000000025" height="68.55903138603816" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(16%,42%,69%); fill-rule: evenodd;"/>
+			<rect x="328.112" y="44" width="23.160000000000025" height="142.7331374753451" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,33%,12%); fill-rule: evenodd;"/>
+			<text x="319.612" y="33" style="font-family: Times-Roman; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,66) scale(1,-1)">nb32</text>
+			<text x="320.112" y="188.7331374753451" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(75%,33%,12%); stroke:none;" transform="translate(0,377) scale(1,-1)">143x</text>
+			<rect x="379.152" y="44" width="23.160000000000025" height="85.50881707096636" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(16%,42%,69%); fill-rule: evenodd;"/>
+			<rect x="405.312" y="44" width="23.160000000000025" height="157.18646249075755" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(75%,33%,12%); fill-rule: evenodd;"/>
+			<text x="396.812" y="33" style="font-family: Times-Roman; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,66) scale(1,-1)">nb34</text>
+			<text x="397.312" y="203.18646249075755" style="font-family: Times-Roman; font-size: 6.5px;fill: rgb(75%,33%,12%); stroke:none;" transform="translate(0,406) scale(1,-1)">121x</text>
+			<text x="58" y="228" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,456) scale(1,-1)">field multiplications (mulmods), log scale: dense (blue) vs Wiedemann (orange)</text>
+		</g>
+	</g>
+</svg>

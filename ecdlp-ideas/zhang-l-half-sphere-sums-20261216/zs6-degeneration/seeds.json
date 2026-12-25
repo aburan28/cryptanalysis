@@ -1,0 +1,22 @@
+{
+ "schema": "isogeny-labs/experiment-seeds/v1",
+ "study": "zhang-zs6-degeneration",
+ "manifest_version": 1,
+ "frozen": "2026-12-21",
+ "master_seed_hex": "afb01db68d20c4c2dae4cc369e16219fa695c62d2f3f1db5d5f3b17b57057c91",
+ "master_seed_width_bits": 256,
+ "master_seed_source": "the frozen Stage A master seed (stage-a/seeds.json, sha256 012fa09e028844d54f86fca7861ab8cc1ba33b3cdb9e9bcd8b13c91f07b1b6a2), reused with a new KDF context string for domain separation; no new entropy drawn",
+ "derivation": {
+  "kdf": "blake3 derive_key, context string 'isogeny-labs/zhang-zs6-degeneration/v1', key material = master_seed_bytes || label_utf8",
+  "output": "first 8 bytes of the 32-byte digest, little endian, as the u64 seed of rand::rngs::SmallRng (rand 0.8, SmallRng::seed_from_u64)",
+  "labels": {
+   "u": "u|<stage-a instance label>: nodal parameters (u_1, u_2) per instance, drawn as random field elements in [2, q) until admissible; the stream is consumed in attempt order",
+   "u2stress": "u2stress|<stage-a instance label>: u_1 per attempt for the stress arm, u_2 := u_1^2",
+   "tate-u": "tate-u|<stage-a instance label>: one extra constant U for the Tate-equation check",
+   "roundtrip": "the Section 7 round trip uses SmallRng::seed_from_u64(0x5eed ^ N) for the random polynomial (N = node count)"
+  }
+ },
+ "instances": "read from stage-a/results.jsonl (sha256 72ef4a486a4353877568a495790912f585906392fce6d8b84a4822178e561bac), px/py/qx/qy fields; the Stage A RNG stream is not replayed",
+ "streams": "one stream per instance label and purpose; scheduling order and thread count do not change any value (instances are independent, results are collected in file order)",
+ "arms": "no A/B arms; the degenerated value and the Stage A reference are two computations of the same quantity on the same public inputs"
+}

@@ -1,0 +1,116 @@
+{
+  "branch": "research/prime-split-graph-secant-e2e-20261222",
+  "closed_utc": "2026-12-23T00:33:26+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import json; d=json.load(open('research/prime_field_split_graph_secant_e2e_20261222/results/measurements.json')); assert d['verified_solves']==d['total_solves']==1200 and d['tree_census_cells']==16"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T00:33:26+00:00",
+      "wall_s": 0.018
+    }
+  ],
+  "commit": "47f86b9f5129d2a7bbf726ad54d45726482e00f6",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T00:33:26+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0033Z-split-graph-secant-e2e-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "split_graph_secant_elim_p4093_d4_median_ops30",
+      "note": "p=4093 d=4 Stream A+A' median ops30 for 4-branch split_graph_secant_elim (deg d+1) [pcc:unverified]",
+      "reference": 50789.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 45219699.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "split_graph_secant_explicit5_p4093_d4_median_ops30",
+      "note": "p=4093 d=4 Stream A+A' median ops30 for 5-var split_graph_secant_explicit5 (+2 ordinate vars) [pcc:unverified]",
+      "reference": 50789.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 75682440.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "dense_semaev_elim_p4093_d4_median_ops30",
+      "note": "p=4093 d=4 Stream A+A' median ops30 for matched 1-branch dense_semaev_elim (deg 2d+1) [pcc:unverified]",
+      "reference": 50789.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 25841678.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "engineered_mitm_p4093_d4_median_ops30",
+      "note": "p=4093 d=4 Stream A+A' median ops30 for matched-FB engineered_mitm [pcc:unverified]",
+      "reference": 50789.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 79185.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "cyclefree_pollard_rho_p4093_d4_median_ops30",
+      "note": "p=4093 d=4 Stream A+A' median ops30 for cyclefree_pollard_rho (W=16) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 50789.0
+    }
+  ],
+  "problem": "prime-ecdlp-split-graph-secant",
+  "raw": [
+    {
+      "bytes": 508421,
+      "path": "research/prime_field_split_graph_secant_e2e_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6b/6b9f9ac4428be7657cfd0ebfce65da8bf9833e9ba082b4aeef1eb6033496d9d6",
+      "sha256": "6b9f9ac4428be7657cfd0ebfce65da8bf9833e9ba082b4aeef1eb6033496d9d6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_split_graph_secant_e2e_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_split_graph_secant_e2e_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "split-graph-secant-e2e-20261222",
+  "status": "measured",
+  "summary": "Falsifier NOT triggered (1200/1200 blind solves verified, 0 extraction caps): split_graph_secant_elim halves F4 degree (d+1 vs 2d+2) and narrows 1-branch width (35 vs 45 cols at d=4), but 4-branch ops30 (45.22M) exceeds 1-branch dense_semaev_elim (25.84M), MITM (79.2k), and rho (50.8k) at p=4093 [pcc:unverified]",
+  "validation": "research/prime_field_split_graph_secant_e2e_20261222/otto_lab/ledger.jsonl"
+}

@@ -1,0 +1,15 @@
+{
+  "action": "schedule timing-sensitive arms exclusively (no concurrent lanes, builds or verifier re-runs), record /proc/loadavg at start and end of every arm, and block-randomise or interleave arms so the load profile is matched across arms",
+  "created": "2026-11-29T06:38:41Z",
+  "evidence": [
+    "research/rsa_classical_leads_20261129/RED_TEAM.md",
+    "research/rsa_classical_leads_20261129/rsaorc/repair/run.log"
+  ],
+  "kind": "lesson",
+  "schema": "crypto.lesson/v1",
+  "scope": [
+    "controlled-experiment"
+  ],
+  "trigger": "a timing-sensitive arm runs on a shared 4-core host while the same workflow runs other lanes or verifiers concurrently",
+  "why": "RED_TEAM finding 5: rsaorc/repair/run.log shows loadavg rising from 1.6 to 6.5 on 4 vCPUs during the n=10^5 arms, produced by the workflow's own COPRSA/FACTEXP lanes and verifiers, so the D=0 control was not load-matched to D=1."
+}
