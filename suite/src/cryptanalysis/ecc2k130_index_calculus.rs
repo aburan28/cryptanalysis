@@ -280,6 +280,24 @@ pub fn projected_normal_orbit_key(
     ))
 }
 
+/// Abscissa of `P + Frobenius(P)` on K0: `y² + xy = x³ + 1`.
+/// For any rational point with nonzero x, the binary addition law simplifies
+/// to `x(P + Frobenius(P)) = x + 1/x`. Negating P negates the sum and leaves
+/// its abscissa unchanged. In the prime subgroup this point is
+/// `[1 + lambda]P`, so it reuses P's signed Frobenius log column.
+pub fn adjacent_frobenius_sum_x(
+    x: &F2mElement,
+    curve: &KoblitzCurve,
+) -> Result<F2mElement, String> {
+    if curve.n != DEGREE || curve.a != 0 || curve.curve.b != F2mElement::one(DEGREE) {
+        return Err("adjacent Frobenius formula requires ECC2K-130 K0".into());
+    }
+    let inverse = x
+        .flt_inverse(&curve.curve.irreducible)
+        .ok_or("adjacent Frobenius formula requires nonzero x")?;
+    Ok(x.add(&inverse))
+}
+
 /// Visit all positive compositions of `total` into `parts` entries, stopping
 /// when `visit` returns false. The gap tuple describes positions on the
 /// 131-cycle of normal-coordinate Frobenius rather than field elements.
@@ -670,6 +688,43 @@ mod tests {
             projected_normal_orbit_key(&basis, x).unwrap(),
             projected_normal_orbit_key(&basis, &curve.frobenius_x(x)).unwrap()
         );
+    }
+
+    #[test]
+    fn adjacent_frobenius_abscissa_matches_exact_group_law() {
+        let curve = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let coefficient = (&curve.lambda + BigUint::one()) % &curve.subgroup_order;
+        for point in [curve.generator().clone(), target(&curve).unwrap()] {
+            let BinaryPoint::Affine { x, .. } = &point else {
+                unreachable!()
+            };
+            let direct = curve.add(&point, &curve.frobenius(&point));
+            assert_eq!(direct, curve.mul(&point, &coefficient));
+            let BinaryPoint::Affine { x: direct_x, .. } = direct else {
+                panic!("nonzero subgroup image expected")
+            };
+            assert_eq!(adjacent_frobenius_sum_x(x, &curve).unwrap(), direct_x);
+        }
+        for (_, seed) in normal_weight_orbit_slice(2, 0, 64).unwrap() {
+            let x = basis.from_coordinates(&seed).unwrap();
+            let Some(point) = points_with_x(&curve.curve, &x).into_iter().next() else {
+                continue;
+            };
+            let projected = curve.mul(&point, &BigUint::from(4u8));
+            let BinaryPoint::Affine { x, .. } = &projected else {
+                continue;
+            };
+            let BinaryPoint::Affine { x: direct_x, .. } =
+                curve.add(&projected, &curve.frobenius(&projected))
+            else {
+                panic!("nonzero projected image expected")
+            };
+            assert_eq!(adjacent_frobenius_sum_x(x, &curve).unwrap(), direct_x);
+        }
+        let one = F2mElement::one(DEGREE);
+        assert!(adjacent_frobenius_sum_x(&one, &curve).unwrap().is_zero());
+        assert!(adjacent_frobenius_sum_x(&F2mElement::zero(DEGREE), &curve).is_err());
     }
 
     #[test]
