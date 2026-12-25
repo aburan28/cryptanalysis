@@ -1,0 +1,10 @@
+Sun Nov 29 10:01:59 UTC 2026
+0.75 1.80 2.11 1/153 15287
+test result: ok. 3585 passed; 0 failed; 115 ignored; 0 measured; 0 filtered out; finished in 816.14s
+
+real	13m36.181s
+user	29m1.047s
+sys	0m6.130s
+exit 0
+1.39 1.96 2.11 1/153 20358
+Sun Nov 29 10:15:35 UTC 2026

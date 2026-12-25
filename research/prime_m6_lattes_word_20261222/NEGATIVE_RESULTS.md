@@ -1,0 +1,7 @@
+# Persistent negative-results ledger
+
+| Mechanism | Exact asymptotic failure term | Evidence boundary |
+| --- | --- | --- |
+| Fixed multiplication-degree pullback words `g_{m,R}(P)=x([m]P-R)` with standard-radius decoding of `C(F union {-R},7O)` | For fixed `m`, the nonzero difference from a codeword in `L(7O)` has pole degree at most `7+2m²`, so at most that many coordinate matches. The decoder requires `h=ceil(sqrt(7(N+1)))`. Once `h>7+2m²`, generic capture is exactly zero and expected cost per captured relation is infinite. At `N=Theta(r^(1/6))`, `h=Theta(r^(1/12))`, so every fixed m eventually fails. In particular, `m=2` fails for `N+1>=33`; `m=3` fails for `N+1>=90`. | Exact divisor argument; eight complete toy-arm censuses on four reused ordinary prime-field curves verify codeword, exception and match accounting, but the toy no-hits do not prove asymptotic capture failure for a growing m. [pcc:unverified] |
+
+The adaptive arm `m0=max(2,minimal m with 7+2m²>=h)` has `m0=Theta(r^(1/24))` at `N=Theta(r^(1/6))`, so this fixed-m obstruction does **not** apply. It cleared the divisor gate on all four toys, but its observed capture was zero in the finite exact panel. That outcome is an **inconclusive natural-mechanism diagnostic**, not a scoped asymptotic negative. No full decoder, root recovery, logarithm rank, cold target descent, or matched rho run was performed. [pcc:unverified]

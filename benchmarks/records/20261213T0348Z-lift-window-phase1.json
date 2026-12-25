@@ -1,0 +1,443 @@
+{
+  "branch": "claude/lift-window-179712948523800",
+  "closed_utc": "2026-12-13T03:49:15+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/home/user/workspace/tools/lead_sweep.py",
+        "gate",
+        "/home/user/workspace/docs/notes/lift-window-20261213/runs/LIFT-02-lift-window/20261213T025644Z-phase1"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-13T03:48:56+00:00",
+      "wall_s": 0.093
+    }
+  ],
+  "commit": "8ef61b8a844337e0c365c24646ba3041d0b56415",
+  "commit_dirty": true,
+  "created_utc": "2026-12-13T03:48:56+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39"
+  },
+  "id": "20261213T0348Z-lift-window-phase1",
+  "metrics": [
+    {
+      "baseline": 0.000641,
+      "better": "higher",
+      "n": 6,
+      "name": "lift_realization_rate_m2_p16_shift1",
+      "note": "exact lifts certified per bounded mod-p relation at m = 2, bench-prime-16, window shift = 1; baseline is the same quantity at shift = 0 (recorded LIFT-01 census)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.010553
+    },
+    {
+      "baseline": 0.0,
+      "better": "higher",
+      "n": 6,
+      "name": "lift_realization_rate_m2_p18_shift1",
+      "note": "as above, bench-prime-18; at shift = 0 the full census certified 0 of 46,827, so the ratio is bounded below by 19.7 (rule of three)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.001262
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 6,
+      "name": "lift_cells_per_candidate_m2_p16",
+      "note": "prescribed lifts tried per candidate at shift = 1 (the window holds 729); 1 at shift = 0",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 723.4
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 6,
+      "name": "cost_per_certified_lift_ratio_m2_p16",
+      "note": "derived: work per candidate divided by realization rate, shift = 1 over shift = 0, bench-prime-16 m = 2",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 43.9
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 6,
+      "name": "lift_arm_s_over_baseline_m2_p16",
+      "note": "derived: 1 / paired speed-up geomean of the solving lift arm against the fixed baseline arm, 95% paired bootstrap [0.002, 0.005] inverted",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        200.0,
+        500.0
+      ],
+      "unit": "ratio",
+      "value": 329.0
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 6,
+      "name": "lift_arm_s_over_baseline_m2_p18",
+      "note": "derived: as above, bench-prime-18 (paired speed-up geomean 0.001)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 996.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "lift_arm_s_over_rho_m2_p16",
+      "note": "solving lift arm S over matched rho mean S, bench-prime-16 m = 2: distance remaining, not a gate (baseline arm is 10.12x)",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 3754.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "lift_arm_s_over_rho_m2_p18",
+      "note": "as above, bench-prime-18 (baseline arm is 12.33x)",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 14356.0
+    },
+    {
+      "baseline": 0.020061,
+      "better": "higher",
+      "n": 976,
+      "name": "control_curve_realization_rate_shift1",
+      "note": "10-bit control curve p = 1019, every nonzero scalar, lift arm: realization rate at shift = 1; baseline is the same at shift = 0 (603x the work per candidate)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.21754
+    }
+  ],
+  "problem": "ic:lift-bounded-window-lead-sweep-phase1",
+  "raw": [
+    {
+      "bytes": 40177,
+      "path": "research/lift_window_20261213/evidence/verdict.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5b/5bd3dbb12f767438de8a0e844bdf8a38fdb7dce951a5933272c3377bd17cd8b6",
+      "sha256": "5bd3dbb12f767438de8a0e844bdf8a38fdb7dce951a5933272c3377bd17cd8b6",
+      "uploaded": false
+    },
+    {
+      "bytes": 23551,
+      "path": "research/lift_window_20261213/evidence/manifest.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5b/5b9ac66b45c6ff4aa818ce3d1a1b15cb8849b1a7d65b7007c3716b1518996a0a",
+      "sha256": "5b9ac66b45c6ff4aa818ce3d1a1b15cb8849b1a7d65b7007c3716b1518996a0a",
+      "uploaded": false
+    },
+    {
+      "bytes": 36308,
+      "path": "research/lift_window_20261213/evidence/comparison.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3a/3abd74fe412296d08a5496712c1d16fcdfbe02d7f6a24d7d54da5b091b258635",
+      "sha256": "3abd74fe412296d08a5496712c1d16fcdfbe02d7f6a24d7d54da5b091b258635",
+      "uploaded": false
+    },
+    {
+      "bytes": 2962,
+      "path": "research/lift_window_20261213/evidence/control-curve-window.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/96/963a0bccf9ab8ca7609a722032faccadfaf825fed4a7bfaccadb7c731ebb3929",
+      "sha256": "963a0bccf9ab8ca7609a722032faccadfaf825fed4a7bfaccadb7c731ebb3929",
+      "uploaded": false
+    },
+    {
+      "bytes": 31279,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/baseline.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/bf/bf4fcfcc395529c3d1f73e3eafa23340e42dff0d655477182079c0199704f1f6",
+      "sha256": "bf4fcfcc395529c3d1f73e3eafa23340e42dff0d655477182079c0199704f1f6",
+      "uploaded": false
+    },
+    {
+      "bytes": 730,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/baseline.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/60/60e1543acc465cd1de93b00428b42f90f367ad3cb55998f30c3887a77eaa8a64",
+      "sha256": "60e1543acc465cd1de93b00428b42f90f367ad3cb55998f30c3887a77eaa8a64",
+      "uploaded": false
+    },
+    {
+      "bytes": 31685,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m2.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/39/3993eca630895fe242af7b94992b878da29af59aafcc1412d26bc911bffe0c66",
+      "sha256": "3993eca630895fe242af7b94992b878da29af59aafcc1412d26bc911bffe0c66",
+      "uploaded": false
+    },
+    {
+      "bytes": 767,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m2.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5c/5c7ea92e4a332c9d0d6b4a02ec620843840bc30c76992257ebbf0081d558de85",
+      "sha256": "5c7ea92e4a332c9d0d6b4a02ec620843840bc30c76992257ebbf0081d558de85",
+      "uploaded": false
+    },
+    {
+      "bytes": 31622,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m3.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f1/f1b8e525f5f1da86fb1fd1871bb43b2a92b32c3f20639f3202507c865a61e595",
+      "sha256": "f1b8e525f5f1da86fb1fd1871bb43b2a92b32c3f20639f3202507c865a61e595",
+      "uploaded": false
+    },
+    {
+      "bytes": 773,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m3.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e1/e13fcc21ecba5c28981e82f9b4ab31cbf024c7729a2037163dec972ed64dcd17",
+      "sha256": "e13fcc21ecba5c28981e82f9b4ab31cbf024c7729a2037163dec972ed64dcd17",
+      "uploaded": false
+    },
+    {
+      "bytes": 31634,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m4.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/aa/aa1a724f18f49219d39ad81dd59d2eebf7558f3f52b0d555f25f5d523b23cd98",
+      "sha256": "aa1a724f18f49219d39ad81dd59d2eebf7558f3f52b0d555f25f5d523b23cd98",
+      "uploaded": false
+    },
+    {
+      "bytes": 773,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m4.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5f/5feeffc293df6ab47d01478f9decbbad395b106405fa566af29f326669831dad",
+      "sha256": "5feeffc293df6ab47d01478f9decbbad395b106405fa566af29f326669831dad",
+      "uploaded": false
+    },
+    {
+      "bytes": 31693,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m5.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/52/52f7ae18f7362affb7d3190ea91d3ed9fb4ba00b245e5d057333d34e7c2e4348",
+      "sha256": "52f7ae18f7362affb7d3190ea91d3ed9fb4ba00b245e5d057333d34e7c2e4348",
+      "uploaded": false
+    },
+    {
+      "bytes": 773,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m5.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b9/b9deb13ac8a1f41b071026c2af5faab29258bf525ae8b186824aefc6e51df7e8",
+      "sha256": "b9deb13ac8a1f41b071026c2af5faab29258bf525ae8b186824aefc6e51df7e8",
+      "uploaded": false
+    },
+    {
+      "bytes": 31679,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m6.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/da/da5efea6c50bd48aee66c0bf71e68e78a06d9a722efcb25891a84d7c81f17018",
+      "sha256": "da5efea6c50bd48aee66c0bf71e68e78a06d9a722efcb25891a84d7c81f17018",
+      "uploaded": false
+    },
+    {
+      "bytes": 774,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m6.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4d/4d7e892f56e6f7eea2eadc386836878ef9542cc130f57777864dafb559c35ea7",
+      "sha256": "4d7e892f56e6f7eea2eadc386836878ef9542cc130f57777864dafb559c35ea7",
+      "uploaded": false
+    },
+    {
+      "bytes": 31687,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m7.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/49/49eddbfbee4a6c7da138b50cc724bd95dbf8e141d0ce00f47b4d47baf0cd71f6",
+      "sha256": "49eddbfbee4a6c7da138b50cc724bd95dbf8e141d0ce00f47b4d47baf0cd71f6",
+      "uploaded": false
+    },
+    {
+      "bytes": 774,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m7.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/50/507f999d6e9b80a82c71a055ad6b5e005b0223dc9a2469625cdf2037d05acc32",
+      "sha256": "507f999d6e9b80a82c71a055ad6b5e005b0223dc9a2469625cdf2037d05acc32",
+      "uploaded": false
+    },
+    {
+      "bytes": 31718,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m8.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5a/5a81871c88054749dfe5620016a922608b561375a5c123e89208981d7e52d9c0",
+      "sha256": "5a81871c88054749dfe5620016a922608b561375a5c123e89208981d7e52d9c0",
+      "uploaded": false
+    },
+    {
+      "bytes": 774,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m8.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1d/1d19d5d813dad0cc6f33928c0f8ea41ea27c73483b3c621232fbd5ae99134e45",
+      "sha256": "1d19d5d813dad0cc6f33928c0f8ea41ea27c73483b3c621232fbd5ae99134e45",
+      "uploaded": false
+    },
+    {
+      "bytes": 31730,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m9.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/78/78b26517726e00e2be5a572be6305d3da84277dd5940af03bc0f24764dc10025",
+      "sha256": "78b26517726e00e2be5a572be6305d3da84277dd5940af03bc0f24764dc10025",
+      "uploaded": false
+    },
+    {
+      "bytes": 773,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-16/lead-m9.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e0/e0eb8dea17893cc253cf29d5f2c6fe2aa44906d12d07392aa195e27bc58149ba",
+      "sha256": "e0eb8dea17893cc253cf29d5f2c6fe2aa44906d12d07392aa195e27bc58149ba",
+      "uploaded": false
+    },
+    {
+      "bytes": 31354,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/baseline.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d1/d1d456a7c691b0bc7558b8474dcbb3bf82e473bbb742e53a93160fde38b495e6",
+      "sha256": "d1d456a7c691b0bc7558b8474dcbb3bf82e473bbb742e53a93160fde38b495e6",
+      "uploaded": false
+    },
+    {
+      "bytes": 730,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/baseline.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/da/da20ca127745661db8042d66048d95a01063a900c0c5321d2d8752ce69af3b40",
+      "sha256": "da20ca127745661db8042d66048d95a01063a900c0c5321d2d8752ce69af3b40",
+      "uploaded": false
+    },
+    {
+      "bytes": 31793,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m2.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f5/f5f16a935aad1ae5131bc85c9b848fc6fd3a747cf17ac63aef7ecb5418ea6ad3",
+      "sha256": "f5f16a935aad1ae5131bc85c9b848fc6fd3a747cf17ac63aef7ecb5418ea6ad3",
+      "uploaded": false
+    },
+    {
+      "bytes": 768,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m2.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9e/9e00872513821b95d3fb227803753dc523100be7d5430ab1a3b4d416ae1443aa",
+      "sha256": "9e00872513821b95d3fb227803753dc523100be7d5430ab1a3b4d416ae1443aa",
+      "uploaded": false
+    },
+    {
+      "bytes": 31757,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m3.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c3/c3172d69e6a4c3214510576db9c6a975b55c7efe35d8bd885688dbd963e0fa4a",
+      "sha256": "c3172d69e6a4c3214510576db9c6a975b55c7efe35d8bd885688dbd963e0fa4a",
+      "uploaded": false
+    },
+    {
+      "bytes": 773,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m3.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c2/c271d03930efbe0319bde6fe26475aa1916ce4b7be2ac581da06fa532150c4b5",
+      "sha256": "c271d03930efbe0319bde6fe26475aa1916ce4b7be2ac581da06fa532150c4b5",
+      "uploaded": false
+    },
+    {
+      "bytes": 31787,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m4.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f7/f7d3c8b0cb27e26f78294f7f42da86c0218b6c28a0d6482598082ff010551143",
+      "sha256": "f7d3c8b0cb27e26f78294f7f42da86c0218b6c28a0d6482598082ff010551143",
+      "uploaded": false
+    },
+    {
+      "bytes": 774,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m4.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/cf/cfb25203f45881542182bde1a9fd32dfbac3aedcf06dc0f952bd427faef84ec1",
+      "sha256": "cfb25203f45881542182bde1a9fd32dfbac3aedcf06dc0f952bd427faef84ec1",
+      "uploaded": false
+    },
+    {
+      "bytes": 31784,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m5.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/16/168a43b421fa8bcf073f51c99e8f8c56a0fdcdef5cf3510d331657420498f2c7",
+      "sha256": "168a43b421fa8bcf073f51c99e8f8c56a0fdcdef5cf3510d331657420498f2c7",
+      "uploaded": false
+    },
+    {
+      "bytes": 773,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m5.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b2/b2ba152f3e2cf8f5b37b9f1df51e237e187bc58f5ee64b15b81dcdee03204138",
+      "sha256": "b2ba152f3e2cf8f5b37b9f1df51e237e187bc58f5ee64b15b81dcdee03204138",
+      "uploaded": false
+    },
+    {
+      "bytes": 31801,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m6.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/36/36fa8d39497bb8d0a121eb7da81c3dbd28f839ee098681c5e0672bfdbf4389b0",
+      "sha256": "36fa8d39497bb8d0a121eb7da81c3dbd28f839ee098681c5e0672bfdbf4389b0",
+      "uploaded": false
+    },
+    {
+      "bytes": 774,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m6.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/18/18f362e3ad6c9624266f64ee05a7d255f0b5876654a7d5b995c2d3c7596a5196",
+      "sha256": "18f362e3ad6c9624266f64ee05a7d255f0b5876654a7d5b995c2d3c7596a5196",
+      "uploaded": false
+    },
+    {
+      "bytes": 31787,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m7.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3a/3ab519411ea105613a7f46a5d19de5bb937a7dfc0dbd2a2e3c0258ca5fe72524",
+      "sha256": "3ab519411ea105613a7f46a5d19de5bb937a7dfc0dbd2a2e3c0258ca5fe72524",
+      "uploaded": false
+    },
+    {
+      "bytes": 774,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m7.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3a/3af0bbcdc8b2d32cdc07213943cb68b1fb1e8fa5e1962ecb7335797fef799f33",
+      "sha256": "3af0bbcdc8b2d32cdc07213943cb68b1fb1e8fa5e1962ecb7335797fef799f33",
+      "uploaded": false
+    },
+    {
+      "bytes": 31811,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m8.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/18/181bdc24b3b3c435578d4b77e10655378a50575a1ffde0597f7fe0f5f17d811e",
+      "sha256": "181bdc24b3b3c435578d4b77e10655378a50575a1ffde0597f7fe0f5f17d811e",
+      "uploaded": false
+    },
+    {
+      "bytes": 774,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m8.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/53/53d13c763abffcd5c847ff4852817d3e07e9ca6d22b5bf74f4d3525d33740d20",
+      "sha256": "53d13c763abffcd5c847ff4852817d3e07e9ca6d22b5bf74f4d3525d33740d20",
+      "uploaded": false
+    },
+    {
+      "bytes": 31821,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m9.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7b/7b8236de06292fd8aef917e3e763b0466e9d32c18a008be13ca774ff4ba775f1",
+      "sha256": "7b8236de06292fd8aef917e3e763b0466e9d32c18a008be13ca774ff4ba775f1",
+      "uploaded": false
+    },
+    {
+      "bytes": 774,
+      "path": "research/lift_window_20261213/evidence/cells/bench-prime-18/lead-m9.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2c/2cec245cca3f0ff8d079c37e2bf1aee0e87df606adcda1c18c2e84b43788f3a8",
+      "sha256": "2cec245cca3f0ff8d079c37e2bf1aee0e87df606adcda1c18c2e84b43788f3a8",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/lift_window_20261213/REPORT.pdf",
+    "png": [
+      "research/lift_window_20261213/graph.png"
+    ],
+    "svg": [
+      "research/lift_window_20261213/graph.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "lift-window-phase1",
+  "status": "measured",
+  "summary": "LIFT-02 (lift window shift = 1) phase 1 against the recorded shift = 0 census: at m = 2 the lift arm recovers the logarithm on both pinned fields where shift = 0 never did, at 329x and 996x the baseline arm's counted cost and 3,754x / 14,356x matched rho; the realization rate rises 16.5x (16 bits) and at least 19.7x (18 bits) for 723-728x the work per candidate, so the cost per certified lift rises 37-44x. From m = 3 both windows certify nothing on identical censuses. Verdict FAIL; the window is a measured negative. Launch commands are in the raw manifest; the command recorded here re-derives the verdict.",
+  "validation": null
+}
