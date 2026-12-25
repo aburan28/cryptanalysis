@@ -1,2 +1,0 @@
-'Cascade.upper' depends on axioms: [propext, Quot.sound]
-'Cascade.minimum' depends on axioms: [propext, Quot.sound]

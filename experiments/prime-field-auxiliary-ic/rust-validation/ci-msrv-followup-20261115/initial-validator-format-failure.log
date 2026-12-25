@@ -1,5 +1,0 @@
-PCC-20261116-f7dd33: fail
-  recompute: fail
-    - validator report: raw_data is empty
-    - validator report: no headline numbers recomputed
-    · validator-report: unsigned; independence needs a keyring signature

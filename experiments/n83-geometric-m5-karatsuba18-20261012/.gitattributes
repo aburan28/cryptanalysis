@@ -1,3 +1,0 @@
-*.stdout.txt -diff
-*.xcnf.gz binary
-*.bin binary

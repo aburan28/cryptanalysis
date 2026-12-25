@@ -1,3 +1,0 @@
-fetch-identity-lock 0
-fetch-matrix-lock 0
-identity-unit-tests 101

@@ -1,5 +1,0 @@
-Command: exp compute -- ./suite/target/release/cheon-singleton-cert-replay --input research/prime_field_relation_next_20261211/cheon_singleton_cert_20261216/input.json --output /var/tmp/opencode/singcert-run2.json
-Date (UTC): 2026-12-16 (sequential after run1)
-Wall: ~1 min
-Exit: 0 (all hard controls passed)
-Output SHA-256: ecaab15769756b6a88bd85594a534d9823d14ebd82ba0264219b47aca07ec2f4 (byte-identical to run1)

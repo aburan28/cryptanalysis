@@ -1,3 +1,0 @@
-'LinkedSign.coefficient_factor' depends on axioms: [propext]
-'LinkedSign.same_sign' depends on axioms: [propext]
-'LinkedSign.opposite_sign' depends on axioms: [propext]

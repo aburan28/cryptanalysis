@@ -1,2 +1,0 @@
-'P887OrbitCount.special_source_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-'P887OrbitCount.corrected_source_card' depends on axioms: [propext, Classical.choice, Quot.sound]

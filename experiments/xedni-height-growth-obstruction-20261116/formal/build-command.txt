@@ -1,1 +1,0 @@
-lake build HeightGrowthObstruction > build-output.txt 2>&1

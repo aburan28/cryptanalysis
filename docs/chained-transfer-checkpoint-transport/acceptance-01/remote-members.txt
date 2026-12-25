@@ -1,3 +1,0 @@
-./
-./RESUME.md
-./meta.json

@@ -1,1 +1,0 @@
-edge: all5 ordered whole records frozen, NO masks, every occurrence retained
