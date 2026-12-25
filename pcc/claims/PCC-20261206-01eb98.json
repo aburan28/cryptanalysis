@@ -1,0 +1,23 @@
+{
+ "claim_type": "data",
+ "created_at": "2026-12-06T01:39:19Z",
+ "id": "PCC-20261206-01eb98",
+ "kind": "statement",
+ "producer": {
+  "commit": "3b90b4dd794e35b7d20d98f5bc9a8767c9a70594",
+  "model": "",
+  "session": "session_01AXUKfXSiRmso6AkEV8miQc"
+ },
+ "proofs": [
+  {
+   "kind": "attestation",
+   "subject": {
+    "path": "suite/src/cryptanalysis/sym_techniques/trails/pattern_split_tests.rs",
+    "sha256": "e8882b86b7299b3fd500153ae7e4f61c8f1ab4a569229ef1651ad670c6b851f9"
+   }
+  }
+ ],
+ "schema": "pcc.claim/v1",
+ "scope": "domain: non-ecdlp; evaluator: aes_four_round_weight_150_trail_witness; suite/src/cryptanalysis/sym_techniques/trails/pattern_split_tests.rs; docs/symmetric-round2-3-claims.md R3c",
+ "statement": "The best 4-round AES-128 differential trail has weight 150: a trail with 25 active S-boxes of weight 6 each (pattern 4,1,4,16) exists in the suite, and the wide-trail bound of 25 active S-boxes times the S-box maximum weight 6 shows no lighter trail exists."
+}

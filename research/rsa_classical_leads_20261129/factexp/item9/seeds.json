@@ -1,0 +1,349 @@
+{
+ "policy": "isogeny-labs/experiment-seeds/v1",
+ "label": "local development check, not a benchmark record, [pcc:unverified]",
+ "prng": "python random.Random (MT19937), seeded with int(sha256(f'{base}:{stream}')[:16], 16)",
+ "base_seed": 20261129,
+ "sizes_bits": [
+  150,
+  180,
+  210
+ ],
+ "replicates_per_size": 8,
+ "passes": [
+  1,
+  2
+ ],
+ "pass_2_is": "A/A arm: same binary copy, same instances, same --seed, mirrored order",
+ "order": "replicate-major blocks (rep order shuffled by factexp/item9/schedule); size order ascending in even blocks, descending in odd blocks (ABBA across sizes); pass 2 = reverse of pass 1",
+ "arms": [
+  "crax qs --json --threads 1 --seed <qs seed> (retry with --force if refused, refusal row retained)",
+  "crax gnfs --json --threads 1 (same retry rule; run after qs, same instances, only if time allows)"
+ ],
+ "per_run_cap_s": 1200,
+ "total_budget_s": 14400,
+ "stop_rules": [
+  "after a timeout at a size in an arm, the remaining cells of that size in that arm are skipped and recorded",
+  "no run is started once the total budget is exhausted; unrun cells are recorded as not_run in RESULTS.md"
+ ],
+ "measurements": "wall (perf_counter), CPU user+sys (RUSAGE_CHILDREN delta), /proc/loadavg at start and end, runs serial, --threads 1",
+ "verification": "factors multiplied against known p, q",
+ "fit": {
+  "model": "log2(wall s) = a + slope * bits, least squares per pass",
+  "bootstrap": "stratified by size over replicates, 2000 resamples, stream factexp/item9/bootstrap"
+ },
+ "criteria_frozen_before_run": {
+  "usable_control": "measured wall slope (per pass, pass 1 and pass 2 both) within 20 % of the L_N[1/2,1] local slope at 180 bits, i.e. 0.8*s <= slope <= 1.2*s with s = (lnlnN+1)/(2 sqrt(lnN lnlnN)) at N = 2^180",
+  "reported_also": "local slopes at 150 and 210 bits, the secant over 150..210, and the L_N[1/3,(64/9)^(1/3)] local slope (supplementary, for gnfs); no threshold moved",
+  "local_slope_L12_bits": {
+   "150": 0.12842697055986346,
+   "180": 0.11871646605727074,
+   "210": 0.11105839540849005,
+   "120": 0.14134652771645223
+  },
+  "local_slope_L13_bits": {
+   "150": 0.11544713452255383,
+   "180": 0.1036998261704965,
+   "210": 0.09468766692101231
+  }
+ },
+ "frozen_before": "instances.json and results.jsonl",
+ "frozen_at_unix": 1795950035.0356414,
+ "streams": {
+  "factexp/item9/150/0": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 4646513706681419114
+  },
+  "factexp/item9/150/0/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 12956806483787301328
+  },
+  "factexp/item9/150/0/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 8910326977387477425
+  },
+  "factexp/item9/150/1": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 540705078337372256
+  },
+  "factexp/item9/150/1/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 10882607694765140319
+  },
+  "factexp/item9/150/1/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 3936313707601595307
+  },
+  "factexp/item9/150/2": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 12655359256249120134
+  },
+  "factexp/item9/150/2/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 2494728300638428165
+  },
+  "factexp/item9/150/2/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 4695928984577922680
+  },
+  "factexp/item9/150/3": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 13487560815290842176
+  },
+  "factexp/item9/150/3/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 11604577178041172233
+  },
+  "factexp/item9/150/3/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 7403827222217312533
+  },
+  "factexp/item9/150/4": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 9854774896481726155
+  },
+  "factexp/item9/150/4/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 14180015978583654836
+  },
+  "factexp/item9/150/4/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 11952961750393090468
+  },
+  "factexp/item9/150/5": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 565657438247756288
+  },
+  "factexp/item9/150/5/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 8642918748666050936
+  },
+  "factexp/item9/150/5/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 13240463733349040009
+  },
+  "factexp/item9/150/6": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 16009534739703764722
+  },
+  "factexp/item9/150/6/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 11794365938670575800
+  },
+  "factexp/item9/150/6/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 17802791086026561473
+  },
+  "factexp/item9/150/7": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 1405304317332736965
+  },
+  "factexp/item9/150/7/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 2716197953285918971
+  },
+  "factexp/item9/150/7/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 8314797322253909325
+  },
+  "factexp/item9/180/0": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 8786538240383536848
+  },
+  "factexp/item9/180/0/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 14412375631358034109
+  },
+  "factexp/item9/180/0/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 9952298898619127242
+  },
+  "factexp/item9/180/1": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 3786599973225241396
+  },
+  "factexp/item9/180/1/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 8004839279088075975
+  },
+  "factexp/item9/180/1/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 17139483072875141067
+  },
+  "factexp/item9/180/2": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 4445408260790704317
+  },
+  "factexp/item9/180/2/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 1939278424871585971
+  },
+  "factexp/item9/180/2/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 12265526695455966947
+  },
+  "factexp/item9/180/3": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 12245216521314602820
+  },
+  "factexp/item9/180/3/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 10792204917675712040
+  },
+  "factexp/item9/180/3/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 1710817449662607141
+  },
+  "factexp/item9/180/4": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 3614691331762696680
+  },
+  "factexp/item9/180/4/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 923589202698421285
+  },
+  "factexp/item9/180/4/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 10537916048361678794
+  },
+  "factexp/item9/180/5": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 10039600092786317088
+  },
+  "factexp/item9/180/5/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 12709878608875704904
+  },
+  "factexp/item9/180/5/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 5091018964895509974
+  },
+  "factexp/item9/180/6": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 14731107848338350046
+  },
+  "factexp/item9/180/6/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 8672473948842737244
+  },
+  "factexp/item9/180/6/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 1623794386993725678
+  },
+  "factexp/item9/180/7": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 5129405431408667610
+  },
+  "factexp/item9/180/7/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 8627491921131677751
+  },
+  "factexp/item9/180/7/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 7537234747052475294
+  },
+  "factexp/item9/210/0": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 3061726463913443355
+  },
+  "factexp/item9/210/0/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 13671467113943275964
+  },
+  "factexp/item9/210/0/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 2573425319259008716
+  },
+  "factexp/item9/210/1": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 3848607533061600382
+  },
+  "factexp/item9/210/1/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 13714274653511356579
+  },
+  "factexp/item9/210/1/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 16700338891758568950
+  },
+  "factexp/item9/210/2": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 1361267898941382267
+  },
+  "factexp/item9/210/2/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 10036605816312212191
+  },
+  "factexp/item9/210/2/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 279335314374322344
+  },
+  "factexp/item9/210/3": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 11079244454239032362
+  },
+  "factexp/item9/210/3/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 16646640068208356042
+  },
+  "factexp/item9/210/3/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 1864850082143380333
+  },
+  "factexp/item9/210/4": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 1049314236181804930
+  },
+  "factexp/item9/210/4/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 11166655767010126386
+  },
+  "factexp/item9/210/4/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 8311328572748714220
+  },
+  "factexp/item9/210/5": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 13614506897706032833
+  },
+  "factexp/item9/210/5/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 12049698363726478927
+  },
+  "factexp/item9/210/5/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 17641784482428013891
+  },
+  "factexp/item9/210/6": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 15748018357641328146
+  },
+  "factexp/item9/210/6/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 11450214005395831191
+  },
+  "factexp/item9/210/6/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 8771790827711536275
+  },
+  "factexp/item9/210/7": {
+   "purpose": "instance generation (two equal-size primes)",
+   "seed": 14374636628661822753
+  },
+  "factexp/item9/210/7/qs": {
+   "purpose": "crax qs --seed (same value in pass 1 and pass 2)",
+   "seed": 14968530939331107122
+  },
+  "factexp/item9/210/7/gnfs": {
+   "purpose": "reserved: crax gnfs has no --seed flag, so not passed; recorded for completeness",
+   "seed": 18112562868850561982
+  },
+  "factexp/item9/schedule": {
+   "purpose": "replicate-block order shuffle (shared by passes; pass 2 is the mirror)",
+   "seed": 6693830584065339103
+  },
+  "factexp/item9/bootstrap": {
+   "purpose": "bootstrap resampling, 2000 resamples",
+   "seed": 3999562372443563607
+  }
+ }
+}

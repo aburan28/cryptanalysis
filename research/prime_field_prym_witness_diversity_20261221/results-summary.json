@@ -1,0 +1,772 @@
+{
+  "study_id": "PRYM-WITNESS-RELATION-DIVERSITY-20261221",
+  "total_naive_attempts": 4400000,
+  "total_cubic_pencil_attempts": 1200000,
+  "total_attached_prym_trials": 56674515,
+  "total_native_s3_trials": 320487,
+  "all_naive_rank_le_half_b_minus_1": true,
+  "all_naive_parity_zero": true,
+  "all_naive_identifiable_zero": true,
+  "all_positive_controls_passed": true,
+  "blind_prym_recoveries": 48,
+  "blind_s3_recoveries": 48,
+  "blind_rho_recoveries": 48,
+  "total_blind_instances": 48,
+  "total_rho_two_cycles": 0,
+  "prym_sum_charged_per_indep_rep0": 132537538.7265,
+  "prym_sum_charged_per_indep_rep1": 103056586.6787,
+  "s3_sum_charged_per_indep_rep0": 70154.0342,
+  "s3_sum_charged_per_indep_rep1": 61616.8808,
+  "aa_prym_rel_drift": 0.222435,
+  "aa_s3_rel_drift": 0.121692,
+  "rungs_p_ge_1009_where_prym_beats_s3_or_rho": 0,
+  "falsifier_fired": false,
+  "scaling_traces": [
+    {
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 1009,
+      "r_e2": 521,
+      "b_atoms": 16,
+      "checkpoints": [
+        {"attempts": 1000, "accepted_witnesses": 41, "distinct_equations": 5, "duplication_ratio": 8.2000, "rank": 4, "rank_over_b": 0.250000, "nullity": 12, "identifiable_atoms": 0},
+        {"attempts": 10000, "accepted_witnesses": 373, "distinct_equations": 5, "duplication_ratio": 74.6000, "rank": 4, "rank_over_b": 0.250000, "nullity": 12, "identifiable_atoms": 0},
+        {"attempts": 100000, "accepted_witnesses": 4066, "distinct_equations": 5, "duplication_ratio": 813.2000, "rank": 4, "rank_over_b": 0.250000, "nullity": 12, "identifiable_atoms": 0},
+        {"attempts": 1000000, "accepted_witnesses": 41180, "distinct_equations": 5, "duplication_ratio": 8236.0000, "rank": 4, "rank_over_b": 0.250000, "nullity": 12, "identifiable_atoms": 0}
+      ]
+    },
+    {
+      "family": "universal_self_gluing_prime_order",
+      "p": 4099,
+      "r_e2": 4049,
+      "b_atoms": 16,
+      "checkpoints": [
+        {"attempts": 1000, "accepted_witnesses": 0, "distinct_equations": 0, "duplication_ratio": 0.0000, "rank": 0, "rank_over_b": 0.000000, "nullity": 16, "identifiable_atoms": 0},
+        {"attempts": 10000, "accepted_witnesses": 0, "distinct_equations": 0, "duplication_ratio": 0.0000, "rank": 0, "rank_over_b": 0.000000, "nullity": 16, "identifiable_atoms": 0},
+        {"attempts": 100000, "accepted_witnesses": 0, "distinct_equations": 0, "duplication_ratio": 0.0000, "rank": 0, "rank_over_b": 0.000000, "nullity": 16, "identifiable_atoms": 0},
+        {"attempts": 1000000, "accepted_witnesses": 0, "distinct_equations": 0, "duplication_ratio": 0.0000, "rank": 0, "rank_over_b": 0.000000, "nullity": 16, "identifiable_atoms": 0}
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "cell_index": 0,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 257,
+      "r_e2": 131,
+      "cofactor_e2": 2,
+      "order_e1": 246,
+      "j_e1": 7,
+      "j_e2": 79,
+      "b_atoms": 16,
+      "k_folded": 8,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 8877, "distinct_equations": 11, "duplication_ratio": 807.0000, "rank_max": 7, "rank_over_b": 0.437500, "nullity": 9, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 4848911, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 138, "cubic_pencil_distinct": 2, "cubic_pencil_duplication_ratio": 69.0000, "cubic_pencil_rank": 2},
+      "positive_control": {"planted_rows": 48, "rank": 15, "nullity": 1, "identifiable_atoms": 16, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 57,
+          "symmetry_broken_attached_prym": {"trials": 1262, "raw_relations": 15, "distinct_equations": 14, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 57, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 76383, "raw_muls": 57563, "finv": 1882, "charged_fp_muls_per_indep_rel": 8487.0000, "raw_muls_per_indep_rel": 6395.8889},
+          "native_s3_pure_ic": {"trials": 241, "raw_relations": 22, "distinct_equations": 12, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 57, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 3145, "raw_muls": 1455, "finv": 169, "charged_fp_muls_per_indep_rel": 349.4444, "raw_muls_per_indep_rel": 161.6667},
+          "cyclefree_pollard_rho": {"steps": 14, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 57, "verified_target": true, "charged_fp_muls": 4228, "raw_muls": 1118, "finv": 311}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 52,
+          "symmetry_broken_attached_prym": {"trials": 1700, "raw_relations": 14, "distinct_equations": 12, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 52, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 98615, "raw_muls": 75755, "finv": 2286, "charged_fp_muls_per_indep_rel": 10957.2222, "raw_muls_per_indep_rel": 8417.2222},
+          "native_s3_pure_ic": {"trials": 118, "raw_relations": 16, "distinct_equations": 9, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 52, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 2672, "raw_muls": 1032, "finv": 164, "charged_fp_muls_per_indep_rel": 296.8889, "raw_muls_per_indep_rel": 114.6667},
+          "cyclefree_pollard_rho": {"steps": 49, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 52, "verified_target": true, "charged_fp_muls": 5040, "raw_muls": 1320, "finv": 372}
+        }
+      ]
+    },
+    {
+      "cell_index": 1,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 257,
+      "r_e2": 131,
+      "cofactor_e2": 2,
+      "order_e1": 246,
+      "j_e1": 7,
+      "j_e2": 79,
+      "b_atoms": 24,
+      "k_folded": 12,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 15128, "distinct_equations": 54, "duplication_ratio": 280.1481, "rank_max": 11, "rank_over_b": 0.458333, "nullity": 13, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 4956240, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 305, "cubic_pencil_distinct": 9, "cubic_pencil_duplication_ratio": 33.8889, "cubic_pencil_rank": 9},
+      "positive_control": {"planted_rows": 72, "rank": 23, "nullity": 1, "identifiable_atoms": 24, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 27,
+          "symmetry_broken_attached_prym": {"trials": 534, "raw_relations": 23, "distinct_equations": 19, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 27, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 43519, "raw_muls": 30019, "finv": 1350, "charged_fp_muls_per_indep_rel": 3347.6154, "raw_muls_per_indep_rel": 2309.1538},
+          "native_s3_pure_ic": {"trials": 252, "raw_relations": 27, "distinct_equations": 15, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 27, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 3247, "raw_muls": 1537, "finv": 171, "charged_fp_muls_per_indep_rel": 249.7692, "raw_muls_per_indep_rel": 118.2308},
+          "cyclefree_pollard_rho": {"steps": 12, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 27, "verified_target": true, "charged_fp_muls": 4458, "raw_muls": 1178, "finv": 328}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 57,
+          "symmetry_broken_attached_prym": {"trials": 599, "raw_relations": 16, "distinct_equations": 13, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 57, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 47040, "raw_muls": 32910, "finv": 1413, "charged_fp_muls_per_indep_rel": 3618.4615, "raw_muls_per_indep_rel": 2531.5385},
+          "native_s3_pure_ic": {"trials": 298, "raw_relations": 59, "distinct_equations": 32, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 57, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 3579, "raw_muls": 1769, "finv": 181, "charged_fp_muls_per_indep_rel": 275.3077, "raw_muls_per_indep_rel": 136.0769},
+          "cyclefree_pollard_rho": {"steps": 24, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 57, "verified_target": true, "charged_fp_muls": 4702, "raw_muls": 1242, "finv": 346}
+        }
+      ]
+    },
+    {
+      "cell_index": 2,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 257,
+      "r_e2": 131,
+      "cofactor_e2": 2,
+      "order_e1": 246,
+      "j_e1": 7,
+      "j_e2": 79,
+      "b_atoms": 32,
+      "k_folded": 16,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 21166, "distinct_equations": 175, "duplication_ratio": 120.9486, "rank_max": 15, "rank_over_b": 0.468750, "nullity": 17, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5010656, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 620, "cubic_pencil_distinct": 20, "cubic_pencil_duplication_ratio": 31.0000, "cubic_pencil_rank": 14},
+      "positive_control": {"planted_rows": 96, "rank": 31, "nullity": 1, "identifiable_atoms": 32, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 59,
+          "symmetry_broken_attached_prym": {"trials": 633, "raw_relations": 30, "distinct_equations": 23, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 59, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 49347, "raw_muls": 34277, "finv": 1507, "charged_fp_muls_per_indep_rel": 2902.7647, "raw_muls_per_indep_rel": 2016.2941},
+          "native_s3_pure_ic": {"trials": 181, "raw_relations": 44, "distinct_equations": 23, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 59, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 2883, "raw_muls": 1303, "finv": 158, "charged_fp_muls_per_indep_rel": 169.5882, "raw_muls_per_indep_rel": 76.6471},
+          "cyclefree_pollard_rho": {"steps": 26, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 59, "verified_target": true, "charged_fp_muls": 5373, "raw_muls": 1413, "finv": 396}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 116,
+          "symmetry_broken_attached_prym": {"trials": 793, "raw_relations": 35, "distinct_equations": 29, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 116, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 57701, "raw_muls": 41191, "finv": 1651, "charged_fp_muls_per_indep_rel": 3394.1765, "raw_muls_per_indep_rel": 2423.0000},
+          "native_s3_pure_ic": {"trials": 154, "raw_relations": 35, "distinct_equations": 19, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 116, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 2724, "raw_muls": 1184, "finv": 154, "charged_fp_muls_per_indep_rel": 160.2353, "raw_muls_per_indep_rel": 69.6471},
+          "cyclefree_pollard_rho": {"steps": 12, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 116, "verified_target": true, "charged_fp_muls": 4459, "raw_muls": 1179, "finv": 328}
+        }
+      ]
+    },
+    {
+      "cell_index": 3,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 1009,
+      "r_e2": 521,
+      "cofactor_e2": 2,
+      "order_e1": 994,
+      "j_e1": 208,
+      "j_e2": 78,
+      "b_atoms": 16,
+      "k_folded": 8,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 4218, "distinct_equations": 5, "duplication_ratio": 843.6000, "rank_max": 4, "rank_over_b": 0.250000, "nullity": 12, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 4872277, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 48, "rank": 15, "nullity": 1, "identifiable_atoms": 16, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 31,
+          "symmetry_broken_attached_prym": {"trials": 22124, "raw_relations": 11, "distinct_equations": 11, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 31, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 1036541, "raw_muls": 833431, "finv": 20311, "charged_fp_muls_per_indep_rel": 115171.2222, "raw_muls_per_indep_rel": 92603.4444},
+          "native_s3_pure_ic": {"trials": 877, "raw_relations": 33, "distinct_equations": 19, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 31, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 7160, "raw_muls": 4050, "finv": 311, "charged_fp_muls_per_indep_rel": 795.5556, "raw_muls_per_indep_rel": 450.0000},
+          "cyclefree_pollard_rho": {"steps": 36, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 31, "verified_target": true, "charged_fp_muls": 5518, "raw_muls": 1458, "finv": 406}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 24,
+          "symmetry_broken_attached_prym": {"trials": 29259, "raw_relations": 12, "distinct_equations": 11, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 24, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 1366579, "raw_muls": 1100649, "finv": 26593, "charged_fp_muls_per_indep_rel": 151842.1111, "raw_muls_per_indep_rel": 122294.3333},
+          "native_s3_pure_ic": {"trials": 657, "raw_relations": 21, "distinct_equations": 12, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 24, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 6027, "raw_muls": 3207, "finv": 282, "charged_fp_muls_per_indep_rel": 669.6667, "raw_muls_per_indep_rel": 356.3333},
+          "cyclefree_pollard_rho": {"steps": 25, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 24, "verified_target": true, "charged_fp_muls": 5465, "raw_muls": 1445, "finv": 402}
+        }
+      ]
+    },
+    {
+      "cell_index": 4,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 1009,
+      "r_e2": 521,
+      "cofactor_e2": 2,
+      "order_e1": 994,
+      "j_e1": 208,
+      "j_e2": 78,
+      "b_atoms": 24,
+      "k_folded": 12,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 4694, "distinct_equations": 17, "duplication_ratio": 276.1176, "rank_max": 8, "rank_over_b": 0.333333, "nullity": 16, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 4998222, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 3, "cubic_pencil_distinct": 1, "cubic_pencil_duplication_ratio": 3.0000, "cubic_pencil_rank": 1},
+      "positive_control": {"planted_rows": 72, "rank": 23, "nullity": 1, "identifiable_atoms": 24, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 232,
+          "symmetry_broken_attached_prym": {"trials": 14479, "raw_relations": 22, "distinct_equations": 19, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 232, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 686487, "raw_muls": 549617, "finv": 13687, "charged_fp_muls_per_indep_rel": 52806.6923, "raw_muls_per_indep_rel": 42278.2308},
+          "native_s3_pure_ic": {"trials": 808, "raw_relations": 39, "distinct_equations": 21, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 232, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 6359, "raw_muls": 3749, "finv": 261, "charged_fp_muls_per_indep_rel": 489.1538, "raw_muls_per_indep_rel": 288.3846},
+          "cyclefree_pollard_rho": {"steps": 41, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 232, "verified_target": true, "charged_fp_muls": 5349, "raw_muls": 1409, "finv": 394}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 474,
+          "symmetry_broken_attached_prym": {"trials": 17054, "raw_relations": 25, "distinct_equations": 25, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 474, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 806536, "raw_muls": 646476, "finv": 16006, "charged_fp_muls_per_indep_rel": 62041.2308, "raw_muls_per_indep_rel": 49728.9231},
+          "native_s3_pure_ic": {"trials": 943, "raw_relations": 54, "distinct_equations": 30, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 474, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 7145, "raw_muls": 4295, "finv": 285, "charged_fp_muls_per_indep_rel": 549.6154, "raw_muls_per_indep_rel": 330.3846},
+          "cyclefree_pollard_rho": {"steps": 76, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 474, "verified_target": true, "charged_fp_muls": 5949, "raw_muls": 1559, "finv": 439}
+        }
+      ]
+    },
+    {
+      "cell_index": 5,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 1009,
+      "r_e2": 521,
+      "cofactor_e2": 2,
+      "order_e1": 994,
+      "j_e1": 208,
+      "j_e2": 78,
+      "b_atoms": 32,
+      "k_folded": 16,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 5600, "distinct_equations": 45, "duplication_ratio": 124.4444, "rank_max": 15, "rank_over_b": 0.468750, "nullity": 17, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5039429, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 16, "cubic_pencil_distinct": 2, "cubic_pencil_duplication_ratio": 8.0000, "cubic_pencil_rank": 2},
+      "positive_control": {"planted_rows": 96, "rank": 31, "nullity": 1, "identifiable_atoms": 32, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 494,
+          "symmetry_broken_attached_prym": {"trials": 11815, "raw_relations": 46, "distinct_equations": 42, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 494, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 564259, "raw_muls": 449919, "finv": 11434, "charged_fp_muls_per_indep_rel": 33191.7059, "raw_muls_per_indep_rel": 26465.8235},
+          "native_s3_pure_ic": {"trials": 723, "raw_relations": 56, "distinct_equations": 30, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 494, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 5967, "raw_muls": 3477, "finv": 249, "charged_fp_muls_per_indep_rel": 351.0000, "raw_muls_per_indep_rel": 204.5294},
+          "cyclefree_pollard_rho": {"steps": 53, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 494, "verified_target": true, "charged_fp_muls": 6197, "raw_muls": 1627, "finv": 457}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 111,
+          "symmetry_broken_attached_prym": {"trials": 4781, "raw_relations": 22, "distinct_equations": 21, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 111, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 240159, "raw_muls": 187999, "finv": 5216, "charged_fp_muls_per_indep_rel": 14127.0000, "raw_muls_per_indep_rel": 11058.7647},
+          "native_s3_pure_ic": {"trials": 773, "raw_relations": 32, "distinct_equations": 17, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 111, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 5989, "raw_muls": 3599, "finv": 239, "charged_fp_muls_per_indep_rel": 352.2941, "raw_muls_per_indep_rel": 211.7059},
+          "cyclefree_pollard_rho": {"steps": 49, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 111, "verified_target": true, "charged_fp_muls": 6193, "raw_muls": 1633, "finv": 456}
+        }
+      ]
+    },
+    {
+      "cell_index": 6,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 4099,
+      "r_e2": 2087,
+      "cofactor_e2": 2,
+      "order_e1": 4180,
+      "j_e1": 3456,
+      "j_e2": 128,
+      "b_atoms": 16,
+      "k_folded": 8,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 1092, "distinct_equations": 1, "duplication_ratio": 1092.0000, "rank_max": 1, "rank_over_b": 0.062500, "nullity": 15, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 4932906, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 48, "rank": 15, "nullity": 1, "identifiable_atoms": 16, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 1574,
+          "symmetry_broken_attached_prym": {"trials": 214897, "raw_relations": 9, "distinct_equations": 9, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 1574, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 9059272, "raw_muls": 7166802, "finv": 189247, "charged_fp_muls_per_indep_rel": 1006585.7778, "raw_muls_per_indep_rel": 796311.3333},
+          "native_s3_pure_ic": {"trials": 5850, "raw_relations": 35, "distinct_equations": 20, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 1574, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 32419, "raw_muls": 22569, "finv": 985, "charged_fp_muls_per_indep_rel": 3602.1111, "raw_muls_per_indep_rel": 2507.6667},
+          "cyclefree_pollard_rho": {"steps": 50, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 1574, "verified_target": true, "charged_fp_muls": 7150, "raw_muls": 1880, "finv": 527}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 2056,
+          "symmetry_broken_attached_prym": {"trials": 224117, "raw_relations": 10, "distinct_equations": 9, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 2056, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 9448924, "raw_muls": 7474904, "finv": 197402, "charged_fp_muls_per_indep_rel": 1049880.4444, "raw_muls_per_indep_rel": 830544.8889},
+          "native_s3_pure_ic": {"trials": 3653, "raw_relations": 23, "distinct_equations": 12, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 2056, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 21649, "raw_muls": 14479, "finv": 717, "charged_fp_muls_per_indep_rel": 2405.4444, "raw_muls_per_indep_rel": 1608.7778},
+          "cyclefree_pollard_rho": {"steps": 112, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 2056, "verified_target": true, "charged_fp_muls": 7494, "raw_muls": 1954, "finv": 554}
+        }
+      ]
+    },
+    {
+      "cell_index": 7,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 4099,
+      "r_e2": 2087,
+      "cofactor_e2": 2,
+      "order_e1": 4180,
+      "j_e1": 3456,
+      "j_e2": 128,
+      "b_atoms": 24,
+      "k_folded": 12,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 852, "distinct_equations": 3, "duplication_ratio": 284.0000, "rank_max": 3, "rank_over_b": 0.125000, "nullity": 21, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5029360, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 72, "rank": 23, "nullity": 1, "identifiable_atoms": 24, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 2031,
+          "symmetry_broken_attached_prym": {"trials": 134492, "raw_relations": 14, "distinct_equations": 13, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 2031, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 5679843, "raw_muls": 4489903, "finv": 118994, "charged_fp_muls_per_indep_rel": 436911.0000, "raw_muls_per_indep_rel": 345377.1538},
+          "native_s3_pure_ic": {"trials": 3460, "raw_relations": 43, "distinct_equations": 23, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 2031, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 19064, "raw_muls": 13594, "finv": 547, "charged_fp_muls_per_indep_rel": 1466.4615, "raw_muls_per_indep_rel": 1045.6923},
+          "cyclefree_pollard_rho": {"steps": 139, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 2031, "verified_target": true, "charged_fp_muls": 8658, "raw_muls": 2238, "finv": 642}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 1099,
+          "symmetry_broken_attached_prym": {"trials": 297132, "raw_relations": 13, "distinct_equations": 13, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 1099, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 12523609, "raw_muls": 9908779, "finv": 261483, "charged_fp_muls_per_indep_rel": 963354.5385, "raw_muls_per_indep_rel": 762213.7692},
+          "native_s3_pure_ic": {"trials": 3752, "raw_relations": 40, "distinct_equations": 22, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 1099, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 20432, "raw_muls": 14662, "finv": 577, "charged_fp_muls_per_indep_rel": 1571.6923, "raw_muls_per_indep_rel": 1127.8462},
+          "cyclefree_pollard_rho": {"steps": 37, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 1099, "verified_target": true, "charged_fp_muls": 6756, "raw_muls": 1786, "finv": 497}
+        }
+      ]
+    },
+    {
+      "cell_index": 8,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 4099,
+      "r_e2": 2087,
+      "cofactor_e2": 2,
+      "order_e1": 4180,
+      "j_e1": 3456,
+      "j_e2": 128,
+      "b_atoms": 32,
+      "k_folded": 16,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 492, "distinct_equations": 5, "duplication_ratio": 98.4000, "rank_max": 5, "rank_over_b": 0.156250, "nullity": 27, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5069105, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 6, "cubic_pencil_distinct": 2, "cubic_pencil_duplication_ratio": 3.0000, "cubic_pencil_rank": 2},
+      "positive_control": {"planted_rows": 96, "rank": 31, "nullity": 1, "identifiable_atoms": 32, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 577,
+          "symmetry_broken_attached_prym": {"trials": 103406, "raw_relations": 19, "distinct_equations": 19, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 577, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 4372260, "raw_muls": 3453520, "finv": 91874, "charged_fp_muls_per_indep_rel": 257191.7647, "raw_muls_per_indep_rel": 203148.2353},
+          "native_s3_pure_ic": {"trials": 3020, "raw_relations": 47, "distinct_equations": 25, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 577, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 16545, "raw_muls": 11965, "finv": 458, "charged_fp_muls_per_indep_rel": 973.2353, "raw_muls_per_indep_rel": 703.8235},
+          "cyclefree_pollard_rho": {"steps": 126, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 577, "verified_target": true, "charged_fp_muls": 8019, "raw_muls": 2089, "finv": 593}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 892,
+          "symmetry_broken_attached_prym": {"trials": 112210, "raw_relations": 20, "distinct_equations": 20, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 892, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 4742938, "raw_muls": 3747578, "finv": 99536, "charged_fp_muls_per_indep_rel": 278996.3529, "raw_muls_per_indep_rel": 220445.7647},
+          "native_s3_pure_ic": {"trials": 4192, "raw_relations": 84, "distinct_equations": 43, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 892, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 21376, "raw_muls": 16186, "finv": 519, "charged_fp_muls_per_indep_rel": 1257.4118, "raw_muls_per_indep_rel": 952.1176},
+          "cyclefree_pollard_rho": {"steps": 99, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 892, "verified_target": true, "charged_fp_muls": 7838, "raw_muls": 2048, "finv": 579}
+        }
+      ]
+    },
+    {
+      "cell_index": 9,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 16411,
+      "r_e2": 8161,
+      "cofactor_e2": 2,
+      "order_e1": 16400,
+      "j_e1": 3446,
+      "j_e2": 6258,
+      "b_atoms": 16,
+      "k_folded": 8,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 0, "distinct_equations": 0, "duplication_ratio": 0.0000, "rank_max": 0, "rank_over_b": 0.000000, "nullity": 16, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 4927174, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 48, "rank": 15, "nullity": 1, "identifiable_atoms": 16, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 2917,
+          "symmetry_broken_attached_prym": {"trials": 7313545, "raw_relations": 15, "distinct_equations": 14, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 2917, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 336122367, "raw_muls": 272098277, "finv": 6402409, "charged_fp_muls_per_indep_rel": 37346929.6667, "raw_muls_per_indep_rel": 30233141.8889},
+          "native_s3_pure_ic": {"trials": 12244, "raw_relations": 23, "distinct_equations": 13, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 2917, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 64705, "raw_muls": 46335, "finv": 1837, "charged_fp_muls_per_indep_rel": 7189.4444, "raw_muls_per_indep_rel": 5148.3333},
+          "cyclefree_pollard_rho": {"steps": 234, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 2917, "verified_target": true, "charged_fp_muls": 10841, "raw_muls": 2791, "finv": 805}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 890,
+          "symmetry_broken_attached_prym": {"trials": 2996113, "raw_relations": 11, "distinct_equations": 11, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 890, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 137706363, "raw_muls": 111472203, "finv": 2623416, "charged_fp_muls_per_indep_rel": 15300707.0000, "raw_muls_per_indep_rel": 12385800.3333},
+          "native_s3_pure_ic": {"trials": 11740, "raw_relations": 22, "distinct_equations": 12, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 890, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 62122, "raw_muls": 44442, "finv": 1768, "charged_fp_muls_per_indep_rel": 6902.4444, "raw_muls_per_indep_rel": 4938.0000},
+          "cyclefree_pollard_rho": {"steps": 240, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 890, "verified_target": true, "charged_fp_muls": 11132, "raw_muls": 2872, "finv": 826}
+        }
+      ]
+    },
+    {
+      "cell_index": 10,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 16411,
+      "r_e2": 8161,
+      "cofactor_e2": 2,
+      "order_e1": 16400,
+      "j_e1": 3446,
+      "j_e2": 6258,
+      "b_atoms": 24,
+      "k_folded": 12,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 0, "distinct_equations": 0, "duplication_ratio": 0.0000, "rank_max": 0, "rank_over_b": 0.000000, "nullity": 24, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5020571, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 72, "rank": 23, "nullity": 1, "identifiable_atoms": 24, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 5272,
+          "symmetry_broken_attached_prym": {"trials": 3957981, "raw_relations": 22, "distinct_equations": 22, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 5272, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 181912106, "raw_muls": 147258056, "finv": 3465405, "charged_fp_muls_per_indep_rel": 13993238.9231, "raw_muls_per_indep_rel": 11327542.7692},
+          "native_s3_pure_ic": {"trials": 16034, "raw_relations": 45, "distinct_equations": 24, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 5272, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 75390, "raw_muls": 59260, "finv": 1613, "charged_fp_muls_per_indep_rel": 5799.2308, "raw_muls_per_indep_rel": 4558.4615},
+          "cyclefree_pollard_rho": {"steps": 183, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 5272, "verified_target": true, "charged_fp_muls": 10630, "raw_muls": 2750, "finv": 788}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 3468,
+          "symmetry_broken_attached_prym": {"trials": 1673263, "raw_relations": 15, "distinct_equations": 13, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 3468, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 76912976, "raw_muls": 62255766, "finv": 1465721, "charged_fp_muls_per_indep_rel": 5916382.7692, "raw_muls_per_indep_rel": 4788905.0769},
+          "native_s3_pure_ic": {"trials": 9967, "raw_relations": 30, "distinct_equations": 18, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 3468, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 48720, "raw_muls": 37350, "finv": 1137, "charged_fp_muls_per_indep_rel": 3747.6923, "raw_muls_per_indep_rel": 2873.0769},
+          "cyclefree_pollard_rho": {"steps": 200, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 3468, "verified_target": true, "charged_fp_muls": 10117, "raw_muls": 2617, "finv": 750}
+        }
+      ]
+    },
+    {
+      "cell_index": 11,
+      "family": "bielliptic_cofactor_even_prym",
+      "p": 16411,
+      "r_e2": 8161,
+      "cofactor_e2": 2,
+      "order_e1": 16400,
+      "j_e1": 3446,
+      "j_e2": 6258,
+      "b_atoms": 32,
+      "k_folded": 16,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 458, "distinct_equations": 3, "duplication_ratio": 152.6667, "rank_max": 3, "rank_over_b": 0.093750, "nullity": 29, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5068118, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 96, "rank": 31, "nullity": 1, "identifiable_atoms": 32, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 1922,
+          "symmetry_broken_attached_prym": {"trials": 2514239, "raw_relations": 26, "distinct_equations": 26, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 1922, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 115572013, "raw_muls": 93553173, "finv": 2201884, "charged_fp_muls_per_indep_rel": 6798353.7059, "raw_muls_per_indep_rel": 5503127.8235},
+          "native_s3_pure_ic": {"trials": 15952, "raw_relations": 55, "distinct_equations": 29, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 1922, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 71438, "raw_muls": 58538, "finv": 1290, "charged_fp_muls_per_indep_rel": 4202.2353, "raw_muls_per_indep_rel": 3443.4118},
+          "cyclefree_pollard_rho": {"steps": 121, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 1922, "verified_target": true, "charged_fp_muls": 9320, "raw_muls": 2440, "finv": 688}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 5623,
+          "symmetry_broken_attached_prym": {"trials": 2203586, "raw_relations": 23, "distinct_equations": 23, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 5623, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 101301539, "raw_muls": 82000999, "finv": 1930054, "charged_fp_muls_per_indep_rel": 5958914.0588, "raw_muls_per_indep_rel": 4823588.1765},
+          "native_s3_pure_ic": {"trials": 9823, "raw_relations": 41, "distinct_equations": 21, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 5623, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 45842, "raw_muls": 36582, "finv": 926, "charged_fp_muls_per_indep_rel": 2696.5882, "raw_muls_per_indep_rel": 2151.8824},
+          "cyclefree_pollard_rho": {"steps": 181, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 5623, "verified_target": true, "charged_fp_muls": 10565, "raw_muls": 2735, "finv": 783}
+        }
+      ]
+    },
+    {
+      "cell_index": 12,
+      "family": "universal_self_gluing_prime_order",
+      "p": 257,
+      "r_e2": 281,
+      "cofactor_e2": 1,
+      "order_e1": 281,
+      "j_e1": 238,
+      "j_e2": 238,
+      "b_atoms": 16,
+      "k_folded": 8,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 2935, "distinct_equations": 3, "duplication_ratio": 978.3333, "rank_max": 3, "rank_over_b": 0.187500, "nullity": 13, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 4854152, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 63, "cubic_pencil_distinct": 1, "cubic_pencil_duplication_ratio": 63.0000, "cubic_pencil_rank": 1},
+      "positive_control": {"planted_rows": 48, "rank": 15, "nullity": 1, "identifiable_atoms": 16, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 147,
+          "symmetry_broken_attached_prym": {"trials": 2780, "raw_relations": 14, "distinct_equations": 12, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 147, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 147870, "raw_muls": 114630, "finv": 3324, "charged_fp_muls_per_indep_rel": 16430.0000, "raw_muls_per_indep_rel": 12736.6667},
+          "native_s3_pure_ic": {"trials": 296, "raw_relations": 20, "distinct_equations": 12, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 147, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 3986, "raw_muls": 1806, "finv": 218, "charged_fp_muls_per_indep_rel": 442.8889, "raw_muls_per_indep_rel": 200.6667},
+          "cyclefree_pollard_rho": {"steps": 28, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 147, "verified_target": true, "charged_fp_muls": 4833, "raw_muls": 1273, "finv": 356}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 125,
+          "symmetry_broken_attached_prym": {"trials": 2973, "raw_relations": 17, "distinct_equations": 12, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 125, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 156192, "raw_muls": 120712, "finv": 3548, "charged_fp_muls_per_indep_rel": 17354.6667, "raw_muls_per_indep_rel": 13412.4444},
+          "native_s3_pure_ic": {"trials": 339, "raw_relations": 20, "distinct_equations": 11, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 125, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 4193, "raw_muls": 1973, "finv": 222, "charged_fp_muls_per_indep_rel": 465.8889, "raw_muls_per_indep_rel": 219.2222},
+          "cyclefree_pollard_rho": {"steps": 70, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 125, "verified_target": true, "charged_fp_muls": 5287, "raw_muls": 1377, "finv": 391}
+        }
+      ]
+    },
+    {
+      "cell_index": 13,
+      "family": "universal_self_gluing_prime_order",
+      "p": 257,
+      "r_e2": 281,
+      "cofactor_e2": 1,
+      "order_e1": 281,
+      "j_e1": 238,
+      "j_e2": 238,
+      "b_atoms": 24,
+      "k_folded": 12,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 5074, "distinct_equations": 20, "duplication_ratio": 253.7000, "rank_max": 11, "rank_over_b": 0.458333, "nullity": 13, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 4956566, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 191, "cubic_pencil_distinct": 4, "cubic_pencil_duplication_ratio": 47.7500, "cubic_pencil_rank": 4},
+      "positive_control": {"planted_rows": 72, "rank": 23, "nullity": 1, "identifiable_atoms": 24, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 238,
+          "symmetry_broken_attached_prym": {"trials": 1934, "raw_relations": 32, "distinct_equations": 25, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 238, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 103672, "raw_muls": 79802, "finv": 2387, "charged_fp_muls_per_indep_rel": 7974.7692, "raw_muls_per_indep_rel": 6138.6154},
+          "native_s3_pure_ic": {"trials": 457, "raw_relations": 40, "distinct_equations": 22, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 238, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 4365, "raw_muls": 2365, "finv": 200, "charged_fp_muls_per_indep_rel": 335.7692, "raw_muls_per_indep_rel": 181.9231},
+          "cyclefree_pollard_rho": {"steps": 14, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 238, "verified_target": true, "charged_fp_muls": 4886, "raw_muls": 1286, "finv": 360}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 178,
+          "symmetry_broken_attached_prym": {"trials": 1489, "raw_relations": 16, "distinct_equations": 13, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 178, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 82294, "raw_muls": 63294, "finv": 1900, "charged_fp_muls_per_indep_rel": 6330.3077, "raw_muls_per_indep_rel": 4868.7692},
+          "native_s3_pure_ic": {"trials": 500, "raw_relations": 35, "distinct_equations": 18, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 178, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 4819, "raw_muls": 2569, "finv": 225, "charged_fp_muls_per_indep_rel": 370.6923, "raw_muls_per_indep_rel": 197.6154},
+          "cyclefree_pollard_rho": {"steps": 48, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 178, "verified_target": true, "charged_fp_muls": 4929, "raw_muls": 1289, "finv": 364}
+        }
+      ]
+    },
+    {
+      "cell_index": 14,
+      "family": "universal_self_gluing_prime_order",
+      "p": 257,
+      "r_e2": 281,
+      "cofactor_e2": 1,
+      "order_e1": 281,
+      "j_e1": 238,
+      "j_e2": 238,
+      "b_atoms": 32,
+      "k_folded": 16,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 8687, "distinct_equations": 74, "duplication_ratio": 117.3919, "rank_max": 15, "rank_over_b": 0.468750, "nullity": 17, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5028567, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 341, "cubic_pencil_distinct": 9, "cubic_pencil_duplication_ratio": 37.8889, "cubic_pencil_rank": 8},
+      "positive_control": {"planted_rows": 96, "rank": 31, "nullity": 1, "identifiable_atoms": 32, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 60,
+          "symmetry_broken_attached_prym": {"trials": 888, "raw_relations": 27, "distinct_equations": 19, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 60, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 51253, "raw_muls": 38813, "finv": 1244, "charged_fp_muls_per_indep_rel": 3014.8824, "raw_muls_per_indep_rel": 2283.1176},
+          "native_s3_pure_ic": {"trials": 454, "raw_relations": 44, "distinct_equations": 23, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 60, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 4612, "raw_muls": 2452, "finv": 216, "charged_fp_muls_per_indep_rel": 271.2941, "raw_muls_per_indep_rel": 144.2353},
+          "cyclefree_pollard_rho": {"steps": 18, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 60, "verified_target": true, "charged_fp_muls": 4828, "raw_muls": 1278, "finv": 355}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 144,
+          "symmetry_broken_attached_prym": {"trials": 1204, "raw_relations": 35, "distinct_equations": 29, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 144, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 67412, "raw_muls": 51362, "finv": 1605, "charged_fp_muls_per_indep_rel": 3965.4118, "raw_muls_per_indep_rel": 3021.2941},
+          "native_s3_pure_ic": {"trials": 508, "raw_relations": 52, "distinct_equations": 27, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 144, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 4754, "raw_muls": 2634, "finv": 212, "charged_fp_muls_per_indep_rel": 279.6471, "raw_muls_per_indep_rel": 154.9412},
+          "cyclefree_pollard_rho": {"steps": 101, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 144, "verified_target": true, "charged_fp_muls": 5717, "raw_muls": 1477, "finv": 424}
+        }
+      ]
+    },
+    {
+      "cell_index": 15,
+      "family": "universal_self_gluing_prime_order",
+      "p": 1009,
+      "r_e2": 1013,
+      "cofactor_e2": 1,
+      "order_e1": 1013,
+      "j_e1": 928,
+      "j_e2": 928,
+      "b_atoms": 16,
+      "k_folded": 8,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 0, "distinct_equations": 0, "duplication_ratio": 0.0000, "rank_max": 0, "rank_over_b": 0.000000, "nullity": 16, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 4921770, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 48, "rank": 15, "nullity": 1, "identifiable_atoms": 16, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 837,
+          "symmetry_broken_attached_prym": {"trials": 31335, "raw_relations": 15, "distinct_equations": 14, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 837, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 1468077, "raw_muls": 1122817, "finv": 34526, "charged_fp_muls_per_indep_rel": 163119.6667, "raw_muls_per_indep_rel": 124757.4444},
+          "native_s3_pure_ic": {"trials": 1536, "raw_relations": 17, "distinct_equations": 10, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 837, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 10609, "raw_muls": 6509, "finv": 410, "charged_fp_muls_per_indep_rel": 1178.7778, "raw_muls_per_indep_rel": 723.2222},
+          "cyclefree_pollard_rho": {"steps": 67, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 837, "verified_target": true, "charged_fp_muls": 6783, "raw_muls": 1773, "finv": 501}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 593,
+          "symmetry_broken_attached_prym": {"trials": 25035, "raw_relations": 9, "distinct_equations": 9, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 593, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 1174713, "raw_muls": 898183, "finv": 27653, "charged_fp_muls_per_indep_rel": 130523.6667, "raw_muls_per_indep_rel": 99798.1111},
+          "native_s3_pure_ic": {"trials": 1149, "raw_relations": 20, "distinct_equations": 11, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 593, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 8713, "raw_muls": 5103, "finv": 361, "charged_fp_muls_per_indep_rel": 968.1111, "raw_muls_per_indep_rel": 567.0000},
+          "cyclefree_pollard_rho": {"steps": 74, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 593, "verified_target": true, "charged_fp_muls": 6681, "raw_muls": 1751, "finv": 493}
+        }
+      ]
+    },
+    {
+      "cell_index": 16,
+      "family": "universal_self_gluing_prime_order",
+      "p": 1009,
+      "r_e2": 1013,
+      "cofactor_e2": 1,
+      "order_e1": 1013,
+      "j_e1": 928,
+      "j_e2": 928,
+      "b_atoms": 24,
+      "k_folded": 12,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 2007, "distinct_equations": 7, "duplication_ratio": 286.7143, "rank_max": 5, "rank_over_b": 0.208333, "nullity": 19, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5014350, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 16, "cubic_pencil_distinct": 1, "cubic_pencil_duplication_ratio": 16.0000, "cubic_pencil_rank": 1},
+      "positive_control": {"planted_rows": 72, "rank": 23, "nullity": 1, "identifiable_atoms": 24, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 907,
+          "symmetry_broken_attached_prym": {"trials": 18052, "raw_relations": 21, "distinct_equations": 21, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 907, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 850900, "raw_muls": 650350, "finv": 20055, "charged_fp_muls_per_indep_rel": 65453.8462, "raw_muls_per_indep_rel": 50026.9231},
+          "native_s3_pure_ic": {"trials": 2086, "raw_relations": 47, "distinct_equations": 26, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 907, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 12638, "raw_muls": 8538, "finv": 410, "charged_fp_muls_per_indep_rel": 972.1538, "raw_muls_per_indep_rel": 656.7692},
+          "cyclefree_pollard_rho": {"steps": 61, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 907, "verified_target": true, "charged_fp_muls": 6412, "raw_muls": 1682, "finv": 473}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 224,
+          "symmetry_broken_attached_prym": {"trials": 23979, "raw_relations": 21, "distinct_equations": 19, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 224, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 1125902, "raw_muls": 860882, "finv": 26502, "charged_fp_muls_per_indep_rel": 86607.8462, "raw_muls_per_indep_rel": 66221.6923},
+          "native_s3_pure_ic": {"trials": 1518, "raw_relations": 29, "distinct_equations": 15, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 224, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 9791, "raw_muls": 6381, "finv": 341, "charged_fp_muls_per_indep_rel": 753.1538, "raw_muls_per_indep_rel": 490.8462},
+          "cyclefree_pollard_rho": {"steps": 106, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 224, "verified_target": true, "charged_fp_muls": 7409, "raw_muls": 1929, "finv": 548}
+        }
+      ]
+    },
+    {
+      "cell_index": 17,
+      "family": "universal_self_gluing_prime_order",
+      "p": 1009,
+      "r_e2": 1013,
+      "cofactor_e2": 1,
+      "order_e1": 1013,
+      "j_e1": 928,
+      "j_e2": 928,
+      "b_atoms": 32,
+      "k_folded": 16,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 3463, "distinct_equations": 25, "duplication_ratio": 138.5200, "rank_max": 12, "rank_over_b": 0.375000, "nullity": 20, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5061585, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 28, "cubic_pencil_distinct": 2, "cubic_pencil_duplication_ratio": 14.0000, "cubic_pencil_rank": 2},
+      "positive_control": {"planted_rows": 96, "rank": 31, "nullity": 1, "identifiable_atoms": 32, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 170,
+          "symmetry_broken_attached_prym": {"trials": 14028, "raw_relations": 30, "distinct_equations": 29, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 170, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 661252, "raw_muls": 504722, "finv": 15653, "charged_fp_muls_per_indep_rel": 38897.1765, "raw_muls_per_indep_rel": 29689.5294},
+          "native_s3_pure_ic": {"trials": 2960, "raw_relations": 74, "distinct_equations": 38, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 170, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 15644, "raw_muls": 11594, "finv": 405, "charged_fp_muls_per_indep_rel": 920.2353, "raw_muls_per_indep_rel": 682.0000},
+          "cyclefree_pollard_rho": {"steps": 66, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 170, "verified_target": true, "charged_fp_muls": 6680, "raw_muls": 1750, "finv": 493}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 902,
+          "symmetry_broken_attached_prym": {"trials": 9308, "raw_relations": 23, "distinct_equations": 22, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 902, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 440475, "raw_muls": 335755, "finv": 10472, "charged_fp_muls_per_indep_rel": 25910.2941, "raw_muls_per_indep_rel": 19750.2941},
+          "native_s3_pure_ic": {"trials": 1072, "raw_relations": 47, "distinct_equations": 24, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 902, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 7792, "raw_muls": 4822, "finv": 297, "charged_fp_muls_per_indep_rel": 458.3529, "raw_muls_per_indep_rel": 283.6471},
+          "cyclefree_pollard_rho": {"steps": 117, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 902, "verified_target": true, "charged_fp_muls": 7754, "raw_muls": 2014, "finv": 574}
+        }
+      ]
+    },
+    {
+      "cell_index": 18,
+      "family": "universal_self_gluing_prime_order",
+      "p": 4099,
+      "r_e2": 4049,
+      "cofactor_e2": 1,
+      "order_e1": 4049,
+      "j_e1": 4053,
+      "j_e2": 4053,
+      "b_atoms": 16,
+      "k_folded": 8,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 0, "distinct_equations": 0, "duplication_ratio": 0.0000, "rank_max": 0, "rank_over_b": 0.000000, "nullity": 16, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 4921655, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 48, "rank": 15, "nullity": 1, "identifiable_atoms": 16, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 1993,
+          "symmetry_broken_attached_prym": {"trials": 295739, "raw_relations": 9, "distinct_equations": 9, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 1993, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 12596685, "raw_muls": 9357525, "finv": 323916, "charged_fp_muls_per_indep_rel": 1399631.6667, "raw_muls_per_indep_rel": 1039725.0000},
+          "native_s3_pure_ic": {"trials": 8523, "raw_relations": 18, "distinct_equations": 10, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 1993, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 45669, "raw_muls": 32429, "finv": 1324, "charged_fp_muls_per_indep_rel": 5074.3333, "raw_muls_per_indep_rel": 3603.2222},
+          "cyclefree_pollard_rho": {"steps": 91, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 1993, "verified_target": true, "charged_fp_muls": 8191, "raw_muls": 2151, "finv": 604}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 2473,
+          "symmetry_broken_attached_prym": {"trials": 364416, "raw_relations": 10, "distinct_equations": 10, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 2473, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 15518985, "raw_muls": 11528375, "finv": 399061, "charged_fp_muls_per_indep_rel": 1724331.6667, "raw_muls_per_indep_rel": 1280930.5556},
+          "native_s3_pure_ic": {"trials": 2711, "raw_relations": 16, "distinct_equations": 9, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 2473, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 17199, "raw_muls": 11059, "finv": 614, "charged_fp_muls_per_indep_rel": 1911.0000, "raw_muls_per_indep_rel": 1228.7778},
+          "cyclefree_pollard_rho": {"steps": 69, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 2473, "verified_target": true, "charged_fp_muls": 8252, "raw_muls": 2172, "finv": 608}
+        }
+      ]
+    },
+    {
+      "cell_index": 19,
+      "family": "universal_self_gluing_prime_order",
+      "p": 4099,
+      "r_e2": 4049,
+      "cofactor_e2": 1,
+      "order_e1": 4049,
+      "j_e1": 4053,
+      "j_e2": 4053,
+      "b_atoms": 24,
+      "k_folded": 12,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 161, "distinct_equations": 1, "duplication_ratio": 161.0000, "rank_max": 1, "rank_over_b": 0.041667, "nullity": 23, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5017300, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 72, "rank": 23, "nullity": 1, "identifiable_atoms": 24, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 2466,
+          "symmetry_broken_attached_prym": {"trials": 413735, "raw_relations": 25, "distinct_equations": 25, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 2466, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 17616369, "raw_muls": 13085879, "finv": 453049, "charged_fp_muls_per_indep_rel": 1355105.3077, "raw_muls_per_indep_rel": 1006606.0769},
+          "native_s3_pure_ic": {"trials": 7153, "raw_relations": 31, "distinct_equations": 16, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 2466, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 35717, "raw_muls": 27027, "finv": 869, "charged_fp_muls_per_indep_rel": 2747.4615, "raw_muls_per_indep_rel": 2079.0000},
+          "cyclefree_pollard_rho": {"steps": 137, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 2466, "verified_target": true, "charged_fp_muls": 8833, "raw_muls": 2303, "finv": 653}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 2875,
+          "symmetry_broken_attached_prym": {"trials": 311445, "raw_relations": 22, "distinct_equations": 22, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 2875, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 13263813, "raw_muls": 9852323, "finv": 341149, "charged_fp_muls_per_indep_rel": 1020293.3077, "raw_muls_per_indep_rel": 757871.0000},
+          "native_s3_pure_ic": {"trials": 5556, "raw_relations": 24, "distinct_equations": 13, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 2875, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 28500, "raw_muls": 21200, "finv": 730, "charged_fp_muls_per_indep_rel": 2192.3077, "raw_muls_per_indep_rel": 1630.7692},
+          "cyclefree_pollard_rho": {"steps": 107, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 2875, "verified_target": true, "charged_fp_muls": 8970, "raw_muls": 2350, "finv": 662}
+        }
+      ]
+    },
+    {
+      "cell_index": 20,
+      "family": "universal_self_gluing_prime_order",
+      "p": 4099,
+      "r_e2": 4049,
+      "cofactor_e2": 1,
+      "order_e1": 4049,
+      "j_e1": 4053,
+      "j_e2": 4053,
+      "b_atoms": 32,
+      "k_folded": 16,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 442, "distinct_equations": 4, "duplication_ratio": 110.5000, "rank_max": 4, "rank_over_b": 0.125000, "nullity": 28, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5064508, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 96, "rank": 31, "nullity": 1, "identifiable_atoms": 32, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 2374,
+          "symmetry_broken_attached_prym": {"trials": 260551, "raw_relations": 30, "distinct_equations": 29, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 2374, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 11099312, "raw_muls": 8244762, "finv": 285455, "charged_fp_muls_per_indep_rel": 652900.7059, "raw_muls_per_indep_rel": 484986.0000},
+          "native_s3_pure_ic": {"trials": 4506, "raw_relations": 38, "distinct_equations": 20, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 2374, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 22897, "raw_muls": 17317, "finv": 558, "charged_fp_muls_per_indep_rel": 1346.8824, "raw_muls_per_indep_rel": 1018.6471},
+          "cyclefree_pollard_rho": {"steps": 88, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 2374, "verified_target": true, "charged_fp_muls": 8273, "raw_muls": 2173, "finv": 610}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 502,
+          "symmetry_broken_attached_prym": {"trials": 227913, "raw_relations": 36, "distinct_equations": 36, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 502, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 9708918, "raw_muls": 7211438, "finv": 249748, "charged_fp_muls_per_indep_rel": 571112.8235, "raw_muls_per_indep_rel": 424202.2353},
+          "native_s3_pure_ic": {"trials": 6051, "raw_relations": 43, "distinct_equations": 24, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 502, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 29454, "raw_muls": 22904, "finv": 655, "charged_fp_muls_per_indep_rel": 1732.5882, "raw_muls_per_indep_rel": 1347.2941},
+          "cyclefree_pollard_rho": {"steps": 101, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 502, "verified_target": true, "charged_fp_muls": 8723, "raw_muls": 2283, "finv": 644}
+        }
+      ]
+    },
+    {
+      "cell_index": 21,
+      "family": "universal_self_gluing_prime_order",
+      "p": 16411,
+      "r_e2": 16657,
+      "cofactor_e2": 1,
+      "order_e1": 16657,
+      "j_e1": 2917,
+      "j_e2": 2917,
+      "b_atoms": 16,
+      "k_folded": 8,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 0, "distinct_equations": 0, "duplication_ratio": 0.0000, "rank_max": 0, "rank_over_b": 0.000000, "nullity": 16, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 4927266, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 48, "rank": 15, "nullity": 1, "identifiable_atoms": 16, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 5315,
+          "symmetry_broken_attached_prym": {"trials": 7817442, "raw_relations": 12, "distinct_equations": 12, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 5315, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 365089960, "raw_muls": 279573170, "finv": 8551679, "charged_fp_muls_per_indep_rel": 40565551.1111, "raw_muls_per_indep_rel": 31063685.5556},
+          "native_s3_pure_ic": {"trials": 27363, "raw_relations": 22, "distinct_equations": 12, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 5315, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 139775, "raw_muls": 102205, "finv": 3757, "charged_fp_muls_per_indep_rel": 15530.5556, "raw_muls_per_indep_rel": 11356.1111},
+          "cyclefree_pollard_rho": {"steps": 45, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 5315, "verified_target": true, "charged_fp_muls": 9049, "raw_muls": 2389, "finv": 666}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 14015,
+          "symmetry_broken_attached_prym": {"trials": 8763143, "raw_relations": 9, "distinct_equations": 9, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 14015, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 409260071, "raw_muls": 313398351, "finv": 9586172, "charged_fp_muls_per_indep_rel": 45473341.2222, "raw_muls_per_indep_rel": 34822039.0000},
+          "native_s3_pure_ic": {"trials": 15670, "raw_relations": 21, "distinct_equations": 11, "indep_relations": 9, "rank_atoms": 8, "rank_homog": 9, "identifiable_atoms": 8, "recovered_scalar": 14015, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 81917, "raw_muls": 59047, "finv": 2287, "charged_fp_muls_per_indep_rel": 9101.8889, "raw_muls_per_indep_rel": 6560.7778},
+          "cyclefree_pollard_rho": {"steps": 83, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 14015, "verified_target": true, "charged_fp_muls": 9886, "raw_muls": 2596, "finv": 729}
+        }
+      ]
+    },
+    {
+      "cell_index": 22,
+      "family": "universal_self_gluing_prime_order",
+      "p": 16411,
+      "r_e2": 16657,
+      "cofactor_e2": 1,
+      "order_e1": 16657,
+      "j_e1": 2917,
+      "j_e2": 2917,
+      "b_atoms": 24,
+      "k_folded": 12,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 0, "distinct_equations": 0, "duplication_ratio": 0.0000, "rank_max": 0, "rank_over_b": 0.000000, "nullity": 24, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5021782, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 72, "rank": 23, "nullity": 1, "identifiable_atoms": 24, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 5564,
+          "symmetry_broken_attached_prym": {"trials": 5465747, "raw_relations": 21, "distinct_equations": 21, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 5564, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 255261259, "raw_muls": 195468309, "finv": 5979295, "charged_fp_muls_per_indep_rel": 19635481.4615, "raw_muls_per_indep_rel": 15036023.7692},
+          "native_s3_pure_ic": {"trials": 23348, "raw_relations": 41, "distinct_equations": 22, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 5564, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 108874, "raw_muls": 85994, "finv": 2288, "charged_fp_muls_per_indep_rel": 8374.9231, "raw_muls_per_indep_rel": 6614.9231},
+          "cyclefree_pollard_rho": {"steps": 37, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 5564, "verified_target": true, "charged_fp_muls": 9816, "raw_muls": 2596, "finv": 722}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 10206,
+          "symmetry_broken_attached_prym": {"trials": 3867355, "raw_relations": 18, "distinct_equations": 18, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 10206, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 180614511, "raw_muls": 138306211, "finv": 4230830, "charged_fp_muls_per_indep_rel": 13893423.9231, "raw_muls_per_indep_rel": 10638939.3077},
+          "native_s3_pure_ic": {"trials": 40309, "raw_relations": 52, "distinct_equations": 28, "indep_relations": 13, "rank_atoms": 12, "rank_homog": 13, "identifiable_atoms": 12, "recovered_scalar": 10206, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 184465, "raw_muls": 147465, "finv": 3700, "charged_fp_muls_per_indep_rel": 14189.6154, "raw_muls_per_indep_rel": 11343.4615},
+          "cyclefree_pollard_rho": {"steps": 279, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 10206, "verified_target": true, "charged_fp_muls": 12177, "raw_muls": 3137, "finv": 904}
+        }
+      ]
+    },
+    {
+      "cell_index": 23,
+      "family": "universal_self_gluing_prime_order",
+      "p": 16411,
+      "r_e2": 16657,
+      "cofactor_e2": 1,
+      "order_e1": 16657,
+      "j_e1": 2917,
+      "j_e2": 2917,
+      "b_atoms": 32,
+      "k_folded": 16,
+      "naive_prym": {"attempts": 100000, "accepted_witnesses": 0, "distinct_equations": 0, "duplication_ratio": 0.0000, "rank_max": 0, "rank_over_b": 0.000000, "nullity": 32, "identifiable_atoms": 0, "parity_violations": 0, "log_consistency_violations": 0, "charged_fp_muls": 5063267, "cubic_pencil_attempts": 50000, "cubic_pencil_accepted": 0, "cubic_pencil_distinct": 0, "cubic_pencil_duplication_ratio": 0.0000, "cubic_pencil_rank": 0},
+      "positive_control": {"planted_rows": 96, "rank": 31, "nullity": 1, "identifiable_atoms": 32, "passed": true},
+      "replicates": [
+        {
+          "rep_id": 0,
+          "x_secret": 16512,
+          "symmetry_broken_attached_prym": {"trials": 3122405, "raw_relations": 24, "distinct_equations": 24, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 16512, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 145840625, "raw_muls": 111680535, "finv": 3416009, "charged_fp_muls_per_indep_rel": 8578860.2941, "raw_muls_per_indep_rel": 6569443.2353},
+          "native_s3_pure_ic": {"trials": 28324, "raw_relations": 53, "distinct_equations": 28, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 16512, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 124466, "raw_muls": 103226, "finv": 2124, "charged_fp_muls_per_indep_rel": 7321.5294, "raw_muls_per_indep_rel": 6072.1176},
+          "cyclefree_pollard_rho": {"steps": 894, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 16512, "verified_target": true, "charged_fp_muls": 20380, "raw_muls": 5070, "finv": 1531}
+        },
+        {
+          "rep_id": 1,
+          "x_secret": 8603,
+          "symmetry_broken_attached_prym": {"trials": 3781605, "raw_relations": 34, "distinct_equations": 34, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 8603, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 176615995, "raw_muls": 135245965, "finv": 4137003, "charged_fp_muls_per_indep_rel": 10389176.1765, "raw_muls_per_indep_rel": 7955645.0000},
+          "native_s3_pure_ic": {"trials": 32386, "raw_relations": 67, "distinct_equations": 34, "indep_relations": 17, "rank_atoms": 16, "rank_homog": 17, "identifiable_atoms": 16, "recovered_scalar": 8603, "verified_target": true, "verified_atom_logs": true, "charged_fp_muls": 141242, "raw_muls": 117752, "finv": 2349, "charged_fp_muls_per_indep_rel": 8308.3529, "raw_muls_per_indep_rel": 6926.5882},
+          "cyclefree_pollard_rho": {"steps": 143, "restarts": 0, "two_cycle_bounces": 0, "recovered_scalar": 8603, "verified_target": true, "charged_fp_muls": 10115, "raw_muls": 2645, "finv": 747}
+        }
+      ]
+    }
+  ]
+}
