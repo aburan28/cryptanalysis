@@ -237,6 +237,7 @@ pub mod ghs_full_attack;
 pub mod groebner_f4;
 pub mod hash_attacks;
 pub mod hilbert_class_poly;
+pub mod high_risk_relation_oracles;
 pub mod hnp_ecdsa;
 pub mod hyperelliptic_ic_bench;
 pub mod hyperelliptic_index_calculus;

@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Mythos-designed complex-height, integral/differential, and cost-derived ML relation-oracle experiments (OpenCode, branch opencode/high-risk-relation-oracles-20261218, Conductor T-14032).
 - [ ] Mythos-designed large-prime, PKM, torsion-presentation, and cost-distinct isogeny experiments (OpenCode, branch opencode/membership-transport-20261218, Conductor T-14031).
 - [ ] Use Mythos 5.1 to design and review controlled Rust experiments for j=0/1728 automorphism-orbit index calculus, Frobenius-invariant bases, arithmetic speedups, and matched rho baselines (OpenCode, started 2026-12-18, branch opencode/special-endomorphism-ic-20261218, Conductor T-14029).
 - [ ] Use Mythos 5.1 to design and review controlled Rust experiments for twist splitting, torsion summation presentations, and first-order ribbon/pullback membership, with frozen seeds, replay evidence, and PRs (OpenCode, started 2026-12-18, branch opencode/jets-torsion-twist-experiments-20261218, Conductor T-14028).
