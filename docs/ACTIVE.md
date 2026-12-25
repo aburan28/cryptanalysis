@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Test a compact Hasse-multiplicity oracle for fixed-genus prime-field inversion and seek a solver with `p^o(1)` total work, including empty instances (Codex, started 2026-12-25, branch codex/hasse-multiplicity-followon-20261225, PR #3485)
 - [ ] Prove a unique long-sum representation bound for random thinned prime-field curve bases, with exact second-moment limits and no inversion-cost claim (Codex, started 2026-12-25, branch codex/unique-longsum-thinning-20261225, PR #3447)
 - [ ] Move GitHub-hosted Linux CI jobs to the self-hosted wrx90 runners, only while the repository is private, and keep fork pull requests off wrx90 (Claude Code, started 2026-12-18, branch feat/friendly-edison-r5uy8j, PR #3049)
 - [x] Precomputed-table rho for ECDLP (Bernstein–Lange / distinguished-point time-memory-data tradeoff): implement the offline precomputation (walk table of distinguished points with known logs) and the online walk from a target Q that looks the DP up in the table to recover log Q; generic module, exact toy-curve tests (planted known answers, recoveries, table hit accounting), and an `icx solve` method/CLI entry; docs/REPORT with the T/W/n tradeoff; no claim on ECCp-131 (opencode, started 2026-12-19, completed 2026-12-19, branch opencode/precomputed-rho-20261219, PR #3092)
