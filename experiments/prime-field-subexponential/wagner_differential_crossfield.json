@@ -1,0 +1,714 @@
+{
+  "bucket_count": 8,
+  "fixtures": [
+    {
+      "families": {
+        "hidden_scalar_interval": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 2,
+              "median": 2,
+              "minimum": 2,
+              "weighted_mean": 2.0
+            },
+            "pairs_per_key": {
+              "maximum": 900,
+              "median": 841,
+              "minimum": 841
+            }
+          },
+          "weighted_support_ratio": 1.0,
+          "with_difference_bucket": {
+            "keys": 128,
+            "output_support": {
+              "maximum": 2,
+              "median": 2,
+              "minimum": 2,
+              "weighted_mean": 2.0
+            },
+            "pairs_per_key": {
+              "maximum": 465,
+              "median": 435,
+              "minimum": 406
+            }
+          }
+        },
+        "matched_random_balanced": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 900,
+              "median": 841,
+              "minimum": 841
+            }
+          },
+          "weighted_support_ratio": 1.0,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 153,
+              "median": 105,
+              "minimum": 72
+            }
+          }
+        },
+        "mumford_u0": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 7,
+              "weighted_mean": 7.968391386837112
+            },
+            "pairs_per_key": {
+              "maximum": 2704,
+              "median": 704,
+              "minimum": 256
+            }
+          },
+          "weighted_support_ratio": 0.9684509334344285,
+          "with_difference_bucket": {
+            "keys": 508,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 2,
+              "weighted_mean": 7.7169960765532615
+            },
+            "pairs_per_key": {
+              "maximum": 576,
+              "median": 82,
+              "minimum": 12
+            }
+          }
+        },
+        "mumford_u1": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 7,
+              "weighted_mean": 7.9837167750373
+            },
+            "pairs_per_key": {
+              "maximum": 2916,
+              "median": 736,
+              "minimum": 256
+            }
+          },
+          "weighted_support_ratio": 0.9602194597487934,
+          "with_difference_bucket": {
+            "keys": 510,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 2,
+              "weighted_mean": 7.6661202085136955
+            },
+            "pairs_per_key": {
+              "maximum": 678,
+              "median": 74,
+              "minimum": 12
+            }
+          }
+        },
+        "mumford_u_linear": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 1600,
+              "median": 800,
+              "minimum": 400
+            }
+          },
+          "weighted_support_ratio": 0.9814280977730295,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 4,
+              "weighted_mean": 7.851424782184236
+            },
+            "pairs_per_key": {
+              "maximum": 298,
+              "median": 98,
+              "minimum": 24
+            }
+          }
+        },
+        "mumford_v0": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 3025,
+              "median": 680,
+              "minimum": 225
+            }
+          },
+          "weighted_support_ratio": 0.9921001492014957,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 4,
+              "weighted_mean": 7.936801193611966
+            },
+            "pairs_per_key": {
+              "maximum": 729,
+              "median": 71,
+              "minimum": 12
+            }
+          }
+        },
+        "mumford_v1": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 4096,
+              "median": 675,
+              "minimum": 225
+            }
+          },
+          "weighted_support_ratio": 0.98853358875647,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 3,
+              "weighted_mean": 7.90826871005176
+            },
+            "pairs_per_key": {
+              "maximum": 1311,
+              "median": 58,
+              "minimum": 8
+            }
+          }
+        }
+      },
+      "field_prime": 11,
+      "generator": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          2
+        ]
+      },
+      "jacobian_order": 233,
+      "subgroup_order": 233
+    },
+    {
+      "families": {
+        "hidden_scalar_interval": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 2,
+              "median": 2,
+              "minimum": 2,
+              "weighted_mean": 2.0
+            },
+            "pairs_per_key": {
+              "maximum": 529,
+              "median": 506,
+              "minimum": 484
+            }
+          },
+          "weighted_support_ratio": 1.0,
+          "with_difference_bucket": {
+            "keys": 128,
+            "output_support": {
+              "maximum": 2,
+              "median": 2,
+              "minimum": 2,
+              "weighted_mean": 2.0
+            },
+            "pairs_per_key": {
+              "maximum": 276,
+              "median": 253,
+              "minimum": 231
+            }
+          }
+        },
+        "matched_random_balanced": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 529,
+              "median": 506,
+              "minimum": 484
+            }
+          },
+          "weighted_support_ratio": 0.9995981710932867,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 7,
+              "weighted_mean": 7.996785368746294
+            },
+            "pairs_per_key": {
+              "maximum": 100,
+              "median": 62,
+              "minimum": 42
+            }
+          }
+        },
+        "mumford_u0": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 6,
+              "weighted_mean": 7.975031990262476
+            },
+            "pairs_per_key": {
+              "maximum": 1156,
+              "median": 448,
+              "minimum": 100
+            }
+          },
+          "weighted_support_ratio": 0.9378619955543033,
+          "with_difference_bucket": {
+            "keys": 506,
+            "output_support": {
+              "maximum": 8,
+              "median": 7,
+              "minimum": 2,
+              "weighted_mean": 7.4794794169969725
+            },
+            "pairs_per_key": {
+              "maximum": 212,
+              "median": 54,
+              "minimum": 8
+            }
+          }
+        },
+        "mumford_u1": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 900,
+              "median": 480,
+              "minimum": 256
+            }
+          },
+          "weighted_support_ratio": 0.935449892325458,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 2,
+              "weighted_mean": 7.483599138603664
+            },
+            "pairs_per_key": {
+              "maximum": 160,
+              "median": 58,
+              "minimum": 6
+            }
+          }
+        },
+        "mumford_u_linear": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 676,
+              "median": 480,
+              "minimum": 324
+            }
+          },
+          "weighted_support_ratio": 0.9500873880340813,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 3,
+              "weighted_mean": 7.600699104272651
+            },
+            "pairs_per_key": {
+              "maximum": 133,
+              "median": 60,
+              "minimum": 16
+            }
+          }
+        },
+        "mumford_v0": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 729,
+              "median": 480,
+              "minimum": 289
+            }
+          },
+          "weighted_support_ratio": 0.9959934146874317,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 2,
+              "weighted_mean": 7.967947317499454
+            },
+            "pairs_per_key": {
+              "maximum": 138,
+              "median": 60,
+              "minimum": 12
+            }
+          }
+        },
+        "mumford_v1": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 841,
+              "median": 500,
+              "minimum": 196
+            }
+          },
+          "weighted_support_ratio": 0.9956305982959334,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 4,
+              "weighted_mean": 7.965044786367467
+            },
+            "pairs_per_key": {
+              "maximum": 181,
+              "median": 64,
+              "minimum": 12
+            }
+          }
+        }
+      },
+      "field_prime": 31,
+      "generator": {
+        "u": [
+          22,
+          13,
+          1
+        ],
+        "v": [
+          2,
+          27
+        ]
+      },
+      "jacobian_order": 1253,
+      "subgroup_order": 179
+    },
+    {
+      "families": {
+        "hidden_scalar_interval": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 2,
+              "median": 2,
+              "minimum": 2,
+              "weighted_mean": 2.0
+            },
+            "pairs_per_key": {
+              "maximum": 115600,
+              "median": 115600,
+              "minimum": 114921
+            }
+          },
+          "weighted_support_ratio": 1.0,
+          "with_difference_bucket": {
+            "keys": 128,
+            "output_support": {
+              "maximum": 2,
+              "median": 2,
+              "minimum": 2,
+              "weighted_mean": 2.0
+            },
+            "pairs_per_key": {
+              "maximum": 57970,
+              "median": 57630,
+              "minimum": 57291
+            }
+          }
+        },
+        "matched_random_balanced": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 115600,
+              "median": 115600,
+              "minimum": 114921
+            }
+          },
+          "weighted_support_ratio": 1.0,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 15190,
+              "median": 14445,
+              "minimum": 14026
+            }
+          }
+        },
+        "mumford_u0": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 158404,
+              "median": 114912,
+              "minimum": 87616
+            }
+          },
+          "weighted_support_ratio": 1.0,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 22710,
+              "median": 14138,
+              "minimum": 9378
+            }
+          }
+        },
+        "mumford_u1": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 166464,
+              "median": 113160,
+              "minimum": 87616
+            }
+          },
+          "weighted_support_ratio": 1.0,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 24696,
+              "median": 14042,
+              "minimum": 9528
+            }
+          }
+        },
+        "mumford_u_linear": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 142884,
+              "median": 116928,
+              "minimum": 82944
+            }
+          },
+          "weighted_support_ratio": 1.0,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 20004,
+              "median": 14578,
+              "minimum": 8856
+            }
+          }
+        },
+        "mumford_v0": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 154449,
+              "median": 109620,
+              "minimum": 76176
+            }
+          },
+          "weighted_support_ratio": 1.0,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 22362,
+              "median": 14589,
+              "minimum": 7611
+            }
+          }
+        },
+        "mumford_v1": {
+          "ordinary": {
+            "keys": 64,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 163216,
+              "median": 111012,
+              "minimum": 84681
+            }
+          },
+          "weighted_support_ratio": 1.0,
+          "with_difference_bucket": {
+            "keys": 512,
+            "output_support": {
+              "maximum": 8,
+              "median": 8,
+              "minimum": 8,
+              "weighted_mean": 8.0
+            },
+            "pairs_per_key": {
+              "maximum": 25148,
+              "median": 14135,
+              "minimum": 8963
+            }
+          }
+        }
+      },
+      "field_prime": 53,
+      "generator": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          2
+        ]
+      },
+      "jacobian_order": 2719,
+      "subgroup_order": 2719
+    }
+  ],
+  "schema": "prime-field-wagner-differential-crossfield/v1",
+  "scope": [
+    "Every ordered pair is included in each of three prime-order subgroups.",
+    "The order-179 fixture is the discovery set; orders 233 and 2719 are independent replications.",
+    "The hidden-scalar interval is an oracle positive control and is not DLP-computable.",
+    "Computing q(x-y) after selecting a pair does not solve the lookup obstruction.",
+    "No wall time is measured and no performance claim is made."
+  ]
+}

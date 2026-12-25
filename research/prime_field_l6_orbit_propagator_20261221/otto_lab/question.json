@@ -1,0 +1,6 @@
+{
+  "decision_target": "Determine whether L6 G-orbit clause learning (G = S_3 and G = S_3 x Z/B Z) fires >= 1.5x more transferable Macaulay clauses per conflict than C5 at equal budget K AND passes the C5 sub-enumerative conflict-exponent kill gate (e < 0.70)",
+  "scope": "crossmath-leadmix-20261220/L6-orbit-propagator over prime-order curves p in {65537, 131101, 262147}",
+  "title": "Equivariant G-orbit Boolean Macaulay CDCL propagator on prime-field m=3 Semaev systems",
+  "type": "question"
+}

@@ -1,0 +1,61 @@
+{
+ "arms": {
+  "baseline": {
+   "all_solved": true,
+   "command_template": "/home/user/cryptanalysis/suite/target/release/ca-ic bench --prime-curve 1019,1016,15,977,2,400 --target-point QX,QY --factor-base prime-abscissa:size=24 --oracle mitm:m=2 --rho-runs 16 --repeats 1 --seed 20261212 --json",
+   "failures": [],
+   "hit_rate_mean": 0.7336861807917504,
+   "rho_s_geomean": 3.428179393567118,
+   "s_geomean": 54.67215061887929,
+   "s_max": 58.90201117735689,
+   "s_min": 53.2835391908452,
+   "s_over_rho_geomean": 15.9478598732796,
+   "scalars": 976,
+   "solved": 976
+  },
+  "lead": {
+   "all_solved": true,
+   "command_template": "/home/user/cryptanalysis/suite/target/release/ca-ic bench --prime-curve 1019,1016,15,977,2,400 --target-point QX,QY --factor-base isogeny-pullback:size=24,ell=13,eigen=0,steps=1 --oracle mitm:m=2 --rho-runs 16 --repeats 1 --seed 20261212 --json",
+   "failures": [],
+   "hit_rate_mean": 0.6928782814026015,
+   "rho_s_geomean": 3.428179393567118,
+   "s_geomean": 80.02155762551337,
+   "s_max": 91.06132971525092,
+   "s_min": 77.08359865280686,
+   "s_over_rho_geomean": 23.341742596692495,
+   "scalars": 976,
+   "solved": 976
+  }
+ },
+ "binary": {
+  "path": "/home/user/cryptanalysis/suite/target/release/ca-ic",
+  "sha256": "6a80f3b84f549e5825eeb8f835d95feecec63a2efea5d5b559cea6c12fda99a4"
+ },
+ "control_curve": {
+  "a": 1016,
+  "b": 15,
+  "gx": 2,
+  "gy": 400,
+  "n": 977,
+  "p": 1019
+ },
+ "ell": 13,
+ "evaluator": {
+  "path": "/home/user/cryptanalysis/benchmarks/20261212-isogeny-pullback-lead-phase1/validation/eval_point.py",
+  "sha256": "b7927342cf14d70c79c2c9dce5983ac6c8bbeeda664c56d7fbf17783a90e408c"
+ },
+ "finished_at": "2026-12-12T23:29:01+00:00",
+ "host": {
+  "cpus": 4,
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39"
+ },
+ "lead_id": "LEAD-isogeny-pullback-base-20261212",
+ "m": 2,
+ "note": "Every number is [pcc:unverified] until a claim cites this file. The control curve is toy-sized; S and S/rho here are the evaluator's cost on it, not the phase-1 measurement.",
+ "rho_runs_per_query": 16,
+ "s_ratio_baseline_over_lead_geomean": 0.6832177758240501,
+ "schema": "eval-point.exhaustive/v1",
+ "size": 24,
+ "started_at": "2026-12-12T23:23:47+00:00",
+ "wall_seconds": 313.9
+}

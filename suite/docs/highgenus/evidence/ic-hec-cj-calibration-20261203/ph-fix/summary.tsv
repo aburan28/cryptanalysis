@@ -1,0 +1,2 @@
+hec-g3-full-ph	0	run --genus 3 --n-bits 30,40 --subgroup full --rho
+hec-g4-full-ph	0	run --genus 4 --n-bits 30,40 --subgroup full --rho
