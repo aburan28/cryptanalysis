@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390">
+  <rect width="880" height="390" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">SUBEXP1-A: SLP Complexity with Frobenius/Power/Legendre Gates on E(F_p) [pcc:unverified]</text>
+
+  <!-- Left Panel: Mean & Max Excess Agreement vs 1/p and Smart Positive Control -->
+  <rect x="20" y="42" width="420" height="328" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="230" y="63" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#123d68">A. Additive Agreement Rate (log10 scale) vs Prime p</text>
+
+  <!-- Axes -->
+  <line x1="80" y1="85" x2="80" y2="305" stroke="#334155" stroke-width="1.2"/>
+  <line x1="80" y1="305" x2="415" y2="305" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Y grid: 10^0 (y=95), 10^-1 (y=137), 10^-2 (y=179), 10^-3 (y=221), 10^-4 (y=263), 10^-5 (y=305) -->
+  <g font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569" text-anchor="end">
+    <line x1="80" y1="95" x2="415" y2="95" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="74" y="98">100%</text>
+    <line x1="80" y1="137" x2="415" y2="137" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="74" y="140">10%</text>
+    <line x1="80" y1="179" x2="415" y2="179" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="74" y="182">1%</text>
+    <line x1="80" y1="221" x2="415" y2="221" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="74" y="224">0.1%</text>
+    <line x1="80" y1="263" x2="415" y2="263" stroke="#e2e8f0" stroke-width="0.8"/>
+    <text x="74" y="266">0.01%</text>
+    <text x="74" y="308">0.001%</text>
+  </g>
+
+  <!-- 5% Falsifier threshold line: log10(0.05) = -1.301 -> y = 95 + 1.301*42 = 149.6 -->
+  <line x1="80" y1="150" x2="415" y2="150" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="410" y="145" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" font-weight="bold" fill="#dc2626">5% falsifier threshold (0 hits)</text>
+
+  <!-- X labels: p=1009 (x=140), p=4099 (x=250), p=16411 (x=360) -->
+  <g font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#1e293b" text-anchor="middle">
+    <text x="140" y="322">p = 1009</text>
+    <text x="250" y="322">p = 4099</text>
+    <text x="360" y="322">p = 16411</text>
+  </g>
+
+  <!-- 1/p random baseline curve:
+       p=1009: 1/p=9.91e-4, log10=-3.004 -> y=95+3.004*42=221.2
+       p=4099: 1/p=2.44e-4, log10=-3.613 -> y=95+3.613*42=246.7
+       p=16411: 1/p=6.09e-5, log10=-4.215 -> y=95+4.215*42=272.0 -->
+  <polyline points="140,221 250,247 360,272" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+  <!-- Ordinary SLPs mean agree rate (all 4 families overlap 1/p):
+       p=1009: 0.00100 -> y=221; p=4099: 0.00025 -> y=246; p=16411: 0.000063 -> y=271 -->
+  <polyline points="140,221 250,246 360,271" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+  <circle cx="140" cy="221" r="4.2" fill="#0284c7"/>
+  <circle cx="250" cy="246" r="4.2" fill="#0284c7"/>
+  <circle cx="360" cy="271" r="4.2" fill="#0284c7"/>
+
+  <!-- Max excess across all 4 families:
+       p=1009: 0.0019 -> log10=-2.72 -> y=209
+       p=4099: 0.0045 -> log10=-2.35 -> y=194 (zero-mass noise) / uniform 0.0006 -> y=230
+       p=16411: 0.0004 -> log10=-3.40 -> y=238 -->
+  <polyline points="140,209 250,194 360,238" fill="none" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="136.5" y="205.5" width="7" height="7" fill="#d97706"/>
+  <rect x="246.5" y="190.5" width="7" height="7" fill="#d97706"/>
+  <rect x="356.5" y="234.5" width="7" height="7" fill="#d97706"/>
+
+  <!-- Positive control: Anomalous Smart lift at p=1009 -> 100.0% (y=95) -->
+  <polygon points="140,88 147,95 140,102 133,95" fill="#16a34a" stroke="#14532d" stroke-width="1"/>
+  <text x="153" y="99" font-family="DejaVu Sans, sans-serif" font-size="9" font-weight="bold" fill="#15803d">Smart lift (#E=p): 100.0%</text>
+
+  <!-- Legend Left -->
+  <g font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">
+    <circle cx="95" cy="346" r="3.5" fill="#0284c7"/>
+    <text x="103" y="349">Ordinary SLPs mean (~1/p)</text>
+    <rect x="235" y="342.5" width="6.5" height="6.5" fill="#d97706"/>
+    <text x="246" y="349">Max excess (agree - indep)</text>
+    <line x1="90" y1="360" x2="106" y2="360" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="111" y="363">1/p random baseline</text>
+    <polygon points="238,356 242,360 238,364 234,360" fill="#16a34a"/>
+    <text x="246" y="363">Anomalous Smart control</text>
+  </g>
+
+  <!-- Right Panel: Raw vs Independent Baseline & Excess Separation -->
+  <rect x="455" y="42" width="405" height="328" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="657" y="63" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#123d68">B. Raw Agreement vs Independent Baseline (Confounder Audit)</text>
+
+  <!-- Horizontal bar chart (0% at x=595, 100% at x=835 -> scale 2.4 px per 1%) -->
+  <line x1="595" y1="88" x2="595" y2="305" stroke="#334155" stroke-width="1.2"/>
+  <line x1="595" y1="305" x2="835" y2="305" stroke="#334155" stroke-width="1.2"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569" text-anchor="middle">
+    <text x="595" y="320">0%</text>
+    <text x="655" y="320">25%</text>
+    <text x="715" y="320">50%</text>
+    <text x="775" y="320">75%</text>
+    <text x="835" y="320">100%</text>
+  </g>
+
+  <!-- Category 1: Anomalous Smart lift -->
+  <text x="588" y="108" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#15803d">Smart lift (#E=p)</text>
+  <text x="588" y="120" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#475569">excess: +99.93%</text>
+  <rect x="595" y="96" width="240" height="12" fill="#16a34a"/>
+  <rect x="595" y="110" width="1.5" height="10" fill="#94a3b8"/>
+  <text x="832" y="105" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8" font-weight="bold" fill="#ffffff">100.0%</text>
+
+  <!-- Category 2: Low-entropy {0,1} Legendre confounder -->
+  <text x="588" y="164" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#334155">{0,1} Legendre</text>
+  <text x="588" y="176" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#475569">excess: +0.66%</text>
+  <rect x="595" y="152" width="90" height="12" fill="#0284c7"/>
+  <rect x="595" y="166" width="88.5" height="10" fill="#94a3b8"/>
+  <text x="690" y="162" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">37.4% raw / 36.8% indep</text>
+
+  <!-- Category 3: Zero-mass (L(u)+1)*g(P) at p=4099 -->
+  <text x="588" y="220" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#334155">Zero-mass SLP</text>
+  <text x="588" y="232" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#475569">excess: +0.05%</text>
+  <rect x="595" y="208" width="30.5" height="12" fill="#d97706"/>
+  <rect x="595" y="222" width="30.6" height="10" fill="#94a3b8"/>
+  <text x="631" y="218" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">12.7% raw / 12.8% indep</text>
+
+  <!-- Category 4: Uniform-image T<=8 ordinary SLPs -->
+  <text x="588" y="276" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#334155">Ordinary SLPs</text>
+  <text x="588" y="288" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#475569">excess: &lt;0.19%</text>
+  <rect x="595" y="264" width="2" height="12" fill="#0284c7"/>
+  <rect x="595" y="278" width="2" height="10" fill="#94a3b8"/>
+  <text x="603" y="274" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">0.10% raw / 0.10% indep (p=1009)</text>
+
+  <!-- Legend Right -->
+  <g font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#334155">
+    <rect x="540" y="342" width="10" height="8" fill="#0284c7"/>
+    <text x="554" y="349">Raw agreement P(f(P+Q)=f(P)+f(Q))</text>
+    <rect x="540" y="356" width="10" height="8" fill="#94a3b8"/>
+    <text x="554" y="363">Independent baseline P(f(Z)=f(P)+f(Q))</text>
+  </g>
+</svg>

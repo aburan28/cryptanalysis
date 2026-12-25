@@ -1,0 +1,84 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:55543c37c5936f121586113f3a5e85e5b876b4f6746c5d2bee64b60ff0ccf7fa",
+  "title": "Low-SLP-complexity maps with Frobenius, power, and Legendre gates achieve >= 5% additive agreement on ordinary prime-order E(F_1009)",
+  "claim": "Non-degenerate T <= 8 straight-line programs using arithmetic, Frobenius, power, and Legendre gates increase shifted additive homomorphism agreement on ordinary prime-order E(F_1009) by at least 20x over the independent-draw baseline (corresponding to >= 4% additive agreement).",
+  "mechanism": "Power gates x -> x^e and Legendre gates x -> x^((p-1)/2) have geometric degree up to p - 2 yet O(log p) SLP complexity; testing whether this bypasses low-degree obstructions to approximate homomorphisms on ordinary curves.",
+  "novelty_status": "speculative",
+  "prior_art": "Smart (1999) anomalous-curve p-adic lift gives an exact O(log p)-operation additive homomorphism when #E(F_p) = p; on ordinary prime-order curves r != p, gcd(r, p) = 1 forbids exact non-constant homomorphisms into (F_p, +).",
+  "arms": {
+    "baseline": {
+      "command": ["python3", "run_arm.py", "baseline"],
+      "description": "Independent random-triple collision baseline on ordinary prime-order E(F_1009)",
+      "seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]
+    },
+    "aa": {
+      "command": ["python3", "run_arm.py", "aa"],
+      "description": "Negative A/A control: same independent-triple baseline on disjoint seeds",
+      "seeds": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216]
+    },
+    "slp_pow_frob": {
+      "command": ["python3", "run_arm.py", "slp_pow_frob"],
+      "description": "Candidate: best non-degenerate T <= 8 power/Frobenius/Legendre SLP on ordinary E(F_1009)",
+      "seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]
+    },
+    "anomalous_smart": {
+      "command": ["python3", "run_arm.py", "anomalous_smart"],
+      "description": "Positive control: Smart p-adic lift on anomalous curve #E(F_1009) = 1009",
+      "seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]
+    }
+  },
+  "baseline": "baseline",
+  "predictions": [
+    {
+      "metric": "agree_ppm_shifted",
+      "arm": "slp_pow_frob",
+      "relative_to": "baseline",
+      "direction": "increase",
+      "minimum_effect_ppm": 20000000,
+      "kill_below_ppm": 5000000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "agree_ppm_shifted",
+      "arm": "aa",
+      "relative_to": "baseline",
+      "max_abs_effect_ppm": 300000,
+      "aggregate": "sum"
+    },
+    {
+      "kind": "positive",
+      "metric": "agree_ppm_shifted",
+      "arm": "anomalous_smart",
+      "relative_to": "baseline",
+      "direction": "increase",
+      "minimum_effect_ppm": 100000000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "Low-entropy / zero-mass SLPs such as (L(x) + 1) * g(P) can yield raw agreement ~ (1/2)^3 = 12.5% solely from 0 + 0 = 0 collisions; non-degeneracy filtering and excess over independent-draw baseline are required.",
+    "Evaluating the maximum over multiple random SLPs introduces extreme-value Poisson noise when n_pairs / p is small.",
+    "Toy prime p = 1009 tests algebraic structure only and does not benchmark cryptographic-size fields."
+  ],
+  "falsification_criterion": "Refuted if slp_pow_frob increases shifted agreement by less than 5x over baseline while the A/A negative control and Smart anomalous positive control both pass.",
+  "interpretation_limits": "Toy prime p = 1009 with T <= 8 SLP gates; establishes empirical obstruction for the tested SLP families on ordinary prime-order curves.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any claim on cryptographic-size curves",
+      "any wall-clock or cost claim",
+      "any unverified PCC claim"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 30,
+    "max_runs": 64
+  },
+  "code": {
+    "run_arm.py": "1f3757aabd8bdd89a6df8101584bb860675658f345d7186f465f08d3d98a9b6c"
+  }
+}
