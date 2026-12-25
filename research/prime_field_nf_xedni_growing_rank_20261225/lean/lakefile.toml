@@ -1,0 +1,5 @@
+name = "nf_xedni_growing_rank"
+defaultTargets = ["NfXedniGrowingRank"]
+
+[[lean_lib]]
+name = "NfXedniGrowingRank"

@@ -1,0 +1,77 @@
+{
+  "branch": "aburan28/practical-einstein-ly6kso",
+  "closed_utc": "2026-12-03T17:04:30+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/usr/local/bin/python3.13",
+        "tools/lead_sweep.py",
+        "run",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/lead-rr-presentation.json",
+        "--phase",
+        "1",
+        "--jobs",
+        "1",
+        "--cryptanalysis",
+        "/home/user/ca-l1-0323b22c7",
+        "--out-root",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/runs"
+      ],
+      "cwd": "/home/user/ws-runner-1ad9d794",
+      "exit": null,
+      "note": "recorded by hand on 2026-12-03 after the fact: the process was lost with the session container (last cell write 15:54:57Z; new container booted 17:01:34Z), so benchrec run never wrote its entry; argv from the launch receipt runs/launch-rr-presentation-20261203T134322Z.json; exit status and wall time were not observed",
+      "started_utc": "2026-12-03T13:43:23+00:00",
+      "wall_s": null
+    }
+  ],
+  "commit": "4e2565276fa871f7373bdc33cd1bda1f422948f0",
+  "commit_dirty": false,
+  "created_utc": "2026-12-03T13:43:22+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39"
+  },
+  "id": "20261203T1343Z-pkm-rr-presentation-phase1-jobs1",
+  "metrics": [],
+  "problem": "pkm-tower-presentation-max-cols",
+  "raw": [
+    {
+      "bytes": 24588,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rr-presentation-20261202/20261203T134323Z-phase1/cells.tar.xz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3a/3aa50b2951d1c1a9c28b68b0bdc62cebb3688317e64fbdd6512af3c6e020f283",
+      "sha256": "3aa50b2951d1c1a9c28b68b0bdc62cebb3688317e64fbdd6512af3c6e020f283",
+      "uploaded": false
+    },
+    {
+      "bytes": 689,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/run_phase1_jobs1.20261203T134322Z.log",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c9/c9fe19c4a266b92e5900a2929a463c6ee6b334e085a2e3d2cf8f8439f670682e",
+      "sha256": "c9fe19c4a266b92e5900a2929a463c6ee6b334e085a2e3d2cf8f8439f670682e",
+      "uploaded": false
+    },
+    {
+      "bytes": 2023,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/launch-rr-presentation-20261203T134322Z.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5c/5cadcc9bc0baa0082894b783ac3d4d5b86e65d0992beee406e18b7eba7c5fbb0",
+      "sha256": "5cadcc9bc0baa0082894b783ac3d4d5b86e65d0992beee406e18b7eba7c5fbb0",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "pkm-rr-presentation-phase1-jobs1",
+  "status": "censored",
+  "summary": "Aborted: the session container went away during pkm-m3/lead (last cell write 2026-12-03T15:54:57Z, the same row as the first rerun); no verdict; not evidence. pkm-m2 both arms and the pkm-m3 raw arm finished before the loss. Cause not established (idle reclaim or a row-71 workload cause); see the run's ABORTED.md. Relaunched from scratch. [pcc:unverified]",
+  "validation": null
+}

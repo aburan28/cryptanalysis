@@ -1,0 +1,15 @@
+{
+  "message": "the relation lattice did not give a certified multiple of #<FB> within the trial budget (bound 1, 14 places, 93 relations, 2179 group operations, 19182 mulmods)",
+  "operation": "error",
+  "schema_version": 1,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "76e86beac8528a2ec9a382241b8917e2fe1c762bb9235755de838fe11f3cd21e",
+    "git_commit": "82da8a7fe23bc40854c777b938443a0b0a64e2db",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "error"
+}

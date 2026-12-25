@@ -1,0 +1,11 @@
+ℹ [2/3] Built DigitCharNull (1.2s)
+info: DigitCharNull.lean:192:0: 'DigitCharNull.digitSum2_even_succ' depends on axioms: [propext, Quot.sound]
+info: DigitCharNull.lean:193:0: 'DigitCharNull.parityChar_even_succ_neg' depends on axioms: [propext, Quot.sound]
+info: DigitCharNull.lean:194:0: 'DigitCharNull.digitSum2_not_shift_invariant' depends on axioms: [propext, Quot.sound]
+info: DigitCharNull.lean:195:0: 'DigitCharNull.parityChar_not_shift_invariant' depends on axioms: [propext, Quot.sound]
+info: DigitCharNull.lean:196:0: 'DigitCharNull.parityChar_not_shift_covariant' depends on axioms: [propext, Quot.sound]
+info: DigitCharNull.lean:197:0: 'DigitCharNull.non_invariant_under_unit_shift' does not depend on any axioms
+info: DigitCharNull.lean:198:0: 'DigitCharNull.balanced_pm1_zero_sum' depends on axioms: [propext, Quot.sound]
+info: DigitCharNull.lean:199:0: 'DigitCharNull.orthogonal_pm1_inner_zero' depends on axioms: [propext, Quot.sound]
+info: DigitCharNull.lean:200:0: 'DigitCharNull.charInner_self_pm1' depends on axioms: [propext, Quot.sound]
+Build completed successfully (3 jobs).

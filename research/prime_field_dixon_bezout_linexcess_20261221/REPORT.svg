@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540">
+  <rect width="920" height="540" fill="#f8fafc"/>
+  <rect x="14" y="14" width="892" height="512" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-family="DejaVu Sans, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">
+    DIXON-BEZOUT-AND-LINEARIZATION-EXCESS-20261221: Guarded C1-C4 &amp; 768-Base e(V) Screen [pcc:unverified]
+  </text>
+  <text x="32" y="61" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">
+    320 matched S_3/S_4 systems (0 root parity mismatches) + 12-cell F4 D_wall screen (2,160 msolve runs) · Falsifier: FALSE [pcc:unverified]
+  </text>
+
+  <!-- Left Panel: Part A Charged F_p Ops (log10 scale) -->
+  <rect x="28" y="76" width="430" height="360" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="42" y="98" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#123d68">
+    Part A (G33-002): Median Charged F_p Ops (log10 scale)
+  </text>
+  <text x="42" y="114" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#475569">
+    poly_gcd_join beats Dixon (32.6x-92,361x) &amp; Bezout (2.3x-38.9x) on 16/16 cohorts
+  </text>
+
+  <!-- Y axis gridlines log10 = 2..9 (y = 385 - (log10 - 2)*34) -->
+  <line x1="74" y1="385" x2="442" y2="385" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="74" y1="317" x2="442" y2="317" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="74" y1="249" x2="442" y2="249" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="74" y1="181" x2="442" y2="181" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="74" y1="147" x2="442" y2="147" stroke="#e2e8f0" stroke-width="0.8"/>
+
+  <text x="68" y="388" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^2</text>
+  <text x="68" y="320" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^4</text>
+  <text x="68" y="252" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^6</text>
+  <text x="68" y="184" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^8</text>
+  <text x="68" y="150" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^9</text>
+
+  <!-- Legend Part A -->
+  <rect x="80" y="123" width="9" height="9" fill="#dc2626"/>
+  <text x="92" y="131" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#1e293b">quotient_dixon</text>
+  <rect x="172" y="123" width="9" height="9" fill="#d97706"/>
+  <text x="184" y="131" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#1e293b">msolve_f4 (LA)</text>
+  <rect x="266" y="123" width="9" height="9" fill="#2563eb"/>
+  <text x="278" y="131" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#1e293b">bezoutian_elim</text>
+  <rect x="360" y="123" width="9" height="9" fill="#059669"/>
+  <text x="372" y="131" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#1e293b">poly_gcd</text>
+
+  <!-- Group 1: C2 m=3 |V|=8 (log10: dx=5.44, ms=4.67, bz=3.64, gc=2.69) -->
+  <rect x="84" y="268" width="11" height="117" fill="#dc2626"/>
+  <rect x="96" y="294" width="11" height="91" fill="#d97706"/>
+  <rect x="108" y="329" width="11" height="56" fill="#2563eb"/>
+  <rect x="120" y="361" width="11" height="24" fill="#059669"/>
+  <text x="108" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">C2 m3</text>
+  <text x="108" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#64748b">|V|=8</text>
+
+  <!-- Group 2: C2 m=3 |V|=16 (log10: dx=7.23, ms=5.46, bz=4.80, gc=3.21) -->
+  <rect x="144" y="207" width="11" height="178" fill="#dc2626"/>
+  <rect x="156" y="267" width="11" height="118" fill="#d97706"/>
+  <rect x="168" y="290" width="11" height="95" fill="#2563eb"/>
+  <rect x="180" y="344" width="11" height="41" fill="#059669"/>
+  <text x="168" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">C2 m3</text>
+  <text x="168" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#64748b">|V|=16</text>
+
+  <!-- Group 3: C3 m=4 |V|=6 (log10: dx=7.02, ms=7.03, bz=3.90, gc=3.53) -->
+  <rect x="204" y="214" width="11" height="171" fill="#dc2626"/>
+  <rect x="216" y="214" width="11" height="171" fill="#d97706"/>
+  <rect x="228" y="320" width="11" height="65" fill="#2563eb"/>
+  <rect x="240" y="333" width="11" height="52" fill="#059669"/>
+  <text x="228" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">C3 m4</text>
+  <text x="228" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#64748b">|V|=6</text>
+
+  <!-- Group 4: C3 m=4 |V|=10 (log10: dx=9.00, ms=8.22, bz=4.81, gc=4.04) -->
+  <rect x="264" y="147" width="11" height="238" fill="#dc2626"/>
+  <rect x="276" y="173" width="11" height="212" fill="#d97706"/>
+  <rect x="288" y="289" width="11" height="96" fill="#2563eb"/>
+  <rect x="300" y="316" width="11" height="69" fill="#059669"/>
+  <text x="288" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">C3 m4</text>
+  <text x="288" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#64748b">|V|=10</text>
+
+  <!-- Group 5: C4a SymTower dim=36 &lt; 64 (log10: dx=5.42, ms=6.98, bz=4.74, gc=3.91) -->
+  <rect x="324" y="269" width="11" height="116" fill="#dc2626"/>
+  <rect x="336" y="216" width="11" height="169" fill="#d97706"/>
+  <rect x="348" y="292" width="11" height="93" fill="#2563eb"/>
+  <rect x="360" y="320" width="11" height="65" fill="#059669"/>
+  <text x="348" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" font-weight="bold" fill="#0f172a">C4a sym</text>
+  <text x="348" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#155e75">dim 36&lt;64</text>
+
+  <!-- Group 6: C4b Nonsplit deg10 (log10: dx=6.01, ms=4.92, bz=3.78, gc=2.66) -->
+  <rect x="384" y="249" width="11" height="136" fill="#dc2626"/>
+  <rect x="396" y="286" width="11" height="99" fill="#d97706"/>
+  <rect x="408" y="324" width="11" height="61" fill="#2563eb"/>
+  <rect x="420" y="362" width="11" height="23" fill="#059669"/>
+  <text x="408" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" font-weight="bold" fill="#0f172a">C4b</text>
+  <text x="408" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.6" fill="#7c2d12">non-split</text>
+
+  <text x="243" y="428" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.4" fill="#334155">
+    Split C1-C3: 0 off-diag nnz · C4a: 32.6x Dixon/GCD · C4b: 9,900 off-diag nnz
+  </text>
+
+  <!-- Right Panel: Part B Linearization Excess e(V) vs msolve D_wall & Positive Control -->
+  <rect x="470" y="76" width="422" height="360" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="484" y="98" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#123d68">
+    Part B: Linearization Excess e(V) vs msolve F4 D_wall
+  </text>
+  <text x="484" y="114" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#475569">
+    0/12 cells lower D_wall (top_e == median_e == random); planted pos-ctrl drops -9..-10
+  </text>
+
+  <!-- Legend Part B -->
+  <rect x="486" y="123" width="9" height="9" fill="#1d4ed8"/>
+  <text x="498" y="131" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#1e293b">top_e (Delta e=3..7)</text>
+  <rect x="594" y="123" width="9" height="9" fill="#64748b"/>
+  <text x="606" y="131" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#1e293b">median_e</text>
+  <rect x="664" y="123" width="9" height="9" fill="#94a3b8"/>
+  <text x="676" y="131" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#1e293b">random (e=0)</text>
+  <rect x="752" y="123" width="9" height="9" fill="#16a34a"/>
+  <text x="764" y="131" font-family="DejaVu Sans, sans-serif" font-size="8.3" fill="#1e293b">planted pos-ctrl</text>
+
+  <!-- Y axis D_wall = 0..28 (y = 385 - d * 8.5) -->
+  <line x1="514" y1="385" x2="878" y2="385" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="514" y1="300" x2="878" y2="300" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="514" y1="215" x2="878" y2="215" stroke="#e2e8f0" stroke-width="0.8"/>
+  <line x1="514" y1="147" x2="878" y2="147" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="508" y="388" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">0</text>
+  <text x="508" y="303" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10</text>
+  <text x="508" y="218" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">20</text>
+  <text x="508" y="150" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">28</text>
+
+  <!-- Cell group 1: m=3 |V|=8 (D_wall = 11/11/11 -> h=93.5, y=291.5) -->
+  <rect x="524" y="291" width="11" height="94" fill="#1d4ed8"/>
+  <rect x="536" y="291" width="11" height="94" fill="#64748b"/>
+  <rect x="548" y="291" width="11" height="94" fill="#94a3b8"/>
+  <text x="541" y="286" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#1e293b">11</text>
+  <text x="541" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">m=3</text>
+  <text x="541" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#64748b">|V|=8</text>
+
+  <!-- Cell group 2: m=3 |V|=12 (D_wall = 15/15/15 -> h=127.5, y=257.5; planted=5 -> h=42.5, y=342.5) -->
+  <rect x="576" y="257" width="10" height="128" fill="#1d4ed8"/>
+  <rect x="587" y="257" width="10" height="128" fill="#64748b"/>
+  <rect x="598" y="257" width="10" height="128" fill="#94a3b8"/>
+  <rect x="609" y="342" width="10" height="43" fill="#16a34a"/>
+  <text x="593" y="252" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#1e293b">15</text>
+  <text x="614" y="337" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" font-weight="bold" fill="#15803d">5</text>
+  <text x="597" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">m=3</text>
+  <text x="597" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#64748b">|V|=12</text>
+
+  <!-- Cell group 3: m=3 |V|=16 (D_wall = 19/19/19 -> h=161.5, y=223.5) -->
+  <rect x="636" y="223" width="11" height="162" fill="#1d4ed8"/>
+  <rect x="648" y="223" width="11" height="162" fill="#64748b"/>
+  <rect x="660" y="223" width="11" height="162" fill="#94a3b8"/>
+  <text x="653" y="218" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#1e293b">19</text>
+  <text x="653" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">m=3</text>
+  <text x="653" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#64748b">|V|=16</text>
+
+  <!-- Cell group 4: m=4 |V|=8 (D_wall = 17/17/17 -> h=144.5, y=240.5) -->
+  <rect x="694" y="240" width="11" height="145" fill="#1d4ed8"/>
+  <rect x="706" y="240" width="11" height="145" fill="#64748b"/>
+  <rect x="718" y="240" width="11" height="145" fill="#94a3b8"/>
+  <text x="711" y="235" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#1e293b">17</text>
+  <text x="711" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">m=4</text>
+  <text x="711" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#64748b">|V|=8</text>
+
+  <!-- Cell group 5: m=4 |V|=12 (D_wall = 21/21/21 -> h=178.5, y=206.5; planted=12 -> h=102, y=283) -->
+  <rect x="748" y="206" width="10" height="179" fill="#1d4ed8"/>
+  <rect x="759" y="206" width="10" height="179" fill="#64748b"/>
+  <rect x="770" y="206" width="10" height="179" fill="#94a3b8"/>
+  <rect x="781" y="283" width="10" height="102" fill="#16a34a"/>
+  <text x="765" y="201" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#1e293b">21</text>
+  <text x="786" y="278" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" font-weight="bold" fill="#15803d">12</text>
+  <text x="770" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">m=4</text>
+  <text x="770" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#64748b">|V|=12</text>
+
+  <!-- Cell group 6: m=4 |V|=16 (D_wall = 25/25/25 -> h=212.5, y=172.5) -->
+  <rect x="812" y="172" width="11" height="213" fill="#1d4ed8"/>
+  <rect x="824" y="172" width="11" height="213" fill="#64748b"/>
+  <rect x="836" y="172" width="11" height="213" fill="#94a3b8"/>
+  <text x="829" y="167" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#1e293b">25</text>
+  <text x="829" y="400" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">m=4</text>
+  <text x="829" y="411" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#64748b">|V|=16</text>
+
+  <text x="681" y="428" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.4" fill="#334155">
+    Identical D_wall on p=1009 &amp; p=65537 · top_e F4/GCD cost gap: 93.9x to 74,464x
+  </text>
+
+  <!-- Bottom Formal & Otto Audit Banner -->
+  <rect x="28" y="448" width="864" height="66" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="44" y="470" font-family="DejaVu Sans, sans-serif" font-size="10.8" font-weight="bold" fill="#1e3a8a">
+    Algebraic Closure Mechanism &amp; Formal Verification Summary [pcc:unverified]
+  </text>
+  <text x="44" y="487" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#1e293b">
+    1. Lean 4.34.1 DixonBezoutCongruence.lean (11 theorems, 0 sorry): Bezoutian Vandermonde kernel + split-grid idempotent diagonalization (zero rank compression).
+  </text>
+  <text x="44" y="503" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#1e293b">
+    2. Combinatorial Nullstellensatz blocks native F_p[x_1..x_{m-1}] degree &lt; |V| relations on V^{m-1}; Otto lab audit --reverify exit 0 (H1 &amp; H2 refuted -> dead_end).
+  </text>
+</svg>

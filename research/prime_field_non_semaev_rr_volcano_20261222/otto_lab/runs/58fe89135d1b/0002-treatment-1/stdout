@@ -1,0 +1,1 @@
+{"mean_total_ns": 111718799, "mean_total_ops30": 28801186, "mean_trials_or_steps": 224776, "median_total_ns": 112959380, "median_total_ops30": 29850436, "n": 8, "sum_echelon_pivots": 60, "sum_full_relations": 66, "verified": 8}

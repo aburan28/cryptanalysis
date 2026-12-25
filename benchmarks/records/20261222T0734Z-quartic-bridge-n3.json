@@ -1,0 +1,160 @@
+{
+  "branch": "research/prime-quartic-isogeny-bridge-n3-20261222",
+  "closed_utc": "2026-12-22T07:34:53+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_field_quartic_bridge_n3_20261222/otto_lab/check_results.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T07:34:52+00:00",
+      "wall_s": 0.019
+    }
+  ],
+  "commit": "1b908e555fbaa84e2b7d7562b5ec5b780fe22434",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T07:34:52+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0734Z-quartic-bridge-n3",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 200,
+      "name": "odd_nontriv_pct_q3",
+      "note": "0/200 audited odd-t_E smooth plane quartics at q=3 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 120,
+      "name": "odd_nontriv_pct_q5",
+      "note": "0/120 audited odd-t_E smooth plane quartics at q=5 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 60,
+      "name": "odd_nontriv_pct_q7",
+      "note": "0/60 audited odd-t_E smooth plane quartics at q=7 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 200,
+      "name": "even_v4_fq3_pct_q3",
+      "note": "83/200 even-t_E quartics carry V_4(F_27), 83/83 quotient match t_E [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 41.5
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 120,
+      "name": "even_v4_fq3_pct_q5",
+      "note": "19/120 even-t_E quartics carry V_4(F_125), 19/19 quotient match t_E [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 15.8333
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 60,
+      "name": "even_v4_fq3_pct_q7",
+      "note": "8/60 even-t_E quartics carry V_4(F_343), 8/8 quotient match t_E [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 13.3333
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 7440,
+      "name": "ciani_fq_slice_hits",
+      "note": "0/7440 smooth F_q Ciani V_4 quartics (q=3,5,7) hit (a1=0,a2=0) slice [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "QUARTIC-ISOGENY-BRIDGE-N3-20261222",
+  "raw": [
+    {
+      "bytes": 3771,
+      "path": "research/prime_field_quartic_bridge_n3_20261222/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/74/746c082312d54bc813a6a4d6d149ee01132de9ad593d4c961ad41b7aef93fbe4",
+      "sha256": "746c082312d54bc813a6a4d6d149ee01132de9ad593d4c961ad41b7aef93fbe4",
+      "uploaded": false
+    },
+    {
+      "bytes": 812,
+      "path": "research/prime_field_quartic_bridge_n3_20261222/results-aa-replay-1.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4c/4c8fd05e268ebb37c42f610debc21f242fa34b34c90533d3bdb4f91884913a55",
+      "sha256": "4c8fd05e268ebb37c42f610debc21f242fa34b34c90533d3bdb4f91884913a55",
+      "uploaded": false
+    },
+    {
+      "bytes": 812,
+      "path": "research/prime_field_quartic_bridge_n3_20261222/results-aa-replay-2.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/32/327de35989c2ae8e4a598d2780c1dabfb30bd1d04305f1eccea1ac5c3b37c1ea",
+      "sha256": "327de35989c2ae8e4a598d2780c1dabfb30bd1d04305f1eccea1ac5c3b37c1ea",
+      "uploaded": false
+    },
+    {
+      "bytes": 823,
+      "path": "research/prime_field_quartic_bridge_n3_20261222/results-aa-replicate.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/cc/ccc794d301d0e41fbcac6c5c9a461387f3634b97ed6e706b381e5f2c12ab200d",
+      "sha256": "ccc794d301d0e41fbcac6c5c9a461387f3634b97ed6e706b381e5f2c12ab200d",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_quartic_bridge_n3_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_quartic_bridge_n3_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "quartic-bridge-n3",
+  "status": "measured",
+  "summary": "Pre-registered falsifier NOT TRIGGERED: 0/380 odd-t_E smooth plane quartics carry F_q automorphisms or F_{q^3} involutions; 0/7440 F_q Ciani V_4 curves hit the slice; even-t_E quartics exhibit Frobenius-twisted Ciani V_4(F_{q^3}) covers in 41.50%/15.83%/13.33% with 110/110 quotient match to t_E [pcc:unverified]",
+  "validation": null
+}
