@@ -27,6 +27,24 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def raw_charged_work(report):
+    work = report.get("work")
+    if not isinstance(work, dict):
+        return None
+    total = 0
+    for key in ("fp_mul", "fp_sqr", "fp_inv", "scalar_ops", "hash_ops", "bucket_probes", "filter_ops"):
+        value = work.get(key)
+        if type(value) is not int or value < 0:
+            return None
+        total += 16 * value if key == "fp_inv" else value
+    return total
+
+
+def nonnegative_int(report, key):
+    value = report.get(key)
+    return value if type(value) is int and value >= 0 else None
+
+
 def clean_report(report, manifest):
     replay = report.get("replay") or {}
     required = {
@@ -47,11 +65,28 @@ def clean_report(report, manifest):
     }
     if any(report.get(key) != value for key, value in required.items()):
         return False
-    if report.get("total_work", WORK_CAP + 1) > manifest["work_cap"]:
+    total_work = nonnegative_int(report, "total_work")
+    collection_work = nonnegative_int(report, "collection_work")
+    la_work = nonnegative_int(report, "la_work")
+    if total_work is None or collection_work is None or la_work is None:
         return False
-    if report.get("collection_work", -1) + report.get("la_work", -1) != report.get("total_work"):
+    if raw_charged_work(report) != total_work or total_work > manifest["work_cap"]:
+        return False
+    if collection_work + la_work != total_work:
         return False
     if report.get("rank") != report.get("b", 0) + 1 or report.get("indep_rank") != report.get("rank"):
+        return False
+    independent_replay = nonnegative_int(report, "independent_replay_work")
+    base_reconstruction = nonnegative_int(report, "factor_base_reconstruction_work")
+    target_replay = nonnegative_int(report, "final_target_replay_work")
+    if independent_replay is None or base_reconstruction is None or target_replay is None:
+        return False
+    if independent_replay <= 0 or base_reconstruction <= 0 or target_replay <= 0:
+        return False
+    if collection_work < independent_replay:
+        return False
+    relation_replay = independent_replay - base_reconstruction - target_replay
+    if replay.get("relations", 0) > 0 and relation_replay <= 0:
         return False
     return (
         replay.get("factor_base_reconstructed") is True
@@ -59,8 +94,6 @@ def clean_report(report, manifest):
         and replay.get("cap_exceeded") is False
         and replay.get("failed") == 0
         and replay.get("replayed") == replay.get("relations")
-        and report.get("independent_replay_work", 0) > 0
-        and report.get("factor_base_reconstruction_work", 0) > 0
     )
 
 
@@ -140,11 +173,11 @@ def load(paths):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", type=Path, nargs="+", required=True)
-    parser.add_argument("--semaev", type=Path, required=True)
+    parser.add_argument("--semaev", type=Path, nargs="+", required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     baseline, baseline_sources, baseline_binaries = load(args.baseline)
-    semaev, semaev_sources, semaev_binaries = load([args.semaev])
+    semaev, semaev_sources, semaev_binaries = load(args.semaev)
     selected = {}
     for key, row in baseline.items():
         if key[3] in ("pair", "multipoint", "partial"):
@@ -187,7 +220,7 @@ def main():
     if missing or extra:
         raise SystemExit(json.dumps(document, indent=2))
     trace_rows = {}
-    for source in [*args.baseline, args.semaev]:
+    for source in dict.fromkeys([*args.baseline, *args.semaev]):
         path = source / "trace_controls.jsonl"
         if not path.exists():
             continue

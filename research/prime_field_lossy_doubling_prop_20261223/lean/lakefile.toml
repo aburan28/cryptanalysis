@@ -1,0 +1,5 @@
+name = "LossyDoublingPropagation"
+defaultTargets = ["LossyDoublingPropagation"]
+
+[[lean_lib]]
+name = "LossyDoublingPropagation"

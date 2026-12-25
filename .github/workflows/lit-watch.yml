@@ -39,5 +39,6 @@ jobs:
         run: python -m litwatch digest --days 7 --out digest.md
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: lit-watch-digest
           path: experiments/lit-watch/digest.md

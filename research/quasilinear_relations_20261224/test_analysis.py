@@ -42,6 +42,17 @@ def report():
         "total_work": 100,
         "independent_replay_work": 20,
         "factor_base_reconstruction_work": 5,
+        "final_target_replay_work": 5,
+        "work": {
+            "fp_mul": 50,
+            "fp_sqr": 20,
+            "fp_add": 11,
+            "fp_inv": 1,
+            "scalar_ops": 4,
+            "hash_ops": 3,
+            "bucket_probes": 2,
+            "filter_ops": 5,
+        },
         "replay": {
             "factor_base_reconstructed": True,
             "target_replayed": True,
@@ -65,6 +76,39 @@ class AnalysisGuardsTest(unittest.TestCase):
         changed = {**value, "total_work": combine_runs.WORK_CAP + 1}
         self.assertFalse(combine_runs.clean_report(changed, manifest()))
 
+    def test_clean_report_recomputes_counters_and_replay_work(self):
+        value = report()
+        changed = dict(value)
+        changed.pop("work")
+        self.assertFalse(combine_runs.clean_report(changed, manifest()))
+        for key in ("fp_mul", "fp_sqr", "fp_inv", "scalar_ops", "hash_ops", "bucket_probes", "filter_ops"):
+            missing = dict(value["work"])
+            missing.pop(key)
+            self.assertFalse(combine_runs.clean_report({**value, "work": missing}, manifest()), key)
+            changed = {**value, "work": {**value["work"], key: value["work"][key] + 1}}
+            self.assertFalse(combine_runs.clean_report(changed, manifest()), key)
+        changed = {
+            **value,
+            "total_work": combine_runs.WORK_CAP + 1,
+            "collection_work": combine_runs.WORK_CAP + 1,
+            "la_work": 0,
+            "work": {
+                "fp_mul": combine_runs.WORK_CAP + 1,
+                "fp_sqr": 0,
+                "fp_add": 0,
+                "fp_inv": 0,
+                "scalar_ops": 0,
+                "hash_ops": 0,
+                "bucket_probes": 0,
+                "filter_ops": 0,
+            },
+        }
+        self.assertFalse(combine_runs.clean_report(changed, manifest()))
+        for key in ("independent_replay_work", "factor_base_reconstruction_work", "final_target_replay_work"):
+            self.assertFalse(combine_runs.clean_report({**value, key: 0}, manifest()), key)
+        self.assertFalse(combine_runs.clean_report({**value, "independent_replay_work": 10}, manifest()))
+        self.assertFalse(combine_runs.clean_report({**value, "collection_work": 19, "la_work": 81}, manifest()))
+
     def test_stale_trace_and_schema_are_rejected(self):
         raw = {"cell": {"bits": 16, "seed": 11, "beta": 1 / 3, "arm": "semaev"}}
         for key, invalid in (("schema", "quasilinear-relations-row/v2"),
@@ -85,9 +129,9 @@ class AnalysisGuardsTest(unittest.TestCase):
         self.assertFalse(aggregate["aggregate_improvement_gate"])
 
     def test_fixed_p_fit_requires_three_points(self):
-        insufficient = fit_results.fit([(10, 100), (20, 400)])
+        insufficient = fit_results.fixed_p_fit([(10, 100), (20, 400)])
         self.assertIsNone(insufficient.get("exponent"))
-        sufficient = fit_results.fit([(10, 100), (20, 400), (30, 900)])
+        sufficient = fit_results.fixed_p_fit([(10, 100), (20, 400), (30, 900)])
         self.assertAlmostEqual(sufficient["exponent"], 2.0)
         self.assertEqual(len(sufficient["exponent_ci95"]), 2)
 

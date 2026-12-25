@@ -1,0 +1,89 @@
+{
+  "branch": "research/prime-m6-streaming-tree-20261222",
+  "closed_utc": "2026-12-22T07:04:59+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_streaming_tree_20261222/harness.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "note": "stdout redirected to results.jsonl; launch clock not recorded",
+      "observed_complete_utc": "2026-12-22T07:00:13+00:00",
+      "started_utc": null,
+      "wall_s": null
+    },
+    {
+      "argv": [
+        "sage",
+        "-python",
+        "research/prime_m6_streaming_tree_20261222/independent_sage.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "note": "stdout redirected to sage_audit.jsonl; launch clock not recorded",
+      "observed_complete_utc": "2026-12-22T07:00:44+00:00",
+      "started_utc": null,
+      "wall_s": null
+    }
+  ],
+  "commit": "89ddfd1b99367d09ddc272aa8e3f78d161d688f0",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T07:04:59+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_streaming_tree_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222-prime-m6-streaming-tree-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 30,
+      "name": "largest-rung-exact-eligible-source-support",
+      "note": "Exact D for fixed public-seed triple samples; component only, not attack performance",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4605.0
+    }
+  ],
+  "problem": "kernel:prime_m6_streaming_tree",
+  "raw": [
+    {
+      "bytes": 6837,
+      "path": "research/prime_m6_streaming_tree_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b5/b58b706824f95b1fa0b26d67710364fd59e4d3fb00da062c19b1ff1ff721d63f",
+      "sha256": "b58b706824f95b1fa0b26d67710364fd59e4d3fb00da062c19b1ff1ff721d63f",
+      "uploaded": false
+    },
+    {
+      "bytes": 1964,
+      "path": "research/prime_m6_streaming_tree_20261222/sage_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ec/ec9b6387ea844ca9c0ca34633b2da8dce76cc4d3c17129ff627272cf0959db65",
+      "sha256": "ec9b6387ea844ca9c0ca34633b2da8dce76cc4d3c17129ff627272cf0959db65",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_streaming_tree_20261222/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-streaming-tree-gate",
+  "status": "measured",
+  "summary": "Exact sampled 3+3 support yields an optimistic failed-scan floor above sqrt(r) on four toy rungs",
+  "validation": "research/prime_m6_streaming_tree_20261222/sage_audit.jsonl"
+}

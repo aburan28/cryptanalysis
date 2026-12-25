@@ -1,0 +1,107 @@
+{
+  "branch": "research/prime-m4-cubic-pencil-nogo-20261221",
+  "closed_utc": "2026-12-21T17:54:53+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_m4_cubic_pencil_nogo_20261221/native/target/release/m4-cubic-pencil-nogo",
+        "--out",
+        "research/prime_field_m4_cubic_pencil_nogo_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T17:50:35+00:00",
+      "wall_s": 2.59
+    }
+  ],
+  "commit": "9dce7e0abe144057267155356f1850465c70fae8",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T17:50:34+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1750Z-prime-m4-cubic-pencil-nogo-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1600,
+      "name": "planted_positive_control_recovery",
+      "note": "Planted collinear r=3 (800/800) and planted pure irreducible-coconic r=6 (800/800) exact relation recovery across q in {31,61,127,251} (0 false negatives) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 32000,
+      "name": "non_collinear_non_coconic_false_positives",
+      "note": "Zero non-collinear/non-coconic reducible-fiber component relations across 24,000 primary + 8,000 A/A random tuples (96,000 reduced 9-base-point pencils; 0 dictionary false negatives, 0 specialization violations) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 4,
+      "name": "r3_neg_log_rate_vs_log_n_slope_mean",
+      "note": "Mean OLS slope of -log(hit_rate) vs log(N) at r=3 across curve_set=0 (0.8359) and curve_set=1 (0.8478, A/A gap 0.0119; r=5 slope 0.9922, r=6 slope 0.9525), confirming O(1/N) decay [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8419
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 12,
+      "name": "max_hit_rate_over_3powr_div_n",
+      "note": "Maximum ratio of empirical reducible-fiber hit rate to (2*1+1)^r / N across all 12 primary (q, r) cells (>174x below 10 * 3^r / N falsifier) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.057241
+    }
+  ],
+  "problem": "ic:m4-cubic-pencil-nogo",
+  "raw": [
+    {
+      "bytes": 9764,
+      "path": "research/prime_field_m4_cubic_pencil_nogo_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/da/dac6819145ef6ed5682d3afac7c29d9f0643393395201e03bbc554b2d1fc7399",
+      "sha256": "dac6819145ef6ed5682d3afac7c29d9f0643393395201e03bbc554b2d1fc7399",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_m4_cubic_pencil_nogo_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_m4_cubic_pencil_nogo_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m4-cubic-pencil-nogo-r1",
+  "status": "measured",
+  "summary": "Wave 8E Mythos M4 (M4-CUBIC-PENCIL-NOGO-20261221): tested Shioda-Tate plane-cubic pencil specialization theorem and Cayley-Bacharach geometric dictionary across q in {31,61,127,251} (N in {29,71,139,281}), r in {3,5,6}, 24,000 primary random tuples, 8,000 A/A tuples, and 1,600 planted controls, plus Otto preregistered lab (24/24 corroborated) and core Lean 4 PencilSpecialization.lean (0 sorry, standard axioms only). Falsifier did not fire (false): 1600/1600 planted controls recovered (0 false negatives), 0/32000 non-collinear/non-coconic dependencies on reduced 9-base-point pencils, 0 specialization violations, max hit rate / (3^r / N) = 0.057241, and O(1/N) scaling confirmed (r=3 slope 0.8359/0.8478, r=5 0.9922, r=6 0.9525) [pcc:unverified].",
+  "validation": null
+}

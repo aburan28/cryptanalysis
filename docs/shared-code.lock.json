@@ -23,7 +23,7 @@
     },
     {
       "path": "tools/artifacts/artifacts.py",
-      "sha256": "93bec2944d358cc45c8fd3322095f1b5256dd73aa1888abab744b0a5aa5d4e37",
+      "sha256": "c9d7242e4db815a0c343678c5d7cf8043635565e37d156f86983ea4ae94c9869",
       "owner": "crypto",
       "repos": [
         "crypto",
@@ -126,7 +126,7 @@
     },
     {
       "path": "tools/pcc/pcc.py",
-      "sha256": "85d787ed7cec0c02a0e2cb81cf435691d448221c1d46e3a4cecb54e64d674fcb",
+      "sha256": "43c926fd0fe3130685e4690dced563b525a4787161e9e2fe934be211dc4952d5",
       "owner": "crypto",
       "repos": [
         "crypto",

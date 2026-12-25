@@ -1,0 +1,12 @@
+{
+  "study_id": "PRIME-FIELD-CENTENNIAL-20261222",
+  "mode": "archival_synthesis_and_formal_proofs",
+  "random_seed": 0,
+  "data_sources": [
+    "gh pr list --repo isogeny-labs/cryptanalysis --state all --limit 100 --json number,title,state,headRefName,url",
+    "gh pr view <3350..3374> --repo isogeny-labs/cryptanalysis --json number,title,state,headRefName,url,body,mergedAt,createdAt"
+  ],
+  "prior_synthesis_pr": 3361,
+  "wave_extension_range": [3362, 3374],
+  "audited_detail_range": [3350, 3374]
+}

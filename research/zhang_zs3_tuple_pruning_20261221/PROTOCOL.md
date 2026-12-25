@@ -1,0 +1,44 @@
+# Protocol: Multi-Level Damped-Congruence Frequency-Tuple Concentration in Zhang's Sphere-Sum Schedule (`ZS3-TUPLE-PRUNING`)
+
+- **Study ID:** `ZS3-TUPLE-PRUNING` (`zhang_zs3_tuple_pruning_20261221`)
+- **Branch:** `research/zhang-zs3-tuple-pruning-20261221`
+- **Follows:** PR #2969 (`ZS-1a`, minimal weight-table length `H_min(B, 2) = Theta(B^2)` `[pcc:unverified]`), PR #2970 (`constant-map`, `c = 2 sqrt(e_node / rho)` when `e_out <= 2 e_node`, else `e_out / sqrt(rho (e_out - e_node))` `[pcc:unverified]`), and PR #2973 (`ZS-2`, closing `smooth-cutoffs` at `nu = 2` `[pcc:unverified]`).
+- **Standing:** Exact deterministic finite-Fourier analysis of a published preprint's cost-model construction (`kzoacn/math`, 2026-12-16, Sections 6.1, 8.1-8.2, 10.4-10.5). No elliptic curve, no group operation, and no ECDLP target are evaluated. Every empirical number and fitted exponent carries `[pcc:unverified]`. Zero `PCC-*` claims are minted.
+
+## 1. Research question and why this exponent decides the surviving `c < sqrt(6)` routes
+
+In K. Zhang's `L_q[1/2, sqrt(12)]` sphere-sum schedule (`T <= D* (Y^10 + Y^6 n^{d/2})`), the local exponent `e_node = 6 = 2 + 4` multiplies `N_0 <= D* Y^2` interpolation nodes (Section 7.4) by Proposition 8.1's `N_f <= D* Y^4` frequency tuples per node. Each node expands up to `2g` low-level quadratic norm tables (Lemma 6.1, radix `B = A^2 + 1`, level parameter `Y = B^g`) via Section 8.2's damped congruences modulo per-level period `P_0(B) = 8 h (H_h + 1)` with `H_h = floor(h (4 B)^2 / 12) = Theta(B^2)`, producing `N_f = P_0(B)^{2g} = Theta(B^{4g}) = Theta(Y^4)` frequency tuples `[pcc:unverified]`.
+
+After PR #2969 (`ZS-1a`) showed `H_min = Theta(B^2)` and PR #2973 (`ZS-2`) refuted `smooth-cutoffs` (`nu` remains `2`, `rho = kappa nu = 2`), PR #2970's 72-cell option map leaves **zero** routes strictly below `sqrt(6) = 2.4495` unless `tuple-pruning` succeeds (`Y^4 -> Y`, giving the three-axis `fast-series(Y^4) + linear-degree-weight + tuple-pruning(Y)` route at `c = 3 / sqrt(2) = 2.1213`, asymptotic crossover `131` bits at `D* = 1`, or `c = 2.0000` / `114` bits with `ram-or-multitape`) `[pcc:unverified]`. Even pruning `Y^4 -> Y^2` (`gamma = 2`) only reaches `e_node = 1 + 2 = 3`, `c = 2 sqrt(3 / 2) = sqrt(6) = 2.4495` `[pcc:unverified]`.
+
+We test whether the sorted joint multi-level Fourier coefficients `c(f_1, ..., f_{2g})` over `(Z / P_0 Z)^{2g}` concentrate on `K_eps ~ Y^gamma` tuples with `gamma <= 2.2` (**H1**, `tuple-pruning` survives) or require `K_eps ~ Y^gamma` with `gamma >= 3.2` (**H0**, the `2g`-fold Cartesian product is tight and `tuple-pruning` is closed).
+
+## 2. Parameter grid and exact multi-level windows
+
+- **Radix and level grid:** `A in {2, 3, 4, 5}`, `B = A^2 + 1 in {5, 10, 17, 26}`, `g in {1, 2}` (`M = 2g in {2, 4}` levels, `Y = B^g in {5, 10, 17, 26, 25, 100, 289, 676}` — `8` exact `(B, g)` cells).
+- **Per-level period:** Coordinate count `h = 1` per toy level, `H_1(B) = floor((4 B)^2 / 12) = floor(4 B^2 / 3) in {33, 133, 385, 901}`, and Proposition 8.1 period `P_0(B) = 8 h (H_1(B) + 1) in {272, 1072, 3088, 7216}`. Total tuples `N_f(B, g) = P_0(B)^{2g}` span `73,984` (`A = 2, g = 1`) to `2,711,353,216,270,336` (`A = 5, g = 2`).
+- **Exact Lemma 6.1 and Section 8.1 table weights:** For every `A in {2, 3, 4, 5}`, Lemma 6.1's quadratic form on the dual cosets `L_B^v / L_B` takes values in `(1 / (4 B)) Z` for both even and odd `A` because `1 + A^2 = B` cancels one factor of `B` in `4 B^2`. We construct the exact representation counts `a_j(z) = #{(v, w) in Z^2 : v + A w = z (mod B), v^2 + w^2 = j}` (`0 <= z < B`, `0 <= j <= H_1(B)`), construct an exact rational common-weight solution `sum_{j=0}^{H_1(B)} c_j a_j(z) = 1` (`forall z in Z / B Z`) active across the full window `[0, H_1(B)]` (plus cross-check minimal-support `H_min(B, 1)`), clear denominators to exact integers `D_B c_j`, verify `sum_j (D_B c_j) a_j(z) = D_B` on every `z in Z / B Z`, and apply Section 8.1's reduction `a_{i, j} = (D_B c_j) mod ell_i` (`i = 1, ..., 2g`) for deterministic seeded odd auxiliary primes `ell_i` from `SEEDS.json`.
+- **Tested arms over `(Z / P_0 Z)^{2g}` (`c(f_1, ..., f_{2g}) = prod_{i=1}^{2g} c_i(f_i)`, `c_i(f) = (1 / P_0) sum_{u=0}^{P_0 - 1} Phi_i(u) exp(-2 pi i f u / P_0)`):**
+  1. **Arm A (`damped-congruence`, Zhang Section 8.2 Eq. 8.3):** `Phi_i(u) = a_{i, u} exp(pi P_f (u - H_1(B)) / (H_1(B) + 1))` for `0 <= u <= H_1(B)` and `0` for `H_1(B) < u < P_0(B)`, with damping `P_f = 24` (normalized by `exp(-pi P_f H_1 / (H_1 + 1))` to prevent exponent overflow; scale-invariant for tuple ordering and relative error). We also record `P_f = 0` (`undamped-congruence`, pure modular table cutoff on `[0, H_1(B)]`) as an ablation sub-arm (`Arm A0`).
+  2. **Arm B (`gaussian-unit-sigma`, integer-resolving Gaussian-smoothed periodic indicator):** Convolves the periodic table `a_{i, u} 1_{0 <= u <= H_1(B)}` on `Z / P_0 Z` with the periodized Gaussian `G_sigma(u) = sum_{k in Z} exp(-pi (u - k P_0)^2 / sigma^2)` at `sigma = 0.5` (adjacent-integer leakage `exp(-4 pi) = 3.49e-6`, preserving distinct integer-norm resolution).
+  3. **Arm C (`gaussian-mesoscopic-sigmaB`, non-admissible coarse Gaussian diagnostic):** Periodized Gaussian smoothing of width `sigma = B` applied to the indicator `1_{0 <= u <= H_1(B)}` on `Z / P_0 Z`. Because `sigma = B` blurs `O(B)` adjacent integer norms together (`exp(-pi / B^2) >= 0.88`), it violates Lemma 6.1's norm separation, serving as a mechanism diagnostic for `O(B)` per-level bandwidth (`l_2`-ball `K_eps = Theta(B^{2g}) = Theta(Y^2)`, `gamma ~ 2.0`).
+  4. **Control Pos (`flat-spectrum`, equal-mass positive calibration control):** `|c(f_1, ..., f_{2g})| = 1 / N_f` for all `f in (Z / P_0 Z)^{2g}`, where no pruning is possible (`K_eps = ceil((1 - eps) N_f)`, `gamma ~ 4.0`).
+  5. **Control Neg (`single-spike`, frequency-delta negative calibration control):** `Phi(u) = 1` identically, so `c(0, ..., 0) = 1` and `c(f) = 0` for `f != 0` (`K_eps = 1`, `gamma = 0.0`).
+
+## 3. Exact `K_eps` metric, meet-in-the-middle counting, and exponent regression
+
+- **Relative error budgets:** `eps in {2^-10, 2^-20, 2^-30}`.
+- **Primary truncation count `K_eps` (`l_1` Fourier weight budget):** Sorting all `N_f = P_0^{2g}` tuples descending `|c_{(1)}| >= |c_{(2)}| >= ... >= |c_{(N_f)}|`, `K_eps` is the smallest integer `K >= 1` such that the dropped `l_1` relative Fourier tail satisfies
+  `sum_{r = K + 1}^{N_f} |c_{(r)}| / sum_{r = 1}^{N_f} |c_{(r)}| <= eps`.
+  This directly controls uniform pointwise indicator error `sup_u |Phi(u) - Phi_K(u)| <= sum_{r > K} |c_{(r)}|` (matching Zhang's Section 8.2 `W_f` error budget, our Lean 4 tail bound, and the flat-spectrum identity `K_eps = ceil((1 - eps) N_f)`). Alongside primary `K_eps`, we also record `K_{eps, l2}` under Parseval `l_2` relative reconstruction error `(sum_{r > K} |c_{(r)}|^2 / sum_r |c_{(r)}|^2)^{1/2} <= eps`.
+- **Exact deterministic `2g = 4` evaluation:** Because `|c(f_1, ..., f_{2g})| = prod_{i=1}^{2g} |c_i(f_i)|` factors into two `g`-level halves `U` and `V` (each of size `P_0` at `g = 1` and `P_0^2 <= 52,070,656` at `g = 2`), sorting `U` and `V` once with prefix sums and bisecting threshold `tau` via linear two-pointer scan computes the **exact** integer `K_eps` over all `N_f <= 2.71e15` tuples with zero sampling approximation, cross-checked against naive exhaustive `N_f`-tuple enumeration on `g = 1` (`A = 2`) and on minimal period `P_min(5) = 16` (`g = 2`, `16^4 = 65,536` tuples).
+- **Exponent estimation (`K_eps ~ Y^gamma`, `Y = B^g`):** Because `N_f(B, g) = P_0(B)^{2g} approx (32 / 3)^{2g} Y^4` carries a `g`-dependent prefactor `(32 / 3)^{2g}`, we compute:
+  1. Per-`g` OLS slope `gamma_g(eps) = Cov(ln Y, ln K_eps) / Var(ln Y)` separately at `g = 1` and `g = 2` over `B in {5, 10, 17, 26}`;
+  2. Within-`g` fixed-effect joint slope `gamma_fe(eps)` across all `8` `(B, g)` cells (demeaning `ln Y` and `ln K_eps` within each `g` so the `(32 / 3)^{2g}` intercept jump between `g = 1` and `g = 2` does not bias the pooled slope); and
+  3. Period-normalized slope `gamma_nf(eps) = 4 * Cov(ln N_f, ln K_eps) / Var(ln N_f)`.
+
+## 4. Lean 4 obligation (`lean/TuplePruning.lean`)
+
+Zero-dependency core Lean 4 (`leanprover/lean4:v4.34.1`, `0 sorry`, standard axioms only):
+1. Tail truncation error bound over `Int` (exact scaled fixed-point representation): for any list of mask-selected kept vs dropped terms (`partition` into `Kept` and `Dropped`), `Int.natAbs (sum All - sum Kept) <= sum_{a in Dropped} Int.natAbs a`.
+2. Exact product factorization of separable multi-dimensional sums over any `Lean.Grind.CommRing R`: `(sum_{u in U} u) * (sum_{v in V} v) = sum_{(u, v) in U x V} (u * v)` (and iterated `2g`-dimensional tensor product factorization, justifying the exact meet-in-the-middle decomposition).

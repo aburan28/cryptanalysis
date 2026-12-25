@@ -36,7 +36,8 @@
 #   CHECKPOINT_TOKEN_FILE   default ~/.config/checkpoint/upload-token
 #   CHECKPOINT_MAX_FILE_MB  untracked files above this are listed, not uploaded (default 25)
 #   CHECKPOINT_MAX_TOTAL_MB cap on the untracked tarball input (default 300)
-#   CHECKPOINT_TRANSPORT    auto (default), s3, or git. auto tries S3, then Git.
+#   CHECKPOINT_TRANSPORT    auto (default), s3, git, or gcs. auto tries S3, then Git.
+#   CHECKPOINT_GCS_BUCKET   GCS bucket, default clyde-frog for transport=gcs only
 #   CHECKPOINT_GIT_REMOTE   Git remote used for checkpoint refs (default origin)
 #   CHECKPOINT_GIT_REF_PREFIX remote ref prefix (default refs/heads/checkpoints)
 #   CHECKPOINT_GIT_MAX_MB   maximum packed checkpoint size for Git (default 95)
@@ -63,6 +64,8 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MAX_FILE_MB="${CHECKPOINT_MAX_FILE_MB:-25}"
 MAX_TOTAL_MB="${CHECKPOINT_MAX_TOTAL_MB:-300}"
 TRANSPORT_MODE="${CHECKPOINT_TRANSPORT:-auto}"
+GCS_BUCKET=""
+[ "$TRANSPORT_MODE" = gcs ] && GCS_BUCKET="${CHECKPOINT_GCS_BUCKET:-clyde-frog}"
 GIT_REMOTE="${CHECKPOINT_GIT_REMOTE:-origin}"
 GIT_REF_PREFIX="${CHECKPOINT_GIT_REF_PREFIX:-refs/heads/checkpoints}"
 GIT_MAX_MB="${CHECKPOINT_GIT_MAX_MB:-95}"
@@ -75,6 +78,7 @@ EXCLUDE_RE='(^|/)(target|node_modules|\.git|cargo-target[^/]*|\.cache[^/]*)/'
 REQUIRED_SECTIONS=("Goal" "Lead / hypothesis" "Spec" "State" "Next steps" "Runs in flight" "Stop and success conditions")
 
 die() { echo "checkpoint: $*" >&2; exit 1; }
+case "$TRANSPORT_MODE" in auto|s3|git|gcs) ;; *) die "CHECKPOINT_TRANSPORT must be auto, s3, git, or gcs" ;; esac
 
 aws_() {
   if aws configure list-profiles 2>/dev/null | grep -qx "$PROFILE"; then
@@ -145,8 +149,12 @@ checkpoint_transport() {
     git)
       git_transport
       ;;
+    gcs)
+      command -v gsutil >/dev/null || { echo "checkpoint: GCS transport requires gsutil" >&2; return 1; }
+      echo gcs
+      ;;
     *)
-      echo "checkpoint: CHECKPOINT_TRANSPORT must be auto, s3, or git (got '$TRANSPORT_MODE')" >&2
+      echo "checkpoint: CHECKPOINT_TRANSPORT must be auto, s3, git, or gcs (got '$TRANSPORT_MODE')" >&2
       return 1
       ;;
   esac
@@ -155,6 +163,10 @@ checkpoint_transport() {
 # put <local file> <key>
 put() {
   local how="$1" src="$2" key="$3"
+  if [ "$how" = gcs ]; then
+    gsutil -q cp "$src" "gs://$GCS_BUCKET/$key"
+    return
+  fi
   if [ "$how" = aws ]; then
     aws_ s3 cp --only-show-errors "$src" "s3://$BUCKET/$key"
     return
@@ -171,6 +183,25 @@ sys.stdout.write("\0".join(out) + "\0")')
   for line in "${args[@]:1}"; do form+=(-F "$line"); done
   code="$(curl -sS -o /dev/null -w '%{http_code}' "${form[@]}" -F "key=$key" -F "file=@$src" "$url")" || return 1
   [ "$code" = 204 ] || [ "$code" = 200 ] || [ "$code" = 201 ] || { echo "checkpoint: presigned upload of $key returned HTTP $code" >&2; return 1; }
+}
+
+put_checkpoint() {
+  local how="$1" src="$2" key="$3" readback uri
+  put "$how" "$src" "$key" || return 1
+  [ "$how" = gcs ] || return 0
+  uri="gs://$GCS_BUCKET/$key"
+  readback="$(mktemp "${TMPDIR:-/tmp}/checkpoint-readback.XXXXXX")"
+  if ! gsutil -q cp "$uri" "$readback"; then
+    rm -f "$readback"
+    echo "checkpoint: readback of $uri failed" >&2
+    return 1
+  fi
+  if ! cmp -s "$src" "$readback"; then
+    rm -f "$readback"
+    echo "checkpoint: readback of $uri differs from the uploaded file" >&2
+    return 1
+  fi
+  rm -f "$readback"
 }
 
 # Export the profile's keys so checkpoint_presign.py can sign with them.
@@ -342,18 +373,40 @@ EOF
   echo "wrote $(pwd)/.resume/RESUME.md"
 }
 
+last_push_target_ok() {
+  [ -f .resume/.last-push ] || return 1
+  local uri prefix
+  uri="$(cut -d' ' -f3 .resume/.last-push)"
+  prefix="$PREFIX/$(repo_name)/$(branch_key)/"
+  case "$TRANSPORT_MODE" in
+    gcs) [[ "$uri" == "gs://$GCS_BUCKET/$prefix"* ]] ;;
+    s3) [[ "$uri" == "s3://$BUCKET/$prefix"* ]] ;;
+    git) [[ "$uri" == git+* ]] ;;
+    auto) [[ "$uri" != gs://* ]] ;;
+    *) return 1 ;;
+  esac
+}
+
 cmd_status() {
   cd "$(top)"
   case "$TRANSPORT_MODE" in
     git) echo "git target: $GIT_REMOTE $(checkpoint_git_ref "$(repo_name)" "$(branch_key)")" ;;
     s3) echo "s3 target : s3://$BUCKET/$PREFIX/$(repo_name)/$(branch_key)/" ;;
-    auto) echo "target    : auto (S3, then $GIT_REMOTE $(checkpoint_git_ref "$(repo_name)" "$(branch_key)"))" ;;
+    gcs) echo "gcs target : gs://$GCS_BUCKET/$PREFIX/$(repo_name)/$(branch_key)/" ;;
+    auto)
+      local auto_how
+      auto_how="$(checkpoint_transport)" || die "no available checkpoint transport"
+      case "$auto_how" in
+        s3:*) echo "s3 target : s3://$BUCKET/$PREFIX/$(repo_name)/$(branch_key)/" ;;
+        git) echo "git target: $GIT_REMOTE $(checkpoint_git_ref "$(repo_name)" "$(branch_key)")" ;;
+      esac
+      ;;
   esac
   echo "unpushed  : $(git rev-list --count HEAD --not --remotes 2>/dev/null || echo 0) commit(s)"
   echo "spec files:"; spec_files | sed 's/^/  /'
   local p; p="$(resume_problems)"
   if [ -n "$p" ]; then echo "RESUME.md : NOT READY"; printf '%s\n' "$p" | sed 's/^/  /'; else echo "RESUME.md : ok"; fi
-  if [ -f .resume/.last-push ] && [ "$(cut -d' ' -f1 .resume/.last-push)" = "$(state_hash)" ]; then
+  if [ -f .resume/.last-push ] && [ "$(cut -d' ' -f1 .resume/.last-push)" = "$(state_hash)" ] && last_push_target_ok; then
     echo "last push : current ($(cut -d' ' -f2- .resume/.last-push))"
   else
     echo "last push : stale or none"
@@ -366,7 +419,7 @@ cmd_push() {
   cd "$(top)"
   mkdir -p .resume
   local hash; hash="$(state_hash)"
-  if [ $force = 0 ] && [ -f .resume/.last-push ] && [ "$(cut -d' ' -f1 .resume/.last-push)" = "$hash" ]; then
+  if [ $force = 0 ] && [ -f .resume/.last-push ] && [ "$(cut -d' ' -f1 .resume/.last-push)" = "$hash" ] && last_push_target_ok; then
     echo "checkpoint: unchanged since $(cut -d' ' -f2- .resume/.last-push)"; return 0
   fi
 
@@ -387,6 +440,11 @@ cmd_push() {
       checkpoint_uri="s3://$BUCKET/$key/"
       restore_cmd="scripts/checkpoint.sh restore $repo/$branch/$stamp"
       share_cmd="scripts/checkpoint.sh share $repo/$branch/$stamp"
+      ;;
+    gcs)
+      checkpoint_uri="gs://$GCS_BUCKET/$key/"
+      restore_cmd="CHECKPOINT_TRANSPORT=gcs scripts/checkpoint.sh restore $repo/$branch/$stamp"
+      share_cmd="CHECKPOINT_TRANSPORT=gcs scripts/checkpoint.sh share $repo/$branch/$stamp"
       ;;
   esac
   stage="$(mktemp -d "${TMPDIR:-/tmp}/checkpoint.XXXXXX")"
@@ -460,9 +518,13 @@ meta = {
     "share": share,
 }
 if transport.startswith("s3:"):
+    meta["transport"] = "s3"
     meta["s3"] = checkpoint_uri
-else:
+elif transport == "git":
     meta["git"] = {"remote": origin, "ref": checkpoint_uri.split("#", 1)[1].split(":", 1)[0]}
+else:
+    meta["gcs"] = checkpoint_uri
+    meta["uri"] = checkpoint_uri
 json.dump(meta, open(out, "w"), indent=2)
 PY
 
@@ -485,6 +547,15 @@ PY
       [ -f "$stage/RESUME.md" ] && put "$s3_how" "$stage/RESUME.md" "$key/RESUME.md"
       put "$s3_how" "$stage/meta.json" "$key/meta.json"
       put "$s3_how" "$stage/LATEST" "$PREFIX/$repo/$branch/LATEST" || die "uploaded, but updating LATEST failed"
+      printf '%s %s %s\n' "$hash" "$stamp" "$checkpoint_uri" > .resume/.last-push
+      ;;
+    gcs)
+      put_checkpoint gcs "$pack" "$key/checkpoint.tar.gz" || { rm -f "$pack"; die "upload to $checkpoint_uri failed (gcs)"; }
+      rm -f "$pack"
+      [ ! -f "$stage/RESUME.md" ] || put_checkpoint gcs "$stage/RESUME.md" "$key/RESUME.md" \
+        || die "upload or readback of RESUME.md failed"
+      put_checkpoint gcs "$stage/meta.json" "$key/meta.json" || die "upload or readback of meta.json failed"
+      put_checkpoint gcs "$stage/LATEST" "$PREFIX/$repo/$branch/LATEST" || die "uploaded, but updating LATEST failed"
       printf '%s %s %s\n' "$hash" "$stamp" "$checkpoint_uri" > .resume/.last-push
       ;;
   esac
@@ -510,6 +581,23 @@ cmd_list() {
   local repo="" all=0 a
   for a in "$@"; do case "$a" in --all) all=1 ;; *) repo="$a" ;; esac; done
   [ -z "$repo" ] && [ $all = 0 ] && repo="$(repo_name)"
+  if [ "$TRANSPORT_MODE" = gcs ]; then
+    command -v gsutil >/dev/null || die "GCS transport requires gsutil"
+    local base uri rel stamp root
+    root="gs://$GCS_BUCKET/$PREFIX/"
+    base="$root"
+    [ -n "$repo" ] && base="$base$repo/"
+    gsutil -q ls -r "$base" | while IFS= read -r uri; do
+      case "$uri" in
+        */LATEST)
+          stamp="$(gsutil -q cp "$uri" - | tr -d '[:space:]')" || exit 1
+          rel="${uri#"$root"}"; rel="${rel%/LATEST}"
+          printf '%s  %s\n' "$stamp" "$rel"
+          ;;
+      esac
+    done | sort -r
+    return
+  fi
   local idx
   if idx="$(index_json 2>/dev/null)"; then
     printf '%s' "$idx" | python3 -c '
@@ -558,8 +646,13 @@ resolve_ref() {
   local ref="$1" repo branch stamp=""
   repo="${ref%%/*}"; branch="${ref#*/}"
   case "$branch" in */*) stamp="${branch#*/}"; branch="${branch%%/*}" ;; esac
-  [ -n "$stamp" ] || stamp="$(aws_ s3 cp --only-show-errors "s3://$BUCKET/$PREFIX/$repo/$branch/LATEST" - | tr -d '[:space:]')" \
-    || die "cannot read LATEST without AWS creds; pass the stamp or a presigned URL"
+  if [ -z "$stamp" ] && [ "$TRANSPORT_MODE" = gcs ]; then
+    stamp="$(gsutil -q cp "gs://$GCS_BUCKET/$PREFIX/$repo/$branch/LATEST" - | tr -d '[:space:]')" \
+      || die "cannot read GCS LATEST for $repo/$branch"
+  else
+    [ -n "$stamp" ] || stamp="$(aws_ s3 cp --only-show-errors "s3://$BUCKET/$PREFIX/$repo/$branch/LATEST" - | tr -d '[:space:]')" \
+      || die "cannot read LATEST without AWS creds; pass the stamp or a presigned URL"
+  fi
   echo "$repo $branch $stamp"
 }
 
@@ -569,6 +662,12 @@ cmd_share() {
   [ -n "$ref" ] || die "usage: share <repo>/<branch>[/<stamp>] [--days N]"
   local -a ref_parts
   IFS=/ read -r -a ref_parts <<< "$ref"
+  if [ "$TRANSPORT_MODE" = gcs ]; then
+    local repo branch stamp
+    read -r repo branch stamp < <(resolve_ref "$ref")
+    printf 'gs://%s/%s/%s/%s/%s/checkpoint.tar.gz\n' "$GCS_BUCKET" "$PREFIX" "$repo" "$branch" "$stamp"
+    return
+  fi
   local hit; hit="$(index_lookup "${ref_parts[@]}" 2>/dev/null)" && { echo "${hit#* }"; return; }
   local repo branch stamp; read -r repo branch stamp < <(resolve_ref "$ref")
   signing_env
@@ -576,6 +675,7 @@ cmd_share() {
 }
 
 cmd_presign_upload() {
+  [ "$TRANSPORT_MODE" != gcs ] || die "presign-upload is S3-only; GCS uses gsutil credentials"
   local days=7 install=0
   while [ $# -gt 0 ]; do case "$1" in --days) days="$2"; shift ;; --install) install=1 ;; esac; shift; done
   signing_env
@@ -596,7 +696,7 @@ cmd_restore() {
   local hit
   local -a ref_parts
   IFS=/ read -r -a ref_parts <<< "$ref"
-  if [[ "$ref" != https://* ]] && [[ "$ref" != git:* ]] && hit="$(index_lookup "${ref_parts[@]}" 2>/dev/null)"; then
+  if [[ "$ref" != https://* ]] && [[ "$ref" != git:* ]] && [[ "$ref" != gs://* ]] && hit="$(index_lookup "${ref_parts[@]}" 2>/dev/null)"; then
     ref="${hit#* }"
   fi
   if [[ "$ref" == git:* ]]; then
@@ -613,10 +713,19 @@ cmd_restore() {
   elif [[ "$ref" == https://* ]]; then
     src="${ref%%\?*}"
     curl -fsS -o "$dl/checkpoint.tar.gz" "$ref" || die "download of $src failed (expired URL?)"
+  elif [[ "$ref" == gs://* ]]; then
+    src="$ref"
+    command -v gsutil >/dev/null || die "GCS restore requires gsutil"
+    gsutil -q cp "$src" "$dl/checkpoint.tar.gz" || die "download of $src failed"
   else
     read -r repo branch stamp < <(resolve_ref "$ref")
-    src="s3://$BUCKET/$PREFIX/$repo/$branch/$stamp/checkpoint.tar.gz"
-    aws_ s3 cp --only-show-errors "$src" "$dl/checkpoint.tar.gz" || die "download of $src failed"
+    if [ "$TRANSPORT_MODE" = gcs ]; then
+      src="gs://$GCS_BUCKET/$PREFIX/$repo/$branch/$stamp/checkpoint.tar.gz"
+      gsutil -q cp "$src" "$dl/checkpoint.tar.gz" || die "download of $src failed"
+    else
+      src="s3://$BUCKET/$PREFIX/$repo/$branch/$stamp/checkpoint.tar.gz"
+      aws_ s3 cp --only-show-errors "$src" "$dl/checkpoint.tar.gz" || die "download of $src failed"
+    fi
   fi
   tar -xzf "$dl/checkpoint.tar.gz" -C "$dl"
   read -r repo branch stamp < <(python3 -c '

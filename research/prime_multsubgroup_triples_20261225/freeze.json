@@ -1,0 +1,57 @@
+{
+  "B_rule": "least B with (5B)^6 >= 14^6 r",
+  "amendment": "After development microgate, before final targets: add stronger direct 4+2 relation baseline and cold same-target plain/negation-aware rho controls; candidate source and frozen target law unchanged.",
+  "candidate": "first multiplicative subgroup order D dividing p-1, B<=D<=8B, containing B rational x coordinates; keep first B with deterministic signs; deduplicated full-point triple-sum table",
+  "control": "same-size random-coordinate base with same triple algorithm and same coordinate-only targets",
+  "curve_groups": {
+    "dev": [
+      [
+        4099,
+        2231,
+        777,
+        4073
+      ],
+      [
+        5003,
+        3239,
+        581,
+        5011
+      ]
+    ],
+    "final": [
+      [
+        40009,
+        1424,
+        25718,
+        40111
+      ],
+      [
+        65519,
+        2776,
+        11967,
+        65831
+      ],
+      [
+        131071,
+        57600,
+        14428,
+        131009
+      ]
+    ]
+  },
+  "inference": "toy component only; no end-to-end candidate logarithm claim; exact p_rel from measurement-only six-sum census",
+  "memory": "full retained triple labels plus map, pair map and base; process peak RSS separately",
+  "primary_endpoint": "cold base+triple setup plus mean field operations per full trial times optimistic B/exact p_rel, divided by sqrt(r)",
+  "schema": "prime-multsubgroup-triples-freeze/v1",
+  "source_sha256": {
+    "controls.py": "d53df43f48ceab9853b74e2a6f644d6f7acaf433482791da9a9dc1b3c411e1a6",
+    "direct.py": "2afcfd3e6e14b9c59bd5d69cc9e49501a81f0ed15284cf05f9a9f4d492459fb6",
+    "micro.py": "6f3748cc87914af349dcd2be769099dd31d8c37f34b9f88a64d729091c2a5e39"
+  },
+  "subgroup_order_cap": "8B",
+  "target_law": "SHA256-seeded uniform x rejection with random y sign; reject both bases, their negatives, infinity and duplicates",
+  "targets_per_curve": {
+    "dev": 16,
+    "final": 32
+  }
+}

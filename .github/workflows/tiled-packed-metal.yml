@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || matrix.os }}
+    runs-on: ${{ (startsWith(matrix.os, 'macos') && fromJSON(vars.MACOS_RUNS_ON || '["self-hosted","macOS","isogeny-mac"]') || (vars.RUNS_ON || 'wrx90')) }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
@@ -97,4 +97,4 @@ jobs:
           name: tiled-metal-measurement-${{ matrix.os }}
           path: tiled-metal-measurement/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7

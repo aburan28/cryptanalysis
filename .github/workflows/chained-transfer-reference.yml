@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   independent:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -49,10 +49,13 @@ jobs:
             docs/identity-certificates/schoenhage-10mult.json
             src/hash/sha256.rs
             tools/lean
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install the pinned native and proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$(cat crypto-independent/research/chained_jacobian_transfers_20261110/lean/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -65,6 +68,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-independent-${{ github.sha }}
           path: |
             ${{ runner.temp }}/independent.txt
@@ -72,7 +76,7 @@ jobs:
           if-no-files-found: ignore
 
   reference:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     # Existing and new complete Richelot/Phi/Psi corpora,including cold builds.
     # Full-domain acceptance remains unchanged;no expensive PR event added.
     timeout-minutes: 75
@@ -101,22 +105,26 @@ jobs:
             src/prime_hyperelliptic
             isogeny_algos
             src/cryptanalysis/isogeny_walk
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Run digest guards and development comparisons
         env:
           RUSTUP_TOOLCHAIN: 1.99.1
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           cryptanalysis/experiments/chained-transfer-reference/check.sh 2>&1 | tee "$RUNNER_TEMP/differential.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-reference-${{ github.sha }}
           path: ${{ runner.temp }}/differential.txt
           if-no-files-found: ignore
 
   partial-frobenius:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -157,10 +165,13 @@ jobs:
             docs/identity-certificates/schoenhage-10mult.json
             src/hash/sha256.rs
             tools/lean
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install the pinned native and proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$(cat crypto-partial/research/chained_jacobian_transfers_20261110/lean/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -173,6 +184,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-partial-${{ github.sha }}
           path: |
             ${{ runner.temp }}/partial.txt
@@ -180,7 +192,7 @@ jobs:
           if-no-files-found: ignore
 
   proper-t20:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -226,10 +238,13 @@ jobs:
             docs/identity-certificates/schoenhage-10mult.json
             src/hash/sha256.rs
             tools/lean
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install the pinned native and proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$(cat crypto/research/chained_jacobian_transfers_20261110/lean/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -242,6 +257,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-proper-${{ github.sha }}
           path: |
             ${{ runner.temp }}/proper.txt
@@ -250,7 +266,7 @@ jobs:
 
 
   prime-norms:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -298,10 +314,13 @@ jobs:
             docs/identity-certificates/schoenhage-10mult.json
             src/hash/sha256.rs
             tools/lean
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install the pinned native and proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$(cat crypto/research/chained_jacobian_transfers_20261110/lean/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -314,6 +333,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-prime-norms-${{ github.sha }}
           path: |
             ${{ runner.temp }}/prime-norms.txt
@@ -322,7 +342,7 @@ jobs:
 
 
   fp-chain:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -390,10 +410,13 @@ jobs:
             docs/identity-certificates/schoenhage-10mult.json
             src/hash/sha256.rs
             tools/lean
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install the pinned native and proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$(cat crypto/research/chained_jacobian_transfers_20261110/lean/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -409,6 +432,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-fp-chain-${{ github.sha }}
           path: |
             ${{ runner.temp }}/fp-chain.txt
@@ -417,7 +441,7 @@ jobs:
 
 
   g3-canonical-norm:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 40
     env:
       RUSTUP_TOOLCHAIN: 1.99.1
@@ -501,10 +525,13 @@ jobs:
             tools/lean/test_current_corpus_gate.py
             tools/pcc/pcc.py
             tools/pcc/test_pcc.py
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install pinned native and both original proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$ELAN_TOOLCHAIN"
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.1
@@ -519,6 +546,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-g3-norm-${{ github.sha }}
           path: ${{ runner.temp }}/g3-norm-output
           if-no-files-found: ignore

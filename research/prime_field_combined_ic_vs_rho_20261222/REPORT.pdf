@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1738 >>
+stream
+BT
+/F1 9 Tf
+40 740 Td
+14 TL
+(COMBINED-2CORE-LP1-BESTOFK-E2E-20261222 [pcc:unverified]) Tj
+T* (End-to-End Prime-Field IC vs DP Pollard Rho Benchmark) Tj
+T* () Tj
+T* (Total blind solves verified: 400/400 \(100%\)) Tj
+T* (A/A exact deterministic match: True) Tj
+T* (Falsifier triggered: False) Tj
+T* () Tj
+T* (Mean ops30 and wall ms/solve by curve:) Tj
+T* (Curve      IC-Base ops30   IC-Comb ops30   IC x    Rho-Plain   Rho-Bo2   Rho x   Gap\(IC/Rho\)) Tj
+T* (p65537          3783858        566024   6.68x       3702      2593  0.701x      218.3x) Tj
+T* (p262147        11715110       1752704   6.68x       7607      4798  0.631x      365.3x) Tj
+T* (p1048583       49219031       4916463  10.01x      15571     12780  0.821x      384.7x) Tj
+T* (p4194319      150847231      12822085  11.76x      25290     18908  0.748x      678.1x) Tj
+T* () Tj
+T* (OLS log-log scaling slopes vs log2\(r\) \(95% bootstrap CI, ops30\):) Tj
+T* (  ic_baseline_fullrank_m2      0.9006  [0.8680, 0.9318]) Tj
+T* (  ic_combined_2core_lp1_m2     0.7492  [0.7059, 0.7868]) Tj
+T* (  rho_plain_dp_w16             0.4673  [0.4149, 0.5176]) Tj
+T* (  rho_bestof2_shared_pm_w16    0.5003  [0.4365, 0.5685]) Tj
+T* () Tj
+T* (OLS log-log scaling slopes vs log2\(r\) \(95% bootstrap CI, wall ms\):) Tj
+T* (  ic_baseline_fullrank_m2      0.9522  [0.9203, 0.9835]) Tj
+T* (  ic_combined_2core_lp1_m2     0.8312  [0.7861, 0.8694]) Tj
+T* (  rho_plain_dp_w16             0.1715  [0.1627, 0.1799]) Tj
+T* (  rho_bestof2_shared_pm_w16    0.1736  [0.1663, 0.1812]) Tj
+T* () Tj
+T* (Conclusion: Constant-factor speedups stack cleanly \(6-7x on IC, ~0.7-0.8x ops30 on rho\),) Tj
+T* (but IC scaling remains strictly worse than DP Pollard rho; falsifier NOT triggered [pcc:unverified].) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002031 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2099
+%%EOF

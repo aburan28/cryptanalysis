@@ -698,6 +698,86 @@ impl CurveParams {
             SafetyCheck::Pass
         }
     }
+
+    // ── Automorphism classification: the Pollard-rho fold factor ──────────
+
+    /// Reduce a (possibly negative) coefficient into `[0, p)`.
+    fn reduce(&self, v: &BigInt) -> BigUint {
+        let p_int = BigInt::from(self.p.clone());
+        let r = v % &p_int;
+        match r.sign() {
+            Sign::Minus => (r + &p_int).to_biguint().unwrap(),
+            _ => r.to_biguint().unwrap(),
+        }
+    }
+
+    /// `j`-invariant `1728 · 4a³ / (4a³ + 27b²) (mod p)`, or `None`
+    /// when the curve is singular (the discriminant, hence `j`, is
+    /// undefined).  Assumes a prime field `F_p` (the module's standing
+    /// assumption); the modular inverse is by Fermat, `x⁻¹ = x^{p−2}`.
+    ///
+    /// `j = 0` and `j = 1728` are the only values with extra
+    /// automorphisms, which is why they are singled out by
+    /// [`CurveParams::rho_automorphism_fold`].
+    pub fn j_invariant(&self) -> Option<BigUint> {
+        let a = self.reduce(&self.a);
+        let b = self.reduce(&self.b);
+        let four = BigUint::from(4u32);
+        let twenty_seven = BigUint::from(27u32);
+        let a3 = (&four * &a % &self.p) * (&a % &self.p) % &self.p * (&a % &self.p) % &self.p;
+        let b2 = &twenty_seven * (&b * &b % &self.p) % &self.p;
+        let disc = (&a3 + &b2) % &self.p;
+        if disc.is_zero() {
+            return None; // singular: j undefined
+        }
+        let p_minus_2 = &self.p - BigUint::from(2u32);
+        let disc_inv = disc.modpow(&p_minus_2, &self.p);
+        let num = BigUint::from(1728u32) * &a3 % &self.p;
+        Some(num * disc_inv % &self.p)
+    }
+
+    /// Order `m` of the `F_p`-rational automorphism group that a
+    /// Pollard-rho walk can fold over, giving the `√m` speedup
+    /// (Wiener–Zuccherato, SAC 1998; Duursma–Gaudry–Morain, ASIACRYPT
+    /// 1999).  Negation `[−1]` is always `F_p`-rational, so the floor
+    /// is `2` on every non-singular curve.  The extra automorphisms of
+    /// the two special `j`-values are rational only under a congruence
+    /// on `p`:
+    ///
+    /// - `j = 0` (`a ≡ 0`): `m = 6` when `p ≡ 1 (mod 3)` (a primitive
+    ///   cube root of unity lies in `F_p`), else `m = 2`.
+    /// - `j = 1728` (`b ≡ 0`): `m = 4` when `p ≡ 1 (mod 4)` (`√−1 ∈
+    ///   F_p`), else `m = 2`.
+    /// - any other `j`: `m = 2`.
+    ///
+    /// Returns `None` for a singular curve, where rho does not apply.
+    /// This is the fold factor an attacker *keeps* in `F_p`; it is the
+    /// per-curve input to the negation-map `√2` accounting and the
+    /// reason a generic curve offers only `√2`.
+    pub fn rho_automorphism_fold(&self) -> Option<u32> {
+        if self.is_singular() {
+            return None;
+        }
+        let a = self.reduce(&self.a);
+        let b = self.reduce(&self.b);
+        let three = BigUint::from(3u32);
+        let four = BigUint::from(4u32);
+        if a.is_zero() {
+            // j = 0, Aut ≅ Z/6 over F̄_p; rational iff ω ∈ F_p.
+            if &self.p % &three == BigUint::one() {
+                return Some(6);
+            }
+            return Some(2);
+        }
+        if b.is_zero() {
+            // j = 1728, Aut ≅ Z/4 over F̄_p; rational iff i ∈ F_p.
+            if &self.p % &four == BigUint::one() {
+                return Some(4);
+            }
+            return Some(2);
+        }
+        Some(2)
+    }
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -1351,5 +1431,78 @@ mod tests {
         for &c in &[0u64, 1, 4, 6, 8, 9, 15, 21, 25, 100, 1000] {
             assert!(!is_prime_small(c), "expected {} composite", c);
         }
+    }
+
+    // ── Automorphism-fold classification (the √m rho speedup factor) ──────
+
+    /// Build a tiny short-Weierstrass curve over `F_p` for fold tests.
+    /// `n`, `h`, `G` are irrelevant to `j_invariant` / `rho_automorphism_fold`,
+    /// which read only `(p, a, b)`; use placeholders.
+    fn tiny(p: u64, a: i64, b: i64) -> CurveParams {
+        CurveParams {
+            p: BigUint::from(p),
+            a: BigInt::from(a),
+            b: BigInt::from(b),
+            gx: BigUint::from(0u32),
+            gy: BigUint::from(0u32),
+            n: BigUint::from(p), // placeholder, unused by these methods
+            h: BigUint::from(1u32),
+        }
+    }
+
+    #[test]
+    fn secp256k1_is_j0_and_folds_by_six() {
+        // a = 0 ⇒ j = 0; secp256k1 has CM by Z[ω] so p ≡ 1 (mod 3),
+        // giving the full Z/6 fold the aut_folded_rho module targets.
+        let curve = secp256k1();
+        assert_eq!(curve.j_invariant(), Some(BigUint::zero()));
+        assert_eq!(curve.rho_automorphism_fold(), Some(6));
+        assert_eq!(&curve.p % 3u32, BigUint::one());
+    }
+
+    #[test]
+    fn generic_curve_folds_by_two() {
+        // a, b both non-zero ⇒ j ∉ {0, 1728} ⇒ only negation, m = 2.
+        // p = 23, a = 1, b = 1: disc = 4 + 27 = 31 ≡ 8 (mod 23) ≠ 0.
+        let curve = tiny(23, 1, 1);
+        assert!(!curve.is_singular());
+        assert_eq!(curve.rho_automorphism_fold(), Some(2));
+        let j = curve.j_invariant().unwrap();
+        assert!(j != BigUint::zero() && j != BigUint::from(1728u32) % &curve.p);
+    }
+
+    #[test]
+    fn j1728_folds_by_four_when_i_is_rational() {
+        // b = 0 ⇒ j = 1728; p = 13 ≡ 1 (mod 4) ⇒ √−1 ∈ F_p ⇒ m = 4.
+        let curve = tiny(13, 1, 0);
+        assert!(!curve.is_singular());
+        assert_eq!(curve.j_invariant(), Some(BigUint::from(1728u32) % 13u32));
+        assert_eq!(curve.rho_automorphism_fold(), Some(4));
+    }
+
+    #[test]
+    fn j1728_folds_by_two_without_i() {
+        // b = 0 ⇒ j = 1728; p = 7 ≡ 3 (mod 4) ⇒ i ∉ F_p ⇒ only m = 2.
+        let curve = tiny(7, 1, 0);
+        assert!(!curve.is_singular());
+        assert_eq!(curve.rho_automorphism_fold(), Some(2));
+    }
+
+    #[test]
+    fn j0_folds_by_two_without_omega() {
+        // a = 0 ⇒ j = 0; p = 11 ≡ 2 (mod 3) ⇒ ω ∉ F_p ⇒ only m = 2.
+        let curve = tiny(11, 0, 1);
+        assert!(!curve.is_singular());
+        assert_eq!(curve.j_invariant(), Some(BigUint::zero()));
+        assert_eq!(curve.rho_automorphism_fold(), Some(2));
+    }
+
+    #[test]
+    fn singular_curve_has_no_j_or_fold() {
+        // p = 7, a = −3, b = 2: 4·(−27) + 27·4 = 0 ⇒ singular.
+        let curve = tiny(7, -3, 2);
+        assert!(curve.is_singular());
+        assert_eq!(curve.j_invariant(), None);
+        assert_eq!(curve.rho_automorphism_fold(), None);
     }
 }
