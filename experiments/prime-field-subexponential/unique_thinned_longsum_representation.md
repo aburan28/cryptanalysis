@@ -1539,6 +1539,53 @@ this tends to zero. Thus random restriction can help only if its
 slice is chosen using target-conditioned geometry; this bound does
 not screen such a construction. [pcc:unverified]
 
+Sampled-point **anchors** behave differently from uniform affine
+slices, but have a precise tradeoff. On a unique-witness instance,
+let `S` be its `m` sampled zero points. If `a` distinct anchors are
+chosen uniformly from the `K` sampled points and their evaluation
+forms are set to zero, the restricted chart retains the witness with
+probability exactly
+
+`Pr(A subset S)=binom(m,a)/binom(K,a)`.
+
+For `a<=m-2g+1`, the anchored line bundle has degree
+`m-a>=2g-1`, so Riemann--Roch gives
+`dim H^0(L(-A))=m-a-g+1`; these anchors really remove `a`
+section dimensions. In the square-log base schedule,
+`m=(g+o(1))*log(p)/loglog(p)` and `K=(1+o(1))*(log p)^2`.
+For any fixed `0<c<1`, choosing `a=floor(c*m)` has survival
+probability `p^(-c*g+o(1))`, since
+`log(binomial(m,a)/binomial(K,a))
+ = -a*log(K/m)+O(m)` and
+`m*log(K/m)=(g+o(1))*log p`.
+Conversely, `a=o(m)` gives survival probability `p^-o(1)` but
+leaves `(1-o(1))*m` section dimensions. Thus uniform anchors
+cannot both remove a fixed fraction of the section variables and
+preserve a witness with `p^-o(1)` probability. A target-conditioned
+anchor selector retaining `a=floor(c*m)` anchors in `p^o(1)` trials
+would need a `p^(c*g-o(1))` improvement in hit probability over
+uniform anchors. This screen makes no claim about such selectors or
+about nonlinear restrictions. [pcc:unverified]
+
+The same obstruction applies to any **target-independent** anchor
+selector on a fixed base with a constant fraction of unique
+`m`-subset sums. Let `U` be the `m`-subsets whose sum has no other
+`m`-subset representation, and assume
+`|U|>=c*binom(K,m)` for constant `c>0`. A uniform target
+conditioned to have exactly one representation selects `S` uniformly
+from `U`. For any `a`-subset `A` chosen using the entire base but
+without the target,
+
+`Pr(A subset S | unique target, base)
+ <= binom(K-a,m-a)/|U|
+ <= c^(-1)*binom(m,a)/binom(K,a)`.
+
+The same bound holds for a randomized target-independent selector
+by averaging over its choices. Thus base-coordinate ranking alone
+does not change the exponent of the anchor hit rate on these bases.
+The bound does not apply when `A` uses the target, which is exactly
+the missing partial-support oracle. [pcc:unverified]
+
 Nor does simply **deduplicating degree-`g` residual divisors** collapse
 the prefix family on a typical sampled base. For every `n`-subset
 `A`, choose any nonzero `F_p` section of `L(-A)`, whose existence
