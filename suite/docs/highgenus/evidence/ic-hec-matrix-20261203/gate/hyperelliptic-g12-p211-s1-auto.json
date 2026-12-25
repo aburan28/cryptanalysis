@@ -1,0 +1,134 @@
+{
+  "bound_lines": 1,
+  "bound_walk": 1,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "136193184819566243477667362151422",
+  "line_relations": {
+    "degree": 12,
+    "note": "lines leave as many points as the walk: no smoothness gain, but no group operation per trial",
+    "residual_degree": 12,
+    "walk_degree": 12
+  },
+  "operation": "hec-inspect",
+  "order": null,
+  "order_bits": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "plan_lattice": {
+    "fb_cap": 2000,
+    "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+    "order_bits": 92.65319026448621,
+    "places_by_degree": [
+      0,
+      194
+    ]
+  },
+  "plan_lines": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 47458996.0,
+        "products": 728757173423512.0,
+        "trials": 260300456784.11685,
+        "walk_trial_products": 8559.676566347669
+      },
+      "line_capacity": 25619.86124314408,
+      "line_smooth_probability": 8.374937281835075e-10,
+      "places_estimate": 194.0,
+      "predicted_trials": 144478693903.11072,
+      "score": 92302639153.49919,
+      "use_lines": false,
+      "walk_smooth_probability": 8.374937281835075e-10
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 1493641003540116.0,
+        "products": 401373291268.3302,
+        "trials": 77965465.88458915,
+        "walk_trial_products": 10783.353132695338
+      },
+      "line_capacity": 1.5523532460977789e+19,
+      "line_smooth_probability": 0.00028717842888470013,
+      "places_estimate": 22366.0,
+      "predicted_trials": 39024518.8105668,
+      "score": 138552791047.63092,
+      "use_lines": false,
+      "walk_smooth_probability": 0.00028717842888470013
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 47458996.0,
+        "products": 2228087804500025.0,
+        "trials": 260300456784.11685,
+        "walk_trial_products": 8559.676566347669
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 194.0,
+      "predicted_trials": 144478693903.11072,
+      "score": 267464705086.12155,
+      "use_lines": false,
+      "walk_smooth_probability": 8.374937281835075e-10
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 1493641003540116.0,
+        "products": 850454374763.5636,
+        "trials": 77965465.88458915,
+        "walk_trial_products": 10783.353132695338
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 22366.0,
+      "predicted_trials": 39024518.8105668,
+      "score": 138594436821.2571,
+      "use_lines": false,
+      "walk_smooth_probability": 0.00028717842888470013
+    }
+  ],
+  "reduced_factor_base": null,
+  "rho": null,
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^25 + 102*x^24 + 82*x^23 + 163*x^22 + 36*x^21 + 89*x^20 + 114*x^19 + 128*x^18 + 194*x^17 + 61*x^16 + 31*x^15 + 25*x^14 + 122*x^13 + 73*x^12 + 190*x^11 + 161*x^10 + 130*x^9 + 156*x^8 + 170*x^7 + 184*x^6 + 7*x^5 + 200*x^4 + 136*x^3 + 66*x^2 + 199*x + 150 over F_211",
+    "deg_f": 25,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_211",
+    "genus": 12,
+    "h": null,
+    "line_degree": 12,
+    "line_residual_degree": 12,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 211,
+    "plane_quartic": false,
+    "q": "211",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "215ed6dad0f4fa1fe6becd77103e0a974e9174836189e4e80a1c7057975ae519",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": null
+}
