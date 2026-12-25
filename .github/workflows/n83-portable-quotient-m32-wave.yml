@@ -34,7 +34,7 @@ jobs:
           - "10200547328"
           - "10737418240"
           - "11274289152"
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 360
     env:
       QUERY_START: ${{ matrix.query_start }}

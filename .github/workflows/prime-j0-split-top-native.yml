@@ -23,7 +23,7 @@ concurrency:
 jobs:
   native:
     name: Locked Rust build and 512-point replay
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       CARGO_TARGET_DIR: /tmp/split671-native-target

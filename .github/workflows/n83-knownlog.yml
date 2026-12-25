@@ -45,7 +45,7 @@ env:
 
 jobs:
   knownlog:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 260
     steps:
       - uses: actions/checkout@v7
