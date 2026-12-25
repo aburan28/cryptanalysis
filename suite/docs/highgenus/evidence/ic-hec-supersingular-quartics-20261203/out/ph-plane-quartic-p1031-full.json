@@ -1,0 +1,234 @@
+{
+  "curve_draws": 1,
+  "group": {
+    "factorization": [
+      {
+        "e": 3,
+        "q": "2"
+      },
+      {
+        "e": 1,
+        "q": "3"
+      },
+      {
+        "e": 1,
+        "q": "43"
+      }
+    ],
+    "n": "1032",
+    "n_bits": 11,
+    "order": "1099104768",
+    "order_bits": 31,
+    "order_source": "supersingular closed form #Jac = (p + 1)^3, checked by h·R = 0"
+  },
+  "group_ops_total": 92,
+  "index_calculus": {
+    "group_ops": 22,
+    "matches_planted": true,
+    "recovered": "750",
+    "verified": true,
+    "via": "pohlig-hellman"
+  },
+  "instance": {
+    "d1": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          924,
+          815,
+          474
+        ],
+        [
+          0,
+          1,
+          0,
+          864,
+          977,
+          271
+        ],
+        [
+          0,
+          0,
+          1,
+          988,
+          418,
+          796
+        ]
+      ],
+      "mumford": {
+        "u": [
+          348,
+          704,
+          469,
+          1
+        ],
+        "v": [
+          146,
+          142,
+          655
+        ]
+      }
+    },
+    "d2": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          525,
+          504,
+          463
+        ],
+        [
+          0,
+          1,
+          0,
+          539,
+          144,
+          744
+        ],
+        [
+          0,
+          0,
+          1,
+          1004,
+          592,
+          20
+        ]
+      ],
+      "mumford": {
+        "u": [
+          951,
+          399,
+          507,
+          1
+        ],
+        "v": [
+          546,
+          695,
+          709
+        ]
+      }
+    },
+    "planted_k": "750"
+  },
+  "notes": [
+    "Pohlig-Hellman over 3 prime power(s) of N"
+  ],
+  "operation": "hec-run",
+  "pcc": "unverified",
+  "plan": null,
+  "pohlig_hellman": {
+    "bsgs_below": 16777216,
+    "note": "x mod q^e digit by digit in the subgroup of order q; CRT over the prime powers",
+    "subproblems": [
+      {
+        "digit": "0",
+        "digit_index": 0,
+        "exponent": 3,
+        "for": "index_calculus",
+        "group_ops_here": 2,
+        "q": "2",
+        "q_bits": 2,
+        "seconds": 0.000434959,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "1",
+        "digit_index": 1,
+        "exponent": 3,
+        "for": "index_calculus",
+        "group_ops_here": 2,
+        "q": "2",
+        "q_bits": 2,
+        "seconds": 0.000437404,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "1",
+        "digit_index": 2,
+        "exponent": 3,
+        "for": "index_calculus",
+        "group_ops_here": 2,
+        "q": "2",
+        "q_bits": 2,
+        "seconds": 0.000418563,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "0",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 3,
+        "q": "3",
+        "q_bits": 2,
+        "seconds": 0.000293869,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "19",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 13,
+        "q": "43",
+        "q_bits": 6,
+        "seconds": 0.001021992,
+        "solver": "bsgs",
+        "sub_run": null
+      }
+    ]
+  },
+  "rho": null,
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 0.011000731,
+  "seed": 1,
+  "shape": {
+    "base_point": {
+      "arg": "281:0",
+      "projective": [
+        1,
+        0,
+        510
+      ]
+    },
+    "curve": "Y^3 Z = X^4 + 1011 Z^4 over F_1031, the Picard curve as a plane quartic [#Jac = (p + 1)^3 (y^3 = x^4 + a or y^4 = x^3 + a, p = 11 mod 12), given p construction; supersingular, so the embedding degree is at most 2g (a known-order test instance, not a hard one)]",
+    "deg_f": 4,
+    "equation": "F(X, Y, Z) = 0, any smooth plane quartic (15 coefficients, no hyperflex needed): genus 3, non-hyperelliptic; any characteristic",
+    "ext_degree": 1,
+    "field": "F_1031",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 4,
+    "model": "plane-quartic",
+    "modulus": null,
+    "p": 1031,
+    "plane_quartic": true,
+    "q": "1031",
+    "source": "supersingular"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "7efaa35a05bce2a48987b87094ac04dce58290d05358ac705debbcebcce87c2d",
+    "git_commit": "347b8570f33b1b4cbdc713f816af41854cdede83",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

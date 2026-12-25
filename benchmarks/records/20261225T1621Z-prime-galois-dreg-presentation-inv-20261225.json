@@ -1,0 +1,135 @@
+{
+  "branch": "research/prime-galois-dreg-presentation-inv-20261225",
+  "closed_utc": "2026-12-25T16:25:16+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_galois_dreg_presentation_inv_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/prime_field_galois_dreg_presentation_inv_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T16:21:43+00:00",
+      "wall_s": 25.585
+    }
+  ],
+  "commit": "8622dfc949e60d016000d5eb6ac6169cca107197",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T16:21:43+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_galois_dreg_presentation_inv_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1621Z-prime-galois-dreg-presentation-inv-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "panel1_galois_dsolv_gap_rate",
+      "note": "0/48 exact zero-gap Galois-matched solving-degree invariance across Panel 1A+1B (0/24 rank-profile gap)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 240,
+      "name": "panel1_degenerate_unit_count",
+      "note": "0/240 DEGENERATE_UNIT artifacts (98 SAT_PLANTED, 142 UNSAT_CLEAN, 72/72 planted witness recovery, 140/140 Rust/msolve parity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 24,
+      "name": "panel1_velu_strict_dsolv_wins",
+      "note": "0/24 strict binary Velu ell in {3,5} d_solv wins vs source, GL(l,F_2) (nu=1), and random controls",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 180,
+      "name": "panel2_solution_set_parity_rate",
+      "note": "180/180 prime-field msolve --signature-f4 0 solution-set parity vs exhaustive B^3 group-law enumeration; exact (9,10,13) S_3 support; universal d_solv=8+|B|",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 9,
+      "name": "panel2_special_j_dsolv_wins",
+      "note": "0/9 prime-field cells where j=0, j=1728, or Velu ell in {3,5} lowers d_solv below generic j",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 420,
+      "name": "total_wall_s",
+      "note": "Clean-tree wall time for 240 binary + 180 prime-field F4 runs + 140 Rust Boolean F4 cross-checks (< 45 s budget)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 25.566
+    }
+  ],
+  "problem": "ecdlp:galois-dreg-presentation-invariance",
+  "raw": [
+    {
+      "bytes": 11409,
+      "path": "research/prime_field_galois_dreg_presentation_inv_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9f/9f61ed7222b2649d11cfac7ca3c92d0816093deccc75be182da2b1fb8f25459c",
+      "sha256": "9f61ed7222b2649d11cfac7ca3c92d0816093deccc75be182da2b1fb8f25459c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_galois_dreg_presentation_inv_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_galois_dreg_presentation_inv_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-galois-dreg-presentation-inv-20261225",
+  "status": "measured",
+  "summary": "CLOSED_OBSTRUCTED for LEAD-ICE-curve-presentation-invariance: 0/48 Galois d_solv gap, 0/240 DEGENERATE_UNIT, 140/140 Rust/msolve parity, 0/24 binary Velu wins, 180/180 prime-field parity with universal d_solv=8+|B| and 0/9 special-j/Velu wins, 51 zero-sorry Lean 4 theorems, Otto score 420, 25.566s [pcc:unverified]",
+  "validation": null
+}

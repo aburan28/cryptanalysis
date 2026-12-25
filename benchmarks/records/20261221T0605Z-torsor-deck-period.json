@@ -1,0 +1,96 @@
+{
+  "branch": "research/prime-torsor-deck-period-20261220",
+  "closed_utc": "2026-12-21T06:07:48+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_torsor_deck_period_20261220/native/target/release/torsor_deck",
+        "--mode",
+        "full",
+        "--out",
+        "research/prime_field_torsor_deck_period_20261220/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T06:05:42+00:00",
+      "wall_s": 6.482
+    }
+  ],
+  "commit": "327038804a773411ae519276959a5e32de34b576",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T06:05:42+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_torsor_deck_period_20261220"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T0605Z-torsor-deck-period",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 96,
+      "name": "min_v_hom_primary",
+      "note": "Min homomorphism violation rate (%) across 96 primary prime-order cells (p in {100003,131071}, k in {2,3,5,7}, 4 selectors)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 49.19
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "max_mi_primary",
+      "note": "Max MI(s(P); log_G(P) mod k) in bits across 96 primary prime-order cells",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.00996
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 30000,
+      "name": "planted_total_violations",
+      "note": "Exact homomorphism violations across 3 planted k-descent controls (k=2,3,5; 10000 pairs each)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-torsor-deck",
+  "raw": [
+    {
+      "bytes": 47716,
+      "path": "research/prime_field_torsor_deck_period_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/34/345dc606bc7d4e59cf218df253ed097e1f9496e4209ea12091b485c2d805edae",
+      "sha256": "345dc606bc7d4e59cf218df253ed097e1f9496e4209ea12091b485c2d805edae",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_torsor_deck_period_20261220/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_torsor_deck_period_20261220/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "torsor-deck-period",
+  "status": "measured",
+  "summary": "TORSOR-DECK-20261220: P1 (Lean 4 TorsorDeck.lean, 0 sorry, [propext, Quot.sound]), P2 (128 prime-order cells: min V_hom=48.71%, primary 49.19%, max MI=0.00996 bits), P3 (3 planted k-descent controls: 0/30000 violations, MI=log2(k)), Otto decision=refuted (audit pass), falsifier_fired=false [pcc:unverified]",
+  "validation": null
+}

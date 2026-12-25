@@ -1,0 +1,30 @@
+{
+  "experiment_id": "PAIRING-RECOST-K36-20261222",
+  "lead_id": "LEAD-TRF-pairing-target-field-recost",
+  "blind_dlp_seeds": [
+    104729,
+    203947,
+    314159,
+    409613,
+    524287
+  ],
+  "bilinearity_test_multipliers": [
+    2,
+    7,
+    13,
+    42,
+    99
+  ],
+  "aa_control_seed": 104729,
+  "rho_branch_count": 32,
+  "ic_factor_base_bounds": {
+    "k3": 400,
+    "k4": 800,
+    "k6": 2500
+  },
+  "extnfs_constants": {
+    "c_stnfs_expr": "(48/9)^(1/3)",
+    "c_gnfs_expr": "(64/9)^(1/3)",
+    "c_kb_expr": "(32/9)^(1/3)"
+  }
+}

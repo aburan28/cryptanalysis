@@ -1,0 +1,18 @@
+{
+  "binary": {
+    "build": "cargo build --release --bin ca-icx --frozen at this commit",
+    "path": "suite/target/release/ca-icx",
+    "sha256": "ef86edb1a256bffd0ea4a799c0e8488224858ce5eb04f243d3859093d6bef6d7"
+  },
+  "files": {
+    "research/xedni_plane_group_20261117/sweep.py": "3ba120d6a7cb27205a7c24e1c1eb97a50e395e9768760a5b70cd4eb26bb039d5",
+    "research/xedni_target_origin_frequency_20261202/PROTOCOL.md": "d8c5478ce348dc6d97e0cb45bceaf5a6f62027dad7a43352aa2360e2da578ffa",
+    "research/xedni_target_origin_frequency_20261202/analyze.py": "43f766ba324c53b450abef8611df54ccf42d139c435e260ae8c9576573d1fcb2",
+    "research/xedni_target_origin_frequency_20261202/runner.py": "5984ddb53c1df5b8e72352ade3dcff5d3745d5537b95d239472514e18eaa2b25"
+  },
+  "frozen_at_utc": "2026-12-03T03:36:54Z",
+  "git_commit": "5f767ba9cf",
+  "master_seed": "xedni-target-origin-frequency-20261202-v1",
+  "schema_version": 1,
+  "supersedes_freeze_commit": "e66750f857"
+}

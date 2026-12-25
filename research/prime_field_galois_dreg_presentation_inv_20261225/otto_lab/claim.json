@@ -1,0 +1,10 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "9f61ed7222b2649d11cfac7ca3c92d0816093deccc75be182da2b1fb8f25459c",
+  "lean_file": "GaloisDregPresentationInv.lean",
+  "lean_sha256": "452a73a7db82f623033854bec4195e6f89d447bfb013127cba9cfcd932bcbd25",
+  "panel1_total_runs": 240,
+  "panel2_total_runs": 180,
+  "lean_theorems": 51,
+  "falsifier_triggered": false
+}

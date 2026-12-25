@@ -1,0 +1,295 @@
+{
+  "binary_sha256": "f9c4fe92354c3f42792e469b52b8161432c0af6848ef4bae77338d6c9af867c1",
+  "isolation": "uncontrolled local diagnostic",
+  "measured_rounds": 5,
+  "medians": {
+    "mu4-fast": {
+      "cpu_s": 0.04511,
+      "relation_s": 0.000236197,
+      "wall_s": 0.086960335
+    },
+    "mu4-ref": {
+      "cpu_s": 0.046358,
+      "relation_s": 0.000903494,
+      "wall_s": 0.089451405
+    },
+    "native-a": {
+      "cpu_s": 0.045865,
+      "relation_s": 0.000186881,
+      "wall_s": 0.087373769
+    },
+    "native-b": {
+      "cpu_s": 0.045872,
+      "relation_s": 0.000191749,
+      "wall_s": 0.090647972
+    }
+  },
+  "observations": [
+    {
+      "arm": "native-a",
+      "columns": 3,
+      "cpu_s": 0.051919,
+      "factor_base_points": 55,
+      "relation_s": 0.000236026,
+      "relations": 3,
+      "round": 0,
+      "trials": 3,
+      "wall_s": 0.095583953
+    },
+    {
+      "arm": "mu4-ref",
+      "columns": 3,
+      "cpu_s": 0.048418,
+      "factor_base_points": 55,
+      "relation_s": 0.000872027,
+      "relations": 3,
+      "round": 0,
+      "trials": 3,
+      "wall_s": 0.089058743
+    },
+    {
+      "arm": "mu4-fast",
+      "columns": 3,
+      "cpu_s": 0.048931,
+      "factor_base_points": 55,
+      "relation_s": 0.000344841,
+      "relations": 3,
+      "round": 0,
+      "trials": 3,
+      "wall_s": 0.092764647
+    },
+    {
+      "arm": "native-b",
+      "columns": 3,
+      "cpu_s": 0.047657,
+      "factor_base_points": 55,
+      "relation_s": 0.00018616,
+      "relations": 3,
+      "round": 0,
+      "trials": 3,
+      "wall_s": 0.087761744
+    },
+    {
+      "arm": "native-b",
+      "columns": 3,
+      "cpu_s": 0.045872,
+      "factor_base_points": 55,
+      "relation_s": 0.000191749,
+      "relations": 3,
+      "round": 1,
+      "trials": 3,
+      "wall_s": 0.090647972
+    },
+    {
+      "arm": "mu4-fast",
+      "columns": 3,
+      "cpu_s": 0.04674,
+      "factor_base_points": 55,
+      "relation_s": 0.000228142,
+      "relations": 3,
+      "round": 1,
+      "trials": 3,
+      "wall_s": 0.086960335
+    },
+    {
+      "arm": "mu4-ref",
+      "columns": 3,
+      "cpu_s": 0.047477000000000005,
+      "factor_base_points": 55,
+      "relation_s": 0.000889023,
+      "relations": 3,
+      "round": 1,
+      "trials": 3,
+      "wall_s": 0.089451405
+    },
+    {
+      "arm": "native-a",
+      "columns": 3,
+      "cpu_s": 0.04804,
+      "factor_base_points": 55,
+      "relation_s": 0.00021903,
+      "relations": 3,
+      "round": 1,
+      "trials": 3,
+      "wall_s": 0.090436163
+    },
+    {
+      "arm": "native-a",
+      "columns": 3,
+      "cpu_s": 0.047178,
+      "factor_base_points": 55,
+      "relation_s": 0.000186881,
+      "relations": 3,
+      "round": 2,
+      "trials": 3,
+      "wall_s": 0.087373769
+    },
+    {
+      "arm": "mu4-ref",
+      "columns": 3,
+      "cpu_s": 0.047223,
+      "factor_base_points": 55,
+      "relation_s": 0.00110723,
+      "relations": 3,
+      "round": 2,
+      "trials": 3,
+      "wall_s": 0.091114366
+    },
+    {
+      "arm": "mu4-fast",
+      "columns": 3,
+      "cpu_s": 0.04511,
+      "factor_base_points": 55,
+      "relation_s": 0.00025198,
+      "relations": 3,
+      "round": 2,
+      "trials": 3,
+      "wall_s": 0.084425077
+    },
+    {
+      "arm": "native-b",
+      "columns": 3,
+      "cpu_s": 0.044551,
+      "factor_base_points": 55,
+      "relation_s": 0.000203406,
+      "relations": 3,
+      "round": 2,
+      "trials": 3,
+      "wall_s": 0.08558616
+    },
+    {
+      "arm": "native-b",
+      "columns": 3,
+      "cpu_s": 0.051548,
+      "factor_base_points": 55,
+      "relation_s": 0.000186903,
+      "relations": 3,
+      "round": 3,
+      "trials": 3,
+      "wall_s": 0.09069273
+    },
+    {
+      "arm": "mu4-fast",
+      "columns": 3,
+      "cpu_s": 0.042647,
+      "factor_base_points": 55,
+      "relation_s": 0.000231109,
+      "relations": 3,
+      "round": 3,
+      "trials": 3,
+      "wall_s": 0.091393176
+    },
+    {
+      "arm": "mu4-ref",
+      "columns": 3,
+      "cpu_s": 0.046358,
+      "factor_base_points": 55,
+      "relation_s": 0.000905015,
+      "relations": 3,
+      "round": 3,
+      "trials": 3,
+      "wall_s": 0.08863321
+    },
+    {
+      "arm": "native-a",
+      "columns": 3,
+      "cpu_s": 0.045416,
+      "factor_base_points": 55,
+      "relation_s": 0.000185821,
+      "relations": 3,
+      "round": 3,
+      "trials": 3,
+      "wall_s": 0.089591888
+    },
+    {
+      "arm": "native-a",
+      "columns": 3,
+      "cpu_s": 0.043455999999999995,
+      "factor_base_points": 55,
+      "relation_s": 0.000180663,
+      "relations": 3,
+      "round": 4,
+      "trials": 3,
+      "wall_s": 0.083813735
+    },
+    {
+      "arm": "mu4-ref",
+      "columns": 3,
+      "cpu_s": 0.043451,
+      "factor_base_points": 55,
+      "relation_s": 0.00088055,
+      "relations": 3,
+      "round": 4,
+      "trials": 3,
+      "wall_s": 0.087360839
+    },
+    {
+      "arm": "mu4-fast",
+      "columns": 3,
+      "cpu_s": 0.044760999999999995,
+      "factor_base_points": 55,
+      "relation_s": 0.000241994,
+      "relations": 3,
+      "round": 4,
+      "trials": 3,
+      "wall_s": 0.084273308
+    },
+    {
+      "arm": "native-b",
+      "columns": 3,
+      "cpu_s": 0.044942,
+      "factor_base_points": 55,
+      "relation_s": 0.000188845,
+      "relations": 3,
+      "round": 4,
+      "trials": 3,
+      "wall_s": 0.087163642
+    },
+    {
+      "arm": "native-b",
+      "columns": 3,
+      "cpu_s": 0.048314,
+      "factor_base_points": 55,
+      "relation_s": 0.000304499,
+      "relations": 3,
+      "round": 5,
+      "trials": 3,
+      "wall_s": 0.095418363
+    },
+    {
+      "arm": "mu4-fast",
+      "columns": 3,
+      "cpu_s": 0.047336,
+      "factor_base_points": 55,
+      "relation_s": 0.000236197,
+      "relations": 3,
+      "round": 5,
+      "trials": 3,
+      "wall_s": 0.091058231
+    },
+    {
+      "arm": "mu4-ref",
+      "columns": 3,
+      "cpu_s": 0.045917,
+      "factor_base_points": 55,
+      "relation_s": 0.000903494,
+      "relations": 3,
+      "round": 5,
+      "trials": 3,
+      "wall_s": 0.093009357
+    },
+    {
+      "arm": "native-a",
+      "columns": 3,
+      "cpu_s": 0.045865,
+      "factor_base_points": 55,
+      "relation_s": 0.000187914,
+      "relations": 3,
+      "round": 5,
+      "trials": 3,
+      "wall_s": 0.086606801
+    }
+  ],
+  "schema": "mu4.local-word-optimized/v1",
+  "warmup_rounds": 1
+}

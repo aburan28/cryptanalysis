@@ -1,0 +1,287 @@
+{
+  "branch": "claude/upbeat-darwin-pckteq",
+  "closed_utc": "2026-12-07T11:12:08+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "NBS=40 42 44 46 48",
+        "SEEDS=3624140556",
+        "REPLAY_SEEDS=",
+        "CELL_TIMEOUT=900",
+        "ARMS=arm2f_a0.65_L2 arm2f_a0.70_L2 arm2f_a0.75_L2 arm2f_a0.80_L2 arm2f_a0.85_L2 arm2_a0.70_L2 arm2_a0.75_L2 arm2_a0.80_L2",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T07:47:11+00:00",
+      "wall_s": 1757.995
+    },
+    {
+      "argv": [
+        "env",
+        "NBS=42 44 46 48",
+        "SEEDS=3624140556",
+        "REPLAY_SEEDS=",
+        "CELL_TIMEOUT=900",
+        "PLAN=/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold/ext.tsv",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T08:16:54+00:00",
+      "wall_s": 267.497
+    },
+    {
+      "argv": [
+        "env",
+        "NBS=40 42 44 46 48",
+        "PLAN=/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold/plan.tsv",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold/measured"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T08:24:20+00:00",
+      "wall_s": 6328.894
+    },
+    {
+      "argv": [
+        "env",
+        "NBS=46",
+        "SEEDS=2718708460",
+        "REPLAY_SEEDS=",
+        "PLAN=/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold/plan.tsv",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold/measured"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T10:13:06+00:00",
+      "wall_s": 361.006
+    },
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "NBS=46 48",
+        "SEEDS=2111440244",
+        "REPLAY_SEEDS=",
+        "PLAN=/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold/plan_ctrl.tsv",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-decomp-fold-20261207/decomp_fold_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold/ctrl1"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T10:22:37+00:00",
+      "wall_s": 2248.237
+    },
+    {
+      "argv": [
+        "bash",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold/nofold_check/run.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/fold/nofold_check_rerun"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-07T11:11:59+00:00",
+      "wall_s": 4.603
+    }
+  ],
+  "commit": "187cdb69bdca8bf2054bc5125a3409ff0382a370",
+  "commit_dirty": true,
+  "created_utc": "2026-12-07T07:46:51+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+  },
+  "id": "20261207T0746Z-hec-decomp-fold-ab",
+  "metrics": [
+    {
+      "baseline": 1641220000.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fold_headline_total_nb40",
+      "note": "folded Arm 2 headline arm2f_a0.80_L2 (pilot argmin wall), median of 3 seeds; baseline = walk median; reference = rho cost model (matched rho)",
+      "reference": 470723000.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        296592000.0,
+        305273000.0
+      ],
+      "unit": "fmul",
+      "value": 301070000.0
+    },
+    {
+      "baseline": 3.45214,
+      "better": "lower",
+      "n": 3,
+      "name": "fold_headline_wall_nb40",
+      "note": "folded Arm 2 headline arm2f_a0.80_L2 (pilot argmin wall), median of 3 seeds; baseline = walk median; reference = rho cost model (matched rho)",
+      "reference": 5.76791,
+      "reference_kind": "matched_rho",
+      "spread": [
+        4.66997,
+        5.19583
+      ],
+      "unit": "wall_s",
+      "value": 4.76951
+    },
+    {
+      "baseline": 11260700000.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fold_headline_total_nb42",
+      "note": "folded Arm 2 headline arm2f_a0.80_L2 (pilot argmin wall), median of 3 seeds; baseline = walk median; reference = rho cost model (matched rho)",
+      "reference": 877802000.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        532009000.0,
+        545008000.0
+      ],
+      "unit": "fmul",
+      "value": 541737000.0
+    },
+    {
+      "baseline": 28.7207,
+      "better": "lower",
+      "n": 3,
+      "name": "fold_headline_wall_nb42",
+      "note": "folded Arm 2 headline arm2f_a0.80_L2 (pilot argmin wall), median of 3 seeds; baseline = walk median; reference = rho cost model (matched rho)",
+      "reference": 10.4711,
+      "reference_kind": "matched_rho",
+      "spread": [
+        9.86832,
+        11.2477
+      ],
+      "unit": "wall_s",
+      "value": 9.96434
+    },
+    {
+      "baseline": 28465500000.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fold_headline_total_nb44",
+      "note": "folded Arm 2 headline arm2f_a0.90_L2 (pilot argmin wall), median of 3 seeds; baseline = walk median; reference = rho cost model (matched rho)",
+      "reference": 1799060000.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        4084570000.0,
+        4393650000.0
+      ],
+      "unit": "fmul",
+      "value": 4151600000.0
+    },
+    {
+      "baseline": 74.1923,
+      "better": "lower",
+      "n": 3,
+      "name": "fold_headline_wall_nb44",
+      "note": "folded Arm 2 headline arm2f_a0.90_L2 (pilot argmin wall), median of 3 seeds; baseline = walk median; reference = rho cost model (matched rho)",
+      "reference": 25.5784,
+      "reference_kind": "matched_rho",
+      "spread": [
+        13.1283,
+        14.9562
+      ],
+      "unit": "wall_s",
+      "value": 14.6367
+    },
+    {
+      "baseline": 70305200000.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fold_headline_total_nb46",
+      "note": "folded Arm 2 headline arm2f_a0.80_L2 (pilot argmin wall), median of 3 seeds; baseline = walk median; reference = rho cost model (matched rho)",
+      "reference": 3532750000.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        3533030000.0,
+        3784090000.0
+      ],
+      "unit": "fmul",
+      "value": 3547540000.0
+    },
+    {
+      "baseline": 184.267,
+      "better": "lower",
+      "n": 3,
+      "name": "fold_headline_wall_nb46",
+      "note": "folded Arm 2 headline arm2f_a0.80_L2 (pilot argmin wall), median of 3 seeds; baseline = walk median; reference = rho cost model (matched rho)",
+      "reference": 70.3092,
+      "reference_kind": "matched_rho",
+      "spread": [
+        22.6918,
+        24.5575
+      ],
+      "unit": "wall_s",
+      "value": 24.0697
+    },
+    {
+      "baseline": 171858000000.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fold_headline_total_nb48",
+      "note": "folded Arm 2 headline arm2f_a0.80_L2 (pilot argmin wall), median of 3 seeds; baseline = walk median; reference = rho cost model (matched rho)",
+      "reference": 7030380000.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        7266850000.0,
+        7483260000.0
+      ],
+      "unit": "fmul",
+      "value": 7380620000.0
+    },
+    {
+      "baseline": 440.861,
+      "better": "lower",
+      "n": 3,
+      "name": "fold_headline_wall_nb48",
+      "note": "folded Arm 2 headline arm2f_a0.80_L2 (pilot argmin wall), median of 3 seeds; baseline = walk median; reference = rho cost model (matched rho)",
+      "reference": 86.8107,
+      "reference_kind": "matched_rho",
+      "spread": [
+        39.1672,
+        41.4257
+      ],
+      "unit": "wall_s",
+      "value": 40.4231
+    }
+  ],
+  "problem": "hec-g3-point-decomposition-fold-ab",
+  "raw": [
+    {
+      "bytes": 162522,
+      "path": "suite/docs/highgenus/evidence/hec-decomp-fold-20261207/ab-runs.tar.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4b/4b2e51eb8b9dd277f3e522a4e048fb331c302f8027a44a4d8c2fceabe8dccb17",
+      "sha256": "4b2e51eb8b9dd277f3e522a4e048fb331c302f8027a44a4d8c2fceabe8dccb17",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "suite/docs/highgenus/evidence/hec-decomp-fold-20261207/report.pdf",
+    "png": [],
+    "svg": [
+      "suite/docs/highgenus/evidence/hec-decomp-fold-20261207/fold-chart.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "hec-decomp-fold-ab",
+  "status": "measured",
+  "summary": "Folded genus-3 point decomposition A/B (study hec-decomp-fold-20261207): E1 holds at nb 40-48, E2 at nb 42-48, E3 at nb 48 is mixed (wall lower only; total 1.05x the rho model). Amendments 1-2, control C1 and all disclosures are in the evidence README; an independent fact-check found no substantive discrepancy.",
+  "validation": null
+}

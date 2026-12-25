@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="470" viewBox="0 0 700 470" font-family="sans-serif" font-size="12">
+<rect width="700" height="470" fill="white"/>
+<text x="350.0" y="20" text-anchor="middle" font-size="14">FACTEXP item 9: log2 wall seconds vs bits (150, 180, 210)</text>
+<text x="350.0" y="36" text-anchor="middle" font-size="10" fill="#555">local development check, not a benchmark record, [pcc:unverified]</text>
+<line x1="70" x2="680" y1="415.0" y2="415.0" stroke="#ddd"/><text x="64" y="419.0" text-anchor="end">-4</text>
+<line x1="70" x2="680" y1="389.07142857142856" y2="389.07142857142856" stroke="#ddd"/><text x="64" y="393.07142857142856" text-anchor="end">-3</text>
+<line x1="70" x2="680" y1="363.1428571428571" y2="363.1428571428571" stroke="#ddd"/><text x="64" y="367.1428571428571" text-anchor="end">-2</text>
+<line x1="70" x2="680" y1="337.2142857142857" y2="337.2142857142857" stroke="#ddd"/><text x="64" y="341.2142857142857" text-anchor="end">-1</text>
+<line x1="70" x2="680" y1="311.2857142857143" y2="311.2857142857143" stroke="#ddd"/><text x="64" y="315.2857142857143" text-anchor="end">0</text>
+<line x1="70" x2="680" y1="285.3571428571429" y2="285.3571428571429" stroke="#ddd"/><text x="64" y="289.3571428571429" text-anchor="end">1</text>
+<line x1="70" x2="680" y1="259.42857142857144" y2="259.42857142857144" stroke="#ddd"/><text x="64" y="263.42857142857144" text-anchor="end">2</text>
+<line x1="70" x2="680" y1="233.5" y2="233.5" stroke="#ddd"/><text x="64" y="237.5" text-anchor="end">3</text>
+<line x1="70" x2="680" y1="207.57142857142856" y2="207.57142857142856" stroke="#ddd"/><text x="64" y="211.57142857142856" text-anchor="end">4</text>
+<line x1="70" x2="680" y1="181.64285714285714" y2="181.64285714285714" stroke="#ddd"/><text x="64" y="185.64285714285714" text-anchor="end">5</text>
+<line x1="70" x2="680" y1="155.71428571428572" y2="155.71428571428572" stroke="#ddd"/><text x="64" y="159.71428571428572" text-anchor="end">6</text>
+<line x1="70" x2="680" y1="129.78571428571428" y2="129.78571428571428" stroke="#ddd"/><text x="64" y="133.78571428571428" text-anchor="end">7</text>
+<line x1="70" x2="680" y1="103.85714285714286" y2="103.85714285714286" stroke="#ddd"/><text x="64" y="107.85714285714286" text-anchor="end">8</text>
+<line x1="70" x2="680" y1="77.92857142857143" y2="77.92857142857143" stroke="#ddd"/><text x="64" y="81.92857142857143" text-anchor="end">9</text>
+<line x1="70" x2="680" y1="52.0" y2="52.0" stroke="#ddd"/><text x="64" y="56.0" text-anchor="end">10</text>
+<line x1="146.25" x2="146.25" y1="52" y2="415" stroke="#eee"/><text x="146.25" y="431" text-anchor="middle">150</text>
+<line x1="375.0" x2="375.0" y1="52" y2="415" stroke="#eee"/><text x="375.0" y="431" text-anchor="middle">180</text>
+<line x1="603.75" x2="603.75" y1="52" y2="415" stroke="#eee"/><text x="603.75" y="431" text-anchor="middle">210</text>
+<rect x="70" y="52" width="610" height="363" fill="none" stroke="#333"/>
+<text x="350.0" y="458" text-anchor="middle">semiprime size (bits)</text>
+<text x="16" y="233.5" transform="rotate(-90 16 233.5)" text-anchor="middle">log2 wall time (s)</text>
+<line x1="70.0" y1="395.66990444172257" x2="680.0" y2="189.02212590196905" stroke="#1f77b4" stroke-dasharray="5,3"/>
+<circle cx="140.25" cy="368.6163518048319" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="369.0" cy="295.3575973884052" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="597.75" cy="214.58069522602364" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="597.75" cy="214.5794998489576" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="369.0" cy="301.31325703374364" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="140.25" cy="369.78844685764864" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="140.25" cy="367.46606882373055" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="369.0" cy="293.83679871335704" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="597.75" cy="210.4783139568053" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="597.75" cy="217.58251097374946" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="369.0" cy="293.6666071259632" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="140.25" cy="373.60112353434886" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="140.25" cy="366.94513193411785" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="369.0" cy="293.80828409325414" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="597.75" cy="219.84745812566587" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="597.75" cy="211.63224617799528" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="369.0" cy="291.633438129397" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="140.25" cy="366.1256254504259" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="140.25" cy="360.8451718786427" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="369.0" cy="293.03095988708117" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="597.75" cy="207.95934403052016" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="597.75" cy="211.6449113624805" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="369.0" cy="297.16079111017973" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="140.25" cy="374.80373065697233" r="3" fill="#1f77b4" fill-opacity="0.85"/>
+<circle cx="82" cy="66" r="4" fill="#1f77b4"/><text x="90" y="70">crax qs pass 1: slope 0.0996 log2(s)/bit</text>
+<line x1="70.0" y1="396.8642041542072" x2="680.0" y2="187.61552940832553" stroke="#6baed6" stroke-dasharray="5,3"/>
+<circle cx="144.25" cy="376.0255182411373" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="373.0" cy="295.583786407626" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="601.75" cy="210.5527077429126" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="601.75" cy="207.02039699922182" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="373.0" cy="291.6034406074742" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="144.25" cy="367.50730250627157" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="144.25" cy="371.8930016891933" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="373.0" cy="289.86514181768854" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="601.75" cy="210.54658104326282" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="601.75" cy="219.0236803398366" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="373.0" cy="293.5141000871648" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="144.25" cy="362.2901299903432" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="144.25" cy="369.0605554341016" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="373.0" cy="291.81189093997045" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="601.75" cy="216.88238213211443" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="601.75" cy="208.42758530192287" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="373.0" cy="295.028463889636" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="144.25" cy="375.2853538244074" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="144.25" cy="370.119967759472" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="373.0" cy="311.09833108936067" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="601.75" cy="213.27540643781242" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="601.75" cy="211.56510433431768" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="373.0" cy="295.1719107733809" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="144.25" cy="360.60406336176476" r="3" fill="#6baed6" fill-opacity="0.85"/>
+<circle cx="82" cy="81" r="4" fill="#6baed6"/><text x="90" y="85">crax qs pass 2: slope 0.1009 log2(s)/bit</text>
+<line x1="70.0" y1="310.71269093813004" x2="680.0" y2="88.31210771309003" stroke="#d95f02" stroke-dasharray="5,3"/>
+<circle cx="148.25" cy="282.5986895441855" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="377.0" cy="206.47785762802204" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="605.75" cy="102.34876993146008" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="605.75" cy="113.30442391541456" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="377.0" cy="221.16429254118086" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="148.25" cy="272.99955059297423" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="148.25" cy="278.0290419741535" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="377.0" cy="217.78657718658044" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="605.75" cy="117.23871741159199" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="605.75" cy="119.86267144750815" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="377.0" cy="189.17958347699138" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="148.25" cy="277.4226470415046" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="148.25" cy="282.0836134200615" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="377.0" cy="204.63760527165735" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="605.75" cy="112.2873764441051" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="605.75" cy="93.82517237881515" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="377.0" cy="197.94906877167438" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="148.25" cy="277.6537742125664" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="148.25" cy="277.7987889055758" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="377.0" cy="214.9948727139407" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="605.75" cy="123.04148213159442" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="605.75" cy="114.29509313084012" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="377.0" cy="209.29681329169338" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="148.25" cy="282.0211004505483" r="3" fill="#d95f02" fill-opacity="0.85"/>
+<circle cx="82" cy="96" r="4" fill="#d95f02"/><text x="90" y="100">crax gnfs pass 1: slope 0.1072 log2(s)/bit</text>
+<line x1="70.0" y1="310.64957006671085" x2="680.0" y2="87.12415205144416" stroke="#fdae6b" stroke-dasharray="5,3"/>
+<circle cx="152.25" cy="279.93489723901075" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="381.0" cy="211.75833596529924" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="609.75" cy="114.94563680506215" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="609.75" cy="122.59296126165974" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="381.0" cy="213.03786007799516" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="152.25" cy="276.05188586336976" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="152.25" cy="277.5993432475982" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="381.0" cy="197.5114957517705" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="609.75" cy="91.84873343548311" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="609.75" cy="110.81830221481371" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="381.0" cy="206.0756904573723" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="152.25" cy="283.7648089993762" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="152.25" cy="279.49119867882" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="381.0" cy="190.57452413794945" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="609.75" cy="116.83012073029383" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="609.75" cy="114.679478812984" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="381.0" cy="217.20200154144132" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="152.25" cy="275.7372895964154" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="152.25" cy="271.3860652489683" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="381.0" cy="218.97031993586384" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="609.75" cy="110.75171417469846" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="609.75" cy="101.50319640228658" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="381.0" cy="209.0616417840054" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="152.25" cy="281.15716305532305" r="3" fill="#fdae6b" fill-opacity="0.85"/>
+<circle cx="82" cy="111" r="4" fill="#fdae6b"/><text x="90" y="115">crax gnfs pass 2: slope 0.1078 log2(s)/bit</text>
+<line x1="70.0" y1="418.34373473989604" x2="680.0" y2="172.09186514681437" stroke="#333" stroke-dasharray="1,3"/>
+<text x="676" y="407" text-anchor="end" fill="#333">dotted: L[1/2,1] local slope 0.1187 (anchored at qs 180-bit mean)</text>
+</svg>

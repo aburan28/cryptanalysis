@@ -1,0 +1,5 @@
+name = "lhw_modular_filter_price"
+defaultTargets = ["LhwModularFilterPrice"]
+
+[[lean_lib]]
+name = "LhwModularFilterPrice"
