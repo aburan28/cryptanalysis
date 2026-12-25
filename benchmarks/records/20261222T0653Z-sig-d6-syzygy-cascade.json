@@ -1,0 +1,113 @@
+{
+  "branch": "research/prime-sig-d6-syzygy-20261222",
+  "closed_utc": "2026-12-22T06:55:55+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "/tmp/sig_d6_syzygy run-all > research/prime_field_sig_d6_syzygy_20261222/results.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:53:37+00:00",
+      "wall_s": 43.27
+    }
+  ],
+  "commit": "0d3d65fe58ce057c9f1fb78571b78341e6d7e3c9",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T06:53:32+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_sig_d6_syzygy_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0653Z-sig-d6-syzygy-cascade",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "soundness_violations",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "planted_slope_d2",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "planted_slope_d3",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "d6_n15_nsyz_excess",
+      "note": "S3 minus shape_matched_null mean at n=15, D=6",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 212.2
+    }
+  ],
+  "problem": "SIG-D6-SYZYGY-CASCADE-20261222",
+  "raw": [
+    {
+      "bytes": 152589,
+      "path": "research/prime_field_sig_d6_syzygy_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/88/881f693540ff596fc18960eba29b9a7493383b6c703d480a81c87238ee2ff303",
+      "sha256": "881f693540ff596fc18960eba29b9a7493383b6c703d480a81c87238ee2ff303",
+      "uploaded": false
+    },
+    {
+      "bytes": 12601,
+      "path": "research/prime_field_sig_d6_syzygy_20261222/SUMMARY.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2b/2baff1e41247aff0a6b8c79d80fe6d1132ac8d822c233021015c7baa73f52aa5",
+      "sha256": "2baff1e41247aff0a6b8c79d80fe6d1132ac8d822c233021015c7baa73f52aa5",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_sig_d6_syzygy_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_sig_d6_syzygy_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "sig-d6-syzygy-cascade",
+  "status": "measured",
+  "summary": "SIG-D6-SYZYGY-CASCADE-20261222: 0/472 soundness violations, planted slope +1.000000 (d2 and d3), falsifier NOT triggered (non-monotonic D=6 excess, d_reg deficit 0 at n=15).",
+  "validation": null
+}

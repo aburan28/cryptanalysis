@@ -1,0 +1,970 @@
+{
+  "all_verified": true,
+  "calibration": {
+    "ns_per_add": 121.351705,
+    "ns_per_as_solve": null,
+    "ns_per_canon": null,
+    "ns_per_double": 133.342831026165,
+    "ns_per_fp_mul": 9.626632690429688,
+    "ns_per_frobenius": null,
+    "ns_per_inversion": 67.5732421875,
+    "ns_per_legendre": 220.86785888671875,
+    "ns_per_lookup": 1.714820943355,
+    "ns_per_row_op": 2.1666133410699997,
+    "ns_per_s4_pair": null,
+    "ns_per_sqrt": 416.10552978515625,
+    "ns_per_word_xor": 0.30968955115999997,
+    "pinned_units": [
+      "ns_per_double",
+      "ns_per_lookup",
+      "ns_per_row_op",
+      "ns_per_sqrt",
+      "ns_per_word_xor",
+      "ns_per_legendre",
+      "ns_per_inversion"
+    ]
+  },
+  "calibration_pins": {
+    "measured": [],
+    "pinned": [
+      "ns_per_double",
+      "ns_per_lookup",
+      "ns_per_row_op",
+      "ns_per_sqrt",
+      "ns_per_word_xor",
+      "ns_per_legendre",
+      "ns_per_inversion"
+    ]
+  },
+  "configurations_planned": [
+    {
+      "factor_base": "isogeny-pullback:size=63",
+      "oracle": "mitm:m=2",
+      "targets": "walk"
+    }
+  ],
+  "configurations_run": 6,
+  "configurations_skipped": [],
+  "elapsed_seconds": 0.014155075,
+  "instance": "bench-18bit",
+  "markdown": "| instance | configuration | base | cols | pts/col | hit rate | trials | rows | rank | D_solve | D_sr | S | vs rho | correct |\n|:--|:--|--:|--:|--:|--:|--:|--:|--:|--:|:--|--:|--:|:--|\n| bench-18bit | isogeny-pullback[size=63] + mitm[m=2] + — + walk | 126 | 63 | 2.0 | 0.029 | 1714 | 50 | 50 | — | — | 27.498 | — | yes |\n| bench-18bit | isogeny-pullback[size=63] + mitm[m=2] + — + walk | 126 | 63 | 2.0 | 0.025 | 1260 | 32 | 32 | — | — | 26.184 | — | yes |\n| bench-18bit | isogeny-pullback[size=63] + mitm[m=2] + — + walk | 126 | 63 | 2.0 | 0.033 | 798 | 26 | 26 | — | — | 25.096 | — | yes |\n| bench-18bit | isogeny-pullback[size=63] + mitm[m=2] + — + walk | 126 | 63 | 2.0 | 0.027 | 1421 | 39 | 39 | — | — | 26.665 | — | yes |\n| bench-18bit | isogeny-pullback[size=63] + mitm[m=2] + — + walk | 126 | 63 | 2.0 | 0.035 | 1294 | 45 | 45 | — | — | 26.727 | — | yes |\n| bench-18bit | isogeny-pullback[size=63] + mitm[m=2] + — + walk | 126 | 63 | 2.0 | 0.026 | 1473 | 38 | 38 | — | — | 27.021 | — | yes |\n",
+  "operation": "bench",
+  "regime": "prime",
+  "rho_reference": null,
+  "rho_reference_candidates": [],
+  "rho_reference_plain": null,
+  "rho_reference_rule": "negation map (A = 2): the only eligible automorphism of this curve",
+  "rows": [
+    {
+      "collector_wall_seconds": 0.000464235,
+      "decomposition": {
+        "cost": {
+          "gae": 2866.370413,
+          "group_ops": {
+            "adds": 2125,
+            "doubles": 693,
+            "scalar_mults": 44
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 0,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_failures": 0,
+            "lookups": 1709,
+            "relations": 50,
+            "repeated_targets_skipped": 5,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 1714,
+            "trials": 1714,
+            "unliftable_systems": 0,
+            "walk_jumps": 21,
+            "walk_pool_offsets": 5,
+            "walk_pool_ops": 263,
+            "walk_pool_restarts": 5,
+            "walk_restarts": 6,
+            "walk_steps": 1708
+          },
+          "wall_ns": 408938
+        },
+        "description": "a table of pair sums probed once per target (m = 2) or once per R − P (m = 3), built in full",
+        "hit_rate": 0.029171528588098017,
+        "name": "mitm",
+        "relations_found": 50,
+        "setup": {
+          "gae": 8001.0,
+          "group_ops": {
+            "adds": 8001,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 880200
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 1714
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 63,
+        "columns": 63,
+        "cost": {
+          "gae": 3162.1112051134114,
+          "group_ops": {
+            "adds": 504,
+            "doubles": 1890,
+            "scalar_mults": 126
+          },
+          "native": {
+            "abscissae_scanned": 122,
+            "fp_muls": 3276,
+            "inversions": 126,
+            "isogeny_degree": 7,
+            "isogeny_steps": 1,
+            "isogeny_walk_ns": 662215,
+            "legendre_symbols": 122,
+            "pullback_points": 126,
+            "sqrt_solves": 63
+          },
+          "wall_ns": 1133233
+        },
+        "description": "the 63 smallest abscissae of the horizontal ℓ=first split neighbour (eigenline 0, 1 step(s)) pulled back to E, one column each",
+        "name": "isogeny-pullback",
+        "points_per_column": 2.0,
+        "signed_points": 126
+      },
+      "group_order": 261673,
+      "instance": "bench-18bit",
+      "label": "isogeny-pullback[size=63] + mitm[m=2] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 10.783816,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 64,
+            "pinned_by_repeated_row": 0,
+            "rank": 50,
+            "repeated_column_rows": 0,
+            "row_ops": 604,
+            "rows": 50,
+            "single_column_rows": 0,
+            "two_column_rows": 50
+          },
+          "wall_ns": 41576
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 50,
+        "rows": 50,
+        "work": 604,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 17.997405546030816,
+      "r": 261673,
+      "recovered": 188843,
+      "rho_s": null,
+      "s": 27.49788881867025,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "isogeny-pullback",
+        "factor_base_params": {
+          "size": "63"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "mitm",
+        "oracle_params": {
+          "m": "2"
+        },
+        "seed": 123145648762,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 14066.265434113411,
+      "verified": true,
+      "verify": {
+        "gae": 26.0,
+        "group_ops": {
+          "adds": 9,
+          "doubles": 17,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 3239
+      },
+      "wall_seconds": 0.002498255
+    },
+    {
+      "collector_wall_seconds": 0.000330618,
+      "decomposition": {
+        "cost": {
+          "gae": 2197.595989,
+          "group_ops": {
+            "adds": 1588,
+            "doubles": 574,
+            "scalar_mults": 36
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 0,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_failures": 0,
+            "lookups": 1259,
+            "relations": 32,
+            "repeated_targets_skipped": 1,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 1260,
+            "trials": 1260,
+            "unliftable_systems": 0,
+            "walk_jumps": 17,
+            "walk_pool_offsets": 1,
+            "walk_pool_ops": 43,
+            "walk_pool_restarts": 1,
+            "walk_restarts": 2,
+            "walk_steps": 1258
+          },
+          "wall_ns": 297964
+        },
+        "description": "a table of pair sums probed once per target (m = 2) or once per R − P (m = 3), built in full",
+        "hit_rate": 0.025396825396825397,
+        "name": "mitm",
+        "relations_found": 32,
+        "setup": {
+          "gae": 8001.0,
+          "group_ops": {
+            "adds": 8001,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 819420
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 1260
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 63,
+        "columns": 63,
+        "cost": {
+          "gae": 3162.1112051134114,
+          "group_ops": {
+            "adds": 504,
+            "doubles": 1890,
+            "scalar_mults": 126
+          },
+          "native": {
+            "abscissae_scanned": 122,
+            "fp_muls": 3276,
+            "inversions": 126,
+            "isogeny_degree": 7,
+            "isogeny_steps": 1,
+            "isogeny_walk_ns": 638355,
+            "legendre_symbols": 122,
+            "pullback_points": 126,
+            "sqrt_solves": 63
+          },
+          "wall_ns": 1127968
+        },
+        "description": "the 63 smallest abscissae of the horizontal ℓ=first split neighbour (eigenline 0, 1 step(s)) pulled back to E, one column each",
+        "name": "isogeny-pullback",
+        "points_per_column": 2.0,
+        "signed_points": 126
+      },
+      "group_order": 261673,
+      "instance": "bench-18bit",
+      "label": "isogeny-pullback[size=63] + mitm[m=2] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 4.642039999999999,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 64,
+            "pinned_by_repeated_row": 0,
+            "rank": 32,
+            "repeated_column_rows": 0,
+            "row_ops": 260,
+            "rows": 32,
+            "single_column_rows": 0,
+            "two_column_rows": 32
+          },
+          "wall_ns": 21231
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 32,
+        "rows": 32,
+        "work": 260,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 17.997405546030816,
+      "r": 261673,
+      "recovered": 229346,
+      "rho_s": null,
+      "s": 26.18437194742916,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "isogeny-pullback",
+        "factor_base_params": {
+          "size": "63"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "mitm",
+        "oracle_params": {
+          "m": "2"
+        },
+        "seed": 123145689265,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 13394.349234113412,
+      "verified": true,
+      "verify": {
+        "gae": 29.0,
+        "group_ops": {
+          "adds": 12,
+          "doubles": 17,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 3451
+      },
+      "wall_seconds": 0.002286694
+    },
+    {
+      "collector_wall_seconds": 0.000239578,
+      "decomposition": {
+        "cost": {
+          "gae": 1648.5530760000001,
+          "group_ops": {
+            "adds": 1087,
+            "doubles": 539,
+            "scalar_mults": 34
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 0,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_failures": 0,
+            "lookups": 798,
+            "relations": 26,
+            "repeated_targets_skipped": 0,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 798,
+            "trials": 798,
+            "unliftable_systems": 0,
+            "walk_jumps": 16,
+            "walk_pool_offsets": 0,
+            "walk_pool_ops": 0,
+            "walk_pool_restarts": 0,
+            "walk_restarts": 1,
+            "walk_steps": 797
+          },
+          "wall_ns": 211486
+        },
+        "description": "a table of pair sums probed once per target (m = 2) or once per R − P (m = 3), built in full",
+        "hit_rate": 0.03258145363408521,
+        "name": "mitm",
+        "relations_found": 26,
+        "setup": {
+          "gae": 8001.0,
+          "group_ops": {
+            "adds": 8001,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 812361
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 798
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 63,
+        "columns": 63,
+        "cost": {
+          "gae": 3162.1112051134114,
+          "group_ops": {
+            "adds": 504,
+            "doubles": 1890,
+            "scalar_mults": 126
+          },
+          "native": {
+            "abscissae_scanned": 122,
+            "fp_muls": 3276,
+            "inversions": 126,
+            "isogeny_degree": 7,
+            "isogeny_steps": 1,
+            "isogeny_walk_ns": 611955,
+            "legendre_symbols": 122,
+            "pullback_points": 126,
+            "sqrt_solves": 63
+          },
+          "wall_ns": 1076574
+        },
+        "description": "the 63 smallest abscissae of the horizontal ℓ=first split neighbour (eigenline 0, 1 step(s)) pulled back to E, one column each",
+        "name": "isogeny-pullback",
+        "points_per_column": 2.0,
+        "signed_points": 126
+      },
+      "group_order": 261673,
+      "instance": "bench-18bit",
+      "label": "isogeny-pullback[size=63] + mitm[m=2] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 4.856287999999999,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 64,
+            "pinned_by_repeated_row": 0,
+            "rank": 26,
+            "repeated_column_rows": 0,
+            "row_ops": 272,
+            "rows": 26,
+            "single_column_rows": 0,
+            "two_column_rows": 26
+          },
+          "wall_ns": 18662
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 26,
+        "rows": 26,
+        "work": 272,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 17.997405546030816,
+      "r": 261673,
+      "recovered": 8177,
+      "rho_s": null,
+      "s": 25.09583762444639,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "isogeny-pullback",
+        "factor_base_params": {
+          "size": "63"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "mitm",
+        "oracle_params": {
+          "m": "2"
+        },
+        "seed": 123145729768,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 12837.520569113412,
+      "verified": true,
+      "verify": {
+        "gae": 21.0,
+        "group_ops": {
+          "adds": 9,
+          "doubles": 12,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 2613
+      },
+      "wall_seconds": 0.002136353
+    },
+    {
+      "collector_wall_seconds": 0.000417481,
+      "decomposition": {
+        "cost": {
+          "gae": 2448.13204,
+          "group_ops": {
+            "adds": 1795,
+            "doubles": 613,
+            "scalar_mults": 38
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 0,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_failures": 0,
+            "lookups": 1419,
+            "relations": 39,
+            "repeated_targets_skipped": 2,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 1421,
+            "trials": 1421,
+            "unliftable_systems": 0,
+            "walk_jumps": 18,
+            "walk_pool_offsets": 2,
+            "walk_pool_ops": 102,
+            "walk_pool_restarts": 2,
+            "walk_restarts": 3,
+            "walk_steps": 1418
+          },
+          "wall_ns": 374607
+        },
+        "description": "a table of pair sums probed once per target (m = 2) or once per R − P (m = 3), built in full",
+        "hit_rate": 0.02744546094299789,
+        "name": "mitm",
+        "relations_found": 39,
+        "setup": {
+          "gae": 8001.0,
+          "group_ops": {
+            "adds": 8001,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 820162
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 1421
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 63,
+        "columns": 63,
+        "cost": {
+          "gae": 3162.1112051134114,
+          "group_ops": {
+            "adds": 504,
+            "doubles": 1890,
+            "scalar_mults": 126
+          },
+          "native": {
+            "abscissae_scanned": 122,
+            "fp_muls": 3276,
+            "inversions": 126,
+            "isogeny_degree": 7,
+            "isogeny_steps": 1,
+            "isogeny_walk_ns": 650990,
+            "legendre_symbols": 122,
+            "pullback_points": 126,
+            "sqrt_solves": 63
+          },
+          "wall_ns": 1098708
+        },
+        "description": "the 63 smallest abscissae of the horizontal ℓ=first split neighbour (eigenline 0, 1 step(s)) pulled back to E, one column each",
+        "name": "isogeny-pullback",
+        "points_per_column": 2.0,
+        "signed_points": 126
+      },
+      "group_order": 261673,
+      "instance": "bench-18bit",
+      "label": "isogeny-pullback[size=63] + mitm[m=2] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 6.96306,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 64,
+            "pinned_by_repeated_row": 0,
+            "rank": 39,
+            "repeated_column_rows": 0,
+            "row_ops": 390,
+            "rows": 39,
+            "single_column_rows": 1,
+            "two_column_rows": 38
+          },
+          "wall_ns": 32494
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 39,
+        "rows": 39,
+        "work": 390,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 17.997405546030816,
+      "r": 261673,
+      "recovered": 48680,
+      "rho_s": null,
+      "s": 26.66499350510617,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "isogeny-pullback",
+        "factor_base_params": {
+          "size": "63"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "mitm",
+        "oracle_params": {
+          "m": "2"
+        },
+        "seed": 123145770271,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 13640.206305113412,
+      "verified": true,
+      "verify": {
+        "gae": 22.0,
+        "group_ops": {
+          "adds": 7,
+          "doubles": 15,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 2706
+      },
+      "wall_seconds": 0.002345034
+    },
+    {
+      "collector_wall_seconds": 0.000418087,
+      "decomposition": {
+        "cost": {
+          "gae": 2471.486242,
+          "group_ops": {
+            "adds": 1710,
+            "doubles": 725,
+            "scalar_mults": 46
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 0,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_failures": 0,
+            "lookups": 1288,
+            "relations": 45,
+            "repeated_targets_skipped": 6,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 1294,
+            "trials": 1294,
+            "unliftable_systems": 0,
+            "walk_jumps": 22,
+            "walk_pool_offsets": 6,
+            "walk_pool_ops": 297,
+            "walk_pool_restarts": 6,
+            "walk_restarts": 7,
+            "walk_steps": 1287
+          },
+          "wall_ns": 368906
+        },
+        "description": "a table of pair sums probed once per target (m = 2) or once per R − P (m = 3), built in full",
+        "hit_rate": 0.0347758887171561,
+        "name": "mitm",
+        "relations_found": 45,
+        "setup": {
+          "gae": 8001.0,
+          "group_ops": {
+            "adds": 8001,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 824834
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 1294
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 63,
+        "columns": 63,
+        "cost": {
+          "gae": 3162.1112051134114,
+          "group_ops": {
+            "adds": 504,
+            "doubles": 1890,
+            "scalar_mults": 126
+          },
+          "native": {
+            "abscissae_scanned": 122,
+            "fp_muls": 3276,
+            "inversions": 126,
+            "isogeny_degree": 7,
+            "isogeny_steps": 1,
+            "isogeny_walk_ns": 663548,
+            "legendre_symbols": 122,
+            "pullback_points": 126,
+            "sqrt_solves": 63
+          },
+          "wall_ns": 1192997
+        },
+        "description": "the 63 smallest abscissae of the horizontal ℓ=first split neighbour (eigenline 0, 1 step(s)) pulled back to E, one column each",
+        "name": "isogeny-pullback",
+        "points_per_column": 2.0,
+        "signed_points": 126
+      },
+      "group_order": 261673,
+      "instance": "bench-18bit",
+      "label": "isogeny-pullback[size=63] + mitm[m=2] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 11.569391999999999,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 64,
+            "pinned_by_repeated_row": 0,
+            "rank": 45,
+            "repeated_column_rows": 0,
+            "row_ops": 648,
+            "rows": 45,
+            "single_column_rows": 2,
+            "two_column_rows": 43
+          },
+          "wall_ns": 37839
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 45,
+        "rows": 45,
+        "work": 648,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 17.997405546030816,
+      "r": 261673,
+      "recovered": 89183,
+      "rho_s": null,
+      "s": 26.727472577084004,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "isogeny-pullback",
+        "factor_base_params": {
+          "size": "63"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "mitm",
+        "oracle_params": {
+          "m": "2"
+        },
+        "seed": 123145810774,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 13672.16683911341,
+      "verified": true,
+      "verify": {
+        "gae": 26.0,
+        "group_ops": {
+          "adds": 10,
+          "doubles": 16,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 3180
+      },
+      "wall_seconds": 0.002444638
+    },
+    {
+      "collector_wall_seconds": 0.000420671,
+      "decomposition": {
+        "cost": {
+          "gae": 2626.5592709999996,
+          "group_ops": {
+            "adds": 1882,
+            "doubles": 703,
+            "scalar_mults": 44
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 0,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_failures": 0,
+            "lookups": 1468,
+            "relations": 38,
+            "repeated_targets_skipped": 5,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 1473,
+            "trials": 1473,
+            "unliftable_systems": 0,
+            "walk_jumps": 21,
+            "walk_pool_offsets": 5,
+            "walk_pool_ops": 246,
+            "walk_pool_restarts": 5,
+            "walk_restarts": 6,
+            "walk_steps": 1467
+          },
+          "wall_ns": 372439
+        },
+        "description": "a table of pair sums probed once per target (m = 2) or once per R − P (m = 3), built in full",
+        "hit_rate": 0.025797691785471828,
+        "name": "mitm",
+        "relations_found": 38,
+        "setup": {
+          "gae": 8001.0,
+          "group_ops": {
+            "adds": 8001,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 810812
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 1473
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 63,
+        "columns": 63,
+        "cost": {
+          "gae": 3162.1112051134114,
+          "group_ops": {
+            "adds": 504,
+            "doubles": 1890,
+            "scalar_mults": 126
+          },
+          "native": {
+            "abscissae_scanned": 122,
+            "fp_muls": 3276,
+            "inversions": 126,
+            "isogeny_degree": 7,
+            "isogeny_steps": 1,
+            "isogeny_walk_ns": 618299,
+            "legendre_symbols": 122,
+            "pullback_points": 126,
+            "sqrt_solves": 63
+          },
+          "wall_ns": 1087182
+        },
+        "description": "the 63 smallest abscissae of the horizontal ℓ=first split neighbour (eigenline 0, 1 step(s)) pulled back to E, one column each",
+        "name": "isogeny-pullback",
+        "points_per_column": 2.0,
+        "signed_points": 126
+      },
+      "group_order": 261673,
+      "instance": "bench-18bit",
+      "label": "isogeny-pullback[size=63] + mitm[m=2] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 6.713103999999999,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 64,
+            "pinned_by_repeated_row": 0,
+            "rank": 38,
+            "repeated_column_rows": 0,
+            "row_ops": 376,
+            "rows": 38,
+            "single_column_rows": 0,
+            "two_column_rows": 38
+          },
+          "wall_ns": 35837
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 38,
+        "rows": 38,
+        "work": 376,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 17.997405546030816,
+      "r": 261673,
+      "recovered": 129686,
+      "rho_s": null,
+      "s": 27.021128577112517,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "isogeny-pullback",
+        "factor_base_params": {
+          "size": "63"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "mitm",
+        "oracle_params": {
+          "m": "2"
+        },
+        "seed": 123145851277,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 13822.383580113412,
+      "verified": true,
+      "verify": {
+        "gae": 26.0,
+        "group_ops": {
+          "adds": 10,
+          "doubles": 16,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 3283
+      },
+      "wall_seconds": 0.002329793
+    }
+  ],
+  "schema_version": 1,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "83bb2910961e640ccd33a3354288348b9bdd37fce603070afb660e384ea4f405",
+    "git_commit": "64b5c9ace8e324d44ceb86913f15cd91ccca4bb3",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "what_this_is": "Index-calculus configurations -- each a choice of factor base, target source, decomposition oracle, polynomial solver and relation matrix -- run end to end against a planted logarithm, with every stage's cost in group-addition equivalents and the total divided by sqrt(r).",
+  "what_this_is_not": [
+    "not a speed claim: a configuration on a toy instance is a measurement, and a comparison needs the matched reference rows AGENTS.md section 1 asks for",
+    "not a wall-clock benchmark: operation counts are the metric, wall time rides along",
+    "not a claim about any deployed curve"
+  ]
+}

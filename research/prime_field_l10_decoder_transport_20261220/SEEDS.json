@@ -1,0 +1,40 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "L10-DECODER-TRANSPORT-20261220",
+  "root_seed": 2026122010,
+  "targets_per_curve": 256,
+  "curves": [
+    {
+      "p": 131071,
+      "curve_idx": 0,
+      "mont_A": 46,
+      "mont_B": 131070,
+      "order_r": 32797,
+      "smooth_set_size": 64
+    },
+    {
+      "p": 131071,
+      "curve_idx": 1,
+      "mont_A": 64,
+      "mont_B": 131070,
+      "order_r": 32713,
+      "smooth_set_size": 64
+    },
+    {
+      "p": 262147,
+      "curve_idx": 0,
+      "mont_A": 31,
+      "mont_B": 262146,
+      "order_r": 65423,
+      "smooth_set_size": 80
+    },
+    {
+      "p": 262147,
+      "curve_idx": 1,
+      "mont_A": 66,
+      "mont_B": 262146,
+      "order_r": 65563,
+      "smooth_set_size": 80
+    }
+  ]
+}

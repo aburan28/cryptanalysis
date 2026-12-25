@@ -1,0 +1,12 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "TRILINEAR-S3-CUBE-ROOT-BSGS-20261221",
+  "root_seed": 2026122103,
+  "k_bits": [10, 12, 14, 16, 18, 20],
+  "curves_per_k": 2,
+  "targets_per_curve": 8,
+  "instances_per_cell": 16,
+  "total_instances": 96,
+  "inv_charge_fp_ops": 12,
+  "curve_selection_rule": "For each k_bits and curve_idx in {0, 1}, deterministically scan primes p in (2^(k_bits-1), 2^k_bits) and non-zero (a, b) in F_p^2 seeded from SplitMix64(root_seed ^ (k_bits << 16) ^ curve_idx) requiring 4*a^3 + 27*b^2 != 0 (mod p), prime order r = #E(F_p) in (2^(k_bits-1), 2^k_bits), and trace t = p + 1 - r != 0 (ordinary, j not in {0, 1728}); select deterministic generator G != O on E(F_p) and 8 distinct target scalars d in [1, r - 1], passing only affine coordinates (G, Q = [d]G) to solvers."
+}
