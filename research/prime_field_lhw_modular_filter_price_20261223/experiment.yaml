@@ -1,5 +1,9 @@
 # Experiment Spec: LHW-MODULAR-FILTER-PRICE-20261223
 # Closing open_next_step atlas lead LEAD-RHO-lhw-modular-filter-price (EXP-LHW-9adf78, H-LHW-371a91, H-LHW-90bf21, IDEA-20260930-750de2)
+# Implementation Commit: 42634d657a4c94dd86c7787364bffa67801e9728
+# Otto Audit Status: accept (score 4480, 4 entries, head sha256:b61fc908709cc0dd95aa707540b0a7e96c72ad294f7c6e5cefb11bc049ecd5f5) [pcc:unverified]
+# Lean 4 Verification: 53 theorems (0 sorry) in research/prime_field_lhw_modular_filter_price_20261223/lean/LhwModularFilterPrice.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, Panel 1 140/140 exact cells, min R_worst=3.8730 >= 0.50, conservation=1.000000, Panel 2 4480/4480 exact solves in 7.584s, visible/mitm<=0.764x vs group_guess/mitm=5.72x-122.64x) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-LHW-MODULAR-FILTER-PRICE-001
 version: 1
@@ -58,7 +62,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-lhw-modular-filter-price-20261223
-  commit: PENDING_IMPL_COMMIT
+  commit: 42634d657a4c94dd86c7787364bffa67801e9728
   frozen:
     - path: research/prime_field_lhw_modular_filter_price_20261223/PROTOCOL.md
       sha256: 276cf6db96a848a5621a632feb107b0275f0fd73e0be7fdc7649fd73c66f476f
@@ -66,6 +70,10 @@ source:
       sha256: 7de8f144480e55f67815ab95cf5cf5133f24bdc4a4abd182a87326f3b9000fca
     - path: research/prime_field_lhw_modular_filter_price_20261223/SEEDS.json
       sha256: bc4325c54e7cabf856a58a933d71e9e8de3d7cf94bddbdb651fd3e6730a3a2ae
+    - path: research/prime_field_lhw_modular_filter_price_20261223/native/Cargo.toml
+      sha256: fe8a13096ad8bfe3336db819a1eafab0f36c68f4dd63238315d555fa40f44b1e
+    - path: research/prime_field_lhw_modular_filter_price_20261223/lean/LhwModularFilterPrice.lean
+      sha256: 576f1574d501747ce25776e591fa0c2d0d04b2ce629188b4a03ec859fc81484e
 paths:
   root: research/prime_field_lhw_modular_filter_price_20261223
   out: research/prime_field_lhw_modular_filter_price_20261223/results

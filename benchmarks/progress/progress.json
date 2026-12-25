@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1418Z-lhw-modular-filter-price-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,121 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel1_min_conservation_ratio",
+      "points": [
+        {
+          "commit": "42634d657a4c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 140,
+          "record": "20261225T1418Z-lhw-modular-filter-price-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LHW-MODULAR-FILTER-PRICE-20261223: Panel 1 140/140 exact cells (min R_worst=3.8730 >= 0.50, conservation=1.000000, M5+decay pass), Panel 2 4480/4480 verified prime-order E(F_p) solves in 7.584s (visible/mitm 0.16x-0.76x vs group_guess/mitm 5.72x-122.64x), Otto audit --reverify exit 0, Lean 4 53 theorems 0 sorry [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 3.872983,
+      "latest": 3.872983,
+      "latest_derived": {},
+      "metric": "panel1_min_r_worst",
+      "points": [
+        {
+          "commit": "42634d657a4c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 140,
+          "record": "20261225T1418Z-lhw-modular-filter-price-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LHW-MODULAR-FILTER-PRICE-20261223: Panel 1 140/140 exact cells (min R_worst=3.8730 >= 0.50, conservation=1.000000, M5+decay pass), Panel 2 4480/4480 verified prime-order E(F_p) solves in 7.584s (visible/mitm 0.16x-0.76x vs group_guess/mitm 5.72x-122.64x), Otto audit --reverify exit 0, Lean 4 53 theorems 0 sorry [pcc:unverified]",
+          "value": 3.872983
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 4480.0,
+      "latest": 4480.0,
+      "latest_derived": {},
+      "metric": "panel2_exact_solves",
+      "points": [
+        {
+          "commit": "42634d657a4c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 4480,
+          "record": "20261225T1418Z-lhw-modular-filter-price-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LHW-MODULAR-FILTER-PRICE-20261223: Panel 1 140/140 exact cells (min R_worst=3.8730 >= 0.50, conservation=1.000000, M5+decay pass), Panel 2 4480/4480 verified prime-order E(F_p) solves in 7.584s (visible/mitm 0.16x-0.76x vs group_guess/mitm 5.72x-122.64x), Otto audit --reverify exit 0, Lean 4 53 theorems 0 sorry [pcc:unverified]",
+          "value": 4480.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.764262,
+      "latest": 0.764262,
+      "latest_derived": {},
+      "metric": "panel2_max_visible_vs_mitm_ops30",
+      "points": [
+        {
+          "commit": "42634d657a4c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 64,
+          "record": "20261225T1418Z-lhw-modular-filter-price-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LHW-MODULAR-FILTER-PRICE-20261223: Panel 1 140/140 exact cells (min R_worst=3.8730 >= 0.50, conservation=1.000000, M5+decay pass), Panel 2 4480/4480 verified prime-order E(F_p) solves in 7.584s (visible/mitm 0.16x-0.76x vs group_guess/mitm 5.72x-122.64x), Otto audit --reverify exit 0, Lean 4 53 theorems 0 sorry [pcc:unverified]",
+          "value": 0.764262
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 5.716911,
+      "latest": 5.716911,
+      "latest_derived": {},
+      "metric": "panel2_min_group_vs_mitm_ops30",
+      "points": [
+        {
+          "commit": "42634d657a4c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 64,
+          "record": "20261225T1418Z-lhw-modular-filter-price-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LHW-MODULAR-FILTER-PRICE-20261223: Panel 1 140/140 exact cells (min R_worst=3.8730 >= 0.50, conservation=1.000000, M5+decay pass), Panel 2 4480/4480 verified prime-order E(F_p) solves in 7.584s (visible/mitm 0.16x-0.76x vs group_guess/mitm 5.72x-122.64x), Otto audit --reverify exit 0, Lean 4 53 theorems 0 sorry [pcc:unverified]",
+          "value": 5.716911
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
     },
     {
       "better": "lower",
