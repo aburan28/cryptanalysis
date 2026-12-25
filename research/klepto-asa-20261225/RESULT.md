@@ -144,6 +144,37 @@ With equally likely hidden arms, guessing advantage over `1/2` is
 Thus a small `r`-marginal difference cannot certify full-output stealth
 `[pcc:unverified]`.
 
+### Deterministic honest signing changes the game
+
+[FIPS 186-5, Section 6.3.2](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=32)
+and [RFC 6979, Section 3.2](https://www.rfc-editor.org/rfc/rfc6979#section-3.2)
+define deterministic ECDSA nonce generation from the key and message.
+For a fixed key, repeated message, fixed hash, and canonical low-S output,
+such a host returns the same `r` on every call. A two-query detector asks
+for the same message twice and guesses "candidate" when `r_1 != r_2`;
+its honest event probability is zero. This is a separate host game from the
+uniform-nonce reference used throughout the frozen challenger benchmark.
+The frozen raw output, SHA-256
+`14907cf14bfde243776cd0b2f62b87d2c9460f1706441e58bb61d192cc7d280d`,
+has different first-two `r` values and 1,024 distinct `r` values in each
+of its honest and `b=1,2,4` candidate arms. Those are four fixed sample
+observations, not population event probabilities `[pcc:unverified]`.
+
+In the earlier *ideal random-function selector* model, let
+`a=2^-b` and let `kappa` be the collision probability of one uniform-valid
+nonce's `r`. Its two-output coupling bound gives candidate event probability
+at least `1-[1+(3-2a)/a^2]kappa`. Since
+`kappa<=4/(n-9)`, the event-rate gap against the deterministic host is at
+least `1-36/(n-9)`, `1-164/(n-9)`, and `1-2948/(n-9)` for `b=1,2,4`
+respectively; equal-prior guessing advantage is half that gap. These are
+model-conditional bounds, not a proof for the fixed HMAC implementation.
+An owner who knows the signing key and exact deterministic algorithm can
+also compute the expected signature from one message. If the honest host
+uses a counter, extra entropy, or a randomized nonce law, its own output
+distribution must replace this deterministic reference. The result rules
+out stealth of the studied rejection selector under this deterministic
+host, not every possible signer substitution `[pcc:unverified]`.
+
 In the frozen evaluator, each signature record contains only `r,s`, while
 `ephemeral_public` is a separate top-level artifact field read by the
 decoder. If that field were sent by a signer whose honest interface returns

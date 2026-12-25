@@ -16,6 +16,17 @@ The frozen evaluator keeps `ephemeral_public` outside its `(r,s)` records and gi
 | Unordered and reset survival | Reverse order and ten erasures pass with `E`. On the frozen augmented rows, every single and pair erasure preserves rank; 605 of 2,048 fixed masks survive 22 erasures, while 23 make rank 256 impossible. A separate exact saved-state model exposes a scoped reset-game gap. ([erasure audit](../research/klepto-asa-20261225/ERASURE_RANK_RESULT.md); [reset model](../research/klepto-asa-20261225/RESET_GAME_MODEL_RESULT.md)) | No full signer satisfies unordered recovery and saved-state indistinguishability under one honest interface. [pcc:unverified] |
 | Curve-constant escrow | SEC 2 v2 has no `secp1024k1`. The paper-defined synthetic tuple passed fixed arithmetic checks, while the companion repository's literal first-coefficient rule selects `b=3` rather than its labeled `b=7`. ([SEC 2](https://www.secg.org/sec2-v2.pdf#page=8); [tuple audit](../research/klepto-asa-20261225/SECP1024_TUPLE_RESULT.md)) | Neither tuple coherence nor a modern generator script supplies authenticated historical provenance or a secret-assisted arbitrary-target solver. [pcc:unverified] |
 
+The randomized honest signer is essential to the signature-projection
+coupling. A deterministic ECDSA host returns the same canonical signature
+for repeated calls on the same message and key. The frozen benchmark uses
+one repeated message; its first two `r` values differ in all four arms.
+Thus the two-query test `r_1 != r_2` rejects this candidate on the frozen
+samples while it never fires on that deterministic host. In the ideal
+random-function model, the candidate event-rate gap is at least
+`1-36/(n-9)`, `1-164/(n-9)`, or `1-2948/(n-9)` for `b=1,2,4`.
+This is a scoped host-law failure, not a test of the randomized reference
+or a generic impossibility result. ([FIPS 186-5, Section 6.3.2](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=32); [RFC 6979, Section 3.2](https://www.rfc-editor.org/rfc/rfc6979#section-3.2); [study](../research/klepto-asa-20261225/RESULT.md)) [pcc:unverified]
+
 ## Published Elligator mapping fixes only one output marginal
 
 Bernstein, Hamburg, Krasnova, and Lange already give the Curve25519 Elligator direct and inverse branches and prove that canonical representatives map injectively to their image. The paper's specialization uses `p=2^255-19`, `A=486662`, nonsquare `u=2`, the lower square root, and `r=0` mapping to `(0,0)`. The Python control matched 257 published direct and 545 inverse vectors; the Rust control checked 131 deterministic representatives against an independent cross-language digest, plus fixed DH, torsion, sampler, and edge cases. These are substantial **fixed-case conformance checks**, not an exhaustive backend or serialization proof. Full-group or low-order mixing and random padding also appear in Fischlin's earlier stealth-TLS analysis, so this is not a new transport primitive. ([Elligator, Theorems 5, 7, and 8](https://www.shiftleft.org/papers/elligator/elligator.pdf); [Fischlin, Section 4.2](https://opencryptology.org/2023/651/versions/20230511T232127Z.pdf); [vector control](../research/klepto-asa-20261225/ELLIGATOR_RESULT.md); [Rust control](../research/klepto-asa-20261225/FULLGROUP_RESULT.md)) [pcc:unverified]
