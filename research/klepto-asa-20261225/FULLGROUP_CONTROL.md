@@ -62,3 +62,9 @@ draws without changing the byte stream, and to print each retained torsion
 index. The rerun must preserve the four inverse attempt counts above, pass
 the same assertions, and report the additional fields. It is a replay and
 ledger repair, not an independent sample `[pcc:unverified]`.
+
+The standalone CLI example `suite/examples/klepto_fullgroup_control.rs` is a
+third replay surface for the same four seeded sampler cases. It must print
+the amended test's attempt counts, scalar draw counts, and torsion indices
+byte-for-byte; it adds no new randomness or independent evidence
+`[pcc:unverified]`.

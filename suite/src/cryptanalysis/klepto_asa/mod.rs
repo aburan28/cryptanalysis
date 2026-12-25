@@ -242,7 +242,7 @@ pub fn sample_fullgroup_rep<R: RngCore>(rng: &mut R) -> FullgroupSample {
 /// Returns whether the point has a canonical representative. The DH identity
 /// and any recovered representative are checked regardless of that outcome.
 pub fn fullgroup_control(e: u64, torsion_index: u8, holder_scalar: u64) -> bool {
-    assert!(torsion_index < 8 && holder_scalar % 8 == 0);
+    assert!(torsion_index < 8 && holder_scalar.is_multiple_of(8));
     let g = basepoint();
     let torsion = torsion_generator();
     check_case(e, torsion_index, holder_scalar, &g, &torsion)
