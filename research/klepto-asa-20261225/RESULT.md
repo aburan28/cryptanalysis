@@ -259,6 +259,22 @@ holds with `kappa` replaced by `4/(n-9)` for `q` adaptive calls. This is a
 proof-only ideal game with fresh independent nonce coins, no emitted `E` or
 timing, and no reset of the nonce generator `[pcc:unverified]`.
 
+The same coupling makes the **hidden-ephemeral bootstrap gap** precise. In
+this ideal game, sample the signing key `d`, the holder's master secret `a`,
+and the selector function `F(r)` independently; give the holder `a`, its
+public point, the signing public key, and the ordered signatures, but neither
+`E` nor any oracle for `F`. For every fixed `d,a`, acceptance at a previously
+unseen `r` is an independent `2^-b` coin. The joint holder view is therefore
+within the displayed collision bound of its view of honest randomized
+signing. By data processing, *any* holder decoder using only that view can
+raise its probability of a correct-key output over its honest-game
+probability by at most the same bound. Thus merely possessing `a` cannot
+bootstrap the planted decoder from a signature-only transcript in this
+model. This is a proof-only scoped negative `[pcc:unverified]`: actual
+`K=X25519(e,A)` and HMAC have not been reduced to an independent random
+function, and an emitted `E`, key-oracle access, timing, later state
+disclosure, or nonce-generator reset changes the observation game.
+
 | Frozen arm | Valid signatures | Candidates | Rank | Reverse + 10 erasures | Wrong master |
 | --- | ---: | ---: | ---: | --- | --- |
 | secp256k1 | 150 | 588 | 256 | Recovered public key | Failed public-key check |
