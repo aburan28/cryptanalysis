@@ -1,0 +1,6 @@
+[package]
+name = "wagner_o2_variance"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

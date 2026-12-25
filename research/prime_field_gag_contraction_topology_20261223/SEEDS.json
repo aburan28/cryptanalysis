@@ -1,0 +1,66 @@
+{
+  "experiment_id": "GAG-CONTRACTION-TOPOLOGY-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_lead": "LEAD-ICE-gag-contraction-planner",
+  "literature_refs": [
+    "KN-LIT-c9e59d",
+    "KN-TECH-b18366"
+  ],
+  "master_seed_hex": "0x6A6C097EAC202612",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "msolve_flags": ["-v", "2", "-c", "0", "-P", "1", "-t", "1", "--signature-f4", "0"],
+  "panel1_prime_field": {
+    "primes": [307, 1009, 4099, 16381],
+    "m3_fb_sizes": [4, 6, 8],
+    "m4_fb_sizes": [3, 4, 5],
+    "instances_per_stream_per_cell": 2,
+    "topologies": ["chain", "balanced_tree", "monolithic", "chain_aa", "monolithic_aa"]
+  },
+  "panel2_ext_field_fp3": {
+    "extension_degree_n": 3,
+    "summands_m": 3,
+    "primes": [307, 1009, 4099],
+    "cubic_moduli": [
+      {"p": 307,  "coeffs_asc": [1, 1, 0, 1], "poly": "t^3 + t + 1"},
+      {"p": 1009, "coeffs_asc": [9, 1, 0, 1], "poly": "t^3 + t + 9"},
+      {"p": 4099, "coeffs_asc": [1, 1, 0, 1], "poly": "t^3 + t + 1"}
+    ],
+    "instances_per_stream_per_prime": 5,
+    "total_instances": 30,
+    "topologies": ["chain", "balanced_tree", "monolithic", "chain_aa", "monolithic_aa"]
+  },
+  "panel3_cold_blind_ecdlp": {
+    "primes": [307, 1009, 4099, 16381],
+    "ic_arity_m": 3,
+    "ic_fb_size": 8,
+    "targets_per_stream_per_prime": 2,
+    "arms": [
+      "gag_f4_ic_chain",
+      "gag_f4_ic_balanced_tree",
+      "gag_f4_ic_monolithic",
+      "engineered_mitm",
+      "cyclefree_pollard_rho"
+    ]
+  },
+  "domains": {
+    "stream_a_panel1_instances": "0x11116A6120261223",
+    "stream_a_prime_panel1_instances": "0x22226A6120261223",
+    "stream_a_panel1_linform": "0x33336A6120261223",
+    "stream_a_panel1_aa_linform": "0x44446A6120261223",
+    "stream_a_panel2_fp3": "0x55556A6220261223",
+    "stream_a_prime_panel2_fp3": "0x66666A6220261223",
+    "panel2_primary_linform": "0x77776A6220261223",
+    "panel2_aa_linform": "0x88886A6220261223",
+    "stream_a_panel3_blind_dlp": "0x99996A6320261223",
+    "stream_a_prime_panel3_blind_dlp": "0xAAAA6A6320261223",
+    "ic_walk_salt": "0xBBBB6A6320261223",
+    "rho_walk_salt": "0xCAFE6A6320261223"
+  },
+  "prime_curves": [
+    {"p": 307,   "bits": 9,  "a": 1, "b": 6,  "r": 331,   "j": 148,  "gx": 2, "gy": 4},
+    {"p": 1009,  "bits": 10, "a": 1, "b": 14, "r": 1013,  "j": 928,  "gx": 1, "gy": 4},
+    {"p": 4099,  "bits": 13, "a": 1, "b": 34, "r": 4049,  "j": 4053, "gx": 1, "gy": 6},
+    {"p": 16381, "bits": 14, "a": 1, "b": 61, "r": 16361, "j": 1675, "gx": 1, "gy": 3303}
+  ],
+  "falsifier": "Any GAG contraction topology (chain, balanced_tree, or monolithic) simultaneously (1) lowers msolve F4 matrix cells beyond the measured A/A spread (>= 20% reduction and > 2x max A/A relative deviation) across p in {307, 1009, 4099, 16381} AND (2) achieves lower end-to-end cold prime-field E(F_p) blind ECDLP cost (in both counted field operations ops30 = mul + sqr + 30 * inv and wall-clock wall_ns) than BOTH engineered_mitm and cyclefree_pollard_rho at p = 16,381 (with 100% verified [x*]G == Q)."
+}

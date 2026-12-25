@@ -1,0 +1,711 @@
+                                                RESTRICTIONS ON WEIL POLYNOMIALS OF JACOBIANS OF
+                                                              HYPERELLIPTIC CURVES
+
+                                                  EDGAR COSTA, RAVI DONEPUDI, RAVI FERNANDO, VALENTIJN KAREMAKER,
+                                                                 CALEB SPRINGER, AND MCKENZIE WEST
+
+                                                  Abstract. Inspired by experimental data, we investigates which isogeny classes of abelian
+
+
+
+
+arXiv:2002.02067v2 [math.NT] 25 Nov 2020
+                                                  varieties defined over a finite field of odd characteristic contain the Jacobian of a hyperelliptic
+                                                  curve. We provide a necessary condition by demonstrating that the Weil polynomial of a
+                                                  hyperelliptic Jacobian must have a particular form modulo 2. For fixed g ≥ 1, the proportion
+                                                  of isogeny classes of g-dimensional abelian varieties defined over Fq which fail this condition
+                                                  is 1−Q(2g +2)/2g as q → ∞ ranges over odd prime powers, where Q(n) denotes the number
+                                                  of partitions of n into odd parts.
+
+
+
+
+                                                                                       1. Introduction
+                                              The question of which abelian varieties arise as Jacobians of curves has a long and rich
+                                           history. It has classically been investigated over the complex numbers as the Schottky Prob-
+                                           lem, using techniques from differential geometry and Hodge theory. In positive characteristic,
+                                           some of these tools are no longer available, but instead the Frobenius endomorphism becomes
+                                           a formidable weapon.
+                                              In this article, we study g-dimensional abelian varieties which are defined over a finite
+                                           field Fq of odd cardinality. The Fq -isogeny class of such an abelian variety A is uniquely
+                                           determined by the characteristic polynomial of its Frobenius endomorphism. This polynomial
+                                           is called the Weil polynomial of the abelian variety and has the following form:
+                                               ZA (t) = t2g + a1 t2g−1 + · · · + ag−1 tg+1 + ag tg + ag−1 qtg−1 + · · · + a1 q g−1 t + q g ∈ Z[t].
+                                           Given ZA (t), one would like to to determine if the isogeny class of A contains the Jacobian
+                                           of a smooth curve over Fq .
+                                              In genus one, the problem is straightforward, as every one-dimensional abelian variety
+                                           is an elliptic curve, which is isomorphic to its Jacobian. For genus two, the problem was
+                                           solved by Howe, Nart, and Ritzenthaler [HNR09] who give an explicit classification using
+                                           only elementary restrictions involving the integers a1 , a2 , and q. Their method relies on three
+                                           key facts:
+                                               (1) the Jacobian of a curve is canonically principally polarized;
+                                               (2) a principally polarized abelian surface is isomorphic to exactly one of the following:
+                                                   a Jacobian of a genus two curve, a product of two elliptic curves, or the restriction
+                                                   of scalars of an elliptic curve from a quadratic extension of the ground field;
+                                               (3) every genus two curve is hyperelliptic.
+                                           In particular, they take advantage of the canonical involution associated with any genus two
+                                           curve.
+                                             Date: November 26, 2020.
+                                                                                                  1
+   Solving this problem in higher genus appears to be significantly more complicated. For
+example, every curve of genus three is isomorphic to either a hyperelliptic curve or to a
+smooth plane quartic curve. Curves of the latter type generically do not possess any non-
+trivial automorphisms, so the arguments of Howe, Nart and Ritzenthaler for genus two
+cannot easily be extended to non-hyperelliptic genus three curves.
+   In this paper, we focus on a more accessible question, namely, whether a given isogeny class
+of abelian varieties contains the Jacobian of a hyperelliptic curve. We do this by studying
+the geometric configurations of the Weierstrass points of hyperelliptic curves, as is done in
+the g = 2 case, e.g., [MN02, Appendix]. In doing so, we obtain parity conditions on the
+coefficients of the Weil polynomials which prevent certain isogeny classes from containing
+the Jacobian of a hyperelliptic curve. For instance, in genus three we obtain:
+Theorem 2.8. Let q be an odd prime power. The isogeny classes of three-dimensional
+abelian varieties corresponding to Weil polynomials of the form
+                          t6 + a1 t5 + a2 t4 + a3 t3 + qa2 t2 + q 2 a1 t + q 3
+with a2 ≡ 0 (mod 2) and a3 ≡ 1 (mod 2) do not contain the Jacobian of a hyperelliptic
+curve over Fq .
+  In fact, we can perform the same analysis for abelian varieties of any dimension; as far as
+we know, this is the first non-existence result for Jacobians in isogeny classes when g > 2
+and q is any odd prime power. Indeed, we demonstrate that the Weil polynomial of the
+Jacobian of a hyperelliptic curve of genus g over a finite  Q field of odd characteristic must
+be congruent modulo 2 to a polynomial of the form ri=1 (tdi − 1)/(t − 1)2 ∈ F2 [t] where
+2g + 2 = d1 + · · · + dr is a partition. We call a Weil polynomial admissible if it takes this form
+modulo 2, and inadmissible otherwise. Notice that it is easy to test whether a polynomial is
+admissible by explicitly trying all possible partitions, and an isogeny class is guaranteed to
+not contain a hyperelliptic Jacobian if its Weil polynomial is inadmissible.
+  By using asymptotic results on the number of Weil polynomials of a fixed degree whose
+coefficients lie in prescribed congruence classes modulo an integer, it is possible to deter-
+mine the asymptotic proportion of isogeny classes with admissible, or inadmissible, Weil
+polynomials.
+Theorem 3.3. Let c(q, g) be the proportion of isogeny classes of g-dimensional abelian
+varieties over Fq with admissible Weil polynomial. For all g ≥ 2 we have
+                                                       Q(2g + 2)
+                                     lim c(q, g) =               ,
+                                    q→∞                   2g
+as q ranges over odd prime powers, where Q(2g + 2) is the number of partitions of 2g + 2
+into distinct parts.
+  For comparison, notice that for fixed g > 6, it is possible to see by simply counting the
+number of isogeny classes of g-dimensional abelian varieties over Fq versus the number of
+hyperelliptic curves of genus g over Fq that actually 0% of g-dimensional abelian varieties
+over Fq contain a hyperelliptic Jacobian as q → ∞ ranges over odd prime powers. However,
+this counting argument does not provide a way to identify which isogeny classes do or do
+not contain a hyperelliptic Jacobian. In contrast, for any fixed g ≥ 1, any isogeny class
+with an inadmissible Weil polynomial is explicitly known to not contain a hyperelliptic
+Jacobian. Rephrasing the theorem above for fixed g > 6, the proportion of isogeny classes of
+g-dimensional abelian varieties over Fq which do not contain a hyperelliptic Jacobian but are
+                                                   2
+not found by testing for inadmissible Weil polynomials is Q(2g + 2)/2g as q → ∞ ranges over
+odd prime powers. As noted in Remark 3.4, this discrepancy approaches zero as g grows.
+   On the other hand, over the algebraic closure Fq , determining which isogeny classes contain
+Jacobians remains an open question. In order for our methods to shed light in this context,
+the behavior of admissibility under finite field extensions must first be understood. We leave
+this question for future work.
+   The outline of the paper is as follows. In Section 2, we recall some results on the geometry
+of hyperelliptic curves and their Jacobians and prove Theorem 2.8 and its generalizations to
+higher genus. In Section 3, we study asymptotic consequences of these non-existence results,
+deriving Theorem 3.3. In Section 4, we determine restrictions on point counts of curves,
+allowing us to reprove Theorem 2.8 by elementary methods. Finally, in Section 5, we present
+experimental data on the optimality of our results.
+
+Acknowledgements. This project started at the AMS MRC workshop “Explicit methods
+in arithmetic geometry in characteristic p” held at Whispering Pines (RI). The authors
+thank Andrew Sutherland for suggesting this problem, and Jeff Achter, Everett Howe, Bjorn
+Poonen, Christophe Ritzenthaler, David Roe, Andrew Sutherland, and Christelle Vincent
+for helpful discussions. They also thank the anonymous referees for careful reading and
+useful feedback. The first author was supported by the Simons Collaboration in Arithmetic
+Geometry, Number Theory, and Computation via Simons Foundation grant 550033. The
+third author was partially supported by NSF RTG grant DMS-1646385. The fourth author
+was supported by an AMS–Simons Travel Grant. The fifth author was partially supported
+by National Science Foundation award CNS-1617802.
+
+                               2. Weil polynomials mod 2
+   Let C be a hyperelliptic curve of genus g defined over Fq (of characteristic p 6= 2) with
+canonical degree two map π: C → P1 . Let W := {α1 , α2 , . . . , α2g+2 } be the support of
+ramification divisor of π, i.e., the geometric Weierstrass points of C. The Fq -Frobenius
+endomorphism Frob acts on W by permuting its elements; we denote the cardinalities of the
+orbits of this action by di . (Alternatively, W consists of some number, r, of Fq -places with
+respective degrees di , where d1 + · · · + dr = 2g + 2.)
+   The multiset dC := {di } forms a partition of the integer 2g + 2; we call this the degree set
+of the curve C, and by convention we order the di so that d1 ≤ d2 ≤ · · · ≤ dr .
+   Explicitly, C can be given in coordinates by y 2 = f (x), where f is a squarefree polynomial
+of degree either 2g + 1 or 2g + 2. Then W consists of the points (α, 0), where α runs over the
+roots of f , together with the point at infinity if deg(f ) = 2g + 1. Then the di are precisely
+the degrees of the irreducible factors of f , along with an extra 1 in the case deg(f ) = 2g + 1.
+Remark 2.1. If q is small compared to the genus, not all partitions of 2g+2 may arise as degree
+sets of genus g hyperelliptic curves, due to the finite number of irreducible polynomials of
+any fixed degree in Fq [x]. For example, if 2g +2 > q +1, then the partition 2g +2 = 1+· · ·+1
+cannot be realized, as there are not enough Fq -points for C to ramify over.
+  Let J denote the Jacobian variety of C whose elements are degree-zero divisors on C
+modulo linear equivalence. Then the group J[2] of (geometric) 2-torsion of J is an F2 -vector
+space that admits the following explicit description.
+                                                3
+Lemma 2.2. The group J[2] of 2-torsion elements of J forms a 2g-dimensional vector space
+over F2 . Explicitly, this group can be expressed as the vector space obtained from F22g+2 by
+considering all vectors with an even number of non-zero entries and forming the quotient by
+h(1, 1, . . . , 1)i.
+Proof. The first claim follows since p 6= 2. For the second, we argue as follows; cf. [Mum07,
+Corollary 2.11] over C, which extends to any algebraically closed field of characteristic un-
+equal to two. Every element of J[2] can be explicitly represented either by a divisor
+                                           X
+                                    eU :=     P − |U |(∞),
+                                             P ∈U
+
+if the map π: C → P1 is ramified at infinity, in which case the symbol ∞ slightly abusively
+denotes π −1 (∞) ∈ C, or by a divisor
+                                      X        |U |
+                               eU :=       P−       (∞1 + ∞2 ),
+                                      P ∈U
+                                                2
+
+if π is split at infinity, in which case π −1 (∞) = {∞1 , ∞2 }. Either way, the set U ⊆ W is a
+subset of even cardinality, and two divisors, eU and eU 0 , represent the same element of J[2] if
+either U = U 0 or U = W \ U 0 . In the F2 -vector space V whose standard basis is indexed by
+W , the above set of representatives determine the subspace of vectors with an even number
+of non-zero entries. Two vectors v1 , v2 ∈ V yield the same element of J[2] precisely when
+their sum is contained in h(1, 1, . . . , 1)i. The second claim follows.                      
+  We will also need the following standard fact about vector spaces, whose proof is omitted.
+Lemma 2.3. Consider an exact sequence of vector spaces
+                                    0 → W1 → W2 → W3 → 0
+and a linear map T : W2 → W2 such that T (W1 ) ⊆ W1 . We will also denote the induced map
+T : W3 → W3 . For i ∈ {1, 2, 3}, denote the characteristic polynomial of T on Wi by χ(T, Wi ).
+Then we have
+                                χ(T, W2 ) = χ(T, W1 )χ(T, W3 ).
+   Denote the base-change of C (resp. J) to Fq by C alg (resp. J alg ). Exploiting the ac-
+tion of Frob on the geometric Weierstrass points W , we obtain the following result on the
+characteristic polynomial of Frob modulo 2.
+Proposition 2.4. Let C be a hyperelliptic curve of genus g defined over Fq . Let {di }ri=1 be
+the partition of 2g + 2 which records the sizes of the orbits of Frobenius acting on the 2g + 2
+geometric Weierstrass points. For any prime ` 6= p we have
+                                                    r
+                                                  Y        
+(2.5)                           1
+              det 1 − Frob t | Hét (C alg , Q` ) ≡   tdi − 1 /(t − 1)2 (mod 2).
+                                                        i=1
+
+Proof. We have (cf. [Mil86, Corollary 9.6]) that
+                                1
+                                   (C alg , Q` ) = det 1 − Frob t | Hét
+                                                                     1
+                                                                         (J alg , Q` )
+                                                                                     
+             det 1 − Frob t | Hét
+                                                    = det (1 − Frob t | V` (J)) ,
+                                                    4
+where V` (J) = T` (J) ⊗Z` Q` , and where T` (J) is the `-adic Tate module of J. By the Weil
+conjectures the polynomials above all have integer coefficients. By taking ` = 2, we further
+have
+                    det (1 − Frob t | V2 (J)) ≡ det (1 − Frob t | J[2]) (mod 2).
+   As before, consider the F2 -vector space W2 := F22g+2 whose standard basis is indexed by W
+and which is acted on by the Fq -Frobenius endomorphism Frob. By assumption, the action
+of Frob on W2 can be represented by a block-diagonal matrix with r blocks, whose ith block
+(of order di ) is a cyclic permutation of basis vectors. Since the characteristic polynomial of
+a cyclic permutation of order n is tn − 1, it follows that
+                                                     Y r
+                                     χ(Frob, W2 ) =      (tdi − 1).
+                                                      i=1
+Furthermore, let W1 be the codimension-one subspace of vectors with an even number of
+non-zero entries. Then W1 is stable under Frob. Moreover, Frob acts invertibly on W1 and
+hence also on the one-dimensional quotient W3 := W2 /W1 , so that χ(Frob, W3 ) = t − 1.
+Applying Lemma 2.3 to the short exact sequence 0 → W1 → W2 → W2 /W1 → 0 yields
+                                              Qr
+                                                    (tdi − 1)
+                              χ(Frob, W1 ) = i=1                 .
+                                                   t−1
+Now let W4 be the one-dimensional subspace of h(1, 1, . . . , 1)i ⊆ W1 and define W5 := W1 /W4 .
+Similarly, W4 is stable under Frob with χ(Frob, W4 ) = t − 1 since Frob acts invertibly.
+Applying Lemma 2.3 to the short exact sequence 0 → W4 → W1 → W5 → 0, we find
+                                              Qr
+                                                    (tdi − 1)
+                              χ(Frob, W5 ) = i=1                 .
+                                                 (t − 1)2
+Since, by Lemma 2.2, Frob acts on W5 as it does on J[2], the result follows.                 
+Remark 2.6. It is possible to prove a congruence modulo 2 similar to (2.5) in Proposition 2.4
+also when the finite field Fq is allowed to have characteristic 2. In this case, Frobenius acts
+on Weierstrass points as it does on the étale part of J[2]. Since we require odd characteristic
+throughout the rest of the paper, notably in Theorem 3.1, we do not pursue this further.
+Definition 2.7. We call any polynomial of the form (2.5) an admissible Weil polynomial
+modulo 2. Note that the notion of admissibility is independent of q.
+  By applying Proposition 2.4 to all possible partitions of 8 we obtain our main theorem.
+Theorem 2.8. Let q be an odd prime power. The isogeny classes of three-dimensional
+abelian varieties corresponding to Weil polynomials of the form
+                         t6 + a1 t5 + a2 t4 + a3 t3 + qa2 t2 + q 2 a1 t + q 3
+with a2 ≡ 0 (mod 2) and a3 ≡ 1 (mod 2) do not contain the Jacobian of a hyperelliptic
+curve over Fq .
+                      twenty-two partitions {di } of 2g+2 = 8, we compute the corresponding
+Proof. For each of theQ
+polynomial (t − 1)−2 ri=1 (tdi − 1). By Proposition 2.4, these are all of the admissible Weil
+polynomials modulo 2 for Jacobians of hyperelliptic curves of genus three. In Table 2.9,
+we tabulate the coefficients (a1 , a2 , a3 ) of the resulting Weil polynomials modulo 2 with the
+corresponding partitions {di }.                                                               
+                                                  5
+  Coefficients (a1 , a2 , a3 ) (mod 2)    Partition of 8
+               (0, 1, 1)                  {3, 5}
+               (1, 1, 0)                  {1, 1, 1, 1, 1, 3}, {1, 1, 1, 2, 3}, {1, 2, 2, 3}, {1, 3, 4}
+               (1, 0, 0)                  {1, 1, 1, 5}, {1, 2, 5}
+               (0, 0, 0)                  {1, 1, 3, 3}, {1, 1, 6}, {2, 3, 3}, {2, 6}
+               (0, 1, 0)                  {1, 1, 1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1, 2}, {1, 1, 1, 1, 2, 2},
+                                          {1, 1, 1, 1, 4}, {1, 1, 2, 2, 2}, {1, 1, 2, 4},
+                                          {2, 2, 2, 2}, {2, 2, 4}, {4, 4}, {8}
+                 (1, 1, 1)                {1, 7}
+
+    Table 2.9. Weil coefficients modulo 2 and corresponding partitions for threefolds.
+
+   Although Theorem 2.8 only considers the case of three-dimensional abelian varieties,
+Proposition 2.4 applies much more generally. Indeed, for any g ≥ 1, we can produce a
+list of admissible Weil polynomials modulo 2 for Jacobians of hyperelliptic curves of genus g,
+independent of q. The following result counts the number of admissible polynomials in terms
+of partitions.
+Proposition 2.10. The number of admissible Weil polynomials modulo 2 for Jacobians of
+hyperelliptic curves of genus g over finite fields of odd characteristic is equal to Q(2g +2), the
+number of partitions of 2g + 2 into distinct parts, or equivalently, the number of partitions
+of 2g + 2 into odd parts.
+Proof. It is well-known that the number of partitions of 2g + 2 into distinct parts is equal
+to the number of partitions of 2g + 2 into odd parts; see [NZM91, Theorem 10.2]. For the
+remainder of this proof, our perspective will focus on partitions into distinct parts.
+   Proposition 2.4 shows how to compute admissible Weil polynomials modulo 2 using parti-
+tions, although many different partitions can correspond to a single admissible polynomial.
+For the purposes of this proof, we will call two partitions {d1 , . . . , dr } and {e1 , . . . , es } of an
+integer n equivalent if
+                            Yr             Y s
+                                 di
+                               (t − 1) ≡       (tej − 1) (mod 2).
+                                i=1              j=1
+
+Using Equation (2.5), it suffices to prove that every equivalence class of partitions of 2g + 2
+contains precisely one partition with distinct parts.
+   Observe that every partition of 2g + 2 is equivalent to a partition with distinct parts.
+Indeed, if {d1 , . . . , dr+1 } is any partition of 2g + 2 where dr = dr+1 , then we can construct
+another partition {d1 , . . . , dr−1 , d0r } with d0r = 2dr . These two partitions are equivalent since
+t2dr − 1 ≡ (tdr − 1)2 mod 2. Thus by induction on the number of equal parts, we conclude
+that every admissible Weil polynomial modulo 2 arises as a partition of 2g + 2 into distinct
+parts.
+   Now suppose that {d1 , . . . , dr } and {e1 , . . . , es } are two equivalent partitions of 2g + 2
+into distinct parts. Without loss of generality, we order the parts so that d1 and e1 are the
+smallest parts of their respective partitions. After expanding the polynomials above, we see
+that the non-constant monomials of smallest degree are td1 and te1 , respectively. This implies
+that d1 = e1 , hence {d2 , . . . , dr } and {e2 , . . . , es } are equivalent partitions of 2g + 2 − d1 .
+                                                       6
+Thus by induction on r, we conclude that two equivalent partitions of 2g + 2 into distinct
+parts are equal.                                                                        
+Remark 2.11. In contrast with Remark 2.1, every admissible Weil polynomial mod 2 arises as
+the reduction mod 2 of a Weil polynomial for a hyperelliptic curve over Fq , for each q: Since
+there is at least one irreducible polynomial of every degree, we can construct a hyperelliptic
+curve ramified at points of degree di , where {di } is the partition of 2g + 2 into distinct parts.
+  In Table 2.12, we tabulate the number of admissible and inadmissible Weil polynomials
+modulo 2 for Jacobians of hyperelliptic curves of genus g ≤ 7, i.e., the numbers Q(2g + 2)
+and 2g − Q(2g + 2).
+
+                     g  1       2      3      4      5      6      7
+                        2       4      6     10     15     22     32
+          Q(2g + 2)
+                    100.00% 100.00% 75.00% 62.50% 46.88% 34.38% 25.00%
+                        0       0      2      6     17     42     96
+     2g − Q(2g + 2)
+                     0.00%   0.00% 25.00% 37.50% 53.12% 65.62% 75.00%
+
+Table 2.12. The number of admissible and inadmissible Weil polynomials modulo 2 for
+hyperelliptic curves of small genus.
+
+
+                                           3. Asymptotics
+   The results in the previous section show that an isogeny class cannot contain a hyperelliptic
+Jacobian if the coefficients of the corresponding Weil polynomial satisfy a certain parity
+condition. Therefore, it is natural to ask how many Weil polynomials satisfy any given
+parity condition, or more generally, how many Weil polynomials are congruent to a given
+fixed polynomial of the correct form modulo an integer m. The following theorem answers
+this question asymptotically for abelian varieties of fixed dimension.
+Theorem 3.1. Let g ≥ 2 and m be fixed integers, and let f (t) ∈ Z[t] be a fixed polynomial
+of the form
+        f (t) = t2g + a1 t2g−1 + · · · + ag−1 tg+1 + ag tg + ag−1 qtg−1 + · · · + a1 q g−1 t + q g .
+For a prime power q coprime to m, write ef,m (q, g) for the proportion of isogeny classes of g-
+dimensional abelian varieties over Fq whose Weil polynomial is congruent to f (x) modulo m.
+Then
+                                                        1
+                                      lim ef,m (q, g) = g ,
+                                     q→∞               m
+where the limit is taken over all prime powers q coprime to m.
+Proof. This is essentially a theorem of Holden [Hol04, Theorem 5], although we present a
+slightly more general statement here. Specifically, Holden’s theorem only considers the case
+when m = ` is a prime, and the limit is taken over q = pr for a single fixed prime p.
+However, the more general version of the theorem presented above is obtained immediately
+from Holden’s methods, as follows. Denote by I(q, g) the number of isogeny classes of g-
+dimensional abelian varieties over Fq and write If,m (q, g) for the number of such isogeny
+classes whose Weil polynomial is congruent to f (x) modulo m. With this notation we
+                                                     7
+                           I   (q,g)
+may write ef,m (q, g) = f,mI(q,g)
+                                  . Using lattices, DiPippo and Howe obtained upper and
+lower bounds for I(q, g); see [DH98, Theorem 1.2] and [DH00]. Holden employed analogous
+techniques to obtain similar bounds for If,m (q, g); see [Hol04, Proposition 2.2]. Using these
+bounds, as in the proof of [Hol04, Theorem 5], we find
+             vg r(q)q g(g+1)/4 m−g − 2c(g, m)q g(g+1)/4−1/2 m1−g
+               vg r(q)q g(g+1)/4 + (vg + 3c(g, 1))q g(g+1)/4−1/2
+                               If,m (q, g)
+                           ≤
+                                I(q, g)
+                               vg r(q)q g(g+1)/4 m−g + (vg + 3c(g, 1))q g(g+1)/4−1/2 m1−g
+                           ≤                                                              ,
+                                         vg r(q)q g(g+1)/4 − 2c(g, m)q g(g+1)/4−1/2
+where vg is a constant depending g, and c(g, m) is a constant depending on both g and m,
+and r(q) = ϕ(q)/q, where ϕ denotes Euler totient function. Letting q → ∞, the theorem
+follows.                                                                              
+   Recall that, in light of Theorem 2.8 and Proposition 2.10, we say that the Weil polynomial
+of an isogeny class of g-dimensionalQr abelian   varieties is admissible if it is congruent modulo
+2 to a polynomial of the form i=1 (t − 1)/(t2 − 1) ∈ F2 [t] for some partition 2g + 2 =
+                                           di
+
+d1 + · · · + dr , and is inadmissible otherwise. By combining Theorems 2.8 and 3.1, we obtain
+the following corollary.
+Corollary 3.2. Denote by c(q) the proportion of isogeny classes of abelian threefolds over
+Fq with admissible Weil polynomials. Then
+                                           lim c(q) = 75%,
+                                          q→∞
+
+where the limit is taken over all odd prime powers q.
+  More generally, by combining Theorem 2.8 and Proposition 2.10, we can determine the
+proportion of isogeny classes of g-dimensional abelian varieties over Fq with admissible Weil
+polynomials in terms of the number of partitions of 2g + 2 into distinct parts.
+Theorem 3.3. Let c(q, g) be the proportion of isogeny classes of g-dimensional abelian va-
+rieties over Fq with admissible Weil polynomial. For all g ≥ 2 we have
+                                            Q(2g + 2)
+                                       lim c(q, g) =   ,
+                               q→∞              2g
+as q ranges over odd prime powers, where Q(2g + 2) is the number of partitions of 2g + 2
+into distinct parts.
+Proof. By Proposition 2.10, we know there is a set of polynomials S = {f1 , . . . , fQ(2g+2) }
+such that the Weil polynomial of the Jacobian of a hyperelliptic curve of genus g over any
+finite field of odd characteristic is equivalent modulo 2 to some polynomial in S. Thus, the
+result follows immediately from Theorem 3.1.                                               
+Remark 3.4. For fixed g ≥ 2, the number of isogeny classes of g-dimensional abelian vari-
+eties over Fq and the number of hyperelliptic curves of genus g over Fq are asymptotically
+bounded by q g(g+1)/4 and q 2g−1 , respectively, as q → ∞ ranges over odd prime powers;
+see [DH98, Theorem 1.1], and [Nar09, Table 1, Corollary 3.4]. For g > 6, this means that
+                                                   8
+asymptotically 0% of the isogeny classes of g-dimensional abelian varieties over Fq contain
+a hyperelliptic Jacobian as q → ∞ ranges over odd prime powers. Comparing this real-
+ity to Theorem 3.3, we see that the proportion of isogeny classes of g-dimensional abelian
+varieties that have an admissible Weil polynomial but still do not contain a hyperelliptic
+Jacobian is Q(2g+2)
+                2g
+                    as q → ∞. Notice that this discrepancy gets smaller as g grows. Indeed,
+           33/4
+Q(N ) ∼ 12N 3/4 exp(π N/3) as N → ∞ [FS09, Figure 1.9], so it follows that Q(2g+2)
+                     p
+                                                                                2g
+                                                                                    → 0 as
+g → ∞.
+                                          4. Point counts
+   In Section 2 we determined restrictions modulo 2 for Weil polynomials of hyperelliptic
+Jacobians. These Weil polynomials govern the point counts of the corresponding hyperelliptic
+curve C/Fq over all extensions of Fq . In this section, we determine 2-adic restrictions on the
+point counts of hyperelliptic curves over extensions of Fq by more elementary means. Rather
+than studying the action of Frobenius on J[2], we study its action on the Weierstrass points
+of the curve directly. In particular, this provides an alternative proof of Theorem 2.8.
+4.1. Restrictions on parity of point counts. As before, let q be an odd prime power,
+C/Fq be a hyperelliptic curve of genus g > 1. Recall that we denote the support of the
+ramification divisor by W and we denote by {di } a partition of 2g + 2, corresponding to the
+decomposition of W into Frobenius orbits. We begin with the following observations on the
+point counts of C over extensions of Fq .
+                                                    P
+Lemma 4.1. For each n ≥ 1, we have #W (Fqn ) = i:di |n di .
+Proof. A point of degree d contributes d Fqn -points if d|n, and none otherwise.             
+Lemma 4.2. For each n ≥ 1, we have #C(Fqn ) ≡ #W (Fqn ) (mod 2).
+Proof. The Fqn -points of W are precisely the Fqn -points of C that are fixed by the hyperel-
+liptic involution. Since all other points appear in pairs, it follows that #C(Fqn ) ≡ #W (Fqn )
+(mod 2).                                                                                    
+Corollary 4.3. For each n ≥ 1, we have #C(Fqn ) ≡ #C(Fq2n ) (mod 2).
+Proof. The numbers n and 2n share the same set of odd divisors, therefore by Lemmas 4.1
+and 4.2
+                              X       X
+       #C(Fqn ) ≡ #W (Fqn ) =   di ≡      di = #W (Fq2n ) ≡ #C(Fq2n ) (mod 2).       
+                                i:di |n         i:di |2n
+
+Corollary 4.4. For each n, we have
+                                                X
+                     n · #{i : di = n} ≡              µ(n/d)#C(Fqd )   (mod 2),
+                                                d|n
+
+where µ is the Möbius function.
+Proof. Using Lemma 4.1 we can restate Lemma 4.2 as
+                                  X
+                      #C(Fqn ) ≡      d · #{i : di = d}           (mod 2).
+                                          d|n
+
+The result follows by applying Möbius inversion.                                            
+                                                       9
+Remark 4.5. For C as above, consider the binary sequence
+                                 aC (n) := #C(Fqn )    (mod 2).
+   Lemma 4.2 and Corollary 4.4 imply that aC determines, and is determined by, the numbers
+n · #{i : di = n} (mod 2) for all n. These numbers are encoded in the degree set dC ; they
+tell us the parity of #(i : di = n) when n is odd, and give no information when n is even.
+   More precisely, Lemma 4.2 and Corollary 4.4 give us a dictionary between the sequence
+aC of parities of point counts and the set
+                  {d : d is odd and appears an odd number of times in dC }.
+This is consistent with Proposition 2.10.
+  This is already enough
+                  P      to prove that some sequences of point count parities are inconsistent
+with the identity    di = 2g + 2. For example:
+Lemma 4.6. If the genus of C is 3, then we cannot have #C(Fq ) ≡ 0, #C(Fq3 ) ≡ 1, and
+#C(Fq5 ) ≡ 0 (mod 2).
+Proof. If such a curve C existed, Corollary 4.4 implies that #{di = 1} is even, #{di = 3}
+is odd, and #{di = 5} is even. Thus #{di = 3} = 1 and #{di = 5} = 0, which contradicts
+#{di = 1} being even.                                                                  
+4.2. Restrictions on point counts modulo powers of 2. We have just seen some re-
+strictions on the point counts modulo 2 of hyperelliptic curves. In this section we will obtain
+further restrictions modulo higher powers of 2.
+   Fix an integer m ≥ 1. Let G be the group {±1} × Gal(Fq2m /Fq ) of order 2m+1 . This
+acts on the Fq2m -points of C, where the first factor acts by the hyperelliptic involution and
+the second by field automorphisms. We will study #C(Fq2m ) (mod 2m+1 ) by examining the
+orbits of the action of G.
+Proposition 4.7. If C is a genus g hyperelliptic curve over Fq , then
+                       #C(Fqn ) ≡ 2(q n + 1) − #W (Fqn )     (mod 2a+1 ),
+where n = 2a · m ≥ 1 with m odd.
+Proof. We will count the Fqn -points of C by considering the fibers of the hyperelliptic map
+π: C(Fqn ) → P1 (Fqn ). If x ∈ P1 (Fqn ), then π −1 (x) can be computed by extracting the square
+roots of f (x), where f is a polynomial of degree 2g +1 or 2g +2. Accordingly, π −1 (x) contains
+either zero, one, or two Fqn -points, and a preimage of size one occurs if and only if x ∈ W .
+Further, if n is even and x is defined over Fqn/2 (equivalently, if its degree is not divisible by
+2a ), then the preimage must have size two, since quadratic equations y 2 = f (x) over Fqn/2
+can be solved over Fqn . Thus, the preimage may have size zero only if the degree of x is
+divisible by 2a . In this case, the Galois orbit of x has size divisible by 2a , so if there are
+Fqn -points above x, they occur in an orbit whose size is divisible by 2a+1 . Hence, to count
+modulo 2a+1 , we may assume that all unramified Fqn -points of P1 have exactly two preimages
+defined over Fqn , and subtract the number of Fqn -points of W to obtain the result.            
+  As with Proposition 2.4, this implies that certain sequences of point counts of hyperelliptic
+curves (equivalently, certain Weil polynomials of their Jacobians) cannot be realized.
+                                                10
+Corollary 4.8. Assume that the genus of C is 3. If #C(Fq ) ≡ 1 (mod 2) and #C(Fq3 ) ≡ 0
+(mod 2), then we have #C(Fq2m ) ≡ −1 (mod 2m+1 ) for all m ≥ 1.
+Proof. Since #C(Fq ) is odd, we have that #{di = 1} is odd by Lemma 4.2. Analogously,
+since #{di = 1} is odd and #C(Fq3 ) is even, it follows that #{di = 3} is odd and hence
+must equal
+         Sone. Altogether,
+                            we have dj = 3 for a unique j and dj 0 ∈ {1, 2, 4} for j 0 6= j.
+                                                             m+1
+Hence #     k≥1 W (Fq 2k ) = 5, and so #W (Fq 2 ) ≡ 5 (mod 2     ). The result follows by
+                                               m
+
+                                                          m
+applying Proposition 4.7 to n = 2m , since we have q 2 ≡ 1 (mod 2m+1 ) for q odd.           
+
+4.3. Reproving Theorem 2.8. The results in the previous subsections can be used to
+reprove Theorem 2.8 as follows:
+
+Alternative proof of Theorem 2.8. Suppose that the statement is false, so that there is some
+hyperelliptic curve C of genus three whose Jacobian has the prescribed Weil polynomial. By
+using Newton’s formulae and [Mil86, Theorem 11.1], we can write the point counts #C(Fqk )
+in terms of the coefficients of the Weil polynomial for all k ≥ 1, as follows:
+              #C(Fq ) = q + 1 + a1 ;
+             #C(Fq2 ) = q 2 + 1 − a21 + 2a2 ;
+             #C(Fq3 ) = q 3 + 1 + a31 − 3a1 a2 + 3a3 ;
+             #C(Fq4 ) = q 4 + 1 − a41 + 4a21 a2 − 4a1 a3 − 2a22 + 4qa2 ;
+             #C(Fq5 ) = q 5 + 1 + a51 − 5a31 a2 + 5a1 a22 − 5qa1 a2 − 5a2 a3 + 5q 2 a1 .
+
+We will complete our proof by showing that the restrictions a2 ≡ 0 (mod 2) and a3 ≡ 1
+(mod 2) on the coefficients force the point counts to fall into the impossible cases listed in
+the lemmas above. First consider the case when a1 ≡ 0 (mod 2). Expanding the equations
+above leads to
+                     #C(Fq ) ≡ 0 (mod 2), #C(Fq2 ) ≡ 2 (mod 4),
+                     #C(Fq3 ) ≡ 1      (mod 2), #C(Fq4 ) ≡ 2         (mod 8),
+                     #C(Fq5 ) ≡ 0      (mod 2).
+In particular, Lemma 4.6 applies, and we reach a contradiction.
+  Now assume that a1 ≡ 1 (mod 2). The analogous computation gives
+                      #C(Fq ) ≡ 1      (mod 2), #C(Fq2 ) ≡ 1         (mod 4),
+                     #C(Fq3 ) ≡ 0      (mod 2), #C(Fq4 ) ≡ 5         (mod 8),
+                     #C(Fq5 ) ≡ 0      (mod 2).
+Corollary 4.8 applies, and we again reach a contradiction.                                  
+Remark 4.9. The argument above can be automated, and by iterating over partitions of
+2g + 2, and applying Proposition 4.7, one can rule out Weil polynomials modulo 2, similarly
+to Proposition 2.10. We have verified that the sets of unrealizable Weil polynomials obtained
+by these two different procedures agree up to genus g ≤ 10 by using the Newton identities.
+Indeed, we expect both sets to match for any g, although we are unable to prove it in general.
+                                                  11
+                                  5. Experimental data
+   The main results of this paper were inspired by experimental data, which we include here
+to illustrate the phenomena. By performing an exhaustive search, the number of Jacobians of
+hyperelliptic curves in each isogeny class over Fq (up to isomorphism of principally polarized
+abelian varieties) has been computed for threefolds and prime powers q ≤ 13 that are
+either prime or odd. Similarly, by iterating over the isomorphism classes of smooth plane
+quartic curves, the number of isogeny classes of abelian threefolds which contain the Jacobian
+of a smooth plane quartic curve has been computed for q = 2, 3, and 5. Both searches
+were done by Andrew Sutherland using the techniques developed in [KS08, KS16], and the
+data have been incorporated in the L-functions and Modular Forms Database [LMF19]; see
+www.LMFDB.org/Variety/Abelian/Fq/.
+   By combining these data sets, one can also deduce which isogeny classes of abelian three-
+folds do not contain a Jacobian for q = 2, 3, and 5, see Table 5.1. These data sets, and more
+
+                               Contains Jacobian
+                 q                                            Total
+                     Yes    No    Hyperelliptic Quartic curve
+                     108    107         59           73
+                 2                                              215
+                   50.23% 49.77%     27.44%       33.95%
+                     479    198        297          389
+                 3                                              677
+                   70.75% 29.25%     43.87%       57.46%
+                    2 611   342       1 723        2 471
+                 5                                            2 953
+                   88.42% 11.58%     58.35%       83.68%
+
+         Table 5.1. Types of Jacobians per isogeny classes of abelian threefolds.
+
+precisely the multisets of virtual point counts modulo 2 and 4 that can be extracted from
+this data, provide motivation for Theorem 2.8.
+   In Figure 5.2, we compare the proportion of isogeny classes of abelian threefolds over Fq
+which do not contain a hyperelliptic Jacobian for q ≤ 13 with the proportion of such isogeny
+classes which are ruled out via Theorem 2.8, giving us some insight into the efficiency of
+Theorem 2.8 as q grows. Examples of isogeny classes which do not contain a (hyperelliptic)
+Jacobian but are not ruled out by Theorem 2.8 are given by the following Weil polynomials,
+cf. isogeny classes 3.3.a ab ac and 3.5.ac j aw on the LMFDB [LMF19]:
+                      Z1 (t) = t6 − t4 − 2t3 − 3t2 + 27,
+                      Z2 (t) = t6 − 2t5 + 9t4 − 22t3 + 45t2 − 50t + 125.
+In fact, neither isogeny class contains the Jacobian of any curve. These isogeny classes
+correspond to the row of Table 2.9 with the most partitions.
+   In Table 5.3, we present the number of isogeny classes which are ruled out by Theorem 2.8,
+for 17 ≤ q ≤ 31. The data show that the proportion of isogeny classes ruled out by
+Theorem 2.8 quickly approaches 25%, as expected; see Corollary 3.2. Furthermore, naive
+extrapolation seems to indicate that the proportion of isogeny classes of abelian threefolds
+over Fq which do not contain a hyperelliptic Jacobian approaches 25% from above as q → ∞
+ranges over odd prime powers, while the proportion of the isogeny classes that are ruled out
+                                              12
+                             No hyperelliptic Jacobian      Ruled out by Thm. 2.7
+
+   75.00%
+
+
+
+             56.13%
+
+
+   50.00%
+                          41.65%
+                                                          37.71%
+                                          34.44%
+                                                                        28.95%      27.79%
+
+   25.00%
+
+             24.82%       24.25%          24.87%          24.14%        24.77%      24.90%
+
+
+
+
+    0.00%
+                3            5               7              9              11         13
+
+                                                      q
+
+
+
+                       Figure 5.2. Effectiveness of Theorem 2.8.
+
+via Theorem 2.8 approaches 25% from below. Similarly, in Tables 5.4 and 5.5 we display the
+number of isogeny classes which cannot contain a hyperelliptic Jacobian by Proposition 2.4,
+and as before, we observe proportions which are already very close to the ones attained in
+the q-limit; see Corollary 3.2.
+
+            q                17     19      23      25      27      29      31
+Number of isogeny classes 112 283 156 589 277 517 332 166 333 695 555 843 678 957
+                           27 974 39 034 69 268 82 564 83 350 138 730 169 574
+Inadmissible by Thm. 2.8
+                          24.91% 24.93% 24.96% 24.86% 24.98% 24.96% 24.98%
+
+    Table 5.3. Isogeny classes ruled out by Proposition 2.4 for genus 3 and small q.
+
+
+           q                  3      5       7        9        11         13     q→∞
+Number of isogeny classes  10 963 132 839 705 593 2 232 114 6 718 947 15 477 119
+                            3 856  48 910 262 564 829 189 2 513 570 5 794 772
+ Inadmissible by Prop. 2.4
+                           35.17% 36.82% 37.21% 37.15%       37.41%    37.44% 37.50%
+
+    Table 5.4. Isogeny classes ruled out by Proposition 2.4 for genus 4 and small q.
+                                                 13
+                              q                3        5      q→∞
+                  Number of isogeny classes 267 465 11 902 325
+                                            137 866 6 286 570
+                  Inadmissible by Prop. 2.4
+                                            51.55% 52.82% 53.12%
+
+     Table 5.5. Isogeny classes ruled out by Proposition 2.4 in genus 5 and small q.
+
+  To generate Tables 5.3, 5.4 and 5.5, we enumerated all isogeny classes through their Weil
+polynomials: First, we enumerated Weil polynomials of degree 2g, and then we filtered by
+the Honda–Tate condition on its factors, see [Wat69, Chapter 2], to only keep the ones that
+correspond to an isogeny class of abelian varieties of dimension g. We enumerated Weil
+polynomials using root-unitary1, which implements the techniques introduced in [Ked08].
+
+                                       References
+[DH98]  Stephen A. DiPippo and Everett W. Howe. Real polynomials with all roots on the
+        unit circle and abelian varieties over finite fields. J. Number Theory, 73(2):426–450,
+        1998.
+[DH00] Stephen A. DiPippo and Everett W. Howe. Corrigendum: “Real polynomials with
+        all roots on the unit circle and abelian varieties over finite fields” [J. Number
+        Theory 73 (1998), no. 2, 426–450; MR1657992 (2000c:11101)]. J. Number Theory,
+        83(1):182, 2000.
+[FS09] Philippe Flajolet and Robert Sedgewick. Analytic combinatorics. Cambridge Uni-
+        versity Press, Cambridge, 2009.
+[HNR09] Everett W. Howe, Enric Nart, and Christophe Ritzenthaler. Jacobians in isogeny
+        classes of abelian surfaces over finite fields. Ann. Inst. Fourier (Grenoble),
+        59(1):239–289, 2009.
+[Hol04] Joshua Holden. Abelian varieties over finite fields with a specified characteristic
+        polynomial modulo l. J. Théor. Nombres Bordeaux, 16(1):173–178, 2004.
+[Ked08] Kiran S. Kedlaya. Search techniques for root-unitary polynomials. In Computa-
+        tional arithmetic geometry, volume 463 of Contemp. Math., pages 71–81. Amer.
+        Math. Soc., Providence, RI, 2008.
+[KS08] Kiran S. Kedlaya and Andrew V. Sutherland. Computing L-series of hyperelliptic
+        curves. In Algorithmic number theory, volume 5011 of Lecture Notes in Comput.
+        Sci., pages 312–326. Springer, Berlin, 2008.
+[KS16] Kiran S. Kedlaya and Andrew V. Sutherland. A census of zeta functions of quartic
+        K3 surfaces over F2 . LMS J. Comput. Math., 19(suppl. A):1–11, 2016.
+[LMF19] The LMFDB Collaboration. The L-functions and modular forms database. http:
+        //www.lmfdb.org, 2019. [Online; accessed 30 October 2019].
+[Mil86] J. S. Milne. Jacobian varieties. In Arithmetic geometry (Storrs, Conn., 1984),
+        pages 167–212. Springer, New York, 1986.
+[MN02] Daniel Maisner and Enric Nart. Abelian surfaces over finite fields as Jacobians.
+        Experiment. Math., 11(3):321–337, 2002. With an appendix by Everett W. Howe.
+
+  1https://github.com/kedlaya/root-unitary
+                                              14
+[Mum07] David Mumford. Tata lectures on theta. II. Modern Birkhäuser Classics.
+        Birkhäuser Boston, Inc., Boston, MA, 2007. Jacobian theta functions and dif-
+        ferential equations, With the collaboration of C. Musili, M. Nori, E. Previato, M.
+        Stillman and H. Umemura, Reprint of the 1984 original.
+[Nar09] Enric Nart. Counting hyperelliptic curves. Adv. Math., 221(3):774–787, 2009.
+[NZM91] Ivan Niven, Herbert S. Zuckerman, and Hugh L. Montgomery. An introduction to
+        the theory of numbers. John Wiley & Sons, Inc., New York, fifth edition, 1991.
+[Wat69] William C. Waterhouse. Abelian varieties over finite fields. Ann. Sci. École Norm.
+        Sup. (4), 2:521–560, 1969.
+  Department of Mathematics, Massachusetts Institute of Technology, Cambridge, MA
+02139, USA
+  Email address: edgarc@mit.edu
+  URL: https://edgarcosta.org
+
+  Department of Mathematics, University of Illinois at Urbana-Champaign, Urbana, IL,
+61801, USA
+  Email address: donepud2@illinois.edu
+  URL: https://faculty.math.illinois.edu/~donepud2/
+
+  Department of Mathematics, University of California — Berkeley, Berkeley, CA 94720,
+USA
+  Email address: fernando@berkeley.edu
+  URL: https://math.berkeley.edu/~fernando/
+
+  Mathematical Institute, Utrecht University, 3508 TA Utrecht, the Netherlands
+  Email address: V.Z.Karemaker@uu.nl
+  URL: http://www.staff.science.uu.nl/~karem001/
+
+  Department of Mathematics, The Pennsylvania State University, University Park, PA
+16802, USA
+  Email address: cks5320@psu.edu
+  URL: http://personal.psu.edu/cks5320/
+
+  Department of Mathematics, University of Wisconsin-Eau Claire, Eau Claire, WI 54701,
+USA
+  Email address: westmr@uwec.edu
+  URL: https://people.uwec.edu/westmr/
+
+
+
+
+                                            15
+

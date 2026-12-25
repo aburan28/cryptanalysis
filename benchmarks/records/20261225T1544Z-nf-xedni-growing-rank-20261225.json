@@ -1,0 +1,135 @@
+{
+  "branch": "research/prime-nf-xedni-growing-rank-20261225",
+  "closed_utc": "2026-12-25T15:47:35+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_nf_xedni_growing_rank_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/prime_field_nf_xedni_growing_rank_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T15:44:39+00:00",
+      "wall_s": 18.193
+    }
+  ],
+  "commit": "2894975d2853b7f0311a455876e02b006f20d3da",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T15:44:39+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_nf_xedni_growing_rank_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1544Z-nf-xedni-growing-rank-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 80,
+      "name": "panel1_planted_detection_rate",
+      "note": "80/80 planted dependent E(K) m=3,4 positive controls recovered across Q(sqrt(-1)), Q(sqrt(-3)), Q(sqrt(2)), Q(2^{1/3}) (f=1,2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3200,
+      "name": "panel1_min_rel_slope_over_f",
+      "note": "Minimum ratio slope(h_K vs log p)/f across 8 (K, f) strata (range 0.9613..1.0121 vs Minkowski 1.0; blind global hits 0/1280)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.96132
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 30,
+      "name": "panel2_planted_detection_rate",
+      "note": "30/30 planted rank-deficient r=9,10,12 E'(Q) controls recovered with exact max|n_i|<=2 and 30/30 cubic rank drop",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 768,
+      "name": "panel2_min_xedni_vs_rho_ops30",
+      "note": "Minimum E2E ops30 ratio of fresh/reused-mask Xedni over cold W=16 Pollard rho across 8b..14b x r=6..12 (range 1.36x..15.60x; 256/256 rho solves, 0 A/A drift)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.359629
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 128,
+      "name": "panel2_r9_mean_rho_t3",
+      "note": "Preregistered unimodular T3 basis height ratio at r=9 (down from 4.5131 raw tangent-origin, well below Round 7 4.94 threshold)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.504314
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 31,
+      "name": "panel3_s32_cubic_overdet",
+      "note": "Plane-cubic linear-fit overdetermination s-9=23 (Weierstrass s-5=27) at 256-bit Silverman-Suzuki rank s=32 (R_min=46.73, Petsche gap>=2.75e13)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 23.0
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 46224,
+      "path": "research/prime_field_nf_xedni_growing_rank_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/34/3403efc9007486b1c64f91289e38616790eb325ac5c51e0e90c8bdb020ffbbfc",
+      "sha256": "3403efc9007486b1c64f91289e38616790eb325ac5c51e0e90c8bdb020ffbbfc",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_nf_xedni_growing_rank_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_nf_xedni_growing_rank_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "nf-xedni-growing-rank-20261225",
+  "status": "measured",
+  "summary": "NF-XEDNI-GROWING-RANK-20261225: Panel 1 3200 LLL lifts (rel/f 0.9613..1.0121, planted 80/80, blind glob 0/1280, max z=-0.01); Panel 2 768 trials (planted 30/30, blind r=10,12 cubic fits 0/256, r=9 rho 4.51->T3 1.50, rho 256/256 0 drift, xedni/rho 1.36x..15.60x); Panel 3 256b r=2..32 (s=32 27W/23C overdet, R_min=46.73, Petsche gap>=2.75e13); runtime 18.176s; Otto audit --reverify exit 0; Lean 4 40 theorems 0 sorry [pcc:unverified]",
+  "validation": null
+}
