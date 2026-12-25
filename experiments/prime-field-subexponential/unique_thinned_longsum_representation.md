@@ -1261,6 +1261,44 @@ rank-generating calculation; evaluating the displayed sum by
 enumeration retains `p^(g+o(1))` work. It applies to regular
 hyperelliptic and non-hyperelliptic curves alike. [pcc:unverified]
 
+Riemann--Roch confines **all** rank deviations from the uniform
+rank-`r` matroid to a narrow cardinality band. For any row subset
+`A` of size `s<=m-2g+1`, the line bundle `L(-A)` has degree at
+least `2g-1`, so `h^0(L(-A))=r-s` and `rank(E_A)=s`. For
+`s>=m+1`, its degree is negative, so `rank(E_A)=r`. Therefore
+only the `2g-1` sizes
+
+`m-2g+2 <= s <= m`
+
+can differ from `rank(E_A)=min(s,r)`. This fixed-width correction
+is a concrete target for a curve-adapted rank-generating algorithm,
+but each layer near `s=m` still contains `p^(g+o(1))` subsets in
+the polylogarithmic schedule. [pcc:unverified]
+
+The outer adjacent layer already shows the cost of a naive
+partial-divisor search. Take `s=m-1`. A nonzero kernel section has
+a residual degree-one divisor, hence a unique rational curve point
+`R`; conversely, each equality between the target class and an
+`(m-1)`-subset plus a rational point gives that section. For any
+fixed distinct base of size `K` and uniform target, the expected
+number of such partial pairs `(A,R)` is exactly
+
+`binom(K,m-1)*#C(F_p)/N`.
+
+Each full `m`-subset witness gives exactly `m` extendable partial
+pairs, so the expected fraction of partial pairs whose residual
+point is an unused base point, under incidence-weighted sampling,
+is exactly
+
+`m*binom(K,m) / (binom(K,m-1)*#C(F_p))
+ = (K-m+1)/#C(F_p) = p^(-1+o(1))`.
+
+Thus uniform sampling of partial solutions followed by a base
+membership test needs `p^(1-o(1))` partials for constant success.
+The ratio does not constrain a target-conditioned method that
+selects unusually extendable partials without enumerating them.
+[pcc:unverified]
+
 Two direct birthday-style uses of this matroid identity retain a
 positive exponent. First split `m=a+b` with `a,b=m/2+O(1)` and
 enumerate half-subset row spans. For the polylogarithmic base
