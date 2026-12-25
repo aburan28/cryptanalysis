@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Archive the M31 repeated-label rank comparison and fixed-support checks (Codex, started 2026-12-15, branch codex/m31-repeated-labels-20261215, PR #2943)
 - [x] Publish the [M31 one-witness rank argument and forward census](../research/m31_one_witness_rank_20261215/) (Codex, started 2026-12-15, branch codex/m31-one-witness-rank-20261215, PR #2934)
 - [x] Compare intrinsic P-224 quotient gradients with the marked quartic (Codex, branch codex/p224-gradient-marking) PR #2929
 - [ ] Construct a coordinate-input P-224 signed correspondence using the gradient differential and Tian fibers, including exceptional charts (Codex, started 2026-12-15, branch codex/p224-differential-sign; tracking draft PR #2932) [pcc:unverified]
