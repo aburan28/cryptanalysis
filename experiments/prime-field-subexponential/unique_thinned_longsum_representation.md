@@ -407,6 +407,23 @@ long-sum scale. It is not an inversion lower bound and says nothing
 about non-hyperelliptic models or subset-selective algorithms.
 [pcc:unverified]
 
+An intrinsic, weaker screen does apply to non-hyperelliptic curves as
+well. For any smooth fixed-genus curve with rational `P_0`, effective
+target divisor `D` of degree `g`, and `m>=2g+1`, put
+`L=O_C((m+g)P_0-D)`, of degree `m`. Its complete linear system embeds
+`C` into the projective space of evaluation rows; each candidate
+section defines a hyperplane whose curve intersection is its degree-`m`
+zero divisor. A homogeneous polynomial `Q` of degree `e` on that
+projective space pulls back to a section of `L^e`, of degree `e*m`.
+If it has ambient vanishing order at least `s` at each of `K`
+distinct marked evaluation points and `s*K>e*m`, its pullback must
+vanish identically. Such an all-point low-degree equation therefore
+contains the whole evaluation curve and does not distinguish the
+sampled subset. This does not rule out equations involving candidate
+parameters, selective interpolation, or higher-degree circuits;
+the stronger resultant contradiction above uses the hyperelliptic
+chart. [pcc:unverified]
+
 A different shortcut, solving many small random subbases, also loses the
 witness. In the explicit regime above, a typical thinned base has
 `K=qB=exp(b-O(log L))` points, while `m*b=gL+o(L)`. Conditional on a
