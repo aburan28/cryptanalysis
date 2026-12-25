@@ -482,6 +482,94 @@ class S3Argv(unittest.TestCase):
         with self.assertRaises(SystemExit):
             artifacts.object_key("../../etc/passwd")
 
+    def test_ambiguous_s3_head_uses_conditional_put(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "sample"
+            source.write_bytes(b"x")
+            checksum = base64.b64encode(bytes.fromhex(self.d)).decode()
+            replies = [subprocess.CompletedProcess([], 1, "", "AccessDenied (403)"),
+                       subprocess.CompletedProcess([], 0, json.dumps({"ChecksumSHA256": checksum}), "")]
+            with mock.patch.object(self.r, "_run", side_effect=replies) as run:
+                self.assertTrue(self.r.put(self.d, source, 1))
+                self.assertIn("--if-none-match", run.call_args_list[1].args[0])
+
+
+class ControlFileSafety(unittest.TestCase):
+    def test_manifest_and_gitignore_symlinks_are_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            outside = root / "outside"
+            outside.write_text("unchanged")
+            for name, writer in ((".artifacts.json", lambda d: artifacts.write_manifest(d, {})),
+                                 (".gitignore", lambda d: artifacts.write_gitignore(d, ["sample"]))):
+                link = root / name
+                link.symlink_to(outside)
+                with self.assertRaises(SystemExit):
+                    writer(root)
+                self.assertEqual(outside.read_text(), "unchanged")
+                link.unlink()
+
+
+class GCSRemote(unittest.TestCase):
+    def setUp(self):
+        cfg = artifacts.Config(root=Path("."), remote="gs://bucket/research/store", endpoint=None,
+                               read_url=None, cache=Path("/c"), aws="aws")
+        self.r = artifacts.Remote(cfg)
+        self.d = hashlib.sha256(b"x").hexdigest()
+
+    def test_write_once_arguments_and_prefix(self):
+        self.assertEqual(self.r.gcs_url(self.d),
+                         f"gs://bucket/research/store/sha256/{self.d[:2]}/{self.d}")
+        args = self.r.gcs_put_args(self.d, Path("sample"))
+        self.assertIn("--if-generation-match=0", args)
+        self.assertIn(f"--custom-metadata=sha256={self.d}", args)
+        self.assertEqual(args[-1], self.r.gcs_url(self.d))
+
+    def test_head_rejects_wrong_metadata_and_distinguishes_absence(self):
+        with mock.patch.object(self.r, "_run", return_value=subprocess.CompletedProcess([], 1, "", "404")):
+            self.assertIsNone(self.r.head(self.d))
+        with mock.patch.object(self.r, "_run", return_value=subprocess.CompletedProcess([], 0,
+                               json.dumps({"size": "1", "custom_fields": {"sha256": "wrong"}}), "")):
+            with self.assertRaises(SystemExit):
+                self.r.head(self.d)
+        with mock.patch.object(self.r, "_run", return_value=subprocess.CompletedProcess([], 1, "", "403")):
+            with self.assertRaises(SystemExit):
+                self.r.head(self.d)
+
+    def test_put_checks_local_bytes_and_remote_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "sample"
+            source.write_bytes(b"x")
+            replies = [subprocess.CompletedProcess([], 1, "", "404"),
+                       subprocess.CompletedProcess([], 0, "", ""),
+                       subprocess.CompletedProcess([], 0,
+                                                json.dumps({"size": "1", "custom_fields": {"sha256": self.d}}), "")]
+            with mock.patch.object(self.r, "_run", side_effect=replies) as run:
+                self.assertTrue(self.r.put(self.d, source, 1))
+                self.assertEqual(run.call_count, 3)
+            source.write_bytes(b"y")
+            with mock.patch.object(self.r, "head", return_value=None):
+                with self.assertRaises(SystemExit):
+                    self.r.put(self.d, source, 1)
+
+    def test_manifest_store_routes_independently_of_push_override(self):
+        cfg = artifacts.Config(root=Path("."), remote="gs://bucket/research/store", endpoint=None,
+                               read_url=None, cache=Path("/c"), aws="aws",
+                               default_remote="s3://legacy/store", gcs_remote="gs://bucket/research/store")
+        self.assertEqual(artifacts.remote_for_entry(cfg, {"sha256": self.d}).kind, "s3")
+        self.assertEqual(artifacts.remote_for_entry(cfg, {"sha256": self.d, "store": "gcs"}).kind, "gcs")
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            artifacts.write_manifest(d, {"sample": {"sha256": self.d, "bytes": 1, "store": "gcs"}})
+            self.assertEqual(artifacts.read_manifest(d)["sample"]["store"], "gcs")
+
+    def test_gcs_remote_can_be_supplied_for_older_branches(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {
+                "ARTIFACTS_REMOTE": "gs://bucket/research/store",
+                "ARTIFACTS_GCS_REMOTE": "gs://bucket/research/store"}):
+            cfg = artifacts.Config.load(Path(tmp))
+            self.assertEqual(cfg.gcs_remote, cfg.remote)
+
 
 class WorkflowPaths(unittest.TestCase):
     def test_unrelated_sibling_does_not_pull_whole_archive(self):

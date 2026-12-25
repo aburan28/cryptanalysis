@@ -1,6 +1,7 @@
 {
   "schema": "artifacts.config/v1",
   "remote": "s3://setec-astronomy-artifacts/store",
+  "gcs_remote": "gs://setec-astronomy/cryptanalysis-artifacts/store",
   "policy": {
     "keep": [
       "pcc/ledger.jsonl",

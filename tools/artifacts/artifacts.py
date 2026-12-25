@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep data files out of Git: bytes in S3, a small manifest in the repository.
+"""Keep data files out of Git: bytes in S3 or GCS, a small manifest in Git.
 
 A data file (run output, relation table, raw log, compressed archive, ...)
 lives in object storage under its SHA-256. The directory that holds it keeps
@@ -10,8 +10,8 @@ paths it reads; every download is hashed against the manifest before it is
 placed.
 
 The object layout is the one `crypto store` uses (`<prefix>/sha256/ab/<hex>`,
-write-once, checksum-verified), in the same bucket, so the three research
-repositories and `crypto store` share objects and a local cache.
+write-once, checksum-verified). Repositories configured for the same remote
+share objects and a local cache.
 
     artifacts.py status
     artifacts.py plan [PATH ...]            tracked files the policy would move
@@ -41,10 +41,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 import urllib.error
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 MANIFEST = ".artifacts.json"
@@ -113,6 +114,9 @@ class Config:
     read_url: str | None
     cache: Path
     aws: str
+    gcloud: str = "gcloud"
+    default_remote: str = ""
+    gcs_remote: str = ""
     policy: dict = field(default_factory=dict)
 
     @classmethod
@@ -135,6 +139,9 @@ class Config:
             read_url=env.get("ARTIFACTS_READ_URL") or raw.get("read_url"),
             cache=Path(cache),
             aws=env.get("ARTIFACTS_AWS", "aws"),
+            gcloud=env.get("ARTIFACTS_GCLOUD", "gcloud"),
+            default_remote=raw.get("remote") or env.get("ARTIFACTS_REMOTE", ""),
+            gcs_remote=env.get("ARTIFACTS_GCS_REMOTE") or raw.get("gcs_remote", ""),
             policy=policy,
         )
 
@@ -220,22 +227,29 @@ def read_manifest(d: Path) -> dict[str, dict]:
                 or not isinstance(entry.get("sha256"), str)
                 or len(entry["sha256"]) != 64
                 or any(c not in "0123456789abcdef" for c in entry["sha256"])
-                or type(entry.get("bytes")) is not int or entry["bytes"] < 0):
+                or type(entry.get("bytes")) is not int or entry["bytes"] < 0
+                or entry.get("store") not in (None, "gcs")):
             die(f"{p}: invalid manifest entry {name!r}")
     return files
 
 
 def write_manifest(d: Path, files: dict[str, dict]) -> None:
+    p = d / MANIFEST
+    if p.is_symlink():
+        die(f"{p}: refusing symbolic link for artifact control file")
     # One entry per line, sorted: concurrent PRs adding files in one
     # directory merge cleanly, and a diff shows exactly which file changed.
     lines = [f'{{\n "schema": "{MANIFEST_SCHEMA}",\n "files": {{']
     items = sorted(files.items())
     for i, (name, e) in enumerate(items):
         comma = "," if i + 1 < len(items) else ""
-        entry = json.dumps({"sha256": e["sha256"], "bytes": e["bytes"]})
+        entry = {"sha256": e["sha256"], "bytes": e["bytes"]}
+        if e.get("store") == "gcs":
+            entry["store"] = "gcs"
+        entry = json.dumps(entry)
         lines.append(f"  {json.dumps(name)}: {entry}{comma}")
     lines.append(" }\n}\n")
-    (d / MANIFEST).write_text("\n".join(lines))
+    p.write_text("\n".join(lines))
 
 
 def gitignore_escape(name: str) -> str:
@@ -247,6 +261,8 @@ def gitignore_escape(name: str) -> str:
 
 def write_gitignore(d: Path, names: list[str]) -> None:
     p = d / ".gitignore"
+    if p.is_symlink():
+        die(f"{p}: refusing symbolic link for artifact control file")
     text = read_text_or_index(p) or ""
     if BEGIN in text:
         head, rest = text.split(BEGIN, 1)
@@ -254,6 +270,8 @@ def write_gitignore(d: Path, names: list[str]) -> None:
         text = head.rstrip("\n") + ("\n" if head.strip() else "") + tail.lstrip("\n")
     block = [BEGIN, "!.artifacts.json", *[gitignore_escape(n) for n in sorted(names)], END]
     text = (text.rstrip("\n") + "\n" if text.strip() else "") + "\n".join(block) + "\n"
+    if p.is_symlink():
+        die(f"{p}: refusing symbolic link for artifact control file")
     p.write_text(text)
 
 
@@ -315,11 +333,16 @@ def object_key(digest: str) -> str:
 
 
 class Remote:
+    HEAD_FORBIDDEN = object()
     def __init__(self, cfg: Config):
         self.cfg = cfg
         r = cfg.remote
         if r.startswith("s3://"):
             self.kind = "s3"
+            bucket, _, prefix = r[5:].partition("/")
+            self.bucket, self.prefix = bucket, prefix.strip("/")
+        elif r.startswith("gs://"):
+            self.kind = "gcs"
             bucket, _, prefix = r[5:].partition("/")
             self.bucket, self.prefix = bucket, prefix.strip("/")
         elif r.startswith("file://"):
@@ -332,7 +355,7 @@ class Remote:
 
     def key(self, digest: str) -> str:
         k = object_key(digest)
-        return f"{self.prefix}/{k}" if self.kind == "s3" and self.prefix else k
+        return f"{self.prefix}/{k}" if self.kind in ("s3", "gcs") and self.prefix else k
 
     def describe(self) -> str:
         return self.cfg.remote or f"{self.cfg.read_url} (read-only)"
@@ -341,6 +364,22 @@ class Remote:
     def _aws(self, *args: str) -> list[str]:
         extra = ["--endpoint-url", self.cfg.endpoint] if self.cfg.endpoint else []
         return [self.cfg.aws, *args, *extra]
+
+    def _gcloud(self, *args: str) -> list[str]:
+        return [self.cfg.gcloud, "--quiet", "storage", *args]
+
+    def gcs_url(self, digest: str) -> str:
+        return f"gs://{self.bucket}/{self.key(digest)}"
+
+    def gcs_head_args(self, digest: str) -> list[str]:
+        return self._gcloud("objects", "describe", self.gcs_url(digest), "--format=json")
+
+    def gcs_put_args(self, digest: str, src: Path) -> list[str]:
+        return self._gcloud("cp", "--if-generation-match=0",
+                            f"--custom-metadata=sha256={digest}", str(src), self.gcs_url(digest))
+
+    def gcs_get_args(self, digest: str, dest: Path) -> list[str]:
+        return self._gcloud("cp", self.gcs_url(digest), str(dest))
 
     def head_args(self, digest: str) -> list[str]:
         return self._aws("s3api", "head-object", "--bucket", self.bucket, "--key", self.key(digest),
@@ -381,9 +420,9 @@ class Remote:
         try:
             return subprocess.run(argv, capture_output=True, text=True)
         except FileNotFoundError:
-            die(f"`{argv[0]}` not found; install the AWS CLI or set ARTIFACTS_AWS")
+            die(f"`{argv[0]}` not found; install the configured artifact-store CLI")
 
-    def head(self, digest: str) -> int | None:
+    def head(self, digest: str, *, allow_ambiguous_403: bool = False) -> int | None | object:
         """Size of the stored object, or None when absent."""
         if self.kind == "file":
             p = self.dir / object_key(digest)
@@ -401,6 +440,17 @@ class Remote:
                 if e.code in (403, 404):
                     return None
                 raise
+        if self.kind == "gcs":
+            p = self._run(self.gcs_head_args(digest))
+            if p.returncode == 0:
+                meta = json.loads(p.stdout)
+                got = meta.get("custom_fields", {}).get("sha256")
+                if got != digest:
+                    die(f"{self.key(digest)}: GCS sha256 metadata {got!r} does not match its key")
+                return int(meta["size"])
+            if "404" in p.stderr or "not found" in p.stderr.lower():
+                return None
+            die(f"describe {self.key(digest)}: {p.stderr.strip()}")
         p = self._run(self.head_args(digest))
         if p.returncode == 0:
             meta = json.loads(p.stdout)
@@ -410,18 +460,23 @@ class Remote:
             return int(meta["ContentLength"])
         if "Not Found" in p.stderr or "(404)" in p.stderr or "NoSuchKey" in p.stderr:
             return None
+        if allow_ambiguous_403 and ("403" in p.stderr or "AccessDenied" in p.stderr):
+            # An absent key without ListBucket and denied access are ambiguous.
+            # Only an atomic conditional write may resolve that ambiguity.
+            return self.HEAD_FORBIDDEN
         hint = " (S3 answers 403 for an absent key without s3:ListBucket)" if "403" in p.stderr else ""
         die(f"head-object {self.key(digest)}: {p.stderr.strip()}{hint}")
 
     def put(self, digest: str, src: Path, size: int) -> bool:
         """Store the object unless present. Returns True when bytes were sent."""
-        have = self.head(digest)
-        if have is not None:
+        single_s3_put = self.kind == "s3" and size <= SINGLE_PUT_MAX
+        have = self.head(digest, allow_ambiguous_403=single_s3_put)
+        if have is not None and have is not self.HEAD_FORBIDDEN:
             if have != size:
                 die(f"{self.key(digest)}: remote holds {have} bytes, expected {size}")
             return False
         if self.kind == "http":
-            die("the https remote is read-only; pushing needs s3:// or file://")
+            die("the https remote is read-only; pushing needs s3://, gs:// or file://")
         if self.kind == "file":
             dest = self.dir / object_key(digest)
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -444,12 +499,34 @@ class Remote:
                 return True
             finally:
                 tmp.unlink(missing_ok=True)
+        if self.kind == "gcs":
+            if src.stat().st_size != size or sha256_file(src) != digest:
+                die(f"{self.key(digest)}: source changed before publication; refused")
+            p = self._run(self.gcs_put_args(digest, src))
+            if p.returncode != 0:
+                if "412" in p.stderr or "Precondition" in p.stderr:
+                    if self.head(digest) == size:
+                        return False
+                die(f"upload {self.key(digest)}: {p.stderr.strip()}")
+            if self.head(digest) != size:
+                die(f"{self.key(digest)}: GCS upload did not publish the expected object")
+            return True
         argv = self.put_multipart_args(digest, src) if size > SINGLE_PUT_MAX else self.put_args(digest, src)
-        p = self._run(argv)
+        for attempt in range(3):
+            p = self._run(argv)
+            if (single_s3_put and p.returncode != 0 and attempt < 2 and
+                    ("ConditionalRequestConflict" in p.stderr or "(409)" in p.stderr)):
+                time.sleep(0.25 * (attempt + 1))
+                continue
+            break
         if p.returncode != 0:
-            if "PreconditionFailed" in p.stderr or "ConditionalRequestConflict" in p.stderr:
-                if self.head(digest) == size:  # a concurrent writer stored the same bytes
-                    return False
+            if single_s3_put and ("PreconditionFailed" in p.stderr or "(412)" in p.stderr):
+                with tempfile.TemporaryDirectory() as tmp:
+                    downloaded = Path(tmp) / "existing"
+                    self.get(digest, downloaded)
+                    if downloaded.stat().st_size != size or sha256_file(downloaded) != digest:
+                        die(f"{self.key(digest)}: existing object differs from expected bytes; refused")
+                return False
             die(f"upload {self.key(digest)}: {p.stderr.strip()}")
         if size <= SINGLE_PUT_MAX:
             want = base64.b64encode(bytes.fromhex(digest)).decode()
@@ -474,10 +551,25 @@ class Remote:
             except urllib.error.URLError:
                 if self.kind == "http":
                     raise
+        if self.kind == "gcs":
+            p = self._run(self.gcs_get_args(digest, dest))
+            if p.returncode != 0:
+                dest.unlink(missing_ok=True)
+                die(f"download {self.key(digest)} from {self.describe()}: {p.stderr.strip()}")
+            return
         p = self._run(self.get_args(digest, dest))
         if p.returncode != 0:
             dest.unlink(missing_ok=True)
             die(self.download_error(digest, p.stderr))
+
+
+def remote_for_entry(cfg: Config, entry: dict) -> Remote:
+    """Route a manifest entry to its configured store, ignoring push overrides."""
+    if entry.get("store") == "gcs":
+        if not cfg.gcs_remote.startswith("gs://"):
+            die("GCS manifest entry requires gcs_remote in .artifacts/config.json")
+        return Remote(replace(cfg, remote=cfg.gcs_remote, read_url=None))
+    return Remote(replace(cfg, remote=cfg.default_remote or cfg.remote))
 
 
 # ---------------------------------------------------------------------------
@@ -654,6 +746,8 @@ def cmd_push(cfg: Config, args) -> int:
     # resolve a merge by deleting its base/ours/theirs stages.
     if git(cfg.root, "ls-files", "--unmerged", "-z"):
         die("unresolved Git index conflicts; resolve them before offloading")
+    if cfg.remote.startswith("gs://") and cfg.remote != cfg.gcs_remote:
+        die("GCS push remote must match configured gcs_remote")
     remote = None if args.dry_run else Remote(cfg)
     targets: list[tuple[str, int]] = []
     for raw in args.paths:
@@ -678,6 +772,12 @@ def cmd_push(cfg: Config, args) -> int:
             print(f"{s:>14,}  {f}")
         print(f"\n{len(targets)} files, {sum(s for _, s in targets) / 1e6:,.1f} MB (dry run)", file=sys.stderr)
         return 0
+
+    for d in {(cfg.root / f).parent for f, _ in targets}:
+        for name in (MANIFEST, ".gitignore"):
+            p = d / name
+            if p.is_symlink():
+                die(f"{p}: refusing symbolic link for artifact control file")
 
     def one(item: tuple[str, int]) -> tuple[str, str, int, bool]:
         f, size = item
@@ -710,7 +810,10 @@ def cmd_push(cfg: Config, args) -> int:
     by_dir: dict[Path, dict[str, dict]] = {}
     for f, digest, size, _ in done:
         d = (cfg.root / f).parent
-        by_dir.setdefault(d, read_manifest(d))[Path(f).name] = {"sha256": digest, "bytes": size}
+        entry = {"sha256": digest, "bytes": size}
+        if cfg.remote.startswith("gs://"):
+            entry["store"] = "gcs"
+        by_dir.setdefault(d, read_manifest(d))[Path(f).name] = entry
     for d, files in by_dir.items():
         d.mkdir(parents=True, exist_ok=True)
         write_manifest(d, files)
@@ -755,18 +858,17 @@ def cmd_pull(cfg: Config, args) -> int:
     if not todo:
         print(f"{len(items)} files already present", file=sys.stderr)
         return 0
-    # Temporary S3-free default while the configured bucket is disabled.
-    # File/HTTP remotes retain their normal behavior. Explicit remote reads
-    # remain available once the owner restores or replaces the store.
+    # Historical S3 entries use verified Git recovery by default while the
+    # configured bucket is disabled. GCS entries read their recorded store.
     source = getattr(args, "source", "auto")
-    from_git = source == "git" or (source == "auto" and cfg.remote.startswith("s3://"))
-    remote = None if from_git else Remote(cfg)
-    if from_git:
-        print("using verified cache, Git recovery bundles and full Git history; no S3 reads", file=sys.stderr)
+    if source == "auto" and any(e.get("store") != "gcs" for _, e in todo):
+        print("historical S3 entries use verified cache and Git recovery by default", file=sys.stderr)
 
     def one(item):
         f, e = item
-        reader = GitHistory(cfg, f, e["bytes"]) if from_git else remote
+        from_git = source == "git" or (source == "auto" and e.get("store") != "gcs"
+                                         and (cfg.default_remote or cfg.remote).startswith("s3://"))
+        reader = GitHistory(cfg, f, e["bytes"]) if from_git else remote_for_entry(cfg, e)
         c = ensure_cached(cfg, reader, e["sha256"], e["bytes"])
         place_copy(c, f)
 
@@ -779,11 +881,11 @@ def cmd_pull(cfg: Config, args) -> int:
 
 def cmd_verify(cfg: Config, args) -> int:
     items = selected(cfg.root, [Path(p) for p in args.paths])
-    remote = Remote(cfg) if args.remote else None
     bad = missing = 0
     for d, name, e in items:
         f = d / name
-        if remote is not None:
+        if args.remote:
+            remote = remote_for_entry(cfg, e)
             have = remote.head(e["sha256"])
             if have != e["bytes"]:
                 print(f"REMOTE {'absent' if have is None else f'{have} bytes'}  {rel(cfg.root, f)}")
