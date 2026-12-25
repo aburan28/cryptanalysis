@@ -1105,6 +1105,28 @@ ratio, and second-moment conclusion is unchanged. The true `N`
 remains in the probability analysis, while setup uses only `p`
 and fixed `g`. [pcc:unverified]
 
+Abundant supply does not remove the **opaque-group target-search
+barrier**. In the case where `J(F_p)` itself has prime order `N`,
+give it a known generator `G`, choose an independent uniform target
+`T=[d]G`, and
+even reveal the discrete logs of every sampled base point to the
+solver. In the generic-group model, each element it can form is
+`[a]T+[b]G` for known scalars `a,b`. Two distinct such formal
+expressions with different `a` coefficients agree for exactly one
+value of uniform `d`; equal `a` with different `b` never agree.
+Until a target-dependent equality occurs, random opaque encodings
+reveal no information about `d`. With `K+Q` initial and computed
+forms, at most `O((K+Q)^2)` pairs can trigger such an equality;
+an untested output subset succeeds with probability `O(1/N)` on
+the no-collision branch when `K+Q=o(sqrt(N))`.
+Consequently a `Q`-operation generic algorithm has success at most
+`O((K+Q)^2/N+1/N)` for finding a represented subset, even when
+the fixed base covers almost all target classes. For
+`K,Q=p^o(1)` and `N=p^(g+o(1))`, this tends to zero. The argument
+is restricted to uniform independent targets, prime-order generic
+encodings, and group-only work; it does not bound algorithms using
+curve coordinates or Riemann--Roch equations. [pcc:unverified]
+
 Even with larger lists, a fresh arbitrary hash of each pair sum does
 not maintain the previous level's bucket constraint after addition.
 If each of the two final retained lists has at most `H` elements and
