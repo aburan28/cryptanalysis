@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T2015Z-prime-shor-mps-entanglement",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,79 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 10.744,
+      "latest": 10.744,
+      "latest_derived": {},
+      "metric": "b18_mps_quad_over_rho",
+      "points": [
+        {
+          "commit": "b867f2c1aedf",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2015Z-prime-shor-mps-entanglement",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54D Shor MPS entanglement barrier (20 P1 + 36 P2 prime-order curves 6..18b, exact Jacobi norm_err=1.49e-14, pow2 chi=2 exact, anomalous lift chi<=14, |psi_E> inter chi_99 slope +0.955, |phi_E> 36/36 full rank chi_50 slope +0.483 & chi_99 +0.501, 144/144 verified W=16 rho S=1.278 vs MPS 10.7x..15642x at 18b) + 51 Lean 4 theorems",
+          "value": 10.744
+        }
+      ],
+      "problem": "ecdlp:prime-shor-mps-entanglement",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.2777,
+      "latest": 1.2777,
+      "latest_derived": {
+        "value_over_reference": 0.118922
+      },
+      "metric": "mean_s_rho_w16",
+      "points": [
+        {
+          "commit": "b867f2c1aedf",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.118922
+          },
+          "n": null,
+          "record": "20261225T2015Z-prime-shor-mps-entanglement",
+          "reference": 10.744,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 54D Shor MPS entanglement barrier (20 P1 + 36 P2 prime-order curves 6..18b, exact Jacobi norm_err=1.49e-14, pow2 chi=2 exact, anomalous lift chi<=14, |psi_E> inter chi_99 slope +0.955, |phi_E> 36/36 full rank chi_50 slope +0.483 & chi_99 +0.501, 144/144 verified W=16 rho S=1.278 vs MPS 10.7x..15642x at 18b) + 51 Lean 4 theorems",
+          "value": 1.2777
+        }
+      ],
+      "problem": "ecdlp:prime-shor-mps-entanglement",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 12.32,
+      "latest": 12.32,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "b867f2c1aedf",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2015Z-prime-shor-mps-entanglement",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54D Shor MPS entanglement barrier (20 P1 + 36 P2 prime-order curves 6..18b, exact Jacobi norm_err=1.49e-14, pow2 chi=2 exact, anomalous lift chi<=14, |psi_E> inter chi_99 slope +0.955, |phi_E> 36/36 full rank chi_50 slope +0.483 & chi_99 +0.501, 144/144 verified W=16 rho S=1.278 vs MPS 10.7x..15642x at 18b) + 51 Lean 4 theorems",
+          "value": 12.32
+        }
+      ],
+      "problem": "ecdlp:prime-shor-mps-entanglement",
       "unit": "wall_s"
     },
     {
