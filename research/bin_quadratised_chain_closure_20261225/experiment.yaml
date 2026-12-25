@@ -1,0 +1,225 @@
+# Experiment Spec: BIN-QUADRATISED-CHAIN-CLOSURE-20261225
+# Resolving open_blocked atlas lead LEAD-ICE-quadratised-chain-representation
+schema: crypto.experiment/v1
+id: EXP-BIN-QUADRATISED-CHAIN-CLOSURE-001
+version: 1
+title: "Four-Arm Refutation (Closure) Degree & Boolean F4 Audit of Binary Point-Decomposition Chain Quadratisations (chained S_3, generic w = x_a x_b, geometric line-norm mu = e_2, and implied trace equations; LEAD-ICE-quadratised-chain-representation)"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - binary-ecdlp
+  - semaev-summation-polynomial
+  - weil-descent
+  - boolean-f4
+  - mutantxl-closure
+  - lead-atlas-closure
+links:
+  protocol: research/bin_quadratised_chain_closure_20261225/PROTOCOL.md
+  results: research/bin_quadratised_chain_closure_20261225/REPORT.md
+  predecessors:
+    - LEAD-ICE-quadratised-chain-representation
+    - KR-IC-f5c584
+    - KR-IC-5a43e5
+question:
+  summary: >-
+    Resolving open_blocked ic-engine atlas lead LEAD-ICE-quadratised-chain-representation:
+    (1) on ordinary binary curves E_{a,b} / F_{2^n} (n in {7, 9, 11}, 12 curves), does an
+    exhaustive S_3 root-triple census confirm 0 mixed curve/twist triples and 100% equivalence
+    (all-on-E <-> Tr(e_1 + a) = 0); (2) across n in {13, 15, 17, 19}, m in {3, 4}, l in {4, 5},
+    does geometric line-norm quadratisation mu = e_2 have identical variables and distinct
+    monomials to generic w = x_a x_b with +30-45% more terms; (3) on identical UNSAT and
+    planted-SAT draws across all 4 arms (arm1_chained_s3_cubic, arm2_generic_quad_w,
+    arm3_geometric_mu_e2, arm4_chained_s3_plus_trace), does mu = e_2 or explicit implied trace
+    equations lower the exact MutantXL closure refutation degree D_close or Boolean F4 solver
+    work (ops_xor, peak_f4_cells) relative to its matched control in zero-dep Rust and msolve
+    0.11.0; and (4) does zero-dependency core Lean 4 prove exact S_3 elimination, the invertible
+    triangular involution isomorphism mu = w + (x_a + x_b) x_U between arm2 and arm3, and the
+    Artin-Schreier trace identity?
+  questions:
+    - id: Q1
+      text: "Across n in {7, 9, 11} (12 ordinary binary curves, >8.5M exhaustive S_3 root triples), are 100% of root triples all-on-E (Tr(e_1+a)=0) or all-on-twist (Tr(e_1+a)=1) with 0 mixed triples and 100% exact line-norm identity verification?"
+    - id: Q2
+      text: "Across all 32 cells of n in {13, 15, 17, 19} x m in {3, 4} x l in {4, 5} x a in {0, 1}, does arm3_geometric_mu_e2 have identical nvars, neqs, and distinct_monomials to arm2_generic_quad_w with +30-45% more terms?"
+    - id: Q3
+      text: "Across all 4 identical-draw arms on UNSAT and planted-SAT draws in zero-dep Rust MutantXL-F4 closure (6 cells, 48 draws, 192 solves) and msolve 0.11.0 native Boolean F4 (11 cells, 70 draws, 280 solves spanning l in {3, 4}, m in {3, 4}, n in {11, 13, 15, 17, 19}), does arm3_geometric_mu_e2 or arm4_chained_s3_plus_trace lower closure/F4 refutation degree or solver work relative to its matched control?"
+    - id: Q4
+      text: "Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove exact S_3 elimination for arm2/arm3, the explicit polynomial involution mu = w + (x_a + x_b) x_U mapping arm2 onto arm3, and the Artin-Schreier trace identity Tr(lam^2 + lam) = 0 with >= 24 theorems, 0 sorry, and standard axioms only?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "0 mixed triples and 0 twist-trace mismatches across all 12 exhaustive curves (>8.5M triples), 100% sampled curve-lift pass, and 12,000/12,000 exact line-norm checks."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "32/32 cells show identical nvars, neqs, and distinct_monomials between arm3_geometric_mu_e2 and arm2_generic_quad_w, with +30-45% more terms in arm3 and 128/128 planted assignments satisfied."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "100% Rust-vs-msolve UNSAT/SAT parity, 0 false refutations on planted SAT draws, and 100% 4-arm witness set equality; arm3 never lowers D_close or max_f4_degree below arm2 and costs strictly more ops_xor and peak_f4_cells; arm4 never lowers D_close or cuts solver work by >=20% vs arm1; cubic arm1 strictly dominates both quadratisations in solver matrix work."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "lean/BinQuadratisedChainClosure.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 24 kernel-checked theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-quadratised-chain-closure-20261225
+  commit: PENDING_COMMIT_2
+  frozen:
+    - path: research/bin_quadratised_chain_closure_20261225/PROTOCOL.md
+      sha256: PENDING
+    - path: research/bin_quadratised_chain_closure_20261225/PREDICTIONS.md
+      sha256: PENDING
+    - path: research/bin_quadratised_chain_closure_20261225/SEEDS.json
+      sha256: PENDING
+paths:
+  root: research/bin_quadratised_chain_closure_20261225
+  out: research/bin_quadratised_chain_closure_20261225/results
+matrix:
+  axes:
+    arm:
+      - arm1_chained_s3_cubic
+      - arm2_generic_quad_w
+      - arm3_geometric_mu_e2
+      - arm4_chained_s3_plus_trace
+    n: [11, 13, 15, 17, 19]
+    m: [3, 4]
+    l: [2, 3, 4, 5]
+  id_template: "n{{n}}-m{{m}}-l{{l}}-{{arm}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/bin_quadratised_chain_closure_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of S_3 elimination, triangular involution isomorphism, and Artin-Schreier trace identity"
+    scope: once
+    runs_on: host
+    cwd: research/bin_quadratised_chain_closure_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-bin-quadratised-chain-closure
+    title: "Execute Panel 1 exhaustive census, Panel 2 size census, Panel 3 Rust MutantXL closure benchmark, and Panel 4 msolve 0.11.0 Boolean F4 cross-check and scaling ladder"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/bin_quadratised_chain_closure_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/bin_quadratised_chain_closure_20261225/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/bin_quadratised_chain_closure_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/bin_quadratised_chain_closure_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.012
+metrics:
+  - id: panel1-mixed-triples
+    kind: derived
+    unit: count
+    description: "Count of mixed curve/twist S_3 root triples across all 12 exhaustive curves (n in {7, 9, 11}; required 0)."
+    source:
+      file: research/bin_quadratised_chain_closure_20261225/results/measurements.json
+      path: panel1_mixed_triples
+    primary: true
+  - id: panel2-min-mu-over-w-terms-ratio
+    kind: derived
+    unit: ratio
+    description: "Minimum term-count ratio terms(arm3_geometric_mu_e2) / terms(arm2_generic_quad_w) across all 32 size cells (> 1.30 confirms term inflation)."
+    source:
+      file: research/bin_quadratised_chain_closure_20261225/results/measurements.json
+      path: panel2_min_mu_over_w_terms_ratio
+    primary: true
+  - id: panel3-arm3-strict-dclose-wins
+    kind: derived
+    unit: count
+    description: "Number of Panel 3 UNSAT draws where arm3_geometric_mu_e2 achieves strictly lower Rust MutantXL D_close than arm2_generic_quad_w (out of 36)."
+    source:
+      file: research/bin_quadratised_chain_closure_20261225/results/measurements.json
+      path: panel3_arm3_strict_dclose_wins
+    primary: true
+  - id: panel3-arm4-strict-dclose-wins
+    kind: derived
+    unit: count
+    description: "Number of Panel 3 UNSAT draws where arm4_chained_s3_plus_trace achieves strictly lower Rust MutantXL D_close than arm1_chained_s3_cubic (out of 36)."
+    source:
+      file: research/bin_quadratised_chain_closure_20261225/results/measurements.json
+      path: panel3_arm4_strict_dclose_wins
+    primary: true
+  - id: panel4-witness-agreement-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of Panel 4 planted SAT draws with exact 4-arm outer witness set equality and curve-lift verification (required 1.0)."
+    source:
+      file: research/bin_quadratised_chain_closure_20261225/results/measurements.json
+      path: panel4_witness_agreement_rate
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-QUADRATISED-CHAIN-REDUCTION
+      about: [Q3]
+      when: "arm3_geometric_mu_e2 achieves strictly lower D_close or max_f4_degree than arm2_generic_quad_w on >=75% of UNSAT draws in any cell AND lower solver work (ops_xor or peak_f4_cells), OR arm4_chained_s3_plus_trace achieves strictly lower D_close or max_f4_degree than arm1_chained_s3_cubic on >=75% of UNSAT draws in any cell with >=20% work reduction"
+      verdict: "falsifier-triggered (genuine geometric quadratisation or trace-equation representation gain detected)"
+    - id: CLOSED-OBSTRUCTED-PROOF-AND-EMPIRICAL
+      about: [Q1, Q2, Q3, Q4]
+      when: "Panel 1 confirms 0 mixed triples and 0 trace mismatches, Panel 2 confirms 32/32 identical monomial support with +30-45% term inflation, Panel 3/4 achieve 100% Rust-vs-msolve parity and 100% 4-arm SAT witness agreement with 0 false refutations in < 40 s, FALSIFIER-QUADRATISED-CHAIN-REDUCTION is NOT triggered, and Lean 4 proves >= 24 theorems with 0 sorry"
+      verdict: "closed_obstructed (proof + four-arm empirical audit close LEAD-ICE-quadratised-chain-representation: mu = e_2 is a denser triangular involution relabelling of generic w = x_a x_b, trace equations are implied and redundant, and cubic chained S_3 dominates both quadratisations in solver work)"
+  invalidation:
+    - "Any mixed root triple or twist-trace mismatch in Panel 1."
+    - "Any false refutation of a planted SAT draw or any Rust-vs-msolve UNSAT/SAT disagreement."
+    - "Any failure of 4-arm outer witness equality on planted SAT draws."
+    - "Any sorry or non-standard axiom in lean/BinQuadratisedChainClosure.lean."
+  censoring:
+    - "Full Panel 1-4 runtime must remain strictly < 40 s with 0 censored draws."
+reporting:
+  results_file: research/bin_quadratised_chain_closure_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_quadratised_chain_closure_20261225/results/measurements.json
+    - research/bin_quadratised_chain_closure_20261225/REPORT.md
+    - research/bin_quadratised_chain_closure_20261225/REPORT.svg
+    - research/bin_quadratised_chain_closure_20261225/REPORT.pdf
+    - research/bin_quadratised_chain_closure_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
