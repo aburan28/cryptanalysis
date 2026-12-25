@@ -1,5 +1,0 @@
-name = "semaev-search-opt"
-defaultTargets = ["SemaevSearchOpt"]
-
-[[lean_lib]]
-name = "SemaevSearchOpt"
