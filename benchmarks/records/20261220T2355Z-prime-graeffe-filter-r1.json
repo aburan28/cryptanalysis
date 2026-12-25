@@ -1,0 +1,123 @@
+{
+  "branch": "research/prime-graeffe-filter-20261220",
+  "closed_utc": "2026-12-20T23:56:47+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "./research/prime_field_graeffe_filter_20261220/native/target/release/graeffe-filter",
+        "--out",
+        "research/prime_field_graeffe_filter_20261220/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-20T23:55:00+00:00",
+      "wall_s": 0.315
+    }
+  ],
+  "commit": "954fa17b40ac704d92bbc6a3cfa455795354b1de",
+  "commit_dirty": true,
+  "created_utc": "2026-12-20T23:55:00+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261220T2355Z-prime-graeffe-filter-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "total_squarefree_candidates",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 87480.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "total_mismatches",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 18,
+      "name": "graeffe_sym_saving_1_20_min",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        81.0307,
+        86.7835
+      ],
+      "unit": "percent",
+      "value": 81.0307
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 18,
+      "name": "graeffe_sym_saving_1_200_min",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        87.7164,
+        93.53
+      ],
+      "unit": "percent",
+      "value": 87.7164
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "kummer_graeffe_sym_beats_qring_1_200",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 12.0
+    }
+  ],
+  "problem": "ic:prime-graeffe-filter",
+  "raw": [
+    {
+      "bytes": 28458,
+      "path": "research/prime_field_graeffe_filter_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/89/89956622ce18735e75b2ed2f094a08fb9f22446642b312da56406adb42d189b2",
+      "sha256": "89956622ce18735e75b2ed2f094a08fb9f22446642b312da56406adb42d189b2",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_graeffe_filter_20261220/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-graeffe-filter-r1",
+  "status": "measured",
+  "summary": "GRAEFFE-FILTER 18-cell panel: 0 mismatches across 87,480 squarefree candidates; graeffe_sym_cz cuts charged F_p muls/rel by 81.03%-86.78% (1:20) and 87.72%-93.53% (1:200) vs cz_unfiltered, beating qring_cz in 12/12 Kummer cells; Otto supported [pcc:unverified]",
+  "validation": null
+}

@@ -1,0 +1,97 @@
+{
+  "arms": {
+    "oracle_aa": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "part_b_oracle_pos"
+      ],
+      "description": "Independent-seed A/A negative control on oracle decoder F_p op count",
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+      ]
+    },
+    "oracle_pos": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "part_b_oracle_pos"
+      ],
+      "description": "Oracle-posterior planted-support multiplicity assignment (positive control)",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "quad_char_base": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "part_b_quad_char"
+      ],
+      "description": "Public quadratic-character top-3 multiplicity baseline",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "baseline": "quad_char_base",
+  "budget": {
+    "max_runs": 18,
+    "wall_clock_seconds_per_run": 30
+  },
+  "claim": "Assigning multiplicity 3 to the 3 planted m=3 relation points (strict score 12 > D_w = 11, l = 3) increases recovered valid m=3 relations by at least 500% (5,000,000 ppm) relative to public quadratic-character top-3 scoring.",
+  "claim_ceiling": {
+    "forbids": [
+      "any unknown-target cryptanalytic claim"
+    ],
+    "tier": "toy"
+  },
+  "code": {
+    "run_arm.py": "702aea4f1cc46f7ebf23fe038b756acd5b5cae70a8b2794561baa8b55dbddde4"
+  },
+  "confounders": [
+    "Oracle arm knows the planted support and serves solely as an end-to-end algebraic decoder calibration control, never as an unknown-target solver."
+  ],
+  "controls": [
+    {
+      "arm": "oracle_aa",
+      "kind": "negative",
+      "max_abs_effect_ppm": 100000,
+      "metric": "charged_fp_ops",
+      "relative_to": "oracle_pos"
+    }
+  ],
+  "falsification_criterion": "Refuted if oracle_pos increases valid_relations by less than 100% (1,000,000 ppm) over quad_char_base.",
+  "interpretation_limits": "Positive pipeline calibration control only; uses secret planted support.",
+  "mechanism": "Local-uniformizer Hasse-derivative interpolation guarantees ord_{P_i} Q(P, g(P)) >= m_i; when m_{-R} + m_{i1} + m_{i2} + m_{i3} = 12 > D_w = 11 on 3 distinct curve points, H_g in L(11 O) vanishes identically and Sylvester resultant + Cantor-Zassenhaus extracts (u1, u2).",
+  "novelty_status": "known",
+  "predictions": [
+    {
+      "arm": "oracle_pos",
+      "direction": "increase",
+      "kill_below_ppm": 1000000,
+      "metric": "valid_relations",
+      "minimum_effect_ppm": 5000000,
+      "relative_to": "quad_char_base"
+    }
+  ],
+  "prior_art": "Guruswami-Sudan 1999; Koetter-Vardy 2003 algebraic soft-decision list decoding.",
+  "question_id": "sha256:71ced9949101b37dca2a1a5710851aa94b6ed711e02f459e2ccab805b08e7898",
+  "title": "Oracle-posterior planted-support Koetter-GS interpolation recovers m=3 relations over public quadratic-character scoring",
+  "type": "hypothesis"
+}
