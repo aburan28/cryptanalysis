@@ -348,6 +348,8 @@ pub mod quartic_symmetry;
 pub mod quartic_order;
 pub mod quartic_two_count;
 pub mod quasi_subfield;
+pub mod structured_2lp_bsgs;
+pub mod fast_signed_graph;
 pub mod dense_2lp_relations;
 pub mod quasilinear_relations;
 pub mod research_bench;
