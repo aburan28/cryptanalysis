@@ -1,0 +1,18 @@
+digraph XedniRelations {
+  graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.35, ranksep=0.4];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,
+        color="#334155", fillcolor="#f8fafc", margin="0.12,0.08"];
+  edge [color="#475569", arrowsize=0.8];
+
+  input [label="Supplied direct Weierstrass lifts\ncoefficients + projective points\nsource points + linear forms", fillcolor="#e0f2fe"];
+  validate [label="Validate reduction and incidence\nreconstruct u_i G + v_i Q\ncheck chord origin", fillcolor="#ecfeff"];
+  kernel [label="Multi-prime relation kernels\nexact lattice intersection + LLL", fillcolor="#fef3c7"];
+  exact [label="Exact rational plane-cubic\ngroup-law certificate", fillcolor="#fef3c7"];
+  row [label="Source relation row\ng = sum n_i(u_i-u_O)\nq = sum n_i(v_i-v_O)", fillcolor="#dcfce7"];
+  collect [label="Retain rows across lifts\nduplicate + independence labels", fillcolor="#dcfce7"];
+  recover [label="If gcd(q,ord G)=1:\ncheck [x]G = Q", fillcolor="#fae8ff"];
+  limits [shape=note, label="No new lift sampler\nNo natural-yield or speed claim\nJKSST maps must be explicit", fillcolor="#fff1f2"];
+
+  input -> validate -> kernel -> exact -> row -> collect -> recover;
+  limits -> row [style=dashed, color="#be123c"];
+}

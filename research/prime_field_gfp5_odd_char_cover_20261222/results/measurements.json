@@ -1,0 +1,75 @@
+{
+  "experiment_id": "GFP5-ODD-CHAR-COVER-20261222",
+  "part_a": {
+    "cells": [
+      {"p": 7, "q": 16807, "non_subfield": 20, "non_subfield_reducible": 0, "planted_subfield": 4, "planted_subfield_reducible": 4},
+      {"p": 11, "q": 161051, "non_subfield": 20, "non_subfield_reducible": 0, "planted_subfield": 4, "planted_subfield_reducible": 4},
+      {"p": 13, "q": 371293, "non_subfield": 20, "non_subfield_reducible": 0, "planted_subfield": 4, "planted_subfield_reducible": 4},
+      {"p": 17, "q": 1419857, "non_subfield": 20, "non_subfield_reducible": 0, "planted_subfield": 4, "planted_subfield_reducible": 4},
+      {"p": 19, "q": 2476099, "non_subfield": 20, "non_subfield_reducible": 0, "planted_subfield": 4, "planted_subfield_reducible": 4}
+    ],
+    "total_non_subfield": 100,
+    "total_non_subfield_reducible": 0,
+    "total_planted_subfield": 20,
+    "total_planted_subfield_reducible": 20
+  },
+  "part_b": {
+    "cells": [
+      {
+        "p": 5, "q": 3125, "order": 3089, "r": 3089, "fb_size_half": 2,
+        "split_probes": 1000, "hits_4": 12, "hits_5": 25,
+        "prob_4": 0.012000, "p_times_prob_4": 0.060000, "prob_5": 0.025000,
+        "stream_a": {"rho_median_fpm": 106204.0, "rho_median_ns": 284660.0, "ic_median_fpm": 843817.0, "ic_median_ns": 2298623.0, "ic_median_trials": 61.0, "ic_over_rho_fpm": 7.9452},
+        "stream_a_prime": {"rho_median_fpm": 103952.0, "rho_median_ns": 273914.0, "ic_median_fpm": 1960228.0, "ic_median_ns": 5340559.0},
+        "aa_rho_fpm_ratio": 1.0217,
+        "planted_ctrl_verified": true
+      },
+      {
+        "p": 7, "q": 16807, "order": 16917, "r": 5639, "fb_size_half": 2,
+        "split_probes": 1000, "hits_4": 3, "hits_5": 10,
+        "prob_4": 0.003000, "p_times_prob_4": 0.021000, "prob_5": 0.010000,
+        "stream_a": {"rho_median_fpm": 110598.0, "rho_median_ns": 290889.0, "ic_median_fpm": 2916283.0, "ic_median_ns": 7755758.0, "ic_median_trials": 188.0, "ic_over_rho_fpm": 26.3683},
+        "stream_a_prime": {"rho_median_fpm": 111825.0, "rho_median_ns": 292422.0, "ic_median_fpm": 3725480.0, "ic_median_ns": 10356136.0},
+        "aa_rho_fpm_ratio": 0.9890,
+        "planted_ctrl_verified": true
+      },
+      {
+        "p": 11, "q": 161051, "order": 160442, "r": 80221, "fb_size_half": 5,
+        "split_probes": 1000, "hits_4": 4, "hits_5": 17,
+        "prob_4": 0.004000, "p_times_prob_4": 0.044000, "prob_5": 0.017000,
+        "stream_a": {"rho_median_fpm": 215820.0, "rho_median_ns": 636492.0, "ic_median_fpm": 20781874.0, "ic_median_ns": 58258591.0, "ic_median_trials": 214.0, "ic_over_rho_fpm": 96.2926},
+        "stream_a_prime": {"rho_median_fpm": 204517.0, "rho_median_ns": 546876.0, "ic_median_fpm": 22960797.0, "ic_median_ns": 67153661.0},
+        "aa_rho_fpm_ratio": 1.0553,
+        "planted_ctrl_verified": true
+      }
+    ],
+    "total_rho_verified": 30,
+    "total_rho_runs": 30,
+    "total_ic_verified": 30,
+    "total_ic_runs": 30,
+    "total_planted_ctrl_verified": 3
+  },
+  "part_c": {
+    "target_prime": "18446744069414584321",
+    "target_prime_log2": 64.000000,
+    "rho_bits": 160.00,
+    "oa_sdh_24p_bits": 68.5850,
+    "jv_n_minus_1_24p2_bits": 132.5850,
+    "jv_n_minus_1_breakeven_c_pdp4_bits": 27.4150,
+    "s5_full_120p_bits": 70.9069
+  },
+  "verdicts": {
+    "falsifier_name": "gfp5_cover_or_jv_beats_rho",
+    "falsifier_triggered": false,
+    "cover_floor_broken": false,
+    "ic_beats_rho_p11": false,
+    "p11_ic_over_rho_fpm": 96.2926,
+    "P1_weil_restriction_exact": true,
+    "P2_split_4_band": true,
+    "P3_split_5_band": false,
+    "P4_dlp_verified_100pct": true,
+    "P5_aa_rho_stability": true,
+    "P6_breakeven_c_pdp4_in_27_28": true
+  },
+  "elapsed_s": 0.8870
+}

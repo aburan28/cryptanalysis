@@ -1,0 +1,8 @@
+{
+  "candidate_bytes": 223791,
+  "candidate_sha256": "d8b5d035b819c1d8bf16c102a2cb1f823272c97e13c46c9e91a610bf837a113f",
+  "harness_sha256": "7ff9eba77009ebb86a39d5e6c73c9ed4fc09f5679e0c1ac301b3b497c6305599",
+  "protocol_sha256": "54c7deee5fdbefad78c9d3c2fd53f2706ec9fe6c6e6b25a46042912990c6d762",
+  "source_commit": "17cf41d8e2ec528b9fa060569c85d4eec62cceca",
+  "utc": "2026-12-22T14:42:27.076775+00:00"
+}

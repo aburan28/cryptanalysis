@@ -1,0 +1,12 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "source": {
+    "category": "Library",
+    "curve": "Ed25519",
+    "generator": "pycryptodome",
+    "name": "pycryptodome",
+    "version": "4.6.0 run1"
+  }
+}

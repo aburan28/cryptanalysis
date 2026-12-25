@@ -1,0 +1,193 @@
+{
+  "schema": "m31-paired-filter-manifest/v1",
+  "commit": "5746e251f2be3242f356c3ad12d69161d3189e01",
+  "master_seed_hex": "93b487ab09651039e6d420b315afc827",
+  "seeds": [
+    8049941987401493471,
+    4248811806857678601,
+    3493992451959027317
+  ],
+  "order_seed": 8731221683392747787,
+  "schedule": [
+    {
+      "target": 3,
+      "seed_index": 1,
+      "arms": [
+        "control",
+        "paired",
+        "rho"
+      ]
+    },
+    {
+      "target": 1,
+      "seed_index": 1,
+      "arms": [
+        "paired",
+        "rho",
+        "control"
+      ]
+    },
+    {
+      "target": 1,
+      "seed_index": 0,
+      "arms": [
+        "rho",
+        "control",
+        "paired"
+      ]
+    },
+    {
+      "target": 0,
+      "seed_index": 1,
+      "arms": [
+        "control",
+        "paired",
+        "rho"
+      ]
+    },
+    {
+      "target": 0,
+      "seed_index": 0,
+      "arms": [
+        "paired",
+        "rho",
+        "control"
+      ]
+    },
+    {
+      "target": 2,
+      "seed_index": 2,
+      "arms": [
+        "rho",
+        "control",
+        "paired"
+      ]
+    },
+    {
+      "target": 4,
+      "seed_index": 2,
+      "arms": [
+        "control",
+        "paired",
+        "rho"
+      ]
+    },
+    {
+      "target": 2,
+      "seed_index": 0,
+      "arms": [
+        "paired",
+        "rho",
+        "control"
+      ]
+    },
+    {
+      "target": 1,
+      "seed_index": 2,
+      "arms": [
+        "rho",
+        "control",
+        "paired"
+      ]
+    },
+    {
+      "target": 2,
+      "seed_index": 1,
+      "arms": [
+        "control",
+        "paired",
+        "rho"
+      ]
+    },
+    {
+      "target": 4,
+      "seed_index": 0,
+      "arms": [
+        "paired",
+        "rho",
+        "control"
+      ]
+    },
+    {
+      "target": 3,
+      "seed_index": 2,
+      "arms": [
+        "rho",
+        "control",
+        "paired"
+      ]
+    },
+    {
+      "target": 4,
+      "seed_index": 1,
+      "arms": [
+        "control",
+        "paired",
+        "rho"
+      ]
+    },
+    {
+      "target": 3,
+      "seed_index": 0,
+      "arms": [
+        "paired",
+        "rho",
+        "control"
+      ]
+    },
+    {
+      "target": 0,
+      "seed_index": 2,
+      "arms": [
+        "rho",
+        "control",
+        "paired"
+      ]
+    }
+  ],
+  "targets": [
+    [
+      1767503692,
+      244402461
+    ],
+    [
+      686106551,
+      2137700595
+    ],
+    [
+      949616523,
+      2050168716
+    ],
+    [
+      1568678311,
+      615355077
+    ],
+    [
+      2146214436,
+      1536824028
+    ]
+  ],
+  "host": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.1",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (Homebrew)",
+  "swiftc": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0",
+  "source_sha256": {
+    "experiments/prime-field-auxiliary-ic/m31-paired-filter-four/PROTOCOL.md": "d23ae48c1474c3ef6399299601fe03071df74e467be5454fdb02aed64ede65ed",
+    "experiments/prime-field-auxiliary-ic/m31-paired-filter-four/run.py": "1cdec3a581a1c0a87745b9772212212c8cf78bb249d852b45e249eb53d4b0ac2",
+    "experiments/prime-field-auxiliary-ic/m31-paired-filter-four/verify.py": "0f2881cd69f6104c8a3e4f0cc4d89d3409908cc1665a10d8e0e5764a1ef9a0a0",
+    "experiments/prime-field-auxiliary-ic/m31-metal-four-sum/full.rs": "a975dc5e37cec18af12e7da112d1a4ce4077615d15ba62fe8caf9542d94d32cb",
+    "experiments/prime-field-auxiliary-ic/m31-metal-four-sum/gpu_ffi.swift": "481dc30f3b032be11e6e34d4825be5625ab9c3892e44ae6e7f5fc30fd2be4d84",
+    "crates/prime-field-auxiliary-ic/src/pair_index.rs": "3b6f02840297a6e0a36e65bd60db636335dfa102b78a92fb1706903819a1fedd",
+    "crates/prime-field-auxiliary-ic/src/field.rs": "a7ed21f1a3cd689cf12b1732dec53f2e4397f2d0dda4521b3f7a55902df7f7a2",
+    "crates/prime-field-auxiliary-ic/src/solve.rs": "608c8edbaddbf30b1fb0560de0788c7929a68e9b0cda2253287942ea32b74bde"
+  },
+  "rho_source_sha256": {
+    "common.hpp": "7f54ac2b36ebb0bf569a7a5ae2a376706e336582a74e822d9e04c3f7fab3414e",
+    "compare_rho.cpp": "430b7f5e022314f3a2f2fabac66bd0a6a1deee93cd91395520a48ad831a47de2"
+  },
+  "binary_sha256": {
+    "control": "a180f671634f37e351ce8fdc771e4e6708155c45b1e21d06be42ee4b37374fe2",
+    "paired": "95f03aea632c4545b3dd260b9a3d1bdcab1a933024da54c9424a0849e4917e96",
+    "rho": "c1135bbbe2f601c55bc88b1cece510b456227f3cb4c12dc9f24914d0da4ee655"
+  }
+}

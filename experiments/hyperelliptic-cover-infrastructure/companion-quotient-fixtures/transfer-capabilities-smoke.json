@@ -1,0 +1,138 @@
+{
+  "claim_boundary": "this inventory distinguishes routing and implemented evidence; it does not promote a candidate filter, norm projection, or curve construction into a full Jacobian transfer or solver",
+  "failure_semantics": "an unsupported family or empty bounded search is not a proof that no transfer exists",
+  "families": [
+    {
+      "construction": "explicit_equations_and_map",
+      "field_scope": "same_binary_field",
+      "id": "binary_cubic_pullback_v1",
+      "implementation": "src/binary_ecc/cover_transfer.rs",
+      "induced_maps": "implemented_pullback_and_arbitrary_class_pushforward",
+      "jacobian_arithmetic": "implemented_checked_reduced_divisors",
+      "limits": "the sweep constructs the family but does not itself certify a named subgroup or solver advantage",
+      "map_degree": 3,
+      "routing": "integrated_constructive_sweep",
+      "shape": "genus_3_hyperelliptic_one_infinity",
+      "subgroup_evidence": "separate_map_bound_certificate_corpus"
+    },
+    {
+      "companion_quotient": "each admitted-primality-proof prime-field candidate retains the same genus-2 source and adds the exact second elliptic quotient w^2=z^3+g1*z^2+g2*g0*z+g0^2 with (z,w)=(g0/u^2,g0*v/u^3); other prime-field and declared odd-extension candidates retain structured unsupported blocks",
+      "construction": "explicit_equations_and_map",
+      "field_scope": "same_field_geometry_over_odd_prime_and_declared_odd_extensions; transfer_runtime_over_odd_prime_and_exact_polynomial_basis_quadratic_extensions",
+      "id": "prime_quadratic_pullback_v1",
+      "implementation": "src/prime_hyperelliptic/cover_transfer.rs",
+      "implementation_paths": [
+        "src/prime_hyperelliptic/cover_transfer.rs",
+        "src/prime_hyperelliptic/extension_field.rs",
+        "src/prime_hyperelliptic/balanced_k2.rs",
+        "src/prime_hyperelliptic/cover_transfer_k2.rs",
+        "src/prime_hyperelliptic/model_transfer.rs",
+        "src/prime_hyperelliptic/normalized_cover_transfer.rs",
+        "src/cryptanalysis/chained_transfer/atlas.rs",
+        "src/cryptanalysis/chained_transfer/bielliptic.rs",
+        "src/cryptanalysis/chained_transfer/ec.rs",
+        "src/cryptanalysis/chained_transfer/field.rs",
+        "src/cryptanalysis/genus2_fp.rs"
+      ],
+      "induced_maps": "direct_short_weierstrass_pullback_and_arbitrary_class_pushforward_over_admitted_prime_and_quadratic_fields; checked_degree_one_montgomery_and_projective_edwards_target_adapters_over_prime_fields_only; admitted_prime_field_companion_quotient_has_exact_map_metadata_plus_bounded_legacy_backend_replay",
+      "jacobian_arithmetic": "implemented_on_checked_balanced_genus_2_split_sextic_sources_over_admitted_prime_and_quadratic_fields",
+      "limits": "the geometry checker retains declared odd extensions, while Jacobian arithmetic and induced-transfer runtime support only prime fields and exact recorded quadratic extensions; every odd candidate retains a companion quotient outcome, exact companion geometry requires an admitted prime field, extension fields retain a structured unsupported block, bounded runtime replay requires p<=4096 inside the legacy p<2^31 and rational-Weierstrass-point boundary, and both natural cross composites are zero rather than subgroup transports; higher extension degrees and characteristics outside the accepted deterministic proof range remain structured unsupported for runtime transfer; live subgroup preservation, a solver, and an advantage claim are separate",
+      "map_degree": 2,
+      "routing": "integrated_constructive_sweep",
+      "shape": "genus_2_hyperelliptic_split_two_infinity",
+      "subgroup_evidence": "not_verified_by_sweep",
+      "target_coordinate_models": "prime_fields: direct_short_weierstrass_plus_checked_montgomery_and_projective_edwards_adapters; exact_quadratic_extensions: direct_short_weierstrass_only"
+    },
+    {
+      "construction": "explicit_bielliptic_curve_and_quotient_maps",
+      "field_scope": "bounded_odd_prime_fields",
+      "id": "prime_bielliptic_genus2_atlas_v1",
+      "implementation": "src/bin/transfer_atlas.rs",
+      "induced_maps": "separate_checked_pullback_pushforward_hops",
+      "jacobian_arithmetic": "separate_chained_transfer_backend",
+      "limits": "not integrated into the EC1/ICV1 sweep result schema; its own finite parameters and receipts govern completeness",
+      "map_degree": 2,
+      "routing": "separate_bounded_constructor",
+      "shape": "genus_2_hyperelliptic_with_two_elliptic_quotients",
+      "subgroup_evidence": "per_instance_only",
+      "supporting_module": "src/cryptanalysis/chained_transfer/bielliptic.rs"
+    },
+    {
+      "construction": "explicit_cover_and_pullback",
+      "field_scope": "selected_odd_prime_short_weierstrass_models",
+      "id": "nist_genus3_hyperelliptic_cover_v1",
+      "implementation": "src/bin/nist_cover_quartic_map.rs",
+      "induced_maps": "bounded_instance_checks",
+      "jacobian_arithmetic": "separate_genus3_backend",
+      "limits": "not a general catalog constructor and not evidence for every odd-prime curve",
+      "map_degree": 2,
+      "routing": "separate_bounded_constructor",
+      "shape": "genus_3_hyperelliptic",
+      "subgroup_evidence": "per_instance_only",
+      "supporting_module": "src/cryptanalysis/nist_cover_quartic.rs"
+    },
+    {
+      "admission_gate": {
+        "characteristic": "prime_greater_than_3",
+        "primality_proof": "proved_u64_or_proved_psi13",
+        "target_model": "direct_short_weierstrass"
+      },
+      "construction": "typed_explicit_rational_cover_with_retained_gamma_attempts",
+      "field_scope": "direct_short_weierstrass_models_over_admitted_odd_prime_fields",
+      "id": "prime_rational_quadratic_pullback_genus3_v1",
+      "implementation": "src/prime_hyperelliptic/rational_cover.rs",
+      "induced_maps": "legacy_bounded_nonexceptional_point_class_pullback_not_bound_to_typed_sweep_candidates",
+      "jacobian_arithmetic": "checked_one_infinity_genus_3_backend_available_not_replayed_by_sweep",
+      "limits": "request/v2 geometry provider only; gamma bounds are inclusive u32 canonical representatives, max_attempts is capped at 100000, and direct short-Weierstrass p>3 requires the deterministic u64/psi13 proof gate; the legacy u64/toy point pullback is not bound to arbitrary typed sweep candidates, and arbitrary-class pushforward, composition identities, subgroup transfer, solver evidence, DLP advantage, and HC1/CV1 catalog promotion are not implemented",
+      "map_degree": 2,
+      "parameter_box": {
+        "canonical_requirement": "gamma_end_less_than_prime_characteristic",
+        "gamma_end_type": "u32",
+        "gamma_start_type": "u32",
+        "hard_max_attempts": 100000,
+        "interval": "inclusive"
+      },
+      "routing": "integrated_constructive_sweep_v2",
+      "shape": "genus_3_hyperelliptic_one_infinity",
+      "subgroup_evidence": "unsupported_not_verified",
+      "supporting_module": "src/cryptanalysis/nist_cover_quartic.rs"
+    },
+    {
+      "construction": "explicit_quartic_cover",
+      "field_scope": "prime_fields_5_through_257",
+      "id": "bielliptic_plane_quartic_diagnostic_v1",
+      "implementation": "src/bin/quartic_ic.rs",
+      "induced_maps": "elliptic_norm_projection_only",
+      "jacobian_arithmetic": "not_implemented_as_a_full_quartic_jacobian_group",
+      "limits": "the diagnostic's passing relation tests do not establish general quartic Jacobian arithmetic or a Jacobian index_calculus solver",
+      "map_degree": 2,
+      "routing": "separate_diagnostic_only",
+      "shape": "genus_3_non_hyperelliptic_plane_quartic",
+      "subgroup_evidence": "not_a_full_jacobian_transfer_certificate",
+      "supporting_module": "src/cryptanalysis/bielliptic_quartic.rs"
+    },
+    {
+      "construction": "curve_model_enumeration_and_frobenius_polynomial_divisibility",
+      "field_scope": "curves_over_F2_with_bounded_complete_model_enumeration",
+      "id": "gf2_small_genus_factor_search_v1",
+      "implementation": "src/cryptanalysis/curve_construction/enumerate.rs",
+      "induced_maps": "not_constructed",
+      "jacobian_arithmetic": "not_supplied_by_the_factor_search",
+      "limits": "a matching characteristic-polynomial factor is a decomposition candidate, not an explicit cover, correspondence, or logarithm transfer",
+      "map_degree": null,
+      "routing": "candidate_filter_not_transfer",
+      "shape": "hyperelliptic_genus_2_through_5_and_non_hyperelliptic_genus_3_through_4",
+      "subgroup_evidence": "not_constructed"
+    }
+  ],
+  "integrated_request_families": [
+    "binary_cubic_pullback_v1",
+    "prime_quadratic_pullback_v1",
+    "prime_rational_quadratic_pullback_genus3_v1"
+  ],
+  "request_schemas": [
+    "curve-transfer-sweep-request/v1",
+    "curve-transfer-sweep-request/v2"
+  ],
+  "schema_version": "curve-transfer-sweep-capabilities/v1"
+}

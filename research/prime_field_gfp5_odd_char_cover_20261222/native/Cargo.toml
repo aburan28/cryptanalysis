@@ -1,0 +1,6 @@
+[package]
+name = "gfp5-odd-char-cover"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
