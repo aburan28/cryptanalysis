@@ -90,3 +90,9 @@ exactly `(36+4t)/2^256`, hence between `36/2^256` and `68/2^256` because
 it is a conditional algebraic identity, not a measured byte law for
 `StdRng`, a full-output stealth theorem, or a proof about the signature
 selection channel `[pcc:unverified]`.
+
+The [frozen exhaustive torsion control](TORSION_IMAGE_RESULT.md) found
+`t=3` for this implementation: image membership at indices `2,4,6` of
+its fixed order-eight generator. Under the same ideal source and global
+map-bijection assumptions, the conditional formula above specializes to
+`48/2^256`; no full-transcript inference follows `[pcc:unverified]`.
