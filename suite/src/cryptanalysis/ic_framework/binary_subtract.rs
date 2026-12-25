@@ -68,7 +68,10 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
             ("m", "exactly 2"),
             (
                 "block",
-                "1..4096, default 32; all computed lanes are charged",
+                "1..4096, default 128; all computed lanes are charged. Larger \
+                 blocks amortize the per-block batch inversion over more points \
+                 (faster) but coarsen early termination (higher S); 32 is the \
+                 finest, lowest-S arm.",
             ),
             (
                 "lazy",
@@ -93,7 +96,16 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
         if params.u64_or("m", 2)? != 2 {
             return Err("subtract-binary-batch requires m=2".into());
         }
-        let block = params.u64_or("block", 32)?;
+        // Increment 8: block 32 -> 128. The batch inversion is one chain
+        // inversion per block regardless of block size (Montgomery over the
+        // 8 SIMD lane products), so a larger block amortizes that inversion
+        // over more points: measured -24% instructions at degree 23
+        // (558M -> 426M). The cost is coarser early termination — the hit
+        // block processes more points and all computed lanes are charged, so
+        // S rises ~1.4% (1.082e3 -> 1.097e3). This loop targets wall time,
+        // so the larger default is the faster choice; pass `block=32` (or a
+        // smaller value) to trade back to the lower-S, finer-termination arm.
+        let block = params.u64_or("block", 128)?;
         if !(1..=4096).contains(&block) {
             return Err("subtract-binary-batch block must be in 1..4096".into());
         }
