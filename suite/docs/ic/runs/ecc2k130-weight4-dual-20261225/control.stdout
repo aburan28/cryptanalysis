@@ -1,0 +1,6 @@
+
+running 1 test
+test cryptanalysis::cofactor_pullback_six_sat::tests::exact_six_weight_four_dual_unary_fixed_witness_and_wrong_target ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4281 filtered out; finished in 2.67s
+

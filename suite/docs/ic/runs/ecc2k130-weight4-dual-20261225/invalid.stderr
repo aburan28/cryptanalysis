@@ -1,0 +1,5 @@
+six_unary block=1 side=0 weight=1 guard=131
+six_first_root activation=1 roots=0 guard=136 clauses=0
+six_first_finite pair=1 roots=2
+six_first_root activation=1 roots=2 guard=10 clauses=196
+six_unary block=1 side=2 weight=1 guard=131
