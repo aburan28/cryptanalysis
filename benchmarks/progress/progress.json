@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1346Z-conormal-wnu-torsor-descent",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -948,6 +948,125 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 450.5805,
+      "latest": 450.5805,
+      "latest_derived": {
+        "value_over_reference": 450.5805
+      },
+      "metric": "idea010_20b_canonical_over_rho_ops30",
+      "points": [
+        {
+          "commit": "a387d176d70e",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 450.5805
+          },
+          "n": 40,
+          "record": "20261225T1346Z-conormal-wnu-torsor-descent",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "TRIPLE-OBSTRUCTION-CONFIRMED-GENERIC-STALK-KUMMER-WNU-TORSOR-BRANCH: IDEA-159 57,600/57,600 generic unit stalk (0 generic Rees atoms), IDEA-158 0/96 nondeg Kummer WNU vs 96/96 planted control and 3,158,496/3,158,496 proper branch deletion failures, IDEA-010 1,240/1,240 verified cold solves with 20b W=16 Pollard rho beating ablated 13.21x, exhaustive 109.79x, pooled canonical 450.58x, d=7 canonical 2,162.29x; 35 Lean 4 theorems (0 sorry).",
+          "value": 450.5805
+        }
+      ],
+      "problem": "ecdlp:conormal-wnu-torsor-descent-20261223",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1240.0,
+      "latest": 1240.0,
+      "latest_derived": {},
+      "metric": "idea010_verified_cold_solves",
+      "points": [
+        {
+          "commit": "a387d176d70e",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1240,
+          "record": "20261225T1346Z-conormal-wnu-torsor-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "TRIPLE-OBSTRUCTION-CONFIRMED-GENERIC-STALK-KUMMER-WNU-TORSOR-BRANCH: IDEA-159 57,600/57,600 generic unit stalk (0 generic Rees atoms), IDEA-158 0/96 nondeg Kummer WNU vs 96/96 planted control and 3,158,496/3,158,496 proper branch deletion failures, IDEA-010 1,240/1,240 verified cold solves with 20b W=16 Pollard rho beating ablated 13.21x, exhaustive 109.79x, pooled canonical 450.58x, d=7 canonical 2,162.29x; 35 Lean 4 theorems (0 sorry).",
+          "value": 1240.0
+        }
+      ],
+      "problem": "ecdlp:conormal-wnu-torsor-descent-20261223",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "idea158_nondeg_kummer_wnu_survivors",
+      "points": [
+        {
+          "commit": "a387d176d70e",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 96,
+          "record": "20261225T1346Z-conormal-wnu-torsor-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "TRIPLE-OBSTRUCTION-CONFIRMED-GENERIC-STALK-KUMMER-WNU-TORSOR-BRANCH: IDEA-159 57,600/57,600 generic unit stalk (0 generic Rees atoms), IDEA-158 0/96 nondeg Kummer WNU vs 96/96 planted control and 3,158,496/3,158,496 proper branch deletion failures, IDEA-010 1,240/1,240 verified cold solves with 20b W=16 Pollard rho beating ablated 13.21x, exhaustive 109.79x, pooled canonical 450.58x, d=7 canonical 2,162.29x; 35 Lean 4 theorems (0 sorry).",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:conormal-wnu-torsor-descent-20261223",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "idea159_generic_etale_unit_rate",
+      "points": [
+        {
+          "commit": "a387d176d70e",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 57600,
+          "record": "20261225T1346Z-conormal-wnu-torsor-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "TRIPLE-OBSTRUCTION-CONFIRMED-GENERIC-STALK-KUMMER-WNU-TORSOR-BRANCH: IDEA-159 57,600/57,600 generic unit stalk (0 generic Rees atoms), IDEA-158 0/96 nondeg Kummer WNU vs 96/96 planted control and 3,158,496/3,158,496 proper branch deletion failures, IDEA-010 1,240/1,240 verified cold solves with 20b W=16 Pollard rho beating ablated 13.21x, exhaustive 109.79x, pooled canonical 450.58x, d=7 canonical 2,162.29x; 35 Lean 4 theorems (0 sorry).",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:conormal-wnu-torsor-descent-20261223",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 32.129,
+      "latest": 32.129,
+      "latest_derived": {},
+      "metric": "suite_wall_s",
+      "points": [
+        {
+          "commit": "a387d176d70e",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1,
+          "record": "20261225T1346Z-conormal-wnu-torsor-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "TRIPLE-OBSTRUCTION-CONFIRMED-GENERIC-STALK-KUMMER-WNU-TORSOR-BRANCH: IDEA-159 57,600/57,600 generic unit stalk (0 generic Rees atoms), IDEA-158 0/96 nondeg Kummer WNU vs 96/96 planted control and 3,158,496/3,158,496 proper branch deletion failures, IDEA-010 1,240/1,240 verified cold solves with 20b W=16 Pollard rho beating ablated 13.21x, exhaustive 109.79x, pooled canonical 450.58x, d=7 canonical 2,162.29x; 35 Lean 4 theorems (0 sorry).",
+          "value": 32.129
+        }
+      ],
+      "problem": "ecdlp:conormal-wnu-torsor-descent-20261223",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

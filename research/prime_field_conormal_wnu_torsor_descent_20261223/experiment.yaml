@@ -3,7 +3,7 @@ id: EXP-CONORMAL-WNU-TORSOR-DESCENT-001
 experiment_tag: CONORMAL-WNU-TORSOR-DESCENT-20261223
 version: 1
 title: "ECDLP-IDEA-159 Non-Diagonal Conormal-Polar / Relative Jacobian Generic-Stalk Rees Blowup Audit (m = 3, 4, 5), ECDLP-IDEA-158 Nonfaithful x-Only WNU Polymorphism & Sign-Branch Lift Audit, and ECDLP-IDEA-010 Torsor Deck-Orbit Canonicalization & Certified Pushforward Descent vs W = 16 Pollard Rho (12..20-Bit Cold ECDLP)"
-status: frozen
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -181,6 +181,53 @@ reporting:
     - research/prime_field_conormal_wnu_torsor_descent_20261223/REPORT.svg
     - research/prime_field_conormal_wnu_torsor_descent_20261223/REPORT.pdf
   visuals: true
+results:
+  completed_utc: "2026-12-25T13:46:41Z"
+  commit: a387d176d7
+  benchrec_record: benchmarks/records/20261225T1346Z-conormal-wnu-torsor-descent.json
+  otto_ledger: research/prime_field_conormal_wnu_torsor_descent_20261223/otto/ledger.jsonl
+  otto_head: "sha256:0521620ea7ca04f40d835aae2871809e546d62f3a62d1d91ea778d5e002d454f"
+  measurements_sha256: "1647c4b8b0c165e5"
+  elapsed_s: 32.129
+  peak_rss_kb: 117812
+  verdict_id: TRIPLE-OBSTRUCTION-CONFIRMED-GENERIC-STALK-KUMMER-WNU-TORSOR-BRANCH
+  lean_theorems_proved: 35
+  lean_sorry_count: 0
+  lean_axioms: [Classical.choice, Quot.sound, propext]
+  metrics:
+    idea159_generic_etale_unit_rate: 1.000000
+    idea159_fit_generic_unit_total: 57600
+    idea159_semaev_generic_unit_total: 57600
+    idea159_polar_net3_unit_total: 57600
+    idea159_polar_single_nonvanishing_total: 57589
+    idea159_semaev_deriv_identity_mismatches: 0
+    idea159_ramified_valuation_collision_rate: 1.000000
+    idea159_ramified_valuation_collisions: 28800
+    idea159_two_torsion_vanishing_hits: 599
+    idea159_planted_toric_recovery_rate: 1.000000
+    idea158_kummer_4window_uniqueness_rate: 1.000000
+    idea158_exhaustive_elements_checked: 41116
+    idea158_exhaustive_window_collisions: 0
+    idea158_sampled_orientation_exact: 24000
+    idea158_add7_true_accepted: 24000
+    idea158_add7_false_sign_rejected: 71964
+    idea158_proper_branch_deletion_failure_rate: 1.000000
+    idea158_total_proper_subsets_failed: 3158496
+    idea158_planted_wnu_found: 96
+    idea158_nondeg_kummer_wnu_survivors: 0
+    idea010_verified_solves: 1240
+    idea010_false_certificates: 0
+    idea010_corrupted_negctrl_rejected: 1000
+    idea010_orbit_sum_cancellation_confirmed: 1000
+    idea010_regime1_d2_coset_defect: 0.500000
+    idea010_regime1_d7_coset_defect: 0.853000
+    idea010_regime1_d2_canonical_yield_ratio: 0.516096
+    idea010_regime1_d7_canonical_yield_ratio: 0.154580
+    idea010_regime2_yield_parity: 1.000000
+    idea010_20b_ablated_over_rho_ops30: 13.2076
+    idea010_20b_exhaustive_over_rho_ops30: 109.7942
+    idea010_20b_canonical_over_rho_ops30: 450.5805
+    idea010_20b_d7_canonical_over_rho_ops30: 2162.2931
 agent:
   executor_model: gemini-3-pro
   autonomy:
