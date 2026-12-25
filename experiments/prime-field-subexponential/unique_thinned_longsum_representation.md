@@ -1366,6 +1366,57 @@ transfers to the oriented base, and hence the completed base, for
 every smooth fixed-genus curve with effective point and Riemann--Roch
 arithmetic over the growing prime field. [pcc:unverified]
 
+**Growing-degree completed fibers** are also sourceable within the
+subexponential budget. Put `ell_p=log p` and
+`d=ceil(ell_p^beta)` for fixed `0<beta<1`, with a rational
+origin `P_0`. The character/Cauchy coefficient bound above is
+uniform for degrees from `2g+1` through `d` and has vanishing
+relative error, since `d=p^o(1)` and `d^2/p=o(1)`.
+At degrees `d` and `d-1`, multiplying that bound by
+`N=p^(g+o(1))` gives relative error
+`exp(-Omega_g(d*log p))`, which also survives a union over
+the stated number of slots.
+Consequently a uniform projective member of
+`L(d*P_0)` has a reduced completely rational zero divisor
+with probability `(1+o(1))/d!`. Its expected rejection cost
+is `d!=exp(O(ell_p^beta*log ell_p))=p^o(1)`. Fixing one point and
+repeating the degree-`d-1` count makes a uniformly oriented
+point of an accepted divisor `(1+o(1))/M`-uniform, with an
+error small enough for `K=exp(ell_p^alpha+O(log ell_p))` independent
+slots for any fixed `0<alpha<1`. Slot intersections are
+`p^(-1+o(1))` by the corresponding one-point bound.
+Thus the same signed unique-representation supply transfers
+to these growing completed fibers, under effective
+Riemann--Roch and fiber factoring. [pcc:unverified]
+
+This creates a new **branch-versus-subset tradeoff**, not a
+solver. Use the retuned base schedule with
+`K=exp(ell_p^alpha+O(log ell_p))` and
+`m=(g+o(1))*ell_p^(1-alpha)`. Then both the total fiber
+source cost `K*d!` and the unsigned multiplicity
+`d^m=exp(O_g(ell_p^(1-alpha)*log ell_p))` are `p^o(1)`.
+Evaluating the `d` branch forms per completed slot and
+building the truncated-product circuit below also use
+`poly(K,m,d,log p)=p^o(1)` operations.
+For a *fixed* choice of `m` slots, a semi-regular model for
+`m` degree-`d` branch equations in `r=m-g` variables has
+witness degree about `d*r/2`. Its dense Macaulay column count
+obeys
+
+`log binom(r+Theta(d*r),r)=O(r*log d)=o(ell_p)`.
+
+But there are `(K/m)^m=p^(g+o(1))` balanced slot
+choices. Solving every fixed choice still costs a positive
+exponent. At the opposite end, choosing only `m` slots and
+letting `d^m~p^g` removes subset selection but gives
+`r*log d~g*ell_p`, again a positive dense-Macaulay exponent
+in that model. A joint solver for the compact heterogeneous
+Hasse or color-product circuit must share work across slot
+choices; it cannot be replaced by the per-choice degree
+estimate. Semi-regularity is only a prediction for the
+branch equations, and no joint solver or end-to-end speedup
+is established. [pcc:unverified]
+
 There is a compact heterogeneous-fiber oracle target even though no
 single norm polynomial `A` now exists. In the target-conditioned
 projective section space of dimension `n=m-g`, fix a normalized
@@ -3297,6 +3348,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
 | Row-span injectivity through `k=m-2g` | None | Riemann--Roch dimensions after one more point, evaluation duality, and binomial scaling |
 | Schur-square compression and cross-point tensor screen | None | Section multiplication rank, evaluation injectivity, polar bilinear argument, and any compact operator for the high Hasse tensors |
+| Growing-degree completed-fiber supply and branch-versus-subset tradeoff | None | Uniform character/Cauchy estimate with growing degree, effective fiber sampling/factoring, and a joint solver across slot choices |
 | Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
 | Nonnegative factorial-tilt sampler screen | None | Universal moments, monotone ratio, Riemann--Roch lower bound, and operational section sampling |
 | Target-blind prefix coverage with abundant representations | None | Completion-count union bound and Jacobian-order asymptotics |
