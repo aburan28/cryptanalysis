@@ -1,5 +1,0 @@
-Command: exp compute -- ./suite/target/release/cheon-bound16-cert-replay --input research/prime_field_relation_next_20261211/cheon_bound16_cert_20261216/input.json --output /var/tmp/opencode/bound16-run1.json
-Date (UTC): 2026-12-16 (launched 15:29 -0800)
-Wall: ~36 min (complete panel: 8 primes x arms A/F/G/H + targets on arms A and H, bound 16; the frozen budget is 120 min per panel run)
-Exit: 0 (all hard controls passed: arm agreement, target agreement, cell validity, dev re-certification agreement on all three cert arms)
-Output SHA-256: 58d9b018249c54b4b3a217f5b2e3519e4b91b573467b74e9a40b6ce208cd01da
