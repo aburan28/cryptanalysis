@@ -1,0 +1,33 @@
+{
+  "experiment_id": "SYMMETRIC-SEMAEV-RESULTANT-20261222",
+  "bit_sizes": [14, 16, 18],
+  "curves_per_bit": 4,
+  "targets_per_curve": 2,
+  "consistency_samples_per_curve": 16,
+  "factor_base_size_m4": {
+    "14": 14,
+    "16": 20,
+    "18": 30
+  },
+  "factor_base_size_m3": {
+    "14": 32,
+    "16": 64,
+    "18": 128
+  },
+  "streams": {
+    "A": {
+      "seed_base": 2026122201,
+      "curve_seed_stride": 1009,
+      "target_seed_stride": 7919
+    },
+    "A_prime": {
+      "seed_base": 2026122299,
+      "curve_seed_stride": 2029,
+      "target_seed_stride": 104729
+    }
+  },
+  "rho": {
+    "partition_size": 16,
+    "max_steps_factor": 64
+  }
+}

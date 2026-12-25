@@ -16,7 +16,7 @@ concurrency:
 jobs:
   protocol:
     name: protocol and event path (Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     services:
       postgres:
         image: postgres:16
@@ -25,7 +25,9 @@ jobs:
           POSTGRES_PASSWORD: test
           POSTGRES_USER: test
         ports:
-          - 5432:5432
+          # Container port only: the host port is assigned at random, so two
+          # runners sharing one host cannot collide on 5432.
+          - 5432
         options: >-
           --health-cmd "pg_isready -U test -d ecc2k130"
           --health-interval 5s
@@ -34,7 +36,7 @@ jobs:
       redis:
         image: redis:7.4
         ports:
-          - 6379:6379
+          - 6379
         options: >-
           --health-cmd "redis-cli ping"
           --health-interval 5s
@@ -66,8 +68,8 @@ jobs:
           usecases/ecc2k130/stream.py
       - name: Test
         env:
-          ECC2K130_TEST_DATABASE_URL: postgresql://test:test@127.0.0.1:5432/ecc2k130
-          ECC2K130_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+          ECC2K130_TEST_DATABASE_URL: postgresql://test:test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/ecc2k130
+          ECC2K130_TEST_REDIS_URL: redis://127.0.0.1:${{ job.services.redis.ports['6379'] }}/0
         run: python -m unittest discover -s usecases/ecc2k130/tests -v
       - uses: actions/setup-go@v7
         with:

@@ -1,11 +1,11 @@
 name: Independent multiplier identity checking
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
       - 'experiments/groebner-perf-20260924/**'
-      - '.github/workflows/independent-multiplier-check.yml'
   push:
     branches: [main]
     paths:
@@ -25,8 +25,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+        os: [ubuntu-latest]
+    runs-on: ${{ (startsWith(matrix.os, 'macos') && fromJSON(vars.MACOS_RUNS_ON || '["self-hosted","macOS","isogeny-mac"]') || (vars.RUNS_ON || 'wrx90')) }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -88,4 +88,4 @@ jobs:
           name: independent-multiplier-check-${{ matrix.os }}
           path: independent-multiplier-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

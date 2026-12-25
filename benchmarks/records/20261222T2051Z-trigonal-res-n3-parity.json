@@ -1,0 +1,72 @@
+{
+  "branch": "research/prime-trigonal-res-n3-20261222",
+  "closed_utc": "2026-12-22T20:52:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_trigonal_res_n3_20261222/native/target/release/trigonal-res-n3-parity",
+        "--samples",
+        "200000",
+        "--out",
+        "research/prime_field_trigonal_res_n3_20261222/data/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T20:51:10+00:00",
+      "wall_s": 0.383
+    }
+  ],
+  "commit": "2849d6ec7fadb90704cc9bdacbe98964bfa6fdeb",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T20:51:10+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261222-trigonal-res-n3-parity"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2051Z-trigonal-res-n3-parity",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1172,
+      "name": "matched_ordinary_nonsubfield_total",
+      "note": "0/1172 ordinary non-subfield Res_{F_{q^3}/F_q}(E) traces realized across q in {7,13,19,31}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "trigonal-res-n3-parity",
+  "raw": [
+    {
+      "bytes": 4894,
+      "path": "research/prime_field_trigonal_res_n3_20261222/data/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/91/912f8b75b3caebbe717fb21d548e5750292bf680e25ad4cffd51c32070b97b84",
+      "sha256": "912f8b75b3caebbe717fb21d548e5750292bf680e25ad4cffd51c32070b97b84",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_trigonal_res_n3_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_trigonal_res_n3_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "trigonal-res-n3-parity",
+  "status": "measured",
+  "summary": "TRIGONAL-RES-N3-PARITY-20261222: 0/1172 ordinary non-subfield Res_{F_{q^3}/F_q}(E) matches across q in {7,13,19,31}; falsifier NOT triggered; 100% mod-3 congruence pass; supplemental q in {7,13,19} slice shows 741/741 t_E==2 (mod 3) and all non-subfield slice traces divisible by q.",
+  "validation": null
+}

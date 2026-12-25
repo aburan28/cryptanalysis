@@ -1,0 +1,5 @@
+{
+  "lean_file": "../lean/OddGhsFloor.lean",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "sorry_count": 0
+}

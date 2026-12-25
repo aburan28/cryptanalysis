@@ -1,0 +1,12 @@
+{
+  "opposite_to_infinity": true,
+  "identity": true,
+  "doubling": true,
+  "all_equal_six": true,
+  "wrong_log": true,
+  "wrong_sign": true,
+  "x_multimap_opposites": true,
+  "two_torsion_fixed_sign": true,
+  "two_torsion_field_fid": 17,
+  "two_torsion_field_status": "P"
+}

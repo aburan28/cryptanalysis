@@ -1,0 +1,111 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:423507c9cac71bfb3ceb9c29bd9744ccf6a0b32f6dedb37d7323863e6a9aba0c",
+  "title": "H2 (Cross-Math L1): Degree-1..3 polynomial/Legendre coordinate filters achieve negligible held-out decomposability tilt gain G_hat ~ 1.00",
+  "claim": "Across all 6 ordinary prime-order curves y^2 = x^3 + 3x + b at p in {4099, 16411, 65537}, held-out degree-1..3 polynomial/Legendre coordinate tilt excess max(0, G_hat - 1) on x_interval and kummer_dickson (both m=2 and m=3) is at least 950000 ppm (95%) smaller than on the calibrated planted_x_oracle positive control 1_{x(Q) < p/4}.",
+  "mechanism": "Subset-sum decomposability 1_{N_m(Q) >= 1} depends on m-fold group-law addition in E(F_p), whose pullbacks to target abscissa x(Q) have algebraic degree growing as m^2..3^m and oscillate orthogonally to low-degree polynomial and Legendre character features of x(Q).",
+  "novelty_status": "unverified",
+  "prior_art": "Semaev (2004) summation polynomials; Cross-Math L1 quenched replica tilt budget G.",
+  "arms": {
+    "baseline": {
+      "command": ["sh", "run_arm.sh", "planted_x_oracle"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Positive-calibration synthetic target 1_{x(Q) < p/4} fitted and evaluated on disjoint abscissa halves"
+    },
+    "aa": {
+      "command": ["sh", "run_arm.sh", "planted_x_oracle"],
+      "seeds": [101, 102, 103, 104, 105, 106],
+      "description": "Negative A/A control replaying planted_x_oracle on seeds 101..106"
+    },
+    "x_interval_m2": {
+      "command": ["sh", "run_arm.sh", "x_interval_m2"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Held-out degree-1..3 coordinate tilt excess on x_interval at m=2"
+    },
+    "kummer_dickson_m2": {
+      "command": ["sh", "run_arm.sh", "kummer_dickson_m2"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Held-out degree-1..3 coordinate tilt excess on kummer_dickson at m=2"
+    },
+    "x_interval_m3": {
+      "command": ["sh", "run_arm.sh", "x_interval_m3"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Held-out degree-1..3 coordinate tilt excess on x_interval at m=3"
+    },
+    "kummer_dickson_m3": {
+      "command": ["sh", "run_arm.sh", "kummer_dickson_m3"],
+      "seeds": [1, 2, 3, 4, 5, 6],
+      "description": "Held-out degree-1..3 coordinate tilt excess on kummer_dickson at m=3"
+    }
+  },
+  "baseline": "baseline",
+  "predictions": [
+    {
+      "metric": "tilt_excess_ppm",
+      "arm": "x_interval_m2",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 950000,
+      "kill_below_ppm": 800000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "tilt_excess_ppm",
+      "arm": "kummer_dickson_m2",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 950000,
+      "kill_below_ppm": 800000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "tilt_excess_ppm",
+      "arm": "x_interval_m3",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 950000,
+      "kill_below_ppm": 800000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "tilt_excess_ppm",
+      "arm": "kummer_dickson_m3",
+      "relative_to": "baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 950000,
+      "kill_below_ppm": 800000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "tilt_excess_ppm",
+      "arm": "aa",
+      "relative_to": "baseline",
+      "max_abs_effect_ppm": 10000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "Only polynomial/Legendre coordinate basis functions up to degree d = 3 are tested.",
+    "Toy prime orders r <= 65983 do not rule out higher-degree algebraic predictors."
+  ],
+  "falsification_criterion": "Refuted if any coordinate base achieves >= 20% of the planted x-oracle tilt excess (or G_hat >= 1.50 on >= 2 primes).",
+  "interpretation_limits": "Numerical held-out regression evaluation over 6 ordinary prime-order curves at p in {4099, 16411, 65537} for d in {1, 2, 3}.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any claim that arbitrary nonlinear predictors have zero correlation",
+      "any claim on cryptographic-size curves",
+      "any PCC claim without a coordinate-input evaluator"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 30,
+    "max_runs": 60
+  },
+  "code": {
+    "run_arm.sh": "0b278fe5077130083eae00fd2ba8729e099a8fca00d8e4af6eeaa346e1e2af83"
+  }
+}

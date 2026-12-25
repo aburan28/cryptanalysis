@@ -1,0 +1,5 @@
+name = "semaev_cache_eng"
+defaultTargets = ["SemaevCacheEng"]
+
+[[lean_lib]]
+name = "SemaevCacheEng"

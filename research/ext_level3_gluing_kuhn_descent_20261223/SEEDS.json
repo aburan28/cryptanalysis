@@ -1,0 +1,71 @@
+{
+  "experiment_id": "EXT-LEVEL3-GLUING-KUHN-DESCENT-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_leads": [
+    "LEAD-TRF-trace-level-gluing-and-kuhn-covers",
+    "LEAD-TRF-cover-catalog-jacobian-transfer"
+  ],
+  "master_seed_hex": "0x33C1A41B20261223",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "transfers_to_prime_field_fp_for_m_ge_2": false,
+  "pure_ic_max_two_bul_over_sqrt_r": 0.45,
+  "pure_ic_s3_glued_max_bul_over_sqrt_r": 0.45,
+  "ladders": {
+    "fp_primes_p_mod3_eq_1": [
+      {"bits": 14, "p": 16381, "full_kuhn_e2e": true},
+      {"bits": 16, "p": 65521, "full_kuhn_e2e": true},
+      {"bits": 18, "p": 262111, "full_kuhn_e2e": true},
+      {"bits": 20, "p": 1048573, "full_kuhn_e2e": false, "kuhn_smooth_audit_trials": 500000}
+    ],
+    "fq2_base_primes": [
+      {"q": 43, "q2": 1849, "full_kuhn_e2e": true},
+      {"q": 67, "q2": 4489, "full_kuhn_e2e": true},
+      {"q": 103, "q2": 10609, "full_kuhn_e2e": true},
+      {"q": 151, "q2": 22801, "full_kuhn_e2e": true},
+      {"q": 211, "q2": 44521, "full_kuhn_e2e": true},
+      {"q": 307, "q2": 94249, "full_kuhn_e2e": true}
+    ],
+    "fq3_base_primes": [
+      {"q": 17, "q3": 4913, "full_kuhn_e2e": true},
+      {"q": 23, "q3": 12167, "full_kuhn_e2e": true},
+      {"q": 31, "q3": 29791, "full_kuhn_e2e": true},
+      {"q": 43, "q3": 79507, "full_kuhn_e2e": false, "kuhn_smooth_audit_trials": 500000},
+      {"q": 59, "q3": 205379, "full_kuhn_e2e": false, "kuhn_smooth_audit_trials": 500000},
+      {"q": 79, "q3": 493039, "full_kuhn_e2e": false, "kuhn_smooth_audit_trials": 500000}
+    ]
+  },
+  "part_a_certificates": {
+    "divisor_homomorphism_pairs_per_curve": 80,
+    "total_divisor_homomorphism_pairs": 3840,
+    "roundtrip_points_per_curve": 50,
+    "total_roundtrip_points": 2400,
+    "annihilation_divisors_per_curve": 16,
+    "weil_newton_girard_calibration_cells": [
+      {"field": "Fp", "p": 1009, "b": 7},
+      {"field": "Fq2", "q": 43},
+      {"field": "Fq3", "q": 17}
+    ]
+  },
+  "part_b_census_curves_per_level": 256,
+  "part_c_solves_per_stream": 1,
+  "bounded_caps": {
+    "max_cantor_trials_per_solve": 60000000,
+    "max_rho_steps_per_solve": 4000000,
+    "max_mitm_walk_steps_per_solve": 500000,
+    "max_glued_s3_trials_per_solve": 10000000,
+    "num_prym_coset_shifts": 128,
+    "harley_batch_width": 128,
+    "rho_batch_lanes_w": 16,
+    "rho_branches": 32
+  },
+  "domains": {
+    "part_a_divisor_homomorphism": "0x111133C120261223",
+    "part_b_curve_census": "0x222233C120261223",
+    "stream_a_secrets": "0x333333C120261223",
+    "stream_a_solver": "0x444433C120261223",
+    "stream_a_prime_secrets": "0x555533C120261223",
+    "stream_a_prime_solver": "0x666633C120261223",
+    "planted_positive_control_scalar": 42
+  },
+  "falsifier": "Falsifier triggers if (i) prime-field F_p kuhn3_coset_2lp_2core violates Clifford-Riemann-Roch O_tilde(p) conservation by exhibiting empirical log-log ops30 slope < 0.50 or beating cyclefree_pollard_rho at 18 bits, OR (ii) any phi_* degree-2 Mumford pushforward homomorphism check (3,840 pairs), phi_*(phi^*(P)) == [3]P round-trip check (2,400 points), #Jac == #E * #E'_pry order decomposition certificate, 2|B U L|/sqrt(r) < 0.45 Pure-IC bound, or blind [k]P == Q recovery check fails."
+}
