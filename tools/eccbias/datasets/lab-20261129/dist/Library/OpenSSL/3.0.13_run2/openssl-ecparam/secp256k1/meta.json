@@ -1,0 +1,12 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "source": {
+    "category": "Library",
+    "curve": "secp256k1",
+    "generator": "openssl-ecparam",
+    "name": "OpenSSL",
+    "version": "3.0.13 run2"
+  }
+}

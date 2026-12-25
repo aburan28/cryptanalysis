@@ -1,0 +1,111 @@
+{
+  "branch": "research/prime-glv-bestof2-stack-20261222",
+  "closed_utc": "2026-12-22T21:22:14+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_field_glv_bestof2_stack_20261222/otto_lab/verify.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T21:22:14+00:00",
+      "wall_s": 0.014
+    }
+  ],
+  "commit": "359cb171df801d42f642fe78e25446e1a831bc26",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T21:22:08+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_glv_bestof2_stack_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2122Z-glv-bestof2-stack-20261222",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "glv6_bestof2_vs_glv6_steps_20_22",
+      "note": "pooled 20-22b steps ratio, [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.879567,
+        0.957197
+      ],
+      "unit": "ratio",
+      "value": 0.917476
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "glv6_bestof2_vs_glv6_wall_20_22",
+      "note": "pooled 20-22b wall ns/solve ratio, [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.9733,
+        1.014853
+      ],
+      "unit": "ratio",
+      "value": 0.994193
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 800,
+      "name": "stack_ratio_steps_20_22",
+      "note": "multiplicative stacking interaction in steps, [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.966726
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 8000,
+      "name": "exact_verification_rate",
+      "note": "8000/8000 [x]G == Q verified, [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-j0-rho",
+  "raw": [
+    {
+      "bytes": 14036,
+      "path": "research/prime_field_glv_bestof2_stack_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5f/5f0c82b3dc0aad4090039984f126871902e299323c4f415a71cfedbcfae93e5d",
+      "sha256": "5f0c82b3dc0aad4090039984f126871902e299323c4f415a71cfedbcfae93e5d",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_glv_bestof2_stack_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_glv_bestof2_stack_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "glv-bestof2-stack-20261222",
+  "status": "measured",
+  "summary": "GLV-BESTOF2-STACK-20261222: INCONCLUSIVE_WALL. 8000/8000 verified, steps ratio 0.9175 [0.8796,0.9572] (stack 0.9667), restarts 0.0000 at 20-22b, wall ratio 0.9942 [0.9733,1.0149] [pcc:unverified].",
+  "validation": null
+}

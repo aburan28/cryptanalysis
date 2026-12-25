@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420">
+  <rect width="840" height="420" fill="#ffffff"/>
+  <text x="420" y="26" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="#0f172a">Experiment S1: k-First CNF Median Conflicts vs Scalar Bits b (Kissat, 30 s Timeout)</text>
+  <text x="420" y="44" text-anchor="middle" font-family="DejaVu Sans" font-size="10" fill="#475569">All arms sit 3+ orders of magnitude above the 2^(0.5 b) falsifier line; b=10,12 hit 30 s right-censoring [pcc:unverified]</text>
+
+  <!-- Left panel: p=257 -->
+  <g transform="translate(65,65)">
+    <rect x="0" y="0" width="335" height="275" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="167" y="-8" text-anchor="middle" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#123d68">F_257 (w=9, r=281) — Kissat</text>
+    <!-- 30s censoring band (log2 210k..300k => 17.68..18.20, y range 0..20 => 275 - y*13.75) -->
+    <rect x="0" y="24" width="335" height="14" fill="#fee2e2" opacity="0.75"/>
+    <text x="330" y="34" text-anchor="end" font-family="DejaVu Sans" font-size="8" fill="#991b1b">30 s timeout band</text>
+    <!-- Horizontal grid lines for log2 = 4, 8, 12, 16, 20 -->
+    <line x1="0" y1="220" x2="335" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="0" y1="165" x2="335" y2="165" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="0" y1="110" x2="335" y2="110" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="0" y1="55" x2="335" y2="55" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="-8" y="278" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">0</text>
+    <text x="-8" y="223" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">4</text>
+    <text x="-8" y="168" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">8</text>
+    <text x="-8" y="113" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">12</text>
+    <text x="-8" y="58" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">16</text>
+    <text x="-8" y="4" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">20</text>
+    <text x="-42" y="140" text-anchor="middle" transform="rotate(-90 -42 140)" font-family="DejaVu Sans" font-size="10" fill="#1e293b">log2(median conflicts + 1)</text>
+    <!-- X axis labels: b=6 (x=35), b=8 (x=125), b=10 (x=215), b=12 (x=305) -->
+    <text x="35" y="292" text-anchor="middle" font-family="DejaVu Sans" font-size="9" fill="#334155">b=6</text>
+    <text x="125" y="292" text-anchor="middle" font-family="DejaVu Sans" font-size="9" fill="#334155">b=8</text>
+    <text x="215" y="292" text-anchor="middle" font-family="DejaVu Sans" font-size="9" fill="#334155">b=10</text>
+    <text x="305" y="292" text-anchor="middle" font-family="DejaVu Sans" font-size="9" fill="#334155">b=12</text>
+    <!-- Falsifier line 0.5*b: b=6->3 (y=233.8), b=8->4 (y=220), b=10->5 (y=206.3), b=12->6 (y=192.5) -->
+    <polyline points="35,234 125,220 215,206 305,193" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="200" y="201" font-family="DejaVu Sans" font-size="8.5" fill="#dc2626">falsifier: 2^(0.5 b)</text>
+    <!-- free: 23922 (14.55->75), 232653 (17.83->30), 218414 (17.74->31), 240153 (17.87->29) -->
+    <polyline points="35,75 125,30 215,31 305,29" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+    <circle cx="35" cy="75" r="3.5" fill="#1d4ed8"/><circle cx="125" cy="30" r="3.5" fill="#1d4ed8"/>
+    <circle cx="215" cy="31" r="3.5" fill="#1d4ed8"/><circle cx="305" cy="29" r="3.5" fill="#1d4ed8"/>
+    <!-- shadow: 41657 (15.35->64), 220625 (17.75->31), 245688 (17.91->29), 283934 (18.12->26) -->
+    <polyline points="35,64 125,31 215,29 305,26" fill="none" stroke="#059669" stroke-width="2.0"/>
+    <circle cx="35" cy="64" r="3.2" fill="#059669"/><circle cx="125" cy="31" r="3.2" fill="#059669"/>
+    <circle cx="215" cy="29" r="3.2" fill="#059669"/><circle cx="305" cy="26" r="3.2" fill="#059669"/>
+    <!-- ordered: 69593 (16.09->54), 207141 (17.66->32), 240030 (17.87->29), 267001 (18.03->27) -->
+    <polyline points="35,54 125,32 215,29 305,27" fill="none" stroke="#d97706" stroke-width="2.0"/>
+    <circle cx="35" cy="54" r="3.2" fill="#d97706"/><circle cx="125" cy="32" r="3.2" fill="#d97706"/>
+    <circle cx="215" cy="29" r="3.2" fill="#d97706"/><circle cx="305" cy="27" r="3.2" fill="#d97706"/>
+    <!-- staged_jhalf: 8479 (13.05->96), 66264 (16.02->55), 183335 (17.48->35), 241446 (17.88->29) -->
+    <polyline points="35,96 125,55 215,35 305,29" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="3,2"/>
+    <circle cx="35" cy="96" r="3.5" fill="#7c3aed"/><circle cx="125" cy="55" r="3.5" fill="#7c3aed"/>
+    <circle cx="215" cy="35" r="3.5" fill="#7c3aed"/><circle cx="305" cy="29" r="3.5" fill="#7c3aed"/>
+  </g>
+
+  <!-- Right panel: p=641 -->
+  <g transform="translate(465,65)">
+    <rect x="0" y="0" width="335" height="275" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="167" y="-8" text-anchor="middle" font-family="DejaVu Sans" font-size="11" font-weight="bold" fill="#123d68">F_641 (w=10, r=653) — Kissat</text>
+    <rect x="0" y="24" width="335" height="14" fill="#fee2e2" opacity="0.75"/>
+    <text x="330" y="34" text-anchor="end" font-family="DejaVu Sans" font-size="8" fill="#991b1b">30 s timeout band</text>
+    <line x1="0" y1="220" x2="335" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="0" y1="165" x2="335" y2="165" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="0" y1="110" x2="335" y2="110" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="0" y1="55" x2="335" y2="55" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="-8" y="278" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">0</text>
+    <text x="-8" y="223" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">4</text>
+    <text x="-8" y="168" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">8</text>
+    <text x="-8" y="113" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">12</text>
+    <text x="-8" y="58" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">16</text>
+    <text x="-8" y="4" text-anchor="end" font-family="DejaVu Sans" font-size="9" fill="#334155">20</text>
+    <text x="35" y="292" text-anchor="middle" font-family="DejaVu Sans" font-size="9" fill="#334155">b=6</text>
+    <text x="125" y="292" text-anchor="middle" font-family="DejaVu Sans" font-size="9" fill="#334155">b=8</text>
+    <text x="215" y="292" text-anchor="middle" font-family="DejaVu Sans" font-size="9" fill="#334155">b=10</text>
+    <text x="305" y="292" text-anchor="middle" font-family="DejaVu Sans" font-size="9" fill="#334155">b=12</text>
+    <polyline points="35,234 125,220 215,206 305,193" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="200" y="201" font-family="DejaVu Sans" font-size="8.5" fill="#dc2626">falsifier: 2^(0.5 b)</text>
+    <!-- free: 71845 (16.13->53), 284410 (18.12->26), 283958 (18.12->26), 241036 (17.88->29) -->
+    <polyline points="35,53 125,26 215,26 305,29" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+    <circle cx="35" cy="53" r="3.5" fill="#1d4ed8"/><circle cx="125" cy="26" r="3.5" fill="#1d4ed8"/>
+    <circle cx="215" cy="26" r="3.5" fill="#1d4ed8"/><circle cx="305" cy="29" r="3.5" fill="#1d4ed8"/>
+    <!-- shadow: 94082 (16.52->48), 284323 (18.12->26), 280115 (18.10->26), 241074 (17.88->29) -->
+    <polyline points="35,48 125,26 215,26 305,29" fill="none" stroke="#059669" stroke-width="2.0"/>
+    <circle cx="35" cy="48" r="3.2" fill="#059669"/><circle cx="125" cy="26" r="3.2" fill="#059669"/>
+    <circle cx="215" cy="26" r="3.2" fill="#059669"/><circle cx="305" cy="29" r="3.2" fill="#059669"/>
+    <!-- ordered: 91942 (16.49->48), 317878 (18.28->24), 276204 (18.08->26), 218491 (17.74->31) -->
+    <polyline points="35,48 125,24 215,26 305,31" fill="none" stroke="#d97706" stroke-width="2.0"/>
+    <circle cx="35" cy="48" r="3.2" fill="#d97706"/><circle cx="125" cy="24" r="3.2" fill="#d97706"/>
+    <circle cx="215" cy="26" r="3.2" fill="#d97706"/><circle cx="305" cy="31" r="3.2" fill="#d97706"/>
+    <!-- staged_jhalf: 61364 (15.90->56), 66753 (16.03->55), 240665 (17.88->29), 239904 (17.87->29) -->
+    <polyline points="35,56 125,55 215,29 305,29" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="3,2"/>
+    <circle cx="35" cy="56" r="3.5" fill="#7c3aed"/><circle cx="125" cy="55" r="3.5" fill="#7c3aed"/>
+    <circle cx="215" cy="29" r="3.5" fill="#7c3aed"/><circle cx="305" cy="29" r="3.5" fill="#7c3aed"/>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(150,382)">
+    <line x1="0" y1="6" x2="22" y2="6" stroke="#1d4ed8" stroke-width="2.2"/>
+    <text x="28" y="10" font-family="DejaVu Sans" font-size="10" fill="#1e293b">free (baseline)</text>
+    <line x1="125" y1="6" x2="147" y2="6" stroke="#059669" stroke-width="2.0"/>
+    <text x="153" y="10" font-family="DejaVu Sans" font-size="10" fill="#1e293b">shadow</text>
+    <line x1="215" y1="6" x2="237" y2="6" stroke="#d97706" stroke-width="2.0"/>
+    <text x="243" y="10" font-family="DejaVu Sans" font-size="10" fill="#1e293b">ordered</text>
+    <line x1="310" y1="6" x2="332" y2="6" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="3,2"/>
+    <text x="338" y="10" font-family="DejaVu Sans" font-size="10" fill="#1e293b">staged (j=b/2)</text>
+    <line x1="435" y1="6" x2="457" y2="6" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="463" y="10" font-family="DejaVu Sans" font-size="10" fill="#dc2626">falsifier 2^(0.5 b)</text>
+  </g>
+</svg>
