@@ -1,5 +1,9 @@
 # Experiment Spec: GRUMPY-ADVICE-SCHEDULE-LADDER-20261225
 # Resolving open_next_step atlas leads LEAD-RHO-grumpy-store-all-schedules (EXP-GRUMPY-eb8675) and LEAD-RHO-advice-table-variants (EV-ECDLP-f6b3f5 T_sel in {0.65 T, 0.75 T})
+# Implementation Commit: 152185598f
+# Otto Audit Status: accept (score 7680, 4 entries, head sha256:d472e264f1d74090818f3de3f2233ce51ac1514491c6468bb3801026baca3f84) [pcc:unverified]
+# Lean 4 Verification: 36 theorems (0 sorry) in research/prime_field_grumpy_advice_schedule_ladder_20261225/lean/GrumpyAdviceScheduleLadder.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_CONSTANT_LADDER_AND_TMD_CONFIRMED (falsifier_triggered=false, Panel 1 M1=0 16/16 NULL-B=686/2062 best_plain_20b=1.1833 best_neg_20b=0.9015 OLS=[0.4962,0.4988] 98304/98304 MC pooled_z=+1.03, Panel 2 7680/7680 exact solves T_sel 0.65T/0.75T save 34.6%/24.7% offline and 0.9%-10.5% amort256 ops30 vs 1.00T within 0.9995x-1.0843x R3 online ops30 null/std>=4.33x min_TMD_active=11.06 min_TMD_peak=14.23, runtime 2.974s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-GRUMPY-ADVICE-SCHEDULE-LADDER-001
 version: 1
@@ -65,8 +69,18 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-grumpy-advice-schedule-ladder-20261225
-  commit: PENDING_COMMIT_2
-  frozen: []
+  commit: 152185598f
+  frozen:
+    - path: research/prime_field_grumpy_advice_schedule_ladder_20261225/PROTOCOL.md
+      sha256: cda8ccf0506434b41d18d5ff2274440f6d4c57a5ac5d11d08ab38e4432f9638b
+    - path: research/prime_field_grumpy_advice_schedule_ladder_20261225/PREDICTIONS.md
+      sha256: 6af6965a4eb07a85e4aa712bdd9df6b2e600927f147591bb95b22639bb12e89a
+    - path: research/prime_field_grumpy_advice_schedule_ladder_20261225/SEEDS.json
+      sha256: 1e4c908deba76a905f992735061d97bbdd4c6d7c015f938f91044546eeb54a6c
+    - path: research/prime_field_grumpy_advice_schedule_ladder_20261225/native/Cargo.toml
+      sha256: 017f466f6062caec4e53d7a126a46a22d8da4386125d1f8d00890fe3120ac59a
+    - path: research/prime_field_grumpy_advice_schedule_ladder_20261225/lean/GrumpyAdviceScheduleLadder.lean
+      sha256: 9d9ac3e3f3d7520cef1bff59fe2b4fb5aae1f08657c6bb2836720e3b2a59ad91
 paths:
   root: research/prime_field_grumpy_advice_schedule_ladder_20261225
   out: research/prime_field_grumpy_advice_schedule_ladder_20261225/results

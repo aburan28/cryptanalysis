@@ -1,0 +1,11 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "56ad0e2c100ac1ab26238ff5a366b89e3cda24d1e95082b985025ee9b9d77b06",
+  "lean_file": "GrumpyAdviceScheduleLadder.lean",
+  "lean_sha256": "9d9ac3e3f3d7520cef1bff59fe2b4fb5aae1f08657c6bb2836720e3b2a59ad91",
+  "panel1_cells": 48,
+  "panel1_mc_targets": 98304,
+  "panel2_exact_solves": 7680,
+  "lean_theorems": 36,
+  "falsifier_triggered": false
+}

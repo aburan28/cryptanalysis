@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1528Z-grumpy-advice-schedule-ladder-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,144 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.901481,
+      "latest": 0.901481,
+      "latest_derived": {},
+      "metric": "panel1_best_neg_c_20b",
+      "points": [
+        {
+          "commit": "152185598fe2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1048583,
+          "record": "20261225T1528Z-grumpy-advice-schedule-ladder-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "GRUMPY-ADVICE-SCHEDULE-LADDER-20261225: Panel 1 M1=0 (16/16), NULL-B=686/2062 ambig, 98304/98304 MC (pooled z=+1.03), 2^20 exact c=1.1833 plain / 0.9015 negation (<1.0611 bsgs.negation), OLS=[0.4962,0.4988], mem=Theta(sqrt(l)); Panel 2 7680/7680 verified 20b..24b E(F_p) solves (T_sel 0.65T/0.75T save 34.6%/24.7% offline and 0.9%-10.5% amort256 ops30 within 0.9995x-1.0843x R3 online, null/std>=4.33x, TMD>=11.06 active / >=14.23 peak); 36 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 2.974s [pcc:unverified]",
+          "value": 0.901481
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.183286,
+      "latest": 1.183286,
+      "latest_derived": {},
+      "metric": "panel1_best_plain_c_20b",
+      "points": [
+        {
+          "commit": "152185598fe2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1048583,
+          "record": "20261225T1528Z-grumpy-advice-schedule-ladder-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "GRUMPY-ADVICE-SCHEDULE-LADDER-20261225: Panel 1 M1=0 (16/16), NULL-B=686/2062 ambig, 98304/98304 MC (pooled z=+1.03), 2^20 exact c=1.1833 plain / 0.9015 negation (<1.0611 bsgs.negation), OLS=[0.4962,0.4988], mem=Theta(sqrt(l)); Panel 2 7680/7680 verified 20b..24b E(F_p) solves (T_sel 0.65T/0.75T save 34.6%/24.7% offline and 0.9%-10.5% amort256 ops30 within 0.9995x-1.0843x R3 online, null/std>=4.33x, TMD>=11.06 active / >=14.23 peak); 36 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 2.974s [pcc:unverified]",
+          "value": 1.183286
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel1_m1_max_discrepancy",
+      "points": [
+        {
+          "commit": "152185598fe2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 16,
+          "record": "20261225T1528Z-grumpy-advice-schedule-ladder-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "GRUMPY-ADVICE-SCHEDULE-LADDER-20261225: Panel 1 M1=0 (16/16), NULL-B=686/2062 ambig, 98304/98304 MC (pooled z=+1.03), 2^20 exact c=1.1833 plain / 0.9015 negation (<1.0611 bsgs.negation), OLS=[0.4962,0.4988], mem=Theta(sqrt(l)); Panel 2 7680/7680 verified 20b..24b E(F_p) solves (T_sel 0.65T/0.75T save 34.6%/24.7% offline and 0.9%-10.5% amort256 ops30 within 0.9995x-1.0843x R3 online, null/std>=4.33x, TMD>=11.06 active / >=14.23 peak); 36 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 2.974s [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.496186,
+      "latest": 0.496186,
+      "latest_derived": {},
+      "metric": "panel1_min_ols_exponent",
+      "points": [
+        {
+          "commit": "152185598fe2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 6,
+          "record": "20261225T1528Z-grumpy-advice-schedule-ladder-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "GRUMPY-ADVICE-SCHEDULE-LADDER-20261225: Panel 1 M1=0 (16/16), NULL-B=686/2062 ambig, 98304/98304 MC (pooled z=+1.03), 2^20 exact c=1.1833 plain / 0.9015 negation (<1.0611 bsgs.negation), OLS=[0.4962,0.4988], mem=Theta(sqrt(l)); Panel 2 7680/7680 verified 20b..24b E(F_p) solves (T_sel 0.65T/0.75T save 34.6%/24.7% offline and 0.9%-10.5% amort256 ops30 within 0.9995x-1.0843x R3 online, null/std>=4.33x, TMD>=11.06 active / >=14.23 peak); 36 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 2.974s [pcc:unverified]",
+          "value": 0.496186
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 7680.0,
+      "latest": 7680.0,
+      "latest_derived": {},
+      "metric": "panel2_exact_solves",
+      "points": [
+        {
+          "commit": "152185598fe2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 7680,
+          "record": "20261225T1528Z-grumpy-advice-schedule-ladder-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "GRUMPY-ADVICE-SCHEDULE-LADDER-20261225: Panel 1 M1=0 (16/16), NULL-B=686/2062 ambig, 98304/98304 MC (pooled z=+1.03), 2^20 exact c=1.1833 plain / 0.9015 negation (<1.0611 bsgs.negation), OLS=[0.4962,0.4988], mem=Theta(sqrt(l)); Panel 2 7680/7680 verified 20b..24b E(F_p) solves (T_sel 0.65T/0.75T save 34.6%/24.7% offline and 0.9%-10.5% amort256 ops30 within 0.9995x-1.0843x R3 online, null/std>=4.33x, TMD>=11.06 active / >=14.23 peak); 36 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 2.974s [pcc:unverified]",
+          "value": 7680.0
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 11.059479,
+      "latest": 11.059479,
+      "latest_derived": {},
+      "metric": "panel2_min_tmd_product_active",
+      "points": [
+        {
+          "commit": "152185598fe2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 512,
+          "record": "20261225T1528Z-grumpy-advice-schedule-ladder-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "GRUMPY-ADVICE-SCHEDULE-LADDER-20261225: Panel 1 M1=0 (16/16), NULL-B=686/2062 ambig, 98304/98304 MC (pooled z=+1.03), 2^20 exact c=1.1833 plain / 0.9015 negation (<1.0611 bsgs.negation), OLS=[0.4962,0.4988], mem=Theta(sqrt(l)); Panel 2 7680/7680 verified 20b..24b E(F_p) solves (T_sel 0.65T/0.75T save 34.6%/24.7% offline and 0.9%-10.5% amort256 ops30 within 0.9995x-1.0843x R3 online, null/std>=4.33x, TMD>=11.06 active / >=14.23 peak); 36 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 2.974s [pcc:unverified]",
+          "value": 11.059479
+        }
+      ],
+      "problem": "prime-field-ecdlp",
+      "unit": "ratio"
     },
     {
       "better": "lower",
