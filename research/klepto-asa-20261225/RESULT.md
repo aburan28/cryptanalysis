@@ -309,6 +309,40 @@ subgroup order [fid 1100000000497304883](https://factordb.com/index.php?id=11000
 fetched 2026-12-25T17:10:33Z. ([Hodges–Stebila, Section 1.2](https://d1kjwivbowugqa.cloudfront.net/files/research/papers/TOSC-HodSte21.pdf))
 `[pcc:unverified]`.
 
+### First-signature nonce point: the same owner test returns
+
+A closer analogy to [Young–Yung's two-output DH construction](https://cryptome.org/2013/09/klepto-crypto.pdf#page=5)
+takes a first signature with an independent uniform valid nonce in both
+arms and uses its nonce point `R_1=[k_1]G` as the public bootstrap. The
+signer could derive `K=H(x([k_1]A))` for the holder point `A=[a]G`. The
+holder sees `r_1=x(R_1) mod n` and can compute candidates for the same key
+from `[a]R_1`: on secp256k1, `p<2n`, so the only possible field abscissae
+are `r_1` and, when below `p`, `r_1+n`. Each valid abscissa has two point
+signs with the same DH abscissa. Thus at most two key candidates need
+testing; the second abscissa is even possible only when `r_1<p-n`. For a
+first *uniform valid* nonce, that small-`r_1` event has probability at most
+`4(p-n)/(n-9)` by counting at most four nonce points per residue and at
+most eight excluded invalid scalars. This is a key-agreement sketch, not a
+working holder decoder or an experiment `[pcc:unverified]`.
+
+The owner does not face that ambiguity. From a valid low-S signature on
+message hash `z_1`, the owner who knows `d` computes
+`k_hat=(z_1+r_1*d)/s_1 mod n`; low-S normalization makes `k_hat` either
+`k_1` or `-k_1`. Hence `x([k_hat]A)=x([k_1]A)` exactly, and the owner
+recovers `K`. If a later signature is selected by the same known-key row
+predicate `F_K(r)=L_d(r)`, the owner checks it with one query. In the ideal
+independent random-function game, this two-signature detector again has
+advantage `1-2^-b`, or `3/4` at two bits per selected signature. The actual
+fixed-HMAC advantage has not been measured. Young–Yung explicitly require
+that their strong DH device **not output its chosen exponents**; ECDSA
+reveals the signing nonce to its owner once `d` and the signature are known.
+This rules out transferring that particular exponent-hiding argument to this
+row-selector bootstrap, not all ECDSA kleptographic designs. FactorDB
+returned `P` for secp256k1 field [fid 1100000000625901502](https://factordb.com/index.php?id=1100000000625901502)
+and subgroup order [fid 1100000000497304883](https://factordb.com/index.php?id=1100000000497304883),
+fetched 2026-12-25T17:13:31Z–17:13:32Z. ([Young–Yung, Section 3.3](https://cryptome.org/2013/09/klepto-crypto.pdf#page=8))
+`[pcc:unverified]`.
+
 | Frozen arm | Valid signatures | Candidates | Rank | Reverse + 10 erasures | Wrong master |
 | --- | ---: | ---: | ---: | --- | --- |
 | secp256k1 | 150 | 588 | 256 | Recovered public key | Failed public-key check |
