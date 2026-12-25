@@ -1296,23 +1296,28 @@ cannot give it constant width; a DP explicitly tabulating all
 the balanced cut. This is a width result, not a lower bound on
 symbolic or circuit-compressed algorithms. [pcc:unverified]
 
-Nor can a change of section basis make this evaluation matrix
-sparse in the constant-witness, `m=o(log p)` regime. Every nonzero
-column is the evaluation of a nonzero section of the degree-`m`
-line bundle `L`, so it can vanish at no more than `m` of the `K`
-distinct sampled points. In **every** basis the `K` by `r`
-matrix therefore has at least `r*(K-m)` nonzero entries, a density
-of at least `1-m/K`. To have `binom(K,m)=Theta(N)` with
-`N=p^(g+o(1))`, the inequality
+Nor can a change of section basis make the evaluation matrix
+bounded-degree sparse. Let `S` be the sum of all `K` indexed base
+classes. The complement identity
 
-`binom(K,m) <= (e*K/m)^m`
+`sum_(i in A)[P_i-P_0]=T` iff
+`sum_(i notin A)[P_i-P_0]=S-T`
 
-forces `log(e*K/m)>=(g+o(1))*log p/m`. When `m=o(log p)`, this
-implies `K/m->infinity`, so the evaluation-matrix density tends
-to one. This excludes a bounded-degree row/column incidence graph
-obtained solely by changing the global Riemann--Roch basis. It
-does not exclude a sparse auxiliary-variable circuit or a fast
-transform for a dense structured matrix. [pcc:unverified]
+allows any length-`m` search to use the shorter length
+`k=min(m,K-m)<=K/2`, with a known shifted target. Suppose
+`K=p^o(1)` and `binom(K,k)=Theta(N)=p^(g+o(1))`. Since
+`binom(K,k)<=(e*K/k)^k`, necessarily `k->infinity`; otherwise
+`log binom(K,k)=o(log p)`. Its section space has dimension
+`r'=k-g+1->infinity`. Every nonzero basis section of the
+degree-`k` line bundle vanishes at at most `k` distinct sampled
+points. Thus **every** `K` by `r'` evaluation matrix has at
+least `r'*(K-k)` nonzero entries and density at least
+`1-k/K>=1/2`. In particular its row/column incidence graph
+cannot have bounded degree. When `k=o(log p)`, the same binomial
+bound gives `log(e*K/k)>=(g+o(1))*log p/k->infinity`, hence
+`K/k->infinity` and density `1-o(1)`. This screens a global
+Riemann--Roch basis change, not sparse auxiliary-variable circuits
+or fast transforms for structured dense matrices. [pcc:unverified]
 
 The rank corrections in that band admit an exact Brill--Noether
 description. Write `s=m-t`, where `0<=t<=2g-2`, and let
