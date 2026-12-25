@@ -63,7 +63,12 @@ The retained five receipts and ten raw streams occupy 7,970 bytes;
 the test binary and Cargo cache are excluded. Raw streams remain under
 `.resume/lazy-first-bridge/`, with hashes in each receipt.
 
-This validates a constructed exact-parameter control only. No ordinary
-blinded target has been queried with the lazy bridge, and it has no
-independent ordinary relation rank, matched signed-Frobenius rho result,
-public-target scalar or `p^{o(1)}` oracle. [pcc:unverified]
+This section validates a constructed exact-parameter control only.
+At this stage no ordinary blinded target had been queried with the lazy
+bridge; it had no independent ordinary relation rank, matched
+signed-Frobenius rho result, public-target scalar or `p^{o(1)}` oracle.
+[pcc:unverified]
+
+Subsequent ordinary-target measurements are in the
+[frozen four-target result](../ecc2k130-lazy-first-bridge-ordinary-20261225/RESULT.md).
+All four timed out without a witness under 35 s/4 GiB.

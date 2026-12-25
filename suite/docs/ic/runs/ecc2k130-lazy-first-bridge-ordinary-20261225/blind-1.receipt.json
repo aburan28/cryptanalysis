@@ -1,0 +1,25 @@
+{
+  "target_id": "blind-1",
+  "panel_sha256": "1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a",
+  "binary_sha256": "db04beb63517c1d04d327ec5cf502530f3f6e797a39db49005ed79491ce7e9bc",
+  "command": [
+    "timeout",
+    "35s",
+    "/workspace/scratch/cryptanalysis/.resume/lazy-first-bridge-ordinary-cold-target/release/examples/ecc2k130_two_arm_ordinary",
+    "query-lazy-bridge",
+    "/workspace/scratch/cryptanalysis/suite/docs/ic/runs/ecc2k130-two-arm-ordinary-20261225/panel.json",
+    "blind-1",
+    "/workspace/scratch/cryptanalysis/.resume/lazy-first-bridge-ordinary/blind-1.result.json"
+  ],
+  "status": "timeout",
+  "returncode": 124,
+  "wall_s": 35.08428763700067,
+  "child_user_s": 33.055065000000006,
+  "child_sys_s": 1.968275,
+  "peak_child_rss_kb": 1224048,
+  "address_space_cap_bytes": 4294967296,
+  "wall_cap_s": 35,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "49b548e3494a5912d19ce1fefdb867c4a709f295acd7883c69053a2165b88c46",
+  "result_sha256": null
+}
