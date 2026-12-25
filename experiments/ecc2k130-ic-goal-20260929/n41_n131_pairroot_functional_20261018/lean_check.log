@@ -1,3 +1,0 @@
-'FunctionalRoots.source_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FunctionalRoots.target_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FunctionalRoots.two_branch_completeness' depends on axioms: [propext, Classical.choice, Quot.sound]
