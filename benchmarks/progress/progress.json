@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T2027Z-prime-sos-qubo-landscape",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,190 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "neutral",
+      "first": 1.000194,
+      "latest": 1.000194,
+      "latest_derived": {},
+      "metric": "continuous_strict_minima_ratio",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 1.000194
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.841369,
+      "latest": 0.841369,
+      "latest_derived": {},
+      "metric": "ctrl_anom_mean_rho1",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 0.841369
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.003407,
+      "latest": 0.003407,
+      "latest_derived": {},
+      "metric": "max_abs_mean_rho1_ec",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 0.003407
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.568834,
+      "latest": 0.568834,
+      "latest_derived": {},
+      "metric": "ols_slope_pollard_rho",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 0.568834
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.079327,
+      "latest": 1.079327,
+      "latest_derived": {},
+      "metric": "ols_slope_sa_l1",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 1.079327
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "p2_12b_deg2_gw_z",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.996094,
+      "latest": 0.996094,
+      "latest_derived": {},
+      "metric": "p2_ctrl_min_gw_rate",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 0.996094
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 11.058,
+      "latest": 11.058,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "e34f7cc1dbfc",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2027Z-prime-sos-qubo-landscape",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54B prime-field E(F_p) Lasserre/SoS (Deg-2/Deg-4, 32 curves 6..12b, 12b Z=0.00/+1.41 vs controls 99.6..100%), QUBO/Ising landscape audit (32 curves 10..16b, max|rho1|=0.0034, M_loc/null=1.0002 vs anom/QUBO M_loc=1), live SD/SA/8-rep PT (slopes 0.874..1.149) vs W=16 Pollard rho (48/48, slope 0.569, 254x faster at 18b) + 74 Lean 4 theorems",
+          "value": 11.058
+        }
+      ],
+      "problem": "ecdlp:prime-sos-qubo-landscape",
       "unit": "wall_s"
     },
     {
