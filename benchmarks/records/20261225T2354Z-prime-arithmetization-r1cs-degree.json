@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-arithmetization-r1cs-degree-20261225",
+  "closed_utc": "2026-12-25T23:54:35+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_arithmetization_r1cs_degree_20261225/native/target/release/prime_arith_r1cs",
+        "--seeds",
+        "research/prime_field_arithmetization_r1cs_degree_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-arithmetization-r1cs-degree/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T23:54:25+00:00",
+      "wall_s": 8.962
+    }
+  ],
+  "commit": "785ab1eb8330ef637e805c92681fb33380f71042",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T23:54:25+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-arithmetization-r1cs-degree"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2354Z-prime-arithmetization-r1cs-degree",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 60,
+      "name": "mimc_msolve_recovery_rate",
+      "note": "MiMC r=2..4 (16..24b) 60/60 exact poly + 60/60 live msolve F4 recovery",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 28,
+      "name": "cuspidal_interp_deg",
+      "note": "Cuspidal cubic y^2=x^3 exact interpolation degree 1 on 28/28 primes",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 52,
+      "name": "r1cs_verify_alpha",
+      "note": "Known-witness 7b shifted R1CS verification OLS exponent (52/52 verified, b=4..16, R2=1.0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "lw_mean_deg_ratio",
+      "note": "Exact Lange-Winterhof univariate/bivariate degree/(M-1) across 28 h=1 curves (7..13b); h0(x)=N/2 deg 0",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 20,
+      "name": "mle_fp_mean_z",
+      "note": "Exact F_p MLE Mobius high-degree density Z-score vs 5x perm null (20/20 deg=b, affine ctrl deg=1)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0079
+    },
+    {
+      "baseline": 0.4736,
+      "better": "lower",
+      "n": 36,
+      "name": "msolve_r1cs_alpha_rows",
+      "note": "Live msolve 0.11.0 F4 R1CS #rows reduced OLS exponent (36/36 verified, b=3..8, R2=0.988) vs BSGS 0.4736",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0058
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "pollard_rho_18b_s",
+      "note": "18b W=16 cycle-free Pollard rho S_rho (96/96 verified across b=3..18, alpha_rho=0.4288)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 2.167
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end single-threaded Rust + live msolve F4 probe wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 8.962
+    }
+  ],
+  "problem": "ecdlp:prime-arithmetization-r1cs-degree",
+  "raw": [
+    {
+      "bytes": 78898,
+      "path": "benchmarks/20261225-prime-arithmetization-r1cs-degree/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/71/719f57c14d16bc529039ccf3653401145106984bc394b022699b6139572fbba4",
+      "sha256": "719f57c14d16bc529039ccf3653401145106984bc394b022699b6139572fbba4",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_arithmetization_r1cs_degree_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_arithmetization_r1cs_degree_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-arithmetization-r1cs-degree",
+  "status": "measured",
+  "summary": "Wave 57B prime-field E(F_p) arithmetization, R1CS msolve F4 (36/36 verified, alpha_rows=1.0058 vs BSGS 0.4736/rho 0.4288), Lange-Winterhof 28/28 (100% max deg, h0=N/2 deg 0), MLE 20/20 (deg=b, Z=+0.008), MiMC 60/60, cuspidal deg=1, 7b R1CS 52/52, 123 Lean 4 theorems (0 sorry)",
+  "validation": null
+}
