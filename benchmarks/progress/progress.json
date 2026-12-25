@@ -25,14 +25,19 @@
       "reason": "The raw outputs, entry directory and report PDF are absent. The record is pinned in benchmarks/evidence-loss.json and excluded from comparisons; its report.pdf is a loss note.",
       "record": "benchmarks/records/20261121T2238Z-mitm-coset-filter-ratchet.json",
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
+    },
+    {
+      "reason": "Closed historical evidence retained unchanged. Its cold interval omitted closure enumeration and output certification, and U=7 discovery was unresolved; its 1.401260 value is only the OLS slope of discovery-inclusive lower-bound medians and its cold gate is undecided. Corrected measurements use a separate record and raw paths.",
+      "record": "benchmarks/records/20261223T0030Z-mw-lattice-lift.json",
+      "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261223T0453Z-gag-contraction-topology-20261223",
-  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
+  "latest_record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 108,
+    "measured": 110,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1747,6 +1752,170 @@
       ],
       "problem": "ecdlp:rho-plain-negmap",
       "unit": "S"
+    },
+    {
+      "better": "neutral",
+      "first": 3.0,
+      "latest": 3.0,
+      "latest_derived": {},
+      "metric": "certificate_counter_witnesses",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 3.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 38.9298474775,
+      "latest": 38.9298474775,
+      "latest_derived": {},
+      "metric": "complete_cold_median_u17",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 38.9298474775
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.5928754980877462,
+      "latest": 1.5928754980877462,
+      "latest_derived": {},
+      "metric": "complete_cold_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": 2000,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.5924945156122436,
+            1.593410135343845
+          ],
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 1.5928754980877462
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 24.0,
+      "latest": 24.0,
+      "latest_derived": {},
+      "metric": "corrected_invalid_control_rows",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 24.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.8253954896299731,
+      "latest": 0.8253954896299731,
+      "latest_derived": {},
+      "metric": "enumeration_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 0.8253954896299731
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 14.0,
+      "latest": 14.0,
+      "latest_derived": {},
+      "metric": "output_certificate_operations_per_match",
+      "points": [
+        {
+          "commit": "648953c81308",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
+          "value": 14.0
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.9832860412019693,
+      "latest": 0.9832860412019693,
+      "latest_derived": {},
+      "metric": "solver_slope_bits_per_unknown",
+      "points": [
+        {
+          "commit": "94ccb34f9988",
+          "date": "2026-12-23",
+          "derived": {},
+          "n": null,
+          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+          "value": 0.9832860412019693
+        }
+      ],
+      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+      "unit": "ratio"
     },
     {
       "better": "neutral",
@@ -11077,125 +11246,6 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
-    },
-    {
-      "better": "neutral",
-      "first": 0.113419,
-      "latest": 0.113419,
-      "latest_derived": {},
-      "metric": "fp3_n3m3_mono_over_chain_total_f4_cells_ratio",
-      "points": [
-        {
-          "commit": "35ae1905cf71",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": 30,
-          "record": "20261223T0453Z-gag-contraction-topology-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Frozen falsifier NOT triggered (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): 710/710 runs in 60.075 s (630/630 exact msolve enumeration agreement, 80/80 verified blind ECDLP); Weil-descended E(F_{p^3}) n=m=3 monolithic S_4 uses 0.1134x total (0.1782x peak, 0.3431x net wall) F4 cells vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x); prime-field E(F_p) m=4 monolithic S_5 uses 301.36x MORE peak F4 cells than chain (tree 0.8555x); cold blind ECDLP at p=16381 is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than engineered_mitm [pcc:unverified]",
-          "value": 0.113419
-        }
-      ],
-      "problem": "prime-ecdlp-gag-contraction-topology",
-      "unit": "count"
-    },
-    {
-      "better": "neutral",
-      "first": 0.003318,
-      "latest": 0.003318,
-      "latest_derived": {},
-      "metric": "fp_m4_chain_over_mono_peak_f4_cells_ratio",
-      "points": [
-        {
-          "commit": "35ae1905cf71",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": 24,
-          "record": "20261223T0453Z-gag-contraction-topology-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Frozen falsifier NOT triggered (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): 710/710 runs in 60.075 s (630/630 exact msolve enumeration agreement, 80/80 verified blind ECDLP); Weil-descended E(F_{p^3}) n=m=3 monolithic S_4 uses 0.1134x total (0.1782x peak, 0.3431x net wall) F4 cells vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x); prime-field E(F_p) m=4 monolithic S_5 uses 301.36x MORE peak F4 cells than chain (tree 0.8555x); cold blind ECDLP at p=16381 is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than engineered_mitm [pcc:unverified]",
-          "value": 0.003318
-        }
-      ],
-      "problem": "prime-ecdlp-gag-contraction-topology",
-      "unit": "count"
-    },
-    {
-      "better": "neutral",
-      "first": 630.0,
-      "latest": 630.0,
-      "latest_derived": {},
-      "metric": "msolve_enumeration_exact_matches",
-      "points": [
-        {
-          "commit": "35ae1905cf71",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": 630,
-          "record": "20261223T0453Z-gag-contraction-topology-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Frozen falsifier NOT triggered (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): 710/710 runs in 60.075 s (630/630 exact msolve enumeration agreement, 80/80 verified blind ECDLP); Weil-descended E(F_{p^3}) n=m=3 monolithic S_4 uses 0.1134x total (0.1782x peak, 0.3431x net wall) F4 cells vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x); prime-field E(F_p) m=4 monolithic S_5 uses 301.36x MORE peak F4 cells than chain (tree 0.8555x); cold blind ECDLP at p=16381 is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than engineered_mitm [pcc:unverified]",
-          "value": 630.0
-        }
-      ],
-      "problem": "prime-ecdlp-gag-contraction-topology",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 192718347.25,
-      "latest": 192718347.25,
-      "latest_derived": {
-        "value_over_reference": 6363.491737
-      },
-      "metric": "p16381_best_gag_f4_blind_dlp_mean_ops30",
-      "points": [
-        {
-          "commit": "35ae1905cf71",
-          "date": "2026-12-23",
-          "derived": {
-            "value_over_reference": 6363.491737
-          },
-          "n": 4,
-          "record": "20261223T0453Z-gag-contraction-topology-20261223",
-          "reference": 30285.0,
-          "reference_kind": "matched_rho",
-          "spread": null,
-          "summary": "Frozen falsifier NOT triggered (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): 710/710 runs in 60.075 s (630/630 exact msolve enumeration agreement, 80/80 verified blind ECDLP); Weil-descended E(F_{p^3}) n=m=3 monolithic S_4 uses 0.1134x total (0.1782x peak, 0.3431x net wall) F4 cells vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x); prime-field E(F_p) m=4 monolithic S_5 uses 301.36x MORE peak F4 cells than chain (tree 0.8555x); cold blind ECDLP at p=16381 is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than engineered_mitm [pcc:unverified]",
-          "value": 192718347.25
-        }
-      ],
-      "problem": "prime-ecdlp-gag-contraction-topology",
-      "unit": "fmul"
-    },
-    {
-      "better": "lower",
-      "first": 60.075,
-      "latest": 60.075,
-      "latest_derived": {},
-      "metric": "suite_wall_clock",
-      "points": [
-        {
-          "commit": "35ae1905cf71",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": 710,
-          "record": "20261223T0453Z-gag-contraction-topology-20261223",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Frozen falsifier NOT triggered (TWO-REGIME-CROSSOVER-CONFIRMED-SUBRHO-FALSIFIED): 710/710 runs in 60.075 s (630/630 exact msolve enumeration agreement, 80/80 verified blind ECDLP); Weil-descended E(F_{p^3}) n=m=3 monolithic S_4 uses 0.1134x total (0.1782x peak, 0.3431x net wall) F4 cells vs chain (tree 1.1034x; A/A 1.0259x / 1.0000x); prime-field E(F_p) m=4 monolithic S_5 uses 301.36x MORE peak F4 cells than chain (tree 0.8555x); cold blind ECDLP at p=16381 is 6,363.5x slower in ops30 than cyclefree_pollard_rho and 43,725.1x slower than engineered_mitm [pcc:unverified]",
-          "value": 60.075
-        }
-      ],
-      "problem": "prime-ecdlp-gag-contraction-topology",
-      "unit": "wall_s"
     },
     {
       "better": "lower",
