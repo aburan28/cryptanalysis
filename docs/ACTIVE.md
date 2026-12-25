@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Construct intrinsic quotient polarization evaluations on P-224 (Codex, started 2026-12-13, branch codex/p224-quotient-values-20261213) PR #2782
 - [x] Construct intrinsic P-224 contact sections from rational three-torsion (Codex, started 2026-12-13, branch codex/p224-contact-sections-20261213) PR #2780
 - [x] Test exact P-224 rank at 47 on the three fixed sums (Codex, started 2026-12-13, branch codex/p224-rank47-20261213) PR #2777
 - [ ] Prime-field m3 CDCL(T) continuation lead 1 (canonical pure-CNF exporter, cnf-cost control): bit-blast the m3 semantic predicate to pure CNF with named schoolbook multiplier / gate basis / modular-reduction circuit; actual gate/variable/clause/byte counts; exported-CN semantics cross-checked against the independent ground truth on the disclosed fixtures (OpenCode, started 2026-12-13, branch opencode/fp-m3-cnf-exporter-20261213)
