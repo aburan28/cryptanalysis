@@ -1,5 +1,9 @@
 # Experiment Spec: PRIME-THETA-RIEMANN-F4-20261225
 # Wave 49B: Level-3 Hessian & Level-4 Mumford-Jacobi Theta Quadratic Riemann-Relation Decomposition Systems on Prime-Field E(F_p) vs Weierstrass S_3 / S_4
+# Implementation Commit: 65c383d94eb353daeab5a9095dbb935c22bef837
+# Otto Audit Status: accept (score 18202, 4 entries, head sha256:90b5d7d7628f20567340704cca835ea3877d39f64e9fdd0120e7bb1d55fc426b) [pcc:unverified]
+# Lean 4 Verification: 54 theorems (0 sorry) in research/prime_field_theta_riemann_f4_20261225/lean/ThetaRiemannF4.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, P1 18000/18000 exact iso+Riemann, P2 140/140 msolve parity 20/20 planted collapse 329.6x Hessian / 286.6x Mumford-L4 |B|=8 cell blowup vs S_4 0/8 wins, P3 8/8 cold E2E 0/8 |Z|>=3, benchrec wall_s 26.592s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-PRIME-THETA-RIEMANN-F4-001
 version: 1
@@ -59,7 +63,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-theta-riemann-f4-20261225
-  commit: 1fa1a11ee2a7d72ea4032429273d6767e1f9dffa
+  commit: 65c383d94eb353daeab5a9095dbb935c22bef837
   frozen:
     - path: research/prime_field_theta_riemann_f4_20261225/PROTOCOL.md
       sha256: 54effe4650645d24da8abd693ce9cd78736aa0ec4b08ebf4fcbf7dccf1bc5776
@@ -67,6 +71,10 @@ source:
       sha256: e607825513a63d4d6f0f34dc76b2917ab518a2fd8020272c98ccfefb47826a66
     - path: research/prime_field_theta_riemann_f4_20261225/SEEDS.json
       sha256: ab658b2f3d4c507f4699702b341a535f47974020b513022bd1cde0143b673d7f
+    - path: research/prime_field_theta_riemann_f4_20261225/native/Cargo.toml
+      sha256: 398c496df682e2f9377679395550648e60c4c3393c828944b505a14214e1390a
+    - path: research/prime_field_theta_riemann_f4_20261225/lean/ThetaRiemannF4.lean
+      sha256: 25d3e1715dba48078f59af0fc1605b30a958ca6c145f797a3b939345cf6fc3ab
 paths:
   root: research/prime_field_theta_riemann_f4_20261225
   out: research/prime_field_theta_riemann_f4_20261225/results

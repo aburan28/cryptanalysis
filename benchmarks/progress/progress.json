@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1816Z-prime-theta-riemann-f4-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
-    "invalid": 49,
-    "measured": 107,
+    "invalid": 50,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,121 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel1_isomorphism_pass_rate",
+      "points": [
+        {
+          "commit": "65c383d94eb3",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 18000,
+          "record": "20261225T1816Z-prime-theta-riemann-f4-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED: 18000/18000 exact Hessian+Mumford-L4 iso/Riemann, 140/140 msolve parity, 20/20 planted collapse, 329.6x Hessian and 286.6x Mumford-L4 peak-cell blowup at |B|=8 vs S4 (0/8 wins), 8/8 cold E2E (0/8 |Z|>=3), 54 Lean 4 theorems, 26.59s [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-theta-riemann-f4",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 329.596,
+      "latest": 329.596,
+      "latest_derived": {},
+      "metric": "panel2_hessian_b8_cell_ratio_vs_s4",
+      "points": [
+        {
+          "commit": "65c383d94eb3",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 4,
+          "record": "20261225T1816Z-prime-theta-riemann-f4-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED: 18000/18000 exact Hessian+Mumford-L4 iso/Riemann, 140/140 msolve parity, 20/20 planted collapse, 329.6x Hessian and 286.6x Mumford-L4 peak-cell blowup at |B|=8 vs S4 (0/8 wins), 8/8 cold E2E (0/8 |Z|>=3), 54 Lean 4 theorems, 26.59s [pcc:unverified]",
+          "value": 329.596
+        }
+      ],
+      "problem": "prime-field-ecdlp-theta-riemann-f4",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel2_solution_parity_rate",
+      "points": [
+        {
+          "commit": "65c383d94eb3",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 140,
+          "record": "20261225T1816Z-prime-theta-riemann-f4-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED: 18000/18000 exact Hessian+Mumford-L4 iso/Riemann, 140/140 msolve parity, 20/20 planted collapse, 329.6x Hessian and 286.6x Mumford-L4 peak-cell blowup at |B|=8 vs S4 (0/8 wins), 8/8 cold E2E (0/8 |Z|>=3), 54 Lean 4 theorems, 26.59s [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-theta-riemann-f4",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 286.58,
+      "latest": 286.58,
+      "latest_derived": {},
+      "metric": "panel2_theta_b8_cell_ratio_vs_s4",
+      "points": [
+        {
+          "commit": "65c383d94eb3",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 4,
+          "record": "20261225T1816Z-prime-theta-riemann-f4-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED: 18000/18000 exact Hessian+Mumford-L4 iso/Riemann, 140/140 msolve parity, 20/20 planted collapse, 329.6x Hessian and 286.6x Mumford-L4 peak-cell blowup at |B|=8 vs S4 (0/8 wins), 8/8 cold E2E (0/8 |Z|>=3), 54 Lean 4 theorems, 26.59s [pcc:unverified]",
+          "value": 286.58
+        }
+      ],
+      "problem": "prime-field-ecdlp-theta-riemann-f4",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel3_e2e_cold_recovery_rate",
+      "points": [
+        {
+          "commit": "65c383d94eb3",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 8,
+          "record": "20261225T1816Z-prime-theta-riemann-f4-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED: 18000/18000 exact Hessian+Mumford-L4 iso/Riemann, 140/140 msolve parity, 20/20 planted collapse, 329.6x Hessian and 286.6x Mumford-L4 peak-cell blowup at |B|=8 vs S4 (0/8 wins), 8/8 cold E2E (0/8 |Z|>=3), 54 Lean 4 theorems, 26.59s [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-theta-riemann-f4",
+      "unit": "ratio"
     },
     {
       "better": "lower",

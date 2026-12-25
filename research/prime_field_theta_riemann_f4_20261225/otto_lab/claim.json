@@ -1,0 +1,11 @@
+{
+  "falsifier_triggered": false,
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "a50bc419ebd42102fffff3526ee415eb8b5a4fe9653af35396b2ba118ea6a1f9",
+  "lean_file": "ThetaRiemannF4.lean",
+  "lean_sha256": "25d3e1715dba48078f59af0fc1605b30a958ca6c145f797a3b939345cf6fc3ab",
+  "lean_theorems": 54,
+  "panel1_pairs_passed": 18000,
+  "panel2_total_runs": 140,
+  "panel3_e2e_recovered": 8
+}
