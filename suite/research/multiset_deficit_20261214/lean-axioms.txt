@@ -1,3 +1,0 @@
-'Deficit.split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Deficit.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Deficit.forced' depends on axioms: [propext, Classical.choice, Quot.sound]

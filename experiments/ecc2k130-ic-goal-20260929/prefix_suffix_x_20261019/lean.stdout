@@ -1,2 +1,0 @@
-'PrefixSuffix.residual_key_covered' depends on axioms: [propext]
-'PrefixSuffix.indexed_decomposition_covered' depends on axioms: [propext]

@@ -1,2 +1,0 @@
-'Prefix.first' depends on axioms: [propext, Quot.sound]
-'Prefix.compact' depends on axioms: [propext, Quot.sound]

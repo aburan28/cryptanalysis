@@ -1,2 +1,0 @@
-'SplitPrimeCanonicalCover.all_residues_covered' depends on axioms: [propext, Quot.sound]
-'SplitPrimeCanonicalCover.all_residues_covered_by_table' depends on axioms: [propext, Quot.sound]

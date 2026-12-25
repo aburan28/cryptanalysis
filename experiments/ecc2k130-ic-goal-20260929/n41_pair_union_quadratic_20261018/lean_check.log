@@ -1,1 +1,0 @@
-'NoQuadraticFilter.no_nonzero_filter' depends on axioms: [propext, Classical.choice, Quot.sound]

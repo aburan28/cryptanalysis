@@ -1,3 +1,0 @@
-'X011RelationLattice.nonzero_entry_count' does not depend on any axioms
-'X011RelationLattice.upper_triangular_entries' does not depend on any axioms
-'X011RelationLattice.diagonal_product' does not depend on any axioms

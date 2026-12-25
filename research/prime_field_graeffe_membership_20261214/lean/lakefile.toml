@@ -1,6 +1,0 @@
-name = "GraeffeMembership"
-defaultTargets = ["GraeffeMembership"]
-
-[[lean_lib]]
-name = "GraeffeMembership"
-roots = ["GraeffeMembership"]

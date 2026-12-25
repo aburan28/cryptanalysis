@@ -1,1 +1,0 @@
-'ResultantRedundancy.joint_resultant_of_existing_links' depends on axioms: [propext, Classical.choice, Quot.sound]

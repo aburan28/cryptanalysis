@@ -1,3 +1,0 @@
-'PrimeJ0Karatsuba.two_limb_product' depends on axioms: [propext, Quot.sound]
-'PrimeJ0Karatsuba.middle_coefficient' depends on axioms: [propext, Quot.sound]
-'PrimeJ0Karatsuba.four_limb_product' depends on axioms: [propext, Quot.sound]

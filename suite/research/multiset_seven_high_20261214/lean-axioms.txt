@@ -1,3 +1,0 @@
-'SevenHigh.extension' depends on axioms: [propext, Quot.sound]
-'SevenHigh.prune' depends on axioms: [propext, Quot.sound]
-'SevenHigh.occupied' depends on axioms: [propext, Quot.sound]

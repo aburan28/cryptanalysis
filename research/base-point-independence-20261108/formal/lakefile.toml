@@ -1,6 +1,0 @@
-name = "basePointIndependence"
-version = "0.1.0"
-defaultTargets = ["BasePointIndependence"]
-
-[[lean_lib]]
-name = "BasePointIndependence"

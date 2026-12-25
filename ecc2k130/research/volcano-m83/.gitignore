@@ -1,5 +1,0 @@
-# native build outputs and local build logs
-native/isogeny
-*.tmp
-report/build.log
-native/clbench

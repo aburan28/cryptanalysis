@@ -1,4 +1,0 @@
-Command: exp compute -- suite/target/release/cheon-widening-regime-replay --input input.json --output results.json
-Date (UTC): 2026-12-15 ~05:11 (start ~2026-12-14T22:45 local)
-Wall: ~280 min (sequential, shared-machine contention; frozen budget 120 min -- disclosed deviation)
-Exit: 0 (all hard controls passed)

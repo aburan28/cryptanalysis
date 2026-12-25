@@ -1,3 +1,0 @@
-# Preserve solver output byte-for-byte; its own formatting includes trailing spaces.
-*.stdout -whitespace
-*.xcnf -diff

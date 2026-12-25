@@ -1,3 +1,0 @@
-# Preserve upstream fixtures and unified-diff context bytes exactly.
-*.patch -whitespace
-upstream-base/** -whitespace

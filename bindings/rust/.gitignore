@@ -1,3 +1,0 @@
-# Cargo build output
-target/
-# Cargo.lock is committed on purpose (application-style workspace, reproducible test builds).

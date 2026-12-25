@@ -1,2 +1,0 @@
-problems/chained-transfer-odd-product-kernel-and-odd-factor.md: line 45: 'prove' with no [pcc:ID] citation and no [pcc:unverified] tag
-lint-prose: 1 finding(s)

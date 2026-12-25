@@ -1,1 +1,0 @@
-factor log 5 does not map G to its representative

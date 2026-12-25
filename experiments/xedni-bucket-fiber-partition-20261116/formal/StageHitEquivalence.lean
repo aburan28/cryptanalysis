@@ -1,1 +1,0 @@
-../../xedni-first-hit-partition-20261116/formal/StageHitEquivalence.lean

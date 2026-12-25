@@ -1,1 +1,0 @@
-../../xedni-stage-hit-equivalence-20261116/formal/StageHitEquivalence.lean

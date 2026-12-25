@@ -1,3 +1,0 @@
-347
-'QuadraticFeature.feature_mod' depends on axioms: [propext]
-'QuadraticFeature.feature_injective_on' depends on axioms: [propext]

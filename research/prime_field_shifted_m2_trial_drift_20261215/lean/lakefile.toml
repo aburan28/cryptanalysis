@@ -1,5 +1,0 @@
-name = "trialdrift"
-defaultTargets = ["TrialDrift"]
-
-[[lean_lib]]
-name = "TrialDrift"

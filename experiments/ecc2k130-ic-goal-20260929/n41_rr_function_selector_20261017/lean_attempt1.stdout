@@ -1,2 +1,0 @@
-FunctionSelector.lean:9:8: error(lean.unknownIdentifier): Unknown identifier `inv_mul_cancel₀`
-'FunctionSelector.normalize_nonzero' depends on axioms: [sorryAx]

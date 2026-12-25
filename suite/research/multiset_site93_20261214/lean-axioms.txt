@@ -1,3 +1,0 @@
-'Site93.exchange' does not depend on any axioms
-'Site93.minimum' depends on axioms: [propext, Quot.sound]
-'Site93.interval' depends on axioms: [propext, Quot.sound]

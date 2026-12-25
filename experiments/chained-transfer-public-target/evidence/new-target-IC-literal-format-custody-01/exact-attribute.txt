@@ -1,3 +1,0 @@
-# Preserve the frozen literal derivative pinned by source-pins.json.
-# The original interfunction separator remains after the unused rho tail.
-class_solver.rs whitespace=-blank-at-eof

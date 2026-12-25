@@ -1,3 +1,0 @@
-warning: failed to query latest release, using existing version 'leanprover/lean4:v4.34.1'
-no such file or directory (error code: 2)
-  file: SplitPrime12211Bound.lean

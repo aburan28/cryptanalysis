@@ -1,2 +1,0 @@
-'eraseDups_length_le' depends on axioms: [propext, Quot.sound]
-'triple_image_card_le' depends on axioms: [propext, Quot.sound]

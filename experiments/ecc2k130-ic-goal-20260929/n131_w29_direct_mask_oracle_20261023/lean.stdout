@@ -1,2 +1,0 @@
-'SourceProductLinear.fixed_seed_product_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SourceProductLinear.frobenius_product_additive' depends on axioms: [propext, Classical.choice, Quot.sound]

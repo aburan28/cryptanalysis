@@ -1,1 +1,0 @@
-import GluingPhase2SelfGluingAndSymplectic.HigherLevelSelfGluingAndSymplecticObstructions

@@ -1,1 +1,0 @@
-Freeze ALL3 complete native records from accepted run; NO fields excluded.

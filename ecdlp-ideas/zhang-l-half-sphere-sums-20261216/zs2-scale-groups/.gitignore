@@ -1,4 +1,0 @@
-# Regenerable, and over the 64 KiB the artifact policy sends to the S3 store.
-# `./build.sh` rebuilds both; their SHA-256 sums are in build.log.
-results.jsonl
-figures/*.png

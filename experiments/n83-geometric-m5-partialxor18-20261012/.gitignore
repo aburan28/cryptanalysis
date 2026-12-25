@@ -1,7 +1,0 @@
-# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
-!.artifacts.json
-/choice0_control_failure.xcnf.gz
-/karatsuba_control.xcnf.gz
-/pairwise.xcnf.gz
-/partial21.xcnf.gz
-# <<< artifacts

@@ -1,3 +1,0 @@
-'Indicators.product' depends on axioms: [propext]
-'Indicators.disjoint' depends on axioms: [propext]
-'Indicators.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

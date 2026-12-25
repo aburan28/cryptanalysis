@@ -1,3 +1,0 @@
-'Sparse.transport' does not depend on any axioms
-'Sparse.change' does not depend on any axioms
-'Sparse.quadratic' depends on axioms: [propext, Quot.sound]
