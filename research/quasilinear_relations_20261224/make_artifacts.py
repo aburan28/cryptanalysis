@@ -34,6 +34,8 @@ def main():
         STUDY / "run_ladder.py",
         STUDY / "combine_runs.py",
         STUDY / "fit_results.py",
+        STUDY / "S3Discriminant.lean",
+        STUDY / "S3-LEAN.txt",
         ROOT / "suite/src/cryptanalysis/quasilinear_relations.rs",
         ROOT / "suite/examples/quasilinear_relations.rs",
     ]
