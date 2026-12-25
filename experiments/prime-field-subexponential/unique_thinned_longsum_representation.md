@@ -874,6 +874,44 @@ calculation rules out only feeding the existing unique base to the
 ideal tree without a new list-amplification mechanism. It also
 does not supply the missing additive filtration. [pcc:unverified]
 
+Grouping several original points into each leaf does not fix that
+entropy shortage while the base remains in the unique-supply regime.
+Partition the `K` kept points into `t=2^a` disjoint colors and let
+each leaf list contain all `r=m/t`-point sums from its color. The
+product of the leaf-list lengths counts only those `m`-subsets with
+exactly `r` points in each color, so it is at most `binom(K,m)=Theta(N)`.
+An ideal Wagner tree with each leaf length `H=N^(1/(a+1))` would
+require product length `H^t=N^(t/(a+1))`. For `t>=4`, one has
+`t>a+1`, so this exceeds `N` by a growing power. Thus disjoint
+block-subset leaves cannot attain ideal Wagner supply from a
+constant-witness base. Overlapping or target-dependent lists need
+their own candidate accounting. [pcc:unverified]
+
+There is, however, a **multi-representation supply window** if the
+base is enlarged deliberately. Take `t=2^a=o(m)`, `a->infinity`,
+`r=m/t` integral, and target leaf length
+`H=ceil(N^(1/(a+1)))`. Give each color
+`K_c=ceil(r*H^(1/r))` independently sampled point indices.
+The elementary bound `binom(K_c,r)>=(K_c/r)^r` gives at least `H`
+candidate subsets per color. They can be generated explicitly in
+`O(rH)` group operations after truncating to `H` entries; all
+`t` lists cost `O(trH)=p^o(1)` whenever `H=p^o(1)` and `m=p^o(1)`.
+For the alternate scale `m~g*L^(1-alpha)`, `L=log p`, choose
+`t=m^beta` rounded to a power of two with fixed `0<beta<1`.
+Then
+
+`log(t*K_c)=O(log m)+Theta(L^alpha*t/log t)=o(L)`.
+
+Thus the enlarged base itself is still `p^o(1)` and direct candidate
+enumeration fits a subexponential budget. Its combinatorial number
+of colored full tuples is about `H^t`, far above `N`; uniqueness is
+intentionally abandoned. This restores the candidate-count budget,
+not an algorithm: the lists' sums may collide or correlate, and
+and an exact nested additive filtration of index `H` is absent on a
+prime-order Jacobian subgroup. A coordinate-aware controlled-carry
+filter would need proved closure, retained-list concentration,
+target success, and charged setup. [pcc:unverified]
+
 Even with larger lists, a fresh arbitrary hash of each pair sum does
 not maintain the previous level's bucket constraint after addition.
 If each of the two final retained lists has at most `H` elements and
