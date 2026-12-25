@@ -1,0 +1,14 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "M5-MOLIEN-SLOPE-20261221",
+  "root_seed": 2026122105,
+  "primes": [769, 12289, 40897],
+  "prime_congruence": "p = 1 mod 48 (specifically 192 | (p - 1) for all three primes, guaranteeing mu_16, beta of order 3, and iota of order 4 in F_p^*)",
+  "strata": ["generic", "j0", "j1728", "full_e2"],
+  "arities_m": [2, 3],
+  "base_sizes_v": [6, 12, 18, 24],
+  "presentations": ["point_level", "molien_sym"],
+  "replicates_per_prime_stratum": 2,
+  "targets_per_cell": ["planted_sat", "verified_unsat"],
+  "deterministic_stream_rule": "SplitMix64 seeded from root_seed ^ (prime * 0x9E3779B97F4A7C15) ^ (stratum_idx << 16) ^ rep selects the curve parameters, Gamma-orbits forming V of size 24 (nested prefixes of sizes 6, 12, 18, 24), planted distinct-summand SAT target R not in V, and verified UNSAT target R not in V."
+}

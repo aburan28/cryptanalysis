@@ -1,0 +1,23 @@
+{
+  "experiment_id": "DIGIT-CHAR-CENSUS-20261222",
+  "lead_id": "LEAD-EXO-coordinate-statistic-leakage",
+  "idea_id": "IDEA-20260921-1ec106",
+  "primes": [4099, 16411, 65537, 262147],
+  "bases": [2, 3, 5, 7, 10, 16],
+  "digit_sum_mod_m": [2, 3, 5],
+  "n_perm": 50,
+  "n_mobius": 16,
+  "sample_cap_large_primes": 16384,
+  "primary_seed": "0xD1617C4A20261222",
+  "aa_seed": "0xAA5EED2026122299",
+  "mobius_seed": "0x90B1052026122201",
+  "perm_seed": "0x9E245EED20261222",
+  "control_seed": "0xC047201520261222",
+  "curve_search_a_start": 1,
+  "primary_b_start": 1,
+  "aa_b_start": 17,
+  "primary_q_mult": 137,
+  "aa_q_mult": 251,
+  "large_prime_stride_primary": 73,
+  "large_prime_stride_aa": 131
+}

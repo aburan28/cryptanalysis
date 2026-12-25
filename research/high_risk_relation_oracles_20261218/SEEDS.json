@@ -1,0 +1,14 @@
+{
+  "experiment-seeds/v0.2": {
+    "study": "high_risk_relation_oracles_20261218",
+    "created": "2026-12-18T22:28:08Z",
+    "frozen_before_outcomes": true,
+    "status": "frozen_design_implementation_blocked",
+    "public_conformance_master": "d4bdd9e8c4a6967d2754d45b7bf452e9997ba03022c1a38585ac201ed5647f9d",
+    "derivation": "All randomness is ChaCha20-IETF nonce 0 counter 0 little-endian, keyed by SHA-256(seed||label). SplitMix64 is forbidden.",
+    "labels": ["instance", "target-x", "oracle", "split", "shuffle", "decoy-1", "decoy-2"],
+    "commit_reveal": "Publish H_pre and H_code before commitments. Verifier commits SHA-256(s_v), proposer commits SHA-256(s_o); seed=SHA-256(s_v||s_o) exists only inside the harness. Preregistered reveal deadline; nonreveal or abort invalidates the run without resampling.",
+    "target_rule": "target-x is consumed only by the verifier and is uniform on [1,n-1]. Public conformance master never determines planted secrets or blinds.",
+    "execution_gate": "QREL/VER, XFER/DEC/BASE/GATE, MLSEL, sandbox and Lean acceptance stages must pass for a citable cell. Otherwise the cell is BLOCKED and helper tests are not panel evidence."
+  }
+}
