@@ -172,6 +172,27 @@ the number of *valid* answers; it does not lower the cost of an exhaustive
 candidate scan. This is a bound on that scan, not on structured solvers.
 [pcc:unverified]
 
+### A unique decision oracle would suffice
+
+The extraction problem can be reduced to a zero-versus-one decision
+problem without changing the exponent. Suppose a decision procedure
+correctly determines whether the fixed target has an `m`-subset
+representation for **every subset of a supplied base having at most one
+representation**, in `p^{o(1)}` work per call. Start with a base known to
+have exactly one representation. For each base index `i`, query the
+procedure on the current base with `i` removed. If the answer is yes,
+discard `i`; otherwise retain it. Every queried base still has zero or
+one representation, and after at most `B=p^{o(1)}` calls the retained
+indices are exactly the witness. Direct group addition checks the answer.
+[pcc:unverified]
+
+This is a promise-preserving search-to-decision reduction. It does not
+turn a decision method that succeeds only on random full bases into a
+search algorithm: the deletion queries are correlated and may be outside
+that method's success distribution. No `p^{o(1)}` decision procedure is
+known for the target-conditioned rank-drop or factor equations.
+[pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
