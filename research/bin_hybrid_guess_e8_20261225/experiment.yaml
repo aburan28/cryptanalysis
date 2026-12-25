@@ -228,5 +228,10 @@ agent:
     open_pr: allowed
   escalate_on: [gate_failed, step_failed, spec_drift, any_error]
   instructions: >-
-    Frozen pre-execution specification for BIN-HYBRID-GUESS-E8-20261225 resolving
-    LEAD-ICE-hybrid-guess-determine-l7 on stretch cell E8 = (3, 22, 8) [pcc:unverified].
+    Completed execution for BIN-HYBRID-GUESS-E8-20261225 resolving LEAD-ICE-hybrid-guess-determine-l7
+    on stretch cell E8 = (3, 22, 8): verdict S_LIN_LEAD_CLOSED, controls_all_passed = true
+    (22/22 msolve 0.11.0 parity, 0/9 false-UNSAT on 84/84 verified SAT witnesses),
+    kappa(4..8) = [0, 0, 0, 2, >=4] (7/8 E8 draws certify k* >= 4; frozen d6 at k* = 0; frozen d0
+    refutes at k = 4 b0), ECC2K-130 m = 4 moves to +58.27 bits over rho under empirical S_lin fit
+    (+30.72 at conservative kappa = 1, >= +7.62 floor), transfers_to_prime_field_fp = false,
+    44 Lean 4 theorems (0 sorry) [pcc:unverified].

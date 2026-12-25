@@ -27,17 +27,165 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1830Z-bin-hybrid-guess-e8",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "lower",
+      "first": 4.0,
+      "latest": 4.0,
+      "latest_derived": {},
+      "metric": "e8_kappa_lower_bound",
+      "points": [
+        {
+          "commit": "398186428129",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 8,
+          "record": "20261225T1830Z-bin-hybrid-guess-e8",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.0,
+            4.0
+          ],
+          "summary": "S_LIN_LEAD_CLOSED: kappa(4..8)=[0,0,0,2,>=4], 7/8 E8 draws k*>=4, 22/22 msolve 0.11.0 parity, 0/9 SAT false-UNSAT, ECC2K-130 m=4 S_lin +30.72..+84.82 bits over rho (+58.27 empirical fit), transfers_to_prime_field_fp=false [pcc:unverified]",
+          "value": 4.0
+        }
+      ],
+      "problem": "ecdlp-binary-hybrid-kstar",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 119.0781,
+      "latest": 119.0781,
+      "latest_derived": {
+        "value_over_reference": 1.958199
+      },
+      "metric": "ecc2k130_m4_slin_log2_gae",
+      "points": [
+        {
+          "commit": "398186428129",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 1.958199
+          },
+          "n": null,
+          "record": "20261225T1830Z-bin-hybrid-guess-e8",
+          "reference": 60.81,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "S_LIN_LEAD_CLOSED: kappa(4..8)=[0,0,0,2,>=4], 7/8 E8 draws k*>=4, 22/22 msolve 0.11.0 parity, 0/9 SAT false-UNSAT, ECC2K-130 m=4 S_lin +30.72..+84.82 bits over rho (+58.27 empirical fit), transfers_to_prime_field_fp=false [pcc:unverified]",
+          "value": 119.0781
+        }
+      ],
+      "problem": "ecdlp-binary-hybrid-kstar",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "lower",
+      "first": 2.0,
+      "latest": 2.0,
+      "latest_derived": {},
+      "metric": "l7_kappa",
+      "points": [
+        {
+          "commit": "398186428129",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 10,
+          "record": "20261225T1830Z-bin-hybrid-guess-e8",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.0,
+            2.0
+          ],
+          "summary": "S_LIN_LEAD_CLOSED: kappa(4..8)=[0,0,0,2,>=4], 7/8 E8 draws k*>=4, 22/22 msolve 0.11.0 parity, 0/9 SAT false-UNSAT, ECC2K-130 m=4 S_lin +30.72..+84.82 bits over rho (+58.27 empirical fit), transfers_to_prime_field_fp=false [pcc:unverified]",
+          "value": 2.0
+        }
+      ],
+      "problem": "ecdlp-binary-hybrid-kstar",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "msolve_parity_rate",
+      "points": [
+        {
+          "commit": "398186428129",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 22,
+          "record": "20261225T1830Z-bin-hybrid-guess-e8",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "S_LIN_LEAD_CLOSED: kappa(4..8)=[0,0,0,2,>=4], 7/8 E8 draws k*>=4, 22/22 msolve 0.11.0 parity, 0/9 SAT false-UNSAT, ECC2K-130 m=4 S_lin +30.72..+84.82 bits over rho (+58.27 empirical fit), transfers_to_prime_field_fp=false [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp-binary-hybrid-kstar",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 18257256448.0,
+      "latest": 18257256448.0,
+      "latest_derived": {},
+      "metric": "peak_rss_bytes",
+      "points": [
+        {
+          "commit": "398186428129",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1830Z-bin-hybrid-guess-e8",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "S_LIN_LEAD_CLOSED: kappa(4..8)=[0,0,0,2,>=4], 7/8 E8 draws k*>=4, 22/22 msolve 0.11.0 parity, 0/9 SAT false-UNSAT, ECC2K-130 m=4 S_lin +30.72..+84.82 bits over rho (+58.27 empirical fit), transfers_to_prime_field_fp=false [pcc:unverified]",
+          "value": 18257256448.0
+        }
+      ],
+      "problem": "ecdlp-binary-hybrid-kstar",
+      "unit": "bytes"
+    },
+    {
+      "better": "lower",
+      "first": 84.603,
+      "latest": 84.603,
+      "latest_derived": {},
+      "metric": "total_wall_s",
+      "points": [
+        {
+          "commit": "398186428129",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1830Z-bin-hybrid-guess-e8",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "S_LIN_LEAD_CLOSED: kappa(4..8)=[0,0,0,2,>=4], 7/8 E8 draws k*>=4, 22/22 msolve 0.11.0 parity, 0/9 SAT false-UNSAT, ECC2K-130 m=4 S_lin +30.72..+84.82 bits over rho (+58.27 empirical fit), transfers_to_prime_field_fp=false [pcc:unverified]",
+          "value": 84.603
+        }
+      ],
+      "problem": "ecdlp-binary-hybrid-kstar",
+      "unit": "wall_s"
+    },
     {
       "better": "lower",
       "first": 8.976,
