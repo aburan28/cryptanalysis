@@ -219,6 +219,12 @@ as `Q = kP` on the exact curve.
 - **Derived:** Every projected normal-weight-at-most-four base has at most
   `2*sum_{j=0}^4 C(131,j)=24,182,864` points. Thus five-summand uniform-target
   coverage is at most `(24,182,864)^5/N < 0.01216`, even with no sum collisions. [pcc:unverified]
+- **Exact weight-four six-summand capacity:** The checked prefix of the prior
+  complete census has 46,111 signed Frobenius columns and 12,081,082 signed
+  subgroup points. Its exact average ordered six-sum count is about 4,568 per
+  uniform target, while the log-column count is about 25.63 times below the
+  weight-five base. The [reused-artifact census](../suite/docs/ic/runs/ecc2k130-weight4-six-20261225/RESULT.md)
+  measures no ordinary-target relation yield or cold weight-four setup. [pcc:unverified]
 - **Observed:** The retained cold full-rank experiment explicitly concludes
   that its toy-curve controls do not supply n=131 relation yield, rank, target
   descent, or an end-to-end attack. [pcc:unverified]
