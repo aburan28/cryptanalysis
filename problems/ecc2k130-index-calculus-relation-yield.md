@@ -126,6 +126,14 @@ as `Q = kP` on the exact curve.
   count over uniform targets, not a measured ordinary-target yield. The
   1,181,807 factor-base columns still require independent relations and rank;
   this census supplies neither. [pcc:unverified]
+- **Adjacent-Frobenius union:** On exact ECC2K-130 K0, the native Rust
+  control verified `x(P+Frob(P))=x(P)+1/x(P)` and `[1+lambda]P` by group
+  addition. A full hash-checked 37-shard traversal found 1,181,807 distinct
+  transformed orbits and zero overlap with the original projected weight-five
+  base, yielding 619,266,868 signed points with the same 1,181,807 log
+  columns. It took 450.555 s wall and 280,488 KB peak child RSS. There were
+  zero direct overlap rows; the larger base has no measured ordinary-target
+  decomposition yield. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]

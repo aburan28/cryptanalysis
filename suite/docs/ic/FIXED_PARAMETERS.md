@@ -414,6 +414,14 @@ found by this census. [pcc:unverified]
 The [census run report](runs/ecc2k130-weight5-census-20261225/README.md)
 contains the shard manifests, checksums, reproduction commands, and archival
 limit.
+An exact [adjacent-Frobenius union screen](runs/ecc2k130-adjacent-union-20261225/RESULT.md)
+maps every projected point `P` to `P+Frob(P)` using the K0 identity
+`x(P+Frob(P))=x(P)+1/x(P)`. The transformed base is disjoint from the
+original on all 1,181,807 tested orbits, giving a union of 619,266,868
+signed points with the same 1,181,807 factor-log columns. The complete
+hash-checked run took 450.555 s wall and 280,488 KB peak child RSS.
+There were no direct overlap relations, decomposition queries, or measured
+ordinary-target yield. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation
