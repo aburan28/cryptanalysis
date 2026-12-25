@@ -50,6 +50,10 @@ constructed five-point solver, so it has no ordinary-target relation result.
 The [one-split threshold-128 control](runs/ecc2k130-karatsuba128-20261225/RESULT.md)
 also exhausted that cap during solving after passing exact field-product
 checks; no ordinary target was queried with this backend. [pcc:unverified]
+The [short-XOR one-split control](runs/ecc2k130-one-split-mixed-xor-20261225/RESULT.md)
+passed its constructed five-point witness and altered-target negative under
+the cap. An [ordinary panel](runs/ecc2k130-one-split-mixed-ordinary-20261225/PROTOCOL.md)
+is frozen separately; its target yield is not yet measured. [pcc:unverified]
 
 The `crypto` repository's `ecdlp-nist` command offers verified interval BSGS
 on both exact curves. Give a justified interval for the published target or
