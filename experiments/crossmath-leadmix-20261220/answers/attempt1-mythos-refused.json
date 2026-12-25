@@ -1,0 +1,23 @@
+{
+  "id": "mixmythos-20261220",
+  "provider": "anthropic",
+  "model": "claude-mythos-5-2",
+  "status": "refused",
+  "stop_reason": "refusal",
+  "usage": {
+    "input_tokens": 4,
+    "output_tokens": 0,
+    "cache_write_tokens": 2373
+  },
+  "refusal": {
+    "category": "cryptanalysis",
+    "explanation": "Claude's cryptanalysis classifiers flagged this message. These classifiers sometimes over-flag allowed work, and we're improving them to reduce incorrect flags."
+  },
+  "batch_id": "msgbatch_01GPksjmT2kC1DekX3tyJmW8",
+  "attempt": 1,
+  "meta": {
+    "batch": "crossmath-leadmix-20261220"
+  },
+  "finished_at": "2026-12-21T06:16:31Z",
+  "request_hash": "2065b579780cca60"
+}
