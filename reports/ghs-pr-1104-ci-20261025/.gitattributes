@@ -1,2 +1,0 @@
-# Captured job and test output must retain its original whitespace.
-*.txt -text -whitespace
