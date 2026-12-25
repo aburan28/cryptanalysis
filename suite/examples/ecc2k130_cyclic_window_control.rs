@@ -10,6 +10,7 @@ use cryptanalysis_suite::{
         ecc2k130_index_calculus::{curve, normal_frobenius_cycle, target, CheckpointBasis, DEGREE},
         koblitz_index_calculus::points_with_x,
         projected_five_sat::encode_projected_five_s3_cyclic_window,
+        projected_five_union_sat::encode_projected_five_union_s3_masked_karatsuba128,
         projected_window_sat::{add_cyclic_window, contains_normal_window, window_starts},
         sat::{SolveResult, Solver},
     },
@@ -185,13 +186,48 @@ fn run(output: &Path) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+fn baseline(output: &Path) -> Result<(), Box<dyn std::error::Error>> {
+    let started = Instant::now();
+    let curve = curve()?;
+    let q = target(&curve)?;
+    let mut encoding =
+        encode_projected_five_union_s3_masked_karatsuba128(&curve, &q, 5, [false; 5])?;
+    let lowered = encoding.solver.lower_short_xors_to_cnf(4)?;
+    let report = json!({
+        "schema":"ecc2k130.cyclic_window_matched_baseline/v1",
+        "source":"normal_weight_at_most_five",
+        "adjacent_mask":[false,false,false,false,false],
+        "product":"karatsuba_threshold_128",
+        "short_xor_cutoff":4,
+        "short_xors_lowered":lowered.0,
+        "cnf_clauses_added":lowered.1,
+        "vars":encoding.solver.n_vars(),
+        "clauses":encoding.solver.n_original_clauses(),
+        "xors":encoding.solver.n_xors(),
+        "total_s":started.elapsed().as_secs_f64()
+    });
+    let mut file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(output)?;
+    serde_json::to_writer_pretty(&mut file, &report)?;
+    file.write_all(b"\n")?;
+    file.sync_all()?;
+    println!("{report}");
+    Ok(())
+}
+
 fn main() {
     let args: Vec<_> = std::env::args().collect();
-    if args.len() != 2 {
-        eprintln!("usage: ecc2k130_cyclic_window_control OUTPUT.json");
-        std::process::exit(2);
-    }
-    if let Err(error) = run(Path::new(&args[1])) {
+    let result = match args.as_slice() {
+        [_, output] => run(Path::new(output)),
+        [_, mode, output] if mode == "baseline" => baseline(Path::new(output)),
+        _ => {
+            eprintln!("usage: ecc2k130_cyclic_window_control [baseline] OUTPUT.json");
+            std::process::exit(2);
+        }
+    };
+    if let Err(error) = result {
         eprintln!("{error}");
         std::process::exit(1);
     }
