@@ -361,13 +361,47 @@ the chance is exactly `U/N=p^(-g+o(1))`. Even `Q=p^o(1)`
 precommitted target-blind choices have negligible chance by a
 union bound.
 For genus two these two probabilities have orders `p^-1`
-and `U/p^2`, respectively. A target-conditioned anchor
-selector remains open: forcing `L_T(-A) ~= K_C(P)` asks for
+and `U/p^2`, respectively. On an expanded old-point reservoir,
+a target-conditioned anchor selector remains open: forcing
+`L_T(-A) ~= K_C(P)` asks for
 an `m-2g+1`-point subset sum in the target class shifted by
 `K_C(P)`, which is a near-full-length inversion problem.
 This classifies deterministic basepoint reuse at this degree;
 it does not bound accidental split-divisor overlap in
 non-basepoint bundles. [pcc:unverified]
+
+There is a stronger **fixed-base coverage screen** for this
+canonical route in the square-log schedule. Write
+`L_0=log p`, `B=ceil(L_0^2)`, let `m` be the least integer
+with `binom(B,m)>=p^g`, and set `s=2g-1`. On any fixed base
+of at most `B` rational points, a target class with a
+canonical-basepoint relation using an anchor of `m-s` base
+points and an additional base point `P` must equal the class
+of `A+K_C+P`. Thus the number of covered target classes is
+at most `B*binom(B,m-s)`, irrespective of the search method.
+Minimality of `m` gives
+
+`binom(B,m)/N < (1+o(1))*B/m`,
+
+and for fixed `s`,
+
+`binom(B,m-s)/binom(B,m)
+ = (m)_s/((B-m+1)*...*(B-m+s))
+ = O_g((m/B)^s)`.
+
+The covered fraction is therefore at most
+
+`O_g(m^(s-1)/B^(s-2))
+ = O_g(L_0^(4-2g)/(log L_0)^(2g-2))=o(1)`.
+
+For `g=2` this is `O(1/(loglog p)^2)`. This bound holds
+even for a perfect target-aware anchor locator on the same
+base. With a separate fixed old-point reservoir of size `U`,
+the corresponding upper bound is
+`O_g(U*(m/B)^(s-1))`; constant coverage requires at least
+`U=Omega_g((B/m)^(s-1))`. Target-dependent reservoirs and
+larger factor bases lie outside this supply screen.
+[pcc:unverified]
 
 For a genus-two hyperelliptic curve in odd characteristic, this
 exceptional class would make **completion** cheap once its
@@ -380,8 +414,9 @@ finitely many branch fibers and the fibers meeting the
 `m-3=p^o(1)` forced anchors or `P` do not change the
 limiting fraction. Thus a uniform section
 of `K_C(P)` gives a reduced rational triple with probability
-`1/2+O_g(p^(-1/2))`. The unresolved step is finding the
-target-conditioned `m-3` old-point anchor with `p^o(1)` work.
+`1/2+O_g(p^(-1/2))`. The unresolved step on an expanded
+reservoir is finding the target-conditioned `m-3` old-point
+anchor with `p^o(1)` work.
 [pcc:unverified]
 
 ### Local algebra of a regular hyperelliptic witness
@@ -2763,7 +2798,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Uniform fresh-section split count and private-column screen | None | Curve-character bound, Cauchy coefficient estimate, divisor/section bijection, and accepted-divisor overlap |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
-| Canonical basepoint locus at residual degree `2g-1` | None | Riemann--Roch classification, Abel--Jacobi point injectivity, Picard uniformity, and genus-two split-fiber count |
+| Canonical basepoint locus and fixed-base coverage at residual degree `2g-1` | None | Riemann--Roch classification, Abel--Jacobi point injectivity, Picard uniformity, binomial coverage, and genus-two split-fiber count |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
 | Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
@@ -3098,8 +3133,9 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
    reaches residual degree `2g+1`. Classify the split degree-`2g`
    residual bundles and their point marginals by the exceptional
    Riemann--Roch strata. At degree `2g-1`, the only deterministic
-   basepoint locus is `K_C(P)`, now screened for target-blind
-   anchors as above. An algorithm still needs to choose the
+   basepoint locus is `K_C(P)`, and the original square-log base
+   covers only `o(1)` of targets through this route. An algorithm
+   on a larger base still needs to choose the
    `m-2g` forced old points in `p^o(1)` work; a favorable residual
    stratum alone does not solve this anchor search. [pcc:unverified]
 
