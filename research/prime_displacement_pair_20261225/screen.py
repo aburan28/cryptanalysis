@@ -257,11 +257,131 @@ def development(p,a,b,r,out):
        'direct_floor_fp_ops':bc['fp_ops']+pc['fp_ops']+fc['fp_ops']+len(base)*(dsum/len(qs))/pr if pr else None,
        'generic_cells':generic,'exception_cells':exception,'target_cost':qc,'rank_diagnostic':diag}
 
+def generator(op,a,b):
+    for x in range(op.p):
+        y=op.sqrt(rhs(op,x,a,b))
+        if y is not None and y!=0:return x,min(y,op.p-y)
+    raise AssertionError('no generator')
+
+def rho_plain(op,fr,G,Q,a,r,child):
+    rng=random.Random(seed(child))
+    def step(state):
+        P,u,v=state;bucket=0 if P is None else P[0]%3
+        if bucket==0:return op.add(P,G,a),fr.A(u,1),v
+        if bucket==1:return op.add(P,Q,a),u,fr.A(v,1)
+        return op.add(P,P,a),fr.M(2,u),fr.M(2,v)
+    for attempt in range(32):
+        u,v=rng.randrange(r),rng.randrange(r)
+        start=op.add(op.scalar(G,u,a),op.scalar(Q,v,a),a),u,v
+        slow,fast=step(start),step(step(start))
+        for _ in range(4*r):
+            if slow[0]==fast[0]:
+                den=fr.D(fast[2],slow[2])
+                if den:
+                    k=fr.M(fr.D(slow[1],fast[1]),fr.I(den))
+                    if op.scalar(G,k,a)==Q:return k,attempt+1
+                break
+            slow,fast=step(slow),step(step(fast))
+    raise RuntimeError('plain rho restart cap')
+
+def rho_neg(op,fr,G,Q,a,r,child):
+    rng=random.Random(seed(child));jumps=[]
+    for _ in range(16):
+        u,v=rng.randrange(r),rng.randrange(r)
+        jumps.append((op.add(op.scalar(G,u,a),op.scalar(Q,v,a),a),u,v))
+    def canon(state):
+        P,u,v=state
+        if P is not None and P[1]>op.p-P[1]:
+            return neg(P,op.p),fr.D(0,u),fr.D(0,v)
+        return state
+    def step(state):
+        P,u,v=state;bucket=0 if P is None else (P[0]+3*P[1])%16
+        J,ju,jv=jumps[bucket]
+        return canon((op.add(P,J,a),fr.A(u,ju),fr.A(v,jv)))
+    for attempt in range(32):
+        u,v=rng.randrange(r),rng.randrange(r)
+        start=canon((op.add(op.scalar(G,u,a),op.scalar(Q,v,a),a),u,v))
+        slow,fast=step(start),step(step(start))
+        for _ in range(4*r):
+            if slow[0]==fast[0]:
+                den=fr.D(fast[2],slow[2])
+                if den:
+                    k=fr.M(fr.D(slow[1],fast[1]),fr.I(den))
+                    if op.scalar(G,k,a)==Q:return k,attempt+1
+                break
+            slow,fast=step(slow),step(step(fast))
+    raise RuntimeError('neg rho restart cap')
+
+def cold_rho(method,p,a,b,Q,r,child):
+    op,fr=Ops(p),Ops(r);G=generator(op,a,b);root_cost=op.fp()
+    assert op.scalar(G,r,a) is None
+    for outer in range(32):
+        try:
+            k,attempts=method(op,fr,G,Q,a,r,f'{child}:outer:{outer}')
+            break
+        except RuntimeError:continue
+    else:raise RuntimeError('cold rho outer restart cap')
+    assert op.scalar(G,k,a)==Q
+    return {'log':k,'fp_ops':op.fp(),'fr_ops':fr.fp(),'root_fp_ops':root_cost,
+            'counts':op.snap(),'fr_counts':fr.snap(),'attempts':attempts,'outer_attempts':outer+1}
+
+def final_prep(p,a,b,r,out):
+    assert (4*a*a*a+27*b*b)%p and r!=p and order(p,a,b)==r
+    base,bc=base_build(p,a,b,r);pairs,by_point,pc=pair_build(p,a,base)
+    four,fc=four_build(p,a,pairs,base);exact,sc=support(p,a,base)
+    allowed=set(exact)-set(base)-{neg(P,p) for P in base}-{None}
+    qs,qc=targets(p,a,b,base,32);diag=diagnostic_rank(p,a,b,qs[0],pairs)
+    frozen=[]
+    for i,Q in enumerate(qs):
+        w,c,counts,meta=query_displacement(p,a,b,Q,base,pairs,by_point)
+        wd,d,dcounts,dmeta=query_direct(p,a,Q,base,pairs,four)
+        assert (w is not None)==(Q in allowed) and (wd is not None)==(Q in allowed)
+        row={'p':p,'index':i,'Q':Q,'truth':Q in allowed,'witness':w,
+           'direct_witness':wd,'candidate_fp_ops':c,'candidate_counts':counts,
+           'candidate_meta':meta,'direct_fp_ops':d,'direct_counts':dcounts,
+           'direct_meta':dmeta}
+        frozen.append(row);out.write(json.dumps(row,sort_keys=True)+'\n')
+    return {'p':p,'a':a,'b':b,'r':r,'B':len(base),'base':base,'base_cost':bc,
+      'pair_cost':pc,'four_cost':fc,'support_cost':sc,'eligible':r-1-2*len(base),
+      'support_size':len(allowed),'target_cost':qc,'rank_diagnostic':diag,
+      'frozen_sha256':hashlib.sha256(json.dumps(frozen,sort_keys=True).encode()).hexdigest()}
+
+def final_solve(p,a,b,r,frozen,out):
+    for row in frozen:
+        Q=tuple(row['Q']);i=row['index']
+        base,bc=base_build(p,a,b,r);pairs,by_point,pc=pair_build(p,a,base)
+        w,c,counts,meta=query_displacement(p,a,b,Q,base,pairs,by_point)
+        assert (list(w) if w else None)==row['witness']
+        assert c==row['candidate_fp_ops'] and counts==row['candidate_counts']
+        plain=cold_rho(rho_plain,p,a,b,Q,r,f'plain:{p}:{i}')
+        negative=cold_rho(rho_neg,p,a,b,Q,r,f'neg:{p}:{i}')
+        assert plain['log']==negative['log']
+        out.write(json.dumps({**row,'base_fp_ops':bc['fp_ops'],'pair_fp_ops':pc['fp_ops'],
+          'candidate_cold_fp_ops':bc['fp_ops']+pc['fp_ops']+c+plain['fp_ops'],
+          'direct_cold_fp_ops':bc['fp_ops']+pc['fp_ops']+row['direct_fp_ops']+
+                                  four_cost_cached(p,a,base,pairs)+plain['fp_ops'],
+          'plain_rho':plain,'neg_rho':negative},sort_keys=True)+'\n')
+
+def four_cost_cached(p,a,base,pairs):
+    # The matched direct control builds its own complete four-sum table cold.
+    return four_build(p,a,pairs,base)[1]['fp_ops']
+
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--rows',required=True);ap.add_argument('--summary',required=True)
+    ap=argparse.ArgumentParser();ap.add_argument('--stage',choices=('development','final-prep','final-solve'),default='development');ap.add_argument('--rows',required=True);ap.add_argument('--summary',required=True);ap.add_argument('--freeze')
     args=ap.parse_args();summaries=[]
     with open(args.rows,'w') as out:
-        for p,a,b,r in DEV:summaries.append(development(p,a,b,r,out))
+        if args.stage=='development':
+            for p,a,b,r in DEV:summaries.append(development(p,a,b,r,out))
+        elif args.stage=='final-prep':
+            for p,a,b,r in FINAL:summaries.append(final_prep(p,a,b,r,out))
+        else:
+            assert args.freeze
+            frozen=[json.loads(s) for s in open(args.freeze)]
+            for p,a,b,r in FINAL:
+                rows=[row for row in frozen if row['p']==p]
+                assert len(rows)==32 and [x['index'] for x in rows]==list(range(32))
+                final_solve(p,a,b,r,rows,out)
+                summaries.append({'p':p,'a':a,'b':b,'r':r,'targets':len(rows)})
     with open(args.summary,'w') as out:
-        json.dump({'stage':'development','curves':summaries},out,indent=2,sort_keys=True);out.write('\n')
+        json.dump({'stage':args.stage,'curves':summaries},out,indent=2,sort_keys=True);out.write('\n')
 if __name__=='__main__':main()
