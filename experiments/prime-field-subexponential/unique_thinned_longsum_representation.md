@@ -1539,6 +1539,37 @@ this tends to zero. Thus random restriction can help only if its
 slice is chosen using target-conditioned geometry; this bound does
 not screen such a construction. [pcc:unverified]
 
+Nor does simply **deduplicating degree-`g` residual divisors** collapse
+the prefix family on a typical sampled base. For every `n`-subset
+`A`, choose any nonzero `F_p` section of `L(-A)`, whose existence
+was proved above, and write its zero divisor as `A+R_A` with
+`deg R_A=g`. If `R_A=R_B` for two subsets, then
+`A+R_A ~ L ~ B+R_B`, so `[A]=[B]` in the Jacobian. This implication
+holds for every target line bundle and every choice of sections,
+including when `h^0(L(-A))>1`. [pcc:unverified]
+
+For `K` independent uniform sampled points put `M=binom(K,n)`.
+The expected number of ordered distinct pairs of `n`-subsets with
+equal Jacobian sums is exactly
+
+`M*sum_(k=1)^n binom(n,k)*binom(K-n,k)*c_k`,
+
+where `c_k` is the pair-collision probability proved above.
+For `k<=g`, its contribution is
+`O_g(M*(n*K)^g/p)=M*p^(-1+o(1))` because `K,n=p^o(1)`.
+For `k>=g+1`, summing `c_k<=(1+o(1))/N` over at most
+`M-1` partners per subset bounds the contribution by
+`(1+o(1))*M*(M-1)/N`. In the polylogarithmic constant-supply
+schedule, the displayed binomial identity above gives
+`M/N=Theta_g(K^(-g))=o(1)`. Therefore the expected collision-pair
+count is `o(M)`, and Markov shows that `1-o_p(1)` of the
+`n`-subset sums are unique. On such a base, for **every target**
+and every selection of one section per subset, the `R_A` include
+`(1-o_p(1))*M=p^(g-o(1))` distinct effective degree-`g`
+divisors. Deduplication by equal residual divisors cannot shrink
+an explicit prefix list to `p^o(1)`. A compact implicit map or
+target-conditioned shortcut remains possible. [pcc:unverified]
+
 There are in fact no hidden extension-field zeros in this *oriented,
 rational-point* section scheme. Let
 `L=O((m+g)P_0-D)`, of degree `m`, and let `E` be any `m` distinct
