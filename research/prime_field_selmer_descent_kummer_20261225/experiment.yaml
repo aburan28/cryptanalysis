@@ -1,5 +1,9 @@
 # Experiment Spec: PRIME-SELMER-DESCENT-KUMMER-LIFT-20261225
 # Wave 50D: Prime-Field E(F_p) 2-Descent & 3-Descent Homogeneous Spaces (C_d Quartics, C_3 Plane Cubics), Local Kummer-Selmer Map delta_ell, & Global Lift Height Compression Audit
+# Implementation Commit: 55ac6a545239a46462941fc669cd28e6bbd254c2
+# Otto Audit Status: accept (score 64511, 4 entries, head sha256:fac15619d21a62a82b93d9558ade7713272869c330c61155f3334dc9cb7cd760) [pcc:unverified]
+# Lean 4 Verification: 53 theorems (0 sorry) in research/prime_field_selmer_descent_kummer_20261225/lean/SelmerDescentKummer.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, P1A 10/10 E(Q) 4.020x/9.036x, P1B 64000/64000 exact C_d/C_3 parity & 1.0003x LLL2 lift invariance, P2 48-curve Kummer separation cof2 MI=1.000 / cof3 MI=1.585 vs E[N] MI=0.000000, P3 400/400 cold E2E alpha rho=0.4865 vs Cd=0.6336 / C3=0.6301, benchrec wall_s 25.488s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-PRIME-SELMER-DESCENT-KUMMER-LIFT-001
 version: 1
@@ -58,7 +62,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-selmer-descent-kummer-20261225
-  commit: da387115ec755c6ebe8804a1d1f1dc5b6ffd768d
+  commit: 55ac6a545239a46462941fc669cd28e6bbd254c2
   frozen:
     - path: research/prime_field_selmer_descent_kummer_20261225/PROTOCOL.md
       sha256: 9dcaa1b01fc59b0b49a2d74465132ae330e7563911f659fb002512da268b7f40
@@ -66,6 +70,10 @@ source:
       sha256: 19daaeba5f5915fbf92d4336e9b6d42a87293588e5d5f91dd48de016b393024d
     - path: research/prime_field_selmer_descent_kummer_20261225/SEEDS.json
       sha256: ce01a09a252aee5dc93c23cd862371949dd293e91872bec919f795a53bfca68b
+    - path: research/prime_field_selmer_descent_kummer_20261225/native/Cargo.toml
+      sha256: 070bb2d7691113d99fffe21366b8841129b7e57834aa8c1ac7f10bb05e2f4be6
+    - path: research/prime_field_selmer_descent_kummer_20261225/lean/SelmerDescentKummer.lean
+      sha256: 421ab3d449201a4a161de4f70fc0020b510c9e4579e09893ada795cec66b0297
 paths:
   root: research/prime_field_selmer_descent_kummer_20261225
   out: research/prime_field_selmer_descent_kummer_20261225/results

@@ -1,0 +1,150 @@
+{
+  "branch": "research/prime-selmer-descent-kummer-20261225",
+  "closed_utc": "2026-12-25T18:55:15+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/selmer-descent-target/release/prime_selmer_descent_kummer",
+        "--seeds",
+        "research/prime_field_selmer_descent_kummer_20261225/SEEDS.json",
+        "--out",
+        "research/prime_field_selmer_descent_kummer_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T18:51:40+00:00",
+      "wall_s": 25.488
+    }
+  ],
+  "commit": "55ac6a545239a46462941fc669cd28e6bbd254c2",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T18:51:40+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1851Z-prime-selmer-descent-kummer-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 10,
+      "name": "panel1_eq_pos_ctrl_pass_rate",
+      "note": "10/10 E(Q) rank>=1 positive controls: 4.020x (2-desc) and 9.036x (3-desc) height compression",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64000,
+      "name": "panel1_cover_parity_rate",
+      "note": "32,000/32,000 C_d covariant phi_2 and 32,000/32,000 C_3 phi_3 + collinearity exact parity across 32 prime-order curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8000,
+      "name": "panel1_fp_lll2_height_ratio_m2",
+      "note": "Mean 2D LLL rational-lift bit-height ratio h(R_2)/h(Q) across 32 prime-order curves 12..20b (null=1.000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.000281
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "panel2_prime_subgroup_max_mi_bits",
+      "note": "0.000000 bits MI across all 48 prime-order groups/subgroups (100% triviality vs 1.000/1.585 bits on 24 cofactor controls)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "panel3_cd_ols_exponent",
+      "note": "2-cover quartic C_d cold E2E OLS exponent vs matched W=16 Pollard rho (0.4865, CI [0.4340, 0.5391])",
+      "reference": 0.486543,
+      "reference_kind": "matched_rho",
+      "spread": [
+        0.6018,
+        0.6654
+      ],
+      "unit": "ratio",
+      "value": 0.633599
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "panel3_c3_ols_exponent",
+      "note": "3-cover cubic C_3 collinearity cold E2E OLS exponent vs matched W=16 Pollard rho",
+      "reference": 0.486543,
+      "reference_kind": "matched_rho",
+      "spread": [
+        0.6187,
+        0.6416
+      ],
+      "unit": "ratio",
+      "value": 0.630125
+    }
+  ],
+  "problem": "ecdlp:prime-selmer-descent-kummer",
+  "raw": [
+    {
+      "bytes": 37895,
+      "path": "research/prime_field_selmer_descent_kummer_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e2/e2cf3100838534d7e361fcec76ba2b06f87510fed987b2729840f228f4a3c89a",
+      "sha256": "e2cf3100838534d7e361fcec76ba2b06f87510fed987b2729840f228f4a3c89a",
+      "uploaded": false
+    },
+    {
+      "bytes": 12202,
+      "path": "research/prime_field_selmer_descent_kummer_20261225/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9d/9dcaa1b01fc59b0b49a2d74465132ae330e7563911f659fb002512da268b7f40",
+      "sha256": "9dcaa1b01fc59b0b49a2d74465132ae330e7563911f659fb002512da268b7f40",
+      "uploaded": false
+    },
+    {
+      "bytes": 1834,
+      "path": "research/prime_field_selmer_descent_kummer_20261225/SEEDS.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ce/ce01a09a252aee5dc93c23cd862371949dd293e91872bec919f795a53bfca68b",
+      "sha256": "ce01a09a252aee5dc93c23cd862371949dd293e91872bec919f795a53bfca68b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_selmer_descent_kummer_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_selmer_descent_kummer_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-selmer-descent-kummer-20261225",
+  "status": "measured",
+  "summary": "Wave 50D PRIME-SELMER-DESCENT-KUMMER-LIFT-20261225 CLOSED/OBSTRUCTED: 10/10 E(Q) positive controls confirm 4.020x/9.036x descent compression; 32 prime-order E(F_p) curves (12..20b, 64,000/64,000 exact C_d/C_3 parity) yield 1.000x invariant naive/LLL lift height; 48-curve Kummer-Selmer audit confirms 100% cofactor-ell recovery (MI=1.000/1.585 bits) vs 0.000000 bits MI on all prime-order subgroups; 400/400 cold E2E solves confirm C_d (alpha=0.6336) and C_3 (alpha=0.6301) are strictly super-rho vs matched W=16 Pollard rho (alpha=0.4865); 53 zero-sorry Lean 4 theorems.",
+  "validation": null
+}

@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261223T0225Z-mw-lattice-lift-controls-v3",
+  "latest_record": "20261225T1851Z-prime-selmer-descent-kummer-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 110,
-    "open": 0
+    "measured": 112,
+    "open": 6
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -953,6 +953,273 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 0.4351,
+      "latest": 0.4351,
+      "latest_derived": {},
+      "metric": "ols_slope_2lp",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 0.4351
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9105,
+      "latest": 0.9105,
+      "latest_derived": {},
+      "metric": "q83_2lp_vs_full_fpm_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 0.9105
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 41.97,
+      "latest": 41.97,
+      "latest_derived": {},
+      "metric": "q83_2lp_vs_rho_fpm_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 41.97
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.4181,
+      "latest": 0.4181,
+      "latest_derived": {},
+      "metric": "q83_pure_ic_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 0.4181
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 11.29,
+      "latest": 11.29,
+      "latest_derived": {},
+      "metric": "q83_s3_vs_2lp_fpm_ratio",
+      "points": [
+        {
+          "commit": "6285c0a31d9c",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T2114Z-prime-ciani-1lp-2lp-scale",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "FALSIFIED: 1-LP reduces mean FPM to 0.8379x (q=47) and 0.9105x (q=83) vs ciani_full_only and beats native_s3 by 11.29x at q=83, while trailing cyclefree_pollard_rho (41.970x FPM, 47.34x wall ns). Strict Pure IC |B U L|/sqrt(r) <= 0.4181 < 0.45, 40/40 exact blind recoveries, Lean 4 0 sorry, Otto accept.",
+          "value": 11.29
+        }
+      ],
+      "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel1_cover_parity_rate",
+      "points": [
+        {
+          "commit": "55ac6a545239",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 64000,
+          "record": "20261225T1851Z-prime-selmer-descent-kummer-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 50D PRIME-SELMER-DESCENT-KUMMER-LIFT-20261225 CLOSED/OBSTRUCTED: 10/10 E(Q) positive controls confirm 4.020x/9.036x descent compression; 32 prime-order E(F_p) curves (12..20b, 64,000/64,000 exact C_d/C_3 parity) yield 1.000x invariant naive/LLL lift height; 48-curve Kummer-Selmer audit confirms 100% cofactor-ell recovery (MI=1.000/1.585 bits) vs 0.000000 bits MI on all prime-order subgroups; 400/400 cold E2E solves confirm C_d (alpha=0.6336) and C_3 (alpha=0.6301) are strictly super-rho vs matched W=16 Pollard rho (alpha=0.4865); 53 zero-sorry Lean 4 theorems.",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-selmer-descent-kummer",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel1_eq_pos_ctrl_pass_rate",
+      "points": [
+        {
+          "commit": "55ac6a545239",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 10,
+          "record": "20261225T1851Z-prime-selmer-descent-kummer-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 50D PRIME-SELMER-DESCENT-KUMMER-LIFT-20261225 CLOSED/OBSTRUCTED: 10/10 E(Q) positive controls confirm 4.020x/9.036x descent compression; 32 prime-order E(F_p) curves (12..20b, 64,000/64,000 exact C_d/C_3 parity) yield 1.000x invariant naive/LLL lift height; 48-curve Kummer-Selmer audit confirms 100% cofactor-ell recovery (MI=1.000/1.585 bits) vs 0.000000 bits MI on all prime-order subgroups; 400/400 cold E2E solves confirm C_d (alpha=0.6336) and C_3 (alpha=0.6301) are strictly super-rho vs matched W=16 Pollard rho (alpha=0.4865); 53 zero-sorry Lean 4 theorems.",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-selmer-descent-kummer",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.000281,
+      "latest": 1.000281,
+      "latest_derived": {},
+      "metric": "panel1_fp_lll2_height_ratio_m2",
+      "points": [
+        {
+          "commit": "55ac6a545239",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 8000,
+          "record": "20261225T1851Z-prime-selmer-descent-kummer-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 50D PRIME-SELMER-DESCENT-KUMMER-LIFT-20261225 CLOSED/OBSTRUCTED: 10/10 E(Q) positive controls confirm 4.020x/9.036x descent compression; 32 prime-order E(F_p) curves (12..20b, 64,000/64,000 exact C_d/C_3 parity) yield 1.000x invariant naive/LLL lift height; 48-curve Kummer-Selmer audit confirms 100% cofactor-ell recovery (MI=1.000/1.585 bits) vs 0.000000 bits MI on all prime-order subgroups; 400/400 cold E2E solves confirm C_d (alpha=0.6336) and C_3 (alpha=0.6301) are strictly super-rho vs matched W=16 Pollard rho (alpha=0.4865); 53 zero-sorry Lean 4 theorems.",
+          "value": 1.000281
+        }
+      ],
+      "problem": "ecdlp:prime-selmer-descent-kummer",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel2_prime_subgroup_max_mi_bits",
+      "points": [
+        {
+          "commit": "55ac6a545239",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T1851Z-prime-selmer-descent-kummer-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 50D PRIME-SELMER-DESCENT-KUMMER-LIFT-20261225 CLOSED/OBSTRUCTED: 10/10 E(Q) positive controls confirm 4.020x/9.036x descent compression; 32 prime-order E(F_p) curves (12..20b, 64,000/64,000 exact C_d/C_3 parity) yield 1.000x invariant naive/LLL lift height; 48-curve Kummer-Selmer audit confirms 100% cofactor-ell recovery (MI=1.000/1.585 bits) vs 0.000000 bits MI on all prime-order subgroups; 400/400 cold E2E solves confirm C_d (alpha=0.6336) and C_3 (alpha=0.6301) are strictly super-rho vs matched W=16 Pollard rho (alpha=0.4865); 53 zero-sorry Lean 4 theorems.",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-selmer-descent-kummer",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.630125,
+      "latest": 0.630125,
+      "latest_derived": {
+        "value_over_reference": 1.295106
+      },
+      "metric": "panel3_c3_ols_exponent",
+      "points": [
+        {
+          "commit": "55ac6a545239",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 1.295106
+          },
+          "n": 8,
+          "record": "20261225T1851Z-prime-selmer-descent-kummer-20261225",
+          "reference": 0.486543,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.6187,
+            0.6416
+          ],
+          "summary": "Wave 50D PRIME-SELMER-DESCENT-KUMMER-LIFT-20261225 CLOSED/OBSTRUCTED: 10/10 E(Q) positive controls confirm 4.020x/9.036x descent compression; 32 prime-order E(F_p) curves (12..20b, 64,000/64,000 exact C_d/C_3 parity) yield 1.000x invariant naive/LLL lift height; 48-curve Kummer-Selmer audit confirms 100% cofactor-ell recovery (MI=1.000/1.585 bits) vs 0.000000 bits MI on all prime-order subgroups; 400/400 cold E2E solves confirm C_d (alpha=0.6336) and C_3 (alpha=0.6301) are strictly super-rho vs matched W=16 Pollard rho (alpha=0.4865); 53 zero-sorry Lean 4 theorems.",
+          "value": 0.630125
+        }
+      ],
+      "problem": "ecdlp:prime-selmer-descent-kummer",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.633599,
+      "latest": 0.633599,
+      "latest_derived": {
+        "value_over_reference": 1.302247
+      },
+      "metric": "panel3_cd_ols_exponent",
+      "points": [
+        {
+          "commit": "55ac6a545239",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 1.302247
+          },
+          "n": 8,
+          "record": "20261225T1851Z-prime-selmer-descent-kummer-20261225",
+          "reference": 0.486543,
+          "reference_kind": "matched_rho",
+          "spread": [
+            0.6018,
+            0.6654
+          ],
+          "summary": "Wave 50D PRIME-SELMER-DESCENT-KUMMER-LIFT-20261225 CLOSED/OBSTRUCTED: 10/10 E(Q) positive controls confirm 4.020x/9.036x descent compression; 32 prime-order E(F_p) curves (12..20b, 64,000/64,000 exact C_d/C_3 parity) yield 1.000x invariant naive/LLL lift height; 48-curve Kummer-Selmer audit confirms 100% cofactor-ell recovery (MI=1.000/1.585 bits) vs 0.000000 bits MI on all prime-order subgroups; 400/400 cold E2E solves confirm C_d (alpha=0.6336) and C_3 (alpha=0.6301) are strictly super-rho vs matched W=16 Pollard rho (alpha=0.4865); 53 zero-sorry Lean 4 theorems.",
+          "value": 0.633599
+        }
+      ],
+      "problem": "ecdlp:prime-selmer-descent-kummer",
+      "unit": "ratio"
     },
     {
       "better": "lower",
