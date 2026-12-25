@@ -1,0 +1,10 @@
+{
+  "type": "objective",
+  "statement": "Every sequential single-row arrival trajectory starting at rank 0 requires at least B - 1 trials to reach homogeneous rank B - 1 under any stopping schedule.",
+  "verifier": {
+    "kind": "lean",
+    "preamble": "def ValidRankTrajectory (R : Nat -> Nat) : Prop := R 0 = 0 /\\ forall t : Nat, R (t + 1) <= R t + 1\ntheorem rank_le_steps {R : Nat -> Nat} (hR : ValidRankTrajectory R) : forall t : Nat, R t <= t\n  | 0 => by have h0 : R 0 = 0 := hR.1; omega\n  | t + 1 => by have ih : R t <= t := rank_le_steps hR t; have hs : R (t + 1) <= R t + 1 := hR.2 t; omega",
+    "statement": "theorem stopping_time_lower_bound {R : Nat -> Nat} (hR : ValidRankTrajectory R) (B tau : Nat) (hstop : B - 1 <= R tau) : B - 1 <= tau",
+    "timeout_seconds": 120
+  }
+}

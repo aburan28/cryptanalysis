@@ -1,0 +1,15 @@
+{
+  "type": "fact",
+  "kind": "observation",
+  "statement": "Dead end: 3D LLL congruence lifting of generic prime-order E/F_p curves (p in {1009, 4099, 16411, 65537}) produced fewer m=2 relation hits than the random null (60 vs 84 summed across 3 replays; lll_kappa_hits_ge_2=0). All 474 m=3 hits on small-coeff Q-curves are 100% Q-integral.",
+  "scope": "Toy tier primes p in {1009, 4099, 16411, 65537}, M=10, 20 instances per prime per stratum [pcc:unverified].",
+  "backing": [
+    "sha256:3d9e6a343b53a8703c29a07865eba2cef39cbe8926822889e17eeacf25444d7d"
+  ],
+  "tags": [
+    "char0-lift",
+    "xedni",
+    "height",
+    "dead-end"
+  ]
+}

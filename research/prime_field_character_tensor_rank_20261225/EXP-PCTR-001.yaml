@@ -1,0 +1,185 @@
+schema: crypto.experiment/v1
+id: EXP-PCTR-001
+version: 1
+title: Prime-field elliptic character sums and m=3 Strassen tensor rank probe
+status: draft
+owner: antigravity-wave50b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - character-sums
+  - kloosterman
+  - tensor-rank
+  - strassen
+  - lean4
+links:
+  protocol: research/prime_field_character_tensor_rank_20261225/PROTOCOL.md
+  results: research/prime_field_character_tensor_rank_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether twisted elliptic Kloosterman/discrete-log character sums on 12..18b
+    prime-order E(F_p) violate Weil/square-root cancellation, and whether the m=3
+    point-addition relation tensor T_E exhibits sub-generic flattening or Strassen
+    commutator tensor rank relative to planted AP and sparse random controls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do twisted elliptic Kloosterman sums K_E(a,b) or full-spectrum discrete-log
+        character correlations C_E(u), D_E(u,a) on 48 prime-order E(F_p) curves (12..18b)
+        exceed O(sqrt(p)) / O(sqrt(N log N)) cancellation or random_permutation_null [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does the prime-field m=3 relation tensor T_E (homogeneous and target-shifted Q)
+        exhibit lower flattening rank, Strassen commutator rank, or Gram spectral rank
+        than nnz-matched random_sparse_tensor_null, or beat W=16 Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can Parseval, F_p* positive-control coherence, tensor flattening/slice-rank bounds,
+        elliptic slice injectivity, Strassen idempotent factorization, and AP Vandermonde
+        rank <= 2B-1 be proved in zero-dep Lean 4 v4.34.1 with 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 768 twisted elliptic Kloosterman sums satisfy |K_E(a,b)|/sqrt(p) < 6.0 with
+        no positive bit-length exponent across 12..18b [pcc:unverified].
+      confidence: 0.95
+    - id: P2
+      about: [Q1]
+      text: >-
+        Full-spectrum discrete-log character maxima M_C(E) and M_D(E) match
+        random_permutation_null within [0.85, 1.15] geometric-mean ratio [pcc:unverified].
+      confidence: 0.95
+    - id: P3
+      about: [Q1]
+      text: >-
+        Positive control F_p* achieves exact |C_mul_full((p-1)/2)| = p-1 (100% coherence)
+        with > 50 sigma separation from the permutation null on all 48 primes [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        Planted AP control has identically 0 Strassen commutator rank and flattening
+        rank B-1 on all 70 cells, clearly separated from natural E(F_p) [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q2]
+      text: >-
+        Natural E(F_p) tensors match nnz-matched random_sparse_tensor_null within 10%
+        on flattening and Strassen lower bounds, with Strassen bound >= 1.25x flattening
+        rank in the dense 10..11b B=48..64 regime [pcc:unverified].
+      confidence: 0.92
+    - id: P6
+      about: [Q2, Q3]
+      text: >-
+        Matched W=16 Pollard rho verifies 192/192 solves with S_rho in [1.0, 2.0] and
+        dominates m=3 bilinear search; Lean 4 formalization compiles with >= 32 theorems
+        and 0 sorry [pcc:unverified].
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-character-tensor-rank-20261225
+paths:
+  root: research/prime_field_character_tensor_rank_20261225
+  out: research/prime_field_character_tensor_rank_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_character_tensor_rank_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_character_tensor_rank_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_character_tensor_rank_20261225/native/target/release/prime_char_tensor
+      - --seeds
+      - research/prime_field_character_tensor_rank_20261225/SEEDS.json
+      - --out
+      - research/prime_field_character_tensor_rank_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_character_tensor_rank_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Positive control separates by > 50 sigma, max |K_E|/sqrt(p) < 6.0, and
+        M_C/M_C_null, M_D/M_D_null stay inside [0.85, 1.15] [pcc:unverified].
+      verdict: >-
+        Negative analytic result: no super-square-root character or Kloosterman bias
+        detected on 12..18b prime-order E(F_p) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Planted AP has 0 Strassen commutator rank while natural E(F_p) matches
+        random_sparse_tensor_null within 10% and loses to W=16 Pollard rho [pcc:unverified].
+      verdict: >-
+        Negative bilinear-rank result: prime-field m=3 relation tensors lack low-rank
+        commuting AP structure and remain behind Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 32 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal structural theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Bluestein FFT vs direct sum error exceeds 1e-5.
+    - Multiplicative positive control coherence deviates from p-1 or separation < 50 sigma.
+    - Planted AP Strassen commutator rank is nonzero.
+    - Any Pollard rho solve fails [x_rec]P == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_character_tensor_rank_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_character_tensor_rank_20261225/REPORT.md
+    - research/prime_field_character_tensor_rank_20261225/REPORT.svg
+    - research/prime_field_character_tensor_rank_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-character-tensor-rank
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

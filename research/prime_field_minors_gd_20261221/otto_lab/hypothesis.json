@@ -1,0 +1,27 @@
+{
+  "type": "hypothesis",
+  "title": "Riemann-Roch zero-minor guess-and-determine vs cycle-free Pollard rho at 20 bits",
+  "claim": "Incremental (n-1)-minor cofactor search (gd_n3) reduces charged F_p ops below cycle-free Pollard rho at 20 bits (p=1048583).",
+  "mechanism": "Vanishing determinant det M = 0 over L(n O) is algebraically equivalent to the group relation sum P_i = O; reusing the (n-1)-minor cofactor vector lowers per-tuple constant cost but leaves tuple-search complexity unchanged.",
+  "novelty_status": "known",
+  "prior_art": "Mahalanobis-Mallick / Abdullah-Mahalanobis-Mallick zero-minor ECDLP reformulation; matched cycle-free distinguished-point Pollard rho.",
+  "arms": {
+    "baseline": {"command": ["python3", "emit_metrics.py", "--arm", "rho"], "seeds": [1, 2], "description": "matched cycle-free Pollard rho"},
+    "gd_n3": {"command": ["python3", "emit_metrics.py", "--arm", "gd_n3"], "seeds": [1, 2], "description": "incremental (n-1)-minor cofactor update n=3"},
+    "scan_n3": {"command": ["python3", "emit_metrics.py", "--arm", "scan_n3"], "seeds": [1, 2], "description": "full 3x3 determinant cofactor expansion"},
+    "aa": {"command": ["python3", "emit_metrics.py", "--arm", "aa"], "seeds": [101, 102], "description": "A/A control on rho baseline"}
+  },
+  "baseline": "baseline",
+  "predictions": [
+    {"metric": "ops_20b", "arm": "gd_n3", "relative_to": "baseline", "direction": "decrease", "minimum_effect_ppm": 50000, "kill_below_ppm": 10000, "aggregate": "sum"}
+  ],
+  "controls": [
+    {"kind": "negative", "metric": "ops_20b", "arm": "aa", "relative_to": "baseline", "max_abs_effect_ppm": 50000, "aggregate": "sum"}
+  ],
+  "confounders": ["Metrics are read from the frozen 20-target/rung Rust harness output results-summary.json."],
+  "falsification_criterion": "Refuted if gd_n3 charged F_p ops at 20 bits are not at least 5% below matched cycle-free Pollard rho.",
+  "interpretation_limits": "Prime-order curves 14-20 bits (p in {16411, 65537, 262147, 1048583}), exact CostField mul-eq accounting.",
+  "claim_ceiling": {"tier": "toy", "forbids": ["any claim about cryptographic-size prime curves without asymptotic proof"]},
+  "budget": {"wall_clock_seconds_per_run": 30, "max_runs": 16},
+  "code": {"emit_metrics.py": "248855c735f7ca9951cfae78968cdc1dc5e0a8510acf999f326bccbbc356b137"}
+}
