@@ -1658,6 +1658,34 @@ would cost `p^o(1)` at the stated schedule. Constructing the
 determinant circuit or evaluating one Boolean assignment does
 not provide that solver. [pcc:unverified]
 
+The **proper-principal-minor filtration** of this additive
+matrix has no forced early zero at a regular unique witness.
+For its `m x d` evaluation submatrix `E_S`, suppose
+`rank E_S=d-1`, so its kernel is one line. After an
+independent uniform change of section basis over `F_p`, the
+kernel vector has every coordinate nonzero with probability
+at least `1-d/(p-1)`. In that event every proper subset
+`J` of the `d` columns of `E_S` is independent: a dependence
+would give a kernel vector supported on `J`. Cauchy--Binet
+then makes each nonempty proper principal minor
+`det G(S)_(J,J)` a nonzero polynomial of degree `|J|` in
+the weights. A union bound over at most `2^d-2=p^o(1)`
+such minors shows that, for uniform weights in `F_Q`,
+
+`Pr(some proper principal minor vanishes)
+ <= (2^d-2)*d/Q = p^(-g-1+o(1))`.
+
+Consequently the witness matrix has **full determinant zero
+and all proper principal minors nonzero** with probability
+`1-o(1)` over basis and weights. A nested solver that keeps
+only completed candidates with a zero proper principal
+minor would discard this witness; ordinary pivot elimination
+sees the rank defect only at the final pivot in this basis.
+The calculation says
+nothing about nonzero minor values, adaptive basis choices,
+other Schur-complement invariants, or a full determinant
+solver. [pcc:unverified]
+
 For comparison with a standard decoding route, the desired
 codeword agrees with the zero received word on exactly `m`
 positions and differs on `K-m`. The usual Johnson/Guruswami--Sudan
