@@ -576,6 +576,19 @@ becomes `E_orientation[X | fibers,T]=d^(-m)*Y`. Hence `d^m=p^o(1)`
 is also the conditional unsigned output scale for fixed `d`, but the
 mixing premise must be proved for that fiber source. [pcc:unverified]
 
+The split-fiber premise is a genuine restriction for a **chosen** map.
+Take the smooth model of `y^3=x^4+x+1` over a prime field with
+`p>3`, `p=2 mod 3`, excluding the finitely many primes at which the
+quartic on the right has a repeated root. Its projective plane quartic
+is a non-hyperelliptic genus-three curve, and `x` is a degree-three
+function with one pole at infinity. Since cubing is a bijection on
+`F_p`, every finite rational `x`-fiber has exactly one rational point
+(or one ramified point where the right side vanishes), never three
+distinct rational points. Thus this natural map has **no** completely
+split finite rational fiber on these primes. Another bounded-degree
+map could still work; the example rules out silently assuming that
+any fixed projection supplies completed fibers. [pcc:unverified]
+
 This paired base has constant-probability representation supply under
 the preceding random-base experiment: couple each sampled `x_i` to a
 fair independent sign, recover the signed thinned base, and use the
