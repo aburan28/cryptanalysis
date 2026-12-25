@@ -1,2 +1,0 @@
-'AffineChart.map_two_bit_chart' depends on axioms: [propext]
-'AffineChart.pair_product_add' depends on axioms: [propext, Classical.choice, Quot.sound]

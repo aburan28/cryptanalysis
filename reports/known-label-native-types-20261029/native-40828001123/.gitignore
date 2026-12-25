@@ -1,5 +1,0 @@
-# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
-!.artifacts.json
-/corpus-job.log
-/evidence.zip
-# <<< artifacts
