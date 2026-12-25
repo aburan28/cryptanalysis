@@ -15,6 +15,14 @@ use crate::cryptanalysis::koblitz_fast::{BatchScratch, FastPoint};
 /// A reusable native oracle. Call `prepare` for each factor base/run.
 pub struct BinarySubtractOracle {
     minus: Vec<FastPoint>,
+    /// Structure-of-arrays copies of [`Self::minus`], built once in
+    /// `prepare`, for the vectorised SIMD extraction path.
+    minus_x: Vec<u64>,
+    minus_y: Vec<u64>,
+    /// Whether every prepared addend is affine, verified once in
+    /// `prepare`; the SIMD extraction path drops its per-point infinity
+    /// test only when this holds.
+    soa: bool,
     sums: Vec<FastPoint>,
     slopes: Vec<u64>,
     scratch: BatchScratch,
@@ -42,6 +50,9 @@ impl BinarySubtractOracle {
     pub fn new() -> Self {
         Self {
             minus: Vec::new(),
+            minus_x: Vec::new(),
+            minus_y: Vec::new(),
+            soa: false,
             sums: Vec::new(),
             slopes: Vec::new(),
             scratch: BatchScratch::default(),
@@ -110,7 +121,16 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
         // S rises ~1.4% (1.082e3 -> 1.097e3). This loop targets wall time,
         // so the larger default is the faster choice; pass `block=32` (or a
         // smaller value) to trade back to the lower-S, finer-termination arm.
-        let block = params.u64_or("block", 128)?;
+        // Increment 10: block 128 -> 256, the same amortization direction,
+        // measured at the inc9 HEAD (guaranteed-miss skip in place): -5.0%
+        // instructions at degree 23 (359.4M -> 341.5M, 3 interleaved pairs,
+        // deterministic), S +2.0% (1.097e3 -> 1.119e3), `verified=true` in
+        // both arms. At degree 13 (the default degree) the instruction count
+        // is identical within noise and S is unchanged. 512 measured -6.4%
+        // but S +5.8%, and 1024 regressed to -4.5% at S +14.3% — 256 is
+        // where the marginal S cost steepens. Pass `block=128` (or smaller)
+        // for the lower-S, finer-termination arm.
+        let block = params.u64_or("block", 256)?;
         if !(1..=4096).contains(&block) {
             return Err("subtract-binary-batch block must be in 1..4096".into());
         }
@@ -124,6 +144,15 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
         self.minus.clear();
         self.minus
             .extend(fb.points.iter().map(|&p| ctx.group.neg(p)));
+        // Increment 11: structure-of-arrays copies of the prepared negation
+        // block for the vectorised SIMD extraction, plus the one-time check
+        // that lets that path drop the per-point infinity test (negations
+        // of affine points are affine; the flag guards rebuilt bases).
+        self.minus_x.clear();
+        self.minus_x.extend(self.minus.iter().map(|p| p.x));
+        self.minus_y.clear();
+        self.minus_y.extend(self.minus.iter().map(|p| p.y));
+        self.soa = self.minus.iter().all(|p| !p.infinity);
         self.sums.clear();
         self.slopes.clear();
         // Capacity, not contents, is reusable across targets. First-use kernel
@@ -195,7 +224,28 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
             let to = (from + self.block).min(self.minus.len());
             self.sums.clear();
             self.slopes.clear();
-            if self.lazy {
+            if self.lazy && self.soa {
+                // Increment 11: vectorised extraction from the prepared
+                // structure-of-arrays copies.  A degenerate block (a sum
+                // abscissa equal to the target's) falls back to the full
+                // path, which completes degenerate sums one by one.
+                if !curve.add_many_lazy_soa(
+                    target,
+                    &self.minus_x[from..to],
+                    &self.minus_y[from..to],
+                    &mut self.sums,
+                    &mut self.slopes,
+                    &mut self.scratch,
+                ) {
+                    curve.add_many_lazy(
+                        target,
+                        &self.minus[from..to],
+                        &mut self.sums,
+                        &mut self.slopes,
+                        &mut self.scratch,
+                    );
+                }
+            } else if self.lazy {
                 curve.add_many_lazy(
                     target,
                     &self.minus[from..to],

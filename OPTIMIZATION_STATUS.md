@@ -422,6 +422,107 @@ algorithm, answer, S and verified replay unchanged). Ratchet: the in-memory IC
 pipeline is ~95% fewer instructions per run than increment 2 at the profiled
 size.
 
+## Increment 10 (2026-12-20): scan block 128 → 256, amortizing the per-block inversion further (PR #3107, stacked on increment 9 / PR #3105)
+
+**Question:** the per-block batch inversion is one chain inversion per block
+regardless of block size (Montgomery over the 8 SIMD lane products), so a
+larger block amortizes it over more points. Increment 8 moved 32 → 128 (−23%,
+S +1.4%); does the amortization continue?
+
+**Change:** the `subtract-binary-batch` default `block` 128 → 256. (The
+oracle's `block` parameter stays tunable 1..4096.)
+
+**Measured (degree 23, same toolchain, 3 interleaved pairs, deterministic
+instruction counts; `--oracle subtract-binary-batch:block=N` to isolate):**
+
+| block | instructions | S | verified |
+|---|---|---|---|
+| 128 (increment-9 default) | ~359M | 1.097e3 | true |
+| **256 (new default)** | **~341M (341M – 349M)** | 1.119e3 | true |
+| **reduction** | **~5.0%** | +2.0% | |
+
+Where it steepens (degree 23): block=512 measures −6.4% but S +5.8%
+(1.161e3), and block=1024 *regresses* to −4.5% at S +14.3% — the coarser
+early termination wastes more computed lanes than the extra amortization
+saves. 256 is the last size where the marginal instruction win stays above
+the marginal S cost. At degree 13 (the default degree) the instruction count
+is identical within noise (~50M both arms) and S is unchanged (1.478e2), so
+the trade-off is profiled-size-specific.
+
+Cumulative from increment 2: ~7.68B → ~341M ≈ **95.6%**.
+
+**Trade-off (for the owner):** S rises another +2.0% (1.097e3 → 1.119e3;
++3.4% versus increment 7's 1.082e3) — the second-largest S rise after
+increment 8. This loop targets wall time; `block=32`/`block=128` stay
+selectable as the finer, lower-S arms.
+
+**Correctness:** the default run recovers the same log — `verified=true`
+(scalar replay), same relation structure. 8 binary_subtract/ic_run tests
+pass; clippy-neutral (42 pre-existing `-D warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_framework/binary_subtract.rs` — default `block`
+  128 → 256, with the measurement trail in the parameter comment.
+
+**Class:** engineering (instructions fell ~5%; the one-per-block inversion
+amortizes over 2× the points; algorithm, answer and verified replay
+unchanged; S +2.0% is the documented cost of coarser early termination).
+Ratchet: the in-memory IC pipeline is ~95.6% fewer instructions per run than
+increment 2 at the profiled size.
+
+## Increment 11 (2026-12-20): vectorised structure-of-arrays extraction for the scan (PR #3109, stacked on increment 10 / PR #3107)
+
+**Question:** at the inc10 profile the scan's collection overhead is as large
+as the kernel itself: `Simd512::add_many_lazy` was 22.6% self — the per-point
+extraction loop (three `Vec::push`es plus the infinity and `x == p.x` tests,
+~9 instructions/point over ~8.2M points) — distinct from the 19.3% kernel.
+
+**Change:** the oracle now keeps structure-of-arrays copies of the prepared
+negation block (`minus_x`/`minus_y`, built once in `prepare`, which also
+verifies once that every addend is affine — negations of affine points are
+affine — so the SIMD path can drop the per-point infinity test). A new
+`FastCurve::add_many_lazy_soa` + `Simd512::extract_soa` fill the kernel's
+scratch eight lanes at a time with AVX-512 loads/xors/stores (~1.3
+instructions/point) and flag any abscissa equal to the target's with a
+vector compare. A degenerate block falls back to the full AoS path, which
+completes degenerate sums one by one; non-AVX-512 hosts always fall back.
+
+**Measured (degree 23, same toolchain; baseline = increment 10 default):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 10 | ~341M | 1.119e3 | true |
+| **increment 11 (+ SoA extraction)** | **~279M (278.7M – 285.2M)** | 1.119e3 | true |
+| **reduction** | **~18%** | unchanged | |
+
+Degree 13 (the default degree): unchanged within noise (~49.5M both arms).
+Cumulative from increment 2: ~7.68B → ~279M ≈ **96.4%**.
+
+**Correctness:** the extraction is an exact reshuffle — same denominators,
+same padding, same kernel — and the degenerate/equality semantics are
+preserved by the vector compare before any kernel work. Two implementation
+bugs were caught before landing (raw-pointer writes into zero-capacity
+scratch segfaulted on the first block, and a `resize` after extraction
+clobbered it because `len` was still 0; fixed by sizing the scratch to whole
+vectors first). 8 binary_subtract/ic_run + 39 cli::tools::ic + 156
+ic_framework tests pass; the `KIC_SCAN_SIMD=0` scalar control still recovers
+the log (verified=true, S=1.119e3, 693M — the path is bypassed cleanly);
+clippy-neutral (42 pre-existing `-D warnings`, 0 added, none in the changed
+files).
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `FastCurve::add_many_lazy_soa`
+  dispatch + `Simd512::add_many_lazy_soa`/`extract_soa` (8-lane AVX-512
+  extraction with vector degenerate flagging).
+- `suite/src/cryptanalysis/ic_framework/binary_subtract.rs` — `minus_x`/
+  `minus_y`/`soa` fields built and verified in `prepare`; `decompose` routes
+  through the SoA path with the AoS fallback for degenerate blocks.
+
+**Class:** engineering (instructions fell ~18%; the collection loop's per-point
+work vectorises eight lanes at a time; algorithm, answer, S and verified
+replay unchanged). Ratchet: the in-memory IC pipeline is ~96.4% fewer
+instructions per run than increment 2 at the profiled size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
