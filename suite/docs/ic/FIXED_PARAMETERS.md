@@ -316,6 +316,16 @@ and checked SAT, a perturbed projection, and a stricter weight bound. A
 seed-only solve was stopped after more than two minutes without a verdict,
 so this gadget has no demonstrated practical free membership query or
 relation yield. [pcc:unverified]
+An inversion-free alternative uses
+`x([4]P)*(u^12+u^4)=u^16+u^8+1` for `u=x(P)`, with a verified
+nonzero prime-subgroup target point. It has 18,076 variables, 52,131 CNF
+clauses, and 655 native XOR rows at normal weight two. The exact-curve
+fixed-wire control passed; a free constructed positive query returned SAT
+and replayed a rational seed in 0.19 s for the whole test, while the
+published target returned UNSAT in 29.62 s for the whole negative-control
+test and agreed with the group-preimage predicate. These single runs on
+an unisolated editing VM are correctness controls, not a cost comparison
+or ordinary-target relation yield. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation

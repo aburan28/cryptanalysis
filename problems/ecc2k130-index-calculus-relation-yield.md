@@ -53,6 +53,14 @@ as `Q = kP` on the exact curve.
   control passes. Fixing only the seed left the SAT solver running beyond
   two minutes on one CPU core before it was interrupted, so no affordable
   membership-query cost or relation yield is established. [pcc:unverified]
+- **Inversion-free membership:** Eliminating the two inverse variables gives
+  a one-product polynomial equation for x([4]) on the exact K0 curve. The
+  native SAT encoding requires a verified prime-subgroup target point; a
+  constructed positive returned SAT with independent rational-lift and group
+  replay, while the published target returned UNSAT and agreed with the
+  group-preimage predicate. The total unisolated test times were 0.19 s and
+  29.62 s respectively, so no uniform query-cost or five-summand relation
+  yield conclusion follows. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]

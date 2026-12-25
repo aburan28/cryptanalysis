@@ -1,13 +1,14 @@
 //! A succinct SAT constraint for cofactor-projected normal-weight abscissae.
 //!
-//! This is a factor-base membership gadget, not a relation collector. Its
-//! exact-curve controls fix a known seed; unrestricted SAT query cost and
-//! ordinary-target decomposition yield remain unmeasured.
+//! This is a factor-base membership gadget, not a relation collector. A
+//! constructed positive and a published-target negative have bounded
+//! coordinate-input checks; uniform query cost and ordinary-target
+//! decomposition yield remain unmeasured.
 
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
 
-use crate::binary_ecc::{F2mElement, IrreduciblePoly};
+use crate::binary_ecc::{BinaryPoint, F2mElement, IrreduciblePoly};
 use crate::cryptanalysis::ecc2k130_index_calculus::{CheckpointBasis, DEGREE};
 use crate::cryptanalysis::koblitz_index_calculus::KoblitzCurve;
 use crate::cryptanalysis::sat::Solver;
@@ -77,12 +78,16 @@ fn add_at_most(solver: &mut Solver, lits: &[u32], k: usize) {
 }
 
 /// Rows of the Frobenius square map, in polynomial-basis coordinates.
-fn square_rows(irr: &IrreduciblePoly) -> Vec<Vec<usize>> {
+fn frobenius_rows(irr: &IrreduciblePoly, squarings: usize) -> Vec<Vec<usize>> {
     let n = irr.degree as usize;
     let mut rows = vec![Vec::new(); n];
     for i in 0..n {
         let basis = F2mElement::from_bit_positions(&[i as u32], irr.degree);
-        let image = basis.square(irr).to_biguint();
+        let mut image = basis;
+        for _ in 0..squarings {
+            image = image.square(irr);
+        }
+        let image = image.to_biguint();
         for (t, row) in rows.iter_mut().enumerate() {
             if image.bit(t as u64) {
                 row.push(i);
@@ -92,7 +97,7 @@ fn square_rows(irr: &IrreduciblePoly) -> Vec<Vec<usize>> {
     rows
 }
 
-fn add_square(solver: &mut Solver, input: u32, output: u32, rows: &[Vec<usize>]) {
+fn add_linear_map(solver: &mut Solver, input: u32, output: u32, rows: &[Vec<usize>]) {
     for (t, row) in rows.iter().enumerate() {
         let mut vars = vec![output + t as u32];
         vars.extend(row.iter().map(|i| input + *i as u32));
@@ -100,9 +105,16 @@ fn add_square(solver: &mut Solver, input: u32, output: u32, rows: &[Vec<usize>])
     }
 }
 
-/// Constrain two field elements to multiply to one, using exact 131-bit
+/// Constrain a field product to its output, or to one, using exact 131-bit
 /// polynomial reduction and a Tseitin AND for every coefficient product.
-fn add_product_one(solver: &mut Solver, left: u32, right: u32, irr: &IrreduciblePoly) {
+fn add_product(
+    solver: &mut Solver,
+    left: u32,
+    right: u32,
+    output: Option<u32>,
+    product_is_one: bool,
+    irr: &IrreduciblePoly,
+) {
     let n = irr.degree as usize;
     let first_and = *solver.add_vars((n * n) as u32).start();
     let mut powers = Vec::with_capacity(2 * n - 1);
@@ -137,8 +149,11 @@ fn add_product_one(solver: &mut Solver, left: u32, right: u32, irr: &Irreducible
             }
         }
     }
-    for (t, row) in rows.iter().enumerate() {
-        solver.add_xor(row, t == 0);
+    for (t, row) in rows.iter_mut().enumerate() {
+        if let Some(first) = output {
+            row.push(first + t as u32);
+        }
+        solver.add_xor(row, product_is_one && t == 0);
     }
 }
 
@@ -207,14 +222,14 @@ pub fn encode_projected_weight_x(
         row.push(u + t as u32);
         solver.add_xor(row, false);
     }
-    let square = square_rows(irr);
-    add_square(&mut solver, u, u2, &square);
-    add_product_one(&mut solver, u2, inv_u2, irr);
+    let square = frobenius_rows(irr, 1);
+    add_linear_map(&mut solver, u, u2, &square);
+    add_product(&mut solver, u2, inv_u2, None, true, irr);
     for t in 0..n {
         solver.add_xor(&[z + t as u32, u2 + t as u32, inv_u2 + t as u32], false);
     }
-    add_square(&mut solver, z, z2, &square);
-    add_product_one(&mut solver, z2, inv_z2, irr);
+    add_linear_map(&mut solver, z, z2, &square);
+    add_product(&mut solver, z2, inv_z2, None, true, irr);
     let target_bits = projected_x.to_biguint();
     for t in 0..n {
         solver.add_xor(
@@ -236,11 +251,99 @@ pub fn encode_projected_weight_x(
     })
 }
 
+/// Compact projected-weight membership for a verified nonzero prime-subgroup
+/// point. This eliminates both inversions from `x([4]P)`:
+///
+/// `x([4]P) * (u^12 + u^4) = u^16 + u^8 + 1`, where `u=x(P)`.
+///
+/// The equation rejects `u=0` and `u=1` by itself (RHS is one at either
+/// pole). It needs only the product `u^4 * u^8`; the other powers are
+/// Frobenius-linear. A seed x without a rational curve lift cannot satisfy
+/// this equation for a rational point of odd prime order: its quadratic
+/// Frobenius conjugate is its negative, so its fourth multiple would be
+/// both rational and negated by Frobenius, hence 2-torsion. The target
+/// subgroup check below is therefore part of the membership contract.
+pub fn encode_projected_weight_x_polynomial(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+) -> Result<ProjectedWeightSatEncoding, String> {
+    if curve.n != DEGREE
+        || curve.a != 0
+        || curve.cofactor != BigUint::from(4u8)
+        || curve.curve.b != F2mElement::one(DEGREE)
+        || max_weight > DEGREE as usize
+    {
+        return Err("polynomial projection SAT requires ECC2K-130 K0".into());
+    }
+    let BinaryPoint::Affine { x: target_x, .. } = target else {
+        return Err("projected target must be a nonzero subgroup point".into());
+    };
+    if !curve.curve.is_on_curve(target)
+        || curve.mul(target, &curve.subgroup_order) != BinaryPoint::Infinity
+    {
+        return Err("projected target must be a prime-subgroup point".into());
+    }
+    let n = DEGREE as usize;
+    let irr = &curve.curve.irreducible;
+    let mut solver = Solver::new((5 * n) as u32);
+    let normal = 1u32;
+    let u = normal + DEGREE;
+    let u4 = u + DEGREE;
+    let u8 = u4 + DEGREE;
+    let product = u8 + DEGREE;
+
+    let conversion = CheckpointBasis::new()?;
+    let mut conversion_rows = vec![Vec::new(); n];
+    for i in 0..n {
+        let image = conversion
+            .from_coordinates(&(BigUint::one() << i))?
+            .to_biguint();
+        for (t, row) in conversion_rows.iter_mut().enumerate() {
+            if image.bit(t as u64) {
+                row.push(normal + i as u32);
+            }
+        }
+    }
+    for (t, row) in conversion_rows.iter_mut().enumerate() {
+        row.push(u + t as u32);
+        solver.add_xor(row, false);
+    }
+    add_linear_map(&mut solver, u, u4, &frobenius_rows(irr, 2));
+    add_linear_map(&mut solver, u, u8, &frobenius_rows(irr, 3));
+    add_product(&mut solver, u4, u8, Some(product), false, irr);
+
+    let u16_rows = frobenius_rows(irr, 4);
+    let mut multiplied_rows = vec![Vec::new(); n];
+    for i in 0..n {
+        let basis = F2mElement::from_bit_positions(&[i as u32], DEGREE);
+        let image = basis.mul(target_x, irr).to_biguint();
+        for (t, row) in multiplied_rows.iter_mut().enumerate() {
+            if image.bit(t as u64) {
+                row.extend([product + i as u32, u4 + i as u32]);
+            }
+        }
+    }
+    for (t, row) in multiplied_rows.iter_mut().enumerate() {
+        row.push(u8 + t as u32);
+        row.extend(u16_rows[t].iter().map(|i| u + *i as u32));
+        solver.add_xor(row, t == 0);
+    }
+    let normal_lits: Vec<u32> = (0..DEGREE).map(|i| normal + i).collect();
+    add_at_most(&mut solver, &normal_lits, max_weight);
+    Ok(ProjectedWeightSatEncoding {
+        solver,
+        normal_start: normal,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::binary_ecc::BinaryPoint;
-    use crate::cryptanalysis::ecc2k130_index_calculus::{cofactor_four_abscissa, curve};
+    use crate::cryptanalysis::ecc2k130_index_calculus::{
+        cofactor_four_abscissa, curve, target, ProjectedNormalWeightMembership,
+    };
     use crate::cryptanalysis::koblitz_index_calculus::points_with_x;
     use crate::cryptanalysis::sat::SolveResult;
 
@@ -307,5 +410,99 @@ mod tests {
         too_light.fix_seed(&seed).unwrap();
         fix_arithmetic_witness(&mut too_light, &seed_x, &kc.curve.irreducible);
         assert_eq!(too_light.solver.solve(), SolveResult::Unsat);
+    }
+
+    #[test]
+    fn polynomial_projection_matches_exact_group_with_fixed_wires() {
+        let kc = curve().unwrap();
+        let conversion = CheckpointBasis::new().unwrap();
+        let (seed, seed_x, lifted) = (1..DEGREE)
+            .find_map(|tail| {
+                let seed = BigUint::one() | (BigUint::one() << tail);
+                let x = conversion.from_coordinates(&seed).ok()?;
+                let lifted = points_with_x(&kc.curve, &x).into_iter().next()?;
+                Some((seed, x, lifted))
+            })
+            .unwrap();
+        let target = kc.mul(&lifted, &BigUint::from(4u8));
+        let BinaryPoint::Affine { x: target_x, .. } = &target else {
+            panic!("projected seed was infinity");
+        };
+        let u4 = seed_x
+            .square(&kc.curve.irreducible)
+            .square(&kc.curve.irreducible);
+        let u8 = u4.square(&kc.curve.irreducible);
+        let u16 = u8.square(&kc.curve.irreducible);
+        let product = u4.mul(&u8, &kc.curve.irreducible);
+        let lhs = target_x.mul(&product.add(&u4), &kc.curve.irreducible);
+        let rhs = u16.add(&u8).add(&F2mElement::one(DEGREE));
+        assert_eq!(lhs, rhs);
+        let fix_wires = |enc: &mut ProjectedWeightSatEncoding| {
+            enc.fix_seed(&seed).unwrap();
+            for (first, value) in [
+                (1 + DEGREE, &seed_x),
+                (1 + 2 * DEGREE, &u4),
+                (1 + 3 * DEGREE, &u8),
+                (1 + 4 * DEGREE, &product),
+            ] {
+                fix_field(&mut enc.solver, first, value);
+            }
+        };
+        let mut positive = encode_projected_weight_x_polynomial(&kc, &target, 2).unwrap();
+        fix_wires(&mut positive);
+        assert_eq!(positive.solver.solve(), SolveResult::Sat);
+        assert_eq!(positive.seed_coordinates(), seed);
+        let projected_x = cofactor_four_abscissa(&seed_x, &kc.curve.b, &kc.curve.irreducible);
+        assert_eq!(projected_x.as_ref(), Some(target_x));
+
+        let mut wrong_target = kc.mul(kc.generator(), &BigUint::from(2u8));
+        if matches!(&wrong_target, BinaryPoint::Affine { x, .. } if x == target_x) {
+            wrong_target = kc.mul(kc.generator(), &BigUint::from(3u8));
+        }
+        let mut negative = encode_projected_weight_x_polynomial(&kc, &wrong_target, 2).unwrap();
+        fix_wires(&mut negative);
+        assert_eq!(negative.solver.solve(), SolveResult::Unsat);
+        let mut too_light = encode_projected_weight_x_polynomial(&kc, &target, 1).unwrap();
+        fix_wires(&mut too_light);
+        assert_eq!(too_light.solver.solve(), SolveResult::Unsat);
+    }
+
+    #[test]
+    #[ignore = "bounded separately: measures free SAT membership query on exact ECC2K-130"]
+    fn polynomial_projection_unfixed_query() {
+        let kc = curve().unwrap();
+        let conversion = CheckpointBasis::new().unwrap();
+        let lifted = (1..DEGREE)
+            .find_map(|tail| {
+                let seed = BigUint::one() | (BigUint::one() << tail);
+                let x = conversion.from_coordinates(&seed).ok()?;
+                points_with_x(&kc.curve, &x).into_iter().next()
+            })
+            .unwrap();
+        let target = kc.mul(&lifted, &BigUint::from(4u8));
+        let mut encoding = encode_projected_weight_x_polynomial(&kc, &target, 2).unwrap();
+        assert_eq!(encoding.solver.solve(), SolveResult::Sat);
+        let seed = conversion
+            .from_coordinates(&encoding.seed_coordinates())
+            .unwrap();
+        let BinaryPoint::Affine { x, .. } = target else {
+            unreachable!()
+        };
+        assert_eq!(
+            cofactor_four_abscissa(&seed, &kc.curve.b, &kc.curve.irreducible),
+            Some(x)
+        );
+        assert!(!points_with_x(&kc.curve, &seed).is_empty());
+    }
+
+    #[test]
+    #[ignore = "bounded separately: negative coordinate-input membership query"]
+    fn polynomial_projection_public_target_negative_query() {
+        let kc = curve().unwrap();
+        let public_target = target(&kc).unwrap();
+        let control = ProjectedNormalWeightMembership::new(&kc).unwrap();
+        assert!(!control.contains(&public_target, 2).unwrap());
+        let mut encoding = encode_projected_weight_x_polynomial(&kc, &public_target, 2).unwrap();
+        assert_eq!(encoding.solver.solve(), SolveResult::Unsat);
     }
 }
