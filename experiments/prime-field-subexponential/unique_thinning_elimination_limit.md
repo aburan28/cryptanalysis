@@ -159,6 +159,27 @@ field-point set. These observations do not explain the timed-out
 elimination's S-pair path, rule out a circuit-aware solver, or bound
 growing-parameter work. [pcc:unverified]
 
+The [frozen colored-linear control](unique_thinning_colored_linear_protocol.md)
+used the same `p=31, K=9, m=4` **signed** panel and a designed
+balanced coloring that puts the four planted witness indices in
+distinct classes. Its four product-of-linear-form equations contain
+25 expanded terms with maximum total degree three. SymPy Buchberger
+returned the basis `b-6, c-10` after five S-pairs, with maximum raw
+S-polynomial degree four and seven terms. All `30*31` regular chart
+points were checked: the only zero is `(6,10)`, which replays to the
+stored target. The prior signed panel's basis required 38 S-pairs;
+the unsigned remainder panel required 792. The
+[raw JSON](unique_thinning_colored_linear.json) and
+[stage log](unique_thinning_colored_linear.stderr) replayed
+byte-for-byte; their SHA-256 digests are
+`c1778d9d0748b4730c64c6e59bb9042d974144ef641e0b4e4abf83923deb558f`
+and
+`91f2f6da6be9570a5c0668dbcbd227660fda70bb9f718baa0e1696d2f64851dc`.
+The coloring was fixed to retain a known witness. This one positive
+toy solve does not measure the random coloring success rate or the
+cost of certifying empty systems, and its S-pair reduction does not
+establish a growing-parameter bound. [pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json
