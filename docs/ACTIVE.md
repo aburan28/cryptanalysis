@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Prime-field IC experiment `prime_field_threeway_charged_comparison_20261217`: THREEWAY — The three-way charged comparison on one frozen toy set: structural smoothness representation vs descent vs ge (pi, started 2026-12-17, branch `research/prime-ic-exp-threeway-20261217`, PR #2996)
 - [ ] Prime-field IC experiment `prime_field_graeffe_sieve_filter_20261217`: GRAEFFE-FILTER — Graeffe numeric membership as a pre-filter in algebraic decomposition (depends on #2884) (pi, started 2026-12-17, branch `research/prime-ic-exp-graeffefilter-20261217`, PR #2995)
 - [ ] Prime-field IC experiment `prime_field_kummer_mobius_bases_20261217`: KUMMOB — Kummer-Mobius bases: a family of structured bases on one curve (Mobius-conjugated cosets with conjugated chains (pi, started 2026-12-17, branch `research/prime-ic-exp-kummob-20261217`, PR #2994)
 - [ ] Prime-field IC experiment `prime_field_xedni_ff_degree2_exponents_20261217`: XEDNI-FF-DEG2 — Function-field Xedni: prescribed-fibre lift exponents for degree-2 and dimension-surplus section familie (pi, started 2026-12-17, branch `research/prime-ic-exp-xedniffdeg2-20261217`, PR #2993)
