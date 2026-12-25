@@ -32,7 +32,7 @@
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 104,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11226,6 +11226,232 @@
         }
       ],
       "problem": "pkm-tower-presentation-max-cols",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.126358923,
+      "latest": 0.126358923,
+      "latest_derived": {},
+      "metric": "aa_median_relation_wall",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 36,
+          "record": "20261219T2216Z-prime-orbit-filter-aa",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.060052098,
+            0.329083282
+          ],
+          "summary": "A/A identical-binary control: 36/36 successful, zero semantic mismatches; ratio 1.01989 [0.92592,1.12340], shared-host exploratory. S3 unavailable; raw retained with artifact fallback.",
+          "value": 0.126358923
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.0198904965979039,
+      "latest": 1.0198904965979039,
+      "latest_derived": {},
+      "metric": "aa_relation_ratio",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 3,
+          "record": "20261219T2216Z-prime-orbit-filter-aa",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.9259170308031935,
+            1.1234015472729886
+          ],
+          "summary": "A/A identical-binary control: 36/36 successful, zero semantic mismatches; ratio 1.01989 [0.92592,1.12340], shared-host exploratory. S3 unavailable; raw retained with artifact fallback.",
+          "value": 1.0198904965979039
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0148700985,
+      "latest": 0.0148700985,
+      "latest_derived": {},
+      "metric": "baseline_median_relation_wall",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 216,
+          "record": "20261219T2218Z-prime-orbit-filter-panel",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.001277518,
+            0.362822897
+          ],
+          "summary": "Negative filter: 432/432 exact semantic/target parity; pooled candidate/baseline 1.028745 [1.002958,1.055196]. Rejected. S3 unavailable; raw retained with artifact fallback.",
+          "value": 0.0148700985
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.01599361,
+      "latest": 0.01599361,
+      "latest_derived": {},
+      "metric": "candidate_median_relation_wall",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 216,
+          "record": "20261219T2218Z-prime-orbit-filter-panel",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.001317929,
+            0.376084667
+          ],
+          "summary": "Negative filter: 432/432 exact semantic/target parity; pooled candidate/baseline 1.028745 [1.002958,1.055196]. Rejected. S3 unavailable; raw retained with artifact fallback.",
+          "value": 0.01599361
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.0287453679545155,
+      "latest": 1.0287453679545155,
+      "latest_derived": {},
+      "metric": "candidate_over_baseline_relation_ratio",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 36,
+          "record": "20261219T2218Z-prime-orbit-filter-panel",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.0029576015706247,
+            1.0551961822020732
+          ],
+          "summary": "Negative filter: 432/432 exact semantic/target parity; pooled candidate/baseline 1.028745 [1.002958,1.055196]. Rejected. S3 unavailable; raw retained with artifact fallback.",
+          "value": 1.0287453679545155
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.9264266481425876,
+      "latest": 0.9188862461469576,
+      "latest_derived": {
+        "improvement_vs_first_percent": 0.8139,
+        "improvement_vs_previous_percent": 0.8139
+      },
+      "metric": "cyclic_over_baseline_relation_ratio",
+      "points": [
+        {
+          "commit": "a02698b5e83a",
+          "date": "2026-12-19",
+          "derived": {
+            "improvement_vs_first_percent": 0.0
+          },
+          "n": 18,
+          "record": "20261219T2232Z-prime-orbit-cyclic-index-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.9132393364200143,
+            0.9398043866060304
+          ],
+          "summary": "Development: exact parity, 216/216 successful; candidate/baseline 0.926427 [0.913239,0.939804], 17/18 cells improve. Direction separated, 10 percent gate missed; fresh direction-only replication frozen separately.",
+          "value": 0.9264266481425876
+        },
+        {
+          "commit": "876adb89a36f",
+          "date": "2026-12-19",
+          "derived": {
+            "improvement_vs_first_percent": 0.8139,
+            "improvement_vs_previous_percent": 0.8139
+          },
+          "n": 18,
+          "record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.9096419286863037,
+            0.9282245098106374
+          ],
+          "summary": "Fresh-seed direction replication: exact parity, 216/216 successful; candidate/baseline 0.918886 [0.909642,0.928225], all 18 cells and all kinds improve. 8.11 percent exploratory relation-stage reduction; original 10 percent gate remains missed.",
+          "value": 0.9188862461469576
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "semantic_mismatches",
+      "points": [
+        {
+          "commit": "ddf193af4502",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 432,
+          "record": "20261219T2218Z-prime-orbit-filter-panel",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Negative filter: 432/432 exact semantic/target parity; pooled candidate/baseline 1.028745 [1.002958,1.055196]. Rejected. S3 unavailable; raw retained with artifact fallback.",
+          "value": 0.0
+        },
+        {
+          "commit": "a02698b5e83a",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 216,
+          "record": "20261219T2232Z-prime-orbit-cyclic-index-dev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Development: exact parity, 216/216 successful; candidate/baseline 0.926427 [0.913239,0.939804], 17/18 cells improve. Direction separated, 10 percent gate missed; fresh direction-only replication frozen separately.",
+          "value": 0.0
+        },
+        {
+          "commit": "876adb89a36f",
+          "date": "2026-12-19",
+          "derived": {},
+          "n": 216,
+          "record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Fresh-seed direction replication: exact parity, 216/216 successful; candidate/baseline 0.918886 [0.909642,0.928225], all 18 cells and all kinds improve. 8.11 percent exploratory relation-stage reduction; original 10 percent gate remains missed.",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
     },
     {

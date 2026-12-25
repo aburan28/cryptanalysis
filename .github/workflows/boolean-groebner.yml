@@ -25,8 +25,7 @@ jobs:
       matrix:
         include:
           - {os: ubuntu-latest, cxx: g++}
-          - {os: macos-latest, cxx: clang++}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || matrix.os }}
     timeout-minutes: 15
     env:
       CXX: ${{ matrix.cxx }}
@@ -69,7 +68,7 @@ jobs:
         run: python -m unittest test_boolean_basis test_boolean_f5b test_macaulay_cache
   m4ri:
     name: Boolean native and M4RI replay
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
