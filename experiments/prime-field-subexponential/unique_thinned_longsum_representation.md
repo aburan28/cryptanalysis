@@ -553,6 +553,22 @@ signed formulation. The open task is a `K^(O(1))*2^(O(m))` solver for
 `U_(H,C)|A` that avoids enumerating `binom(K,m)` factors or incurring
 larger intermediate elimination degree. [pcc:unverified]
 
+The local-algebra argument above already makes every regular solution
+of this squarefree norm-factor scheme reduced and `F_p`-rational.
+Its geometric degree is therefore exactly `Y`, rather than a larger
+hidden extension-field count. Under the coupled random experiment,
+`E[Y]<=2^m*lambda=(1/2+o(1))*2^m`; the inequality allows discarded
+chart exceptions. For fixed `g`, targets outside the regular degree-`g`
+Mumford chart form a lower-dimensional locus, while collisions with
+ramification or target support among `B=p^o(1)` sampled points have
+probability `o(1)`. Markov's inequality gives
+`Pr(Y>2^(2m))<=2^(-m-1)*(1+o(1))`. Combining this with the signed
+unique-witness lower bound, a fraction at least `1/4-o(1)` of paired
+instances have `1<=Y<=2^(2m)=p^o(1)` regular geometric solutions.
+This bounds the **final quotient degree** on a positive fraction of
+instances, not the degree or cost of intermediate elimination.
+[pcc:unverified]
+
 The full norm-factor condition has a small **equation circuit**. Because
 `U_(H,C)` is monic in `X`, polynomial long division computes
 `R_(H,C)(X)=A(X) mod U_(H,C)(X)` with `O(K*m)` additions and
