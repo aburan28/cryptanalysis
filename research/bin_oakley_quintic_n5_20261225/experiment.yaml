@@ -1,0 +1,208 @@
+# Experiment Spec: BIN-OAKLEY-QUINTIC-N5-20261225
+# Resolving LEAD-ICB-oakley-quintic-tower (RQ-OAKLEY-264353, EXP-OAKLEY-2c0552, H-OAKLEY-602f93, H-OAKLEY-2fae30)
+schema: crypto.experiment/v1
+id: EXP-BIN-OAKLEY-QUINTIC-N5-001
+version: 1
+title: "Oakley EC2N (F_{2^155}, F_{2^185}) Gaudry-Diem n=5: Chained S3 vs S6/S6_red, Live SAT/CDCL, Measured K_5, and GHS Genus-16 Pricing"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - ecdlp
+  - binary-curves
+  - rfc2409-oakley
+  - gaudry-diem-n5
+  - semaev-s6
+  - frobenius-square-reduction
+  - sat-cdcl
+  - ghs-genus-16
+  - three-metric-cost-model
+  - lead-atlas-closure
+links:
+  protocol: research/bin_oakley_quintic_n5_20261225/PROTOCOL.md
+  results: research/bin_oakley_quintic_n5_20261225/REPORT.md
+  predecessors:
+    - LEAD-ICB-oakley-quintic-tower
+    - RQ-OAKLEY-264353
+    - EXP-OAKLEY-2c0552
+    - H-OAKLEY-602f93
+    - H-OAKLEY-2fae30
+question:
+  summary: >-
+    Resolving LEAD-ICB-oakley-quintic-tower (RQ-OAKLEY-264353, EXP-OAKLEY-2c0552, H-OAKLEY-602f93,
+    H-OAKLEY-2fae30): on RFC 2409 Oakley Well-Known Group 3 (F_{2^155} = F_{(2^31)^5}) and Group 4
+    (F_{2^185} = F_{(2^37)^5}), does direct n=5 Gaudry-Diem point decomposition with subfield base
+    V = F_{2^p} -- via chained S_3, unchained S_6, characteristic-2 Frobenius-square-reduced S_6_red,
+    or SAT/CDCL (cadical/kissat) -- beat the GHS genus-16 Weil-descent transfer route across M0
+    (time-only), M1 (mesh AT), and M2 (TxM), or is direct n=5 dominated by GHS genus-16? Does any
+    of this transfer to prime-field E(F_p) or prime-degree binary c2tnb?
+  questions:
+    - id: Q1
+      text: "Does Panel 1 verify all RFC 2409 Oakley Group 3 (F_{2^155}) and Group 4 (F_{2^185}) parameters (field irreducibility, exact cofactor/prime subgroup order r_3/r_4, generator order, b not in F_{2^p}, exact GHS magic number m=5 -> genus 16, and transfers_to_prime_field_fp=false)?"
+    - id: Q2
+      text: "Does Panel 2 verify EXP-OAKLEY-2c0552 (0/83,521 disagreements on F_17), prove characteristic-2 Frobenius-square reduction of S_6 (all four e_1..e_4 even -> 16x quotient-dimension drop D_5=2^20 -> D_red=2^16), compare chained S_3 vs unchained/Frobenius-reduced S_6 on identical bytes in msolve 0.11.0, and calibrate exact F_q-independent K_5?"
+    - id: Q3
+      text: "Does Panel 3's live SAT/CDCL arm (cadical & kissat across p in {2,3,4,5}, plus n=3 bridge and random-subspace control) achieve 100% witness correctness on planted-SAT and 0% false-SAT on certified-UNSAT while pinning the exponential conflict scaling exponent k_hat and SAT-vs-Groebner crossover p*?"
+    - id: Q4
+      text: "What is the Panel 4 three-metric (M0 time, M1 mesh AT, M2 TxM) verdict comparing direct n=5 (Groebner & SAT) against GHS genus-16 transfer and matched rho/vOW on Oakley Group 3 and Group 4, and does lean/BinOakleyQuinticN5.lean prove >= 32 zero-sorry Lean 4 theorems?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Both RFC 2409 Oakley curves pass exact irreducibility, primality, generator-order, non-subfield b, and GHS genus-16 checks; transfers_to_prime_field_fp=false."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "EXP-OAKLEY-2c0552 has 0/83,521 disagreements; S_6(e_1..e_5; x_R, b) has strictly even exponents in e_1..e_4 giving a 16x quotient drop (D_5=2^20 -> D_red=2^16, 12-bit FGLM saving); unchained S_6 beats chained S_3 in msolve 0.11.0 on identical Boolean bytes; native F4 and msolve agree 100% on the n=3,4,5-slice algebraic ladder; K_5_frob sits in [2^39, 2^44] rho steps."
+      confidence: 0.95
+    - id: P3
+      about: [Q3]
+      text: "cadical and kissat achieve 100% planted-SAT witness verification and 0% false-SAT; conflict slope k_hat >= 3.5 on n=5 (consistent with H-OAKLEY-602f93's 2^{4p} lower bound), crossover p* in [9,14], and random subspace V_rand does not improve scaling."
+      confidence: 0.95
+    - id: P4
+      about: [Q4]
+      text: "Even with the 12-bit Frobenius-square reduction of S_6, direct n=5 Gaudry-Diem and SAT are dominated by GHS genus-16 transfer on BOTH Oakley Group 3 and Group 4 across M0, M1, and M2 (closing LEAD-ICB-oakley-quintic-tower as closed_dominated); Lean 4 proves >= 32 zero-sorry theorems."
+      confidence: 0.95
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-oakley-quintic-n5-20261225
+paths:
+  root: research/bin_oakley_quintic_n5_20261225
+  out: research/bin_oakley_quintic_n5_20261225/results
+matrix:
+  axes:
+    oakley_group: [oakley-g3, oakley-g4]
+    route: [s6-unred, s6-frob, sat-cdcl, ghs-g16, rho-vow]
+    cost_metric: [m0-time, m1-mesh, m2-txm]
+  id_template: "{{oakley_group}}-{{route}}-{{cost_metric}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/bin_oakley_quintic_n5_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 formalization"
+    scope: once
+    runs_on: host
+    cwd: research/bin_oakley_quintic_n5_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-oakley-quintic-n5
+    title: "Execute Panels 1-4 (Oakley audit, S3-chain vs S6/S6_red + msolve, live SAT cadical/kissat, three-metric GHS comparison)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/bin_oakley_quintic_n5_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/bin_oakley_quintic_n5_20261225/results/measurements.json
+    timeout_s: 45
+    outputs:
+      - research/bin_oakley_quintic_n5_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after run"
+    checks:
+      - kind: file_exists
+        path: research/bin_oakley_quintic_n5_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0125
+metrics:
+  - id: panel1-oakley-verified-count
+    kind: derived
+    unit: count
+    description: "Number of RFC 2409 Oakley groups passing full irreducibility, primality, generator-order, non-subfield b, and GHS genus-16 audit (required 2)."
+    source:
+      file: research/bin_oakley_quintic_n5_20261225/results/measurements.json
+      path: panel1_oakley_verified_count
+    primary: true
+  - id: panel2-k5-frob-sparse-log2
+    kind: derived
+    unit: log2_rho_steps
+    description: "Calibrated F_q-independent log2(K_5) in Oakley rho-step units under Frobenius-square-reduced S6_red (D_red=65536, sparse-FGLM)."
+    source:
+      file: research/bin_oakley_quintic_n5_20261225/results/measurements.json
+      path: panel2_k5_frob_sparse_rho_log2
+    primary: true
+  - id: panel3-sat-witness-accuracy
+    kind: derived
+    unit: ratio
+    description: "Fraction of planted-SAT witnesses verified on E(F_{2^{5p}}) with zero false-SAT on certified-UNSAT draws (required 1.0)."
+    source:
+      file: research/bin_oakley_quintic_n5_20261225/results/measurements.json
+      path: panel3_sat_witness_accuracy
+    primary: true
+  - id: panel4-best-direct-vs-ghs-m0-margin
+    kind: derived
+    unit: bits
+    description: "Best M0 time margin (bits, positive = direct n=5 beats GHS genus-16) across Oakley Group 3 and Group 4 under Frobenius-reduced S6_red sparse-FGLM."
+    source:
+      file: research/bin_oakley_quintic_n5_20261225/results/measurements.json
+      path: panel4_best_direct_vs_ghs_m0_margin
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-INSTRUMENT-FAILURE
+      about: [Q1, Q2, Q3, Q4]
+      when: "panel1_oakley_verified_count < 2, OR panel2_stage0_f17_disagreements > 0, OR panel2_msolve_algebraic_agreement == false, OR panel3_sat_witness_accuracy < 1.0, OR panel3_sat_false_sat_count > 0"
+      verdict: "falsifier-triggered"
+    - id: CLOSED-DOMINATED-BY-GHS-GENUS16
+      about: [Q1, Q2, Q3, Q4]
+      when: "panel4_best_direct_vs_ghs_m0_margin < 0.0, panel4_best_direct_vs_ghs_m1_margin < 0.0, panel4_best_direct_vs_ghs_m2_margin < 0.0, transfers_to_prime_field_fp == false"
+      verdict: "closed_dominated_by_ghs_genus16 (direct n=5 Gaudry-Diem & SAT lose to GHS genus-16 on Group 3 & Group 4 across M0/M1/M2 even with 16x Frobenius-square S6 reduction; transfers_to_prime_field_fp=false)"
+    - id: DIRECT-N5-BEATS-GHS-M0
+      about: [Q1, Q2, Q3, Q4]
+      when: "panel4_best_direct_vs_ghs_m0_margin >= 0.0"
+      verdict: "direct_n5_beats_ghs_on_m0"
+  invalidation:
+    - "Any failure on RFC 2409 Oakley Group 3/4 exact arithmetic verification."
+    - "Any EXP-OAKLEY-2c0552 disagreement > 0 or native-vs-msolve mismatch."
+    - "Any unverified SAT witness or false-SAT output."
+    - "Any sorry or non-standard axiom in lean/BinOakleyQuinticN5.lean."
+  censoring:
+    - "Total benchrec runtime must remain strictly < 45 s."
+reporting:
+  results_file: research/bin_oakley_quintic_n5_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_oakley_quintic_n5_20261225/results/measurements.json
+    - research/bin_oakley_quintic_n5_20261225/REPORT.md
+    - research/bin_oakley_quintic_n5_20261225/REPORT.svg
+    - research/bin_oakley_quintic_n5_20261225/REPORT.pdf
+    - research/bin_oakley_quintic_n5_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
