@@ -209,7 +209,7 @@ fn add_union_side(
         source.projected_x,
         transformed,
         Some(product),
-        0,
+        false,
         irr,
     );
     add_linear_map(solver, source.projected_x, squared, square);
