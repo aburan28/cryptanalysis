@@ -238,6 +238,7 @@ pub mod pohlig_hellman;
 pub mod pollard_collab;
 pub mod pollard_rho;
 pub mod polynomial_reuse;
+pub mod projected_weight_sat;
 pub mod pq_descent;
 pub mod pq_descent_symbolic;
 pub mod pq_f4_f2;

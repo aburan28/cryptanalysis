@@ -306,6 +306,16 @@ ECC2K-130 constructed pair gives SAT, while a perturbed target coordinate
 gives UNSAT; the positive pair is checked by group addition. This is an
 encoding control, not ordinary-target relation yield or a five-summand
 oracle. [pcc:unverified]
+`projected_weight_sat` encodes projected normal-weight membership without
+listing the orbit domain: 131 normal-coordinate bits, a weight counter,
+the rational-lift trace condition, and exact multiplication constraints for
+both x-only doublings. At weight two the encoding has 35,499 Boolean
+variables, 103,614 CNF clauses, and 918 native XOR rows before fixing a
+witness. A release control fixed the full arithmetic witness
+and checked SAT, a perturbed projection, and a stricter weight bound. A
+seed-only solve was stopped after more than two minutes without a verdict,
+so this gadget has no demonstrated practical free membership query or
+relation yield. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation

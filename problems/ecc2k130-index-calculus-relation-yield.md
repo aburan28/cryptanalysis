@@ -47,6 +47,12 @@ as `Q = kP` on the exact curve.
   passes the exact ECC2K-130 SAT and group-addition checks, and a perturbed
   target abscissa is refuted. It is a two-summand control with no measured
   ordinary-target relation yield. [pcc:unverified]
+- **Succinct-domain control:** Native SAT equations now express projected
+  normal-weight membership without enumerating abscissae. With a known seed
+  and its six arithmetic field vectors fixed, the exact-curve consistency
+  control passes. Fixing only the seed left the SAT solver running beyond
+  two minutes on one CPU core before it was interrupted, so no affordable
+  membership-query cost or relation yield is established. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]
