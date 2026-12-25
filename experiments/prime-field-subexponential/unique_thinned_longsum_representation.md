@@ -1097,6 +1097,14 @@ coverage statements follow unchanged. This reduces the sampled
 base scale for a fixed `beta`, but not the `H^t` search burden or
 the missing additive filter. [pcc:unverified]
 
+The sampling formulas need no exact Jacobian order. In their
+definitions of `H` and `K_c`, replace `N` by the public estimate
+`N_0=p^g`. Weil gives `N/N_0=1+O_g(p^(-1/2))`, so
+`log N_0=log N+o(1)` and every displayed `p^o(1)` size, overlap
+ratio, and second-moment conclusion is unchanged. The true `N`
+remains in the probability analysis, while setup uses only `p`
+and fixed `g`. [pcc:unverified]
+
 Even with larger lists, a fresh arbitrary hash of each pair sum does
 not maintain the previous level's bucket constraint after addition.
 If each of the two final retained lists has at most `H` elements and
