@@ -98,6 +98,30 @@ delta_K(t') <= 2 epsilon_x + Adv_DDH_nonzero(t_DDH)/alpha_star
 
 Here `delta_extract(t_hash)` distinguishes `SHA-256(domain || x(Z))`, for independent uniform nonidentity subgroup `Z`, from 256 uniform bits with the reduction's bounded resources. `t_DDH` and `t_hash` include reduction overhead and are not instantiated. DDH alone does not bound extraction for the fixed SHA-256 instance. In a *separate random-oracle idealization* with at most `Q` oracle queries, the hidden abscissa is uniform over `M` values and a query-hit coupling gives `delta_extract <= Q/M`; this statement does not instantiate SHA-256. Information-theoretically the hash output has support at most `M`, so its TV from uniform 256-bit keys is at least `1-M/2^256`, close to `31/32`: the needed key claim is computational. The reduction still excludes timing, reset, PRF security, and holder exclusivity. FactorDB returned `P` for the field [fid 1100000000294462680](https://factordb.com/index.php?id=1100000000294462680) and subgroup order [fid 1100000001059905418](https://factordb.com/index.php?id=1100000001059905418), fetched 2026-12-25T16:58:12Z. ([Elligator, Theorem 8](https://www.shiftleft.org/papers/elligator/elligator.pdf#page=12); [RFC 7748](https://datatracker.ietf.org/doc/html/rfc7748#section-5)) [pcc:unverified]
 
+### What the wrong-holder control measures
+
+The frozen candidate has 150 distinct `r` values and a public 256-rank row
+matrix. The [`decode_rows`](../suite/src/cryptanalysis/klepto_asa/mod.rs)
+routine returns the signing key only if all 300 selector bits equal the
+corresponding row parities of that key. Under an **independently keyed ideal
+random function** for a wrong holder, conditional on the frozen public rows,
+that event has probability exactly `2^-300`. The recorded `wrong_rank=254`
+is the partial rank where the decoder stopped at its first inconsistent
+equation; it is not the rank of the complete public row matrix.
+
+There is a separate key-collision caveat. For independent uniform clamped
+scalars `a,a'` conditioned on `a'!=a`, the exact probability that their
+published subgroup abscissae coincide is `(delta+1)/(N*(N-1))`, about
+`2^-377.62`, by the `S`/`-S` count above. For the retained nonzero `e`, a
+collision of those abscissae also makes the DH shared abscissae equal. In
+a further random-oracle idealization for the fixed-hash KDF, distinct DH
+abscissae produce the same 256-bit key with probability `2^-256`.
+Combining these **idealized random-wrong-holder** events gives the union
+bound `2^-300 + 2^-256 + (delta+1)/(N*(N-1))` on a public-key-matching
+wrong decode. This does not bound an adversary that chooses its holder
+state adaptively, extracts keys from code or memory, or attacks DH/HMAC;
+it is not Young–Yung asymmetric exclusivity. ([frozen result](../research/klepto-asa-20261225/FULLTRANSCRIPT_RESULT.md); [decoder source](../suite/src/cryptanalysis/klepto_asa/mod.rs)) `[pcc:unverified]`.
+
 ## Timing and reset expose distinct failures
 
 When the ideal nonce selector accepts each candidate with probability `a=2^-b`, its candidate count is geometric. Against a reference that always uses one candidate, observing whether the count exceeds one gives exact one-query TV `1-a`: **1/2, 3/4, and 15/16** for `b=1,2,4`; the corresponding equal-prior guessing advantages are **1/4, 3/8, and 15/32**. A fixed batch hides that count only if iterations and failures remain unobservable; it does not make the current BigUint arithmetic constant-time or match an honest signer's time distribution. The full-group inverse sampler adds its own geometric point-attempt and scalar-rejection loops. No wall-clock, cache, power, or error-response comparison has been run against a specified honest host. ([Fischlin, Section 4.2](https://opencryptology.org/2023/651/versions/20230511T232127Z.pdf); [RFC 7748, Section 5.1](https://www.rfc-editor.org/rfc/rfc7748); [study](https://github.com/aburan28/cryptanalysis/blob/f277875dccc43361567d0129d2912cf40feb7f31/research/klepto-asa-20261225/RESULT.md)) [pcc:unverified]
