@@ -1,5 +1,9 @@
 # Experiment Spec: BIN-QUADRATISED-CHAIN-CLOSURE-20261225
 # Resolving open_blocked atlas lead LEAD-ICE-quadratised-chain-representation
+# Implementation Commit: de703b0133ff536e0e4583ae1152ff6276116415
+# Otto Audit Status: accept (score 472, 4 entries, head sha256:3d89dc58f245081cf433de0add415e62fa4bb48c3d38a54dc0f52b78fc55d5a3) [pcc:unverified]
+# Lean 4 Verification: 50 theorems (0 sorry) in research/bin_quadratised_chain_closure_20261225/lean/BinQuadratisedChainClosure.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, Panel 1 8928204 triples 0 mixed 0 trace mismatches 46019/46019 lifts 12000/12000 line-norm, Panel 2 32/32 identical monomial support arm3/arm2 terms 1.291x-1.537x 128/128 planted hold, Panel 3 192/192 Rust/msolve parity 0 censored 0/36 arm3 & 0/36 arm4 D_close wins arm3/arm2 ops_xor 3.01x-11.15x at m=3, Panel 4 280 msolve runs 19/19 SAT 4-arm witness equality 0/51 arm3 F4-deg wins arm3/arm2 peak cells 1.40x-3.87x arm2/arm1 peak cells 2.31x-41.90x, runtime 20.302s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-BIN-QUADRATISED-CHAIN-CLOSURE-001
 version: 1
@@ -65,14 +69,18 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/bin-quadratised-chain-closure-20261225
-  commit: PENDING_COMMIT_2
+  commit: de703b0133ff536e0e4583ae1152ff6276116415
   frozen:
     - path: research/bin_quadratised_chain_closure_20261225/PROTOCOL.md
-      sha256: PENDING
+      sha256: bffd782863abe928d4dbf205fab42c0d6d5bd8bcc328cf46d34478ffc0850765
     - path: research/bin_quadratised_chain_closure_20261225/PREDICTIONS.md
-      sha256: PENDING
+      sha256: 9594238907e360968957b29ccb47e1f84273242d657e4202556e08296f09affa
     - path: research/bin_quadratised_chain_closure_20261225/SEEDS.json
-      sha256: PENDING
+      sha256: 8a58fdfb0939d3cae802eb2e6cd04949032957adf86b6624c6f2f9a768a2a606
+    - path: research/bin_quadratised_chain_closure_20261225/native/Cargo.toml
+      sha256: dc6db59b181c010c05adf360543879ad30d4fc248638d963116443c60f0f5d68
+    - path: research/bin_quadratised_chain_closure_20261225/lean/BinQuadratisedChainClosure.lean
+      sha256: 6eb1444fc82f375c709e1df4fe48559b39f5c22f1f5d625ac8fe1564072ae893
 paths:
   root: research/bin_quadratised_chain_closure_20261225
   out: research/bin_quadratised_chain_closure_20261225/results

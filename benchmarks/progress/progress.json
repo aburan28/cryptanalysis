@@ -27,17 +27,178 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1548Z-bin-quadratised-chain-closure-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "neutral",
+      "first": 8928204.0,
+      "latest": 8928204.0,
+      "latest_derived": {},
+      "metric": "panel1_exhaustive_triples",
+      "points": [
+        {
+          "commit": "de703b0133ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 12,
+          "record": "20261225T1548Z-bin-quadratised-chain-closure-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-QUADRATISED-CHAIN-CLOSURE-20261225 (LEAD-ICE-quadratised-chain-representation CLOSED_OBSTRUCTED): P1 8928204 triples (0 mixed, 0 trace mismatch); P2 32/32 identical monomial support with +29.1-53.7% term inflation; P3 192/192 Rust/msolve parity (0/36 arm3 & 0/36 arm4 D_close wins, arm3/arm2 ops_xor 3.01x-11.15x at m=3); P4 280 msolve Boolean F4 runs (19/19 SAT 4-arm witness equality, 0/51 arm3 F4-deg wins, arm3/arm2 peak cells 1.40x-3.87x, arm2/arm1 2.31x-41.90x); runtime 20.302s; Otto audit --reverify exit 0 (score 472); Lean 4 50 theorems 0 sorry [pcc:unverified]",
+          "value": 8928204.0
+        }
+      ],
+      "problem": "binary-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.291013,
+      "latest": 1.291013,
+      "latest_derived": {},
+      "metric": "panel2_min_mu_over_w_terms_ratio",
+      "points": [
+        {
+          "commit": "de703b0133ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 32,
+          "record": "20261225T1548Z-bin-quadratised-chain-closure-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-QUADRATISED-CHAIN-CLOSURE-20261225 (LEAD-ICE-quadratised-chain-representation CLOSED_OBSTRUCTED): P1 8928204 triples (0 mixed, 0 trace mismatch); P2 32/32 identical monomial support with +29.1-53.7% term inflation; P3 192/192 Rust/msolve parity (0/36 arm3 & 0/36 arm4 D_close wins, arm3/arm2 ops_xor 3.01x-11.15x at m=3); P4 280 msolve Boolean F4 runs (19/19 SAT 4-arm witness equality, 0/51 arm3 F4-deg wins, arm3/arm2 peak cells 1.40x-3.87x, arm2/arm1 2.31x-41.90x); runtime 20.302s; Otto audit --reverify exit 0 (score 472); Lean 4 50 theorems 0 sorry [pcc:unverified]",
+          "value": 1.291013
+        }
+      ],
+      "problem": "binary-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel3_arm3_strict_dclose_wins",
+      "points": [
+        {
+          "commit": "de703b0133ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 36,
+          "record": "20261225T1548Z-bin-quadratised-chain-closure-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-QUADRATISED-CHAIN-CLOSURE-20261225 (LEAD-ICE-quadratised-chain-representation CLOSED_OBSTRUCTED): P1 8928204 triples (0 mixed, 0 trace mismatch); P2 32/32 identical monomial support with +29.1-53.7% term inflation; P3 192/192 Rust/msolve parity (0/36 arm3 & 0/36 arm4 D_close wins, arm3/arm2 ops_xor 3.01x-11.15x at m=3); P4 280 msolve Boolean F4 runs (19/19 SAT 4-arm witness equality, 0/51 arm3 F4-deg wins, arm3/arm2 peak cells 1.40x-3.87x, arm2/arm1 2.31x-41.90x); runtime 20.302s; Otto audit --reverify exit 0 (score 472); Lean 4 50 theorems 0 sorry [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "binary-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel3_arm4_strict_dclose_wins",
+      "points": [
+        {
+          "commit": "de703b0133ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 36,
+          "record": "20261225T1548Z-bin-quadratised-chain-closure-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-QUADRATISED-CHAIN-CLOSURE-20261225 (LEAD-ICE-quadratised-chain-representation CLOSED_OBSTRUCTED): P1 8928204 triples (0 mixed, 0 trace mismatch); P2 32/32 identical monomial support with +29.1-53.7% term inflation; P3 192/192 Rust/msolve parity (0/36 arm3 & 0/36 arm4 D_close wins, arm3/arm2 ops_xor 3.01x-11.15x at m=3); P4 280 msolve Boolean F4 runs (19/19 SAT 4-arm witness equality, 0/51 arm3 F4-deg wins, arm3/arm2 peak cells 1.40x-3.87x, arm2/arm1 2.31x-41.90x); runtime 20.302s; Otto audit --reverify exit 0 (score 472); Lean 4 50 theorems 0 sorry [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "binary-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.3079,
+      "latest": 2.3079,
+      "latest_derived": {},
+      "metric": "panel4_min_cells_arm2_over_arm1",
+      "points": [
+        {
+          "commit": "de703b0133ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 11,
+          "record": "20261225T1548Z-bin-quadratised-chain-closure-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-QUADRATISED-CHAIN-CLOSURE-20261225 (LEAD-ICE-quadratised-chain-representation CLOSED_OBSTRUCTED): P1 8928204 triples (0 mixed, 0 trace mismatch); P2 32/32 identical monomial support with +29.1-53.7% term inflation; P3 192/192 Rust/msolve parity (0/36 arm3 & 0/36 arm4 D_close wins, arm3/arm2 ops_xor 3.01x-11.15x at m=3); P4 280 msolve Boolean F4 runs (19/19 SAT 4-arm witness equality, 0/51 arm3 F4-deg wins, arm3/arm2 peak cells 1.40x-3.87x, arm2/arm1 2.31x-41.90x); runtime 20.302s; Otto audit --reverify exit 0 (score 472); Lean 4 50 theorems 0 sorry [pcc:unverified]",
+          "value": 2.3079
+        }
+      ],
+      "problem": "binary-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.396,
+      "latest": 1.396,
+      "latest_derived": {},
+      "metric": "panel4_min_cells_arm3_over_arm2",
+      "points": [
+        {
+          "commit": "de703b0133ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 11,
+          "record": "20261225T1548Z-bin-quadratised-chain-closure-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-QUADRATISED-CHAIN-CLOSURE-20261225 (LEAD-ICE-quadratised-chain-representation CLOSED_OBSTRUCTED): P1 8928204 triples (0 mixed, 0 trace mismatch); P2 32/32 identical monomial support with +29.1-53.7% term inflation; P3 192/192 Rust/msolve parity (0/36 arm3 & 0/36 arm4 D_close wins, arm3/arm2 ops_xor 3.01x-11.15x at m=3); P4 280 msolve Boolean F4 runs (19/19 SAT 4-arm witness equality, 0/51 arm3 F4-deg wins, arm3/arm2 peak cells 1.40x-3.87x, arm2/arm1 2.31x-41.90x); runtime 20.302s; Otto audit --reverify exit 0 (score 472); Lean 4 50 theorems 0 sorry [pcc:unverified]",
+          "value": 1.396
+        }
+      ],
+      "problem": "binary-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel4_witness_agreement_rate",
+      "points": [
+        {
+          "commit": "de703b0133ff",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 19,
+          "record": "20261225T1548Z-bin-quadratised-chain-closure-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "BIN-QUADRATISED-CHAIN-CLOSURE-20261225 (LEAD-ICE-quadratised-chain-representation CLOSED_OBSTRUCTED): P1 8928204 triples (0 mixed, 0 trace mismatch); P2 32/32 identical monomial support with +29.1-53.7% term inflation; P3 192/192 Rust/msolve parity (0/36 arm3 & 0/36 arm4 D_close wins, arm3/arm2 ops_xor 3.01x-11.15x at m=3); P4 280 msolve Boolean F4 runs (19/19 SAT 4-arm witness equality, 0/51 arm3 F4-deg wins, arm3/arm2 peak cells 1.40x-3.87x, arm2/arm1 2.31x-41.90x); runtime 20.302s; Otto audit --reverify exit 0 (score 472); Lean 4 50 theorems 0 sorry [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "binary-ecdlp",
+      "unit": "ratio"
+    },
     {
       "better": "lower",
       "first": 8.976,
