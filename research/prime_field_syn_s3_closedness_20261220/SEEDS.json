@@ -1,0 +1,11 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "SYN-S3-20261220",
+  "root_seed": 2026122003,
+  "primes": [2689, 6529],
+  "depths_t": [3, 4, 5],
+  "degrees_D": [2, 3, 4, 5],
+  "presentations": ["kummer", "coset", "dense_t0", "map_image", "dickson", "random"],
+  "target_seeds_per_cell": 2,
+  "curve_selection_rule": "For each prime p in {2689, 6529} (128 | p - 1), choose smallest B >= 1 such that y^2 = x^3 + 3x + B over F_p is nonsingular, j != 0, 1728, and has prime order n = #E(F_p) != p. Draw two deterministic target abscissae x_R of affine points on E(F_p) per (p, t) from splitmix64(root_seed, p, t, seed_idx)."
+}

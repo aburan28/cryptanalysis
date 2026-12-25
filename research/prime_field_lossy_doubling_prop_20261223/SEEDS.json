@@ -1,0 +1,46 @@
+{
+  "experiment_id": "LOSSY-DOUBLING-PROPAGATION-24B-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_lead": "LEAD-EXO-lossy-object-propagation",
+  "master_seed_hex": "0x10557DB120261223",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "bit_ladder": [16, 18, 20, 22, 24],
+  "doubling_steps_L": [1, 2, 3, 4, 6],
+  "projections": [
+    "x_msb4",
+    "x_lsb4",
+    "x_plus_y_msb4",
+    "xy_msb4",
+    "dbl_slope_msb4",
+    "legendre_tuple"
+  ],
+  "panel1a_kummer_samples_per_stream": 32768,
+  "panel1a_permutations": 32,
+  "panel1b_ablation_samples_per_stream": 40000,
+  "panel1b_legacy_replay_prime_16b": 39119,
+  "panel1b_legacy_replay_seed": 20261110,
+  "panel2a_bp_scalars_per_stream": 256,
+  "panel2b_dlp_solves_per_stream": 48,
+  "rho_batch_width_w": 16,
+  "domains": {
+    "stream_a_panel1a_chains": "0x1111DB0120261223",
+    "stream_a_prime_panel1a_chains": "0x2222DB0120261223",
+    "stream_a_panel1b_ablation": "0x3333DB0120261223",
+    "stream_a_prime_panel1b_ablation": "0x4444DB0120261223",
+    "stream_a_panel2_transition_cal": "0x5555DB0220261223",
+    "stream_a_prime_panel2_transition_cal": "0x6666DB0220261223",
+    "stream_a_panel2a_bp_bits": "0x7777DB0220261223",
+    "stream_a_prime_panel2a_bp_bits": "0x8888DB0220261223",
+    "stream_a_panel2b_blind_dlp": "0x9999DB0220261223",
+    "stream_a_prime_panel2b_blind_dlp": "0xAAAADB0220261223",
+    "rho_walker_salt": "0xC0FFEE7720261223"
+  },
+  "curves": [
+    {"id": "c16", "bits": 16, "p": 65519,    "a": 65516,    "b": 134, "n": 65551,    "j": 43095,   "gx": 2, "gy": 62715,   "rho_dp_bits": 4},
+    {"id": "c18", "bits": 18, "p": 262139,   "a": 262136,   "b": 27,  "n": 262583,   "j": 165590,  "gx": 1, "gy": 5,       "rho_dp_bits": 5},
+    {"id": "c20", "bits": 20, "p": 1048571,  "a": 1048568,  "b": 197, "n": 1049479,  "j": 627359,  "gx": 1, "gy": 680886,  "rho_dp_bits": 5},
+    {"id": "c22", "bits": 22, "p": 4194287,  "a": 4194284,  "b": 22,  "n": 4194823,  "j": 838843,  "gx": 2, "gy": 3268611, "rho_dp_bits": 6},
+    {"id": "c24", "bits": 24, "p": 16777199, "a": 16777196, "b": 31,  "n": 16782299, "j": 3786696, "gx": 2, "gy": 5412647, "rho_dp_bits": 6}
+  ],
+  "falsifier": "Any of the 6 lossy projections (or 30 disjoint projection pairs) on pooled Kummer-deduplicated curve points achieves point-relabelling z_perm > 3.5 (or z_chi2 > 3.5) at BOTH 22 bits AND 24 bits for multi-step L >= 4 (L in {4, 6}), OR endpoint-only (G, Q) trellis belief propagation achieves > 3.5 sigma (z_bp > 3.5) bit-prediction accuracy above 50.0% at any of 20, 22, 24 bits (or beats cyclefree_pollard_rho in pooled cold ops30 and wall_ns at 20-24 bits)."
+}

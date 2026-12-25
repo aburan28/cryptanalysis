@@ -1,0 +1,82 @@
+{
+  "schema": "crypto.seeds/v1",
+  "experiment_id": "EXP-BIN-FFD-AUDIT-001",
+  "prng": "splitmix64",
+  "frozen_at": "2026-12-25",
+  "note": "Frozen before implementation or measurement; never edited after Commit 1.",
+  "finite_counterexample": {
+    "n": 4,
+    "n_prime": 4,
+    "draw": 1,
+    "seed": 32201,
+    "modulus_bits": 19,
+    "modulus_poly": "X^4 + X + 1",
+    "curve_a2": 1,
+    "curve_a6": 1,
+    "basis": [9, 3, 2, 12],
+    "x_R": 1,
+    "expected_equations_sha256": "89ab8e668c510572bbf9307f105b2eaf46858ad900f0b6b4a2fce8803e0ba6eb"
+  },
+  "parity_replay_80": {
+    "stream_seed": 2026102201,
+    "cells": [
+      {"n": 4, "n_prime": 3, "draws": 10},
+      {"n": 4, "n_prime": 4, "draws": 10},
+      {"n": 5, "n_prime": 3, "draws": 10},
+      {"n": 5, "n_prime": 4, "draws": 10},
+      {"n": 6, "n_prime": 3, "draws": 10},
+      {"n": 6, "n_prime": 4, "draws": 10},
+      {"n": 7, "n_prime": 4, "draws": 10},
+      {"n": 8, "n_prime": 4, "draws": 10}
+    ]
+  },
+  "nagao_lemma4_sweep": {
+    "n_vars": 3,
+    "num_pairs": 400,
+    "seed": 20260916
+  },
+  "coset_shift_sweep": {
+    "stream_seed": 2026122502,
+    "cases": [
+      {"n": 4, "n_prime": 3, "modulus_bits": 19, "a6": 1, "basis": [1, 2, 4], "x_R": 5, "shifts": [0, 1, 2, 4, 8, 9, 10, 12]},
+      {"n": 5, "n_prime": 3, "modulus_bits": 37, "a6": 1, "basis": [1, 2, 4], "x_R": 8, "shifts": [0, 1, 8, 16, 24, 9, 17, 25]},
+      {"n": 6, "n_prime": 3, "modulus_bits": 67, "a6": 1, "basis": [1, 2, 4], "x_R": 11, "shifts": [0, 8, 16, 24, 32, 40, 48, 56]},
+      {"n": 7, "n_prime": 4, "modulus_bits": 131, "a6": 1, "basis": [1, 2, 4, 8], "x_R": 5, "shifts": [0, 1, 2, 4, 8, 16, 32, 64]},
+      {"n": 8, "n_prime": 4, "modulus_bits": 283, "a6": 1, "basis": [1, 2, 4, 8], "x_R": 13, "shifts": [0, 16, 32, 48, 64, 96, 128, 192]}
+    ]
+  },
+  "gap_ladder_fields": {
+    "4":  {"modulus_bits": 19,   "poly": "X^4 + X + 1"},
+    "5":  {"modulus_bits": 37,   "poly": "X^5 + X^2 + 1"},
+    "6":  {"modulus_bits": 67,   "poly": "X^6 + X + 1"},
+    "7":  {"modulus_bits": 131,  "poly": "X^7 + X + 1"},
+    "8":  {"modulus_bits": 283,  "poly": "X^8 + X^4 + X^3 + X + 1"},
+    "9":  {"modulus_bits": 529,  "poly": "X^9 + X^4 + 1"},
+    "11": {"modulus_bits": 2053, "poly": "X^11 + X^2 + 1"}
+  },
+  "gap_ladder_streams": {
+    "stream_A_seed": 20261225101,
+    "stream_A_prime_seed": 20261225202,
+    "m2_cells": [
+      {"n": 4,  "n_prime": 3, "per_stream": 6},
+      {"n": 5,  "n_prime": 3, "per_stream": 6},
+      {"n": 6,  "n_prime": 3, "per_stream": 6},
+      {"n": 7,  "n_prime": 4, "per_stream": 6},
+      {"n": 8,  "n_prime": 4, "per_stream": 6},
+      {"n": 9,  "n_prime": 5, "per_stream": 6},
+      {"n": 11, "n_prime": 6, "per_stream": 6}
+    ],
+    "m3_cells": [
+      {"n": 6,  "n_prime": 2, "per_stream": 4},
+      {"n": 7,  "n_prime": 3, "per_stream": 4},
+      {"n": 8,  "n_prime": 3, "per_stream": 4},
+      {"n": 9,  "n_prime": 3, "per_stream": 5},
+      {"n": 11, "n_prime": 4, "per_stream": 5}
+    ]
+  },
+  "prime_field_controls": {
+    "seed": 20261225303,
+    "primes": [17, 31, 61, 127],
+    "pairs_per_prime": 256
+  }
+}

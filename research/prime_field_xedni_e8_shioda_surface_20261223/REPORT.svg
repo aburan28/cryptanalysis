@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="320" viewBox="0 0 860 320">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="430" y="21" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">XEDNI-E8-SHIODA-SURFACE-20261223: Shioda-Tate E_8 Surface Lift Decay (k = 8, 9) &amp; Cold Blind ECDLP Cost vs Pollard Rho</text>
+<rect x="55" y="46" width="355" height="224" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="232.5" y="38" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">A. Non-Isotrivial Lift Rate vs Prime p (log scale)</text>
+<line x1="55" y1="257.7" x2="410" y2="257.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="50" y="260.7" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">0.05</text>
+<line x1="55" y1="220.2" x2="410" y2="220.2" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="50" y="223.2" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">0.10</text>
+<line x1="55" y1="170.7" x2="410" y2="170.7" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="50" y="173.7" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">0.25</text>
+<line x1="55" y1="133.2" x2="410" y2="133.2" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="50" y="136.2" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">0.50</text>
+<line x1="55" y1="95.8" x2="410" y2="95.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="50" y="98.8" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">1.00</text>
+<line x1="55" y1="58.3" x2="410" y2="58.3" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="50" y="61.3" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">2.00</text>
+<line x1="55.0" y1="46" x2="55.0" y2="270" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="55.0" y="282" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">19</text>
+<line x1="132.1" y1="46" x2="132.1" y2="270" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="132.1" y="282" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">61</text>
+<line x1="227.1" y1="46" x2="227.1" y2="270" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="227.1" y="282" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">257</text>
+<line x1="317.5" y1="46" x2="317.5" y2="270" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="317.5" y="282" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">1009</text>
+<line x1="410.0" y1="46" x2="410.0" y2="270" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="410.0" y="282" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">4093</text>
+<text x="232.5" y="295" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b" text-anchor="middle">Field Prime p (19 .. 4093)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.8" points="55.0,148.8 87.3,121.2 132.1,108.0 165.4,105.5 227.1,98.8 272.3,97.9 317.5,96.2 362.8,96.6 410.0,95.8"/>
+<circle cx="55.0" cy="148.8" r="2.3" fill="#2563eb"/>
+<circle cx="87.3" cy="121.2" r="2.3" fill="#2563eb"/>
+<circle cx="132.1" cy="108.0" r="2.3" fill="#2563eb"/>
+<circle cx="165.4" cy="105.5" r="2.3" fill="#2563eb"/>
+<circle cx="227.1" cy="98.8" r="2.3" fill="#2563eb"/>
+<circle cx="272.3" cy="97.9" r="2.3" fill="#2563eb"/>
+<circle cx="317.5" cy="96.2" r="2.3" fill="#2563eb"/>
+<circle cx="362.8" cy="96.6" r="2.3" fill="#2563eb"/>
+<circle cx="410.0" cy="95.8" r="2.3" fill="#2563eb"/>
+<rect x="61" y="217" width="225" height="10.5" fill="#ffffff" fill-opacity="0.82"/>
+<line x1="63" y1="222" x2="77" y2="222" stroke="#2563eb" stroke-width="1.8"/>
+<text x="81" y="224.5" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#0f172a">k=8 P_hit (square 24=24 mod 2D gauge -&gt; 1.00)</text>
+<polyline fill="none" stroke="#b91c1c" stroke-width="1.8" points="55.0,75.9 87.3,57.1 132.1,67.0 165.4,74.1 227.1,116.6 272.3,144.5 317.5,181.9 362.8,228.4 410.0,233.6"/>
+<circle cx="55.0" cy="75.9" r="2.3" fill="#b91c1c"/>
+<circle cx="87.3" cy="57.1" r="2.3" fill="#b91c1c"/>
+<circle cx="132.1" cy="67.0" r="2.3" fill="#b91c1c"/>
+<circle cx="165.4" cy="74.1" r="2.3" fill="#b91c1c"/>
+<circle cx="227.1" cy="116.6" r="2.3" fill="#b91c1c"/>
+<circle cx="272.3" cy="144.5" r="2.3" fill="#b91c1c"/>
+<circle cx="317.5" cy="181.9" r="2.3" fill="#b91c1c"/>
+<circle cx="362.8" cy="228.4" r="2.3" fill="#b91c1c"/>
+<circle cx="410.0" cy="233.6" r="2.3" fill="#b91c1c"/>
+<rect x="61" y="228" width="225" height="10.5" fill="#ffffff" fill-opacity="0.82"/>
+<line x1="63" y1="233" x2="77" y2="233" stroke="#b91c1c" stroke-width="1.8"/>
+<text x="81" y="235.5" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#0f172a">k=9 mean sols/tuple (alpha_sol = 0.85 &gt; 0.50)</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2" points="55.0,156.0 87.3,127.6 132.1,116.6 165.4,110.8 227.1,136.7 272.3,154.7 317.5,184.0 362.8,228.4 410.0,233.6"/>
+<circle cx="55.0" cy="156.0" r="2.3" fill="#ea580c"/>
+<circle cx="87.3" cy="127.6" r="2.3" fill="#ea580c"/>
+<circle cx="132.1" cy="116.6" r="2.3" fill="#ea580c"/>
+<circle cx="165.4" cy="110.8" r="2.3" fill="#ea580c"/>
+<circle cx="227.1" cy="136.7" r="2.3" fill="#ea580c"/>
+<circle cx="272.3" cy="154.7" r="2.3" fill="#ea580c"/>
+<circle cx="317.5" cy="184.0" r="2.3" fill="#ea580c"/>
+<circle cx="362.8" cy="228.4" r="2.3" fill="#ea580c"/>
+<circle cx="410.0" cy="233.6" r="2.3" fill="#ea580c"/>
+<rect x="61" y="239" width="225" height="10.5" fill="#ffffff" fill-opacity="0.82"/>
+<line x1="63" y1="244" x2="77" y2="244" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2"/>
+<text x="81" y="246.5" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#0f172a">k=9 P_hit (alpha_hit = 0.72 &gt; 0.50 gate)</text>
+<polyline fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="2,2" points="55.0,53.2 87.3,53.2 132.1,53.2 165.4,53.2 227.1,101.3 272.3,138.2 317.5,175.2 362.8,212.3 410.0,250.9"/>
+<circle cx="55.0" cy="53.2" r="2.3" fill="#64748b"/>
+<circle cx="87.3" cy="53.2" r="2.3" fill="#64748b"/>
+<circle cx="132.1" cy="53.2" r="2.3" fill="#64748b"/>
+<circle cx="165.4" cy="53.2" r="2.3" fill="#64748b"/>
+<circle cx="227.1" cy="101.3" r="2.3" fill="#64748b"/>
+<circle cx="272.3" cy="138.2" r="2.3" fill="#64748b"/>
+<circle cx="317.5" cy="175.2" r="2.3" fill="#64748b"/>
+<circle cx="362.8" cy="212.3" r="2.3" fill="#64748b"/>
+<circle cx="410.0" cy="250.9" r="2.3" fill="#64748b"/>
+<rect x="61" y="250" width="225" height="10.5" fill="#ffffff" fill-opacity="0.82"/>
+<line x1="63" y1="255" x2="77" y2="255" stroke="#64748b" stroke-width="1.8" stroke-dasharray="2,2"/>
+<text x="81" y="257.5" font-family="DejaVu Sans, sans-serif" font-size="7.1" fill="#0f172a">JKSSS 232/p asymptotic envelope (0/640 ctrl)</text>
+<rect x="475" y="46" width="355" height="224" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="652.5" y="38" font-family="DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">B. Cold Blind ECDLP Cost (Mean F_p Muls, log10)</text>
+<line x1="475" y1="270.0" x2="830" y2="270.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="470" y="273.0" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">10^3</text>
+<line x1="475" y1="225.2" x2="830" y2="225.2" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="470" y="228.2" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">3.2e3</text>
+<line x1="475" y1="180.4" x2="830" y2="180.4" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="470" y="183.4" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">10^4</text>
+<line x1="475" y1="135.6" x2="830" y2="135.6" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="470" y="138.6" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">3.2e4</text>
+<line x1="475" y1="90.8" x2="830" y2="90.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="470" y="93.8" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">10^5</text>
+<line x1="475" y1="46.0" x2="830" y2="46.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="470" y="49.0" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="end">3.2e5</text>
+<line x1="475.0" y1="46" x2="475.0" y2="270" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="475.0" y="282" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">19</text>
+<line x1="552.1" y1="46" x2="552.1" y2="270" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="552.1" y="282" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">61</text>
+<line x1="647.1" y1="46" x2="647.1" y2="270" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="647.1" y="282" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">257</text>
+<line x1="737.5" y1="46" x2="737.5" y2="270" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="737.5" y="282" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">1009</text>
+<line x1="830.0" y1="46" x2="830.0" y2="270" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="830.0" y="282" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">4093</text>
+<text x="652.5" y="295" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b" text-anchor="middle">Field Prime p (19 .. 4093)</text>
+<polyline fill="none" stroke="#b91c1c" stroke-width="1.9" points="475.0,143.1 507.3,136.5 552.1,132.6 585.4,134.0 647.1,123.1 692.3,118.2 737.5,108.4 782.8,96.7 830.0,69.3"/>
+<circle cx="475.0" cy="143.1" r="2.4" fill="#b91c1c"/>
+<circle cx="507.3" cy="136.5" r="2.4" fill="#b91c1c"/>
+<circle cx="552.1" cy="132.6" r="2.4" fill="#b91c1c"/>
+<circle cx="585.4" cy="134.0" r="2.4" fill="#b91c1c"/>
+<circle cx="647.1" cy="123.1" r="2.4" fill="#b91c1c"/>
+<circle cx="692.3" cy="118.2" r="2.4" fill="#b91c1c"/>
+<circle cx="737.5" cy="108.4" r="2.4" fill="#b91c1c"/>
+<circle cx="782.8" cy="96.7" r="2.4" fill="#b91c1c"/>
+<circle cx="830.0" cy="69.3" r="2.4" fill="#b91c1c"/>
+<line x1="483" y1="56" x2="497" y2="56" stroke="#b91c1c" stroke-width="1.9"/>
+<text x="501" y="59" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0f172a">xedni_e8_surface_blind_dlp (173.8k FpM @ p=4093)</text>
+<polyline fill="none" stroke="#15803d" stroke-width="1.9" points="475.0,248.5 507.3,234.2 552.1,221.6 585.4,216.9 647.1,193.8 692.3,186.5 737.5,171.8 782.8,174.8 830.0,153.7"/>
+<circle cx="475.0" cy="248.5" r="2.4" fill="#15803d"/>
+<circle cx="507.3" cy="234.2" r="2.4" fill="#15803d"/>
+<circle cx="552.1" cy="221.6" r="2.4" fill="#15803d"/>
+<circle cx="585.4" cy="216.9" r="2.4" fill="#15803d"/>
+<circle cx="647.1" cy="193.8" r="2.4" fill="#15803d"/>
+<circle cx="692.3" cy="186.5" r="2.4" fill="#15803d"/>
+<circle cx="737.5" cy="171.8" r="2.4" fill="#15803d"/>
+<circle cx="782.8" cy="174.8" r="2.4" fill="#15803d"/>
+<circle cx="830.0" cy="153.7" r="2.4" fill="#15803d"/>
+<line x1="483" y1="69" x2="497" y2="69" stroke="#15803d" stroke-width="1.9"/>
+<text x="501" y="72" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0f172a">cyclefree_pollard_rho (19.9k FpM @ p=4093; 8.75x faster)</text>
+</svg>

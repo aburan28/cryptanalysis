@@ -1,0 +1,129 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:96d9e7eadfbd93209c9b122f87e18b81394db7ad2c3f67c0d1828eb1542c3684",
+  "title": "Tropical weight deformation (pole 2^k, reverse-tower 2^{t-1-k}, or best of 32 searched weight vectors in {1..8}^n) cuts weighted quotient-Macaulay matrix columns by >=50% (>=2x) below degrevlex",
+  "claim": "Across paired planted and random Kummer/Semaev decomposition systems over F_p (p in {12289, 40961}, m=2 at t in {3,4,5,6} and m=3 at t in {2,3}, 5 paired seeds), at least one tropical weight schedule (pole, reverse_tower, or the cell-wise minimum over 32 searched weight vectors w in {1..8}^n) reduces weighted Macaulay matrix columns at minimal solving degree by >=50% (>=2.0x) relative to uniform degrevlex.",
+  "mechanism": "If a tropical weight vector w in Z_{>0}^n induces a sparser effective standard-monomial slice C_{<= W_solve}(w) before syzygy degree fall, weighted Macaulay columns drop below degrevlex; if the w-invariant 2^{m t} Kummer tower staircase floor forces W_solve(w, t) to sweep across a comparable or larger fraction of the 2^{m t} quotient basis in every Groebner cone, no weight vector achieves a >=2.0x reduction.",
+  "novelty_status": "speculative",
+  "prior_art": "Sturmfels 1996 (Groebner Bases and Convex Polytopes, Prop. 1.8); Petit-Kosters-Messeng 2016 Kummer tower F4; Isogeny Labs PRIME-FIELD-PRESENTATION-WALL-20261214.",
+  "arms": {
+    "uniform": {
+      "command": ["python3", "run_arm.py", "uniform"],
+      "seeds": [0, 1, 2, 3, 4],
+      "description": "Baseline uniform weights w = (1, ..., 1) (standard degrevlex)"
+    },
+    "pole": {
+      "command": ["python3", "run_arm.py", "pole"],
+      "seeds": [0, 1, 2, 3, 4],
+      "description": "Pole-order doubling weights w(x_i) = 1, w(y_{i,k}) = 2^k on Kummer tropical walls"
+    },
+    "reverse_tower": {
+      "command": ["python3", "run_arm.py", "reverse_tower"],
+      "seeds": [0, 1, 2, 3, 4],
+      "description": "Reverse-tower top-down halving weights w(x_i) = 2^{t-1}, w(y_{i,k}) = 2^{t-1-k}"
+    },
+    "best_searched": {
+      "command": ["python3", "run_arm.py", "best_searched"],
+      "seeds": [0, 1, 2, 3, 4],
+      "description": "Cell-wise minimum Macaulay columns over all 32 searched weight vectors w in {1..8}^n"
+    },
+    "uniform_aa": {
+      "command": ["python3", "run_arm.py", "uniform_aa"],
+      "seeds": [0, 1, 2, 3, 4],
+      "description": "Negative A/A control: uniform degrevlex on disjoint target seed offset +1000"
+    },
+    "ray_scale_3x_uniform": {
+      "command": ["python3", "run_arm.py", "ray_scale_3x_uniform"],
+      "seeds": [0, 1, 2, 3, 4],
+      "description": "Positive ray-scaling control: w' = 3 * w_uniform (scales W_solve by 3x while preserving <_w and Macaulay columns)"
+    }
+  },
+  "baseline": "uniform",
+  "predictions": [
+    {
+      "metric": "macaulay_cols_m2_t3_6",
+      "arm": "pole",
+      "relative_to": "uniform",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 250000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "macaulay_cols_m2_t3_6",
+      "arm": "reverse_tower",
+      "relative_to": "uniform",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 250000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "macaulay_cols_m2_t3_6",
+      "arm": "best_searched",
+      "relative_to": "uniform",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 250000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "macaulay_cols_total",
+      "arm": "best_searched",
+      "relative_to": "uniform",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 250000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "macaulay_cols_total",
+      "arm": "uniform_aa",
+      "relative_to": "uniform",
+      "max_abs_effect_ppm": 100000,
+      "aggregate": "sum"
+    },
+    {
+      "kind": "negative",
+      "metric": "macaulay_cols_total",
+      "arm": "ray_scale_3x_uniform",
+      "relative_to": "uniform",
+      "max_abs_effect_ppm": 1000,
+      "aggregate": "sum"
+    },
+    {
+      "kind": "positive",
+      "metric": "w_solve_sum",
+      "arm": "ray_scale_3x_uniform",
+      "relative_to": "uniform",
+      "direction": "increase",
+      "minimum_effect_ppm": 1950000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "Toy prime fields p in {12289, 40961} and tower depths t <= 6 (m = 2) and t <= 3 (m = 3 in paired seed sweep; t <= 4 in full study).",
+    "Quotient-Macaulay filtration reduces tower binomials via G_w(I_tower), measuring the lower-bound quotient column space C_{<= W_solve}(w)."
+  ],
+  "falsification_criterion": "Refuted if pole, reverse_tower, and even the cell-wise minimum over 32 searched weight vectors in {1..8}^n fail to reduce weighted Macaulay columns by >=25% (and fall short of the >=50% / 2.0x breakthrough gate) relative to uniform degrevlex.",
+  "interpretation_limits": "Stage diagnostic of weighted Macaulay / F4 matrix dimensions on toy Kummer/Semaev decomposition systems; no end-to-end ECDLP or cryptographic-size claim.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any statement about curves of cryptographic size",
+      "any sub-rho or PCC claim"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 30
+  },
+  "code": {
+    "run_arm.py": "fd723de17632f4939c53b97f10abcd95f2d8f1a996aa498cffbfc97935f892b7"
+  },
+  "author": "antigravity",
+  "created_at": "2026-12-21T17:46:00+00:00"
+}

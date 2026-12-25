@@ -1,0 +1,111 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:4b85e55e2e82ef3739c54cc00a21f384132b2b8ee1c92d3e98b905d0277e905b",
+  "title": "Curve-model and 2-isogeny transport reduces charged m=3 MITM field operations by >= 2x",
+  "claim": "Transporting a fixed smooth set S_3 and targets from Short Weierstrass E_0 to Montgomery M_0, Twisted Edwards T_0, or Velu 2-isogenous curves E_1, E_2 cuts end-to-end charged weighted_fops by at least 50% (>= 2x).",
+  "mechanism": "If a curve model or 2-isogenous presentation either changed the algebraic structure of S_3 decompositions or reduced per-addition field-operation cost by >= 2x end-to-end, charged weighted_fops would drop by >= 50%. Under group-isomorphism transport, group_ops are invariant and only constant-factor addition-formula differences apply, predicting refutation.",
+  "novelty_status": "known",
+  "prior_art": "Bernstein-Lange EFD addition formulas (2007); Velu 2-isogeny formulas (1971). Tested here as falsification check L10 for prime-field m=3 MITM decoder transport.",
+  "arms": {
+    "sw_e0": {
+      "command": ["python3", "run_arm.py", "sw_e0"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "description": "Baseline Short Weierstrass E_0"
+    },
+    "mont_e0": {
+      "command": ["python3", "run_arm.py", "mont_e0"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "description": "Montgomery model M_0 via birational map"
+    },
+    "ed_e0": {
+      "command": ["python3", "run_arm.py", "ed_e0"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "description": "Complete Twisted Edwards model T_0 via birational map"
+    },
+    "sw_e1": {
+      "command": ["python3", "run_arm.py", "sw_e1"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "description": "First Velu 2-isogenous curve E_1"
+    },
+    "sw_e2": {
+      "command": ["python3", "run_arm.py", "sw_e2"],
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "description": "Second Velu 2-isogenous curve E_2 (non-backtracking)"
+    },
+    "aa": {
+      "command": ["python3", "run_arm.py", "sw_e0"],
+      "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
+      "description": "Negative A/A control: baseline sw_e0 on disjoint seeds"
+    }
+  },
+  "baseline": "sw_e0",
+  "predictions": [
+    {
+      "metric": "weighted_fops",
+      "arm": "mont_e0",
+      "relative_to": "sw_e0",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 250000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "weighted_fops",
+      "arm": "ed_e0",
+      "relative_to": "sw_e0",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 250000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "weighted_fops",
+      "arm": "sw_e1",
+      "relative_to": "sw_e0",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 250000,
+      "aggregate": "sum"
+    },
+    {
+      "metric": "weighted_fops",
+      "arm": "sw_e2",
+      "relative_to": "sw_e0",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 250000,
+      "aggregate": "sum"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "weighted_fops",
+      "arm": "aa",
+      "relative_to": "sw_e0",
+      "max_abs_effect_ppm": 100000,
+      "aggregate": "sum"
+    }
+  ],
+  "confounders": [
+    "Affine coordinates with per-addition inversion charge 1 inversion per group add; projective batch-normalized coordinates change the constant factor but still stay within O(1) and cannot achieve >= 2x end-to-end.",
+    "Weighted field-operation cost uses 10*muls + adds + 200*invs; raw muls, adds, and invs are also recorded separately in every run."
+  ],
+  "falsification_criterion": "Refuted if transported arms fail to cut summed weighted_fops by at least 25% (kill_below_ppm=250000); supported only if every arm cuts weighted_fops by >= 50% (>= 2x).",
+  "interpretation_limits": "Public synthetic toy curves (p in {131071, 262147}, cofactor 4*r) with fixed smooth set S_3 transported by group isomorphism; no cryptographic-size claim.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any statement about curves of cryptographic size",
+      "any claim of sub-rho ECDLP speedup",
+      "any claim of novelty"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 30,
+    "max_runs": 120
+  },
+  "code": {
+    "run_arm.py": "7c26233249ba3ab02b1fbb776c5bf46202ba613a1cc771758431e8e175e5a5a9"
+  }
+}
