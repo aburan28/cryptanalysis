@@ -66,3 +66,13 @@ After pushing this amendment and passing the checkpoint gate, rerun the
 same direct compile command with only `rustc` replaced by
 `rustc +1.99.1`; if it succeeds, run the same frozen verifier command.
 The two failed builds remain part of the result `[pcc:unverified]`.
+
+## Pre-execution compiler correction, 2026-12-25T18:44:18Z
+
+The `rustc +1.99.1` compile also exited 1 before compiling the example.
+Its diagnostics identified the release rlibs as built by Homebrew
+`rustc 1.93.1 (01f6ddf75 2026-02-11)`; that executable is present at
+`/opt/homebrew/bin/rustc`. After pushing this amendment and passing the
+checkpoint gate, run the direct command above with its compiler token
+replaced by `/opt/homebrew/bin/rustc`, then run the same verifier command.
+The frozen verifier source and target remain unchanged `[pcc:unverified]`.
