@@ -1,0 +1,48 @@
+# ZS-2 build log
+
+## Commands
+
+```
+cd suite && cargo test --release --lib cryptanalysis::zhang_scale_groups   # 10 passed
+cd suite && cargo clippy --release --lib --example zhang_scale_groups_run --example zhang_constant_table   # 0 findings in both files
+./target/release/examples/zhang_scale_groups_run           > tables.raw        # 1m47s
+./target/release/examples/zhang_scale_groups_run --jsonl   > results.jsonl     # 449 records
+./target/release/examples/zhang_constant_table --gamma <label>:<d>:<gamma> ...   # read-back
+python3 figures/make_figures.py results.jsonl gammas.tsv    # layout only
+./build_pdf.sh                                             # REPORT.md -> REPORT.pdf
+```
+
+All of it: `./build.sh`.
+
+## SHA-256
+
+```
+bc0c5f00ea47ca8a6ac1321ff1b15be0c2164f31a32da991ce70c46fb732d971  tables.raw
+a4be982c850654e9f7acf602e8454f71659ddea3527142dc1e63c21bbb4ab9c9  results.jsonl
+828853e8911048f4609fc281aa12696c1d7cead3760ed57f0a3a37984a5034ad  gammas.tsv
+a777d399953c99c3266821e8ecaed7bffc1339cae71fff6eca01dbcb0d6b99b1  figures/zs2-concentration.svg
+57b27214630711182695453a86fc07e205634535ac8288234504e034497e5dad  figures/zs2-concentration.png
+c7462728f2c1dd74e757b53db46c4ff77819b5a98bbe10e654fccc752be6d504  figures/make_figures.py
+10520dcfab797e56c42704bb1bdd262dd9b88f19dd28ae8b95f778f1d96221cf  REPORT.md
+c36fb87585a6c497c5b7479f83a59bad9424669b50901eb9bbcc9dd7858bea11  TABLES.md
+900cc13d4dfbdf6883ecc56792c17b76c1f4b79cb299641da1240bb0e7ccc776  PROTOCOL.md
+31ac06ee9847d65deb2882c391adb07d8145a4efe8f348108b929ff62fb0ce0b  seeds.json
+```
+
+## Not committed
+
+`results.jsonl` and `figures/*.png` are over the 64 KiB that the lab's
+artifact policy sends to the S3 store, and the store is not reachable from
+this runtime: the AWS CLI was missing (installed with `pip install awscli`)
+and this environment's credentials are rejected by the bucket
+(`InvalidAccessKeyId` on `PutObject`, 403 on `HeadObject`). They are
+gitignored, their hashes are above, and `./build.sh` regenerates them from
+the pinned seeds in `seeds.json`.
+
+A full `./build.sh` re-run reproduces `tables.raw`, `results.jsonl`,
+`gammas.tsv` and the PNG byte-for-byte. The SVG's bytes are not reproducible -
+matplotlib stamps a generation date and random element ids into it - but its
+drawing is.
+
+`REPORT.pdf` is committed under the repository's `large-file-ok` label: the
+`research-visuals` rule requires the PDF in the PR.

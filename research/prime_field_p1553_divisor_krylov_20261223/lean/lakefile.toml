@@ -1,0 +1,5 @@
+name = "P1553DivisorKrylov"
+defaultTargets = ["P1553DivisorKrylov"]
+
+[[lean_lib]]
+name = "P1553DivisorKrylov"

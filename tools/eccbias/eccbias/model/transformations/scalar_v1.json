@@ -1,0 +1,12 @@
+{
+  "name": "scalar_v1",
+  "level": "key",
+  "description": "Private scalar d read in the curve width W: top 5 bits, bit-length deficit (W - bitlen d, capped at 4), low 3 bits, whether d < 2^W - n (double mass under 'W random bits mod n'), and the X25519 clamp pattern. Uniform rejection sampling gives: msb5 uniform over the admissible range, deficit geometric (1/2, 1/4, ...), lsb3 uniform, wrap essentially never on standard curves, clamped with probability 2^-5.",
+  "features": [
+    {"name": "msb5", "fn": "msb", "input": "d", "bits": 5},
+    {"name": "deficit", "fn": "bitlen_deficit", "input": "d", "cap": 4},
+    {"name": "lsb3", "fn": "lsb", "input": "d", "bits": 3},
+    {"name": "wrap", "fn": "below_wrap", "input": "d"},
+    {"name": "clamped", "fn": "clamped", "input": "d"}
+  ]
+}

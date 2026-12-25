@@ -1,0 +1,104 @@
+{
+  "branch": "research/prime-homotopy-agscore-20261221",
+  "closed_utc": "2026-12-22T04:11:07+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_homotopy_agscore_20261221/native/target/release/homotopy-agscore",
+        "--out",
+        "research/prime_field_homotopy_agscore_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T21:39:04+00:00",
+      "wall_s": 0.918
+    }
+  ],
+  "commit": "d89e15f3163b53ac5330e45ebd2472b534d16c21",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T21:39:04+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T2139Z-prime-homotopy-agscore",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 12,
+      "name": "part_a_heldout_k64_t1_valid_fraction",
+      "note": "Part A (G33-004) K=64 truncated Hensel-Newton cusp series evaluation valid rate at t=1 on held-out p>=1009 (2 / 2740 branches = 0.073%; 18472/18472 exact mod t^K; 222/222 Davidenko ODE t^p zero-denom hits on p<=151) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.00073
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "part_b_oracle_posterior_recovery_rate",
+      "note": "Part B (G33-001) oracle-posterior positive control recovery rate (64/64 planted m=3 relations via D_w=11, l=3 Hasse-derivative GS interpolation + Sylvester resultant/CZ root extraction); F_101 calibration reproduces 53/47 nonzero line split and 101 roots [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": 620.8534,
+      "better": "lower",
+      "n": 12,
+      "name": "part_a_heldout_homotopy_m1_ops_per_rel",
+      "note": "Part A (G33-004) 1-step moving-coordinate Semaev branch continuation F_p ops/relation vs direct MITM point-join (24.8189x slower; 4-step homotopy is 58774.9405 = 94.6680x slower) across p in {1009,16411,65537} [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 15408.9153
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "part_b_heldout_direct_join_ops_per_rel",
+      "note": "Part B (G33-001) held-out direct MITM point-join baseline (630052 F_p ops, 4452 valid m=3 relations across p in {257,1009,4099}); public quad_char (5771807 ops), weierstrass (2157138 ops), and uniform_gs (12103144 ops) recover 0 valid relations [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 141.5211
+    }
+  ],
+  "problem": "prime_homotopy_agscore",
+  "raw": [
+    {
+      "bytes": 59911,
+      "path": "research/prime_field_homotopy_agscore_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/96/96fd93a82356f9e0be864a32c29672b51655d8ad2e67a25b3cd7147a8b50bf7e",
+      "sha256": "96fd93a82356f9e0be864a32c29672b51655d8ad2e67a25b3cd7147a8b50bf7e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_homotopy_agscore_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_homotopy_agscore_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-homotopy-agscore",
+  "status": "measured",
+  "summary": "Closes G33-004 (LEAD-ICE-homotopy-semaev) and G33-001 (LEAD-ICP-public-score-list-decoder); pre-registered falsifier did not fire (falsifier_fired=false). Part A: 0 identically t-invariant fixed triples, 18472/18472 exact mod t^K Newton lifts, 222/222 Davidenko ODE t^p zero-denominator hits, 2/2740 (0.073%) K=64 series valid at t=1 on p>=1009; moving-coordinate homotopy costs 24.82x (M=1) and 94.67x (M=4) more charged F_p ops/relation than direct MITM point-join (620.85 ops/rel, A/A 0.997970), while rank-2 t=s^2 rational cusp sections preserve 30/30 planted relations at s=1 with 0 novel relations outside their known subgroup. Part B: F_101 (r=107) calibration reproduces exact 53/47 nonzero line split and 101-root full-pass lower bound (>= p on p=101..4099); oracle-posterior positive control recovers 64/64 (100%) planted m=3 relations, whereas uniform GS (0 strict passes, 12.10M ops) and public quad-char (5.77M ops) / Weierstrass (2.16M ops) scores recover 0 valid held-out m=3 relations vs 4452 for direct MITM (141.52 ops/rel, A/A 1.004717). Core Lean 4 HomotopyAgScore.lean (18 theorems, 0 sorry) and 88-entry Otto lab (otto audit --reverify exit 0) verified [pcc:unverified].",
+  "validation": null
+}
