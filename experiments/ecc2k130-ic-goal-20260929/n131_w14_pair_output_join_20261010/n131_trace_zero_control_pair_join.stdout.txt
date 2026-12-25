@@ -1,1 +1,0 @@
-COMPLETE_ALGEBRAIC_SCAN pair_outputs=8191 hits=0 setup_s=0.365077 query_s=0.381406 rss=2998272
