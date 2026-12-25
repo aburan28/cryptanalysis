@@ -1,0 +1,49 @@
+{
+  "experiment-seeds/v1": {
+    "study": "cyclic_1lp_vs_precomputed_rho_20261221",
+    "created": "2026-12-25T14:16:00Z",
+    "frozen_before_outcomes": true,
+    "protocol": "research/cyclic_1lp_vs_precomputed_rho_20261221/PROTOCOL.md",
+    "prng": {
+      "name": "splitmix64",
+      "version": "1",
+      "width_bits": 64,
+      "encoding": "big-endian first 8 bytes of the SHA-256 digest"
+    },
+    "root": "7b4e91c3a8d205f6e1c4b9a027d38e5f1a6c904b2d7e3f8a5c1b0e9d4f2a6c31",
+    "derivation": "Every logical child stream is seeded by the first 8 big-endian bytes of SHA256(\"<stream-name>\" || root || \"|\" || \"<cell>\" || \"|\" || \"<replicate>\") with <cell> and <replicate> in ASCII. Scheduling order, worker identity, and machine count never enter a seed.",
+    "streams": {
+      "curve": "SHA256(\"curve\" || root || \"|b<bits>-<family>|0\") -> deterministic search for prime p (b-bit, p == 1 mod 12), prime-order curve E(F_p), and generator G",
+      "factor_base": "SHA256(\"factor_base\" || root || \"|b<bits>-<family>-<arm>|0\") -> pseudo-random abscissa draw order for orbit factor base",
+      "targets": "SHA256(\"targets\" || root || \"|b<bits>-<family>|<target_idx>\") -> withheld evaluator-custody scalar d_i in [2, N-2] defining Q_i = [d_i]G (coordinate-only to solvers)",
+      "relation_sweep": "SHA256(\"relation_sweep\" || root || \"|b<bits>-<family>-<arm>|0\") -> relation collection random multipliers and sweep offsets",
+      "descent": "SHA256(\"descent\" || root || \"|b<bits>-<family>-<arm>|<target_idx>\") -> coordinate-only target descent randomizers",
+      "rho_cold": "SHA256(\"rho_cold\" || root || \"|b<bits>-<family>|<target_idx>\") -> cold automorphism-aware Pollard rho walk seed",
+      "rho_precomp_offline": "SHA256(\"rho_precomp_offline\" || root || \"|b<bits>-<family>|0\") -> equal-memory Bernstein-Lange precomputation walk seed",
+      "rho_precomp_online": "SHA256(\"rho_precomp_online\" || root || \"|b<bits>-<family>|<target_idx>\") -> online restart seed for target_idx",
+      "bootstrap": "SHA256(\"bootstrap\" || root || \"|b<bits>-<metric>|0\") -> deterministic cluster-bootstrap resampling stream (2000 resamples)"
+    },
+    "ladder": {
+      "bits": [12, 14, 16, 18, 20],
+      "families": ["generic", "j1728", "j0"],
+      "targets_per_curve": 10,
+      "amortization_K": [1, 10, 100, 1000],
+      "arms": ["B0", "C1_cyc", "R_cold", "R_precomp"],
+      "bootstrap_resamples": 2000
+    },
+    "hyperparameters": {
+      "sweep_block": 64,
+      "b0_m_scale": 1.5,
+      "b0_m_min": 12,
+      "b0_m_max": 512,
+      "c1_alpha": 0.50,
+      "c1_m_min": 8,
+      "extra_relations": 6,
+      "rho_buckets": 32,
+      "fop_weights": { "M": 1.0, "S": 0.8, "A": 0.1, "I": 10.0 }
+    },
+    "custody": {
+      "target_scalars": "Derived from the targets stream and withheld from all solver entry points; solvers receive only (E, G, Q_i) coordinates and verify [l_Q]G == Q_i."
+    }
+  }
+}
