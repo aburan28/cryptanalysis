@@ -105,6 +105,87 @@ pub(crate) fn add_linear_map(solver: &mut Solver, input: u32, output: u32, rows:
     }
 }
 
+/// Quadratic ANF of `u^4*u^8` in the same normal-coordinate source bits.
+/// The coefficients depend only on the published field and basis conversion,
+/// so one table is shared by all five projected leaves in a circuit.
+pub struct CorrelatedFrobeniusProduct {
+    diagonal: Vec<BigUint>,
+    pairs: Vec<(usize, usize, BigUint)>,
+}
+
+impl CorrelatedFrobeniusProduct {
+    pub fn new(conversion: &[Vec<usize>], irr: &IrreduciblePoly) -> Result<Self, String> {
+        let n = DEGREE as usize;
+        if irr.degree != DEGREE || conversion.len() != n {
+            return Err("correlated product requires exact ECC2K-130 field rows".into());
+        }
+        let mut basis_bits = vec![BigUint::zero(); n];
+        for (t, row) in conversion.iter().enumerate() {
+            for &i in row {
+                if i >= n {
+                    return Err("normal conversion row index exceeds field degree".into());
+                }
+                basis_bits[i].set_bit(t as u64, true);
+            }
+        }
+        let fourth: Vec<_> = basis_bits
+            .iter()
+            .map(|bits| {
+                let point = F2mElement::from_biguint(bits, DEGREE);
+                point.square(irr).square(irr)
+            })
+            .collect();
+        let eighth: Vec<_> = fourth.iter().map(|point| point.square(irr)).collect();
+        let diagonal = (0..n)
+            .map(|i| fourth[i].mul(&eighth[i], irr).to_biguint())
+            .collect();
+        let mut pairs = Vec::with_capacity(n * (n - 1) / 2);
+        for i in 0..n {
+            for j in i + 1..n {
+                let coefficient = fourth[i]
+                    .mul(&eighth[j], irr)
+                    .add(&fourth[j].mul(&eighth[i], irr))
+                    .to_biguint();
+                pairs.push((i, j, coefficient));
+            }
+        }
+        Ok(Self { diagonal, pairs })
+    }
+
+    pub fn pair_count(&self) -> usize {
+        self.pairs.len()
+    }
+
+    /// Enforce `output=u^4*u^8` for normal-coordinate bits `normal..normal+131`.
+    pub fn add(&self, solver: &mut Solver, normal: u32, output: u32) {
+        let mut parity: Vec<Vec<u32>> = (0..DEGREE).map(|t| vec![output + t]).collect();
+        for (i, coefficient) in self.diagonal.iter().enumerate() {
+            for (t, row) in parity.iter_mut().enumerate() {
+                if coefficient.bit(t as u64) {
+                    row.push(normal + i as u32);
+                }
+            }
+        }
+        for (i, j, coefficient) in &self.pairs {
+            let and = *solver.add_vars(1).start();
+            let a = (normal + *i as u32) as i32;
+            let b = (normal + *j as u32) as i32;
+            let q = and as i32;
+            solver.add_clause(vec![-q, a]);
+            solver.add_clause(vec![-q, b]);
+            solver.add_clause(vec![q, -a, -b]);
+            for (t, row) in parity.iter_mut().enumerate() {
+                if coefficient.bit(t as u64) {
+                    row.push(and);
+                }
+            }
+        }
+        for row in parity {
+            solver.add_xor(&row, false);
+        }
+    }
+}
+
 /// Constrain a field product to its output, or to one, using exact 131-bit
 /// polynomial reduction and a Tseitin AND for every coefficient product.
 pub(crate) fn add_product(

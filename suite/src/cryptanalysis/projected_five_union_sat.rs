@@ -18,11 +18,11 @@ use crate::cryptanalysis::projected_five_sat::{
     add_fixed_target_s3_with_product, add_variable_s3_with_product,
 };
 use crate::cryptanalysis::projected_s3_sat::{
-    add_side_with_product, allocate_field, conversion_rows, model_field, Side,
+    add_side_with_source_product, allocate_field, conversion_rows, model_field, Side,
 };
 use crate::cryptanalysis::projected_weight_sat::{
     add_linear_map, add_product, add_product_karatsuba, add_product_karatsuba128,
-    add_product_karatsuba32, frobenius_rows, ProductAdder,
+    add_product_karatsuba32, frobenius_rows, CorrelatedFrobeniusProduct, ProductAdder,
 };
 use crate::cryptanalysis::sat::{SolveResult, Solver};
 
@@ -243,9 +243,10 @@ fn add_union_side(
     max_weight: usize,
     allow_adjacent: bool,
     product_adder: ProductAdder,
+    correlated_source: Option<&CorrelatedFrobeniusProduct>,
 ) -> UnionSide {
     let irr = &curve.curve.irreducible;
-    let source = add_side_with_product(
+    let source = add_side_with_source_product(
         solver,
         irr,
         conversion,
@@ -254,6 +255,7 @@ fn add_union_side(
         f16,
         max_weight,
         product_adder,
+        correlated_source,
     );
     if !allow_adjacent {
         return UnionSide {
@@ -391,6 +393,26 @@ pub fn encode_projected_five_union_s3_masked_karatsuba128(
     )
 }
 
+/// Same masked five-S3 circuit, with only `u^4*u^8` on each projected
+/// source replaced by its exact quadratic normal-coordinate ANF.
+pub fn encode_projected_five_union_s3_correlated_source(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+    adjacent_mask: [bool; 5],
+) -> Result<ProjectedFiveUnionEncoding, String> {
+    encode_projected_five_union_s3_masked_with_source(
+        curve,
+        target,
+        max_weight,
+        adjacent_mask,
+        add_product_karatsuba128,
+        0,
+        false,
+        true,
+    )
+}
+
 /// Experimental decomposition where exact group-root theory replaces the
 /// first S3 circuit. The other three S3 links remain encoded.
 pub fn encode_projected_five_union_s3_lazy_first_bridge(
@@ -456,6 +478,28 @@ fn encode_projected_five_union_s3_masked_with_product(
     lazy_prefix: usize,
     lazy_target: bool,
 ) -> Result<ProjectedFiveUnionEncoding, String> {
+    encode_projected_five_union_s3_masked_with_source(
+        curve,
+        target,
+        max_weight,
+        adjacent_mask,
+        product_adder,
+        lazy_prefix,
+        lazy_target,
+        false,
+    )
+}
+
+fn encode_projected_five_union_s3_masked_with_source(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+    adjacent_mask: [bool; 5],
+    product_adder: ProductAdder,
+    lazy_prefix: usize,
+    lazy_target: bool,
+    correlated_source: bool,
+) -> Result<ProjectedFiveUnionEncoding, String> {
     if curve.n != DEGREE
         || curve.a != 0
         || curve.cofactor != BigUint::from(4u8)
@@ -474,6 +518,11 @@ fn encode_projected_five_union_s3_masked_with_product(
     }
     let irr = &curve.curve.irreducible;
     let conversion = conversion_rows()?;
+    let correlated_rows = if correlated_source {
+        Some(CorrelatedFrobeniusProduct::new(&conversion, irr)?)
+    } else {
+        None
+    };
     let f4 = frobenius_rows(irr, 2);
     let f8 = frobenius_rows(irr, 3);
     let f16 = frobenius_rows(irr, 4);
@@ -491,6 +540,7 @@ fn encode_projected_five_union_s3_masked_with_product(
             max_weight,
             adjacent_mask[i],
             product_adder,
+            correlated_rows.as_ref(),
         )
     });
     let bridges: [u32; 3] = std::array::from_fn(|_| allocate_field(&mut solver));
@@ -1428,6 +1478,7 @@ mod tests {
             128 => {
                 encode_projected_five_union_s3_masked_karatsuba128(&kc, &target, 5, adjacent_mask)
             }
+            134 => encode_projected_five_union_s3_correlated_source(&kc, &target, 5, adjacent_mask),
             129 => encode_projected_five_union_s3_lazy_first_bridge(&kc, &target, 5, adjacent_mask),
             130 => encode_projected_five_union_s3_lazy_three_leaf_bridge(
                 &kc,
@@ -1537,6 +1588,12 @@ mod tests {
                 adjacent_mask,
             ),
             128 => encode_projected_five_union_s3_masked_karatsuba128(
+                &kc,
+                &wrong_target,
+                5,
+                adjacent_mask,
+            ),
+            134 => encode_projected_five_union_s3_correlated_source(
                 &kc,
                 &wrong_target,
                 5,
@@ -1653,6 +1710,57 @@ mod tests {
     #[test]
     fn exact_union_five_s3_two_arm_karatsuba128_mixed_xor_fixed_witness_replays() {
         fixed_witness_control(true, [false, true, false, true, false], 128);
+    }
+
+    #[test]
+    fn exact_union_five_s3_correlated_source_fixed_witness_replays() {
+        let kc = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let rows =
+            CorrelatedFrobeniusProduct::new(&conversion_rows().unwrap(), &kc.curve.irreducible)
+                .unwrap();
+        assert_eq!(rows.pair_count(), 8_515);
+        for (seed, mutate) in [
+            (0u32, false),
+            (1, false),
+            (3, false),
+            (31, false),
+            (31, true),
+        ] {
+            let mut solver = Solver::new(0);
+            let normal = allocate_field(&mut solver);
+            let output = allocate_field(&mut solver);
+            rows.add(&mut solver, normal, output);
+            let seed = BigUint::from(seed);
+            for t in 0..DEGREE {
+                let var = (normal + t) as i32;
+                solver.add_clause(vec![if seed.bit(t as u64) { var } else { -var }]);
+            }
+            let u = basis.from_coordinates(&seed).unwrap();
+            let u4 = u
+                .square(&kc.curve.irreducible)
+                .square(&kc.curve.irreducible);
+            let u8 = u4.square(&kc.curve.irreducible);
+            let mut expected = u4.mul(&u8, &kc.curve.irreducible).to_biguint();
+            if mutate {
+                expected.set_bit(0, !expected.bit(0));
+            }
+            fix_field(
+                &mut solver,
+                output,
+                &F2mElement::from_biguint(&expected, DEGREE),
+            );
+            assert_eq!(
+                solver.solve(),
+                if mutate {
+                    SolveResult::Unsat
+                } else {
+                    SolveResult::Sat
+                },
+                "correlated product seed={seed} mutate={mutate}"
+            );
+        }
+        fixed_witness_control(true, [false, true, false, true, false], 134);
     }
 
     #[test]

@@ -9,7 +9,8 @@ use crate::binary_ecc::{BinaryPoint, F2mElement, IrreduciblePoly};
 use crate::cryptanalysis::ecc2k130_index_calculus::{CheckpointBasis, DEGREE};
 use crate::cryptanalysis::koblitz_index_calculus::{points_with_x, KoblitzCurve};
 use crate::cryptanalysis::projected_weight_sat::{
-    add_at_most, add_linear_map, add_product, frobenius_rows, ProductAdder,
+    add_at_most, add_linear_map, add_product, frobenius_rows, CorrelatedFrobeniusProduct,
+    ProductAdder,
 };
 use crate::cryptanalysis::sat::{SolveResult, Solver};
 
@@ -105,6 +106,30 @@ pub(crate) fn add_side_with_product(
     max_weight: usize,
     product_adder: ProductAdder,
 ) -> Side {
+    add_side_with_source_product(
+        solver,
+        irr,
+        conversion,
+        f4,
+        f8,
+        f16,
+        max_weight,
+        product_adder,
+        None,
+    )
+}
+
+pub(crate) fn add_side_with_source_product(
+    solver: &mut Solver,
+    irr: &IrreduciblePoly,
+    conversion: &[Vec<usize>],
+    f4: &[Vec<usize>],
+    f8: &[Vec<usize>],
+    f16: &[Vec<usize>],
+    max_weight: usize,
+    product_adder: ProductAdder,
+    correlated_source: Option<&CorrelatedFrobeniusProduct>,
+) -> Side {
     let normal = allocate_field(solver);
     let u = allocate_field(solver);
     let u4 = allocate_field(solver);
@@ -116,7 +141,11 @@ pub(crate) fn add_side_with_product(
     add_linear_map(solver, normal, u, conversion);
     add_linear_map(solver, u, u4, f4);
     add_linear_map(solver, u, u8, f8);
-    product_adder(solver, u4, u8, Some(product), false, irr);
+    if let Some(correlated) = correlated_source {
+        correlated.add(solver, normal, product);
+    } else {
+        product_adder(solver, u4, u8, Some(product), false, irr);
+    }
     for t in 0..DEGREE {
         solver.add_xor(&[denominator + t, product + t, u4 + t], false);
     }
