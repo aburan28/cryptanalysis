@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Screen a linear-cost Cauchy-Binet second moment of six-point Riemann-Roch minors as a prime-field ECDLP decomposition selector: exact census found zero useful flags, false negatives and positives; 64 family-disjoint coordinate-only cold logs recovered by plain and negation rho, with GCS evidence and a persistent failure-term ledger (Codex, 2026-12-24, branch codex/prime-m6-gram-moment-20261224, PR #3437) [pcc:unverified]
 - [x] Screen multiplication-by-two factor-base hit relations for cold single-target prime-field ECDLP, with exact support bounds, a minimal charged yield harness, held-out rho controls, and a negative-results ledger (Codex, started and completed 2026-12-24, branch codex/prime-doubling-orbit-hit-20261224, PR #3436). Scoped negative: exact `Omega(r/B)=Omega(r^(2/3))` direct-hit work at `B=Theta(r^(1/3))`; both family-disjoint toy logs recovered cold, slower than matched rho. [pcc:unverified]
 - [ ] Screen growing-depth fixed-slope secant trees for cold prime-field ECDLP (Codex, started 2026-12-24, branch codex/prime-secant-tree-depth-20261224, PR #3435)
 - [x] Screen power-permutation x=t^d factor bases for ordinary prime-field six-summand decomposition with a minimal cold cost/yield harness and matched held-out rho controls; scoped negative for independent tuple sampling, with exact Omega(r^(4/3)) primitive-field-operation failure term (Codex, started 2026-12-24 UTC, completed 2026-12-24T21:25:43Z, branch codex/prime-m6-power-param-20261224, PR #3433; Conductor cryptanalysis T-657).
