@@ -1,0 +1,58 @@
+name: Sparse regularity two
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'suite/research/multiset_sparse_two_20261214/**'
+permissions:
+  contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  blocks:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: suite/research/multiset_sparse_two_20261214
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            suite/research/multiset_reg_two_20261214
+            suite/research/multiset_quad_only_20261214
+            suite/research/multiset_cubic_width_20261214
+            suite/research/multiset_seven_four_20261214
+            suite/research/multiset_seven_five_20261214
+            suite/research/multiset_seven_cuts_20261214
+            suite/research/multiset_sparse_two_20261214
+            suite/research/multiset_grid_generators_20261214
+            suite/research/multiset_grid_degree_20261214
+            suite/research/multiset_ambient_20261214
+            suite/research/s4_powergrid_20261213
+            suite/research/s4_homogeneous_20261213
+      - run: ./replay.sh
+  implications:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: suite/research/multiset_sparse_two_20261214
+      - name: Check the pinned Lean implications
+        working-directory: suite/research/multiset_sparse_two_20261214
+        shell: bash
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" SparseTwo.lean | tee "$RUNNER_TEMP/axioms"
+          diff -u lean-axioms.txt "$RUNNER_TEMP/axioms"

@@ -1,0 +1,28 @@
+{
+  "experiment-seeds/v1": {
+    "study": "prime_field_graeffe_filter_20261220",
+    "created": "2026-12-20T23:55:00Z",
+    "frozen_before_outcomes": true,
+    "prng": {
+      "name": "splitmix64",
+      "version": "1",
+      "note": "64-bit splitmix64 seeded from deterministic domain-separated u64 constants per (instance, m, t, stream, seed_set)"
+    },
+    "root": "7c4f2a91e83b6d05c1a8f4029e73b56d4a08e1f9c27b35d6a4901e82f5c37b14",
+    "seed_sets": [0, 1],
+    "panel": {
+      "m": [3, 4],
+      "t": [4, 5, 6],
+      "ratios": [
+        {"name": "ratio_1_20", "sat": 20, "unsat_generic": 300, "unsat_one_violator": 100},
+        {"name": "ratio_1_200", "sat": 10, "unsat_generic": 1500, "unsat_one_violator": 500}
+      ],
+      "sat_repeated_per_cell": 20
+    },
+    "instances": [
+      {"id": "K1", "kind": "kummer", "p": 12289, "a": 3, "b": 9, "r": 12143},
+      {"id": "K3", "kind": "kummer", "p": 40961, "a": 3, "b": 39, "r": 40699},
+      {"id": "D1", "kind": "dickson", "p": 8191, "a": 3, "b": 2, "r": 8219}
+    ]
+  }
+}

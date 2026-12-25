@@ -1,0 +1,63 @@
+{
+  "experiment": "SAME-FIELD-FP-PRYM-GLUING-20261222",
+  "n_solves_per_cell": 6,
+  "rho_batch_width_w": 16,
+  "sieve_batch_width": 128,
+  "inv_weight": 30,
+  "pure_ic_max_fb_ratio": 0.45,
+  "arms": [
+    "hlp_g2_prym",
+    "ciani_g3_diem",
+    "ec_m5_ic",
+    "cyclefree_pollard_rho"
+  ],
+  "seeds": {
+    "stream_a_secrets": 2026122251,
+    "stream_a_solver": 2026122252,
+    "stream_aa_secrets": 2026122253,
+    "stream_aa_solver": 2026122254,
+    "symmetry_panel": 2026122255
+  },
+  "curves": [
+    {
+      "label": "c13",
+      "bits": 13,
+      "p": 8191,
+      "ciani_q3": {"a": 1, "b": 1, "c": 1, "d": 4, "e": 15, "f": 3, "s0": 7402},
+      "target_e": {"a": 7519, "b": 2304, "j": 5845, "order": 8182, "cofactor": 2, "r": 4091, "trace": 10, "gx": 4204, "gy": 1132},
+      "hlp_c2": {"x0": 60, "lambda": 1, "aux_a": 7416, "aux_b": 777, "aux_j": 2328, "aux_order": 8100, "aux_lpf": 5},
+      "fb_k": 26,
+      "rho_dp_bits": 3
+    },
+    {
+      "label": "c15",
+      "bits": 15,
+      "p": 32771,
+      "ciani_q3": {"a": 1, "b": 1, "c": 1, "d": 1, "e": 22, "f": 3, "s0": 29990},
+      "target_e": {"a": 19666, "b": 11710, "j": 15108, "order": 32986, "cofactor": 2, "r": 16493, "trace": -214, "gx": 455, "gy": 12758},
+      "hlp_c2": {"x0": 63, "lambda": 1, "aux_a": 4370, "aux_b": 175, "aux_j": 7463, "aux_order": 32768, "aux_lpf": 2},
+      "fb_k": 51,
+      "rho_dp_bits": 4
+    },
+    {
+      "label": "c17",
+      "bits": 17,
+      "p": 131071,
+      "ciani_q3": {"a": 1, "b": 1, "c": 1, "d": 4, "e": 12, "f": 3, "s0": 82255},
+      "target_e": {"a": 130639, "b": 2816, "j": 60245, "order": 131126, "cofactor": 2, "r": 65563, "trace": -54, "gx": 65554, "gy": 12286},
+      "hlp_c2": {"x0": 11, "lambda": 1, "aux_a": 109519, "aux_b": 13567, "aux_j": 111783, "aux_order": 131250, "aux_lpf": 7},
+      "fb_k": 102,
+      "rho_dp_bits": 5
+    },
+    {
+      "label": "c19",
+      "bits": 19,
+      "p": 524287,
+      "ciani_q3": {"a": 1, "b": 1, "c": 1, "d": 3, "e": 33, "f": 5, "s0": 51836},
+      "target_e": {"a": 520399, "b": 474239, "j": 504465, "order": 524386, "cofactor": 2, "r": 262193, "trace": -98, "gx": 436522, "gy": 505480},
+      "hlp_c2": {"x0": 164, "lambda": 1, "aux_a": 507647, "aux_b": 471105, "aux_j": 318754, "aux_order": 523908, "aux_lpf": 11},
+      "fb_k": 205,
+      "rho_dp_bits": 5
+    }
+  ]
+}

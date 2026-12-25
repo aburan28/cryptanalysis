@@ -1,0 +1,9 @@
+  three-point    g=2   failed: unsupported: no admissible exponent b for this m
+  three-point    g=3   failed: budget exhausted: no three-point instance with a subgroup in range
+  three-point    g=4   failed: unsupported: no admissible exponent b for this m
+Sweep: 3 cell(s) run, 0 verified, 0 skipped, 3 failed in 1.4s; all verified: false
+Report saved: final-three.json
+
+real	0m1.504s
+user	0m1.397s
+sys	0m0.337s

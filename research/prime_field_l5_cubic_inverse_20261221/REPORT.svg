@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#222} .t{font-size:11.5px;font-weight:bold} .a{font-size:10px;fill:#444} .l{font-size:9.2px}</style>
+
+<!-- Left Panel: Centered Gowers U^3 z-score z_{U3} vs beta -->
+<text x="227" y="24" text-anchor="middle" class="t">Centered Gowers U^3 z-score z_U3 vs beta</text>
+<line x1="70" y1="55" x2="70" y2="270" stroke="#333"/>
+<line x1="70" y1="270" x2="385" y2="270" stroke="#333"/>
+
+<!-- X ticks (beta) -->
+<line x1="80.0" y1="270" x2="80.0" y2="275" stroke="#333"/>
+<text x="80.0" y="287" text-anchor="middle" class="a">0.35</text>
+<line x1="178.3" y1="270" x2="178.3" y2="275" stroke="#333"/>
+<text x="178.3" y="287" text-anchor="middle" class="a">0.45</text>
+<line x1="276.7" y1="270" x2="276.7" y2="275" stroke="#333"/>
+<text x="276.7" y="287" text-anchor="middle" class="a">0.55</text>
+<line x1="375.0" y1="270" x2="375.0" y2="275" stroke="#333"/>
+<text x="375.0" y="287" text-anchor="middle" class="a">0.65</text>
+<text x="227" y="308" text-anchor="middle" class="a">Factor-base exponent beta (x &lt; floor(p^beta))</text>
+
+<!-- Y grid & ticks (z in [-5, 55]) -->
+<line x1="65" y1="252.1" x2="70" y2="252.1" stroke="#333"/>
+<line x1="70" y1="252.1" x2="385" y2="252.1" stroke="#ddd"/>
+<text x="61" y="255.1" text-anchor="end" class="a">0</text>
+<line x1="65" y1="216.3" x2="70" y2="216.3" stroke="#333"/>
+<line x1="70" y1="216.3" x2="385" y2="216.3" stroke="#999" stroke-dasharray="4,3"/>
+<text x="61" y="219.3" text-anchor="end" class="a">10</text>
+<line x1="65" y1="180.4" x2="70" y2="180.4" stroke="#333"/>
+<line x1="70" y1="180.4" x2="385" y2="180.4" stroke="#eee"/>
+<text x="61" y="183.4" text-anchor="end" class="a">20</text>
+<line x1="65" y1="144.6" x2="70" y2="144.6" stroke="#333"/>
+<line x1="70" y1="144.6" x2="385" y2="144.6" stroke="#eee"/>
+<text x="61" y="147.6" text-anchor="end" class="a">30</text>
+<line x1="65" y1="108.8" x2="70" y2="108.8" stroke="#333"/>
+<line x1="70" y1="108.8" x2="385" y2="108.8" stroke="#eee"/>
+<text x="61" y="111.8" text-anchor="end" class="a">40</text>
+<line x1="65" y1="72.9" x2="70" y2="72.9" stroke="#333"/>
+<line x1="70" y1="72.9" x2="385" y2="72.9" stroke="#eee"/>
+<text x="61" y="75.9" text-anchor="end" class="a">50</text>
+
+<!-- +-3 null band & birthday line beta=0.50 -->
+<rect x="70" y="241.3" width="315" height="21.5" fill="#e2e8f0" fill-opacity="0.55"/>
+<line x1="227.5" y1="55" x2="227.5" y2="270" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="224" y="67" text-anchor="end" class="l" fill="#64748b">beta=0.50</text>
+<text x="382" y="212" text-anchor="end" class="l" fill="#64748b">P1 bar (z=10)</text>
+
+<!-- Planted A_quad z_U3 (dashed/bold warm colors) -->
+<polyline points="80.0,254.3 178.3,250.6 276.7,244.8 375.0,184.9" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/>
+<circle cx="80.0" cy="254.3" r="2.6" fill="#dc2626"/>
+<circle cx="178.3" cy="250.6" r="2.6" fill="#dc2626"/>
+<circle cx="276.7" cy="244.8" r="2.6" fill="#dc2626"/>
+<circle cx="375.0" cy="184.9" r="2.6" fill="#dc2626"/>
+
+<polyline points="80.0,242.7 178.3,252.3 276.7,238.9 375.0,60.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2"/>
+<circle cx="80.0" cy="242.7" r="2.6" fill="#ea580c"/>
+<circle cx="178.3" cy="252.3" r="2.6" fill="#ea580c"/>
+<circle cx="276.7" cy="238.9" r="2.6" fill="#ea580c"/>
+<circle cx="375.0" cy="60.0" r="2.6" fill="#ea580c"/>
+
+<polyline points="80.0,253.1 178.3,245.5 276.7,248.1 375.0,166.7" fill="none" stroke="#9333ea" stroke-width="1.8" stroke-dasharray="4,2"/>
+<circle cx="80.0" cy="253.1" r="2.6" fill="#9333ea"/>
+<circle cx="178.3" cy="245.5" r="2.6" fill="#9333ea"/>
+<circle cx="276.7" cy="248.1" r="2.6" fill="#9333ea"/>
+<circle cx="375.0" cy="166.7" r="2.6" fill="#9333ea"/>
+
+<!-- Real F_beta z_U3 (solid cool colors, all inside |z|<2.09) -->
+<polyline points="80.0,249.3 178.3,256.1 276.7,259.5 375.0,252.8" fill="none" stroke="#2563eb" stroke-width="1.9"/>
+<circle cx="80.0" cy="249.3" r="2.5" fill="#2563eb"/>
+<circle cx="178.3" cy="256.1" r="2.5" fill="#2563eb"/>
+<circle cx="276.7" cy="259.5" r="2.5" fill="#2563eb"/>
+<circle cx="375.0" cy="252.8" r="2.5" fill="#2563eb"/>
+
+<polyline points="80.0,254.4 178.3,252.4 276.7,258.5 375.0,245.8" fill="none" stroke="#0f766e" stroke-width="1.9"/>
+<circle cx="80.0" cy="254.4" r="2.5" fill="#0f766e"/>
+<circle cx="178.3" cy="252.4" r="2.5" fill="#0f766e"/>
+<circle cx="276.7" cy="258.5" r="2.5" fill="#0f766e"/>
+<circle cx="375.0" cy="245.8" r="2.5" fill="#0f766e"/>
+
+<polyline points="80.0,254.7 178.3,248.5 276.7,251.1 375.0,253.0" fill="none" stroke="#1e293b" stroke-width="1.9"/>
+<circle cx="80.0" cy="254.7" r="2.5" fill="#1e293b"/>
+<circle cx="178.3" cy="248.5" r="2.5" fill="#1e293b"/>
+<circle cx="276.7" cy="251.1" r="2.5" fill="#1e293b"/>
+<circle cx="375.0" cy="253.0" r="2.5" fill="#1e293b"/>
+
+<rect x="76" y="76" width="144" height="96" fill="#fff" fill-opacity="0.93" stroke="#ddd"/>
+<line x1="82" y1="89" x2="97" y2="89" stroke="#2563eb" stroke-width="2"/><text x="102" y="92" class="l">Real F_beta p=1009</text>
+<line x1="82" y1="103" x2="97" y2="103" stroke="#0f766e" stroke-width="2"/><text x="102" y="106" class="l">Real F_beta p=2017</text>
+<line x1="82" y1="117" x2="97" y2="117" stroke="#1e293b" stroke-width="2"/><text x="102" y="120" class="l">Real F_beta p=4099</text>
+<line x1="82" y1="131" x2="97" y2="131" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/><text x="102" y="134" class="l">A_quad p=1009</text>
+<line x1="82" y1="145" x2="97" y2="145" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2"/><text x="102" y="148" class="l">A_quad p=2017</text>
+<line x1="82" y1="159" x2="97" y2="159" stroke="#9333ea" stroke-width="1.8" stroke-dasharray="4,2"/><text x="102" y="162" class="l">A_quad p=4099</text>
+
+<!-- Right Panel: U^3 Derivative-Frequency Slope Consensus & S_3 Correlation -->
+<text x="627" y="24" text-anchor="middle" class="t">U^3 Inverse Slope Consensus &amp; S_3 Correlation</text>
+<line x1="470" y1="55" x2="470" y2="270" stroke="#333"/>
+<line x1="470" y1="270" x2="785" y2="270" stroke="#333"/>
+
+<!-- X ticks -->
+<line x1="480.0" y1="270" x2="480.0" y2="275" stroke="#333"/>
+<text x="480.0" y="287" text-anchor="middle" class="a">0.35</text>
+<line x1="578.3" y1="270" x2="578.3" y2="275" stroke="#333"/>
+<text x="578.3" y="287" text-anchor="middle" class="a">0.45</text>
+<line x1="676.7" y1="270" x2="676.7" y2="275" stroke="#333"/>
+<text x="676.7" y="287" text-anchor="middle" class="a">0.55</text>
+<line x1="775.0" y1="270" x2="775.0" y2="275" stroke="#333"/>
+<text x="775.0" y="287" text-anchor="middle" class="a">0.65</text>
+<text x="627" y="308" text-anchor="middle" class="a">Factor-base exponent beta (x &lt; floor(p^beta))</text>
+
+<!-- Y ticks [0.00 .. 0.50] -->
+<line x1="465" y1="270.0" x2="470" y2="270.0" stroke="#333"/>
+<text x="461" y="273.0" text-anchor="end" class="a">0.0</text>
+<line x1="465" y1="250.5" x2="470" y2="250.5" stroke="#333"/>
+<line x1="470" y1="250.5" x2="785" y2="250.5" stroke="#999" stroke-dasharray="4,3"/>
+<text x="461" y="253.5" text-anchor="end" class="a">.05</text>
+<line x1="465" y1="230.9" x2="470" y2="230.9" stroke="#333"/>
+<line x1="470" y1="230.9" x2="785" y2="230.9" stroke="#eee"/>
+<text x="461" y="233.9" text-anchor="end" class="a">0.1</text>
+<line x1="465" y1="191.8" x2="470" y2="191.8" stroke="#333"/>
+<line x1="470" y1="191.8" x2="785" y2="191.8" stroke="#eee"/>
+<text x="461" y="194.8" text-anchor="end" class="a">0.2</text>
+<line x1="465" y1="152.7" x2="470" y2="152.7" stroke="#333"/>
+<line x1="470" y1="152.7" x2="785" y2="152.7" stroke="#eee"/>
+<text x="461" y="155.7" text-anchor="end" class="a">0.3</text>
+<line x1="465" y1="113.6" x2="470" y2="113.6" stroke="#333"/>
+<line x1="470" y1="113.6" x2="785" y2="113.6" stroke="#eee"/>
+<text x="461" y="116.6" text-anchor="end" class="a">0.4</text>
+<line x1="465" y1="74.5" x2="470" y2="74.5" stroke="#333"/>
+<line x1="470" y1="74.5" x2="785" y2="74.5" stroke="#eee"/>
+<text x="461" y="77.5" text-anchor="end" class="a">0.5</text>
+<text x="782" y="246.5" text-anchor="end" class="l" fill="#64748b">S_3 corr cap (0.05)</text>
+
+<!-- Planted A_quad slope consensus -->
+<polyline points="480.0,266.2 578.3,266.2 676.7,238.6 775.0,78.4" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/>
+<circle cx="480.0" cy="266.2" r="2.6" fill="#dc2626"/>
+<circle cx="578.3" cy="266.2" r="2.6" fill="#dc2626"/>
+<circle cx="676.7" cy="238.6" r="2.6" fill="#dc2626"/>
+<circle cx="775.0" cy="78.4" r="2.6" fill="#dc2626"/>
+
+<polyline points="480.0,267.7 578.3,265.4 676.7,211.0 775.0,86.3" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2"/>
+<circle cx="480.0" cy="267.7" r="2.6" fill="#ea580c"/>
+<circle cx="578.3" cy="265.4" r="2.6" fill="#ea580c"/>
+<circle cx="676.7" cy="211.0" r="2.6" fill="#ea580c"/>
+<circle cx="775.0" cy="86.3" r="2.6" fill="#ea580c"/>
+
+<polyline points="480.0,269.0 578.3,268.0 676.7,245.9 775.0,144.2" fill="none" stroke="#9333ea" stroke-width="1.8" stroke-dasharray="4,2"/>
+<circle cx="480.0" cy="269.0" r="2.6" fill="#9333ea"/>
+<circle cx="578.3" cy="268.0" r="2.6" fill="#9333ea"/>
+<circle cx="676.7" cy="245.9" r="2.6" fill="#9333ea"/>
+<circle cx="775.0" cy="144.2" r="2.6" fill="#9333ea"/>
+
+<!-- Real F_beta corr(Phi, 1_{S_3}) -->
+<polyline points="480.0,263.7 578.3,266.4 676.7,270.0 775.0,270.0" fill="none" stroke="#2563eb" stroke-width="1.9"/>
+<circle cx="480.0" cy="263.7" r="2.5" fill="#2563eb"/>
+<circle cx="578.3" cy="266.4" r="2.5" fill="#2563eb"/>
+<circle cx="676.7" cy="270.0" r="2.5" fill="#2563eb"/>
+<circle cx="775.0" cy="270.0" r="2.5" fill="#2563eb"/>
+
+<polyline points="480.0,266.8 578.3,269.5 676.7,270.0 775.0,270.0" fill="none" stroke="#0f766e" stroke-width="1.9"/>
+<circle cx="480.0" cy="266.8" r="2.5" fill="#0f766e"/>
+<circle cx="578.3" cy="269.5" r="2.5" fill="#0f766e"/>
+<circle cx="676.7" cy="270.0" r="2.5" fill="#0f766e"/>
+<circle cx="775.0" cy="270.0" r="2.5" fill="#0f766e"/>
+
+<polyline points="480.0,268.5 578.3,269.5 676.7,270.0 775.0,270.0" fill="none" stroke="#1e293b" stroke-width="1.9"/>
+<circle cx="480.0" cy="268.5" r="2.5" fill="#1e293b"/>
+<circle cx="578.3" cy="269.5" r="2.5" fill="#1e293b"/>
+<circle cx="676.7" cy="270.0" r="2.5" fill="#1e293b"/>
+<circle cx="775.0" cy="270.0" r="2.5" fill="#1e293b"/>
+
+<rect x="478" y="62" width="192" height="80" fill="#fff" fill-opacity="0.93" stroke="#ddd"/>
+<line x1="484" y1="75" x2="499" y2="75" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/><text x="504" y="78" class="l">A_quad slope frac (p=1009)</text>
+<line x1="484" y1="89" x2="499" y2="89" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2"/><text x="504" y="92" class="l">A_quad slope frac (p=2017)</text>
+<line x1="484" y1="103" x2="499" y2="103" stroke="#9333ea" stroke-width="1.8" stroke-dasharray="4,2"/><text x="504" y="106" class="l">A_quad slope frac (p=4099)</text>
+<line x1="484" y1="117" x2="499" y2="117" stroke="#2563eb" stroke-width="2"/><text x="504" y="120" class="l">Real F_beta corr_S3 (p=1009)</text>
+<line x1="484" y1="131" x2="499" y2="131" stroke="#0f766e" stroke-width="2"/><text x="504" y="134" class="l">Real F_beta corr_S3 (p=2017,4099)</text>
+</svg>
