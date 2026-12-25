@@ -1,2 +1,0 @@
-'TraceParity.target_parity' depends on axioms: [propext]
-'TraceParity.preserve_witness' depends on axioms: [propext]
