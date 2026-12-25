@@ -14,10 +14,15 @@ on:
 permissions:
   contents: read
 
-# One run per ref per workflow; a new push supersedes the one in flight.
+# One run per ref per workflow. On a pull request a new push supersedes the one
+# in flight. On main it does NOT: this job takes 15 min to 4 h and main is pushed
+# far more often than that, so cancel-in-progress killed 96 of every 100 runs and
+# the suite went unverified from 2026-10-11 onward. Queueing instead means every
+# main commit eventually gets a verdict; GitHub keeps only the newest run pending,
+# so the queue cannot grow without bound.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:

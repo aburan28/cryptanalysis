@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Restore the `suite` CI verdict and unbreak `suite/`: `cancel-in-progress` on a 15 min-4 h job cancelled 96 of the last 100 main runs, so clippy, `cargo test` and `cargo doc` have produced no verdict on main since 2026-10-11, and under that blind spot `suite/` stopped compiling at HEAD (`examples/ic_affine_pipeline_probe.rs` missing `Calibration::ns_per_fp_mul`, added by 57a7862de) (Claude Code, started 2026-12-12, branch claude/suite-ci-verdict-20261212)
 - [x] Restore N83 opcounts artifact history in CI (Codex, completed 2026-12-12, branch codex/cryptanalysis-n83-opcounts-history-20261212, PR #2722; hosted artifact-history-gate restored all six manifest objects; main-only experiment remains unrun)
 - [x] Build a read-only rho distinguished-point monitoring dashboard (Codex, started 2026-12-11, branch codex/rho-dashboard, PR #2623).
 - [x] Prove exact curve and twist lift moments and check all 15 F127 torus configurations (Codex, 2026-12-11, branch codex/torus-twist-moments, PR #2601 stacked on #2595). Lean checked the moment identities. Rust covered all 125 smooth shifts per configuration and the empty set.
