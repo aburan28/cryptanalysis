@@ -1,0 +1,40 @@
+{
+  "study_id": "ODD-PRIME-GHS-COVER-FLOOR-20261225",
+  "lead_id": "LEAD-TRF-odd-prime-ghs-cover-floor",
+  "hypothesis_id": "H-PEXT-d536a1",
+  "idea_ids": [
+    "IDEA-20261024-7be1c6",
+    "IDEA-20261024-d84f20"
+  ],
+  "master_seed": 20261012,
+  "rng": "SplitMix64",
+  "panel1": {
+    "odd_primes_n": [3, 5, 7, 11],
+    "char2_n7_l_values": [1, 2, 3],
+    "regression_fields": [
+      {"q": 3, "n": 3},
+      {"q": 5, "n": 3},
+      {"q": 7, "n": 3},
+      {"q": 3, "n": 5}
+    ]
+  },
+  "panel2": {
+    "n": 7,
+    "exhaustive_q": [3, 5, 7, 11],
+    "stratified_q11_sample_count": 50000,
+    "stratified_q11_seed": 2026122511,
+    "q3_strata_k": 24,
+    "q3_strata_seed_tag": 3077
+  },
+  "panel3": {
+    "n5_volcano_q": [3, 5, 7, 11],
+    "n7_volcano_q": [3, 5, 7],
+    "live_walk_q": [3, 5],
+    "live_walk_trials_per_q": 200,
+    "live_walk_max_steps": 4096,
+    "live_walk_seed": 2026122503,
+    "crypto_target_q_bits": 37,
+    "crypto_target_n": 7,
+    "crypto_group_bits": 259
+  }
+}
