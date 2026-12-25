@@ -67,6 +67,46 @@ Public linear redundancy on either route retains the consistency
 distinguisher below. A new construction would need a new security argument
 for its transport and recovery, not just a different curve encoding.
 
+### Full-transcript detector contract
+
+Fix the honest output alphabet before testing a subversion. In a signature-only
+API, one call returns canonical `(r,s)` bytes. In our owner-known-key type-1
+test, the detector gets the signing key and embedded subversion key, chooses
+messages, and, in the strong reset game, forks a saved state. Define its
+observation to include the exact response bytes and any auxiliary field;
+add trial count or timing
+only when the stated game exposes them. For any projection `pi` of that
+observation, `TV(full honest, full subverted) >= TV(pi honest, pi subverted)`.
+Thus a small `r`-marginal difference cannot certify full-output stealth
+`[pcc:unverified]`.
+
+In the frozen evaluator, each signature record contains only `r,s`, while
+`ephemeral_public` is a separate top-level artifact field read by the
+decoder. If that field were sent by a signer whose honest interface returns
+only a signature, a one-query syntax/length test would distinguish perfectly.
+If a host protocol already has an auxiliary point field, its *honest cover
+law* must be fixed instead. Under the frozen uniform-representative cover,
+the raw X25519 Elligator arm's subgroup detector scored `512/512` against
+`62/512` for cover, an observed advantage of `0.8789` on those samples.
+Torsion mixing removed this one observed detector, not the obligation to
+compare the full auxiliary-field law `[pcc:unverified]`.
+
+If candidate count is observable and honest signing uses one valid candidate,
+the rejection selector's `Geom(a)` law gives exact one-query TV `1-a` by the
+test `count > 1`. Fixed `L>1` work changes this count law to a point mass at
+`L`, whose TV from the one-candidate reference is one; it only removes
+variance. Wall-clock timing with noise needs measured distributions rather
+than that exact count result `[pcc:unverified]`.
+
+Saved-state behavior depends on when an auxiliary ephemeral is sampled. In an
+augmented host where honest cover `E` is fresh on each call, but the
+subverted signer caches one `E` across calls, fork a snapshot after the cache
+is populated and compare the next two `E` outputs. Equality has probability
+one in the cached arm and `kappa_E=sum_e Pr[E=e]^2` in the fresh-cover arm,
+giving detector advantage `1-kappa_E`. If both arms cache `E` in the saved
+state, this particular test has no advantage. The lifecycle and cover law
+must therefore be part of any reset claim `[pcc:unverified]`.
+
 Raw Elligator2 representatives confined to `[0,(p-1)/2]` for
 `p=2^255-19` are readily distinguishable from uniform 256-bit strings. Their
 support has `2^254-9` values, so the exact total variation distance is
@@ -167,7 +207,21 @@ subgroup order `n`. The resulting bound is below `6.24e-72` for
 `q=150, b=2`, and below `4.65e-69` for `q=1024, b=4`, on either tested curve.
 This is a proof-only, model-conditional upper bound
 `[pcc:unverified]`; it does not cover a fixed HMAC, an emitted `E`, retries
-visible in timing, adaptively varying messages, or deterministic honest nonces.
+visible in timing, or deterministic honest nonces.
+
+The same collision argument extends to an owner-known-key detector choosing
+each next message from the signatures already observed. For every message
+`m`, independently sampled valid nonces give a candidate law `P_m` with
+`max_r P_m(r) <= 4/(n-9)`. In a lazy-sampled random-function selector, every
+previously unseen `r` gets a fresh independent acceptance coin. Until any
+candidate `r` repeats across *all* calls, the interactive chosen-message
+signature transcript is identical to honest randomized signing. Each later
+candidate has conditional collision probability at most `4/(n-9)` against
+any one earlier candidate; the fresh-coin candidate count still has the
+negative-binomial factorial moment above. Thus the same displayed bound
+holds with `kappa` replaced by `4/(n-9)` for `q` adaptive calls. This is a
+proof-only ideal game with fresh independent nonce coins, no emitted `E` or
+timing, and no reset of the nonce generator `[pcc:unverified]`.
 
 | Frozen arm | Valid signatures | Candidates | Rank | Reverse + 10 erasures | Wrong master |
 | --- | ---: | ---: | ---: | --- | --- |
