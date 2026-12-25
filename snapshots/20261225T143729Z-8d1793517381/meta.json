@@ -1,0 +1,23 @@
+{
+  "repo": "cryptanalysis",
+  "origin": "https://github.com/aburan28/cryptanalysis",
+  "branch": "research/klepto-asa-20261225",
+  "branch_key": "research__klepto-asa-20261225",
+  "head": "8d17935173815f0055349ffd28addc7d3b8888bc",
+  "upstream": "origin/research/klepto-asa-20261225",
+  "unpushed_commits": 0,
+  "worktree": "/Users/adamburan/.codex/worktrees/klepto-asa/cryptanalysis",
+  "host": "Adams-MacBook-Pro-4.local",
+  "user": "adamburan",
+  "created_utc": "20261225T143729Z",
+  "stamp": "20261225T143729Z-8d1793517381",
+  "session": "",
+  "transport": "git",
+  "checkpoint_uri": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__klepto-asa-20261225:snapshots/20261225T143729Z-8d1793517381/",
+  "restore": "CHECKPOINT_TRANSPORT=git CHECKPOINT_GIT_REMOTE=origin scripts/checkpoint.sh restore git:cryptanalysis/research__klepto-asa-20261225/20261225T143729Z-8d1793517381",
+  "share": "git+https://github.com/aburan28/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__klepto-asa-20261225:snapshots/20261225T143729Z-8d1793517381/",
+  "git": {
+    "remote": "https://github.com/aburan28/cryptanalysis",
+    "ref": "refs/heads/checkpoints/cryptanalysis/research__klepto-asa-20261225"
+  }
+}
