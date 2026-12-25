@@ -1,0 +1,123 @@
+{
+  "branch": "research/negmap-cycle-avoid-20261220",
+  "closed_utc": "2026-12-20T02:26:34+00:00",
+  "commands": [
+    {
+      "argv": [
+        "./suite/target/release/examples/negmap_cycle_avoid",
+        "16",
+        "18",
+        "20",
+        "22"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-20T02:26:21+00:00",
+      "wall_s": 4.946
+    }
+  ],
+  "commit": "d26a16a4e07ea10419a5b23edd22d7ba0eaf847c",
+  "commit_dirty": true,
+  "created_utc": "2026-12-20T02:26:21+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261220-negmap-cycle-avoid"
+  ],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+  },
+  "id": "20261220T0226Z-negmap-cycle-avoid",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4096,
+      "name": "avoid_vs_neg_pooled",
+      "note": "paired neg_ops/avoid_ops geomean, bootstrap95CI; CI includes 1.0 => no significant op change despite ~90% fewer restarts",
+      "reference": 1.0,
+      "reference_kind": "baseline",
+      "spread": [
+        0.9983,
+        1.0109
+      ],
+      "unit": "ratio",
+      "value": 1.0046
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4096,
+      "name": "neg_speedup_pooled",
+      "note": "neg vs base paired geomean (unchanged from PR #3099)",
+      "reference": 1.4142,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.3854
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4096,
+      "name": "avoid_speedup_pooled",
+      "note": "avoid vs base paired geomean",
+      "reference": 1.4142,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.3917
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1024,
+      "name": "restarts_neg_22",
+      "note": "22-bit neg arm restarts",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 431.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1024,
+      "name": "restarts_avoid_22",
+      "note": "22-bit avoid arm restarts (from 431; ~94% cut)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24.0
+    }
+  ],
+  "problem": "kernel:negmap_cycle_avoid",
+  "raw": [
+    {
+      "bytes": 942598,
+      "path": "benchmarks/20261220-negmap-cycle-avoid/data/raw.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/03/034a4bda5cb96bd53985724b356f9e50f2179315a19691ca1bdc5017d3c0330a",
+      "sha256": "034a4bda5cb96bd53985724b356f9e50f2179315a19691ca1bdc5017d3c0330a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "benchmarks/20261220-negmap-cycle-avoid/report.pdf",
+    "png": [],
+    "svg": [
+      "benchmarks/20261220-negmap-cycle-avoid/confirm.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "negmap-cycle-avoid",
+  "status": "measured",
+  "summary": "2/4-step cycle-avoidance cuts negation-rho restarts ~90% (431->24 at 22 bits) but gives NO significant op change: pooled avoid-vs-neg ratio 1.0046 [0.9983,1.0109], CI includes 1.0. Confirms restarts are not the cost mechanism. 4096 instances, walk-kernel toy tier.",
+  "validation": null
+}

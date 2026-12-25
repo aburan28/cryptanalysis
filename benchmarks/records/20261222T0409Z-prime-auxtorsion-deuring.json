@@ -1,0 +1,142 @@
+{
+  "branch": "research/prime-auxtorsion-deuring-20261221",
+  "closed_utc": "2026-12-22T04:18:41+00:00",
+  "commands": [
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "9",
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_auxtorsion_deuring_20261221/native/target/release/auxtorsion-deuring",
+        "--out",
+        "research/prime_field_auxtorsion_deuring_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T04:09:19+00:00",
+      "wall_s": 21.598
+    }
+  ],
+  "commit": "cb13ba0f7c8b6506516cce230c0612cbbd768109",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T04:09:17+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_auxtorsion_deuring_20261221"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0409Z-prime-auxtorsion-deuring",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 10368,
+      "name": "aux_bijection_mismatches",
+      "note": "Exact root-set mismatches between gcd(Z_B(X) mod h(X), h(X)) and brute-force F_tors membership across 36 (p, B, m) cells (10368 trials; 0 wrong_aux_curve false hits) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 18,
+      "name": "aux_pno_yield_ratio_over_random",
+      "note": "Non-Kummer p_no torsion hit yield ratio vs cardinality-matched random symmetric |V_x| replicates (92 vs 95.5 mean hits; -3.6649% excess, < +20% falsifier) [pcc:unverified]",
+      "reference": 1.0,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.963351
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "aux_blind_dlp_total_fmul",
+      "note": "Part A blind coordinate-only IC DLP charged F_p muls on p_no=72937, r=73291, B=33 (16/16 solved; 1778.6432x slower than matched negation-map Pollard rho) [pcc:unverified]",
+      "reference": 123866.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 220313420.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1778,
+      "name": "deuring_eigenvalue_collapse_mismatches",
+      "note": "Mismatches between [a]G + [b]pi(G) and [a + b mod r]G across 1778 smooth principal endomorphisms on 8 ordinary curves (14..20 bits) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 8,
+      "name": "deuring_coverage_ratio_over_random",
+      "note": "Mean 3-step Deuring principal-endomorphism subset coverage ratio over cardinality-matched random scalar subsets across 8 cells (max excess -0.3572%) [pcc:unverified]",
+      "reference": 1.0,
+      "reference_kind": "baseline",
+      "spread": [
+        0.953917,
+        0.996428
+      ],
+      "unit": "ratio",
+      "value": 0.982818
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 128,
+      "name": "deuring_blind_dlp_group_ops_mean_ratio",
+      "note": "Mean Deuring cycle-walk blind DLP group-op ratio over matched negation-map Pollard rho across 8 ordinary curves x 16 targets (128/128 solved) [pcc:unverified]",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": [
+        4.7856,
+        40.1204
+      ],
+      "unit": "ratio",
+      "value": 16.7886
+    }
+  ],
+  "problem": "prime_auxtorsion_deuring",
+  "raw": [
+    {
+      "bytes": 28760,
+      "path": "research/prime_field_auxtorsion_deuring_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9d/9d326b29c0a2bb8462f052fc0cf9c00c4ddc12b2c521c2d6c0d53f6f6a84394d",
+      "sha256": "9d326b29c0a2bb8462f052fc0cf9c00c4ddc12b2c521c2d6c0d53f6f6a84394d",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_auxtorsion_deuring_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_auxtorsion_deuring_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-auxtorsion-deuring",
+  "status": "measured",
+  "summary": "Refuted and closed AUXTORSION-AND-DEURING-20261221 (IDEA-20261109-61a2cf and G32-002): auxiliary-curve F_p[X]/(h(X)) [B]-ladder achieves 10368/10368 exact root bijection without B | p - 1 (0 wrong_aux_curve hits), 0.963351x relation yield vs random |V_x|, 9.7599x-12.0638x higher F_p-mul cost than mu_B squaring, 0.00% msolve 0.11.0 F4 slope difference on S_3 and S_4, and 1778.6432x Pollard-rho F_p muls; Deuring small-prime isogeny cycles satisfy prime-order l in {2,3} non-splitting, collapse via pi(P)=P to [a+b mod r]P (1778/1778 checks, 0 mismatches), give 0.982818x random-scalar coverage, and cost 4.7856x-40.1204x (mean 16.7886x) Pollard-rho group ops. Proved in core Lean 4 AuxTorsionDeuring.lean (8 theorems, 0 sorry) and verified in Otto lab (83 entries, audit --reverify exit 0) [pcc:unverified].",
+  "validation": null
+}

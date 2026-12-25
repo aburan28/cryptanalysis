@@ -1,0 +1,120 @@
+{
+  "branch": "research/prime-m5-miss-collision-audit-20261222",
+  "closed_utc": "2026-12-22T22:08:34+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/home/adamburan/work/wt-m5-miss-collision-audit-20261222/research/prime_field_m5_miss_collision_audit_20261222/otto_lab/run_otto_arm.py",
+        "m5_fused_oa_batch_2core_256k",
+        "28",
+        "A"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T22:08:27+00:00",
+      "wall_s": 0.02
+    }
+  ],
+  "commit": "148a0a70d5965ad41872487fb4e375abd8beff55",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T22:08:27+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_m5_miss_collision_audit_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2208Z-m5-miss-collision-audit-20261222",
+  "metrics": [
+    {
+      "baseline": 0.0109114,
+      "better": "lower",
+      "n": 8,
+      "name": "p28_total_wall_s_2core_256k",
+      "note": "m5_fused_oa_batch_2core_256k vs 16k and rho Stream A p=268435459",
+      "reference": 0.0012519,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.0076445
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "p28_total_wall_s_bsgs",
+      "note": "bsgs (524 KiB) vs rho Stream A p=268435459",
+      "reference": 0.0012519,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.0028694
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "p28_miss_frac_16k",
+      "note": "miss_hits/total_rels for fixed 16K cache Stream A p=268435459",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.1703
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "p28_miss_frac_256k",
+      "note": "miss_hits/total_rels for 256K cache Stream A p=268435459",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4635
+    },
+    {
+      "baseline": 8.72,
+      "better": "lower",
+      "n": 8,
+      "name": "p28_vs_rho_ratio_2core_256k",
+      "note": "cold wall-clock ratio vs cyclefree_pollard_rho Stream A p=268435459",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 6.11
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 171987,
+      "path": "research/prime_field_m5_miss_collision_audit_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/57/5758a0bf11c98234a97ee8498a491c00ce49948d527b10213768c131b3694327",
+      "sha256": "5758a0bf11c98234a97ee8498a491c00ce49948d527b10213768c131b3694327",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_m5_miss_collision_audit_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_m5_miss_collision_audit_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m5-miss-collision-audit-20261222",
+  "status": "measured",
+  "summary": "M5-MISS-COLLISION-AUDIT-20261222: 360/360 verified; falsifier NOT TRIGGERED (null confirmed) \u2014 2core is 3.46x-8.72x vs rho at 24-28b, 26->28b wall slopes 0.582-0.722, 16K miss% collapses 49.8%->17.0% [pcc:unverified]",
+  "validation": null
+}

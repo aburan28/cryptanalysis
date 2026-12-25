@@ -1,0 +1,95 @@
+{
+ "policy": "isogeny-labs/experiment-seeds/v1",
+ "study_id": "coprsa-lead3-item3-dim41-local-dev-20261129",
+ "label": "local development check, not a benchmark record, [pcc:unverified]",
+ "frozen_at_utc": "2026-11-29T06:22:34Z",
+ "base_seed_hex": "d74a039e6758c455",
+ "prng": {
+  "name": "ChaCha12 via rand 0.8.8 rand::rngs::StdRng::from_seed",
+  "derivation": "seed32 = SHA-256(utf8(policy + '|' + base_seed_hex + '|' + stream))",
+  "deterministic_primality": "Miller-Rabin, fixed bases = first 24 primes"
+ },
+ "streams": {
+  "synthetic_instance": "coprsa/item3/512/0: p, q = two 256-bit primes drawn in order from the instance seed; same generator as coprsa_panel synthetic_instance (copied into coprsa_dim41)",
+  "public_instance": "coprsa/item3/512pub/0: RSA-155 fixed, no randomness drawn",
+  "attack": "no randomness beyond the instance; one instance per arm, no replicates (budget); ABBA ordering not applicable"
+ },
+ "public_instance": {
+  "name": "RSA-155 (RSA-512, RSA Factoring Challenge, factored 1999)",
+  "n": "10941738641570527421809707322040357612003732945449205990913842131476349984288934784717997257891267332497625752899781833797076537244027146743531593354333897",
+  "p": "102639592829741105772054196573991675900716567808038066803341933521790711307779",
+  "check": "p*q == n by multiplication (params_rsa155.json: p_times_q_is_n=true)"
+ },
+ "synthetic_instance": {
+  "n": "5388200155452320665901347695076761374167005764456597609534848486229659634206388979515481473551263068842586682017431099499122253020078193565061766359796507",
+  "p": "61335214676583162689583047793551865664717394977293571202192115265862365354927",
+  "check": "p*q == n (params_syn.json)"
+ },
+ "cells": [
+  {
+   "cell_id": "rsa155:coprsa/item3/512pub/0",
+   "stream": "coprsa/item3/512pub/0",
+   "instance": "rsa155",
+   "instance_seed_hex": null,
+   "bits_n": 512,
+   "bits_p": 256,
+   "m": 20,
+   "t": 20,
+   "dim": 41,
+   "delta": 0.99,
+   "unknown_bits_u": 122,
+   "known_bits_k": 134,
+   "theory_finite_bits": 124.4280550699948,
+   "theory_asymptotic_bits": 127.92669215328735,
+   "unknown_bits_rule": "floor(finite (m,t) bound) - 2 (bound computed by rsa_attacks::coppersmith_partial_p_reach_bits, re-computed in Python from the same closed form; identical to 1e-12)",
+   "arms": [
+    "lll_compress",
+    "lll_reduce_hp",
+    "fplll_lll_reference"
+   ],
+   "hard_wall_cap_secs": 7200,
+   "priority": 1
+  },
+  {
+   "cell_id": "syn:coprsa/item3/512/0",
+   "stream": "coprsa/item3/512/0",
+   "instance": "syn",
+   "instance_seed_hex": "a8d3d73b40b3ef36225bb368922aa577f333ca09dabae7ff54fdb2dad351f8b9",
+   "bits_n": 511,
+   "bits_p": 256,
+   "m": 20,
+   "t": 20,
+   "dim": 41,
+   "delta": 0.99,
+   "unknown_bits_u": 121,
+   "known_bits_k": 135,
+   "theory_finite_bits": 123.94697840274253,
+   "theory_asymptotic_bits": 127.67120049033743,
+   "unknown_bits_rule": "floor(finite (m,t) bound) - 2 (bound computed by rsa_attacks::coppersmith_partial_p_reach_bits, re-computed in Python from the same closed form; identical to 1e-12)",
+   "arms": [
+    "lll_compress",
+    "lll_reduce_hp",
+    "fplll_lll_reference"
+   ],
+   "hard_wall_cap_secs": 7200,
+   "priority": 2
+  }
+ ],
+ "run_plan": {
+  "order": "fplll reference first, alone; then lll_compress and lll_reduce_hp concurrently (separate processes) on RSA-155; synthetic only if time remains (budget 4.5 h total from 06:17Z)",
+  "caps": "timeout -s KILL 7200 on each child process; 'timeout' recorded on exit 124 and wall >= cap",
+  "measurements": "wall, user+sys CPU and max RSS from wait4 rusage of the timeout(1) wrapper; /proc/loadavg at start and end; stage JSON lines from the child (constructed/reduced/certified/recovered)",
+  "fplll": "fpylll 0.6.4 LLL.reduction (default wrapper, delta 0.99, eta 0.51) on the integer matrix read from the SAME lattice file written by coprsa_dim41; reducedness checked with LLL.is_reduced(delta=0.99); p recovery by the same Rust root search is not available from Python, so fplll recovery is checked by an independent Python integer-root test of the first vector"
+ },
+ "binaries": {
+  "coprsa_panel": {
+   "sha256": "3e6562386bde355375fe58a99035e9ca6945baee14863312259062e33d001155",
+   "role": "step-1 build, recorded in binary.sha256; used for the m=4 cross-check of the dim41 construction"
+  },
+  "coprsa_dim41": {
+   "sha256": "a46539b00bcff599d5de3897e3a3de810abc1b57a79c1647271a31f04d8bbf66",
+   "role": "driver for the dim-41 runs (stage-split timing, lattice and reduced-basis export)"
+  }
+ },
+ "decision_rule": "preregistered by the card/task: if lll_compress does not finish in 2 h the lane status is 'correct at toy dimension; fplll/flatter through FFI is the tool'; if it finishes, report wall and the implied exponent against the dim 7-21 points in coprsa/h3_fplll.json. Thresholds not moved."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "STRUCTURED-FB-2CORE-20261222",
+  "root_seed": 2026122201,
+  "stream_a_seed": 2026122211,
+  "stream_a_prime_seed": 2026122229,
+  "curve_bits": [16, 18, 20],
+  "fb_sizes": {
+    "16": 32,
+    "18": 64,
+    "20": 128
+  },
+  "curves_per_bit": 4,
+  "targets_per_curve": 4,
+  "fixed_probes_for_yield": 2000,
+  "pollard_rho_branches": 16,
+  "planted_control_fraction": 0.5,
+  "falsifier": {
+    "bit_size": 20,
+    "min_yield_ratio_vs_random": 1.25,
+    "max_ops30_ratio_vs_random": 0.80,
+    "require_both_streams": true,
+    "require_exact_verification": true
+  }
+}
