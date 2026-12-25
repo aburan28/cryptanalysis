@@ -1,0 +1,440 @@
+{
+ "policy": "isogeny-labs/experiment-seeds/v1",
+ "study_id": "coprsa-lead3-local-dev-20261129-addendum-posthoc",
+ "base_seed_hex": "7a22e12366c44ae4",
+ "note": "post-hoc addendum, written after the first 512-bit results were seen",
+ "cells": [
+  {
+   "cell_id": "positive_control_small:coprsa/128/3/46/0",
+   "stream": "coprsa/128/3/46/0",
+   "instance_stream": "coprsa/128/inst/0",
+   "instance": "syn",
+   "bits": 128,
+   "m": 3,
+   "k": 46,
+   "replicate": 0,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "772fe134cae77e217b88aa96ebc317cbe2e1df9f78cdedd6f7b917993cc222a9",
+   "instance_seed_hex": "ec0d1d5430c519595a3713eabaa6f9d752bd67b3ddffba63c9ed7f328cbeb5ca"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/128/3/46/1",
+   "stream": "coprsa/128/3/46/1",
+   "instance_stream": "coprsa/128/inst/1",
+   "instance": "syn",
+   "bits": 128,
+   "m": 3,
+   "k": 46,
+   "replicate": 1,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_f64",
+    "compress",
+    "lll_hp"
+   ],
+   "cell_seed_hex": "1a4abb06cc59a1abecab79c9865b466f2d45bbd0b1eb4667b57621bd4dc50c1f",
+   "instance_seed_hex": "f5c65433c5dc4496486a2053b49c8a44d584a5a5db02a0b9632cb2d0e203247e"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/128/3/46/2",
+   "stream": "coprsa/128/3/46/2",
+   "instance_stream": "coprsa/128/inst/2",
+   "instance": "syn",
+   "bits": 128,
+   "m": 3,
+   "k": 46,
+   "replicate": 2,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "da8d0b29c7e6bd5defff431cced1007ccff433b4230077f27ef51fdd7ba5b01d",
+   "instance_seed_hex": "661a93327e6c3df47958c12b85cae7788d0f3983454f9aedb7347674c0da63fe"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/128/4/45/0",
+   "stream": "coprsa/128/4/45/0",
+   "instance_stream": "coprsa/128/inst/0",
+   "instance": "syn",
+   "bits": 128,
+   "m": 4,
+   "k": 45,
+   "replicate": 0,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "3e9c598935440859193e10052bd8b48728548357e3a229da19ef33db7fdf787f",
+   "instance_seed_hex": "ec0d1d5430c519595a3713eabaa6f9d752bd67b3ddffba63c9ed7f328cbeb5ca"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/128/4/45/1",
+   "stream": "coprsa/128/4/45/1",
+   "instance_stream": "coprsa/128/inst/1",
+   "instance": "syn",
+   "bits": 128,
+   "m": 4,
+   "k": 45,
+   "replicate": 1,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_f64",
+    "compress",
+    "lll_hp"
+   ],
+   "cell_seed_hex": "2593a1006fef4a0df488869a5eb76b689e8758fb7588ecede687c7c2e18b9aa2",
+   "instance_seed_hex": "f5c65433c5dc4496486a2053b49c8a44d584a5a5db02a0b9632cb2d0e203247e"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/128/4/45/2",
+   "stream": "coprsa/128/4/45/2",
+   "instance_stream": "coprsa/128/inst/2",
+   "instance": "syn",
+   "bits": 128,
+   "m": 4,
+   "k": 45,
+   "replicate": 2,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "412b935fdb4b55f6ed8d1003eb5e2e73def5db172f2d0751354d1fb3c70a710a",
+   "instance_seed_hex": "661a93327e6c3df47958c12b85cae7788d0f3983454f9aedb7347674c0da63fe"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/192/3/64/0",
+   "stream": "coprsa/192/3/64/0",
+   "instance_stream": "coprsa/192/inst/0",
+   "instance": "syn",
+   "bits": 192,
+   "m": 3,
+   "k": 64,
+   "replicate": 0,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "f31d28fd69b4ed30886e6e21e005bcd0f5681e45137f4e8d6a448c35ebee2f89",
+   "instance_seed_hex": "f197e2e505d4eb21ef31378756c37e53a05ff4f704ea5529d34aaa6086b4f0c7"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/192/3/64/1",
+   "stream": "coprsa/192/3/64/1",
+   "instance_stream": "coprsa/192/inst/1",
+   "instance": "syn",
+   "bits": 192,
+   "m": 3,
+   "k": 64,
+   "replicate": 1,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_f64",
+    "compress",
+    "lll_hp"
+   ],
+   "cell_seed_hex": "6903898ab3c5aedea07d986dcca9184728ab3cfbc6542496f14ae00cf1d62c6b",
+   "instance_seed_hex": "ca59493f65ccc4e50a3c429afbd68aa72a58056581dd93c003b64ca9a0460689"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/192/3/64/2",
+   "stream": "coprsa/192/3/64/2",
+   "instance_stream": "coprsa/192/inst/2",
+   "instance": "syn",
+   "bits": 192,
+   "m": 3,
+   "k": 64,
+   "replicate": 2,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "0a2b2bbc40aeaa92d0e33bb78b55201a3877495125a6a97994cd693f824212d2",
+   "instance_seed_hex": "06cb589ece6c3671c786fd893d3c39298b700576ebc0e65a63680cbf839f6ff4"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/192/4/62/0",
+   "stream": "coprsa/192/4/62/0",
+   "instance_stream": "coprsa/192/inst/0",
+   "instance": "syn",
+   "bits": 192,
+   "m": 4,
+   "k": 62,
+   "replicate": 0,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "c71e7a7367d9bcbcf2b86b293fb6ed8c4dabda8c2429e02b323985fe8d555dce",
+   "instance_seed_hex": "f197e2e505d4eb21ef31378756c37e53a05ff4f704ea5529d34aaa6086b4f0c7"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/192/4/62/1",
+   "stream": "coprsa/192/4/62/1",
+   "instance_stream": "coprsa/192/inst/1",
+   "instance": "syn",
+   "bits": 192,
+   "m": 4,
+   "k": 62,
+   "replicate": 1,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_f64",
+    "compress",
+    "lll_hp"
+   ],
+   "cell_seed_hex": "62acc7c33d3e23223ed35ce3c6febff7fe980604089bc398cd771a57d6b1c013",
+   "instance_seed_hex": "ca59493f65ccc4e50a3c429afbd68aa72a58056581dd93c003b64ca9a0460689"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/192/4/62/2",
+   "stream": "coprsa/192/4/62/2",
+   "instance_stream": "coprsa/192/inst/2",
+   "instance": "syn",
+   "bits": 192,
+   "m": 4,
+   "k": 62,
+   "replicate": 2,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "d157f0781ac6e1fcac29f465919a71072402c36b17fcec484e73626d1979b8fe",
+   "instance_seed_hex": "06cb589ece6c3671c786fd893d3c39298b700576ebc0e65a63680cbf839f6ff4"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/256/3/82/0",
+   "stream": "coprsa/256/3/82/0",
+   "instance_stream": "coprsa/256/inst/0",
+   "instance": "syn",
+   "bits": 256,
+   "m": 3,
+   "k": 82,
+   "replicate": 0,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "aec1f39028c828356a14da78dbb407af794d27bd447c045f144d2300f590c1fc",
+   "instance_seed_hex": "8e896205f44c56cdafcae5858f6499e45fe48859aa088e86c24a3660c2e45220"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/256/3/82/1",
+   "stream": "coprsa/256/3/82/1",
+   "instance_stream": "coprsa/256/inst/1",
+   "instance": "syn",
+   "bits": 256,
+   "m": 3,
+   "k": 82,
+   "replicate": 1,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_f64",
+    "compress",
+    "lll_hp"
+   ],
+   "cell_seed_hex": "ae1ada96618874d9bd5330fd6ff34292decae88387214cbbfced79c94100fc14",
+   "instance_seed_hex": "59e0f2c23c31765c4dc7ed6862a723232d03c024567d64193ceaf31f1f2183ee"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/256/3/82/2",
+   "stream": "coprsa/256/3/82/2",
+   "instance_stream": "coprsa/256/inst/2",
+   "instance": "syn",
+   "bits": 256,
+   "m": 3,
+   "k": 82,
+   "replicate": 2,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "011a144c4661d1117c50ad2fc700e799da915e3ece42651b0e8b03c5b492d6d7",
+   "instance_seed_hex": "0cf0c60584f6330af351ed68ad54ae43a74950d76860555e7557eb7eeabfed10"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/256/4/80/0",
+   "stream": "coprsa/256/4/80/0",
+   "instance_stream": "coprsa/256/inst/0",
+   "instance": "syn",
+   "bits": 256,
+   "m": 4,
+   "k": 80,
+   "replicate": 0,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "e0456e687bfb3a7cdf32d3ccf0cf636d003b068ce5cf6df69fde4fbecbae5ac4",
+   "instance_seed_hex": "8e896205f44c56cdafcae5858f6499e45fe48859aa088e86c24a3660c2e45220"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/256/4/80/1",
+   "stream": "coprsa/256/4/80/1",
+   "instance_stream": "coprsa/256/inst/1",
+   "instance": "syn",
+   "bits": 256,
+   "m": 4,
+   "k": 80,
+   "replicate": 1,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_f64",
+    "compress",
+    "lll_hp"
+   ],
+   "cell_seed_hex": "6d579e529fd873c713d1a515ac32ef6ebb90bed4a194963ae60b11d6bc0dcb29",
+   "instance_seed_hex": "59e0f2c23c31765c4dc7ed6862a723232d03c024567d64193ceaf31f1f2183ee"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/256/4/80/2",
+   "stream": "coprsa/256/4/80/2",
+   "instance_stream": "coprsa/256/inst/2",
+   "instance": "syn",
+   "bits": 256,
+   "m": 4,
+   "k": 80,
+   "replicate": 2,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "ec8cd12a97d205dcb91ea7cfb5c1878a4830d02b61015d413bbc6d257a0aa707",
+   "instance_seed_hex": "0cf0c60584f6330af351ed68ad54ae43a74950d76860555e7557eb7eeabfed10"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/384/3/119/0",
+   "stream": "coprsa/384/3/119/0",
+   "instance_stream": "coprsa/384/inst/0",
+   "instance": "syn",
+   "bits": 384,
+   "m": 3,
+   "k": 119,
+   "replicate": 0,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "80af6fdd949d829b153950f685e5e7241aa46b7909094a584458920b82a38ce6",
+   "instance_seed_hex": "0d582514e1940c1b0f394edf79129a6ef6dd73c41e3193a9803a7c85e16e176e"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/384/3/119/1",
+   "stream": "coprsa/384/3/119/1",
+   "instance_stream": "coprsa/384/inst/1",
+   "instance": "syn",
+   "bits": 384,
+   "m": 3,
+   "k": 119,
+   "replicate": 1,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_f64",
+    "compress",
+    "lll_hp"
+   ],
+   "cell_seed_hex": "1234320d84169a72e8ef95fbdc1391419905c8c49c36b4ba9703c1b3cd46abfe",
+   "instance_seed_hex": "ecd0a3568fc473c10048869a2012e8c067f7c5d721b8d70e9c563f9a2c606834"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/384/3/119/2",
+   "stream": "coprsa/384/3/119/2",
+   "instance_stream": "coprsa/384/inst/2",
+   "instance": "syn",
+   "bits": 384,
+   "m": 3,
+   "k": 119,
+   "replicate": 2,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "297a9ee8a94aa80b12dabf05464e41a23d4cda5ebf5f747a443ed298b19174a6",
+   "instance_seed_hex": "960d4426332ef4d0e1daa34770595a2c3db65dda7406e47e654ede8ae2dbeb76"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/384/4/116/0",
+   "stream": "coprsa/384/4/116/0",
+   "instance_stream": "coprsa/384/inst/0",
+   "instance": "syn",
+   "bits": 384,
+   "m": 4,
+   "k": 116,
+   "replicate": 0,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "342910db2256075b5e0479b97e31286f9101d005d2d75417c9a4fabf015f21cb",
+   "instance_seed_hex": "0d582514e1940c1b0f394edf79129a6ef6dd73c41e3193a9803a7c85e16e176e"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/384/4/116/1",
+   "stream": "coprsa/384/4/116/1",
+   "instance_stream": "coprsa/384/inst/1",
+   "instance": "syn",
+   "bits": 384,
+   "m": 4,
+   "k": 116,
+   "replicate": 1,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_f64",
+    "compress",
+    "lll_hp"
+   ],
+   "cell_seed_hex": "ff286aa28d135aa3708efd74540e6d7c5ef060d3e35149dd6610708037402bba",
+   "instance_seed_hex": "ecd0a3568fc473c10048869a2012e8c067f7c5d721b8d70e9c563f9a2c606834"
+  },
+  {
+   "cell_id": "positive_control_small:coprsa/384/4/116/2",
+   "stream": "coprsa/384/4/116/2",
+   "instance_stream": "coprsa/384/inst/2",
+   "instance": "syn",
+   "bits": 384,
+   "m": 4,
+   "k": 116,
+   "replicate": 2,
+   "role": "positive_control_small",
+   "arm_order": [
+    "lll_hp",
+    "compress",
+    "lll_f64"
+   ],
+   "cell_seed_hex": "81f8d595b3be78f9ce1fe408eb4e3e8e67df60462a1053ee2dcbd3123c18707c",
+   "instance_seed_hex": "960d4426332ef4d0e1daa34770595a2c3db65dda7406e47e654ede8ae2dbeb76"
+  }
+ ]
+}

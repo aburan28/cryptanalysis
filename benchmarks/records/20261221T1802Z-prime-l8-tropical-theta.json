@@ -1,0 +1,110 @@
+{
+  "branch": "research/prime-l8-tropical-theta-20261221",
+  "closed_utc": "2026-12-21T18:09:43+00:00",
+  "commands": [
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "8",
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_l8_tropical_theta_20261221/native/target/release/l8-tropical-theta",
+        "--out",
+        "research/prime_field_l8_tropical_theta_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T18:02:43+00:00",
+      "wall_s": 1.007
+    }
+  ],
+  "commit": "792efba13e7aedc1ef93397ce13747a81382c697",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T18:02:42+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1802Z-prime-l8-tropical-theta",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 11,
+      "name": "tropical_minplus_kernels_passing",
+      "note": "Admitted genus-4 2-kernels (id=0..10 at p=31, c=16) satisfying exact min-plus tropical Riemann theta parallelogram equality across all 256 pairs (0/11 pass across B=2I_4, A_4 Cartan, and adapted Omega_k) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 2816,
+      "name": "tropical_minplus_a4_passing_pairs",
+      "note": "Passing pairs out of 2816 across 11 admitted kernels under root-lattice A_4 Cartan tropical Riemann theta (2145/2816 fail via Voronoi cell-wall crossings; 891/2816 pass for 2I_4, 783/2816 for adapted Omega_k) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 671.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 11,
+      "name": "algebraic_schottky_surviving_kernels",
+      "note": "Exact F_31^8 spinor + 32-coset Schottky screen surviving kernels out of 11 (only kernel id=2 survives with 4 vanishing cosets [3,11,19,27]; 10/11 excluded) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 11,
+      "name": "algebraic_screen_fp31_muls",
+      "note": "Charged F_31 base-field multiplications across the 11-kernel algebraic F_31^8 spinor + 32-coset Schottky panel (plus 214229320 F_31 adds and 275 F_31^8 inversions; vs 90600 median Pollard-rho steps at ell=239753) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 166001416.0
+    }
+  ],
+  "problem": "prime_l8_tropical_theta",
+  "raw": [
+    {
+      "bytes": 16088,
+      "path": "research/prime_field_l8_tropical_theta_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0d/0d30fe45ae73cea87ef3ff611f3460b16d06d3456ab242698811e0da4174e0c9",
+      "sha256": "0d30fe45ae73cea87ef3ff611f3460b16d06d3456ab242698811e0da4174e0c9",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_l8_tropical_theta_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_l8_tropical_theta_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-l8-tropical-theta",
+  "status": "measured",
+  "summary": "Refuted/closed L8-TROPICAL-THETA-20261221 across the 11 admitted genus-4 kernels at (p=31, c=16) and source control (p=61, c=2): 0/11 kernels pass min-plus tropical Riemann theta parallelogram equality (1925/2816 failing pairs for 2I_4, 2145/2816 for A_4 Cartan, 2033/2816 for adapted Omega_k due to Voronoi cell-wall crossings), unquotiented lifted period quadratics pass 11/11 blindly (10/11 Schottky false positives vs sole algebraic Jacobian survivor id=2), and Hensel Z/p^4Z Thomae valuations collapse to v_p=0 units with depth-4 residue cancellation. Proved in core Lean 4 TropicalParallelogram.lean (0 sorry, [propext, Quot.sound]) and verified in Otto lab (46 entries, audit --reverify exit 0) [pcc:unverified].",
+  "validation": null
+}

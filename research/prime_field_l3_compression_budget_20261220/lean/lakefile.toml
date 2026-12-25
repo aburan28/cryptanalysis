@@ -1,0 +1,6 @@
+name = "compression_budget"
+version = "0.1.0"
+defaultTargets = ["CompressionBudget"]
+
+[[lean_lib]]
+name = "CompressionBudget"
