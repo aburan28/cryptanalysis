@@ -12,7 +12,9 @@ use crate::cryptanalysis::koblitz_index_calculus::{points_with_x, KoblitzCurve};
 use crate::cryptanalysis::projected_s3_sat::{
     add_side, allocate_field, conversion_rows, model_field, Side,
 };
-use crate::cryptanalysis::projected_weight_sat::{add_linear_map, add_product, frobenius_rows};
+use crate::cryptanalysis::projected_weight_sat::{
+    add_linear_map, add_product, frobenius_rows, ProductAdder,
+};
 use crate::cryptanalysis::sat::{SolveResult, Solver};
 
 /// A bounded query separates proof of nonexistence from budget exhaustion.
@@ -42,17 +44,29 @@ pub(crate) fn add_variable_s3(
     irr: &IrreduciblePoly,
     square: &[Vec<usize>],
 ) {
+    add_variable_s3_with_product(solver, x, y, z, irr, square, add_product);
+}
+
+pub(crate) fn add_variable_s3_with_product(
+    solver: &mut Solver,
+    x: u32,
+    y: u32,
+    z: u32,
+    irr: &IrreduciblePoly,
+    square: &[Vec<usize>],
+    product_adder: ProductAdder,
+) {
     let pair_product = allocate_field(solver);
     let sum = allocate_field(solver);
     let sum_product = allocate_field(solver);
     let squared_input = allocate_field(solver);
     let first_product = allocate_field(solver);
     let second_product = allocate_field(solver);
-    add_product(solver, x, y, Some(pair_product), false, irr);
+    product_adder(solver, x, y, Some(pair_product), false, irr);
     for t in 0..DEGREE {
         solver.add_xor(&[sum + t, x + t, y + t], false);
     }
-    add_product(solver, sum, z, Some(sum_product), false, irr);
+    product_adder(solver, sum, z, Some(sum_product), false, irr);
     for t in 0..DEGREE {
         solver.add_xor(
             &[squared_input + t, sum_product + t, pair_product + t],
@@ -60,7 +74,7 @@ pub(crate) fn add_variable_s3(
         );
     }
     add_linear_map(solver, squared_input, first_product, square);
-    add_product(solver, pair_product, z, Some(second_product), false, irr);
+    product_adder(solver, pair_product, z, Some(second_product), false, irr);
     for t in 0..DEGREE {
         solver.add_xor(&[first_product + t, second_product + t], t == 0);
     }
@@ -75,8 +89,19 @@ pub(crate) fn add_fixed_target_s3(
     z: &F2mElement,
     irr: &IrreduciblePoly,
 ) {
+    add_fixed_target_s3_with_product(solver, x, y, z, irr, add_product);
+}
+
+pub(crate) fn add_fixed_target_s3_with_product(
+    solver: &mut Solver,
+    x: u32,
+    y: u32,
+    z: &F2mElement,
+    irr: &IrreduciblePoly,
+    product_adder: ProductAdder,
+) {
     let pair_product = allocate_field(solver);
-    add_product(solver, x, y, Some(pair_product), false, irr);
+    product_adder(solver, x, y, Some(pair_product), false, irr);
     let mut rows = vec![Vec::new(); DEGREE as usize];
     for i in 0..DEGREE {
         let basis = F2mElement::from_bit_positions(&[i], DEGREE);

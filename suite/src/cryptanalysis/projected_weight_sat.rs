@@ -260,6 +260,8 @@ pub(crate) fn add_product_karatsuba(
     }
 }
 
+pub(crate) type ProductAdder = fn(&mut Solver, u32, u32, Option<u32>, bool, &IrreduciblePoly);
+
 fn trace_basis_bits(irr: &IrreduciblePoly) -> Vec<usize> {
     let n = irr.degree as usize;
     let mut bits = Vec::new();

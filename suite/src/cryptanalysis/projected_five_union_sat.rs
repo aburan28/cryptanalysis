@@ -11,11 +11,15 @@ use crate::cryptanalysis::binary_semaev_s6::{
 };
 use crate::cryptanalysis::ecc2k130_index_calculus::DEGREE;
 use crate::cryptanalysis::koblitz_index_calculus::KoblitzCurve;
-use crate::cryptanalysis::projected_five_sat::{add_fixed_target_s3, add_variable_s3};
-use crate::cryptanalysis::projected_s3_sat::{
-    add_side, allocate_field, conversion_rows, model_field, Side,
+use crate::cryptanalysis::projected_five_sat::{
+    add_fixed_target_s3_with_product, add_variable_s3_with_product,
 };
-use crate::cryptanalysis::projected_weight_sat::{add_linear_map, add_product, frobenius_rows};
+use crate::cryptanalysis::projected_s3_sat::{
+    add_side_with_product, allocate_field, conversion_rows, model_field, Side,
+};
+use crate::cryptanalysis::projected_weight_sat::{
+    add_linear_map, add_product, add_product_karatsuba, frobenius_rows, ProductAdder,
+};
 use crate::cryptanalysis::sat::{SolveResult, Solver};
 
 #[derive(Clone, Copy)]
@@ -59,9 +63,19 @@ fn add_union_side(
     square: &[Vec<usize>],
     max_weight: usize,
     allow_adjacent: bool,
+    product_adder: ProductAdder,
 ) -> UnionSide {
     let irr = &curve.curve.irreducible;
-    let source = add_side(solver, irr, conversion, f4, f8, f16, max_weight);
+    let source = add_side_with_product(
+        solver,
+        irr,
+        conversion,
+        f4,
+        f8,
+        f16,
+        max_weight,
+        product_adder,
+    );
     if !allow_adjacent {
         return UnionSide {
             source,
@@ -78,7 +92,7 @@ fn add_union_side(
     let transformed = allocate_field(solver);
     let product = allocate_field(solver);
     let squared = allocate_field(solver);
-    add_product(
+    product_adder(
         solver,
         source.projected_x,
         transformed,
@@ -132,6 +146,39 @@ pub fn encode_projected_five_union_s3_masked(
     max_weight: usize,
     adjacent_mask: [bool; 5],
 ) -> Result<ProjectedFiveUnionEncoding, String> {
+    encode_projected_five_union_s3_masked_with_product(
+        curve,
+        target,
+        max_weight,
+        adjacent_mask,
+        add_product,
+    )
+}
+
+/// Experimental whole-circuit Karatsuba backend. Candidate relations still
+/// require exact group/S6 and signed-column replay before acceptance.
+pub fn encode_projected_five_union_s3_masked_karatsuba(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+    adjacent_mask: [bool; 5],
+) -> Result<ProjectedFiveUnionEncoding, String> {
+    encode_projected_five_union_s3_masked_with_product(
+        curve,
+        target,
+        max_weight,
+        adjacent_mask,
+        add_product_karatsuba,
+    )
+}
+
+fn encode_projected_five_union_s3_masked_with_product(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+    adjacent_mask: [bool; 5],
+    product_adder: ProductAdder,
+) -> Result<ProjectedFiveUnionEncoding, String> {
     if curve.n != DEGREE
         || curve.a != 0
         || curve.cofactor != BigUint::from(4u8)
@@ -166,6 +213,7 @@ pub fn encode_projected_five_union_s3_masked(
             &square,
             max_weight,
             adjacent_mask[i],
+            product_adder,
         )
     });
     let bridges: [u32; 3] = std::array::from_fn(|_| allocate_field(&mut solver));
@@ -174,9 +222,16 @@ pub fn encode_projected_five_union_s3_masked(
         (bridges[0], sides[2].chosen, bridges[1]),
         (bridges[1], sides[3].chosen, bridges[2]),
     ] {
-        add_variable_s3(&mut solver, x, y, z, irr, &square);
+        add_variable_s3_with_product(&mut solver, x, y, z, irr, &square, product_adder);
     }
-    add_fixed_target_s3(&mut solver, bridges[2], sides[4].chosen, target_x, irr);
+    add_fixed_target_s3_with_product(
+        &mut solver,
+        bridges[2],
+        sides[4].chosen,
+        target_x,
+        irr,
+        product_adder,
+    );
     let priorities: Vec<u32> = sides
         .iter()
         .flat_map(|side| (0..DEGREE).map(move |t| side.source.normal + t))
@@ -289,7 +344,7 @@ mod tests {
         }
     }
 
-    fn fixed_witness_control(lower_short_xors: bool, adjacent_mask: [bool; 5]) {
+    fn fixed_witness_control(lower_short_xors: bool, adjacent_mask: [bool; 5], karatsuba: bool) {
         let started = std::time::Instant::now();
         let kc = curve().unwrap();
         let basis = CheckpointBasis::new().unwrap();
@@ -377,8 +432,12 @@ mod tests {
                 fix_field(&mut encoding.solver, start, value);
             }
         };
-        let mut encoding =
-            encode_projected_five_union_s3_masked(&kc, &target, 5, adjacent_mask).unwrap();
+        let mut encoding = if karatsuba {
+            encode_projected_five_union_s3_masked_karatsuba(&kc, &target, 5, adjacent_mask)
+        } else {
+            encode_projected_five_union_s3_masked(&kc, &target, 5, adjacent_mask)
+        }
+        .unwrap();
         if lower_short_xors {
             let (rows, clauses) = encoding.solver.lower_short_xors_to_cnf(4).unwrap();
             eprintln!("union_short_xor_lowering rows={rows} clauses={clauses}");
@@ -399,8 +458,12 @@ mod tests {
         assert!(!witness.signed_frobenius_row.is_empty());
 
         let wrong_target = kc.mul(kc.generator(), &BigUint::from(17u8));
-        let mut wrong =
-            encode_projected_five_union_s3_masked(&kc, &wrong_target, 5, adjacent_mask).unwrap();
+        let mut wrong = if karatsuba {
+            encode_projected_five_union_s3_masked_karatsuba(&kc, &wrong_target, 5, adjacent_mask)
+        } else {
+            encode_projected_five_union_s3_masked(&kc, &wrong_target, 5, adjacent_mask)
+        }
+        .unwrap();
         if lower_short_xors {
             wrong.solver.lower_short_xors_to_cnf(4).unwrap();
         }
@@ -418,17 +481,22 @@ mod tests {
     #[test]
     #[ignore = "original native-XOR fixed control exceeded the frozen 2-GiB cap"]
     fn exact_union_five_s3_fixed_witness_replays() {
-        fixed_witness_control(false, [true; 5]);
+        fixed_witness_control(false, [true; 5], false);
     }
 
     #[test]
     #[ignore = "mixed-XOR full-union fixed control exceeded the frozen 2-GiB cap"]
     fn exact_union_five_s3_mixed_xor_fixed_witness_replays() {
-        fixed_witness_control(true, [true; 5]);
+        fixed_witness_control(true, [true; 5], false);
     }
 
     #[test]
     fn exact_union_five_s3_two_arm_fixed_witness_replays() {
-        fixed_witness_control(false, [false, true, false, true, false]);
+        fixed_witness_control(false, [false, true, false, true, false], false);
+    }
+
+    #[test]
+    fn exact_union_five_s3_two_arm_karatsuba_fixed_witness_replays() {
+        fixed_witness_control(false, [false, true, false, true, false], true);
     }
 }
