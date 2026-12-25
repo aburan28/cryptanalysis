@@ -942,6 +942,38 @@ system has the correct geometric zero set and, with high probability,
 reduced regular witnesses; an algorithm to find or exclude its roots
 in `p^o(1)` total work is still missing. [pcc:unverified]
 
+Even the possibly nonreduced **one-direction final scheme** has a
+small local length. Fix a geometric witness `s_0` with exactly `m`
+zero factors indexed by `S`, and a transversal direction `v`.
+Write local chart displacement `z=s-s_0` and
+`ell_i(s_0+z+t*v)=a_i*(t+y_i(z))` for `i in S`, where
+`a_i=L_i(v)!=0` and each `y_i` is a linear form. The remaining
+factors multiply to a unit in the local ring at `(z,t)=(0,0)`.
+Multiplication by that unit is invertible modulo `t^m`, so the ideal
+of the first `m` directional Taylor coefficients has the same local
+ideal as the coefficients of
+`prod_(i in S)(t+y_i(z))`: the elementary symmetric equations
+`e_1(y)=...=e_m(y)=0`. The witness evaluations span all `n` chart
+directions, so `z -> (y_i(z))_(i in S)` is an injective linear map.
+The local algebra is therefore a quotient of
+`k[y_1,...,y_m]/(e_1,...,e_m)`, the symmetric-group coinvariant
+algebra of dimension `m!` over the geometric residue field `k`.
+Its local length is at most `m!` in any characteristic. In the
+explicit schedule, `m!=exp(O(m log m))=p^o(1)`. [pcc:unverified]
+
+Every geometric solution of the transversal system specifies `m`
+distinct stored rational points and hence one target-conditioned
+section line, so the affine zero set is finite. If it has `Y`
+geometric points, the total final quotient dimension is at most
+`Y*m!`. On the signed unique event this is at most `m!`; on any
+positive-density regime with `Y=p^o(1)` it is still `p^o(1)`.
+The [finite one-direction control](unique_thinning_elimination_limit.md)
+has local length two, while four directions reduce it to one.
+This bounds the **final** algebra, not the cost of constructing it:
+ordinary elimination can still traverse the `p^(g-o(1))` partial
+component family or require large empty-instance certificates.
+[pcc:unverified]
+
 The affine normalization can be randomized without losing the
 representation supply. For a target class represented by a degree-`g`
 effective divisor `D`, take

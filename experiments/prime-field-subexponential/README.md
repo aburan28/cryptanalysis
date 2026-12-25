@@ -1001,6 +1001,14 @@ linear basis. SymPy used 199 and 111 S-pairs respectively, versus
 115 for the full Hasse system; no asymptotic solver follows.
 [pcc:unverified]
 
+At a regular witness, the one-direction local ideal is a linear
+restriction of the symmetric-group coinvariant ideal, so its length
+is at most `m!`. If the system has `Y` geometric roots, its final
+quotient dimension is at most `Y*m!=p^{o(1)}` when `Y=p^{o(1)}`.
+The frozen single-direction toy has length two. Constructing that
+quotient or certifying an empty system may still cost `p^{Omega(1)}`.
+[pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A
