@@ -114,6 +114,38 @@ about that label is licensed here. The X25519 anchor is therefore a hypothesis
 to test against an implementation, not a demonstrated weakness in Curve25519
 or any SEC curve `[pcc:unverified]`.
 
+### Provenance observables and decision tests
+
+There is a simple conditional identifiability limit. Fix the complete public
+tuple `C=(p,a,b,G,n,h)`, a signing algorithm `Sign_C`, and the same key,
+message, and randomness laws. Two different historical stories about how
+`C` was selected then induce *identical* signature-transcript distributions.
+No transcript-only test can distinguish those stories under these conditions.
+This identity does not establish that `C` is secure `[pcc:unverified]`. It says that a claim of
+hidden provenance needs either authenticated generation evidence or a
+trapdoor-enabled computation that changes an observable outcome.
+
+| Hypothesis | Required observable | What a negative test can establish |
+| --- | --- | --- |
+| Signer/DRBG ASA | A concrete code path from an embedded public point or secret state into nonce selection, plus a holder decoder and owner-key detection experiment | Absence of that path rules out the *inspected implementation and version*, not every signer using `C`. |
+| Dual_EC-style point relation | An actual generator using both public points, exposed generator output, and state-prediction advantage from a supplied secret relation | If the implementation never invokes that generator, this particular mechanism has no causal path to its signatures. |
+| Underlying-curve trapdoor | A specified secret-assisted algorithm solving fresh coordinate-only arbitrary targets on the unchanged tuple, with full setup/query cost against same-target rho | Failure on a finite control or holdout is a scoped negative; it cannot disprove every possible secret algorithm. |
+| Historical parameter derivation | A dated generation transcript, seed commitment, or independent custody record bound to the exact tuple | Missing records leave provenance unresolved; a fitted relation alone does not identify the generator. |
+
+The [historical NIST Dual_EC_DRBG specification](https://nvlpubs.nist.gov/nistpubs/legacy/SP/nistspecialpublication800-90a.pdf#page=70)
+defines state transitions using points `P` and `Q` and truncated output. Its
+potential point-relation escrow belongs to that *generator algorithm*; it is
+not evidence that the underlying elliptic curve has a secret ECDLP solver.
+[BPR14](https://opencryptology.org/2014/438/text) formalizes key-aware
+detection for symmetric encryption, while
+[Ateniese–Magri–Venturi](https://eprint.iacr.org/2015/517.pdf)
+give signature-specific subversion games. The former cannot be applied to
+ECDSA signatures without stating the changed oracle, key knowledge, reset,
+and observation rules. Finally, [SEC 2 v2](https://www.secg.org/sec2-v2.pdf)
+enumerates its recommended curves and defines `secp256k1` by a precise
+sextuple; it lists no `secp1024k1`. Any proposed `secp1024k1-B` test must
+start by pinning its actual tuple and source, not assuming SEC 2 provenance.
+
 ## Evidence classification and publication block
 
 The Elligator range and reset calculations are identities/model bounds. The

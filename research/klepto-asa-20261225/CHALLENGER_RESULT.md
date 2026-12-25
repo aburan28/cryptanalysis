@@ -48,6 +48,11 @@ Appending an independent uniform two-bit pad yields support size
 `2^256-36`, so its exact byte-channel TV is `36/2^256`. This says nothing
 about whether real Elligator2 point representatives can carry and recover
 those padding bits under the intended signature transport.
+The [stealth-TLS embedding analysis](https://opencryptology.org/2023/651/versions/20230511T232127Z.pdf#page=15)
+uses the same abstract two-bit expansion and separately warns about subgroup
+handling and timing for genuine Curve25519 point encodings.
+FactorDB [fid 1100000000294462680](https://factordb.com/index.php?id=1100000000294462680)
+returned status `P` for `2^255-19` on 2026-12-25.
 
 | Byte channel versus uniform | Top-two-bit empirical TV | Chi-square `p` | KS `D` | KS `p` |
 | --- | ---: | ---: | ---: | ---: |
