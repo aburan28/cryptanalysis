@@ -204,6 +204,34 @@ alone eliminates to an equation among target logarithms. This
 does not constrain methods that force point reuse, provide known
 point logs, or eliminate fresh points symbolically. [pcc:unverified]
 
+The uniform split-count argument also screens an **adaptive
+forced-reuse relation graph** when the *unforced* residual degree
+stays at least `2g+2`. The Cauchy bound above is uniform for
+every residual degree `h` in `2g+2<=h<=m=o(sqrt(p))`: its
+relative character error is at most
+`N*exp(O_g(h+sqrt(h)))*(h/M)^(h/2)=o(1)` uniformly in
+this interval. Hence, for every residual line bundle of such a
+degree and every rational `P`, a uniformly selected completely
+split residual divisor contains `P` with probability
+`(1+o(1))*h/M`, uniformly in its class. [pcc:unverified]
+
+Suppose a procedure keeps an initial set of `U_0=p^o(1)` known
+point labels and makes `R=p^o(1)` relation calls. At each call
+it may choose the target class, old points to force, and residual
+degree `h_t in [2g+2,m]` from the entire previous transcript;
+then it samples a **fresh uniform split section** of that
+residual line bundle. Conditional on the transcript, the chance
+that its residual divisor meets any earlier point label is at
+most `(1+o(1))*(U_0+R*m)*h_t/M`. A union bound over all calls
+gives total collision probability
+`O((U_0+R*m)*R*m/M)=p^(-1+o(1))`. With high probability
+each relation still introduces private point columns, so these
+rows alone cannot eliminate all unknown point logs. Adaptively
+choosing the *forced* old points is insufficient in this
+uniform-residual model. The bound does not cover a nonuniform
+section selector that targets old residual points, residual
+degrees `g<=h<=2g+1`, or nonlinear elimination. [pcc:unverified]
+
 There is a **Riemann--Roch threshold for a forced-reuse descent**.
 Let `L_T` be any target-conditioned line bundle of degree `d`,
 choose `k` sampled factor-base points `A`, and ask for a nonzero
@@ -2552,6 +2580,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Result | Lean declaration | Missing formal bridge |
 | --- | --- | --- |
 | Uniform fresh-section split count and private-column screen | None | Curve-character bound, Cauchy coefficient estimate, divisor/section bijection, and accepted-divisor overlap |
+| Adaptive forced-reuse private-column screen for residual degree at least `2g+2` | None | Uniform split counts across residual classes, conditional marginal bound, and adaptive union bound |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
