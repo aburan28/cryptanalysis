@@ -74,6 +74,27 @@ Public linear redundancy on either route retains the consistency
 distinguisher below. A new construction would need a new security argument
 for its transport and recovery, not just a different curve encoding.
 
+[Ateniese, Magri and Venturi (2018), Section 4.1 and Theorem 1](https://eprint.iacr.org/2015/517.pdf#page=16)
+give a more direct signature-only baseline. Their stateless subversion
+samples candidate signatures until a secret PRF maps one signature to a
+bit/index pair `(v,i)` with `v=sk[i]`, or a trial cap is reached. The holder
+of that *symmetric* PRF key reads pairs from unordered signatures and
+recovers the signing key by coupon collection. For a 256-bit ECDSA key,
+their stated example uses 2,048 signatures and a 15-trial cap for a
+recovery lower bound near 0.85, under its PRF and signature-min-entropy
+assumptions. Their "secret undetectability" gives the detector the signing
+key but **not** the embedded PRF key; their "strong" qualifier means the
+subversion is stateless. These are substantial prior results, so
+signature-only stateless recovery and subversion-state reset tolerance are
+not novel here. Their game does not give the detector the embedded key, as
+Young–Yung post-use reverse-engineering protection and Hodges–Stebila
+type-1 augmented detectability would require. In the ideal
+PRF game, giving a detector both `sk` and the embedded PRF key lets it test
+`v=sk[i]`: one-query detection advantage is
+`1/4 - 2^(-tau-1)` for trial cap `tau`, up to signature-collision terms.
+This also explains why the *public-index* consistency test below does not
+apply to their hidden-index construction `[pcc:unverified]`.
+
 ### Full-group Elligator control
 
 The [stealth-TLS Elligator analysis, Section 4.2](https://opencryptology.org/2023/651/versions/20230511T232127Z.pdf#page=15)
