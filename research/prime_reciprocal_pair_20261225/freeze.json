@@ -1,0 +1,13 @@
+{
+  "id": "RECIPROCAL-PAIR-20261225",
+  "frozen_at_utc": "2026-12-25T01:27:51Z",
+  "public_seed_hex": "33e55d282a15bf2f69b3505fd0ece8e6",
+  "prng": "CPython 3.13 random.Random seeded by int.from_bytes(SHA256(seed_bytes+b'|'+domain.encode()+b'|'+str(p).encode()),'big'); distinct domain strings for curve, reciprocal, random-base, target and rho",
+  "curve_search": "p=[8191,32771] development, [65539,131111] final; draw a,b by randrange(p), reject singular, take first Sage point-count r with FactorDB status P; p status P verified before search",
+  "mechanism": "For c=2 and x=u, let v=c/u mod p. Accept u<v and both rational non-2-torsion curve points, with least y roots and no repeated x. Take first K accepted pairs under the reciprocal stream, K least integer K^6 >= 4^6*r. Atom H_i=P(u_i)+P(v_i). Six-summand relation Q=H_i+H_j+H_k uses three distinct pair labels.",
+  "control": "Collect 2K distinct random rational x points under the random-base stream, same least-root sign law; pair consecutively and run the identical atom table/query evaluator.",
+  "target_law": "64 final and 32 development coordinate-only targets per curve: sample x by randrange(p//2,p) without replacement from target stream, least y root, exclude O, G, and all points in both bases; same Q for all arms and cold rho; charge failed roots.",
+  "microgate": "Build K pair atoms and their unordered 2-atom table; scan K residuals for each Q, accept exact six distinct full-point labels only. Measure exact triple-atom support/r (and eligible-target support), Fp M/S/A/I with inversion exponentiation counted once, square roots, setup, rejected probes, retained and peak memory. N_relations optimistic K atom logs; rank in 2K original columns <=K. Gate=(mean query Fp cost / p_rel)*K plus setup; require below r^(1/2), not just toy constants. Also cost full-triple hash alternative with K^3 setup/space.",
+  "controls": "same-target cold plain and negation-aware Pollard rho counting Fp and Fr operations; independent [d]G=Q replay. Strongest direct 2+1 atom table and random-pair base controls. No full solver plumbing if microgate fails.",
+  "statistics": "Exact support count and asymptotic proof primary; toy measurements descriptive. No superiority/equivalence test or asymptotic fit; no extrapolation. Retain all root failures, zero hits, rank deficiencies and timeouts; 5 minutes/curve, 512 MiB cap."
+}
