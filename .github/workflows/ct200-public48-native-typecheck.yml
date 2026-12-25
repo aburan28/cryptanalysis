@@ -135,12 +135,13 @@ jobs:
           rustfmt --edition 2021 --emit stdout "$d/derived/lib.rs" >/dev/null
           rustfmt --edition 2021 --emit stdout "$d/src/main.rs" >/dev/null
           sha256sum "$d/derived/lib.rs" "$d/src/main.rs" | tee ct200-evidence/new-source-sha256.txt
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
       - name: Actual Rust 1.99.1 release SEMANTIC TYPECHECK, no binary execution
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal
-          rustup default 1.99.1
           { rustc -Vv; cargo -V; } | tee ct200-evidence/rust-toolchain.txt
           d=experiments/chained-transfer-public-target/primitive-pricing-01/ct192-public48-norm
           timeout 360s cargo check --release --manifest-path "$d/Cargo.toml" \

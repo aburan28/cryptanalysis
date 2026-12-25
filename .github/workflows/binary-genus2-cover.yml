@@ -63,9 +63,12 @@ jobs:
             /research/binary_genus2_cover_20261014/
             /tools/artifacts/
             /.artifacts/config.json
-      - name: Install stable Rust with formatting and lint tools
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt,clippy
+      - name: Pin RUSTUP_TOOLCHAIN for later steps
         run: |
-          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
           echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
       - name: Verify pinned crypto analysis dependency
         run: tools/bootstrap_crypto_analysis_core.sh

@@ -49,10 +49,13 @@ jobs:
             docs/identity-certificates/schoenhage-10mult.json
             src/hash/sha256.rs
             tools/lean
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install the pinned native and proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$(cat crypto-independent/research/chained_jacobian_transfers_20261110/lean/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -101,12 +104,15 @@ jobs:
             src/prime_hyperelliptic
             isogeny_algos
             src/cryptanalysis/isogeny_walk
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Run digest guards and development comparisons
         env:
           RUSTUP_TOOLCHAIN: 1.99.1
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           cryptanalysis/experiments/chained-transfer-reference/check.sh 2>&1 | tee "$RUNNER_TEMP/differential.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
@@ -157,10 +163,13 @@ jobs:
             docs/identity-certificates/schoenhage-10mult.json
             src/hash/sha256.rs
             tools/lean
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install the pinned native and proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$(cat crypto-partial/research/chained_jacobian_transfers_20261110/lean/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -226,10 +235,13 @@ jobs:
             docs/identity-certificates/schoenhage-10mult.json
             src/hash/sha256.rs
             tools/lean
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install the pinned native and proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$(cat crypto/research/chained_jacobian_transfers_20261110/lean/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -298,10 +310,13 @@ jobs:
             docs/identity-certificates/schoenhage-10mult.json
             src/hash/sha256.rs
             tools/lean
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install the pinned native and proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$(cat crypto/research/chained_jacobian_transfers_20261110/lean/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -390,10 +405,13 @@ jobs:
             docs/identity-certificates/schoenhage-10mult.json
             src/hash/sha256.rs
             tools/lean
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install the pinned native and proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$(cat crypto/research/chained_jacobian_transfers_20261110/lean/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -501,10 +519,13 @@ jobs:
             tools/lean/test_current_corpus_gate.py
             tools/pcc/pcc.py
             tools/pcc/test_pcc.py
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+          components: rustfmt,clippy
       - name: Install pinned native and both original proof toolchains
         run: |
           set -euo pipefail
-          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain "$ELAN_TOOLCHAIN"
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.1

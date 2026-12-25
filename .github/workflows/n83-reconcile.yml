@@ -122,11 +122,13 @@ jobs:
           python3 "$EXPERIMENT/make_schedule.py" --check
           sha256sum "$EXPERIMENT/protocol.json" "$EXPERIMENT/schedule.json" | tee "$N83_RECEIPT_DIR/frozen.sha256"
 
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUSTUP_TOOLCHAIN }}
       - name: Install the pinned toolchain, build and test both crates
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustc --version | tee "$N83_RECEIPT_DIR/rustc.txt"
           for crate in r819 r770; do
             (cd "$EXPERIMENT/crates/$crate" && cargo test --release --locked --bins 2>&1 | tee "$N83_RECEIPT_DIR/cargo-test-$crate.txt")

@@ -64,10 +64,11 @@ jobs:
             export ARTIFACTS_AWS="$artifacts_cli_aws"
           fi
           python3 tools/artifacts/artifacts.py pull --jobs 16 experiments/canon-n131-20261014 experiments/canon-n131-loop-20261014 experiments/n131-ref-walk-20261015
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.97.0
       - name: Toolchain (pinned to the local build's rustc) and valgrind
         run: |
-          rustup toolchain install 1.97.0 --profile minimal
-          rustup default 1.97.0
           rustc --version
           grep -m1 -o pclmulqdq /proc/cpuinfo
           sudo apt-get update -q && sudo apt-get install -y -q valgrind

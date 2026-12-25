@@ -32,11 +32,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: crates/prime-field-auxiliary-ic
-      - name: Install the selected Rust toolchain
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.rust }}
+          components: clippy,rustfmt
+      - name: Pin RUSTUP_TOOLCHAIN for later steps
         env:
           AUXILIARY_IC_TOOLCHAIN: ${{ matrix.rust }}
         run: |
-          rustup toolchain install "$AUXILIARY_IC_TOOLCHAIN" --profile minimal --component clippy --component rustfmt
           printf 'RUSTUP_TOOLCHAIN=%s\n' "$AUXILIARY_IC_TOOLCHAIN" >> "$GITHUB_ENV"
       - name: Check complete IC pipeline and scalar/SIMD parity
         run: cargo test --release
@@ -71,9 +74,12 @@ jobs:
             challenges/elliptic
             experiments/prime-field-auxiliary-ic/snapshot
             experiments/prime-field-auxiliary-ic/random-vs-special
-      - name: Install stable Rust and formatting tools
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt
+      - name: Pin RUSTUP_TOOLCHAIN for later steps
         run: |
-          rustup toolchain install stable --profile minimal --component rustfmt
           echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
       - uses: actions/cache@v6
         with:
@@ -159,7 +165,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install minimum supported Rust
-        run: rustup toolchain install 1.78.0 --profile minimal
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.78.0
       - name: Fetch frozen public reference source
         run: git fetch --no-tags --depth=1 origin e18e2fc84821086c1609d28446b25f5ebbfa9784
       - name: Check exact payloads and rejected inputs
