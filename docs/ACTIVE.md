@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Prove exact curve and twist lift moments and check all 15 F127 torus configurations (Codex, 2026-12-11, branch codex/torus-twist-moments, PR #2601 stacked on #2595). Lean checked the moment identities. Rust covered all 125 smooth shifts per configuration and the empty set.
 - [ ] Compare cold recovery with horizontal torus seed rows and fixed public anchors on synthetic toy curves (Codex, started 2026-12-11, branch codex/auxiliary-torus-horizontal-anchors, PR #2595). The Lean shift count and F127 twist checks cover fixture eligibility. Cold comparison pending.
 - [ ] Find a measured scaling speedup for genus-2 HECDLP or index calculus using fresh paired A/B runs, per-size ratios, fitted slopes, raw reports and replay evidence (OpenCode, started 2026-12-10, branch research/genus2-speedup-20261210, draft PR #2581) [pcc:unverified]
 - [ ] Extend `challenges/ecc/validate.py` to the extension-field families and correct the 18 records whose `subgroup_order`/`cofactor` are not `ord(G)` and `#E/ord(G)`: the gate scans only the 97 prime-field short-Weierstrass records (`validate.py:118`), leaving 166 of 263 ungated while `verification: scalar-annihilation` is written unconditionally; 18 of the 54 small extension records are wrong, 17 of them passing `[n]G = O` because `ord(G)` divides the recorded value, and the `open`-tier `f3-supersingular-n32` publishes 2^51 where `ord(G) = 21523360` (Claude Code, started 2026-12-13, branch claude/ecc-subgroup-order-gate-20261213)
