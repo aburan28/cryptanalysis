@@ -3,7 +3,7 @@ id: EXP-MAHALANOBIS-VERONESE-MINORS-001
 experiment_tag: MAHALANOBIS-VERONESE-MINORS-20261223
 version: 1
 title: "Charged-cost, kernel-retry, and Lean-4 formal audit of the Mahalanobis-Mallick-Abdullah Veronese left-kernel zero-minor ECDLP variants (V1 all-2-minors, V2 GESC Schur, V3 almost-principal minors APM-2/APM-3, V4 defect-d signature search) vs matched negation Pollard rho"
-status: active
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -184,3 +184,57 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: ALL-MINORS-VARIANTS-OBSTRUCTED-LINEAR-SUBSET-BARRIER-CONFIRMED
+  falsifier_triggered: false
+  commit_1_freeze_sha: 7b9b99e811
+  commit_2_implement_sha: bd225ade3d
+  measurements_file: research/prime_field_mahalanobis_veronese_minors_20261223/results/measurements.json
+  measurements_sha256: 83210186c63292764d50e42ed2000a28291116fae37df60ae76b81366f6ed8a6
+  benchrec_record: benchmarks/records/20261225T1355Z-mahalanobis-veronese-minors-20261223.json
+  otto_ledger: research/prime_field_mahalanobis_veronese_minors_20261223/otto_lab/ledger.jsonl
+  otto_entries: 18
+  lean_theorems: 28
+  lean_sorry_count: 0
+  summary_metrics:
+    total_curve_instances: 120
+    elapsed_s: 16.122
+    wrong_answers_total: 0
+    planted_posctrl_1kernel_recovery_rate: 1.0
+    planted_posctrl_counts: "480/480 (120/120 each: 2-dev direct, 2-dev Jacobi inv, 3-dev direct, 3-dev Jacobi inv)"
+    veronese_rank_eq_l_census: "1920/1920"
+    rho_neg_w16_alpha_i10: 0.505819
+    rho_neg_w16_alpha_ci95: [0.477416, 0.530379]
+    rho_aa_pooled_ratio: 1.066319
+    rho_aa_ci95: [0.862756, 1.247708]
+    minors_headline_alpha_i10: 0.944479
+    minors_headline_alpha_ci95: [0.891773, 1.010314]
+    minors_headline_alpha_i5: 0.968029
+    minors_headline_alpha_i40: 0.860110
+    v1_alpha_i10: 0.990315
+    v2_alpha_i10: 0.949164
+    v3a_apm2_alpha_i10: 0.940397
+    v3b_apm3_alpha_i10: 1.209283
+    v4_gd_defect_alpha_i10: 0.714348
+    headline_over_rho_12b_ratio: 3.126009
+    headline_over_rho_21b_ratio: 120.878115
+    headline_over_rho_24b_ratio: 113.851011
+    headline_over_rho_28b_lower_bound_ratio: 138.219441
+    c_structure_v1_ratio: 0.714019
+    c_structure_v3a_ratio: 0.876622
+    c_structure_pooled_ratio: 0.800223
+    c_structure_pooled_ci95: [0.593760, 1.035480]
+    census_elliptic_hits: 187
+    census_randmat_hits: 179
+    census_expected_over_p: 184.597798
+  note: >-
+    All 120 prime-order curves (12..28b) completed in 16.122 s with 0 wrong answers and 480/480 (100.0%)
+    1-kernel planted positive control recoveries [pcc:unverified]. Frozen falsifier NOT triggered
+    (ALL-MINORS-VARIANTS-OBSTRUCTED-LINEAR-SUBSET-BARRIER-CONFIRMED) [pcc:unverified]: headline minors scaling
+    alpha=0.9445 [0.8918, 1.0103] vs rho_neg_w16 alpha=0.5058 [0.4774, 0.5304] (A/A ratio 1.0663
+    [0.8628, 1.2477]); every variant V1-V4 strictly loses to matched rho at every rung 12..28b across
+    I in {5, 10, 40} (120.88x at 21b, >=138.22x at 28b) [pcc:unverified]; V3b APM-3 rises from 1.0 kernel to 8.0
+    kernels at 21b; and elliptic kernels show zero algebraic excess over GL_l(F_p) random matrices
+    (C-structure pooled 0.8002 [0.5938, 1.0355]; 16-kernel census 187 vs 179 hits across 14.96M minor
+    checks) [pcc:unverified].

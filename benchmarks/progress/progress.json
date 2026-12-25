@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1355Z-mahalanobis-veronese-minors-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,157 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.800223,
+      "latest": 0.800223,
+      "latest_derived": {},
+      "metric": "c_structure_pooled_ratio",
+      "points": [
+        {
+          "commit": "bd225ade3dab",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 180,
+          "record": "20261225T1355Z-mahalanobis-veronese-minors-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.59376,
+            1.03548
+          ],
+          "summary": "ALL-MINORS-VARIANTS-OBSTRUCTED-LINEAR-SUBSET-BARRIER-CONFIRMED: 120 curves (12..28b) in 16.12 s, 480/480 planted 1-kernel recoveries, 0 wrong answers; headline minors alpha=0.9445 [0.8918, 1.0103] vs rho_neg_w16 alpha=0.5058 [0.4774, 0.5304] (A/A 1.0663); V1-V4 strictly lose at every rung (120.88x at 21b, >=138.22x at 28b); zero elliptic excess over GL_l(F_p) random matrices (census 187 vs 179 hits) [pcc:unverified]",
+          "value": 0.800223
+        }
+      ],
+      "problem": "prime-ecdlp-veronese-minors",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 3335208.5,
+      "latest": 3335208.5,
+      "latest_derived": {
+        "value_over_reference": 120.878115
+      },
+      "metric": "minors_headline_21b_median_fm",
+      "points": [
+        {
+          "commit": "bd225ade3dab",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 120.878115
+          },
+          "n": 20,
+          "record": "20261225T1355Z-mahalanobis-veronese-minors-20261223",
+          "reference": 27591.5,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "ALL-MINORS-VARIANTS-OBSTRUCTED-LINEAR-SUBSET-BARRIER-CONFIRMED: 120 curves (12..28b) in 16.12 s, 480/480 planted 1-kernel recoveries, 0 wrong answers; headline minors alpha=0.9445 [0.8918, 1.0103] vs rho_neg_w16 alpha=0.5058 [0.4774, 0.5304] (A/A 1.0663); V1-V4 strictly lose at every rung (120.88x at 21b, >=138.22x at 28b); zero elliptic excess over GL_l(F_p) random matrices (census 187 vs 179 hits) [pcc:unverified]",
+          "value": 3335208.5
+        }
+      ],
+      "problem": "prime-ecdlp-veronese-minors",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 0.944479,
+      "latest": 0.944479,
+      "latest_derived": {},
+      "metric": "minors_headline_exponent_alpha",
+      "points": [
+        {
+          "commit": "bd225ade3dab",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 100,
+          "record": "20261225T1355Z-mahalanobis-veronese-minors-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.891773,
+            1.010314
+          ],
+          "summary": "ALL-MINORS-VARIANTS-OBSTRUCTED-LINEAR-SUBSET-BARRIER-CONFIRMED: 120 curves (12..28b) in 16.12 s, 480/480 planted 1-kernel recoveries, 0 wrong answers; headline minors alpha=0.9445 [0.8918, 1.0103] vs rho_neg_w16 alpha=0.5058 [0.4774, 0.5304] (A/A 1.0663); V1-V4 strictly lose at every rung (120.88x at 21b, >=138.22x at 28b); zero elliptic excess over GL_l(F_p) random matrices (census 187 vs 179 hits) [pcc:unverified]",
+          "value": 0.944479
+        }
+      ],
+      "problem": "prime-ecdlp-veronese-minors",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 480.0,
+      "latest": 480.0,
+      "latest_derived": {},
+      "metric": "planted_posctrl_1kernel_recovery",
+      "points": [
+        {
+          "commit": "bd225ade3dab",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 480,
+          "record": "20261225T1355Z-mahalanobis-veronese-minors-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ALL-MINORS-VARIANTS-OBSTRUCTED-LINEAR-SUBSET-BARRIER-CONFIRMED: 120 curves (12..28b) in 16.12 s, 480/480 planted 1-kernel recoveries, 0 wrong answers; headline minors alpha=0.9445 [0.8918, 1.0103] vs rho_neg_w16 alpha=0.5058 [0.4774, 0.5304] (A/A 1.0663); V1-V4 strictly lose at every rung (120.88x at 21b, >=138.22x at 28b); zero elliptic excess over GL_l(F_p) random matrices (census 187 vs 179 hits) [pcc:unverified]",
+          "value": 480.0
+        }
+      ],
+      "problem": "prime-ecdlp-veronese-minors",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.505819,
+      "latest": 0.505819,
+      "latest_derived": {},
+      "metric": "rho_neg_w16_exponent_alpha",
+      "points": [
+        {
+          "commit": "bd225ade3dab",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 120,
+          "record": "20261225T1355Z-mahalanobis-veronese-minors-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.477416,
+            0.530379
+          ],
+          "summary": "ALL-MINORS-VARIANTS-OBSTRUCTED-LINEAR-SUBSET-BARRIER-CONFIRMED: 120 curves (12..28b) in 16.12 s, 480/480 planted 1-kernel recoveries, 0 wrong answers; headline minors alpha=0.9445 [0.8918, 1.0103] vs rho_neg_w16 alpha=0.5058 [0.4774, 0.5304] (A/A 1.0663); V1-V4 strictly lose at every rung (120.88x at 21b, >=138.22x at 28b); zero elliptic excess over GL_l(F_p) random matrices (census 187 vs 179 hits) [pcc:unverified]",
+          "value": 0.505819
+        }
+      ],
+      "problem": "prime-ecdlp-veronese-minors",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 16.122,
+      "latest": 16.122,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "bd225ade3dab",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 120,
+          "record": "20261225T1355Z-mahalanobis-veronese-minors-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "ALL-MINORS-VARIANTS-OBSTRUCTED-LINEAR-SUBSET-BARRIER-CONFIRMED: 120 curves (12..28b) in 16.12 s, 480/480 planted 1-kernel recoveries, 0 wrong answers; headline minors alpha=0.9445 [0.8918, 1.0103] vs rho_neg_w16 alpha=0.5058 [0.4774, 0.5304] (A/A 1.0663); V1-V4 strictly lose at every rung (120.88x at 21b, >=138.22x at 28b); zero elliptic excess over GL_l(F_p) random matrices (census 187 vs 179 hits) [pcc:unverified]",
+          "value": 16.122
+        }
+      ],
+      "problem": "prime-ecdlp-veronese-minors",
+      "unit": "wall_s"
     },
     {
       "better": "lower",
