@@ -391,11 +391,54 @@ of `R=p^o(1)` uniform split residual calls with degrees in
 unforced old-point collision probability `p^(-1+o(1))`;
 the triangular fresh-pivot rank argument below applies.
 The explicit rich class `gH` lies outside `E_(2g)` and also
-has the computed point marginal above. This reduces any
-exceptional-class reuse route at these degrees to the small
+has the computed point marginal above. Under an ideal
+accepted-split oracle, this reduces an exceptional-class
+reuse route at these degrees to the small
 lower-tail sets or, at `2g-1`, the canonical basepoint locus.
 Membership testing in `E_h` is not supplied here.
 [pcc:unverified]
+
+Charging **raw section draws** removes even the lower-tail
+exception from this particular sampling route. Let `L` be
+any residual line bundle of degree `h>=1` with
+`d=h^0(L)>=1`, and let `O`
+be a set of `U` old rational points not forced into it.
+Assume none of these points is a basepoint of `L`.
+In particular this holds for every degree-`h>=2g`
+bundle and every degree-`2g-1` bundle outside `K_C(P)`.
+A fresh uniform projective section obeys
+
+`Pr(section vanishes at some P in O)
+ <= U*(p^(d-1)-1)/(p^d-1) < U/p`.
+
+The event that this section both splits and meets `O` is a
+subset of that event. This inequality needs no split-count
+lower bound and holds for every residual class, including
+`E_h`. Suppose an adaptive procedure makes at most
+`Q=p^o(1)` such **raw** draws, each time choosing its
+target class, forced anchors, and unforced old-label set
+from the previous transcript, with every old-label set of
+size at most `U=p^o(1)`. A conditional union bound gives
+
+`Pr(any split-and-unforced-old-point hit)
+ <= Q*U/p=p^(-1+o(1))`.
+
+For a procedure that begins with `U_0` labels and acquires at
+most `m` new rational zeros per draw, one may take
+`U<=U_0+Q*m`.
+
+Thus rejection sampling raw uniform sections cannot use a
+rare-split lower-tail class to close a relation cycle in
+`p^o(1)` total draws. If the conditional raw-section law has
+pointwise density at most `A` times uniform, the right side
+increases by at most `A`; constant hit probability requires
+`A=p^(1-o(1))` for the stated resource bounds. The result
+does not cover a nonuniform selector with that much bias,
+residual bundles having an old label as a basepoint, or
+methods using non-split sections symbolically. At degree
+`2g-1`, the basepoint exception is precisely `K_C(P)`
+with `P` old, whose anchor-selection condition is the
+shorter-sum inversion below. [pcc:unverified]
 
 Suppose a procedure keeps an initial set of `U_0=p^o(1)` known
 point labels and makes `R=p^o(1)` relation calls. At each call
@@ -2963,6 +3006,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Average-class split count and point marginals for fixed `g+2<=h<=2g` | None | Character coefficient bound, finite-group Parseval, excluded-point count, special-bundle count, and Riemann--Roch section dimension |
 | Hyperelliptic `gH` and `K_C(P)` exceptional split counts | None | Hyperelliptic fiber count, pullback section-space identity, distinct-fiber bijection, and comparison with uniform-class mean |
 | Adaptive fresh-pivot screen outside lower-tail classes at degrees `2g-1,2g` | None | Parseval lower-tail cardinality, basepoint classification, projective evaluation probability, and conditional union bound |
+| Charged raw-section split-and-old-point screen | None | Non-basepoint evaluation kernel at old labels, projective counting, adaptive union bound, and density-cap scaling |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
 | Canonical basepoint locus, shorter-sum equivalence, and fixed-base coverage at residual degree `2g-1` | None | Riemann--Roch classification, line-bundle class identity, Abel--Jacobi point injectivity, Picard uniformity, binomial coverage, and genus-two split-fiber count |
@@ -3301,7 +3345,9 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
    every degree-`2g` class. The hyperelliptic class `gH` is
    one explicit exception with controlled point marginals;
    identify the `O_g(1)` possible lower-tail classes that
-   escape the adaptive screen. At degree
+   escape an ideal accepted-split screen. Charged uniform raw
+   draws are now screened whenever no old label is a basepoint.
+   At degree
    `2g-1`, the only deterministic
    basepoint locus is `K_C(P)`, and the original square-log base
    covers only `o(1)` of targets through this route. An algorithm
