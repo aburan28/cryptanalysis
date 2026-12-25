@@ -1057,30 +1057,47 @@ mod tests {
             started.elapsed().as_secs_f64()
         );
         fixed(&mut encoding);
+        let batch32 = backend == 130 && std::env::var_os("ECC2K130_XOR_BATCH32").is_some();
+        let control_polarity = if batch32 {
+            std::env::var("ECC2K130_XOR_CONTROL").ok()
+        } else {
+            None
+        };
+        if batch32 {
+            encoding.solver.set_xor_decision_batch(32);
+        }
         if backend == 130 && std::env::var_os("ECC2K130_SAT_TELEMETRY").is_some() {
             encoding
                 .solver
                 .enable_telemetry(std::time::Duration::from_secs(1));
         }
-        let positive = if backend == 129 || backend == 130 {
-            let (result, stats) = if backend == 129 {
-                encoding.solve_verified_lazy_first_bridge(&kc, 1)
+        if control_polarity.as_deref() != Some("negative") {
+            let positive = if backend == 129 || backend == 130 {
+                let (result, stats) = if backend == 129 {
+                    encoding.solve_verified_lazy_first_bridge(&kc, 1)
+                } else {
+                    encoding.solve_verified_lazy_three_leaf_bridge(&kc, 1)
+                }
+                .unwrap();
+                assert!(stats.activations > 0);
+                eprintln!("lazy_bridge_positive_stats={stats:?}");
+                if batch32 {
+                    eprintln!("batch32_positive_solver_stats={:?}", encoding.solver.stats);
+                }
+                result
             } else {
-                encoding.solve_verified_lazy_three_leaf_bridge(&kc, 1)
-            }
-            .unwrap();
-            assert!(stats.activations > 0);
-            eprintln!("lazy_bridge_positive_stats={stats:?}");
-            result
-        } else {
-            encoding.solve_verified(1).unwrap()
-        };
-        let UnionFiveSearch::Witness(witness) = positive else {
-            panic!("fixed union witness failed");
-        };
-        assert_eq!(witness.points, chosen_points);
-        assert_eq!(witness.adjacent_branches, branches);
-        assert!(!witness.signed_frobenius_row.is_empty());
+                encoding.solve_verified(1).unwrap()
+            };
+            let UnionFiveSearch::Witness(witness) = positive else {
+                panic!("fixed union witness failed");
+            };
+            assert_eq!(witness.points, chosen_points);
+            assert_eq!(witness.adjacent_branches, branches);
+            assert!(!witness.signed_frobenius_row.is_empty());
+        }
+        if control_polarity.as_deref() == Some("positive") {
+            return;
+        }
 
         let wrong_target = kc.mul(kc.generator(), &BigUint::from(17u8));
         let mut wrong = match backend {
@@ -1122,6 +1139,9 @@ mod tests {
             wrong.solver.lower_short_xors_to_cnf(4).unwrap();
         }
         fixed(&mut wrong);
+        if batch32 {
+            wrong.solver.set_xor_decision_batch(32);
+        }
         if backend == 130 && std::env::var_os("ECC2K130_SAT_TELEMETRY").is_some() {
             wrong
                 .solver
@@ -1138,6 +1158,9 @@ mod tests {
                 "lazy_bridge_negative_unsat={} stats={stats:?}",
                 matches!(result, UnionFiveSearch::Unsat)
             );
+            if batch32 {
+                eprintln!("batch32_negative_solver_stats={:?}", wrong.solver.stats);
+            }
             result
         } else {
             wrong.solve_verified(1).unwrap()

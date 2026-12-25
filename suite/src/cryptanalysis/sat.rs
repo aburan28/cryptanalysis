@@ -360,6 +360,10 @@ pub struct Solver {
     /// Maximum total conflicts before giving up. `u64::MAX` means
     /// no limit.
     pub conflict_budget: u64,
+    /// Decisions to accumulate between complete XOR fixpoints. One means
+    /// eager propagation; larger values are an opt-in search schedule.
+    xor_decision_batch: u64,
+    last_xor_decisions: u64,
     /// Set when `add_clause` detects UNSAT (empty clause or
     /// conflict-on-unit).  `solve()` short-circuits to UNSAT when set.
     is_unsat: bool,
@@ -504,6 +508,8 @@ impl Solver {
             conflicts_since_restart: 0,
             conflicts: 0,
             conflict_budget: u64::MAX,
+            xor_decision_batch: 1,
+            last_xor_decisions: 0,
             is_unsat: false,
             xors: Vec::new(),
             epoch: 0,
@@ -537,6 +543,14 @@ impl Solver {
             phase: "start",
             phase_started: now,
         });
+    }
+
+    /// Defer XOR propagation between decision batches. The initial root
+    /// pass, level-zero states and every prospective SAT model still get
+    /// a full CNF/XOR fixpoint.
+    pub fn set_xor_decision_batch(&mut self, batch: u64) {
+        assert!(batch > 0, "XOR decision batch must be positive");
+        self.xor_decision_batch = batch;
     }
 
     fn emit_telemetry(&mut self, phase: &'static str, progress: u64, total: u64) {
@@ -919,6 +933,16 @@ impl Solver {
     /// the current trail, so `analyze()` and `backjump()` handle it with
     /// no special-casing.
     fn propagate(&mut self) -> Option<Conflict> {
+        self.propagate_with_xors(false)
+    }
+
+    fn propagate_with_xors(&mut self, force_xors: bool) -> Option<Conflict> {
+        let run_xors = force_xors
+            || self.xor_decision_batch == 1
+            || self.xor_epoch == u64::MAX
+            || self.trail_lim.is_empty()
+            || self.stats.decisions.saturating_sub(self.last_xor_decisions)
+                >= self.xor_decision_batch;
         loop {
             self.emit_telemetry("cnf", self.qhead as u64, self.trail.len() as u64);
             let t = std::time::Instant::now();
@@ -931,11 +955,17 @@ impl Solver {
                 // Nothing has moved since the last Gauss-Jordan pass.
                 return None;
             }
+            if !run_xors {
+                // CNF is at a fixpoint. XOR remains pending until the
+                // decision batch, a root state or the final SAT check.
+                return None;
+            }
             self.xor_epoch = self.epoch;
             self.emit_telemetry("xor", 0, self.matrix.len() as u64);
             let t = std::time::Instant::now();
             let step = self.propagate_xors();
             self.stats.ns_propagate_xors += t.elapsed().as_nanos() as u64;
+            self.last_xor_decisions = self.stats.decisions;
             match step {
                 XorStep::Conflict => return Some(Conflict::Xor),
                 XorStep::Propagated => continue,
@@ -1727,7 +1757,13 @@ impl Solver {
                 }
                 // No conflict — pick a new variable.
                 match self.pick_branching_variable() {
-                    None => return SolveResult::Sat,
+                    None => {
+                        if let Some(conflict) = self.propagate_with_xors(true) {
+                            pending_conflict = Some(conflict);
+                            continue;
+                        }
+                        return SolveResult::Sat;
+                    }
                     Some(v) => {
                         self.stats.decisions += 1;
                         self.trail_lim.push(self.trail.len());
@@ -2150,6 +2186,41 @@ mod tests {
                     SolveResult::Sat
                 }
             );
+        }
+    }
+
+    #[test]
+    fn batched_xor_checks_parity_before_sat_and_matches_eager_answers() {
+        for rhs in [false, true] {
+            for units in [false, true] {
+                let solve = |batch| {
+                    let mut solver = Solver::new(3);
+                    solver.add_xor(&[1, 2, 3], rhs);
+                    if units {
+                        for lit in [1, 2, 3] {
+                            solver.add_clause(vec![lit]);
+                        }
+                    }
+                    solver.set_xor_decision_batch(batch);
+                    let result = solver.solve();
+                    if result == SolveResult::Sat {
+                        let model = solver.model();
+                        assert!(solver.check_xors(&model));
+                        assert!(check_model(&solver.clauses, &model));
+                    }
+                    (result, solver.stats)
+                };
+                let eager = solve(1);
+                let batched = solve(32);
+                assert_eq!(batched.0, eager.0, "rhs={rhs} units={units}");
+                if !rhs && !units {
+                    assert!(
+                        batched.1.xor_conflicts > 0,
+                        "final parity check was bypassed"
+                    );
+                    assert!(batched.1.decisions >= 3);
+                }
+            }
         }
     }
 
