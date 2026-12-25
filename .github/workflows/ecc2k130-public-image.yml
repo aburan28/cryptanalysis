@@ -31,7 +31,7 @@ concurrency:
 jobs:
   build:
     name: build and check (${{ matrix.kind }})
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 120
     strategy:
       fail-fast: false

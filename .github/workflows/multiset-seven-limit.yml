@@ -19,7 +19,7 @@ concurrency:
 jobs:
   blocks:
     if: github.event.action != 'edited' || github.event.changes.base.ref.from != ''
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 75
     defaults:
       run:
@@ -63,7 +63,7 @@ jobs:
       - run: ./replay.sh
   implications:
     if: github.event.action != 'edited' || github.event.changes.base.ref.from != ''
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7

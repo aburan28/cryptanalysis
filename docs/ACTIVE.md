@@ -622,7 +622,7 @@
 - [x] Check quartic order constraints from principal divisors (Codex, started 2026-12-13, branch codex/quartic-order-witness-20261213) PR #2758. P-224 predicted order contradicted, P-256 opposite sign excluded [pcc:unverified].
 
 - [x] Bound false acceptance for the P-256 quartic rank test (Codex, started 2026-12-13, branch codex/quartic-rank-screen-20261213) PR #2759. Frozen P-256 trial passed, deterministic rank remains open [pcc:unverified].
-- [ ] Run every CI job on the self-hosted wrx90/macOS/GKE runners only; no GitHub-hosted runner (pi, started 2026-12-25, branch pi/self-hosted-runners-only-20261225)
+- [x] Run every CI job on the self-hosted wrx90/macOS/GKE runners only; no GitHub-hosted runner (pi, started 2026-12-25, branch pi/self-hosted-runners-only-20261225, PR #3489)
 
 ## Blocked / questions
 

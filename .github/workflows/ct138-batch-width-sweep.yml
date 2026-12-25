@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   source-guards:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 12
     steps:
       - name: Checkout exact PR head, not synthetic merge
