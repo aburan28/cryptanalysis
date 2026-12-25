@@ -19,7 +19,7 @@ All thresholds, hypotheses, and falsification conditions below are frozen in Com
   - Generic cut-entropy (`H_gen`): at non-leaf internal links with `1 < |P_u| < 2^n`, the closure leak `phi_D(P_u)` tracks size-matched random subsets (`phi_D` ratio near `1.0`, `d_zero(P_u)` tracking `d_count(|P_u|)` within `+-1`), failing `H_struct` (`d_zero <= 3` with `phi_ratio <= 0.5` across growing cuts) and confirming cut-entropy obstruction (`D >= 32, 46, 64` at `n = 283, 409, 571`) (`[pcc:unverified]`).
   - *Instrument failure threshold:* Any affine leaf positive control with `d_zero != 1` or any planted-SAT DP backtracking failure (`[pcc:unverified]`).
 
-- **P4 (Chain Length `t* = m*` Replication & Proves-Too-Much Control):** Across all `351` integers `n in [250, 600]` plus all `6` NIST/Certicom degrees `{131, 163, 233, 283, 409, 571}`:
+- **P4 (Chain Length `t* = m*` Replication & Proves-Too-Much Control):** Across all `351` integers `n in [250, 600]` plus all `6` NIST/Certicom degrees `{131, 163, 233, 283, 409, 571}` (`[pcc:unverified]`):
   - `t* = m*` holds at `100%` (`351/351` and `6/6`) under all three solving-cost readings (`block_n4w`, `f4_std`, `macaulay4`), matching `EV-SEMBIN-1d36a3`'s `m* = (7, 7, 9, 10)` under `macaulay4` and `(9, 10, 11, 12)` under `block_n4w` at `n = (283, 310, 409, 571)` (`[pcc:unverified]`).
   - Zero saturated cells occur across `n in [250, 600] x m in [2, 20] x 2 <= t <= m` (`max log2 A = -1.0`), per-link yield loss at `(283, 310, 409, 571)` matches `(28.27, 27.68, 33.72, 44.00)` bits within `0.01` bits, and the `10`-bit/link shortening-reward positive control flips `t* < m*` at `n in {250, 300}` while staying pinned at `n in {409, 500, 571}` (`5/5` exact match) (`[pcc:unverified]`).
 

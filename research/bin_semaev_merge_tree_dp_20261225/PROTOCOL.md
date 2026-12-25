@@ -66,7 +66,7 @@ Note on Lemma 2 twist-parity filtering: any `E(F_{2^n})`-rational decomposition 
   - Explicit prime-field non-transfer verification (`transfers_to_prime_field_fp: false`).
 
 ### Panel 4 — Core Lean 4 Formalization (`lean/BinSemaevMergeTreeDp.lean`)
-- Zero-dep Lean 4 (`leanprover/lean4:v4.34.1`), `>= 35` constructive/algebraic theorems, `0 sorry`, `0 axiom`, `0 native_decide`, verified with `#print axioms` and `lake build` (`< 5 s`).
+- Zero-dep Lean 4 (`leanprover/lean4:v4.34.1`), `>= 35` constructive/algebraic theorems, `0 sorry`, `0 axiom`, `0 native_decide`, checked with `#print axioms` and `lake build` (`< 5 s`) `[pcc:unverified]`.
 
 ---
 

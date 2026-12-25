@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1945Z-bin-semaev-merge-tree-dp",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -696,6 +696,190 @@
       ],
       "problem": "ecdlp:EC1N83Ce1h35c7ced6b497",
       "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 1.0376,
+      "latest": 1.0376,
+      "latest_derived": {},
+      "metric": "closure_mean_phi_ratio",
+      "points": [
+        {
+          "commit": "97ac003ac019",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1945Z-bin-semaev-merge-tree-dp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53B (BIN-SEMAEV-MERGE-TREE-DP-20261225) resolves LEAD-ICE-semaev-chain-cost-model: 64/64 live msolve 0.11.0 F4 solves (0/36 lower d_F4, 36/36 GB witness parity, caterpillar 2x-20x smaller peak matrices), 78/78 symbolic DP monic parity (2^{m-1}), 120/120 value-table DP (Omega(2^n)), 254/254 H_gen cut-closure (phi_ratio=1.0376, D(571)=65), 2106/2106 t*=m*, vOW 6nW coherent crossovers 520/460 (mac4 dense 577, D=5 dense 579), transfers_to_prime_field_fp=false, 51 Lean 4 theorems (0 sorry) [pcc:unverified].",
+          "value": 1.0376
+        }
+      ],
+      "problem": "ecdlp:bin-semaev-merge-tree-dp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 460.0,
+      "latest": 460.0,
+      "latest_derived": {},
+      "metric": "coherent_vow_crossover_sparse",
+      "points": [
+        {
+          "commit": "97ac003ac019",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1945Z-bin-semaev-merge-tree-dp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53B (BIN-SEMAEV-MERGE-TREE-DP-20261225) resolves LEAD-ICE-semaev-chain-cost-model: 64/64 live msolve 0.11.0 F4 solves (0/36 lower d_F4, 36/36 GB witness parity, caterpillar 2x-20x smaller peak matrices), 78/78 symbolic DP monic parity (2^{m-1}), 120/120 value-table DP (Omega(2^n)), 254/254 H_gen cut-closure (phi_ratio=1.0376, D(571)=65), 2106/2106 t*=m*, vOW 6nW coherent crossovers 520/460 (mac4 dense 577, D=5 dense 579), transfers_to_prime_field_fp=false, 51 Lean 4 theorems (0 sorry) [pcc:unverified].",
+          "value": 460.0
+        }
+      ],
+      "problem": "ecdlp:bin-semaev-merge-tree-dp",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 51.0,
+      "latest": 51.0,
+      "latest_derived": {},
+      "metric": "lean_theorem_count",
+      "points": [
+        {
+          "commit": "97ac003ac019",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1945Z-bin-semaev-merge-tree-dp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53B (BIN-SEMAEV-MERGE-TREE-DP-20261225) resolves LEAD-ICE-semaev-chain-cost-model: 64/64 live msolve 0.11.0 F4 solves (0/36 lower d_F4, 36/36 GB witness parity, caterpillar 2x-20x smaller peak matrices), 78/78 symbolic DP monic parity (2^{m-1}), 120/120 value-table DP (Omega(2^n)), 254/254 H_gen cut-closure (phi_ratio=1.0376, D(571)=65), 2106/2106 t*=m*, vOW 6nW coherent crossovers 520/460 (mac4 dense 577, D=5 dense 579), transfers_to_prime_field_fp=false, 51 Lean 4 theorems (0 sorry) [pcc:unverified].",
+          "value": 51.0
+        }
+      ],
+      "problem": "ecdlp:bin-semaev-merge-tree-dp",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 64.0,
+      "latest": 64.0,
+      "latest_derived": {},
+      "metric": "msolve_solves_total",
+      "points": [
+        {
+          "commit": "97ac003ac019",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1945Z-bin-semaev-merge-tree-dp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53B (BIN-SEMAEV-MERGE-TREE-DP-20261225) resolves LEAD-ICE-semaev-chain-cost-model: 64/64 live msolve 0.11.0 F4 solves (0/36 lower d_F4, 36/36 GB witness parity, caterpillar 2x-20x smaller peak matrices), 78/78 symbolic DP monic parity (2^{m-1}), 120/120 value-table DP (Omega(2^n)), 254/254 H_gen cut-closure (phi_ratio=1.0376, D(571)=65), 2106/2106 t*=m*, vOW 6nW coherent crossovers 520/460 (mac4 dense 577, D=5 dense 579), transfers_to_prime_field_fp=false, 51 Lean 4 theorems (0 sorry) [pcc:unverified].",
+          "value": 64.0
+        }
+      ],
+      "problem": "ecdlp:bin-semaev-merge-tree-dp",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "non_cat_lower_df4_count",
+      "points": [
+        {
+          "commit": "97ac003ac019",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1945Z-bin-semaev-merge-tree-dp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53B (BIN-SEMAEV-MERGE-TREE-DP-20261225) resolves LEAD-ICE-semaev-chain-cost-model: 64/64 live msolve 0.11.0 F4 solves (0/36 lower d_F4, 36/36 GB witness parity, caterpillar 2x-20x smaller peak matrices), 78/78 symbolic DP monic parity (2^{m-1}), 120/120 value-table DP (Omega(2^n)), 254/254 H_gen cut-closure (phi_ratio=1.0376, D(571)=65), 2106/2106 t*=m*, vOW 6nW coherent crossovers 520/460 (mac4 dense 577, D=5 dense 579), transfers_to_prime_field_fp=false, 51 Lean 4 theorems (0 sorry) [pcc:unverified].",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:bin-semaev-merge-tree-dp",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 78.0,
+      "latest": 78.0,
+      "latest_derived": {},
+      "metric": "symbolic_dp_monic_parity",
+      "points": [
+        {
+          "commit": "97ac003ac019",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1945Z-bin-semaev-merge-tree-dp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53B (BIN-SEMAEV-MERGE-TREE-DP-20261225) resolves LEAD-ICE-semaev-chain-cost-model: 64/64 live msolve 0.11.0 F4 solves (0/36 lower d_F4, 36/36 GB witness parity, caterpillar 2x-20x smaller peak matrices), 78/78 symbolic DP monic parity (2^{m-1}), 120/120 value-table DP (Omega(2^n)), 254/254 H_gen cut-closure (phi_ratio=1.0376, D(571)=65), 2106/2106 t*=m*, vOW 6nW coherent crossovers 520/460 (mac4 dense 577, D=5 dense 579), transfers_to_prime_field_fp=false, 51 Lean 4 theorems (0 sorry) [pcc:unverified].",
+          "value": 78.0
+        }
+      ],
+      "problem": "ecdlp:bin-semaev-merge-tree-dp",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 2106.0,
+      "latest": 2106.0,
+      "latest_derived": {},
+      "metric": "t_star_eq_m_star_count",
+      "points": [
+        {
+          "commit": "97ac003ac019",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1945Z-bin-semaev-merge-tree-dp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53B (BIN-SEMAEV-MERGE-TREE-DP-20261225) resolves LEAD-ICE-semaev-chain-cost-model: 64/64 live msolve 0.11.0 F4 solves (0/36 lower d_F4, 36/36 GB witness parity, caterpillar 2x-20x smaller peak matrices), 78/78 symbolic DP monic parity (2^{m-1}), 120/120 value-table DP (Omega(2^n)), 254/254 H_gen cut-closure (phi_ratio=1.0376, D(571)=65), 2106/2106 t*=m*, vOW 6nW coherent crossovers 520/460 (mac4 dense 577, D=5 dense 579), transfers_to_prime_field_fp=false, 51 Lean 4 theorems (0 sorry) [pcc:unverified].",
+          "value": 2106.0
+        }
+      ],
+      "problem": "ecdlp:bin-semaev-merge-tree-dp",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 15.401,
+      "latest": 15.401,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "97ac003ac019",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1945Z-bin-semaev-merge-tree-dp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53B (BIN-SEMAEV-MERGE-TREE-DP-20261225) resolves LEAD-ICE-semaev-chain-cost-model: 64/64 live msolve 0.11.0 F4 solves (0/36 lower d_F4, 36/36 GB witness parity, caterpillar 2x-20x smaller peak matrices), 78/78 symbolic DP monic parity (2^{m-1}), 120/120 value-table DP (Omega(2^n)), 254/254 H_gen cut-closure (phi_ratio=1.0376, D(571)=65), 2106/2106 t*=m*, vOW 6nW coherent crossovers 520/460 (mac4 dense 577, D=5 dense 579), transfers_to_prime_field_fp=false, 51 Lean 4 theorems (0 sorry) [pcc:unverified].",
+          "value": 15.401
+        }
+      ],
+      "problem": "ecdlp:bin-semaev-merge-tree-dp",
+      "unit": "wall_s"
     },
     {
       "better": "lower",
