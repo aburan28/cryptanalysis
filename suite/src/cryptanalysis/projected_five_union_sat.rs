@@ -476,8 +476,12 @@ mod tests {
         }
         .unwrap();
         if lower_short_xors {
+            let conversion_started = std::time::Instant::now();
             let (rows, clauses) = encoding.solver.lower_short_xors_to_cnf(4).unwrap();
-            eprintln!("union_short_xor_lowering rows={rows} clauses={clauses}");
+            eprintln!(
+                "union_short_xor_lowering rows={rows} clauses={clauses} conversion_s={:.3}",
+                conversion_started.elapsed().as_secs_f64()
+            );
         }
         eprintln!(
             "union_circuit vars={} clauses={} xors={} build_s={:.3}",
@@ -562,5 +566,10 @@ mod tests {
     #[test]
     fn exact_union_five_s3_two_arm_karatsuba128_fixed_witness_replays() {
         fixed_witness_control(false, [false, true, false, true, false], 128);
+    }
+
+    #[test]
+    fn exact_union_five_s3_two_arm_karatsuba128_mixed_xor_fixed_witness_replays() {
+        fixed_witness_control(true, [false, true, false, true, false], 128);
     }
 }
