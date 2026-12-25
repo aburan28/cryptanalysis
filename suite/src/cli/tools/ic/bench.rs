@@ -189,7 +189,9 @@ fn listing() -> Value {
                         {"name": "steps", "means": "number of l-steps along the same eigenline (default 1)"}],
                      "needs": "a prime-order curve (cofactor 1); the base is prime-abscissa on the horizontal l-isogenous curve pulled back along the dual isogeny, so its relation yield is that curve's"},
                     {"name": "binary-subspace", "regimes": ["char2", "koblitz"],
-                     "parameters": [{"name": "dimension", "means": "F_2-dimension of the abscissa subspace"}]},
+                     "parameters": [
+                        {"name": "dimension", "means": "F_2-dimension of the abscissa subspace"},
+                        {"name": "select", "means": "optional subspace selection: `prefix` (default, <1, z, ...>) or `trace2e` (the prefix subspace V cut to the abscissae with Tr(x) = Tr(a), i.e. the points of 2E: the coset {x in V : Tr x = Tr a} of dimension dimension - 1, enumerated directly so the excluded half is never scanned; any binary curve; dimension >= 2)"}]},
                     {"name": "fp2-subfield", "regimes": ["fp2"],
                      "parameters": [{"name": "size", "means": "abscissae in F_p in the base, smallest x0 first; default all (about p/2)"}]},
                     {"name": "koblitz-orbit", "regimes": ["koblitz"],
@@ -1702,6 +1704,108 @@ pub fn run(args: BenchArgs, json_only: bool) -> Result<Value, String> {
         report["instance_detail"] = i.describe();
     }
     Ok(report)
+}
+
+#[cfg(test)]
+mod catalogue_parity_tests {
+    //! The `--list` catalogue is a hand-written literal, but the
+    //! configuration validator reads it to decide whether a parameter
+    //! exists.  When it drifts from a plug-in's own `parameters()`, a valid
+    //! run is warned about ("does not declare `select`") and every snapshot
+    //! generated from `--list` records the parameter as non-existent.  That
+    //! happened to `binary-subspace select`, and the trunk's
+    //! `docs/lead-testing/plugins.json` carried the falsehood into a lead
+    //! adjudication (isogeny-labs/workspace#911).  These tests make the
+    //! drift fail here instead.
+    use super::*;
+    use crate::cryptanalysis::ic_boundary::{koblitz_instance, BinaryGroup};
+    use crate::cryptanalysis::ic_framework::plugins::{BinarySubspaceBase, MitmOracle};
+    use crate::cryptanalysis::ic_framework::stages::{DecompositionOracle, FactorBaseBuilder};
+
+    /// The parameter names the `--list` catalogue declares for `name`.
+    fn catalogue_parameters(name: &str) -> Vec<String> {
+        let listing = listing();
+        for stage in listing["stages"].as_array().expect("stages") {
+            for plugin in stage["plugins"].as_array().into_iter().flatten() {
+                if plugin["name"].as_str() != Some(name) {
+                    continue;
+                }
+                return plugin["parameters"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|p| p["name"].as_str().map(str::to_owned))
+                    .collect();
+            }
+        }
+        panic!("`{name}` is not in the --list catalogue at all");
+    }
+
+    /// Both directions matter, and they fail differently.
+    ///
+    /// A parameter the plug-in declares and the catalogue does not is read as
+    /// non-existent by the validator while the builder honours it: a valid run
+    /// is warned about and every snapshot of `--list` records a falsehood.
+    /// A parameter the catalogue declares and the plug-in does not is the dual
+    /// and is quieter still: the validator accepts the key, the builder ignores
+    /// it, and the run silently does something other than what was asked.
+    /// `implicit` are the stage's framework-level keys, which the catalogue
+    /// documents for the reader but a plug-in's `parameters()` never names
+    /// because they are consumed before it is asked: the oracle stage passes
+    /// `&["m"]` to `check_plugin`, because the arity is read to construct the
+    /// oracle rather than from its `Params`.  The test honours exactly the
+    /// carve-out the validator makes, so it cannot drift from it either.
+    fn assert_declares(name: &str, own: &[(&str, &str)], implicit: &[&str]) {
+        let declared = catalogue_parameters(name);
+        let missing: Vec<&str> = own
+            .iter()
+            .map(|(k, _)| *k)
+            .filter(|k| !declared.iter().any(|d| d == k))
+            .collect();
+        assert!(
+            missing.is_empty(),
+            "`ic bench --list` does not declare {missing:?} for `{name}`, but the plug-in's own \
+             parameters() does (declared: {declared:?}).  The validator reads the catalogue, so \
+             these parameters are reported as non-existent while the builder honours them.  Add \
+             them to the literal in listing()."
+        );
+        let phantom: Vec<&str> = declared
+            .iter()
+            .map(String::as_str)
+            .filter(|d| !own.iter().any(|(k, _)| k == d) && !implicit.contains(d))
+            .collect();
+        assert!(
+            phantom.is_empty(),
+            "`ic bench --list` declares {phantom:?} for `{name}`, but the plug-in's own \
+             parameters() does not.  The validator accepts those keys and the builder ignores \
+             them, so a run that sets one is silently not doing what it asked.  Remove them from \
+             the literal in listing(), or restore them in the plug-in."
+        );
+    }
+
+    /// `binary-subspace` must declare `select`: the parameter that selects
+    /// the `trace2e` cut of the subspace, which `build` honours and
+    /// `trace2e_tests` covers.
+    #[test]
+    fn the_catalogue_declares_every_binary_subspace_parameter() {
+        let inst = koblitz_instance(0, 13).expect("K_0 over F_2^13");
+        let base = BinarySubspaceBase { instance: &inst };
+        let own = base.parameters().to_vec();
+        assert!(
+            own.iter().any(|(k, _)| *k == "select"),
+            "the plug-in itself stopped declaring `select`; this test is now checking nothing"
+        );
+        assert_declares("binary-subspace", &own, &[]);
+    }
+
+    /// The meet-in-the-middle oracle describes itself without an instance,
+    /// so its parity is checked the same way.
+    #[test]
+    fn the_catalogue_declares_every_mitm_parameter() {
+        let oracle = MitmOracle::new(2);
+        let own = <MitmOracle as DecompositionOracle<BinaryGroup<'_>>>::parameters(&oracle).to_vec();
+        assert_declares("mitm", &own, &["m"]);
+    }
 }
 
 #[cfg(test)]
