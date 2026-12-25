@@ -1,0 +1,70 @@
+{
+  "branch": "aburan28/practical-einstein-ly6kso",
+  "closed_utc": "2026-12-03T13:40:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "tools/lead_sweep.py",
+        "run",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/lead-rr-presentation.json",
+        "--phase",
+        "1",
+        "--jobs",
+        "1",
+        "--cryptanalysis",
+        "/home/user/ca-l1-0323b22c7",
+        "--out-root",
+        "/home/user/cryptanalysis/research/relation_leads_20261202/l1_rr_presentation/runs"
+      ],
+      "cwd": "/home/user/ws-runner-1ad9d794",
+      "exit": null,
+      "note": "recorded by hand on 2026-12-03 after the fact: the process was killed with the session container (last cell write 08:13:02Z), so benchrec run never wrote its entry; argv from run_phase1_jobs1.sh at 1f75fd448 and the run manifest; exit status and wall time were not observed",
+      "started_utc": "2026-12-03T05:58:20+00:00",
+      "wall_s": null
+    }
+  ],
+  "commit": "3791321d99165573a906e55d099668d8b27afae9",
+  "commit_dirty": false,
+  "created_utc": "2026-12-03T05:58:20+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39"
+  },
+  "id": "20261203T0558Z-pkm-rr-presentation-phase1-jobs1",
+  "metrics": [],
+  "problem": "pkm-tower-presentation-max-cols",
+  "raw": [
+    {
+      "bytes": 24636,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/runs/LEAD-pkm-rr-presentation-20261202/20261203T055820Z-phase1/cells.tar.xz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8d/8d39bae129c12f1ea68781c6fda12f11cd7368e71ad1512f6cbae9da7ceb2789",
+      "sha256": "8d39bae129c12f1ea68781c6fda12f11cd7368e71ad1512f6cbae9da7ceb2789",
+      "uploaded": false
+    },
+    {
+      "bytes": 678,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/run_phase1_jobs1.20261203T055820Z.log",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b4/b4c138bf650e8a84d166af15c59ae9d1bd94d290c83ac9abb98dd1f40dc9eefd",
+      "sha256": "b4c138bf650e8a84d166af15c59ae9d1bd94d290c83ac9abb98dd1f40dc9eefd",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "pkm-rr-presentation-phase1-jobs1",
+  "status": "censored",
+  "summary": "Aborted: the session container was reclaimed during pkm-m3 (last cell write 2026-12-03T08:13:02Z); no verdict; not evidence. pkm-m2 both arms and the pkm-m3 raw arm finished before the loss. Restarted from scratch under the hardened launcher (owner review of #2254). [pcc:unverified]",
+  "validation": null
+}

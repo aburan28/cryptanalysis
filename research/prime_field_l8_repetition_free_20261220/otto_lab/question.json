@@ -1,0 +1,5 @@
+{
+  "type": "question",
+  "title": "Does enforcing the distinct-summand constraint on S_m vs S_m^rep materially change smooth-set density or MITM decoder cost at m = 3, 4 on ordinary prime-order elliptic curves?",
+  "decision_target": "Close L8 if exact density ratio matches the O(m^2/B) counting bound and charged MITM decoder cost ratio lies in [0.90, 1.10] across all 6 (p, m) cells, or reopen as a breakthrough lead if repetition-free is >= 2x cheaper to decode."
+}

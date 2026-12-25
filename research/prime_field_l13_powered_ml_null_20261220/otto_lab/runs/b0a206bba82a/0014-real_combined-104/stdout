@@ -1,0 +1,1 @@
+otto_arm=real_combined seed=104 logreg_auc=0.511246 gbdt_auc=0.504568 max_auc_ppm=511246

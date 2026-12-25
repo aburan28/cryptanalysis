@@ -1,0 +1,5 @@
+# Negative-results ledger
+
+| Date (UTC) | Mechanism | Exact asymptotic failure term | Scope and evidence |
+| --- | --- | --- | --- |
+| 2026-12-25 | Multiplicative-subgroup x-coordinate factor base, deduplicated full-point triple table, fixed-order exact 3+3 scan | At \(B=\Theta(r^{1/6})\), explicit enumeration/retention of \(\binom B3\) triples costs \(\Omega(r^{1/2})\) cold field work and label words. With \(U\le\binom B3=O(\sqrt r)\), \(p_{\rm rel}\le U^2/(r-O(B))\) and first-\(k\) scan coverage \(\le kU\), optimistic \(B\) successful one-row relations need \(\Omega(B\sqrt r)=\Omega(r^{2/3})\) query work. If no usable \(D\mid p-1\) occurs below \(8B\), candidate yield is zero and the gate is infinite. | Scoped to this enumerating, fixed-order, one-row-per-hit architecture. Final favorable bases had only 3/816 and 5/1,140 triple-key collisions; one final curve had no usable subgroup under the cap. No end-to-end attack is claimed. [Report](REPORT.md), [GCS raw evidence](ARTIFACTS.md), [freeze](freeze.json). [pcc:unverified] |

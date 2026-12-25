@@ -1,0 +1,8 @@
+{
+  "type": "objective",
+  "statement": "WeilRestrictionLPoly.lean proves weil_res_poly_closed_form, weil_res_a1_zero, weil_res_a2_zero, weil_res_an_eq_neg_trace, weil_res_eval_one, weil_res_genus2_summary, weil_res_genus3_summary, and genus3_newton_point_counts in zero-dependency Lean 4 v4.34.1 with zero sorry and standard axioms only.",
+  "verifier": {
+    "kind": "certificate",
+    "checker": "verify_lean.py"
+  }
+}

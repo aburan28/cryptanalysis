@@ -1,0 +1,9 @@
+kind=exact_toy correctness_control_only p=17 order=19 target=[11]G
+cnf: variables=93 clauses=1368
+solve: status=SAT assumptions=0 decisions=1 conflicts=0 backtracks=0 propagations=92 nodes=2 clause_visits=6840 literal_visits=9363 max_depth=1 learnt_clauses=0 restarts=0
+witness: scalar=11 split_scalar=14 subtract_h=true point=Affine { x: 9, y: 1 } independent_point=true independent_semaev=true independent_relation=true independent_scalar=true
+deterministic_replay: status=SAT assumptions=0 decisions=1 conflicts=0 backtracks=0 propagations=92 nodes=2 clause_visits=6840 literal_visits=9363 max_depth=1 learnt_clauses=0 restarts=0
+wrong_scalar_assumption: status=UNSAT assumptions=1 decisions=0 conflicts=1 backtracks=0 propagations=72 nodes=1 clause_visits=1369 literal_visits=2679 max_depth=0 learnt_clauses=0 restarts=0
+zero_conflict_budget: status=BOUNDED_UNKNOWN assumptions=1 decisions=0 conflicts=1 backtracks=0 propagations=72 nodes=1 clause_visits=1369 literal_visits=2679 max_depth=0 learnt_clauses=0 restarts=0
+BLOCKED full_SAT_solvers: no external full solver is integrated or claimed
+BLOCKED large_ECDLP: finite-domain CNF tables are toy-only and do not scale

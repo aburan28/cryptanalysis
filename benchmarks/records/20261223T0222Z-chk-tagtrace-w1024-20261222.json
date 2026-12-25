@@ -1,0 +1,118 @@
+{
+  "branch": "research/prime-chk-tagtrace-w1024-20261222",
+  "closed_utc": "2026-12-23T02:26:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_chk_tagtrace_w1024_20261222/native/target/release/chk_tagtrace_w1024",
+        "--out",
+        "research/prime_field_chk_tagtrace_w1024_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T02:22:12+00:00",
+      "wall_s": 15.744
+    }
+  ],
+  "commit": "346f895fb936e3dabb9e91c4fca7d73b94e7393e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T02:22:12+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_chk_tagtrace_w1024_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0222Z-chk-tagtrace-w1024-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 10,
+      "name": "min_raw_256_ns_visited_ratio",
+      "note": "Minimum pooled 256-bit raw ns/visited ratio vs plain_batched_affine across W in {8,32,128,512,1024} and all 3 EC arms",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.00406
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 10,
+      "name": "min_net_256_ns_useful_ratio",
+      "note": "Minimum pooled 256-bit birthday-adjusted net ns/useful_step ratio vs plain_batched_affine across W in {8..1024} (>= 0.95x gate everywhere; 1.0321x..1.0607x at W=1024)",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.953108
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 524288,
+      "name": "fp_star_256bit_b12_skip_rate",
+      "note": "Planted 256-bit F_p^* CHK b=12 unambiguous 2-step skip rate (0.6052x wall ns/useful_step, 100% trajectory+DP parity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.92865
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4096,
+      "name": "ec_b12_unambiguous_skip_rate",
+      "note": "0.0000% unambiguous skip rate on 256-bit secp256k1 (4096/4096 witness pairs disagree) and 0/24 omniscient 20..24-bit E(F_p) curve-point oracle cells",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 7680,
+      "name": "blind_ecdlp_dp_replay_verified_rate",
+      "note": "7,680/7,680 cold blind ECDLP solves across 20,22,24-bit curves and W in {8..1024} verified via DP replay and [x_rec]G == Q",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    }
+  ],
+  "problem": "ecdlp-prime",
+  "raw": [
+    {
+      "bytes": 96754,
+      "path": "research/prime_field_chk_tagtrace_w1024_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f5/f5e3f223579f7207908bb840a3be8f8fbbd997469b1853945076b96e4d7158f4",
+      "sha256": "f5e3f223579f7207908bb840a3be8f8fbbd997469b1853945076b96e4d7158f4",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_chk_tagtrace_w1024_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_chk_tagtrace_w1024_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "chk-tagtrace-w1024-20261222",
+  "status": "measured",
+  "summary": "CHK-TAGTRACE-W1024-SWEEP-20261222: 15.74s; falsifier NOT triggered (closed_obstructed cost_model for EC tag tracing); planted F_p^* CHK achieves 92.87% skip rate (0.6052x 256-bit ns/step) and 192/192 safe-prime F_p^* blind DLP solves (91.92% skip, 0.5462x muls), while E(F_p) collapses to 0.0000% skip rate; macro_r2/macro_r3 inflate nominal steps 1.97x/2.95x (walk EC_adds ~ 0.985x-1.000x), keeping raw 256-bit ns/visited >= 1.0041x, net ns/useful >= 0.9531x, and cold 22-24b wall >= 0.9861x across 7,680/7,680 DP-replayed blind ECDLP solves",
+  "validation": null
+}

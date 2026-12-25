@@ -1,0 +1,55 @@
+{
+  "experiment_id": "PADIC-VALUATION-JET-RAMIFICATION-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_leads": [
+    "LEAD-EXO-ideas-corpus-algebraic-transforms"
+  ],
+  "corpus_hypotheses": [
+    "ECDLP-IDEA-436",
+    "ECDLP-IDEA-004",
+    "ECDLP-IDEA-160"
+  ],
+  "master_seed_hex": "0x0436000401601223",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "panel1_idea436_field_bit_rungs": [10, 12, 14, 16, 18, 20],
+  "panel1_curves_per_rung_per_stream": 12,
+  "panel1_total_ordinary_curves": 144,
+  "panel1_padic_precisions_r": [1, 2, 3, 4, 6],
+  "panel1_blind_probes_J_per_cell": 64,
+  "panel1_d2_digit_samples_cap": 128,
+  "panel1_anomalous_cm_discriminants": [8, 11, 19, 43, 67, 163],
+  "panel1_anomalous_curves_per_rung": 4,
+  "panel1_total_anomalous_curves": 24,
+  "panel2_idea004_field_bit_rungs": [10, 12, 14, 16, 18],
+  "panel2_curves_per_rung_per_stream": 16,
+  "panel2_total_ordinary_curves": 160,
+  "panel2_jet_orders_h": [1, 2, 3, 4],
+  "panel2_lift_perturbations_per_cell": 4,
+  "panel2_additivity_triples_per_cell": 10,
+  "panel3_idea160_small_p_division_primes": [11, 13, 17, 19, 23, 29, 31, 37],
+  "panel3_small_p_curves_per_prime": 2,
+  "panel3_ell_division_primes": [2, 3, 5, 7],
+  "panel3_ell_field_bit_rungs": [12, 14, 16, 18, 20],
+  "panel3_ell_curves_per_rung_per_stream": 4,
+  "panel3_ell_generators_per_curve": 16,
+  "panel3_e2e_targets_per_rung_per_stream": 16,
+  "panel3_e2e_total_targets_per_rung": 32,
+  "panel3_e2e_sealed_prime_curves_12_to_20b": [
+    {"bits": 12, "id": "p4099",    "p":    4099, "a": 1, "b":  34, "n":    4049, "gx": 1, "gy":       6, "dp_bits": 3},
+    {"bits": 14, "id": "p16411",   "p":   16411, "a": 1, "b":  36, "n":   16657, "gx": 2, "gy":    5113, "dp_bits": 4},
+    {"bits": 16, "id": "p65521",   "p":   65521, "a": 1, "b":  35, "n":   65761, "gx": 2, "gy":   36051, "dp_bits": 4},
+    {"bits": 18, "id": "p262147",  "p":  262147, "a": 1, "b":   6, "n":  262111, "gx": 2, "gy":       4, "dp_bits": 5},
+    {"bits": 20, "id": "p1048583", "p": 1048583, "a": 1, "b": 104, "n": 1048601, "gx": 4, "gy":   49280, "dp_bits": 6}
+  ],
+  "domains": {
+    "stream_a_panel1_idea436": "0x1111043620261223",
+    "stream_a_prime_panel1_idea436": "0x2222043620261223",
+    "stream_a_panel2_idea004": "0x3333000420261223",
+    "stream_a_prime_panel2_idea004": "0x4444000420261223",
+    "stream_a_panel3_idea160": "0x5555016020261223",
+    "stream_a_prime_panel3_idea160": "0x6666016020261223",
+    "stream_a_panel3_e2e_ecdlp": "0x7777E2EE20261223",
+    "stream_a_prime_panel3_e2e_ecdlp": "0x8888E2EE20261223"
+  },
+  "falsifier": "All three p-adic / infinitesimal / local-tower transfer hypotheses (ECDLP-IDEA-436, ECDLP-IDEA-004, ECDLP-IDEA-160) are refuted as sub-rho prime-field ECDLP mechanisms if (1) IDEA-436 inv_{j,r}(x) exhibits 0 intermediate valuations 1 <= v_p < r across all 47,520 probes on 144 ordinary curves (r in {1,2,3,4,6}) and 0 mismatches against the O(1) strict-GGM / single-Fp-abscissa simulator (while 24/24 anomalous #E(F_p)=p controls recover x in 1 query), (2) IDEA-004 cocycle-quotiented lift-invariant jets J_h^inv(R) vanish on 100% (640/640) of ordinary prime-to-p cells across h in {1,2,3,4} while unquotiented jets exhibit >95% lift-choice noise (and anomalous + synthetic dual-number controls pass 100%), and (3) IDEA-160 functorial [p]-division Newton polygons and [ell]-division factor-degree partitions exhibit 0 generator-dependent differences (0.000000 bits MI vs 100% planted Lubin-Tate digit recovery) while cyclefree_pollard_rho (W=16) and bsgs_plain strictly dominate padic_torsion_valuation_search (scaling exponent >= 0.90 >> 0.50) across 480/480 verified 12..20-bit cold ECDLP solves."
+}

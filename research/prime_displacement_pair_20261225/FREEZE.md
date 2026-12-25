@@ -1,0 +1,3 @@
+# Final output freeze before target-log recovery
+
+The 64 coordinate-only final target points, complete rank-four pair-matrix extraction outputs and direct 4+2 control outputs were written before any target logarithm was recovered. `freeze.jsonl` has SHA-256 `10a37391604bb90d2a5287a6d7ee81cad07bef2fb9df7e9fa0245b9f69d73dbd`; the p=20011 and p=40009 frozen-array SHA-256 values are `687759f5de608a8e00a063d58fea5bbeeb8379177b0ad3e184f97ace90125485` and `21c583dc4afb66519d9ab716a6ee8e6fb8e1a0b5a4aee81da6538de9b307b56e`. Prepared 2026-12-25 UTC. Relation outcomes are not summarized here. [pcc:unverified]

@@ -1,0 +1,4 @@
+n1 D=3 us: realised shift 2988 ns, |shift - D| = 12 ns, within 100 ns: True
+n1 D=10 us: realised shift 10559 ns, |shift - D| = 559 ns, within 100 ns: False
+n2 D=3 us: realised shift 3049 ns, |shift - D| = 49 ns, within 100 ns: True
+n2 D=10 us: realised shift 10099 ns, |shift - D| = 99 ns, within 100 ns: True

@@ -1,0 +1,75 @@
+{
+  "branch": "research/prime-m6-translated-rr-20261222",
+  "closed_utc": "2026-12-22T00:45:01+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_translated_rr_gate > research/prime_m6_translated_rr_20261222/raw.csv"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T00:41:42+00:00",
+      "wall_s": 0.123
+    }
+  ],
+  "commit": "171364e93798e8c5c40269e277b5678ff68d9d6e",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T00:41:38+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0041Z-prime-m6-translated-rr-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "captured_generic_sources",
+      "note": "First rung exhaustive witness census and larger-rung exact divisor exclusion; component result, not DLP throughput",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "prime-field-six-summand-decomposition",
+  "raw": [
+    {
+      "bytes": 853,
+      "path": "research/prime_m6_translated_rr_20261222/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/16/16265f19d4c806ba863909c3d590bf5a7a437731d11264f5fe445f1d880e48ae",
+      "sha256": "16265f19d4c806ba863909c3d590bf5a7a437731d11264f5fe445f1d880e48ae",
+      "uploaded": false
+    },
+    {
+      "bytes": 1134,
+      "path": "research/prime_m6_translated_rr_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/35/3590ef3ab3ce98b88d87161f358d1169e694ce724619d963d9a7cf3ae5a258b4",
+      "sha256": "3590ef3ab3ce98b88d87161f358d1169e694ce724619d963d9a7cf3ae5a258b4",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_translated_rr_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_translated_rr_20261222/translated_gate.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-translated-rr-gate",
+  "status": "measured",
+  "summary": "Fixed degree-two target-translated word has zero generic standard-radius capture on four ordinary prime-field toy controls; h grows past the nine-match divisor cap",
+  "validation": null
+}
