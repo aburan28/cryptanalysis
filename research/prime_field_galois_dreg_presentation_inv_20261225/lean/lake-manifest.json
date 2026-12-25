@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "galois_dreg_presentation_inv",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

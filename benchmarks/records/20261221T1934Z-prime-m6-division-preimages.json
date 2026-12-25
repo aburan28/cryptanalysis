@@ -1,0 +1,73 @@
+{
+  "branch": "codex/prime-m6-rational-preimages-20261221",
+  "closed_utc": "2026-12-21T19:39:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "/usr/bin/time -l -o experiments/prime-m6-division-preimages-20261221/rss.txt /tmp/prime-m6-preimages-screen > experiments/prime-m6-division-preimages-20261221/raw.txt"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T19:34:57+00:00",
+      "wall_s": 0.454
+    }
+  ],
+  "commit": "33ec149f63af9c1468fa31b3a794a1211811f6c3",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T19:34:43+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T1934Z-prime-m6-division-preimages",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "prime_subgroup_rational_fiber_max",
+      "note": "Seven arms on each of three ordinary prime-order toy curves; exact census, no ECDLP performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    }
+  ],
+  "problem": "kernel:prime_m6_division_preimages",
+  "raw": [
+    {
+      "bytes": 13718,
+      "path": "experiments/prime-m6-division-preimages-20261221/raw.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7b/7bb1b8e7fcf8fafce466d4f756e88c74fcb1171b135763b91b8c2e4f46cb0437",
+      "sha256": "7bb1b8e7fcf8fafce466d4f756e88c74fcb1171b135763b91b8c2e4f46cb0437",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "experiments/prime-m6-division-preimages-20261221/rss.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/93/93e8c1873da673c86add8400b2c7a69ad2a2ec9cfebe022996a70824fb2224a3",
+      "sha256": "93e8c1873da673c86add8400b2c7a69ad2a2ec9cfebe022996a70824fb2224a3",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "experiments/prime-m6-division-preimages-20261221/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-division-preimages",
+  "status": "measured",
+  "summary": "Prime-to-rational preimage trees give one prime-subgroup preimage per image point; all 21 transported support counts equal their direct controls; explicit pair probes have an Omega(r) optimistic B-hit term.",
+  "validation": null
+}

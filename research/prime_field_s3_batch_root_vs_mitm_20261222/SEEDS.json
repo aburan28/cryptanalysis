@@ -1,0 +1,12 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "S3-BATCH-ROOT-VS-MITM-20261222",
+  "bits": [16, 18, 20],
+  "instances_per_bit": 4,
+  "stream_a_seed": 2026122201,
+  "stream_ap_seed": 2026122299,
+  "factor_base_scale": 2.0,
+  "batch_size": 64,
+  "rho_width": 16,
+  "curve_selection_rule": "Deterministic seeded scan over ordinary short Weierstrass curves E: y^2 = x^3 + a x + b over prime F_p with a != 0, b != 0 (j != 0, 1728), prime order n = #E(F_p) with n != p, and generator G of order n."
+}

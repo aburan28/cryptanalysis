@@ -1,0 +1,298 @@
+{
+  "bits_ladder": [
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "curves": [
+    {
+      "G": [
+        6453,
+        14770
+      ],
+      "a": 20446,
+      "b": 61489,
+      "bits": 16,
+      "curve_index": 0,
+      "ord_r_p": 65172,
+      "p": 65521,
+      "r": 65173,
+      "targets": [
+        {
+          "Q": [
+            64792,
+            58448
+          ],
+          "scalar_commitment_sha256": "2c799d9073379424223081171985e2bb58d58462a59e78eb8d08a71f23cb9bf6",
+          "target_index": 0
+        },
+        {
+          "Q": [
+            24358,
+            43674
+          ],
+          "scalar_commitment_sha256": "df1e5630dd7d172eb34eb27939b1266d89f4f82b2f10ad7ef5488ac9c4d26232",
+          "target_index": 1
+        },
+        {
+          "Q": [
+            54963,
+            49102
+          ],
+          "scalar_commitment_sha256": "68e62bcb71c30487f95c9fda0bf8751736b7ceb3adca4eb0abd6963cde0e9f43",
+          "target_index": 2
+        },
+        {
+          "Q": [
+            30764,
+            4109
+          ],
+          "scalar_commitment_sha256": "f158d614667aaa11bdc7cd38913dba76ca3336d683627dd45ba88e0105b7d4f6",
+          "target_index": 3
+        },
+        {
+          "Q": [
+            59988,
+            50463
+          ],
+          "scalar_commitment_sha256": "33ed74e2f0c781250853411f2347cd0f7bbe7f07f68b7fd67d1f0e2e67942fc6",
+          "target_index": 4
+        }
+      ],
+      "trace_t": 349
+    },
+    {
+      "G": [
+        881332,
+        713187
+      ],
+      "a": 301423,
+      "b": 558315,
+      "bits": 20,
+      "curve_index": 0,
+      "ord_r_p": 1049940,
+      "p": 1048573,
+      "r": 1049941,
+      "targets": [
+        {
+          "Q": [
+            135457,
+            15452
+          ],
+          "scalar_commitment_sha256": "aee1bcd86919ce6b7600a3f674e16888162fc11c700acc3ea9670005720da003",
+          "target_index": 0
+        },
+        {
+          "Q": [
+            766708,
+            600865
+          ],
+          "scalar_commitment_sha256": "49789e95bf6b4a903dc110253a27afe9c41104130394e5d60d4813bafcf272f3",
+          "target_index": 1
+        },
+        {
+          "Q": [
+            769371,
+            964016
+          ],
+          "scalar_commitment_sha256": "1941e35931946d5105fbc59e1be42849f576187629bb61515e80aaef8dc6bf47",
+          "target_index": 2
+        },
+        {
+          "Q": [
+            700772,
+            869165
+          ],
+          "scalar_commitment_sha256": "3be1f7153c57b11ecc07d807a4a1d3044903a0820effce210dc80460f46faf0f",
+          "target_index": 3
+        },
+        {
+          "Q": [
+            561286,
+            726898
+          ],
+          "scalar_commitment_sha256": "4402e6cea69c6ed0f966a697f790e2e6568497e14c86f1c03c720d341fa2eadc",
+          "target_index": 4
+        }
+      ],
+      "trace_t": -1367
+    },
+    {
+      "G": [
+        10811966,
+        6006444
+      ],
+      "a": 9240332,
+      "b": 2855674,
+      "bits": 24,
+      "curve_index": 0,
+      "ord_r_p": 8388690,
+      "p": 16777213,
+      "r": 16777381,
+      "targets": [
+        {
+          "Q": [
+            1903180,
+            14458497
+          ],
+          "scalar_commitment_sha256": "4aa66a00b7e7411b191cacc00b8ca3e08e6bbad08852cc11481096f9472418b5",
+          "target_index": 0
+        },
+        {
+          "Q": [
+            3606630,
+            10376430
+          ],
+          "scalar_commitment_sha256": "f143ceaf72dcaf3536c01cd06b7c95f5eeb229f48cdaaff6441f5cd293c9390d",
+          "target_index": 1
+        },
+        {
+          "Q": [
+            6304238,
+            10800691
+          ],
+          "scalar_commitment_sha256": "e792c758a44aa254fb22e3dd1ce8356446b44e075003bdda6993d21503fd522b",
+          "target_index": 2
+        },
+        {
+          "Q": [
+            13921675,
+            2281745
+          ],
+          "scalar_commitment_sha256": "89028b6ce44f0d655c578d9f3de625d18146ff95da5b042d8aa37e2d89f29c2a",
+          "target_index": 3
+        },
+        {
+          "Q": [
+            9223660,
+            2109034
+          ],
+          "scalar_commitment_sha256": "87f9df3a6bc356f92f34ea04cdcce8d0a6182432b544334f7f17ca7dfefc8eec",
+          "target_index": 4
+        }
+      ],
+      "trace_t": -167
+    },
+    {
+      "G": [
+        195538155,
+        23673507
+      ],
+      "a": 97169993,
+      "b": 12759329,
+      "bits": 28,
+      "curve_index": 0,
+      "ord_r_p": 268419586,
+      "p": 268435399,
+      "r": 268419587,
+      "targets": [
+        {
+          "Q": [
+            9529736,
+            231193580
+          ],
+          "scalar_commitment_sha256": "4c53c8492e4085bcc689238f4993429f000eece470d49f1f4d6be2088048aada",
+          "target_index": 0
+        },
+        {
+          "Q": [
+            257066699,
+            264380575
+          ],
+          "scalar_commitment_sha256": "9b43f5e63e4f6908413e471ac84ba621c42dc05dd59018b8356583d4100992ac",
+          "target_index": 1
+        },
+        {
+          "Q": [
+            198945575,
+            185247387
+          ],
+          "scalar_commitment_sha256": "738e85332575f89a34845b3ec96661c1dcdcda16e2b57f677bb3819e1bdc49e9",
+          "target_index": 2
+        },
+        {
+          "Q": [
+            67314215,
+            176815265
+          ],
+          "scalar_commitment_sha256": "0210417b9f1b493f3d302cfea2bd6e8c72d0709b68d0074ed620ce3484976de3",
+          "target_index": 3
+        },
+        {
+          "Q": [
+            265291854,
+            220036981
+          ],
+          "scalar_commitment_sha256": "fbf1503bd4625c438fb3017e0eb81d9cdce4a8fbab9212f5c05220661e4ed802",
+          "target_index": 4
+        }
+      ],
+      "trace_t": 15813
+    },
+    {
+      "G": [
+        659873988,
+        1141513010
+      ],
+      "a": 841720356,
+      "b": 3751125813,
+      "bits": 32,
+      "curve_index": 0,
+      "ord_r_p": 2147482839,
+      "p": 4294967291,
+      "r": 4294965679,
+      "targets": [
+        {
+          "Q": [
+            3221369639,
+            1619206078
+          ],
+          "scalar_commitment_sha256": "7e8d95be13fb55add61f0d13e0f262d903c9e87f5cb5338d70942ec6beda62ed",
+          "target_index": 0
+        },
+        {
+          "Q": [
+            3611017906,
+            4143399657
+          ],
+          "scalar_commitment_sha256": "6013448e9fa5737fc09d63d94079c1fc91a377ae39e148f1fc4ad50fb1790ba4",
+          "target_index": 1
+        },
+        {
+          "Q": [
+            2790013197,
+            55197997
+          ],
+          "scalar_commitment_sha256": "8c13fb1cf9b509ba8c26b94c5cf8c65d815b64044abb0e54073c3d96f2648823",
+          "target_index": 2
+        },
+        {
+          "Q": [
+            1138426483,
+            2191950280
+          ],
+          "scalar_commitment_sha256": "6c7684b66cf6a6888cfbdeac778d3c5891e86a8f16dbafe128fa88a745a5593f",
+          "target_index": 3
+        },
+        {
+          "Q": [
+            831215702,
+            2607472783
+          ],
+          "scalar_commitment_sha256": "cb451e1db0084ce8c8959cad68ab3a30c05920d097282952d8ff94f45b23285f",
+          "target_index": 4
+        }
+      ],
+      "trace_t": 1613
+    }
+  ],
+  "generated_utc": "2026-12-25T13:40:45Z",
+  "generator": "code/freeze_curves.sage (SageMath 10.9, deterministic SHA-256 seeds)",
+  "schema": "classical-prime-ecdlp-frozen/v1",
+  "secrets_file": "frozen_secrets.json",
+  "secrets_sha256_commitment": "9715538e9352473eec26acee7e913f9e673cc038b93bc330f14892441be7e072",
+  "tag": "clyde-frog-prime-ecdlp-v1",
+  "targets_per_curve": 5
+}

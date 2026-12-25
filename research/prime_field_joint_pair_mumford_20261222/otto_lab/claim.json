@@ -1,0 +1,8 @@
+{
+  "exact_solves": 152,
+  "falsifier_triggered": false,
+  "lean_file": "JointPairMumfordProjection.lean",
+  "lean_sha256": "60126bbf7a75df972f313681631e6c4630ec3a2b5149ef990334ed53325c7ac2",
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "2644745952237d9411b9a6146db81db29d2774a33f6a23ad9ece429479709c95"
+}

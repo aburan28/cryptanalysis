@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:DejaVu Sans,Helvetica,Arial,sans-serif;fill:#1e293b} .t{font-size:11.5px;font-weight:bold} .a{font-size:9.5px;fill:#475569} .l{font-size:9px}</style>
+
+<!-- Left panel: D_min(b) vs b -->
+<text x="228" y="24" text-anchor="middle" class="t">UNSAT Boolean refutation degree D_min(b) vs bit-width b</text>
+<line x1="68" y1="50" x2="68" y2="270" stroke="#334155"/>
+<line x1="68" y1="270" x2="392" y2="270" stroke="#334155"/>
+
+<!-- X ticks: b = 3, 4, 5, 6, 7 at x = 78, 153, 228, 303, 378 -->
+<line x1="78" y1="270" x2="78" y2="275" stroke="#334155"/><text x="78" y="287" text-anchor="middle" class="a">3</text>
+<line x1="153" y1="270" x2="153" y2="275" stroke="#334155"/><text x="153" y="287" text-anchor="middle" class="a">4</text>
+<line x1="228" y1="270" x2="228" y2="275" stroke="#334155"/><text x="228" y="287" text-anchor="middle" class="a">5</text>
+<line x1="303" y1="270" x2="303" y2="275" stroke="#334155"/><text x="303" y="287" text-anchor="middle" class="a">6</text>
+<line x1="378" y1="270" x2="378" y2="275" stroke="#334155"/><text x="378" y="287" text-anchor="middle" class="a">7</text>
+<text x="228" y="308" text-anchor="middle" class="a">Bits per coordinate b (V = [0, 2^b), N = m b bits)</text>
+
+<!-- Y ticks: D = 0, 5, 10, 15, 20 at y = 270 - 10*D -->
+<line x1="63" y1="270" x2="68" y2="270" stroke="#334155"/><text x="59" y="273" text-anchor="end" class="a">0</text>
+<line x1="63" y1="220" x2="392" y2="220" stroke="#e2e8f0"/><text x="59" y="223" text-anchor="end" class="a">5</text>
+<line x1="63" y1="170" x2="392" y2="170" stroke="#e2e8f0"/><text x="59" y="173" text-anchor="end" class="a">10</text>
+<line x1="63" y1="120" x2="392" y2="120" stroke="#e2e8f0"/><text x="59" y="123" text-anchor="end" class="a">15</text>
+<line x1="63" y1="70" x2="392" y2="70" stroke="#e2e8f0"/><text x="59" y="73" text-anchor="end" class="a">20</text>
+
+<!-- m=3 D_nss = 9, 12, 15, 18, 21 -->
+<polyline points="78,180 153,150 228,120 303,90 378,60" fill="none" stroke="#dc2626" stroke-width="2.0"/>
+<circle cx="78" cy="180" r="2.8" fill="#dc2626"/><circle cx="153" cy="150" r="2.8" fill="#dc2626"/>
+<circle cx="228" cy="120" r="2.8" fill="#dc2626"/><circle cx="303" cy="90" r="2.8" fill="#dc2626"/>
+<circle cx="378" cy="60" r="2.8" fill="#dc2626"/>
+
+<!-- m=2 D_nss = 6, 8, 10, 12, 14 -->
+<polyline points="78,210 153,190 228,170 303,150 378,130" fill="none" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="78" cy="210" r="2.8" fill="#ea580c"/><circle cx="153" cy="190" r="2.8" fill="#ea580c"/>
+<circle cx="228" cy="170" r="2.8" fill="#ea580c"/><circle cx="303" cy="150" r="2.8" fill="#ea580c"/>
+<circle cx="378" cy="130" r="2.8" fill="#ea580c"/>
+
+<!-- m=2 msolve F4 = 7, 8, 7, 7, 8 -->
+<polyline points="78,200 153,190 228,200 303,200 378,190" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+<circle cx="78" cy="200" r="2.2" fill="#64748b"/><circle cx="153" cy="190" r="2.2" fill="#64748b"/>
+<circle cx="228" cy="200" r="2.2" fill="#64748b"/><circle cx="303" cy="200" r="2.2" fill="#64748b"/>
+<circle cx="378" cy="190" r="2.2" fill="#64748b"/>
+
+<!-- m=3 D_pc = 7, 8 (uncensored b=3,4) + F4 lower bound >=9 at b=5 -->
+<polyline points="78,200 153,190" fill="none" stroke="#7c3aed" stroke-width="2.0"/>
+<polyline points="153,190 228,180" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="3,2"/>
+<circle cx="78" cy="200" r="2.8" fill="#7c3aed"/><circle cx="153" cy="190" r="2.8" fill="#7c3aed"/>
+<polygon points="228,176 224,183 232,183" fill="#7c3aed"/>
+
+<!-- m=2 D_pc = 5, 5, 6, 6, 7 -->
+<polyline points="78,220 153,220 228,210 303,210 378,200" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="78" cy="220" r="2.9" fill="#2563eb"/><circle cx="153" cy="220" r="2.9" fill="#2563eb"/>
+<circle cx="228" cy="210" r="2.9" fill="#2563eb"/><circle cx="303" cy="210" r="2.9" fill="#2563eb"/>
+<circle cx="378" cy="200" r="2.9" fill="#2563eb"/>
+
+<!-- Positive controls: XOR D_pc = 2, Linear D_pc = 1 -->
+<polyline points="78,250 378,250" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+<polyline points="78,260 378,260" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+
+<!-- Legend -->
+<rect x="74" y="53" width="176" height="90" fill="#ffffff" fill-opacity="0.93" stroke="#cbd5e1"/>
+<line x1="80" y1="64" x2="94" y2="64" stroke="#dc2626" stroke-width="2"/><text x="99" y="67" class="l">m=3 D_nss = 3b (3.00/bit)</text>
+<line x1="80" y1="77" x2="94" y2="77" stroke="#ea580c" stroke-width="2"/><text x="99" y="80" class="l">m=2 D_nss = 2b (2.00/bit)</text>
+<line x1="80" y1="90" x2="94" y2="90" stroke="#7c3aed" stroke-width="2"/><text x="99" y="93" class="l">m=3 D_pc (7-&gt;8; F4&gt;=9@b=5)</text>
+<line x1="80" y1="103" x2="94" y2="103" stroke="#2563eb" stroke-width="2"/><text x="99" y="106" class="l">m=2 D_pc = floor((b+7)/2)</text>
+<line x1="80" y1="116" x2="94" y2="116" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/><text x="99" y="119" class="l">m=2 msolve F4 (7..8 floor)</text>
+<line x1="80" y1="129" x2="94" y2="129" stroke="#0f766e" stroke-width="2"/><text x="99" y="132" class="l">Parity controls D_pc = 1..2</text>
+
+<!-- Right panel: OLS slopes vs falsifier -->
+<text x="630" y="24" text-anchor="middle" class="t">OLS refutation slope (deg/bit) vs &lt;=0.03 falsifier</text>
+<line x1="468" y1="50" x2="468" y2="270" stroke="#334155"/>
+<line x1="468" y1="270" x2="796" y2="270" stroke="#334155"/>
+
+<!-- Y ticks: 0.0 (270), 1.0 (201.25), 2.0 (132.5), 3.0 (63.75) -->
+<line x1="463" y1="270.0" x2="468" y2="270.0" stroke="#334155"/><text x="459" y="273.0" text-anchor="end" class="a">0.0</text>
+<line x1="463" y1="235.6" x2="796" y2="235.6" stroke="#e2e8f0"/><text x="459" y="238.6" text-anchor="end" class="a">0.5</text>
+<line x1="463" y1="201.3" x2="796" y2="201.3" stroke="#e2e8f0"/><text x="459" y="204.3" text-anchor="end" class="a">1.0</text>
+<line x1="463" y1="132.5" x2="796" y2="132.5" stroke="#e2e8f0"/><text x="459" y="135.5" text-anchor="end" class="a">2.0</text>
+<line x1="463" y1="63.8" x2="796" y2="63.8" stroke="#e2e8f0"/><text x="459" y="66.8" text-anchor="end" class="a">3.0</text>
+
+<!-- Threshold lines -->
+<line x1="468" y1="263.1" x2="796" y2="263.1" stroke="#475569" stroke-width="1.1" stroke-dasharray="4,3"/>
+<text x="688" y="258" text-anchor="end" class="l" fill="#475569">barrier floor (&gt;=0.10/bit)</text>
+<line x1="468" y1="267.9" x2="796" y2="267.9" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3,2"/>
+
+<!-- Slope bars: centers at 496, 548, 602, 656, 710, 764 -->
+<rect x="482" y="268.5" width="28" height="1.5" fill="#16a34a"/>
+<text x="496" y="264" text-anchor="middle" class="l">0.00</text>
+<text x="496" y="286" text-anchor="middle" class="a">Lin</text>
+
+<rect x="534" y="268.5" width="28" height="1.5" fill="#0f766e"/>
+<text x="548" y="264" text-anchor="middle" class="l">0.00</text>
+<text x="548" y="286" text-anchor="middle" class="a">XOR</text>
+
+<rect x="588" y="235.6" width="28" height="34.4" fill="#2563eb"/>
+<text x="602" y="231" text-anchor="middle" class="l">0.50</text>
+<text x="602" y="286" text-anchor="middle" class="a">m2 PC</text>
+
+<rect x="642" y="201.3" width="28" height="68.7" fill="#7c3aed"/>
+<text x="656" y="197" text-anchor="middle" class="l">1.00</text>
+<text x="656" y="286" text-anchor="middle" class="a">m3 PC*</text>
+
+<rect x="696" y="132.5" width="28" height="137.5" fill="#ea580c"/>
+<text x="710" y="128" text-anchor="middle" class="l">2.00</text>
+<text x="710" y="286" text-anchor="middle" class="a">m2 NSS</text>
+
+<rect x="750" y="63.8" width="28" height="206.2" fill="#dc2626"/>
+<text x="764" y="59" text-anchor="middle" class="l">3.00</text>
+<text x="764" y="286" text-anchor="middle" class="a">m3 NSS</text>
+
+<text x="630" y="308" text-anchor="middle" class="a">Series (*m3 PC exact b=3..4; falsifier &lt;=0.03 did not fire)</text>
+</svg>
