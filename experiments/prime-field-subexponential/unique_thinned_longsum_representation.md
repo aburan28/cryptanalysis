@@ -877,6 +877,33 @@ point. A solver must still find that point and certify empty instances
 in `K^(O(1))*2^(O(m))` total work. Standard expanded elimination can
 again encounter `p^(g-o(1))` intermediate complexity. [pcc:unverified]
 
+The affine normalization can be randomized without losing the
+representation supply. For a target class represented by a degree-`g`
+effective divisor `D`, take
+`V=H^0(C,O((m+g)P_0-D))`, of dimension `m-g+1` when
+`m>2g-2`. A nonzero witness is a projective line `[s] in P(V)`.
+Choose a uniform linear functional `tau in V^*` and use the affine
+slice `tau(s)=1`. For any fixed witness line, `Pr(tau(s)=0)=1/p`;
+for `Y` distinct witness lines, a union bound gives failure at most
+`Y/p`. In particular the unique signed event survives with
+probability `1-1/p`, and all `Y=p^o(1)` regular solutions survive
+with probability `1-o(1)`. Evaluating the recovered normalized
+section at every stored point identifies its exactly `m` zeros;
+Jacobian addition checks their target class in `p^o(1)` work.
+[pcc:unverified]
+
+Consequently, a uniform-target algorithm that solves **or certifies
+emptiness** for the Hasse circuit on a constant fraction of sampled
+bases, with `K^(O(1))*2^(O(m))*poly(log p)` expected total work per
+call including the Riemann--Roch basis, normalization, circuit setup,
+and all unsuccessful calls, would meet the inversion hypothesis in
+the order-free relation framework below. The constant-density
+unique-event bound and random normalization supply its success
+probability; the separate larger indexed base supplies nearly
+uniform known-coefficient masks; relation collection, exact linear
+algebra, and final group verification then remain `p^o(1)`. No such
+Hasse-circuit solver is established. [pcc:unverified]
+
 ### Single-map paired-fiber output and trace target
 
 This paired base has constant-probability representation supply under

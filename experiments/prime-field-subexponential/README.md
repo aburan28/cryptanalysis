@@ -968,6 +968,14 @@ equations and five for the designed colored equations. This finite
 expanded-input result gives no growing-parameter solver bound.
 [pcc:unverified]
 
+A fresh random linear normalization of the target-conditioned
+Riemann--Roch space misses any fixed witness line with probability
+`1/p`. Together with direct evaluation and Jacobian verification,
+this makes the Hasse-circuit root-finding requirement an explicit
+conditional input to the order-free end-to-end DLP reduction.
+The root finder, including empty-instance cost, remains missing.
+[pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A
