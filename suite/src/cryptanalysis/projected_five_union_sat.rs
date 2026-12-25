@@ -1057,6 +1057,11 @@ mod tests {
             started.elapsed().as_secs_f64()
         );
         fixed(&mut encoding);
+        if backend == 130 && std::env::var_os("ECC2K130_SAT_TELEMETRY").is_some() {
+            encoding
+                .solver
+                .enable_telemetry(std::time::Duration::from_secs(1));
+        }
         let positive = if backend == 129 || backend == 130 {
             let (result, stats) = if backend == 129 {
                 encoding.solve_verified_lazy_first_bridge(&kc, 1)
@@ -1117,6 +1122,11 @@ mod tests {
             wrong.solver.lower_short_xors_to_cnf(4).unwrap();
         }
         fixed(&mut wrong);
+        if backend == 130 && std::env::var_os("ECC2K130_SAT_TELEMETRY").is_some() {
+            wrong
+                .solver
+                .enable_telemetry(std::time::Duration::from_secs(1));
+        }
         let negative = if backend == 129 || backend == 130 {
             let (result, stats) = if backend == 129 {
                 wrong.solve_verified_lazy_first_bridge(&kc, 1)

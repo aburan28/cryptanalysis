@@ -428,6 +428,16 @@ pub struct Solver {
     pub max_learnts: usize,
     /// Counters for the current solve.
     pub stats: SolverStats,
+    /// Optional, rate-limited progress output for bounded research runs.
+    telemetry: Option<SolverTelemetry>,
+}
+
+struct SolverTelemetry {
+    started: std::time::Instant,
+    next_emit: std::time::Instant,
+    interval: std::time::Duration,
+    phase: &'static str,
+    phase_started: std::time::Instant,
 }
 
 /// One parity constraint: `⊕_{v ∈ mask} x_v = rhs`, with `mask` a
@@ -511,7 +521,53 @@ impl Solver {
             detached: Vec::new(),
             max_learnts: 0,
             stats: SolverStats::default(),
+            telemetry: None,
         }
+    }
+
+    /// Emit periodic search snapshots to stderr. Disabled by default and
+    /// never used to select clauses, variables or a solver outcome.
+    pub fn enable_telemetry(&mut self, interval: std::time::Duration) {
+        assert!(!interval.is_zero(), "telemetry interval must be positive");
+        let now = std::time::Instant::now();
+        self.telemetry = Some(SolverTelemetry {
+            started: now,
+            next_emit: now,
+            interval,
+            phase: "start",
+            phase_started: now,
+        });
+    }
+
+    fn emit_telemetry(&mut self, phase: &'static str, progress: u64, total: u64) {
+        let Some(telemetry) = self.telemetry.as_mut() else {
+            return;
+        };
+        let now = std::time::Instant::now();
+        if telemetry.phase != phase {
+            telemetry.phase = phase;
+            telemetry.phase_started = now;
+        }
+        if now < telemetry.next_emit {
+            return;
+        }
+        telemetry.next_emit = now + telemetry.interval;
+        eprintln!(
+            "sat_telemetry elapsed_s={:.3} phase={} phase_s={:.3} progress={}/{} decisions={} conflicts={} clause_visits={} xor_passes={} xor_row_ops={} xor_row_scans={} cnf_ns={} xor_ns={}",
+            now.duration_since(telemetry.started).as_secs_f64(),
+            phase,
+            now.duration_since(telemetry.phase_started).as_secs_f64(),
+            progress,
+            total,
+            self.stats.decisions,
+            self.stats.conflicts,
+            self.stats.clause_visits,
+            self.stats.xor_passes,
+            self.stats.xor_row_ops,
+            self.stats.xor_row_scans,
+            self.stats.ns_propagate_clauses,
+            self.stats.ns_propagate_xors
+        );
     }
 
     /// **Add a native XOR (parity) constraint** `x_{v₁} ⊕ … ⊕ x_{v_k}
@@ -864,6 +920,7 @@ impl Solver {
     /// no special-casing.
     fn propagate(&mut self) -> Option<Conflict> {
         loop {
+            self.emit_telemetry("cnf", self.qhead as u64, self.trail.len() as u64);
             let t = std::time::Instant::now();
             let cnf = self.propagate_clauses();
             self.stats.ns_propagate_clauses += t.elapsed().as_nanos() as u64;
@@ -875,6 +932,7 @@ impl Solver {
                 return None;
             }
             self.xor_epoch = self.epoch;
+            self.emit_telemetry("xor", 0, self.matrix.len() as u64);
             let t = std::time::Instant::now();
             let step = self.propagate_xors();
             self.stats.ns_propagate_xors += t.elapsed().as_nanos() as u64;
@@ -913,6 +971,9 @@ impl Solver {
             rhs: false,
         };
         for i in 0..self.matrix.len() {
+            if i & 255 == 0 {
+                self.emit_telemetry("xor-pivot", i as u64, self.matrix.len() as u64);
+            }
             let intact = match self.pivot[i] {
                 Some(p) => self.assignment[p as usize].is_none(),
                 None => false,
@@ -943,6 +1004,13 @@ impl Solver {
                     src.rhs = self.matrix[i].rhs;
                     src.mask.copy_from_slice(&self.matrix[i].mask);
                     for j in 0..self.matrix.len() {
+                        if j & 4095 == 0 {
+                            self.emit_telemetry(
+                                "xor-pivot",
+                                (i * self.matrix.len() + j) as u64,
+                                (self.matrix.len() * self.matrix.len()) as u64,
+                            );
+                        }
                         if j == i || !bs_get(&self.matrix[j].mask, p) {
                             continue;
                         }
@@ -963,6 +1031,9 @@ impl Solver {
         // a popcount, and no further elimination is needed.
         let mut propagated = false;
         'rows: for i in 0..self.matrix.len() {
+            if i & 255 == 0 {
+                self.emit_telemetry("xor-scan", i as u64, self.matrix.len() as u64);
+            }
             let p = match self.pivot[i] {
                 Some(p) => p,
                 None => continue, // decided in phase 1
@@ -1088,6 +1159,7 @@ impl Solver {
     /// Unit propagation over the CNF. Returns `Some(clause_idx)` on conflict.
     fn propagate_clauses(&mut self) -> Option<usize> {
         while self.qhead < self.trail.len() {
+            self.emit_telemetry("cnf", self.qhead as u64, self.trail.len() as u64);
             let lit = self.trail[self.qhead];
             self.qhead += 1;
             // Clauses watching `¬lit` — that watcher has just become
@@ -1102,6 +1174,9 @@ impl Solver {
             let mut conflict: Option<usize> = None;
 
             while i < ws.len() {
+                if i & 1023 == 0 {
+                    self.emit_telemetry("cnf", self.stats.clause_visits, 0);
+                }
                 let w = ws[i];
                 i += 1;
                 // Blocker: if this literal is already true the clause is
@@ -2047,6 +2122,36 @@ pub fn check_model(clauses: &[Vec<Lit>], model: &[bool]) -> bool {
 mod tests {
     use super::*;
     use std::collections::HashSet;
+
+    #[test]
+    fn telemetry_preserves_sat_and_unsat_answers() {
+        for contradiction in [false, true] {
+            let fixture = |telemetry: bool| {
+                let mut solver = Solver::new(3);
+                solver.add_xor(&[1, 2, 3], true);
+                solver.add_clause(vec![1]);
+                solver.add_clause(vec![-2]);
+                if contradiction {
+                    solver.add_clause(vec![3]);
+                }
+                if telemetry {
+                    solver.enable_telemetry(std::time::Duration::from_millis(1));
+                }
+                (solver.solve(), solver.model())
+            };
+            let baseline = fixture(false);
+            let instrumented = fixture(true);
+            assert_eq!(instrumented, baseline);
+            assert_eq!(
+                baseline.0,
+                if contradiction {
+                    SolveResult::Unsat
+                } else {
+                    SolveResult::Sat
+                }
+            );
+        }
+    }
 
     /// Distinct seeds must scramble to distinct phase vectors; in particular
     /// `2k` and `2k + 1` (the pair the old `seed | 1` start collapsed).

@@ -100,9 +100,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             && args[1] != "query-mixed"
             && args[1] != "query-lazy-bridge"
             && args[1] != "query-three-leaf"
+            && args[1] != "query-three-leaf-telemetry"
             && args[1] != "verify")
     {
-        return Err("usage: ecc2k130_two_arm_ordinary generate PANEL | query|query-mixed|query-lazy-bridge|query-three-leaf PANEL ID RESULT | verify PANEL ID RESULT".into());
+        return Err("usage: ecc2k130_two_arm_ordinary generate PANEL | query|query-mixed|query-lazy-bridge|query-three-leaf|query-three-leaf-telemetry PANEL ID RESULT | verify PANEL ID RESULT".into());
     }
     let started = Instant::now();
     let target = point(&selected(Path::new(&args[2]), &args[3])?)?;
@@ -154,7 +155,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
     let mixed = args[1] == "query-mixed";
     let lazy = args[1] == "query-lazy-bridge";
-    let three_leaf = args[1] == "query-three-leaf";
+    let telemetry = args[1] == "query-three-leaf-telemetry";
+    let three_leaf = args[1] == "query-three-leaf" || telemetry;
     let mut encoding = if three_leaf {
         encode_projected_five_union_s3_lazy_three_leaf_bridge(
             &kc,
@@ -201,6 +203,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         );
     }
     encoding.solver.conflict_budget = 100;
+    if telemetry {
+        encoding
+            .solver
+            .enable_telemetry(std::time::Duration::from_secs(1));
+    }
     let (solved, lazy_stats) = if three_leaf {
         let (result, stats) = encoding.solve_verified_lazy_three_leaf_bridge(&kc, 1)?;
         (result, Some(stats))
@@ -213,7 +220,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     eprintln!("id={} solver_stats={:?}", args[3], encoding.solver.stats);
     let mut report = json!({"schema":"ecc2k130.two_arm_query/v1","id":args[3],"setup_s":setup_s,"total_s":started.elapsed().as_secs_f64(),"vars":vars,"clauses":clauses,"xors":xors});
     if let Some((lowered_xors, added_clauses)) = converted {
-        report["encoding"] = json!(if three_leaf {
+        report["encoding"] = json!(if telemetry {
+            "lazy_three_leaf_karatsuba128_mixed_xor4_telemetry"
+        } else if three_leaf {
             "lazy_three_leaf_karatsuba128_mixed_xor4"
         } else if lazy {
             "lazy_first_bridge_karatsuba128_mixed_xor4"
