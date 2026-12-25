@@ -384,6 +384,29 @@ nonzero `Q` meets these all-point multiplicity and termwise degree
 conditions. This still leaves subset-selective interpolation and
 nonstandard certificates open. [pcc:unverified]
 
+The multiplicity argument extends to every fixed genus `g>=2` on an
+odd-degree hyperelliptic model `y^2=f(x)`, `deg f=2g+1`. Use a regular
+degree-`g` target Mumford pair `(u,v)` with `gcd(u,v)=1`, put
+`w=(f-v^2)/u`, and use the same `Q_0=uY^2+2vY-w`. The section
+`H(y-v)-uC` has pole order `m+g`. When `m+g` is even, its normalized
+chart has `c=deg C=(m-g)/2` and `h=deg H<=c-1`; when `m+g` is odd,
+it has `h=deg H=(m-g-1)/2` and `c=deg C<=h`. In either case it has
+`m-g` free coefficients and its monic norm-root polynomial has degree
+`m`. For `m>=3(g+1)`, `m/c<=3`, while `deg_X Q_0<=g+1` and the
+termwise weight of `Q_0` is exactly `m`. Thus a multiplicity-`s`
+all-point interpolant with weight below `s*m` has `L<3s` and
+
+`deg_X Res_Y(Q,Q_0)<s*(2m+3(g+1))`.
+
+At distinct unramified marked abscissae, `K>=2m+3(g+1)` again forces
+`Q_0|Q`; stripping the factor reduces both multiplicity and weight
+by one unit of `s` and `m`, respectively, until a contradiction.
+This rules out the same **standard all-point, strict termwise-degree
+certificate** in every fixed odd-degree hyperelliptic genus at
+long-sum scale. It is not an inversion lower bound and says nothing
+about non-hyperelliptic models or subset-selective algorithms.
+[pcc:unverified]
+
 A different shortcut, solving many small random subbases, also loses the
 witness. In the explicit regime above, a typical thinned base has
 `K=qB=exp(b-O(log L))` points, while `m*b=gL+o(L)`. Conditional on a
@@ -474,12 +497,15 @@ the linearization, not a lower bound for the nonlinear lead.
 
 ### Paired fibers turn signed inversion into norm-factor inversion
 
-For genus two, sample distinct unramified split abscissae `x_i`, away
-from the target divisor, and put **both** curve points above each
-abscissa into the indexed base. Let `A(X)=prod_i (X-x_i)`. Given the
-target pair `(u,v)`, an unsigned norm-factor oracle may return a
-normalized chart pair `(H,C)` for which the displayed monic norm-root
-polynomial `U_(H,C)` is squarefree of degree `m` and divides `A`.
+For any fixed odd-degree hyperelliptic genus `g>=2`, sample distinct
+unramified split abscissae `x_i`, away from the target divisor, and
+put **both** curve points above each abscissa into the indexed base.
+Let `A(X)=prod_i (X-x_i)`. Given the target pair `(u,v)`, an unsigned
+norm-factor oracle may return a normalized chart pair `(H,C)` with
+the degree bounds above. Its monic norm-root polynomial is
+`U_(H,C)=u*C^2+2v*H*C-w*H^2` when `m+g` is even, or
+`U_(H,C)=w*H^2-2v*H*C-u*C^2` when `m+g` is odd. Require this
+polynomial to be squarefree of degree `m` and to divide `A`.
 At every root `x_i` of `U_(H,C)`, `H(x_i)` cannot vanish: otherwise
 the norm equation forces `C(x_i)=0`, making `x_i` a double root of
 `U_(H,C)`. Hence
@@ -513,7 +539,7 @@ larger intermediate elimination degree. [pcc:unverified]
 The full norm-factor condition has a small **equation circuit**. Because
 `U_(H,C)` is monic in `X`, polynomial long division computes
 `R_(H,C)(X)=A(X) mod U_(H,C)(X)` with `O(K*m)` additions and
-multiplications in the coefficient ring of the `m-2` chart variables.
+multiplications in the coefficient ring of the `m-g` chart variables.
 The `m` coefficients of `R_(H,C)` vanish exactly when `U_(H,C)|A`;
 no division by a chart-dependent leading coefficient is needed.
 This is a compact input description, not an `F_p`-point solver:
