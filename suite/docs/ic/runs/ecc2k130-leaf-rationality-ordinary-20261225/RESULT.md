@@ -1,0 +1,20 @@
+# Exact leaf-rationality ECC2K-130 ordinary panel
+
+The [prospective protocol](PROTOCOL.md) was committed at `5aae1769e` after the [controls](../ecc2k130-leaf-rationality-20261225/RESULT.md) passed and before the cold example build or query. Four coordinate-only targets came from the frozen [panel](../ecc2k130-two-arm-ordinary-20261225/panel.json), SHA-256 `1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a`. Each was attempted once in order, in a fresh process under 35 s wall/4 GiB address space and a 100-conflict internal budget. The worker received no generating scalar. These are producer measurements [pcc:unverified].
+
+The isolated Rust 1.88 release [cold example build](cold-build.receipt.json) passed in 437.069 s wall, 1,145.537 s child user, 53.269 s child system and 4,074,768 KB peak RSS. The initially absent target directory grew to 427,783,233 bytes. Binary SHA-256: `42b09743a65fb3bed4de0144b33cf383ffbf2f88c0d32970f917b1f566afff0e`; 1,454,392 bytes. Cold-build receipt SHA-256: `2f2204e28717ceeb4a9fe8f92e9b883fca21ef199b6279aa4d5cc776782a3a24`.
+
+| Target | Result | Wall s | Peak KB | Leaf checks / blocks | Three-leaf roots | Decisions / XOR passes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [blind-0](blind-0.receipt.json) | unknown at 100 conflicts | 15.333 | 818,156 | 5 / 1 | 4 | 3,658 / 128 |
+| [blind-1](blind-1.receipt.json) | unknown at 100 conflicts | 19.701 | 818,224 | 5 / 1 | 4 | 3,594 / 186 |
+| [blind-2](blind-2.receipt.json) | unknown at 100 conflicts | 15.692 | 818,304 | 5 / 1 | 4 | 3,594 / 146 |
+| [blind-3](blind-3.receipt.json) | unknown at 100 conflicts | 13.958 | 817,812 | 5 / 1 | 4 | 3,658 / 129 |
+
+Each query built 214,464 variables, 608,528 CNF clauses and 11,836 XOR rows after short-XOR conversion, as in the prior tiered panel. Target-root activated once with two roots; the new leaf theory blocked one weight-five support with a five-literal guard, and the three-leaf theory then activated once with four finite roots. All four explicitly returned unknown after 100 conflicts, with no model or witness. The blind-0 frozen diagnostic prediction passed: one invalid leaf block and zero rootless three-leaf activations, below the previous panel's seven logged rootless activations over its 35 s process. Different stopping conditions (conflict-budget return here, wall timeout in the preceding panel) prevent a matched throughput or speedup inference. [pcc:unverified]
+
+Four query processes used 64.684 s wall, 57.616 s child user and 6.886 s child system. Cold example build plus queries used 501.752 s sequential wall, 1,203.152 s child user and 60.155 s child system. Original receipts, results and streams occupy 28,034 bytes and are copied here. Four query receipt SHA-256s in order: `a2cbc38bea1ce7f6684462fd950dd69ffd612f5bf0503e4b4d6e869e6531578d`, `04be4ddd78fc002fba4bdb654325befc390542a1944603508503f82ff63b0c95`, `e118d98e3f4ddafce8e55f1d6a9e5c15b36b4933f8ee7c385f5b90abd15b0145`, `b638d1599a010e828b0c9b46b4147694900acdf9bf27134a9d2e4d5cf7071461`. No independent verification process ran because no query returned a witness. [pcc:unverified]
+
+The completed [weight-five census](../ecc2k130-weight5-census-20261225/README.md) counted 1,181,807 signed Frobenius factor-log columns and 619,266,868 original/adjacent signed points. It separately cost 546.910 s shard wall, 2.461 s merge wall, about 0.958 s audit wall and 133,704,268 bytes of output, excluding its own builds and pilot controls. Adding those census processing phases to this candidate's build and queries gives about 1,052.081 s wall before separate census builds and controls, a historical component sum rather than a matched single cold execution. [pcc:unverified]
+
+Verified ordinary-target relation yield: **0/4**; independent relation rank: **0**. The exact local pruning removes invalid leaf supports earlier, but this bounded panel establishes no relation oracle, matched signed-Frobenius rho speedup, ECC2K-130 scalar or `p^{o(1)}` method. [pcc:unverified]
