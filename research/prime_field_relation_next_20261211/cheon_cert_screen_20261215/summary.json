@@ -1,0 +1,289 @@
+{
+  "schema": "cheon-cert-screen.compact-evidence/v1",
+  "study_id": "CHEON-CERT-SCREEN-20261215",
+  "standing": "[pcc:unverified]",
+  "producer_side_validation": true,
+  "independent_verification": false,
+  "raw_sha256": "f4d546f8d828ffbe3321ac6e48bda9a59d200a7242571eb5cc4f6b5e9593421a",
+  "replay_sha256": "f4d546f8d828ffbe3321ac6e48bda9a59d200a7242571eb5cc4f6b5e9593421a",
+  "replay_byte_identical": true,
+  "replay_method": "the complete deterministic panel ran twice in full (sequential per-arm execution inside one process per run); the two documents are byte-identical. The second run is repeatability, not independent replication.",
+  "summary": {
+    "P1_arms_identical_holds": true,
+    "P1_frozen_continuity": "delegated to the committed validation script against the frozen tail-screen reference",
+    "P2_cert_screen_fires_holds": true,
+    "P3_tail_reduction_holds": true,
+    "P4_third_prime_holds": false,
+    "P5_targets_identical_holds": true,
+    "all_valid": true,
+    "primes": 8
+  },
+  "per_prime_compact": [
+    {
+      "p": 31,
+      "phase": "development",
+      "relations": 0,
+      "tail_by_arm": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "cert": {
+        "cells_screened": 0,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 0,
+        "inconclusive": 0,
+        "mod_add_calls": 0,
+        "skips": 0
+      },
+      "dep_screen": {
+        "A_rejected": 0,
+        "A_passed": 0,
+        "C_rejected": 0,
+        "C_passed": 0
+      }
+    },
+    {
+      "p": 43,
+      "phase": "development",
+      "relations": 16,
+      "tail_by_arm": {
+        "A": 43176,
+        "B": 34376,
+        "C": 52416
+      },
+      "cert": {
+        "cells_screened": 92,
+        "dev_rational_agreements": 88,
+        "dev_rational_rechecks": 88,
+        "fires": 88,
+        "inconclusive": 4,
+        "mod_add_calls": 1970,
+        "skips": 0
+      },
+      "dep_screen": {
+        "A_rejected": 116,
+        "A_passed": 92,
+        "C_rejected": 96,
+        "C_passed": 112
+      }
+    },
+    {
+      "p": 59,
+      "phase": "held_out",
+      "relations": 2,
+      "tail_by_arm": {
+        "A": 960,
+        "B": 760,
+        "C": 960
+      },
+      "cert": {
+        "cells_screened": 2,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 2,
+        "inconclusive": 0,
+        "mod_add_calls": 44,
+        "skips": 0
+      },
+      "dep_screen": {
+        "A_rejected": 0,
+        "A_passed": 2,
+        "C_rejected": 0,
+        "C_passed": 2
+      }
+    },
+    {
+      "p": 83,
+      "phase": "held_out",
+      "relations": 0,
+      "tail_by_arm": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "cert": {
+        "cells_screened": 0,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 0,
+        "inconclusive": 0,
+        "mod_add_calls": 0,
+        "skips": 0
+      },
+      "dep_screen": {
+        "A_rejected": 0,
+        "A_passed": 0,
+        "C_rejected": 0,
+        "C_passed": 0
+      }
+    },
+    {
+      "p": 101,
+      "phase": "held_out",
+      "relations": 1,
+      "tail_by_arm": {
+        "A": 52272,
+        "B": 42472,
+        "C": 63360
+      },
+      "cert": {
+        "cells_screened": 102,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 98,
+        "inconclusive": 0,
+        "mod_add_calls": 2156,
+        "skips": 4
+      },
+      "dep_screen": {
+        "A_rejected": 144,
+        "A_passed": 98,
+        "C_rejected": 120,
+        "C_passed": 122
+      }
+    },
+    {
+      "p": 103,
+      "phase": "held_out",
+      "relations": 4,
+      "tail_by_arm": {
+        "A": 22412,
+        "B": 17812,
+        "C": 27956
+      },
+      "cert": {
+        "cells_screened": 48,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 46,
+        "inconclusive": 2,
+        "mod_add_calls": 1030,
+        "skips": 0
+      },
+      "dep_screen": {
+        "A_rejected": 38,
+        "A_passed": 48,
+        "C_rejected": 26,
+        "C_passed": 60
+      }
+    },
+    {
+      "p": 107,
+      "phase": "held_out",
+      "relations": 4,
+      "tail_by_arm": {
+        "A": 11252,
+        "B": 8852,
+        "C": 11252
+      },
+      "cert": {
+        "cells_screened": 24,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 24,
+        "inconclusive": 0,
+        "mod_add_calls": 528,
+        "skips": 0
+      },
+      "dep_screen": {
+        "A_rejected": 26,
+        "A_passed": 24,
+        "C_rejected": 26,
+        "C_passed": 24
+      }
+    },
+    {
+      "p": 109,
+      "phase": "held_out",
+      "relations": 0,
+      "tail_by_arm": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "cert": {
+        "cells_screened": 0,
+        "dev_rational_agreements": 0,
+        "dev_rational_rechecks": 0,
+        "fires": 0,
+        "inconclusive": 0,
+        "mod_add_calls": 0,
+        "skips": 0
+      },
+      "dep_screen": {
+        "A_rejected": 0,
+        "A_passed": 0,
+        "C_rejected": 0,
+        "C_passed": 0
+      }
+    }
+  ],
+  "targets_compact": [
+    {
+      "p": 31,
+      "A_recovered": 0,
+      "B_recovered": 0,
+      "total": 1,
+      "identical": true,
+      "all_correct": true
+    },
+    {
+      "p": 43,
+      "A_recovered": 4,
+      "B_recovered": 4,
+      "total": 4,
+      "identical": true,
+      "all_correct": true
+    },
+    {
+      "p": 59,
+      "A_recovered": 2,
+      "B_recovered": 2,
+      "total": 2,
+      "identical": true,
+      "all_correct": true
+    },
+    {
+      "p": 83,
+      "A_recovered": 0,
+      "B_recovered": 0,
+      "total": 2,
+      "identical": true,
+      "all_correct": true
+    },
+    {
+      "p": 101,
+      "A_recovered": 5,
+      "B_recovered": 5,
+      "total": 10,
+      "identical": true,
+      "all_correct": true
+    },
+    {
+      "p": 103,
+      "A_recovered": 4,
+      "B_recovered": 4,
+      "total": 6,
+      "identical": true,
+      "all_correct": true
+    },
+    {
+      "p": 107,
+      "A_recovered": 4,
+      "B_recovered": 4,
+      "total": 6,
+      "identical": true,
+      "all_correct": true
+    },
+    {
+      "p": 109,
+      "A_recovered": 0,
+      "B_recovered": 0,
+      "total": 1,
+      "identical": true,
+      "all_correct": true
+    }
+  ]
+}

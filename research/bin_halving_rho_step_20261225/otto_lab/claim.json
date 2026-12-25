@@ -1,0 +1,11 @@
+{
+  "falsifier_triggered": false,
+  "lean_file": "BinHalvingRhoStep.lean",
+  "lean_sha256": "78358ae5d04d4f15fefa0a2bea9246eb306f0baaee3e03ad5ec2dff90e9ee303",
+  "lean_theorems": 41,
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "a9e97c6f8984aef17858f343533bae4f896793c027ab9cc866681c0a32d18049",
+  "panel1_aa_controls": 3,
+  "panel1_verify_points": 10000,
+  "panel2_exact_solves": 4096
+}

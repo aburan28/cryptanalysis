@@ -1,0 +1,6 @@
+[package]
+name = "xedni_e8_shioda_surface"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

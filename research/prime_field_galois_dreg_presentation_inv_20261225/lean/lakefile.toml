@@ -1,0 +1,5 @@
+name = "galois_dreg_presentation_inv"
+defaultTargets = ["GaloisDregPresentationInv"]
+
+[[lean_lib]]
+name = "GaloisDregPresentationInv"

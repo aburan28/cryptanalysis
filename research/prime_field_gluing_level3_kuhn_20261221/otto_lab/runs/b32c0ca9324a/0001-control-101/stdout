@@ -1,0 +1,1 @@
+mode=s3 seed=101 fpm=2076 trials=166 rec=100

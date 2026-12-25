@@ -1,0 +1,5 @@
+name = "picard-mod3-parity"
+defaultTargets = ["PicardMod3Parity"]
+
+[[lean_lib]]
+name = "PicardMod3Parity"

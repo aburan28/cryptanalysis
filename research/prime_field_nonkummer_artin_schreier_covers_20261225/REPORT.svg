@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="305" viewBox="0 0 740 305">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="370.0" y="18" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" font-weight="bold" fill="#0f172a">NONKUMMER-ARTIN-SCHREIER-COVERS-20261225: Genus Floors &amp; Cold Transfer Cost</text>
+<text x="134.0" y="34" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#1e293b">A. Panel 1: Cyclic ell-Cover Genus</text>
+<line x1="36" y1="240.0" x2="232" y2="240.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="32" y="243.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">0</text>
+<line x1="36" y1="200.4" x2="232" y2="200.4" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="32" y="203.4" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">2</text>
+<line x1="36" y1="160.8" x2="232" y2="160.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="32" y="163.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">4</text>
+<line x1="36" y1="121.2" x2="232" y2="121.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="32" y="124.2" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">6</text>
+<line x1="36" y1="81.6" x2="232" y2="81.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="32" y="84.6" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">8</text>
+<line x1="36" y1="42.0" x2="232" y2="42.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="32" y="45.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">10</text>
+<rect x="43.3" y="220.2" width="18.0" height="19.8" fill="#64748b" opacity="0.90" rx="1.2"/>
+<text x="52.3" y="217.2" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0f172a">g=1</text>
+<text x="52.3" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">l=3</text>
+<text x="52.3" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">flex</text>
+<rect x="76.0" y="180.6" width="18.0" height="59.4" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<text x="85.0" y="177.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0f172a">g=3</text>
+<text x="85.0" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">l=3</text>
+<text x="85.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">tan</text>
+<rect x="108.7" y="160.8" width="18.0" height="79.2" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<text x="117.7" y="157.8" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0f172a">g=4</text>
+<text x="117.7" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">l=3</text>
+<text x="117.7" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">gen</text>
+<rect x="141.3" y="141.0" width="18.0" height="99.0" fill="#0ea5e9" opacity="0.90" rx="1.2"/>
+<text x="150.3" y="138.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0f172a">g=5</text>
+<text x="150.3" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">l=5</text>
+<text x="150.3" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">2tor</text>
+<rect x="174.0" y="101.4" width="18.0" height="138.6" fill="#0ea5e9" opacity="0.90" rx="1.2"/>
+<text x="183.0" y="98.4" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0f172a">g=7</text>
+<text x="183.0" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">l=5</text>
+<text x="183.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">tan</text>
+<rect x="206.7" y="61.8" width="18.0" height="178.2" fill="#0ea5e9" opacity="0.90" rx="1.2"/>
+<text x="215.7" y="58.8" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#0f172a">g=9</text>
+<text x="215.7" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">l=5</text>
+<text x="215.7" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">gen</text>
+<text x="384.0" y="34" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#1e293b">B. Panel 2: Wild AS &amp; Weil Genus</text>
+<line x1="272" y1="240.0" x2="496" y2="240.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="268" y="243.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">0</text>
+<line x1="272" y1="192.9" x2="496" y2="192.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="268" y="195.9" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">10</text>
+<line x1="272" y1="145.7" x2="496" y2="145.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="268" y="148.7" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">20</text>
+<line x1="272" y1="98.6" x2="496" y2="98.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="268" y="101.6" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">30</text>
+<line x1="272" y1="51.4" x2="496" y2="51.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="268" y="54.4" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">40</text>
+<rect x="277.5" y="225.9" width="17.0" height="14.1" fill="#16a34a" opacity="0.90" rx="1.2"/>
+<text x="286.0" y="222.9" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">3</text>
+<text x="286.0" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">p3</text>
+<text x="286.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">y-r</text>
+<rect x="305.5" y="221.1" width="17.0" height="18.9" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<text x="314.0" y="218.1" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">4</text>
+<text x="314.0" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">p3</text>
+<text x="314.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">x</text>
+<rect x="333.5" y="207.0" width="17.0" height="33.0" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<text x="342.0" y="204.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">7</text>
+<text x="342.0" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">p5</text>
+<text x="342.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">x</text>
+<rect x="361.5" y="192.9" width="17.0" height="47.1" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<text x="370.0" y="189.9" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">10</text>
+<text x="370.0" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">p7</text>
+<text x="370.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">x</text>
+<rect x="389.5" y="178.7" width="17.0" height="61.3" fill="#7c3aed" opacity="0.90" rx="1.2"/>
+<text x="398.0" y="175.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">13</text>
+<text x="398.0" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">p7</text>
+<text x="398.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">L3O</text>
+<rect x="417.5" y="178.7" width="17.0" height="61.3" fill="#dc2626" opacity="0.90" rx="1.2"/>
+<text x="426.0" y="175.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">13</text>
+<text x="426.0" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">W3</text>
+<text x="426.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">m2</text>
+<rect x="445.5" y="65.6" width="17.0" height="174.4" fill="#dc2626" opacity="0.90" rx="1.2"/>
+<text x="454.0" y="62.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">37</text>
+<text x="454.0" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">W5</text>
+<text x="454.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">m2</text>
+<rect x="473.5" y="51.4" width="17.0" height="188.6" fill="#dc2626" opacity="0.90" rx="1.2"/>
+<text x="482.0" y="48.4" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.0" fill="#0f172a">40</text>
+<text x="482.0" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">W3</text>
+<text x="482.0" y="258" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.8" fill="#334155">m3</text>
+<text x="633.0" y="34" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8.8" font-weight="bold" fill="#1e293b">C. Panel 3: F_p ops30 (log)</text>
+<line x1="538" y1="240.0" x2="728" y2="240.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="534" y="243.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">10k</text>
+<line x1="538" y1="150.0" x2="728" y2="150.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="534" y="153.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">100k</text>
+<line x1="538" y1="60.0" x2="728" y2="60.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="534" y="63.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#475569">1M</text>
+<rect x="546.8" y="178.6" width="14.0" height="61.4" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<rect x="562.8" y="165.1" width="14.0" height="74.9" fill="#dc2626" opacity="0.90" rx="1.2"/>
+<text x="561.8" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#0f172a">12b</text>
+<text x="561.8" y="162.1" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#991b1b">1.41x</text>
+<rect x="594.2" y="170.7" width="14.0" height="69.3" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<rect x="610.2" y="134.1" width="14.0" height="105.9" fill="#dc2626" opacity="0.90" rx="1.2"/>
+<text x="609.2" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#0f172a">14b</text>
+<text x="609.2" y="131.1" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#991b1b">2.55x</text>
+<rect x="641.8" y="164.1" width="14.0" height="75.9" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<rect x="657.8" y="105.6" width="14.0" height="134.4" fill="#dc2626" opacity="0.90" rx="1.2"/>
+<text x="656.8" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#0f172a">16b</text>
+<text x="656.8" y="102.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#991b1b">4.47x</text>
+<rect x="689.2" y="156.4" width="14.0" height="83.6" fill="#2563eb" opacity="0.90" rx="1.2"/>
+<rect x="705.2" y="69.3" width="14.0" height="170.7" fill="#dc2626" opacity="0.90" rx="1.2"/>
+<text x="704.2" y="250" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#0f172a">18b</text>
+<text x="704.2" y="66.3" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#991b1b">9.28x</text>
+<rect x="24" y="272" width="8" height="7" fill="#dc2626" rx="1"/>
+<text x="35" y="279" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#334155">g=2 forbidden</text>
+<rect x="142" y="272" width="8" height="7" fill="#2563eb" rx="1"/>
+<text x="153" y="279" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#334155">ell=3 / x-line AS</text>
+<rect x="260" y="272" width="8" height="7" fill="#0ea5e9" rx="1"/>
+<text x="271" y="279" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#334155">ell=5</text>
+<rect x="378" y="272" width="8" height="7" fill="#16a34a" rx="1"/>
+<text x="389" y="279" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#334155">char-3 y-red</text>
+<rect x="496" y="272" width="8" height="7" fill="#7c3aed" rx="1"/>
+<text x="507" y="279" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#334155">L(3O) p&gt;=5</text>
+<rect x="614" y="272" width="8" height="7" fill="#dc2626" rx="1"/>
+<text x="625" y="279" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#334155">Weil AS / Cover IC</text>
+<text x="370" y="296" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569">All numbers [pcc:unverified]. Panel 1: 60/60 exact (0 genus-2); Panel 2: 48/48 exact; Panel 3: 1,920/1,920 pushforwards &amp; 480/480 exact solves; Lean 4: 36 theorems.</text>
+</svg>

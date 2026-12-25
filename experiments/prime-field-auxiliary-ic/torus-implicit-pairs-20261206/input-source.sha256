@@ -1,0 +1,6 @@
+1086efca0d6660e6db805eed3b9044b47786b8a1a7f4073d5d2d1f6511b2f13b  experiments/prime-field-auxiliary-ic/torus-implicit-pairs-20261206/Cargo.lock
+588c13f341d35768903ed76f0db540fe1f1f322fb91ecccf647b27c569e1cd3b  experiments/prime-field-auxiliary-ic/torus-implicit-pairs-20261206/Cargo.toml
+35ed2b5b412444aa9185e2fed4678afe3b339ac6bcb183ffb0b9d92ea8b7acce  experiments/prime-field-auxiliary-ic/torus-implicit-pairs-20261206/PROTOCOL.md
+3f50545e8fc1e9082fe2bd2d073d9ed71aab46a83c9907c3c9d5a8a70061775d  experiments/prime-field-auxiliary-ic/torus-implicit-pairs-20261206/compare.rs
+6ba80863bf71405a4e655f3d5a0c4b814c5c4f40889a2b84356bbef9aa8efef7  experiments/prime-field-auxiliary-ic/torus-implicit-pairs-20261206/seeds.csv
+8d1f0fb9acc6e0e8d3e9c58655047516f637e1aa69d4008fb84d221471df3056  experiments/prime-field-auxiliary-ic/torus-implicit-pairs-20261206/summarize.py

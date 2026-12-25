@@ -1,0 +1,21 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "M6-PSEUDO-SLOPE-20261221",
+  "root_seed": 2026122106,
+  "arities_m": [2, 3],
+  "bits_b": [3, 4, 5, 6, 7],
+  "targets_per_cell": 16,
+  "sat_targets_per_cell": 8,
+  "unsat_targets_per_cell": 8,
+  "target_sets": [0, 1],
+  "max_macaulay_cols": 18000,
+  "msolve_timeout_s": 15,
+  "msolve_threads": 8,
+  "curves": [
+    {"p": 4093, "bits": 12, "a": 3, "b": 6},
+    {"p": 16411, "bits": 15, "a": 3, "b": 20},
+    {"p": 65537, "bits": 17, "a": 3, "b": 5},
+    {"p": 524309, "bits": 20, "a": 3, "b": 5}
+  ],
+  "target_selection_rule": "For each (m, b) in {2,3} x {3,4,5,6,7} and each of the 4 Galois-clean curves (cubic x^3 + a*x + b irreducible over F_p, so E(F_{p^2})[2] = {O}), deterministically derive a SplitMix64 stream from root_seed ^ (m << 16) ^ (b << 8) ^ p to select 2 SAT targets (target_set=0: diagonal R=[m]P1 with x(P1) in [0,2^b) and x_R >= 2^b, preferring unique [0,2^b)^m solution; target_set=1: distinct-summand R=P1+...+Pm with x(P_i) in [0,2^b) and x_R >= 2^b) and 2 UNSAT targets (target_set=0,1: seeded R in E(F_p) with x_R >= 2^b and 0 solutions in [0,2^b)^m)."
+}
