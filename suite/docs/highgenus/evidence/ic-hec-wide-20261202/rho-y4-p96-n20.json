@@ -1,0 +1,170 @@
+{
+  "curve_draws": 1,
+  "group": {
+    "n": "810539",
+    "n_bits": 20,
+    "order": "266925137160366696868916906479848018396847184088336947485465885981390997635342418817024",
+    "order_bits": 288,
+    "order_phase": null,
+    "order_source": "supersingular closed form #Jac = (p + 1)^3, checked by h·R = 0"
+  },
+  "index_calculus": null,
+  "instance": {
+    "d1": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [],
+          [
+            "8230794344843097728746885889",
+            "16574207182907070168983401250",
+            "32960548161815325252161559893"
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [],
+          [
+            "2311602215057138090958025950",
+            "30492305271064601000902860513",
+            "18954107757946675803675558200"
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            1
+          ],
+          [
+            "61243880160700100496792768172",
+            "37720588694023801932581331838",
+            "4742460509859962321341756392"
+          ]
+        ],
+        [
+          [],
+          [],
+          [],
+          [
+            "21547410910912162285580325237",
+            "45036078940366208144260730780",
+            "12367994670920940769966528429",
+            1
+          ]
+        ]
+      ]
+    },
+    "d2": {
+      "ideal_hnf": [
+        [
+          [
+            1
+          ],
+          [],
+          [],
+          [
+            "16884611193216009430213153197",
+            "46317569731849173026424548704",
+            "10252679419128249712041406587"
+          ]
+        ],
+        [
+          [],
+          [
+            1
+          ],
+          [],
+          [
+            "43559791297985976699755010600",
+            "21540359346419821333057137526",
+            "20447420387580208635941133595"
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            1
+          ],
+          [
+            "6608653293563775748842416000",
+            "24860217045548526282346610996",
+            "1502372164911596842087731458"
+          ]
+        ],
+        [
+          [],
+          [],
+          [],
+          [
+            "13699109522624943760169917589",
+            "54438805241260637226932458906",
+            "13635491875567994153413598213",
+            1
+          ]
+        ]
+      ]
+    },
+    "planted_k": "21149"
+  },
+  "notes": [],
+  "operation": "hec-rho",
+  "pcc": "unverified",
+  "plan": null,
+  "rho": {
+    "group_ops": 2978,
+    "negation_map": false,
+    "prediction": {
+      "expected_group_ops": 1128.3579591264506,
+      "forced": false,
+      "limit_seconds": 3600.0,
+      "log2_expected_group_ops": 10.140009104112181,
+      "model": "sqrt(pi N / 2) group operations, / sqrt 2 with the negation map; the cost of one operation measured on 64 additions",
+      "over_limit": false,
+      "predicted_seconds": 5.664057552082565,
+      "seconds_per_group_op": 0.00501973465625
+    },
+    "recovered": "21149",
+    "s_walk": 2.8455555555555554,
+    "seconds": 14.368332183,
+    "setup_group_ops": 417,
+    "verified": true,
+    "walk_group_ops": 2561
+  },
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 14.79958518,
+  "seed": 1,
+  "shape": {
+    "curve": "y^4 = x^3 + 57407194865116996974353916114 over F_64386748134915492484644389423 [#Jac = (p + 1)^3 (y^3 = x^4 + a or y^4 = x^3 + a, p = 11 mod 12), n-first construction; supersingular, so the embedding degree is at most 2g (a known-order test instance, not a hard one)]",
+    "deg_f": 3,
+    "equation": "y^4 = f(x), deg f = 3: smooth plane quartic, genus 3",
+    "genus": 3,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 4,
+    "model": "quartic-y4",
+    "p": "64386748134915492484644389423",
+    "plane_quartic": true,
+    "source": "supersingular"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "7cc98006420bfc33e0923a8bd8a82e2a2848135b2f460deb3fca14a3c706f042",
+    "git_commit": "d9d0f0cb28f349a18584e10484de08490cd9a37d",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

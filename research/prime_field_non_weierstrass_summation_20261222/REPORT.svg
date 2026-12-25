@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="620" viewBox="0 0 940 620">
+<rect x="0" y="0" width="940" height="620" fill="#f8fafc"/>
+<rect x="14" y="12" width="912" height="48" rx="6" fill="#0f172a"/>
+<text x="28" y="34" fill="#ffffff" font-family="DejaVu Sans" font-size="14" font-weight="bold">NON-WEIERSTRASS-SUMMATION-MODELS-20261222 — S_3 Census, SA-19 Reach &amp; Cold Blind ECDLP [pcc:unverified]</text>
+<text x="28" y="51" fill="#cbd5e1" font-family="DejaVu Sans" font-size="10">Verdict: REFUTED (320/320 blind solves [x]G==Q across E_Ed / E_Mont / E_W; Lean 4: 29 theorems, 0 sorry)</text>
+<rect x="14" y="72" width="446" height="254" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="26" y="92" fill="#0f172a" font-family="DejaVu Sans" font-size="11.5" font-weight="bold">A. 3-Point Coordinate Summation S_3 Certificate Budget w [pcc:unverified]</text>
+<text x="26" y="126" fill="#1e293b" font-family="DejaVu Sans" font-size="9.2">Edwards y (2,2,2)</text>
+<rect x="172" y="114" width="82.4" height="16" rx="3" fill="#0284c7"/>
+<text x="260.4" y="126" fill="#0f172a" font-family="DejaVu Sans" font-size="8.8">w=8 (9 monoms, 1/w=0.125)</text>
+<text x="26" y="155" fill="#1e293b" font-family="DejaVu Sans" font-size="9.2">Montgomery x (2,2,2)</text>
+<rect x="172" y="143" width="86.4" height="16" rx="3" fill="#334155"/>
+<text x="264.4" y="155" fill="#0f172a" font-family="DejaVu Sans" font-size="8.8">w=9 (11 monoms, 1/w=0.111)</text>
+<text x="26" y="184" fill="#1e293b" font-family="DejaVu Sans" font-size="9.2">Weierstrass x (2,2,2)</text>
+<rect x="172" y="172" width="86.4" height="16" rx="3" fill="#334155"/>
+<text x="264.4" y="184" fill="#0f172a" font-family="DejaVu Sans" font-size="8.8">w=9 (13 monoms, 1/w=0.111)</text>
+<text x="26" y="213" fill="#1e293b" font-family="DejaVu Sans" font-size="9.2">Weierstrass b=0 (2,2,2)</text>
+<rect x="172" y="201" width="86.4" height="16" rx="3" fill="#334155"/>
+<text x="264.4" y="213" fill="#0f172a" font-family="DejaVu Sans" font-size="8.8">w=9 (10 monoms, 1/w=0.111)</text>
+<text x="26" y="242" fill="#1e293b" font-family="DejaVu Sans" font-size="9.2">Jacobi Quartic u (4,4,4)</text>
+<rect x="172" y="230" width="110.4" height="16" rx="3" fill="#dc2626"/>
+<text x="288.4" y="242" fill="#0f172a" font-family="DejaVu Sans" font-size="8.8">w=18 (11 monoms, 1/w=0.056)</text>
+<text x="26" y="271" fill="#1e293b" font-family="DejaVu Sans" font-size="9.2">Jacobi Quartic v (8,8,8)</text>
+<rect x="172" y="259" width="176.7" height="16" rx="3" fill="#dc2626"/>
+<text x="354.7" y="271" fill="#0f172a" font-family="DejaVu Sans" font-size="8.8">w=110 (141 monoms, 1/w=0.009)</text>
+<text x="26" y="300" fill="#1e293b" font-family="DejaVu Sans" font-size="9.2">Hesse Cubic u (9,9,9)</text>
+<rect x="172" y="288" width="181.7" height="16" rx="3" fill="#dc2626"/>
+<text x="359.7" y="300" fill="#0f172a" font-family="DejaVu Sans" font-size="8.8">w=126 (88 monoms, 1/w=0.008)</text>
+<rect x="474" y="72" width="452" height="254" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="486" y="92" fill="#0f172a" font-family="DejaVu Sans" font-size="11.5" font-weight="bold">B. Bivariate SA-19 Form-Lattice Recovery vs beta (p62) [pcc:unverified]</text>
+<rect x="524" y="112" width="376" height="172" fill="#f8fafc" stroke="#94a3b8"/>
+<line x1="524" y1="198.0" x2="900" y2="198.0" stroke="#64748b" stroke-dasharray="4,3"/>
+<text x="494" y="201.0" fill="#475569" font-family="DejaVu Sans" font-size="8.5">50%</text>
+<line x1="524.0" y1="112" x2="524.0" y2="284" stroke="#e2e8f0"/>
+<text x="510.0" y="298" fill="#334155" font-family="DejaVu Sans" font-size="8.5">0.095</text>
+<line x1="649.3" y1="112" x2="649.3" y2="284" stroke="#e2e8f0"/>
+<text x="635.3" y="298" fill="#334155" font-family="DejaVu Sans" font-size="8.5">0.110</text>
+<line x1="774.7" y1="112" x2="774.7" y2="284" stroke="#e2e8f0"/>
+<text x="760.7" y="298" fill="#334155" font-family="DejaVu Sans" font-size="8.5">0.125</text>
+<line x1="900.0" y1="112" x2="900.0" y2="284" stroke="#e2e8f0"/>
+<text x="886.0" y="298" fill="#334155" font-family="DejaVu Sans" font-size="8.5">0.140</text>
+<circle cx="524.0" cy="112.0" r="3.2" fill="#0284c7"/>
+<circle cx="607.6" cy="112.0" r="3.2" fill="#0284c7"/>
+<circle cx="649.3" cy="117.4" r="3.2" fill="#0284c7"/>
+<circle cx="691.1" cy="117.4" r="3.2" fill="#0284c7"/>
+<circle cx="732.9" cy="133.5" r="3.2" fill="#0284c7"/>
+<circle cx="774.7" cy="165.8" r="3.2" fill="#0284c7"/>
+<circle cx="816.4" cy="203.4" r="3.2" fill="#0284c7"/>
+<circle cx="900.0" cy="262.5" r="3.2" fill="#0284c7"/>
+<polyline fill="none" stroke="#0284c7" stroke-width="2.0" points="524.0,112.0 607.6,112.0 649.3,117.4 691.1,117.4 732.9,133.5 774.7,165.8 816.4,203.4 900.0,262.5"/>
+<rect x="500" y="306" width="10" height="10" fill="#0284c7"/>
+<text x="514" y="315" fill="#1e293b" font-family="DejaVu Sans" font-size="8.4">Edwards y beta*=0.1293</text>
+<circle cx="524.0" cy="112.0" r="3.2" fill="#16a34a"/>
+<circle cx="607.6" cy="117.4" r="3.2" fill="#16a34a"/>
+<circle cx="649.3" cy="138.9" r="3.2" fill="#16a34a"/>
+<circle cx="691.1" cy="155.0" r="3.2" fill="#16a34a"/>
+<circle cx="732.9" cy="176.5" r="3.2" fill="#16a34a"/>
+<circle cx="774.7" cy="214.1" r="3.2" fill="#16a34a"/>
+<circle cx="816.4" cy="235.6" r="3.2" fill="#16a34a"/>
+<circle cx="900.0" cy="267.9" r="3.2" fill="#16a34a"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.0" points="524.0,112.0 607.6,117.4 649.3,138.9 691.1,155.0 732.9,176.5 774.7,214.1 816.4,235.6 900.0,267.9"/>
+<rect x="640" y="306" width="10" height="10" fill="#16a34a"/>
+<text x="654" y="315" fill="#1e293b" font-family="DejaVu Sans" font-size="8.4">Montgomery x beta*=0.1229</text>
+<circle cx="524.0" cy="122.8" r="3.2" fill="#dc2626"/>
+<circle cx="607.6" cy="133.5" r="3.2" fill="#dc2626"/>
+<circle cx="649.3" cy="138.9" r="3.2" fill="#dc2626"/>
+<circle cx="691.1" cy="165.8" r="3.2" fill="#dc2626"/>
+<circle cx="732.9" cy="192.6" r="3.2" fill="#dc2626"/>
+<circle cx="774.7" cy="230.2" r="3.2" fill="#dc2626"/>
+<circle cx="816.4" cy="241.0" r="3.2" fill="#dc2626"/>
+<circle cx="900.0" cy="246.4" r="3.2" fill="#dc2626"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.0" points="524.0,122.8 607.6,133.5 649.3,138.9 691.1,165.8 732.9,192.6 774.7,230.2 816.4,241.0 900.0,246.4"/>
+<rect x="780" y="306" width="10" height="10" fill="#dc2626"/>
+<text x="794" y="315" fill="#1e293b" font-family="DejaVu Sans" font-size="8.4">Weierstrass x beta*=0.1207</text>
+<rect x="14" y="338" width="912" height="268" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="26" y="358" fill="#0f172a" font-family="DejaVu Sans" font-size="11.5" font-weight="bold">C. Cold Blind ECDLP Median ops30 (log10 scale, Stream A, 16..22 bits, 100% [x]G==Q) [pcc:unverified]</text>
+<rect x="72" y="376" width="824" height="186" fill="#f8fafc" stroke="#94a3b8"/>
+<line x1="72" y1="543.4" x2="896" y2="543.4" stroke="#e2e8f0"/>
+<text x="34" y="546.4" fill="#475569" font-family="DejaVu Sans" font-size="8.5">10^4</text>
+<line x1="72" y1="506.2" x2="896" y2="506.2" stroke="#e2e8f0"/>
+<text x="34" y="509.2" fill="#475569" font-family="DejaVu Sans" font-size="8.5">10^5</text>
+<line x1="72" y1="469.0" x2="896" y2="469.0" stroke="#e2e8f0"/>
+<text x="34" y="472.0" fill="#475569" font-family="DejaVu Sans" font-size="8.5">10^6</text>
+<line x1="72" y1="431.8" x2="896" y2="431.8" stroke="#e2e8f0"/>
+<text x="34" y="434.8" fill="#475569" font-family="DejaVu Sans" font-size="8.5">10^7</text>
+<line x1="72" y1="394.6" x2="896" y2="394.6" stroke="#e2e8f0"/>
+<text x="34" y="397.6" fill="#475569" font-family="DejaVu Sans" font-size="8.5">10^8</text>
+<text x="96.0" y="577" fill="#1e293b" font-family="DejaVu Sans" font-size="9.0">16 bits</text>
+<text x="344.0" y="577" fill="#1e293b" font-family="DejaVu Sans" font-size="9.0">18 bits</text>
+<text x="592.0" y="577" fill="#1e293b" font-family="DejaVu Sans" font-size="9.0">20 bits</text>
+<text x="840.0" y="577" fill="#1e293b" font-family="DejaVu Sans" font-size="9.0">22 bits</text>
+<circle cx="112.0" cy="442.0" r="3.5" fill="#9333ea"/>
+<circle cx="360.0" cy="429.6" r="3.5" fill="#9333ea"/>
+<circle cx="608.0" cy="415.4" r="3.5" fill="#9333ea"/>
+<circle cx="856.0" cy="389.9" r="3.5" fill="#9333ea"/>
+<polyline fill="none" stroke="#9333ea" stroke-width="2.2" points="112.0,442.0 360.0,429.6 608.0,415.4 856.0,389.9"/>
+<rect x="60" y="584" width="11" height="11" fill="#9333ea"/>
+<text x="75" y="593" fill="#1e293b" font-family="DejaVu Sans" font-size="8.6">edwards_coppersmith_s3</text>
+<circle cx="112.0" cy="490.5" r="3.5" fill="#0284c7"/>
+<circle cx="360.0" cy="480.8" r="3.5" fill="#0284c7"/>
+<circle cx="608.0" cy="466.4" r="3.5" fill="#0284c7"/>
+<circle cx="856.0" cy="458.8" r="3.5" fill="#0284c7"/>
+<polyline fill="none" stroke="#0284c7" stroke-width="2.2" points="112.0,490.5 360.0,480.8 608.0,466.4 856.0,458.8"/>
+<rect x="232" y="584" width="11" height="11" fill="#0284c7"/>
+<text x="247" y="593" fill="#1e293b" font-family="DejaVu Sans" font-size="8.6">edwards_m5_ic</text>
+<circle cx="112.0" cy="497.6" r="3.5" fill="#16a34a"/>
+<circle cx="360.0" cy="485.9" r="3.5" fill="#16a34a"/>
+<circle cx="608.0" cy="472.3" r="3.5" fill="#16a34a"/>
+<circle cx="856.0" cy="460.3" r="3.5" fill="#16a34a"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="112.0,497.6 360.0,485.9 608.0,472.3 856.0,460.3"/>
+<rect x="404" y="584" width="11" height="11" fill="#16a34a"/>
+<text x="419" y="593" fill="#1e293b" font-family="DejaVu Sans" font-size="8.6">montgomery_m5_ic</text>
+<circle cx="112.0" cy="497.7" r="3.5" fill="#ea580c"/>
+<circle cx="360.0" cy="488.3" r="3.5" fill="#ea580c"/>
+<circle cx="608.0" cy="471.7" r="3.5" fill="#ea580c"/>
+<circle cx="856.0" cy="463.4" r="3.5" fill="#ea580c"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.2" points="112.0,497.7 360.0,488.3 608.0,471.7 856.0,463.4"/>
+<rect x="576" y="584" width="11" height="11" fill="#ea580c"/>
+<text x="591" y="593" fill="#1e293b" font-family="DejaVu Sans" font-size="8.6">weierstrass_m5_ic</text>
+<circle cx="112.0" cy="545.6" r="3.5" fill="#0f172a"/>
+<circle cx="360.0" cy="540.2" r="3.5" fill="#0f172a"/>
+<circle cx="608.0" cy="537.2" r="3.5" fill="#0f172a"/>
+<circle cx="856.0" cy="529.3" r="3.5" fill="#0f172a"/>
+<polyline fill="none" stroke="#0f172a" stroke-width="2.2" points="112.0,545.6 360.0,540.2 608.0,537.2 856.0,529.3"/>
+<rect x="748" y="584" width="11" height="11" fill="#0f172a"/>
+<text x="763" y="593" fill="#1e293b" font-family="DejaVu Sans" font-size="8.6">cyclefree_pollard_rho</text>
+</svg>

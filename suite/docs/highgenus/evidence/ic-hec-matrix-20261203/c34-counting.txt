@@ -1,0 +1,11 @@
+# C3,4 point counting before (ca-ic-P, 50d91a85e) and after (ca-ic-Q, d33811905): Frobenius orbits in parallel.
+# for b in P Q P Q; for p in 13 37: ca-ic-$b hec inspect --model c34 --field $p --seed 1 --order-from auto --json
+# wall seconds on a 4-core container with the matrix sweeps running beside them; not benchmark records [pcc:unverified]
+P F_13 3.3657 s order 2311
+P F_37 59.048 s order 46591
+Q F_13 1.1438 s order 2311
+Q F_37 12.342 s order 46591
+P F_13 3.3666 s order 2311
+P F_37 58.999 s order 46591
+Q F_13 1.0607 s order 2311
+Q F_37 13.257 s order 46591

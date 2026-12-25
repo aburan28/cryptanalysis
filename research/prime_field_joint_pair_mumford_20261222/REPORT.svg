@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380" y="21" font-family="DejaVu Sans, sans-serif" font-size="12.0" font-weight="bold" text-anchor="middle" fill="#0f172a">JOINT-PAIR-MUMFORD-PROJECTION-20261222 (LEAD-EXO-split-jacobian-projection): Glued E x E / E x E^d &amp; Joint Mumford</text>
+<rect x="56" y="48" width="322" height="212" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="217.0" y="40" font-family="DejaVu Sans, sans-serif" font-size="9.8" font-weight="bold" text-anchor="middle" fill="#123d68">Cold log10(ops30): Glued g=2 vs Planted g=2 &amp; Baselines</text>
+<line x1="56" y1="221.8" x2="378" y2="221.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="50" y="224.8" font-family="DejaVu Sans, sans-serif" font-size="8.0" text-anchor="end" fill="#475569">10^5</text>
+<line x1="56" y1="181.3" x2="378" y2="181.3" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="50" y="184.3" font-family="DejaVu Sans, sans-serif" font-size="8.0" text-anchor="end" fill="#475569">10^6</text>
+<line x1="56" y1="140.9" x2="378" y2="140.9" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="50" y="143.9" font-family="DejaVu Sans, sans-serif" font-size="8.0" text-anchor="end" fill="#475569">10^7</text>
+<line x1="56" y1="100.4" x2="378" y2="100.4" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="50" y="103.4" font-family="DejaVu Sans, sans-serif" font-size="8.0" text-anchor="end" fill="#475569">10^8</text>
+<text x="82.0" y="273" font-family="DejaVu Sans, sans-serif" font-size="8.2" text-anchor="middle" fill="#475569">16b</text>
+<text x="217.0" y="273" font-family="DejaVu Sans, sans-serif" font-size="8.2" text-anchor="middle" fill="#475569">18b</text>
+<text x="284.5" y="273" font-family="DejaVu Sans, sans-serif" font-size="8.2" text-anchor="middle" fill="#475569">19b</text>
+<text x="352.0" y="273" font-family="DejaVu Sans, sans-serif" font-size="8.2" text-anchor="middle" fill="#475569">20b</text>
+<text x="217.0" y="287" font-family="DejaVu Sans, sans-serif" font-size="8.6" text-anchor="middle" fill="#334155">Subgroup / Jacobian bit-length (16-20 bits)</text>
+<circle cx="82.0" cy="133.3" r="3.3" fill="#d97706"/>
+<circle cx="217.0" cy="111.9" r="3.3" fill="#d97706"/>
+<circle cx="284.5" cy="103.3" r="3.3" fill="#d97706"/>
+<circle cx="352.0" cy="93.0" r="3.3" fill="#d97706"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="82.0,133.3 217.0,111.9 284.5,103.3 352.0,93.0"/>
+<line x1="64" y1="58.0" x2="78" y2="58.0" stroke="#d97706" stroke-width="2"/>
+<text x="82" y="61.0" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#d97706">E x E^d twist-glued (OLS=0.82)</text>
+<circle cx="82.0" cy="147.3" r="3.3" fill="#dc2626"/>
+<circle cx="217.0" cy="114.6" r="3.3" fill="#dc2626"/>
+<circle cx="284.5" cy="105.9" r="3.3" fill="#dc2626"/>
+<circle cx="352.0" cy="99.2" r="3.3" fill="#dc2626"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="82.0,147.3 217.0,114.6 284.5,105.9 352.0,99.2"/>
+<line x1="64" y1="70.5" x2="78" y2="70.5" stroke="#dc2626" stroke-width="2"/>
+<text x="82" y="73.5" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#dc2626">E x E self-glued (dual) (OLS=1.01)</text>
+<circle cx="82.0" cy="235.3" r="3.3" fill="#0284c7"/>
+<circle cx="217.0" cy="225.4" r="3.3" fill="#0284c7"/>
+<circle cx="284.5" cy="218.6" r="3.3" fill="#0284c7"/>
+<circle cx="352.0" cy="212.6" r="3.3" fill="#0284c7"/>
+<polyline fill="none" stroke="#0284c7" stroke-width="2" points="82.0,235.3 217.0,225.4 284.5,218.6 352.0,212.6"/>
+<line x1="64" y1="83.0" x2="78" y2="83.0" stroke="#0284c7" stroke-width="2"/>
+<text x="82" y="86.0" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#0284c7">E(F_p) m=5 MITM IC (OLS=0.47)</text>
+<circle cx="82.0" cy="228.7" r="3.3" fill="#059669"/>
+<circle cx="217.0" cy="226.0" r="3.3" fill="#059669"/>
+<circle cx="284.5" cy="223.9" r="3.3" fill="#059669"/>
+<circle cx="352.0" cy="223.4" r="3.3" fill="#059669"/>
+<polyline fill="none" stroke="#059669" stroke-width="2" points="82.0,228.7 217.0,226.0 284.5,223.9 352.0,223.4"/>
+<line x1="64" y1="95.5" x2="78" y2="95.5" stroke="#059669" stroke-width="2"/>
+<text x="82" y="98.5" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#059669">Pollard rho W=16 (OLS=0.11)</text>
+<rect x="79.0" y="193.7" width="6" height="6" fill="#7c3aed"/>
+<rect x="214.0" y="185.8" width="6" height="6" fill="#7c3aed"/>
+<rect x="349.0" y="175.9" width="6" height="6" fill="#7c3aed"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,3" points="82.0,196.7 217.0,188.8 352.0,178.9"/>
+<line x1="64" y1="108.0" x2="78" y2="108.0" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,3"/>
+<text x="82" y="111.0" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#7c3aed">Planted Jac(C/F_q) Cantor ctrl (24/24)</text>
+<rect x="422" y="48" width="314" height="212" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="579.0" y="40" font-family="DejaVu Sans, sans-serif" font-size="9.8" font-weight="bold" text-anchor="middle" fill="#123d68">Joint-Pair Cantor |z| (&lt; 3.0s) &amp; Smoothness Decay</text>
+<line x1="422" y1="227.2" x2="736" y2="227.2" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="417" y="230.2" font-family="DejaVu Sans, sans-serif" font-size="8.0" text-anchor="end" fill="#475569">10^-6</text>
+<line x1="422" y1="153.0" x2="736" y2="153.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="417" y="156.0" font-family="DejaVu Sans, sans-serif" font-size="8.0" text-anchor="end" fill="#475569">10^-5</text>
+<line x1="422" y1="78.8" x2="736" y2="78.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="417" y="81.8" font-family="DejaVu Sans, sans-serif" font-size="8.0" text-anchor="end" fill="#475569">10^-4</text>
+<text x="448.0" y="273" font-family="DejaVu Sans, sans-serif" font-size="8.2" text-anchor="middle" fill="#475569">16b</text>
+<text x="579.0" y="273" font-family="DejaVu Sans, sans-serif" font-size="8.2" text-anchor="middle" fill="#475569">18b</text>
+<text x="644.5" y="273" font-family="DejaVu Sans, sans-serif" font-size="8.2" text-anchor="middle" fill="#475569">19b</text>
+<text x="710.0" y="273" font-family="DejaVu Sans, sans-serif" font-size="8.2" text-anchor="middle" fill="#475569">20b</text>
+<text x="579.0" y="287" font-family="DejaVu Sans, sans-serif" font-size="8.6" text-anchor="middle" fill="#334155">Prime field F_p bit-length (p_smooth = Theta(k^2/p^2))</text>
+<circle cx="448.0" cy="127.2" r="3.3" fill="#dc2626"/>
+<circle cx="579.0" cy="174.4" r="3.3" fill="#dc2626"/>
+<circle cx="644.5" cy="208.0" r="3.3" fill="#dc2626"/>
+<circle cx="710.0" cy="223.5" r="3.3" fill="#dc2626"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="448.0,127.2 579.0,174.4 644.5,208.0 710.0,223.5"/>
+<line x1="432" y1="59" x2="446" y2="59" stroke="#dc2626" stroke-width="2"/>
+<text x="450" y="62" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#dc2626">E x E self-glued p_smooth (19.9x drop)</text>
+<circle cx="448.0" cy="118.8" r="3.3" fill="#d97706"/>
+<circle cx="579.0" cy="171.6" r="3.3" fill="#d97706"/>
+<circle cx="644.5" cy="181.6" r="3.3" fill="#d97706"/>
+<circle cx="710.0" cy="208.5" r="3.3" fill="#d97706"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="448.0,118.8 579.0,171.6 644.5,181.6 710.0,208.5"/>
+<line x1="432" y1="72" x2="446" y2="72" stroke="#d97706" stroke-width="2"/>
+<text x="450" y="75" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#d97706">E x E^d twist-glued p_smooth (16.2x drop)</text>
+<rect x="432" y="91" width="294" height="44" rx="3" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="438" y="104" font-family="DejaVu Sans, sans-serif" font-size="7.4" font-weight="bold" fill="#1e3a8a">Non-Isogenous Joint-Pair Mumford (C_GQ &amp; C_aux):</text>
+<text x="438" y="117" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#1e40af">Hom matches: 0/4096; E-rels: 0/256</text>
+<text x="438" y="129" font-family="DejaVu Sans, sans-serif" font-size="7.3" fill="#1e40af">Max |z| = 1.70 sigma (&lt;= 3.0s); Mean excess MI = +0.006b</text>
+<text x="380" y="307" font-family="DejaVu Sans, sans-serif" font-size="7.6" text-anchor="middle" fill="#64748b">152/152 verified blind solves (128 E(F_p) + 24 planted Jac(C)) in 60.51s; falsifier NOT triggered (c20 self_glued = 1172.8x rho, twist = 1665.6x rho) [pcc:unverified]</text>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "7d54fa2f37b0d0d057076f7f174c16406339a2c98ab7bcf9170441324b220e62",
+  "lean_file": "BinQuadratisedChainClosure.lean",
+  "lean_sha256": "6eb1444fc82f375c709e1df4fe48559b39f5c22f1f5d625ac8fe1564072ae893",
+  "panel1_total_triples": 8928204,
+  "panel2_cells": 32,
+  "panel3_runs": 192,
+  "panel4_runs": 280,
+  "lean_theorems": 50,
+  "falsifier_triggered": false
+}

@@ -1,0 +1,84 @@
+{
+  "branch": "research/prime-m6-displacement-20261222",
+  "closed_utc": "2026-12-22T05:37:56+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_displacement > research/prime_m6_displacement_20261222/results.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T05:37:55+00:00",
+      "wall_s": 0.71
+    }
+  ],
+  "commit": "459465ca8c1dd735a13c7f9df54fceaf3057d513",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T05:35:27+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_displacement_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0535Z-prime-m6-displacement-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 30,
+      "name": "largest-rung-optimistic-n-row-scan-floor",
+      "note": "Exact natural support; optimistic explicit triple scan diagnostic, not an attack-to-rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 180624.783
+    }
+  ],
+  "problem": "kernel:prime_m6_displacement",
+  "raw": [
+    {
+      "bytes": 3101,
+      "path": "research/prime_m6_displacement_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/24/24387f8af21103da6a547946cf8084785ba3d141e7818522232c5f3c1ca52114",
+      "sha256": "24387f8af21103da6a547946cf8084785ba3d141e7818522232c5f3c1ca52114",
+      "uploaded": false
+    },
+    {
+      "bytes": 294,
+      "path": "research/prime_m6_displacement_20261222/sage_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/da/da8ef22207e05ee0c3454ce1812d6fd6656034f3b6ec081870e3a3e24c11eab3",
+      "sha256": "da8ef22207e05ee0c3454ce1812d6fd6656034f3b6ec081870e3a3e24c11eab3",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_displacement_20261222/resource.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/23/232f4027892361c3c5393e3dce364e02cbb1b55f2c6d90cb07df79ce360f38eb",
+      "sha256": "232f4027892361c3c5393e3dce364e02cbb1b55f2c6d90cb07df79ce360f38eb",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_displacement_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_displacement_20261222/scan_floor.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-displacement-gate",
+  "status": "measured",
+  "summary": "Four-term displacement identity checked; explicit triple-table locator remains above cube-root cold cost",
+  "validation": "research/prime_m6_displacement_20261222/sage_audit.jsonl"
+}

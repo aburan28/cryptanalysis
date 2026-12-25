@@ -1,0 +1,585 @@
+{
+  "checks": {
+    "all_23_basis_combinations_match_exactly_the_selected_class": true,
+    "all_23_negatives_match_exactly_the_alternate_class": true,
+    "all_23_source_scalar_vectors_reconstructed": true,
+    "all_46_candidate_spaces_have_rank_fourteen": true,
+    "basis_determinant_is_minus_eighteen_and_a_unit": true,
+    "basis_sign_mutation_rejected": true,
+    "nonbasis_mixed_coefficient_fixture_present": true,
+    "source_coefficient_mutation_rejected": true
+  },
+  "complexity_reduction_established": false,
+  "curve": "P-224",
+  "destination_model": {
+    "algorithm": "Khuri-Makdisi large model",
+    "base_divisor_degree": 8,
+    "basis_matrix_sha256": {
+      "P": "f4e4edeb061178cea9ec3c2a69c7c355ce6d23a358431b1b5da359908ea64270",
+      "Q": "e0a6c7b916dc7b8d56f1a8ffb7f9bddadc97a712a4646b077b41356167a113fb",
+      "R": "53624874ed604149694840e1ba5cf7f6dde4e2307f6667e84ea7ba20d51bae8d"
+    },
+    "canonical_origin_divisor_sha256": "ea1b20551d6781af5ec552744a97ad8d6e0711b5a487268900eec1ba95a4cbf3",
+    "point_space_rank": 14
+  },
+  "exceptional_fibers_verified": false,
+  "finite_homomorphism_certificate": {
+    "basis_fixture_count": 3,
+    "fixture_count": 23,
+    "fixtures": [
+      {
+        "alternate_divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          1,
+          0,
+          0
+        ],
+        "construction_scalars": [
+          1,
+          2,
+          4
+        ],
+        "family": "additive",
+        "name": "P",
+        "negative_matrix_sha256": "097a3a637fc579c22db151b754bb847e37f193b11a40e04c4027d75ec480ba24",
+        "reconstructed_matrix_sha256": "f4e4edeb061178cea9ec3c2a69c7c355ce6d23a358431b1b5da359908ea64270",
+        "selected_divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "888ae9dc9d26c43e8707e0d795ea1d2e657302e76707b097f3dafb7fdfd15955",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          1,
+          1,
+          0
+        ],
+        "construction_scalars": [
+          4,
+          7,
+          11
+        ],
+        "family": "additive",
+        "name": "P_plus_Q",
+        "negative_matrix_sha256": "1c3ffe5e7b6050ef4bbd5965bf8035e18d0ce638fb9017cc2b6444bc58098802",
+        "reconstructed_matrix_sha256": "5f78dd160e89536041e4b7f8aa6ff5bf47ae73299a24b893817cfe0ea092de5a",
+        "selected_divisor_sha256": "29efa471365164ae4f07909b1abf4f728164e8d678402d8a99ef8c058da8bf50",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "c1f4e065f83fda8d3cb35169271b67ded83294e091e09ed6706f68fcb3a5e536",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          1,
+          1,
+          1
+        ],
+        "construction_scalars": [
+          15,
+          20,
+          28
+        ],
+        "family": "interpolation",
+        "name": "P_plus_Q_plus_R",
+        "negative_matrix_sha256": "2763cea96fb9f0a2e2a191961f619854bac6619efa40413bb241f6f9bf3a35df",
+        "reconstructed_matrix_sha256": "ba162142006b37396009af79c17b412b8a18e74966087e00afab14a3682e8406",
+        "selected_divisor_sha256": "a7049d2453c0be192553036dfdf0b4145b4cafde869175e888c3f81d879b9f96",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "2a40874ca460e77476aed7d1d10db37cdd0c96f67af55203e064e32ec81e965b",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          1,
+          1,
+          2
+        ],
+        "construction_scalars": [
+          26,
+          33,
+          45
+        ],
+        "family": "interpolation",
+        "name": "P_plus_Q_plus_two_R",
+        "negative_matrix_sha256": "a96bb9c501143d8bde8e4bd6943c29a19a23183a024c4108d9014b56b667c38d",
+        "reconstructed_matrix_sha256": "e05e687dd3a620b295ed012a3dc466c2cf566bf839855b24a2bc7bf9020918ac",
+        "selected_divisor_sha256": "c49f1d2c80b712a6ae93f284020ee9eb4f7590f5ebc2add01b383c58a9e71749",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "ae6a378fc960e66fdf8653e380865b2656777e56bbbce15f87f3a7828ff1b42e",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          1,
+          0,
+          1
+        ],
+        "construction_scalars": [
+          12,
+          15,
+          21
+        ],
+        "family": "interpolation",
+        "name": "P_plus_R",
+        "negative_matrix_sha256": "9f10ff44b93e672f9310645d36cdc7749803ebf6ef976eff4eb86bc3a85ea292",
+        "reconstructed_matrix_sha256": "cccbe8aaf6d08614566e7d553089f8716141395e703f3dde86251117640fc423",
+        "selected_divisor_sha256": "522e91d928550ea35a885d4d3787a49bee3d89fa5f743fbe28cc6564642be65e",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "dcbe26ec1d5ac1789f809c6f902b4fcb3d4a50bd9bb610879efb14f54350d70f",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          1,
+          0,
+          3
+        ],
+        "construction_scalars": [
+          34,
+          41,
+          55
+        ],
+        "family": "weight_four_rational",
+        "name": "P_plus_three_R",
+        "negative_matrix_sha256": "f7d0b2ce8ca8f895c7bd8795a0556b521fea4b83af67ea3fc6a60861748f5c3e",
+        "reconstructed_matrix_sha256": "f984062b8b613dcadd479167c109cfc28c39bf1dc1b45b3e2ce85a2793eed9b6",
+        "selected_divisor_sha256": "bd971af2731324866c46b1b3892cfb935c42d90ae4d5c5e9422935a16af126c8",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "43325a617bbd143ec951a4be736be600c732fe69b0c79e05785446e715fd3c7f",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          1,
+          2,
+          0
+        ],
+        "construction_scalars": [
+          7,
+          12,
+          18
+        ],
+        "family": "interpolation",
+        "name": "P_plus_two_Q",
+        "negative_matrix_sha256": "f6b0ffac3b322b91cb3a3013315f39f32960eff0fa51122a7276a148abe6be0d",
+        "reconstructed_matrix_sha256": "9cb3ce7cc34b5721e14b2807e8fc77568548ed5023dab3556b2ec1431fad8b4f",
+        "selected_divisor_sha256": "e86e4f85b47ae68da2d2c5a802ccc46e5c1246f60dd3b43f32c0d864e41e4933",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "adae57a3bd73654bdf88a7c62de454ff375b7eb5d7d645c06c62857a5451f997",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          1,
+          0,
+          2
+        ],
+        "construction_scalars": [
+          23,
+          28,
+          38
+        ],
+        "family": "interpolation",
+        "name": "P_plus_two_R",
+        "negative_matrix_sha256": "a3933a226dfc6cb52db6313639d79df389e06c271a0c9399ba70669093ee9a25",
+        "reconstructed_matrix_sha256": "aace9268731a1bb39bf7fd9d4dcf6deaff8be4874eb61b46ab270187a36e313e",
+        "selected_divisor_sha256": "fe4d27c1cea96c193acce6874db94fc4fe0b0a0930b44162ce166f5fb03489bb",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "c609bf277c91d101638f77937f55b3704c17912f055d44c7d76d9f03447d7233",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          0,
+          1,
+          0
+        ],
+        "construction_scalars": [
+          3,
+          5,
+          7
+        ],
+        "family": "additive",
+        "name": "Q",
+        "negative_matrix_sha256": "a850ad043271f7e9a250a7243730c9fc7346b366e21af8b4a74d4ad79d1c3081",
+        "reconstructed_matrix_sha256": "e0a6c7b916dc7b8d56f1a8ffb7f9bddadc97a712a4646b077b41356167a113fb",
+        "selected_divisor_sha256": "81104bf8ca7f8cca126bca51b83f75fc97ada2b6d06c840c7bc47c4535f48b8a",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "4a1caa3753b3d6392c4b44b3e67ac9b7e8d23cc0b74934c1922030f566c65a16",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          0,
+          1,
+          1
+        ],
+        "construction_scalars": [
+          14,
+          18,
+          24
+        ],
+        "family": "interpolation",
+        "name": "Q_plus_R",
+        "negative_matrix_sha256": "97f988ca2fd7d9daf06cc6f014f8724d91df48347f8dd7d37f261fb4f4eb313c",
+        "reconstructed_matrix_sha256": "a65c3783282b9b9b792fa0832fb3b9846d06c50bc881277df5aeead0fe784291",
+        "selected_divisor_sha256": "225db6dbc2c40d048ef674f1cb0c61ae84bfa651a4baa3ae19015bbf8a586d23",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "1c336180b07a20aaeea099c0c2899dca76283945674e887d332622f812f80db7",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          0,
+          1,
+          2
+        ],
+        "construction_scalars": [
+          25,
+          31,
+          41
+        ],
+        "family": "weight_four_rational",
+        "name": "Q_plus_two_R",
+        "negative_matrix_sha256": "b7584282d8396236f09f603370d96989e8e51a8479a516164c1b5035351c4910",
+        "reconstructed_matrix_sha256": "9fdffa4ba2cdf2bdaa1a29f5ce16d4618054b0dca6753731f8fb0939d6906505",
+        "selected_divisor_sha256": "d1d62751b708332094c6ca7f4c4842771677881c00aa2f792dca57a6415a0720",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "934f36d94c6df5190622932be987a88f279bb82bb2cfe37b11c6f42df5c95081",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          0,
+          0,
+          1
+        ],
+        "construction_scalars": [
+          11,
+          13,
+          17
+        ],
+        "family": "interpolation",
+        "name": "R",
+        "negative_matrix_sha256": "c1f97c51ecefd2187c3018c76347addf87a28b4764ab5805d86814f2303a95ef",
+        "reconstructed_matrix_sha256": "53624874ed604149694840e1ba5cf7f6dde4e2307f6667e84ea7ba20d51bae8d",
+        "selected_divisor_sha256": "85401ff2a4e6753b0aee2babb85bb4b72998dbbedf22f5062d98229f429fe0ca",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "31d300261625107dfac4884fd315074418e86cba096a176a755d2413ba68aee8",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          4,
+          0,
+          0
+        ],
+        "construction_scalars": [
+          4,
+          8,
+          16
+        ],
+        "family": "weight_four_rational",
+        "name": "four_P",
+        "negative_matrix_sha256": "3d3746a9427a27144dded80b7422b33f380ca1c89bba74ac564fa330cbc1bf33",
+        "reconstructed_matrix_sha256": "6949592e3b1fc047435a5cdd1eacfbdea29763ed86eb384119daec4e125f54fb",
+        "selected_divisor_sha256": "cebbf08dc7b66676c8a9fc0d8ad3d8daacdd41301784352c4703dd714aa09e30",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "b17350682ceb8fe9cfc47b126ac763e31e539ea0315feb1e3d47f669db020901",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          3,
+          0,
+          0
+        ],
+        "construction_scalars": [
+          3,
+          6,
+          12
+        ],
+        "family": "interpolation",
+        "name": "three_P",
+        "negative_matrix_sha256": "975ccf81380fd4a599380481de90e7c2c1ee94febf2b974426e1f4457379ece3",
+        "reconstructed_matrix_sha256": "1363fdd17c5e0d41f5b06ae61ca014f176af9c067439b1f23fe98cc092389cf1",
+        "selected_divisor_sha256": "9c6aaa206b3a0c3e3a71bcf08296f30606c30ec649f3d29615fbc1710e5a8a68",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "9efa957a222f27c89b84d6ece09109fcafcb05ae3938907b2298bc824eeedb22",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          0,
+          3,
+          0
+        ],
+        "construction_scalars": [
+          9,
+          15,
+          21
+        ],
+        "family": "weight_four_rational",
+        "name": "three_Q",
+        "negative_matrix_sha256": "b1413712a98b89e6cf15a765aff7382caef2d12488b16b7fda15213ac5fecd34",
+        "reconstructed_matrix_sha256": "8f342de81d25ad6f8a65e21a63bd348d23756fe5c58b4f3c27e481b14b67add6",
+        "selected_divisor_sha256": "f84928ab1ea3d8af122b6ebc4a0a918d3dc768c8cc13e17ba5baa9ca4a4f2b4c",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "c828d375fcfdb1f710cbc2b0fdedc007721241d1b104dcc8a4b5eb7759b45221",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          0,
+          0,
+          3
+        ],
+        "construction_scalars": [
+          33,
+          39,
+          51
+        ],
+        "family": "weight_four_rational",
+        "name": "three_R",
+        "negative_matrix_sha256": "23601a38ac20a0b6b98e2565268fa4111be6f723f05fb5d226c18a8639a1bcfa",
+        "reconstructed_matrix_sha256": "74e59903771f9a99f1993d7c9a5eea99e482621e177d7c6a856411537542f827",
+        "selected_divisor_sha256": "ed9873828ab844def4565eaa3ee817dfaa01813ddb40a1a51a5620f959c2b9ce",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "c09c1d2fcc8f89562bbf3bf41080f65dd8a87cb8202e806bb87580e83d74a477",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          2,
+          0,
+          0
+        ],
+        "construction_scalars": [
+          2,
+          4,
+          8
+        ],
+        "family": "additive",
+        "name": "two_P",
+        "negative_matrix_sha256": "8c4935bce84b9ec25a1e136a3955e1b3dd4a642b00cb2cef2ece6bcb26c17838",
+        "reconstructed_matrix_sha256": "5ff91dee830ba5d06740c213c8975e3b2f8e30df5883b5c8a7c15e1a2c88ad56",
+        "selected_divisor_sha256": "c79b9b473d693fc25cd42dde01ba5b6e52c5f8511b285ed1afc2e8b69a70b465",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "15b6773ec7e5f02cba5706960e8279f41b7a42eb344be0777662fd1c74433755",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          2,
+          1,
+          0
+        ],
+        "construction_scalars": [
+          5,
+          9,
+          15
+        ],
+        "family": "interpolation",
+        "name": "two_P_plus_Q",
+        "negative_matrix_sha256": "98ea3ff26579585bfd19392843b84eb5aee76c566aa8f90a3bf379a2bff75eeb",
+        "reconstructed_matrix_sha256": "ad14f65981e3c9bcaa6a97adf3420798fc813f16e8896aa777e52f63476a1512",
+        "selected_divisor_sha256": "9b5213cad3ba7bbecd809b44a3879fb7ae29f696e40401c50a8524565e8d6f62",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "b42c1d8133ad77ad47e003374e9fb678bf42aedf1b68ea3b4d339dd3880f00d2",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          2,
+          0,
+          1
+        ],
+        "construction_scalars": [
+          13,
+          17,
+          25
+        ],
+        "family": "interpolation",
+        "name": "two_P_plus_R",
+        "negative_matrix_sha256": "c2c9d98fd136d910b852dcc4259aa87aa0fe0e775de56d769f53a4dadb1e854e",
+        "reconstructed_matrix_sha256": "997f0f97d8b36d7a56c6e6ed7a6a0fb97f058086d6ca490b84605f9bb4a65235",
+        "selected_divisor_sha256": "d7f22c59d6ba7907ff6c3f19166109a2874616299e196584900cee02256a3ee5",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "1180812480c313ed8f3166afa7d1f803178dfa8fd09a262220ef63e3d00c78b7",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          2,
+          2,
+          1
+        ],
+        "construction_scalars": [
+          19,
+          27,
+          39
+        ],
+        "family": "weight_four_rational",
+        "name": "two_P_plus_two_Q_plus_R",
+        "negative_matrix_sha256": "1333497cdb5475436af2b763fcb093616e938eb24efed49eff2ae09249354081",
+        "reconstructed_matrix_sha256": "fd81fdd5acd3482a95a6336fc570b6d5636f62a23a092987570dba20706bc1dd",
+        "selected_divisor_sha256": "68d27f5a9cd91c0945c332fbd824056bc6e287bc2cb1c74998d56da3c8bcb882",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "407312543b746ef1dbbb39d79d1d02b0df84142df05ccecf02d7817726cd158c",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          0,
+          2,
+          0
+        ],
+        "construction_scalars": [
+          6,
+          10,
+          14
+        ],
+        "family": "interpolation",
+        "name": "two_Q",
+        "negative_matrix_sha256": "10124a583ec9a306477694e84dc834e7ffe9a48d1f49a6f1fdd920c0cb663388",
+        "reconstructed_matrix_sha256": "bed8b740da5b2e20142032eb1c2d015e5442b7192b6bdc7b6c675c06b9db2fef",
+        "selected_divisor_sha256": "b501ac52e8a7df2e9e885c929e5d7bafc0c1864c92a9452a08c978ae8ca684c4",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "9f9cab4ddf4bd92dd8d6983e9f6e9d74cea75c73497671a47cbd79f17c4f4aa4",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          0,
+          2,
+          1
+        ],
+        "construction_scalars": [
+          17,
+          23,
+          31
+        ],
+        "family": "interpolation",
+        "name": "two_Q_plus_R",
+        "negative_matrix_sha256": "628f7a4d15dc23dfd81dda232f9ff07f2e14d96e8d623d9f678c3c4fa3cf9967",
+        "reconstructed_matrix_sha256": "cc45f730618de2edb983008c98d5c9061bbf6fa817e69f96a34d684de17c3146",
+        "selected_divisor_sha256": "f11f9cfee6cf6916a2e67349e7c38b33dc67f42ab8b16213a9e748cceabfa55f",
+        "selected_match_unique": true
+      },
+      {
+        "alternate_divisor_sha256": "f54e41dceeb5163187713d036615ce94f3da0b5736f8e75715937ac949cd7526",
+        "alternate_negative_match_unique": true,
+        "basis_coefficients": [
+          0,
+          0,
+          2
+        ],
+        "construction_scalars": [
+          22,
+          26,
+          34
+        ],
+        "family": "interpolation",
+        "name": "two_R",
+        "negative_matrix_sha256": "30f4ecaa36ccf409d14e02215f10d07dbee5fcb77ab9468ad52c038e195661b9",
+        "reconstructed_matrix_sha256": "4d90f93177f8b53b7a75776df20f461b20286fe1b6fc30e91034137c426b4c4a",
+        "selected_divisor_sha256": "d085e6b70d607baa3f0bddca94457d5fcf4d135dd8dbb8bc1af0a9569cc5c6b9",
+        "selected_match_unique": true
+      }
+    ],
+    "nonbasis_fixture_count": 20
+  },
+  "format": "nist-p224-basis-homomorphism-v1",
+  "global_source_map_verified": false,
+  "input_sha256": {
+    "P224_BASIS_HOMOMORPHISM_PROTOCOL.md": "e49d69f78b747f0dbeb4972f00513482ef877702f8a40a70194ae9e38121c913",
+    "p224_additive_ladder.json": "741f9d6f852ff767716841e7800dc72a89eabe5524887882596d8c3abb5cd172",
+    "p224_additive_root_p.json": "9f428e22deb85b793f998a1429451070496749a494cb1bb18cdb1056c3e0279e",
+    "p224_additive_root_p_plus_q.json": "ca0a994aaccc2c5120ece15ea413e5f079d41c20f256204b67e45d4b4e01dd59",
+    "p224_additive_root_q.json": "717fb0f4fc169d4b8a3039422b6b97d55c6188f82fd0c96ee022d52b33af5f94",
+    "p224_additive_root_two_p.json": "2abd0bcc451e7e9a0ae825cd042a4095612f6a2dee4544edd5373041c83cfdd2",
+    "p224_additive_source_fixtures.json": "ba474a51272c9733e0a454e3221877128518ac55baaa00e67249adb369e47d00",
+    "p224_descended_quartic.json": "9443194d25b7090998946b1486276ba245b88c254668e1a04cb701d7dcad1365",
+    "p224_destination_weil_bridge.json": "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84",
+    "p224_finite_field_theta.json": "6efda6ea41ce8e544a0c59a88b1f802889b96f131852cb07675d054f94256805",
+    "p224_interpolation_destination_orientation.json": "7ec52f2adf0b26dbb53836725388a5eba47d9a113dc07cdac3b695c22ce564f4",
+    "p224_interpolation_root_p_plus_q_plus_r.json": "9cc932c5570fc6a579d520d1f4e0a327ae05ba9955409b0ceb5c4b169725d323",
+    "p224_interpolation_root_p_plus_q_plus_two_r.json": "01a122c53a90932778d5246e59b8ec02d6ca22e1ade61b994e6a33d845540edd",
+    "p224_interpolation_root_p_plus_r.json": "0433d6050046f12b5f5001fa1aacf41ea46034f78218e03f83f820fbfc7f9af9",
+    "p224_interpolation_root_p_plus_two_q.json": "b41fcb39e4ac7df7c3b98596550e35b4d3f8cb1d37230b95b8b02e2fa3a25b48",
+    "p224_interpolation_root_p_plus_two_r.json": "ce207b619e89126ae22ec3d2f114d176bfac79f3f0573e8cc351be368193da8a",
+    "p224_interpolation_root_q_plus_r.json": "fae1f5088af4fc440830431d5f339a8bbe27db488ca302bdecc96eccbef7d8e9",
+    "p224_interpolation_root_r.json": "a5a81d7b452ff347437c554d5cf58794999acda259f0d3596ce3c5a6dd21d1ee",
+    "p224_interpolation_root_three_p.json": "fb975996e2d781c075ccbd5f101e35d976ffa8fbce6f5a0fefe4b07f20970bfd",
+    "p224_interpolation_root_two_p_plus_q.json": "8686a3821b48cb1232fcfc25ecf2ba02d801555488025060c1284f44b7f97236",
+    "p224_interpolation_root_two_p_plus_r.json": "870323269387d533c2d218f505a7fa78b2edbabefc36cdb074adae99aa89966b",
+    "p224_interpolation_root_two_q.json": "7d4121461c2d22e3a6707f826503a02ac3dc06b1d220c8b4c5b92ce055f2acee",
+    "p224_interpolation_root_two_q_plus_r.json": "7781931076181ca3c6505ac9c0459631d25e7f676f02645487253073c4bf316f",
+    "p224_interpolation_root_two_r.json": "a0824c33ae11a905443c82cc5be804bbbf6ff5664eebd699f1da671375d1649c",
+    "p224_interpolation_source_fixtures.json": "8d87ac16a0f1af293acc193ab5e58c372ab3ee96fdb59897957497b185aa7326",
+    "p224_jacobian_prerequisites.json": "23eb32da9768c8b34ca936f4b9e7544762a1056824d8cc4b0b6214c3de3616f6",
+    "p224_marking_descent_verification.json": "36b377107a9adf5be4d00d6e72f27832824a593e26a0de8b46c783aa41f02ca7",
+    "p224_weight_four_rational_destination_orientation.json": "86895ade010c6eb9f9d99486b19395ae321901ef10ff8d883e4d1ebb3d9b935b",
+    "p224_weight_four_rational_root_four_p.json": "250557aa8bd0ff14c3129b3ad2e2e4e899b3cf4feff7d20f05d05fa0b6293b78",
+    "p224_weight_four_rational_root_p_plus_three_r.json": "ba1063339c348ff4078dacc73a422c4f5e4155e738c114ca536a01c800090d52",
+    "p224_weight_four_rational_root_q_plus_two_r.json": "4c30e37afb266443ed0d6e6d69671dc36dda568280a8d2df25a8ac24d6d5ea71",
+    "p224_weight_four_rational_root_three_q.json": "7789b2b3af0f3b9c65e2d1d45ec386bd5fa6d15c730be488f6745c104afa60d1",
+    "p224_weight_four_rational_root_three_r.json": "a8744068695e052c0f3732d65d009c93542c1628212d8afeb80560cef8ecf9dc",
+    "p224_weight_four_rational_root_two_p_plus_two_q_plus_r.json": "c208b728508629a3f5b8e9668d906731d9d274dbbc43f8c44660b586b5561680",
+    "p224_weight_four_rational_source_fixtures.json": "9a03ab792405cedf737e1dccdebd2c4fe1866f3c73b2ad75d28d601d57878dd5",
+    "symmetric_lift_space.json": "bb356afc5fc90c8f7ee5ea98eacfb4d6a35dd62321b07f80e26675bd69f6bc5e"
+  },
+  "measured_wall_seconds": 12530.276694150001,
+  "mutation_controls": {
+    "P_basis_sign_flipped_for_P_plus_Q": {
+      "matches": [],
+      "rejected": true
+    },
+    "P_plus_Q_coefficient_changed_to_2P_plus_Q": {
+      "matches": [],
+      "rejected": true
+    }
+  },
+  "operation_wall_seconds": {
+    "basis_multiple_precomputation": 1547.8503595639995,
+    "basis_multiple_worker_sum": 3525.546515262002,
+    "fixture_class_equalities_worker_sum": 31689.242843116997,
+    "fixture_linear_combinations_worker_sum": 16848.693850685,
+    "fixture_negations_worker_sum": 10706.686933005001,
+    "model_setup": 0.9741337310006202
+  },
+  "parallel_jobs": 6,
+  "polarized_dual_composition_verified": false,
+  "scope": "exact three-basis destination-group reconstruction of 23 retained P-224 fixtures and their inverse Tian lifts; finite evidence only, with no generic odd section, exceptional atlas, kernel certificate, transpose, pi-dagger*pi=[3], P-256 reconstruction, independent Frobenius certificate, DLP reduction, or speedup",
+  "selected_kernel_verified": false,
+  "source_basis": {
+    "construction_scalar_columns": [
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        11,
+        13,
+        17
+      ]
+    ],
+    "determinant_is_unit_mod_subgroup_order": true,
+    "integer_determinant": -18,
+    "maximum_absolute_fixture_coefficient": 4,
+    "names": [
+      "P",
+      "Q",
+      "R"
+    ],
+    "subgroup_order": "0xffffffffffffffffffffffffffff16a2e0b8f03e13dd29455c5c2a3d"
+  },
+  "standing": "producer-unverified"
+}

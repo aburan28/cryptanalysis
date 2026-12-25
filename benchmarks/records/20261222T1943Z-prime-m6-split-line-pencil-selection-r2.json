@@ -1,0 +1,54 @@
+{
+  "branch": "codex/prime-m6-split-line-pencil-20261222",
+  "closed_utc": "2026-12-22T19:45:21+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_split_line_pencil_20261222/select_fibers.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T19:43:27+00:00",
+      "wall_s": 64.048
+    }
+  ],
+  "commit": "153266f7bf45f94d089faddabecf4a878e90f49a",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T19:43:17+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_split_line_pencil_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1943Z-prime-m6-split-line-pencil-selection-r2",
+  "metrics": [],
+  "problem": "prime-m6-split-line-pencil",
+  "raw": [
+    {
+      "bytes": 39933,
+      "path": "research/prime_m6_split_line_pencil_20261222/selection-r2-raw.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a7/a70c157a7ee29d5613d88c781ed6603fe3126c737fe9d147cc5be09306a598ea",
+      "sha256": "a70c157a7ee29d5613d88c781ed6603fe3126c737fe9d147cc5be09306a598ea",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-split-line-pencil-selection-r2",
+  "status": "invalid",
+  "summary": "Curve and base choices succeeded, but macOS ru_maxrss bytes were multiplied by 1024; scientific choices retained, accounting invalid pending corrected rerun.",
+  "validation": "research/prime_m6_split_line_pencil_20261222/selection-r2-raw.json"
+}

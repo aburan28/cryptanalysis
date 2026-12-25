@@ -1,0 +1,105 @@
+{
+  "branch": "research/prime-m5-m6-turnover-20261222",
+  "closed_utc": "2026-12-22T21:25:53+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_m5_m6_turnover_20261222/native/target/release/m5_m6_turnover",
+        "research/prime_field_m5_m6_turnover_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T21:25:50+00:00",
+      "wall_s": 3.054
+    }
+  ],
+  "commit": "2cca7c22429c53890f39d05d9bdaf69cb332a83a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T21:25:50+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_m5_m6_turnover_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2125Z-m5-m6-turnover-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "best_ic_m5_wide_o30_24b",
+      "note": "p=16777259 Stream A mean total_ops30 ic_plain_mitm m=5 wide vs cyclefree_pollard_rho (22.9x)",
+      "reference": 66528.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 1520983.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "best_ic_m5_wide_wall_s_24b",
+      "note": "p=16777259 Stream A mean wall_s ic_plain_mitm m=5 wide vs cyclefree_pollard_rho (17.9x)",
+      "reference": 0.0005041,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.0090163
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "m5_wide_local_slope_22_24",
+      "note": "Stream A consecutive-pair local slope (22,24) bits ic_plain_mitm m=5 wide; tb_ops30 local slope 0.600",
+      "reference": 0.637,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.546
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "m5_wide_table_bytes_24b",
+      "note": "Estimated table memory (L=14293, R=784) at p=16777259",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 2378880.0
+    }
+  ],
+  "problem": "prime-ecdlp",
+  "raw": [
+    {
+      "bytes": 243059,
+      "path": "research/prime_field_m5_m6_turnover_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ab/ab70595795512dd5caf92d791d74000750b85668da85d17b8e96e69936e48ee6",
+      "sha256": "ab70595795512dd5caf92d791d74000750b85668da85d17b8e96e69936e48ee6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_m5_m6_turnover_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_m5_m6_turnover_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m5-m6-turnover-20261222",
+  "status": "measured",
+  "summary": "M5-M6-EXPONENT-TURNOVER-20261222: 420/420 verified solves; m=5 wide turns up above 0.50 (0.518->0.546 plain, tb=0.600); falsifier NOT triggered; best IC 22.9x ops30 / 17.9x wall behind cyclefree_pollard_rho at 24b [pcc:unverified]",
+  "validation": null
+}

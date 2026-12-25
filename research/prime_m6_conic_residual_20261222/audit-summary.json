@@ -1,0 +1,74 @@
+[
+  {
+    "p": 1019,
+    "validated": 5000,
+    "hits": 15,
+    "outcomes": {
+      "ok": 4938,
+      "sign_ambiguous": 16,
+      "coincident": 22,
+      "repeated_x": 18,
+      "degree_drop": 5,
+      "infinity": 1
+    },
+    "conic_only_ops": {
+      "M": 1120003,
+      "I": 54429,
+      "A": 1005630
+    },
+    "direct_only_ops": {
+      "A": 119772,
+      "I": 19966,
+      "M": 59970
+    },
+    "rho_log_verified": 181
+  },
+  {
+    "p": 4079,
+    "validated": 10000,
+    "hits": 8,
+    "outcomes": {
+      "ok": 9966,
+      "repeated_x": 10,
+      "coincident": 9,
+      "sign_ambiguous": 8,
+      "infinity": 5,
+      "degree_drop": 2
+    },
+    "conic_only_ops": {
+      "M": 2283213,
+      "I": 109678,
+      "A": 2053627
+    },
+    "direct_only_ops": {
+      "A": 239856,
+      "I": 39977,
+      "M": 119949
+    },
+    "rho_log_verified": 2014
+  },
+  {
+    "p": 16381,
+    "validated": 20000,
+    "hits": 7,
+    "outcomes": {
+      "ok": 19987,
+      "repeated_x": 4,
+      "coincident": 2,
+      "infinity": 2,
+      "sign_ambiguous": 3,
+      "degree_drop": 2
+    },
+    "conic_only_ops": {
+      "M": 4617321,
+      "I": 219883,
+      "A": 4157445
+    },
+    "direct_only_ops": {
+      "A": 479939,
+      "I": 79990,
+      "M": 239973
+    },
+    "rho_log_verified": 5543
+  }
+]
