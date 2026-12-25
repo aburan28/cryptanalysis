@@ -330,21 +330,8 @@ fn canonical_gap_rotation(gaps: &[u32]) -> bool {
     })
 }
 
-/// Return a deterministic cursor slice of Frobenius-orbit representatives
-/// whose normal-coordinate Hamming weight is at most five. The zero element
-/// is index zero. All other orbits have length 131 because 131 is prime and
-/// weights 1..5 are not fixed by a nontrivial cycle rotation.
-///
-/// Positive cyclic gap compositions give exactly one representative per
-/// orbit, so no exponentially large seed table or hash set is required.
-pub fn normal_weight_orbit_slice(
-    max_weight: usize,
-    start: usize,
-    limit: usize,
-) -> Result<Vec<(usize, BigUint)>, String> {
-    if max_weight > 5 || limit == 0 {
-        return Err("normal orbit slice requires weight <= 5 and positive limit".into());
-    }
+/// The 131 normal-coordinate bit positions in Frobenius order.
+pub fn normal_frobenius_cycle() -> Result<[usize; DEGREE as usize], String> {
     let onb = Onb::new(DEGREE);
     let mut permutation = [0usize; DEGREE as usize];
     for (bit, slot) in permutation.iter_mut().enumerate() {
@@ -369,6 +356,25 @@ pub fn normal_weight_orbit_slice(
     if bit != 0 {
         return Err("normal-coordinate Frobenius cycle did not close".into());
     }
+    Ok(cycle)
+}
+
+/// Return a deterministic cursor slice of Frobenius-orbit representatives
+/// whose normal-coordinate Hamming weight is at most five. The zero element
+/// is index zero. All other orbits have length 131 because 131 is prime and
+/// weights 1..5 are not fixed by a nontrivial cycle rotation.
+///
+/// Positive cyclic gap compositions give exactly one representative per
+/// orbit, so no exponentially large seed table or hash set is required.
+pub fn normal_weight_orbit_slice(
+    max_weight: usize,
+    start: usize,
+    limit: usize,
+) -> Result<Vec<(usize, BigUint)>, String> {
+    if max_weight > 5 || limit == 0 {
+        return Err("normal orbit slice requires weight <= 5 and positive limit".into());
+    }
+    let cycle = normal_frobenius_cycle()?;
 
     let mut output = Vec::with_capacity(limit.min(4096));
     if start == 0 {

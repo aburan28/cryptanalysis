@@ -7,14 +7,17 @@ use num_bigint::BigUint;
 
 use crate::binary_ecc::{BinaryPoint, F2mElement, IrreduciblePoly};
 use crate::cryptanalysis::binary_semaev_s6::{verify_projected_five_sum, ProjectedFiveWitness};
-use crate::cryptanalysis::ecc2k130_index_calculus::{CheckpointBasis, DEGREE};
+use crate::cryptanalysis::ecc2k130_index_calculus::{
+    normal_frobenius_cycle, CheckpointBasis, DEGREE,
+};
 use crate::cryptanalysis::koblitz_index_calculus::{points_with_x, KoblitzCurve};
 use crate::cryptanalysis::projected_s3_sat::{
-    add_side, allocate_field, conversion_rows, model_field, Side,
+    add_side_with_product, allocate_field, conversion_rows, model_field, Side,
 };
 use crate::cryptanalysis::projected_weight_sat::{
-    add_linear_map, add_product, frobenius_rows, ProductAdder,
+    add_linear_map, add_product, add_product_karatsuba128, frobenius_rows, ProductAdder,
 };
+use crate::cryptanalysis::projected_window_sat::{add_cyclic_window, contains_normal_window};
 use crate::cryptanalysis::sat::{SolveResult, Solver};
 
 /// A bounded query separates proof of nonexistence from budget exhaustion.
@@ -27,10 +30,11 @@ pub enum FiveSearch {
 pub struct ProjectedFiveSatEncoding {
     pub solver: Solver,
     sides: [Side; 5],
-    #[cfg(test)]
     bridges: [u32; 3],
     target: BinaryPoint,
     max_weight: usize,
+    cyclic_window: Option<usize>,
+    chart_selectors: Option<[u32; 5]>,
 }
 
 /// Append S3(x,y,z)=0 as `((x+y)z+xy)^2+xyz+1=0` over the exact
@@ -130,6 +134,35 @@ pub fn encode_projected_five_s3(
     target: &BinaryPoint,
     max_weight: usize,
 ) -> Result<ProjectedFiveSatEncoding, String> {
+    encode_projected_five_s3_with_source(curve, target, max_weight, None, add_product)
+}
+
+/// Exact static five-S3 circuit over the Frobenius-cyclic window source.
+/// A satisfying assignment still requires independent group/S6 replay.
+pub fn encode_projected_five_s3_cyclic_window(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    window: usize,
+) -> Result<ProjectedFiveSatEncoding, String> {
+    if window == 0 || window * 2 >= DEGREE as usize {
+        return Err("cyclic source window must be shorter than half the field degree".into());
+    }
+    encode_projected_five_s3_with_source(
+        curve,
+        target,
+        window,
+        Some(window),
+        add_product_karatsuba128,
+    )
+}
+
+fn encode_projected_five_s3_with_source(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+    cyclic_window: Option<usize>,
+    product_adder: ProductAdder,
+) -> Result<ProjectedFiveSatEncoding, String> {
     if curve.n != DEGREE
         || curve.a != 0
         || curve.cofactor != BigUint::from(4u8)
@@ -154,33 +187,78 @@ pub fn encode_projected_five_s3(
     let square = frobenius_rows(irr, 1);
     let mut solver = Solver::new(0);
     let sides = std::array::from_fn(|_| {
-        add_side(&mut solver, irr, &conversion, &f4, &f8, &f16, max_weight)
+        add_side_with_product(
+            &mut solver,
+            irr,
+            &conversion,
+            &f4,
+            &f8,
+            &f16,
+            if cyclic_window.is_some() {
+                DEGREE as usize
+            } else {
+                max_weight
+            },
+            product_adder,
+        )
     });
+    let chart_selectors = if let Some(window) = cyclic_window {
+        let cycle = normal_frobenius_cycle()?;
+        let mut selectors = [0u32; 5];
+        for (i, side) in sides.iter().enumerate() {
+            selectors[i] = add_cyclic_window(&mut solver, side.normal, &cycle, window)?;
+        }
+        Some(selectors)
+    } else {
+        None
+    };
     let bridges: [u32; 3] = std::array::from_fn(|_| allocate_field(&mut solver));
     for (x, y, z) in [
         (sides[0].projected_x, sides[1].projected_x, bridges[0]),
         (bridges[0], sides[2].projected_x, bridges[1]),
         (bridges[1], sides[3].projected_x, bridges[2]),
     ] {
-        add_variable_s3(&mut solver, x, y, z, irr, &square);
+        add_variable_s3_with_product(&mut solver, x, y, z, irr, &square, product_adder);
     }
-    add_fixed_target_s3(&mut solver, bridges[2], sides[4].projected_x, target_x, irr);
-    let priorities: Vec<u32> = sides
+    add_fixed_target_s3_with_product(
+        &mut solver,
+        bridges[2],
+        sides[4].projected_x,
+        target_x,
+        irr,
+        product_adder,
+    );
+    let mut priorities: Vec<u32> = chart_selectors
         .iter()
-        .flat_map(|side| (0..DEGREE).map(move |t| side.normal + t))
+        .flat_map(|starts| {
+            starts
+                .iter()
+                .flat_map(|start| (0..DEGREE).map(|t| start + t))
+        })
         .collect();
+    priorities.extend(
+        sides
+            .iter()
+            .flat_map(|side| (0..DEGREE).map(move |t| side.normal + t)),
+    );
     solver.set_branch_priority(&priorities);
     Ok(ProjectedFiveSatEncoding {
         solver,
         sides,
-        #[cfg(test)]
         bridges,
         target: target.clone(),
         max_weight,
+        cyclic_window,
+        chart_selectors,
     })
 }
 
 impl ProjectedFiveSatEncoding {
+    /// Normal seed wires and optional one-hot chart selector starts.
+    pub fn input_wires(&self) -> ([u32; 5], Option<[u32; 5]>) {
+        (self.sides.map(|side| side.normal), self.chart_selectors)
+    }
+
     /// Decode the five normal-coordinate seed abscissae from a SAT model.
     pub fn seed_coordinates(&self) -> [BigUint; 5] {
         let model = self.solver.model();
@@ -192,10 +270,28 @@ impl ProjectedFiveSatEncoding {
         if side >= 5 || coordinates.bits() > u64::from(DEGREE) {
             return Err("invalid five-sum seed".into());
         }
+        if let Some(window) = self.cyclic_window {
+            let cycle = normal_frobenius_cycle()?;
+            if !contains_normal_window(coordinates, &cycle, window) {
+                return Err("seed is outside the cyclic-window source".into());
+            }
+        }
         for t in 0..DEGREE {
             let var = (self.sides[side].normal + t) as i32;
             self.solver
                 .add_clause(vec![if coordinates.bit(t as u64) { var } else { -var }]);
+        }
+        Ok(())
+    }
+
+    /// Fix one S3 bridge abscissa in a deterministic constructed control.
+    pub fn fix_bridge_abscissa(&mut self, bridge: usize, x: &F2mElement) -> Result<(), String> {
+        let first = *self.bridges.get(bridge).ok_or("invalid S3 bridge index")?;
+        let bits = x.to_biguint();
+        for t in 0..DEGREE {
+            let var = (first + t) as i32;
+            self.solver
+                .add_clause(vec![if bits.bit(t as u64) { var } else { -var }]);
         }
         Ok(())
     }
@@ -264,6 +360,15 @@ impl ProjectedFiveSatEncoding {
                 SolveResult::Unknown => return Ok(FiveSearch::Exhausted),
                 SolveResult::Sat => {
                     let seeds = self.seed_coordinates();
+                    if let Some(window) = self.cyclic_window {
+                        let cycle = normal_frobenius_cycle()?;
+                        if seeds
+                            .iter()
+                            .any(|seed| !contains_normal_window(seed, &cycle, window))
+                        {
+                            return Err("SAT model violated the cyclic-window source".into());
+                        }
+                    }
                     if let Some(witness) =
                         verify_projected_five_sum(&self.target, &seeds, self.max_weight as u32)?
                     {
