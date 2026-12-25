@@ -1,0 +1,450 @@
+{
+  "attempts": [
+    {
+      "candidate_id": "urn:curve-transfer-sweep-map:1:sha256:7d83334a0dd571852c1887a446d20c1f9dcc068d4cc7466c37656c1bdb2092c2",
+      "disposition": "verified_candidate",
+      "family": "prime_plane_quartic_picard_v1",
+      "parameters": {}
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "urn:curve-transfer-sweep-map:1:sha256:7d83334a0dd571852c1887a446d20c1f9dcc068d4cc7466c37656c1bdb2092c2",
+      "catalog_record_status": "not_promoted_to_hc1_cv1_or_a_jacobian_catalog_schema",
+      "certificate": {
+        "defining_equation_identity_verified": true,
+        "displayed_tuple_has_basepoint_at_infinity": true,
+        "evidence_scope": "backend smoothness plus exact family derivations; not an independent oracle",
+        "field_of_definition": "the declared prime base field",
+        "infinity_extension_ramification_index": 2,
+        "infinity_extension_verified_by_local_parameter": true,
+        "infinity_maps_to_target_infinity": true,
+        "map_degree": 2,
+        "separable_in_odd_characteristic": true,
+        "source_genus": 3,
+        "source_smoothness_verified": true,
+        "target_genus": 1,
+        "target_nonsingular_verified": true,
+        "unique_source_infinity_verified": true
+      },
+      "claim_boundary": "the explicit construction and typed arithmetic do not establish arbitrary-class pushforward, family-wide subgroup preservation, an independent oracle, a solver, scaling, or DLP advantage",
+      "family": "prime_plane_quartic_picard_v1",
+      "field_of_definition": {
+        "extension_field": null,
+        "field": "fp-5",
+        "prime_admission": "proved_by_complete_deterministic_trial_division_below_2_pow_31",
+        "relation": "same_as_target"
+      },
+      "implementation": {
+        "adapter_module": "src/cryptanalysis/plane_quartic_transfer.rs",
+        "adapter_source_sha256": "875b88dc6b29b6e21a0cfae04d016d4f1ab3fa0ee56d671db160825a5a0339a7",
+        "package_version": "0.1.0",
+        "picard_module": "src/cryptanalysis/plane_quartic_pic.rs",
+        "picard_source_sha256": "8dedccaa260bcc6304a469c0d89b93d2650a443b5463c2912d896c3ed628c0b9"
+      },
+      "map": {
+        "map_uid": "urn:curve-transfer-sweep-map:1:sha256:7d83334a0dd571852c1887a446d20c1f9dcc068d4cc7466c37656c1bdb2092c2",
+        "record": {
+          "affine_formula": "(x,v)->(x,v^2)",
+          "catalog_schema_status": "not_a_cv1_or_hyperelliptic_infrastructure_record",
+          "content_identity": {
+            "hash": "sha256",
+            "preimage": "compact sorted-key UTF-8 JSON of this complete record with no trailing newline"
+          },
+          "degree": 2,
+          "infinity_behavior": {
+            "extended_image": "target_infinity",
+            "local_chart": "X=1, w=V/X, z=Z/X",
+            "ramification_index": 2,
+            "raw_projective_tuple_at_source_infinity": [
+              "0x0",
+              "0x0",
+              "0x0"
+            ],
+            "raw_tuple_is_everywhere_defined": false,
+            "source_point_X_V_Z": [
+              "0x1",
+              "0x0",
+              "0x0"
+            ],
+            "source_relation": "z=w^4+O(w^12)",
+            "target_uniformizer": "-x/y=-z/w^2"
+          },
+          "picard_context_uid": "urn:curve-transfer-sweep-picard:1:sha256:774bfb1c65f7cb2344e1be74591315e18388c13b64925109f512eced2f50652a",
+          "projective_rational_formula_off_infinity": [
+            "X*Z",
+            "V^2",
+            "Z^2"
+          ],
+          "record_kind": "curve_transfer_sweep_internal_plane_quartic_map",
+          "source_coordinates": [
+            "X",
+            "V",
+            "Z"
+          ],
+          "source_model_uid": "urn:curve-transfer-sweep-source:1:sha256:04e955caf6fc74267b2d61421112c2624d4dbf4e7569aa56ebbab062801da3b4",
+          "target_model_json": "{\"a\":\"0\",\"b\":\"1\",\"field\":\"fp-5\",\"form\":\"y^2=x^3+a*x+b\",\"p\":\"5\",\"v\":\"1\"}",
+          "target_model_sha256": "0388b21e05d1f549724ddbaa09467e992d75c51e9ce10f1afca24b685d2b2b97",
+          "target_projective_coordinates": [
+            "X_E",
+            "Y_E",
+            "Z_E"
+          ]
+        }
+      },
+      "parameters": {},
+      "picard": {
+        "picard_uid": "urn:curve-transfer-sweep-picard:1:sha256:774bfb1c65f7cb2344e1be74591315e18388c13b64925109f512eced2f50652a",
+        "record": {
+          "backend": "plane_quartic_pic",
+          "backend_module": "src/cryptanalysis/plane_quartic_pic.rs",
+          "backend_source_sha256": "8dedccaa260bcc6304a469c0d89b93d2650a443b5463c2912d896c3ed628c0b9",
+          "base_point_X_V_Z": [
+            "0x1",
+            "0x0",
+            "0x0"
+          ],
+          "canonical_representation": "Exc(P) or reduced-row-echelon 3x6 conic matrix",
+          "catalog_schema_status": "not_a_curve_catalog_or_jacobian_catalog_record",
+          "content_identity": {
+            "hash": "sha256",
+            "preimage": "compact sorted-key UTF-8 JSON of this complete record with no trailing newline"
+          },
+          "operations": [
+            "zero",
+            "canonical_equality",
+            "addition",
+            "negation",
+            "subtraction",
+            "scalar_multiplication",
+            "deck_action"
+          ],
+          "record_kind": "curve_transfer_sweep_internal_plane_quartic_picard_context",
+          "source_model_uid": "urn:curve-transfer-sweep-source:1:sha256:04e955caf6fc74267b2d61421112c2624d4dbf4e7569aa56ebbab062801da3b4"
+        }
+      },
+      "source": {
+        "record": {
+          "catalog_schema_status": "not_an_hc1_or_hyperelliptic_infrastructure_record",
+          "coefficient_monomial_exponents_X_V_Z": [
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              0,
+              4
+            ]
+          ],
+          "coefficient_parameters": {
+            "a": "0x0",
+            "b": "0x1"
+          },
+          "coefficients_mons_of_degree_4": [
+            "0x0",
+            "0x0",
+            "0x4",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x1",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x4"
+          ],
+          "content_identity": {
+            "hash": "sha256",
+            "preimage": "compact sorted-key UTF-8 JSON of this complete record with no trailing newline"
+          },
+          "coordinate_order": [
+            "X",
+            "V",
+            "Z"
+          ],
+          "curve_type": "smooth_plane_quartic_non_hyperelliptic",
+          "field": {
+            "label": "fp-5",
+            "p": "5"
+          },
+          "form": "V^4-X^3*Z-a*X*Z^3-b*Z^4=0",
+          "genus": 3,
+          "infinity": {
+            "configuration": "one_rational_point",
+            "point_X_V_Z": [
+              "0x1",
+              "0x0",
+              "0x0"
+            ],
+            "smoothness_witness": "F_Z(P0)=-1"
+          },
+          "record_kind": "curve_transfer_sweep_internal_plane_quartic_model"
+        },
+        "source_uid": "urn:curve-transfer-sweep-source:1:sha256:04e955caf6fc74267b2d61421112c2624d4dbf4e7569aa56ebbab062801da3b4"
+      },
+      "statuses": {
+        "arbitrary_class_pushforward": "unsupported_divisor_support_decoder_not_implemented",
+        "composition_identities": "implemented_on_exact_provenance_domains_not_independently_replayed",
+        "deck_and_norm_operators": "implemented_on_canonical_classes",
+        "defining_equation_identity": "verified_exact_substitution_identity",
+        "dlp_advantage": "unsupported_not_evaluated",
+        "exact_provenance_pullback_pushforward": "implemented_pi_star_pi_star_equals_2",
+        "explicit_construction": "verified",
+        "independent_divisor_map_oracle": "open_obligation_independent_plane_quartic_divisor_map_oracle",
+        "infinity_behavior": "exact_family_chartwise_derivation_with_ramification_index_2_not_independent_oracle",
+        "jacobian_arithmetic": "genuine_canonical_plane_quartic_picard_backend_constructed",
+        "map_degree": "verified_degree_2_function_field_extension",
+        "map_separability": "verified_in_supported_odd_characteristic",
+        "point_class_pullback": "implemented_including_split_nonsplit_ramified_and_infinity_fibres",
+        "proved_existence": "explicit_elementary_family_for_supported_input",
+        "rational_source_point_class_pushforward": "implemented",
+        "smoothness_and_genus": "verified_by_runtime_plane_quartic_smoothness_certificate_and_family_theorem",
+        "solver_evidence": "unsupported_not_implemented",
+        "subgroup_transfer": "tested_for_at_least_one_exact_registry_odd_order_generator"
+      },
+      "subgroup_obligations": [
+        {
+          "certificate": {
+            "conclusion": "pullback is injective on this exact odd-order subgroup",
+            "distinct_prime_factors": [
+              3
+            ],
+            "factorization_verified": true,
+            "order": "3",
+            "order_is_odd": true,
+            "pullback_has_exact_order": true,
+            "pullback_is_annihilated_by_order": true,
+            "pullback_is_nonzero": true,
+            "push_pull_evidence_scope": "retained_provenance_replay_not_independent_divisor_map_oracle",
+            "push_pull_provenance_replay_equals_degree_two": true,
+            "target_generator_has_exact_order": true
+          },
+          "conditions": "requires an exact direct-short-Weierstrass representation binding, canonical affine generator coordinates, an exact odd order within the Hasse bound, complete order factorization, target annihilation, nonzero exact-order pullback, and retained-provenance pi_*pi^*=[2] replay; this is not the independent divisor-map oracle",
+          "curve_uid": "urn:ec-record:1:sha256:e20cb33f3186b70438ea6cbb73835323433b59250ccc521360aa8328a31c296c",
+          "declared_generator": [
+            "0x0",
+            "0x1"
+          ],
+          "declared_order": "3",
+          "ec1": "EC1P3Cfphe20cb33f3186",
+          "status": "tested_injective_exact_odd_order"
+        }
+      ],
+      "target": {
+        "icv1": "ICV1:fp-5:0:6:0:unk:unk:r:0388b21e05d1",
+        "icv1_slug": "icv1-fp3-t0-0388b21e",
+        "model": {
+          "a": "0",
+          "b": "1",
+          "field": "fp-5",
+          "form": "y^2=x^3+a*x+b",
+          "p": "5",
+          "v": "1"
+        },
+        "model_sha256": "0388b21e05d1f549724ddbaa09467e992d75c51e9ce10f1afca24b685d2b2b97",
+        "representations": [
+          {
+            "curve": {
+              "coefficients": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "cofactor": 2,
+              "generator": [
+                "0x0",
+                "0x1"
+              ],
+              "model": "short Weierstrass",
+              "subgroup_order": "3",
+              "target_group": "prime-order subgroup"
+            },
+            "curve_uid": "urn:ec-record:1:sha256:e20cb33f3186b70438ea6cbb73835323433b59250ccc521360aa8328a31c296c",
+            "ec1": "EC1P3Cfphe20cb33f3186",
+            "field": {
+              "characteristic": 5,
+              "degree": 1,
+              "element_encoding": "hex integer modulo the characteristic",
+              "representation": "prime"
+            },
+            "field_sha256": "033503938f462b3d1988aa045e8be30b686de52757148500655b4b4a2252e726",
+            "sources": [
+              "research/prime_ic_zero_filter_20261030/implementation/implementation.json"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "claim_boundary": "construction and equation verification do not establish family-wide subgroup preservation; only explicitly bound and replayed exact registry subgroups are certified, and no Jacobian solver or DLP advantage is established",
+  "record_state": "bounded_search_result",
+  "registry_sha256": "d8a449f88032529bf852b24920ed105398f8eb274c1aca0b0436a45fed89abe9",
+  "request": {
+    "bounds": {
+      "max_attempts": 1,
+      "max_degree": 2,
+      "max_field_bits": 3,
+      "max_genus": 3,
+      "prime_shift_end": 0,
+      "prime_shift_start": 0
+    },
+    "families": [
+      "prime_plane_quartic_picard_v1"
+    ],
+    "schema": "curve-transfer-sweep-request/v1",
+    "selector": {
+      "kind": "model",
+      "value": {
+        "a": "0",
+        "b": "1",
+        "field": "fp-5",
+        "form": "y^2=x^3+a*x+b",
+        "p": "5",
+        "v": "1"
+      }
+    }
+  },
+  "resolved_target": {
+    "icv1": "ICV1:fp-5:0:6:0:unk:unk:r:0388b21e05d1",
+    "icv1_slug": "icv1-fp3-t0-0388b21e",
+    "model": {
+      "a": "0",
+      "b": "1",
+      "field": "fp-5",
+      "form": "y^2=x^3+a*x+b",
+      "p": "5",
+      "v": "1"
+    },
+    "model_json": "{\"a\":\"0\",\"b\":\"1\",\"field\":\"fp-5\",\"form\":\"y^2=x^3+a*x+b\",\"p\":\"5\",\"v\":\"1\"}",
+    "model_sha256": "0388b21e05d1f549724ddbaa09467e992d75c51e9ce10f1afca24b685d2b2b97",
+    "registry_status": "exact_registry_match",
+    "representations": [
+      {
+        "curve": {
+          "coefficients": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cofactor": 2,
+          "generator": [
+            "0x0",
+            "0x1"
+          ],
+          "model": "short Weierstrass",
+          "subgroup_order": "3",
+          "target_group": "prime-order subgroup"
+        },
+        "curve_uid": "urn:ec-record:1:sha256:e20cb33f3186b70438ea6cbb73835323433b59250ccc521360aa8328a31c296c",
+        "ec1": "EC1P3Cfphe20cb33f3186",
+        "field": {
+          "characteristic": 5,
+          "degree": 1,
+          "element_encoding": "hex integer modulo the characteristic",
+          "representation": "prime"
+        },
+        "field_sha256": "033503938f462b3d1988aa045e8be30b686de52757148500655b4b4a2252e726",
+        "sources": [
+          "research/prime_ic_zero_filter_20261030/implementation/implementation.json"
+        ]
+      }
+    ],
+    "standard_names": []
+  },
+  "schema_version": "curve-transfer-sweep/v1",
+  "search_space": {
+    "exhaustiveness": "exhaustive_only_within_declared_families_and_finite_bounds",
+    "failure_semantics": "zero candidates means no verified candidate was found in this search space; it is not a proof of nonexistence",
+    "implemented_family_boundary": "same-field binary cubic and odd-characteristic quadratic pullback constructors plus the direct-prime non-hyperelliptic plane-quartic Picard constructor; the plane-quartic lane binds genuine canonical Picard arithmetic but arbitrary-class pushforward and the independent divisor-map oracle remain open; each admitted direct-prime quadratic source also has one nested deterministic companion quotient outcome without an additional attempt; extension arithmetic is exact recorded-basis GF(p^2) only"
+  },
+  "summary": {
+    "companion_quotients": {
+      "exact_constructions": 0,
+      "nested_map_count": 0,
+      "primary_candidates_with_outcome": 0,
+      "runtime_dispositions": {},
+      "runtime_replayed": 0,
+      "structured_unsupported": 0
+    },
+    "incompatible_families": 0,
+    "parameter_points_attempted": 1,
+    "rejected_invalid_candidates": 0,
+    "verified_candidates": 1,
+    "verified_candidates_semantics": "counts_primary_source_candidates_only; nested_companion_quotient_maps_do_not_increment_this_counter"
+  }
+}

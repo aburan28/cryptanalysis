@@ -1,0 +1,11 @@
+name = "P256CMSmoothness"
+version = "0.1.0"
+defaultTargets = ["P256CMSmoothness"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "021c46bdd042f67b538b9f9871d556a93713a9a9"
+
+[[lean_lib]]
+name = "P256CMSmoothness"

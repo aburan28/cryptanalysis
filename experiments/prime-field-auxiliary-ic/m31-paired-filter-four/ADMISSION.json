@@ -1,0 +1,30 @@
+[
+  {
+    "arm": "control",
+    "Q": [
+      1767503692,
+      244402461
+    ],
+    "seed": 8049941987401493471,
+    "returncode": 0,
+    "stdout": "{\"schema\":\"m31-metal-full-rust/v2\",\"mode\":\"cpu\",\"bitmap_bits\":20,\"use_coarse\":0,\"columns\":195,\"Q\":[1767503692,244402461],\"seed\":8049941987401493471,\"status\":\"solved\",\"scalar\":264620306,\"certificate_digest\":9923717165522955791,\"flag_digest\":14695981039346656037,\"queries\":515,\"relations\":190,\"rank\":189,\"generated_candidates\":31011124,\"lookups\":29411997,\"gpu_screens\":0,\"screen_ns\":0,\"positive_flags\":0,\"setup_ns\":942042,\"metal_init_ns\":0,\"online_ns\":287318167,\"total_ns\":288442834}",
+    "stderr": "",
+    "timeout": false,
+    "wall_ns": 497087375,
+    "cpu_ns": 291728000
+  },
+  {
+    "arm": "paired",
+    "Q": [
+      1767503692,
+      244402461
+    ],
+    "seed": 8049941987401493471,
+    "returncode": 0,
+    "stdout": "{\"schema\":\"m31-metal-full-rust/v2\",\"mode\":\"cpu\",\"bitmap_bits\":20,\"use_coarse\":0,\"columns\":195,\"Q\":[1767503692,244402461],\"seed\":8049941987401493471,\"status\":\"solved\",\"scalar\":264620306,\"certificate_digest\":9923717165522955791,\"flag_digest\":14695981039346656037,\"queries\":515,\"relations\":190,\"rank\":189,\"generated_candidates\":31011124,\"lookups\":29411997,\"gpu_screens\":0,\"screen_ns\":0,\"positive_flags\":0,\"setup_ns\":972250,\"metal_init_ns\":0,\"online_ns\":257888000,\"total_ns\":259048333}",
+    "stderr": "",
+    "timeout": false,
+    "wall_ns": 369669750,
+    "cpu_ns": 262241000
+  }
+]

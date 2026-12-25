@@ -1,0 +1,96 @@
+{
+  "cell_results": [
+    {
+      "cell": {
+        "bits": 24,
+        "kind": "generic",
+        "mode": "full",
+        "seed": 11
+      },
+      "cell_index": 0,
+      "geometric_mean_ratio": 0.9910690483442949,
+      "median_ratio": 0.9912706215381926,
+      "ratios": [
+        0.9937122783599514,
+        0.9888289647164339,
+        0.9706083795928374,
+        1.0017444047858766,
+        0.9888260169959044,
+        1.003045876367359
+      ]
+    },
+    {
+      "cell": {
+        "bits": 24,
+        "kind": "j0",
+        "mode": "full",
+        "seed": 11
+      },
+      "cell_index": 1,
+      "geometric_mean_ratio": 0.9659383630800669,
+      "median_ratio": 1.0038277028917757,
+      "ratios": [
+        0.9995414445855926,
+        0.9937884161560654,
+        1.01440596043365,
+        0.7812492792237657,
+        1.0235067260864077,
+        1.008113961197959
+      ]
+    },
+    {
+      "cell": {
+        "bits": 24,
+        "kind": "generic",
+        "mode": "large-prime",
+        "seed": 11
+      },
+      "cell_index": 2,
+      "geometric_mean_ratio": 1.1033928055408508,
+      "median_ratio": 1.066127689746447,
+      "ratios": [
+        1.833133478989089,
+        1.0633775302629698,
+        0.7440520348654207,
+        1.0140200097588599,
+        1.0688778492299238,
+        1.1479458653346364
+      ]
+    }
+  ],
+  "schema": "prime-orbit-relation-filter-analysis/v1",
+  "summary": {
+    "cells": 3,
+    "cells_below_one": 1,
+    "ci95_ratio": [
+      0.9259170308031935,
+      1.1234015472729886
+    ],
+    "decision": "negative-for-this-protocol",
+    "failures": [],
+    "log_ratio_mean": 0.01969526525651739,
+    "log_ratio_sd": 0.03891012618470958,
+    "pooled_geometric_mean": 1.0198904965979039,
+    "subgroups": {
+      "generic/full": {
+        "geometric_mean": 0.9912706215381926,
+        "max": 0.9912706215381926,
+        "min": 0.9912706215381926,
+        "n": 1
+      },
+      "generic/large-prime": {
+        "geometric_mean": 1.066127689746447,
+        "max": 1.066127689746447,
+        "min": 1.066127689746447,
+        "n": 1
+      },
+      "j0/full": {
+        "geometric_mean": 1.0038277028917757,
+        "max": 1.0038277028917757,
+        "min": 1.0038277028917757,
+        "n": 1
+      }
+    },
+    "t_critical_975": 4.303
+  }
+}
