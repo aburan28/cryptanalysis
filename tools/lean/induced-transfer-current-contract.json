@@ -27,7 +27,7 @@
     },
     "tools/pcc/pcc.py": {
       "historical_sha256": "04440683f8a2a3a6e9bbee070df37643e20c4c40b2e075cede866df4301bb5b0",
-      "current_sha256": "85d787ed7cec0c02a0e2cb81cf435691d448221c1d46e3a4cecb54e64d674fcb"
+      "current_sha256": "43c926fd0fe3130685e4690dced563b525a4787161e9e2fe934be211dc4952d5"
     },
     "tools/pcc/test_pcc.py": {
       "historical_sha256": "df8904ceea914b1755c3596b72dd51fd4783c0852b10533a703e3037a9a0dd40",
