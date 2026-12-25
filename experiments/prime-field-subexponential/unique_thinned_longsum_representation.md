@@ -512,6 +512,21 @@ the column representation; they can change the rank budget.
 It does not constrain nonlinear identities either.
 [pcc:unverified]
 
+The finite kernel argument can be phrased without calculating a
+matrix rank. Mark the `c` rows without fresh pivots as closed.
+If two all-point-zero row combinations agree on the closed-row
+weights, subtract them. In the difference, every closed-row
+weight is zero; induction from newest row to oldest uses each
+fresh pivot to force that row's weight to zero. Thus the
+projection from the point-column kernel to its `c` closed-row
+coordinates is injective. Over a field, ordinary linear algebra
+then gives kernel dimension at most `c`. The new Lean
+`CryptoLean.FreshPivot.Generic.zero_combination_determined_by_closed_weights`
+checks this finite injectivity under explicit no-zero-divisor
+and zero-operation laws. It does not construct the geometric
+point-column matrix or instantiate the actual subgroup field.
+[pcc:unverified]
+
 One possible escape is that hyperelliptic conjugate points are not
 independent columns: with a rational Weierstrass origin `O`, the
 principal fiber identity gives `[iota(P)-O]=-[P-O]` in the Jacobian.
@@ -569,6 +584,33 @@ conjugate-pair identities alone do not close these rows.
 This does not cover residual degrees below `2g+1`, a
 nonuniform accepted-section selector, or additional
 principal-divisor identities. [pcc:unverified]
+
+**Forcing whole hyperelliptic fibers** gives a distinct exact
+screen. Let `H` be the degree-two fiber class and choose `k`
+distinct rational split fibers `F_1,...,F_k`, each consisting
+of a conjugate pair. Every `F_i` is linearly equivalent to
+`H`. If `L_T` has degree `2k+h`, sections of `L_T` vanishing
+on these fibers correspond, after dividing by their defining
+factors, to sections of `L_T(-kH)`. The residual bundle and
+its class depend on `k`, not on **which** split fibers were
+forced. With a rational Weierstrass origin `O`, `H~2O`, so
+the forced pairs contribute zero to the Jacobian relation
+and the residual degree-`h` divisor represents the original
+target class. Choosing many different complete fibers does
+not search different residual target classes.
+
+At `h=g`, for a uniform target class independent of a fixed
+old point set of size `U`, the chance that *any* residual
+divisor is reduced, rational, and supported entirely on that
+set is at most `binom(U,g)/N=p^(-g+o(1))` for
+`U=p^o(1)`. Each such divisor determines just one class;
+the bound does not need a uniqueness assumption. Generic
+degree-`g` classes in fact have a single projective section,
+so changing the forced complete fibers cannot change their
+residual divisor either. This screens complete-fiber choices
+alone as a target-aware old-support locator. It leaves open
+non-pair anchors, residual section selection at `h>g`, and
+nonlinear uses of the forced fibers. [pcc:unverified]
 
 For **raw uniform-section sampling**, a closed row is rare
 uniformly in the residual class whenever `h>=g+1`. Let its
@@ -3208,8 +3250,9 @@ have no **full geometric** Lean theorem. The proof map is:
 | Hyperelliptic `gH` and `K_C(P)` exceptional split counts | None | Hyperelliptic fiber count, pullback section-space identity, distinct-fiber bijection, and comparison with uniform-class mean |
 | Adaptive fresh-pivot screen outside lower-tail classes at degrees `2g-1,2g` | None | Parseval lower-tail cardinality, basepoint classification, projective evaluation probability, and conditional union bound |
 | Charged raw-section split-and-old-point screen | None | Non-basepoint evaluation kernel at old labels, projective counting, adaptive union bound, and density-cap scaling |
-| Closed-row rank budget and uniform-section full-old-support bound | `CryptoLean.FreshPivot.zero_combination_has_zero_weights` checks the `c=0` integer point-label cancellation implication | General `R-c` rank over the subgroup field, divisor/section uniqueness, Riemann--Roch section lower bound, and adaptive union bound |
-| Hyperelliptic involution-orbit fresh-pivot screen at residual degree at least `2g+1` | The same `CryptoLean.FreshPivot.zero_combination_has_zero_weights` applies after integer orbit-column conversion | Formal orbit-column transformation, subgroup-field rank, Riemann--Roch boundary section counts, and uniform character/Cauchy marginal estimate |
+| Closed-row rank budget and uniform-section full-old-support bound | `CryptoLean.FreshPivot.Generic.zero_combination_determined_by_closed_weights` checks finite kernel projection injectivity under explicit coefficient laws | Instantiate the subgroup field, connect kernel injectivity to dimension, divisor/section uniqueness, Riemann--Roch section lower bound, and adaptive union bound |
+| Hyperelliptic involution-orbit fresh-pivot screen at residual degree at least `2g+1` | The same generic Lean kernel lemma applies after orbit-column conversion | Formal orbit-column transformation, subgroup-field instantiation, Riemann--Roch boundary section counts, and uniform character/Cauchy marginal estimate |
+| Forced complete hyperelliptic fibers leave the residual class unchanged | None | Principal fiber linear equivalence, section-division isomorphism, degree-`g` generic uniqueness, and uniform target-class count |
 | Target-blind old-basepoint screen for residual degrees `g<=h<=2g-1` | None | Riemann--Roch basepoint criterion, Picard translation, effective-locus point count, and target-blind union bound |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
@@ -3243,11 +3286,17 @@ same axiom set. A further `Init`-only lemma,
 `CryptoLean.FreshPivot.zero_combination_has_zero_weights`, checks
 that a list of integer point-label rows with distinct chronological
 fresh pivots has no nonzero row-weight combination cancelling every
-point column. It compiled with Lean `v4.35.0` and passed
-`leanchecker --fresh CryptoLeanCore.FreshPivot`; its `#print axioms`
-reports only `propext`. The integer lemma covers the `c=0`
-formal-row implication, not the general `R-c` rank budget over a
-prime-order subgroup field or the geometric fresh-pivot premise.
+point column. The later `Generic.zero_combination_has_zero_weights`
+checks the same implication under explicit coefficient laws, while
+`Generic.zero_combination_determined_by_closed_weights` checks
+injectivity of the kernel projection to marked closed-row weights.
+The module compiled with Lean `v4.35.0`; its declarations' `#print
+axioms` report only `propext`. The full module, including the new
+generic declarations, passed
+`leanchecker --fresh CryptoLeanCore.FreshPivot` locally. These
+lemmas do not instantiate
+the subgroup field, formalize the geometric fresh-pivot premise, or
+prove the full index-calculus algorithm.
 The project pins Mathlib
 `cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`. In this Cloud
 workspace, `elan toolchain install leanprover/lean4:v4.35.0`
