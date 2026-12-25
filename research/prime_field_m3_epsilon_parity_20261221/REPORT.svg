@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="540" viewBox="0 0 920 540" font-family="DejaVu Sans, sans-serif">
+  <rect width="920" height="540" fill="#f8fafc"/>
+  <rect x="14" y="12" width="892" height="516" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Title -->
+  <text x="32" y="38" font-size="15.5" font-weight="bold" fill="#0f172a">Mythos M3 (M3-EPSILON-PARITY-20261221): Global-Lift Root Numbers w(E_0) vs Hardcore Bits of k</text>
+  <text x="32" y="56" font-size="10.5" fill="#475569">21,000 exact denominator-cleared integral Weierstrass lifts E_0/Z across 6 ordinary prime-order curves (0 algebraic mismatches, 0 replicated |rho| &gt; 0.05) [pcc:unverified]</text>
+
+  <!-- Panel A: Per-Curve Max |rho| across 19 Predicates -->
+  <rect x="28" y="72" width="510" height="440" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="42" y="94" font-size="12" font-weight="bold" fill="#123d68">A. Max |rho(w(E_0), pred(k))| over 19 Predicates per Curve</text>
+  <text x="42" y="110" font-size="9.5" fill="#64748b">Stage 1 screen (N=1,000/cell) vs Stage 2 held-out confirmation (N=3,000/curve on flagged curves)</text>
+
+  <!-- Y-axis grid for Panel A: y=440 is 0.00, y=140 is 0.15 -> 2000 px per unit rho (20 px per 0.01) -->
+  <line x1="78" y1="140" x2="78" y2="440" stroke="#475569" stroke-width="1.2"/>
+  <line x1="78" y1="440" x2="520" y2="440" stroke="#475569" stroke-width="1.2"/>
+
+  <!-- Gridlines 0.00, 0.03, 0.05, 0.09, 0.12, 0.15 -->
+  <text x="70" y="443" font-size="9" text-anchor="end" fill="#475569">0.00</text>
+  <line x1="78" y1="380" x2="520" y2="380" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="70" y="383" font-size="9" text-anchor="end" fill="#475569">0.03</text>
+
+  <!-- 0.05 Falsifier threshold -->
+  <line x1="78" y1="340" x2="520" y2="340" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="70" y="343" font-size="9" font-weight="bold" text-anchor="end" fill="#b45309">0.05</text>
+  <text x="516" y="335" font-size="8.5" font-weight="bold" text-anchor="end" fill="#b45309">Stage-2 replication gate (0.05)</text>
+
+  <line x1="78" y1="260" x2="520" y2="260" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="70" y="263" font-size="9" text-anchor="end" fill="#475569">0.09</text>
+
+  <!-- 0.12 Bonferroni ceiling -->
+  <line x1="78" y1="200" x2="520" y2="200" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="70" y="203" font-size="9" font-weight="bold" text-anchor="end" fill="#b91c1c">0.12</text>
+  <text x="516" y="195" font-size="8.5" font-weight="bold" text-anchor="end" fill="#b91c1c">228-cell Bonferroni ceiling (0.12, 3.79 sigma)</text>
+
+  <line x1="78" y1="140" x2="520" y2="140" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="70" y="143" font-size="9" text-anchor="end" fill="#475569">0.15</text>
+
+  <!-- Bars for 6 curves (scale: height = rho * 2000, y = 440 - height) -->
+  <!-- 1. p4099-c0: min=0.0988 (h=197.6, y=242.4), rnd=0.0760 (h=152.0, y=288.0), conf=0.0314 (h=62.8, y=377.2) -->
+  <rect x="94" y="242.4" width="16" height="197.6" fill="#3b82f6"/>
+  <rect x="112" y="288.0" width="16" height="152.0" fill="#0ea5e9"/>
+  <rect x="130" y="377.2" width="16" height="62.8" fill="#15803d"/>
+  <text x="120" y="456" font-size="8.8" text-anchor="middle" fill="#1e293b">p4099-c0</text>
+  <text x="120" y="468" font-size="7.8" text-anchor="middle" fill="#64748b">r=4049</text>
+
+  <!-- 2. p4099-c1: min=0.1029 (h=205.8, y=234.2), rnd=0.0559 (h=111.8, y=328.2), conf=0.0475 (h=95.0, y=345.0) -->
+  <rect x="166" y="234.2" width="16" height="205.8" fill="#3b82f6"/>
+  <rect x="184" y="328.2" width="16" height="111.8" fill="#0ea5e9"/>
+  <rect x="202" y="345.0" width="16" height="95.0" fill="#15803d"/>
+  <text x="192" y="456" font-size="8.8" text-anchor="middle" fill="#1e293b">p4099-c1</text>
+  <text x="192" y="468" font-size="7.8" text-anchor="middle" fill="#64748b">r=4157</text>
+
+  <!-- 3. p16411-c0: min=0.0496 (h=99.2, y=340.8), rnd=0.0821 (h=164.2, y=275.8), conf=0.0365 (h=73.0, y=367.0) -->
+  <rect x="238" y="340.8" width="16" height="99.2" fill="#3b82f6"/>
+  <rect x="256" y="275.8" width="16" height="164.2" fill="#0ea5e9"/>
+  <rect x="274" y="367.0" width="16" height="73.0" fill="#15803d"/>
+  <text x="264" y="456" font-size="8.8" text-anchor="middle" fill="#1e293b">p16411-c0</text>
+  <text x="264" y="468" font-size="7.8" text-anchor="middle" fill="#64748b">r=16657</text>
+
+  <!-- 4. p16411-c1: min=0.0739 (h=147.8, y=292.2), rnd=0.0681 (h=136.2, y=303.8), no stage2 needed -->
+  <rect x="314" y="292.2" width="18" height="147.8" fill="#3b82f6"/>
+  <rect x="335" y="303.8" width="18" height="136.2" fill="#0ea5e9"/>
+  <text x="334" y="456" font-size="8.8" text-anchor="middle" fill="#1e293b">p16411-c1</text>
+  <text x="334" y="468" font-size="7.8" text-anchor="middle" fill="#64748b">r=16381</text>
+
+  <!-- 5. p65537-c0: min=0.0617 (h=123.4, y=316.6), rnd=0.0492 (h=98.4, y=341.6) -->
+  <rect x="386" y="316.6" width="18" height="123.4" fill="#3b82f6"/>
+  <rect x="407" y="341.6" width="18" height="98.4" fill="#0ea5e9"/>
+  <text x="406" y="456" font-size="8.8" text-anchor="middle" fill="#1e293b">p65537-c0</text>
+  <text x="406" y="468" font-size="7.8" text-anchor="middle" fill="#64748b">r=65371</text>
+
+  <!-- 6. p65537-c1: min=0.0865 (h=173.0, y=267.0), rnd=0.0487 (h=97.4, y=342.6) -->
+  <rect x="458" y="267.0" width="18" height="173.0" fill="#3b82f6"/>
+  <rect x="479" y="342.6" width="18" height="97.4" fill="#0ea5e9"/>
+  <text x="478" y="456" font-size="8.8" text-anchor="middle" fill="#1e293b">p65537-c1</text>
+  <text x="478" y="468" font-size="7.8" text-anchor="middle" fill="#64748b">r=65419</text>
+
+  <!-- Legend for Panel A -->
+  <rect x="46" y="484" width="11" height="11" fill="#3b82f6"/>
+  <text x="61" y="493" font-size="8.8" fill="#1e293b">minimal_lift (N=1,000)</text>
+  <rect x="192" y="484" width="11" height="11" fill="#0ea5e9"/>
+  <text x="207" y="493" font-size="8.8" fill="#1e293b">randomized_lift (N=1,000)</text>
+  <rect x="355" y="484" width="11" height="11" fill="#15803d"/>
+  <text x="370" y="493" font-size="8.8" fill="#1e293b">Stage-2 confirm (N=3,000)</text>
+
+  <!-- Panel B: Controls & Calibration Ladder -->
+  <rect x="552" y="72" width="340" height="218" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="566" y="94" font-size="12" font-weight="bold" fill="#123d68">B. Positive Controls vs Null Observables</text>
+  <text x="566" y="110" font-size="9.2" fill="#64748b">Horizontal scale: |rho| in [0.00, 1.00] (P3 gate &gt; 0.50)</text>
+
+  <!-- P3 threshold x = 566 + 0.50 * 250 = 691 (bar x0 = 670, width_max = 200 -> 0.50 is x=770) -->
+  <line x1="770" y1="120" x2="770" y2="274" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="770" y="284" font-size="8.2" text-anchor="middle" fill="#6d28d9">P3 gate |rho|=0.50</text>
+
+  <text x="566" y="135" font-size="8.8" fill="#1e293b">2-Selmer (-1)^r_max</text>
+  <rect x="670" y="125" width="200" height="13" rx="2" fill="#059669"/>
+  <text x="874" y="135" font-size="8.5" font-weight="bold" fill="#065f46">1.000</text>
+
+  <text x="566" y="163" font-size="8.8" fill="#1e293b">Planted 85% LSB</text>
+  <rect x="670" y="153" width="140.8" height="13" rx="2" fill="#4f46e5"/>
+  <text x="816" y="163" font-size="8.5" font-weight="bold" fill="#3730a3">0.704</text>
+
+  <text x="566" y="191" font-size="8.8" fill="#1e293b">Screen max (228)</text>
+  <rect x="670" y="181" width="20.6" height="13" rx="2" fill="#3b82f6"/>
+  <text x="696" y="191" font-size="8.5" fill="#1e3a8a">0.103</text>
+
+  <text x="566" y="219" font-size="8.8" fill="#1e293b">sign(disc(E_0))</text>
+  <rect x="670" y="209" width="10.8" height="13" rx="2" fill="#64748b"/>
+  <text x="686" y="219" font-size="8.5" fill="#334155">0.054 (w_inf = -1)</text>
+
+  <text x="566" y="247" font-size="8.8" fill="#1e293b">Stage-2 max |rho|</text>
+  <rect x="670" y="237" width="9.5" height="13" rx="2" fill="#15803d"/>
+  <text x="685" y="247" font-size="8.5" font-weight="bold" fill="#14532d">0.047 (0 replicated)</text>
+
+  <!-- Panel C: p4099-c0 2-Descent, Torsion & Lean 4 Summary -->
+  <rect x="552" y="302" width="340" height="210" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="566" y="324" font-size="12" font-weight="bold" fill="#123d68">C. Algebraic 2-Descent &amp; Formal Audit</text>
+
+  <text x="566" y="346" font-size="9.2" fill="#0f172a">• Exact 512-bit lift verification: 21,000 / 21,000 (0 errors)</text>
+  <text x="566" y="366" font-size="9.2" fill="#0f172a">• Canonical height det(H) &gt; 10^-6: 200 / 200 (rank &gt;= 2)</text>
+  <text x="566" y="386" font-size="9.2" fill="#0f172a">• Rational torsion E_0(Q)_tors: 200 / 200 trivial (#E[2]=1)</text>
+  <text x="566" y="406" font-size="9.2" fill="#0f172a">• 1s 2-descent converged: 57 / 200 (55 exact r_min = r_max)</text>
+  <text x="578" y="423" font-size="8.6" fill="#475569">r_max = 2 (21), r_max = 3 (31), r_max &gt;= 4 even (4), &gt;= 5 odd (1)</text>
+  <text x="578" y="439" font-size="8.6" fill="#065f46">2-Selmer parity (-1)^r_max == w(E_0): 57 / 57 exact</text>
+  <text x="566" y="459" font-size="9.2" fill="#0f172a">• Median minimal conductor: 126 bits (sqrt(N) ~ 2^63)</text>
+  <text x="566" y="479" font-size="9.2" fill="#0f172a">• Otto lab: 60 entries, H1 corroborated (24/24), H2 refuted</text>
+  <text x="566" y="499" font-size="9.2" fill="#0f172a">• Core Lean 4 EpsilonParity.lean: 7 theorems, 0 sorry</text>
+</svg>

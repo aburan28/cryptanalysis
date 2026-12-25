@@ -1,0 +1,7 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "cells-pilot.jsonl": {"sha256": "0385cb08cb68035b9b3905ce29cc8965e66cbc67ba260b322a61f159626b65e3", "bytes": 201551},
+  "cells.jsonl": {"sha256": "0ab12714a4d4fe3c0513e67b89d58870e86d4c445a3dc69ce82b992333f58b64", "bytes": 433621}
+ }
+}

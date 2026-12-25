@@ -1,0 +1,1146 @@
+{
+  "attempts": [
+    {
+      "candidate_id": "CV1D2h522486999a30",
+      "disposition": "verified_candidate",
+      "family": "prime_quadratic_pullback_v1",
+      "parameters": {
+        "prime_subfield_shift": 0
+      }
+    },
+    {
+      "candidate_id": "CV1D2h73f8cd294c68",
+      "disposition": "verified_candidate",
+      "family": "prime_quadratic_pullback_v1",
+      "parameters": {
+        "prime_subfield_shift": 1
+      }
+    },
+    {
+      "candidate_id": "CV1D2he06b344e015d",
+      "disposition": "verified_candidate",
+      "family": "prime_quadratic_pullback_v1",
+      "parameters": {
+        "prime_subfield_shift": 2
+      }
+    },
+    {
+      "candidate_id": "CV1D2h9fad784573ec",
+      "disposition": "verified_candidate",
+      "family": "prime_quadratic_pullback_v1",
+      "parameters": {
+        "prime_subfield_shift": 3
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "CV1D2h522486999a30",
+      "catalog_record_status": "matches_current_constructor",
+      "certificate": {
+        "construction": "prime_quadratic_pullback_v1",
+        "degree": 2,
+        "f": [
+          "0x1",
+          "0x0",
+          "0x1",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x1"
+        ],
+        "genus": 2,
+        "h": [],
+        "x": [
+          "0x0",
+          "0x0",
+          "0x1"
+        ],
+        "y_0": [],
+        "y_v": [
+          "0x1"
+        ]
+      },
+      "companion_quotient": {
+        "catalog_record_status": "not_promoted_to_ec1_icv1_or_cv1",
+        "certificate": {
+          "companion_equation_identity": "verified_exact_cleared_denominator_polynomial_identity",
+          "companion_nonsingular": true,
+          "companion_quotient_formula": "(u,v)->(g0/u^2,g0*v/u^3)",
+          "cross_composite_derivations": {
+            "pi1_*_after_pi2^*": "companion_deck_pair_maps_to_opposites_under_primary_quotient",
+            "pi2_*_after_pi1^*": "primary_deck_pair_maps_to_opposites_under_companion_quotient"
+          },
+          "legacy_runtime_characteristic_exclusive_bound": 2147483648,
+          "primary_quotient": {
+            "formula_to_intermediate_short_weierstrass": "(u,v)->(u^2+shift,v)",
+            "intermediate_short_weierstrass_model": {
+              "a": "1",
+              "b": "1",
+              "field": "fp-5",
+              "form": "y^2=x^3+a*x+b",
+              "p": "5",
+              "v": "1"
+            },
+            "intermediate_to_resolved_target_map": null,
+            "resolved_target_model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44"
+          },
+          "runtime_generic_fibers_checked": {
+            "companion_quotient_e2": 0,
+            "primary_quotient_e1": 0
+          },
+          "runtime_replay_characteristic_limit_inclusive": 4096,
+          "same_prime_field_definition": true,
+          "separable_in_admitted_characteristic": true,
+          "shifted_cubic_coefficients_ascending": [
+            "0x1",
+            "0x1",
+            "0x0",
+            "0x1"
+          ],
+          "source_identity_matches_primary_candidate": true
+        },
+        "cross_map_boundary": {
+          "composites": [
+            {
+              "composite": "pi2_*_after_pi1^*",
+              "derivation": "the two primary-deck preimages are exchanged by u->-u and map to elliptic opposites under pi2",
+              "value": "zero"
+            },
+            {
+              "composite": "pi1_*_after_pi2^*",
+              "derivation": "the two companion-deck preimages are exchanged by (u,v)->(-u,-v) and map to elliptic opposites under pi1",
+              "value": "zero"
+            }
+          ],
+          "scope": "these statements concern the two natural pullback/pushforward composites and do not exclude separately constructed correspondences",
+          "transport_disposition": "both_natural_cross_maps_annihilate_the_other_elliptic_factor_instead_of_transporting_it",
+          "value": "zero"
+        },
+        "map": {
+          "map_uid": "urn:curve-transfer-sweep-companion-map:1:sha256:3f970e78ddc03105fa1e56ed77864a9a768164d7bc4509557ae024615faa88a7",
+          "record": {
+            "catalog_schema_status": "not_a_cv1_or_hyperelliptic_infrastructure_record",
+            "coordinate_map": {
+              "w": {
+                "offset": [],
+                "v_multiplier_denominator_ascending_u": [
+                  "0x0",
+                  "0x0",
+                  "0x0",
+                  "0x1"
+                ],
+                "v_multiplier_numerator_ascending_u": [
+                  "0x1"
+                ]
+              },
+              "z": {
+                "denominator_ascending_u": [
+                  "0x0",
+                  "0x0",
+                  "0x1"
+                ],
+                "numerator_ascending_u": [
+                  "0x1"
+                ]
+              }
+            },
+            "degree": 2,
+            "projective_behavior": {
+              "fiber_over_target_infinity": "the_two_geometric_points_above_u=0",
+              "source_infinities": "map_to_(z,w)=(0,+/-g0)"
+            },
+            "record_kind": "curve_transfer_sweep_internal_companion_quotient_map",
+            "source_coordinates": [
+              "u",
+              "v"
+            ],
+            "source_cover_uid": "urn:hc-model:1:sha256:3c3fb2a68a49f0e2e87078511381bebd3bf9db7a9d5b02880d80336a37eb5476",
+            "target_coordinates": [
+              "z",
+              "w"
+            ],
+            "target_model_uid": "urn:curve-transfer-sweep-companion-target:1:sha256:749a8deef33df4613148e254b160007f0f6adf60f5df409d7f2ae50841abe75b"
+          }
+        },
+        "relation_to_primary_candidate": "same_genus_2_source_second_degree_2_quotient",
+        "statuses": {
+          "arbitrary_class_pushforward": "quintic_conversion_requires_rational_weierstrass_point",
+          "cross_factor_composition": "theorem_derived_zero_runtime_not_replayed",
+          "defining_equation_identity": "verified_exact_cleared_denominator_polynomial_identity",
+          "dlp_advantage": "not_evaluated",
+          "explicit_construction": "verified",
+          "field_of_definition": "verified_same_admitted_prime_field_from_exact_coefficients",
+          "infinity_behavior": "theorem_derived_from_exact_projective_formulas_not_runtime_replayed_by_sweep",
+          "jacobian_factor_decomposition": "implemented_and_focused_same_implementation_tested_not_replayed_by_sweep",
+          "map_degree": "theorem_derived_degree_2",
+          "map_separability": "theorem_derived_separable_in_admitted_odd_characteristic",
+          "runtime_replay": "quintic_conversion_requires_rational_weierstrass_point",
+          "same_factor_push_pull": "theorem_derived_degree_two_runtime_not_replayed",
+          "smoothness_and_genus": "inherited_from_verified_primary_source_and_checked_companion_nonsingularity",
+          "solver_evidence": "not_evaluated",
+          "subgroup_transfer_from_primary_target": "natural_cross_map_zero_so_no_nontrivial_primary_subgroup_is_injected"
+        },
+        "target": {
+          "model_sha256": "749a8deef33df4613148e254b160007f0f6adf60f5df409d7f2ae50841abe75b",
+          "model_uid": "urn:curve-transfer-sweep-companion-target:1:sha256:749a8deef33df4613148e254b160007f0f6adf60f5df409d7f2ae50841abe75b",
+          "record": {
+            "a2": "1",
+            "a4": "0",
+            "a6": "1",
+            "catalog_schema_status": "not_an_ec1_or_icv1_record",
+            "field": "fp-5",
+            "form": "y^2=x^3+a2*x^2+a4*x+a6",
+            "p": "5",
+            "record_kind": "curve_transfer_sweep_internal_companion_elliptic_model",
+            "v": "1"
+          }
+        }
+      },
+      "family": "prime_quadratic_pullback_v1",
+      "field_of_definition": {
+        "extension_field": null,
+        "field": "fp-5",
+        "prime_proof": {
+          "configured_bases": [
+            2,
+            325,
+            9375,
+            28178,
+            450775,
+            9780504,
+            1795265022
+          ],
+          "exclusive_upper_bound_decimal": "18446744073709551616",
+          "method": "deterministic_u64",
+          "status": "proved_u64",
+          "theorem_reference": "deterministic-Miller-Rabin-complete-u64-seven-witness-set",
+          "value_decimal": "5"
+        },
+        "relation": "same_as_target"
+      },
+      "map": {
+        "map_id": "CV1D2h522486999a30",
+        "map_uid": "urn:curve-cover-map:1:sha256:522486999a30106a60b5dbf74fd6f15e356769f93125f51cda7a58ccfc71ef33",
+        "record": {
+          "degree": 2,
+          "schema_version": "curve-cover-map/v1",
+          "source_cover_uid": "urn:hc-model:1:sha256:3c3fb2a68a49f0e2e87078511381bebd3bf9db7a9d5b02880d80336a37eb5476",
+          "target_model_json": "{\"a\":\"1\",\"b\":\"1\",\"field\":\"fp-5\",\"form\":\"y^2=x^3+a*x+b\",\"p\":\"5\",\"v\":\"1\"}",
+          "target_model_map": null,
+          "target_model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44",
+          "x": [
+            "0x0",
+            "0x0",
+            "0x1"
+          ],
+          "y_0": [],
+          "y_v": [
+            "0x1"
+          ]
+        }
+      },
+      "parameters": {
+        "prime_subfield_shift": 0
+      },
+      "source": {
+        "cover_id": "HC1G2h3c3fb2a68a49",
+        "cover_uid": "urn:hc-model:1:sha256:3c3fb2a68a49f0e2e87078511381bebd3bf9db7a9d5b02880d80336a37eb5476",
+        "record": {
+          "f": [
+            "0x1",
+            "0x0",
+            "0x1",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x1"
+          ],
+          "field": {
+            "label": "fp-5",
+            "p": "5"
+          },
+          "form": "v^2+h(u)*v=f(u)",
+          "genus": 2,
+          "h": [],
+          "schema_version": "hyperelliptic-model/v1"
+        }
+      },
+      "statuses": {
+        "arbitrary_class_pushforward": "runtime_constructor_replayed_operations_not_replayed_by_sweep",
+        "composition_identities": "runtime_constructor_replayed_operations_not_replayed_by_sweep",
+        "defining_equation_identity": "verified_exact_polynomial_identity",
+        "dlp_advantage": "not_evaluated",
+        "explicit_construction": "verified",
+        "jacobian_arithmetic": "strict_proof_split_sextic_backend_available_not_replayed_by_sweep",
+        "map_degree": "verified_by_family_checker",
+        "smoothness_and_genus": "verified_by_family_checker",
+        "solver_evidence": "not_evaluated",
+        "subgroup_transfer": "not_verified_by_sweep",
+        "transfer_runtime_constructor": "runtime_transfer_constructor_replayed"
+      },
+      "subgroup_obligations": [],
+      "target": {
+        "icv1": "ICV1:fp-5:-3:9:2:unk:unk:r:37e7e5403bd4",
+        "icv1_slug": "icv1-fp3-tm3-37e7e540",
+        "model": {
+          "a": "1",
+          "b": "1",
+          "field": "fp-5",
+          "form": "y^2=x^3+a*x+b",
+          "p": "5",
+          "v": "1"
+        },
+        "model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44"
+      }
+    },
+    {
+      "candidate_id": "CV1D2h73f8cd294c68",
+      "catalog_record_status": "not_asserted_present_in_catalog",
+      "certificate": {
+        "construction": "prime_quadratic_pullback_v1",
+        "degree": 2,
+        "f": [
+          "0x3",
+          "0x0",
+          "0x4",
+          "0x0",
+          "0x3",
+          "0x0",
+          "0x1"
+        ],
+        "genus": 2,
+        "h": [],
+        "x": [
+          "0x1",
+          "0x0",
+          "0x1"
+        ],
+        "y_0": [],
+        "y_v": [
+          "0x1"
+        ]
+      },
+      "companion_quotient": {
+        "catalog_record_status": "not_promoted_to_ec1_icv1_or_cv1",
+        "certificate": {
+          "companion_equation_identity": "verified_exact_cleared_denominator_polynomial_identity",
+          "companion_nonsingular": true,
+          "companion_quotient_formula": "(u,v)->(g0/u^2,g0*v/u^3)",
+          "cross_composite_derivations": {
+            "pi1_*_after_pi2^*": "companion_deck_pair_maps_to_opposites_under_primary_quotient",
+            "pi2_*_after_pi1^*": "primary_deck_pair_maps_to_opposites_under_companion_quotient"
+          },
+          "legacy_runtime_characteristic_exclusive_bound": 2147483648,
+          "primary_quotient": {
+            "formula_to_intermediate_short_weierstrass": "(u,v)->(u^2+shift,v)",
+            "intermediate_short_weierstrass_model": {
+              "a": "1",
+              "b": "1",
+              "field": "fp-5",
+              "form": "y^2=x^3+a*x+b",
+              "p": "5",
+              "v": "1"
+            },
+            "intermediate_to_resolved_target_map": null,
+            "resolved_target_model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44"
+          },
+          "runtime_generic_fibers_checked": {
+            "companion_quotient_e2": 0,
+            "primary_quotient_e1": 0
+          },
+          "runtime_replay_characteristic_limit_inclusive": 4096,
+          "same_prime_field_definition": true,
+          "separable_in_admitted_characteristic": true,
+          "shifted_cubic_coefficients_ascending": [
+            "0x3",
+            "0x4",
+            "0x3",
+            "0x1"
+          ],
+          "source_identity_matches_primary_candidate": true
+        },
+        "cross_map_boundary": {
+          "composites": [
+            {
+              "composite": "pi2_*_after_pi1^*",
+              "derivation": "the two primary-deck preimages are exchanged by u->-u and map to elliptic opposites under pi2",
+              "value": "zero"
+            },
+            {
+              "composite": "pi1_*_after_pi2^*",
+              "derivation": "the two companion-deck preimages are exchanged by (u,v)->(-u,-v) and map to elliptic opposites under pi1",
+              "value": "zero"
+            }
+          ],
+          "scope": "these statements concern the two natural pullback/pushforward composites and do not exclude separately constructed correspondences",
+          "transport_disposition": "both_natural_cross_maps_annihilate_the_other_elliptic_factor_instead_of_transporting_it",
+          "value": "zero"
+        },
+        "map": {
+          "map_uid": "urn:curve-transfer-sweep-companion-map:1:sha256:faea4a9e47b101003a47fc688656d90f73b4a6c1d71fc8e1b0b5a7c676b5b041",
+          "record": {
+            "catalog_schema_status": "not_a_cv1_or_hyperelliptic_infrastructure_record",
+            "coordinate_map": {
+              "w": {
+                "offset": [],
+                "v_multiplier_denominator_ascending_u": [
+                  "0x0",
+                  "0x0",
+                  "0x0",
+                  "0x1"
+                ],
+                "v_multiplier_numerator_ascending_u": [
+                  "0x3"
+                ]
+              },
+              "z": {
+                "denominator_ascending_u": [
+                  "0x0",
+                  "0x0",
+                  "0x1"
+                ],
+                "numerator_ascending_u": [
+                  "0x3"
+                ]
+              }
+            },
+            "degree": 2,
+            "projective_behavior": {
+              "fiber_over_target_infinity": "the_two_geometric_points_above_u=0",
+              "source_infinities": "map_to_(z,w)=(0,+/-g0)"
+            },
+            "record_kind": "curve_transfer_sweep_internal_companion_quotient_map",
+            "source_coordinates": [
+              "u",
+              "v"
+            ],
+            "source_cover_uid": "urn:hc-model:1:sha256:5aa4eff3476b94c062516823c49f3398b23a15f71fd04d98a1724c3491cd5e5b",
+            "target_coordinates": [
+              "z",
+              "w"
+            ],
+            "target_model_uid": "urn:curve-transfer-sweep-companion-target:1:sha256:7455c95a83a5b77ac17bc817e65e8ed75d80b7331c870e5fcc2784ffb2bf58b2"
+          }
+        },
+        "relation_to_primary_candidate": "same_genus_2_source_second_degree_2_quotient",
+        "statuses": {
+          "arbitrary_class_pushforward": "quintic_conversion_requires_rational_weierstrass_point",
+          "cross_factor_composition": "theorem_derived_zero_runtime_not_replayed",
+          "defining_equation_identity": "verified_exact_cleared_denominator_polynomial_identity",
+          "dlp_advantage": "not_evaluated",
+          "explicit_construction": "verified",
+          "field_of_definition": "verified_same_admitted_prime_field_from_exact_coefficients",
+          "infinity_behavior": "theorem_derived_from_exact_projective_formulas_not_runtime_replayed_by_sweep",
+          "jacobian_factor_decomposition": "implemented_and_focused_same_implementation_tested_not_replayed_by_sweep",
+          "map_degree": "theorem_derived_degree_2",
+          "map_separability": "theorem_derived_separable_in_admitted_odd_characteristic",
+          "runtime_replay": "quintic_conversion_requires_rational_weierstrass_point",
+          "same_factor_push_pull": "theorem_derived_degree_two_runtime_not_replayed",
+          "smoothness_and_genus": "inherited_from_verified_primary_source_and_checked_companion_nonsingularity",
+          "solver_evidence": "not_evaluated",
+          "subgroup_transfer_from_primary_target": "natural_cross_map_zero_so_no_nontrivial_primary_subgroup_is_injected"
+        },
+        "target": {
+          "model_sha256": "7455c95a83a5b77ac17bc817e65e8ed75d80b7331c870e5fcc2784ffb2bf58b2",
+          "model_uid": "urn:curve-transfer-sweep-companion-target:1:sha256:7455c95a83a5b77ac17bc817e65e8ed75d80b7331c870e5fcc2784ffb2bf58b2",
+          "record": {
+            "a2": "4",
+            "a4": "4",
+            "a6": "4",
+            "catalog_schema_status": "not_an_ec1_or_icv1_record",
+            "field": "fp-5",
+            "form": "y^2=x^3+a2*x^2+a4*x+a6",
+            "p": "5",
+            "record_kind": "curve_transfer_sweep_internal_companion_elliptic_model",
+            "v": "1"
+          }
+        }
+      },
+      "family": "prime_quadratic_pullback_v1",
+      "field_of_definition": {
+        "extension_field": null,
+        "field": "fp-5",
+        "prime_proof": {
+          "configured_bases": [
+            2,
+            325,
+            9375,
+            28178,
+            450775,
+            9780504,
+            1795265022
+          ],
+          "exclusive_upper_bound_decimal": "18446744073709551616",
+          "method": "deterministic_u64",
+          "status": "proved_u64",
+          "theorem_reference": "deterministic-Miller-Rabin-complete-u64-seven-witness-set",
+          "value_decimal": "5"
+        },
+        "relation": "same_as_target"
+      },
+      "map": {
+        "map_id": "CV1D2h73f8cd294c68",
+        "map_uid": "urn:curve-cover-map:1:sha256:73f8cd294c6836d2ff1dee8bc6041ed0fdc738f5f7bdc60f11a1b6db63785ed4",
+        "record": {
+          "degree": 2,
+          "schema_version": "curve-cover-map/v1",
+          "source_cover_uid": "urn:hc-model:1:sha256:5aa4eff3476b94c062516823c49f3398b23a15f71fd04d98a1724c3491cd5e5b",
+          "target_model_json": "{\"a\":\"1\",\"b\":\"1\",\"field\":\"fp-5\",\"form\":\"y^2=x^3+a*x+b\",\"p\":\"5\",\"v\":\"1\"}",
+          "target_model_map": null,
+          "target_model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44",
+          "x": [
+            "0x1",
+            "0x0",
+            "0x1"
+          ],
+          "y_0": [],
+          "y_v": [
+            "0x1"
+          ]
+        }
+      },
+      "parameters": {
+        "prime_subfield_shift": 1
+      },
+      "source": {
+        "cover_id": "HC1G2h5aa4eff3476b",
+        "cover_uid": "urn:hc-model:1:sha256:5aa4eff3476b94c062516823c49f3398b23a15f71fd04d98a1724c3491cd5e5b",
+        "record": {
+          "f": [
+            "0x3",
+            "0x0",
+            "0x4",
+            "0x0",
+            "0x3",
+            "0x0",
+            "0x1"
+          ],
+          "field": {
+            "label": "fp-5",
+            "p": "5"
+          },
+          "form": "v^2+h(u)*v=f(u)",
+          "genus": 2,
+          "h": [],
+          "schema_version": "hyperelliptic-model/v1"
+        }
+      },
+      "statuses": {
+        "arbitrary_class_pushforward": "runtime_constructor_replayed_operations_not_replayed_by_sweep",
+        "composition_identities": "runtime_constructor_replayed_operations_not_replayed_by_sweep",
+        "defining_equation_identity": "verified_exact_polynomial_identity",
+        "dlp_advantage": "not_evaluated",
+        "explicit_construction": "verified",
+        "jacobian_arithmetic": "strict_proof_split_sextic_backend_available_not_replayed_by_sweep",
+        "map_degree": "verified_by_family_checker",
+        "smoothness_and_genus": "verified_by_family_checker",
+        "solver_evidence": "not_evaluated",
+        "subgroup_transfer": "not_verified_by_sweep",
+        "transfer_runtime_constructor": "runtime_transfer_constructor_replayed"
+      },
+      "subgroup_obligations": [],
+      "target": {
+        "icv1": "ICV1:fp-5:-3:9:2:unk:unk:r:37e7e5403bd4",
+        "icv1_slug": "icv1-fp3-tm3-37e7e540",
+        "model": {
+          "a": "1",
+          "b": "1",
+          "field": "fp-5",
+          "form": "y^2=x^3+a*x+b",
+          "p": "5",
+          "v": "1"
+        },
+        "model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44"
+      }
+    },
+    {
+      "candidate_id": "CV1D2he06b344e015d",
+      "catalog_record_status": "not_asserted_present_in_catalog",
+      "certificate": {
+        "construction": "prime_quadratic_pullback_v1",
+        "degree": 2,
+        "f": [
+          "0x1",
+          "0x0",
+          "0x3",
+          "0x0",
+          "0x1",
+          "0x0",
+          "0x1"
+        ],
+        "genus": 2,
+        "h": [],
+        "x": [
+          "0x2",
+          "0x0",
+          "0x1"
+        ],
+        "y_0": [],
+        "y_v": [
+          "0x1"
+        ]
+      },
+      "companion_quotient": {
+        "catalog_record_status": "not_promoted_to_ec1_icv1_or_cv1",
+        "certificate": {
+          "companion_equation_identity": "verified_exact_cleared_denominator_polynomial_identity",
+          "companion_nonsingular": true,
+          "companion_quotient_formula": "(u,v)->(g0/u^2,g0*v/u^3)",
+          "cross_composite_derivations": {
+            "pi1_*_after_pi2^*": "companion_deck_pair_maps_to_opposites_under_primary_quotient",
+            "pi2_*_after_pi1^*": "primary_deck_pair_maps_to_opposites_under_companion_quotient"
+          },
+          "legacy_runtime_characteristic_exclusive_bound": 2147483648,
+          "primary_quotient": {
+            "formula_to_intermediate_short_weierstrass": "(u,v)->(u^2+shift,v)",
+            "intermediate_short_weierstrass_model": {
+              "a": "1",
+              "b": "1",
+              "field": "fp-5",
+              "form": "y^2=x^3+a*x+b",
+              "p": "5",
+              "v": "1"
+            },
+            "intermediate_to_resolved_target_map": null,
+            "resolved_target_model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44"
+          },
+          "runtime_generic_fibers_checked": {
+            "companion_quotient_e2": 0,
+            "primary_quotient_e1": 0
+          },
+          "runtime_replay_characteristic_limit_inclusive": 4096,
+          "same_prime_field_definition": true,
+          "separable_in_admitted_characteristic": true,
+          "shifted_cubic_coefficients_ascending": [
+            "0x1",
+            "0x3",
+            "0x1",
+            "0x1"
+          ],
+          "source_identity_matches_primary_candidate": true
+        },
+        "cross_map_boundary": {
+          "composites": [
+            {
+              "composite": "pi2_*_after_pi1^*",
+              "derivation": "the two primary-deck preimages are exchanged by u->-u and map to elliptic opposites under pi2",
+              "value": "zero"
+            },
+            {
+              "composite": "pi1_*_after_pi2^*",
+              "derivation": "the two companion-deck preimages are exchanged by (u,v)->(-u,-v) and map to elliptic opposites under pi1",
+              "value": "zero"
+            }
+          ],
+          "scope": "these statements concern the two natural pullback/pushforward composites and do not exclude separately constructed correspondences",
+          "transport_disposition": "both_natural_cross_maps_annihilate_the_other_elliptic_factor_instead_of_transporting_it",
+          "value": "zero"
+        },
+        "map": {
+          "map_uid": "urn:curve-transfer-sweep-companion-map:1:sha256:1c5161fbdae2e65a101b3b9128d6156c7b2a22dc7095352d589b226c22199224",
+          "record": {
+            "catalog_schema_status": "not_a_cv1_or_hyperelliptic_infrastructure_record",
+            "coordinate_map": {
+              "w": {
+                "offset": [],
+                "v_multiplier_denominator_ascending_u": [
+                  "0x0",
+                  "0x0",
+                  "0x0",
+                  "0x1"
+                ],
+                "v_multiplier_numerator_ascending_u": [
+                  "0x1"
+                ]
+              },
+              "z": {
+                "denominator_ascending_u": [
+                  "0x0",
+                  "0x0",
+                  "0x1"
+                ],
+                "numerator_ascending_u": [
+                  "0x1"
+                ]
+              }
+            },
+            "degree": 2,
+            "projective_behavior": {
+              "fiber_over_target_infinity": "the_two_geometric_points_above_u=0",
+              "source_infinities": "map_to_(z,w)=(0,+/-g0)"
+            },
+            "record_kind": "curve_transfer_sweep_internal_companion_quotient_map",
+            "source_coordinates": [
+              "u",
+              "v"
+            ],
+            "source_cover_uid": "urn:hc-model:1:sha256:99f829779a5b4336b94f6dfa35f118c0da120aa0d5fa5c3327e0b33a9337d099",
+            "target_coordinates": [
+              "z",
+              "w"
+            ],
+            "target_model_uid": "urn:curve-transfer-sweep-companion-target:1:sha256:dbeefe88648a7e3b554a60dead83af78438064d42dcf8a30058692acf997da2f"
+          }
+        },
+        "relation_to_primary_candidate": "same_genus_2_source_second_degree_2_quotient",
+        "statuses": {
+          "arbitrary_class_pushforward": "quintic_conversion_requires_rational_weierstrass_point",
+          "cross_factor_composition": "theorem_derived_zero_runtime_not_replayed",
+          "defining_equation_identity": "verified_exact_cleared_denominator_polynomial_identity",
+          "dlp_advantage": "not_evaluated",
+          "explicit_construction": "verified",
+          "field_of_definition": "verified_same_admitted_prime_field_from_exact_coefficients",
+          "infinity_behavior": "theorem_derived_from_exact_projective_formulas_not_runtime_replayed_by_sweep",
+          "jacobian_factor_decomposition": "implemented_and_focused_same_implementation_tested_not_replayed_by_sweep",
+          "map_degree": "theorem_derived_degree_2",
+          "map_separability": "theorem_derived_separable_in_admitted_odd_characteristic",
+          "runtime_replay": "quintic_conversion_requires_rational_weierstrass_point",
+          "same_factor_push_pull": "theorem_derived_degree_two_runtime_not_replayed",
+          "smoothness_and_genus": "inherited_from_verified_primary_source_and_checked_companion_nonsingularity",
+          "solver_evidence": "not_evaluated",
+          "subgroup_transfer_from_primary_target": "natural_cross_map_zero_so_no_nontrivial_primary_subgroup_is_injected"
+        },
+        "target": {
+          "model_sha256": "dbeefe88648a7e3b554a60dead83af78438064d42dcf8a30058692acf997da2f",
+          "model_uid": "urn:curve-transfer-sweep-companion-target:1:sha256:dbeefe88648a7e3b554a60dead83af78438064d42dcf8a30058692acf997da2f",
+          "record": {
+            "a2": "3",
+            "a4": "1",
+            "a6": "1",
+            "catalog_schema_status": "not_an_ec1_or_icv1_record",
+            "field": "fp-5",
+            "form": "y^2=x^3+a2*x^2+a4*x+a6",
+            "p": "5",
+            "record_kind": "curve_transfer_sweep_internal_companion_elliptic_model",
+            "v": "1"
+          }
+        }
+      },
+      "family": "prime_quadratic_pullback_v1",
+      "field_of_definition": {
+        "extension_field": null,
+        "field": "fp-5",
+        "prime_proof": {
+          "configured_bases": [
+            2,
+            325,
+            9375,
+            28178,
+            450775,
+            9780504,
+            1795265022
+          ],
+          "exclusive_upper_bound_decimal": "18446744073709551616",
+          "method": "deterministic_u64",
+          "status": "proved_u64",
+          "theorem_reference": "deterministic-Miller-Rabin-complete-u64-seven-witness-set",
+          "value_decimal": "5"
+        },
+        "relation": "same_as_target"
+      },
+      "map": {
+        "map_id": "CV1D2he06b344e015d",
+        "map_uid": "urn:curve-cover-map:1:sha256:e06b344e015d48b1a9790fb834a62af669a3290f3936beeb90b684ef97fddd5a",
+        "record": {
+          "degree": 2,
+          "schema_version": "curve-cover-map/v1",
+          "source_cover_uid": "urn:hc-model:1:sha256:99f829779a5b4336b94f6dfa35f118c0da120aa0d5fa5c3327e0b33a9337d099",
+          "target_model_json": "{\"a\":\"1\",\"b\":\"1\",\"field\":\"fp-5\",\"form\":\"y^2=x^3+a*x+b\",\"p\":\"5\",\"v\":\"1\"}",
+          "target_model_map": null,
+          "target_model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44",
+          "x": [
+            "0x2",
+            "0x0",
+            "0x1"
+          ],
+          "y_0": [],
+          "y_v": [
+            "0x1"
+          ]
+        }
+      },
+      "parameters": {
+        "prime_subfield_shift": 2
+      },
+      "source": {
+        "cover_id": "HC1G2h99f829779a5b",
+        "cover_uid": "urn:hc-model:1:sha256:99f829779a5b4336b94f6dfa35f118c0da120aa0d5fa5c3327e0b33a9337d099",
+        "record": {
+          "f": [
+            "0x1",
+            "0x0",
+            "0x3",
+            "0x0",
+            "0x1",
+            "0x0",
+            "0x1"
+          ],
+          "field": {
+            "label": "fp-5",
+            "p": "5"
+          },
+          "form": "v^2+h(u)*v=f(u)",
+          "genus": 2,
+          "h": [],
+          "schema_version": "hyperelliptic-model/v1"
+        }
+      },
+      "statuses": {
+        "arbitrary_class_pushforward": "runtime_constructor_replayed_operations_not_replayed_by_sweep",
+        "composition_identities": "runtime_constructor_replayed_operations_not_replayed_by_sweep",
+        "defining_equation_identity": "verified_exact_polynomial_identity",
+        "dlp_advantage": "not_evaluated",
+        "explicit_construction": "verified",
+        "jacobian_arithmetic": "strict_proof_split_sextic_backend_available_not_replayed_by_sweep",
+        "map_degree": "verified_by_family_checker",
+        "smoothness_and_genus": "verified_by_family_checker",
+        "solver_evidence": "not_evaluated",
+        "subgroup_transfer": "not_verified_by_sweep",
+        "transfer_runtime_constructor": "runtime_transfer_constructor_replayed"
+      },
+      "subgroup_obligations": [],
+      "target": {
+        "icv1": "ICV1:fp-5:-3:9:2:unk:unk:r:37e7e5403bd4",
+        "icv1_slug": "icv1-fp3-tm3-37e7e540",
+        "model": {
+          "a": "1",
+          "b": "1",
+          "field": "fp-5",
+          "form": "y^2=x^3+a*x+b",
+          "p": "5",
+          "v": "1"
+        },
+        "model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44"
+      }
+    },
+    {
+      "candidate_id": "CV1D2h9fad784573ec",
+      "catalog_record_status": "not_asserted_present_in_catalog",
+      "certificate": {
+        "construction": "prime_quadratic_pullback_v1",
+        "degree": 2,
+        "f": [
+          "0x1",
+          "0x0",
+          "0x3",
+          "0x0",
+          "0x4",
+          "0x0",
+          "0x1"
+        ],
+        "genus": 2,
+        "h": [],
+        "x": [
+          "0x3",
+          "0x0",
+          "0x1"
+        ],
+        "y_0": [],
+        "y_v": [
+          "0x1"
+        ]
+      },
+      "companion_quotient": {
+        "catalog_record_status": "not_promoted_to_ec1_icv1_or_cv1",
+        "certificate": {
+          "companion_equation_identity": "verified_exact_cleared_denominator_polynomial_identity",
+          "companion_nonsingular": true,
+          "companion_quotient_formula": "(u,v)->(g0/u^2,g0*v/u^3)",
+          "cross_composite_derivations": {
+            "pi1_*_after_pi2^*": "companion_deck_pair_maps_to_opposites_under_primary_quotient",
+            "pi2_*_after_pi1^*": "primary_deck_pair_maps_to_opposites_under_companion_quotient"
+          },
+          "legacy_runtime_characteristic_exclusive_bound": 2147483648,
+          "primary_quotient": {
+            "formula_to_intermediate_short_weierstrass": "(u,v)->(u^2+shift,v)",
+            "intermediate_short_weierstrass_model": {
+              "a": "1",
+              "b": "1",
+              "field": "fp-5",
+              "form": "y^2=x^3+a*x+b",
+              "p": "5",
+              "v": "1"
+            },
+            "intermediate_to_resolved_target_map": null,
+            "resolved_target_model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44"
+          },
+          "runtime_generic_fibers_checked": {
+            "companion_quotient_e2": 0,
+            "primary_quotient_e1": 0
+          },
+          "runtime_replay_characteristic_limit_inclusive": 4096,
+          "same_prime_field_definition": true,
+          "separable_in_admitted_characteristic": true,
+          "shifted_cubic_coefficients_ascending": [
+            "0x1",
+            "0x3",
+            "0x4",
+            "0x1"
+          ],
+          "source_identity_matches_primary_candidate": true
+        },
+        "cross_map_boundary": {
+          "composites": [
+            {
+              "composite": "pi2_*_after_pi1^*",
+              "derivation": "the two primary-deck preimages are exchanged by u->-u and map to elliptic opposites under pi2",
+              "value": "zero"
+            },
+            {
+              "composite": "pi1_*_after_pi2^*",
+              "derivation": "the two companion-deck preimages are exchanged by (u,v)->(-u,-v) and map to elliptic opposites under pi1",
+              "value": "zero"
+            }
+          ],
+          "scope": "these statements concern the two natural pullback/pushforward composites and do not exclude separately constructed correspondences",
+          "transport_disposition": "both_natural_cross_maps_annihilate_the_other_elliptic_factor_instead_of_transporting_it",
+          "value": "zero"
+        },
+        "map": {
+          "map_uid": "urn:curve-transfer-sweep-companion-map:1:sha256:8e28724bbc112886eb29adb48bbb7495e117c3478d2a288ea786a96bde53b27a",
+          "record": {
+            "catalog_schema_status": "not_a_cv1_or_hyperelliptic_infrastructure_record",
+            "coordinate_map": {
+              "w": {
+                "offset": [],
+                "v_multiplier_denominator_ascending_u": [
+                  "0x0",
+                  "0x0",
+                  "0x0",
+                  "0x1"
+                ],
+                "v_multiplier_numerator_ascending_u": [
+                  "0x1"
+                ]
+              },
+              "z": {
+                "denominator_ascending_u": [
+                  "0x0",
+                  "0x0",
+                  "0x1"
+                ],
+                "numerator_ascending_u": [
+                  "0x1"
+                ]
+              }
+            },
+            "degree": 2,
+            "projective_behavior": {
+              "fiber_over_target_infinity": "the_two_geometric_points_above_u=0",
+              "source_infinities": "map_to_(z,w)=(0,+/-g0)"
+            },
+            "record_kind": "curve_transfer_sweep_internal_companion_quotient_map",
+            "source_coordinates": [
+              "u",
+              "v"
+            ],
+            "source_cover_uid": "urn:hc-model:1:sha256:dee9c7d65683f91673e4e0ef44282be23edd040868f95a53ce951c610c477a8b",
+            "target_coordinates": [
+              "z",
+              "w"
+            ],
+            "target_model_uid": "urn:curve-transfer-sweep-companion-target:1:sha256:2ba30b880cc96fd5b948ba5990f8a848a98c3e860b90ea311203de6a48e497bc"
+          }
+        },
+        "relation_to_primary_candidate": "same_genus_2_source_second_degree_2_quotient",
+        "statuses": {
+          "arbitrary_class_pushforward": "quintic_conversion_requires_rational_weierstrass_point",
+          "cross_factor_composition": "theorem_derived_zero_runtime_not_replayed",
+          "defining_equation_identity": "verified_exact_cleared_denominator_polynomial_identity",
+          "dlp_advantage": "not_evaluated",
+          "explicit_construction": "verified",
+          "field_of_definition": "verified_same_admitted_prime_field_from_exact_coefficients",
+          "infinity_behavior": "theorem_derived_from_exact_projective_formulas_not_runtime_replayed_by_sweep",
+          "jacobian_factor_decomposition": "implemented_and_focused_same_implementation_tested_not_replayed_by_sweep",
+          "map_degree": "theorem_derived_degree_2",
+          "map_separability": "theorem_derived_separable_in_admitted_odd_characteristic",
+          "runtime_replay": "quintic_conversion_requires_rational_weierstrass_point",
+          "same_factor_push_pull": "theorem_derived_degree_two_runtime_not_replayed",
+          "smoothness_and_genus": "inherited_from_verified_primary_source_and_checked_companion_nonsingularity",
+          "solver_evidence": "not_evaluated",
+          "subgroup_transfer_from_primary_target": "natural_cross_map_zero_so_no_nontrivial_primary_subgroup_is_injected"
+        },
+        "target": {
+          "model_sha256": "2ba30b880cc96fd5b948ba5990f8a848a98c3e860b90ea311203de6a48e497bc",
+          "model_uid": "urn:curve-transfer-sweep-companion-target:1:sha256:2ba30b880cc96fd5b948ba5990f8a848a98c3e860b90ea311203de6a48e497bc",
+          "record": {
+            "a2": "3",
+            "a4": "4",
+            "a6": "1",
+            "catalog_schema_status": "not_an_ec1_or_icv1_record",
+            "field": "fp-5",
+            "form": "y^2=x^3+a2*x^2+a4*x+a6",
+            "p": "5",
+            "record_kind": "curve_transfer_sweep_internal_companion_elliptic_model",
+            "v": "1"
+          }
+        }
+      },
+      "family": "prime_quadratic_pullback_v1",
+      "field_of_definition": {
+        "extension_field": null,
+        "field": "fp-5",
+        "prime_proof": {
+          "configured_bases": [
+            2,
+            325,
+            9375,
+            28178,
+            450775,
+            9780504,
+            1795265022
+          ],
+          "exclusive_upper_bound_decimal": "18446744073709551616",
+          "method": "deterministic_u64",
+          "status": "proved_u64",
+          "theorem_reference": "deterministic-Miller-Rabin-complete-u64-seven-witness-set",
+          "value_decimal": "5"
+        },
+        "relation": "same_as_target"
+      },
+      "map": {
+        "map_id": "CV1D2h9fad784573ec",
+        "map_uid": "urn:curve-cover-map:1:sha256:9fad784573ecbc1256175d4aee3e7f0d4d10478769a751c66f3f0942ee89faff",
+        "record": {
+          "degree": 2,
+          "schema_version": "curve-cover-map/v1",
+          "source_cover_uid": "urn:hc-model:1:sha256:dee9c7d65683f91673e4e0ef44282be23edd040868f95a53ce951c610c477a8b",
+          "target_model_json": "{\"a\":\"1\",\"b\":\"1\",\"field\":\"fp-5\",\"form\":\"y^2=x^3+a*x+b\",\"p\":\"5\",\"v\":\"1\"}",
+          "target_model_map": null,
+          "target_model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44",
+          "x": [
+            "0x3",
+            "0x0",
+            "0x1"
+          ],
+          "y_0": [],
+          "y_v": [
+            "0x1"
+          ]
+        }
+      },
+      "parameters": {
+        "prime_subfield_shift": 3
+      },
+      "source": {
+        "cover_id": "HC1G2hdee9c7d65683",
+        "cover_uid": "urn:hc-model:1:sha256:dee9c7d65683f91673e4e0ef44282be23edd040868f95a53ce951c610c477a8b",
+        "record": {
+          "f": [
+            "0x1",
+            "0x0",
+            "0x3",
+            "0x0",
+            "0x4",
+            "0x0",
+            "0x1"
+          ],
+          "field": {
+            "label": "fp-5",
+            "p": "5"
+          },
+          "form": "v^2+h(u)*v=f(u)",
+          "genus": 2,
+          "h": [],
+          "schema_version": "hyperelliptic-model/v1"
+        }
+      },
+      "statuses": {
+        "arbitrary_class_pushforward": "runtime_constructor_replayed_operations_not_replayed_by_sweep",
+        "composition_identities": "runtime_constructor_replayed_operations_not_replayed_by_sweep",
+        "defining_equation_identity": "verified_exact_polynomial_identity",
+        "dlp_advantage": "not_evaluated",
+        "explicit_construction": "verified",
+        "jacobian_arithmetic": "strict_proof_split_sextic_backend_available_not_replayed_by_sweep",
+        "map_degree": "verified_by_family_checker",
+        "smoothness_and_genus": "verified_by_family_checker",
+        "solver_evidence": "not_evaluated",
+        "subgroup_transfer": "not_verified_by_sweep",
+        "transfer_runtime_constructor": "runtime_transfer_constructor_replayed"
+      },
+      "subgroup_obligations": [],
+      "target": {
+        "icv1": "ICV1:fp-5:-3:9:2:unk:unk:r:37e7e5403bd4",
+        "icv1_slug": "icv1-fp3-tm3-37e7e540",
+        "model": {
+          "a": "1",
+          "b": "1",
+          "field": "fp-5",
+          "form": "y^2=x^3+a*x+b",
+          "p": "5",
+          "v": "1"
+        },
+        "model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44"
+      }
+    }
+  ],
+  "claim_boundary": "construction and equation verification do not establish subgroup preservation, a Jacobian solver, or a DLP advantage",
+  "record_state": "bounded_search_result",
+  "registry_sha256": "57bb99abf09a4e7b3f4cba00eac88cbca7524123c0bc0426d98b92a396f41885",
+  "request": {
+    "bounds": {
+      "max_attempts": 4,
+      "max_degree": 2,
+      "max_field_bits": 3,
+      "max_genus": 2,
+      "prime_shift_end": 3,
+      "prime_shift_start": 0
+    },
+    "families": [
+      "prime_quadratic_pullback_v1"
+    ],
+    "schema": "curve-transfer-sweep-request/v1",
+    "selector": {
+      "kind": "model",
+      "value": {
+        "a": "1",
+        "b": "1",
+        "field": "fp-5",
+        "form": "y^2=x^3+a*x+b",
+        "p": "5",
+        "v": "1"
+      }
+    }
+  },
+  "resolved_target": {
+    "icv1": "ICV1:fp-5:-3:9:2:unk:unk:r:37e7e5403bd4",
+    "icv1_slug": "icv1-fp3-tm3-37e7e540",
+    "model": {
+      "a": "1",
+      "b": "1",
+      "field": "fp-5",
+      "form": "y^2=x^3+a*x+b",
+      "p": "5",
+      "v": "1"
+    },
+    "model_json": "{\"a\":\"1\",\"b\":\"1\",\"field\":\"fp-5\",\"form\":\"y^2=x^3+a*x+b\",\"p\":\"5\",\"v\":\"1\"}",
+    "model_sha256": "37e7e5403bd450392e09c3b23819ee55a675d0f38db7d7d8a864c2831dd56f44",
+    "registry_status": "exact_registry_match",
+    "representations": [],
+    "standard_names": []
+  },
+  "schema_version": "curve-transfer-sweep/v1",
+  "search_space": {
+    "exhaustiveness": "exhaustive_only_within_declared_families_and_finite_bounds",
+    "failure_semantics": "zero candidates means no verified candidate was found in this search space; it is not a proof of nonexistence",
+    "implemented_family_boundary": "same-field binary cubic and odd-characteristic quadratic pullback constructors; each admitted direct-prime quadratic source also has one nested deterministic companion quotient outcome without an additional attempt, with bounded legacy runtime replay and structured unsupported outcomes elsewhere; extension arithmetic is exact recorded-basis GF(p^2) only"
+  },
+  "summary": {
+    "companion_quotients": {
+      "exact_constructions": 4,
+      "nested_map_count": 4,
+      "primary_candidates_with_outcome": 4,
+      "runtime_dispositions": {
+        "quintic_conversion_requires_rational_weierstrass_point": 4
+      },
+      "runtime_replayed": 0,
+      "structured_unsupported": 0
+    },
+    "incompatible_families": 0,
+    "parameter_points_attempted": 4,
+    "rejected_invalid_candidates": 0,
+    "verified_candidates": 4,
+    "verified_candidates_semantics": "counts_primary_source_candidates_only; nested_companion_quotient_maps_do_not_increment_this_counter"
+  }
+}

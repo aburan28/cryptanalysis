@@ -1,0 +1,12 @@
+  picard         g=3   p=313 N=17 bits  B=1 |FB|=324 lines trials=490 verified=true (0.90s)
+                       in additions (c_J = 19693 products): IC 1614, rho 1431
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (62478 of them): 1.13 / 5.50 / 44.80 (IC above rho)
+  quartic-y4     g=3   p=313 N=17 bits  B=1 |FB|=324 lines trials=568 verified=true (1.37s)
+                       in additions (c_J = 39511 products): IC 1466, rho 720
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (77404 of them): 2.04 / 12.79 / 109.53 (IC above rho)
+  plane-quartic  g=3   p=103 N=18 bits  B=1 |FB|=95 lines trials=321 verified=true (0.52s)
+                       in additions (c_J = 4303 products): IC 2651, rho 1192
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (10348 of them): 2.22 / 3.09 / 10.90 (IC above rho)
+  c34            g=3   p=103 N=16 bits  B=1 |FB|=106 lines trials=298 verified=true (1.96s)
+                       in additions (c_J = 19235 products): IC 1459, rho 393
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (11241 of them): 3.71 / 6.57 / 32.30 (IC above rho)

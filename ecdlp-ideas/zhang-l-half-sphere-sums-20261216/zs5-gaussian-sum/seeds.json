@@ -1,0 +1,275 @@
+{
+  "cells": [
+    {
+      "cell": "A:s=1:eps=2^-2",
+      "replicate": 0,
+      "streams": {
+        "center_a": "9db8393162c7f083",
+        "form_A": "ee1d6cf7bdcea739",
+        "phase_C": "83fd360469a143d4",
+        "phase_beta": "ff34532429811b7a",
+        "phase_gamma": "51b134af49c9bd59"
+      }
+    },
+    {
+      "cell": "A:s=1:eps=2^-2",
+      "replicate": 1,
+      "streams": {
+        "center_a": "7bf69fbedc3a6cc7",
+        "form_A": "0441d5d77d2c64e3",
+        "phase_C": "021eee9a6bda186c",
+        "phase_beta": "6d894779ea54342b",
+        "phase_gamma": "48ce73619b2526ba"
+      }
+    },
+    {
+      "cell": "A:s=1:eps=2^-2",
+      "replicate": 2,
+      "streams": {
+        "center_a": "1fe2854251ad9b56",
+        "form_A": "e93f90b4db8d76b9",
+        "phase_C": "c8c96a61a511b702",
+        "phase_beta": "1f0c5b804a26bdb4",
+        "phase_gamma": "ce820f45b76bc043"
+      }
+    },
+    {
+      "cell": "A:s=1:eps=2^-4",
+      "replicate": 0,
+      "streams": {
+        "center_a": "f311a98a584abaf2",
+        "form_A": "c5c9a4e5c4bcf78c",
+        "phase_C": "0b2cbace371df86a",
+        "phase_beta": "8fbede4809c6172a",
+        "phase_gamma": "97c6978ff26e7d67"
+      }
+    },
+    {
+      "cell": "A:s=1:eps=2^-4",
+      "replicate": 1,
+      "streams": {
+        "center_a": "ad6c52b02463fb0e",
+        "form_A": "741f224ae84e7ad9",
+        "phase_C": "30a87d8bbfe3801f",
+        "phase_beta": "ed385be067a0fb2f",
+        "phase_gamma": "7af7587627e04961"
+      }
+    },
+    {
+      "cell": "A:s=1:eps=2^-4",
+      "replicate": 2,
+      "streams": {
+        "center_a": "f35f381114ce683a",
+        "form_A": "224030ddef018c97",
+        "phase_C": "29c7adcffd6831ce",
+        "phase_beta": "a3b4cb00c54d6640",
+        "phase_gamma": "1c05be6e6bd57c9d"
+      }
+    },
+    {
+      "cell": "A:s=2:eps=2^-2",
+      "replicate": 0,
+      "streams": {
+        "center_a": "35e77a46afcae9ab",
+        "form_A": "99ad0fb608e07c05",
+        "phase_C": "d28caac44844572c",
+        "phase_beta": "c4d0f0be1f7e11d7",
+        "phase_gamma": "8be1e1a72389f7d1"
+      }
+    },
+    {
+      "cell": "A:s=2:eps=2^-2",
+      "replicate": 1,
+      "streams": {
+        "center_a": "cdf5215c0153fb0f",
+        "form_A": "f25eb9ef5949b196",
+        "phase_C": "f503f3872c3e9644",
+        "phase_beta": "db37edf93b0c8d19",
+        "phase_gamma": "69417336d9783744"
+      }
+    },
+    {
+      "cell": "A:s=2:eps=2^-2",
+      "replicate": 2,
+      "streams": {
+        "center_a": "1348657b686539c5",
+        "form_A": "b9e14b388dd0e54b",
+        "phase_C": "f6e52fb6f7b84f07",
+        "phase_beta": "aea1e5b7ccb74f70",
+        "phase_gamma": "0d18015df0bd37a9"
+      }
+    },
+    {
+      "cell": "A:s=2:eps=2^-4",
+      "replicate": 0,
+      "streams": {
+        "center_a": "5f1c248a58ff31ba",
+        "form_A": "7a439ff02113d5c4",
+        "phase_C": "8cfa90e9d1442858",
+        "phase_beta": "7f62c8bdd2f99f48",
+        "phase_gamma": "8f6ff4c8ae1bcf3c"
+      }
+    },
+    {
+      "cell": "A:s=2:eps=2^-4",
+      "replicate": 1,
+      "streams": {
+        "center_a": "ec6d5de576694b17",
+        "form_A": "91d5e14ea23f3200",
+        "phase_C": "8d67d24acede9969",
+        "phase_beta": "d57db98903780a02",
+        "phase_gamma": "973278c4fe482d0f"
+      }
+    },
+    {
+      "cell": "A:s=2:eps=2^-4",
+      "replicate": 2,
+      "streams": {
+        "center_a": "c7be9345ccded9ae",
+        "form_A": "a23a6c40bed65263",
+        "phase_C": "f77fd067186b6a27",
+        "phase_beta": "0e990faadd910fa2",
+        "phase_gamma": "84836cf5cc72773a"
+      }
+    },
+    {
+      "cell": "A:s=3:eps=2^-2",
+      "replicate": 0,
+      "streams": {
+        "center_a": "0bf6d584fa60d8aa",
+        "form_A": "38b0f6c8d77321f6",
+        "phase_C": "2c4d35f7ddc71dd5",
+        "phase_beta": "47a2c97492301b3b",
+        "phase_gamma": "1cdae0e503171440"
+      }
+    },
+    {
+      "cell": "A:s=3:eps=2^-2",
+      "replicate": 1,
+      "streams": {
+        "center_a": "fb63ab9a68754666",
+        "form_A": "1ae8eba282457592",
+        "phase_C": "df6f7cd66b0935e3",
+        "phase_beta": "0e435db3a6889972",
+        "phase_gamma": "c8b6d95c09983c24"
+      }
+    },
+    {
+      "cell": "A:s=3:eps=2^-2",
+      "replicate": 2,
+      "streams": {
+        "center_a": "41c24aa220735561",
+        "form_A": "8002f623309bfe5f",
+        "phase_C": "c158470ea9f526c7",
+        "phase_beta": "3066fd2161a1e743",
+        "phase_gamma": "6b0772ac0e6a9471"
+      }
+    },
+    {
+      "cell": "A:s=3:eps=2^-4",
+      "replicate": 0,
+      "streams": {
+        "center_a": "a356e6329bea5b73",
+        "form_A": "3e65060eb7e5a370",
+        "phase_C": "62f0e20ac02781a7",
+        "phase_beta": "521fc0b54fdf5a39",
+        "phase_gamma": "79eac4c26d6db675"
+      }
+    },
+    {
+      "cell": "A:s=3:eps=2^-4",
+      "replicate": 1,
+      "streams": {
+        "center_a": "08e6249477c27cf5",
+        "form_A": "47790371b0edaacf",
+        "phase_C": "156a873c99f56e41",
+        "phase_beta": "3041b8ef93093030",
+        "phase_gamma": "2a350e279928016d"
+      }
+    },
+    {
+      "cell": "A:s=3:eps=2^-4",
+      "replicate": 2,
+      "streams": {
+        "center_a": "89b790d1a798197c",
+        "form_A": "c56b758ec623ecc8",
+        "phase_C": "a49376c2d27c80cc",
+        "phase_beta": "734da41477c6d13f",
+        "phase_gamma": "788ac0521d4a5185"
+      }
+    },
+    {
+      "cell": "A:s=4:eps=2^-2",
+      "replicate": 0,
+      "streams": {
+        "center_a": "b4d1a3468f4a6d4e",
+        "form_A": "95bb50ced733d21f",
+        "phase_C": "e969b805badf8338",
+        "phase_beta": "0dcbf22329911a1b",
+        "phase_gamma": "3b8ac2df9fd89eb7"
+      }
+    },
+    {
+      "cell": "A:s=4:eps=2^-2",
+      "replicate": 1,
+      "streams": {
+        "center_a": "159e9ecbac1d55ab",
+        "form_A": "644ffe42929811ed",
+        "phase_C": "31fcad3be8edf156",
+        "phase_beta": "eb55db27e0095e8b",
+        "phase_gamma": "f166e4f00c57d082"
+      }
+    },
+    {
+      "cell": "A:s=4:eps=2^-2",
+      "replicate": 2,
+      "streams": {
+        "center_a": "e1f18e49cc0ed158",
+        "form_A": "b160dcf981549981",
+        "phase_C": "439983aae8ce57e1",
+        "phase_beta": "11fdf79fd5f00faa",
+        "phase_gamma": "466bd22ec01aa941"
+      }
+    },
+    {
+      "cell": "A:s=4:eps=2^-4",
+      "replicate": 0,
+      "streams": {
+        "center_a": "6011bf849cb7589f",
+        "form_A": "41d705977d59a5f5",
+        "phase_C": "7f3ee0d3af3ed745",
+        "phase_beta": "cfb90ff7ba121fcc",
+        "phase_gamma": "e07c7a3aab0175e2"
+      }
+    },
+    {
+      "cell": "A:s=4:eps=2^-4",
+      "replicate": 1,
+      "streams": {
+        "center_a": "1b4bc34bec17098e",
+        "form_A": "74f51345e93cc6c0",
+        "phase_C": "89e500a8a4d55baa",
+        "phase_beta": "a4c8d1418b12d4dc",
+        "phase_gamma": "20b613bfd813f1e9"
+      }
+    },
+    {
+      "cell": "A:s=4:eps=2^-4",
+      "replicate": 2,
+      "streams": {
+        "center_a": "ec921f9d087179ea",
+        "form_A": "9a1724f29bdbf551",
+        "phase_C": "dbf80fe5b20a9e09",
+        "phase_beta": "28a3ccf15c904b97",
+        "phase_gamma": "92440c46d6b96541"
+      }
+    }
+  ],
+  "master_derivation": "first 16 bytes of BLAKE3(\"isogeny-labs/experiment-seeds/v1|zhang-zs5-gaussian-sum|master|2026-12-21\")",
+  "master_seed_hex128": "41d68c68f0ebd501699288b1c2085ab3",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "prng": "splitmix64, suite/src/cryptanalysis/zhang_gaussian_sum.rs::Stream; draws are Stream::range(lo, hi) = lo + next_u64 % (hi-lo+1)",
+  "stream_derivation": "first 8 bytes, little endian, of BLAKE3(master16 || \"|\" || role || \"|\" || cell_id || \"|\" || decimal replicate); the u64 seeds a splitmix64 stream (state += 0x9E3779B97F4A7C15 per word; standard finalizer)",
+  "stream_sharing": "independent per (role, cell, replicate); no arm label (a single arm); scheduling order and thread count do not enter a derivation",
+  "study": "zhang-zs5-gaussian-sum"
+}

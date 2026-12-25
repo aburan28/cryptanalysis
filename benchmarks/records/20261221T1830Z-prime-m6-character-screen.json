@@ -1,0 +1,90 @@
+{
+  "branch": "codex/prime-m6-character-screen-20261221",
+  "closed_utc": "2026-12-21T18:33:14+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "/tmp/prime-m6-character-screen > experiments/prime-m6-character-screen-20261221/raw.txt"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T18:30:59+00:00",
+      "wall_s": 2.392
+    }
+  ],
+  "commit": "fcf983a54969e40da1b29355a1dc79f068181fb2",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T18:30:44+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T1830Z-prime-m6-character-screen",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 800000,
+      "name": "character_retained_r2621",
+      "note": "Diagnostic relation hits, not rank or logarithm recovery",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1672.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 800000,
+      "name": "character_retained_r33547",
+      "note": "Diagnostic relation hits, not rank or logarithm recovery",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 64.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 800000,
+      "name": "character_retained_r63647",
+      "note": "Diagnostic relation hits, not rank or logarithm recovery",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 35.0
+    }
+  ],
+  "problem": "kernel:prime_m6_character",
+  "raw": [
+    {
+      "bytes": 3113,
+      "path": "experiments/prime-m6-character-screen-20261221/raw.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c5/c5ed6a740232dd08e57607c9ccd041bd060be1226b8eefb1c2c73c02b6c66657",
+      "sha256": "c5ed6a740232dd08e57607c9ccd041bd060be1226b8eefb1c2c73c02b6c66657",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "experiments/prime-m6-character-screen-20261221/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-character-screen",
+  "status": "measured",
+  "summary": "Toy component screen: explicit tuple enumeration has Omega(r) modeled checks and fails the sub-sqrt relation-cost criterion",
+  "validation": null
+}

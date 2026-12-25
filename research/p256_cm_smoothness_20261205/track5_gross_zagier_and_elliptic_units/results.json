@@ -1,0 +1,19 @@
+{
+  "track": "Track 5: Gross-Zagier Singular Moduli, Robert-Elkies Elliptic Units & MOV Barrier",
+  "rules_verified": "Strictly j != 0, 1728 (D0 != -3, -4) & Pure Index Calculus Only (Zero BSGS / Zero Rho)",
+  "p256_mov_embedding_index": 3,
+  "p256_mov_embedding_bits": 254.4150,
+  "p256_gcd_obstructions_p_pm1_pp1_fp3_fp6": [1, 1, 1, 1, 1],
+  "p256_elkies_primes_under_100": [11, 13, 17, 23, 29, 37, 41, 43, 47, 59, 97],
+  "p256_l3_coboundary_nonmultiplicative": true,
+  "gross_zagier_pairs_verified": "21/21",
+  "empirical_ops_slopes_L12_17": {"IC0_Int": 0.9557, "IC1_GZ": 0.7212, "IC2_EU": 0.9587},
+  "pure_ic_sweep": [
+    {"bits": 12, "p": 2063, "n": 2081, "B": 13, "gz_D_max": 332, "eu_elkies_l0": 11, "eu_max_lpf": 11, "int_rel_trials": 186, "gz_rel_trials": 175, "eu_rel_trials": 222, "int_desc_trials": 4.40, "gz_desc_trials": 7.20, "eu_desc_trials": 4.40, "int_total_ops": 67454, "gz_total_ops": 104136, "eu_total_ops": 81051, "gz_over_int_ops": 1.5438, "eu_over_int_ops": 1.2016, "verified_dlogs": "15/15"},
+    {"bits": 13, "p": 4111, "n": 4177, "B": 16, "gz_D_max": 88, "eu_elkies_l0": 5, "eu_max_lpf": 23, "int_rel_trials": 165, "gz_rel_trials": 573, "eu_rel_trials": 286, "int_desc_trials": 7.20, "gz_desc_trials": 9.40, "eu_desc_trials": 5.80, "int_total_ops": 76100, "gz_total_ops": 244379, "eu_total_ops": 125495, "gz_over_int_ops": 3.2113, "eu_over_int_ops": 1.6491, "verified_dlogs": "15/15"},
+    {"bits": 14, "p": 8209, "n": 8311, "B": 20, "gz_D_max": 84, "eu_elkies_l0": 11, "eu_max_lpf": 37, "int_rel_trials": 250, "gz_rel_trials": 646, "eu_rel_trials": 389, "int_desc_trials": 14.00, "gz_desc_trials": 3.00, "eu_desc_trials": 9.40, "int_total_ops": 143431, "gz_total_ops": 320449, "eu_total_ops": 209864, "gz_over_int_ops": 2.2342, "eu_over_int_ops": 1.4632, "verified_dlogs": "15/15"},
+    {"bits": 15, "p": 16411, "n": 16619, "B": 25, "gz_D_max": 304, "eu_elkies_l0": 7, "eu_max_lpf": 71, "int_rel_trials": 688, "gz_rel_trials": 633, "eu_rel_trials": 732, "int_desc_trials": 6.60, "gz_desc_trials": 13.80, "eu_desc_trials": 21.00, "int_total_ops": 416621, "gz_total_ops": 441707, "eu_total_ops": 490405, "gz_over_int_ops": 1.0602, "eu_over_int_ops": 1.1771, "verified_dlogs": "15/15"},
+    {"bits": 16, "p": 32779, "n": 32479, "B": 32, "gz_D_max": 361, "eu_elkies_l0": 7, "eu_max_lpf": 67, "int_rel_trials": 736, "gz_rel_trials": 565, "eu_rel_trials": 1361, "int_desc_trials": 31.00, "gz_desc_trials": 9.40, "eu_desc_trials": 16.20, "int_total_ops": 621944, "gz_total_ops": 494715, "eu_total_ops": 1062986, "gz_over_int_ops": 0.7954, "eu_over_int_ops": 1.7091, "verified_dlogs": "15/15"},
+    {"bits": 17, "p": 65551, "n": 65183, "B": 40, "gz_D_max": 348, "eu_elkies_l0": 29, "eu_max_lpf": 59, "int_rel_trials": 1472, "gz_rel_trials": 2020, "eu_rel_trials": 1916, "int_desc_trials": 18.20, "gz_desc_trials": 11.80, "eu_desc_trials": 18.40, "int_total_ops": 1539037, "gz_total_ops": 2053402, "eu_total_ops": 1919327, "gz_over_int_ops": 1.3342, "eu_over_int_ops": 1.2471, "verified_dlogs": "15/15"}
+  ]
+}
