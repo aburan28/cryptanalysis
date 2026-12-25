@@ -1,0 +1,16 @@
+{
+  "backing": [
+    "sha256:441f8cc0ee248d40973e99cb2a0af557b938576d09bacdf959526a05b6b5d8e8",
+    "sha256:6d8a71bf7c0ba02a851d594828590bb21210e6a5597f0de130ad1eb783ee5616",
+    "sha256:cc02a9b0cf54dc7c416be6df2601277776ca8cf810cf24a3229f244cd23059ad"
+  ],
+  "kind": "observation",
+  "scope": "Prime-field m=3 Semaev Boolean indicator PDP systems (B in {8,12,16,20})",
+  "statement": "At matched model budget K=16, the L6 equivariant Orbit Propagator compresses all 3*C(B,2) target-independent AMO syzygies into floor(B/2) <= 10 S_3 x Z/B Z orbit representatives and fires > 10x (>= 1.5x threshold) more valid transferable Macaulay clauses per conflict than C5 plain Macaulay",
+  "tags": [
+    "l6-orbit-propagator",
+    "macaulay-cdcl",
+    "equivariance"
+  ],
+  "type": "fact"
+}

@@ -1,0 +1,8 @@
+[package]
+name = "auxtorsion-deuring"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+[workspace]

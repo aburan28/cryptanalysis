@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="310" viewBox="0 0 740 310">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="370.0" y="18" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" font-weight="bold" fill="#0f172a">QUERY-LATTICE-ORACLE-BOUNDS-20261225: Degree-D DL Penalty vs SA-13c &amp; m&gt;=3 Lattice Barrier</text>
+<text x="202.5" y="35" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#1e293b">A. 20b Degree-D Game: Q(D) vs W_DL = Q*D</text>
+<line x1="50" y1="243.4" x2="355" y2="243.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="46" y="246.4" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#475569">100</text>
+<line x1="50" y1="192.8" x2="355" y2="192.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="46" y="195.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#475569">300</text>
+<line x1="50" y1="137.4" x2="355" y2="137.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="46" y="140.4" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#475569">1k</text>
+<line x1="50" y1="86.8" x2="355" y2="86.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="46" y="89.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#475569">3k</text>
+<text x="50.0" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">D=1</text>
+<text x="108.7" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">D=2</text>
+<text x="167.3" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">D=4</text>
+<text x="226.0" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">D=8</text>
+<text x="284.6" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">D=16</text>
+<text x="343.3" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">D=32</text>
+<line x1="50" y1="142.9" x2="355" y2="142.9" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4,3"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.0" points="50.0,150.7 108.7,163.1 167.3,172.6 226.0,195.5 284.6,214.6 343.3,226.2"/>
+<circle cx="50.0" cy="150.7" r="2.8" fill="#2563eb"/>
+<circle cx="108.7" cy="163.1" r="2.8" fill="#2563eb"/>
+<circle cx="167.3" cy="172.6" r="2.8" fill="#2563eb"/>
+<circle cx="226.0" cy="195.5" r="2.8" fill="#2563eb"/>
+<circle cx="284.6" cy="214.6" r="2.8" fill="#2563eb"/>
+<circle cx="343.3" cy="226.2" r="2.8" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.0" points="50.0,150.7 108.7,131.2 167.3,108.7 226.0,99.7 284.6,87.0 343.3,66.6"/>
+<circle cx="50.0" cy="150.7" r="2.8" fill="#dc2626"/>
+<circle cx="108.7" cy="131.2" r="2.8" fill="#dc2626"/>
+<circle cx="167.3" cy="108.7" r="2.8" fill="#dc2626"/>
+<circle cx="226.0" cy="99.7" r="2.8" fill="#dc2626"/>
+<circle cx="284.6" cy="87.0" r="2.8" fill="#dc2626"/>
+<circle cx="343.3" cy="66.6" r="2.8" fill="#dc2626"/>
+<text x="571.5" y="35" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#1e293b">B. SA-13c Lattice-Query Work vs Matched Rho</text>
+<line x1="418" y1="254.0" x2="725" y2="254.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="414" y="257.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#475569">1e2</text>
+<line x1="418" y1="183.3" x2="725" y2="183.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="414" y="186.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#475569">1e4</text>
+<line x1="418" y1="112.7" x2="725" y2="112.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="414" y="115.7" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#475569">1e6</text>
+<line x1="418" y1="42.0" x2="725" y2="42.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="414" y="45.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#475569">1e8</text>
+<text x="435.1" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">14b</text>
+<text x="503.3" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">16b</text>
+<text x="571.5" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">18b</text>
+<text x="639.7" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">20b</text>
+<text x="707.9" y="267" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="8" fill="#0f172a">22b</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.0" points="435.1,146.8 503.3,127.4 571.5,108.3 639.7,90.3 707.9,68.8"/>
+<circle cx="435.1" cy="146.8" r="2.8" fill="#dc2626"/>
+<circle cx="503.3" cy="127.4" r="2.8" fill="#dc2626"/>
+<circle cx="571.5" cy="108.3" r="2.8" fill="#dc2626"/>
+<circle cx="639.7" cy="90.3" r="2.8" fill="#dc2626"/>
+<circle cx="707.9" cy="68.8" r="2.8" fill="#dc2626"/>
+<polyline fill="none" stroke="#f97316" stroke-width="2.0" points="435.1,167.6 503.3,153.1 571.5,139.0 639.7,125.9 707.9,111.5"/>
+<circle cx="435.1" cy="167.6" r="2.8" fill="#f97316"/>
+<circle cx="503.3" cy="153.1" r="2.8" fill="#f97316"/>
+<circle cx="571.5" cy="139.0" r="2.8" fill="#f97316"/>
+<circle cx="639.7" cy="125.9" r="2.8" fill="#f97316"/>
+<circle cx="707.9" cy="111.5" r="2.8" fill="#f97316"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.0" points="435.1,190.4 503.3,177.7 571.5,164.6 639.7,153.0 707.9,139.6"/>
+<circle cx="435.1" cy="190.4" r="2.8" fill="#d97706"/>
+<circle cx="503.3" cy="177.7" r="2.8" fill="#d97706"/>
+<circle cx="571.5" cy="164.6" r="2.8" fill="#d97706"/>
+<circle cx="639.7" cy="153.0" r="2.8" fill="#d97706"/>
+<circle cx="707.9" cy="139.6" r="2.8" fill="#d97706"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.0" points="435.1,246.4 503.3,235.0 571.5,227.0 639.7,213.1 707.9,200.5"/>
+<circle cx="435.1" cy="246.4" r="2.8" fill="#16a34a"/>
+<circle cx="503.3" cy="235.0" r="2.8" fill="#16a34a"/>
+<circle cx="571.5" cy="227.0" r="2.8" fill="#16a34a"/>
+<circle cx="639.7" cy="213.1" r="2.8" fill="#16a34a"/>
+<circle cx="707.9" cy="200.5" r="2.8" fill="#16a34a"/>
+<rect x="24" y="278" width="9" height="7" fill="#dc2626" rx="1"/>
+<text x="36" y="285" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#334155">W_DL = Q*D (slope +0.50)</text>
+<rect x="140" y="278" width="9" height="7" fill="#2563eb" rx="1"/>
+<text x="152" y="285" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#334155">Raw Q(D) (slope -0.50)</text>
+<rect x="256" y="278" width="9" height="7" fill="#64748b" rx="1"/>
+<text x="268" y="285" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#334155">sqrt(N) floor</text>
+<rect x="392" y="278" width="9" height="7" fill="#dc2626" rx="1"/>
+<text x="404" y="285" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#334155">m=2 L2 SA-13c (0.91)</text>
+<rect x="547" y="278" width="9" height="7" fill="#f97316" rx="1"/>
+<text x="559" y="285" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#334155">m=4 charged (0.66)</text>
+<rect x="392" y="294" width="9" height="7" fill="#d97706" rx="1"/>
+<text x="404" y="301" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#334155">m=3 charged (0.60)</text>
+<rect x="547" y="294" width="9" height="7" fill="#16a34a" rx="1"/>
+<text x="559" y="301" font-family="DejaVu Sans, sans-serif" font-size="7.4" fill="#334155">W=16 Pollard rho (0.54)</text>
+</svg>

@@ -1,0 +1,5 @@
+name = "ConormalWnuTorsor"
+defaultTargets = ["ConormalWnuTorsor"]
+
+[[lean_lib]]
+name = "ConormalWnuTorsor"

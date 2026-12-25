@@ -1,0 +1,155 @@
+{
+  "branch": "research/prime-l3-compression-budget-20261220",
+  "closed_utc": "2026-12-21T05:53:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "4",
+        "./research/prime_field_l3_compression_budget_20261220/native/target/release/l3_compression_budget",
+        "--json-out",
+        "research/prime_field_l3_compression_budget_20261220/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T05:50:09+00:00",
+      "wall_s": 7.224
+    }
+  ],
+  "commit": "0d48bb373553af418df49398545ab057da6c5982",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T05:50:02+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T0550Z-prime-l3-compression-budget",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "c_inj_over_mfact_m3_asym_max",
+      "note": "max r/(|S_3|*3!) across p in {100003,131071}, 2 curves/prime [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.017
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "c_inj_over_mfact_m4_asym_max",
+      "note": "max r/(|S_4|*4!) across p in {100003,131071}, 2 curves/prime [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.736
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "mu_eff_m3_asym_mean",
+      "note": "mean |V^3|/|S_3| vs 3!=6 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 6.147
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "mu_dist_m4_asym_mean",
+      "note": "mean |V_dist^4|/|S_4_dist| vs 4!=24 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 24.492
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "x_compression_ratio_sym",
+      "note": "exact |S_m\\{O}|/|x(S_m\\{O})| on all 8 negation-closed V_sym cells [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "group_adds",
+      "note": "exact S_3 and S_4 enumeration across 16 cells [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "gae",
+      "value": 254128.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "field_muls",
+      "note": "field multiplications in S_3/S_4 enumeration [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 754538.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "field_invs",
+      "note": "field inversions in S_3/S_4 enumeration [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 250900.0
+    }
+  ],
+  "problem": "ecdlp-prime-l3-compression-budget",
+  "raw": [
+    {
+      "bytes": 65712,
+      "path": "research/prime_field_l3_compression_budget_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/42/42685f78a960cf37d6d0eff8e82d13672f694349eab768dab08ae2b76d907df0",
+      "sha256": "42685f78a960cf37d6d0eff8e82d13672f694349eab768dab08ae2b76d907df0",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_l3_compression_budget_20261220/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_l3_compression_budget_20261220/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-l3-compression-budget",
+  "status": "measured",
+  "summary": "Experiment L3 closed: across 16 cells on p in {100003,131071} (m in {3,4}, V_asym and V_sym), C_inj/m! <= 1.017 (m=3) and <= 0.938 (m=4), negation-closed V_sym shows exact 2.0000x x-coordinate sign symmetry and no further compression, 0 brute-force mismatches, 0 pigeonhole violations, falsifier did not fire, Lean 4 CompressionBudget.lean compiles with 0 sorry, Otto audit intact [pcc:unverified].",
+  "validation": null
+}

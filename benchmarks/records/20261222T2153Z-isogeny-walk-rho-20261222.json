@@ -1,0 +1,157 @@
+{
+  "branch": "research/prime-isogeny-walk-rho-20261222",
+  "closed_utc": "2026-12-22T21:53:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_isogeny_walk_rho_20261222/native/target/release/isogeny_walk_rho",
+        "--out",
+        "research/prime_field_isogeny_walk_rho_20261222/results/measurements.json",
+        "--n",
+        "200"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T21:53:30+00:00",
+      "wall_s": 6.838
+    }
+  ],
+  "commit": "589a97ef9ea0395fd8c30916a1264d52b4d1447e",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T21:53:30+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2153Z-isogeny-walk-rho-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1600,
+      "name": "pooled_20_22_rho_neg_single_steps",
+      "note": "baseline W=16 negation-equivalent rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3214.19
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 1600,
+      "name": "pooled_20_22_velu_transport_steps_ratio",
+      "note": "rho_velu_transport_only vs rho_neg_single",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.95882,
+        1.049278
+      ],
+      "unit": "ratio",
+      "value": 1.00303
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 1600,
+      "name": "pooled_20_22_velu_transport_wall_ratio",
+      "note": "rho_velu_transport_only wall_ns vs rho_neg_single",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.963996,
+        1.038
+      ],
+      "unit": "ratio",
+      "value": 1.000314
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 1600,
+      "name": "pooled_20_22_iso_dual_steps_ratio",
+      "note": "rho_iso_dual_walk vs rho_neg_single",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.333964,
+        1.444622
+      ],
+      "unit": "ratio",
+      "value": 1.388191
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 1600,
+      "name": "pooled_20_22_iso_dual_wall_ratio",
+      "note": "rho_iso_dual_walk wall_ns vs rho_neg_single",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.635308,
+        1.743279
+      ],
+      "unit": "ratio",
+      "value": 1.688431
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 1600,
+      "name": "pooled_20_22_iso_dual_field_muls_ratio",
+      "note": "rho_iso_dual_walk field_muls vs rho_neg_single",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        2.066652,
+        2.238094
+      ],
+      "unit": "ratio",
+      "value": 2.150666
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 9600,
+      "name": "correctness_rate",
+      "note": "9600/9600 [x]G == Q",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    }
+  ],
+  "problem": "ecdlp-prime",
+  "raw": [
+    {
+      "bytes": 17076,
+      "path": "research/prime_field_isogeny_walk_rho_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/00/002df17668938f10cdc7d9d90269b9bf69939f95d4c8392043ee2304e490fc0a",
+      "sha256": "002df17668938f10cdc7d9d90269b9bf69939f95d4c8392043ee2304e490fc0a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_isogeny_walk_rho_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_isogeny_walk_rho_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "isogeny-walk-rho-20261222",
+  "status": "measured",
+  "summary": "Negative result: small-degree Velu ell=2,3 isogeny transport provides no speedup over cyclefree negation-equivalent Pollard rho (9600/9600 verified; falsifier not triggered).",
+  "validation": null
+}

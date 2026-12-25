@@ -1,0 +1,13 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "GLUING-LEVEL3-AND-KUHN-EXTENSION-20261221",
+  "root_seed": 2026122103,
+  "replicates": [0, 1],
+  "planted_control_offset": 42,
+  "stratum1_fp_trace3_primes": [271, 523, 1021, 2029],
+  "stratum1_fp_torsion_audit_primes": [251, 509, 1021, 2039],
+  "stratum2_fq2_primes": [31, 61, 101, 151],
+  "stratum3_fq3_primes": [11, 17, 23, 31],
+  "target_scalar_derivation": "x_secret = ((splitmix64(root_seed ^ (stratum_id << 32) ^ (q << 8) ^ rep)) % (n - 3)) + 2, withheld from all solver routines; only (E, G, Q = [x_secret]G) is passed to each cold solver arm.",
+  "curve_selection_rule": "Deterministic lexicographic scan over field elements selecting the first certified strictly ordinary non-special curve (Delta != 0, j != 0, 1728, j not in F_q for m in {2,3}, non-supersingular, non-anomalous, high MOV embedding degree) satisfying each stratum's exact torsion/trace predicate."
+}

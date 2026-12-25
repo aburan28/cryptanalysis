@@ -1,0 +1,131 @@
+{
+  "branch": "codex/prime-m6-interpolated-zero-base-20261222",
+  "closed_utc": "2026-12-22T19:29:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_interpolated_zero_base_20261222/audit.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T19:20:21+00:00",
+      "wall_s": 0.977
+    }
+  ],
+  "commit": "e0fdd50cd1c8cb209d056888c83489c4c6737610",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T19:20:17+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_interpolated_zero_base_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1920Z-prime-m6-interpolated-zero-base-audit",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "audited_augmented_rank_p8009",
+      "note": "Exact matrix rank, not verified logs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "audited_augmented_rank_p32003",
+      "note": "Exact matrix rank, not verified logs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "audited_augmented_rank_p128021",
+      "note": "Exact matrix rank, not verified logs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "audited_augmented_rank_p512009",
+      "note": "Exact matrix rank, not verified logs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4096,
+      "name": "replayed_probes",
+      "note": "Independent direct full-curve replay of all frozen source probes",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4096.0
+    }
+  ],
+  "problem": "kernel:rr_interpolated_zero_base",
+  "raw": [
+    {
+      "bytes": 2255,
+      "path": "research/prime_m6_interpolated_zero_base_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3e/3e216e0b089c5ab13b7c18bcbd87ea5860a933d0e90fe4707951b12ccd9abd7e",
+      "sha256": "3e216e0b089c5ab13b7c18bcbd87ea5860a933d0e90fe4707951b12ccd9abd7e",
+      "uploaded": false
+    },
+    {
+      "bytes": 619,
+      "path": "research/prime_m6_interpolated_zero_base_20261222/exceptions.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/db/db6a1d3a7d9e77b6fad58687f5a8b3e0c19ebbcf4a5f067b3291aa25b03e93ba",
+      "sha256": "db6a1d3a7d9e77b6fad58687f5a8b3e0c19ebbcf4a5f067b3291aa25b03e93ba",
+      "uploaded": false
+    },
+    {
+      "bytes": 1330,
+      "path": "research/prime_m6_interpolated_zero_base_20261222/summary.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/cc/ccf03f0c8708b93eeb33e8fe8fe9b8191029b8dce38280b94546375d8c878b17",
+      "sha256": "ccf03f0c8708b93eeb33e8fe8fe9b8191029b8dce38280b94546375d8c878b17",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_interpolated_zero_base_20261222/cost-comparison.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_interpolated_zero_base_20261222/cost-comparison.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-interpolated-zero-base-audit",
+  "status": "measured",
+  "summary": "Independent full-curve, 4096-probe, coefficient and 16-log replay; directed exceptional cases.",
+  "validation": "research/prime_m6_interpolated_zero_base_20261222/audit.json"
+}
