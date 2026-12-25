@@ -1,0 +1,12 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "source": {
+    "category": "Library",
+    "curve": "P-256",
+    "generator": "gpg",
+    "name": "GnuPG (libgcrypt)",
+    "version": "2.4.4 libgcrypt-1.10.3 run1"
+  }
+}

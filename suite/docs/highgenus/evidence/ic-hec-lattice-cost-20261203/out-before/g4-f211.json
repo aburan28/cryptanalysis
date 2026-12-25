@@ -1,0 +1,248 @@
+{
+  "curve_draws": 1,
+  "factor_base": {
+    "bound": 1,
+    "by_degree": [
+      0,
+      221
+    ],
+    "group_ops": 0,
+    "limit": 0,
+    "reused_from": null,
+    "seconds": 1.044e-6,
+    "size": 221,
+    "size_before_limit": 221
+  },
+  "field_ops": {
+    "c_j": {
+      "add_inv": 12.953125,
+      "add_mul": 410.515625,
+      "double_inv": 16.0,
+      "double_mul": 500.4375,
+      "sample": 64,
+      "sample_classes": "two random classes and the chain x_{i+2} = x_{i+1} + x_i",
+      "seconds": 0.001681145
+    },
+    "counted": "products and inversions in F_q on the calling thread (fp::FieldOps): factor base (built and ordered), relations with the descent and the check of the solution, replay; linear algebra is in Z/N and counted as linear_algebra.stats.mulmods",
+    "factor_base": {
+      "inv": 30075,
+      "mul": 43944
+    },
+    "index_calculus": {
+      "inv": 317188,
+      "mul": 6512403
+    },
+    "index_calculus_in_additions": 15863.95889316028,
+    "not_counted": "inversions are not converted to products; point counting, BSGS orders and lattice minors (set-up, partly on rayon workers) are outside the phases",
+    "relations": {
+      "inv": 287113,
+      "mul": 6468459
+    },
+    "replay": {
+      "inv": 11449,
+      "mul": 276367
+    },
+    "rho": null,
+    "rho_in_additions": null
+  },
+  "group": {
+    "n": "225601",
+    "n_bits": 18,
+    "order": "2085906846",
+    "order_bits": 31,
+    "order_phase": {
+      "annihilation_checks": 219,
+      "columns": 219,
+      "crt_primes": 12,
+      "group_ops": 10146,
+      "minors": 3,
+      "relations": 245,
+      "seconds": 0.127226435
+    },
+    "order_source": "relation lattice: gcd of sampled minors, checked to annihilate every factor-base place (a multiple of the exponent of <FB>, not #Jac)"
+  },
+  "index_calculus": {
+    "group_ops": 12025,
+    "matches_planted": true,
+    "recovered": "193169",
+    "trials": 3416,
+    "verified": true
+  },
+  "instance": {
+    "d1": {
+      "mumford": {
+        "u": [
+          131,
+          144,
+          198,
+          172,
+          1
+        ],
+        "v": [
+          59,
+          24,
+          169,
+          191
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          198,
+          17,
+          209,
+          173,
+          1
+        ],
+        "v": [
+          128,
+          202,
+          204,
+          7
+        ]
+      }
+    },
+    "planted_k": "193169"
+  },
+  "large_primes": null,
+  "linear_algebra": {
+    "rounds": 1,
+    "seconds": 0.004554771,
+    "solver": "structured Gaussian elimination mod N (no core)",
+    "stats": {
+      "columns_in": 221,
+      "consistent": true,
+      "dense_columns": 0,
+      "dense_rows": 0,
+      "eliminated_columns": 220,
+      "max_row_len": 78,
+      "method": "elimination",
+      "modulus_bits": 18,
+      "mulmods": 95272,
+      "rows_in": 251,
+      "singleton_rows": 1,
+      "wiedemann_attempts": 0,
+      "wiedemann_dim": 0,
+      "wiedemann_matvecs": 0,
+      "wiedemann_nonzeros": 0,
+      "wiedemann_outcome": "not_run",
+      "wiedemann_rows": 0,
+      "x_rows": 5
+    }
+  },
+  "notes": [
+    "group order from the relation lattice: D1 is drawn inside the subgroup the factor base generates; every factor-base place was checked to be killed by h"
+  ],
+  "operation": "hec-run",
+  "pcc": "unverified",
+  "plan": {
+    "bound": 1,
+    "bound_source": "auto",
+    "candidates": [
+      {
+        "admissible": true,
+        "bound": 1,
+        "line_capacity": 1159625.998843063,
+        "line_smooth_probability": 0.04177325982275282,
+        "places_estimate": 211.0,
+        "predicted_trials": 3100.0692919221183,
+        "score": 3273.9794481721183,
+        "use_lines": false,
+        "walk_smooth_probability": 0.04177325982275282
+      },
+      {
+        "admissible": false,
+        "bound": 2,
+        "line_capacity": 2981642755.038082,
+        "line_smooth_probability": 0.41529256479316,
+        "places_estimate": 22366.0,
+        "predicted_trials": 26985.794955374993,
+        "score": 1981040.310580375,
+        "use_lines": false,
+        "walk_smooth_probability": 0.41529256479316
+      }
+    ],
+    "line_degree": 4,
+    "line_residual_degree": 4,
+    "relation_source": "walk",
+    "relation_source_requested": "auto",
+    "walk_degree": 4
+  },
+  "relations": {
+    "anchored": 6,
+    "group_ops": 12025,
+    "homogeneous": 245,
+    "line_smooth_rate": 0.04085365853658537,
+    "line_smooth_rate_predicted": 0.04177325982275282,
+    "line_smooth_rate_predicted_from_places": 0.047945498104899106,
+    "lines": {
+      "degenerate": 0,
+      "degree": 4,
+      "duplicates": 0,
+      "exhausted": false,
+      "outside_factor_base": 0,
+      "residual_degree": 4,
+      "smooth": 134,
+      "stalled": false,
+      "trials": 3280
+    },
+    "other_primes": 0,
+    "replay_failures": 0,
+    "replay_group_ops": 1191,
+    "replayed_in_group": 22,
+    "reused": null,
+    "seconds": 0.13554545999999998,
+    "source": "walk",
+    "total": 251,
+    "vertical": 111,
+    "walk": {
+      "duplicates": 0,
+      "exhausted": false,
+      "setup_group_ops": 1662,
+      "smooth": 6,
+      "smooth_rate": 0.04411764705882353,
+      "trials": 136,
+      "walk_group_ops": 192,
+      "walks": 1
+    },
+    "walk_smooth_rate_predicted": 0.04177325982275282,
+    "walk_smooth_rate_predicted_from_places": 0.04794549810489911
+  },
+  "rho": null,
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 0.149387164,
+  "seed": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^9 + 156*x^8 + 170*x^7 + 184*x^6 + 7*x^5 + 200*x^4 + 136*x^3 + 66*x^2 + 199*x + 150 over F_211",
+    "deg_f": 9,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_211",
+    "genus": 4,
+    "h": null,
+    "line_degree": 4,
+    "line_residual_degree": 4,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 211,
+    "plane_quartic": false,
+    "q": "211",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "6df23cb154e210900c55b95648a8bee0cfb42753687bb877c872f342a2c5ce13",
+    "git_commit": "e532d8fe823b9c635c225fcc337e474026491997",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

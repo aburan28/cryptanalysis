@@ -1,0 +1,23 @@
+{
+ "claim_type": "data",
+ "created_at": "2026-12-13T01:49:55Z",
+ "id": "PCC-20261213-982744",
+ "kind": "statement",
+ "producer": {
+  "commit": "710f20c964aafb113f8baa122840c5283b6d2c17",
+  "model": "GPT-6",
+  "session": "T-612"
+ },
+ "proofs": [
+  {
+   "kind": "attestation",
+   "subject": {
+    "path": "suite/research/s4_rank_profile_20261212/tests.rs",
+    "sha256": "8705f8e7bcc7b58a6835c889e2a225ceed57dd7d1206ce9ff64ef4d018a16191"
+   }
+  }
+ ],
+ "schema": "pcc.claim/v1",
+ "scope": "domain: non-ecdlp, evaluator: prefix_rank_and_all_coefficients, finite matrix fixture only",
+ "statement": "On the binary 3 by 4 and 4 by 3 matrices in the finite test, recursive column profiles agree with independent prefix ranks and recovered coefficients reconstruct all columns."
+}

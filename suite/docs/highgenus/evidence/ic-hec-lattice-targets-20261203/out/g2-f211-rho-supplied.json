@@ -1,0 +1,171 @@
+{
+  "curve_draws": 1,
+  "field_ops": {
+    "c_j": {
+      "add_inv": 8.0625,
+      "add_mul": 95.3125,
+      "double_inv": 11.0,
+      "double_mul": 128.828125,
+      "sample": 64
+    },
+    "counted": "products and inversions in F_q on the calling thread (fp::FieldOps): factor base (built and ordered), relations with the descent and the check of the solution, replay; linear algebra is in Z/N and counted as linear_algebra.stats.mulmods",
+    "factor_base": null,
+    "index_calculus": null,
+    "index_calculus_in_additions": null,
+    "not_counted": "inversions are not converted to products; point counting, BSGS orders and lattice minors (set-up, partly on rayon workers) are outside the phases",
+    "relations": null,
+    "replay": null,
+    "rho": {
+      "inv": 5971,
+      "mul": 70216
+    },
+    "rho_in_additions": 736.6924590163934
+  },
+  "group": {
+    "n": "193",
+    "n_bits": 8,
+    "order": "40144",
+    "order_bits": 16,
+    "order_phase": {
+      "annihilation_checks": 182,
+      "columns": 182,
+      "crt_primes": 9,
+      "group_ops": 3937,
+      "minors": 3,
+      "relations": 213,
+      "seconds": 0.030269795
+    },
+    "order_source": "relation lattice: gcd of sampled minors, checked to annihilate every factor-base place (a multiple of the exponent of <FB>, not #Jac)"
+  },
+  "index_calculus": null,
+  "instance": {
+    "d1": {
+      "mumford": {
+        "u": [
+          35,
+          201,
+          1
+        ],
+        "v": [
+          19,
+          156
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          134,
+          35,
+          1
+        ],
+        "v": [
+          11,
+          12
+        ]
+      }
+    },
+    "planted_k": null
+  },
+  "notes": [
+    "group order from the relation lattice: every factor-base place was checked to be killed by h, then the supplied D1 (h·D1 = 0 checked); N is the exact order of D1"
+  ],
+  "operation": "hec-rho",
+  "pcc": "unverified",
+  "plan": {
+    "bound": 1,
+    "bound_source": "auto",
+    "candidates": [
+      {
+        "admissible": true,
+        "bound": 1,
+        "line_capacity": 78504.17521241224,
+        "line_smooth_probability": 0.501187648456057,
+        "places_estimate": 211.0,
+        "predicted_trials": 258.3862559241706,
+        "score": 432.2964121741706,
+        "use_lines": false,
+        "walk_smooth_probability": 0.501187648456057
+      },
+      {
+        "admissible": false,
+        "bound": 2,
+        "line_capacity": 2025413.1699017517,
+        "line_smooth_probability": 1.0,
+        "places_estimate": 22366.0,
+        "predicted_trials": 11207.0,
+        "score": 1965261.515625,
+        "use_lines": false,
+        "walk_smooth_probability": 1.0
+      }
+    ],
+    "line_degree": 2,
+    "line_residual_degree": 2,
+    "relation_source": "walk",
+    "relation_source_requested": "auto",
+    "walk_degree": 2
+  },
+  "rho": {
+    "automorphism": null,
+    "field_ops": {
+      "inv": 5971,
+      "mul": 70216
+    },
+    "frobenius_applications": 0,
+    "group_ops": 602,
+    "negation_map": true,
+    "prediction": {
+      "class_size": 2.0,
+      "expected_group_ops": 12.311857923794747,
+      "forced": false,
+      "limit_seconds": 3600.0,
+      "log2_expected_group_ops": 3.6219765833701993,
+      "model": "sqrt(pi N / 2) group operations, / sqrt 2 with the negation map, / sqrt m on Frobenius classes of order m; time per step = one group operation (64 additions measured) + m Frobenius applications",
+      "over_limit": false,
+      "predicted_seconds": 0.00003866942963805865,
+      "seconds_per_frobenius": 0.0,
+      "seconds_per_group_op": 3.140828125e-6
+    },
+    "recovered": "3",
+    "s_walk": 2.769230769230769,
+    "seconds": 0.001585639,
+    "setup_group_ops": 566,
+    "verified": true,
+    "walk_group_ops": 36
+  },
+  "run_seed": 7,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 0.042615391,
+  "seed": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^5 + 3*x^3 + 2*x^2 + x + 1 over F_211",
+    "deg_f": 5,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_211",
+    "genus": 2,
+    "h": null,
+    "line_degree": 2,
+    "line_residual_degree": 2,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 211,
+    "plane_quartic": false,
+    "q": "211",
+    "source": "custom"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "b1af5d76928fd4acb651c444deeabb89f70914ed092a82d0c0436db718f64eda",
+    "git_commit": "8b88ba2eaac6f3f6171013ac708d978b178c7721",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}
