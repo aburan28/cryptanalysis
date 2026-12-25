@@ -281,6 +281,7 @@ pub mod prime_split_graph_replay;
 pub use prime_field_auxiliary_ic as prime_auxiliary_index_calculus;
 pub mod quantum_estimator;
 pub mod quantum_coordinate;
+pub mod relation_local_decoder;
 pub mod quartic_parity;
 pub mod quartic_symmetry;
 pub mod quartic_order;
