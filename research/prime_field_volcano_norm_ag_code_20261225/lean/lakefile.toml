@@ -1,5 +1,0 @@
-name = "volcano-norm-ag-code"
-defaultTargets = ["VolcanoNormAgCode"]
-
-[[lean_lib]]
-name = "VolcanoNormAgCode"
