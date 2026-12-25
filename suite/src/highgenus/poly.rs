@@ -728,6 +728,78 @@ impl Poly {
         true
     }
 
+    /// Exact staged smoothness test (`G8-R`): returns the exact same boolean as
+    /// [`Self::is_smooth`], but avoids full Yun squarefree decomposition on
+    /// squarefree inputs (`gcd(u, u') == 1`), uses the single Frobenius check
+    /// `x^q == x (mod u)` for `bound == 1`, and rejects immediately after stage
+    /// `d` whenever the remaining factor satisfies `bound < rem_deg < 2*(d+1)`
+    /// (which forces irreducibility of degree `rem_deg > bound`).
+    pub fn is_smooth_staged(&self, bound: usize, f: &Fp) -> bool {
+        if self.is_zero() {
+            return false;
+        }
+        if self.is_constant() {
+            return true;
+        }
+        if bound == 0 {
+            return false;
+        }
+        if self.degree().unwrap_or(0) <= bound {
+            return true;
+        }
+        let m = self.monic(f);
+        let deriv = m.derivative(f);
+        if !deriv.is_zero() && m.gcd(&deriv, f).is_one() {
+            return m.ddf_staged_smooth(bound, f);
+        }
+        for (w, _) in self.squarefree_decomposition(f) {
+            if w.deg() <= bound as isize {
+                continue;
+            }
+            if !w.ddf_staged_smooth(bound, f) {
+                return false;
+            }
+        }
+        true
+    }
+
+    /// Staged distinct-degree smoothness check for a monic squarefree
+    /// polynomial `self`.
+    fn ddf_staged_smooth(&self, bound: usize, f: &Fp) -> bool {
+        if self.deg() <= bound as isize {
+            return true;
+        }
+        if bound == 1 {
+            return Poly::x().frobenius_mod(self, f) == Poly::x();
+        }
+        let mut g = self.clone();
+        let mut h = Poly::x();
+        let x = Poly::x();
+        for d in 1..=bound {
+            let g_deg = g.deg() as usize;
+            if g_deg <= bound {
+                return true;
+            }
+            if g_deg < 2 * d {
+                return false;
+            }
+            h = h.frobenius_mod(&g, f);
+            let fac = h.sub(&x, f).gcd(&g, f);
+            if !fac.is_constant() {
+                g = g.quo(&fac, f);
+                h = h.rem(&g, f);
+            }
+            let rem_deg = g.deg() as usize;
+            if rem_deg <= bound {
+                return true;
+            }
+            if rem_deg < 2 * (d + 1) {
+                return false;
+            }
+        }
+        g.deg() <= bound as isize
+    }
+
     /// A cheaper equivalent of `self.is_smooth(1, f)` for a polynomial of
     /// degree `<= 3` over an odd prime field `F_p` with `p >= 5`, or `None`
     /// when this fast path does not apply (the caller then uses the generic
@@ -1498,6 +1570,77 @@ mod tests {
                 got.sort_by(|a, b| a.c.cmp(&b.c));
                 facs.sort_by(|a, b| a.c.cmp(&b.c));
                 assert_eq!(got, facs, "p={p} d={d}");
+            }
+        }
+    }
+
+    #[test]
+    fn is_smooth_staged_matches_is_smooth_exhaustively() {
+        let mut rng = StdRng::seed_from_u64(808);
+        // Zero and constants across fields.
+        for f in [
+            field(2),
+            field(3),
+            field(5),
+            field(17),
+            Fp::new_ext(&BigUint::from(2u32), 3).unwrap(),
+            Fp::new_ext(&BigUint::from(3u32), 2).unwrap(),
+        ] {
+            for b in 0..=4 {
+                assert_eq!(Poly::zero().is_smooth_staged(b, &f), Poly::zero().is_smooth(b, &f));
+                assert_eq!(Poly::one().is_smooth_staged(b, &f), Poly::one().is_smooth(b, &f));
+            }
+        }
+        // Exhaustive over all monic polynomials of degree 1..=6 over F_2 and F_3.
+        for &p in &[2u64, 3u64] {
+            let f = field(p);
+            for deg in 1..=6usize {
+                let total = p.pow(deg as u32);
+                for mask in 0..total {
+                    let mut c = Vec::with_capacity(deg + 1);
+                    let mut x = mask;
+                    for _ in 0..deg {
+                        c.push(f.element(x % p));
+                        x /= p;
+                    }
+                    c.push(Fe::ONE);
+                    let poly = Poly { c };
+                    for b in 0..=4 {
+                        assert_eq!(
+                            poly.is_smooth_staged(b, &f),
+                            poly.is_smooth(b, &f),
+                            "p={p} deg={deg} b={b} poly={poly:?}"
+                        );
+                    }
+                }
+            }
+        }
+        // Random (including non-squarefree) polynomials of degree 1..=9 over prime & extension fields.
+        for f in [
+            field(5),
+            field(17),
+            Fp::new_ext(&BigUint::from(2u32), 3).unwrap(),
+            Fp::new_ext(&BigUint::from(3u32), 2).unwrap(),
+        ] {
+            for deg in 1..=9usize {
+                for trial in 0..40 {
+                    let poly = if trial % 4 == 0 && deg >= 3 {
+                        // Force repeated factor (non-squarefree).
+                        let base = Poly::random_monic(deg / 2, &f, &mut rng);
+                        let rem = Poly::random_monic(deg - 2 * (deg / 2), &f, &mut rng);
+                        base.sqr(&f).mul(&rem, &f)
+                    } else {
+                        Poly::random_monic(deg, &f, &mut rng)
+                    };
+                    for b in 1..=5 {
+                        assert_eq!(
+                            poly.is_smooth_staged(b, &f),
+                            poly.is_smooth(b, &f),
+                            "field={} deg={deg} b={b}",
+                            f.name()
+                        );
+                    }
+                }
             }
         }
     }

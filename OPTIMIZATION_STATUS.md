@@ -523,6 +523,69 @@ work vectorises eight lanes at a time; algorithm, answer, S and verified
 replay unchanged). Ratchet: the in-memory IC pipeline is ~96.4% fewer
 instructions per run than increment 2 at the profiled size.
 
+## Increment 13 (2026-12-20): grow-only scan scratch sizing — stop the per-block refills (PR #3113, stacked on increment 11 / PR #3109)
+
+**Question:** the inc11 verification profile (`perf record -e instructions`,
+degree-23 workload, 10,678 samples) put `__memset_avx512_unaligned_erms` at
+5.1% self with `Simd512::add_many_lazy_soa` among the callers: the per-block
+`clear() + resize()` refills of the four scratch vectors (`qx`, `qy`, `dens`,
+`acc`) — ~8 KB per 256-point block.
+
+**Change:** size the scratch once (grow-only `resize` when short) and stop
+refilling per block. The extraction overwrites every real lane of `qx`, `qy`
+and `dens`; the kernel overwrites all of `acc` before anything reads it. The
+one padding value that must stay meaningful is `dens` — the kernel's
+Montgomery product needs every lane nonzero (a stale zero lane would poison
+every inversion) — so the lanes past the current block are pinned to 1 after
+extraction (at most a few stores). Stale `qx`/`qy` padding feeds only
+discarded garbage lanes (field ops, no division, no traps). The scalar
+fallback rebuilds `dens` itself, so the degenerate-block and
+`KIC_SCAN_SIMD=0` paths are unaffected.
+
+**Measured (degree 23, same toolchain; baseline = the increment-11 binary
+`79be7152dd3d7328`; candidate `f512a9042ad73840`; 3 interleaved pairs):**
+
+| arm | instructions (r1/r2/r3) | median | S | verified |
+|---|---|---|---|---|
+| increment 11 | 277.34M / 277.66M / 277.38M | 277.38M | 1118.80 | true |
+| **increment 13 (+ grow-only scratch)** | 275.88M / 276.00M / 275.98M | 275.98M | 1118.80 | true |
+| **reduction** | | **−0.50%** | unchanged | |
+
+Degree 13: 49.58M → 49.12M median (**−0.93%**), S unchanged (147.64).
+Recovered scalar 3473003 identical in every run of both arms; the
+`KIC_SCAN_SIMD=0` scalar control still recovers the log (verified=true,
+S=1.119e3, same block/lane counters). Cumulative from increment 2:
+~7.68B → ~276M ≈ 96.4%.
+
+**Profile insight (recorded so the next session does not re-chase it):** the
+5.1% memset share was over-attributed to the scratch path. The actual fill
+traffic is 9,299 blocks × ~8 KB ≈ 76 MB per degree-23 run ≈ 0.5% of
+instructions — what this increment removes. The remaining memset is malloc/
+calloc zero-fresh-allocation traffic in the relation-storage path
+(`collect_and_solve_with` closure → `calloc` → `_int_malloc` → memset), a
+separate lever in `ic_boundary.rs` (the increment-12 area).
+
+**Correctness:** the change only removes writes whose values are overwritten
+before any read (real lanes by the extraction, all of `acc` by the kernel),
+plus the one nonzero requirement on the `dens` padding, which is restored by
+the pin. Grow-only sizing keeps the whole-vector invariant the raw-pointer
+extraction relies on, and `dens` is never longer than `qx`/`qy` (the scalar
+fallback only shortens `dens`), so the kernel's group count stays in bounds.
+5 binary_subtract + 3 ic_run + 156 ic_framework + 39 cli::tools::ic tests
+pass (one ic_framework test flaked once on the first run and did not
+reproduce in three subsequent runs); clippy-neutral.
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `Simd512::add_many_lazy_soa`:
+  grow-only scratch sizing; per-block `dens[n..].fill(1)` padding pin
+  replaces the four `clear()+resize` refills.
+
+**Class:** engineering (instructions fell 0.5% at the profiled size and 0.9%
+at degree 13; the algorithm, answer, S and verified replay are unchanged;
+~76 MB of per-run memset traffic and the resize bookkeeping are gone). The
+gain is small but deterministic (arm spreads <0.12%) and zero-risk; the
+larger memset pool it exposed (malloc zeroing in relation storage) is the
+next measurement target.
 ## Increment 14 (2026-12-20): sparse relation insertion in the LA path (PR #3115, stacked on increment 11 / PR #3109)
 
 **Question:** after increment 11, what does the relation-linear-algebra insertion

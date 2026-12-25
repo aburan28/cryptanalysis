@@ -116,11 +116,13 @@ jobs:
             experiments/volcano-ic/{tau.sage,run.sage,ic.sage} experiments/volcano-ic/rho-arm-20261014/{rho_frob.py,protocol.json,results/arms.jsonl,results/runtime-info.json} \
             | tee "$N19_RECEIPT_DIR/frozen.sha256"
 
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUSTUP_TOOLCHAIN }}
       - name: Install the pinned toolchain, test and build the native solve
         shell: bash
         run: |
           set -euo pipefail
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustc --version | tee "$N19_RECEIPT_DIR/rustc.txt"
           (cd "$EXPERIMENT/native" && cargo test --release --locked 2>&1 | tee "$N19_RECEIPT_DIR/cargo-test.txt")
           (cd "$EXPERIMENT/native" && cargo build --release --locked)
@@ -163,4 +165,4 @@ jobs:
           name: n19-native-tau6-v2-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n19native
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7

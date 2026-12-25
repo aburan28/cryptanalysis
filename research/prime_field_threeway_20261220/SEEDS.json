@@ -1,0 +1,18 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "THREEWAY-20261220",
+  "root_seed": 2026122003,
+  "primes": [
+    {"p": 100003, "num_curves": 4},
+    {"p": 131071, "num_curves": 3},
+    {"p": 262147, "num_curves": 3}
+  ],
+  "curve_family": "y^2 = x^3 + 3x + b",
+  "curve_selection_rule": "Smallest b >= 1 with 4*a^3 + 27*b^2 != 0 (mod p), j != 0, 1728, prime order n verified by BSGS in Hasse interval, and n != p.",
+  "split_graph_degree_d": 6,
+  "factor_base_size_b": 12,
+  "arity_m": 4,
+  "targets_per_curve": 10,
+  "rho_partitions": 20,
+  "embedding_degree_max_k": 6
+}

@@ -52,6 +52,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: boolean-protocol-smoke
           path: /tmp/groebner-smoke
   m5gb-bridge:
@@ -129,6 +130,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: julia-adapter-environment
           path: .ci-julia/*toml
   polybori-adapter:

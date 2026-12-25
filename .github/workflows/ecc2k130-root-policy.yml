@@ -1,12 +1,12 @@
 name: ECC2K-130 root policy
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
       - 'ecc2k130/runner/include/collective_inverse.cuh'
       - 'ecc2k130/runner/include/collective_root_policy.h'
       - 'ecc2k130/runner/research/table-walk-small-blocks-20261005/**'
-      - '.github/workflows/ecc2k130-root-policy.yml'
   push:
     branches: [main]
     paths:
@@ -16,6 +16,13 @@ on:
       - '.github/workflows/ecc2k130-root-policy.yml'
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   portable-root-policy:
     runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}

@@ -8,7 +8,6 @@ on:
       - 'tools/lean/transfer-audit/**'
       - 'suite/src/binary_ecc/**'
       - 'tools/lean/AuditAxioms.lean'
-      - '.github/workflows/transfer-audit.yml'
   push:
     branches: [main]
     paths:
@@ -21,6 +20,13 @@ on:
 
 permissions:
   contents: read
+
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   certificates:
@@ -36,9 +42,12 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.ARTIFACTS_AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: ${{ vars.ARTIFACTS_AWS_REGION || 'us-east-2' }}
         run: python3 tools/artifacts/artifacts.py pull tools/transfer-audit
-      - name: Install stable Rust with formatting and lint tools
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt,clippy
+      - name: Pin RUSTUP_TOOLCHAIN for later steps
         run: |
-          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
           echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
       - name: Install pinned Lean
         run: |

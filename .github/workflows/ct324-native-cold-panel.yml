@@ -1,19 +1,28 @@
 name: CT324 matched native cold rho-BSGS panel
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct324_cold_panel.py"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct324_prime31_batched_rho.rs"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/ct324_batch_inverse.rs"
       - "experiments/chained-transfer-public-target/norm-point-reuse-01/CT324_MATCHED_COLD_PANEL_PROTOCOL.md"
-      - ".github/workflows/ct324-native-cold-panel.yml"
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   panel:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 6
     steps:
+      # wrx90 has no preinstalled Rust (hosted images did); install it first.
+      - uses: dtolnay/rust-toolchain@stable
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -50,4 +59,4 @@ jobs:
         with:
           name: ct324-public-raw-panel
           path: /tmp/ct324-panel.json
-          retention-days: 30
+          retention-days: 7
