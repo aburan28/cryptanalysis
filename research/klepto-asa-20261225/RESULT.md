@@ -138,6 +138,9 @@ observation to include the exact response bytes and any auxiliary field;
 add trial count or timing
 only when the stated game exposes them. For any projection `pi` of that
 observation, `TV(full honest, full subverted) >= TV(pi honest, pi subverted)`.
+Below, an event's rate gap is `Delta=P[event|subverted]-P[event|honest]`.
+With equally likely hidden arms, guessing advantage over `1/2` is
+`|Delta|/2`, while TV uses `|Delta|`.
 Thus a small `r`-marginal difference cannot certify full-output stealth
 `[pcc:unverified]`.
 
@@ -148,7 +151,8 @@ only a signature, a one-query syntax/length test would distinguish perfectly.
 If a host protocol already has an auxiliary point field, its *honest cover
 law* must be fixed instead. Under the frozen uniform-representative cover,
 the raw X25519 Elligator arm's subgroup detector scored `512/512` against
-`62/512` for cover, an observed advantage of `0.8789` on those samples.
+`62/512` for cover, an observed event-rate gap of `0.8789` and equal-prior
+guessing advantage `0.43945` on those samples.
 Torsion mixing removed this one observed detector, not the obligation to
 compare the full auxiliary-field law `[pcc:unverified]`.
 
@@ -164,7 +168,8 @@ augmented host where honest cover `E` is fresh on each call, but the
 subverted signer caches one `E` across calls, fork a snapshot after the cache
 is populated and compare the next two `E` outputs. Equality has probability
 one in the cached arm and `kappa_E=sum_e Pr[E=e]^2` in the fresh-cover arm,
-giving detector advantage `1-kappa_E`. If both arms cache `E` in the saved
+giving event-rate gap `1-kappa_E` and guessing advantage
+`(1-kappa_E)/2`. If both arms cache `E` in the saved
 state, this particular test has no advantage. The lifecycle and cover law
 must therefore be part of any reset claim `[pcc:unverified]`.
 
@@ -173,7 +178,9 @@ clones the subverted candidate generator and selector state, two forks asked
 to sign the same message return the same low-S signature. Against an honest
 reference with *fresh external* uniform valid nonces on each fork, an equal
 signature occurs with probability at most the equal-`r` probability
-`4/(n-9)`, so this equality test has advantage at least `1-4/(n-9)` on the
+`4/(n-9)`, so this equality test has event-rate gap at least
+`1-4/(n-9)` and guessing advantage at least
+`(1-4/(n-9))/2` on the
 tested curves. If the honest reference also clones a deterministic DRBG,
 the same test may have no differential advantage. A reset experiment must
 state which randomness is inside the snapshot `[pcc:unverified]`.
@@ -428,8 +435,9 @@ knows `d` and the embedded `A`, so they compute the same `K` and check the
 predicate on any returned signature. In the ideal independent random-function
 game, the candidate passes with probability one; one honest randomized
 signature passes with probability `u=2^-b`, even when its `r` law is
-nonuniform. The one-query detector therefore has exact advantage `1-u`:
-`1/2`, `3/4`, or `15/16` for `b=1,2,4`. This is a scoped failure of
+nonuniform. The one-query detector therefore has event-rate gap `1-u`
+and guessing advantage `(1-u)/2`: `1/4`, `3/8`, or `15/32` for
+`b=1,2,4`. This is a scoped failure of
 [Young–Yung regular SETUP's owner indistinguishability](https://cryptome.org/2013/09/klepto-crypto.pdf#page=3)
 and the owner-known-key type-1 ASA game, not an impossibility theorem for
 all signature-only constructions. It may be considered only under a weaker
@@ -462,7 +470,8 @@ message hash `z_1`, the owner who knows `d` computes
 recovers `K`. If a later signature is selected by the same known-key row
 predicate `F_K(r)=L_d(r)`, the owner checks it with one query. In the ideal
 independent random-function game, this two-signature detector again has
-advantage `1-2^-b`, or `3/4` at two bits per selected signature. The actual
+event-rate gap `1-2^-b` and guessing advantage `(1-2^-b)/2`, or `3/8`
+at two bits per selected signature. The actual
 fixed-HMAC advantage has not been measured. Young–Yung explicitly require
 that their strong DH device **not output its chosen exponents**; ECDSA
 reveals the signing nonce to its owner once `d` and the signature are known.
@@ -471,6 +480,19 @@ row-selector bootstrap, not all ECDSA kleptographic designs. FactorDB
 returned `P` for secp256k1 field [fid 1100000000625901502](https://factordb.com/index.php?id=1100000000625901502)
 and subgroup order [fid 1100000000497304883](https://factordb.com/index.php?id=1100000000497304883),
 fetched 2026-12-25T17:13:31Z–17:13:32Z. ([Young–Yung, Section 3.3](https://cryptome.org/2013/09/klepto-crypto.pdf#page=8))
+`[pcc:unverified]`.
+
+The reconstruction extends to any fixed collection of earlier signatures
+under the same known `d`: for each `(z_j,r_j,s_j)`, compute
+`k_hat_j=(z_j+r_j*d)/s_j mod n`. Every shared key built only from public
+inputs and the x-coordinates `x([k_j]A)` is then exactly owner-computable,
+because `k_hat_j=+/-k_j` and elliptic-curve negation preserves x. A scheme
+using full signed points may leave one sign choice per normalized signature;
+this argument alone does not prove that every such scheme is detectable.
+An independent hidden scalar `e` escapes this reconstruction, but its
+public point still needs an honest-format transport before the holder can
+use it. This is a scoped algebraic obstruction to nonce-derived x-only
+escrow, not a general impossibility result for signature ASAs
 `[pcc:unverified]`.
 
 | Frozen arm | Valid signatures | Candidates | Rank | Reverse + 10 erasures | Wrong master |
