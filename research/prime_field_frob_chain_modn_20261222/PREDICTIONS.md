@@ -1,0 +1,10 @@
+# PREDICTIONS: FROBENIUS-CHAIN-MOD-N-20261222
+
+Frozen prior to running the full 240-instance benchmark suite. Every quantitative claim below is `[pcc:unverified]` until measured.
+
+- **P1 (Exact bijection):** All 3 arms (`frob_chain_mod_n`, `flat_sym_poly`, `point_level_chain`) achieve 100% (240/240 each, 720/720 total) exact SAT/UNSAT agreement with the exhaustive multiset ground truth across $p \in \{65537, 131713\}$, $m \in \{2, 3\}$, $k \in \{3, 4, 5\}$. `[pcc:unverified]`
+- **P2 (vs `point_level_chain`):** `frob_chain_mod_n` achieves strictly fewer F4 matrix columns than `point_level_chain` at $m = 3, k \in \{3, 4, 5\}$ (by more than $2\times$ at $k = 5, m = 3$) because symmetric quotienting eliminates the $m!$ permutation redundancy of individual roots $x_i$. `[pcc:unverified]`
+- **P3 ($D_{\mathrm{wall}}$ vs `flat_sym_poly`):** `frob_chain_mod_n` maintains bounded/slow-growing $D_{\mathrm{wall}}$ as $k$ increases ($k = 3 \to 5$), whereas `flat_sym_poly` exhibits $D_{\mathrm{wall}}$ growing roughly with $2^k$. `[pcc:unverified]`
+- **P4 (Falsifier outcome vs `flat_sym_poly`):** Because `flat_sym_poly` operates strictly in the $m$-variable ring $\mathbb{F}_p[e_1, \dots, e_m]$ (effectively $m - 1$ variables after eliminating $e_1 = t$) while `frob_chain_mod_n` adds $m(k-2)$ auxiliary variables (for $m=3$), `frob_chain_mod_n` is predicted to **FAIL** the `< 0.50x max_f4_cols` criterion at $m = 3, k = 5$ against `flat_sym_poly`, and therefore **falsify** the claim that Frobenius-chain-mod-$N$ strictly beats flat symmetric membership in F4 matrix width. `[pcc:unverified]`
+- **P5 (SAT vs UNSAT):** Both SAT and UNSAT instances within each $(p, m, k)$ cell show the same qualitative ordering of arms in `max_f4_cols` and `d_wall`, with minor variation across target values and primes. `[pcc:unverified]`
+- **P6 (Prime invariance):** Results at $p = 65537$ and $p = 131713$ have essentially identical F4 dimensions (`max_f4_cols`, `d_wall`) because both primes satisfy $32 \mid (p-1)$ and avoid small-characteristic coincidences. `[pcc:unverified]`

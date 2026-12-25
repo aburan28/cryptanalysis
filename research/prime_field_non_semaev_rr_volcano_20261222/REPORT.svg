@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="370" viewBox="0 0 820 370">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="410" y="22" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">NON-SEMAEV-RR-VOLCANO-20261222: Cold Blind DLP Charged Operations (ops30, log10 scale)</text>
+<text x="410" y="37" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1,456/1,456 blind solves verified [x]G == Q across 16-22b (Stream A + A') | Falsifier NOT triggered [pcc:unverified]</text>
+<text x="213.0" y="53" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#1e3a8a">Arm Family A: Generic L(d*O) RR Padé vs m=5 &amp; Rho</text>
+<line x1="58" y1="267.3" x2="368" y2="267.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="270.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^4</text>
+<line x1="58" y1="220.2" x2="368" y2="220.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="223.2" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^5</text>
+<line x1="58" y1="173.1" x2="368" y2="173.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="176.1" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^6</text>
+<line x1="58" y1="126.0" x2="368" y2="126.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="129.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^7</text>
+<line x1="58" y1="78.8" x2="368" y2="78.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52" y="81.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^8</text>
+<line x1="58.0" y1="60" x2="58.0" y2="305" stroke="#f1f5f9" stroke-width="1"/>
+<text x="58.0" y="319" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">16b</text>
+<line x1="161.3" y1="60" x2="161.3" y2="305" stroke="#f1f5f9" stroke-width="1"/>
+<text x="161.3" y="319" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">18b</text>
+<line x1="264.7" y1="60" x2="264.7" y2="305" stroke="#f1f5f9" stroke-width="1"/>
+<text x="264.7" y="319" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">20b</text>
+<line x1="368.0" y1="60" x2="368.0" y2="305" stroke="#f1f5f9" stroke-width="1"/>
+<text x="368.0" y="319" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">22b</text>
+<rect x="58" y="60" width="310" height="245" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M58.0,153.1 L161.3,129.7 L264.7,100.1 L368.0,75.4" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="58.0" cy="153.1" r="3" fill="#7c3aed"/>
+<circle cx="161.3" cy="129.7" r="3" fill="#7c3aed"/>
+<circle cx="264.7" cy="100.1" r="3" fill="#7c3aed"/>
+<circle cx="368.0" cy="75.4" r="3" fill="#7c3aed"/>
+<line x1="58" y1="335" x2="72" y2="335" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="76" y="338" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">RR L(8O) m0=2</text>
+<path d="M58.0,164.4 L161.3,147.1 L264.7,110.4 L368.0,94.3" fill="none" stroke="#db2777" stroke-width="2"/>
+<circle cx="58.0" cy="164.4" r="3" fill="#db2777"/>
+<circle cx="161.3" cy="147.1" r="3" fill="#db2777"/>
+<circle cx="264.7" cy="110.4" r="3" fill="#db2777"/>
+<circle cx="368.0" cy="94.3" r="3" fill="#db2777"/>
+<line x1="214" y1="335" x2="228" y2="335" stroke="#db2777" stroke-width="2.2"/>
+<text x="232" y="338" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">RR L(6O) m0=2</text>
+<path d="M58.0,184.6 L161.3,161.1 L264.7,132.0 L368.0,103.6" fill="none" stroke="#dc2626" stroke-width="2"/>
+<circle cx="58.0" cy="184.6" r="3" fill="#dc2626"/>
+<circle cx="161.3" cy="161.1" r="3" fill="#dc2626"/>
+<circle cx="264.7" cy="132.0" r="3" fill="#dc2626"/>
+<circle cx="368.0" cy="103.6" r="3" fill="#dc2626"/>
+<line x1="58" y1="349" x2="72" y2="349" stroke="#dc2626" stroke-width="2.2"/>
+<text x="76" y="352" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">RR L(4O) m0=2</text>
+<path d="M58.0,174.6 L161.3,155.4 L264.7,129.2 L368.0,119.2" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="58.0" cy="174.6" r="3" fill="#ea580c"/>
+<circle cx="161.3" cy="155.4" r="3" fill="#ea580c"/>
+<circle cx="264.7" cy="129.2" r="3" fill="#ea580c"/>
+<circle cx="368.0" cy="119.2" r="3" fill="#ea580c"/>
+<line x1="214" y1="349" x2="228" y2="349" stroke="#ea580c" stroke-width="2.2"/>
+<text x="232" y="352" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">RR L(4O) m0=1</text>
+<path d="M58.0,232.0 L161.3,210.3 L264.7,198.0 L368.0,183.3" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="58.0" cy="232.0" r="3" fill="#2563eb"/>
+<circle cx="161.3" cy="210.3" r="3" fill="#2563eb"/>
+<circle cx="264.7" cy="198.0" r="3" fill="#2563eb"/>
+<circle cx="368.0" cy="183.3" r="3" fill="#2563eb"/>
+<line x1="58" y1="363" x2="72" y2="363" stroke="#2563eb" stroke-width="2.2"/>
+<text x="76" y="366" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">Semaev m=5 (3+2)</text>
+<path d="M58.0,289.6 L161.3,285.2 L264.7,261.1 L368.0,250.8" fill="none" stroke="#16a34a" stroke-width="2"/>
+<circle cx="58.0" cy="289.6" r="3" fill="#16a34a"/>
+<circle cx="161.3" cy="285.2" r="3" fill="#16a34a"/>
+<circle cx="264.7" cy="261.1" r="3" fill="#16a34a"/>
+<circle cx="368.0" cy="250.8" r="3" fill="#16a34a"/>
+<line x1="214" y1="363" x2="228" y2="363" stroke="#16a34a" stroke-width="2.2"/>
+<text x="232" y="366" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">Pollard rho (W=16)</text>
+<text x="607.0" y="53" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#1e3a8a">Arm Family B: D=11 (deg φ=3, h=1) Volcano Curves</text>
+<line x1="452" y1="267.3" x2="762" y2="267.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="446" y="270.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^4</text>
+<line x1="452" y1="220.2" x2="762" y2="220.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="446" y="223.2" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^5</text>
+<line x1="452" y1="173.1" x2="762" y2="173.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="446" y="176.1" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^6</text>
+<line x1="452" y1="126.0" x2="762" y2="126.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="446" y="129.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^7</text>
+<line x1="452" y1="78.8" x2="762" y2="78.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="446" y="81.8" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">10^8</text>
+<line x1="452.0" y1="60" x2="452.0" y2="305" stroke="#f1f5f9" stroke-width="1"/>
+<text x="452.0" y="319" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">16b</text>
+<line x1="555.3" y1="60" x2="555.3" y2="305" stroke="#f1f5f9" stroke-width="1"/>
+<text x="555.3" y="319" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">18b</text>
+<line x1="658.7" y1="60" x2="658.7" y2="305" stroke="#f1f5f9" stroke-width="1"/>
+<text x="658.7" y="319" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">20b</text>
+<line x1="762.0" y1="60" x2="762.0" y2="305" stroke="#f1f5f9" stroke-width="1"/>
+<text x="762.0" y="319" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">22b</text>
+<rect x="452" y="60" width="310" height="245" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M452.0,189.3 L555.3,156.2 L658.7,131.4 L762.0,106.9" fill="none" stroke="#ef4444" stroke-width="2"/>
+<circle cx="452.0" cy="189.3" r="3" fill="#ef4444"/>
+<circle cx="555.3" cy="156.2" r="3" fill="#ef4444"/>
+<circle cx="658.7" cy="131.4" r="3" fill="#ef4444"/>
+<circle cx="762.0" cy="106.9" r="3" fill="#ef4444"/>
+<line x1="452" y1="335" x2="466" y2="335" stroke="#ef4444" stroke-width="2.2"/>
+<text x="470" y="338" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">RR Unfolded (|B| cols)</text>
+<path d="M452.0,193.2 L555.3,165.5 L658.7,134.6 L762.0,114.5" fill="none" stroke="#0284c7" stroke-width="2"/>
+<circle cx="452.0" cy="193.2" r="3" fill="#0284c7"/>
+<circle cx="555.3" cy="165.5" r="3" fill="#0284c7"/>
+<circle cx="658.7" cy="134.6" r="3" fill="#0284c7"/>
+<circle cx="762.0" cy="114.5" r="3" fill="#0284c7"/>
+<line x1="610" y1="335" x2="624" y2="335" stroke="#0284c7" stroke-width="2.2"/>
+<text x="628" y="338" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">RR φ_11-Folded (|B|/2)</text>
+<path d="M452.0,251.2 L555.3,246.0 L658.7,239.3 L762.0,229.9" fill="none" stroke="#d97706" stroke-width="2"/>
+<circle cx="452.0" cy="251.2" r="3" fill="#d97706"/>
+<circle cx="555.3" cy="246.0" r="3" fill="#d97706"/>
+<circle cx="658.7" cy="239.3" r="3" fill="#d97706"/>
+<circle cx="762.0" cy="229.9" r="3" fill="#d97706"/>
+<line x1="452" y1="349" x2="466" y2="349" stroke="#d97706" stroke-width="2.2"/>
+<text x="470" y="352" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">GLV-2D Z[λ] Kangaroo</text>
+<path d="M452.0,279.9 L555.3,265.6 L658.7,247.7 L762.0,232.5" fill="none" stroke="#9333ea" stroke-width="2"/>
+<circle cx="452.0" cy="279.9" r="3" fill="#9333ea"/>
+<circle cx="555.3" cy="265.6" r="3" fill="#9333ea"/>
+<circle cx="658.7" cy="247.7" r="3" fill="#9333ea"/>
+<circle cx="762.0" cy="232.5" r="3" fill="#9333ea"/>
+<line x1="610" y1="349" x2="624" y2="349" stroke="#9333ea" stroke-width="2.2"/>
+<text x="628" y="352" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">Volcano Twin-DP Rho</text>
+<path d="M452.0,290.7 L555.3,277.9 L658.7,264.5 L762.0,249.3" fill="none" stroke="#16a34a" stroke-width="2"/>
+<circle cx="452.0" cy="290.7" r="3" fill="#16a34a"/>
+<circle cx="555.3" cy="277.9" r="3" fill="#16a34a"/>
+<circle cx="658.7" cy="264.5" r="3" fill="#16a34a"/>
+<circle cx="762.0" cy="249.3" r="3" fill="#16a34a"/>
+<line x1="452" y1="363" x2="466" y2="363" stroke="#16a34a" stroke-width="2.2"/>
+<text x="470" y="366" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e293b">Pollard rho (W=16)</text>
+</svg>
