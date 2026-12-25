@@ -1827,6 +1827,40 @@ swaps, special curves, or anchors generated outside the
 base. Genus five has codimension zero here and remains a
 specific pencil-guided lead. [pcc:unverified]
 
+There is an explicit **genus-five pair-to-pencil primitive**
+for that remaining lead. Work in odd characteristic on a
+generic non-trigonal canonical genus-five curve
+`C subset P^4` cut out by three independent quadrics
+with symmetric matrices `M_0,M_1,M_2`. For distinct
+rational points `P,Q in C`, a quadric
+`M(lambda)=sum_i lambda_i*M_i` contains the whole line
+`ell=<P,Q>` precisely when
+`P^T*M(lambda)*Q=0`: the pure `P` and `Q` terms
+already vanish. This single linear condition cuts a line
+in the net `P^2` of quadrics. Restrict the determinant
+`det M(lambda)`, a plane quintic, to that line. Factoring
+the resulting degree-five polynomial finds all rational
+rank-four singular quadrics in this pencil, excluding
+degenerate boundary cases. [pcc:unverified]
+
+For each such quadric with vertex `V` away from `ell`,
+the plane `Pi=<P,Q,V>` lies on the quadric. Its
+intersection with the other two defining quadrics is a
+degree-four scheme on `C` containing `P+Q`; factoring
+the residual degree-two scheme gives `R+S` when it splits.
+Planes in the same ruling give a degree-four pencil, so
+`P+Q+R+S` is one of its fibers. All matrix operations,
+degree-five factorization, plane restriction and
+degree-two factorization cost `poly(log p)` for a supplied
+pair on this fixed-genus model. This constructs at most
+five candidate singular quadrics per pair, not a target
+representation or a relation cycle. A useful algorithm
+still needs a positive-density rational/split output
+analysis and a target-aware way to reuse the residual
+points or pencil classes across `p^o(1)` calls; the
+fresh-column rank budget applies to private outputs.
+[pcc:unverified]
+
 Two standard AG-code/subset-sum searches do not exploit that defect
 enough. First, choose `n=m-g` sampled positions uniformly and solve
 for a section vanishing there. On the unique-witness event, this
@@ -3600,6 +3634,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Non-hyperelliptic near-witness Schur-square defect at `t=k-2` | None | Canonical multiplication surjectivity, two-point principal-parts dimension, generic degree-`2g` normal generation, and a fast prefix locator |
 | Degree-two residual swap threshold across genera two through seven | None | Pencil extraction from equivalent degree-`t+2` divisors, generic gonality values, plane-quartic canonical lines, genus-four quadric rulings, and residual-divisor update identity |
 | Minimal-gonality pencil incidence screen in generic genera six and seven | None | Brill--Noether dimension, bounded-complexity point count, and random-base tuple union bound |
+| Genus-five pair-to-tetragonal-pencil quintic primitive | None | Canonical complete-intersection model, singular-quadric/ruling geometry, residual scheme factorization, rational-output density, and relation-cycle construction |
 | Growing-degree completed-fiber supply and branch-versus-subset tradeoff | None | Uniform character/Cauchy estimate with growing degree, effective fiber sampling/factoring, and a joint solver across slot choices |
 | Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
 | Nonnegative factorial-tilt sampler screen | None | Universal moments, monotone ratio, Riemann--Roch lower bound, and operational section sampling |
