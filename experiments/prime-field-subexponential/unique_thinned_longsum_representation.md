@@ -1579,8 +1579,9 @@ target representation containing `C` exists exactly when
 `z + max_bucket_size >= m-(n-1)=g+1`,
 
 where the maximum over no nonzero-row buckets is zero. When
-`z>=g+1`, any nonzero pencil section already supplies the
-required sampled zeros. The equivalence uses the fact that a
+`z>=g+1`, any nonzero pencil section would already supply the
+required sampled zeros (the gonality bound below in fact excludes
+this case). The equivalence uses the fact that a
 nonzero section of degree `m` cannot have more than `m`
 distinct zeros.
 
@@ -1597,6 +1598,27 @@ over these projective-row collisions is a distinct target-conditioned
 lead; no `p^o(1)` algorithm for that search is known.
 [pcc:unverified]
 
+The **base-divisor/gonality refinement** makes the bucket test
+more precise. Regard `V_C` as a pencil in the degree-`g+1` line
+bundle `L(-C)` and let `B_C` be its geometric common zero divisor,
+of degree `b`. Removing `B_C` gives a basepoint-free pencil and
+a map `C_curve -> P^1` of degree `d=g+1-b`. If the curve has
+geometric gonality `gamma`, then `d>=gamma`. The `z` sampled zero
+rows account for at most `b` common base points, and a nonzero
+row bucket contains at most `d` distinct sampled points from one
+fiber. Thus `z+max_bucket_size<=g+1`; equality at a
+representation requires `z=b` and a complete reduced rational
+fiber of size `d` in the sampled base. In particular a winning
+bucket has size at least `gamma`. For an odd-degree hyperelliptic
+curve, the `d=2` map is the hyperelliptic double cover, so its
+fibers are conjugate pairs or ramified double points. A sampled
+base containing at most one point per abscissa cannot contain a
+full reduced degree-two fiber; the `d=2` completion branch is
+absent. This removes one exceptional shortcut, while typical
+prefixes with `b=0` still require a `g+1` bucket. Computing or
+using the base-divisor stratum across all prefixes remains open.
+[pcc:unverified]
+
 For a fixed prefix `C`, the nonzero rows also define a homogeneous
 binary polynomial
 `F_C(U,V)=prod_(i notin C, e_i != 0) (U*s_0(P_i)+V*s_1(P_i))`.
@@ -1611,6 +1633,17 @@ wrong prefix has a bucket of size `g+1` with probability at most
 `binom(K,g+1)/p^g=p^(-g+o(1))` by a union bound. That heuristic
 explains why a generic prefix scan does not improve the exponent;
 it is not a distribution theorem for curve evaluations.
+[pcc:unverified]
+
+For `g=2`, the dimension-two hypothesis is automatic:
+`deg L(-C)=3>2g-2`, so Riemann--Roch gives
+`h^0(L(-C))=2` for every prefix `|C|=m-3`. On an oriented
+hyperelliptic base, the degree-two pencil branch above cannot
+complete, and every successful prefix is detected by a triple
+projective-row bucket in a basepoint-free degree-three pencil.
+This is an exact genus-two oracle formulation, but scanning its
+`binom(K,m-3)=p^(2+o(1))` prefixes is still too expensive;
+cheap per-prefix completion does not improve the exponent.
 [pcc:unverified]
 
 The same heuristic screens a naive **bucket-guided prefix walk**.
@@ -2192,7 +2225,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | --- | --- | --- |
 | Fresh-section disjointness and private-column screen | None | Evaluation probabilities, conditional pair bound, and relation-matrix independence |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
-| Pencil completion and repeated-root test | None | Dimension-two kernel classification, divisor zero bound, and projective-root multiplicity |
+| Pencil completion, gonality refinement, and repeated-root test | None | Dimension-two kernel classification, common-divisor and gonality facts, and projective-root multiplicity |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
