@@ -1,0 +1,11 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "ZS4-PADE-NODE-DEGREE-20261221",
+  "root_seed": 2026122104,
+  "primes": [1009, 4099, 16411],
+  "y_grid": [4, 6, 8, 12, 16, 24, 32],
+  "slope_fit_y_min": 8,
+  "replicates_per_prime": 2,
+  "stability_window": 8,
+  "curve_selection_rule": "SplitMix64 stream seeded from root_seed ^ (p * 0x9E3779B97F4A7C15) ^ rep selects (A0, x0, y0) in (F_p^*)^3 defining B0 = (y0^2 - x0^3 - A0*x0) mod p with 4*A0^3 + 27*B0^2 != 0 (mod p) and ord_{E0}(P0) > 64; rep=0 sets c = (-x0) mod p (section-preserving), rep=1 selects seeded c in F_p^* with (c + x0) % p != 0 (generic pencil); evaluation nodes t_k in V_p subset F_p \\ {0} are permuted deterministically from the cell SplitMix64 stream, with t_base = V_p[0] for shifted-jet series expansion and an independent negative-control stream for shuffled y_k."
+}
