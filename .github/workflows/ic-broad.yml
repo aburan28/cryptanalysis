@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   benchmark:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 360
     steps:
       # wrx90 has no preinstalled Rust (hosted images did); install it first.
@@ -120,6 +120,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: "ic-broad-${{ inputs.suite }}-${{ github.run_id }}"
           path: experiments/ic-bench/broad-out/
           if-no-files-found: warn

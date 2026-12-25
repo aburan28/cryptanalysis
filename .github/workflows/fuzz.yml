@@ -36,7 +36,7 @@ jobs:
   smoke:
     name: build and short fuzz
     if: github.event_name != 'schedule'
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -44,10 +44,10 @@ jobs:
       - name: Install clang and the sanitizer runtimes
         run: |
           set -eux
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends clang
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends clang
           major=$(clang -dumpversion | cut -d. -f1)
-          sudo apt-get install -y --no-install-recommends "libclang-rt-${major}-dev" || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends "libclang-rt-${major}-dev" || true
           clang --version
 
       - name: Configure
@@ -89,7 +89,7 @@ jobs:
           name: fuzz-smoke-artifacts
           path: artifacts/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7
 
   # -------------------------------------------------------------- nightly --
   # One harness per matrix job so a slow target cannot starve the others and
@@ -97,7 +97,7 @@ jobs:
   nightly:
     name: soak ${{ matrix.harness }}
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -115,10 +115,10 @@ jobs:
       - name: Install clang and the sanitizer runtimes
         run: |
           set -eux
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends clang
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends clang
           major=$(clang -dumpversion | cut -d. -f1)
-          sudo apt-get install -y --no-install-recommends "libclang-rt-${major}-dev" || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends "libclang-rt-${major}-dev" || true
 
       - name: Configure and build
         run: |
@@ -146,7 +146,7 @@ jobs:
           name: fuzz-nightly-${{ matrix.harness }}-artifacts
           path: artifacts/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
       - name: Upload the grown corpus
         if: success()

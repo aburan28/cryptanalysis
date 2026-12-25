@@ -19,7 +19,6 @@ on:
     branches: [main]
     paths:
       - "fpga/**"
-      - ".github/workflows/fpga.yml"
   workflow_dispatch:
 
 permissions:
@@ -37,7 +36,7 @@ defaults:
 jobs:
   simulate:
     name: model and testbenches (DIGIT=${{ matrix.digit }})
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -51,8 +50,8 @@ jobs:
 
       - name: Install Icarus Verilog
         run: |
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends iverilog
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends iverilog
 
       - name: Model, vectors, testbenches, host tooling
         # The distinguished-point weight is relaxed from the campaign's 34:
@@ -63,14 +62,14 @@ jobs:
 
   lint:
     name: verilator
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - name: Install verilator
         run: |
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends verilator
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends verilator
       - name: Lint
         # -Wall with no waivers: every warning in this tree has been fixed
         # rather than suppressed, so a new one means new code.
@@ -78,14 +77,14 @@ jobs:
 
   synthesise:
     name: yosys area report
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - name: Install yosys
         run: |
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends yosys
+          sudo apt-get -o DPkg::Lock::Timeout=300 update || true
+          sudo apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends yosys
       - name: Synthesise one core and four
         # Technology-independent synthesis mapped to LUT4s.  This is not a
         # vendor place-and-route: there is no timing and no device here, and
@@ -96,6 +95,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: synth-logs
           path: fpga/build/synth/*.log
           if-no-files-found: ignore

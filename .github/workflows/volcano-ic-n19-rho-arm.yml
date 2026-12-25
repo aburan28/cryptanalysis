@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   arms:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     # Estimated 2-3.6 h (protocol.json "runtime"); GitHub-hosted jobs stop at 6 h.
     timeout-minutes: 350
     container:
@@ -90,4 +90,4 @@ jobs:
             experiments/volcano-ic/rho-arm-20261014/report
             experiments/volcano-ic/rho-arm-20261014/figures/arms.*
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7

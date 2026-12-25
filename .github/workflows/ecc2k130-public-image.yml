@@ -12,7 +12,6 @@ on:
       - "ecc2k130/Makefile"
       - "ecc2k130/tests/campaign-kat.hex"
       - "fpga/model/ecc2k130.*"
-      - ".github/workflows/ecc2k130-public-image.yml"
   push:
     branches: [main]
     tags: ["ecc2k130-public-v*"]
@@ -22,10 +21,17 @@ permissions:
   contents: read
   packages: write
 
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     name: build and check (${{ matrix.kind }})
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 120
     strategy:
       fail-fast: false

@@ -60,7 +60,10 @@ if(CA_CUPQC)
   include(cmake/CuPQC.cmake)
 endif()
 option(CA_FUZZ "Build the libFuzzer harnesses in fuzz/ (needs clang)" OFF)
-set(CA_CUDA_ARCHITECTURES "70;80;89;90" CACHE STRING "CUDA architectures for CA_CUDA")
+# CUDA architectures for CA_CUDA.  sm_70 was dropped by CUDA 13 (the toolkit
+# this repo benchmarks Blackwell with); sm_120 needs CUDA 12.8+.  Override
+# with -DCA_CUDA_ARCHITECTURES=... for other toolkit ranges.
+set(CA_CUDA_ARCHITECTURES "75;80;89;90;120" CACHE STRING "CUDA architectures for CA_CUDA")
 
 find_package(Threads REQUIRED)
 
@@ -237,6 +240,10 @@ target_include_directories(cryptanalysis_objects PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/cuda)
 if(CA_CUDA)
   target_compile_definitions(cryptanalysis_objects PRIVATE CA_HAVE_CUDA=1)
+  # gpu_cuda.c is plain C against the CUDA runtime API; it needs the toolkit
+  # headers on its include path (the .cu file gets them from the CUDA
+  # language itself).
+  target_include_directories(cryptanalysis_objects PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
   set_target_properties(cryptanalysis_objects PROPERTIES CUDA_SEPARABLE_COMPILATION OFF)
   if(CA_GPU_PTX_MONT)
     target_compile_definitions(cryptanalysis_objects PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:CA_GPU_PTX_MONT>)

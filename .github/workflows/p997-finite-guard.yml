@@ -8,7 +8,6 @@ on:
       - 'tools/hecke-432-prime997/**'
       - 'experiments/hecke-432-prime997-20261025/**'
       - 'reports/2026-11-07-hecke-p997-audit-followup/receipt.json'
-      - '.github/workflows/p997-finite-guard.yml'
   push:
     branches: [main]
     paths:
@@ -20,6 +19,13 @@ on:
 
 permissions:
   contents: read
+
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   finite-guard:
