@@ -74,3 +74,19 @@ without that rejection takes one valid-nonce trial. The total candidate
 count in this one replay is an internal ledger, not an observable in the
 frozen augmented response schema. No wall-clock, cache, power, or
 constant-time cover implementation was measured `[pcc:unverified]`.
+
+## Conditional auxiliary-byte law
+
+Let `R = 2^254 - 9` be the number of canonical Elligator representatives,
+and let `t` be the number of order-eight torsion points in the image of the
+direct map. The sampler draws a uniform full-group point before inversion;
+its `e=0` rejection removes exactly those `t` image points. Assuming the
+claimed direct/inverse bijection and ideal uniform source, the accepted
+representative is uniform on `R-t` values. Independent uniform two-bit
+padding therefore gives an `aux[32]` uniform on `4(R-t)` byte strings. Its
+total variation distance from an honest uniform 256-bit auxiliary field is
+exactly `(36+4t)/2^256`, hence between `36/2^256` and `68/2^256` because
+`0 <= t <= 8`. This refines the earlier unconditioned full-group formula;
+it is a conditional algebraic identity, not a measured byte law for
+`StdRng`, a full-output stealth theorem, or a proof about the signature
+selection channel `[pcc:unverified]`.
