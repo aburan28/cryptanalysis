@@ -4131,6 +4131,37 @@ one input pair, nonrational residual places, multiple
 generation walks that feed new points back as inputs, or
 structured bases. [pcc:unverified]
 
+Distinct candidate quadrics for **one fixed pair** cannot share
+a geometric residual point outside that pair. Indeed, if
+`R` were residual for both `lambda!=mu`, then `P,Q,R` would
+lie in both ruling planes. These three points are not collinear:
+otherwise each of the three defining quadrics vanishes at three
+points of the line `PQR`, hence on the whole line, placing a
+line component inside smooth irreducible `C`. Each ruling plane
+would therefore equal `Pi=<P,Q,R>`. Both independent net
+quadrics would vanish on `Pi`, leaving only one quadric equation
+for `C intersect Pi`, a positive-dimensional plane conic.
+That again contradicts irreducibility and nondegeneracy of the
+canonical complete intersection. This argument works over the
+algebraic closure and does not need rational determinant roots.
+[pcc:unverified]
+
+Combine that deterministic separation with the random-base
+screen. With probability `1-O((K^3+K^4)/p)`, every rational
+residual point from all one-round queries is outside the initial
+base and occurs in candidates from only one input pair. In
+the submatrix of regular split rows whose residual points are
+distinct from their input pair, the deterministic separation
+makes each private point occur in exactly one row. The
+private-column block therefore has a distinct pivot for every row.
+No nonzero linear combination of these rows can eliminate all
+private rational-point columns, even if the tetragonal pencil
+classes on their right sides are known. This is a one-round
+obstruction for random `K=p^o(1)` bases, not a lower bound on
+feedback walks, nonrational-place factor bases, special
+degenerate fibers, or target-conditioned structured bases.
+[pcc:unverified]
+
 ### Ten follow-on designs for the genus-five oracle
 
 These are proposed designs and falsifiable cost questions, not
