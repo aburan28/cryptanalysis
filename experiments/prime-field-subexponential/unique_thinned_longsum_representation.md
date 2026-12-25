@@ -1564,6 +1564,66 @@ compressed test for the last `g` zeros, without constructing the
 degree-`g` prefix fiber. Such a test must handle empty targets within the same
 `p^o(1)` budget. [pcc:unverified]
 
+There is a **pencil completion oracle** at one step before this
+threshold. Fix `C`, an `(n-1)`-subset of the sampled base, and
+suppose `V_C=H^0(L(-C))` has dimension exactly two. Compute a
+basis `s_0,s_1` by linear algebra. For every sampled point
+`P_i` outside `C`, form its restricted evaluation row
+`e_i=(s_0(P_i),s_1(P_i)) in F_p^2`. Let `z` be the number of
+zero rows, and bucket the nonzero rows by their projective
+proportionality class in `P^1(F_p)`. A nonzero section of `V_C`
+annihilates exactly the zero rows and one projective bucket:
+in dimension two its kernel is one row line. Consequently a
+target representation containing `C` exists exactly when
+
+`z + max_bucket_size >= m-(n-1)=g+1`,
+
+where the maximum over no nonzero-row buckets is zero. When
+`z>=g+1`, any nonzero pencil section already supplies the
+required sampled zeros. The equivalence uses the fact that a
+nonzero section of degree `m` cannot have more than `m`
+distinct zeros.
+
+The corresponding section and its sampled zeros are then recovered
+from the perpendicular line in `O(K*poly(m,log p))` work, and
+Jacobian addition verifies the target. This also handles sampled
+base points common to the pencil through `z`; it assumes only
+`dim V_C=2` and proper local evaluations. For a unique witness,
+uniformly guessing such a prefix `C` hits its support with
+probability `binom(m,n-1)/binom(K,n-1)=p^(-g+o(1))`
+in the square-log schedule. The cheap **completion** therefore
+does not supply a cheap **prefix finder**. A compressed search
+over these projective-row collisions is a distinct target-conditioned
+lead; no `p^o(1)` algorithm for that search is known.
+[pcc:unverified]
+
+For a fixed prefix `C`, the nonzero rows also define a homogeneous
+binary polynomial
+`F_C(U,V)=prod_(i notin C, e_i != 0) (U*s_0(P_i)+V*s_1(P_i))`.
+Its projective roots are the row buckets, with multiplicities equal
+to bucket sizes. Thus a prefix finder could seek a `C` for which
+`F_C` has a root of multiplicity at least `g+1-z`, using Hasse
+derivatives to handle all characteristics. The product and its
+repeated-root test are cheap **after** `C` is supplied; eliminating
+the `p^(g+o(1))` candidate prefixes from this test is the open
+step. Under an *independent uniform projective-row heuristic*, a
+wrong prefix has a bucket of size `g+1` with probability at most
+`binom(K,g+1)/p^g=p^(-g+o(1))` by a union bound. That heuristic
+explains why a generic prefix scan does not improve the exponent;
+it is not a distribution theorem for curve evaluations.
+[pcc:unverified]
+
+The same heuristic screens a naive **bucket-guided prefix walk**.
+For an ordinary wrong prefix with `z=0`, the chance of even one
+pair collision among the `K-(n-1)` projective rows is at most
+`binom(K,2)/(p+1)=p^(-1+o(1))`. Almost every wrong prefix
+therefore has the identical score `max_bucket_size=1`; a local
+search based only on that score has no generic gradient toward the
+rare `g+1` bucket. This is a model warning, not a proof about
+nearby prefixes on a curve. A viable local search needs a
+target-conditioned signal stronger than its current bucket size.
+[pcc:unverified]
+
 A target-blind random affine slice does not make that jump cheaply.
 For any final chart zero set of size `Y` and `1<=d<=n`, one uniform codimension-`d`
 affine slice contains a fixed zero with probability `p^(-d)`.
@@ -2082,6 +2142,15 @@ each has a check that could retire it. [pcc:unverified]
     requirement and the existing `H^2/N` final-coverage count.
     [pcc:unverified]
 
+11. **Pencil repeated-root search.** Represent the degree-`g+1`
+    completion test for each `(n-1)`-prefix by the repeated roots of
+    `F_C` above. Seek a circuit that detects one heavy root over all
+    prefixes in `p^o(1)` work, including an empty-target certificate.
+    The baseline evaluates `p^(g+o(1))` prefixes, and constructing
+    each `F_C` cheaply does not remove that search. A discriminating
+    test is the rank of a shared resultant or derivative interface
+    after two prefix blocks are joined. [pcc:unverified]
+
 Even **support-selective zero-word interpolation** does not
 implement lead 6 through the usual degree root-forcing step. Let
 `L` be the degree-`m` section line bundle and let
@@ -2116,13 +2185,14 @@ that extract `f` without forcing `Q(f)=0` by its zero count.
 [pcc:unverified]
 
 **Formalization status for the new fresh-section, directional,
-residual-divisor, anchor, and interpolation bounds:** the written implications above
+residual-divisor, pencil-completion, anchor, and interpolation bounds:** the written implications above
 have no **full geometric** Lean theorem. The proof map is:
 
 | Result | Lean declaration | Missing formal bridge |
 | --- | --- | --- |
 | Fresh-section disjointness and private-column screen | None | Evaluation probabilities, conditional pair bound, and relation-matrix independence |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
+| Pencil completion and repeated-root test | None | Dimension-two kernel classification, divisor zero bound, and projective-root multiplicity |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
