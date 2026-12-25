@@ -1,0 +1,56 @@
+{
+  "cells": {
+    "est_aic_two_term_debiased|A": {
+      "false_subrho_ppm": 0,
+      "planted_040_recovery_ppm": 1000000,
+      "pooled_rmse_micro": 40863
+    },
+    "est_aic_two_term_debiased|A_prime": {
+      "false_subrho_ppm": 0,
+      "planted_040_recovery_ppm": 1000000,
+      "pooled_rmse_micro": 48315
+    },
+    "est_narrow_ols_12_20|A": {
+      "false_subrho_ppm": 750000,
+      "planted_040_recovery_ppm": 1000000,
+      "pooled_rmse_micro": 162884
+    },
+    "est_narrow_ols_12_20|A_prime": {
+      "false_subrho_ppm": 750000,
+      "planted_040_recovery_ppm": 1000000,
+      "pooled_rmse_micro": 160035
+    },
+    "est_single_cell|A": {
+      "false_subrho_ppm": 500000,
+      "planted_040_recovery_ppm": 1000000,
+      "pooled_rmse_micro": 111271
+    },
+    "est_single_cell|A_prime": {
+      "false_subrho_ppm": 500000,
+      "planted_040_recovery_ppm": 1000000,
+      "pooled_rmse_micro": 110491
+    },
+    "nf_quotient_19|A": {
+      "catalog_classes": 19,
+      "fiber_mismatches": 0,
+      "pair_checks": 704
+    },
+    "nf_quotient_19|A_prime": {
+      "catalog_classes": 19,
+      "fiber_mismatches": 0,
+      "pair_checks": 704
+    },
+    "raw_catalog_64|A": {
+      "catalog_classes": 64,
+      "fiber_mismatches": 0,
+      "pair_checks": 704
+    },
+    "raw_catalog_64|A_prime": {
+      "catalog_classes": 64,
+      "fiber_mismatches": 0,
+      "pair_checks": 704
+    }
+  },
+  "experiment_id": "CONSTRUCTION-NORMAL-FORM-BIAS-20261223",
+  "measurements_elapsed_s": 7.524134
+}

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560">
+  <rect x="0" y="0" width="920" height="560" fill="#f8fafc"/>
+  <rect x="16" y="14" width="888" height="58" rx="8" fill="#0f172a"/>
+  <text x="28" y="38" font-family="DejaVu Sans, sans-serif" font-size="14.2" font-weight="bold" fill="#ffffff">L6-ORBIT-PROPAGATOR-20261221: Equivariant G-Orbit Macaulay CDCL vs C5 &amp; Direct Semaev [pcc:unverified]</text>
+  <text x="32" y="59" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#cbd5e1">Verdict: FALSIFIED by C5 Kill Gate — Firing rate &gt;= 1.5x (up to 798x), but e_norm = 0.9806 [0.9294, 1.0298] &gt;= 0.70 &amp; D=3 ops &gt;= 798x direct enum</text>
+
+  <!-- Panel A: Conflict Scaling vs B (Log-Log / Normalized) -->
+  <rect x="16" y="86" width="434" height="224" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="30" y="108" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#123d68">A. Pooled CDCL Conflicts vs B (120 Held-Out Targets / Point)</text>
+  <text x="30" y="124" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">All Semaev arms scale as Theta(B^3): e_norm &gt;= 0.856 (&gt;= 0.70 C5 kill line)</text>
+
+  <!-- Axes Panel A -->
+  <line x1="68" y1="270" x2="426" y2="270" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="68" y1="138" x2="68" y2="270" stroke="#64748b" stroke-width="1.2"/>
+  <text x="95" y="286" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=8</text>
+  <text x="188" y="286" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=12</text>
+  <text x="282" y="286" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=16</text>
+  <text x="378" y="286" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=20</text>
+  <text x="26" y="268" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#64748b">10k</text>
+  <text x="22" y="210" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#64748b">100k</text>
+  <text x="22" y="152" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#64748b">600k</text>
+
+  <!-- Grid lines -->
+  <line x1="68" y1="210" x2="426" y2="210" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="68" y1="152" x2="426" y2="152" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- plain_cdcl & C5 curve: 34.6k, 113.7k, 273.8k, 537.1k -->
+  <polyline fill="none" stroke="#dc2626" stroke-width="2.4" points="105,239 200,206 295,179 390,156"/>
+  <circle cx="105" cy="239" r="3.8" fill="#dc2626"/>
+  <circle cx="200" cy="206" r="3.8" fill="#dc2626"/>
+  <circle cx="295" cy="179" r="3.8" fill="#dc2626"/>
+  <circle cx="390" cy="156" r="3.8" fill="#dc2626"/>
+
+  <!-- L6 general_fb: 15.3k, 44.2k, 103.0k, 201.0k -->
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="105,260 200,231 295,209 390,190"/>
+  <circle cx="105" cy="260" r="3.8" fill="#2563eb"/>
+  <circle cx="200" cy="231" r="3.8" fill="#2563eb"/>
+  <circle cx="295" cy="209" r="3.8" fill="#2563eb"/>
+  <circle cx="390" cy="190" r="3.8" fill="#2563eb"/>
+
+  <!-- L6 stride_fb: 12.9k, 35.3k, 78.3k, 141.6k -->
+  <polyline fill="none" stroke="#0d9488" stroke-width="2.4" points="105,264 200,238 295,217 390,200"/>
+  <circle cx="105" cy="264" r="3.8" fill="#0d9488"/>
+  <circle cx="200" cy="238" r="3.8" fill="#0d9488"/>
+  <circle cx="295" cy="217" r="3.8" fill="#0d9488"/>
+  <circle cx="390" cy="200" r="3.8" fill="#0d9488"/>
+
+  <!-- Legend Panel A -->
+  <text x="76" y="302" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#dc2626">■ plain/C5 (e_norm=1.08)</text>
+  <text x="206" y="302" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#2563eb">■ L6 S_3 (e_norm=1.01)</text>
+  <text x="322" y="302" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#0d9488">■ L6 S_3xZ/BZ (0.94)</text>
+
+  <!-- Panel B: Fired Clauses per Conflict Ratio (L6 / C5) -->
+  <rect x="466" y="86" width="438" height="224" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="480" y="108" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#123d68">B. Transferable Clauses Fired/Conflict: L6 / C5 Ratio</text>
+  <text x="480" y="124" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">Exceeds &gt;= 1.5x falsifier floor in 48/48 cells (log10 bar scale)</text>
+
+  <line x1="518" y1="268" x2="882" y2="268" stroke="#64748b" stroke-width="1.2"/>
+  <!-- 1.5x threshold line -->
+  <line x1="518" y1="258" x2="882" y2="258" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="820" y="254" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#b45309">1.5x floor</text>
+
+  <!-- Bars for B=8,12,16,20 at K=16: general (6.1x, 16.1x, 34.4x, 56.4x) vs stride (10.8x, 78.5x, 314.7x, 798.2x) -->
+  <!-- B=8 -->
+  <rect x="538" y="232" width="24" height="36" fill="#3b82f6"/>
+  <rect x="565" y="221" width="24" height="47" fill="#0d9488"/>
+  <text x="537" y="227" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e3a8a">6.1x</text>
+  <text x="563" y="216" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#115e59">10.8x</text>
+  <text x="550" y="284" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=8</text>
+
+  <!-- B=12 -->
+  <rect x="626" y="213" width="24" height="55" fill="#3b82f6"/>
+  <rect x="653" y="182" width="24" height="86" fill="#0d9488"/>
+  <text x="622" y="208" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e3a8a">16.1x</text>
+  <text x="650" y="177" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#115e59">78.5x</text>
+  <text x="636" y="284" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=12</text>
+
+  <!-- B=16 -->
+  <rect x="714" y="198" width="24" height="70" fill="#3b82f6"/>
+  <rect x="741" y="154" width="24" height="114" fill="#0d9488"/>
+  <text x="710" y="193" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e3a8a">34.4x</text>
+  <text x="738" y="149" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#115e59">315x</text>
+  <text x="724" y="284" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=16</text>
+
+  <!-- B=20 -->
+  <rect x="802" y="188" width="24" height="80" fill="#3b82f6"/>
+  <rect x="829" y="136" width="24" height="132" fill="#0d9488"/>
+  <text x="798" y="183" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#1e3a8a">56.4x</text>
+  <text x="826" y="131" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#115e59">798x</text>
+  <text x="812" y="284" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=20</text>
+
+  <text x="528" y="302" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#3b82f6">■ general_fb (G=S_3, K=16)</text>
+  <text x="692" y="302" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#0d9488">■ stride_fb (G=S_3 x Z/BZ, K=16)</text>
+
+  <!-- Panel C: Symmetry Obstruction & Planted Positive Control -->
+  <rect x="16" y="324" width="434" height="220" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="30" y="346" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#123d68">C. Positive Control vs Semaev Z/BZ Obstruction</text>
+  <text x="30" y="362" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">Conflict collapse factor (plain_cdcl / l6_orbit_equivariant at K=16)</text>
+
+  <line x1="68" y1="504" x2="426" y2="504" stroke="#64748b" stroke-width="1.2"/>
+  <!-- 5x positive control gate -->
+  <line x1="68" y1="478" x2="426" y2="478" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="348" y="473" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#15803d">5.0x control gate</text>
+
+  <!-- Planted control bars (16.7x, 37.6x, 37.1x, 33.4x) vs Semaev stride (2.47x, 2.97x, 3.20x, 3.43x) -->
+  <rect x="86" y="438" width="24" height="66" fill="#16a34a"/>
+  <rect x="113" y="493" width="24" height="11" fill="#0d9488"/>
+  <text x="80" y="433" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#15803d">16.7x</text>
+  <text x="112" y="489" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f766e">2.5x</text>
+  <text x="97" y="520" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=8</text>
+
+  <rect x="174" y="378" width="24" height="126" fill="#16a34a"/>
+  <rect x="201" y="491" width="24" height="13" fill="#0d9488"/>
+  <text x="168" y="373" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#15803d">37.6x</text>
+  <text x="200" y="487" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f766e">3.0x</text>
+  <text x="182" y="520" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=12</text>
+
+  <rect x="262" y="380" width="24" height="124" fill="#16a34a"/>
+  <rect x="289" y="490" width="24" height="14" fill="#0d9488"/>
+  <text x="256" y="375" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#15803d">37.1x</text>
+  <text x="288" y="486" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f766e">3.2x</text>
+  <text x="270" y="520" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=16</text>
+
+  <rect x="350" y="391" width="24" height="113" fill="#16a34a"/>
+  <rect x="377" y="489" width="24" height="15" fill="#0d9488"/>
+  <text x="344" y="386" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#15803d">33.4x</text>
+  <text x="376" y="485" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#0f766e">3.4x</text>
+  <text x="358" y="520" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">B=20</text>
+
+  <text x="74" y="536" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#16a34a">■ planted_symmetric_control (S_3xZ/BZ)</text>
+  <text x="278" y="536" font-family="DejaVu Sans, sans-serif" font-size="9.2" fill="#0d9488">■ Semaev S_3 (&lt;= |S_3|=6 cap)</text>
+
+  <!-- Panel D: Structural Obstruction & Formal Proof Summary -->
+  <rect x="466" y="324" width="438" height="220" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="480" y="346" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#123d68">D. Algebraic Mechanism, Obstruction &amp; Cost Gate</text>
+
+  <rect x="480" y="358" width="410" height="52" rx="6" fill="#f1f5f9"/>
+  <text x="490" y="376" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#0f172a">1. Cross-Target Semaev Transfer = 0 / 22,971 (0.0%)</text>
+  <text x="490" y="393" font-family="DejaVu Sans, sans-serif" font-size="9.3" fill="#334155">Only 3*C(B,2) AMO syzygies transfer; unseparated D=3 breaks 217/480 SAT targets.</text>
+
+  <rect x="480" y="418" width="410" height="52" rx="6" fill="#fef2f2"/>
+  <text x="490" y="436" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#991b1b">2. Lean 4 Z/BZ Obstruction (21 Theorems, 0 sorry)</text>
+  <text x="490" y="453" font-family="DejaVu Sans, sans-serif" font-size="9.3" fill="#7f1d1d">Shift i -&gt; (i+1) mod B sound iff x(P_i) constant; shifting breaks 261/480 SAT targets.</text>
+
+  <rect x="480" y="478" width="410" height="54" rx="6" fill="#eff6ff"/>
+  <text x="490" y="496" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#1e3a8a">3. Charged Ops vs direct_semaev_enum &amp; Otto Audit</text>
+  <text x="490" y="513" font-family="DejaVu Sans, sans-serif" font-size="9.3" fill="#1e40af">D=2: 5.3x-17.5x direct enum; D=3: 799x-13,952x (&gt;=100x kill). Otto --reverify: PASS.</text>
+</svg>

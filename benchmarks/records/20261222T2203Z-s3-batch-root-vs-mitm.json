@@ -1,0 +1,152 @@
+{
+  "branch": "research/prime-s3-batch-root-vs-mitm-20261222",
+  "closed_utc": "2026-12-22T22:03:47+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import json; d=json.load(open('/home/adamburan/work/wt-s3-batch-root-vs-mitm-20261222/research/prime_field_s3_batch_root_vs_mitm_20261222/results/measurements.json')); assert d['total_verified']==d['total_solves']==96; print('verified', d['total_verified'], '/', d['total_solves'])"
+      ],
+      "cwd": "../..",
+      "exit": 0,
+      "started_utc": "2026-12-22T22:03:47+00:00",
+      "wall_s": 0.017
+    }
+  ],
+  "commit": "7ab0af4c9a2aa6120f32ad2204705a0cd3570f58",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T22:03:47+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2203Z-s3-batch-root-vs-mitm",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "s3_ec_add_hash_wall_s_p20_a",
+      "note": "Stream A median p=20 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.955859905
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "s3_semaev_quad_wall_s_p20_a",
+      "note": "Stream A median p=20 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 9.448143888
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "s3_mitm_join_wall_s_p20_a",
+      "note": "Stream A median p=20 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.043606793
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "cyclefree_pollard_rho_wall_s_p20_a",
+      "note": "Stream A median p=20 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.000194488
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "ec_add_over_mitm_wall_p20_a",
+      "note": "Stream A median p=20 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 21.92
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "semaev_quad_over_mitm_wall_p20_a",
+      "note": "Stream A median p=20 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 216.67
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "mitm_over_rho_wall_p20_a",
+      "note": "Stream A median p=20 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 224.21
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 96,
+      "name": "verified_solves_total",
+      "note": "96/96 [k]G==Q verified across Streams A and A' [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 96.0
+    }
+  ],
+  "problem": "research:s3_batch_root_vs_mitm",
+  "raw": [
+    {
+      "bytes": 31725,
+      "path": "research/prime_field_s3_batch_root_vs_mitm_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d1/d1b0bc6ed0988a9e63f0159b57cb64150d58ffbdc3ee64d9a239f2889b1a1109",
+      "sha256": "d1b0bc6ed0988a9e63f0159b57cb64150d58ffbdc3ee64d9a239f2889b1a1109",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_s3_batch_root_vs_mitm_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_s3_batch_root_vs_mitm_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "s3-batch-root-vs-mitm",
+  "status": "measured",
+  "summary": "96/96 verified [k]G==Q; falsifier NOT falsified on both Stream A and Stream A' at p=20 bits; s3_mitm_join beats s3_ec_add_hash (21.9x/11.8x wall, 44.6x/90.9x ops30) and s3_semaev_quad (216.7x/96.6x wall, 754.3x/1485.0x ops30); cyclefree_pollard_rho beats s3_mitm_join (224.2x/554.4x wall, 78.5x/43.2x ops30) [pcc:unverified].",
+  "validation": null
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "prime-slope-pencil-freeze/v1",
+  "study_id": "SPP-20261225",
+  "master_seed_hex": "6fe018791d5ac14887944c7808de5577",
+  "prng": "CPython random.Random(MT19937), initialized with the big-endian integer SHA256(master || '|' || domain || '|' || decimal(p))",
+  "public_seed_only": true,
+  "p_panel": [4099, 16411, 65543, 131101],
+  "factor_db_p_status_2026_12_25": "All four p have FactorDB status P and fid equal to p, queried before curve selection.",
+  "curve_law": "For each p in panel order, scan a,b from stream('curve',p), reject singular curves, and take first curve of proven-prime order r > 11 according to FactorDB; no order is tested for primality before lookup.",
+  "base_law": "B is the least integer with B^6 >= 4096r. Take first B distinct rational non-2-torsion points with x < floor(p/2), choosing the smaller y root.",
+  "pencil_law": "All unordered base-point secants are tested. Selected arm keeps slopes in [0,L), L=min(p-1,8B^2); control keeps slopes in a uniform L-element subset of Fp from stream('mask',p). Both pay all rejected secant-slope tests.",
+  "relation_semantics": "One atom is the full-point sum of a secant pair. Three atoms form one six-distinct-base-point full-point relation; overlapping pair labels are rejected. Canonical row has six unit coefficients in B original-point columns.",
+  "target_law": "32 coordinate-only development and 64 coordinate-only final targets per curve, sampled by x in [floor(p/2),p), smaller rational y root, excluding identity, generator, base points and repeated x; no target scalar enters either selector.",
+  "primary_gate": "setup_Fp + (mean_query_Fp / exact_support_probability) * B must be strictly below sqrt(r); this grants every hit an independent useful row and omits only nonnegative matrix/descent work. Report zero-support as infinite cost.",
+  "stages": "First two p are development; last two are untouched family-disjoint final holdouts. No thresholds or source edits after development outcomes except correctness defects disclosed in report.",
+  "controls": "Same B base and same coordinate targets for random-slope mask; cold plain and negation-aware Pollard rho recover every final target, counting Fp M/S/A, root and inversion calls.",
+  "replay": "Run choose_curves.py with sage -python, then micro.py --stage dev/final and controls.py against final raw micro JSON. Raw JSON goes to GCS content-addressed storage; only hashes/manifest enter git.",
+  "evidence_label": "Exploratory toy component screen only; no growing-size exponent or end-to-end ECDLP speed claim."
+}
