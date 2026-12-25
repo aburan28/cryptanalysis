@@ -52,3 +52,7 @@ committed here. The three nonempty raw stdout streams remain under
 There is no ordinary relation yield or rank for this candidate yet, no
 matched signed-Frobenius rho result and no ECC2K-130 scalar or
 `p^{o(1)}` oracle. [pcc:unverified]
+
+The subsequent [frozen ordinary panel](../ecc2k130-xor-batch32-ordinary-20261225/RESULT.md)
+reached the 100-conflict budget on all four coordinate-only targets
+without a witness; its verified relation yield and rank are zero.
