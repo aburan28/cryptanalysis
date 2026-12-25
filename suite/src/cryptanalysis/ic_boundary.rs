@@ -6567,7 +6567,13 @@ pub fn calibrate_row_ops(modulus: u64, calib: &mut Calibration) {
     let cols = 2048usize;
     let pivot: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
     let mut row: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
-    let reps = 50u64; // increment 7: few-ms measurement (see calibrate_group)
+    // Increment 7: few-ms measurement (see calibrate_group).
+    // Increment 19: 50 -> 20.  ns_per_row_ops prices the row_ops
+    // counter — and therefore S — through the native conversion, so
+    // the cut is gated on measured S-stability exactly as increment 15
+    // gated the add loop: 10 consecutive runs must keep S at the 50-rep
+    // value (see OPTIMIZATION_STATUS.md increment 19).
+    let reps = 20u64;
     let start = Instant::now();
     for k in 0..reps {
         let f = (k + 3) % modulus;
