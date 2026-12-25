@@ -945,6 +945,13 @@ A unique representation is its unique projective word at the designed
 distance. Finding or ruling out that word in `p^{o(1)}` total work is
 the still-open oracle target. [pcc:unverified]
 
+Standard searches do not settle it: sampling `m-g` candidate zero
+positions before linear section reconstruction needs
+`p^{g-o(1)}` trials on a unique witness, while half-subset
+meet-in-the-middle uses `p^{g/2+o(1)}` time and memory. These are
+algorithm-specific screens, not lower bounds on structured decoding.
+[pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A

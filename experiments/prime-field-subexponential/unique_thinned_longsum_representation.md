@@ -825,6 +825,20 @@ This is a search-for-a-codeword problem; ordinary decoding from a
 supplied nearby received word does not solve it. The fixed Singleton
 defect is a structural lead, not a work bound. [pcc:unverified]
 
+Two standard AG-code/subset-sum searches do not exploit that defect
+enough. First, choose `n=m-g` sampled positions uniformly and solve
+for a section vanishing there. On the unique-witness event, this
+recovers its section only when all `n` positions lie in the witness,
+an event of probability
+`binom(m,n)/binom(K,n)=p^(-g+o(1))`; scanning the
+remaining `K` positions for its other `g` zeros is cheap only after
+that hit. Second, split `m` into nearly equal halves and hash all
+half-subset Jacobian sums. The list size
+`binom(K,floor(m/2))=p^(g/2+o(1))` under the explicit schedule, so
+ordinary meet-in-the-middle still has a positive exponent and
+comparable memory. These are costs for the specified algorithms,
+not lower bounds for algebraic AG-code decoding. [pcc:unverified]
+
 ### Single-map paired-fiber output and trace target
 
 This paired base has constant-probability representation supply under
