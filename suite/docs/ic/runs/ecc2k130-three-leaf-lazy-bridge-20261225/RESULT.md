@@ -45,6 +45,9 @@ first-bridge constructed circuit (269,713 variables, 768,258 clauses,
 14,507 XOR rows), this exact circuit is smaller and the constructed
 control is faster (15.822 versus 21.515 s wall), though build/cache
 conditions differ. Constructed witnesses do not measure ordinary-target
-relation yield. No ordinary query has been run with this candidate yet;
-there is no relation rank, matched rho speedup, public-target scalar or
-`p^{o(1)}` oracle. [pcc:unverified]
+relation yield. At the constructed-control stage no ordinary query had
+been run with this candidate. The subsequent
+[frozen ordinary panel](../ecc2k130-three-leaf-ordinary-20261225/RESULT.md)
+timed out all four targets and yielded zero verified rows and rank zero;
+there is no matched rho speedup, public-target scalar or `p^{o(1)}` oracle.
+[pcc:unverified]
