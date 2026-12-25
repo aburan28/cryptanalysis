@@ -316,6 +316,11 @@ task when its root-of-unity value is represented explicitly. These are
 limits of this estimator, not circuit or coordinate-aware lower bounds.
 [pcc:unverified]
 
+An exact linear theta-transfer space invariant under translations
+and containing `1_0` has dimension `N`, since its `N` translates
+`1_Z` are independent. A `p^o(1)` transfer needs a different state
+model. [pcc:unverified]
+
 ### A single-sign rational-interpolation target in genus two
 
 On an odd-degree genus-two model `y^2=f(x)`, let the negative target have
