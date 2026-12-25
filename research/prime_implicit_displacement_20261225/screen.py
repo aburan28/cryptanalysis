@@ -141,7 +141,7 @@ def pmul(op,a,b):
 
 def pinv_series(op,f,n):
     assert f[0]
-    g=[op.I(f[0])]
+    g=[1] if f[0]==1 else [op.I(f[0])]
     while len(g)<n:
         m=min(2*len(g),n)
         h=pmul(op,f[:m],g)[:m]
