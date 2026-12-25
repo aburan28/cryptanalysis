@@ -337,6 +337,17 @@ the seeds in an earlier version and leaving the complete constructed-pair
 query free each exceeded a 30 s cap without a verdict. These censored runs
 establish no free-query cost or ordinary-target relation yield, and S3 here
 handles two summands, not the needed five. [pcc:unverified]
+The exact-curve five-summand verifier now accepts five normal-coordinate
+seeds, projects their rational lifts, checks binary S6, and accepts only a
+direct group sum to the coordinate-input target. It reduces accepted points
+to canonical signed Frobenius columns and independently replays that row.
+A constructed weight-five witness passed in the focused release test (0.10 s
+for the whole test), while those fixed seeds did not verify against the
+published target. This is witness verification, not candidate generation or
+ordinary-target relation yield. [pcc:unverified]
+At weight at most five, the projected base has at most 619,388,176 points;
+for a uniform target, each fixed four-point complement test hits it with
+probability at most `619388176/N < 9.11e-31`. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation

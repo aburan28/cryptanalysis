@@ -3,8 +3,15 @@
 //! It is deliberately bounded to five one-bit slots and is not a degree-131
 //! relation search.
 
-use crate::binary_ecc::{F2mElement, IrreduciblePoly};
+use std::collections::BTreeMap;
+
+use num_bigint::BigUint;
+use num_traits::{One, Zero};
+
+use crate::binary_ecc::{curve::point_neg, BinaryPoint, F2mElement, IrreduciblePoly};
 use crate::cryptanalysis::binary_semaev_s4::AnfPoly;
+use crate::cryptanalysis::ecc2k130_index_calculus::{self, CheckpointBasis, DEGREE};
+use crate::cryptanalysis::koblitz_index_calculus::{points_with_x, KoblitzCurve};
 
 fn s4_coefficients(x: [&F2mElement; 3], irr: &IrreduciblePoly) -> [F2mElement; 5] {
     let [x1, x2, x3] = x;
@@ -107,6 +114,150 @@ pub fn five_bit_descent(
         .collect()
 }
 
+/// An independently replayed five-point row. Each `(x, c)` means `c` times
+/// the canonical rational point with abscissa `x`; coefficients are modulo
+/// the published prime subgroup order and include Frobenius signs.
+pub struct ProjectedFiveWitness {
+    pub points: [BinaryPoint; 5],
+    pub signed_frobenius_row: Vec<(BigUint, BigUint)>,
+}
+
+fn signed_frobenius_term(
+    curve: &KoblitzCurve,
+    point: &BinaryPoint,
+) -> Result<(BigUint, BigUint, BinaryPoint), String> {
+    let mut current = point.clone();
+    let mut smallest = None;
+    for _ in 0..DEGREE {
+        let BinaryPoint::Affine { x, .. } = &current else {
+            return Err("projected orbit contains the identity".into());
+        };
+        let bits = x.to_biguint();
+        if smallest.as_ref().is_none_or(|old: &BigUint| bits < *old) {
+            smallest = Some(bits);
+        }
+        current = curve.frobenius(&current);
+    }
+    if current != *point {
+        return Err("Frobenius orbit did not close".into());
+    }
+    let column_x = smallest.ok_or("empty Frobenius orbit")?;
+    let x = F2mElement::from_biguint(&column_x, DEGREE);
+    let canonical = points_with_x(&curve.curve, &x)
+        .into_iter()
+        .min_by_key(|p| match p {
+            BinaryPoint::Affine { y, .. } => y.to_biguint(),
+            BinaryPoint::Infinity => BigUint::zero(),
+        })
+        .ok_or("canonical Frobenius abscissa has no rational lift")?;
+    let mut transported = canonical.clone();
+    let mut coefficient = BigUint::one();
+    for _ in 0..DEGREE {
+        if transported == *point {
+            return Ok((column_x, coefficient, canonical));
+        }
+        if point_neg(&transported) == *point {
+            return Ok((column_x, &curve.subgroup_order - &coefficient, canonical));
+        }
+        transported = curve.frobenius(&transported);
+        coefficient = coefficient * &curve.lambda % &curve.subgroup_order;
+    }
+    Err("point is outside its signed Frobenius orbit".into())
+}
+
+/// Verify five claimed cofactor-projected normal-coordinate seeds against a
+/// coordinate-input ECC2K-130 target. S6 is checked over the exact field;
+/// every accepted witness is also replayed by group addition and reduced to
+/// signed Frobenius columns. This verifies candidates, but does not find them.
+pub fn verify_projected_five_sum(
+    target: &BinaryPoint,
+    seeds: &[BigUint; 5],
+    max_weight: u32,
+) -> Result<Option<ProjectedFiveWitness>, String> {
+    if max_weight > DEGREE {
+        return Err("normal-weight cap exceeds field degree".into());
+    }
+    let curve = ecc2k130_index_calculus::curve()?;
+    if target == &BinaryPoint::Infinity
+        || !curve.curve.is_on_curve(target)
+        || curve.mul(target, &curve.subgroup_order) != BinaryPoint::Infinity
+    {
+        return Err("five-sum target must be a nonzero prime-subgroup point".into());
+    }
+    let basis = CheckpointBasis::new()?;
+    let mut choices = Vec::with_capacity(5);
+    let mut projected_xs = Vec::with_capacity(5);
+    for seed in seeds {
+        if seed.bits() > u64::from(DEGREE) || seed.count_ones() > u64::from(max_weight) {
+            return Err("seed exceeds normal-coordinate width or weight cap".into());
+        }
+        let x = basis.from_coordinates(seed)?;
+        let projected: Vec<BinaryPoint> = points_with_x(&curve.curve, &x)
+            .iter()
+            .map(|point| curve.mul(point, &BigUint::from(4u8)))
+            .filter(|point| *point != BinaryPoint::Infinity)
+            .collect();
+        let Some(BinaryPoint::Affine { x, .. }) = projected.first() else {
+            return Ok(None);
+        };
+        projected_xs.push(x.clone());
+        choices.push(projected);
+    }
+    let BinaryPoint::Affine { x: target_x, .. } = target else {
+        unreachable!()
+    };
+    if !s6_eval(
+        [
+            &projected_xs[0],
+            &projected_xs[1],
+            &projected_xs[2],
+            &projected_xs[3],
+            &projected_xs[4],
+            target_x,
+        ],
+        &curve.curve.irreducible,
+    )
+    .is_zero()
+    {
+        return Ok(None);
+    }
+    for mask in 0..32usize {
+        let points: [BinaryPoint; 5] = std::array::from_fn(|i| {
+            choices[i][((mask >> i) & 1).min(choices[i].len() - 1)].clone()
+        });
+        let sum = points
+            .iter()
+            .fold(BinaryPoint::Infinity, |acc, point| curve.add(&acc, point));
+        if &sum != target {
+            continue;
+        }
+        let mut columns: BTreeMap<BigUint, (BigUint, BinaryPoint)> = BTreeMap::new();
+        for point in &points {
+            let (key, coefficient, representative) = signed_frobenius_term(&curve, point)?;
+            let entry = columns
+                .entry(key)
+                .or_insert_with(|| (BigUint::zero(), representative));
+            entry.0 = (&entry.0 + coefficient) % &curve.subgroup_order;
+        }
+        let mut row_sum = BinaryPoint::Infinity;
+        let mut row = Vec::new();
+        for (key, (coefficient, representative)) in columns {
+            row_sum = curve.add(&row_sum, &curve.mul(&representative, &coefficient));
+            if !coefficient.is_zero() {
+                row.push((key, coefficient));
+            }
+        }
+        if &row_sum != target {
+            return Err("signed Frobenius row failed group replay".into());
+        }
+        return Ok(Some(ProjectedFiveWitness {
+            points,
+            signed_frobenius_row: row,
+        }));
+    }
+    Ok(None)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -201,5 +352,51 @@ mod tests {
             &curve.curve.irreducible
         )
         .is_zero());
+    }
+
+    #[test]
+    fn projected_five_seed_witness_replays_signed_frobenius_row() {
+        let curve = ecc2k130_index_calculus::curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let mut seeds = Vec::new();
+        let mut points = Vec::new();
+        for tail in 1..DEGREE - 3 {
+            let coordinate = BigUint::one()
+                | (BigUint::one() << tail)
+                | (BigUint::one() << (tail + 1))
+                | (BigUint::one() << (tail + 2))
+                | (BigUint::one() << (tail + 3));
+            let x = basis.from_coordinates(&coordinate).unwrap();
+            if let Some(lift) = points_with_x(&curve.curve, &x).first() {
+                let point = curve.mul(lift, &BigUint::from(4u8));
+                if point != BinaryPoint::Infinity {
+                    seeds.push(coordinate);
+                    points.push(point);
+                }
+            }
+            if seeds.len() == 5 {
+                break;
+            }
+        }
+        let target = points
+            .iter()
+            .fold(BinaryPoint::Infinity, |acc, point| curve.add(&acc, point));
+        assert_ne!(target, BinaryPoint::Infinity);
+        let seeds: [BigUint; 5] = seeds.try_into().unwrap();
+        let verified = verify_projected_five_sum(&target, &seeds, 5)
+            .unwrap()
+            .expect("constructed five-sum witness");
+        assert_eq!(
+            verified
+                .points
+                .iter()
+                .fold(BinaryPoint::Infinity, |acc, point| curve.add(&acc, point)),
+            target
+        );
+        assert!(!verified.signed_frobenius_row.is_empty());
+        let public_target = ecc2k130_index_calculus::target(&curve).unwrap();
+        assert!(verify_projected_five_sum(&public_target, &seeds, 5)
+            .unwrap()
+            .is_none());
     }
 }

@@ -68,6 +68,12 @@ as `Q = kP` on the exact curve.
   constructed-pair queries exceeded separate 30 s caps without a verdict.
   This is a two-summand correctness control, not a five-summand relation
   oracle or ordinary-target yield. [pcc:unverified]
+- **Five-summand witness verifier:** The exact-field path checks projected
+  normal-weight seeds, S6, all rational sign choices, direct group addition,
+  and a canonical signed Frobenius row. A constructed weight-five witness
+  passed with row replay; the same fixed seeds did not verify against the
+  published target. This supplies no candidate-generation algorithm or
+  ordinary-target relation yield. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]
