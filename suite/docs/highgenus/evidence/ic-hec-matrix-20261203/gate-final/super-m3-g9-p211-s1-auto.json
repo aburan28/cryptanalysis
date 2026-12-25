@@ -1,0 +1,134 @@
+{
+  "bound_lines": 1,
+  "bound_walk": 1,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "5524727558033727423341790",
+  "line_relations": {
+    "degree": 3,
+    "note": "lines leave fewer points to split than a reduced divisor has: use --relations lines (the auto choice)",
+    "residual_degree": 6,
+    "walk_degree": 9
+  },
+  "operation": "hec-inspect",
+  "order": null,
+  "order_bits": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "plan_lattice": {
+    "fb_cap": 2000,
+    "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+    "order_bits": 69.48989269836466,
+    "places_by_degree": [
+      0,
+      249
+    ]
+  },
+  "plan_lines": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 100348618.5,
+        "products": 238643389.83270264,
+        "trials": 91991.43315278283,
+        "walk_trial_products": 4814.818068570564
+      },
+      "line_capacity": 2016.5210037049083,
+      "line_smooth_probability": 0.002967667647340501,
+      "places_estimate": 249.0,
+      "predicted_trials": 572571.7025348715,
+      "score": 581218.3268469687,
+      "use_lines": true,
+      "walk_smooth_probability": 0.000011751568308275422
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 1493641003540116.0,
+        "products": 9030838542.83515,
+        "trials": 215096.09323045763,
+        "walk_trial_products": 6065.636137141128
+      },
+      "line_capacity": 5035852.423009864,
+      "line_smooth_probability": 0.10409301100606681,
+      "places_estimate": 22366.0,
+      "predicted_trials": 144247.485732821,
+      "score": 246249834020.8938,
+      "use_lines": true,
+      "walk_smooth_probability": 0.007221288415747662
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 100348618.5,
+        "products": 111946532181.5484,
+        "trials": 23230941.848651312,
+        "walk_trial_products": 4814.818068570564
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 249.0,
+      "predicted_trials": 16168054.766460622,
+      "score": 23782071.858760346,
+      "use_lines": false,
+      "walk_smooth_probability": 0.000011751568308275422
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 1493641003540116.0,
+        "products": 27229892102.83746,
+        "trials": 3100554.7363505815,
+        "walk_trial_products": 6065.636137141128
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 22366.0,
+      "predicted_trials": 2068144.3264470962,
+      "score": 246252834374.5498,
+      "use_lines": false,
+      "walk_smooth_probability": 0.007221288415747662
+    }
+  ],
+  "reduced_factor_base": null,
+  "rho": null,
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^3 = (x^10 + 130*x^9 + 156*x^8 + 170*x^7 + 184*x^6 + 7*x^5 + 200*x^4 + 136*x^3 + 66*x^2 + 199*x + 150) over F_211",
+    "deg_f": 10,
+    "equation": "y^m = f(x), deg f = n, gcd(m, n) = 1, g = (m-1)(n-1)/2",
+    "ext_degree": 1,
+    "field": "F_211",
+    "genus": 9,
+    "h": null,
+    "line_degree": 3,
+    "line_residual_degree": 6,
+    "lines_beat_walk": true,
+    "m": 3,
+    "model": "superelliptic",
+    "modulus": null,
+    "p": 211,
+    "plane_quartic": false,
+    "q": "211",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "ff2935f9fefc72283fa04ae99498d7ad8e4c0511aac29efe45f98d0228d81d12",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": null
+}

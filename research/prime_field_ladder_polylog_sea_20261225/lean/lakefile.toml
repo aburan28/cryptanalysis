@@ -1,0 +1,5 @@
+name = "prime-ladder-polylog-sea-audit"
+defaultTargets = ["LadderPolylogSeaAudit"]
+
+[[lean_lib]]
+name = "LadderPolylogSeaAudit"

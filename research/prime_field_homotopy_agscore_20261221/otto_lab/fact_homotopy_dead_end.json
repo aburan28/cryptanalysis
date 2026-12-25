@@ -1,0 +1,18 @@
+{
+  "backing": [
+    "sha256:48f5fc7fa88370b6451aab1a3e2a0a7643e61d807b21afcd3449a8ea71850561",
+    "sha256:74e7810b88b9468dddfc66e6b6d6917d58d9adec18f8df567091df1bba6325d5",
+    "sha256:f3dfcabb9738610ca3006687baf58ddeba94043c2ef5d8223a350db7b16f6b92"
+  ],
+  "kind": "dead_end",
+  "scope": "HOMOTOPY-AND-AGSCORE-SEMAEV-20261221 Part A (G33-004 / LEAD-ICE-homotopy-semaev), prime-order curves p in {101, 151, 1009, 16411, 65537}, |V| in {8, 16, 24, 32}.",
+  "statement": "Precommitted moving-coordinate t-homotopy Semaev S_3 continuation from the cuspidal cubic E_0 to smooth E_1 costs 24.8x (1-step algebraic branch continuation) to 94.7x (4-step finite-field predictor-corrector) more charged F_p operations per valid relation than direct E_1(F_p) MITM point-join across p in {1009, 16411, 65537}, while t=0 additive triples do not enrich t=1 smoothness and global t=s^2 cusp sections stay confined to their known rank-2 subgroup.",
+  "tags": [
+    "ecdlp",
+    "semaev",
+    "homotopy",
+    "g33-004",
+    "dead-end"
+  ],
+  "type": "fact"
+}

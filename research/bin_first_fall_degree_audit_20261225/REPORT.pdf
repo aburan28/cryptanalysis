@@ -1,0 +1,194 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 11566 >>
+stream
+0.08 0.15 0.32 rg BT /F2 13.5 Tf 28.0 584.0 Td (EXP-BIN-FFD-AUDIT-001: Binary First-Fall-Degree Assumptions Audit [pcc:unverified]) Tj ET
+0.30 0.35 0.42 rg BT /F1 8.3 Tf 28.0 569.0 Td (Resolving LEAD-ICE-first-fall-degree-assumptions \(KR-IC-139da0, KR-IC-889857, Semaev A1, Nagao L4/P5, Kosters-Yeo Sec. 4, omega=9/4 barrier\)) Tj ET
+1.00 w 0.15 0.30 0.55 RG 28.0 562.0 m 764.0 562.0 l S
+0.97 0.98 0.99 rg 28.0 326.0 362.0 226.0 re f
+0.70 w 0.78 0.82 0.88 RG 28.0 326.0 362.0 226.0 re S
+0.10 0.22 0.42 rg BT /F2 9.2 Tf 36.0 538.0 Td (Panel 1\(c\): 128 Binary Semaev Systems \(n=4..11, m=2,3; msolve 0.11.0\)) Tj ET
+0.50 w 0.86 0.89 0.92 RG 54.0 384.5 m 374.0 384.5 l S
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 42.0 381.5 Td (1) Tj ET
+0.50 w 0.86 0.89 0.92 RG 54.0 409.0 m 374.0 409.0 l S
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 42.0 406.0 Td (2) Tj ET
+0.50 w 0.86 0.89 0.92 RG 54.0 433.5 m 374.0 433.5 l S
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 42.0 430.5 Td (3) Tj ET
+1.00 w 0.85 0.15 0.15 RG 54.0 458.1 m 374.0 458.1 l S
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 42.0 455.1 Td (4) Tj ET
+0.50 w 0.86 0.89 0.92 RG 54.0 482.6 m 374.0 482.6 l S
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 42.0 479.6 Td (5) Tj ET
+0.50 w 0.86 0.89 0.92 RG 54.0 507.1 m 374.0 507.1 l S
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 42.0 504.1 Td (6) Tj ET
+0.75 0.10 0.10 rg BT /F1 7.0 Tf 266.0 461.1 Td (Semaev A1 bound \(d_F4<=4\)) Tj ET
+0.15 0.40 0.85 rg 57.0 360.0 8.0 53.1 re f
+0.85 0.18 0.18 rg 66.0 360.0 8.0 98.1 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 58.0 350.0 Td (m2) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 58.0 342.0 Td (n4) Tj ET
+0.15 0.40 0.85 rg 83.7 360.0 8.0 53.1 re f
+0.85 0.18 0.18 rg 92.7 360.0 8.0 98.1 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 84.7 350.0 Td (m2) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 84.7 342.0 Td (n5) Tj ET
+0.15 0.40 0.85 rg 110.3 360.0 8.0 57.2 re f
+0.85 0.18 0.18 rg 119.3 360.0 8.0 98.1 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 111.3 350.0 Td (m2) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 111.3 342.0 Td (n6) Tj ET
+0.15 0.40 0.85 rg 137.0 360.0 8.0 49.0 re f
+0.85 0.18 0.18 rg 146.0 360.0 8.0 98.1 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 138.0 350.0 Td (m2) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 138.0 342.0 Td (n7) Tj ET
+0.15 0.40 0.85 rg 163.7 360.0 8.0 51.1 re f
+0.85 0.18 0.18 rg 172.7 360.0 8.0 98.1 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 164.7 350.0 Td (m2) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 164.7 342.0 Td (n8) Tj ET
+0.15 0.40 0.85 rg 190.3 360.0 8.0 49.0 re f
+0.85 0.18 0.18 rg 199.3 360.0 8.0 98.1 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 191.3 350.0 Td (m2) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 191.3 342.0 Td (n9) Tj ET
+0.15 0.40 0.85 rg 217.0 360.0 8.0 49.0 re f
+0.85 0.18 0.18 rg 226.0 360.0 8.0 98.1 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 218.0 350.0 Td (m2) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 218.0 342.0 Td (n11) Tj ET
+0.15 0.40 0.85 rg 243.7 360.0 8.0 70.5 re f
+0.85 0.18 0.18 rg 252.7 360.0 8.0 98.1 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 244.7 350.0 Td (m3) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 244.7 342.0 Td (n6) Tj ET
+0.15 0.40 0.85 rg 270.3 360.0 8.0 73.5 re f
+0.85 0.18 0.18 rg 279.3 360.0 8.0 98.1 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 271.3 350.0 Td (m3) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 271.3 342.0 Td (n7) Tj ET
+0.15 0.40 0.85 rg 297.0 360.0 8.0 73.5 re f
+0.85 0.18 0.18 rg 306.0 360.0 8.0 98.1 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 298.0 350.0 Td (m3) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 298.0 342.0 Td (n8) Tj ET
+0.15 0.40 0.85 rg 323.7 360.0 8.0 73.5 re f
+0.85 0.18 0.18 rg 332.7 360.0 8.0 98.1 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 324.7 350.0 Td (m3) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 324.7 342.0 Td (n9) Tj ET
+0.15 0.40 0.85 rg 350.3 360.0 8.0 98.1 re f
+0.85 0.18 0.18 rg 359.3 360.0 8.0 122.6 re f
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 351.3 350.0 Td (m3) Tj ET
+0.10 0.12 0.17 rg BT /F1 6.2 Tf 351.3 342.0 Td (n11) Tj ET
+0.20 0.25 0.30 rg BT /F1 7.3 Tf 36.0 332.0 Td (Blue: mean d_true_ff | Red: max d_F4 \(9/10 m=3,n=11 hit d_F4=5; 101/128 d_F4>d_true_ff\)) Tj ET
+0.97 0.98 0.99 rg 402.0 326.0 362.0 226.0 re f
+0.70 w 0.78 0.82 0.88 RG 402.0 326.0 362.0 226.0 re S
+0.10 0.22 0.42 rg BT /F2 9.2 Tf 410.0 538.0 Td (Panel 1\(a-b\): n=n'=4 Counterexample & Nagao Lemma 4 / Prop. 5) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 520.0 Td (n=n'=4, x_R=1 SHA-256 matched: True \(y in [6, 7]\)) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 504.2 Td (Direct ranks: [1, 11, 53] \(proj [1, 10, 41], new [0, 0, 1]\)) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 488.4 Td (Closed ranks: [1, 11, 79] \(proj [1, 10, 56], new [0, 0, 12]\)) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 472.6 Td (Degree separation: d_fake=2 < d_true=3 < d_F4=4 < d_reg=5) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 456.8 Td (Set-OR bug: masks [1, 17, 129] \(64/256 bad vs 0/256 XOR\)) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 441.0 Td (Closure witness u0*W raises direct D=3 rank: 53 -> 54) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 425.2 Td (80-draw replay: archived 70/10->68/12; seeded 74/6->71/9 \(78/80 D3 diffs\)) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 409.4 Td (Nagao L4 Witnesses A & B: d'_F=2 < d_F=3 \(both placements; U-4=false\)) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 393.6 Td (Nagao L4 400 N=3 quad pairs: 266/400 inside viol., 0 U-4 false pos.) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 377.8 Td (GL_3\(F_2\) linear recomb: d_true_ff 2 -> 3 \(identical ideal\)) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 362.0 Td (Coset shifts V->V+c: d_F4 varies 3/5 cases, d_true_ff 1/5 \(n=6\)) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.6 Tf 412.0 346.2 Td (Prime-field F_p controls: 85.9%-98.4% Frob. nonlinear, 0 Boolean collapse) Tj ET
+0.97 0.98 0.99 rg 28.0 42.0 464.0 272.0 re f
+0.70 w 0.78 0.82 0.88 RG 28.0 42.0 464.0 272.0 re S
+0.10 0.22 0.42 rg BT /F2 9.2 Tf 36.0 298.0 Td (Panel 2: Contested FFD Cost at omega = 9/4 \(c = 3/2\) vs Matched Pollard Rho) Tj ET
+0.10 0.12 0.17 rg BT /F2 7.6 Tf 36.0 280.0 Td (Curve) Tj ET
+0.10 0.12 0.17 rg BT /F2 7.6 Tf 102.0 280.0 Td (n) Tj ET
+0.10 0.12 0.17 rg BT /F2 7.6 Tf 132.0 280.0 Td (Rho) Tj ET
+0.10 0.12 0.17 rg BT /F2 7.6 Tf 178.0 280.0 Td (L\(2/3,3/2\)) Tj ET
+0.10 0.12 0.17 rg BT /F2 7.6 Tf 240.0 280.0 Td (Disc.FFD) Tj ET
+0.10 0.12 0.17 rg BT /F2 7.6 Tf 298.0 280.0 Td (+1 slack) Tj ET
+0.10 0.12 0.17 rg BT /F2 7.6 Tf 356.0 280.0 Td (KW m^2-m+1) Tj ET
+0.10 0.12 0.17 rg BT /F2 7.6 Tf 430.0 280.0 Td (F_p xfer) Tj ET
+0.70 w 0.60 0.65 0.72 RG 34.0 276.0 m 486.0 276.0 l S
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 36.0 260.0 Td (ECC2K-130) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 102.0 260.0 Td (131) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 132.0 260.0 Td (2^60.8) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 178.0 260.0 Td (2^68.96) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 240.0 260.0 Td (2^88.06) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 298.0 260.0 Td (2^99.48) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 356.0 260.0 Td (2^130.04) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 430.0 260.0 Td (false) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 36.0 240.0 Td (K-163) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 102.0 240.0 Td (163) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 132.0 240.0 Td (2^77.2) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 178.0 240.0 Td (2^84.88) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 240.0 240.0 Td (2^101.35) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 298.0 240.0 Td (2^112.76) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 356.0 240.0 Td (2^145.54) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 430.0 240.0 Td (false) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 36.0 220.0 Td (B-233) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 102.0 220.0 Td (233) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 132.0 220.0 Td (2^115.6) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 178.0 220.0 Td (2^110.36) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 240.0 220.0 Td (2^123.43) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 298.0 220.0 Td (2^135.97) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 356.0 220.0 Td (2^176.83) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 430.0 220.0 Td (false) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 36.0 200.0 Td (B-283) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 102.0 200.0 Td (283) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 132.0 200.0 Td (2^140.6) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 178.0 200.0 Td (2^127.21) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 240.0 200.0 Td (2^139.76) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 298.0 200.0 Td (2^152.34) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 356.0 200.0 Td (2^197.84) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 430.0 200.0 Td (false) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 36.0 180.0 Td (secp256k1) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 102.0 180.0 Td (256) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 132.0 180.0 Td (2^128.0) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 178.0 180.0 Td (N/A) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 240.0 180.0 Td (N/A) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 298.0 180.0 Td (N/A) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 356.0 180.0 Td (N/A) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.5 Tf 430.0 180.0 Td (false) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.3 Tf 36.0 146.0 Td (Exact barrier exponent: c\(9/4\) = 2*\(9/4\)/3 = 3/2 = 1.500000 \(published 2.371552 -> 1.581035\).) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.3 Tf 36.0 129.0 Td (ECC2K-130 \(n=131\): contested FFD @ 9/4 >= 2^68.96 vs rho 2^60.8 \(+8.16 bits above rho\).) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.3 Tf 36.0 112.0 Td (Turning points \(contested FFD\): n=227 at omega=9/4 vs n=357 at published omega \(above 131, 163\).) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.3 Tf 36.0 95.0 Td (+1 solving-degree slack \(matching Panel 1c d_F4 > d_true_ff\) adds +11.4..+12.6 bits; KW D=m^2-m+1 stays >2^130..2^198.) Tj ET
+0.10 0.12 0.17 rg BT /F1 7.3 Tf 36.0 78.0 Td (Zero transfer to prime-field E\(F_p\) \(secp256k1\): no GF\(2^n\) Weil descent, no char-2 Frobenius, no x^2=x quotient.) Tj ET
+0.97 0.98 0.99 rg 504.0 42.0 260.0 272.0 re f
+0.70 w 0.78 0.82 0.88 RG 504.0 42.0 260.0 272.0 re S
+0.10 0.22 0.42 rg BT /F2 9.2 Tf 512.0 298.0 Td (Panel 3: Core Lean 4 Formalization \(v4.34.1\)) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 278.0 Td (File: lean/FirstFallDegreeAudit.lean) Tj ET
+0.12 0.14 0.18 rg BT /F2 7.6 Tf 512.0 262.0 Td (Theorems: 43 proved | 0 sorry | 0 native_decide) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 246.0 Td (Axioms: standard only \(propext, Quot.sound\)) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 230.0 Td (1. Boolean ring B = F_2[x]/\(x^2-x\) & char-2 Frob.) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 214.0 Td (2. Set-OR bug witness vs XOR evaluation hom.) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 198.0 Td (3. Scoped First-Fall Theorem \(H1 + U-4 + H3\):) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 182.0 Td (   separating functional certifies r notin V_{D-1}.) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 166.0 Td (4. Trace-morphism non-uniformity \(H3 fails when) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 150.0 Td (   trace residual collapses into V_{F,1}\).) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 134.0 Td (5. Kernel-checked Nagao L4 Witnesses A & B,) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 118.0 Td (   U-4 failure, fake-side inertness, GL_3 recomb.) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 102.0 Td (6. Decoupling: d_true_ff=2 does not bound d_F4.) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 86.0 Td (7. Rational omega=9/4 barrier \(c=3/2\) & F_p) Tj ET
+0.12 0.14 0.18 rg BT /F1 7.6 Tf 512.0 70.0 Td (   non-transfer for all odd primes p >= 3.) Tj ET
+0.04 0.42 0.22 rg BT /F2 7.6 Tf 512.0 54.0 Td (VERDICT: LEAD-RESOLVED-OBSTRUCTED) Tj ET
+0.40 0.45 0.50 rg BT /F1 7.2 Tf 28.0 22.0 Td (Generated deterministically from results/measurements.json \(benchrec wall_s=7.037s, commit_dirty=false\). All empirical numbers [pcc:unverified].) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+12015
+%%EOF
