@@ -1,0 +1,6 @@
+name = "odd_prime_ghs_cover_floor"
+version = "0.1.0"
+defaultTargets = ["OddPrimeGhsCoverFloor"]
+
+[[lean_lib]]
+name = "OddPrimeGhsCoverFloor"
