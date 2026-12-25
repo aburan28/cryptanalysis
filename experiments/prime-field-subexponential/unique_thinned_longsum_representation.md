@@ -1719,6 +1719,125 @@ does not lower-bound circuit size: repeated squaring can produce
 degree `p` with `O(log p)` gates, and a target-conditioned system
 need not be one global hypersurface. [pcc:unverified]
 
+### Ten further prime-field inversion leads
+
+These are new leads for this investigation, not claims of priority in the
+literature. Each must supply a positive-and-empty target algorithm with
+`p^o(1)` **total** work before it changes the fixed-genus exponent.
+[pcc:unverified]
+
+1. **Tuple-level isolation without leaf thinning.** In the enlarged-base
+   Wagner regime, hash complete colored tuples rather than deleting leaves.
+   This preserves the `H`-entry lists. A useful hash must be evaluable and
+   prunable at internal merges without carrying all its states. The explicit
+   state-table version fails the calculation below; compressed hash-state
+   propagation is the research question. [pcc:unverified]
+
+2. **Low-degree approximate additive fingerprints.** Search for a rational
+   Jacobian coordinate `f` whose addition defect lies in a small, computable
+   carry set. The proposition below rules out a single nonconstant
+   theta-rational `f` of degree `p^o(1)` with `p^o(1)` defect values on a
+   random positive fraction of pairs. Piecewise or high-degree circuits
+   are outside that screen. [pcc:unverified]
+
+3. **Piecewise theta addition atlas.** Allow a bounded-degree rational
+   fingerprint on each of `p^o(1)` cells, with a small branch state passed
+   through Wagner merges. Prove both the cell lookup cost and a
+   `p^o(1)` conditional output support per merge. The rational-function
+   screen applies to each full-density cell but does not by itself exclude
+   a target-dependent sparse atlas. [pcc:unverified]
+
+4. **Kummer differential state reuse.** Differential addition computes a
+   Kummer image of `x+y` from images of `x`, `y`, and `x-y`. Construct a
+   shared representation of all needed difference states for two lists
+   without enumerating their `H^2` pairs. The falsifying cost is `H^2`
+   even if each individual differential addition is cheap.
+   [pcc:unverified]
+
+5. **Schur complements of the norm-remainder circuit.** Eliminate product
+   tree gates block by block while retaining a compact operator for the
+   remainder `A mod U_(H,C)`. Bound the ranks of the resulting Schur
+   complements on both empty and positive targets by `exp(o(log p))`.
+   A small original circuit or final quotient does not imply this bound.
+   [pcc:unverified]
+
+6. **Bitwise target-conditioned section splitting.** Partition the
+   `m-g` section coefficients by coordinate bit predicates, and use a
+   decision oracle to descend only into nonempty cells. The proof
+   obligation is a `p^o(1)` decision circuit for all cells, including
+   its bit constraints over `F_p`; ordinary degree-`p` interval
+   polynomials do not meet the obligation merely because they have
+   logarithmic-depth circuits. [pcc:unverified]
+
+7. **Trace extraction through local residues.** At a regular target,
+   recover multiplication traces of the small final section quotient
+   from multivariate residues of the norm-remainder map, then extract
+   a separating section by linear algebra. The required bound covers
+   the residue denominator, saturation, and empty calls; evaluating
+   residues after constructing the quotient would be circular.
+   [pcc:unverified]
+
+8. **Cyclotomic sampled abscissae.** If `K` divides `p-1`, take sampled
+   abscissae among roots of `X^K-1`, making the base polynomial sparse.
+   Prove the unique-sum moment bounds for this deterministic abscissa
+   family and a lower solving degree for its norm-remainder circuit.
+   The divisibility condition alone cannot cover all growing primes.
+   [pcc:unverified]
+
+9. **Small-isogeny filter cascade.** Try to pass list entries through
+   successive computable isogenies and use kernel labels as merge states.
+   On a prime-order `J(F_p)`, any rational isogeny kernel intersecting
+   that group is either trivial or the whole group; a cascade of small
+   rational kernels therefore gives no nontrivial quotient label on
+   this hardest component. Geometric kernel data might still yield a
+   coordinate filter, but needs a separate composition theorem.
+   [pcc:unverified]
+
+10. **Transposed multi-target inversion.** Reuse one factorized
+    norm-remainder computation across a `p^o(1)` batch of relation
+    targets. To improve the exponent, prove a `p^o(1)` setup plus
+    `p^o(1)` total batch cost and return an indexed witness for a
+    constant fraction of independent targets. Merely amortizing a
+    `p^Omega(1)` setup over a huge batch misses the end-to-end goal.
+    [pcc:unverified]
+
+The tuple-isolation state calculation is immediate. In an ideal depth-`a`
+Wagner tree with `t=2^a` colors and `H=N^(1/(a+1))` entries per color,
+the unfiltered expected target multiplicity is
+`R=H^t/N=N^(t/(a+1)-1)`. A uniform tuple hash must use about `log_2 R`
+bits to isolate one solution. An explicit dynamic-programming table
+indexed by all hash values then has
+`2^h=Theta(R)=N^(t/(a+1)-1)` states. Since `t/(a+1)->infinity`
+in the subexponential Wagner schedule, that table is much larger than
+`p^o(1)`. This rejects the explicit-state implementation only; a
+compressed target-aware propagation rule remains open.
+[pcc:unverified]
+
+Here is the rational-fingerprint screen used in lead 2. Let `J/F_p` be
+a fixed-dimensional principally polarized Jacobian, let `L=3 Theta`,
+and let `f=u/v` be a nonconstant rational function where `u,v` are
+sections of `L^d` with `d>=1`. For each `c in F_p`, the numerator of
+`f(x+y)-f(x)-f(y)-c` on `J x J` is a section of
+`m^*L^d tensor pr_1^*L^d tensor pr_2^*L^d`. It is nonzero: an
+identity would make a translate of `f` differ from `f` by a constant
+for generic translations, forcing its polar divisor to be invariant
+under every translation, hence empty; a regular function on the
+projective `J` is constant. Relative to the fixed Segre embedding,
+this divisor has degree `O_g(d)` by the theorem of the cube and
+intersection theory. The projective degree/point bound therefore
+gives `O_g(d p^(2g-1))` rational pairs at each defect value. Poles
+contribute the same order. For independent uniform `x,y in J(F_p)`
+and any `S subset F_p`, using `#J(F_p)=p^g(1+O_g(p^(-1/2)))`,
+
+`Pr[f(x+y)-f(x)-f(y) in S, all values defined]
+ <= O_g(|S| d/p)`.
+
+In particular `d,|S|=p^o(1)` gives probability `p^(-1+o(1))`,
+far below the density of a useful broad-pair carry rule. This is a
+degree screen for one global rational coordinate, not a circuit-size
+lower bound, nor a statement about pairs selected by a correlated
+Wagner filter. [pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
