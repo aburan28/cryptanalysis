@@ -1022,6 +1022,33 @@ sampled base is not asserted to produce independent uniform
 outputs, and this pairwise fact alone does not control the adaptive
 multi-level filter. [pcc:unverified]
 
+It also gives **abundant full-target supply** without enumerating
+the Cartesian product. Fix any target `T in J(F_p)` independently of
+the point bases. Let `Z_T` count the `H^t` colored tuples formed by
+choosing one of the `H` sampled `r`-subsets in each color whose
+Jacobian sums equal `T`. Each individual tuple is a sum of `m=tr`
+independent curve points, so pointwise character mixing gives
+
+`E[Z_T]=(1+o(1))*H^t/N`.
+
+For any two **different** tuples, at least one color chooses two
+distinct leaf entries. Their pair of group sums is uniformly
+`(1+o(1))/N^2` by the preceding result. The other colors are
+independent of that color; adding their two sums only translates
+the uniform pair. Thus, uniformly over distinct tuples,
+
+`Pr(both tuple sums equal T)=(1+o(1))/N^2`, and
+`E[Z_T(Z_T-1)]=(1+o(1))*H^t*(H^t-1)/N^2`.
+
+Since `H^t/N=N^(t/(a+1)-1)->infinity`, the second moment gives
+`Var(Z_T)/E[Z_T]^2=o(1)` and
+`Z_T/E[Z_T]->1` in probability. In particular an enlarged random
+base represents **every fixed target with probability `1-o(1)`**
+over its sampling, and the expected multiplicity is very large.
+This is an existence result: enumerating `H^t` tuples is far beyond
+`p^o(1)`, and no efficient target-conditioned filtering or witness
+extraction follows. [pcc:unverified]
+
 Even with larger lists, a fresh arbitrary hash of each pair sum does
 not maintain the previous level's bucket constraint after addition.
 If each of the two final retained lists has at most `H` elements and
