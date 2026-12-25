@@ -1977,6 +1977,37 @@ does not change the exponent of the anchor hit rate on these bases.
 The bound does not apply when `A` uses the target, which is exactly
 the missing partial-support oracle. [pcc:unverified]
 
+There is a **local target-information screen** even for a selector
+that reads the target. In the planted model, draw independent
+uniform curve points `P_1,...,P_K`, choose a uniform `m`-subset
+`S` independently, and set `T=sum_(i in S)[P_i-P_0]`. Fix
+an index set `I` of size `a<=m-2g-2` before seeing the base.
+Conditional on its point coordinates and on any membership
+pattern `J=S intersect I`, the target is a known translate of
+the sum of `m-|J|>=2g+2` independent uniform curve points.
+The pointwise character bound above gives, uniformly in every
+target class,
+
+`Pr(T=t | P_I, S intersect I=J)
+ = (1+O_g(N*delta^(2g+2)))/N
+ = (1+O_g(1/p))/N`.
+
+Every mixture over membership patterns has the same bound.
+Bayes' rule therefore yields
+
+`Pr(I subset S | T=t, P_I)
+ <= (1+O_g(1/p))*binom(m,a)/binom(K,a)`.
+
+Indeed any event depending only on `S intersect I` has its
+posterior changed by at most the same relative factor. The
+target and the proposed anchor coordinates alone do not supply
+the `p^(c*g)` enrichment needed for `a=c*m` when
+`0<c<1` and `m-a>=2g+2`. The statement concerns the planted,
+independent-point law and a fixed inspected index set. A solver
+reading the **whole** sampled base, comparing features across
+many candidate sets, or conditioning on a unique-witness event
+can use correlations outside this local bound. [pcc:unverified]
+
 Nor does simply **deduplicating degree-`g` residual divisors** collapse
 the prefix family on a typical sampled base. For every `n`-subset
 `A`, choose any nonzero `F_p` section of `L(-A)`, whose existence
@@ -2497,6 +2528,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Target-blind prefix coverage with abundant representations | None | Completion-count union bound and Jacobian-order asymptotics |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
+| Local planted-anchor posterior bound | None | Pointwise curve-character mixing and Bayes conditioning on a membership pattern |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
 
 The arithmetic lemma was compiled with Lean `v4.35.0` from
