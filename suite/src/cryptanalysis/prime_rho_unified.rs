@@ -16,13 +16,13 @@
 //!
 //! `[pcc:unverified]`
 
-use std::collections::HashMap;
 use std::time::Instant;
 
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 
 use crate::cryptanalysis::bsgs_fast::FastPoint;
+use crate::cryptanalysis::fx_hash::FxMap;
 use crate::cryptanalysis::prime_orbit_index_calculus::{scalar_mul_ops, OrbitCurve};
 
 /// Shape and bounds of one bounded rho run.
@@ -197,7 +197,7 @@ pub fn solve_prime_rho(
         .collect();
     let mut previous_x = vec![u64::MAX; walks];
     let mut trail = vec![0u64; walks];
-    let mut seen: HashMap<u64, (u64, u64, u64)> = HashMap::new();
+    let mut seen: FxMap<u64, (u64, u64, u64)> = FxMap::default();
     let stall = 32u64 << dp_bits;
     let max_steps = if config.max_steps == 0 {
         (64.0 * expected) as u64 + 1_000_000

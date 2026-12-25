@@ -22,9 +22,10 @@
 //!
 //! `[pcc:unverified]`
 
-use std::collections::{HashMap, VecDeque};
+use std::collections::VecDeque;
 use std::time::Instant;
 
+use crate::cryptanalysis::fx_hash::{FxBuild, FxMap};
 use crate::cryptanalysis::ic_boundary::CountedGroup;
 use crate::cryptanalysis::ic_boundary::{GroupOps, GroupPairScratch, PrimeCurve, PrimePoint};
 
@@ -152,7 +153,7 @@ struct Column {
 /// A signed pool keyed by abscissa.
 struct Pool {
     columns: Vec<Column>,
-    by_x: HashMap<u64, usize>,
+    by_x: FxMap<u64, usize>,
 }
 
 impl Pool {
@@ -192,7 +193,7 @@ impl Pool {
     }
 
     fn from_columns(columns: Vec<Column>) -> Self {
-        let mut by_x = HashMap::with_capacity(columns.len());
+        let mut by_x = FxMap::with_capacity_and_hasher(columns.len(), FxBuild::default());
         for (index, column) in columns.iter().enumerate() {
             by_x.insert(column.plus.x, index);
         }
@@ -493,7 +494,7 @@ struct Partial {
 /// A hash table keyed by large-prime index.
 struct Lp1Table {
     modulus: u64,
-    entries: HashMap<usize, Partial>,
+    entries: FxMap<usize, Partial>,
     partials: u64,
     merges: u64,
 }
@@ -502,7 +503,7 @@ impl Lp1Table {
     fn new(modulus: u64) -> Self {
         Self {
             modulus,
-            entries: HashMap::new(),
+            entries: FxMap::default(),
             partials: 0,
             merges: 0,
         }
