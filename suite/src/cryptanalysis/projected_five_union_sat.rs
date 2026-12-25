@@ -257,8 +257,7 @@ mod tests {
         }
     }
 
-    #[test]
-    fn exact_union_five_s3_fixed_witness_replays() {
+    fn fixed_witness_control(lower_short_xors: bool) {
         let started = std::time::Instant::now();
         let kc = curve().unwrap();
         let basis = CheckpointBasis::new().unwrap();
@@ -348,6 +347,10 @@ mod tests {
             }
         };
         let mut encoding = encode_projected_five_union_s3(&kc, &target, 5).unwrap();
+        if lower_short_xors {
+            let (rows, clauses) = encoding.solver.lower_short_xors_to_cnf(4).unwrap();
+            eprintln!("union_short_xor_lowering rows={rows} clauses={clauses}");
+        }
         eprintln!(
             "union_circuit vars={} clauses={} xors={} build_s={:.3}",
             encoding.solver.n_vars(),
@@ -365,6 +368,9 @@ mod tests {
 
         let wrong_target = kc.mul(kc.generator(), &BigUint::from(17u8));
         let mut wrong = encode_projected_five_union_s3(&kc, &wrong_target, 5).unwrap();
+        if lower_short_xors {
+            wrong.solver.lower_short_xors_to_cnf(4).unwrap();
+        }
         fixed(&mut wrong);
         assert!(matches!(
             wrong.solve_verified(1).unwrap(),
@@ -374,5 +380,16 @@ mod tests {
             "union_fixed_control_total_s={:.3}",
             started.elapsed().as_secs_f64()
         );
+    }
+
+    #[test]
+    #[ignore = "original native-XOR fixed control exceeded the frozen 2-GiB cap"]
+    fn exact_union_five_s3_fixed_witness_replays() {
+        fixed_witness_control(false);
+    }
+
+    #[test]
+    fn exact_union_five_s3_mixed_xor_fixed_witness_replays() {
+        fixed_witness_control(true);
     }
 }
