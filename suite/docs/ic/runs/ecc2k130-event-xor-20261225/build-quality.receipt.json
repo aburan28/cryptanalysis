@@ -1,0 +1,16 @@
+{
+  "schema": "ecc2k130.event_xor_build_quality/v1",
+  "initial_cached_release_test_build_s_reported": 545,
+  "stats_repeat_cached_release_test_build_s_reported": 458,
+  "cached_release_query_example_build_s_reported": 346,
+  "ca_icx_release_build_s_reported": 2.5,
+  "ca_icx_build_exit": 0,
+  "target_dir_bytes": 1112579079,
+  "first_control_binary_sha256": "54d37a72c64d622e565b8f23c7ee864cd10da5c79d1d0da08ef30a2069ba4087",
+  "repeat_control_binary_sha256": "61fc4d8973c7d83fb7044858084df7a27ede55df779eb84e29a8ba0eba854279",
+  "query_binary_sha256": "a991470e19f8fc715b180d761b291642509ec732fc4289edaafa11ad43572999",
+  "clippy_exit": 101,
+  "clippy_existing_library_errors": 167,
+  "clippy_stderr_sha256": "c0ef27bad9803b85e2c69a17871422ca05da2b781a59888a8cf2b44657075b2e",
+  "clippy_matches_prior_baseline": true
+}

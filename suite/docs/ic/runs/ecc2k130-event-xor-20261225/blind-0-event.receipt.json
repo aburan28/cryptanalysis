@@ -1,0 +1,18 @@
+{
+  "tag": "event",
+  "mode": "query-correlated-event",
+  "status": "unknown_or_rejected",
+  "exit": 0,
+  "timeout": false,
+  "wall_s": 7.383620804997918,
+  "user_s": 6.510216,
+  "system_s": 0.8542800000000002,
+  "maxrss_kib_upper_bound": 1262376,
+  "cap_s": 35,
+  "as_limit_bytes": 4294967296,
+  "panel_sha256": "1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a",
+  "binary_sha256": "a991470e19f8fc715b180d761b291642509ec732fc4289edaafa11ad43572999",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "5eb0cd83364c4ba3f92adda2432dca3b8e1f2a1de60e50798cc442f3ada35ffa",
+  "result_sha256": "57374fbd35adebbb0192234d04e98d8b6d45d208abfd24e657bcb2f0a522966c"
+}
