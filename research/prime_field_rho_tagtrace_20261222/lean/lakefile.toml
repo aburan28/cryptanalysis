@@ -1,5 +1,0 @@
-name = "rho-tagtrace-cost"
-defaultTargets = ["TagTraceCost"]
-
-[[lean_lib]]
-name = "TagTraceCost"
