@@ -1,0 +1,118 @@
+{
+  "branch": "research/prime-tmd-bsgs-vs-rho-20261222",
+  "closed_utc": "2026-12-22T22:46:19+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_tmd_bsgs_vs_rho_20261222/native/target/release/tmd_bsgs_vs_rho",
+        "--out",
+        "research/prime_field_tmd_bsgs_vs_rho_20261222/results/benchrec_replay.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T22:46:17+00:00",
+      "wall_s": 1.219
+    }
+  ],
+  "commit": "db4ba2f2a49e5a3d6c11101ee45109a44778ba67",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T22:46:04+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_tmd_bsgs_vs_rho_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2246Z-tmd-bsgs-vs-rho-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1920,
+      "name": "exact_recovery_rate",
+      "note": "1920/1920 verified [x]G == Q across 40 cells",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "c26_bsgs_m1_4_ops30_ratio_vs_rho",
+      "note": "falsifier triggered at c26 (142973.0 vs 223699.9 ops30)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.639133
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "c24_bsgs_m1_4_ops30_ratio_vs_rho",
+      "note": "falsifier triggered at c24 (72318.6 vs 158188.0 ops30)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.457169
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "c26_bsgs_m1_c",
+      "note": "balanced BSGS AM-GM minimum (steps/sqrt(n))",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.498
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "c26_rho_c",
+      "note": "cyclefree_pollard_rho W=16 (steps/sqrt(n))",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.68
+    }
+  ],
+  "problem": "ecdlp-prime",
+  "raw": [
+    {
+      "bytes": 40711,
+      "path": "research/prime_field_tmd_bsgs_vs_rho_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5b/5b9f57b5f3f968851a1d0d9dbebb7270663eda12c0bc559149b0d1e503fa100a",
+      "sha256": "5b9f57b5f3f968851a1d0d9dbebb7270663eda12c0bc559149b0d1e503fa100a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_tmd_bsgs_vs_rho_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_tmd_bsgs_vs_rho_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "tmd-bsgs-vs-rho-20261222",
+  "status": "measured",
+  "summary": "TMD-BSGS-VS-RHO-20261222: 1920/1920 exact [x]G==Q; falsifier TRIGGERED by bsgs_m1_4 at c24 (0.457x ops30, 0.698x wall) and c26 (0.639x ops30, 0.855x wall) due to rho 96-mul cold setup; T_giant*M/n in [0.496, 0.527]",
+  "validation": null
+}
