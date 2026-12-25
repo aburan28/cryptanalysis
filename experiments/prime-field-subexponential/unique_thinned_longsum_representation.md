@@ -590,7 +590,7 @@ any fixed projection supplies completed fibers. [pcc:unverified]
 
 Randomizing the projection **does** supply completed fibers for every
 fixed genus, assuming effective arithmetic in the Riemann--Roch space.
-Choose `d=2g+1` and a uniform function from
+Choose any fixed `d>2g`, starting with `d=2g+1`, and a uniform function from
 `V=L(d*P_0)`, of dimension `r=d+1-g`. Let `M=#C(F_p)` and
 `N=#J(F_p)`. The curve-character bound
 `|sum_(P in C(F_p)) chi([P-P_0])|<=O_g(sqrt(p))` for nontrivial
@@ -627,6 +627,104 @@ This closes the **fiber-sourcing** part for fixed genus and growing
 prime fields, given effective fixed-genus curve arithmetic. It does
 not establish character mixing for the resulting oriented point
 distribution or solve the norm-factor oracle. [pcc:unverified]
+
+### Independently completed fibers on an arbitrary curve
+
+The single-map mixing premise can be avoided by drawing a fresh
+function for **each** slot. For `p>d`, set `d=2g+2` and sample a uniform
+`h in L(d*P_0)`, rejecting unless its degree-`d` zero divisor is
+`d` distinct rational points away from `P_0`. The argument above
+gives acceptance probability `1/d!+o(1)`. Keep all `d` zero points
+as one completed slot, and independently choose one of them uniformly
+as its orientation. Repeat independently for
+`K=ceil(qB)=p^o(1)` slots at the explicit occupancy scale above;
+then `binom(K,m)/N=1/2+o(1)` and `K/m^2` grows.
+The pair-overlap second-moment calculation above applies unchanged
+to this deterministic `K`-point orientation base.
+[pcc:unverified]
+
+For a fixed rational `P!=P_0`, accepted divisors containing `P`
+correspond to distinct `(d-1)`-point divisors in the class
+`d*P_0-P`. Fourier inversion now uses `d-1=2g+1>2g` points, so their
+count is `(1+O_g(p^(-1/2)))*M^(d-1)/(N*(d-1)!)`, uniformly in
+`P`; repeated points or a further `P_0` contribute lower-order
+terms. Each divisor contributes `p-1` functions. Since orientation
+is uniform among its `d` points, the oriented point distribution is
+within `O_g(p^(-1/2))` total variation of uniform on `C(F_p)`.
+The `K` independent orientations are therefore jointly within
+`O_g(K/sqrt(p))=o(1)` of independent uniform curve points. Also,
+each fixed point belongs to a sampled completed slot with probability
+`O_g(1/p)`, so two independent slots overlap with probability
+`O_g(1/p)`; all `K` slots are disjoint with probability `1-o(1)`.
+The signed unique-representation supply theorem above consequently
+transfers to the oriented base, and hence the completed base, for
+every smooth fixed-genus curve with effective point and Riemann--Roch
+arithmetic over the growing prime field. [pcc:unverified]
+
+There is a compact heterogeneous-fiber oracle target even though no
+single norm polynomial `A` now exists. In the target-conditioned
+projective section space of dimension `n=m-g`, fix a normalized
+chart and put `b_i(s)=prod_(P in F_i) s(P)` for the `d` points of
+slot `F_i`, using fixed nonzero local trivializations. Then
+`b_i(s)=0` exactly when the section vanishes at a point of that slot.
+Compute the truncated product
+
+`G_s(T)=prod_(i=1)^K (T+b_i(s)) mod T^m`.
+
+Its `m` coefficients vanish exactly when at least `m` of the `b_i(s)`
+are zero, since the `T`-adic order of the full product equals the
+number of zero factors. A nonzero section has only `m` residual
+zeros away from the degree-`g` target divisor, so on disjoint regular
+slots this condition gives exactly one zero point in each of `m`
+slots and a verifiable target decomposition. Truncated multiplication
+builds this equation circuit in `O(K*m^2)` coefficient-ring operations
+for fixed `d`. Conditional on the completed slots, a uniform
+orientation retains each regular solution with probability `d^(-m)`;
+averaging over a uniform target gives signed first moment
+`binom(K,m)/N=lambda`. Thus the unsigned output count has expectation
+at most `d^m*lambda=p^o(1)`, with a positive-density supply inherited from
+the signed unique event. Markov gives
+`Pr(Y>d^(2m))<=d^(-m)*(1/2+o(1))`, so a fraction at least
+`1/4-o(1)` has `1<=Y<=d^(2m)=p^o(1)`. The elementary-symmetric coefficient
+equations can be nonreduced at a solution: for two zero factors,
+`b_1+b_2=b_1*b_2=0` leaves `b_1^2=0` after eliminating `b_2`.
+Thus this is an output-count
+bound, not a bound on their scheme degree or solving cost. The open
+oracle target is to solve these exact coefficient equations in
+`K^(O(1))*2^(O(m))` total work, including any radical or saturation.
+No such solver is supplied. [pcc:unverified]
+
+The local nilpotence has an exact low-cost remedy. Choose distinct
+nonzero `a_1,...,a_K in F_p` (`K<p` for large `p`). For each
+`r=0,...,m-1`, impose the `m` coefficient equations of
+
+`G_(r,s)(T)=prod_(i=1)^K (T+a_i^r*b_i(s)) mod T^m`.
+
+Every weighting has the same set of solutions: multiplying a `b_i`
+by a nonzero scalar leaves its zero status unchanged. At a regular
+solution, exactly the slots in some `S` of size `m` have `b_i=0`,
+and each contains one simple zero point of `s`. The differential of
+the coefficient of `T^(m-1)` in weighting `r` is a nonzero common
+scalar times `sum_(i in S) a_i^r*d b_i`. The `m` such differentials
+form a Vandermonde system on the unknown selected indices and force
+every `d b_i=0` for `i in S`. Because `b_i` is locally a nonzero
+multiple of the evaluation of `s` at its selected point, an
+infinitesimal section deformation then vanishes at all `m` selected
+points and at the target divisor `D`. Its zero divisor has degree
+`m+g`, equal to its allowed pole order, so it is a scalar multiple
+of `s`; normalization removes that direction. Thus every regular
+geometric solution has zero tangent space and is reduced in the
+**reweighted** scheme. All its geometric points are rational, since
+their zero divisors use stored rational points and the normalized
+section is unique. The `m` truncated products cost
+`O(K*m^3)` coefficient-ring operations. This gives a compact reduced
+regular quotient of final degree `Y<=d^(2m)=p^o(1)` on the
+positive-density instances, but still no bound on constructing or
+solving that quotient. The trace-moment extraction reduction below
+also applies to this regular reweighted quotient, with slot
+evaluations replacing norm-factor verification. [pcc:unverified]
+
+### Single-map paired-fiber output and trace target
 
 This paired base has constant-probability representation supply under
 the preceding random-base experiment: couple each sampled `x_i` to a
@@ -721,6 +819,7 @@ the near-uniform masks with known coefficient vectors used in relation
 collection. Its labels and the thinned oracle base together still have
 `p^{o(1)}` size. This only
 shows compatibility with the framework conditional on an efficient unique
-witness solver or paired-fiber norm-factor solver. Neither solver nor a
-complete `p^{o(1)}` fixed-genus DLP algorithm is established.
+witness solver, paired-fiber norm-factor solver, or heterogeneous
+completed-fiber solver. None of these solvers, nor a complete
+`p^{o(1)}` fixed-genus DLP algorithm, is established.
 [pcc:unverified]
