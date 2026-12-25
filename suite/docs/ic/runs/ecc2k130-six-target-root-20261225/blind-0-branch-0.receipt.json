@@ -1,0 +1,27 @@
+{
+  "schema": "ecc2k130.six_target_root_stage/v1",
+  "stage": "blind-0-branch-0",
+  "command": [
+    "timeout",
+    "35s",
+    "/workspace/scratch/cryptanalysis/suite/target-six-target-root-cold/release/examples/ecc2k130_six_target_root",
+    "query",
+    "/workspace/scratch/cryptanalysis/suite/docs/ic/runs/ecc2k130-six-target-root-20261225/panel.json",
+    "blind-0",
+    "0",
+    "/workspace/scratch/cryptanalysis/.resume/six-target-root/blind-0-branch-0.result.json"
+  ],
+  "returncode": 124,
+  "wall_cap_s": 35,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 35.043418764995295,
+  "child_user_s": 33.363941,
+  "child_sys_s": 1.620038,
+  "peak_child_rss_kb": 500660,
+  "binary_sha256": "049f42981117717091f03a2beca432839379ce42758f81abbc657fcdb062e31f",
+  "panel_sha256": "359ef0f8c14c165e429e278b7f02992ab07ba776167123cc0643b5da6296e185",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "cf83b7d82f583954939d7be16ded187a3dd4ee9bc6fe1313c63ba394a0547e81",
+  "result_sha256": null,
+  "result_bytes": null
+}
