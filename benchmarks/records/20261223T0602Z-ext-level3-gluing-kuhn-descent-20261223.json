@@ -1,0 +1,140 @@
+{
+  "branch": "research/ext-level3-gluing-kuhn-descent-20261223",
+  "closed_utc": "2026-12-23T06:07:16+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/ext_level3_gluing_kuhn_descent_20261223/native/target/release/ext_level3_gluing_kuhn_descent",
+        "--out",
+        "research/ext_level3_gluing_kuhn_descent_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T06:02:20+00:00",
+      "wall_s": 12.539
+    }
+  ],
+  "commit": "d77688cb0c76b09eb4348a07938dd9335357c379",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T06:02:20+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0602Z-ext-level3-gluing-kuhn-descent-20261223",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3840,
+      "name": "phi_pushforward_homomorphism_passed",
+      "note": "Exact group homomorphism phi_*(D1 + D2) == phi_*(D1) + phi_*(D2) and phi_{pry,*} across 3,840 random degree-2 Mumford divisor pairs (2,058 irreducible degree-2 divisors) spanning F_p, F_{q^2}, and F_{q^3} (3,840/3,840 = 100.0%) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3840.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2400,
+      "name": "phi_deg3_roundtrip_and_orthogonality_passed",
+      "note": "Exact degree-3 round-trip phi_*(phi^*(P)) == [3]P and Kani-Rosen orthogonality phi_{pry,*}(phi^*(P)) == O_{E'_pry} across 2,400 subgroup points on 48 stratified curves (2,400/2,400 = 100.0%) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2400.0
+    },
+    {
+      "baseline": 350.0,
+      "better": "higher",
+      "n": 4096,
+      "name": "kuhn_universal_ordinary_coverage",
+      "note": "Universal Chebyshev-Kuhn C_{a,b}^{(3)} non-j=0 applicability across 4,096 scanned ordinary curves (4,096/4,096 = 100.0% vs 350/4,096 = 8.54% for 2-torsion C_1-square Ciani/(2,2), covering 100% of the 3,746-curve S1 U S2 non-Ciani complement) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4096.0
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 6,
+      "name": "fp_18b_kuhn_over_rho_ops30_ratio",
+      "note": "Prime-field F_p 18-bit geometric-mean cold ops30 ratio kuhn3_coset_2lp_2core / cyclefree_pollard_rho (3,551.63x, OLS slope 1.2610 across 14..18b, confirming O_tilde(p) Clifford-Riemann-Roch residual conservation) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3551.632528
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 36,
+      "name": "fq2_kuhn_over_s3_mitm_ops30_ratio",
+      "note": "Quadratic-extension F_{q^2} (q=43..307) geometric-mean cold ops30 ratio kuhn3_coset_2lp_2core / native_mitm_ic (404.96x vs S_3 MITM, 262.27x vs Pollard rho, 308.60x vs S3 conjugate-(2,2) Weil descent; transfers_to_prime_field_fp: false) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 404.962264
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 18,
+      "name": "fq3_kuhn_over_s3_mitm_ops30_ratio",
+      "note": "Cubic-extension F_{q^3} (q=17..31) geometric-mean cold ops30 ratio kuhn3_coset_2lp_2core / native_mitm_ic (511.04x vs S_3 MITM, 235.53x vs Pollard rho, 242.35x vs S3 Ciani-(2,2,2) Weil descent; transfers_to_prime_field_fp: false) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 511.035443
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 306,
+      "name": "suite_wall_clock",
+      "note": "Clean-tree Part A (3,840 hom pairs + 2,400 round-trips + Weil calibrations) + Part B (4,096-curve census) + Part C (306/306 verified blind [k]P == Q solves) runtime (< 45 s budget) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 12.536
+    }
+  ],
+  "problem": "ext-ecdlp-level3-gluing-kuhn-descent",
+  "raw": [
+    {
+      "bytes": 165422,
+      "path": "research/ext_level3_gluing_kuhn_descent_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ca/ca065d1483621ec3f93cbda25a15c3f1adfdfdea25b9645f5ee3a552fd68b3b3",
+      "sha256": "ca065d1483621ec3f93cbda25a15c3f1adfdfdea25b9645f5ee3a552fd68b3b3",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/ext_level3_gluing_kuhn_descent_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/ext_level3_gluing_kuhn_descent_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "ext-level3-gluing-kuhn-descent-20261223",
+  "status": "measured",
+  "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-KUHN-TRANSFER-AND-CRR-CONSERVATION, resolving LEAD-TRF-trace-level-gluing-and-kuhn-covers and LEAD-TRF-cover-catalog-jacobian-transfer; transfers_to_prime_field_fp: false): general degree-2 Jacobian norm phi_* verified at 100.0% across 3,840 divisor pairs (2,058 irreducible) and 2,400 [3]P round-trips; universal C_{a,b}^{(3)} covers 4,096/4,096 (100.0%) of ordinary curves including the 91.46% non-square C_1 Ciani complement; 306/306 verified blind [k]P == Q solves (0 extra Prym unknowns, 2|B U L|/sqrt(r) <= 0.4298); prime-field F_p obeys O_tilde(p) CRR conservation (slope 1.2610, 3,551.63x > rho at 18b), and non-descended F_{q^2}/F_{q^3} Kuhn loses by 404.96x and 511.04x to native S_3 MITM in 12.536 s [pcc:unverified]",
+  "validation": "research/ext_level3_gluing_kuhn_descent_20261223/otto_lab/ledger.jsonl"
+}

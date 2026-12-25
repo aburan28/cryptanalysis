@@ -1,0 +1,140 @@
+{
+  "branch": "research/prime-construction-normal-form-20261223",
+  "closed_utc": "2026-12-23T04:48:32+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_construction_normal_form_20261223/native/target/release/construction_normal_form_bias",
+        "--out",
+        "research/prime_field_construction_normal_form_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T04:45:11+00:00",
+      "wall_s": 7.525
+    }
+  ],
+  "commit": "e7fd67dcfc8e660b32424d8d947bab094b14e9d7",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T04:45:11+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0445Z-construction-normal-form-20261223",
+  "metrics": [
+    {
+      "baseline": 64.0,
+      "better": "lower",
+      "n": 64,
+      "name": "nf_canonical_classes_from_64",
+      "note": "5-pass decidable normal-form compiler NF(sys) compresses 64 proposed prime-field formulations into 19 canonical equivalence classes (3.3684x compression >= 2.50x gate) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 19.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1408,
+      "name": "nf_intra_fiber_mismatches",
+      "note": "Exact intra-fiber solution-set and solution-count mismatches across 1,408 pair checks on 16 universal 5-chart F_101 and F_257 fixtures (0/1,408 = 100.0% fiber equivalence) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 128,
+      "name": "false_subrho_rate_narrow_ols_12_20",
+      "note": "False sub-rho trigger rate (alpha_hat < 0.48) of est_narrow_ols_12_20 across 128 additive-overhead alpha_true >= 0.50 series (75.00% > 25% gate; 66.25% overall) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.75
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 128,
+      "name": "false_subrho_rate_single_cell_20b",
+      "note": "False sub-rho trigger rate (alpha_hat < 0.48) of est_single_cell at 20b across 128 additive-overhead alpha_true >= 0.50 series (50.00% > 25% gate; 40.00% overall) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.5
+    },
+    {
+      "baseline": 0.75,
+      "better": "lower",
+      "n": 160,
+      "name": "false_subrho_rate_aic_two_term_debiased",
+      "note": "False sub-rho trigger rate of calibrated est_aic_two_term_debiased (>= 16x dynamic range & > 4 sigma gates) across all 160 alpha_true >= 0.50 series (0/160 = 0.00%, plus 32/32 = 100.0% planted alpha=0.400 recovery) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": 0.161466,
+      "better": "lower",
+      "n": 192,
+      "name": "pooled_rmse_aic_two_term_debiased",
+      "note": "Pooled exponent RMSE across all 192 scaling series (6 models, 8..28 bits): 0.0447 vs 0.1615 narrow OLS (3.61x reduction) and 0.1109 single-cell (2.48x reduction) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.044745
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3840,
+      "name": "suite_wall_clock",
+      "note": "Full Part A (1,024 native chart solves) + Part B (2,816 real Pollard-rho ECDLP walks across 8..28 bits) deterministic suite runtime (< 90 s budget) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 7.524
+    }
+  ],
+  "problem": "prime-ecdlp-construction-normal-form-bias",
+  "raw": [
+    {
+      "bytes": 21172,
+      "path": "research/prime_field_construction_normal_form_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/02/02d1d4e85636aca0108d3539f4e3e7a8c75fdd2a081dd9ee7a209b8c4f25f1fb",
+      "sha256": "02d1d4e85636aca0108d3539f4e3e7a8c75fdd2a081dd9ee7a209b8c4f25f1fb",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_construction_normal_form_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_construction_normal_form_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "construction-normal-form-20261223",
+  "status": "measured",
+  "summary": "Mechanism confirmed (MECHANISM-CONFIRMED-NF-QUOTIENT-AND-CALIBRATED-ESTIMATOR, closing LEAD-ICP-construction-normal-form): NF(sys) compresses 64 proposals -> 19 canonical classes (3.3684x, 0/1,408 F_101/F_257 fiber mismatches); uncalibrated narrow OLS (75.00% FP, RMSE=0.1615) and single-cell (50.00% FP, RMSE=0.1109) fail >25% specificity while gated AIC_c two-term debiased estimation achieves 0.00% (0/160) FP, 100.00% (32/32) planted alpha=0.400 recovery, and RMSE=0.0447 across 2,816 verified 8..28b Pollard-rho walks in 7.524 s [pcc:unverified]",
+  "validation": "research/prime_field_construction_normal_form_20261223/otto_lab/ledger.jsonl"
+}

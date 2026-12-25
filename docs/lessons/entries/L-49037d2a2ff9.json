@@ -1,0 +1,15 @@
+{
+  "action": "keep the SVG and Markdown sources in Git and push the PNG/PDF renders to the artifact store (tools/artifacts/artifacts.py push), committing .artifacts.json, instead of committing the renders",
+  "created": "2026-11-29T06:38:41Z",
+  "evidence": [
+    "https://github.com/isogeny-labs/cryptanalysis/actions/runs/46216282468",
+    "docs/artifacts.md"
+  ],
+  "kind": "lesson",
+  "schema": "crypto.lesson/v1",
+  "scope": [
+    "research-visuals"
+  ],
+  "trigger": "a research PR adds a rendered PNG or PDF (a data-suffixed file over 64 KiB under docs/artifacts.md policy)",
+  "why": "PR #2090 committed lanes.png (135,254 bytes) and rsa_classical_leads_20261129.pdf (109,867 bytes); the artifacts workflow failed in jobs artifacts, size and store."
+}

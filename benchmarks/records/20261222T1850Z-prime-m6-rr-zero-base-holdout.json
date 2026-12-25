@@ -1,0 +1,82 @@
+{
+  "branch": "codex/prime-m6-rr-zero-base-20261222",
+  "closed_utc": "2026-12-22T18:57:23+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_rr_zero_base_20261222/screen.py",
+        "holdout"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T18:50:10+00:00",
+      "wall_s": 0.238
+    }
+  ],
+  "commit": "db3eb6fc35666a2744ea1f5078b01211667ade3f",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T18:50:07+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_rr_zero_base_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1850Z-prime-m6-rr-zero-base-holdout",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_favorable_floor_fp_ops_p102461",
+      "note": "Measured mean root M+S+A+I divided by exact upper acceptance probability; optimistic lower bound, excludes setup/LA/descent",
+      "reference": 559298.5,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 28774047.660518344
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_accepted_p102461",
+      "note": "Raw count of accepted bases, not a success probability estimate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "kernel:rr_zero_base",
+  "raw": [
+    {
+      "bytes": 213787,
+      "path": "research/prime_m6_rr_zero_base_20261222/candidate-holdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/18/1855a70f3a78ea206c714f0b9c97eb81f64b15dd2d92e922618ac6e99bf3af98",
+      "sha256": "1855a70f3a78ea206c714f0b9c97eb81f64b15dd2d92e922618ac6e99bf3af98",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_rr_zero_base_20261222/cost-comparison.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_rr_zero_base_20261222/cost-comparison.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-rr-zero-base-holdout",
+  "status": "measured",
+  "summary": "Untouched 256-draw holdout: zero accepted bases, bound recorded",
+  "validation": "research/prime_m6_rr_zero_base_20261222/audit.json"
+}
