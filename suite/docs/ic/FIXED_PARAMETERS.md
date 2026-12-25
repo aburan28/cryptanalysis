@@ -445,6 +445,16 @@ constructed positives and altered-target negatives passed. In a
 peak RSS fell about 12.3% per target, but all four still reached the same
 35-second cap without a verdict or relation. No solve-time or rho speedup
 is established. [pcc:unverified]
+An optional [recursive Karatsuba product gadget](runs/ecc2k130-karatsuba-gadget-20261225/RESULT.md)
+passed four exact GF(2^131) product and mutated-output controls. Its
+one-product CNF count fell from 51,483 to 8,097 clauses, but XOR rows rose
+from 131 to 8,554. The prospectively capped
+[all-Karatsuba two-arm control](runs/ecc2k130-karatsuba-union-20261225/RESULT.md)
+then exhausted a 4-GiB address-space cap during construction before any
+circuit size, SAT verdict or group witness. No ordinary target was queried
+with that backend. This is a bounded resource negative for the full
+encoding, not a statement about hybrid multiplication or relation
+coverage. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation

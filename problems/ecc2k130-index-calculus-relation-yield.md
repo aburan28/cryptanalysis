@@ -160,6 +160,15 @@ as `Q = kP` on the exact curve.
   and rank remained zero under the cap. This closes the bounded SAT
   reduction as a viable relation source under that budget, without a
   noncoverage or asymptotic conclusion. [pcc:unverified]
+- **Karatsuba product resource gate:** An optional exact GF(2^131) Boolean
+  product uses 2,699 coefficient ANDs instead of 17,161, and passed four
+  true-product SAT / flipped-output UNSAT pairs. The standalone gadget
+  trades 51,483 to 8,097 clauses for 131 to 8,554 XOR rows. The
+  [prospectively capped full two-arm control](../suite/docs/ic/runs/ecc2k130-karatsuba-union-20261225/RESULT.md)
+  exhausted its 4-GiB address-space limit during construction, before a
+  circuit size or exact point witness. No ordinary target was queried;
+  this rejects the all-Karatsuba implementation under that cap, not a
+  hybrid product backend or a mathematical decomposition. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]
