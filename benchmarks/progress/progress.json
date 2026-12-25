@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1621Z-prime-volcano-norm-ag-code",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11303,6 +11303,248 @@
       ],
       "problem": "prime-field-ecdlp-index-calculus-relation-stage",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.513139,
+      "latest": 0.513139,
+      "latest_derived": {},
+      "metric": "arm_a_babai2_slope",
+      "points": [
+        {
+          "commit": "71213b8ffb0d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 35,
+          "record": "20261225T1621Z-prime-volcano-norm-ag-code",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.495772,
+            0.529552
+          ],
+          "summary": "Wave 46B: both prime-field volcano O-ideal norm decomposition (55 curves, 30/30 exact norm N, 100% r=3,4 collapse, 10/10 Velu floors, slopes ~0.50) and elliptic AG Goppa code C_L(D,mO) decoding (100% planted recovery, 0% real targets, 0% sub-dist survival, 100% Abel-Jacobi at t=m-1, 0.05% chance hits at t=m) confirm exact obstructions with zero sub-rho route; 40 Lean 4 theorems (0 sorry).",
+          "value": 0.513139
+        }
+      ],
+      "problem": "prime-field-volcano-norm-ag-code",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 2.202028,
+      "latest": 2.202028,
+      "latest_derived": {},
+      "metric": "arm_a_d3_orbit_speedup",
+      "points": [
+        {
+          "commit": "71213b8ffb0d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 5,
+          "record": "20261225T1621Z-prime-volcano-norm-ag-code",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 46B: both prime-field volcano O-ideal norm decomposition (55 curves, 30/30 exact norm N, 100% r=3,4 collapse, 10/10 Velu floors, slopes ~0.50) and elliptic AG Goppa code C_L(D,mO) decoding (100% planted recovery, 0% real targets, 0% sub-dist survival, 100% Abel-Jacobi at t=m-1, 0.05% chance hits at t=m) confirm exact obstructions with zero sub-rho route; 40 Lean 4 theorems (0 sorry).",
+          "value": 2.202028
+        }
+      ],
+      "problem": "prime-field-volcano-norm-ag-code",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.982793,
+      "latest": 1.982793,
+      "latest_derived": {},
+      "metric": "arm_a_d4_orbit_speedup",
+      "points": [
+        {
+          "commit": "71213b8ffb0d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 5,
+          "record": "20261225T1621Z-prime-volcano-norm-ag-code",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 46B: both prime-field volcano O-ideal norm decomposition (55 curves, 30/30 exact norm N, 100% r=3,4 collapse, 10/10 Velu floors, slopes ~0.50) and elliptic AG Goppa code C_L(D,mO) decoding (100% planted recovery, 0% real targets, 0% sub-dist survival, 100% Abel-Jacobi at t=m-1, 0.05% chance hits at t=m) confirm exact obstructions with zero sub-rho route; 40 Lean 4 theorems (0 sorry).",
+          "value": 1.982793
+        }
+      ],
+      "problem": "prime-field-volcano-norm-ag-code",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.504354,
+      "latest": 0.504354,
+      "latest_derived": {},
+      "metric": "arm_a_generic_rho_slope",
+      "points": [
+        {
+          "commit": "71213b8ffb0d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 55,
+          "record": "20261225T1621Z-prime-volcano-norm-ag-code",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.490486,
+            0.518855
+          ],
+          "summary": "Wave 46B: both prime-field volcano O-ideal norm decomposition (55 curves, 30/30 exact norm N, 100% r=3,4 collapse, 10/10 Velu floors, slopes ~0.50) and elliptic AG Goppa code C_L(D,mO) decoding (100% planted recovery, 0% real targets, 0% sub-dist survival, 100% Abel-Jacobi at t=m-1, 0.05% chance hits at t=m) confirm exact obstructions with zero sub-rho route; 40 Lean 4 theorems (0 sorry).",
+          "value": 0.504354
+        }
+      ],
+      "problem": "prime-field-volcano-norm-ag-code",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.50306,
+      "latest": 0.50306,
+      "latest_derived": {},
+      "metric": "arm_a_svp2_slope",
+      "points": [
+        {
+          "commit": "71213b8ffb0d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 35,
+          "record": "20261225T1621Z-prime-volcano-norm-ag-code",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.472408,
+            0.538999
+          ],
+          "summary": "Wave 46B: both prime-field volcano O-ideal norm decomposition (55 curves, 30/30 exact norm N, 100% r=3,4 collapse, 10/10 Velu floors, slopes ~0.50) and elliptic AG Goppa code C_L(D,mO) decoding (100% planted recovery, 0% real targets, 0% sub-dist survival, 100% Abel-Jacobi at t=m-1, 0.05% chance hits at t=m) confirm exact obstructions with zero sub-rho route; 40 Lean 4 theorems (0 sorry).",
+          "value": 0.50306
+        }
+      ],
+      "problem": "prime-field-volcano-norm-ag-code",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.477751,
+      "latest": 0.477751,
+      "latest_derived": {},
+      "metric": "arm_b_ag_m3_slope",
+      "points": [
+        {
+          "commit": "71213b8ffb0d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 4,
+          "record": "20261225T1621Z-prime-volcano-norm-ag-code",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.305978,
+            0.553411
+          ],
+          "summary": "Wave 46B: both prime-field volcano O-ideal norm decomposition (55 curves, 30/30 exact norm N, 100% r=3,4 collapse, 10/10 Velu floors, slopes ~0.50) and elliptic AG Goppa code C_L(D,mO) decoding (100% planted recovery, 0% real targets, 0% sub-dist survival, 100% Abel-Jacobi at t=m-1, 0.05% chance hits at t=m) confirm exact obstructions with zero sub-rho route; 40 Lean 4 theorems (0 sorry).",
+          "value": 0.477751
+        }
+      ],
+      "problem": "prime-field-volcano-norm-ag-code",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "arm_b_ag_m4_slope",
+      "points": [
+        {
+          "commit": "71213b8ffb0d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 4,
+          "record": "20261225T1621Z-prime-volcano-norm-ag-code",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 46B: both prime-field volcano O-ideal norm decomposition (55 curves, 30/30 exact norm N, 100% r=3,4 collapse, 10/10 Velu floors, slopes ~0.50) and elliptic AG Goppa code C_L(D,mO) decoding (100% planted recovery, 0% real targets, 0% sub-dist survival, 100% Abel-Jacobi at t=m-1, 0.05% chance hits at t=m) confirm exact obstructions with zero sub-rho route; 40 Lean 4 theorems (0 sorry).",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-field-volcano-norm-ag-code",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "arm_b_planted_recovery_rate",
+      "points": [
+        {
+          "commit": "71213b8ffb0d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 600,
+          "record": "20261225T1621Z-prime-volcano-norm-ag-code",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 46B: both prime-field volcano O-ideal norm decomposition (55 curves, 30/30 exact norm N, 100% r=3,4 collapse, 10/10 Velu floors, slopes ~0.50) and elliptic AG Goppa code C_L(D,mO) decoding (100% planted recovery, 0% real targets, 0% sub-dist survival, 100% Abel-Jacobi at t=m-1, 0.05% chance hits at t=m) confirm exact obstructions with zero sub-rho route; 40 Lean 4 theorems (0 sorry).",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-field-volcano-norm-ag-code",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "arm_b_real_target_recovery_rate",
+      "points": [
+        {
+          "commit": "71213b8ffb0d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1200,
+          "record": "20261225T1621Z-prime-volcano-norm-ag-code",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 46B: both prime-field volcano O-ideal norm decomposition (55 curves, 30/30 exact norm N, 100% r=3,4 collapse, 10/10 Velu floors, slopes ~0.50) and elliptic AG Goppa code C_L(D,mO) decoding (100% planted recovery, 0% real targets, 0% sub-dist survival, 100% Abel-Jacobi at t=m-1, 0.05% chance hits at t=m) confirm exact obstructions with zero sub-rho route; 40 Lean 4 theorems (0 sorry).",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-field-volcano-norm-ag-code",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "arm_b_sub_dist_survival_rate",
+      "points": [
+        {
+          "commit": "71213b8ffb0d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 2000,
+          "record": "20261225T1621Z-prime-volcano-norm-ag-code",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 46B: both prime-field volcano O-ideal norm decomposition (55 curves, 30/30 exact norm N, 100% r=3,4 collapse, 10/10 Velu floors, slopes ~0.50) and elliptic AG Goppa code C_L(D,mO) decoding (100% planted recovery, 0% real targets, 0% sub-dist survival, 100% Abel-Jacobi at t=m-1, 0.05% chance hits at t=m) confirm exact obstructions with zero sub-rho route; 40 Lean 4 theorems (0 sorry).",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-field-volcano-norm-ag-code",
+      "unit": "ratio"
     },
     {
       "better": "lower",
