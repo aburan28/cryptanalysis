@@ -5452,7 +5452,7 @@ fn add_coordinate_domain(
 /// Full-width version for an explicit orbit domain over a field wider than
 /// one machine word. In particular, ECC2K-130 x-coordinates must not be
 /// identified by their low 64 bits when constraining the S4 SAT model.
-fn add_coordinate_domain_big(
+pub(crate) fn add_coordinate_domain_big(
     solver: &mut crate::cryptanalysis::sat::Solver,
     offset: usize,
     width: usize,

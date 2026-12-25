@@ -300,6 +300,12 @@ curve, ONB conversion, and both weight-two base recipes in
 assignments and does not serve as the degree-131 relation oracle. A separate
 unit test checks its resultant on a known five-point sum over the exact
 ECC2K-130 field. [pcc:unverified]
+`binary_semaev_s3_circuit` separately encodes the two-summand `S₃` equation
+over all 131 field bits with finite polynomial-coordinate domains. An exact
+ECC2K-130 constructed pair gives SAT, while a perturbed target coordinate
+gives UNSAT; the positive pair is checked by group addition. This is an
+encoding control, not ordinary-target relation yield or a five-summand
+oracle. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation
