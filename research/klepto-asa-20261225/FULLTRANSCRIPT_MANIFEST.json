@@ -1,0 +1,16 @@
+{
+  "schema": "synthetic-fulltranscript-manifest-v1",
+  "study_id": "klepto-asa-augmented-20261225",
+  "seed_sha256": "ea765627148cbae99cebaa56fa7c042b7f61a260dda56ab4d627d84d12614f7f",
+  "seed_length_bytes": 32,
+  "curve": "secp256k1",
+  "message_utf8": "synthetic augmented ECDSA ASA full transcript v1",
+  "signature_count_per_arm": 150,
+  "selector_bits": 2,
+  "honest_aux": "one independent uniform 32-byte field at session start",
+  "candidate_aux": "one full-group Curve25519 Elligator2 representative plus two independent pad bits at session start",
+  "prng": "rand 0.8 StdRng with domain-separated HMAC-SHA-256 seeds",
+  "rustc": "1.93.1",
+  "primary_endpoint": "valid signatures, full-point DH agreement, rank 256, correct recovered public key, wrong-holder rejection",
+  "evidence_class": "synthetic planted correctness control only"
+}
