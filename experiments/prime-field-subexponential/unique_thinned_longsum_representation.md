@@ -177,6 +177,12 @@ with probability
 Direct rejection sampling of fresh split sections thus already
 costs `p^(g-o(1))` trials in this schedule; it cannot be a
 `p^o(1)` replacement for target-conditioned long-sum inversion.
+The alternate low-degree circuit schedule analyzed below has
+`m~g*(log p)^(2/3)`, for which the same coefficient argument
+gives `q_T=(1+o(1))/m!=p^-o(1)`. Fresh split divisors **are**
+cheap to sample there. The accepted-divisor overlap calculation
+below applies in both schedules and is the remaining relation
+obstruction for that alternate route.
 [pcc:unverified]
 
 The accepted divisors also retain a **private-point** obstruction.
