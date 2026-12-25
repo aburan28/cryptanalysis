@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="480" y="26" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#111">RHO-TAGTRACE-VS-BATCHED-20261222: Charged F_p Ops Ratio vs plain_dp_rho (inv_w=30)</text>
+<text x="480" y="45" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#444">Dashed green = 0.90x falsifier threshold; dashed gray = 1.00x parity (n=200 blind solves/cell)</text>
+<line x1="70" y1="358.5" x2="930" y2="358.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="362.5" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#333">0.6x</text>
+<line x1="70" y1="355.5" x2="930" y2="355.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="359.5" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#333">0.8x</text>
+<line x1="70" y1="354.0" x2="930" y2="354.0" stroke="#1a7f37" stroke-dasharray="4,3" stroke-width="1.3"/>
+<text x="62" y="358.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#333">0.9x</text>
+<line x1="70" y1="352.5" x2="930" y2="352.5" stroke="#666" stroke-dasharray="5,4" stroke-width="1.2"/>
+<text x="62" y="356.5" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#333">1.0x</text>
+<line x1="70" y1="349.6" x2="930" y2="349.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="353.6" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#333">1.2x</text>
+<line x1="70" y1="346.6" x2="930" y2="346.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="350.6" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#333">1.4x</text>
+<line x1="70" y1="343.6" x2="930" y2="343.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="347.6" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#333">1.6x</text>
+<line x1="70" y1="340.6" x2="930" y2="340.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="344.6" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#333">1.8x</text>
+<line x1="70" y1="337.6" x2="930" y2="337.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="341.6" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#333">2.0x</text>
+<line x1="70" y1="334.6" x2="930" y2="334.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="338.6" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#333">2.2x</text>
+<line x1="70" y1="58" x2="70" y2="360" stroke="#222" stroke-width="1.2"/>
+<line x1="70" y1="360" x2="930" y2="360" stroke="#222" stroke-width="1.2"/>
+<line x1="70.0" y1="360" x2="70.0" y2="365" stroke="#222"/>
+<text x="70.0" y="380" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#222">W=1</text>
+<line x1="242.0" y1="360" x2="242.0" y2="365" stroke="#222"/>
+<text x="242.0" y="380" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#222">W=8</text>
+<line x1="414.0" y1="360" x2="414.0" y2="365" stroke="#222"/>
+<text x="414.0" y="380" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#222">W=16</text>
+<line x1="586.0" y1="360" x2="586.0" y2="365" stroke="#222"/>
+<text x="586.0" y="380" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#222">W=32</text>
+<line x1="758.0" y1="360" x2="758.0" y2="365" stroke="#222"/>
+<text x="758.0" y="380" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#222">W=64</text>
+<line x1="930.0" y1="360" x2="930.0" y2="365" stroke="#222"/>
+<text x="930.0" y="380" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#222">W=256</text>
+<path d="M70.0,302.3 L242.0,162.2 L414.0,126.6 L586.0,115.2 L758.0,116.3 L930.0,72.7" fill="none" stroke="#d9480f" stroke-width="2.0"/>
+<circle cx="70.0" cy="302.3" r="3.2" fill="#d9480f"/>
+<circle cx="242.0" cy="162.2" r="3.2" fill="#d9480f"/>
+<circle cx="414.0" cy="126.6" r="3.2" fill="#d9480f"/>
+<circle cx="586.0" cy="115.2" r="3.2" fill="#d9480f"/>
+<circle cx="758.0" cy="116.3" r="3.2" fill="#d9480f"/>
+<circle cx="930.0" cy="72.7" r="3.2" fill="#d9480f"/>
+<path d="M70.0,293.9 L242.0,163.6 L414.0,148.7 L586.0,123.0 L758.0,103.4 L930.0,79.3" fill="none" stroke="#e8590c" stroke-width="2.0" stroke-dasharray="2,2"/>
+<circle cx="70.0" cy="293.9" r="3.2" fill="#e8590c"/>
+<circle cx="242.0" cy="163.6" r="3.2" fill="#e8590c"/>
+<circle cx="414.0" cy="148.7" r="3.2" fill="#e8590c"/>
+<circle cx="586.0" cy="123.0" r="3.2" fill="#e8590c"/>
+<circle cx="758.0" cy="103.4" r="3.2" fill="#e8590c"/>
+<circle cx="930.0" cy="79.3" r="3.2" fill="#e8590c"/>
+<path d="M70.0,291.3 L242.0,159.1 L414.0,128.0 L586.0,103.7 L758.0,104.4 L930.0,96.0" fill="none" stroke="#b02a37" stroke-width="2.0" stroke-dasharray="6,2"/>
+<circle cx="70.0" cy="291.3" r="3.2" fill="#b02a37"/>
+<circle cx="242.0" cy="159.1" r="3.2" fill="#b02a37"/>
+<circle cx="414.0" cy="128.0" r="3.2" fill="#b02a37"/>
+<circle cx="586.0" cy="103.7" r="3.2" fill="#b02a37"/>
+<circle cx="758.0" cy="104.4" r="3.2" fill="#b02a37"/>
+<circle cx="930.0" cy="96.0" r="3.2" fill="#b02a37"/>
+<path d="M70.0,358.2 L242.0,356.1 L414.0,356.1 L586.0,355.8 L758.0,356.5 L930.0,356.2" fill="none" stroke="#1971c2" stroke-width="2.0"/>
+<circle cx="70.0" cy="358.2" r="3.2" fill="#1971c2"/>
+<circle cx="242.0" cy="356.1" r="3.2" fill="#1971c2"/>
+<circle cx="414.0" cy="356.1" r="3.2" fill="#1971c2"/>
+<circle cx="586.0" cy="355.8" r="3.2" fill="#1971c2"/>
+<circle cx="758.0" cy="356.5" r="3.2" fill="#1971c2"/>
+<circle cx="930.0" cy="356.2" r="3.2" fill="#1971c2"/>
+<path d="M70.0,356.2 L242.0,356.2 L414.0,356.1 L586.0,356.0 L758.0,355.2 L930.0,355.7" fill="none" stroke="#0b7285" stroke-width="2.0" stroke-dasharray="2,2"/>
+<circle cx="70.0" cy="356.2" r="3.2" fill="#0b7285"/>
+<circle cx="242.0" cy="356.2" r="3.2" fill="#0b7285"/>
+<circle cx="414.0" cy="356.1" r="3.2" fill="#0b7285"/>
+<circle cx="586.0" cy="356.0" r="3.2" fill="#0b7285"/>
+<circle cx="758.0" cy="355.2" r="3.2" fill="#0b7285"/>
+<circle cx="930.0" cy="355.7" r="3.2" fill="#0b7285"/>
+<path d="M70.0,355.8 L242.0,356.6 L414.0,356.2 L586.0,356.4 L758.0,356.8 L930.0,356.3" fill="none" stroke="#364fc7" stroke-width="2.0" stroke-dasharray="6,2"/>
+<circle cx="70.0" cy="355.8" r="3.2" fill="#364fc7"/>
+<circle cx="242.0" cy="356.6" r="3.2" fill="#364fc7"/>
+<circle cx="414.0" cy="356.2" r="3.2" fill="#364fc7"/>
+<circle cx="586.0" cy="356.4" r="3.2" fill="#364fc7"/>
+<circle cx="758.0" cy="356.8" r="3.2" fill="#364fc7"/>
+<circle cx="930.0" cy="356.3" r="3.2" fill="#364fc7"/>
+<line x1="80" y1="396" x2="100" y2="396" stroke="#d9480f" stroke-width="2.2"/>
+<text x="106" y="400" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#222">tag_trace_r_adding (p65537/p262147/p1048583)</text>
+<line x1="430" y1="396" x2="450" y2="396" stroke="#1971c2" stroke-width="2.2"/>
+<text x="456" y="400" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#222">best_of_2_shared_pm (p65537/p262147/p1048583)</text>
+</svg>

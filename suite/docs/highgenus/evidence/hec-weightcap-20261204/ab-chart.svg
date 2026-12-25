@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" font-family="Helvetica,Arial,sans-serif">
+<rect width="860" height="430" fill="#ffffff"/>
+<text x="430.0" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#111">Genus-3 HEC index calculus: capping the walk backfires (median of 3 seeds)</text>
+<text x="240.0" y="32" text-anchor="middle" font-size="15" font-weight="600" fill="#222">Field multiplications (mulmods)</text>
+<line x1="60" y1="360" x2="420" y2="360" stroke="#888"/>
+<line x1="60" y1="60" x2="60" y2="360" stroke="#888"/>
+<line x1="60" y1="360.0" x2="420" y2="360.0" stroke="#eee"/>
+<text x="54" y="364.0" text-anchor="end" font-size="10" fill="#666">0</text>
+<line x1="60" y1="300.0" x2="420" y2="300.0" stroke="#eee"/>
+<text x="54" y="304.0" text-anchor="end" font-size="10" fill="#666">0.2e9</text>
+<line x1="60" y1="240.0" x2="420" y2="240.0" stroke="#eee"/>
+<text x="54" y="244.0" text-anchor="end" font-size="10" fill="#666">0.4e9</text>
+<line x1="60" y1="180.0" x2="420" y2="180.0" stroke="#eee"/>
+<text x="54" y="184.0" text-anchor="end" font-size="10" fill="#666">0.6e9</text>
+<line x1="60" y1="120.0" x2="420" y2="120.0" stroke="#eee"/>
+<text x="54" y="124.0" text-anchor="end" font-size="10" fill="#666">0.8e9</text>
+<line x1="60" y1="60.0" x2="420" y2="60.0" stroke="#eee"/>
+<text x="54" y="64.0" text-anchor="end" font-size="10" fill="#666">1.0e9</text>
+<text x="120.0" y="378" text-anchor="middle" font-size="12" fill="#333">nb=34</text>
+<rect x="75.0" y="350.8" width="27.0" height="9.2" fill="#4c78a8"/>
+<rect x="108.6" y="340.6" width="27.0" height="19.4" fill="#f58518"/>
+<rect x="142.2" y="331.1" width="27.0" height="28.9" fill="#e45756"/>
+<text x="240.0" y="378" text-anchor="middle" font-size="12" fill="#333">nb=36</text>
+<rect x="195.0" y="328.5" width="27.0" height="31.5" fill="#4c78a8"/>
+<rect x="228.6" y="303.9" width="27.0" height="56.1" fill="#f58518"/>
+<rect x="262.2" y="278.7" width="27.0" height="81.3" fill="#e45756"/>
+<text x="360.0" y="378" text-anchor="middle" font-size="12" fill="#333">nb=38</text>
+<rect x="315.0" y="253.8" width="27.0" height="106.2" fill="#4c78a8"/>
+<rect x="348.6" y="137.7" width="27.0" height="222.3" fill="#f58518"/>
+<rect x="382.2" y="64.8" width="27.0" height="295.2" fill="#e45756"/>
+<text x="680.0" y="32" text-anchor="middle" font-size="15" font-weight="600" fill="#222">Dense-core columns (structured elim.)</text>
+<line x1="500" y1="360" x2="860" y2="360" stroke="#888"/>
+<line x1="500" y1="60" x2="500" y2="360" stroke="#888"/>
+<line x1="500" y1="360.0" x2="860" y2="360.0" stroke="#eee"/>
+<text x="494" y="364.0" text-anchor="end" font-size="10" fill="#666">0</text>
+<line x1="500" y1="300.0" x2="860" y2="300.0" stroke="#eee"/>
+<text x="494" y="304.0" text-anchor="end" font-size="10" fill="#666">300</text>
+<line x1="500" y1="240.0" x2="860" y2="240.0" stroke="#eee"/>
+<text x="494" y="244.0" text-anchor="end" font-size="10" fill="#666">600</text>
+<line x1="500" y1="180.0" x2="860" y2="180.0" stroke="#eee"/>
+<text x="494" y="184.0" text-anchor="end" font-size="10" fill="#666">900</text>
+<line x1="500" y1="120.0" x2="860" y2="120.0" stroke="#eee"/>
+<text x="494" y="124.0" text-anchor="end" font-size="10" fill="#666">1200</text>
+<line x1="500" y1="60.0" x2="860" y2="60.0" stroke="#eee"/>
+<text x="494" y="64.0" text-anchor="end" font-size="10" fill="#666">1500</text>
+<text x="560.0" y="378" text-anchor="middle" font-size="12" fill="#333">nb=34</text>
+<rect x="515.0" y="360.0" width="27.0" height="0.0" fill="#4c78a8"/>
+<rect x="548.6" y="252.4" width="27.0" height="107.6" fill="#f58518"/>
+<rect x="582.2" y="229.6" width="27.0" height="130.4" fill="#e45756"/>
+<text x="680.0" y="378" text-anchor="middle" font-size="12" fill="#333">nb=36</text>
+<rect x="635.0" y="237.8" width="27.0" height="122.2" fill="#4c78a8"/>
+<rect x="668.6" y="199.4" width="27.0" height="160.6" fill="#f58518"/>
+<rect x="702.2" y="175.4" width="27.0" height="184.6" fill="#e45756"/>
+<text x="800.0" y="378" text-anchor="middle" font-size="12" fill="#333">nb=38</text>
+<rect x="755.0" y="172.8" width="27.0" height="187.2" fill="#4c78a8"/>
+<rect x="788.6" y="102.8" width="27.0" height="257.2" fill="#f58518"/>
+<rect x="822.2" y="74.0" width="27.0" height="286.0" fill="#e45756"/>
+<rect x="60" y="404" width="13" height="13" fill="#4c78a8"/>
+<text x="78" y="414" font-size="11" fill="#333">cap=0 (dense walk)</text>
+<rect x="210" y="404" width="13" height="13" fill="#f58518"/>
+<text x="228" y="414" font-size="11" fill="#333">cap=24</text>
+<rect x="360" y="404" width="13" height="13" fill="#e45756"/>
+<text x="378" y="414" font-size="11" fill="#333">cap=12</text>
+<text x="846" y="414" text-anchor="end" font-size="10" fill="#999">[pcc:unverified] within-engine A/B</text>
+</svg>

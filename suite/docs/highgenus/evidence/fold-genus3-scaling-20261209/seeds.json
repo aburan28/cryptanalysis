@@ -1,0 +1,111 @@
+{
+  "schema": "picard-fold-scaling-seeds/v1",
+  "study": "picard-fold-scaling-20261209",
+  "master_seed_hex": "b4b6279fbfdd2e50cf491af3f6f2508e6c83b49e6b9ec54857db66662dc49a4e",
+  "master_derivation": "SHA256('isogeny-labs/picard-fold-scaling-20261209/master/v1')",
+  "child_derivation": "first 8 bytes big-endian of SHA256(master_bytes || study || '/v1\\0' || stream || '\\0' || '<nbits>/<replicate>'), reduced mod 2^63",
+  "streams": [
+    "curve",
+    "run"
+  ],
+  "stream_sharing": "curve and run seeds are shared by fold and no-fold; five timing repetitions intentionally reuse them",
+  "prng": "Rust StdRng from the repository lockfile; Python hashlib SHA-256 for derivation only",
+  "requested_nbits": [
+    18,
+    21,
+    24,
+    27
+  ],
+  "replicates": [
+    "r0",
+    "r1",
+    "r2"
+  ],
+  "timing_repetitions": 5,
+  "cells": [
+    {
+      "requested_nbits": 18,
+      "replicate": "r0",
+      "replicate_index": 0,
+      "curve_seed": 524942679766439128,
+      "run_seed": 7328655426819963787
+    },
+    {
+      "requested_nbits": 18,
+      "replicate": "r1",
+      "replicate_index": 1,
+      "curve_seed": 1122823877548771068,
+      "run_seed": 5710605840318614624
+    },
+    {
+      "requested_nbits": 18,
+      "replicate": "r2",
+      "replicate_index": 2,
+      "curve_seed": 3118598435428705138,
+      "run_seed": 7272481599129145038
+    },
+    {
+      "requested_nbits": 21,
+      "replicate": "r0",
+      "replicate_index": 0,
+      "curve_seed": 2181641531506615921,
+      "run_seed": 5611855175068145712
+    },
+    {
+      "requested_nbits": 21,
+      "replicate": "r1",
+      "replicate_index": 1,
+      "curve_seed": 6925283066817721395,
+      "run_seed": 2751164913624081903
+    },
+    {
+      "requested_nbits": 21,
+      "replicate": "r2",
+      "replicate_index": 2,
+      "curve_seed": 5569152904465853850,
+      "run_seed": 5347614650365853120
+    },
+    {
+      "requested_nbits": 24,
+      "replicate": "r0",
+      "replicate_index": 0,
+      "curve_seed": 8763961399259222254,
+      "run_seed": 7905203879876793903
+    },
+    {
+      "requested_nbits": 24,
+      "replicate": "r1",
+      "replicate_index": 1,
+      "curve_seed": 4419582317040025462,
+      "run_seed": 3963606972041441397
+    },
+    {
+      "requested_nbits": 24,
+      "replicate": "r2",
+      "replicate_index": 2,
+      "curve_seed": 2481829043700201259,
+      "run_seed": 3148487600546151554
+    },
+    {
+      "requested_nbits": 27,
+      "replicate": "r0",
+      "replicate_index": 0,
+      "curve_seed": 5161107329869918265,
+      "run_seed": 1815867879549401399
+    },
+    {
+      "requested_nbits": 27,
+      "replicate": "r1",
+      "replicate_index": 1,
+      "curve_seed": 5719411568494657878,
+      "run_seed": 5750763832678291852
+    },
+    {
+      "requested_nbits": 27,
+      "replicate": "r2",
+      "replicate_index": 2,
+      "curve_seed": 8799127723263031981,
+      "run_seed": 5914575902327066352
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+13:22:04 preflight 2026-11-29T13:22:04Z loadavg 0.00 0.24 0.58 1/149 2490
+13:22:04 start 00_orig_rep0_n10000 loadavg 0.00 0.24 0.58 1/149 2490
+13:22:08   00_orig_rep0_n10000: 200/10000 rounds
+13:23:02 done  00_orig_rep0_n10000: wall 56.7s client cpu 21.4s server cpu 32.2s failures 0 friedman p 8.230e-01 flagged pairs 0/21 loadavg 0.63 0.38 0.61 1/147 2515
+13:23:02 start 01_uniform_rep0_n10000 loadavg 0.63 0.38 0.61 1/147 2517
+13:23:06   01_uniform_rep0_n10000: 200/10000 rounds
+13:24:02 done  01_uniform_rep0_n10000: wall 58.8s client cpu 21.6s server cpu 34.2s failures 0 friedman p 1.631e-01 flagged pairs 0/21 loadavg 0.81 0.48 0.63 1/149 2539
+13:24:02 start 02_uniform_rep1_n10000 loadavg 0.81 0.48 0.63 1/149 2539
+13:24:06   02_uniform_rep1_n10000: 200/10000 rounds
+13:25:02 done  02_uniform_rep1_n10000: wall 58.4s client cpu 22.2s server cpu 33.0s failures 0 friedman p 2.243e-01 flagged pairs 0/21 loadavg 1.33 0.69 0.70 1/150 2561
+13:25:02 start 03_orig_rep1_n10000 loadavg 1.33 0.69 0.70 1/150 2561
+13:25:06   03_orig_rep1_n10000: 200/10000 rounds
+13:26:01 done  03_orig_rep1_n10000: wall 58.1s client cpu 21.6s server cpu 33.6s failures 0 friedman p 2.778e-01 flagged pairs 0/21 loadavg 1.03 0.71 0.71 1/151 2587
+13:26:01 start 04_orig_rep2_n10000 loadavg 1.03 0.71 0.71 1/151 2587
+13:26:05   04_orig_rep2_n10000: 200/10000 rounds
+13:27:03 done  04_orig_rep2_n10000: wall 60.8s client cpu 22.2s server cpu 35.4s failures 0 friedman p 6.048e-01 flagged pairs 0/21 loadavg 1.10 0.80 0.74 1/150 2608
+13:27:03 start 05_uniform_rep2_n10000 loadavg 1.10 0.80 0.74 1/150 2610
+13:27:07   05_uniform_rep2_n10000: 200/10000 rounds
+13:28:08   05_uniform_rep2_n10000: 10000/10000 rounds
+13:28:08 done  05_uniform_rep2_n10000: wall 63.6s client cpu 23.1s server cpu 37.3s failures 0 friedman p 8.908e-01 flagged pairs 0/21 loadavg 1.10 0.86 0.76 1/146 2632
+13:28:08 all done, total wall 363.9s, loadavg 1.10 0.86 0.76 1/146 2632
+13:28:31 preflight 2026-11-29T13:28:31Z loadavg 0.86 0.82 0.75 1/149 2660
+13:28:31 start x00_orig_rep10_n100000 loadavg 0.86 0.82 0.75 1/149 2660
+13:28:34   x00_orig_rep10_n100000: 200/100000 rounds
+13:29:34   x00_orig_rep10_n100000: 10200/100000 rounds
+13:30:37   x00_orig_rep10_n100000: 20700/100000 rounds
+13:31:37   x00_orig_rep10_n100000: 30700/100000 rounds
+13:32:39   x00_orig_rep10_n100000: 41200/100000 rounds
+13:33:39   x00_orig_rep10_n100000: 51200/100000 rounds
+13:34:42   x00_orig_rep10_n100000: 61200/100000 rounds
+13:35:43   x00_orig_rep10_n100000: 71200/100000 rounds
+13:36:44   x00_orig_rep10_n100000: 81200/100000 rounds
+13:37:47   x00_orig_rep10_n100000: 91700/100000 rounds
+13:38:42 done  x00_orig_rep10_n100000: wall 604.2s client cpu 223.5s server cpu 351.0s failures 0 friedman p 1.656e-03 flagged pairs 0/21 loadavg 1.00 1.02 0.92 1/147 2939
+13:38:42 start x01_uniform_rep10_n100000 loadavg 1.00 1.01 0.92 1/148 2946
+13:38:46   x01_uniform_rep10_n100000: 200/100000 rounds
+13:39:46   x01_uniform_rep10_n100000: 10700/100000 rounds
+13:40:48   x01_uniform_rep10_n100000: 21200/100000 rounds
+13:41:48   x01_uniform_rep10_n100000: 31700/100000 rounds
+13:42:50   x01_uniform_rep10_n100000: 42200/100000 rounds
+13:43:51   x01_uniform_rep10_n100000: 52700/100000 rounds
+13:44:54   x01_uniform_rep10_n100000: 63700/100000 rounds
+13:45:56   x01_uniform_rep10_n100000: 74200/100000 rounds
+13:46:59   x01_uniform_rep10_n100000: 85200/100000 rounds
+13:47:59   x01_uniform_rep10_n100000: 96200/100000 rounds
+13:48:26 done  x01_uniform_rep10_n100000: wall 577.0s client cpu 215.3s server cpu 332.9s failures 0 friedman p 9.256e-02 flagged pairs 0/21 loadavg 1.11 1.04 1.01 1/147 3103
+13:48:26 all done, total wall 1195.6s, loadavg 1.10 1.04 1.00 1/147 3105
