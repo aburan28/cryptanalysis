@@ -63,7 +63,62 @@ fn seeds() -> u64 {
         .unwrap_or(1024)
 }
 
+/// Extract an unsigned integer field `"key":N` from one JSON line, if present
+/// and non-null. A deliberately tiny parser for the flat rows this example
+/// writes — not a general JSON reader.
+fn json_u64(line: &str, key: &str) -> Option<u64> {
+    let pat = format!("\"{key}\":");
+    let start = line.find(&pat)? + pat.len();
+    let rest = &line[start..];
+    let end = rest
+        .find(|c: char| !c.is_ascii_digit())
+        .unwrap_or(rest.len());
+    if end == 0 {
+        return None; // null or non-numeric
+    }
+    rest[..end].parse().ok()
+}
+
+/// Offline self-verification: for every solved row in the raw file named by
+/// `NEGMAP_VERIFY`, re-derive the instance from `(bits, seed)` and confirm
+/// `[recovered]·G == Q` with the group law. Proves the artifact is a set of
+/// genuine solves without trusting the producer. Exits 0 on full success.
+fn verify_raw(path: &str) {
+    let text = std::fs::read_to_string(path).expect("open NEGMAP_VERIFY raw");
+    let (mut checked, mut rows) = (0u64, 0u64);
+    for line in text.lines() {
+        if line.trim().is_empty() {
+            continue;
+        }
+        rows += 1;
+        if json_u64(line, "censored").is_some() || line.contains("\"censored\":true") {
+            continue; // documented infra stop, nothing to verify
+        }
+        let bits = json_u64(line, "bits").expect("bits") as u32;
+        let seed = json_u64(line, "seed").expect("seed");
+        let inst = generate_instance(bits, 1_000 + seed);
+        // fingerprint must match: the row pins the exact instance.
+        if let Some(fp) = json_u64(line, "fp") {
+            assert_eq!(fp, fingerprint(&inst), "fp mismatch at bits={bits} seed={seed}");
+        }
+        for key in ["base_recovered", "neg_recovered"] {
+            if let Some(d) = json_u64(line, key) {
+                assert!(
+                    inst.curve.mul(&inst.curve.g, d) == inst.q,
+                    "{key} is NOT a valid log ([d]G != Q) at bits={bits} seed={seed}"
+                );
+                checked += 1;
+            }
+        }
+    }
+    println!("verify: {checked} recovered logs over {rows} rows all satisfy [recovered]·G == Q");
+}
+
 fn main() {
+    if let Ok(path) = std::env::var("NEGMAP_VERIFY") {
+        verify_raw(&path);
+        return;
+    }
     let sizes: Vec<u32> = std::env::args()
         .skip(1)
         .filter_map(|s| s.parse().ok())
@@ -135,7 +190,13 @@ fn main() {
                 }
                 continue;
             };
-            if base.recovered != inst.d || neg.recovered != inst.d {
+            // Independent group-law verification: each recovered log is a
+            // solve certificate iff [recovered]·G == Q on the curve — checked
+            // here with the actual group arithmetic, not merely compared to
+            // the planted `inst.d`. This is what makes a raw row self-verifying
+            // (re-derivable offline from `(bits, seed)` via `generate_instance`).
+            let verify = |d: u64| inst.curve.mul(&inst.curve.g, d) == inst.q;
+            if !verify(base.recovered) || !verify(neg.recovered) {
                 eprintln!("WRONG LOG at bits={bits} seed={seed} — aborting");
                 std::process::exit(1);
             }
