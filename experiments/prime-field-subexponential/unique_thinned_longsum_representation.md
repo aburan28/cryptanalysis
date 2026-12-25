@@ -1067,6 +1067,22 @@ This is an existence result: enumerating `H^t` tuples is far beyond
 `p^o(1)`, and no efficient target-conditioned filtering or witness
 extraction follows. [pcc:unverified]
 
+Independent leaf thinning does not convert this abundance into an
+easy unique search. If every one of the `H` entries in each color is
+retained with probability `rho`, the expected target count becomes
+`rho^t*H^t/N`. Tuning that mean to a constant requires expected
+retained leaf length
+
+`h=rho*H=Theta(N^(1/t))`.
+
+Because `t/(a+1)->infinity`, one has
+`log h=log N/t=o(log H)`; these isolated-witness lists are far
+smaller than the `H=N^(1/(a+1))` leaves required by the ideal
+Wagner filter tree. The surplus representations pay for its
+intermediate filtering. A correlated or target-conditioned
+restriction might behave differently, but independent thinning
+alone gives no extraction algorithm. [pcc:unverified]
+
 The same estimate applies to a **reused fixed base** in the
 averaged-target sense needed by relation collection. Let `F(B)` be
 the fraction of `T in J(F_p)` with `Z_T=0` for the sampled colored
