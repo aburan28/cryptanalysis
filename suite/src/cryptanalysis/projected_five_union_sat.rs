@@ -531,6 +531,15 @@ fn encode_projected_five_union_s3_masked_with_product(
 }
 
 impl ProjectedFiveUnionEncoding {
+    /// Free seed and branch wire indices for external exact-circuit solving.
+    /// Every external candidate still requires independent group replay.
+    pub fn input_wires(&self) -> ([u32; 5], [Option<u32>; 5]) {
+        (
+            self.sides.map(|side| side.source.normal),
+            self.sides.map(|side| side.branch),
+        )
+    }
+
     pub fn seed_coordinates(&self) -> [BigUint; 5] {
         let model = self.solver.model();
         self.sides
