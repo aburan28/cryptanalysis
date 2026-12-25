@@ -1603,6 +1603,56 @@ the target signal, explicitly listing the penultimate partials
 still has a positive exponent. A compressed relation between
 these two moments is open. [pcc:unverified]
 
+The same moments give a **nonnegative factorial-tilt screen** for
+the square-log schedule. Fix a target with `Y` representation
+sections, put `k_0=m-2g+1`, and choose nonnegative real
+coefficients `a_0,...,a_k0`, not all zero. Give a projective
+section `[s]` weight
+
+`w(s)=sum_(k=0)^k0 a_k*binom(z(s),k)`.
+
+The normalized weighted law has representation probability
+
+`Y*(sum_k a_k*binom(m,k))/(sum_k a_k*M_k)
+ <= Y*max_(k<=k_0) binom(m,k)/M_k`.
+
+For `k<=k_0`, the exact moment formula above makes this ratio
+
+`R_k=(binom(m,k)/binom(K,k))*(p-1)/(p^(r-k)-1)`.
+
+Its consecutive quotient is
+
+`R_(k+1)/R_k=((m-k)/(K-k))*((p^(r-k)-1)/(p^(r-k-1)-1))
+ > p*(m-k)/(K-k)>1`
+
+for all `k<k_0` once `K=o(p)`. Thus the largest ratio occurs at
+`k_0`. Since `binom(K,k_0)=p^(g+o(1))`, `binom(m,k_0)=p^o(1)`,
+and `(p^g-1)/(p-1)=p^(g-1+o(1))`,
+
+`Pr_w(representation)<=Y*p^(-(2g-1)+o(1))`.
+
+This is an operational sampler family: for a pure `k` weight,
+choose a uniform `k`-subset `A` and then a uniform projective
+section of `H^0(L(-A))`; all these spaces have the same dimension
+in this range. A nonnegative mixture chooses `k` with probability
+proportional to `a_k*M_k`. The linear algebra and sampling cost
+`p^o(1)` per draw when `K=poly(log p)` and the coefficients can
+be computed and sampled at that cost. For `Y=p^o(1)`, even
+`p^o(1)` draws have negligible success. [pcc:unverified]
+
+The weaker `p^(-g+o(1))` screen holds for **any** nonnegative
+factorial tilt of degree at most `m-g`. For `k<=k_0` use the
+bound above. For `k_0<k<=m-g`, Riemann--Roch guarantees at
+least one projective section vanishing on every `k`-subset,
+so `M_k>=binom(K,k)`. The ratio `binom(m,k)/binom(K,k)`
+decreases with `k`, and its value at `k_0+1` is
+`p^(-g+o(1))`. A successful tilt must therefore use a
+target-dependent selection mechanism outside these
+nonnegative low-order weights, or impose more than `m-g`
+zeros, where the residual section is no longer guaranteed.
+This is a restricted sampling statement, not a lower bound on
+arbitrary circuit samplers. [pcc:unverified]
+
 An **exact row-span memoization screen** applies even before that
 correction band. For any `k<=m-2g`, let `A` be a `k`-subset and
 `P` a sampled point outside it. The residual bundle `L(-A)`
@@ -2628,6 +2678,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
 | Row-span injectivity through `k=m-2g` | None | Riemann--Roch dimensions after one more point, evaluation duality, and binomial scaling |
 | Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
+| Nonnegative factorial-tilt sampler screen | None | Universal moments, monotone ratio, Riemann--Roch lower bound, and operational section sampling |
 | Target-blind prefix coverage with abundant representations | None | Completion-count union bound and Jacobian-order asymptotics |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
@@ -2927,7 +2978,9 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
    square-log schedule the tilt must reach density ratio
    `p^(g-o(1))` on split sections; evaluating weights on a candidate
    is insufficient without a `p^o(1)` sampler and normalizer.
-   [pcc:unverified]
+   The nonnegative factorial-tilt screen above excludes every
+   weight `sum_(k<=m-g) a_k*binom(z,k)` with `a_k>=0` on targets
+   having `p^o(1)` representations. [pcc:unverified]
 
 2. **Reverse planted-divisor sampler.** Plant a distinct rational
    divisor, construct its section, and condition its class to the
