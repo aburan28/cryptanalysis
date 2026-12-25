@@ -1,5 +1,0 @@
-'TrialDrift.run_congr' does not depend on any axioms
-'TrialDrift.ranksAlong_congr' does not depend on any axioms
-'TrialDrift.two_rows_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TrialDrift.two_rows_determine_target_log' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TrialDrift.two_rows_equal_coefficients_undetermined' does not depend on any axioms
