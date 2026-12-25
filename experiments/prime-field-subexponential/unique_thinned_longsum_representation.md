@@ -306,6 +306,62 @@ four; for every fixed genus it covers degrees `g+2` through
 chosen from the target or an adaptive transcript, nor the
 degree-`g+1` point marginals. [pcc:unverified]
 
+The hyperelliptic degree-`2g` class `gH`, where `H` is the
+degree-two pencil of `C -> P^1`, is an **explicit exceptional
+class** in the preceding variance bound. Work in odd
+characteristic and let `S` be the number of unramified rational
+base fibers with two rational curve points. If `b=O_g(1)` is
+the number of rational branch fibers, then
+`M=2S+b=p+1+O_g(sqrt(p))`, so
+`S=(p+1)/2+O_g(sqrt(p))`. The pullback of
+`H^0(P^1,O(g))` fills `H^0(C,gH)`: both spaces have dimension
+`g+1` by Riemann--Roch. A projective section has a reduced,
+completely rational zero divisor exactly when its base
+divisor selects `g` distinct fibers among those `S`. Hence
+
+`D_(2g)(gH)=binom(S,g)=p^g/(2^g*g!)*(1+O_g(p^(-1/2)))`,
+
+while the uniform-class mean is
+`binom(M,2g)/N=p^g/(2g)!*(1+O_g(p^(-1/2)))`.
+The exceptional class has a constant relative excess
+`(2g)!/(2^g*g!)=(2g-1)!!`; a uniform projective section
+of `gH` splits with probability
+`1/(2^g*g!)+O_g(p^(-1/2))`, instead of `1/(2g)!`.
+For `g=2` the count is `p^2/8+O(p^(3/2))`, three times
+the uniform-class leading term `p^2/24`. [pcc:unverified]
+
+This excess does not itself target old points. Conditional on
+acceptance, the `g` split fibers form a uniform `g`-subset
+of the `S` fibers. A fixed unramified rational point occurs
+with probability `g/S=(1+O_g(p^(-1/2)))*2g/M`; a rational
+ramification point occurs with probability zero because its
+fiber is nonreduced. Any `U=p^o(1)` old-label set therefore
+meets the accepted divisor with probability `O_g(U/p)`.
+This computes one exceptional class exactly, while the
+identity and marginals of other possible degree-`2g`
+exceptions remain open. [pcc:unverified]
+
+At degree `2g-1`, the canonical basepoint classes `K_C(P)`
+give a full-size explicit family of exceptions. Since
+`K_C=(g-1)H`, every section of `K_C(P)` consists of `P`
+plus `g-1` base fibers. Let `delta_P=1` if the rational
+fiber through `P` is unramified and split, and `0` if `P`
+is ramified. A reduced, rational zero divisor cannot select
+the fiber containing `P`, so
+
+`D_(2g-1)(K_C(P))=binom(S-delta_P,g-1)
+ = p^(g-1)/(2^(g-1)*(g-1)!)*(1+O_g(p^(-1/2)))`.
+
+The uniform-class mean is
+`binom(M,2g-1)/N=p^(g-1)/(2g-1)!*(1+O_g(p^(-1/2)))`.
+The ratio again tends to `(2g-1)!!`, and all accepted
+divisors contain `P`. The `M=Theta(p)` distinct classes
+`K_C(P)` therefore show that the `O_g(p)`
+constant-error exceptional-set bound at `h=2g-1` is sharp
+in order. They also show why a typical-class point-marginal
+estimate cannot be used for adaptively selected residual
+classes. [pcc:unverified]
+
 Suppose a procedure keeps an initial set of `U_0=p^o(1)` known
 point labels and makes `R=p^o(1)` relation calls. At each call
 it may choose the target class, old points to force, and residual
@@ -2868,6 +2924,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | --- | --- | --- |
 | Uniform fresh-section split count and private-column screen | None | Curve-character bound, Cauchy coefficient estimate, divisor/section bijection, and accepted-divisor overlap |
 | Average-class split count and point marginals for fixed `g+2<=h<=2g` | None | Character coefficient bound, finite-group Parseval, excluded-point count, special-bundle count, and Riemann--Roch section dimension |
+| Hyperelliptic `gH` and `K_C(P)` exceptional split counts | None | Hyperelliptic fiber count, pullback section-space identity, distinct-fiber bijection, and comparison with uniform-class mean |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
 | Canonical basepoint locus, shorter-sum equivalence, and fixed-base coverage at residual degree `2g-1` | None | Riemann--Roch classification, line-bundle class identity, Abel--Jacobi point injectivity, Picard uniformity, binomial coverage, and genus-two split-fiber count |
@@ -3203,8 +3260,9 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
 
 5. **Degree-`2g` residual atlas.** The uniform collision screen now
    reaches residual degree `2g+1`, and Parseval controls almost
-   every degree-`2g` class. Identify its `O_g(1)` possible
-   constant-error classes and their point marginals. At degree
+   every degree-`2g` class. The hyperelliptic class `gH` is
+   one explicit exception with controlled point marginals;
+   identify any others. At degree
    `2g-1`, the only deterministic
    basepoint locus is `K_C(P)`, and the original square-log base
    covers only `o(1)` of targets through this route. An algorithm
