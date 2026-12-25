@@ -1,0 +1,29 @@
+{
+  "experiment_id": "CLASS-GROUP-RAY-FIBER-BRIDGE-20261223",
+  "discriminants_abs": [23, 31, 59],
+  "class_number": 3,
+  "bits_ladder_census": [12, 14, 16, 18, 20],
+  "bits_ladder_dlp": [14, 16, 18, 20],
+  "arm_a1_bits": 12,
+  "arm_a1_curves_per_disc": 2,
+  "arm_a1_trials_per_curve_per_stream": 256,
+  "census_trials_per_cell_per_stream": 512,
+  "permutation_resamples": 200,
+  "mi_buckets": 8,
+  "falsifier_f1_sigma_threshold": 3.5,
+  "falsifier_f1_stream_replication_sigma": 1.75,
+  "dlp_solves_per_cell_per_stream": 16,
+  "rho_batch_width": 16,
+  "rho_walk_branches": 32,
+  "crater_step_mask": 7,
+  "seeds": {
+    "curve_generation": "0x20261223434C4750",
+    "stream_a": "0x434C47505F535441",
+    "stream_a_prime": "0x434C47505F535442",
+    "planted_cofactor2_control": "0x43484D5F434F4632",
+    "padic_collapse_control": "0x50414449435F4531",
+    "perm_null_seed": "0x5045524D5F4D4938",
+    "crater_walk_seed": "0x435241545F52484F",
+    "rho_baseline_seed": "0x52484F5F42415345"
+  }
+}

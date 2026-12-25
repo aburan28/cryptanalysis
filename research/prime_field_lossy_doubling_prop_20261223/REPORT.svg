@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="315" viewBox="0 0 860 315">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="430" y="20" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">LOSSY-DOUBLING-PROPAGATION-24B-20261223: 16-Bit Oversampling Diagnosis &amp; Trellis BP Scalar Search vs Pollard Rho</text>
+<rect x="55" y="44" width="357" height="222" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="233.5" y="36" font-family="DejaVu Sans, sans-serif" font-size="9.3" font-weight="bold" fill="#1e3a8a" text-anchor="middle">A. Doubling MI z-Score: With-Replacement vs Kummer-Dedup</text>
+<line x1="55" y1="244.9" x2="412" y2="244.9" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="50" y="247.4" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">0</text>
+<line x1="55" y1="207.9" x2="412" y2="207.9" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="3,2"/>
+<text x="50" y="210.4" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">3.5 gate</text>
+<line x1="55" y1="192.0" x2="412" y2="192.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="50" y="194.5" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">5</text>
+<line x1="55" y1="139.1" x2="412" y2="139.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="50" y="141.6" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">10</text>
+<line x1="55" y1="86.3" x2="412" y2="86.3" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="50" y="88.8" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">15</text>
+<line x1="55.0" y1="44" x2="55.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="55.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">16b</text>
+<line x1="144.2" y1="44" x2="144.2" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="144.2" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">18b</text>
+<line x1="233.5" y1="44" x2="233.5" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="233.5" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">20b</text>
+<line x1="322.8" y1="44" x2="322.8" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="322.8" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">22b</text>
+<line x1="412.0" y1="44" x2="412.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="412.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">24b</text>
+<text x="233.5" y="291" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#1e293b" text-anchor="middle">Curve Bit Length b (16 .. 24 bits)</text>
+<polyline fill="none" stroke="#b91c1c" stroke-width="1.8" points="55.0,63.6 144.2,188.3 233.5,225.6 322.8,237.6 412.0,228.4"/>
+<circle cx="55.0" cy="63.6" r="2.3" fill="#b91c1c"/>
+<circle cx="144.2" cy="188.3" r="2.3" fill="#b91c1c"/>
+<circle cx="233.5" cy="225.6" r="2.3" fill="#b91c1c"/>
+<circle cx="322.8" cy="237.6" r="2.3" fill="#b91c1c"/>
+<circle cx="412.0" cy="228.4" r="2.3" fill="#b91c1c"/>
+<rect x="143" y="48.5" width="262" height="10.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="145" y1="53.5" x2="159" y2="53.5" stroke="#b91c1c" stroke-width="1.8"/>
+<text x="163" y="56.0" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">Legacy with-rep EC L=1 (17.15 @ 16b -&gt; 1.55 @ 24b)</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2" points="55.0,89.1 144.2,214.9 233.5,227.4 322.8,251.2 412.0,252.2"/>
+<circle cx="55.0" cy="89.1" r="2.3" fill="#ea580c"/>
+<circle cx="144.2" cy="214.9" r="2.3" fill="#ea580c"/>
+<circle cx="233.5" cy="227.4" r="2.3" fill="#ea580c"/>
+<circle cx="322.8" cy="251.2" r="2.3" fill="#ea580c"/>
+<circle cx="412.0" cy="252.2" r="2.3" fill="#ea580c"/>
+<rect x="143" y="60.0" width="262" height="10.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="145" y1="65.0" x2="159" y2="65.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4,2"/>
+<text x="163" y="67.5" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">With-rep random bijection ctrl (14.74 @ 16b -&gt; -0.69 @ 24b)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.8" points="55.0,194.3 144.2,217.9 233.5,214.7 322.8,226.1 412.0,228.6"/>
+<circle cx="55.0" cy="194.3" r="2.3" fill="#2563eb"/>
+<circle cx="144.2" cy="217.9" r="2.3" fill="#2563eb"/>
+<circle cx="233.5" cy="214.7" r="2.3" fill="#2563eb"/>
+<circle cx="322.8" cy="226.1" r="2.3" fill="#2563eb"/>
+<circle cx="412.0" cy="228.6" r="2.3" fill="#2563eb"/>
+<rect x="143" y="71.5" width="262" height="10.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="145" y1="76.5" x2="159" y2="76.5" stroke="#2563eb" stroke-width="1.8"/>
+<text x="163" y="79.0" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">Kummer-dedup max 36-pair L=1 (1.53 @ 24b)</text>
+<polyline fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="2,2" points="55.0,202.3 144.2,214.5 233.5,220.4 322.8,225.7 412.0,219.4"/>
+<circle cx="55.0" cy="202.3" r="2.3" fill="#15803d"/>
+<circle cx="144.2" cy="214.5" r="2.3" fill="#15803d"/>
+<circle cx="233.5" cy="220.4" r="2.3" fill="#15803d"/>
+<circle cx="322.8" cy="225.7" r="2.3" fill="#15803d"/>
+<circle cx="412.0" cy="219.4" r="2.3" fill="#15803d"/>
+<rect x="143" y="83.0" width="262" height="10.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="145" y1="88.0" x2="159" y2="88.0" stroke="#15803d" stroke-width="1.8" stroke-dasharray="2,2"/>
+<text x="163" y="90.5" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">Kummer-dedup max 36-pair L=4 (0/72 joint &gt; 3.5 @ 22-24b)</text>
+<rect x="474" y="44" width="356" height="222" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="652.0" y="36" font-family="DejaVu Sans, sans-serif" font-size="9.3" font-weight="bold" fill="#1e3a8a" text-anchor="middle">B. Cold Blind ECDLP Cost (Mean ops30 = M+S+30I, log10)</text>
+<line x1="474" y1="266.0" x2="830" y2="266.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="469" y="268.5" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">10^3</text>
+<line x1="474" y1="219.8" x2="830" y2="219.8" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="469" y="222.2" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">3.2e3</text>
+<line x1="474" y1="173.5" x2="830" y2="173.5" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="469" y="176.0" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">10^4</text>
+<line x1="474" y1="127.2" x2="830" y2="127.2" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="469" y="129.8" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">3.2e4</text>
+<line x1="474" y1="81.0" x2="830" y2="81.0" stroke="#e2e8f0" stroke-width="0.7"/>
+<text x="469" y="83.5" font-family="DejaVu Sans, sans-serif" font-size="7.2" fill="#475569" text-anchor="end">10^5</text>
+<line x1="474.0" y1="44" x2="474.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="474.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">16b</text>
+<line x1="563.0" y1="44" x2="563.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="563.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">18b</text>
+<line x1="652.0" y1="44" x2="652.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="652.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">20b</text>
+<line x1="741.0" y1="44" x2="741.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="741.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">22b</text>
+<line x1="830.0" y1="44" x2="830.0" y2="266" stroke="#f1f5f9" stroke-width="0.7"/>
+<text x="830.0" y="278" font-family="DejaVu Sans, sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">24b</text>
+<text x="652.0" y="291" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#1e293b" text-anchor="middle">Curve Bit Length b (16 .. 24 bits)</text>
+<polyline fill="none" stroke="#b91c1c" stroke-width="1.9" points="474.0,172.4 563.0,149.8 652.0,118.2 741.0,94.3 830.0,69.0"/>
+<circle cx="474.0" cy="172.4" r="2.4" fill="#b91c1c"/>
+<circle cx="563.0" cy="149.8" r="2.4" fill="#b91c1c"/>
+<circle cx="652.0" cy="118.2" r="2.4" fill="#b91c1c"/>
+<circle cx="741.0" cy="94.3" r="2.4" fill="#b91c1c"/>
+<circle cx="830.0" cy="69.0" r="2.4" fill="#b91c1c"/>
+<rect x="480" y="48.5" width="268" height="10.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="482" y1="53.5" x2="496" y2="53.5" stroke="#b91c1c" stroke-width="1.9"/>
+<text x="500" y="56" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">endpoint_bp_mitm_dlp (134.9k ops30 @ 24b; 0.000b BP bias)</text>
+<polyline fill="none" stroke="#15803d" stroke-width="1.9" points="474.0,189.8 563.0,170.5 652.0,154.1 741.0,127.3 830.0,109.7"/>
+<circle cx="474.0" cy="189.8" r="2.4" fill="#15803d"/>
+<circle cx="563.0" cy="170.5" r="2.4" fill="#15803d"/>
+<circle cx="652.0" cy="154.1" r="2.4" fill="#15803d"/>
+<circle cx="741.0" cy="127.3" r="2.4" fill="#15803d"/>
+<circle cx="830.0" cy="109.7" r="2.4" fill="#15803d"/>
+<rect x="480" y="60.5" width="268" height="10.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="482" y1="65.5" x2="496" y2="65.5" stroke="#15803d" stroke-width="1.9"/>
+<text x="500" y="68" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">cyclefree_pollard_rho (49.0k ops30 @ 24b; 2.75x cheaper)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.9" stroke-dasharray="4,2" points="474.0,244.2 563.0,239.7 652.0,235.3 741.0,231.5 830.0,228.2"/>
+<circle cx="474.0" cy="244.2" r="2.4" fill="#2563eb"/>
+<circle cx="563.0" cy="239.7" r="2.4" fill="#2563eb"/>
+<circle cx="652.0" cy="235.3" r="2.4" fill="#2563eb"/>
+<circle cx="741.0" cy="231.5" r="2.4" fill="#2563eb"/>
+<circle cx="830.0" cy="228.2" r="2.4" fill="#2563eb"/>
+<rect x="480" y="72.5" width="268" height="10.5" fill="#ffffff" fill-opacity="0.86"/>
+<line x1="482" y1="77.5" x2="496" y2="77.5" stroke="#2563eb" stroke-width="1.9" stroke-dasharray="4,2"/>
+<text x="500" y="80" font-family="DejaVu Sans, sans-serif" font-size="6.9" fill="#0f172a">planted_sidechannel_bp (2.56k ops30, 4.4 us, 100% rec)</text>
+</svg>

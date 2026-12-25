@@ -1,0 +1,59 @@
+{
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "study": "zhang-l-half-sphere-sums-20261216/zs2-scale-groups",
+  "frozen": "2026-12-16T22:55Z",
+  "prng": {
+    "name": "splitmix64",
+    "implementation": "suite/src/cryptanalysis/zhang_scale_groups.rs::SplitMix64",
+    "note": "one independent stream per logical role; a stream's seed is the role seed mixed with the instance index, so a cell's draws do not depend on the order cells are run"
+  },
+  "streams": {
+    "phase_quadratic": 7719216443002511171,
+    "phase_linear": 2863311530482048843,
+    "interval_offsets": 1181783497276652981,
+    "control_partition": 5667072534355537765,
+    "form_coefficients": 4611686018427387847
+  },
+  "instances_per_cell": 3,
+  "instance_indices": [
+    0,
+    1,
+    2
+  ],
+  "grid": {
+    "d": [
+      1,
+      2,
+      3
+    ],
+    "interval_length_L": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "A0": 4,
+    "gauss_radius_R": 24.0,
+    "box_half_width_N": 96,
+    "eps": [
+      "2^-10",
+      "2^-20"
+    ],
+    "zs2b": {
+      "s": 2,
+      "d": [
+        3,
+        4,
+        5
+      ],
+      "note": "d=5 only at L in {1,2}; see amendment A3"
+    }
+  },
+  "derived": {
+    "J": "ceil(log2(2 * A0 * L))",
+    "terms_per_coordinate": "1 + 2J",
+    "groups": "(1 + 2J)^d"
+  },
+  "replay": "cargo run --release --example zhang_scale_groups_run -- --jsonl > results.jsonl ; identical bytes except timing fields"
+}

@@ -1,0 +1,186 @@
+{
+  "schema": "m31-metal-batch-inverse-manifest/v1",
+  "commit": "e1ac19aa71eba7268fd0819feb2ef97e61d0bead",
+  "host": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.1",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (Homebrew)",
+  "swiftc": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0",
+  "source_sha256": {
+    "experiments/prime-field-auxiliary-ic/m31-metal-four-sum/full.rs": "cb887ee07bf6175854a01a2bdd2beaf7c4c863f41d4118a8e88306ba264ca4a6",
+    "experiments/prime-field-auxiliary-ic/m31-metal-four-sum/gpu_ffi.swift": "481dc30f3b032be11e6e34d4825be5625ab9c3892e44ae6e7f5fc30fd2be4d84",
+    "experiments/prime-field-auxiliary-ic/m31-metal-four-sum/screen.metal": "006ce069c8ab12776b5e926040268263517334b64c60aed036c12f5118d3de3d",
+    "experiments/prime-field-auxiliary-ic/m31-metal-batch-inverse/run.py": "70fdd392620177e7a14e5703a46e007e628e29f89dae45126a9a2b3dbbacd7c9",
+    "experiments/prime-field-auxiliary-ic/m31-metal-batch-inverse/verify.py": "9d078bc43e1fcebdd2cdaf0d0ae38779d8467d5074ed161df63dc9c70d4f9a29",
+    "experiments/prime-field-auxiliary-ic/m31-metal-batch-inverse/edge_check.swift": "aefd49c6337fa43216eaa57482d8330f10822381041196ce8c3b6929434e1938",
+    "experiments/prime-field-auxiliary-ic/m31-metal-batch-inverse/PROTOCOL.md": "89806c126ae01ed184c435aa7459020ac0ecf589542e59a165962d2a2f0bc318",
+    "crates/prime-field-auxiliary-ic/src/solve.rs": "608c8edbaddbf30b1fb0560de0788c7929a68e9b0cda2253287942ea32b74bde",
+    "crates/prime-field-auxiliary-ic/src/pair_index.rs": "cd229e27e488da7ad2c53fa6add7a66439b0f2d26e11cb4cef04927ba20403cd"
+  },
+  "targets": [
+    [
+      1767503692,
+      244402461
+    ],
+    [
+      686106551,
+      2137700595
+    ],
+    [
+      949616523,
+      2050168716
+    ],
+    [
+      1568678311,
+      615355077
+    ],
+    [
+      2146214436,
+      1536824028
+    ]
+  ],
+  "seeds": [
+    9134502475811484080,
+    4961368803054146078,
+    1611696601276038097
+  ],
+  "order_seed": 4442373048793158032,
+  "master_seed_hex": "f37032414f03056aaf62ec45a0a3d2da",
+  "schedule": [
+    {
+      "target": 0,
+      "seed": 0,
+      "arms": [
+        "paired",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "target": 2,
+      "seed": 2,
+      "arms": [
+        "batch4",
+        "batch8",
+        "paired"
+      ]
+    },
+    {
+      "target": 2,
+      "seed": 0,
+      "arms": [
+        "batch8",
+        "paired",
+        "batch4"
+      ]
+    },
+    {
+      "target": 4,
+      "seed": 2,
+      "arms": [
+        "paired",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "target": 2,
+      "seed": 1,
+      "arms": [
+        "batch4",
+        "batch8",
+        "paired"
+      ]
+    },
+    {
+      "target": 4,
+      "seed": 0,
+      "arms": [
+        "batch8",
+        "paired",
+        "batch4"
+      ]
+    },
+    {
+      "target": 1,
+      "seed": 1,
+      "arms": [
+        "paired",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "target": 3,
+      "seed": 1,
+      "arms": [
+        "batch4",
+        "batch8",
+        "paired"
+      ]
+    },
+    {
+      "target": 0,
+      "seed": 2,
+      "arms": [
+        "batch8",
+        "paired",
+        "batch4"
+      ]
+    },
+    {
+      "target": 1,
+      "seed": 0,
+      "arms": [
+        "paired",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "target": 0,
+      "seed": 1,
+      "arms": [
+        "batch4",
+        "batch8",
+        "paired"
+      ]
+    },
+    {
+      "target": 1,
+      "seed": 2,
+      "arms": [
+        "batch8",
+        "paired",
+        "batch4"
+      ]
+    },
+    {
+      "target": 3,
+      "seed": 0,
+      "arms": [
+        "paired",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "target": 4,
+      "seed": 1,
+      "arms": [
+        "batch4",
+        "batch8",
+        "paired"
+      ]
+    },
+    {
+      "target": 3,
+      "seed": 2,
+      "arms": [
+        "batch8",
+        "paired",
+        "batch4"
+      ]
+    }
+  ],
+  "binary_sha256": "c6a0287fb742d1262443f821c137944dc900e54a0b31830a3f9adf6496bf2fd9"
+}
