@@ -109,6 +109,25 @@ this F5B implementation resolves the finite bottleneck. They do not
 rule out other algebraic algorithms or prove a growing-`m` lower
 bound. [pcc:unverified]
 
+The [frozen weighted-tangent protocol](unique_thinning_weighted_tangent_protocol.md)
+reused the committed `p=31, K=11, m=5` panel to check the completed
+fiber elementary-symmetric circuit at its regular planted solution.
+Here `U(x_i)` is the product of the two section evaluations in the
+split fiber up to the fixed nonzero factor `-1/u(x_i)`.
+The [exact result](unique_thinning_weighted_tangent.json) has norm
+zeros precisely at indices `0..4`; every truncated coefficient
+vanishes; and all five independently calculated top-coefficient
+derivatives agree. The unweighted coefficient Jacobian has rank one
+in the three chart variables, while five Vandermonde reweightings
+raise its rank to three. Direct Jacobian addition replays the stored
+target. The single 30-second run exited zero with empty stderr;
+JSON and stderr reproduced byte-for-byte. The JSON SHA-256 is
+`e4fe5f7d899360340da9fc605e8455ce816dac93f073e132ddcdd509bec60c7c`.
+This validates the local tangent calculation at one toy witness,
+not reducedness for all panels, quotient-construction cost, a
+growing-parameter solving bound, or a DLP improvement.
+[pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json

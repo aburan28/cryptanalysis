@@ -892,3 +892,13 @@ independent thinning. The bound covers fixed-genus hyperelliptic and
 non-hyperelliptic curves. It is a representation-supply theorem, not an
 efficient inversion algorithm or a discrete-logarithm speedup.
 [pcc:unverified]
+
+The note also sources independent completely split fibers from random
+functions in `L((2g+2)P_0)` on any fixed-genus curve. Uniformly orienting
+each fiber recovers nearly uniform curve points, while a compact
+elementary-symmetric circuit detects sections with `m` zero slots.
+Vandermonde reweighting removes local tangent nilpotence on the regular
+scheme; the [frozen genus-two tangent control](unique_thinning_elimination_limit.md)
+checks rank one versus rank three at one planted point. Constructing
+or solving the growing scheme in `p^{o(1)}` work remains open.
+[pcc:unverified]
