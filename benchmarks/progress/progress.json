@@ -27,17 +27,132 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1638Z-bin-chained-semaev-dreg-null",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
-    "invalid": 49,
-    "measured": 107,
+    "invalid": 50,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "lower",
+      "first": 1930444800.0,
+      "latest": 1930444800.0,
+      "latest_derived": {},
+      "metric": "c1_peak_rss_bytes",
+      "points": [
+        {
+          "commit": "7738bb73eb6c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1,
+          "record": "20261225T1638Z-bin-chained-semaev-dreg-null",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICE-chained-semaev-dreg-vs-semiregular: 0 generic-null calibration error; 72.8%-83.9% of D=5 deficit absorbed by bilinear/trilinear topology null; residual trace-fall shrinks with n (1.23% at n=12 D=5); positive control min z=38.2 sigma; streaming item C1 (546855x690690, 0.00597% density) at 1.80 GiB peak RSS (<8 GiB floor) in 41.95s; 48/48 msolve F4 runs show no growing d_reg drop; 32 zero-sorry Lean 4 theorems.",
+          "value": 1930444800.0
+        }
+      ],
+      "problem": "binary-chained-semaev-macaulay-dreg-null",
+      "unit": "bytes"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "generic_null_max_abs_deficit",
+      "points": [
+        {
+          "commit": "7738bb73eb6c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 14,
+          "record": "20261225T1638Z-bin-chained-semaev-dreg-null",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICE-chained-semaev-dreg-vs-semiregular: 0 generic-null calibration error; 72.8%-83.9% of D=5 deficit absorbed by bilinear/trilinear topology null; residual trace-fall shrinks with n (1.23% at n=12 D=5); positive control min z=38.2 sigma; streaming item C1 (546855x690690, 0.00597% density) at 1.80 GiB peak RSS (<8 GiB floor) in 41.95s; 48/48 msolve F4 runs show no growing d_reg drop; 32 zero-sorry Lean 4 theorems.",
+          "value": 0.0
+        }
+      ],
+      "problem": "binary-chained-semaev-macaulay-dreg-null",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 0.128586,
+      "latest": 0.128586,
+      "latest_derived": {},
+      "metric": "n12_d5_f_block",
+      "points": [
+        {
+          "commit": "7738bb73eb6c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 3,
+          "record": "20261225T1638Z-bin-chained-semaev-dreg-null",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICE-chained-semaev-dreg-vs-semiregular: 0 generic-null calibration error; 72.8%-83.9% of D=5 deficit absorbed by bilinear/trilinear topology null; residual trace-fall shrinks with n (1.23% at n=12 D=5); positive control min z=38.2 sigma; streaming item C1 (546855x690690, 0.00597% density) at 1.80 GiB peak RSS (<8 GiB floor) in 41.95s; 48/48 msolve F4 runs show no growing d_reg drop; 32 zero-sorry Lean 4 theorems.",
+          "value": 0.128586
+        }
+      ],
+      "problem": "binary-chained-semaev-macaulay-dreg-null",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.72773,
+      "latest": 0.72773,
+      "latest_derived": {},
+      "metric": "n12_d5_f_topo",
+      "points": [
+        {
+          "commit": "7738bb73eb6c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 3,
+          "record": "20261225T1638Z-bin-chained-semaev-dreg-null",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICE-chained-semaev-dreg-vs-semiregular: 0 generic-null calibration error; 72.8%-83.9% of D=5 deficit absorbed by bilinear/trilinear topology null; residual trace-fall shrinks with n (1.23% at n=12 D=5); positive control min z=38.2 sigma; streaming item C1 (546855x690690, 0.00597% density) at 1.80 GiB peak RSS (<8 GiB floor) in 41.95s; 48/48 msolve F4 runs show no growing d_reg drop; 32 zero-sorry Lean 4 theorems.",
+          "value": 0.72773
+        }
+      ],
+      "problem": "binary-chained-semaev-macaulay-dreg-null",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 38.168,
+      "latest": 38.168,
+      "latest_derived": {},
+      "metric": "pos_control_min_z",
+      "points": [
+        {
+          "commit": "7738bb73eb6c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 8,
+          "record": "20261225T1638Z-bin-chained-semaev-dreg-null",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICE-chained-semaev-dreg-vs-semiregular: 0 generic-null calibration error; 72.8%-83.9% of D=5 deficit absorbed by bilinear/trilinear topology null; residual trace-fall shrinks with n (1.23% at n=12 D=5); positive control min z=38.2 sigma; streaming item C1 (546855x690690, 0.00597% density) at 1.80 GiB peak RSS (<8 GiB floor) in 41.95s; 48/48 msolve F4 runs show no growing d_reg drop; 32 zero-sorry Lean 4 theorems.",
+          "value": 38.168
+        }
+      ],
+      "problem": "binary-chained-semaev-macaulay-dreg-null",
+      "unit": "ratio"
+    },
     {
       "better": "lower",
       "first": 8.976,
