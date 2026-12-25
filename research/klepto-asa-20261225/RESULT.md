@@ -170,6 +170,27 @@ row schedule avoids the coupon-collection requirement: 256 uniform GF(2)
 rows need `256 + 1.6067...` rows on average for full rank. This is only a
 rank/throughput calculation; row transport and asymmetry still need a game.
 
+A public random index can avoid direct sequential-reset replay, but its
+repetitions create evidence. In an ideal coupon carrier, each output exposes an
+independent uniform index `J` among `L` chunks and a visible `b`-bit symbol
+`Y`; the candidate always sets `Y=C[J]` for one fixed payload `C`, while
+honest `Y` values are independent uniform symbols conditional on the indices.
+For any observed index sequence of length `m` with `D` distinct indices,
+the public test "all symbols at equal indices agree" always accepts the
+candidate and accepts honest output with exact probability
+`2^(-b(m-D))`. With `L=128`, `b=2`, and all coupons seen after `m=696`
+signatures, this conditional honest probability is `2^-1136`; the expected
+coupon-completion time is `695.44` signatures. The displayed probability
+is **conditional on that index sequence**, not a tail probability at the
+random stopping time. With an `s`-trial capped selector, if a miss returns a
+uniform one of the other `2^b-1` symbols, each repeated-index pair agrees
+with probability `q^2+(1-q)^2/(2^b-1)` for
+`q=1-(1-2^-b)^s`, versus `2^-b` for honest independent symbols.
+This is a scoped negative for a *publicly readable* stateless repair under
+the stated index and error laws. It does not apply directly when only the
+holder can read the payload symbol or when index and symbol laws differ
+`[pcc:unverified]`.
+
 A naive *public* fountain code for the 256-bit ephemeral is itself a
 black-box distinguisher. Let `M` be its public `m x 256` GF(2) row matrix of
 rank `r` and let the observable carrier bits be `y`. The encoded transcript
