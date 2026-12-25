@@ -1,1 +1,0 @@
-rustup run 1.99.1 clippy-driver --version 

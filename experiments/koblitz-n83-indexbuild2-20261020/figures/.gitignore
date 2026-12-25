@@ -1,7 +1,0 @@
-# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
-!.artifacts.json
-/design.pdf
-/design.png
-/power.png
-/profile.png
-# <<< artifacts
