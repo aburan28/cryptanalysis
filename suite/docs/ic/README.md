@@ -47,6 +47,9 @@ The [threshold-32 Karatsuba control](runs/ecc2k130-karatsuba32-20261225/RESULT.m
 passed exact field-product checks but exhausted the 4-GiB cap during the
 constructed five-point solver, so it has no ordinary-target relation result.
 [pcc:unverified]
+The [one-split threshold-128 control](runs/ecc2k130-karatsuba128-20261225/RESULT.md)
+also exhausted that cap during solving after passing exact field-product
+checks; no ordinary target was queried with this backend. [pcc:unverified]
 
 The `crypto` repository's `ecdlp-nist` command offers verified interval BSGS
 on both exact curves. Give a justified interval for the published target or
