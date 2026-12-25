@@ -1261,6 +1261,42 @@ rank-generating calculation; evaluating the displayed sum by
 enumeration retains `p^(g+o(1))` work. It applies to regular
 hyperelliptic and non-hyperelliptic curves alike. [pcc:unverified]
 
+Two direct birthday-style uses of this matroid identity retain a
+positive exponent. First split `m=a+b` with `a,b=m/2+O(1)` and
+enumerate half-subset row spans. For the polylogarithmic base
+schedule, Stirling gives
+
+`log binom(K,a)=(g/2+o(1))*log p`, and likewise for `b`.
+
+Thus even constructing both complete half-lists costs
+`p^(g/2+o(1))`, the generic-group square-root exponent. On a
+unique-witness instance, exchangeability makes its support uniform
+among the `m`-subsets. A target-independent sampled `a`-subset lies
+inside that support with probability
+`binom(m,a)/binom(K,a)=p^(-g/2+o(1))`, giving the same cost for
+independent half-list sampling. This does not lower-bound a
+target-conditioned way to generate promising halves.
+[pcc:unverified]
+
+Second, randomly project the `r`-dimensional row space to `k<r`
+dimensions and look for an early projected rank drop. Let `h` be
+the unique nonzero witness functional up to scalar, annihilating
+its `m` rows. Its hyperplane descends through a projection `pi`
+exactly when `h` belongs to the image of the dual map `pi^*`.
+For a uniform `k`-dimensional dual image this probability is
+
+`(p^k-1)/(p^r-1) = p^(k-r)*(1+o(1))`.
+
+Even dropping one dimension therefore preserves the witness
+hyperplane in only `O(1/p)` random projections. A
+`p^o(1)` collection of independent target-blind projections
+misses it with probability `1-o(1)`. A useful multi-block
+rank-merging method needs a target-conditioned projection or a
+state that preserves the full functional without explicitly
+enumerating the half-lists. These calculations screen the stated
+birthday constructions, not every matroid algorithm.
+[pcc:unverified]
+
 An alternative **high-multiplicity oracle** avoids colorings. In the
 oriented point chart with affine coordinates `s in F_p^n`, put
 `P(s)=prod_(i=1)^K ell_i(s)`, and define the Hasse derivative
