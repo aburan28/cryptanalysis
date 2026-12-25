@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1738Z-prime-bgg-tropical-bsg-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,147 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel1_curve_reg_drop_count",
+      "points": [
+        {
+          "commit": "e7b3e1caed10",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 32,
+          "record": "20261225T1738Z-prime-bgg-tropical-bsg-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED (PRIME-BGG-TROPICAL-BSG-20261225): Panel 1 6848/6848 d^2=0, 0/32 reg drops, 32/32 Betti match & split drops; Panel 2 27/27 Cayley=Minkowski & msolve parity, S3 MV/Bezout=0.500, S4=0.333, 64x toric ctrl; Panel 3 48/48 Velu & rho (mean S=2.0677), max|Z|=1.704, AP sep 2322x/251x; Lean 4 52 theorems (0 sorry); Otto accept; 41.201s [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "prime-ecdlp",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel1_d2_zero_rate",
+      "points": [
+        {
+          "commit": "e7b3e1caed10",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 6848,
+          "record": "20261225T1738Z-prime-bgg-tropical-bsg-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED (PRIME-BGG-TROPICAL-BSG-20261225): Panel 1 6848/6848 d^2=0, 0/32 reg drops, 32/32 Betti match & split drops; Panel 2 27/27 Cayley=Minkowski & msolve parity, S3 MV/Bezout=0.500, S4=0.333, 64x toric ctrl; Panel 3 48/48 Velu & rho (mean S=2.0677), max|Z|=1.704, AP sep 2322x/251x; Lean 4 52 theorems (0 sorry); Otto accept; 41.201s [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.5,
+      "latest": 0.5,
+      "latest_derived": {},
+      "metric": "panel2_s3_mv_bezout_ratio",
+      "points": [
+        {
+          "commit": "e7b3e1caed10",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 27,
+          "record": "20261225T1738Z-prime-bgg-tropical-bsg-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED (PRIME-BGG-TROPICAL-BSG-20261225): Panel 1 6848/6848 d^2=0, 0/32 reg drops, 32/32 Betti match & split drops; Panel 2 27/27 Cayley=Minkowski & msolve parity, S3 MV/Bezout=0.500, S4=0.333, 64x toric ctrl; Panel 3 48/48 Velu & rho (mean S=2.0677), max|Z|=1.704, AP sep 2322x/251x; Lean 4 52 theorems (0 sorry); Otto accept; 41.201s [pcc:unverified]",
+          "value": 0.5
+        }
+      ],
+      "problem": "prime-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.703637,
+      "latest": 1.703637,
+      "latest_derived": {},
+      "metric": "panel3_max_coord_abs_z",
+      "points": [
+        {
+          "commit": "e7b3e1caed10",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T1738Z-prime-bgg-tropical-bsg-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED (PRIME-BGG-TROPICAL-BSG-20261225): Panel 1 6848/6848 d^2=0, 0/32 reg drops, 32/32 Betti match & split drops; Panel 2 27/27 Cayley=Minkowski & msolve parity, S3 MV/Bezout=0.500, S4=0.333, 64x toric ctrl; Panel 3 48/48 Velu & rho (mean S=2.0677), max|Z|=1.704, AP sep 2322x/251x; Lean 4 52 theorems (0 sorry); Otto accept; 41.201s [pcc:unverified]",
+          "value": 1.703637
+        }
+      ],
+      "problem": "prime-ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.06775,
+      "latest": 2.06775,
+      "latest_derived": {},
+      "metric": "panel3_rho_mean_s",
+      "points": [
+        {
+          "commit": "e7b3e1caed10",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T1738Z-prime-bgg-tropical-bsg-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            0.356643,
+            6.105357
+          ],
+          "summary": "CLOSED_OBSTRUCTED (PRIME-BGG-TROPICAL-BSG-20261225): Panel 1 6848/6848 d^2=0, 0/32 reg drops, 32/32 Betti match & split drops; Panel 2 27/27 Cayley=Minkowski & msolve parity, S3 MV/Bezout=0.500, S4=0.333, 64x toric ctrl; Panel 3 48/48 Velu & rho (mean S=2.0677), max|Z|=1.704, AP sep 2322x/251x; Lean 4 52 theorems (0 sorry); Otto accept; 41.201s [pcc:unverified]",
+          "value": 2.06775
+        }
+      ],
+      "problem": "prime-ecdlp",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 41.201,
+      "latest": 41.201,
+      "latest_derived": {},
+      "metric": "total_wall_s",
+      "points": [
+        {
+          "commit": "e7b3e1caed10",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 107,
+          "record": "20261225T1738Z-prime-bgg-tropical-bsg-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CLOSED_OBSTRUCTED (PRIME-BGG-TROPICAL-BSG-20261225): Panel 1 6848/6848 d^2=0, 0/32 reg drops, 32/32 Betti match & split drops; Panel 2 27/27 Cayley=Minkowski & msolve parity, S3 MV/Bezout=0.500, S4=0.333, 64x toric ctrl; Panel 3 48/48 Velu & rho (mean S=2.0677), max|Z|=1.704, AP sep 2322x/251x; Lean 4 52 theorems (0 sorry); Otto accept; 41.201s [pcc:unverified]",
+          "value": 41.201
+        }
+      ],
+      "problem": "prime-ecdlp",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

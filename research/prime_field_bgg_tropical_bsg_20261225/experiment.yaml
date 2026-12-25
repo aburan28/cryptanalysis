@@ -1,5 +1,9 @@
 # Experiment Spec: PRIME-BGG-TROPICAL-BSG-20261225
 # Wave 48C — Deep Prime-Field E(F_p) Structural Probe (BGG IDEA-152, Tropical/BKK Mixed Volume, BSG Additive Energy)
+# Implementation Commit: e7b3e1caed108cf3ca065ab734c5d8124d50a690
+# Otto Audit Status: accept (score 159, 4 entries, head sha256:385b308af56da5972722e77418ee101a343c3e59399219db83820f4ecf2118b6) [pcc:unverified]
+# Lean 4 Verification: 52 theorems (0 sorry) in research/prime_field_bgg_tropical_bsg_20261225/lean/BggTropicalBsgEnergy.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, P1 32 curves 6848/6848 d^2=0 0/32 reg drops 32/32 Betti match 32/32 split drops, P2 27/27 Cayley=Minkowski & msolve parity S3_MV/Bez=0.500 S4_MV/Bez=0.333 toric=64.0x, P3 48 curves 48/48 Velu & W=16 rho mean_S=2.0678 max|Z|=1.704 AP_sep=2322.3x/251.3x 96/96 exact AP formula, wall_s=41.218s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-PRIME-BGG-TROPICAL-BSG-001
 version: 1
@@ -71,6 +75,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-bgg-tropical-bsg-20261225
+  commit: e7b3e1caed108cf3ca065ab734c5d8124d50a690
   frozen:
     - path: research/prime_field_bgg_tropical_bsg_20261225/PROTOCOL.md
       sha256: 1325dee5eb877636d4bd81a9ef6a230918f966c72a34300fbc48885f2005ede4
@@ -78,6 +83,10 @@ source:
       sha256: 2b5bfa5a583482297789360a2f5eeec7312f5a9ed1c1a354fc99762f60c7bf61
     - path: research/prime_field_bgg_tropical_bsg_20261225/SEEDS.json
       sha256: 4a332546bae765abcea798d70fdd38496125400c2c3941183627f72ae02be169
+    - path: research/prime_field_bgg_tropical_bsg_20261225/native/Cargo.toml
+      sha256: f3f3016226dea1f0a2bda9369183665eada69591da5e100f0fc2fd72e14fe29e
+    - path: research/prime_field_bgg_tropical_bsg_20261225/lean/BggTropicalBsgEnergy.lean
+      sha256: e79f447c2ae686d81b960d4d901404f733528d391eb891c33c674905340fbb2c
 paths:
   root: research/prime_field_bgg_tropical_bsg_20261225
   out: research/prime_field_bgg_tropical_bsg_20261225/results
