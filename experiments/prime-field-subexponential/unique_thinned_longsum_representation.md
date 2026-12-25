@@ -567,9 +567,8 @@ Conversely, a regular representation on distinct completed fibers
 gives such a section and factor. For fixed `d`, a multiplication-matrix
 norm and monic remainder form a circuit of size polynomial in
 `K,m,log p`. This is an exact **conditional inversion formulation**
-for non-hyperelliptic curves as well. It supplies neither a uniform
-split-fiber density theorem for the chosen map nor a fast factor
-solver; those costs remain in the end-to-end goal. If an oriented
+for non-hyperelliptic curves as well. It does not supply a fast factor
+solver. If an oriented
 base choosing one independent uniform point per completed fiber has
 constant unique-representation supply, the exact coupling identity
 becomes `E_orientation[X | fibers,T]=d^(-m)*Y`. Hence `d^m=p^o(1)`
@@ -588,6 +587,46 @@ distinct rational points. Thus this natural map has **no** completely
 split finite rational fiber on these primes. Another bounded-degree
 map could still work; the example rules out silently assuming that
 any fixed projection supplies completed fibers. [pcc:unverified]
+
+Randomizing the projection **does** supply completed fibers for every
+fixed genus, assuming effective arithmetic in the Riemann--Roch space.
+Choose `d=2g+1` and a uniform function from
+`V=L(d*P_0)`, of dimension `r=d+1-g`. Let `M=#C(F_p)` and
+`N=#J(F_p)`. The curve-character bound
+`|sum_(P in C(F_p)) chi([P-P_0])|<=O_g(sqrt(p))` for nontrivial
+`chi` gives, by Fourier inversion, the number of ordered `d`-tuples
+whose divisor class equals `d*P_0`:
+
+`T_d=M^d/N+O_g(p^(d/2))=(1+o(1))*p^(d-g)`.
+
+Tuples with any repeated point contribute only
+`O_g(M^(d-1)/N+p^(d/2))=o(p^(d-g))`: for one equality pair,
+bound its doubled-point character sum trivially by `M` and the
+remaining `d-2` sums by the curve-character estimate. Hence there
+are `(1+o(1))*p^(d-g)/d!` distinct rational effective divisors
+`E` linearly equivalent to `d*P_0` and disjoint from `P_0`.
+Indeed, tuples containing `P_0` contribute at most
+`O_g(M^(d-1)/N+p^((d-1)/2))=o(p^(d-g))` by the same Fourier bound
+on the other `d-1` points. Each retained `E` determines one projective
+line of nonzero functions in `V` with divisor `E-d*P_0`, containing
+`p-1` functions. Since `#V=p^r`, a uniform `h in V` has a completely
+split, unramified zero fiber with probability `1/d!+o(1)`.
+[pcc:unverified]
+
+For uniform `x in V` and each `a in F_p`, `x-a` is again uniform in
+`V`. Thus the expected number `S(x)` of completely split finite
+fibers is `(1/d!+o(1))*p`. Since `0<=S(x)<=p`, a fixed positive
+fraction of functions have `S(x)>=p/(2d!)`; functions of pole order
+less than `d` have probability only `1/p`. On a good map, uniform
+independent values `a` hit a split fiber with probability at least
+`1/(2d!)`. Sampling `O_g(K)` values and factoring the fixed-degree
+fibers therefore supplies `K=p^o(1)` distinct completed fibers with
+high probability; resampling the map after a fixed trial budget has
+constant success probability and expected `p^o(1)` total work.
+This closes the **fiber-sourcing** part for fixed genus and growing
+prime fields, given effective fixed-genus curve arithmetic. It does
+not establish character mixing for the resulting oriented point
+distribution or solve the norm-factor oracle. [pcc:unverified]
 
 This paired base has constant-probability representation supply under
 the preceding random-base experiment: couple each sampled `x_i` to a
