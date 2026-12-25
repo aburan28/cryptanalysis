@@ -1,0 +1,182 @@
+schema: crypto.experiment/v1
+id: EXP-AKSHIMA-BTN-CROSSOVER-AUDIT-001
+experiment_tag: AKSHIMA-BTN-CROSSOVER-AUDIT-20261223
+version: 1
+title: "Independent Concrete Audit, Exact Toy Boolean Tensor Network (BTN) Contraction Benchmark, Theorem 3 Fourier-Gadget & Deployed-Curve Crossover Verification of Hashed-Factor-Base Tensor-Contraction ECDL (Akshima et al. v1.0 & ePrint 2026/3020 / 2026/3145)"
+status: frozen
+owner: antigravity
+created: "2026-12-23"
+tags:
+  - prime-field-ecdlp
+  - hashed-factor-base
+  - boolean-tensor-network
+  - fourier-multiplier-gadget
+  - crossover-arithmetic
+  - lean4-formalization
+links:
+  atlas_lead: LEAD-EXO-hashed-factor-base-tensor-ecdl
+  protocol: research/prime_field_akshima_btn_crossover_audit_20261223/PROTOCOL.md
+  predictions: research/prime_field_akshima_btn_crossover_audit_20261223/PREDICTIONS.md
+  seeds: research/prime_field_akshima_btn_crossover_audit_20261223/SEEDS.json
+  results: research/prime_field_akshima_btn_crossover_audit_20261223/REPORT.md
+  prior_evidence:
+    - docs/hashed-ecdl.md
+question:
+  summary: >-
+    Auditing LEAD-EXO-hashed-factor-base-tensor-ecdl (open_blocked) across three panels without
+    claiming to prove or refute the external OpenAI Theorem D.1 / Anthropic Cla26 contraction
+    theorems: (1) on 30 prime-order curves E(F_p) (10..18 bits) plus 6 small calibration primes,
+    is hashed-factor-base index calculus over Z/NZ 100% algebraically sound while real parsimonious
+    BTN contraction treewidth tw(b) grows linearly in b (slope >= 0.85) and lags W=16 cycle-free
+    Pollard rho by >> 10^3x at 16..18b (vs tw=2 planted chain positive control); (2) does an
+    independent Theorem 3 two-stage Fourier/NTT multiplier BTN gadget over d in {8, 12, 16, 24, 32}
+    satisfy E(d) < 1100(d+1), deg(d) < 136(d+1)^{3/4}, and 100% exact u64/u128 arithmetic while
+    partial-contraction / guess-and-contract yields zero sub-rho configurations across 16..521b; and
+    (3) what exact concrete bit-cost lower bounds and asymptotic crossover b* are certified in Rust
+    and 0-sorry Lean 4 for Curve25519, secp256k1, P-256, P-384, and P-521 across omega in
+    {2.0, 2.371552, 3.0}?
+  questions:
+    - id: Q1
+      text: "Does hashed-factor-base m-summand index calculus over Z/NZ recover 100% verified [x]P==Q (30/30 m=2, 18/18 m=3) while real compiled elliptic-addition BTN contraction exhibits linear treewidth slope >= 0.85 and lags W=16 cycle-free Pollard rho by >> 10^3x at 16..18b?"
+    - id: Q2
+      text: "Does an independent Bochum/Akshima Theorem 3 two-stage Fourier multiplier BTN gadget satisfy E(d) < 1100(d+1), deg(d) < 136(d+1)^{3/4}, and 100% exact u64/u128 products across d in {8, 12, 16, 24, 32}, and does hybrid guess-and-contract partial contraction admit any sub-rho concrete regime across 16..521b?"
+    - id: Q3
+      text: "Do exact certified Rust and zero-dependency core Lean 4 (>= 24 theorems, 0 sorry) arithmetic proofs confirm Curve25519 (>= 149-bit call prefix, >= 412-bit dense LA), secp256k1, P-256, P-384, and P-521 remain strictly above Pollard rho, with crossover b* >> 2^16 (and s >= 2^{2^17} under the published recursion guard)?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "30/30 m=2 and 18/18 m=3 hashed-FB solves and 30/30 Pollard rho + A/A solves verify [x]P==Q (0 wrong answers); 30/30 planted tw=2 chain controls and 6/6 calibration primes match brute force 100%; elliptic-addition BTN tw_mf(b) grows with slope >= 0.85 and lags W=16 rho by > 10^3x at 16..18b."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Theorem 3 Fourier multiplier BTN satisfies E(d) < 1100(d+1), deg(d) < 136(d+1)^{3/4}, and 445/445 exact u64/u128 products for d in {8, 12, 16, 24, 32}; partial-contraction hybrid search finds 0 sub-rho configurations across 16..521b."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Curve25519 (>=149b call prefix, >=412b dense LA), secp256k1, P-256, P-384, and P-521 stay strictly above b_r/2 across omega in {2.0, 2.371552, 3.0}; crossover satisfies s >= 2^{2^17} under the published recursion threshold and b* >> 2^16 even at optimistic unit constants (c=1, C_edge=1); Lean 4 formalizes >= 24 theorems with 0 sorry."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-akshima-btn-crossover-audit-20261223
+  frozen:
+    - path: research/prime_field_akshima_btn_crossover_audit_20261223/PROTOCOL.md
+      sha256: 9cd61adb00bbecc8f96ffe8cabe7c6fe5a5d078daec6910c63fd8a92e901fd2a
+    - path: research/prime_field_akshima_btn_crossover_audit_20261223/PREDICTIONS.md
+      sha256: fad88564f45aecc48970d4b1b06a70d52d1af37b695e98d6ebb6e16d3c02f841
+    - path: research/prime_field_akshima_btn_crossover_audit_20261223/SEEDS.json
+      sha256: 96f78244272cce78d402854a8d7d4fa348e0a092660961719b5d04b8c1c66ca3
+paths:
+  root: research/prime_field_akshima_btn_crossover_audit_20261223
+  out: research/prime_field_akshima_btn_crossover_audit_20261223/results
+matrix:
+  axes:
+    arm:
+      - hashed_fb_sumset_m2
+      - hashed_fb_sumset_m3
+      - btn_ec_add_circuit
+      - btn_planted_chain_posctrl
+      - cyclefree_pollard_rho
+      - rho_aa_control
+      - fourier_gadget_thm3
+      - partial_contraction_hybrid
+      - deployed_curves_audit
+      - asymptotic_crossover_audit
+    bits: [10, 12, 14, 16, 18]
+    stream: [A, A_prime]
+  id_template: "{{arm}}-b{{bits}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_akshima_btn_crossover_audit_20261223/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_akshima_btn_crossover_audit_20261223/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_akshima_btn_crossover_audit_20261223/native/target/release/akshima_btn_crossover_audit
+      - --out
+      - research/prime_field_akshima_btn_crossover_audit_20261223/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_akshima_btn_crossover_audit_20261223/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0111
+metrics:
+  - id: hashed-fb-verified-rate
+    kind: derived
+    unit: ratio
+    description: "External [x]P==Q verification rate across 30 m=2 and 18 m=3 hashed-factor-base index-calculus solves."
+    primary: true
+  - id: btn-treewidth-linear-slope
+    kind: derived
+    unit: count
+    description: "OLS slope d(tw_minfill)/d(b) of the compiled elliptic-addition parsimonious BTN across 10..18 bits."
+    primary: true
+  - id: btn-over-rho-18b-ratio
+    kind: derived
+    unit: ratio
+    description: "Exact BTN contraction ops30 (conservative normalized) over matched W=16 cycle-free Pollard rho ops at 18 bits."
+    primary: true
+  - id: fourier-thm3-exact-match-rate
+    kind: derived
+    unit: ratio
+    description: "Exact integer multiplication parity rate of independent Theorem 3 Fourier BTN gadget across d in {8, 12, 16, 24, 32}."
+    primary: true
+  - id: curve25519-dense-la-bits
+    kind: derived
+    unit: log2_gae
+    description: "Certified conservative dense Gaussian-elimination bit-cost floor for Curve25519 under Akshima Theorem 4."
+    primary: true
+outcome:
+  decision_rules:
+    - id: CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED
+      about: [Q1, Q2, Q3]
+      when: "hashed_fb_verified_rate == 1.0 AND planted_tw2_rate == 1.0 AND calib_exact_rate == 1.0 AND wrong_answers == 0 AND btn_tw_slope >= 0.85 AND btn_over_rho_16b_18b > 1000.0 AND fourier_bounds_pass == 5 AND fourier_exact_rate == 1.0 AND partial_sub_rho_count == 0 AND all_deployed_above_rho AND lean_theorems >= 24 AND lean_sorry == 0"
+      verdict: "open_blocked (external OpenAI D.1 / Anthropic Cla26 contraction theorems not audited here; concrete finite-size and crossover audit certified: hashed-FB index calculus is 100% algebraically sound, exact BTN treewidth grows linearly with slope >= 0.85 lagging W=16 rho by >> 10^3x at 16..18b, Theorem 3 Fourier bounds hold at d=8..32 with zero sub-rho partial-contraction regime across 16..521b, and deployed curves Curve25519..P-521 stay strictly above rho with b* >> 2^16 and s >= 2^{2^17})"
+    - id: CONCRETE-SUB-RHO-CANDIDATE-REOPEN
+      about: [Q1, Q2, Q3]
+      when: "btn_over_rho_16b_18b < 1.0 OR partial_sub_rho_count > 0 OR any_deployed_below_rho"
+      verdict: "reopen_concrete_candidate (a finite-size BTN, partial-contraction, or deployed-curve configuration beat Pollard rho)"
+  invalidation:
+    - "Any failure (< 100%) on hashed-FB m=2/m=3 or Pollard rho [x]P==Q recovery."
+    - "Any mismatch (< 100%) on btn_planted_chain_posctrl (tw=2, count=1) or 4b..5b calibration primes."
+    - "Any mismatch (< 100%) or bound failure on Theorem 3 Fourier gadget across d in {8, 12, 16, 24, 32}."
+    - "Any sorry or non-standard axiom in lean/AkshimaBtnCrossover.lean."
+  censoring:
+    - "Strict MAX_TENSOR_RANK = 18 cap on live dense tensor allocation; exact elimination treewidth and exact FLOPs computed for all BTN instances; total suite wall time < 40 s."
+reporting:
+  results_file: research/prime_field_akshima_btn_crossover_audit_20261223/REPORT.md
+  required_artifacts:
+    - research/prime_field_akshima_btn_crossover_audit_20261223/results/measurements.json
+    - research/prime_field_akshima_btn_crossover_audit_20261223/REPORT.md
+    - research/prime_field_akshima_btn_crossover_audit_20261223/REPORT.svg
+    - research/prime_field_akshima_btn_crossover_audit_20261223/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
