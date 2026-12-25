@@ -1,0 +1,15 @@
+{
+  "algorithm_claimed": false,
+  "baseline_unsigned_s_pairs": 792,
+  "command": "timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_weighted_elimination.py",
+  "exit_code": 124,
+  "last_stage": "equations-built",
+  "panel_sha256": "6698551be8101f2546665d7b99d4ceaf4b0c5194a0554f4bc5ef0a64e13ab78f",
+  "protocol": "unique_thinning_weighted_elimination_protocol.md",
+  "status": "censored_timeout",
+  "stderr_bytes": 29,
+  "stdout_bytes": 0,
+  "timeout_seconds": 120,
+  "weighted_basis": null,
+  "weighted_s_pairs": null
+}
