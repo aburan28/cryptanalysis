@@ -1,0 +1,7 @@
+Exit status: 1
+Command: timeout 120s python3 experiments/prime-field-subexponential/genus5_pair_pencil_control.py > experiments/prime-field-subexponential/genus5_pair_pencil_control.json
+Source commit: f996be7e6e
+Outcome: stopped before any pair was evaluated; output JSON is empty.
+Exception: ValueError: zero projective vector
+Traceback location: points() -> normalize(x), line 82 of frozen v1 source.
+Cause: the zero square-coordinate solution was included by the affine kernel enumeration but has no projective point.

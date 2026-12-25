@@ -79,7 +79,8 @@ def points():
             s = (s0, s1) + solve3(a, b)
             if all(roots[x] for x in s):
                 for x in itertools.product(*(roots[z] for z in s)):
-                    found.add(normalize(x))
+                    if any(x):
+                        found.add(normalize(x))
     return sorted(found)
 
 
@@ -140,7 +141,7 @@ def run():
             else:
                 counts["planes_with_other_rational_point_counts"] += 1
     source = Path(__file__)
-    return {"study": "genus5-pair-pencil-control-v1", "field_prime": P,
+    return {"study": "genus5-pair-pencil-control-v1.1", "field_prime": P,
             "diagonal_parameters": T, "pair_cap": PAIR_CAP,
             "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
             "curve_point_count": len(pts), "counts": counts,
