@@ -974,6 +974,33 @@ ordinary elimination can still traverse the `p^(g-o(1))` partial
 component family or require large empty-instance certificates.
 [pcc:unverified]
 
+There is an immediate **dense Macaulay degree floor** despite that
+small final length. Let `K'` be the number of nonconstant evaluation
+forms on the affine chart and assume `m<=K'<p`. For a transversal
+direction `v`, write chart points on its line as `s=u*v`. The
+highest-degree part of the coefficient
+`C_(j,v)(u*v)=[t^j]P((u+t)*v)` is a nonzero scalar times
+`binom(K',j)*u^(K'-j)` for `0<=j<m`; the scalar is the product of
+the nonzero slopes and constant nonzero factors. As `K'<p`, the
+binomial coefficient is nonzero modulo `p`. The total degree of
+`C_(j,v)` is therefore exactly `K'-j`, so the lowest-degree input
+equation has degree `D_0=K'-m+1`. A standard dense monomial-basis
+Macaulay matrix for these **expanded coefficient equations** has no
+rows before degree `D_0`, and at its first possible degree already
+has `binom(n+D_0,n)` columns. [pcc:unverified]
+
+For a uniform affine normalization, a fixed evaluation form becomes
+constant only when the normalizing functional is proportional to it,
+with probability `O(p^(-n))`; the union bound makes `K'=K` with
+probability `1-o(1)`. Under the explicit schedule, `K>>m^2`,
+`n=m-g`, and
+`log binom(n+K-m+1,n)=g*log p-o(log p)`.
+Thus the ordinary dense Macaulay representation reaches
+`p^(g-o(1))` columns before its first equation row. This screens
+that **expanded** implementation, not sparse, circuit-aware, or
+graded methods that avoid allocating the monomial basis.
+[pcc:unverified]
+
 The affine normalization can be randomized without losing the
 representation supply. For a target class represented by a degree-`g`
 effective divisor `D`, take

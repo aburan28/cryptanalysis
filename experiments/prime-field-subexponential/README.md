@@ -1009,6 +1009,14 @@ The frozen single-direction toy has length two. Constructing that
 quotient or certifying an empty system may still cost `p^{Omega(1)}`.
 [pcc:unverified]
 
+The expanded one-direction equations have exact degrees
+`K,K-1,...,K-m+1` on a generic affine chart (`K<p`). A standard
+dense Macaulay matrix first acquires rows at degree `K-m+1`, where
+its monomial basis already has `p^{g-o(1)}` columns under the
+explicit schedule. The small final quotient does not make that
+expanded solver subexponential; a circuit-aware construction remains
+the open requirement. [pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A
