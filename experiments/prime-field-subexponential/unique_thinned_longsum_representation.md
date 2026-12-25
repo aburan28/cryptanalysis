@@ -1017,6 +1017,16 @@ tested for energy at least `Omega(M^3)` together with a nested
 target-steering law; energy alone is not sufficient. This is an
 algebraic screen, not a runtime lower bound. [pcc:unverified]
 
+The [frozen additive-energy companion](wagner_ambiguity_limit.md)
+tests the already studied eight-bucket Mumford labels on prime-order
+toy subgroups of sizes 233, 179, and 2719. On the largest fixture,
+their median doubling ratios are `7.653–8.169` and normalized
+energies `0.129–0.135`, close to the balanced hash control
+`7.997 / 0.129`. The hidden-scalar interval gives `1.997 / 0.667`.
+The old coordinate families therefore fail this finite energy gate;
+the comparison carries no growing-field lower bound.
+[pcc:unverified]
+
 An alternative **high-multiplicity oracle** avoids colorings. In the
 oriented point chart with affine coordinates `s in F_p^n`, put
 `P(s)=prod_(i=1)^K ell_i(s)`, and define the Hasse derivative
