@@ -1234,6 +1234,33 @@ The old coordinate families therefore fail this finite energy gate;
 the comparison carries no growing-field lower bound.
 [pcc:unverified]
 
+There is an exact **matroid rank formulation** of the regular
+target-conditioned section search. Let `D` be the degree-`g` target
+divisor and let
+`V=H^0(C,O((m+g)P_0-D))`, of dimension `r=m-g+1`. Evaluate a
+basis at the `K` distinct sampled points, disjoint from `D`, to form
+a `K` by `r` matrix `E`. For an `m`-subset `A`, its kernel is
+
+`ker(E_A)=H^0(C,O((m+g)P_0-D-sum_(i in A)P_i))`.
+
+The line bundle on the right has degree zero, so its section space
+has dimension either zero or one. Consequently `rank(E_A)` is
+either `r` or `r-1`; a rank drop gives one projective section,
+and its residual zero divisor is exactly the `m` sampled points
+in `A`. Hence the regular witness count satisfies the exact identity
+
+`W = #{A subset [K]: |A|=m, rank(E_A)=r-1}`.
+
+Equivalently, without using the degree-zero simplification,
+`W=sum_(|A|=m) (p^(r-rank(E_A))-1)/(p-1)`. This is a
+coefficient of the rank-generating polynomial of the evaluation
+matroid. On a unique instance, the desired object is one exceptional
+`m`-row submatrix among `binom(K,m)=(1/2+o_p(1))*N` candidates.
+The identity suggests searching for a compressed, curve-adapted
+rank-generating calculation; evaluating the displayed sum by
+enumeration retains `p^(g+o(1))` work. It applies to regular
+hyperelliptic and non-hyperelliptic curves alike. [pcc:unverified]
+
 An alternative **high-multiplicity oracle** avoids colorings. In the
 oriented point chart with affine coordinates `s in F_p^n`, put
 `P(s)=prod_(i=1)^K ell_i(s)`, and define the Hasse derivative
