@@ -1,0 +1,29 @@
+[v1] raw/leaky_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/correct_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/correct_n1_rep1.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/correct_n1_rep2.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/planted1000_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/planted100_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/planted10_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/planted3_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/planted1_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/correct_n2_rep10.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/planted10_n2_rep10.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/planted3_n2_rep10.bin.gz: sha ok, recomputed analysis differences 0
+[v1] raw/planted1_n2_rep10.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted1000_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted100_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted10_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted3_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted1_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted0_n1_rep0.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted1_n1_rep1.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted0_n1_rep1.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted1_n1_rep2.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted0_n1_rep2.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted10_n2_rep10.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted3_n2_rep10.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted1_n2_rep10.bin.gz: sha ok, recomputed analysis differences 0
+[repair] raw/planted0_n2_rep10.bin.gz: sha ok, recomputed analysis differences 0
+wrote /home/user/cryptanalysis/research/rsa_classical_leads_20261129/rsaorc/RESULTS.md
+[{"tag": "v1", "runs": 13, "sha_ok": 13, "analysis_mismatches": 0, "rounds_are_permutations": 13}, {"tag": "repair", "runs": 14, "sha_ok": 14, "analysis_mismatches": 0, "rounds_are_permutations": 14}]

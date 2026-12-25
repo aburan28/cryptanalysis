@@ -1,0 +1,26 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "HOMOTOPY-AND-AGSCORE-SEMAEV-20261221",
+  "prng": "SplitMix64",
+  "root_seed": 2026122101,
+  "part_a_homotopy": {
+    "calibration_primes": [101, 151],
+    "heldout_primes": [1009, 16411, 65537],
+    "factor_base_sizes": [8, 16, 24, 32],
+    "targets_per_cell": 16,
+    "newton_truncation_orders": [8, 16, 32, 64],
+    "homotopy_step_counts": [1, 4],
+    "replicate_streams": [0, 1],
+    "curve_selection_rule": "Deterministic SplitMix64 scan per (prime, stream) from child seed root_seed ^ (prime * 1315423911) ^ stream over (a, b) in (F_p^*)^2 with 4*a^3 + 27*b^2 != 0 (mod p), j != 0, 1728, selecting the first ordinary prime-order curve #E(F_p) = r >= 73. For Arm A3_moving_rational_s2, scan seeded (u, beta) in (F_p^*)^2 with a = -u^2 mod p, b = beta^2 mod p, 4*a^3 + 27*b^2 != 0 (mod p), selecting the first prime-order curve #E(F_p) = r >= 73 so rank-2 cusp sections Q0(s), Q1(s) exist over F_p(s)."
+  },
+  "part_b_agscore": {
+    "calibration_prime": 101,
+    "calibration_target_order_f101": 107,
+    "heldout_primes": [257, 1009, 4099],
+    "factor_base_sizes": [12, 16, 24, 32],
+    "targets_per_cell": 12,
+    "oracle_positive_controls_per_cell": 4,
+    "replicate_streams": [0, 1],
+    "curve_selection_rule": "For p = 101 stream 0 calibration, deterministic scan selecting the first curve (a, b) in (F_101^*)^2 with exact prime order #E(F_101) = 107 (and distinct prime order >= 89 for stream 1); for held-out p in {257, 1009, 4099}, deterministic SplitMix64 scan per (prime, stream) from child seed (root_seed + 997) ^ (prime * 2654435761) ^ stream selecting the first ordinary prime-order curve #E(F_p) = r >= 89 with j != 0, 1728."
+  }
+}

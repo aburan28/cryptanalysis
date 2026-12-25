@@ -1,0 +1,12 @@
+{
+"experiment_id": "D3-TANGENT-COVER-E2E-20261222",
+"total_trials": 18,
+"cover_solved": 18,
+"rho_solved": 18,
+"pm_solved": 18,
+"primes_ge61_cover_beats_rho": 0,
+"falsifier_threshold": 2,
+"falsifier_triggered": false,
+"fq3_checked": 3,
+"fq3_obstructed": 3
+}

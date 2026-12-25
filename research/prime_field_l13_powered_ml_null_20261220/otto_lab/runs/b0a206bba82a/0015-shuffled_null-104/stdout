@@ -1,0 +1,1 @@
+otto_arm=shuffled_null seed=104 logreg_auc=0.504234 gbdt_auc=0.500320 max_auc_ppm=504234

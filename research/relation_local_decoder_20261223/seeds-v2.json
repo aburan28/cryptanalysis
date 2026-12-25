@@ -1,0 +1,41 @@
+{
+  "schema": "rld.seed-manifest/v2",
+  "study_id": "RLD-20261223-v2",
+  "seed_study_id": "RLD-20261223-v1",
+  "master_seed_hex": "7a2f90c14e6b38d59c02a17f46d8e31bb90574c2f61a8d039e54c2768ab1d903",
+  "seed_width_bits": 256,
+  "seed_encoding": "32-byte lowercase hexadecimal, interpreted as opaque BLAKE3 key material",
+  "prng": {
+    "name": "BLAKE3-counter-v1",
+    "library": "blake3 Rust crate 1.8.7 from suite/Cargo.lock (Cargo.toml requirement 1.5)",
+    "derivation": "BLAKE3(key=master_seed_bytes, input=seed_study_id || '/' || domain || 0x00 || case_id || 0x00 || logical_stream || 0x00 || replicate_u64_le || 0x00 || counter_u64_le); ordinary target and planted draws use counter=0 and no stream suffix; every bounded draw starts with logical_stream '<declared-stream>/0' and increments that decimal suffix after rejection, including wrong-d-delta and Fisher-Yates descending index i",
+    "output": "concatenate 32-byte blocks for counter=0,1,...; consume each random integer from 8 little-endian bytes; rejection-sample when a bounded integer draw is >= floor(2^64/bound)*bound",
+    "rejection_rule": "bounded wrong-d-delta returns 1 + draw mod (r-1); target d retains the v1 single modulo reduction; no stream is rerolled after seeing outcomes",
+    "independence": "domain-separated logical streams; no OS entropy, wall clock, process ID, host name, scheduling order or worker identity"
+  },
+  "domains": {
+    "target": "RLD-20261223-v1/target",
+    "permutation": "RLD-20261223-v1/permutation",
+    "planted": "RLD-20261223-v1/planted",
+    "schedule": "RLD-20261223-v1/schedule"
+  },
+  "case_ids": {
+    "diagnostic_p": [3, 5, 7, 11, 19, 31],
+    "escalation_p": [47, 71, 107],
+    "synthetic_r": [17, 31, 61, 127]
+  },
+  "replicate_ids": [0, 1, 2],
+  "streams": [
+    "target-d",
+    "wrong-d-delta",
+    "permutation-fisher-yates",
+    "planted-c0",
+    "planted-c2",
+    "planted-d"
+  ],
+  "pairing": "candidate, direct join, wrong-d null and random-permutation null use the identical public curve, generator and target coordinates within a case/replicate; null-specific response streams are disjoint; v1 targets and permutation indices are retained exactly",
+  "wrong_d_rule": "response_d = (d + delta) mod r with delta = 1 + bounded_u64(case, wrong-d-delta, replicate, r-1, initial_suffix=0); if response_d is zero, increment the suffix and redraw until nonzero, hence response_d != d and response_d != 0",
+  "schedule": "fixed lexicographic case, replicate, arm order; no randomized scheduling and no wall-time comparison",
+  "replay": "v2 replay consumes emitted certificates; deterministic regeneration is retained only as a separate repeatability control",
+  "custody": "target and planted scalars exist only in fixture construction and evaluator replay; solver APIs accept coordinates or synthetic query responses without scalar witnesses; certificates may carry fixture witnesses for evaluator-only replay of public synthetic inputs"
+}

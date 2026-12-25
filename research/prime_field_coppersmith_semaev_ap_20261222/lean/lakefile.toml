@@ -1,0 +1,7 @@
+name = "howgraveGraham"
+version = "0.1.0"
+defaultTargets = ["HowgraveGraham"]
+
+# Core Lean 4 only (no [[require]]).
+[[lean_lib]]
+name = "HowgraveGraham"

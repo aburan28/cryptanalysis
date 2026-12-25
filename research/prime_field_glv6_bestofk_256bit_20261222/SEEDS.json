@@ -1,0 +1,42 @@
+{
+  "experiment_id": "GLV6-BESTOFK-256BIT-COST-20261222",
+  "curve": "secp256k1",
+  "prime_hex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F",
+  "order_hex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141",
+  "omega_hex": "7AE96A2B657C07106E64479EAC3434E99CF0497512F58995C1396C28719501EE",
+  "streams": {
+    "A": "0x2026122200010001",
+    "A_prime": "0x2026122200020002"
+  },
+  "batch_widths": [16, 64, 256, 1024],
+  "trials_per_cell": 5,
+  "warmup_batches": 4,
+  "steps_per_trial": 16384,
+  "step_table_size": 32,
+  "pr3364_step_ratios": {
+    "glv6_only": {
+      "ratio": 1.0,
+      "ci_lo": 1.0,
+      "ci_hi": 1.0,
+      "source": "PR #3364 (GLV-BESTOF2-FUSED-1MUL-20261222) baseline"
+    },
+    "glv6_bestof2_full": {
+      "ratio": 0.902836,
+      "ci_lo": 0.861855,
+      "ci_hi": 0.945826,
+      "source": "PR #3364 pooled {24, 26}-bit"
+    },
+    "glv6_bestof2_fused_1mul": {
+      "ratio": 0.914861,
+      "ci_lo": 0.872299,
+      "ci_hi": 0.958817,
+      "source": "PR #3364 pooled {24, 26}-bit"
+    },
+    "glv6_bestofk_fused_1mul_k3": {
+      "ratio": 0.811138,
+      "ci_lo": 0.772038,
+      "ci_hi": 0.851649,
+      "source": "PR #3364 pooled {24, 26}-bit"
+    }
+  }
+}

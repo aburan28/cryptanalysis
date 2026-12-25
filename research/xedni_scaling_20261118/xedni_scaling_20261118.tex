@@ -1,0 +1,57 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{graphicx,booktabs,amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{Xedni scaling Phase 1: result and incidence-rank correction}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Producer-side evidence, \texttt{[pcc:unverified]}.
+The original toy measurements remain unchanged. The former claim that nine
+points with a rank-nine cubic incidence matrix generate a rank-nine subgroup
+is withdrawn.
+
+\section*{Exact counterexample}
+On the nonsingular curve $E/\mathrm Q:y^2=x^3-x+1$, let $G=(0,1)$ and
+$P_i=[i]G$ for $1\le i\le9$. Exact rational addition shows nine distinct
+points. Rational elimination gives rank nine for the $9\times10$ cubic
+incidence matrix, while $\langle P_1,\ldots,P_9\rangle\subseteq\langle G\rangle$
+has rank at most one. The script \texttt{rank9\_counterexample.py} reproduces
+both checks. In particular $P_1+P_2-P_3=O$ is a point relation with no second
+cubic through all nine points. Cubic incidence rank alone cannot establish
+Mordell--Weil independence.
+
+\section*{Unchanged toy solve measurements}
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & $\operatorname{ord}(G)$ & trials to solve & total counted ops & $S/S_{\rho}$ \\
+\midrule
+67 & 53 & 1 & 2,449 & 268.4 \\
+127 & 139 & 21 & 125,303 & 8,480.0 \\
+251 & 269 & 11 & 63,259 & 3,077.4 \\
+509 & 499 & 5 & 30,873 & 1,102.7 \\
+1021 & 991 & 126 & 792,135 & 20,077.2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The complete controls and cost definitions remain in \texttt{README.md} and
+\texttt{SCALING\_CONTROLS.json}. These are small prime-field solves and do not
+establish an asymptotic or binary/Koblitz result.
+
+\clearpage
+\section*{Pipeline and remaining question}
+\begin{center}
+\includegraphics[width=0.98\textwidth,height=0.70\textheight,keepaspectratio]{pipeline_diagram.pdf}
+\end{center}
+The next question is whether a public lift construction can improve the rate
+of nontrivial, target-bearing rational relations after all construction and
+verification costs. A pencil-enforced special divisor is one proposed test;
+the incidence-rank argument supplies no answer to that question.
+
+\noindent\textbf{Reproduction.} Run
+\texttt{python3 rank9\_counterexample.py}; regenerate the figure with
+\texttt{dot -Tpdf pipeline.dot -o pipeline\_diagram.pdf}; then run
+\texttt{pdflatex -interaction=nonstopmode xedni\_scaling\_20261118.tex}.
+\end{document}

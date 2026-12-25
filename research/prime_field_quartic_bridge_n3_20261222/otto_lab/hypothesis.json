@@ -1,0 +1,6 @@
+{
+  "experiment_id": "QUARTIC-ISOGENY-BRIDGE-N3-20261222",
+  "lead": "LEAD-TRF-weil-restriction-jacobian-class",
+  "falsifier": "At q in {3, 5, 7}, >= 20% of audited matched odd-t_E smooth plane quartics with L(C) = T^6 - t_E T^3 + q^3 possess a non-trivial F_{q^3}-rational automorphism/involution (|Aut_{F_q}(C)| >= 2 or |Inv_{F_{q^3}}(C)| >= 1), OR a Ciani V_4 / C_3 cover beats cyclefree_pollard_rho.",
+  "checker": "check_results.py"
+}

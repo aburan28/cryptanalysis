@@ -1,0 +1,10 @@
+You are a mathematical cryptanalysis research lead using Claude Mythos 5.1 at maximum reasoning effort. Design the smallest useful Rust-first experiment panel for prime-field ECDLP based on actual repository evidence. Do not run experiments or claim to have browsed. Return an executable protocol, not a literature survey.
+
+REQUIRED PANELS
+A. Shared-x quadratic-twist splitting: verify split/inert fibers, pure versus mixed relations, arbitrary-target coordinate evaluation, and whether shared evaluation helps only when solving both curves. Include coprime-order direct-sum checks and anti-Frobenius/twist actions.
+B. Torsion/presentation variation in summation systems: compare raw, permutation-symmetrized, rational-2-torsion-compatible, and target-native presentations on small prime-order toy curves. Measure exact variable/equation counts, degree, rank where meaningful, natural solution yield, and full cost. Include a case with unavailable Montgomery/Edwards/Hessian models.
+C. First-order ribbon/pullback membership: construct a genuine first-order thickening/jet that changes membership equations or exposes their rank, not a mere Taylor certificate. If no useful construction exists, derive the smallest valid no-go and test its scope. Include residual 2-torsion/principality checks.
+
+FOR EVERY PANEL specify exact toy instances and how to construct them in Rust without Sage/Python, arbitrary-target Q input, planted and random-matched controls, frozen seed manifest with master hex seed and stable hash/KDF child streams, baseline comparisons, support and kill criteria, resource cap, replay certificate, and Lean 4 proof obligations. Pair compatible A/B stages on identical public inputs. Include the actual formulas needed for implementation and state what would count as a negative result versus an implementation failure.
+
+Use at most 4,000 words. OUTPUT-BUDGET RULE: emit the complete visible protocol well before the 128,000-token cap rather than exhausting it on hidden analysis.
