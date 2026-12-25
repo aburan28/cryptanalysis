@@ -1275,6 +1275,27 @@ is a concrete target for a curve-adapted rank-generating algorithm,
 but each layer near `s=m` still contains `p^(g+o(1))` subsets in
 the polylogarithmic schedule. [pcc:unverified]
 
+The same degree argument determines the **matroid connectivity**
+at every large cut, without a finite-panel extrapolation. Let
+`E_0` be the full set of `K` evaluation rows, let `rho` be its
+rank function, and write
+`lambda(A)=rho(A)+rho(E_0\A)-rho(E_0)`.
+If both `A` and its complement have at least `m+1` rows, each
+has rank `r` because a nonzero section cannot vanish at more
+than `m` sampled points. Therefore `lambda(A)=r` exactly.
+Every subcubic branch-decomposition tree with `K` leaves has an
+edge with at least `K/3` leaves on each side. Since
+`K/m->infinity` in the polylogarithmic schedule, both sides of
+that edge exceed `m` for all large `p`. Moreover `lambda(A)<=r`
+for every cut, so the matroid branchwidth is exactly `r` (or
+`r+1` under the convention that adds one). Here
+`r=(g+o(1))*log p/log log p` grows without bound. Thus merely
+reordering a standard connectivity-parameterized matroid DP
+cannot give it constant width; a DP explicitly tabulating all
+`F_p` boundary states has at least `p^r` potential states at
+the balanced cut. This is a width result, not a lower bound on
+symbolic or circuit-compressed algorithms. [pcc:unverified]
+
 The rank corrections in that band admit an exact Brill--Noether
 description. Write `s=m-t`, where `0<=t<=2g-2`, and let
 `W_h subset Pic^h(C)` be the classes with a nonzero section.
