@@ -21,6 +21,22 @@ pub fn bmt_wslp_solve_batch(
     wslp: &CompiledSlWslp,
     systems: &[RrPadeUnifiedSystem],
 ) -> BatchEliminationReport {
+    if wslp.always_fallback {
+        let mut out = Vec::with_capacity(systems.len());
+        let mut counts = Default::default();
+        for sys in systems {
+            let fb = ppw_gbm_solve(curve, base, sys);
+            counts = fb.op_counts.plus(counts);
+            out.push(fb.fb_witness_tuples);
+        }
+        return BatchEliminationReport {
+            witness_tuples_per_target: out,
+            batch_op_counts: counts,
+            fast_unsat_count: 0,
+            fast_sat_count: 0,
+            fallback_count: systems.len(),
+        };
+    }
     let p = curve.p;
     let t_batch = systems.len();
     let n_slots = wslp.ops.len();

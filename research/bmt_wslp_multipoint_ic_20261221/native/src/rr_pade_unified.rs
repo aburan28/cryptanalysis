@@ -504,14 +504,17 @@ pub fn build_rr_pade_unified_system(
     }
 }
 
-/// Binomial quotient dimension `C(B - 2, m - 1)` for `m in {3, 4}` (Theorems 8 & 9).
-pub fn binomial_bezout_dim(b_size: usize, arity_m: usize) -> usize {
-    let n = b_size - 2;
+/// Generic `(m - 1)`-equation stripped affine quotient dimension:
+/// - `m = 2`: `B - 2`
+/// - `m = 3`: `((B - 2) * (B - 4)) / 2 = ((B - 3)^2 - 1) / 2` (weighted `(2, 1)` Bezout `(B - 3)^2 / 2`
+///   minus `1/2` for the odd-weight `v_0 = 0` common root `[1 : 0]` on `P(2, 1)_inf` of `<R_0_tilde, R_2>`)
+/// - `m = 4`: `C(B - 2, 3) = ((B - 2) * (B - 3) * (B - 4)) / 6` (zero roots on `P(3, 2, 1)_inf` for `<R_3, R_0_tilde, R_2>`)
+pub fn stripped_complete_intersection_quotient_dim(b_size: usize, arity_m: usize) -> usize {
+    assert!(b_size >= 6 && b_size.is_multiple_of(2));
     match arity_m {
-        2 => n,
-        3 => (n * (n - 1)) / 2,
-        4 => (n * (n - 1) * (n - 2)) / 6,
-        5 => (n * (n - 1) * (n - 2) * (n - 3)) / 24,
-        _ => panic!("unsupported arity_m={arity_m}"),
+        2 => b_size - 2,
+        3 => ((b_size - 2) * (b_size - 4)) / 2,
+        4 => ((b_size - 2) * (b_size - 3) * (b_size - 4)) / 6,
+        _ => panic!("unsupported complete-intersection arity_m={arity_m}"),
     }
 }

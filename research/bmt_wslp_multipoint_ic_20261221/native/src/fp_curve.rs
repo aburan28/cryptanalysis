@@ -62,36 +62,51 @@ pub fn fermat_inv_muls(p: u64) -> u64 {
     (bits - 1) + (ones - 1)
 }
 
-/// Nesting-safe counted execution scope: preserves any enclosing counter state!
+/// RAII panic-safe and nesting-safe counted execution scope: preserves and accumulates
+/// any enclosing counter state even if `f` unwinds.
 pub fn with_op_counting<R>(f: impl FnOnce() -> R) -> (R, FieldOpCounts) {
-    let was_active = COUNTING_ACTIVE.with(|a| a.get());
-    let prev_adds = ADDS.with(|c| c.get());
-    let prev_muls = MULS.with(|c| c.get());
-    let prev_invs = INVS.with(|c| c.get());
+    struct OpGuard {
+        was_active: bool,
+        prev_adds: u64,
+        prev_muls: u64,
+        prev_invs: u64,
+    }
+    impl Drop for OpGuard {
+        fn drop(&mut self) {
+            let cur_adds = ADDS.with(|c| c.get());
+            let cur_muls = MULS.with(|c| c.get());
+            let cur_invs = INVS.with(|c| c.get());
+            COUNTING_ACTIVE.with(|a| a.set(self.was_active));
+            if self.was_active {
+                ADDS.with(|c| c.set(self.prev_adds + cur_adds));
+                MULS.with(|c| c.set(self.prev_muls + cur_muls));
+                INVS.with(|c| c.set(self.prev_invs + cur_invs));
+            } else {
+                ADDS.with(|c| c.set(self.prev_adds));
+                MULS.with(|c| c.set(self.prev_muls));
+                INVS.with(|c| c.set(self.prev_invs));
+            }
+        }
+    }
 
+    let guard = OpGuard {
+        was_active: COUNTING_ACTIVE.with(|a| a.get()),
+        prev_adds: ADDS.with(|c| c.get()),
+        prev_muls: MULS.with(|c| c.get()),
+        prev_invs: INVS.with(|c| c.get()),
+    };
     COUNTING_ACTIVE.with(|a| a.set(true));
     ADDS.with(|c| c.set(0));
     MULS.with(|c| c.set(0));
     INVS.with(|c| c.set(0));
 
     let out = f();
-
     let counts = FieldOpCounts {
         adds: ADDS.with(|c| c.get()),
         muls: MULS.with(|c| c.get()),
         invs: INVS.with(|c| c.get()),
     };
-
-    COUNTING_ACTIVE.with(|a| a.set(was_active));
-    if was_active {
-        ADDS.with(|c| c.set(prev_adds + counts.adds));
-        MULS.with(|c| c.set(prev_muls + counts.muls));
-        INVS.with(|c| c.set(prev_invs + counts.invs));
-    } else {
-        ADDS.with(|c| c.set(prev_adds));
-        MULS.with(|c| c.set(prev_muls));
-        INVS.with(|c| c.set(prev_invs));
-    }
+    drop(guard);
     (out, counts)
 }
 
@@ -873,7 +888,7 @@ impl VerifiedOrdinaryCurveFp {
             (q, None) => q,
             (Some((x1, y1)), Some((x2, y2))) => {
                 if x1 == x2 {
-                    if (y1 + y2).is_multiple_of(p) || y1 == 0 {
+                    if ((y1 as u128) + (y2 as u128)).is_multiple_of(p as u128) || y1 == 0 {
                         return None;
                     }
                     let num = addmod(mulmod(3 % p, mulmod(x1, x1, p), p), self.a, p);

@@ -14,18 +14,21 @@ pub mod rr_pade_unified;
 mod tests {
     use std::collections::BTreeMap;
 
-    use crate::bmt_wslp::{bmt_wslp_solve_batch, compile_bmt_wslp};
+    use crate::bmt_wslp::{
+        bmt_wslp_solve_batch, compile_bmt_wslp, try_compile_bmt_wslp_with_probes,
+        ProbeCompileFailure, SlSlpOp,
+    };
     use crate::cold_batch_pure_ic::{solve_cold_pure_ic_m345, PureIcBackend};
-    use crate::f4_and_resultant::{rr_pade_s4_resultant_m3_solve, ug_f4_solve};
+    use crate::f4_and_resultant::{mono_divides, rr_pade_s4_resultant_m3_solve, ug_f4_solve};
     use crate::fp_curve::{sqrt_mod_p_det, VerifiedOrdinaryCurveFp};
-    use crate::ppw_gbm::ppw_gbm_solve;
+    use crate::ppw_gbm::{ppw_gbm_core, ppw_gbm_solve};
     use crate::rr_pade_unified::{
-        binomial_bezout_dim, build_rr_pade_unified_system, build_small_x_principal_base,
+        build_rr_pade_unified_system, build_small_x_principal_base,
+        stripped_complete_intersection_quotient_dim,
     };
 
     #[test]
     fn guardrails_reject_special_and_verify_60bit_hasse_ordinary_curve() {
-        // Reject j = 0, j = 1728, singular, and Tate-isogenous curves:
         assert!(VerifiedOrdinaryCurveFp::new(1031, 0, 7).is_err());
         assert!(VerifiedOrdinaryCurveFp::new(1031, 5, 0).is_err());
         assert!(VerifiedOrdinaryCurveFp::new(1031, 1028, 2).is_err());
@@ -41,7 +44,6 @@ mod tests {
         }
         assert!(found_tate_reject);
 
-        // Verify 60-bit strictly ordinary prime-order curve via O(log n) Hasse-uniqueness gate (Theorem 12):
         let c60 = VerifiedOrdinaryCurveFp::from_hasse_verified_order(
             576_460_752_303_424_831,
             3,
@@ -53,7 +55,6 @@ mod tests {
         assert_eq!(c60.j_invariant, 74_600_803_239_266_753);
         assert_eq!(c60.trace, 23_089_281);
 
-        // Tampered order must be rejected by `[n]G == O` check:
         assert!(VerifiedOrdinaryCurveFp::from_hasse_verified_order(
             576_460_752_303_424_831,
             3,
@@ -65,13 +66,14 @@ mod tests {
     }
 
     #[test]
-    fn unified_m345_boundary_stripping_and_binomial_bezout_laws() {
+    fn unified_m345_boundary_stripping_and_m3_m4_quotient_dimensions() {
         let curve = VerifiedOrdinaryCurveFp::new(65521, 3, 53).expect("E/F_65521");
         for b_size in [6usize, 8, 10, 12, 14, 16] {
             let base = build_small_x_principal_base(&curve, b_size);
             let b32 = b_size as u32;
 
-            // m = 3: stripped weights `(B - 3, B - 1, B - 3)` and `C(B - 2, 2)`
+            // m = 3: stripped `(2, 1)`-weights `(B - 3, B - 1, B - 3)` and exact 2-equation
+            // `<R_0_tilde, R_2>` affine quotient dimension `((B - 2) * (B - 4)) / 2 = 4, 12, 24, 40, 60, 84`!
             let pt3 = curve
                 .add(
                     curve.add(Some(base.points[0]), Some(base.points[1])),
@@ -80,20 +82,45 @@ mod tests {
                 .unwrap();
             let sys3 = build_rr_pade_unified_system(&curve, &base, pt3, 3);
             assert_eq!(sys3.weighted_degrees_asc, vec![b32 - 3, b32 - 1, b32 - 3]);
+            let expected_m3_qdim = ((b_size - 2) * (b_size - 4)) / 2;
             assert_eq!(
-                binomial_bezout_dim(b_size, 3),
-                ((b_size - 2) * (b_size - 3)) / 2
+                stripped_complete_intersection_quotient_dim(b_size, 3),
+                expected_m3_qdim
             );
 
-            // m = 4: stripped weights `(B - 3, B, B - 2, B - 4)` and `C(B - 2, 3)`
+            // Compute actual 2-equation Gröbner basis of `<R_0_tilde, R_2>` and count standard monomials!
+            let two_eq = [
+                sys3.remainders_asc[0].clone(),
+                sys3.remainders_asc[2].clone(),
+            ];
+            let (inc, _, _, _, gb2) = ppw_gbm_core(&two_eq, &[2, 1], 2, curve.p);
+            assert!(!inc, "2-equation complete intersection must be consistent");
+            let mut std_monos = 0usize;
+            for e0 in 0..=(b_size as u8) {
+                for e1 in 0..=(2 * b_size as u8) {
+                    let m = [e0, e1, 0, 0];
+                    if !gb2.iter().any(|g| mono_divides(g.lm(), m)) {
+                        std_monos += 1;
+                    }
+                }
+            }
+            assert_eq!(
+                std_monos, expected_m3_qdim,
+                "m=3 <R_0_tilde, R_2> staircase size must equal (B-2)(B-4)/2 at B={b_size}"
+            );
+
+            // m = 4: stripped `(3, 2, 1)`-weights `(B - 3, B, B - 2, B - 4)` and `C(B - 2, 3)`
             let pt4 = curve.add(Some(pt3), Some(base.points[3])).unwrap();
             let sys4 = build_rr_pade_unified_system(&curve, &base, pt4, 4);
             assert_eq!(
                 sys4.weighted_degrees_asc,
                 vec![b32 - 3, b32, b32 - 2, b32 - 4]
             );
+            assert_eq!(
+                stripped_complete_intersection_quotient_dim(b_size, 4),
+                ((b_size - 2) * (b_size - 3) * (b_size - 4)) / 6
+            );
 
-            // m = 5 (B >= 8): stripped weights `(B - 3, B + 1, B - 1, B - 3, B - 5)`
             if b_size >= 8 {
                 let pt5 = curve.add(Some(pt4), Some(base.points[4])).unwrap();
                 let sys5 = build_rr_pade_unified_system(&curve, &base, pt5, 5);
@@ -106,8 +133,83 @@ mod tests {
     }
 
     #[test]
+    fn compiler_rejects_bad_probes_without_panic_and_covers_all_active_shifts() {
+        let curve = VerifiedOrdinaryCurveFp::new(1031, 1, 17).expect("E/F_1031");
+        let base = build_small_x_principal_base(&curve, 10);
+        let p0 = curve.scalar_mul(Some(base.points[0]), 91).unwrap();
+        let p1 = curve.scalar_mul(Some(base.points[0]), 137).unwrap();
+        let sys0 = build_rr_pade_unified_system(&curve, &base, p0, 4);
+        let sys1 = build_rr_pade_unified_system(&curve, &base, p1, 4);
+
+        // 1. Duplicate probe points must be rejected cleanly without panic:
+        assert_eq!(
+            try_compile_bmt_wslp_with_probes(&curve, &sys0, &sys0, false).unwrap_err(),
+            ProbeCompileFailure::DuplicateProbes
+        );
+
+        // 2. Injecting an accidental leading-coefficient zero on one probe must return
+        //    `Err(SingleProbeLeadingZero)` rather than panicking or silently dropping a generator:
+        let mut corrupted_sys1 = sys1.clone();
+        let (&lead_mono, _) = corrupted_sys1.remainders_asc[0].iter().next_back().unwrap();
+        corrupted_sys1.remainders_asc[0].remove(&lead_mono);
+        let err = try_compile_bmt_wslp_with_probes(&curve, &sys0, &corrupted_sys1, false);
+        assert!(
+            matches!(
+                err,
+                Err(ProbeCompileFailure::SingleProbeLeadingZero)
+                    | Err(ProbeCompileFailure::EmptyInputEquation)
+            ),
+            "single-probe leading cancellation must trigger re-probing error, got {err:?}"
+        );
+
+        // 3. `compile_bmt_wslp` succeeds and every alive op's expected_lm_col & shift_id is valid;
+        //    moreover `always_fallback = true` produces 100% identical witness tuples via fallback!
+        let mut wslp = compile_bmt_wslp(&curve, &base, 10, 4);
+        assert!(!wslp.always_fallback);
+        for op in &wslp.ops {
+            match op {
+                SlSlpOp::LoadInput {
+                    expected_lm_col, ..
+                } => assert!(*expected_lm_col < wslp.cols.len()),
+                SlSlpOp::ShiftGenerator {
+                    shift_id,
+                    expected_lm_col,
+                    ..
+                } => {
+                    assert!(*shift_id < wslp.shift_maps.len());
+                    assert!(*expected_lm_col < wslp.cols.len());
+                }
+                SlSlpOp::SpolyGenerator {
+                    shift_i_id,
+                    shift_j_id,
+                    expected_lm_col,
+                    ..
+                } => {
+                    assert!(*shift_i_id < wslp.shift_maps.len());
+                    assert!(*shift_j_id < wslp.shift_maps.len());
+                    assert!(*expected_lm_col < wslp.cols.len());
+                }
+            }
+        }
+        let sat_pt = curve
+            .add(
+                curve.add(Some(base.points[0]), Some(base.points[1])),
+                curve.add(Some(base.points[2]), Some(base.points[3])),
+            )
+            .unwrap();
+        let batch = vec![sys0, build_rr_pade_unified_system(&curve, &base, sat_pt, 4)];
+        let rep_fast = bmt_wslp_solve_batch(&curve, &base, &wslp, &batch);
+        wslp.always_fallback = true;
+        let rep_fb = bmt_wslp_solve_batch(&curve, &base, &wslp, &batch);
+        assert_eq!(
+            rep_fast.witness_tuples_per_target,
+            rep_fb.witness_tuples_per_target
+        );
+        assert_eq!(rep_fb.fallback_count, 2);
+    }
+
+    #[test]
     fn m3_four_solver_and_m4_multi_witness_collision_parity() {
-        // 1. 4-solver parity on m = 3 (`RR-Padé-S4-Res`, `UG-F4`, `PPW-GBM-3`, `BMT-SL-WSLP-3`):
         let c1 = VerifiedOrdinaryCurveFp::new(7681, 1, 6).expect("E/F_7681");
         let base3 = build_small_x_principal_base(&c1, 10);
         let wslp3 = compile_bmt_wslp(&c1, &base3, 10, 3);
@@ -129,6 +231,17 @@ mod tests {
                 .unwrap();
             targets3.push(pt);
         }
+        // Include a tangent-repeated witness `2*P_0 + P_1` to exercise duplicate/boundary lifting:
+        let tangent_pt = c1
+            .add(
+                c1.add(Some(base3.points[0]), Some(base3.points[0])),
+                Some(base3.points[1]),
+            )
+            .unwrap();
+        if tangent_pt.1 != 0 && !base3.index_by_x.contains_key(&tangent_pt.0) {
+            targets3.push(tangent_pt);
+        }
+
         let systems3: Vec<_> = targets3
             .iter()
             .map(|&pt| build_rr_pade_unified_system(&c1, &base3, pt, 3))
@@ -146,7 +259,6 @@ mod tests {
             );
         }
 
-        // 2. Exhaustive C(12, 4) = 495 multi-witness collision parity on E/F_1031 for `BMT-SL-WSLP`:
         let c1031 = VerifiedOrdinaryCurveFp::new(1031, 1, 17).expect("E/F_1031");
         let base4 = build_small_x_principal_base(&c1031, 12);
         let wslp4 = compile_bmt_wslp(&c1031, &base4, 12, 4);
@@ -174,10 +286,7 @@ mod tests {
             .filter(|(_, v)| v.len() >= 2)
             .take(8)
             .collect();
-        assert!(
-            !multi_targets.is_empty(),
-            "must test s >= 2 multi-witness collisions"
-        );
+        assert!(!multi_targets.is_empty());
 
         let sys_multi: Vec<_> = multi_targets
             .iter()
@@ -228,14 +337,8 @@ mod tests {
                 ppw_fermat += o.op_counts.fermat_total(c60.p);
                 assert_eq!(rep.witness_tuples_per_target[idx], o.fb_witness_tuples);
             }
-            assert_eq!(
-                rep.fallback_count, 0,
-                "60-bit prime must have 0 rank-drop fallbacks"
-            );
-            assert!(
-                rep.batch_op_counts.fermat_total(c60.p) < ppw_fermat,
-                "BMT-SL-WSLP must beat PPW-GBM on 60-bit Fermat ops at m={arity_m}"
-            );
+            assert_eq!(rep.fallback_count, 0);
+            assert!(rep.batch_op_counts.fermat_total(c60.p) < ppw_fermat);
         }
     }
 
@@ -277,6 +380,7 @@ mod tests {
             .expect("BMT-SL-WSLP cold solve");
             assert!(r_ppw.verified_xg_eq_q && r_ppw.recovered_x == secret_x);
             assert!(r_bmt.verified_xg_eq_q && r_bmt.recovered_x == secret_x);
+            assert_eq!(r_ppw.ordered_stream_fnv64, r_bmt.ordered_stream_fnv64);
         }
     }
 }

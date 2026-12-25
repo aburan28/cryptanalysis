@@ -1,8 +1,11 @@
 //! Paired Cold End-to-End Unified Higher-Arity (`m in {3, 4, 5}`, `S_4` / `S_5` / `S_6`)
 //! Pure Index Calculus ECDLP Solver comparing `UG-F4`, `PPW-GBM`, and Cold-Compiled
 //! Batched Multi-Target `BMT-SL-WSLP` (`|B| < 0.48 * sqrt(n)`, zero BSGS / Pollard-rho /
-//! Kangaroo / MITM / `0..p` scans, free Abel-Jacobi Row #0, modular LA over `Z/nZ`,
-//! and direct on-curve `[x]G == Q` verification).
+//! Kangaroo / MITM / solver `0..p` scans, free Abel-Jacobi Row #0, modular LA over `Z/nZ`,
+//! symmetric walk accounting, full cold op ledger, ordered query-stream digest, wall-clock
+//! timing, and direct on-curve `[x]G == Q` verification).
+
+use std::time::Instant;
 
 use crate::bmt_wslp::{bmt_wslp_solve_batch, compile_bmt_wslp};
 use crate::f4_and_resultant::ug_f4_solve;
@@ -35,19 +38,35 @@ pub struct ColdUnifiedPureIcReceipt {
     pub backend: &'static str,
     pub arity_m: usize,
     pub p: u64,
+    pub curve_a: u64,
+    pub curve_b: u64,
     pub n: u64,
     pub j_invariant: u64,
     pub b_size: usize,
     pub batch_size: usize,
     pub trials: usize,
     pub relations_collected: usize,
+    pub ordered_stream_fnv64: u64,
     pub decomp_counts: FieldOpCounts,
     pub decomp_unit_inv_ops: u64,
     pub decomp_fermat_ops: u64,
     pub decomp_f256_equiv_ops: u64,
+    pub total_cold_counts: FieldOpCounts,
+    pub total_cold_fermat_ops: u64,
+    pub total_cold_f256_equiv_ops: u64,
     pub linear_algebra_zn_ops: u64,
+    pub wall_time_us: u64,
     pub recovered_x: u64,
     pub verified_xg_eq_q: bool,
+}
+
+#[inline]
+fn fnv64_mix(mut h: u64, v: u64) -> u64 {
+    for byte in v.to_le_bytes() {
+        h ^= byte as u64;
+        h = h.wrapping_mul(0x0000_0100_0000_01B3);
+    }
+    h
 }
 
 fn try_solve_dlog_mod_n(
@@ -119,8 +138,7 @@ fn try_solve_dlog_mod_n(
 
 /// Solve cold ECDLP `(curve, gen_g, target_q)` at arity `arity_m in {3, 4, 5}` using
 /// `batch_width` parallel deterministic walk lanes `R_{l, k} = [a_{l, k}]G + [b_{l, k}]Q`
-/// so all three backends (`UG-F4`, `PPW-GBM`, `BMT-SL-WSLP`) traverse the exact same
-/// sequence of batch-walk targets!
+/// with symmetric walk advancement across all three backends (`UG-F4`, `PPW-GBM`, `BMT-SL-WSLP`).
 pub fn solve_cold_pure_ic_m345(
     curve: &VerifiedOrdinaryCurveFp,
     gen_g: (u64, u64),
@@ -136,7 +154,10 @@ pub fn solve_cold_pure_ic_m345(
     curve.assert_pure_ic_fb_bound(b_size);
     assert!(curve.on_curve(Some(gen_g)) && curve.on_curve(Some(target_q)));
 
-    let base = build_small_x_principal_base(curve, b_size);
+    let t0 = Instant::now();
+    let (base, setup_base_counts) =
+        with_op_counting(|| build_small_x_principal_base(curve, b_size));
+    let mut total_cold_counts = setup_base_counts;
     let n_mod = curve.n;
     let q_col = b_size;
     let n_unknowns = b_size + 1;
@@ -146,10 +167,11 @@ pub fn solve_cold_pure_ic_m345(
     rows.push(((0..b_size).map(|i| (i, 1u64)).collect(), 0u64));
 
     let mut decomp_counts = FieldOpCounts::default();
-    // Cold online 2-probe compilation is 100% charged to `BMT-SL-WSLP`'s cold ledger!
+    // Online 2-probe compilation is 100% charged to `BMT-SL-WSLP`'s cold ledger.
     let compiled_wslp = if backend == PureIcBackend::BmtSlWslp {
         let w = compile_bmt_wslp(curve, &base, b_size, arity_m);
         decomp_counts = decomp_counts.plus(w.compile_counts);
+        total_cold_counts = total_cold_counts.plus(w.compile_counts);
         Some(w)
     } else {
         None
@@ -165,39 +187,47 @@ pub fn solve_cold_pure_ic_m345(
 
     let step_a = (next_u64() % (n_mod - 2)) + 1;
     let step_b = (next_u64() % (n_mod - 2)) + 1;
-    let step_pt = curve
-        .add(
-            curve.scalar_mul(Some(gen_g), step_a),
-            curve.scalar_mul(Some(target_q), step_b),
-        )
-        .expect("non-identity walk step");
-
-    let mut lane_a = Vec::with_capacity(batch_width);
-    let mut lane_b = Vec::with_capacity(batch_width);
-    let mut lane_pts: Vec<AffinePoint> = Vec::with_capacity(batch_width);
-    for _ in 0..batch_width {
-        let a0 = (next_u64() % (n_mod - 1)) + 1;
-        let b0 = (next_u64() % (n_mod - 1)) + 1;
-        let p0 = curve.add(
-            curve.scalar_mul(Some(gen_g), a0),
-            curve.scalar_mul(Some(target_q), b0),
-        );
-        lane_a.push(a0);
-        lane_b.push(b0);
-        lane_pts.push(p0);
-    }
+    let ((step_pt, lane_a_init, lane_b_init, lane_pts_init), walk_init_counts) =
+        with_op_counting(|| {
+            let s_pt = curve
+                .add(
+                    curve.scalar_mul(Some(gen_g), step_a),
+                    curve.scalar_mul(Some(target_q), step_b),
+                )
+                .expect("non-identity walk step");
+            let mut la = Vec::with_capacity(batch_width);
+            let mut lb = Vec::with_capacity(batch_width);
+            let mut lpts: Vec<AffinePoint> = Vec::with_capacity(batch_width);
+            for _ in 0..batch_width {
+                let a0 = (next_u64() % (n_mod - 1)) + 1;
+                let b0 = (next_u64() % (n_mod - 1)) + 1;
+                let p0 = curve.add(
+                    curve.scalar_mul(Some(gen_g), a0),
+                    curve.scalar_mul(Some(target_q), b0),
+                );
+                la.push(a0);
+                lb.push(b0);
+                lpts.push(p0);
+            }
+            (s_pt, la, lb, lpts)
+        });
+    total_cold_counts = total_cold_counts.plus(walk_init_counts);
+    let mut lane_a = lane_a_init;
+    let mut lane_b = lane_b_init;
+    let mut lane_pts = lane_pts_init;
 
     let mut trials = 0usize;
     let mut la_ops_total = 0u64;
+    let mut stream_hash = 0xcbf2_9ce4_8422_2325u64;
     let min_rows_to_check = b_size + 2;
     let max_batches = 600usize;
 
     for _batch_round in 0..max_batches {
-        // Collect valid candidate targets in the current batch slice.
         let mut cand_meta: Vec<((u64, u64), u64, u64)> = Vec::with_capacity(batch_width);
         for l in 0..batch_width {
             if let Some(pt) = lane_pts[l] {
                 if pt.1 != 0 && !base.index_by_x.contains_key(&pt.0) {
+                    stream_hash = fnv64_mix(fnv64_mix(stream_hash, pt.0), pt.1);
                     cand_meta.push((pt, lane_a[l], lane_b[l]));
                 }
             }
@@ -212,6 +242,7 @@ pub fn solve_cold_pure_ic_m345(
                     .collect::<Vec<_>>()
             });
             decomp_counts = decomp_counts.plus(sys_build_counts);
+            total_cold_counts = total_cold_counts.plus(sys_build_counts);
 
             let witness_batches: Vec<Vec<Vec<usize>>> = match backend {
                 PureIcBackend::UnweightedGrevlexF4 => systems
@@ -219,6 +250,7 @@ pub fn solve_cold_pure_ic_m345(
                     .map(|sys| {
                         let o = ug_f4_solve(curve, &base, sys);
                         decomp_counts = decomp_counts.plus(o.op_counts);
+                        total_cold_counts = total_cold_counts.plus(o.op_counts);
                         o.fb_witness_tuples
                     })
                     .collect(),
@@ -227,6 +259,7 @@ pub fn solve_cold_pure_ic_m345(
                     .map(|sys| {
                         let o = ppw_gbm_solve(curve, &base, sys);
                         decomp_counts = decomp_counts.plus(o.op_counts);
+                        total_cold_counts = total_cold_counts.plus(o.op_counts);
                         o.fb_witness_tuples
                     })
                     .collect(),
@@ -238,6 +271,7 @@ pub fn solve_cold_pure_ic_m345(
                         &systems,
                     );
                     decomp_counts = decomp_counts.plus(rep.batch_op_counts);
+                    total_cold_counts = total_cold_counts.plus(rep.batch_op_counts);
                     rep.witness_tuples_per_target
                 }
             };
@@ -245,7 +279,6 @@ pub fn solve_cold_pure_ic_m345(
             let mut added_any = false;
             for ((_pt, a_val, b_val), tuples) in cand_meta.iter().zip(witness_batches.into_iter()) {
                 for tup in tuples {
-                    // `sum_{k=1}^m log_G(P_{tup[k]}) - b_val * x == a_val (mod n)`
                     let mut counts_by_col = vec![0u64; n_unknowns];
                     for idx in tup {
                         counts_by_col[idx] = (counts_by_col[idx] + 1) % n_mod;
@@ -265,28 +298,39 @@ pub fn solve_cold_pure_ic_m345(
                 let (maybe_x, zn_ops) = try_solve_dlog_mod_n(&rows, n_unknowns, q_col, n_mod);
                 la_ops_total += zn_ops;
                 if let Some(x_rec) = maybe_x {
-                    let check_pt = curve.scalar_mul(Some(gen_g), x_rec);
-                    let ok = check_pt == Some(target_q);
-                    if !ok {
+                    let (check_pt, verify_counts) =
+                        with_op_counting(|| curve.scalar_mul(Some(gen_g), x_rec));
+                    total_cold_counts = total_cold_counts.plus(verify_counts);
+                    if check_pt != Some(target_q) {
                         return Err(format!(
                             "recovered scalar x={x_rec} failed [x]G == Q verification"
                         ));
                     }
+                    let wall_time_us = (t0.elapsed().as_micros() as u64).max(1);
                     return Ok(ColdUnifiedPureIcReceipt {
                         backend: backend.as_str(),
                         arity_m,
                         p: curve.p,
+                        curve_a: curve.a,
+                        curve_b: curve.b,
                         n: curve.n,
                         j_invariant: curve.j_invariant,
                         b_size,
                         batch_size: batch_width,
                         trials,
                         relations_collected: rows.len(),
+                        ordered_stream_fnv64: stream_hash,
                         decomp_counts,
                         decomp_unit_inv_ops: decomp_counts.unit_inv_total(),
                         decomp_fermat_ops: decomp_counts.fermat_total(curve.p),
                         decomp_f256_equiv_ops: decomp_counts.fermat_256_equiv(),
+                        total_cold_counts,
+                        total_cold_fermat_ops: total_cold_counts.fermat_total(curve.p)
+                            + la_ops_total,
+                        total_cold_f256_equiv_ops: total_cold_counts.fermat_256_equiv()
+                            + la_ops_total,
                         linear_algebra_zn_ops: la_ops_total,
+                        wall_time_us,
                         recovered_x: x_rec,
                         verified_xg_eq_q: true,
                     });
@@ -294,9 +338,9 @@ pub fn solve_cold_pure_ic_m345(
             }
         }
 
-        // Advance all `batch_width` lanes (`BMT-SL-WSLP` uses Montgomery batch affine addition!).
+        // Advance all `batch_width` lanes symmetrically across all three arms.
         let (_, walk_counts) = with_op_counting(|| {
-            if backend == PureIcBackend::BmtSlWslp && batch_width > 1 {
+            if batch_width > 1 {
                 curve.batch_add_constant(&mut lane_pts, step_pt);
             } else {
                 for slot in &mut lane_pts {
@@ -305,6 +349,7 @@ pub fn solve_cold_pure_ic_m345(
             }
         });
         decomp_counts = decomp_counts.plus(walk_counts);
+        total_cold_counts = total_cold_counts.plus(walk_counts);
         for l in 0..batch_width {
             lane_a[l] = (lane_a[l] + step_a) % n_mod;
             lane_b[l] = (lane_b[l] + step_b) % n_mod;
