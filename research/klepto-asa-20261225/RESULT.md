@@ -1,0 +1,132 @@
+# Synthetic ECDSA ASA study: result and limits
+
+All empirical statements here are `[pcc:unverified]`. This is a synthetic,
+toy-only component study, not evidence of a deployed signer or a curve-constant
+trapdoor. The frozen protocol is in [PROTOCOL.md](PROTOCOL.md); the seed
+commitment and environment are in [MANIFEST.json](MANIFEST.json). The output
+was frozen in commit `e610f45dd0e93faf8c9bb9c469060ce374c11510` before
+the seed was disclosed in [REVEAL.json](REVEAL.json). Its SHA-256 root is
+`6965e6b07808975f6413765f4038ce0e4f77eac1ebc6074937a00e967d56d106`.
+The result can be regenerated with `python3
+research/klepto-asa-20261225/verify_frozen.py`; this checks the root, all
+signatures with `cryptography`, both key-recovery controls with a separate
+low-pivot eliminator, and the distribution statistics. Replay uses the
+disclosed seed, so it is a correctness check rather than a new sample.
+
+## SETUP and ASA criteria
+
+Young and Yung's [SETUP account](https://pure.tue.nl/ws/portalfiles/portal/46913835/801620-1.pdf#page=55)
+requires more than extracting a planted key: an output observer must not
+distinguish the altered signer, while the holder of an asymmetric trapdoor can
+exploit the outputs. The [BPR14 ASA framework](https://opencryptology.org/2014/438/text)
+makes the attacker, detector, and state model explicit. These are the games
+against which this study assesses two candidate components.
+
+Raw Elligator2 representatives confined to `[0,(p-1)/2]` for
+`p=2^255-19` are readily distinguishable from uniform 256-bit strings. Their
+support has `2^254-9` values, so the exact total variation distance is
+`1-(2^254-9)/2^256 = 3/4+9/2^256`. A point encoding alone does not flatten
+this range; any proposed full-string transport needs an explicit, reversible
+randomization and a test of its actual output law. This calculation does not
+say that the present ECDSA component uses raw representatives: it does not.
+
+Fixed two-bit sequential framing loses its position after deletion or
+reordering. A stateless coupon schedule can use a public nonce-derived index
+for each of 128 two-bit chunks; under independent uniform indices it needs
+`128 H_128 = 695.44` retained signatures on average to visit every chunk,
+about `5.43` times the ordered 128-signature count. At a two-bit acceptance
+predicate it also needs four nonce candidates per signature on average, or
+about 2,782 candidates for the coupon schedule. Packet loss multiplies this
+expectation by `1/(1-loss rate)` under independent erasure. A random linear
+row schedule avoids the coupon-collection requirement: 256 uniform GF(2)
+rows need `256 + 1.6067...` rows on average for full rank. This is only a
+rank/throughput calculation; row transport and asymmetry still need a game.
+
+## Saved-state reset falsification
+
+For the prior q=256, N=117 count-vector carrier, a snapshot taken after the
+first carrier retains at most 116 target buckets. Cloning it 512 times with
+fresh nonce randomness yields at most 116 distinct buckets even if the signer
+reshuffles its remaining urn. An ideal honest independent-uniform bucket
+source satisfies the same condition with probability at most
+`C(256,116)(116/256)^512 < 2^-334.65`. A fixed continuation is even easier:
+two forks agree with probability one versus `1/256` in the ideal model. These
+are mathematical bounds under stated bucket assumptions, not empirical
+indistinguishability claims for real ECDSA `[pcc:unverified]`. Rebooting a
+device from an empty state does not test this saved-state game. The reset
+distinction follows the concern in [Hodges and Stebila's reset study](https://d1kjwivbowugqa.cloudfront.net/files/research/papers/TOSC-HodSte21.pdf).
+
+## Independent-ephemeral leakage component
+
+The component assumes an independent X25519 ephemeral public point `E` has
+already reached the holder. For each candidate ECDSA nonce, it compares two
+HMAC bits under `X25519(e,A)` with two public `r`-derived GF(2) row parities of
+the signing scalar, accepting on a match. The signer has an independent `e`;
+using the ECDSA nonce as the DH ephemeral would let an owner who knows the
+signing key reconstruct the nonce and test the selection rule.
+
+| Frozen arm | Valid signatures | Candidates | Rank | Reverse + 10 erasures | Wrong master |
+| --- | ---: | ---: | ---: | --- | --- |
+| secp256k1 | 150 | 588 | 256 | Recovered public key | Failed public-key check |
+| P-256 | 150 | 608 | 256 | Recovered public key | Failed public-key check |
+
+These are planted correctness controls `[pcc:unverified]`. The independent
+verifier checks all 300 signatures with a library and solves with a different
+pivot order. The wrong master has rank 255 on secp256k1 and 256 on P-256, but
+neither yields the signing public key. No key material from external systems
+was used.
+
+On one exploratory secp256k1 sample of 4,000 honest and 4,000 selected `r`
+values, the 32-bin `r mod 32` histogram difference was `0.04475`, chi-square
+`p=0.82138`; the two-sample KS statistic on `r/n` was `D=0.01475`,
+`p=0.77110` `[pcc:unverified]`. The histogram difference is a finite-sample
+statistic, not population TV. These tests have no pre-registered power against
+all distinguishers; non-rejection does not establish equivalence. The selector
+did not constrain nonce magnitude or reveal a bounded nonce error, so no HNP
+lattice advantage follows.
+
+The ideal two-bit selector has geometric mean four trials per signature.
+If trial count is visible, a one-query test of whether it exceeded one has TV
+`3/4` against a fixed one-trial signer. A constant-work batch of 114 candidates
+per signature gives a union-bound failure below `2^-40` for 150 signatures,
+at 17,100 candidate scalar multiplications; it also needs a defensible
+failure rule and reset-safe randomness. The frozen run measured candidate
+counts, not wall-clock timing, cache behavior, or production stealth.
+
+## Curve-constant provenance and falsification
+
+A static curve-parameter hypothesis and a signer-level ASA have different
+observables. A signer ASA can change nonce selection while preserving the
+published curve and group law; its tests require signer/RNG code, signatures,
+state-reset access, and a holder decoder. A curve-constant trapdoor would need
+specified secret generation evidence or an algorithm that uses the alleged
+secret to solve fresh coordinate-only arbitrary-target discrete logs on the
+unchanged public curve, with verified points, growing sizes, full cost, and
+stronger baselines. Published constants and ordinary signatures alone cannot
+identify a historical secret derivation or distinguish a malicious signer from
+an honest one with the same curve parameters. The cited [SEC 2 edition](https://www.secg.org/sec2-v2.pdf)
+does not define the synthetic label `secp1024k1-B`; no security conclusion
+about that label is licensed here. The X25519 anchor is therefore a hypothesis
+to test against an implementation, not a demonstrated weakness in Curve25519
+or any SEC curve `[pcc:unverified]`.
+
+## Evidence classification and publication block
+
+The Elligator range and reset calculations are identities/model bounds. The
+two-curve recovery is a planted component check. The 4,000-per-arm diagnostics
+are inconclusive for full output indistinguishability. There is no natural
+deployed-system finding, end-to-end asymmetric SETUP, E transport, owner-key
+detection proof, saved-state resistance, or curve-constant break.
+
+The repository's artifact policy keeps raw outputs in its S3 artifact store.
+Uploading this 581,572-byte frozen JSON to
+`s3://setec-astronomy-artifacts/store/sha256/69/6965e6...` is blocked:
+`artifacts.py push` received S3 `403 Forbidden` on `head-object`, and a
+write-once `put-object --if-none-match '*'` received `AllAccessDisabled`.
+The raw file was removed from the PR tip; the frozen commit and SHA-256 root
+remain in Git history, and the disclosed seed plus source regenerate it.
+The draft PR remains blocked on artifact-store access. The repository-wide
+`benchrec.py gate` also fails on the pre-existing
+`benchmarks/records/20261104T0352Z-descent-walks-k0n53.json`, whose commands
+3 and 4 lack successful integer exit codes. Neither unrelated record nor
+third-party repository has been edited.
