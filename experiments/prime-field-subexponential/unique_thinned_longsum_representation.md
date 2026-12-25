@@ -2048,6 +2048,30 @@ each has a check that could retire it. [pcc:unverified]
     requirement and the existing `H^2/N` final-coverage count.
     [pcc:unverified]
 
+The usual **all-point zero-word interpolation** does not implement
+lead 6 at the exact `m`-zero threshold. Let `L` be the degree-`m`
+section line bundle, and let an interpolation polynomial be
+`Q(Y)=sum_j Q_j*Y^j`, with
+`Q_j in H^0(M tensor L^(-j))` for a line bundle `M` of degree
+`D`. Require multiplicity at least `s>=1` at every `(P_i,0)`,
+as in Guruswami--Sudan interpolation against the zero word.
+For `j<s`, the local multiplicity condition forces `Q_j` to
+vanish to order at least `s-j` at **each** of the `K` sampled
+points. If `D<s*m` and `K>m`, this is impossible for a nonzero
+`Q_j`: its degree is `D-j*m<(s-j)*m<(s-j)*K`.
+For `j>=s`, `D-j*m<0`, so `Q_j=0` as well. Hence `Q=0` is the
+only interpolant of weighted degree `D<s*m`. [pcc:unverified]
+
+The strict inequality `D<s*m` is exactly what would force
+`Q(f)=0` for every sought section `f` with `m` sampled zeros:
+those points give at least `s*m` zeros to the section `Q(f)` of
+degree `D`. Thus standard all-point interpolation supplies no
+nonzero polynomial in the range needed for this root-forcing
+argument, regardless of its multiplicity parameter. This screens
+that interpolation construction, not support-selective
+interpolation, nonlinear code decoding, or other AG-code methods.
+[pcc:unverified]
+
 A uniform target-independent affine hyperplane through the chart
 contains any fixed unique witness with probability exactly `1/p`.
 Thus ordinary random codimension-one slicing, even followed by a
