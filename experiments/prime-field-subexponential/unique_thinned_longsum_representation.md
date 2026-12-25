@@ -500,6 +500,19 @@ genus-two oracle would not by itself settle every fixed genus or the
 elliptic-quotient obstruction for a universal hyperelliptic claim.
 [pcc:unverified]
 
+There is a direct screen for a naive version of lead 8. For a fixed
+finite paired base, every exact length-`m` decomposition chooses `m`
+abscissae and one of two signs at each, so its target lies in a set
+of at most `2^m*binom(K,m)` Jacobian classes. This set is finite even
+over the algebraic closure. A nonconstant algebraic path of targets
+therefore has no positive-dimensional family of solutions satisfying
+the same exact norm-factor condition `U|A`; its generic target has no
+solution. Homotopy that tracks an exact section while varying only
+the target cannot connect two solutions through generic intermediate
+targets on this fixed base. Shared preprocessing or a deformation
+that temporarily relaxes the factor condition remains open.
+[pcc:unverified]
+
 The first lead has an immediate linearization screen. Setting
 `A=E*C` and `B_1=E*H` makes the all-point conditions
 `A(x_i)=t_i*B_1(x_i)` linear. In either parity chart, the two
