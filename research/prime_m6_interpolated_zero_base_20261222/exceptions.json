@@ -1,0 +1,41 @@
+{
+  "p": 17,
+  "a": 1,
+  "b": 0,
+  "curve_order": 16,
+  "ordinary_trace": 2,
+  "two_torsion_fixed_orbit": [
+    0,
+    0
+  ],
+  "repeated_abscissa_root": 0,
+  "repeated_norm_degree": 1,
+  "leading_degree_drop": 5,
+  "double_branch_sqrt": [
+    0
+  ],
+  "multimap_same_x": [
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      11
+    ]
+  ],
+  "wrong_sign_rejected": true,
+  "wrong_map_rejected": true,
+  "coincident_target_cancels": true,
+  "projective_infinity_identity": true,
+  "all_equal_triple": [
+    1,
+    11
+  ],
+  "unit_scaled_relation_rank": 1,
+  "counted_fp_ops": {
+    "M": 26,
+    "A": 21,
+    "I": 7
+  }
+}

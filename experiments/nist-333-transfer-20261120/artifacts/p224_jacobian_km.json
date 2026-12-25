@@ -1,0 +1,62 @@
+{
+  "construction_checks": {
+    "base_space_rank": 14,
+    "origin_degree": 3,
+    "origin_residual_coprime": true,
+    "point_space_rank": 14,
+    "residual_degree": 5
+  },
+  "curve": "P-224",
+  "format": "nist-p224-jacobian-khuri-makdisi-v1",
+  "group_law_checks": {
+    "double_has_expected_rank": true,
+    "inverse_sum": true,
+    "left_identity": true,
+    "negation_distinguishes_generic_point": true,
+    "point_not_zero": true,
+    "point_self_equal": true,
+    "zero_self_equal": true
+  },
+  "input_sha256": {
+    "p224_descended_quartic.json": "9443194d25b7090998946b1486276ba245b88c254668e1a04cb701d7dcad1365",
+    "p224_destination_weil_bridge.json": "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84",
+    "p224_finite_field_theta.json": "6efda6ea41ce8e544a0c59a88b1f802889b96f131852cb07675d054f94256805",
+    "p224_jacobian_prerequisites.json": "23eb32da9768c8b34ca936f4b9e7544762a1056824d8cc4b0b6214c3de3616f6",
+    "p224_marking_descent_verification.json": "36b377107a9adf5be4d00d6e72f27832824a593e26a0de8b46c783aa41f02ca7",
+    "p224_signed_root_verification.json": "9074f68286af4e7c2a04a3461a548303559cc8c3b4bc64960fb55686e7ebc82e",
+    "symmetric_lift_space.json": "bb356afc5fc90c8f7ee5ea98eacfb4d6a35dd62321b07f80e26675bd69f6bc5e"
+  },
+  "matrix_sha256": {
+    "double": "5ff91dee830ba5d06740c213c8975e3b2f8e30df5883b5c8a7c15e1a2c88ad56",
+    "inverse_sum": "7e361a6385830e94389e0d0c8f4dd20115ef276a1cba726a2b3424834b0c320e",
+    "negative": "097a3a637fc579c22db151b754bb847e37f193b11a40e04c4027d75ec480ba24",
+    "point": "f4e4edeb061178cea9ec3c2a69c7c355ce6d23a358431b1b5da359908ea64270",
+    "zero": "1ce480874d67da1946beaacdafc92dd7aa304febc182bf180a41688ec8f59515"
+  },
+  "measured_wall_seconds": 1874.2645142390002,
+  "model": {
+    "algorithm": "Khuri-Makdisi large model",
+    "base_divisor": "div(Y*Z-homogenize(v_origin,2))",
+    "base_divisor_degree": 8,
+    "effective_representative": "D3 + residual_degree_5",
+    "genus": 3,
+    "point_class": "[D3-canonical_origin_D3]",
+    "section_dimensions": {
+      "V3": 22,
+      "V6": 46,
+      "W_D": 14
+    }
+  },
+  "operation_wall_seconds": {
+    "add_identity": 199.55447549200017,
+    "add_inverse": 414.0223869169995,
+    "context_construction": 4.908188053000231,
+    "double": 379.8326865909994,
+    "model_setup": 1.0243374259998745,
+    "negate": 205.04740262900032
+  },
+  "polarized_dual_composition_verified": false,
+  "scope": "exact divisor encoding and destination Jacobian group arithmetic for one generic P-224 lift; no global source map, exceptional-fiber coverage, transpose correspondence, pi-dagger*pi=[3], DLP, or speedup",
+  "signed_orientation_verified": false,
+  "standing": "producer-unverified"
+}

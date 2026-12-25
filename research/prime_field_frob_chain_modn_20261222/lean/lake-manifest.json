@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "frob_chain_modn",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

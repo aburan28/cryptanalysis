@@ -1,0 +1,130 @@
+{
+  "cells": {
+    "V1_all_2_minors|A": {
+      "median_fm_21b": 5554474,
+      "median_fm_24b": 42488310,
+      "solved_12_24b": 47,
+      "sum_median_fm_12_24b": 48492449
+    },
+    "V1_all_2_minors|A_prime": {
+      "median_fm_21b": 4246000,
+      "median_fm_24b": 65959348,
+      "solved_12_24b": 45,
+      "sum_median_fm_12_24b": 71391480
+    },
+    "V2_gesc_schur|A": {
+      "median_fm_21b": 3770210,
+      "median_fm_24b": 29364148,
+      "solved_12_24b": 49,
+      "sum_median_fm_12_24b": 33495572
+    },
+    "V2_gesc_schur|A_prime": {
+      "median_fm_21b": 4009408,
+      "median_fm_24b": 13235123,
+      "solved_12_24b": 50,
+      "sum_median_fm_12_24b": 17993756
+    },
+    "V3a_apm_2|A": {
+      "median_fm_21b": 3335208,
+      "median_fm_24b": 14342480,
+      "solved_12_24b": 50,
+      "sum_median_fm_12_24b": 18173846
+    },
+    "V3a_apm_2|A_prime": {
+      "median_fm_21b": 3695588,
+      "median_fm_24b": 18611364,
+      "solved_12_24b": 50,
+      "sum_median_fm_12_24b": 22643074
+    },
+    "V3b_apm_3|A": {
+      "median_fm_21b": 7193400,
+      "median_fm_24b": 27593919,
+      "solved_12_24b": 48,
+      "sum_median_fm_12_24b": 36310816
+    },
+    "V3b_apm_3|A_prime": {
+      "median_fm_21b": 17186826,
+      "median_fm_24b": 78978182,
+      "solved_12_24b": 45,
+      "sum_median_fm_12_24b": 96868440
+    },
+    "V4_gd_defect|A": {
+      "median_fm_21b": 32188401,
+      "median_fm_24b": 80000470,
+      "solved_12_24b": 39,
+      "sum_median_fm_12_24b": 116629436
+    },
+    "V4_gd_defect|A_prime": {
+      "median_fm_21b": 63594959,
+      "median_fm_24b": 80000234,
+      "solved_12_24b": 38,
+      "sum_median_fm_12_24b": 146259585
+    },
+    "minors_planted_posctrl|A": {
+      "one_kernel_recovery_ppm": 1000000,
+      "verified_instances": 60
+    },
+    "minors_planted_posctrl|A_prime": {
+      "one_kernel_recovery_ppm": 1000000,
+      "verified_instances": 60
+    },
+    "randmat_V1|A": {
+      "median_fm_21b": 4156546,
+      "median_fm_24b": 58138048,
+      "solved_12_24b": 45,
+      "sum_median_fm_12_24b": 63351598
+    },
+    "randmat_V1|A_prime": {
+      "median_fm_21b": 2606534,
+      "median_fm_24b": 25696336,
+      "solved_12_24b": 50,
+      "sum_median_fm_12_24b": 29863092
+    },
+    "randmat_V3a|A": {
+      "median_fm_21b": 2531794,
+      "median_fm_24b": 9202006,
+      "solved_12_24b": 50,
+      "sum_median_fm_12_24b": 12107270
+    },
+    "randmat_V3a|A_prime": {
+      "median_fm_21b": 6121580,
+      "median_fm_24b": 18308422,
+      "solved_12_24b": 50,
+      "sum_median_fm_12_24b": 24893896
+    },
+    "rho_neg_aa|A": {
+      "median_fm_21b": 27544,
+      "median_fm_24b": 147342,
+      "solved_12_24b": 50,
+      "sum_median_fm_12_24b": 191729
+    },
+    "rho_neg_aa|A_prime": {
+      "median_fm_21b": 21918,
+      "median_fm_24b": 83306,
+      "solved_12_24b": 50,
+      "sum_median_fm_12_24b": 119383
+    },
+    "rho_neg_w16|A": {
+      "median_fm_21b": 22113,
+      "median_fm_24b": 138524,
+      "solved_12_24b": 50,
+      "sum_median_fm_12_24b": 178438
+    },
+    "rho_neg_w16|A_prime": {
+      "median_fm_21b": 32640,
+      "median_fm_24b": 92663,
+      "solved_12_24b": 50,
+      "sum_median_fm_12_24b": 142332
+    },
+    "unplanted_v1_21b_1kernel|A": {
+      "one_kernel_recovery_ppm": 3120,
+      "verified_instances": 10
+    },
+    "unplanted_v1_21b_1kernel|A_prime": {
+      "one_kernel_recovery_ppm": 3120,
+      "verified_instances": 10
+    }
+  },
+  "experiment_id": "MAHALANOBIS-VERONESE-MINORS-20261223",
+  "measurements_source": "results/measurements.json"
+}

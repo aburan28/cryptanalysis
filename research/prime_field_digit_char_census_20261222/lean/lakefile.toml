@@ -1,0 +1,5 @@
+name = "digit-char-null"
+defaultTargets = ["DigitCharNull"]
+
+[[lean_lib]]
+name = "DigitCharNull"

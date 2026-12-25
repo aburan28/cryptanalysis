@@ -1,0 +1,49 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study": "PRIME-VOLCANO-NORM-AG-CODE-20261225",
+  "created": "2026-12-25",
+  "master_seed": "0x564f4c43414e4f41",
+  "prng": {
+    "algorithm": "SplitMix64",
+    "implementation": "zero-dependency Rust SplitMix64 (state += 0x9e3779b97f4a7c15; z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9; z = (z ^ (z >> 27)) * 0x94d049bb133111eb; z ^ (z >> 31))",
+    "domain_separation": "master_seed XOR (arm_tag << 48) XOR (bits << 32) XOR (param_tag << 16) XOR trial_index"
+  },
+  "arm_a": {
+    "bit_sizes": [14, 16, 18, 20, 22],
+    "small_cm_discriminants_abs": [3, 4, 7, 8, 11, 19, 20],
+    "volcano_floor_families": [
+      {"crater_abs_d": 3, "ell": 3, "floor_abs_d": 27},
+      {"crater_abs_d": 4, "ell": 3, "floor_abs_d": 36}
+    ],
+    "generic_control_curves_per_bit": 2,
+    "higher_rank_tuples": [3, 4],
+    "targets_per_cell": 30,
+    "seed_curve_gen": 1000003,
+    "seed_targets": 2000003,
+    "seed_rho_walk": 3000017
+  },
+  "arm_b": {
+    "bit_sizes": [12, 14, 16, 18, 20],
+    "e2e_rho_bit_sizes": [14, 16, 18, 20],
+    "pole_orders_m": [4, 6, 8, 12],
+    "factor_base_n_factor": 4,
+    "targets_per_cell": 30,
+    "subset_probe_samples": 100,
+    "seed_curve_gen": 4000037,
+    "seed_factor_base": 5000011,
+    "seed_planted_syndromes": 6000011,
+    "seed_ecdlp_targets": 7000003,
+    "seed_rho_walk": 8000009
+  },
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 9000011,
+    "ci_level": 0.95
+  },
+  "replay_check": {
+    "arm_a_cell": {"bits": 18, "abs_d": 3},
+    "arm_b_cell": {"bits": 16, "m": 8},
+    "requirement": "bit-identical non-timing JSON fields across independent invocations"
+  },
+  "privacy": "Public synthetic toy prime-order E(F_p) instances only. Zero private keys or external targets."
+}
