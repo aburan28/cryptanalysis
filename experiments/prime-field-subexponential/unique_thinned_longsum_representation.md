@@ -362,6 +362,41 @@ in order. They also show why a typical-class point-marginal
 estimate cannot be used for adaptively selected residual
 classes. [pcc:unverified]
 
+There is a sharper **adaptive screen outside the lower-tail
+classes** at `h in {2g-1,2g}`. Define
+
+`E_h={T : D_h(T)<binom(M,h)/(2N)}`.
+
+The Parseval bound with `epsilon=1/2` gives
+`#E_h=O_g(p^(2g-h))`: at most `O_g(1)` classes for
+`h=2g` and `O_g(p)` for `h=2g-1`. Every degree-`2g`
+line bundle is basepoint free. At degree `2g-1`, the only
+basepoint classes are the `M` classes `K_C(P)` classified
+below. For a class outside `E_h` and, when `h=2g-1`,
+outside that basepoint locus, Riemann--Roch gives
+`d=h^0(L)=h-g+1`. A uniform projective section vanishes
+at any specified rational `P` with probability
+
+`(p^(d-1)-1)/(p^d-1)=(1+o(1))/p`,
+
+while its split acceptance is at least
+`(1+o(1))/(2*h!)`. Conditioning on acceptance thus gives
+
+`Pr(P in split divisor)<= (2*h!+o(1))/p`
+
+**for every** rational `P`, even if the class and old-label
+set were chosen adaptively. Consequently, an adaptive sequence
+of `R=p^o(1)` uniform split residual calls with degrees in
+`{2g-1,2g}` and classes outside these excluded sets has
+unforced old-point collision probability `p^(-1+o(1))`;
+the triangular fresh-pivot rank argument below applies.
+The explicit rich class `gH` lies outside `E_(2g)` and also
+has the computed point marginal above. This reduces any
+exceptional-class reuse route at these degrees to the small
+lower-tail sets or, at `2g-1`, the canonical basepoint locus.
+Membership testing in `E_h` is not supplied here.
+[pcc:unverified]
+
 Suppose a procedure keeps an initial set of `U_0=p^o(1)` known
 point labels and makes `R=p^o(1)` relation calls. At each call
 it may choose the target class, old points to force, and residual
@@ -382,13 +417,15 @@ cannot eliminate all unknown point logs. Adaptively
 choosing the *forced* old points is insufficient in this
 uniform-residual model. The bound does not cover a nonuniform
 section selector that targets old residual points, residual
-degrees `g<=h<=2g`, or nonlinear elimination. [pcc:unverified]
+degrees `g<=h<=2g-2`, the excluded classes at
+`h in {2g-1,2g}`, or nonlinear elimination. [pcc:unverified]
 
 The same conclusion holds for a **bounded-density adaptive
 selector**. Conditional on its transcript, suppose the law
 `mu_t` of the next completely split residual divisor has
 pointwise density at most `A_t` times the uniform law on split
-divisors of its residual class, with `2g+1<=h_t<=m`. The
+divisors of its residual class, with `2g+1<=h_t<=m` or
+an admissible class at `h_t in {2g-1,2g}` as above. The
 per-call old-point hit bound above increases by at most `A_t`.
 Assume a deterministic cap `A_t<=A` for every transcript.
 Then the probability of any unforced collision
@@ -2925,6 +2962,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Uniform fresh-section split count and private-column screen | None | Curve-character bound, Cauchy coefficient estimate, divisor/section bijection, and accepted-divisor overlap |
 | Average-class split count and point marginals for fixed `g+2<=h<=2g` | None | Character coefficient bound, finite-group Parseval, excluded-point count, special-bundle count, and Riemann--Roch section dimension |
 | Hyperelliptic `gH` and `K_C(P)` exceptional split counts | None | Hyperelliptic fiber count, pullback section-space identity, distinct-fiber bijection, and comparison with uniform-class mean |
+| Adaptive fresh-pivot screen outside lower-tail classes at degrees `2g-1,2g` | None | Parseval lower-tail cardinality, basepoint classification, projective evaluation probability, and conditional union bound |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
 | Canonical basepoint locus, shorter-sum equivalence, and fixed-base coverage at residual degree `2g-1` | None | Riemann--Roch classification, line-bundle class identity, Abel--Jacobi point injectivity, Picard uniformity, binomial coverage, and genus-two split-fiber count |
@@ -3262,7 +3300,8 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
    reaches residual degree `2g+1`, and Parseval controls almost
    every degree-`2g` class. The hyperelliptic class `gH` is
    one explicit exception with controlled point marginals;
-   identify any others. At degree
+   identify the `O_g(1)` possible lower-tail classes that
+   escape the adaptive screen. At degree
    `2g-1`, the only deterministic
    basepoint locus is `K_C(P)`, and the original square-log base
    covers only `o(1)` of targets through this route. An algorithm
