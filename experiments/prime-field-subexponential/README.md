@@ -952,6 +952,14 @@ meet-in-the-middle uses `p^{g/2+o(1)}` time and memory. These are
 algorithm-specific screens, not lower bounds on structured decoding.
 [pcc:unverified]
 
+A second compact oracle uses the product `P(s)` of all oriented point
+evaluation forms. Its Hasse derivatives of order below `m` vanish
+exactly at sections with `m` sampled zeros. There are
+`binom(2m-g-1,m-g)=4^{m+o(m)}` such equations, constructible as a
+`p^{o(1)}` truncated-Taylor circuit; the regular unique solution has
+full-rank Jacobian. Finding or excluding roots of that circuit in
+`p^{o(1)}` total work is still open. [pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A
