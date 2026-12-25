@@ -27,17 +27,117 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1837Z-prime-weil-torelli-dihedral-prym-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "arm_a_q2_pair_coverage",
+      "points": [
+        {
+          "commit": "c9fab228d685",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1837Z-prime-weil-torelli-dihedral-prym-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-TRF-weil-restriction-jacobian-class (2/2 q=2 and 5/5 q=3 {t,-t} pairs hit exhaustively; 0 odd-t hyper/Ciani; odd #E forces isogeny deg >= 27) and closed same-field F_p bielliptic/S_3/D_6/D_4 Prym routes (192/192 homomorphisms, 204/204 E2E+planted solves, bielliptic 980.1x rho OLS 0.987, S_3 K_3 34.7x rho OLS 0.737; 39 zero-sorry Lean 4 theorems; wall 17.22 s) [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "LEAD-TRF-weil-restriction-jacobian-class",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "arm_a_q3_pair_coverage",
+      "points": [
+        {
+          "commit": "c9fab228d685",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1837Z-prime-weil-torelli-dihedral-prym-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-TRF-weil-restriction-jacobian-class (2/2 q=2 and 5/5 q=3 {t,-t} pairs hit exhaustively; 0 odd-t hyper/Ciani; odd #E forces isogeny deg >= 27) and closed same-field F_p bielliptic/S_3/D_6/D_4 Prym routes (192/192 homomorphisms, 204/204 E2E+planted solves, bielliptic 980.1x rho OLS 0.987, S_3 K_3 34.7x rho OLS 0.737; 39 zero-sorry Lean 4 theorems; wall 17.22 s) [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "LEAD-TRF-weil-restriction-jacobian-class",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 32925995.5,
+      "latest": 32925995.5,
+      "latest_derived": {
+        "value_over_reference": 980.115363
+      },
+      "metric": "arm_b_bielliptic_18b_ops30",
+      "points": [
+        {
+          "commit": "c9fab228d685",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 980.115363
+          },
+          "n": 12,
+          "record": "20261225T1837Z-prime-weil-torelli-dihedral-prym-20261225",
+          "reference": 33594.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Resolved LEAD-TRF-weil-restriction-jacobian-class (2/2 q=2 and 5/5 q=3 {t,-t} pairs hit exhaustively; 0 odd-t hyper/Ciani; odd #E forces isogeny deg >= 27) and closed same-field F_p bielliptic/S_3/D_6/D_4 Prym routes (192/192 homomorphisms, 204/204 E2E+planted solves, bielliptic 980.1x rho OLS 0.987, S_3 K_3 34.7x rho OLS 0.737; 39 zero-sorry Lean 4 theorems; wall 17.22 s) [pcc:unverified]",
+          "value": 32925995.5
+        }
+      ],
+      "problem": "LEAD-TRF-weil-restriction-jacobian-class",
+      "unit": "fmul"
+    },
+    {
+      "better": "lower",
+      "first": 1165623.5,
+      "latest": 1165623.5,
+      "latest_derived": {
+        "value_over_reference": 34.697372
+      },
+      "metric": "arm_b_s3_k3_18b_ops30",
+      "points": [
+        {
+          "commit": "c9fab228d685",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 34.697372
+          },
+          "n": 12,
+          "record": "20261225T1837Z-prime-weil-torelli-dihedral-prym-20261225",
+          "reference": 33594.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Resolved LEAD-TRF-weil-restriction-jacobian-class (2/2 q=2 and 5/5 q=3 {t,-t} pairs hit exhaustively; 0 odd-t hyper/Ciani; odd #E forces isogeny deg >= 27) and closed same-field F_p bielliptic/S_3/D_6/D_4 Prym routes (192/192 homomorphisms, 204/204 E2E+planted solves, bielliptic 980.1x rho OLS 0.987, S_3 K_3 34.7x rho OLS 0.737; 39 zero-sorry Lean 4 theorems; wall 17.22 s) [pcc:unverified]",
+          "value": 1165623.5
+        }
+      ],
+      "problem": "LEAD-TRF-weil-restriction-jacobian-class",
+      "unit": "fmul"
+    },
     {
       "better": "lower",
       "first": 8.976,

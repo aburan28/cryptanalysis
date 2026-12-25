@@ -1,5 +1,9 @@
 # Experiment Spec: WEIL-TORELLI-DIHEDRAL-PRYM-20261225
 # Resolving LEAD-TRF-weil-restriction-jacobian-class (IDEA-20261024-a29e53) & Same-Field F_p Bielliptic / Dihedral (S_3, D_6, D_4) Prym Correspondences
+# Implementation Commit: c9fab228d685cac382c406904eb86863fdd237b3
+# Otto Audit Status: accept (score 2500, 4 entries, head sha256:474f3a57918fe9a88838a782cd0e6a41c2fa2d055fdc02f294a581c9e810e8bc) [pcc:unverified]
+# Lean 4 Verification: 39 theorems (0 sorries) in research/prime_field_weil_torelli_dihedral_prym_20261225/lean/WeilTorelliDihedralPrym.lean [pcc:unverified]
+# Empirical Verdict: RESOLVED_AND_OBSTRUCTED (falsifier_triggered=false, transfers_to_prime_field_fp=false, Arm A q=2 2/2 and q=3 5/5 {t,-t} pairs hit exhaustively with 0 odd-t hyper/Ciani and exact 218,088 F_3 slice; Arm B 192/192 homomorphisms and 204/204 E2E+planted solves, bielliptic 980.1x rho OLS 0.9870, S_3 K_3-subgroup 34.7x rho OLS 0.7366, benchrec wall 17.218 s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-WEIL-TORELLI-DIHEDRAL-PRYM-001
 version: 1
@@ -65,7 +69,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-weil-torelli-dihedral-prym-20261225
-  commit: "0000000000000000000000000000000000000000"
+  commit: c9fab228d685cac382c406904eb86863fdd237b3
   frozen:
     - path: research/prime_field_weil_torelli_dihedral_prym_20261225/PROTOCOL.md
       sha256: d21d2d8cf8b44dc1ebffd597bc33260903af98f43592601d96cb6e1bfb37718c
