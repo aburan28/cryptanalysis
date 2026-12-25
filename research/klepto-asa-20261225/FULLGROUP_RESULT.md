@@ -51,3 +51,21 @@ The next gate is exhaustive exceptional-branch verification plus an
 independent direct/inverse proof or verifier, followed by a preregistered
 raw-custodied distribution comparison when S3 artifact storage is available
 `[pcc:unverified]`.
+
+## Build and CLI replay
+
+The release `ca-icx` build passed. After the one-line Clippy cleanup in the
+new module, the targeted release tests again passed `3/3` with the same four
+tuples above. The committed CLI example, run with
+`cargo run --release --example klepto_fullgroup_control`, printed those
+four tuples byte-for-byte. It is another replay of the same seed, not an
+independent sample `[pcc:unverified]`.
+
+The required strict command
+`cargo clippy --release --lib --bin ca-icx --test icx -- -D warnings`
+failed with 31 diagnostics outside `cryptanalysis/klepto_asa` on the final
+source. An earlier run had 32, including one `is_multiple_of` suggestion in
+the new module; that line was corrected before the final Clippy run. The
+remaining diagnostics include existing code in `highgenus` and `isogeny`.
+This is a repository-wide gate failure, so the draft PR is not ready for
+review even though these targeted controls pass `[pcc:unverified]`.
