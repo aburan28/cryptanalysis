@@ -1,0 +1,128 @@
+{
+  "branch": "research/prime-padic-valuation-jet-ramification-20261223",
+  "closed_utc": "2026-12-25T13:47:23+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_padic_valuation_jet_ramification_20261223/native/target/release/padic_valuation_jet_ramification",
+        "--out",
+        "research/prime_field_padic_valuation_jet_ramification_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T06:19:45+00:00",
+      "wall_s": 10.141
+    }
+  ],
+  "commit": "6a7018cc7d545ca04754dcff54950bfabab0af71",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T06:19:45+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0619Z-padic-valuation-jet-ramification-20261223",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "p20b_padic_torsion_valuation_median_ops30",
+      "note": "Pooled 20b (p=1,048,583, N=1,048,601) padic_torsion_valuation_search median ops30 (7,455,488; 14.4740 ms) vs bsgs_plain (48,045; 0.1739 ms) and matched W=16 cyclefree_pollard_rho (27,167; 0.1005 ms, 274.43x faster in ops30, 144.02x faster in wall time) [pcc:unverified]",
+      "reference": 27167.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 7455488.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 160,
+      "name": "padic_valuation_search_ops_exponent",
+      "note": "Empirical log-log ops30 scaling exponent d ln median_ops30 / d ln N across 12b..20b for padic_torsion_valuation_search (0.9776 ~ O(N)) vs bsgs_plain (0.5031) and W=16 cyclefree_pollard_rho (0.2259 across 12b..20b warm-up) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.977569
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 46080,
+      "name": "idea436_intermediate_valuations",
+      "note": "IDEA-436 non-hit probes with 1 <= inv_{j,r}(x) < r across 144 ordinary prime-order curves and r in {1,2,3,4,6} (0/46,080; 0/47,520 GGM simulator mismatches; 720/720 exact Hensel lifts; D2 |Z|=0.6776; 24/24 anomalous 1-query recoveries) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 640,
+      "name": "idea004_lift_invariant_nonzero_jets",
+      "note": "IDEA-004 ordinary prime-to-p curve-order cells across h in {1,2,3,4} with nonzero cocycle-quotiented lift-invariant jet J_h^inv(R) (0/640 cells, 0/6,400 triples vs 100.0% raw lift-choice noise; 24/24 anomalous and 160/160 dual-number controls) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 2920,
+      "name": "idea160_functorial_fiber_mi_bits",
+      "note": "IDEA-160 empirical scalar mutual information (bits) across 360 small-prime [p]-division Newton polygons/DDFs and 2,560 12b..20b [ell]-division fibers (0 mismatches, 0.000000 bits vs 640/640 and 0.999937 bits on Lubin-Tate p-primary controls) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 480,
+      "name": "suite_wall_clock",
+      "note": "Full deterministic Panels 1+2+3 clean-tree measurement suite wall-clock runtime (< 40 s budget; peak RSS 3,728 KiB) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 10.139
+    }
+  ],
+  "problem": "prime-ecdlp-padic-valuation-jet-ramification",
+  "raw": [
+    {
+      "bytes": 7095,
+      "path": "research/prime_field_padic_valuation_jet_ramification_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/91/912038bdafc96bf9f0264350ba9a533937bced2ebf333467aa2541575146e01a",
+      "sha256": "912038bdafc96bf9f0264350ba9a533937bced2ebf333467aa2541575146e01a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_padic_valuation_jet_ramification_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_padic_valuation_jet_ramification_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "padic-valuation-jet-ramification-20261223",
+  "status": "measured",
+  "summary": "Frozen falsifier NOT triggered (TRIPLE-PADIC-OBSTRUCTION-CONFIRMED-FLAT-VALUATION-JET-ANNIHILATION-FIBER-INVARIANCE): 10.139 s clean-tree run (720/720 exact IDEA-436 Hensel torsion lifts, 0/46,080 intermediate valuations, 0/47,520 GGM mismatches, D2 |Z|=0.6776, 24/24 anomalous recoveries; 0/640 nonzero IDEA-004 lift-invariant jets across h=1..4 vs 100% raw lift noise, 160/160 dual-number controls; 0/360 [p]-division and 0/2,560 [ell]-division IDEA-160 mismatches, 0.000000 bits MI vs 640/640 and 0.999937 bits Lubin-Tate controls; 480/480 verified cold 12b..20b solves, padic scaling exponent 0.9776 losing 274.43x in ops30 and 144.02x in wall time to W=16 Pollard rho at 20b) [pcc:unverified]",
+  "validation": "research/prime_field_padic_valuation_jet_ramification_20261223/otto_lab/ledger.jsonl"
+}
