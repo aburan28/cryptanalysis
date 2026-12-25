@@ -1,0 +1,5 @@
+name = "hybrid_dp_ic"
+defaultTargets = ["HybridDpIc"]
+
+[[lean_lib]]
+name = "HybridDpIc"

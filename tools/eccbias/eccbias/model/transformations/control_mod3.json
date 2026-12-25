@@ -1,0 +1,9 @@
+{
+  "name": "control_mod3",
+  "level": "key",
+  "description": "Negative-control feature: d mod 3 and d mod 5. Every scalar generator, biased or not, produces these uniformly (the biases of interest live in the top bits and the low bits of the fixed-width encoding, not in small residues). Any clustering or classification signal on this transformation is an artefact of sample size or of the pipeline, so it calibrates the noise floor of the others.",
+  "features": [
+    {"name": "mod3", "fn": "mod", "input": "d", "m": 3},
+    {"name": "mod5", "fn": "mod", "input": "d", "m": 5}
+  ]
+}

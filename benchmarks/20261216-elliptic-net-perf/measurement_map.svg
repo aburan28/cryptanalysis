@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <rect width="1000" height="600" fill="#ffffff"/>
+  <text x="500" y="28" text-anchor="middle" font-size="17" font-weight="bold">What was measured: three arms, one host, one protocol</text>
+  <text x="500" y="48" text-anchor="middle" font-size="12" fill="#555">study elliptic-net-performance-20261216 · commit 278ba848 · all values [pcc:unverified]</text>
+
+  <text x="135" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">instrument (measured)</text>
+  <text x="400" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">runner (unchanged)</text>
+  <text x="648" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">records</text>
+  <text x="878" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">metrics</text>
+
+  <!-- arm A -->
+  <rect x="20" y="92" width="230" height="86" rx="6" fill="#E8EEF7" stroke="#4C72B0" stroke-width="1.6"/>
+  <text x="135" y="114" text-anchor="middle" font-size="13" font-weight="bold">arm A</text>
+  <text x="135" y="134" text-anchor="middle" font-size="11">zhang_sphere_sum.rs</text>
+  <text x="135" y="150" text-anchor="middle" font-size="11" fill="#444">Zhang §§3–4 sphere search</text>
+  <text x="135" y="166" text-anchor="middle" font-size="11" fill="#444">1862 lines, brute force</text>
+  <rect x="290" y="92" width="230" height="86" rx="6" fill="#F7F9FC" stroke="#4C72B0" stroke-width="1.2"/>
+  <text x="405" y="116" text-anchor="middle" font-size="11.5">examples/zhang_stage_a.rs</text>
+  <text x="405" y="134" text-anchor="middle" font-size="11" fill="#444">verbatim; panel + seed only</text>
+  <text x="405" y="152" text-anchor="middle" font-size="11" fill="#444">18 sphere cells, 2 excluded</text>
+  <text x="405" y="170" text-anchor="middle" font-size="11" fill="#444">1390 s of timed wall</text>
+  <rect x="560" y="92" width="176" height="86" rx="6" fill="#FFFFFF" stroke="#888" stroke-width="1.2"/>
+  <text x="648" y="120" text-anchor="middle" font-size="11">arm_a_primary.jsonl</text>
+  <text x="648" y="140" text-anchor="middle" font-size="11">arm_a_aa.jsonl</text>
+  <text x="648" y="162" text-anchor="middle" font-size="10.5" fill="#666">20 + 7 records</text>
+  <rect x="776" y="92" width="204" height="86" rx="6" fill="#EFF5EE" stroke="#55A868" stroke-width="1.2"/>
+  <text x="878" y="114" text-anchor="middle" font-size="11">M1 µs per Ω(v)</text>
+  <text x="878" y="131" text-anchor="middle" font-size="11">M2 µs per sphere query</text>
+  <text x="878" y="148" text-anchor="middle" font-size="11">M3 e_C, M4 e_W</text>
+  <text x="878" y="167" text-anchor="middle" font-size="10.5" fill="#666">→ P1, P3</text>
+
+  <!-- arm R -->
+  <rect x="20" y="200" width="230" height="78" rx="6" fill="#FBEEE6" stroke="#DD8452" stroke-width="1.6"/>
+  <text x="135" y="222" text-anchor="middle" font-size="13" font-weight="bold">arm R — the reference</text>
+  <text x="135" y="242" text-anchor="middle" font-size="11">native counted Pollard rho</text>
+  <text x="135" y="260" text-anchor="middle" font-size="11" fill="#444">negation walk, A = 2</text>
+  <rect x="290" y="200" width="230" height="78" rx="6" fill="#FDF7F3" stroke="#DD8452" stroke-width="1.2"/>
+  <text x="405" y="222" text-anchor="middle" font-size="11.5">ca-ic rho</text>
+  <text x="405" y="240" text-anchor="middle" font-size="11" fill="#444">same ladder, same seed</text>
+  <text x="405" y="258" text-anchor="middle" font-size="11" fill="#444">7 instances × 3 and × 32 runs</text>
+  <rect x="560" y="200" width="176" height="78" rx="6" fill="#FFFFFF" stroke="#888" stroke-width="1.2"/>
+  <text x="648" y="228" text-anchor="middle" font-size="11">arm_r_rho.json</text>
+  <text x="648" y="248" text-anchor="middle" font-size="11">arm_r_rho_runs32.json</text>
+  <rect x="776" y="200" width="204" height="78" rx="6" fill="#EFF5EE" stroke="#55A868" stroke-width="1.2"/>
+  <text x="878" y="224" text-anchor="middle" font-size="11">M5 gap at matched order</text>
+  <text x="878" y="242" text-anchor="middle" font-size="11">GAE band 0 / 0.1 / 1</text>
+  <text x="878" y="262" text-anchor="middle" font-size="10.5" fill="#666">→ P2 (ranking voided)</text>
+
+  <!-- arm B -->
+  <rect x="20" y="300" width="230" height="78" rx="6" fill="#F2EEF7" stroke="#8172B3" stroke-width="1.6"/>
+  <text x="135" y="322" text-anchor="middle" font-size="13" font-weight="bold">arm B</text>
+  <text x="135" y="342" text-anchor="middle" font-size="11">eds_residue.rs</text>
+  <text x="135" y="360" text-anchor="middle" font-size="11" fill="#444">structural EDS instrument</text>
+  <rect x="290" y="300" width="230" height="78" rx="6" fill="#F9F7FC" stroke="#8172B3" stroke-width="1.2"/>
+  <text x="405" y="322" text-anchor="middle" font-size="11.5">examples/eds_cost.rs</text>
+  <text x="405" y="340" text-anchor="middle" font-size="11" fill="#444">added by this study: timing only</text>
+  <text x="405" y="358" text-anchor="middle" font-size="11" fill="#444">p = 1009 … 32003, 3 repeats</text>
+  <rect x="560" y="300" width="176" height="78" rx="6" fill="#FFFFFF" stroke="#888" stroke-width="1.2"/>
+  <text x="648" y="336" text-anchor="middle" font-size="11">arm_b_eds.jsonl</text>
+  <text x="648" y="356" text-anchor="middle" font-size="10.5" fill="#666">18 records</text>
+  <rect x="776" y="300" width="204" height="78" rx="6" fill="#EFF5EE" stroke="#55A868" stroke-width="1.2"/>
+  <text x="878" y="326" text-anchor="middle" font-size="11">M6 analyze() vs p,</text>
+  <text x="878" y="343" text-anchor="middle" font-size="11">ns per EDS term</text>
+  <text x="878" y="363" text-anchor="middle" font-size="10.5" fill="#666">→ P4</text>
+
+  <!-- arrows -->
+  <defs><marker id="ah" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0, 9 3.5, 0 7" fill="#555"/></marker></defs>
+  <g stroke="#555" stroke-width="1.4" marker-end="url(#ah)" fill="none">
+    <line x1="252" y1="135" x2="286" y2="135"/><line x1="522" y1="135" x2="556" y2="135"/><line x1="738" y1="135" x2="772" y2="135"/>
+    <line x1="252" y1="239" x2="286" y2="239"/><line x1="522" y1="239" x2="556" y2="239"/><line x1="738" y1="239" x2="772" y2="239"/>
+    <line x1="252" y1="339" x2="286" y2="339"/><line x1="522" y1="339" x2="556" y2="339"/><line x1="738" y1="339" x2="772" y2="339"/>
+  </g>
+
+  <!-- controls band -->
+  <rect x="20" y="404" width="960" height="92" rx="6" fill="#FAFAFA" stroke="#999" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="34" y="426" font-size="12.5" font-weight="bold">controls (PROTOCOL.md §5), all four passed</text>
+  <text x="34" y="448" font-size="11">positive: order_matches and log_matches true on all 20 arm-A cells</text>
+  <text x="34" y="466" font-size="11">negative: the shifted-table control returned no logarithm on every sphere cell</text>
+  <text x="34" y="484" font-size="11">A/A: second seed; exponent moves by 0.0026 (e_C) and 0.0219 (e_W) over the sizes it covers</text>
+  <text x="560" y="448" font-size="11">replay: one instance of each arm re-run from the manifest —</text>
+  <text x="560" y="466" font-size="11">identical field for field once wall-clock keys are removed,</text>
+  <text x="560" y="484" font-size="11">zero differences (replay/REPLAY.json)</text>
+
+  <!-- result strip -->
+  <rect x="20" y="512" width="960" height="70" rx="6" fill="#FFF8F3" stroke="#DD8452" stroke-width="1.6"/>
+  <text x="34" y="536" font-size="12.5" font-weight="bold">the one exactly matched pair — same curve K_1/GF(2^17), same subgroup order r = 65,587</text>
+  <text x="34" y="558" font-size="12">arm A sphere search 110.895 s · 498,434 queries   |   arm R negation walk 0.035 ms · 443.1 GAE</text>
+  <text x="34" y="576" font-size="12" font-weight="bold" fill="#B3532A">wall-clock ratio 3.14 × 10^6 — the distance remaining, not a pass or a fail</text>
+</svg>

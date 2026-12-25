@@ -1,0 +1,36 @@
+name: CT41 Frobenius Verschiebung and 2-adic gluing audit
+on:
+  pull_request:
+    paths:
+      - 'experiments/chained-transfer-reference/ct41/**'
+  push:
+    branches:
+      - research/ct36-normalized-dual49-20261112
+    paths:
+      - 'experiments/chained-transfer-reference/ct41/**'
+      - '.github/workflows/ct41-verschiebung.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gluing-arithmetic:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check F+V projectors and sharp two-primary lattice negative controls
+        run: |
+          node --check experiments/chained-transfer-reference/ct41/ct41_verschiebung_glue.js
+          node experiments/chained-transfer-reference/ct41/ct41_verschiebung_glue.js > /tmp/ct41.normal
+          node --no-opt experiments/chained-transfer-reference/ct41/ct41_verschiebung_glue.js > /tmp/ct41.noopt
+          diff -u /tmp/ct41.normal /tmp/ct41.noopt
+          cat /tmp/ct41.normal
