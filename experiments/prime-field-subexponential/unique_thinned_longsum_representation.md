@@ -1544,6 +1544,41 @@ ordinary meet-in-the-middle still has a positive exponent and
 comparable memory. These are costs for the specified algorithms,
 not lower bounds for algebraic AG-code decoding. [pcc:unverified]
 
+There is a **Schur-power compression lead** for that AG code, but
+its most direct implementation loses the cross-point products.
+Let `V=H^0(C,L)` for the degree-`m` residual bundle, with
+`d=dim V=m-g+1`, and let `ell_P in V^*` be evaluation at a
+rational point. Multiplication of sections maps
+`Sym^2(V) -> H^0(C,L^2)`. Since `dim H^0(C,L^2)=2m-g+1`,
+the quadratic relations among the evaluation vectors have
+dimension at least
+
+`d*(d+1)/2 - (2m-g+1)=Theta(m^2)`
+
+for fixed `g` and growing `m`. Equivalently, the span of the
+**diagonal** tensors `ell_P^2` has dimension at most
+`2m-g+1=O(m)`. This is a real curve-specific compression
+of coordinatewise products of codewords. [pcc:unverified]
+
+It does **not** automatically compress a Hasse product gate
+`ell_P*ell_Q` with `P!=Q`. Here is an exact two-factor test in
+odd characteristic. Take a nonzero quadratic `Q` in the kernel
+of section multiplication. It vanishes on every diagonal
+`ell_P^2`. The sampled evaluation functionals span `V^*`
+because evaluation on `K>m` distinct points is injective.
+If the polar bilinear form of `Q` vanished on every pair of
+sampled evaluation vectors, it would vanish on all of
+`V^* x V^*`, forcing `Q=0`, a contradiction. Thus some
+distinct sampled `P,Q` have a cross tensor
+`ell_P odot ell_Q` outside the span of the diagonal
+evaluation squares. Replacing all Hasse cross products by
+the `O(m)` Schur-square state therefore drops information.
+The surviving lead is to find a *different* compact operator
+for the specific high elementary-symmetric tensors appearing
+in the directional Hasse equations, and to bound its work on
+both positive and empty targets. The quadratic-ideal dimension
+alone is no solver or exponent improvement. [pcc:unverified]
+
 A **generalized-birthday filtration** is a separate possible escape,
 but two requirements are missing. For `m=2^a` lists over a group of
 size `N`, the ideal Wagner scale uses about
@@ -3261,6 +3296,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
 | Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
 | Row-span injectivity through `k=m-2g` | None | Riemann--Roch dimensions after one more point, evaluation duality, and binomial scaling |
+| Schur-square compression and cross-point tensor screen | None | Section multiplication rank, evaluation injectivity, polar bilinear argument, and any compact operator for the high Hasse tensors |
 | Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
 | Nonnegative factorial-tilt sampler screen | None | Universal moments, monotone ratio, Riemann--Roch lower bound, and operational section sampling |
 | Target-blind prefix coverage with abundant representations | None | Completion-count union bound and Jacobian-order asymptotics |
