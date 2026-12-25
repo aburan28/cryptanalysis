@@ -1,0 +1,604 @@
+{
+  "amendment": "research/mw_lattice_lift_20261222/AMENDMENT-20261223-controls.md",
+  "checkpoint": {
+    "gate_command": "CHECKPOINT_TRANSPORT=git scripts/checkpoint.sh gate",
+    "push_command": "CHECKPOINT_TRANSPORT=git scripts/checkpoint.sh push",
+    "receipt": "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__mw-lattice-lift-20261222:snapshots/20261223T022505Z-648953c81308/",
+    "transport": "git"
+  },
+  "counter_semantics": {
+    "diagnostic_erratum": "v2 hardcoded values 5 and 11 are incorrect; counters only, no wall-result change",
+    "per_output_certificate": "8 Poly::mul + 2 degree checks + 2 fibre evaluations + 1 fibre membership + 1 surface identity = 14",
+    "per_surface_check": "4 RatFn::mul calls x 2 Poly::mul calls = 8 Poly::mul calls",
+    "polynomial_multiplications": "exact Poly::mul call count"
+  },
+  "empirical_status": "[pcc:unverified]",
+  "parent_evidence": {
+    "bootstrap_95_interval": [
+      1.5924945156122436,
+      1.593410135343845
+    ],
+    "cold_gate": "COLD_SLOPE_AT_OR_ABOVE_1_2",
+    "complete_cold_ols": 1.5928754980877462,
+    "path": "benchmarks/20261223-mw-lattice-lift-complete/results.json",
+    "preserved": true,
+    "sha256": "ae8f1517e9f2b3f374156c3b29b060c84a95aa3344b77ee5e9d7aaec7bf04420",
+    "wall_time_remeasured": false
+  },
+  "rows": [
+    {
+      "U": 7,
+      "d": 6,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 2,
+      "derived_invalid_target": [
+        3,
+        10
+      ],
+      "kind": "invalid_target",
+      "p": 11,
+      "rejected": true,
+      "replicate": "r0",
+      "source_honest_affine_index": 2,
+      "source_honest_target": [
+        3,
+        9
+      ],
+      "t0": 2
+    },
+    {
+      "U": 7,
+      "d": 6,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 9,
+      "derived_invalid_target": [
+        10,
+        4
+      ],
+      "kind": "invalid_target",
+      "p": 11,
+      "rejected": true,
+      "replicate": "r1",
+      "source_honest_affine_index": 9,
+      "source_honest_target": [
+        10,
+        3
+      ],
+      "t0": 2
+    },
+    {
+      "U": 7,
+      "d": 6,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 2,
+      "derived_invalid_target": [
+        3,
+        10
+      ],
+      "kind": "invalid_target",
+      "p": 11,
+      "rejected": true,
+      "replicate": "r2",
+      "source_honest_affine_index": 2,
+      "source_honest_target": [
+        3,
+        9
+      ],
+      "t0": 2
+    },
+    {
+      "U": 7,
+      "d": 6,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 7,
+      "derived_invalid_target": [
+        8,
+        5
+      ],
+      "kind": "invalid_target",
+      "p": 11,
+      "rejected": true,
+      "replicate": "r3",
+      "source_honest_affine_index": 7,
+      "source_honest_target": [
+        8,
+        4
+      ],
+      "t0": 2
+    },
+    {
+      "U": 7,
+      "d": 6,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 4,
+      "derived_invalid_target": [
+        5,
+        7
+      ],
+      "kind": "invalid_target",
+      "p": 11,
+      "rejected": true,
+      "replicate": "r4",
+      "source_honest_affine_index": 3,
+      "source_honest_target": [
+        5,
+        5
+      ],
+      "t0": 2
+    },
+    {
+      "U": 7,
+      "d": 6,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 5,
+      "derived_invalid_target": [
+        7,
+        2
+      ],
+      "kind": "invalid_target",
+      "p": 11,
+      "rejected": true,
+      "replicate": "r5",
+      "source_honest_affine_index": 5,
+      "source_honest_target": [
+        7,
+        1
+      ],
+      "t0": 2
+    },
+    {
+      "U": 7,
+      "d": 6,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 6,
+      "derived_invalid_target": [
+        7,
+        0
+      ],
+      "kind": "invalid_target",
+      "p": 11,
+      "rejected": true,
+      "replicate": "r6",
+      "source_honest_affine_index": 6,
+      "source_honest_target": [
+        7,
+        10
+      ],
+      "t0": 2
+    },
+    {
+      "U": 7,
+      "d": 6,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 10,
+      "derived_invalid_target": [
+        10,
+        9
+      ],
+      "kind": "invalid_target",
+      "p": 11,
+      "rejected": true,
+      "replicate": "r7",
+      "source_honest_affine_index": 10,
+      "source_honest_target": [
+        10,
+        8
+      ],
+      "t0": 2
+    },
+    {
+      "U": 7,
+      "d": 6,
+      "degree_bound_checks": 2,
+      "fibre_coordinate_evaluations": 2,
+      "fibre_group_operations": 0,
+      "fibre_membership_checks": 1,
+      "kind": "certificate_counter_witness",
+      "matching_sections": [
+        5
+      ],
+      "output_certificate_operations": 14,
+      "output_certificate_operations_per_match": 14,
+      "output_certificates": 1,
+      "p": 11,
+      "poly_mul_calls_per_ratfn_mul": 2,
+      "setup_parsed_sections": 8,
+      "setup_polynomial_multiplications": 64,
+      "surface_identity_checks": 1,
+      "surface_poly_mul_calls": 8,
+      "surface_ratfn_mul_calls": 4,
+      "t0": 2,
+      "target": [
+        3,
+        2
+      ]
+    },
+    {
+      "U": 12,
+      "d": 12,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 10,
+      "derived_invalid_target": [
+        8,
+        13
+      ],
+      "kind": "invalid_target",
+      "p": 47,
+      "rejected": true,
+      "replicate": "r0",
+      "source_honest_affine_index": 10,
+      "source_honest_target": [
+        8,
+        12
+      ],
+      "t0": 2
+    },
+    {
+      "U": 12,
+      "d": 12,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 43,
+      "derived_invalid_target": [
+        44,
+        35
+      ],
+      "kind": "invalid_target",
+      "p": 47,
+      "rejected": true,
+      "replicate": "r1",
+      "source_honest_affine_index": 43,
+      "source_honest_target": [
+        44,
+        34
+      ],
+      "t0": 2
+    },
+    {
+      "U": 12,
+      "d": 12,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 38,
+      "derived_invalid_target": [
+        41,
+        12
+      ],
+      "kind": "invalid_target",
+      "p": 47,
+      "rejected": true,
+      "replicate": "r2",
+      "source_honest_affine_index": 38,
+      "source_honest_target": [
+        41,
+        11
+      ],
+      "t0": 2
+    },
+    {
+      "U": 12,
+      "d": 12,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 3,
+      "derived_invalid_target": [
+        1,
+        45
+      ],
+      "kind": "invalid_target",
+      "p": 47,
+      "rejected": true,
+      "replicate": "r3",
+      "source_honest_affine_index": 3,
+      "source_honest_target": [
+        1,
+        44
+      ],
+      "t0": 2
+    },
+    {
+      "U": 12,
+      "d": 12,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 30,
+      "derived_invalid_target": [
+        31,
+        2
+      ],
+      "kind": "invalid_target",
+      "p": 47,
+      "rejected": true,
+      "replicate": "r4",
+      "source_honest_affine_index": 30,
+      "source_honest_target": [
+        31,
+        1
+      ],
+      "t0": 2
+    },
+    {
+      "U": 12,
+      "d": 12,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 6,
+      "derived_invalid_target": [
+        4,
+        6
+      ],
+      "kind": "invalid_target",
+      "p": 47,
+      "rejected": true,
+      "replicate": "r5",
+      "source_honest_affine_index": 6,
+      "source_honest_target": [
+        4,
+        5
+      ],
+      "t0": 2
+    },
+    {
+      "U": 12,
+      "d": 12,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 28,
+      "derived_invalid_target": [
+        29,
+        3
+      ],
+      "kind": "invalid_target",
+      "p": 47,
+      "rejected": true,
+      "replicate": "r6",
+      "source_honest_affine_index": 28,
+      "source_honest_target": [
+        29,
+        2
+      ],
+      "t0": 2
+    },
+    {
+      "U": 12,
+      "d": 12,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 10,
+      "derived_invalid_target": [
+        8,
+        13
+      ],
+      "kind": "invalid_target",
+      "p": 47,
+      "rejected": true,
+      "replicate": "r7",
+      "source_honest_affine_index": 10,
+      "source_honest_target": [
+        8,
+        12
+      ],
+      "t0": 2
+    },
+    {
+      "U": 12,
+      "d": 12,
+      "degree_bound_checks": 2,
+      "fibre_coordinate_evaluations": 2,
+      "fibre_group_operations": 0,
+      "fibre_membership_checks": 1,
+      "kind": "certificate_counter_witness",
+      "matching_sections": [
+        31
+      ],
+      "output_certificate_operations": 14,
+      "output_certificate_operations_per_match": 14,
+      "output_certificates": 1,
+      "p": 47,
+      "poly_mul_calls_per_ratfn_mul": 2,
+      "setup_parsed_sections": 34,
+      "setup_polynomial_multiplications": 272,
+      "surface_identity_checks": 1,
+      "surface_poly_mul_calls": 8,
+      "surface_ratfn_mul_calls": 4,
+      "t0": 2,
+      "target": [
+        46,
+        30
+      ]
+    },
+    {
+      "U": 17,
+      "d": 18,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 2,
+      "derived_invalid_target": [
+        3,
+        8
+      ],
+      "kind": "invalid_target",
+      "p": 17,
+      "rejected": true,
+      "replicate": "r0",
+      "source_honest_affine_index": 2,
+      "source_honest_target": [
+        3,
+        7
+      ],
+      "t0": 2
+    },
+    {
+      "U": 17,
+      "d": 18,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 6,
+      "derived_invalid_target": [
+        6,
+        1
+      ],
+      "kind": "invalid_target",
+      "p": 17,
+      "rejected": true,
+      "replicate": "r1",
+      "source_honest_affine_index": 6,
+      "source_honest_target": [
+        6,
+        0
+      ],
+      "t0": 2
+    },
+    {
+      "U": 17,
+      "d": 18,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 8,
+      "derived_invalid_target": [
+        7,
+        13
+      ],
+      "kind": "invalid_target",
+      "p": 17,
+      "rejected": true,
+      "replicate": "r2",
+      "source_honest_affine_index": 8,
+      "source_honest_target": [
+        7,
+        12
+      ],
+      "t0": 2
+    },
+    {
+      "U": 17,
+      "d": 18,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 1,
+      "derived_invalid_target": [
+        2,
+        10
+      ],
+      "kind": "invalid_target",
+      "p": 17,
+      "rejected": true,
+      "replicate": "r3",
+      "source_honest_affine_index": 1,
+      "source_honest_target": [
+        2,
+        9
+      ],
+      "t0": 2
+    },
+    {
+      "U": 17,
+      "d": 18,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 1,
+      "derived_invalid_target": [
+        2,
+        10
+      ],
+      "kind": "invalid_target",
+      "p": 17,
+      "rejected": true,
+      "replicate": "r4",
+      "source_honest_affine_index": 1,
+      "source_honest_target": [
+        2,
+        9
+      ],
+      "t0": 2
+    },
+    {
+      "U": 17,
+      "d": 18,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 5,
+      "derived_invalid_target": [
+        4,
+        0
+      ],
+      "kind": "invalid_target",
+      "p": 17,
+      "rejected": true,
+      "replicate": "r5",
+      "source_honest_affine_index": 5,
+      "source_honest_target": [
+        4,
+        16
+      ],
+      "t0": 2
+    },
+    {
+      "U": 17,
+      "d": 18,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 1,
+      "derived_invalid_target": [
+        2,
+        10
+      ],
+      "kind": "invalid_target",
+      "p": 17,
+      "rejected": true,
+      "replicate": "r6",
+      "source_honest_affine_index": 1,
+      "source_honest_target": [
+        2,
+        9
+      ],
+      "t0": 2
+    },
+    {
+      "U": 17,
+      "d": 18,
+      "derivation": "start at selected honest index, try y+1 mod p, then scan subsequent affine points",
+      "derived_invalid_affine_index": 9,
+      "derived_invalid_target": [
+        10,
+        7
+      ],
+      "kind": "invalid_target",
+      "p": 17,
+      "rejected": true,
+      "replicate": "r7",
+      "source_honest_affine_index": 9,
+      "source_honest_target": [
+        10,
+        6
+      ],
+      "t0": 2
+    },
+    {
+      "U": 17,
+      "d": 18,
+      "degree_bound_checks": 2,
+      "fibre_coordinate_evaluations": 2,
+      "fibre_group_operations": 0,
+      "fibre_membership_checks": 1,
+      "kind": "certificate_counter_witness",
+      "matching_sections": [
+        95,
+        151,
+        234,
+        207,
+        112,
+        213,
+        187,
+        57,
+        7,
+        26,
+        82,
+        174
+      ],
+      "output_certificate_operations": 168,
+      "output_certificate_operations_per_match": 14,
+      "output_certificates": 12,
+      "p": 17,
+      "poly_mul_calls_per_ratfn_mul": 2,
+      "setup_parsed_sections": 240,
+      "setup_polynomial_multiplications": 1920,
+      "surface_identity_checks": 1,
+      "surface_poly_mul_calls": 8,
+      "surface_ratfn_mul_calls": 4,
+      "t0": 2,
+      "target": [
+        12,
+        4
+      ]
+    }
+  ],
+  "schema": "mw-lattice-lift-controls/v3",
+  "study_id": "mw-lattice-lift-20261222-controls-v3"
+}

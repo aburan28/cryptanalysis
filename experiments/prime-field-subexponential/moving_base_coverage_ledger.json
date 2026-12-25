@@ -1,0 +1,256 @@
+{
+  "formula": "M*binom(B,g) >= binom(p,g), hence mu+g*alpha>=g at exponent scale",
+  "notation": {
+    "alpha": "log_p of the number of atoms in one factor base",
+    "mu": "log_p of the number of prelogged factor bases"
+  },
+  "rows": [
+    {
+      "balanced_minimax_exponent": 0.6666666666666666,
+      "full_coverage_constraint": "mu+2*alpha>=2",
+      "genus": 2,
+      "subex_base_and_family_residual_failure_exponent": 2.0,
+      "target_specific_constant_base_family_exponent": 2.0,
+      "tradeoff": [
+        {
+          "base_size_log_p": 0.0,
+          "maximum_resource_log_p": 2.0,
+          "minimum_base_family_log_p": 2.0,
+          "naive_total_entries_log_p": 2.0
+        },
+        {
+          "base_size_log_p": 0.3333333333333333,
+          "maximum_resource_log_p": 1.3333333333333335,
+          "minimum_base_family_log_p": 1.3333333333333335,
+          "naive_total_entries_log_p": 1.6666666666666667
+        },
+        {
+          "base_size_log_p": 0.5,
+          "maximum_resource_log_p": 1.0,
+          "minimum_base_family_log_p": 1.0,
+          "naive_total_entries_log_p": 1.5
+        },
+        {
+          "base_size_log_p": 0.6666666666666666,
+          "maximum_resource_log_p": 0.6666666666666667,
+          "minimum_base_family_log_p": 0.6666666666666667,
+          "naive_total_entries_log_p": 1.3333333333333335
+        },
+        {
+          "base_size_log_p": 1.0,
+          "maximum_resource_log_p": 1.0,
+          "minimum_base_family_log_p": 0.0,
+          "naive_total_entries_log_p": 1.0
+        }
+      ],
+      "universal_atom_log_table_exponent": 1.0
+    },
+    {
+      "balanced_minimax_exponent": 0.75,
+      "full_coverage_constraint": "mu+3*alpha>=3",
+      "genus": 3,
+      "subex_base_and_family_residual_failure_exponent": 3.0,
+      "target_specific_constant_base_family_exponent": 3.0,
+      "tradeoff": [
+        {
+          "base_size_log_p": 0.0,
+          "maximum_resource_log_p": 3.0,
+          "minimum_base_family_log_p": 3.0,
+          "naive_total_entries_log_p": 3.0
+        },
+        {
+          "base_size_log_p": 0.25,
+          "maximum_resource_log_p": 2.25,
+          "minimum_base_family_log_p": 2.25,
+          "naive_total_entries_log_p": 2.5
+        },
+        {
+          "base_size_log_p": 0.5,
+          "maximum_resource_log_p": 1.5,
+          "minimum_base_family_log_p": 1.5,
+          "naive_total_entries_log_p": 2.0
+        },
+        {
+          "base_size_log_p": 0.75,
+          "maximum_resource_log_p": 0.75,
+          "minimum_base_family_log_p": 0.75,
+          "naive_total_entries_log_p": 1.5
+        },
+        {
+          "base_size_log_p": 1.0,
+          "maximum_resource_log_p": 1.0,
+          "minimum_base_family_log_p": 0.0,
+          "naive_total_entries_log_p": 1.0
+        }
+      ],
+      "universal_atom_log_table_exponent": 1.0
+    },
+    {
+      "balanced_minimax_exponent": 0.8,
+      "full_coverage_constraint": "mu+4*alpha>=4",
+      "genus": 4,
+      "subex_base_and_family_residual_failure_exponent": 4.0,
+      "target_specific_constant_base_family_exponent": 4.0,
+      "tradeoff": [
+        {
+          "base_size_log_p": 0.0,
+          "maximum_resource_log_p": 4.0,
+          "minimum_base_family_log_p": 4.0,
+          "naive_total_entries_log_p": 4.0
+        },
+        {
+          "base_size_log_p": 0.2,
+          "maximum_resource_log_p": 3.2,
+          "minimum_base_family_log_p": 3.2,
+          "naive_total_entries_log_p": 3.4000000000000004
+        },
+        {
+          "base_size_log_p": 0.5,
+          "maximum_resource_log_p": 2.0,
+          "minimum_base_family_log_p": 2.0,
+          "naive_total_entries_log_p": 2.5
+        },
+        {
+          "base_size_log_p": 0.8,
+          "maximum_resource_log_p": 0.8,
+          "minimum_base_family_log_p": 0.7999999999999998,
+          "naive_total_entries_log_p": 1.5999999999999999
+        },
+        {
+          "base_size_log_p": 1.0,
+          "maximum_resource_log_p": 1.0,
+          "minimum_base_family_log_p": 0.0,
+          "naive_total_entries_log_p": 1.0
+        }
+      ],
+      "universal_atom_log_table_exponent": 1.0
+    },
+    {
+      "balanced_minimax_exponent": 0.8333333333333334,
+      "full_coverage_constraint": "mu+5*alpha>=5",
+      "genus": 5,
+      "subex_base_and_family_residual_failure_exponent": 5.0,
+      "target_specific_constant_base_family_exponent": 5.0,
+      "tradeoff": [
+        {
+          "base_size_log_p": 0.0,
+          "maximum_resource_log_p": 5.0,
+          "minimum_base_family_log_p": 5.0,
+          "naive_total_entries_log_p": 5.0
+        },
+        {
+          "base_size_log_p": 0.16666666666666666,
+          "maximum_resource_log_p": 4.166666666666667,
+          "minimum_base_family_log_p": 4.166666666666667,
+          "naive_total_entries_log_p": 4.333333333333334
+        },
+        {
+          "base_size_log_p": 0.5,
+          "maximum_resource_log_p": 2.5,
+          "minimum_base_family_log_p": 2.5,
+          "naive_total_entries_log_p": 3.0
+        },
+        {
+          "base_size_log_p": 0.8333333333333334,
+          "maximum_resource_log_p": 0.8333333333333334,
+          "minimum_base_family_log_p": 0.8333333333333331,
+          "naive_total_entries_log_p": 1.6666666666666665
+        },
+        {
+          "base_size_log_p": 1.0,
+          "maximum_resource_log_p": 1.0,
+          "minimum_base_family_log_p": 0.0,
+          "naive_total_entries_log_p": 1.0
+        }
+      ],
+      "universal_atom_log_table_exponent": 1.0
+    },
+    {
+      "balanced_minimax_exponent": 0.8571428571428571,
+      "full_coverage_constraint": "mu+6*alpha>=6",
+      "genus": 6,
+      "subex_base_and_family_residual_failure_exponent": 6.0,
+      "target_specific_constant_base_family_exponent": 6.0,
+      "tradeoff": [
+        {
+          "base_size_log_p": 0.0,
+          "maximum_resource_log_p": 6.0,
+          "minimum_base_family_log_p": 6.0,
+          "naive_total_entries_log_p": 6.0
+        },
+        {
+          "base_size_log_p": 0.14285714285714285,
+          "maximum_resource_log_p": 5.142857142857143,
+          "minimum_base_family_log_p": 5.142857142857143,
+          "naive_total_entries_log_p": 5.2857142857142865
+        },
+        {
+          "base_size_log_p": 0.5,
+          "maximum_resource_log_p": 3.0,
+          "minimum_base_family_log_p": 3.0,
+          "naive_total_entries_log_p": 3.5
+        },
+        {
+          "base_size_log_p": 0.8571428571428571,
+          "maximum_resource_log_p": 0.8571428571428574,
+          "minimum_base_family_log_p": 0.8571428571428574,
+          "naive_total_entries_log_p": 1.7142857142857144
+        },
+        {
+          "base_size_log_p": 1.0,
+          "maximum_resource_log_p": 1.0,
+          "minimum_base_family_log_p": 0.0,
+          "naive_total_entries_log_p": 1.0
+        }
+      ],
+      "universal_atom_log_table_exponent": 1.0
+    },
+    {
+      "balanced_minimax_exponent": 0.875,
+      "full_coverage_constraint": "mu+7*alpha>=7",
+      "genus": 7,
+      "subex_base_and_family_residual_failure_exponent": 7.0,
+      "target_specific_constant_base_family_exponent": 7.0,
+      "tradeoff": [
+        {
+          "base_size_log_p": 0.0,
+          "maximum_resource_log_p": 7.0,
+          "minimum_base_family_log_p": 7.0,
+          "naive_total_entries_log_p": 7.0
+        },
+        {
+          "base_size_log_p": 0.125,
+          "maximum_resource_log_p": 6.125,
+          "minimum_base_family_log_p": 6.125,
+          "naive_total_entries_log_p": 6.25
+        },
+        {
+          "base_size_log_p": 0.5,
+          "maximum_resource_log_p": 3.5,
+          "minimum_base_family_log_p": 3.5,
+          "naive_total_entries_log_p": 4.0
+        },
+        {
+          "base_size_log_p": 0.875,
+          "maximum_resource_log_p": 0.875,
+          "minimum_base_family_log_p": 0.875,
+          "naive_total_entries_log_p": 1.75
+        },
+        {
+          "base_size_log_p": 1.0,
+          "maximum_resource_log_p": 1.0,
+          "minimum_base_family_log_p": 0.0,
+          "naive_total_entries_log_p": 1.0
+        }
+      ],
+      "universal_atom_log_table_exponent": 1.0
+    }
+  ],
+  "schema": "prime-field-moving-base-coverage-ledger/v1",
+  "scope": [
+    "The count covers split degree-g abscissa sets and suppresses fixed-genus constants and signs.",
+    "It is a factor-base coverage bound, not a lower bound for every possible DLP algorithm.",
+    "Sharing atoms among bases can reduce duplicate storage, but full target coverage still forces a union of Omega(p) abscissae.",
+    "No wall time is measured and no performance claim is made."
+  ]
+}
