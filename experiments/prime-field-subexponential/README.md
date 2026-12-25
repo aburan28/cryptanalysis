@@ -883,3 +883,12 @@ python3 "$fixture_dir/known_log_divisor_atom_tradeoff.py" |
   diff -u "$fixture_dir/known_log_divisor_atom_tradeoff.json" -
 python3 -m py_compile "$fixture_dir/known_log_divisor_atom_tradeoff.py"
 ```
+
+The [unique-thinning note](unique_thinned_longsum_representation.md) uses
+first and second factorial moments to show that a random subexponential
+prime-field point base has exactly one length-`m` representation of a uniform
+Jacobian target with probability at least `1/4-o(1)` after an appropriate
+independent thinning. The bound covers fixed-genus hyperelliptic and
+non-hyperelliptic curves. It is a representation-supply theorem, not an
+efficient inversion algorithm or a discrete-logarithm speedup.
+[pcc:unverified]

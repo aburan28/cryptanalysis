@@ -1,0 +1,129 @@
+# A random thinned base has a unique long-sum witness with constant probability
+
+This note concerns the **supply** of representations, not their recovery.
+The target is a uniform class in the Jacobian of a smooth fixed-genus curve
+over a growing prime field. A second-moment calculation shows that a random
+thinning of a subexponential point base leaves exactly one length-`m`
+representation with constant probability. It does not implement the
+long-sum inversion oracle or improve the discrete-logarithm exponent.
+[pcc:unverified]
+
+## Statement
+
+Fix `g >= 2`. Let `C/F_p` be a smooth genus-`g` curve with a rational base
+point `P_0`, let `J=Jac(C)(F_p)`, `N=#J`, and `n=#C(F_p)`. Sample
+`P_1,...,P_B` independently and uniformly from `C(F_p)`. Keep each index
+independently with probability `q`. Draw `T` uniformly from `J`, independently
+of the points and the thinning, and set
+
+`X = #{A subset {1,...,B}: |A|=m, all indices in A kept, sum_(i in A)[P_i-P_0]=T}`.
+
+Suppose `B,m,q` vary with `p` so that `B,m=p^{o(1)}`,
+`qB/m^2 -> infinity`, and
+
+`lambda = binom(B,m) q^m/N -> lambda_0` with `0<lambda_0<1`.
+
+Then
+
+`Pr(X=1) >= lambda_0-lambda_0^2-o(1)`.
+
+In particular `lambda_0=1/2` gives `Pr(X=1) >= 1/4-o(1)`. The probability
+averages over the sampled base, thinning, and uniform target. Consequently,
+for all sufficiently large `p`, at least `1/7-o(1)` of fixed sampled
+thinned bases have target success at least `1/8`: a random variable in
+`[0,1]` with mean at least `1/4-o(1)` obeys this bound. This does not say
+that a particular base
+or target has a witness, or that a unique witness can be found efficiently.
+[pcc:unverified]
+
+## Pair collision bound
+
+Let `nu` be the distribution of `[P-P_0]` for uniform `P in C(F_p)`.
+The unramified curve-character estimate used in
+[the fixed-genus coverage argument](prime_field_subexponential.md) gives
+`|hat(nu)(chi)| <= delta=O_g(p^(-1/2))` for every nontrivial character of
+`J`. For two independent sums of `k` sampled points, character
+orthogonality therefore gives
+
+`c_k := Pr(S_k=S'_k) = (1/N) sum_chi |hat(nu)(chi)|^(2k)
+     <= 1/N + delta^(2k)`.
+
+For `k>=g+1`, the Weil bounds `N=p^g(1+O_g(p^(-1/2)))` and
+`delta=O_g(p^(-1/2))` imply `c_k <= (1+O_g(p^(-1)))/N`, uniformly in
+`k`. For `1<=k<=g`, a simpler bound is enough: fix all but the last of
+the `2k` sampled points. Equality of the sums specifies the Abel class of
+the last point. The map `P -> [P-P_0]` is injective for genus at least one,
+so at most one of the `n` rational points works. Thus `c_k<=1/n=O_g(1/p)`.
+This argument applies to both hyperelliptic and non-hyperelliptic curves.
+[pcc:unverified]
+
+## Factorial moments and overlaps
+
+The uniform target gives the exact first moment `E[X]=lambda`. Two distinct
+`m`-subsets with `m-k` common indices have `k` indices unique to each.
+Their common point sum cancels. Averaging over the uniform target and the
+independently sampled points makes the probability that both have target
+sum `T` equal to `c_k/N`. Their joint thinning probability is `q^(m+k)`.
+There are
+
+`binom(B,m) binom(m,k) binom(B-m,k)`
+
+ordered pairs of this kind. Hence the exact second factorial moment is
+
+`E[X(X-1)] = lambda * sum_(k=1)^m binom(m,k) binom(B-m,k) q^k c_k`.
+
+The terms `k<=g` are at most
+
+`(lambda/n) sum_(k=1)^g binom(m,k) binom(B-m,k) q^k
+ = p^(-1+o(1))`,
+
+because `g` is fixed and `m,qB=p^{o(1)}`. For the other terms, insert
+`c_k<=(1+o(1))/N`. Let `H` be the overlap size of two independent uniform
+`m`-subsets of `{1,...,B}`. The large-`k` contribution is at most
+
+`(1+o(1)) lambda^2 E[q^(-H)]`.
+
+The factorial moments of this hypergeometric overlap are
+`E[(H)_j]=(m)_j^2/(B)_j`. Expanding `q^(-H)` in falling factorials gives
+
+`E[q^(-H)]
+ = sum_(j=0)^m ((q^(-1)-1)^j/j!) (m)_j^2/(B)_j
+ <= exp((q^(-1)-1)m^2/(B-m+1)) = 1+o(1)`.
+
+Thus `E[X(X-1)] <= lambda^2+o(1)`. Since the integer-valued `X` obeys
+`1_{X=1} >= X-X(X-1)`, the stated lower bound follows. The proof needs
+only the first two factorial moments; it does not assert a Poisson law.
+[pcc:unverified]
+
+## One explicit subexponential parameter regime
+
+Put `L=log p`, `b=c sqrt(L log L)` for fixed `c>0`, and
+`B=ceil(exp(b))`. Choose an integer `D>g/c^2+2`, set
+`m=ceil(gL/b)+D`, and define
+
+`q = (p^g/(2 binom(B,m)))^(1/m)`.
+
+Then `q` is in `(0,1)` for large `p`, and
+`lambda=p^g/(2N)=1/2+o(1)`. Stirling's formula gives
+
+`log q = -(D_eff*c^2/g-1/2+o(1)) log L`,
+
+where `D_eff=m-gL/b` lies in `[D,D+1)`. Thus `q` is an inverse power of
+`log p`, while `qB=exp(b-O(log L))` exceeds `m^2` by a growing factor.
+Sampling and storing the base, as well as drawing the thinning, cost
+`p^{o(1)}` field operations. One can use `p^g` rather than knowing `N` to
+set `q`, since `N/p^g=1+o(1)`. This is an existence/supply calculation,
+not an inversion-cost bound or a benchmark. [pcc:unverified]
+
+## Exact limit for index calculus
+
+The [order-free relation framework](prime_field_subexponential.md) needs an
+inverter that finds representations for a non-negligible fraction of uniform
+targets on a fixed logged base. The averaging statement above supplies a
+constant fraction of suitable random bases and target classes, but **does
+not find the unique subset**. A separate larger logged base can generate
+the near-uniform known-log masks used in relation collection; its labels
+and the thinned oracle base together still have `p^{o(1)}` size. This only
+shows compatibility with the framework conditional on an efficient unique
+witness solver. No such solver or complete `p^{o(1)}` fixed-genus DLP
+algorithm is established. [pcc:unverified]
