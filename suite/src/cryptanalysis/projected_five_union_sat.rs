@@ -1566,6 +1566,12 @@ mod tests {
             } else {
                 encoding.solve_verified(1).unwrap()
             };
+            if backend == 135 {
+                eprintln!(
+                    "event_xor_positive_solver_stats={:?}",
+                    encoding.solver.stats
+                );
+            }
             let UnionFiveSearch::Witness(witness) = positive else {
                 panic!("fixed union witness failed");
             };
@@ -1676,6 +1682,9 @@ mod tests {
         } else {
             wrong.solve_verified(1).unwrap()
         };
+        if backend == 135 {
+            eprintln!("event_xor_negative_solver_stats={:?}", wrong.solver.stats);
+        }
         assert!(matches!(negative, UnionFiveSearch::Unsat));
         eprintln!(
             "union_fixed_control_total_s={:.3}",

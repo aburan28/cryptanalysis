@@ -102,6 +102,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         || (args[1] != "query"
             && args[1] != "query-mixed"
             && args[1] != "query-correlated"
+            && args[1] != "query-correlated-telemetry"
+            && args[1] != "query-correlated-event"
             && args[1] != "query-lazy-bridge"
             && args[1] != "query-three-leaf"
             && args[1] != "query-three-leaf-telemetry"
@@ -111,10 +113,14 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             && args[1] != "query-target-root-leaf"
             && args[1] != "verify")
     {
-        return Err("usage: ecc2k130_two_arm_ordinary generate PANEL | query|query-mixed|query-correlated|query-lazy-bridge|query-three-leaf|query-three-leaf-telemetry|query-three-leaf-batch32|query-target-root-bridge|query-target-root-tiered|query-target-root-leaf PANEL ID RESULT | verify PANEL ID RESULT".into());
+        return Err("usage: ecc2k130_two_arm_ordinary generate PANEL | query|query-mixed|query-correlated|query-correlated-telemetry|query-correlated-event|query-lazy-bridge|query-three-leaf|query-three-leaf-telemetry|query-three-leaf-batch32|query-target-root-bridge|query-target-root-tiered|query-target-root-leaf PANEL ID RESULT | verify PANEL ID RESULT".into());
     }
     let started = Instant::now();
-    let correlated = args[1] == "query-correlated";
+    let correlated = matches!(
+        args[1].as_str(),
+        "query-correlated" | "query-correlated-telemetry" | "query-correlated-event"
+    );
+    let event_xor = args[1] == "query-correlated-event";
     if correlated {
         let digest = format!("{:x}", Sha256::digest(std::fs::read(&args[2])?));
         if digest != PANEL_SHA256 {
@@ -174,7 +180,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let tiered = args[1] == "query-target-root-tiered" || leaf_filter;
     let target_root = args[1] == "query-target-root-bridge" || tiered;
     let batch32 = args[1] == "query-three-leaf-batch32" || target_root;
-    let telemetry = args[1] == "query-three-leaf-telemetry" || batch32;
+    let telemetry = args[1] == "query-three-leaf-telemetry"
+        || args[1] == "query-correlated-telemetry"
+        || event_xor
+        || batch32;
     let three_leaf = args[1] == "query-three-leaf" || telemetry;
     let mut encoding = if correlated {
         encode_projected_five_union_s3_correlated_source(
@@ -220,6 +229,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     } else {
         None
     };
+    if event_xor {
+        encoding.solver.set_xor_local_propagation();
+    }
     let conversion_s = conversion_started.elapsed().as_secs_f64();
     let setup_s = started.elapsed().as_secs_f64();
     let vars = encoding.solver.n_vars();
@@ -265,7 +277,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     eprintln!("id={} solver_stats={:?}", args[3], encoding.solver.stats);
     let mut report = json!({"schema":"ecc2k130.two_arm_query/v1","id":args[3],"setup_s":setup_s,"total_s":started.elapsed().as_secs_f64(),"vars":vars,"clauses":clauses,"xors":xors});
     if let Some((lowered_xors, added_clauses)) = converted {
-        report["encoding"] = json!(if correlated {
+        report["encoding"] = json!(if event_xor {
+            "correlated_frobenius_source_event_xor4"
+        } else if correlated {
             "correlated_frobenius_source_karatsuba128_mixed_xor4"
         } else if leaf_filter {
             "target_root_leaf_rationality_tiered_three_leaf_karatsuba128_mixed_xor4_batch32"
