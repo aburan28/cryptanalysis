@@ -1,0 +1,19 @@
+The four order-phase relation files of the genus-47 F_3 run (highgenus.relfile/v1, one
+header line then one relation per line) are 166-177 KB each, above the 64 KiB data policy
+(docs/artifacts.md), so they are not committed. They could not be pushed to the artifact
+store: with the credentials of this session, `artifacts.py push` stops at the first
+head-object call with 403 Forbidden (a pinned aws-cli 1.46.2 was installed in a scratch
+venv for the attempt). They are on the session VM at /home/user/g47/order/o{1..4}.jsonl.
+Until someone with working store credentials runs
+    python3 tools/artifacts/artifacts.py push <the four files>
+the claims that depend on them (index, subset stability, DLP) can be replayed only from
+this session's VM. sha256, bytes, relation lines:
+
+ae1ca71154b5be31b75f7e89f1d5f77dd2b67bd0a70d056b5628dce7e8b565f2    177114   185 relations  o1.jsonl
+8ea92d944e29d3ddcddfcb67dbec4821a461fd7922bf03712262cae5f70d8f6b    166503   169 relations  o2.jsonl
+696b03c686f48e02a9a416ab70203e607c03612bf80b77df69b732c2f9ce8468    165771   172 relations  o3.jsonl
+b8be6a094651e74817c43d1a7612734f21ef8cf02f3e2a2e2896066f86c3d56d    173571   185 relations  o4.jsonl
+
+Replay (needs the four files in one directory):
+    highgenus_order merge-order --f-file g47_f.txt --p 3 --bound 7 --files o1.jsonl,o2.jsonl,o3.jsonl,o4.jsonl --n-bits 20,60 --minors 12 --instance-out /tmp/i.json --row-out /tmp/r.json
+The DLP relations (data/d1?.jsonl, under 64 KiB each) are committed.

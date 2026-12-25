@@ -1,0 +1,122 @@
+Initial seed for pseudo-random number generator is 1797871278
+
+--------------- INPUT DATA ---------------
+#variables                      11
+#equations                      12
+#invalid equations               0
+field characteristic         65537
+homogeneous input?               0
+signature-based F4              -1
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         4
+info level                       2
+generate pbm files               0
+------------------------------------------
+input in echelon form       12 x 37         15.77%       12 new       0 zero
+
+Legend for F4 information
+--------------------------------------------------------
+deg       current degree of pairs (signatures) selected in this round
+sel       number of pairs (signatures) selected in this round
+pairs     total number of pairs (pending signatures) in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current F4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+  3      17      17      64 x 130         4.21%       17 new       0 zero         0.00 | 0.00         
+  4      34      60     141 x 244         3.18%       24 new       0 zero         0.00 | 0.00         
+  5     118     238     348 x 553         2.01%       48 new      13 zero         0.00 | 0.00         
+  6     263     725     793 x 1060        1.88%       55 new      37 zero         0.00 | 0.01         
+  7     573     955    2659 x 2809        0.86%      238 new      10 zero         0.02 | 0.06         
+
+signature-based F4 hands over to F4 (gap round)
+
+  2       1      16       5 x 20         48.00%        1 new       0 zero         0.00 | 0.00         
+  3      17      17      66 x 132         4.22%       17 new       0 zero         0.00 | 0.00         
+  3       2      62       9 x 19         24.56%        1 new       1 zero         0.00 | 0.00         
+  4      65      65     254 x 316         2.30%       23 new      42 zero         0.00 | 0.00         
+  4      43     130     324 x 513         3.17%       21 new      22 zero         0.00 | 0.00         
+  4      28     302     532 x 806         2.76%       13 new      15 zero         0.00 | 0.00         
+  5     374     401    1981 x 2034        1.96%       92 new     282 zero         0.02 | 0.07         
+  5     586     931    2794 x 2523        2.77%      152 new     434 zero         0.05 | 0.15         
+  4     396    1294    1336 x 1103        7.79%      149 new     247 zero         0.00 | 0.01         
+  3     561     723     899 x 352         5.84%       13 new     548 zero         0.00 | 0.00         
+  2      66     200     143 x 78          8.97%        0 new      66 zero         0.00 | 0.00         
+  3       2     134      17 x 16         22.06%        0 new       2 zero         0.00 | 0.00         
+  4      94     132     397 x 304        12.88%        0 new      94 zero         0.00 | 0.00         
+  5      38      38     424 x 387        10.18%        0 new      38 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+reduce final basis       11 x 12         16.67%       11 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.26 sec
+overall(cpu)            0.32 sec
+select                  0.02 sec   8.0%
+symbolic prep.          0.02 sec   6.6%
+update                  0.01 sec   3.7%
+convert                 0.16 sec  62.3%
+linear algebra          0.03 sec  10.9%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                    11
+#terms in basis                  22
+#pairs reduced                 2273
+#GM criterion                119498
+#redundant elements             483
+#rows reduced                  4569
+#zero reductions               1791
+max. matrix data               2794 x 2523 (2.767%)
+max. symbolic hash table size  2^14
+max. basis hash table size     2^16
+-----------------------------------------
+
+
+fglm steps                                                 new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+multiplication matrix                                                             0.00 | 0.00         
+scalar sequence                                                                   0.00 | 0.00         
+elimination polynomial                                 1 new                      0.00 | 0.00         
+parametrizations                                      10 new                      0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.00 sec
+overall(cpu)            0.00 sec
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+degree of ideal                   1
+#dense rows                       1
+#normal forms                     0
+total density                   100.0%
+density of the free part        100.0%
+deg. elim. pol.                   1
+deg. sqfr. elim. pol.             1
+-----------------------------------------
+
+
+---------------- TIMINGS ----------------
+rational param(elapsed)         0.26 sec
+rational param(cpu)             0.32 sec
+-----------------------------------------
+
+
+------------------------------------------------------------------------------------
+msolve computation time       0.26 sec (elapsed) /  0.32 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time           0.26 sec (elapsed) /  0.32 sec (cpu)
+------------------------------------------------------------------------------------

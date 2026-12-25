@@ -1,0 +1,61 @@
+{
+  "cells": {
+    "cyclefree_pollard_rho|A": {
+      "median_ops30_22b": 46827,
+      "median_wall_us_22b": 141,
+      "verified_16": 16
+    },
+    "cyclefree_pollard_rho|A_prime": {
+      "median_ops30_22b": 41762,
+      "median_wall_us_22b": 133,
+      "verified_16": 16
+    },
+    "elliptic_two_transition|A": {
+      "ambient_dim_l48": 2256,
+      "krylov_dim_l48": 2121
+    },
+    "elliptic_two_transition|A_prime": {
+      "ambient_dim_l48": 2256,
+      "krylov_dim_l48": 2157
+    },
+    "krylov_two_trans_ic|A": {
+      "median_ops30_22b": 157352501,
+      "median_wall_us_22b": 296390,
+      "verified_16": 16
+    },
+    "krylov_two_trans_ic|A_prime": {
+      "median_ops30_22b": 169734215,
+      "median_wall_us_22b": 307849,
+      "verified_16": 16
+    },
+    "m5_asym_3_2_mitm|A": {
+      "median_ops30_22b": 530693,
+      "median_wall_us_22b": 1658,
+      "verified_16": 16
+    },
+    "m5_asym_3_2_mitm|A_prime": {
+      "median_ops30_22b": 470188,
+      "median_wall_us_22b": 1472,
+      "verified_16": 16
+    },
+    "p1553_det_bisect_ic|A": {
+      "median_ops30_22b": 9003035,
+      "median_wall_us_22b": 37601,
+      "verified_16": 16
+    },
+    "p1553_det_bisect_ic|A_prime": {
+      "median_ops30_22b": 9057716,
+      "median_wall_us_22b": 30131,
+      "verified_16": 16
+    },
+    "planted_shared_module|A": {
+      "krylov_dim_l48": 48,
+      "spurious_roots": 0
+    },
+    "planted_shared_module|A_prime": {
+      "krylov_dim_l48": 48,
+      "spurious_roots": 0
+    }
+  },
+  "experiment_id": "P1553-DIVISOR-KRYLOV-20261223"
+}

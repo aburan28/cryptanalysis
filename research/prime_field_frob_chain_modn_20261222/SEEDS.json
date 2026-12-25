@@ -1,0 +1,14 @@
+{
+  "experiment_id": "FROBENIUS-CHAIN-MOD-N-20261222",
+  "master_seed": 2026122201,
+  "primes": [65537, 131713],
+  "generator": 3,
+  "m_values": [2, 3],
+  "k_values": [3, 4, 5],
+  "sat_per_cell": 10,
+  "unsat_per_cell": 10,
+  "msolve_bin": "/home/adamburan/.local/bin/msolve",
+  "msolve_args": ["-v", "2", "-t", "1"],
+  "per_run_timeout_sec": 30,
+  "cell_seed_formula": "master_seed + p * 17 + m * 1009 + k * 97"
+}

@@ -1,0 +1,6 @@
+name = "LhwCollision"
+version = "0.1.0"
+defaultTargets = ["LhwCollision"]
+
+[[lean_lib]]
+name = "LhwCollision"

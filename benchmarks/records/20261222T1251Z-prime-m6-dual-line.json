@@ -1,0 +1,378 @@
+{
+  "branch": "codex/prime-m6-dual-line-20261222",
+  "closed_utc": "2026-12-22T12:57:44.181689+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_dual_line_20261222/harness.py",
+        "--output",
+        "research/prime_m6_dual_line_20261222/candidate-repeat.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T12:53:33.123079+00:00",
+      "wall_s": 20.097292083002685
+    }
+  ],
+  "commit": "81a5118faca987037287ba7b3c96f5f1f322a3fa",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T12:51:59.944427+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "shared local host",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1251Z-prime-m6-dual-line",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32,
+      "name": "natural_relation_hits_r4073",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2
+    },
+    {
+      "baseline": 3767.28125,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_mean_query_fp_r4073",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 64901.9375
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "direct_mean_query_fp_r4073",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3767.28125
+    },
+    {
+      "baseline": 141947,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_cold_fp_r4073",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2091931
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "direct_cold_fp_r4073",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 141947
+    },
+    {
+      "baseline": 1,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_over_direct_cold_r4073",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 14.737409032948918
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32,
+      "name": "natural_relation_hits_r65831",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 5
+    },
+    {
+      "baseline": 23897.1875,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_mean_query_fp_r65831",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 813805.625
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "direct_mean_query_fp_r65831",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 23897.1875
+    },
+    {
+      "baseline": 846497,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_cold_fp_r65831",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 26077055
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "direct_cold_fp_r65831",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 846497
+    },
+    {
+      "baseline": 1,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_over_direct_cold_r65831",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 30.805844557039187
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32,
+      "name": "natural_relation_hits_r131009",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 7
+    },
+    {
+      "baseline": 34811.21875,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_mean_query_fp_r131009",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1362415.4375
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "direct_mean_query_fp_r131009",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 34811.21875
+    },
+    {
+      "baseline": 1226532,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_cold_fp_r131009",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 43637420
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "direct_cold_fp_r131009",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1226532
+    },
+    {
+      "baseline": 1,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_over_direct_cold_r131009",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 35.57788952917657
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32,
+      "name": "natural_relation_hits_r524497",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 5
+    },
+    {
+      "baseline": 83961.40625,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_mean_query_fp_r524497",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4415719.09375
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "direct_mean_query_fp_r524497",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 83961.40625
+    },
+    {
+      "baseline": 2910924,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_cold_fp_r524497",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 141357430
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "direct_cold_fp_r524497",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2910924
+    },
+    {
+      "baseline": 1,
+      "better": "lower",
+      "n": 32,
+      "name": "dual_over_direct_cold_r524497",
+      "note": "Toy component screen; no end-to-end DLP solve or independent-rank claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 48.561017051630344
+    }
+  ],
+  "problem": "prime-field-ecdlp-six-summand-relation-stage",
+  "raw": [
+    {
+      "bytes": 6667,
+      "path": "research/prime_m6_dual_line_20261222/candidate.json.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/26/26b1fcef13fc2bbc1ba446e8adf50e4601b9a7eb2d028daf3bf8e2e576148e8d",
+      "sha256": "26b1fcef13fc2bbc1ba446e8adf50e4601b9a7eb2d028daf3bf8e2e576148e8d",
+      "uploaded": false
+    },
+    {
+      "bytes": 506,
+      "path": "research/prime_m6_dual_line_20261222/candidate-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/dd/dd9c17a4d0a7334cb1e2be1c70d3aaa0eef1ea4a53f4bba7d70a66cc42248a29",
+      "sha256": "dd9c17a4d0a7334cb1e2be1c70d3aaa0eef1ea4a53f4bba7d70a66cc42248a29",
+      "uploaded": false
+    },
+    {
+      "bytes": 6665,
+      "path": "research/prime_m6_dual_line_20261222/candidate-repeat.json.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ef/ef770f302035bd3aaa1eb43ad3fcc30535289bb1faa2823b817112249440b291",
+      "sha256": "ef770f302035bd3aaa1eb43ad3fcc30535289bb1faa2823b817112249440b291",
+      "uploaded": false
+    },
+    {
+      "bytes": 671,
+      "path": "research/prime_m6_dual_line_20261222/repeat-command.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/05/05009f1942e2d5af90df2550c4e6a7e14124a5fc74dc9e57152012a234b47b14",
+      "sha256": "05009f1942e2d5af90df2550c4e6a7e14124a5fc74dc9e57152012a234b47b14",
+      "uploaded": false
+    },
+    {
+      "bytes": 1325,
+      "path": "research/prime_m6_dual_line_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/dd/dd384b69719985e2e8cd01682344287bd2b894214c16eb6194c3dfb945e8b6ec",
+      "sha256": "dd384b69719985e2e8cd01682344287bd2b894214c16eb6194c3dfb945e8b6ec",
+      "uploaded": false
+    },
+    {
+      "bytes": 5522,
+      "path": "research/prime_m6_dual_line_20261222/rho-reference.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f0/f0d2327362bec48fe0b44cbb229926fb48e221323b8569f893662fca6e5b9e66",
+      "sha256": "f0d2327362bec48fe0b44cbb229926fb48e221323b8569f893662fca6e5b9e66",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_dual_line_20261222/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": "01a299b7-7350-7763-adda-addba1509347",
+  "slug": "prime-m6-dual-line",
+  "status": "measured",
+  "summary": "Scoped negative for literal target-conditioned dual-line six-summand slope intersection; 19/128 verified toy relation hits with 14.74-48.56x direct cold Fp cost; no DLP performance claim.",
+  "validation": "research/prime_m6_dual_line_20261222/audit.json"
+}

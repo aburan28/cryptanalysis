@@ -1,0 +1,218 @@
+{
+  "curve_draws": 1,
+  "group": {
+    "factorization": [
+      {
+        "e": 2,
+        "q": "13"
+      },
+      {
+        "e": 1,
+        "q": "749103413"
+      }
+    ],
+    "n": "126598476797",
+    "n_bits": 37,
+    "order": "1012787814376",
+    "order_bits": 40,
+    "order_phase": {
+      "annihilation_checks": 211,
+      "columns": 211,
+      "crt_primes": 12,
+      "group_ops": 14105,
+      "minors": 3,
+      "relations": 236,
+      "seconds": 1.046811386
+    },
+    "order_source": "relation lattice: gcd of sampled minors, checked to annihilate every factor-base place (a multiple of the exponent of <FB>, not #Jac)"
+  },
+  "group_ops_total": 18104,
+  "index_calculus": {
+    "group_ops": 17928,
+    "matches_planted": true,
+    "order_phase_group_ops": 14105,
+    "recovered": "95719650242",
+    "verified": true,
+    "via": "pohlig-hellman"
+  },
+  "instance": {
+    "d1": {
+      "mumford": {
+        "u": [
+          2,
+          0,
+          4,
+          4,
+          0,
+          2,
+          1,
+          2,
+          2,
+          2,
+          0,
+          4,
+          1,
+          3,
+          1,
+          3,
+          1
+        ],
+        "v": [
+          0,
+          3,
+          0,
+          2,
+          4,
+          1,
+          1,
+          0,
+          3,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          4
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          4,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          3,
+          1,
+          4,
+          1,
+          0,
+          4,
+          3,
+          3,
+          1
+        ],
+        "v": [
+          0,
+          4,
+          1,
+          4,
+          4,
+          0,
+          0,
+          2,
+          0,
+          3,
+          1,
+          3,
+          1,
+          2,
+          3,
+          2
+        ]
+      }
+    },
+    "planted_k": "95719650242"
+  },
+  "notes": [
+    "group order from the relation lattice: every factor-base place was checked to be killed by h; --subgroup full draws D1 inside the subgroup the factor base generates, and N is its exact order (from the factored h)",
+    "Pohlig-Hellman over 2 prime power(s) of N",
+    "a digit solved by a sub-run counts that run's group_ops (factor base and relations, or rho's set-up and walk) in group_ops_here, the method's total and group_ops_total; the projections and BSGS are counted on the curve",
+    "each index-calculus sub-run starts from the factor base and relations kept so far (the relation-lattice order phase's, then each sub-run's: its homogeneous rows, and its rows with targets for another prime, which are homogeneous modulo the next one), and collects only what its prime still needs",
+    "the factor base and the relation-lattice order phase (14105 group operations) are in group_ops_total, and in the index calculus's group_ops, whose sub-runs used their relations"
+  ],
+  "operation": "hec-run",
+  "pcc": "unverified",
+  "plan": null,
+  "pohlig_hellman": {
+    "bsgs_below": 16777216,
+    "note": "x mod q^e digit by digit in the subgroup of order q; CRT over the prime powers",
+    "subproblems": [
+      {
+        "digit": "8",
+        "digit_index": 0,
+        "exponent": 2,
+        "for": "index_calculus",
+        "group_ops_here": 8,
+        "q": "13",
+        "q_bits": 4,
+        "seconds": 0.000240583,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "12",
+        "digit_index": 1,
+        "exponent": 2,
+        "for": "index_calculus",
+        "group_ops_here": 9,
+        "q": "13",
+        "q_bits": 4,
+        "seconds": 0.000190381,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "583516791",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 3806,
+        "q": "749103413",
+        "q_bits": 30,
+        "seconds": 0.185233518,
+        "solver": "index_calculus",
+        "sub_run": {
+          "factor_base": 212,
+          "group_ops": 3806,
+          "relations": 242,
+          "reused_relations": 236,
+          "seconds": 0.185174713,
+          "status": "complete"
+        }
+      }
+    ]
+  },
+  "rho": null,
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 1.244619422,
+  "seed": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^33 + 3*x^32 + 3*x^31 + 2*x^30 + 4*x^29 + 3*x^28 + x^27 + 2*x^26 + x^25 + 2*x^23 + 2*x^22 + 3*x^21 + 4*x^20 + 2*x^18 + 3*x^17 + 3*x^16 + 2*x^15 + 3*x^14 + 4*x^13 + x^12 + 4*x^10 + 4*x^9 + 3*x^8 + 4*x^7 + 4*x^6 + 3*x^4 + 4*x^3 + 3*x^2 + x + 3 over F_5",
+    "deg_f": 33,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_5",
+    "genus": 16,
+    "h": null,
+    "line_degree": 16,
+    "line_residual_degree": 16,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 5,
+    "plane_quartic": false,
+    "q": "5",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "1f9f6a18e85b529b8c61f0e8cbf9c73468ba9dbefe88810fc4a1f7e2bb13d7f2",
+    "git_commit": "1fda7410929a12f91dcdd5184ad787da4c4e9866",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

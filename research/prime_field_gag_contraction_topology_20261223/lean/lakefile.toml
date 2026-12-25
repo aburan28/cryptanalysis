@@ -1,0 +1,5 @@
+name = "GagContractionTopology"
+defaultTargets = ["GagContractionTopology"]
+
+[[lean_lib]]
+name = "GagContractionTopology"
