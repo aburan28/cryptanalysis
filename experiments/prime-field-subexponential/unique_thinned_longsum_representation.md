@@ -524,21 +524,51 @@ nonzero pivot over every odd prime-order subgroup field. The finite
 fresh-pivot implication is the same as for ordinary point labels;
 the Lean lemma below checks its integer arithmetic version.
 
-Here is a conditional sampling gate for this idea. Suppose a row has
-at most `h` point slots, each old-orbit hit has conditional
-probability at most `A*|O_old|/M`, and each within-row conjugate-pair
-hit has probability at most `B/M`, uniformly after the adaptive
-history and target choice. Before row `j`, `|O_old|<=2h(j-1)`.
-The union bound for `Q` rows is therefore
-`O((A+B)*h^2*Q^2/M)` for an old-orbit hit or a conjugate pair.
-For `A,B,h,Q=p^o(1)` and `M=Theta(p)`, this is `p^(-1+o(1))`.
-Under these explicit marginal hypotheses, conjugate-pair identities
-alone leave fresh orbit columns and cannot close the rows. The next
-test is to derive the one- and conjugate-pair marginals for the
-actual *accepted*, target-conditioned split-divisor distribution,
-especially exceptional classes such as `gH`; the conditional gate
-does not assert them. Ramification and known-log columns also need
-to be removed before choosing pivots. [pcc:unverified]
+Those marginal bounds can be derived for **uniform accepted split
+sampling** at residual degrees `2g+1<=h<=m`, uniformly in the
+residual class. The character/Cauchy count above gives
+`D_h(T)=(1+o(1))*binom(M,h)/N` for every class. For a fixed
+point `P` and `h>=2g+2`, the same estimate on the curve with
+`P` removed gives
+`Pr(P in D | split)=(1+o(1))*h/M`. For distinct fixed
+`P,Q` and `h>=2g+3`, remove both points and apply it to the
+degree-`h-2` residual class to get
+`Pr(P,Q in D | split)=(1+o(1))*h*(h-1)/(M*(M-1))`.
+The estimates are uniform through `m=p^o(1)` because the
+nontrivial-character error is already `o(1)` at degree
+`2g+1` and decreases as the degree grows in this range.
+
+At the two omitted fixed boundary degrees, count projective
+sections instead. Riemann--Roch makes `L(-P)` nonspecial
+for `h=2g+1`, with `h^0(L(-P))=h-g`, so at most
+`O_g(p^(h-g-1))` split sections can contain `P`.
+For `h=2g+1` or `2g+2`, `L(-P-Q)` is nonspecial with
+`h^0(L(-P-Q))=h-g-1`, so at most
+`O_g(p^(h-g-2))` split sections contain both points.
+Since `D_h(T)=Theta_g(p^(h-g))` at these fixed degrees,
+the conditional probabilities are `O_g(1/p)` and
+`O_g(1/p^2)`, respectively. Thus throughout the range,
+uniformly after adaptive choice of the class,
+
+`Pr(P in D | split)=O_g(h/M)`, and
+`Pr(P,Q in D | split)=O_g(h^2/M^2)`.
+
+For a hyperelliptic involution, union over at most `M/2`
+unramified rational conjugate pairs gives probability
+`O_g(h^2/M)` of any internal pair in a fresh row. An old
+set of `U` rational labels occupies at most `2U` points
+after orbit closure, so the old-orbit hit probability is
+`O_g(h*U/M)`. The `O_g(1)` ramification points obey the
+same one-point bound. Across `R` adaptive uniform accepted
+split calls, each with residual degree at most `m`, and
+`U_0` initial labels, the chance of any of these events is
+`O_g((U_0+R*m)*R*m/M)=p^(-1+o(1))` when
+`U_0,R,m=p^o(1)`. Outside this event every residual row
+has a fresh noncancelled orbit pivot, so hyperelliptic
+conjugate-pair identities alone do not close these rows.
+This does not cover residual degrees below `2g+1`, a
+nonuniform accepted-section selector, or additional
+principal-divisor identities. [pcc:unverified]
 
 For **raw uniform-section sampling**, a closed row is rare
 uniformly in the residual class whenever `h>=g+1`. Let its
@@ -3179,7 +3209,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Adaptive fresh-pivot screen outside lower-tail classes at degrees `2g-1,2g` | None | Parseval lower-tail cardinality, basepoint classification, projective evaluation probability, and conditional union bound |
 | Charged raw-section split-and-old-point screen | None | Non-basepoint evaluation kernel at old labels, projective counting, adaptive union bound, and density-cap scaling |
 | Closed-row rank budget and uniform-section full-old-support bound | `CryptoLean.FreshPivot.zero_combination_has_zero_weights` checks the `c=0` integer point-label cancellation implication | General `R-c` rank over the subgroup field, divisor/section uniqueness, Riemann--Roch section lower bound, and adaptive union bound |
-| Hyperelliptic involution-orbit fresh-pivot screen | The same `CryptoLean.FreshPivot.zero_combination_has_zero_weights` applies after integer orbit-column conversion | Formal orbit-column transformation, subgroup-field rank, accepted-split conditional one- and conjugate-pair marginals, and exceptional classes |
+| Hyperelliptic involution-orbit fresh-pivot screen at residual degree at least `2g+1` | The same `CryptoLean.FreshPivot.zero_combination_has_zero_weights` applies after integer orbit-column conversion | Formal orbit-column transformation, subgroup-field rank, Riemann--Roch boundary section counts, and uniform character/Cauchy marginal estimate |
 | Target-blind old-basepoint screen for residual degrees `g<=h<=2g-1` | None | Riemann--Roch basepoint criterion, Picard translation, effective-locus point count, and target-blind union bound |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
