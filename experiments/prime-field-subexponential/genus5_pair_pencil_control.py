@@ -75,8 +75,11 @@ def points():
     found = set()
     for s0 in range(P):
         for s1 in range(P):
-            b = [(-s0 - pow(T[1], k, P) * s1) % P for k in range(3)]
+            b = [(-pow(T[0], k, P) * s0 - pow(T[1], k, P) * s1) % P
+                 for k in range(3)]
             s = (s0, s1) + solve3(a, b)
+            assert all(sum(pow(t, k, P) * z for t, z in zip(T, s)) % P == 0
+                       for k in range(3))
             if all(roots[x] for x in s):
                 for x in itertools.product(*(roots[z] for z in s)):
                     if any(x):
@@ -141,7 +144,7 @@ def run():
             else:
                 counts["planes_with_other_rational_point_counts"] += 1
     source = Path(__file__)
-    return {"study": "genus5-pair-pencil-control-v1.1", "field_prime": P,
+    return {"study": "genus5-pair-pencil-control-v1.2", "field_prime": P,
             "diagonal_parameters": T, "pair_cap": PAIR_CAP,
             "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
             "curve_point_count": len(pts), "counts": counts,
