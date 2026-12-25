@@ -724,6 +724,44 @@ solving that quotient. The trace-moment extraction reduction below
 also applies to this regular reweighted quotient, with slot
 evaluations replacing norm-factor verification. [pcc:unverified]
 
+A **color-coded product system** gives a smaller regular-chart input.
+Randomly permute the `K` completed slots and assign colors
+`1,...,m` cyclically. Each color class then has size `k_j` equal to
+`floor(K/m)` or `ceil(K/m)`. For color `j`, form the single product
+equation
+
+`F_j(s)=prod_(i:color(i)=j) b_i(s)=0`.
+
+All `m` equations hold exactly when at least one zero slot occurs in
+each color. A nonzero target-conditioned section has only `m`
+residual zeros, and the slots are disjoint, so every regular solution
+has exactly one simple zero in one slot of each color and gives a
+verified decomposition. Conditional on such a solution, the
+differential of `F_j` is a nonzero scalar times the evaluation
+differential at its selected point. The same divisor-degree argument
+therefore gives zero projective tangent space: the regular colored
+solution scheme is reduced and its geometric points are rational.
+The product circuit has `O_g(K)` gates and only `m` equations, though
+each equation can have expanded degree as large as `d*ceil(K/m)`.
+[pcc:unverified]
+
+For any fixed unique signed witness of size `m`, its selected slots
+receive distinct colors with probability
+`q_col=m!*(prod_j k_j)/(K)_m=(m!/m^m)*(1+O(m^2/K))`, where
+`(K)_m=K*(K-1)*...*(K-m+1)`. Since `K/m^2` tends to infinity,
+`q_col=exp(-m+O(log m))`. Repeating `ceil(4/q_col)=p^o(1)`
+independent colorings makes the chance that none preserves that
+witness at most `exp(-4)`.
+Thus a solver that handles one colorful system in
+`K^(O(1))*2^(O(m))` total work, with its setup charged, would still
+give a `p^o(1)` inverter after color repetitions and direct
+verification. The condition is **algorithmic**: merely writing
+these compact products does not find their common zero. Expanded
+degrees and component selection may restore the `p^g` search cost:
+the direct Bezout bound is at most `(d*ceil(K/m))^m=p^(g+o(1))`
+under the explicit schedule above.
+[pcc:unverified]
+
 ### Single-map paired-fiber output and trace target
 
 This paired base has constant-probability representation supply under

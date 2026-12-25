@@ -903,6 +903,14 @@ checks rank one versus rank three at one planted point. Constructing
 or solving the growing scheme in `p^{o(1)}` work remains open.
 [pcc:unverified]
 
+Balanced color coding gives a second regular system: one product
+equation per color, `O_g(K)` circuit gates, and `m` equations. A fixed
+unique witness survives a coloring with probability
+`(m!/m^m)*(1+o(1))=p^{-o(1)}`; `p^{o(1)}` trials suffice for constant
+retention probability. The expanded Bezout bound remains
+`p^{g+o(1)}`, and no `p^{o(1)}` solver for either positive or empty
+colored systems is known. [pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A
