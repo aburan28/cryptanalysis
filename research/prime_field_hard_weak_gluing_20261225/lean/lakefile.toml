@@ -1,6 +1,0 @@
-name = "hardWeakGluing"
-version = "0.1.0"
-defaultTargets = ["HardWeakGluing"]
-
-[[lean_lib]]
-name = "HardWeakGluing"

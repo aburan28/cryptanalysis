@@ -32,7 +32,7 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1803Z-prime-hard-weak-gluing-20261225",
+  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
@@ -1068,6 +1068,194 @@
       ],
       "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
       "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.0168,
+      "latest": 2.0168,
+      "latest_derived": {},
+      "metric": "max_c_over_sqrt_p_h1",
+      "points": [
+        {
+          "commit": "272c3c1ccdc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1825Z-prime-character-tensor-rank",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 50B prime-field E(F_p) character/Kloosterman sums (48 curves, 12..18b, Deligne/GOS 2*sqrt(p) & 3*sqrt(p) super-cancellation, F_p* pos control 139..1286 sigma) and m=3 Strassen tensor rank (490 cells, 10..16b, planted AP comm=0 vs E(F_p) R_lb/null=0.901, 192/192 verified W=16 Pollard rho) + 77 Lean 4 theorems",
+          "value": 2.0168
+        }
+      ],
+      "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.9641,
+      "latest": 2.9641,
+      "latest_derived": {},
+      "metric": "max_d_over_sqrt_p",
+      "points": [
+        {
+          "commit": "272c3c1ccdc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1825Z-prime-character-tensor-rank",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 50B prime-field E(F_p) character/Kloosterman sums (48 curves, 12..18b, Deligne/GOS 2*sqrt(p) & 3*sqrt(p) super-cancellation, F_p* pos control 139..1286 sigma) and m=3 Strassen tensor rank (490 cells, 10..16b, planted AP comm=0 vs E(F_p) R_lb/null=0.901, 192/192 verified W=16 Pollard rho) + 77 Lean 4 theorems",
+          "value": 2.9641
+        }
+      ],
+      "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 4.568,
+      "latest": 4.568,
+      "latest_derived": {},
+      "metric": "max_kloosterman_norm",
+      "points": [
+        {
+          "commit": "272c3c1ccdc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1825Z-prime-character-tensor-rank",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 50B prime-field E(F_p) character/Kloosterman sums (48 curves, 12..18b, Deligne/GOS 2*sqrt(p) & 3*sqrt(p) super-cancellation, F_p* pos control 139..1286 sigma) and m=3 Strassen tensor rank (490 cells, 10..16b, planted AP comm=0 vs E(F_p) R_lb/null=0.901, 192/192 verified W=16 Pollard rho) + 77 Lean 4 theorems",
+          "value": 4.568
+        }
+      ],
+      "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 139.41,
+      "latest": 139.41,
+      "latest_derived": {},
+      "metric": "mul_pos_control_min_z",
+      "points": [
+        {
+          "commit": "272c3c1ccdc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1825Z-prime-character-tensor-rank",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 50B prime-field E(F_p) character/Kloosterman sums (48 curves, 12..18b, Deligne/GOS 2*sqrt(p) & 3*sqrt(p) super-cancellation, F_p* pos control 139..1286 sigma) and m=3 Strassen tensor rank (490 cells, 10..16b, planted AP comm=0 vs E(F_p) R_lb/null=0.901, 192/192 verified W=16 Pollard rho) + 77 Lean 4 theorems",
+          "value": 139.41
+        }
+      ],
+      "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "planted_ap_max_comm_rank",
+      "points": [
+        {
+          "commit": "272c3c1ccdc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1825Z-prime-character-tensor-rank",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 50B prime-field E(F_p) character/Kloosterman sums (48 curves, 12..18b, Deligne/GOS 2*sqrt(p) & 3*sqrt(p) super-cancellation, F_p* pos control 139..1286 sigma) and m=3 Strassen tensor rank (490 cells, 10..16b, planted AP comm=0 vs E(F_p) R_lb/null=0.901, 192/192 verified W=16 Pollard rho) + 77 Lean 4 theorems",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 1.627,
+      "latest": 1.627,
+      "latest_derived": {
+        "value_over_reference": 0.214361
+      },
+      "metric": "pollard_rho_18b_s",
+      "points": [
+        {
+          "commit": "272c3c1ccdc8",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.214361
+          },
+          "n": 16,
+          "record": "20261225T1825Z-prime-character-tensor-rank",
+          "reference": 7.59,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 50B prime-field E(F_p) character/Kloosterman sums (48 curves, 12..18b, Deligne/GOS 2*sqrt(p) & 3*sqrt(p) super-cancellation, F_p* pos control 139..1286 sigma) and m=3 Strassen tensor rank (490 cells, 10..16b, planted AP comm=0 vs E(F_p) R_lb/null=0.901, 192/192 verified W=16 Pollard rho) + 77 Lean 4 theorems",
+          "value": 1.627
+        }
+      ],
+      "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 0.9013,
+      "latest": 0.9013,
+      "latest_derived": {},
+      "metric": "strassen_over_null_dense",
+      "points": [
+        {
+          "commit": "272c3c1ccdc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1825Z-prime-character-tensor-rank",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 50B prime-field E(F_p) character/Kloosterman sums (48 curves, 12..18b, Deligne/GOS 2*sqrt(p) & 3*sqrt(p) super-cancellation, F_p* pos control 139..1286 sigma) and m=3 Strassen tensor rank (490 cells, 10..16b, planted AP comm=0 vs E(F_p) R_lb/null=0.901, 192/192 verified W=16 Pollard rho) + 77 Lean 4 theorems",
+          "value": 0.9013
+        }
+      ],
+      "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 25.171,
+      "latest": 25.171,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "272c3c1ccdc8",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1825Z-prime-character-tensor-rank",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 50B prime-field E(F_p) character/Kloosterman sums (48 curves, 12..18b, Deligne/GOS 2*sqrt(p) & 3*sqrt(p) super-cancellation, F_p* pos control 139..1286 sigma) and m=3 Strassen tensor rank (490 cells, 10..16b, planted AP comm=0 vs E(F_p) R_lb/null=0.901, 192/192 verified W=16 Pollard rho) + 77 Lean 4 theorems",
+          "value": 25.171
+        }
+      ],
+      "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
     },
     {
       "better": "lower",
@@ -11361,75 +11549,6 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 1.0,
-      "latest": 1.0,
-      "latest_derived": {},
-      "metric": "coset_conservation_ratio",
-      "points": [
-        {
-          "commit": "afd8cd651217",
-          "date": "2026-12-25",
-          "derived": {},
-          "n": 156800,
-          "record": "20261225T1803Z-prime-hard-weak-gluing-20261225",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 49C scoped negative: 28/28 smooth (2,2) Richelot genus-2 curves (12..18b), 100% weak-factor controls pass (1400/1400 anomalous 1-query DLP, 2800/2800 supersingular MOV DLP), 0 leakage on E_hard (0.000 bits MI, 2800/2800 Tate annihilation, 156800 smooth divisors with 0 conservation violations), E2E glued coset solver 10.62x more fmuls and 9.85x slower than W=16 Pollard rho; 65 Lean 4.34.1 theorems, 0 sorry [pcc:unverified].",
-          "value": 1.0
-        }
-      ],
-      "problem": "prime-field-ecdlp-hard-weak-gluing",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 10.6225,
-      "latest": 10.6225,
-      "latest_derived": {},
-      "metric": "coset_over_rho_fmuls_ratio",
-      "points": [
-        {
-          "commit": "afd8cd651217",
-          "date": "2026-12-25",
-          "derived": {},
-          "n": 224,
-          "record": "20261225T1803Z-prime-hard-weak-gluing-20261225",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 49C scoped negative: 28/28 smooth (2,2) Richelot genus-2 curves (12..18b), 100% weak-factor controls pass (1400/1400 anomalous 1-query DLP, 2800/2800 supersingular MOV DLP), 0 leakage on E_hard (0.000 bits MI, 2800/2800 Tate annihilation, 156800 smooth divisors with 0 conservation violations), E2E glued coset solver 10.62x more fmuls and 9.85x slower than W=16 Pollard rho; 65 Lean 4.34.1 theorems, 0 sorry [pcc:unverified].",
-          "value": 10.6225
-        }
-      ],
-      "problem": "prime-field-ecdlp-hard-weak-gluing",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 5.1859,
-      "latest": 5.1859,
-      "latest_derived": {},
-      "metric": "coset_over_rho_ops_ratio",
-      "points": [
-        {
-          "commit": "afd8cd651217",
-          "date": "2026-12-25",
-          "derived": {},
-          "n": 224,
-          "record": "20261225T1803Z-prime-hard-weak-gluing-20261225",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 49C scoped negative: 28/28 smooth (2,2) Richelot genus-2 curves (12..18b), 100% weak-factor controls pass (1400/1400 anomalous 1-query DLP, 2800/2800 supersingular MOV DLP), 0 leakage on E_hard (0.000 bits MI, 2800/2800 Tate annihilation, 156800 smooth divisors with 0 conservation violations), E2E glued coset solver 10.62x more fmuls and 9.85x slower than W=16 Pollard rho; 65 Lean 4.34.1 theorems, 0 sorry [pcc:unverified].",
-          "value": 5.1859
-        }
-      ],
-      "problem": "prime-field-ecdlp-hard-weak-gluing",
-      "unit": "ratio"
     },
     {
       "better": "lower",
