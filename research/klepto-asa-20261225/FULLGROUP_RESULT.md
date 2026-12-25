@@ -111,3 +111,27 @@ the new module; that line was corrected before the final Clippy run. The
 remaining diagnostics include existing code in `highgenus` and `isogeny`.
 This is a repository-wide gate failure, so the draft PR is not ready for
 review even though these targeted controls pass `[pcc:unverified]`.
+
+## Cross-language map fixture, 2026-12-25T15:48:31Z
+
+The [frozen extension](FULLGROUP_CONTROL.md) was pushed at `5e4b7b76f2`
+before computing its reference digest. The Python reference source was
+committed at `737f3edbf3` and has SHA-256
+`ebd5e6fab68c923b3e75ebe49dfc06742cccdb9343471eb37f9906f809fcee28`.
+It evaluated the three specified edge representatives and 128 hash-derived
+representatives: 131 direct/inverse round-trips, 128 hash counters, zero
+out-of-range rejections. Its ordered little-endian `(r,x,y)` transcript hash
+was `7e5e965faeefe1ca1af4fcb5e1f08a26405bb3c5ae56f6e65ef8ef52a77b3dbf`.
+The Rust test source containing that expected digest was pushed at
+`26b8f53f50` before its first execution; its SHA-256 is
+`1d05c42262e5e08a0f67953c7524410b11e77d9d54fe04e5bf79c3f4d162e9e6`.
+The checkpoint gate passed, the targeted release digest test passed, and
+the complete targeted `klepto_asa` release panel passed `5/5`. The four
+sampler tuples remained unchanged `[pcc:unverified]`.
+
+This is a deterministic differential correctness control between two
+self-authored implementations and a previously vector-checked Python map.
+It narrows implementation-conformance risk on these 131 representatives but
+is neither an exhaustive field proof nor an independent PCC verdict. It
+does not measure the sampler's output distribution, side channels, or a
+signer-level transcript `[pcc:unverified]`.
