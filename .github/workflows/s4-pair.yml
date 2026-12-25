@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   blocks:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     defaults:
       run:
@@ -34,7 +34,7 @@ jobs:
             suite/research/s4_pair_20261213
       - run: ./replay.sh
   implications:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7

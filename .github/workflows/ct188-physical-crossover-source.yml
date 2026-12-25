@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   physical-arm-source-controls:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - name: Check out exact PR head

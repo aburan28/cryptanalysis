@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   seven-kernel:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4

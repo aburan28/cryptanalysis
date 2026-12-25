@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   blocks:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     defaults:
       run:
@@ -35,7 +35,7 @@ jobs:
       - run: python3 -m pip install numpy
       - run: ./replay.sh
   implications:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7

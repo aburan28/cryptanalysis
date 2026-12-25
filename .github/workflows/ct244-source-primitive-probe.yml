@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   pinned-source-only:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 12
     env:
       ARTIFACTS_PULL_SOURCE: remote

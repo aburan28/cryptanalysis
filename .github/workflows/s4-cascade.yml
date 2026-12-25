@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   cascade:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     defaults:
       run:
@@ -73,7 +73,7 @@ jobs:
           diff -u <(git show HEAD:suite/research/s4_cascade_20261213/report.svg) report.svg
           diff -u <(git show HEAD:suite/research/s4_cascade_20261213/regressions.csv) regressions.csv
   implications:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7

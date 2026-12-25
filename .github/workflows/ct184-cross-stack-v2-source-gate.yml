@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   pinned-reader-producer-source:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 8
     steps:
       - name: Checkout tested producer at exact PR head

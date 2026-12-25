@@ -16,7 +16,7 @@ concurrency:
 jobs:
   protocol:
     name: protocol and event path (Python ${{ matrix.python }})
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     services:
       postgres:
         image: postgres:16
