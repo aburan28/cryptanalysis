@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="680" fill="#f8fafc"/>
+<rect x="18" y="14" width="1164" height="58" rx="8" fill="#0f172a"/>
+<text x="36" y="39" fill="#f8fafc" font-size="18" font-weight="bold">CONORMAL-WNU-TORSOR-DESCENT-20261223 — Triple-Obstruction Study Summary</text>
+<text x="36" y="59" fill="#94a3b8" font-size="12">LEAD-EXO-ideas-corpus-algebraic-transforms | IDEA-159 (48 curves, m=3..5) | IDEA-158 (48 curves, 96 WNU cells) | IDEA-010 (1,240 cold solves, 12..20b) | 35 Lean 4 Theorems (0 sorry) [pcc:unverified]</text>
+<rect x="18" y="86" width="376" height="270" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="32" y="110" fill="#0f172a" font-size="14" font-weight="bold">Panel 1: ECDLP-IDEA-159 (Conormal-Polar)</text>
+<text x="32" y="128" fill="#475569" font-size="11">48 ordinary curves (10..18b), m in {3,4,5}</text>
+<text x="32" y="161" fill="#1e293b" font-size="10.5">J_Fit Generic Unit</text>
+<rect x="160" y="148" width="170" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="160" y="148" width="170.0" height="17" rx="3" fill="#2563eb"/>
+<text x="336" y="161" fill="#0f172a" font-size="9.5" font-weight="bold">57,600/57,600</text>
+<text x="32" y="192" fill="#1e293b" font-size="10.5">J_Semaev Unit</text>
+<rect x="160" y="179" width="170" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="160" y="179" width="170.0" height="17" rx="3" fill="#1d4ed8"/>
+<text x="336" y="192" fill="#0f172a" font-size="9.5" font-weight="bold">57,600/57,600</text>
+<text x="32" y="223" fill="#1e293b" font-size="10.5">3-Proj J_pol Unit</text>
+<rect x="160" y="210" width="170" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="160" y="210" width="170.0" height="17" rx="3" fill="#3b82f6"/>
+<text x="336" y="223" fill="#0f172a" font-size="9.5" font-weight="bold">57,600/57,600</text>
+<text x="32" y="254" fill="#1e293b" font-size="10.5">1-Proj Delta != 0</text>
+<rect x="160" y="241" width="170" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="160" y="241" width="170.0" height="17" rx="3" fill="#60a5fa"/>
+<text x="336" y="254" fill="#0f172a" font-size="9.5" font-weight="bold">57,589/57,600</text>
+<text x="32" y="285" fill="#1e293b" font-size="10.5">Ramified Collisions</text>
+<rect x="160" y="272" width="170" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="160" y="272" width="170.0" height="17" rx="3" fill="#dc2626"/>
+<text x="336" y="285" fill="#0f172a" font-size="9.5" font-weight="bold">28,800/28,800</text>
+<text x="32" y="316" fill="#1e293b" font-size="10.5">Planted Toric Ctrl</text>
+<rect x="160" y="303" width="170" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="160" y="303" width="170.0" height="17" rx="3" fill="#16a34a"/>
+<text x="336" y="316" fill="#0f172a" font-size="9.5" font-weight="bold">4,800/4,800</text>
+<text x="32" y="344" fill="#64748b" font-size="10">0 generic Rees atoms; diag density = exact 1/B (B=8,16,32)</text>
+<rect x="412" y="86" width="376" height="270" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="426" y="110" fill="#0f172a" font-size="14" font-weight="bold">Panel 2: ECDLP-IDEA-158 (Kummer WNU)</text>
+<text x="426" y="128" fill="#475569" font-size="11">4-window orientation, branch deletion, WNU search</text>
+<text x="426" y="161" fill="#1e293b" font-size="10.5">4-Win Unique (48c)</text>
+<rect x="548" y="148" width="145" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="548" y="148" width="145.0" height="17" rx="3" fill="#0284c7"/>
+<text x="698" y="161" fill="#0f172a" font-size="9.5" font-weight="bold">24,000/24,000</text>
+<text x="426" y="192" fill="#1e293b" font-size="10.5">7-Atom Add_D Exact</text>
+<rect x="548" y="179" width="145" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="548" y="179" width="145.0" height="17" rx="3" fill="#0369a1"/>
+<text x="698" y="192" fill="#0f172a" font-size="9.5" font-weight="bold">24k/24k + 71.9k rej</text>
+<text x="426" y="223" fill="#1e293b" font-size="10.5">Branch Del Failure</text>
+<rect x="548" y="210" width="145" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="548" y="210" width="145.0" height="17" rx="3" fill="#dc2626"/>
+<text x="698" y="223" fill="#0f172a" font-size="9.5" font-weight="bold">3,158,496/3,158,496</text>
+<text x="426" y="254" fill="#1e293b" font-size="10.5">Planted WNU Ctrl</text>
+<rect x="548" y="241" width="145" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="548" y="241" width="145.0" height="17" rx="3" fill="#16a34a"/>
+<text x="698" y="254" fill="#0f172a" font-size="9.5" font-weight="bold">96/96 found</text>
+<text x="426" y="285" fill="#1e293b" font-size="10.5">Blind 1-Slice WNU</text>
+<rect x="548" y="272" width="145" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="548" y="272" width="142.0" height="17" rx="3" fill="#d97706"/>
+<text x="698" y="285" fill="#0f172a" font-size="9.5" font-weight="bold">94/96 (93 &lt;=1 edge)</text>
+<text x="426" y="316" fill="#1e293b" font-size="10.5">Nondeg Kummer WNU</text>
+<rect x="548" y="303" width="145" height="17" rx="3" fill="#e2e8f0"/>
+<rect x="548" y="303" width="2.0" height="17" rx="3" fill="#991b1b"/>
+<text x="698" y="316" fill="#0f172a" font-size="9.5" font-weight="bold">0/96 (pruned &lt;=7n)</text>
+<text x="426" y="344" fill="#64748b" font-size="10">S_3(u,u,u) = -psi_3(u) != 0 blocks all WNU; 0 affine surv.</text>
+<rect x="806" y="86" width="376" height="270" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="820" y="110" fill="#0f172a" font-size="14" font-weight="bold">Panel 3A: IDEA-010 Coset Drift &amp; Yield</text>
+<text x="820" y="128" fill="#475569" font-size="11">20b Regime I split torsors: defect ~(d-1)/d, yield ~1/d</text>
+<line x1="852" y1="316" x2="1156" y2="316" stroke="#334155" stroke-width="1.2"/>
+<line x1="852" y1="316" x2="852" y2="151" stroke="#334155" stroke-width="1.2"/>
+<line x1="852" y1="316.0" x2="1156" y2="316.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="846" y="319.0" text-anchor="end" fill="#475569" font-size="9.5">0.00</text>
+<line x1="852" y1="274.8" x2="1156" y2="274.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="846" y="277.8" text-anchor="end" fill="#475569" font-size="9.5">0.25</text>
+<line x1="852" y1="233.5" x2="1156" y2="233.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="846" y="236.5" text-anchor="end" fill="#475569" font-size="9.5">0.50</text>
+<line x1="852" y1="192.2" x2="1156" y2="192.2" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="846" y="195.2" text-anchor="end" fill="#475569" font-size="9.5">0.75</text>
+<line x1="852" y1="151.0" x2="1156" y2="151.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="846" y="154.0" text-anchor="end" fill="#475569" font-size="9.5">1.00</text>
+<text x="874.0" y="331" text-anchor="middle" fill="#334155" font-size="10">d=2</text>
+<text x="926.0" y="331" text-anchor="middle" fill="#334155" font-size="10">d=3</text>
+<text x="978.0" y="331" text-anchor="middle" fill="#334155" font-size="10">d=4</text>
+<text x="1030.0" y="331" text-anchor="middle" fill="#334155" font-size="10">d=5</text>
+<text x="1134.0" y="331" text-anchor="middle" fill="#334155" font-size="10">d=7</text>
+<polyline fill="none" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="4,3" points="874.0,233.5 926.0,206.0 978.0,192.2 1030.0,184.0 1134.0,174.6"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.4" points="874.0,236.0 926.0,204.6 978.0,185.7 1030.0,182.3 1134.0,174.1"/>
+<polyline fill="none" stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="4,3" points="874.0,233.5 926.0,261.0 978.0,274.8 1030.0,283.0 1134.0,292.4"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="874.0,232.3 926.0,260.6 978.0,273.3 1030.0,282.8 1134.0,292.4"/>
+<circle cx="874.0" cy="236.0" r="3.8" fill="#dc2626"/>
+<circle cx="926.0" cy="204.6" r="3.8" fill="#dc2626"/>
+<circle cx="978.0" cy="185.7" r="3.8" fill="#dc2626"/>
+<circle cx="1030.0" cy="182.3" r="3.8" fill="#dc2626"/>
+<circle cx="1134.0" cy="174.1" r="3.8" fill="#dc2626"/>
+<circle cx="874.0" cy="232.3" r="3.8" fill="#2563eb"/>
+<circle cx="926.0" cy="260.6" r="3.8" fill="#2563eb"/>
+<circle cx="978.0" cy="273.3" r="3.8" fill="#2563eb"/>
+<circle cx="1030.0" cy="282.8" r="3.8" fill="#2563eb"/>
+<circle cx="1134.0" cy="292.4" r="3.8" fill="#2563eb"/>
+<line x1="825" y1="344" x2="845" y2="344" stroke="#dc2626" stroke-width="2.4"/>
+<text x="850" y="347" fill="#1e293b" font-size="9.5">Defect vs (d-1)/d</text>
+<line x1="975" y1="344" x2="995" y2="344" stroke="#2563eb" stroke-width="2.4"/>
+<text x="1000" y="347" fill="#1e293b" font-size="9.5">Can/Abl Yield vs 1/d</text>
+<rect x="18" y="370" width="770" height="292" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="32" y="394" fill="#0f172a" font-size="14" font-weight="bold">Panel 3B: ECDLP-IDEA-010 Cold ops30 Scaling (12..20 bits, d = 7 Split Torsor vs W = 16 Pollard rho)</text>
+<text x="32" y="412" fill="#475569" font-size="11">1,240/1,240 verified cold solves [x]P == Q; 0 false certs; 1,000/1,000 corrupted certs rejected; Regime II parity = 1.0000x</text>
+<line x1="86" y1="616" x2="758" y2="616" stroke="#334155" stroke-width="1.2"/>
+<line x1="86" y1="616" x2="86" y2="431" stroke="#334155" stroke-width="1.2"/>
+<line x1="86" y1="616.0" x2="758" y2="616.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="78" y="620.0" text-anchor="end" fill="#475569" font-size="10">10^4</text>
+<line x1="86" y1="575.8" x2="758" y2="575.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="78" y="579.8" text-anchor="end" fill="#475569" font-size="10">10^5</text>
+<line x1="86" y1="535.6" x2="758" y2="535.6" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="78" y="539.6" text-anchor="end" fill="#475569" font-size="10">10^6</text>
+<line x1="86" y1="495.3" x2="758" y2="495.3" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="78" y="499.3" text-anchor="end" fill="#475569" font-size="10">10^7</text>
+<line x1="86" y1="455.1" x2="758" y2="455.1" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="78" y="459.1" text-anchor="end" fill="#475569" font-size="10">10^8</text>
+<text x="131.0" y="632" text-anchor="middle" fill="#334155" font-size="10.5">12b</text>
+<text x="276.5" y="632" text-anchor="middle" fill="#334155" font-size="10.5">14b</text>
+<text x="422.0" y="632" text-anchor="middle" fill="#334155" font-size="10.5">16b</text>
+<text x="567.5" y="632" text-anchor="middle" fill="#334155" font-size="10.5">18b</text>
+<text x="713.0" y="632" text-anchor="middle" fill="#334155" font-size="10.5">20b</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="131.0,515.9 276.5,491.8 422.0,478.8 567.5,463.2 713.0,441.7"/>
+<circle cx="131.0" cy="515.9" r="4" fill="#dc2626"/>
+<circle cx="276.5" cy="491.8" r="4" fill="#dc2626"/>
+<circle cx="422.0" cy="478.8" r="4" fill="#dc2626"/>
+<circle cx="567.5" cy="463.2" r="4" fill="#dc2626"/>
+<circle cx="713.0" cy="441.7" r="4" fill="#dc2626"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="131.0,551.2 276.5,530.6 422.0,512.3 567.5,496.0 713.0,477.3"/>
+<circle cx="131.0" cy="551.2" r="4" fill="#d97706"/>
+<circle cx="276.5" cy="530.6" r="4" fill="#d97706"/>
+<circle cx="422.0" cy="512.3" r="4" fill="#d97706"/>
+<circle cx="567.5" cy="496.0" r="4" fill="#d97706"/>
+<circle cx="713.0" cy="477.3" r="4" fill="#d97706"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="131.0,601.0 276.5,584.1 422.0,568.4 567.5,546.7 713.0,530.8"/>
+<circle cx="131.0" cy="601.0" r="4" fill="#2563eb"/>
+<circle cx="276.5" cy="584.1" r="4" fill="#2563eb"/>
+<circle cx="422.0" cy="568.4" r="4" fill="#2563eb"/>
+<circle cx="567.5" cy="546.7" r="4" fill="#2563eb"/>
+<circle cx="713.0" cy="530.8" r="4" fill="#2563eb"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.5" points="131.0,588.3 276.5,584.4 422.0,581.8 567.5,579.2 713.0,575.9"/>
+<circle cx="131.0" cy="588.3" r="4" fill="#16a34a"/>
+<circle cx="276.5" cy="584.4" r="4" fill="#16a34a"/>
+<circle cx="422.0" cy="581.8" r="4" fill="#16a34a"/>
+<circle cx="567.5" cy="579.2" r="4" fill="#16a34a"/>
+<circle cx="713.0" cy="575.9" r="4" fill="#16a34a"/>
+<text x="721.0" y="445.7" fill="#dc2626" font-size="9.5" font-weight="bold">215.2M (2162x)</text>
+<text x="721.0" y="481.3" fill="#d97706" font-size="9.5" font-weight="bold">28.1M (283x)</text>
+<text x="721.0" y="534.8" fill="#2563eb" font-size="9.5" font-weight="bold">1.32M (13.2x)</text>
+<text x="721.0" y="579.9" fill="#16a34a" font-size="9.5" font-weight="bold">99.5k (1.0x)</text>
+<line x1="100" y1="643" x2="118" y2="643" stroke="#dc2626" stroke-width="2.5"/>
+<text x="124" y="646" fill="#1e293b" font-size="10">canonical_deck_orbit_ic (d=7)</text>
+<line x1="360" y1="643" x2="378" y2="643" stroke="#d97706" stroke-width="2.5"/>
+<text x="384" y="646" fill="#1e293b" font-size="10">exhaustive_branch_ic (d=7)</text>
+<line x1="100" y1="657" x2="118" y2="657" stroke="#2563eb" stroke-width="2.5"/>
+<text x="124" y="660" fill="#1e293b" font-size="10">cover_ablated_base_ic</text>
+<line x1="360" y1="657" x2="378" y2="657" stroke="#16a34a" stroke-width="2.5"/>
+<text x="384" y="660" fill="#1e293b" font-size="10">cyclefree_pollard_rho (W=16)</text>
+<rect x="806" y="370" width="376" height="292" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="820" y="394" fill="#0f172a" font-size="14" font-weight="bold">Formalization, Controls &amp; Verdict</text>
+<text x="820" y="418" fill="#475569" font-size="10.5" font-weight="bold">Verdict:</text>
+<text x="932" y="418" fill="#b91c1c" font-size="10.5" font-weight="bold">TRIPLE-OBSTRUCTION-CONFIRMED</text>
+<text x="820" y="438" fill="#475569" font-size="10.5" font-weight="bold">Lean 4 (v4.34.1):</text>
+<text x="932" y="438" fill="#0f172a" font-size="10.5" font-weight="normal">35 theorems, 0 sorry, std axioms only</text>
+<text x="820" y="458" fill="#475569" font-size="10.5" font-weight="bold">  IDEA-159:</text>
+<text x="932" y="458" fill="#334155" font-size="10.5" font-weight="normal">11 thms (stalk dichotomy, dS3=-4y1y2)</text>
+<text x="820" y="478" fill="#475569" font-size="10.5" font-weight="bold">  IDEA-158:</text>
+<text x="932" y="478" fill="#334155" font-size="10.5" font-weight="normal">14 thms (Kummer shift, -psi3 WNU block)</text>
+<text x="820" y="498" fill="#475569" font-size="10.5" font-weight="bold">  IDEA-010:</text>
+<text x="932" y="498" fill="#334155" font-size="10.5" font-weight="normal">10 thms (orbit law, [d] bijection, coset)</text>
+<text x="820" y="518" fill="#475569" font-size="10.5" font-weight="bold">Otto Audit:</text>
+<text x="932" y="518" fill="#15803d" font-size="10.5" font-weight="normal">13 entries, audit --reverify exit 0</text>
+<text x="820" y="538" fill="#475569" font-size="10.5" font-weight="bold">Benchrec:</text>
+<text x="932" y="538" fill="#15803d" font-size="10.5" font-weight="normal">clean tree (a387d176d7), 32.13s wall</text>
+<text x="820" y="558" fill="#475569" font-size="10.5" font-weight="bold">Regime II Parity:</text>
+<text x="932" y="558" fill="#0f172a" font-size="10.5" font-weight="normal">10/10 cells 1.0000x yield (fiber=1)</text>
+<text x="820" y="578" fill="#475569" font-size="10.5" font-weight="bold">20b Pooled Ratios:</text>
+<text x="932" y="578" fill="#0f172a" font-size="10.5" font-weight="normal">Abl 13.21x | Exh 109.8x | Can 450.6x</text>
+<text x="820" y="598" fill="#475569" font-size="10.5" font-weight="bold">20b d=7 Ratio:</text>
+<text x="932" y="598" fill="#b91c1c" font-size="10.5" font-weight="bold">Canonical/Rho = 2,162.29x ops30</text>
+<text x="820" y="618" fill="#475569" font-size="10.5" font-weight="bold">20b Wall Time:</text>
+<text x="932" y="618" fill="#334155" font-size="10.5" font-weight="normal">Rho 0.44 ms vs Can 840.8 ms (1907x)</text>
+<text x="820" y="638" fill="#475569" font-size="10.5" font-weight="bold">Tagging:</text>
+<text x="932" y="638" fill="#64748b" font-size="10.5" font-weight="normal">All empirical numbers [pcc:unverified]</text>
+</svg>
