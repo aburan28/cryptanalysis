@@ -1,0 +1,174 @@
+{
+  "study_id": "EXP-BIN-KOBLITZ-VOLCANO-FLOOR-001",
+  "lead_id": "LEAD-STR-koblitz-volcano-descendants",
+  "transfers_to_prime_field_fp": false,
+  "verdict": "CLOSED_OBSTRUCTED_VOLCANO_FLOOR",
+  "falsifier_triggered": false,
+  "panel1_wall_seconds": 31.871,
+  "panel2_wall_seconds": 3.472,
+  "total_wall_seconds": 35.343,
+  "panel1_total_solves_verified": 211464,
+  "panel1_total_solves_requested": 211464,
+  "panel1_max_aa_abs_dev": 0.007144,
+  "panel1_all_aa_pass": true,
+  "panel1_exact_solve_rate": 1.000000,
+  "panel1_max_level_neg_rho_dev": 0.011541,
+  "panel1_all_tost_29_37_51_pass": true,
+  "panel1_m51_tau_speedup": 7.5285,
+  "panel2_map_verify_rate": 1.000000,
+  "panel2_map_checks_passed": 7616,
+  "panel2_map_checks_total": 7616,
+  "panel2_k163_floor_vs_crater_tau_cost_ratio": 11.8333,
+  "panel2_k283_floor_vs_crater_tau_cost_ratio": 14.7442,
+  "panel1_curves": [
+    {
+      "m": 29,
+      "r": 16067,
+      "n_order": 536830604,
+      "cofactor": 33412,
+      "conductor_v": 8641,
+      "levels": [
+        {"label":"L0_crater","conductor_f":1,"b_hex":"1","has_tau":true,"min_nonint_endo_deg":2},
+        {"label":"L1_floor","conductor_f":8641,"b_hex":"1b50c326","has_tau":false,"min_nonint_endo_deg":130667042}
+      ],
+      "aa": {"solves_per_stream":16384,"mean_a1":125.18,"mean_a2":125.64,"ratio":0.996352,"abs_dev":0.003648,"log2_diff":-0.005273,"ci99_log2_lo":-0.024867,"ci99_log2_hi":0.014322,"pass_ratio_1p5pct":true,"pass_ci99_0p15bit":true},
+      "level_rho": [
+        {"label":"L0_crater","solves_verified":4096,"solves_requested":4096,"mean_steps":126.84,"sd_steps":60.27,"se_steps":0.94,"median_steps":120.0,"escape_rate":0.016278},
+        {"label":"L1_floor","solves_verified":4096,"solves_requested":4096,"mean_steps":125.38,"sd_steps":59.00,"se_steps":0.92,"median_steps":118.0,"escape_rate":0.016191}
+      ],
+      "crater_tau_rho": {"solves_verified":4096,"solves_requested":4096,"mean_steps":21.49,"sd_steps":10.43,"se_steps":0.16,"median_steps":20.0,"speedup_vs_neg":5.9028,"speedup_vs_unquot":8.3478,"theoretical_sqrt_m":5.3852},
+      "kruskal_wallis": {"H":0.9485,"p":0.3301},
+      "tost_3pct": [
+        {"label":"L1_floor","ratio_vs_crater":0.988459,"log2_diff_bits":-0.016747,"p_tost_3pct":0.036953,"pass_tost_3pct":true}
+      ],
+      "dp_samples": [
+      ],
+      "ic_yields": [
+        {"label":"L0_crater","fb_dim":11,"fb_size":1016,"tau_orbit_fb_size":968,"probes":2048,"m2_hits":3,"m3_hits":3,"m2_rate":0.00146,"m3_rate":0.00146},
+        {"label":"L1_floor","fb_dim":11,"fb_size":1045,"tau_orbit_fb_size":1045,"probes":2048,"m2_hits":8,"m3_hits":7,"m2_rate":0.00391,"m3_rate":0.00342}
+      ]
+    },
+    {
+      "m": 37,
+      "r": 230603167,
+      "n_order": 137439487532,
+      "cofactor": 596,
+      "conductor_v": 194399,
+      "levels": [
+        {"label":"L0_crater","conductor_f":1,"b_hex":"1","has_tau":true,"min_nonint_endo_deg":2},
+        {"label":"L1a_f73","conductor_f":73,"b_hex":"1daf0d106a","has_tau":false,"min_nonint_endo_deg":9326},
+        {"label":"L1b_f2663","conductor_f":2663,"b_hex":"ea9669ddb","has_tau":false,"min_nonint_endo_deg":12410246},
+        {"label":"L2_floor","conductor_f":194399,"b_hex":"a3de6c12a","has_tau":false,"min_nonint_endo_deg":66134199602}
+      ],
+      "aa": {"solves_per_stream":8192,"mean_a1":13838.52,"mean_a2":13921.70,"ratio":0.994025,"abs_dev":0.005975,"log2_diff":-0.008645,"ci99_log2_lo":-0.038769,"ci99_log2_hi":0.021478,"pass_ratio_1p5pct":true,"pass_ci99_0p15bit":true},
+      "level_rho": [
+        {"label":"L0_crater","solves_verified":4096,"solves_requested":4096,"mean_steps":13987.57,"sd_steps":7110.46,"se_steps":111.10,"median_steps":13207.0,"escape_rate":0.015636},
+        {"label":"L1a_f73","solves_verified":4096,"solves_requested":4096,"mean_steps":14061.69,"sd_steps":7269.64,"se_steps":113.59,"median_steps":13081.0,"escape_rate":0.015643},
+        {"label":"L1b_f2663","solves_verified":4096,"solves_requested":4096,"mean_steps":13940.31,"sd_steps":7124.57,"se_steps":111.32,"median_steps":13093.0,"escape_rate":0.015605},
+        {"label":"L2_floor","solves_verified":4096,"solves_requested":4096,"mean_steps":13880.52,"sd_steps":7166.11,"se_steps":111.97,"median_steps":13025.0,"escape_rate":0.015640}
+      ],
+      "crater_tau_rho": {"solves_verified":2048,"solves_requested":2048,"mean_steps":2200.94,"sd_steps":1133.71,"se_steps":25.05,"median_steps":2043.5,"speedup_vs_neg":6.3553,"speedup_vs_unquot":8.9877,"theoretical_sqrt_m":6.0828},
+      "kruskal_wallis": {"H":1.3379,"p":0.7202},
+      "tost_3pct": [
+        {"label":"L1a_f73","ratio_vs_crater":1.005299,"log2_diff_bits":0.007624,"p_tost_3pct":0.015044,"pass_tost_3pct":true},
+        {"label":"L1b_f2663","ratio_vs_crater":0.996621,"log2_diff_bits":-0.004883,"p_tost_3pct":0.008856,"pass_tost_3pct":true},
+        {"label":"L2_floor","ratio_vs_crater":0.992347,"log2_diff_bits":-0.011084,"p_tost_3pct":0.023341,"pass_tost_3pct":true}
+      ],
+      "dp_samples": [
+      ],
+      "ic_yields": [
+        {"label":"L0_crater","fb_dim":13,"fb_size":4095,"tau_orbit_fb_size":4035,"probes":2048,"m2_hits":1,"m3_hits":0,"m2_rate":0.00049,"m3_rate":0.00000},
+        {"label":"L1a_f73","fb_dim":13,"fb_size":4022,"tau_orbit_fb_size":4022,"probes":2048,"m2_hits":0,"m3_hits":0,"m2_rate":0.00000,"m3_rate":0.00000},
+        {"label":"L1b_f2663","fb_dim":13,"fb_size":4077,"tau_orbit_fb_size":4077,"probes":2048,"m2_hits":0,"m3_hits":0,"m2_rate":0.00000,"m3_rate":0.00000},
+        {"label":"L2_floor","fb_dim":13,"fb_size":4154,"tau_orbit_fb_size":4154,"probes":2048,"m2_hits":0,"m3_hits":0,"m2_rate":0.00000,"m3_rate":0.00000}
+      ]
+    },
+    {
+      "m": 41,
+      "r": 549756390943,
+      "n_order": 2199025563772,
+      "cofactor": 4,
+      "conductor_v": 703889,
+      "levels": [
+        {"label":"L0_crater","conductor_f":1,"b_hex":"1","has_tau":true,"min_nonint_endo_deg":2},
+        {"label":"L1a_f409","conductor_f":409,"b_hex":"1bf9ef10863","has_tau":false,"min_nonint_endo_deg":292742},
+        {"label":"L1b_f1721","conductor_f":1721,"b_hex":"1eeac284f5b","has_tau":false,"min_nonint_endo_deg":5183222},
+        {"label":"L2_floor","conductor_f":703889,"b_hex":"15e4e20b4db","has_tau":false,"min_nonint_endo_deg":867054517562}
+      ],
+      "aa": {"solves_per_stream":32783,"mean_a1":1001.72,"mean_a2":1008.93,"ratio":0.992856,"abs_dev":0.007144,"log2_diff":-0.010343,"ci99_log2_lo":-0.039410,"ci99_log2_hi":0.018723,"pass_ratio_1p5pct":true,"pass_ci99_0p15bit":true},
+      "level_rho": [
+        {"label":"L0_crater","solves_verified":32,"solves_requested":32,"mean_steps":610464.22,"sd_steps":399551.89,"se_steps":70631.46,"median_steps":613077.5,"escape_rate":0.015574},
+        {"label":"L1a_f409","solves_verified":32,"solves_requested":32,"mean_steps":658147.75,"sd_steps":390402.95,"se_steps":69014.14,"median_steps":549302.5,"escape_rate":0.015604},
+        {"label":"L1b_f1721","solves_verified":32,"solves_requested":32,"mean_steps":706416.12,"sd_steps":347905.32,"se_steps":61501.55,"median_steps":718331.0,"escape_rate":0.015513},
+        {"label":"L2_floor","solves_verified":32,"solves_requested":32,"mean_steps":584819.12,"sd_steps":319663.76,"se_steps":56509.10,"median_steps":543974.5,"escape_rate":0.015555}
+      ],
+      "crater_tau_rho": {"solves_verified":64,"solves_requested":64,"mean_steps":108597.38,"sd_steps":60065.93,"se_steps":7508.24,"median_steps":100216.5,"speedup_vs_neg":5.6214,"speedup_vs_unquot":7.9498,"theoretical_sqrt_m":6.4031},
+      "kruskal_wallis": {"H":9.5440,"p":0.0229},
+      "tost_3pct": [
+        {"label":"L1a_f409","ratio_vs_crater":0.986594,"log2_diff_bits":-0.019471,"p_tost_3pct":0.015855,"pass_tost_3pct":true},
+        {"label":"L1b_f1721","ratio_vs_crater":1.005855,"log2_diff_bits":0.008422,"p_tost_3pct":0.001137,"pass_tost_3pct":true},
+        {"label":"L2_floor","ratio_vs_crater":0.986234,"log2_diff_bits":-0.019998,"p_tost_3pct":0.017842,"pass_tost_3pct":true}
+      ],
+      "dp_samples": [
+        {"label":"L0_crater","total_steps":33554432,"dp_count":32385,"mean_interval":1013.72,"sd_interval":1013.22,"ratio_vs_crater":1.000000,"ks_vs_crater":0.00000},
+        {"label":"L1a_f409","total_steps":33554432,"dp_count":32843,"mean_interval":1000.13,"sd_interval":1000.40,"ratio_vs_crater":0.986594,"ks_vs_crater":0.00907},
+        {"label":"L1b_f1721","total_steps":33554432,"dp_count":32128,"mean_interval":1019.66,"sd_interval":1017.87,"ratio_vs_crater":1.005855,"ks_vs_crater":0.00993},
+        {"label":"L2_floor","total_steps":33554432,"dp_count":32870,"mean_interval":999.77,"sd_interval":1002.11,"ratio_vs_crater":0.986234,"ks_vs_crater":0.00830}
+      ],
+      "ic_yields": [
+        {"label":"L0_crater","fb_dim":14,"fb_size":8111,"tau_orbit_fb_size":8019,"probes":2048,"m2_hits":0,"m3_hits":0,"m2_rate":0.00000,"m3_rate":0.00000},
+        {"label":"L1a_f409","fb_dim":14,"fb_size":8164,"tau_orbit_fb_size":8164,"probes":2048,"m2_hits":0,"m3_hits":0,"m2_rate":0.00000,"m3_rate":0.00000},
+        {"label":"L1b_f1721","fb_dim":14,"fb_size":8179,"tau_orbit_fb_size":8179,"probes":2048,"m2_hits":0,"m3_hits":0,"m2_rate":0.00000,"m3_rate":0.00000},
+        {"label":"L2_floor","fb_dim":14,"fb_size":8246,"tau_orbit_fb_size":8246,"probes":2048,"m2_hits":0,"m3_hits":0,"m2_rate":0.00000,"m3_rate":0.00000}
+      ]
+    },
+    {
+      "m": 51,
+      "r": 17192986687,
+      "n_order": 2251799852369764,
+      "cofactor": 130972,
+      "conductor_v": 32756041,
+      "levels": [
+        {"label":"L0_crater","conductor_f":1,"b_hex":"1","has_tau":true,"min_nonint_endo_deg":2},
+        {"label":"L1a_f271","conductor_f":271,"b_hex":"4524f06da5ea9","has_tau":false,"min_nonint_endo_deg":128522},
+        {"label":"L1b_f120871","conductor_f":120871,"b_hex":"70b9a218627","has_tau":false,"min_nonint_endo_deg":25567147622},
+        {"label":"L2_floor","conductor_f":32756041,"b_hex":"694b9ec34fcf5","has_tau":false,"min_nonint_endo_deg":1877676888488942}
+      ],
+      "aa": {"solves_per_stream":32725,"mean_a1":1005.80,"mean_a2":1006.20,"ratio":0.999603,"abs_dev":0.000397,"log2_diff":-0.000573,"ci99_log2_lo":-0.029652,"ci99_log2_hi":0.028507,"pass_ratio_1p5pct":true,"pass_ci99_0p15bit":true},
+      "level_rho": [
+        {"label":"L0_crater","solves_verified":64,"solves_requested":64,"mean_steps":121492.61,"sd_steps":63598.96,"se_steps":7949.87,"median_steps":112867.0,"escape_rate":0.015482},
+        {"label":"L1a_f271","solves_verified":64,"solves_requested":64,"mean_steps":124097.77,"sd_steps":67264.52,"se_steps":8408.06,"median_steps":127974.5,"escape_rate":0.015567},
+        {"label":"L1b_f120871","solves_verified":64,"solves_requested":64,"mean_steps":120826.70,"sd_steps":60017.97,"se_steps":7502.25,"median_steps":110145.5,"escape_rate":0.015472},
+        {"label":"L2_floor","solves_verified":64,"solves_requested":64,"mean_steps":114817.77,"sd_steps":58003.18,"se_steps":7250.40,"median_steps":112964.0,"escape_rate":0.015597}
+      ],
+      "crater_tau_rho": {"solves_verified":128,"solves_requested":128,"mean_steps":16137.61,"sd_steps":8124.11,"se_steps":718.08,"median_steps":16120.5,"speedup_vs_neg":7.5285,"speedup_vs_unquot":10.6470,"theoretical_sqrt_m":7.1414},
+      "kruskal_wallis": {"H":0.9697,"p":0.8086},
+      "tost_3pct": [
+        {"label":"L1a_f271","ratio_vs_crater":0.990379,"log2_diff_bits":-0.013948,"p_tost_3pct":0.030948,"pass_tost_3pct":true},
+        {"label":"L1b_f120871","ratio_vs_crater":0.991539,"log2_diff_bits":-0.012258,"p_tost_3pct":0.024837,"pass_tost_3pct":true},
+        {"label":"L2_floor","ratio_vs_crater":0.997491,"log2_diff_bits":-0.003624,"p_tost_3pct":0.006499,"pass_tost_3pct":true}
+      ],
+      "dp_samples": [
+        {"label":"L0_crater","total_steps":33554432,"dp_count":16136,"mean_interval":999.34,"sd_interval":992.37,"ratio_vs_crater":1.000000,"ks_vs_crater":0.00000},
+        {"label":"L1a_f271","total_steps":33554432,"dp_count":16280,"mean_interval":989.73,"sd_interval":981.04,"ratio_vs_crater":0.990379,"ks_vs_crater":0.00674},
+        {"label":"L1b_f120871","total_steps":33554432,"dp_count":16338,"mean_interval":990.89,"sd_interval":992.30,"ratio_vs_crater":0.991539,"ks_vs_crater":0.01036},
+        {"label":"L2_floor","total_steps":33554432,"dp_count":16205,"mean_interval":996.83,"sd_interval":999.25,"ratio_vs_crater":0.997491,"ks_vs_crater":0.00784}
+      ],
+      "ic_yields": [
+        {"label":"L0_crater","fb_dim":15,"fb_size":16502,"tau_orbit_fb_size":16345,"probes":2048,"m2_hits":0,"m3_hits":0,"m2_rate":0.00000,"m3_rate":0.00000},
+        {"label":"L1a_f271","fb_dim":15,"fb_size":16487,"tau_orbit_fb_size":16487,"probes":2048,"m2_hits":0,"m3_hits":0,"m2_rate":0.00000,"m3_rate":0.00000},
+        {"label":"L1b_f120871","fb_dim":15,"fb_size":16653,"tau_orbit_fb_size":16653,"probes":2048,"m2_hits":0,"m3_hits":0,"m2_rate":0.00000,"m3_rate":0.00000},
+        {"label":"L2_floor","fb_dim":15,"fb_size":16328,"tau_orbit_fb_size":16328,"probes":2048,"m2_hits":0,"m3_hits":0,"m2_rate":0.00000,"m3_rate":0.00000}
+      ]
+    }
+  ],
+  "panel2_maps_summary": [
+    {"curve":"K37_ell73","m":37,"ell":73,"deg":36,"ord_x":9,"b_floor_hex":"1daf0d106a","h_fwd_sha256":"1353bf0f2a7488156c80da6235487083f2ffee72d1ffad95f4f4df987e23f0bb","h_dual_sha256":"3a794de999fc05e8a9295e6b4073f8942360c2a05bfaa85b64f433fc1f7da400","min_nonint_endo_deg":"9326","all_verified":true},
+    {"curve":"K41_ell409","m":41,"ell":409,"deg":204,"ord_x":204,"b_floor_hex":"1bf9ef10863","h_fwd_sha256":"e1828dc23c8c28d7a9f287be4d6aaf4b34e658eeef161aaf7ad2cbea9b53ab43","h_dual_sha256":"13fbffc39bbd0b9e46217f413964b7f2778c7e468625444e1df63dacd78fb936","min_nonint_endo_deg":"292742","all_verified":true},
+    {"curve":"K51_L0_L1a_ell271","m":51,"ell":271,"deg":135,"ord_x":45,"b_floor_hex":"4524f06da5ea9","h_fwd_sha256":"880a1cf378690c24d1c48ec7ed5aa3f81c431bc887219cba0a182e24d3070e64","h_dual_sha256":"4141c57877c12d6be801a1995cff7ef4c693a6348d1762f164370351041957e6","min_nonint_endo_deg":"128522","all_verified":true},
+    {"curve":"K51_L1b_L2_ell271","m":51,"ell":271,"deg":135,"ord_x":45,"b_floor_hex":"694b9ec34fcf5","h_fwd_sha256":"c9e4340995eae01916691bf9540dbcc853434326c0c895378af7b69412ebbcfd","h_dual_sha256":"c8505d4e9f264436606619c851039e203fb1309d1580aa61bb56c48bee27d4f0","min_nonint_endo_deg":"128522","all_verified":true},
+    {"curve":"ECC2K-130","m":131,"ell":263,"deg":131,"ord_x":1,"b_floor_hex":"4901868d3d3ffba413e1c8e2c6fd8f659","h_fwd_sha256":"8044c9c3112c550d5859a254c0c984b00d38d3dcb8dee60ea2f4f5e99a06f7d1","h_dual_sha256":"bbbae653d8dcadb95f3e71edcfa2aa9fccda399c7d0d2ef321e0bf10a3d45c05","min_nonint_endo_deg":"121046","all_verified":true},
+    {"curve":"K-163","m":163,"ell":45641,"deg":22820,"ord_x":20,"b_floor_hex":"124e8ebac71321580edd2896732a691095ee5379a","h_fwd_sha256":"e121f8775586b2352eb28f2bcdaf8ebda52eab9c045468189bacd5f8cae1cf88","h_dual_sha256":"4433f06441cc100aeee664de9224a4d68e68e56511cd0502035b9bb73a985f60","min_nonint_endo_deg":"3645426542","all_verified":true},
+    {"curve":"K-283","m":283,"ell":1697,"deg":848,"ord_x":848,"b_floor_hex":"308b8eebf8946da50ea1afac810ef0a98053ac3c28171ee2e52452995e4347fd655ee8c","h_fwd_sha256":"491c971e00e3fb22d8715d06196f1116c8ce03ab3c84b38fd8ced1e49a080f20","h_dual_sha256":"6e88bfa4030e7fc7e844b7d7357ddefda437d5c6a3f0d9cb1772968a8b47672a","min_nonint_endo_deg":"5039666","all_verified":true}
+  ]
+}

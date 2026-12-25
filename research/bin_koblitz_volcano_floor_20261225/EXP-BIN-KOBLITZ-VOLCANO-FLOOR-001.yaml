@@ -1,5 +1,9 @@
 # Experiment Spec: BIN-KOBLITZ-VOLCANO-FLOOR-20261225
 # Resolving LEAD-STR-koblitz-volcano-descendants (GOAL-ENDO-001, problems/koblitz-vertical-isogeny-maps-not-persisted.md, problems/m51-deep-volcano-levels-not-constructed.md)
+# Implementation Commit: 4a23f3c7f8
+# Otto Audit Status: accept (score 7616, 4 entries, head sha256:3fff7dc9b278305f12e02dc69565eb9b960efbfb482e5a560e88a5997e358f73) [pcc:unverified]
+# Lean 4 Verification: 65 theorems (0 sorry) in research/bin_koblitz_volcano_floor_20261225/lean/BinKoblitzVolcanoFloor.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED_VOLCANO_FLOOR (falsifier_triggered=false, transfers_to_prime_field_fp=false, Panel 1 4/4 AA<=0.71% 10/10 TOST +-3% pass 211464/211464 exact m51_tau=7.53x, Panel 2 7616/7616 checks across 7 persisted maps incl K-163 ell=45641 11.83x & K-283 ell=1697 14.74x, benchrec 35.383s commit_dirty=false) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-BIN-KOBLITZ-VOLCANO-FLOOR-001
 version: 1
@@ -64,7 +68,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/bin-koblitz-volcano-floor-20261225
-  commit: 90d8b167a924f603b2b17d2a37f824577b21ae92
+  commit: 4a23f3c7f854a1ac5552f20005a0fad495e89d32
   frozen:
     - path: research/bin_koblitz_volcano_floor_20261225/PROTOCOL.md
       sha256: e8212b57f025cb6ed413e12cb655df003ed23bc3abcfecdde7d34e6d82e93629
