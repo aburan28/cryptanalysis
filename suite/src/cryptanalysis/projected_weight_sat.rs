@@ -474,6 +474,10 @@ mod tests {
     use crate::cryptanalysis::koblitz_index_calculus::points_with_x;
     use crate::cryptanalysis::sat::SolveResult;
 
+    fn allocate_field(solver: &mut Solver) -> u32 {
+        *solver.add_vars(DEGREE).start()
+    }
+
     fn fix_field(solver: &mut Solver, first: u32, value: &F2mElement) {
         let bits = value.to_biguint();
         for i in 0..DEGREE {
