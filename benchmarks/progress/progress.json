@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1728Z-bin-oakley-quintic-n5",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -2095,6 +2095,167 @@
       ],
       "problem": "ecdlp:zhang-table-denominators",
       "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": -3.3196,
+      "latest": -3.3196,
+      "latest_derived": {},
+      "metric": "best_direct_vs_ghs_m0",
+      "points": [
+        {
+          "commit": "ccbcee705f48",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1728Z-bin-oakley-quintic-n5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-ICB-oakley-quintic-tower closed_dominated_by_ghs_genus16: 16x char-2 Frobenius-square S6 reduction (D=2^20->2^16, 5/5 msolve agreement, 0/83521 EXP-OAKLEY-2c0552 disagreements) gives K5=2^41.92b sparse-FGLM, still losing to GHS genus-16 on Oakley G3 & G4 across M0 (-3.32b), M1 (-21.55b), M2 (-3.76b); live SAT 28/28 verified (0 false-SAT, crossover p*=10.48); 38 zero-sorry Lean 4 theorems; transfers_to_prime_field_fp=false [pcc:unverified].",
+          "value": -3.3196
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "higher",
+      "first": -21.546,
+      "latest": -21.546,
+      "latest_derived": {},
+      "metric": "best_direct_vs_ghs_m1",
+      "points": [
+        {
+          "commit": "ccbcee705f48",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1728Z-bin-oakley-quintic-n5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-ICB-oakley-quintic-tower closed_dominated_by_ghs_genus16: 16x char-2 Frobenius-square S6 reduction (D=2^20->2^16, 5/5 msolve agreement, 0/83521 EXP-OAKLEY-2c0552 disagreements) gives K5=2^41.92b sparse-FGLM, still losing to GHS genus-16 on Oakley G3 & G4 across M0 (-3.32b), M1 (-21.55b), M2 (-3.76b); live SAT 28/28 verified (0 false-SAT, crossover p*=10.48); 38 zero-sorry Lean 4 theorems; transfers_to_prime_field_fp=false [pcc:unverified].",
+          "value": -21.546
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "higher",
+      "first": -3.7637,
+      "latest": -3.7637,
+      "latest_derived": {},
+      "metric": "best_direct_vs_ghs_m2",
+      "points": [
+        {
+          "commit": "ccbcee705f48",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1728Z-bin-oakley-quintic-n5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-ICB-oakley-quintic-tower closed_dominated_by_ghs_genus16: 16x char-2 Frobenius-square S6 reduction (D=2^20->2^16, 5/5 msolve agreement, 0/83521 EXP-OAKLEY-2c0552 disagreements) gives K5=2^41.92b sparse-FGLM, still losing to GHS genus-16 on Oakley G3 & G4 across M0 (-3.32b), M1 (-21.55b), M2 (-3.76b); live SAT 28/28 verified (0 false-SAT, crossover p*=10.48); 38 zero-sorry Lean 4 theorems; transfers_to_prime_field_fp=false [pcc:unverified].",
+          "value": -3.7637
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "higher",
+      "first": 7.572,
+      "latest": 7.572,
+      "latest_derived": {},
+      "metric": "best_direct_vs_rho_m0",
+      "points": [
+        {
+          "commit": "ccbcee705f48",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1728Z-bin-oakley-quintic-n5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-ICB-oakley-quintic-tower closed_dominated_by_ghs_genus16: 16x char-2 Frobenius-square S6 reduction (D=2^20->2^16, 5/5 msolve agreement, 0/83521 EXP-OAKLEY-2c0552 disagreements) gives K5=2^41.92b sparse-FGLM, still losing to GHS genus-16 on Oakley G3 & G4 across M0 (-3.32b), M1 (-21.55b), M2 (-3.76b); live SAT 28/28 verified (0 false-SAT, crossover p*=10.48); 38 zero-sorry Lean 4 theorems; transfers_to_prime_field_fp=false [pcc:unverified].",
+          "value": 7.572
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "lower",
+      "first": 41.9228,
+      "latest": 41.9228,
+      "latest_derived": {},
+      "metric": "k5_frob_sparse_rho",
+      "points": [
+        {
+          "commit": "ccbcee705f48",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1728Z-bin-oakley-quintic-n5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-ICB-oakley-quintic-tower closed_dominated_by_ghs_genus16: 16x char-2 Frobenius-square S6 reduction (D=2^20->2^16, 5/5 msolve agreement, 0/83521 EXP-OAKLEY-2c0552 disagreements) gives K5=2^41.92b sparse-FGLM, still losing to GHS genus-16 on Oakley G3 & G4 across M0 (-3.32b), M1 (-21.55b), M2 (-3.76b); live SAT 28/28 verified (0 false-SAT, crossover p*=10.48); 38 zero-sorry Lean 4 theorems; transfers_to_prime_field_fp=false [pcc:unverified].",
+          "value": 41.9228
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "lower",
+      "first": 56.8845,
+      "latest": 56.8845,
+      "latest_derived": {},
+      "metric": "k5_unred_dense_rho",
+      "points": [
+        {
+          "commit": "ccbcee705f48",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1728Z-bin-oakley-quintic-n5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-ICB-oakley-quintic-tower closed_dominated_by_ghs_genus16: 16x char-2 Frobenius-square S6 reduction (D=2^20->2^16, 5/5 msolve agreement, 0/83521 EXP-OAKLEY-2c0552 disagreements) gives K5=2^41.92b sparse-FGLM, still losing to GHS genus-16 on Oakley G3 & G4 across M0 (-3.32b), M1 (-21.55b), M2 (-3.76b); live SAT 28/28 verified (0 false-SAT, crossover p*=10.48); 38 zero-sorry Lean 4 theorems; transfers_to_prime_field_fp=false [pcc:unverified].",
+          "value": 56.8845
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "sat_witness_accuracy",
+      "points": [
+        {
+          "commit": "ccbcee705f48",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 28,
+          "record": "20261225T1728Z-bin-oakley-quintic-n5",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "LEAD-ICB-oakley-quintic-tower closed_dominated_by_ghs_genus16: 16x char-2 Frobenius-square S6 reduction (D=2^20->2^16, 5/5 msolve agreement, 0/83521 EXP-OAKLEY-2c0552 disagreements) gives K5=2^41.92b sparse-FGLM, still losing to GHS genus-16 on Oakley G3 & G4 across M0 (-3.32b), M1 (-21.55b), M2 (-3.76b); live SAT 28/28 verified (0 false-SAT, crossover p*=10.48); 38 zero-sorry Lean 4 theorems; transfers_to_prime_field_fp=false [pcc:unverified].",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp",
+      "unit": "ratio"
     },
     {
       "better": "higher",
