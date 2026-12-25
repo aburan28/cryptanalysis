@@ -39,3 +39,9 @@ arbitrary-target discrete logs. The coordinate identities can be checked
 after choosing the tuple and are not themselves a provenance test. This is
 a fixed deterministic control, not a population benchmark or an independent
 signed PCC verification `[pcc:unverified]`.
+
+The required release `ca-icx` build also passed. Strict repository Clippy
+(`cargo clippy --release --lib --bin ca-icx --test icx -- -D warnings`)
+exited 101 on 31 diagnostics outside the new tuple module, including
+existing `highgenus`, `isogeny`, and CLI code. This remains a PR readiness
+blocker, not a failed tuple assertion `[pcc:unverified]`.

@@ -316,7 +316,13 @@ stronger baselines. Published constants and ordinary signatures alone cannot
 identify a historical secret derivation or distinguish a malicious signer from
 an honest one with the same curve parameters. The cited [SEC 2 edition](https://www.secg.org/sec2-v2.pdf)
 does not define the synthetic label `secp1024k1-B`; no security conclusion
-about that label is licensed here. The X25519 anchor is therefore a hypothesis
+about that label is licensed here. The user-pasted working paper does,
+however, define a complete **synthetic** `secp1024k1-B` tuple. The
+[frozen Rust tuple audit](SECP1024_TUPLE_RESULT.md) checks its displayed
+points, generator doubling, stated order, and polynomial-coordinate
+identities; this resolves the tuple's internal-coherence question under one
+arithmetic backend, not its SEC 2 attribution or historical selection.
+The X25519 anchor is therefore a hypothesis
 to test against an implementation, not a demonstrated weakness in Curve25519
 or any SEC curve `[pcc:unverified]`.
 
@@ -351,6 +357,15 @@ and observation rules. Finally, [SEC 2 v2](https://www.secg.org/sec2-v2.pdf)
 enumerates its recommended curves and defines `secp256k1` by a precise
 sextuple; it lists no `secp1024k1`. Any proposed `secp1024k1-B` test must
 start by pinning its actual tuple and source, not assuming SEC 2 provenance.
+For the pasted paper, that input step is now pinned by
+[the deterministic audit protocol](SECP1024_TUPLE_PROTOCOL.md). FactorDB
+returned certificate-backed `P` for its field modulus,
+[fid 1100000016600703251](https://factordb.com/index.php?id=1100000016600703251),
+and stated order,
+[fid 1100000016600706019](https://factordb.com/index.php?id=1100000016600706019),
+rechecked 2026-12-25T16:33:23Z. The Rust control found no tuple-level
+contradiction; an historical-origin or secret-shortcut claim still needs its
+own independent observable `[pcc:unverified]`.
 
 ## Evidence classification and publication block
 
