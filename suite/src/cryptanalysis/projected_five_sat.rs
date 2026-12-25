@@ -40,17 +40,6 @@ pub struct ProjectedFiveSatEncoding {
 /// Append S3(x,y,z)=0 as `((x+y)z+xy)^2+xyz+1=0` over the exact
 /// binary field. Squaring the combined term saves one field register and
 /// 131 parity rows compared with squaring three terms separately.
-pub(crate) fn add_variable_s3(
-    solver: &mut Solver,
-    x: u32,
-    y: u32,
-    z: u32,
-    irr: &IrreduciblePoly,
-    square: &[Vec<usize>],
-) {
-    add_variable_s3_with_product(solver, x, y, z, irr, square, add_product);
-}
-
 pub(crate) fn add_variable_s3_with_product(
     solver: &mut Solver,
     x: u32,
@@ -86,16 +75,6 @@ pub(crate) fn add_variable_s3_with_product(
 
 /// Specialize S3(x,y,z) when z is a known abscissa. In characteristic two,
 /// `((x+y)z+xy)^2+xyz+1=0`; only `xy` needs a nonlinear multiplier.
-pub(crate) fn add_fixed_target_s3(
-    solver: &mut Solver,
-    x: u32,
-    y: u32,
-    z: &F2mElement,
-    irr: &IrreduciblePoly,
-) {
-    add_fixed_target_s3_with_product(solver, x, y, z, irr, add_product);
-}
-
 pub(crate) fn add_fixed_target_s3_with_product(
     solver: &mut Solver,
     x: u32,
