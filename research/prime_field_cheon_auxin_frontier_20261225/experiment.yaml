@@ -1,5 +1,9 @@
 # Experiment Spec: CHEON-AUXIN-FRONTIER-20261225
 # Resolving LEAD-RHO-cheon-toy-reproduction (EXP-AUXIN-25a29a, H-AUXIN-a86953) and LEAD-RHO-cheon-deployed-applicability (H-AUXIN-6db354, EXP-AUXIN-7e2e3d)
+# Implementation Commit: 86f84b71cf44f8123207e426edce068cd6dddf34
+# Otto Audit Status: accept (score 660, 4 entries, head sha256:c8c228cbd75694ab964db7f1baf58011223deab9ed1d406c7fd2eb48dcf81d91) [pcc:unverified]
+# Lean 4 Verification: 39 theorems (0 sorry) in research/prime_field_cheon_auxin_frontier_20261225/lean/CheonAuxinFrontier.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_KNOWN (falsifier_triggered=false, Panel 1 660/660 exact solves in 13.314s, d=65536 ratio=1.03x-1.84x, safe-null/rho>=4.90x, Panel 2 8/8 curves verified, cold D_max=1 gain=0.0000b) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-CHEON-AUXIN-FRONTIER-001
 version: 1
@@ -57,7 +61,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-cheon-auxin-frontier-20261225
-  commit: "pending-implementation-commit"
+  commit: 86f84b71cf44f8123207e426edce068cd6dddf34
   frozen:
     - path: research/prime_field_cheon_auxin_frontier_20261225/PROTOCOL.md
       sha256: 1899828442f8928260a7786e8de16069d0fb4d47bb8b509ac0c50f767cb2e7f1
@@ -65,6 +69,10 @@ source:
       sha256: d8f264bac05cae3391da465f2b9b9ab92b4af573548413d9e27f21a66ca4b8f7
     - path: research/prime_field_cheon_auxin_frontier_20261225/SEEDS.json
       sha256: 9c7372e4480eb5670807d0640fff2d345e0182e580076d3e307f62deb409e5f3
+    - path: research/prime_field_cheon_auxin_frontier_20261225/native/Cargo.toml
+      sha256: 562fefaf84f8dfa6cc8f6dd1970dc79ab57082df672a404a6c352e2ca3260bd9
+    - path: research/prime_field_cheon_auxin_frontier_20261225/lean/CheonAuxinFrontier.lean
+      sha256: 660a2bcdcd5cab8d3e0f5a6ab89bc90f48bb895d60cdeff91fdfc429add5e180
 paths:
   root: research/prime_field_cheon_auxin_frontier_20261225
   out: research/prime_field_cheon_auxin_frontier_20261225/results

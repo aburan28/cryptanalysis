@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1509Z-cheon-auxin-frontier-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -948,6 +948,98 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 1.8424,
+      "latest": 1.8424,
+      "latest_derived": {},
+      "metric": "panel1_d65536_step_ratio_max",
+      "points": [
+        {
+          "commit": "86f84b71cf44",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 4,
+          "record": "20261225T1509Z-cheon-auxin-frontier-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "660/660 exact Panel 1 solves (13.314s, d=65536 ratio 1.03x-1.84x, CRT slope 0.2440, r+1 slope 0.3122, safe-null >=4.90x rho), 8/8 deployed curves verified (0.0000b cold gain), 39 zero-sorry Lean 4 theorems, Otto audit accept",
+          "value": 1.8424
+        }
+      ],
+      "problem": "ecdlp:cheon_auxin_frontier_20261225",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 660.0,
+      "latest": 660.0,
+      "latest_derived": {},
+      "metric": "panel1_exact_solves",
+      "points": [
+        {
+          "commit": "86f84b71cf44",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 660,
+          "record": "20261225T1509Z-cheon-auxin-frontier-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "660/660 exact Panel 1 solves (13.314s, d=65536 ratio 1.03x-1.84x, CRT slope 0.2440, r+1 slope 0.3122, safe-null >=4.90x rho), 8/8 deployed curves verified (0.0000b cold gain), 39 zero-sorry Lean 4 theorems, Otto audit accept",
+          "value": 660.0
+        }
+      ],
+      "problem": "ecdlp:cheon_auxin_frontier_20261225",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 4.9009,
+      "latest": 4.9009,
+      "latest_derived": {},
+      "metric": "panel1_min_safe_null_vs_rho_ops30",
+      "points": [
+        {
+          "commit": "86f84b71cf44",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 16,
+          "record": "20261225T1509Z-cheon-auxin-frontier-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "660/660 exact Panel 1 solves (13.314s, d=65536 ratio 1.03x-1.84x, CRT slope 0.2440, r+1 slope 0.3122, safe-null >=4.90x rho), 8/8 deployed curves verified (0.0000b cold gain), 39 zero-sorry Lean 4 theorems, Otto audit accept",
+          "value": 4.9009
+        }
+      ],
+      "problem": "ecdlp:cheon_auxin_frontier_20261225",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel2_max_cold_gain_bits",
+      "points": [
+        {
+          "commit": "86f84b71cf44",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 8,
+          "record": "20261225T1509Z-cheon-auxin-frontier-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "660/660 exact Panel 1 solves (13.314s, d=65536 ratio 1.03x-1.84x, CRT slope 0.2440, r+1 slope 0.3122, safe-null >=4.90x rho), 8/8 deployed curves verified (0.0000b cold gain), 39 zero-sorry Lean 4 theorems, Otto audit accept",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:cheon_auxin_frontier_20261225",
+      "unit": "log2_gae"
     },
     {
       "better": "lower",
