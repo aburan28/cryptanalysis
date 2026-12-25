@@ -93,3 +93,35 @@ The repository's required artifact store still blocks raw publication.
 '*'` returned `AllAccessDisabled`. The raw file is therefore absent from
 the PR tip. The committed root and revealed seed allow exact regeneration,
 but do not satisfy the S3 artifact receipt requirement. The PR remains draft.
+
+## Later replay and independent statistic check, 2026-12-25T18:51:18Z
+
+The frozen raw file remained at `/tmp/klepto_asa_challenger_output.json`:
+1,100,570 bytes, independently rehashed to the committed root
+`14907cf14bfde243776cd0b2f62b87d2c9460f1706441e58bb61d192cc7d280d`.
+The pinned `/usr/local/bin/python3.13` environment reported Python 3.13.1,
+cryptography 48.0.0, NumPy 2.4.0, and SciPy 1.15.3. After the Git checkpoint
+gate, `verify_challenger.py` (SHA-256
+`7e7db54ce96b8290699de765a39fa44018377ced7d2543cc292800f92383b245`)
+exited zero, regenerated the same root from the revealed seed, and reported
+4,096 library-verified synthetic signatures over arms `1,2,4`. This is a
+same-producer replay, not an independent execution certificate
+`[pcc:unverified]`.
+
+A separate standard-library-only calculation read the frozen raw JSON and
+recomputed the histogram TV as half the sum of absolute bin-frequency
+differences. It recomputed two-sample KS `D` by sorting each sample and
+taking the maximum empirical-CDF gap after each distinct value. For ECDSA
+`r`, the bins were `r mod 32`; for the byte controls, they were the top two
+bits. The recalculated `(TV,D)` pairs matched the stored values exactly:
+`b=1` `(0.1083984375,0.0322265625)`, `b=2`
+`(0.1142578125,0.04296875)`, `b=4`
+`(0.103515625,0.03125)`, raw Elligator-range bytes
+`(0.751220703125,0.75146484375)`, and abstract padded bytes
+`(0.029052734375,0.017333984375)` `[pcc:unverified]`.
+
+This independent recalculation checks only the five frozen sample
+statistics. It does not independently verify SciPy's p-values, turn a
+finite-bin TV into a population TV, establish equivalence, or repair the
+missing S3 artifact receipt or full-output SETUP game
+`[pcc:unverified]`.
