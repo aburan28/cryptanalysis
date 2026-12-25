@@ -1,0 +1,5 @@
+name = "yang_baxter_morse_hdx"
+defaultTargets = ["YangBaxterMorseHdx"]
+
+[[lean_lib]]
+name = "YangBaxterMorseHdx"
