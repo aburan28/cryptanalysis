@@ -936,6 +936,55 @@ independence among entries or their behavior after Wagner's
 target-conditioned merge filters. Those conditional distributions,
 and the filter itself, remain the central open step. [pcc:unverified]
 
+One can prove a **first-merge occupancy statement** under a slower
+tree scale. Take the alternate `alpha=1/3` supply scale above and
+choose `t=2^a` on the order of `m^(1/8)`, with `r=m/t` integral.
+Then `r=Theta_g(L^(7/12))`, while
+`log K_c=O_g(L^(5/12)/log L)`; in particular
+`r/log K_c->infinity`. Stirling and `K_c/r=H^(1/r)->infinity`
+give `M=binom(K_c,r)=H*exp(r+O(log r))`. Let
+`theta=1/H`, and let `A,B subset J(F_p)` be any prescribed sets of
+size `(1+o(1))*theta*N`, chosen independently of the sampled
+point bases. [pcc:unverified]
+
+For two distinct random `r`-subsets of one color, write
+`k=|I\J|`. If `k>=g+1`, condition on their common point sum.
+Their two residual sums are independent with law `nu^{*k}`. The
+Parseval bound above gives
+`TV(nu^{*k},uniform_J)<=O_g(p^(-1/2))=o(theta)`, uniformly in
+`k>=g+1`, so the chance that their complete sums lie in `A` and
+`B` is `theta^2*(1+o(1))`. If `1<=k<=g`, the chance of selecting
+such a near-identical pair is at most
+`(r*K_c)^(O_g(1))/M`; the chance of one sum lying in `A` is at
+most `theta*(1+o(1))`. Its contribution relative to `theta^2`
+is at most
+`(r*K_c)^(O_g(1))*H/M=exp(-r+O_g(log K_c+log r))=o(1)`.
+Thus the two leaf sums satisfy the same bucket-scale pair estimate
+`Pr(S_I in A, S_J in B)=theta^2*(1+o(1))`, uniformly over these
+prescribed sets. This is an **annealed** estimate over the random
+base and subset choices; it does not say a fixed sampled base has
+uniform subset sums on all of `J`. [pcc:unverified]
+
+Now take two independent colors, each with `H` selected leaf sums,
+and let `X_A` count the `H^2` ordered cross-color pairs whose sum
+lies in a prescribed bucket `A` of density `theta`. Its mean is
+`H^2*theta*(1+o(1))=H*(1+o(1))`. In the second moment, two
+distinct pair events may share one leaf or no leaves. Condition on
+the leaves in one color; the preceding uniform pair estimate for
+the other color applies to the corresponding translated sets
+`A-S_i`, also of density `theta`. Hence every distinct event pair
+has joint probability `theta^2*(1+o(1))`, uniformly in its overlap
+pattern. It follows that
+`Var(X_A)=O(H)+o(H^2)` and `X_A/H->1` in probability. So a fixed
+first-level Wagner filter retains the intended `Theta(H)` entries
+with high probability at this scale, at `p^o(1)` enumeration cost.
+The bucket may depend on an independent target class, since the
+estimate is uniform in its selected set after conditioning on that
+target.
+This does not produce the filter, show simultaneous occupancy for
+all buckets, or control correlations after the first adaptive
+merge. [pcc:unverified]
+
 Even with larger lists, a fresh arbitrary hash of each pair sum does
 not maintain the previous level's bucket constraint after addition.
 If each of the two final retained lists has at most `H` elements and
