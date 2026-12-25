@@ -1,0 +1,54 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "AUXTORSION-AND-DEURING-20261221",
+  "root_seed": 2026122101,
+  "prng": "SplitMix64 (deterministic child streams keyed by root_seed ^ stream_tag ^ cell_id)",
+  "part_a_auxtorsion": {
+    "b_values": [17, 33, 65],
+    "vx_sizes": [8, 16, 32],
+    "arities_m": [3, 4],
+    "prime_tiers": [
+      {
+        "tier": "tier1_16bit",
+        "p_no": 72937,
+        "p_mu": 72931
+      },
+      {
+        "tier": "tier2_19bit",
+        "p_no": 656377,
+        "p_mu": 656371
+      },
+      {
+        "tier": "tier3_22bit",
+        "p_no": 4084177,
+        "p_mu": 4084081
+      }
+    ],
+    "prime_selection_rule": "p_mu = smallest prime >= tier_floor with 36465 = 17*33*65 dividing (p_mu - 1); p_no = smallest prime > p_mu with p_no == 1 (mod 3), gcd(17*11*5*13, p_no - 1) = 1 (so B does not divide p_no - 1 for any B in {17,33,65}), and gcd(36465, p_no + 1) = 1.",
+    "target_curve_rule": "Deterministic scan over short Weierstrass E: y^2 = x^3 + 3*x + b (b = 1, 2, ...) selecting the first curve with 4*27 + 27*b^2 != 0 (mod p), j != 0, 1728, and prime group order r = #E(F_p) != p.",
+    "aux_curve_rule": "For each (p, B), deterministic scan over Montgomery curves E_aux: B_M*y^2 = x^3 + A_M*x^2 + x (A_M = 3, 4, ..., B_M = 1) selecting the first nonsingular curve (A_M^2 != 4 mod p) with B | #E_aux(F_p), gcd(#E_aux(F_p) / B, B) = 1 (cyclic B-Sylow subgroup), and gcd(#E_aux^tw(F_p), B) = 1 (zero twist B-torsion); wrong_aux_curve E_bad selects the first nonsingular Montgomery curve with gcd(#E_bad(F_p), B) = 1 and gcd(#E_bad^tw(F_p), B) = 1.",
+    "batch_trials_per_cell": 256,
+    "planted_controls_per_cell": 32,
+    "yield_replicates": 2,
+    "blind_dlp_targets": 16,
+    "otto_seeds": [2026122121, 2026122122, 2026122123, 2026122124, 2026122125, 2026122126, 2026122127, 2026122128]
+  },
+  "part_b_deuring": {
+    "bit_tiers": [14, 16, 18, 20],
+    "prime_order_cells_split_5_7_11": [
+      { "bits": 14, "p": 8221, "trace_t": 105, "order_r": 8117, "disc_delta": -21859 },
+      { "bits": 16, "p": 32771, "trace_t": 65, "order_r": 32707, "disc_delta": -126859 },
+      { "bits": 18, "p": 131101, "trace_t": -405, "order_r": 131507, "disc_delta": -360379 },
+      { "bits": 20, "p": 524341, "trace_t": -1125, "order_r": 525467, "disc_delta": -831739 }
+    ],
+    "cofactor3_cells_split_3_5_7_11": [
+      { "bits": 14, "p": 8231, "trace_t": 75, "curve_n": 8157, "order_r": 2719, "disc_delta": -27299 },
+      { "bits": 16, "p": 32933, "trace_t": -279, "curve_n": 33213, "order_r": 11071, "disc_delta": -53891 },
+      { "bits": 18, "p": 131111, "trace_t": 615, "curve_n": 130497, "order_r": 43499, "disc_delta": -146219 },
+      { "bits": 20, "p": 524387, "trace_t": 1347, "curve_n": 523041, "order_r": 174347, "disc_delta": -283139 }
+    ],
+    "max_ideal_walk_length_L": 7,
+    "coverage_pair_samples": 4096,
+    "blind_dlp_targets_per_tier": 16
+  }
+}

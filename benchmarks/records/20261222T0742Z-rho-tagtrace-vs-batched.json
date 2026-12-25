@@ -1,0 +1,153 @@
+{
+  "branch": "research/prime-rho-tagtrace-20261222",
+  "closed_utc": "2026-12-22T07:43:09+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "research/prime_field_rho_tagtrace_20261222/native/target/release/rho-tagtrace-bench --panel 200 > research/prime_field_rho_tagtrace_20261222/data/panel.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T07:42:46+00:00",
+      "wall_s": 7.336
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "research/prime_field_rho_tagtrace_20261222/native/target/release/rho-tagtrace-bench --aa 200 > research/prime_field_rho_tagtrace_20261222/data/aa.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T07:42:53+00:00",
+      "wall_s": 0.095
+    }
+  ],
+  "commit": "a677b2689e1433c4f5b79130a76d67296bb9e76c",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T07:42:45+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0742Z-rho-tagtrace-vs-batched",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 10800,
+      "name": "blind_recovery_rate",
+      "note": "Exact blind recovery k_hat*G==Q across all 54 cells",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "tag_trace_over_plain_ops30_w16",
+      "note": "Mean across 3 prime curves at W=16, inv_w=30; falsifier REFUTED (0/3 primes < 0.90x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 15.621908912737922
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "tag_trace_over_plain_ns_w16",
+      "note": "Mean wall ns/solve ratio across 3 prime curves at W=16",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.091678001641584
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "best_of_2_over_plain_ops30_w16",
+      "note": "PR #3290 shared-inversion (P+R, P-R) mean ops30 ratio at W=16",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.7597701305562095
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 3,
+      "name": "best_of_2_over_plain_ns_w16",
+      "note": "PR #3290 shared-inversion (P+R, P-R) mean wall ns/solve ratio at W=16",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8637685248064765
+    },
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 200,
+      "name": "aa_wall_ns_ratio",
+      "note": "A/A replicate control on p262147 W=16 (exact op-count match=true)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0067628384094514
+    }
+  ],
+  "problem": "prime-field-ecdlp-rho",
+  "raw": [
+    {
+      "bytes": 29444,
+      "path": "research/prime_field_rho_tagtrace_20261222/data/panel.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/99/99458b0153c241bc526a170f1d7fe6a6e57ebe1aceb3c4cb5d65915d4fa30410",
+      "sha256": "99458b0153c241bc526a170f1d7fe6a6e57ebe1aceb3c4cb5d65915d4fa30410",
+      "uploaded": false
+    },
+    {
+      "bytes": 1056,
+      "path": "research/prime_field_rho_tagtrace_20261222/data/aa.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e9/e9538bb15cfabd5089f9fb0820942fe51477dc0b771794dcecdd7ecf2fd2df34",
+      "sha256": "e9538bb15cfabd5089f9fb0820942fe51477dc0b771794dcecdd7ecf2fd2df34",
+      "uploaded": false
+    },
+    {
+      "bytes": 1322,
+      "path": "research/prime_field_rho_tagtrace_20261222/data/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3639cf66e9e720b1e4f7ff36beab5213ab64185cae3b3cd7b379c6ac48d4d28",
+      "sha256": "e3639cf66e9e720b1e4f7ff36beab5213ab64185cae3b3cd7b379c6ac48d4d28",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_rho_tagtrace_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_rho_tagtrace_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "rho-tagtrace-vs-batched",
+  "status": "measured",
+  "summary": "RHO-TAGTRACE-VS-BATCHED-20261222: falsifier REFUTED (tag_trace_r_adding 15.622x ops30 and 3.092x ns/solve vs plain_dp_rho at W=16, 0/3 primes <0.90x at W>=16); best_of_2_shared_pm 0.760x ops30 and 0.864x ns/solve at W=16; 10800/10800 blind recoveries; A/A 1.0068x.",
+  "validation": null
+}

@@ -1,0 +1,36 @@
+{
+  "claim_status": "[pcc:unverified]",
+  "decision": "no eligible Semaev cell completed rank B+1; scaling and ratio claims remain censored",
+  "eligibility": "complete == true and B <= r^(3/8); fixed-p 24-bit beta in {0.25,1/3} for exponent fits",
+  "la_fits": {},
+  "relation_fits": {},
+  "rows": [
+    {
+      "B": 40,
+      "arm": "pair_incumbent",
+      "beta": 0.3333333333333333,
+      "bits": 16,
+      "collection_work": 13553006,
+      "complete": true,
+      "d_solv": 2,
+      "eligible_sub_rho": true,
+      "indep_rank": 41,
+      "la_kappa": null,
+      "la_work": 133568,
+      "observed_acceptance": 0.0012174628759559656,
+      "quadratics": 58318,
+      "ratio_vs_pair": null,
+      "ratio_vs_rho": 852.6397956640917,
+      "ratio_vs_walk_partial": null,
+      "raw_hits": 71,
+      "rel_eta": null,
+      "repeatable": true,
+      "rho_correct": true,
+      "seed": 11,
+      "total_work": 13686574,
+      "trace_muls_per_trial": 226.06341095373642,
+      "witness_failures": 0
+    }
+  ],
+  "schema": "quasilinear-relations-fit/v1"
+}
