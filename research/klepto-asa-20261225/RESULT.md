@@ -146,6 +146,29 @@ remain in the detector's view. A computational SETUP argument would have to
 replace each idealization and establish holder exclusivity under an explicit
 X25519 and PRF assumption.
 
+An alternative coupling removes the *uniform-`r`* assumption while still
+idealizing the selector as one independently random Bernoulli-`a` bit per
+distinct `r`, where `a=2^-b`. Let `P` be the honest `r` law for a fixed
+key and message, and `kappa=sum_r P(r)^2` its collision probability.
+Couple the rejection sampler with one using fresh independent acceptance
+coins for every candidate. Until a candidate `r` repeats, the samplers
+agree; the fresh-coin sampler emits exactly independent honest `P` values.
+Its candidate count `N` to emit `q` signatures is negative binomial, with
+`E[N(N-1)]=q(q+1-2a)/a^2`. A union bound therefore gives
+`TV <= min(1, q(q+1-2a) kappa/(2a^2))` for the *ordered `r` transcript*
+in this random-function game. Because selection depends only on `r`, the
+same bound extends to the ordered `(r,s)` transcript for that fixed key
+and message: the conditional law of `s` given `r` is unchanged. For either
+tested curve, the field modulus is less than twice the subgroup order, so
+each `r` has at most two possible
+abscissae and four nonce points. Excluding `r=0` and `s=0` removes at most
+eight nonce scalars, so `kappa <= 4/(n-9)` for uniform valid nonces and
+subgroup order `n`. The resulting bound is below `6.24e-72` for
+`q=150, b=2`, and below `4.65e-69` for `q=1024, b=4`, on either tested curve.
+This is a proof-only, model-conditional upper bound
+`[pcc:unverified]`; it does not cover a fixed HMAC, an emitted `E`, retries
+visible in timing, adaptively varying messages, or deterministic honest nonces.
+
 | Frozen arm | Valid signatures | Candidates | Rank | Reverse + 10 erasures | Wrong master |
 | --- | ---: | ---: | ---: | --- | --- |
 | secp256k1 | 150 | 588 | 256 | Recovered public key | Failed public-key check |
