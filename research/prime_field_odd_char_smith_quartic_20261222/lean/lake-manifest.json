@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "smith_quartic_descent",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

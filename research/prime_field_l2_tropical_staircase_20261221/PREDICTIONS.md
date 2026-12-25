@@ -1,0 +1,10 @@
+# Pre-Registered Predictions (`L2-STAIRCASE-SLOPE-20261221`)
+
+Frozen before any implementation or measurement on branch `research/prime-l2-tropical-staircase-20261221` `[pcc:unverified]`.
+
+- **P1 (strict tropical invariance of the `2^{m t}` tower quotient staircase):** For every `(p, m, t)` cell (`p in {12289, 40961}`, `t in {2, 3, 4, 5, 6}` at `m = 2` and `t in {2, 3, 4}` at `m = 3`), the tower quotient-algebra dimension `dim_{F_p}(R_tower / I_tower) = 2^{m t}` (from the `y^2 = 1` Kummer squaring-chain tower) is strictly invariant across all `35` tropical weight vectors `w` (`uniform`, `pole`, `reverse_tower`, and `32` searched weight vectors `w in {1..8}^n`) and matches the exact monomial-staircase count outside `in_w(I_tower)` (under `<_w`) once completed to a reduced Groebner basis `G_w(I_tower)` (`16, 64, 256, 1024, 4096` at `m = 2`; `64, 512, 4096` at `m = 3`), while on the full decomposition ideal `I_full`, `dim_{F_p}(R / I_full)` is likewise invariant across all `35` weight vectors `w` and matches the exact algebraic-closure oracle with `0` disagreements `[pcc:unverified]`.
+- **P2 (exponential per-level Macaulay column growth across all tropical weight cones):** Across `uniform`, `pole` (`2^k`), `reverse_tower` (`2^{t-1-k}`), and all `32` searched weight vectors `w in {1..8}^n`, the per-level growth ratio of weighted Macaulay matrix columns at minimal solving degree (`macaulay_cols(w, t + 1) / macaulay_cols(w, t)`) stays **`>= 3.5x` per level `t` at `m = 2`** (`t = 2 -> 3 -> 4 -> 5 -> 6`) and **`>= 12x` per level `t` at `m = 3`** (`t = 2 -> 3 -> 4`), so no tropical weight vector breaks exponential per-level Macaulay matrix growth `[pcc:unverified]`.
+
+## Falsifier (Breakthrough Gate)
+
+Any tropical weight vector `w` cutting weighted Macaulay matrix columns at minimal solving degree by **`>= 2.0x` below `degrevlex` (`uniform`)** (`macaulay_cols(w, t) <= 0.5 * macaulay_cols(uniform, t)`) with a **strictly smaller per-level growth exponent across `t = 3, 4, 5, 6`** (with `P1` and oracle controls passing) fires the falsifier and flags `L2-STAIRCASE-SLOPE` as a **BREAKTHROUGH** `[pcc:unverified]`.

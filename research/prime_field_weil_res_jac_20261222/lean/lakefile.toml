@@ -1,0 +1,6 @@
+name = "weil_restriction_lpoly"
+version = "0.1.0"
+defaultTargets = ["WeilRestrictionLPoly"]
+
+[[lean_lib]]
+name = "WeilRestrictionLPoly"

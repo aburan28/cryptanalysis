@@ -1,0 +1,31 @@
+{
+  "experiment_id": "WEIL-RESTRICTION-JACOBIAN-CLASS-20261222",
+  "frozen_date": "2026-12-22",
+  "prng": "splitmix64",
+  "n2_exhaustive_q": [2, 3, 5, 7],
+  "n3_hyp_exhaustive_q": [2, 3, 5],
+  "n3_hyp_sample": {
+    "7": {
+      "seed": 20261222071,
+      "trials": 1000000
+    }
+  },
+  "n3_quartic_exhaustive_q": [2, 3],
+  "n3_quartic_sample": {
+    "5": {
+      "seed": 20261222051,
+      "trials": 2000000
+    },
+    "7": {
+      "seed": 20261222072,
+      "trials": 1000000
+    }
+  },
+  "aa_replicate": {
+    "q": 5,
+    "hyp_seed": 20261222059,
+    "quartic_seed": 20261222058,
+    "quartic_trials": 2000000
+  },
+  "planted_control_q": [3, 5]
+}

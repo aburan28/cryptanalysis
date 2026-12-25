@@ -1,0 +1,126 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:9580cb5bf6bc03d1c5b9d7a36a86423dd6526be8fa775af903bf2a6327c646d0",
+  "title": "Cuspidal G_a or nodal G_m generalized-Jacobian fibers reduce conditional scalar entropy on ordinary prime-order E(F_p)",
+  "claim": "Extracting O(log r) extension fiber invariants c(G) and c(Q) in cuspidal G_a (Semaev second-kind differential and Z/p^2 Z Witt-carry) or nodal G_m (split F_p^* and inert T_1(F_p)) extensions on ordinary prime-order E(F_p) (p >= 17, r != p) decreases remaining_entropy_ppm by at least 50% (<= 500,000 ppm) relative to the unextended ordinary_prime_order baseline (1,000,000 ppm).",
+  "mechanism": "Testing whether 1-dimensional algebraic group extensions 0 -> A -> Ext(F_p) -> E(F_p) -> 0 escape Schur-Zassenhaus coboundary triviality when gcd(r, #A) = 1, contrasted against the three gcd(r, #A) = r > 1 positive transfer regimes (anomalous r = p -> F_p, k_emb = 1 r | p - 1 -> F_p^* smooth-prime index calculus, and k_emb = 2 r | p + 1 -> T_1(F_p) MOV/Frey-Ruck transfer).",
+  "novelty_status": "speculative",
+  "prior_art": "Serre (Algebraic Groups and Class Fields) classifies generalized Jacobians J_m; Semaev (1998) and Smart (1999) solve r = p via cuspidal G_a and Z/p^2 Z lifts; Menezes-Okamoto-Vanstone (1993) and Frey-Ruck (1994) transfer r | p^k - 1 via Weil/Tate pairings; Hasse's bound forces gcd(r, p) = gcd(r, p - 1) = gcd(r, p + 1) = 1 on every non-anomalous prime-order E(F_p) at p >= 17.",
+  "arms": {
+    "ordinary_prime_order": {
+      "command": ["python3", "run_arm.py", "ordinary_prime_order"],
+      "description": "Baseline ordinary prime-order E(F_p) (p in {1009, 10007}, r != p) coboundary reference (remaining_entropy_ppm = 1,000,000)",
+      "seeds": [101, 102, 103, 104]
+    },
+    "ordinary_prime_order_aa": {
+      "command": ["python3", "run_arm.py", "ordinary_prime_order_aa"],
+      "description": "Negative A/A control on disjoint seeds",
+      "seeds": [201, 202, 203, 204]
+    },
+    "anomalous_ga_transfer": {
+      "command": ["python3", "run_arm.py", "anomalous_ga_transfer"],
+      "description": "Positive transfer control 1: anomalous r = p = 1009 cuspidal G_a O(log p) exact scalar recovery (remaining_entropy_ppm = 0)",
+      "seeds": [101, 102, 103, 104]
+    },
+    "kemb1_gm_ic_transfer": {
+      "command": ["python3", "run_arm.py", "kemb1_gm_ic_transfer"],
+      "description": "Positive transfer control 2: k_emb = 1 (r | p - 1) split nodal G_m transfer + F_p^* smooth-prime index calculus (remaining_entropy_ppm = 0)",
+      "seeds": [101, 102, 103, 104]
+    },
+    "kemb2_inert_gm_transfer": {
+      "command": ["python3", "run_arm.py", "kemb2_inert_gm_transfer"],
+      "description": "Positive transfer control 3: k_emb = 2 (r | p + 1) inert nodal G_m norm-1 torus T_1(F_p) transfer (remaining_entropy_ppm = 0)",
+      "seeds": [101, 102, 103, 104]
+    },
+    "ordinary_cuspidal_ga": {
+      "command": ["python3", "run_arm.py", "ordinary_cuspidal_ga"],
+      "description": "Candidate 1: Cuspidal G_a (Semaev slope) and Z/p^2 Z Witt-carry extensions on ordinary prime-order E(F_p)",
+      "seeds": [101, 102, 103, 104]
+    },
+    "ordinary_nodal_gm": {
+      "command": ["python3", "run_arm.py", "ordinary_nodal_gm"],
+      "description": "Candidate 2: Split nodal G_m (F_p^*) and inert nodal G_m (T_1(F_p)) generalized Jacobians on ordinary prime-order E(F_p)",
+      "seeds": [101, 102, 103, 104]
+    }
+  },
+  "baseline": "ordinary_prime_order",
+  "predictions": [
+    {
+      "metric": "remaining_entropy_ppm",
+      "arm": "ordinary_cuspidal_ga",
+      "relative_to": "ordinary_prime_order",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 50000,
+      "aggregate": "median"
+    },
+    {
+      "metric": "remaining_entropy_ppm",
+      "arm": "ordinary_nodal_gm",
+      "relative_to": "ordinary_prime_order",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 50000,
+      "aggregate": "median"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "remaining_entropy_ppm",
+      "arm": "ordinary_prime_order_aa",
+      "relative_to": "ordinary_prime_order",
+      "max_abs_effect_ppm": 5000,
+      "aggregate": "median"
+    },
+    {
+      "kind": "positive",
+      "metric": "remaining_entropy_ppm",
+      "arm": "anomalous_ga_transfer",
+      "relative_to": "ordinary_prime_order",
+      "direction": "decrease",
+      "minimum_effect_ppm": 950000,
+      "aggregate": "median"
+    },
+    {
+      "kind": "positive",
+      "metric": "remaining_entropy_ppm",
+      "arm": "kemb1_gm_ic_transfer",
+      "relative_to": "ordinary_prime_order",
+      "direction": "decrease",
+      "minimum_effect_ppm": 950000,
+      "aggregate": "median"
+    },
+    {
+      "kind": "positive",
+      "metric": "remaining_entropy_ppm",
+      "arm": "kemb2_inert_gm_transfer",
+      "relative_to": "ordinary_prime_order",
+      "direction": "decrease",
+      "minimum_effect_ppm": 950000,
+      "aggregate": "median"
+    }
+  ],
+  "confounders": [
+    "Support collisions when the split nodal modulus P_0 or -P_0 lies in {P, Q, -(P+Q)} would corrupt naive line evaluation l_{P,Q}(+-P_0); uniformizer leading-coefficient renormalization val_R(l_{P,Q}) wrt u = x - x_0 preserves the exact 2-cocycle law across all points.",
+    "Fermat prime p = 65537 has p - 1 = 2^16 with zero odd prime divisors, whereas p + 1 = 65538 = 198 * 331 admits k_emb = 2 transfer into T_1(F_p).",
+    "Naive unsplit ratios c(Q) / c(G) match k mod p with O(1/r) random chance even when c(Q) = -r h(Q) is a pure function of Q alone; basis re-presentations Q = [k_u] G_u hold Q fixed to measure exact conditional mutual information I(K; C | G, Q)."
+  ],
+  "falsification_criterion": "Refuted if ordinary_cuspidal_ga and ordinary_nodal_gm achieve < 5% reduction in remaining_entropy_ppm (0 ppm reduction, I(K; C | G, Q) = 0.000000 bits) while ordinary_prime_order_aa negative control and all three gcd(r, #A) = r positive transfer controls (anomalous_ga_transfer, kemb1_gm_ic_transfer, kemb2_inert_gm_transfer) pass.",
+  "interpretation_limits": "Synthetic toy prime-field curves (p <= 4,194,287) and 1-dimensional abelian group extensions (G_a, Witt G_a, split G_m, inert G_m); makes zero cryptographic security claims.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any claim on cryptographic-size curves",
+      "any sub-rho claim on ordinary prime-order curves with large embedding degree",
+      "any unverified PCC claim"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 28
+  },
+  "code": {
+    "run_arm.py": "2ccc767ca8e85e86ba640393881e6c380a58c2a7d11a556fd42245c5f2c0bc51"
+  }
+}

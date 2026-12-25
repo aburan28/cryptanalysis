@@ -1,0 +1,60 @@
+{
+  "branch": "codex/prime-m6-resultant-norm-20261222",
+  "closed_utc": "2026-12-22T14:25:53+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sage",
+        "-python",
+        "research/prime_m6_resultant_norm_20261222/invalid_probe.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T14:25:26+00:00",
+      "wall_s": 1.58
+    }
+  ],
+  "commit": "9d1b57d9a08ba36f2727e403bf0f569cf689755a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T14:25:26.264678+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1416Z-prime-m6-resultant-norm-invalid",
+  "metrics": [],
+  "problem": "prime-field-ecdlp-six-summand-relation-stage",
+  "raw": [
+    {
+      "bytes": 94297,
+      "path": "research/prime_m6_resultant_norm_20261222/candidate.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/61/61f36720827626064229bfacf6edb661f880bec1d806a3ee3f751e5dbb168c6d",
+      "sha256": "61f36720827626064229bfacf6edb661f880bec1d806a3ee3f751e5dbb168c6d",
+      "uploaded": false
+    },
+    {
+      "bytes": 254,
+      "path": "research/prime_m6_resultant_norm_20261222/candidate-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d0/d0ce1e9064611afb8323e0e6e35bc69c7abb52cba2b67a578cc0ef9a3975255e",
+      "sha256": "d0ce1e9064611afb8323e0e6e35bc69c7abb52cba2b67a578cc0ef9a3975255e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": "01a299b7-7350-7763-adda-addba1509347",
+  "slug": "prime-m6-resultant-norm-invalid",
+  "status": "invalid",
+  "summary": "Invalid first run: repeated-abscissa linear S3 was evaluated with a padded quadratic S4 formula; retained as frozen negative correctness control.",
+  "validation": "research/prime_m6_resultant_norm_20261222/AMENDMENT.md"
+}

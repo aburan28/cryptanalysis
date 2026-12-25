@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320">
+  <rect width="760" height="320" fill="#ffffff"/>
+  <text x="380" y="24" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#0f172a">GLV-BESTOF2-STACK-20261222: steps/sqrt(n) vs Bit Size (W=16, 5 Arms)</text>
+  <text x="380" y="40" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">Pooled 20-22b: glv6_bestof2/glv6_only = 0.9175x steps (stack=0.9667), 0.9942x wall [pcc:unverified]</text>
+
+  <!-- Plot frame -->
+  <rect x="70" y="60" width="460" height="205" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- Horizontal grid lines (0.5, 1.0, 1.5, 2.0, 2.5) -->
+  <line x1="70" y1="224" x2="530" y2="224" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="228" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">0.5</text>
+  <line x1="70" y1="183" x2="530" y2="183" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="187" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">1.0</text>
+  <line x1="70" y1="142" x2="530" y2="142" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="146" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">1.5</text>
+  <line x1="70" y1="101" x2="530" y2="101" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="105" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">2.0</text>
+  <line x1="70" y1="60" x2="530" y2="60" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="64" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#475569">2.5</text>
+
+  <!-- X-axis labels: x = 110, 236, 363, 490 -->
+  <text x="110" y="282" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">16b</text>
+  <text x="236" y="282" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">18b</text>
+  <text x="363" y="282" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">20b</text>
+  <text x="490" y="282" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">22b</text>
+  <text x="300" y="302" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#0f172a">Curve Bit Size (j = 0, prime order n)</text>
+  <text x="22" y="162" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#0f172a" transform="rotate(-90 22 162)">steps / sqrt(n)</text>
+
+  <!-- y = 265 - val * 82 -->
+  <!-- rho_plain_no_aut: 2.3326, 1.8992, 1.6953, 1.4638 -->
+  <polyline fill="none" stroke="#64748b" stroke-width="2.2" points="110,73.7 236,109.3 363,126.0 490,145.0"/>
+  <circle cx="110" cy="73.7" r="3.5" fill="#64748b"/><circle cx="236" cy="109.3" r="3.5" fill="#64748b"/>
+  <circle cx="363" cy="126.0" r="3.5" fill="#64748b"/><circle cx="490" cy="145.0" r="3.5" fill="#64748b"/>
+
+  <!-- rho_bestof2_no_aut: 2.2507, 1.7769, 1.5795, 1.4040 -->
+  <polyline fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3" points="110,80.4 236,119.3 363,135.5 490,149.9"/>
+  <circle cx="110" cy="80.4" r="3.5" fill="#d97706"/><circle cx="236" cy="119.3" r="3.5" fill="#d97706"/>
+  <circle cx="363" cy="135.5" r="3.5" fill="#d97706"/><circle cx="490" cy="149.9" r="3.5" fill="#d97706"/>
+
+  <!-- rho_neg_only: 1.8780, 1.5445, 1.3040, 1.1655 -->
+  <polyline fill="none" stroke="#0284c7" stroke-width="2.2" points="110,111.0 236,138.4 363,158.1 490,169.4"/>
+  <circle cx="110" cy="111.0" r="3.5" fill="#0284c7"/><circle cx="236" cy="138.4" r="3.5" fill="#0284c7"/>
+  <circle cx="363" cy="158.1" r="3.5" fill="#0284c7"/><circle cx="490" cy="169.4" r="3.5" fill="#0284c7"/>
+
+  <!-- rho_glv6_only: 1.3164, 0.9937, 0.8164, 0.7099 -->
+  <polyline fill="none" stroke="#7c3aed" stroke-width="2.4" points="110,157.1 236,183.5 363,198.1 490,206.8"/>
+  <circle cx="110" cy="157.1" r="3.5" fill="#7c3aed"/><circle cx="236" cy="183.5" r="3.5" fill="#7c3aed"/>
+  <circle cx="363" cy="198.1" r="3.5" fill="#7c3aed"/><circle cx="490" cy="206.8" r="3.5" fill="#7c3aed"/>
+
+  <!-- rho_glv6_bestof2: 1.9834, 0.9249, 0.7502, 0.6507 -->
+  <polyline fill="none" stroke="#059669" stroke-width="2.6" points="110,102.4 236,189.2 363,203.5 490,211.6"/>
+  <circle cx="110" cy="102.4" r="4" fill="#059669"/><circle cx="236" cy="189.2" r="4" fill="#059669"/>
+  <circle cx="363" cy="203.5" r="4" fill="#059669"/><circle cx="490" cy="211.6" r="4" fill="#059669"/>
+
+  <!-- Legend -->
+  <rect x="548" y="65" width="198" height="190" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+  <text x="560" y="86" font-family="DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Arms (W = 16)</text>
+  <line x1="560" y1="106" x2="584" y2="106" stroke="#64748b" stroke-width="2.2"/>
+  <text x="592" y="110" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">rho_plain_no_aut</text>
+  <line x1="560" y1="128" x2="584" y2="128" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <text x="592" y="132" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">rho_bestof2_no_aut</text>
+  <line x1="560" y1="150" x2="584" y2="150" stroke="#0284c7" stroke-width="2.2"/>
+  <text x="592" y="154" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">rho_neg_only</text>
+  <line x1="560" y1="172" x2="584" y2="172" stroke="#7c3aed" stroke-width="2.4"/>
+  <text x="592" y="176" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">rho_glv6_only</text>
+  <line x1="560" y1="194" x2="584" y2="194" stroke="#059669" stroke-width="2.6"/>
+  <text x="592" y="198" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#0f172a" font-weight="bold">rho_glv6_bestof2</text>
+  <text x="560" y="226" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">8,000 / 8,000 verified</text>
+  <text x="560" y="240" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#475569">0.0000 restarts at 20-22b</text>
+</svg>

@@ -1,0 +1,128 @@
+{
+  "branch": "research/prime-shared-coeff-l6o-20261222",
+  "closed_utc": "2026-12-23T00:40:58+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_shared_coeff_l6o_20261222/native/target/release/shared_coeff_l6o",
+        "--out",
+        "research/prime_field_shared_coeff_l6o_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T00:34:01+00:00",
+      "wall_s": 158.661
+    }
+  ],
+  "commit": "815718fd14e06dfaa2c85a4be89773eef9099cdc",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T00:34:01+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0034Z-shared-coeff-l6o-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "per_root_pkm_l6o_c20_median_ops30",
+      "note": "c20_786433 Stream A+A' median ops30 for L(6O) Cantor-Zassenhaus per_root_pkm [pcc:unverified]",
+      "reference": 97609.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 697809298.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "quotient_mod_u_l6o_c20_median_ops30",
+      "note": "c20_786433 Stream A+A' median ops30 for L(6O) shared quotient_mod_u [pcc:unverified]",
+      "reference": 97609.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 465852155.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "graeffe_tower_l6o_c20_median_ops30",
+      "note": "c20_786433 Stream A+A' median ops30 for L(6O) shared parity-split graeffe_tower [pcc:unverified]",
+      "reference": 97609.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 237973329.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "engineered_mitm_l6o_c20_median_ops30",
+      "note": "c20_786433 Stream A+A' median ops30 for engineered (3+2) L(6O) MITM [pcc:unverified]",
+      "reference": 97609.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 7155809.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "cyclefree_pollard_rho_c20_median_ops30",
+      "note": "c20_786433 Stream A+A' median ops30 for cyclefree_pollard_rho (W=16) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 97609.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "msolve_f4_shared_c12_median_ops30",
+      "note": "c12_3329 Sub-Panel 3b E2E msolve Gr\u00f6bner F4 L(4O) blind DLP median ops30 [pcc:unverified]",
+      "reference": 48770.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 187309187.0
+    }
+  ],
+  "problem": "prime-ecdlp-shared-coeff",
+  "raw": [
+    {
+      "bytes": 357374,
+      "path": "research/prime_field_shared_coeff_l6o_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fe/fe6f865dcf424a888caf3e92ea455508e80a4131b0232548f71827fdad5fb585",
+      "sha256": "fe6f865dcf424a888caf3e92ea455508e80a4131b0232548f71827fdad5fb585",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_shared_coeff_l6o_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_shared_coeff_l6o_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "shared-coeff-l6o-20261222",
+  "status": "measured",
+  "summary": "Falsifier NOT triggered (372/372 verified, 0 Abel violations): L((k+1)O) shared coefficient circuits remove k! symmetry and cut L(6O) filter ops30 by 2.93x vs per_root_pkm, but F4 PDP exponent e in [4.84, 12.49] >> k/2 - 1 and rho remains 2,438x lower in ops30 at p=786,433 [pcc:unverified]",
+  "validation": "research/prime_field_shared_coeff_l6o_20261222/otto_lab/ledger.jsonl"
+}

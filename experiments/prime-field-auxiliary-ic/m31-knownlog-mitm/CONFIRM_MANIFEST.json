@@ -1,0 +1,177 @@
+{
+  "schema": "m31-knownlog-confirm-manifest/v1",
+  "commit": "458cbe386ac68265716a14082728d0dc5046d960",
+  "first_panel_commit": "87b030e4f177e835ab066bdf2a36726adcc0df38",
+  "master_seed_hex": "465e264d9066c2ea0d9d7747b12b6078",
+  "knownlog_source_sha256": "d3fc3e4d1c38647af03cf7ead1a413f2000b66dc275434eaa35930e07085ddab",
+  "targets": [
+    [
+      1767503692,
+      244402461
+    ],
+    [
+      686106551,
+      2137700595
+    ],
+    [
+      949616523,
+      2050168716
+    ],
+    [
+      1568678311,
+      615355077
+    ],
+    [
+      2146214436,
+      1536824028
+    ]
+  ],
+  "seeds": [
+    7056118488134724879,
+    5458989616951439985,
+    7364044805811546176
+  ],
+  "order_seed": 6798127671886292874,
+  "schedule": [
+    {
+      "target": 4,
+      "seed_index": 0,
+      "arms": [
+        "B256",
+        "rho"
+      ]
+    },
+    {
+      "target": 2,
+      "seed_index": 2,
+      "arms": [
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 2,
+      "seed_index": 1,
+      "arms": [
+        "B256",
+        "rho"
+      ]
+    },
+    {
+      "target": 3,
+      "seed_index": 2,
+      "arms": [
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 4,
+      "seed_index": 1,
+      "arms": [
+        "B256",
+        "rho"
+      ]
+    },
+    {
+      "target": 1,
+      "seed_index": 0,
+      "arms": [
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 1,
+      "seed_index": 1,
+      "arms": [
+        "B256",
+        "rho"
+      ]
+    },
+    {
+      "target": 2,
+      "seed_index": 0,
+      "arms": [
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 3,
+      "seed_index": 0,
+      "arms": [
+        "B256",
+        "rho"
+      ]
+    },
+    {
+      "target": 4,
+      "seed_index": 2,
+      "arms": [
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 0,
+      "seed_index": 0,
+      "arms": [
+        "B256",
+        "rho"
+      ]
+    },
+    {
+      "target": 3,
+      "seed_index": 1,
+      "arms": [
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 1,
+      "seed_index": 2,
+      "arms": [
+        "B256",
+        "rho"
+      ]
+    },
+    {
+      "target": 0,
+      "seed_index": 2,
+      "arms": [
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 0,
+      "seed_index": 1,
+      "arms": [
+        "B256",
+        "rho"
+      ]
+    }
+  ],
+  "host": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "source_sha256": {
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/knownlog.rs": "d3fc3e4d1c38647af03cf7ead1a413f2000b66dc275434eaa35930e07085ddab",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/run.py": "e627b9222626b9d6926b0d5a375c866105b23aec01448850b87e1a822ab84405",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/confirm.py": "355cfcc2a770b425e9692cc6a7145555d667fe7a1907bf655c45eeddffbabf74",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/verify.py": "b36cf891eec4985005e1f82dddad1c888f4d9cf2176fe9741357394a02b6d1c4",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/confirm_verify.py": "d3d405182a7ed5e9171e5138e77c46a8d0d0a6d5f5cf4fa0fcc7fbf78f48499a",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/CONFIRM_PROTOCOL.md": "00ad6b972958197642cda6a567fe177428769fbbffc0c20c93f1f17bac68bf36",
+    "crates/prime-field-auxiliary-ic/src/pair_index.rs": "cd229e27e488da7ad2c53fa6add7a66439b0f2d26e11cb4cef04927ba20403cd",
+    "crates/prime-field-auxiliary-ic/src/circuit.rs": "b90f8120d7032f6793528be0ea7625c42d461cf8690b0b25c52c0b94e09848bc",
+    "crates/prime-field-auxiliary-ic/src/field.rs": "a7ed21f1a3cd689cf12b1732dec53f2e4397f2d0dda4521b3f7a55902df7f7a2"
+  },
+  "rho_source_sha256": {
+    "common.hpp": "7f54ac2b36ebb0bf569a7a5ae2a376706e336582a74e822d9e04c3f7fab3414e",
+    "compare_rho.cpp": "430b7f5e022314f3a2f2fabac66bd0a6a1deee93cd91395520a48ad831a47de2"
+  },
+  "binary_sha256": {
+    "knownlog": "9e081346f6d6e7c613b8251ae7729360ca428281b320f38ce62c50422dc2578f",
+    "rho": "2e36712c92ba750df934da5e95afef0b869332c1d01324339724c7689a63fe31"
+  }
+}
