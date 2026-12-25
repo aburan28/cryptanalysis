@@ -780,6 +780,33 @@ problem for every fixed genus; it does not give an algorithm for
 finding the common zero or certifying the many empty colorings.
 [pcc:unverified]
 
+There is an exact **partial-intersection degree screen** for a
+straightforward solver. Let `n=m-g` be the affine section-chart
+dimension, and suppose that for some `r<=n`, every choice of one
+evaluation hyperplane from each of the first `r` colors intersects in
+a codimension-`r` affine flat, with different choices giving different
+flats. Then
+
+`V(F_1,...,F_r) = union_(i_j in C_j, j<=r)
+                  V(ell_(i_1),...,ell_(i_r))`
+
+has exactly `prod_(j<=r) k_j` distinct components of degree one.
+For `r=n` under the explicit balanced schedule, this number is
+`(K/m)^(m-g)*exp(o(m))=p^(g-o(1))`. An algorithm that explicitly
+constructs or checks every partial component at this stage therefore
+cannot meet a `p^o(1)` work bound under the stated distinctness
+condition. This is **not** a general algebraic lower bound: the
+curve-derived hyperplanes need not meet that condition, and a solver
+may represent the union as the original compact product circuit.
+On the signed unique event with a coloring that retains its witness,
+a uniform one-form-per-color trial hits the witness with probability
+exactly `1/prod_j k_j`, which is
+`p^(-g+o(1))` in this regime; independent tuple trials cannot supply
+the requested bound.
+The next solver target is an output-sensitive operation on that
+compact circuit that also certifies empty final intersections,
+without materializing the partial flats. [pcc:unverified]
+
 ### Single-map paired-fiber output and trace target
 
 This paired base has constant-probability representation supply under

@@ -931,6 +931,13 @@ in 49, while both earlier signed Buchberger and F5B arms timed out at
 size at most two; no growing-class solver bound follows.
 [pcc:unverified]
 
+For a general-position colored hyperplane arrangement, explicitly
+intersecting the first `m-g` color classes yields
+`prod_(j<=m-g) k_j=p^(g-o(1))` distinct partial components under the
+explicit asymptotic schedule. This screens component enumeration,
+while leaving compressed product-circuit solvers open.
+[pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A
