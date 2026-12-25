@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -11077,6 +11077,152 @@
       ],
       "problem": "pkm-tower-presentation-max-cols",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 94.5666,
+      "latest": 94.5666,
+      "latest_derived": {
+        "value_over_reference": 9.951446
+      },
+      "metric": "btn_18b_log2_ops30_total",
+      "points": [
+        {
+          "commit": "2bd2123ab5e4",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 9.951446
+          },
+          "n": 6,
+          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
+          "reference": 9.5028,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 94.5666
+        }
+      ],
+      "problem": "prime-ecdlp-akshima-btn-crossover",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "lower",
+      "first": 5.9,
+      "latest": 5.9,
+      "latest_derived": {},
+      "metric": "btn_tw_minfill_slope",
+      "points": [
+        {
+          "commit": "2bd2123ab5e4",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 30,
+          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 5.9
+        }
+      ],
+      "problem": "prime-ecdlp-akshima-btn-crossover",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 414.9546,
+      "latest": 414.9546,
+      "latest_derived": {
+        "value_over_reference": 3.29329
+      },
+      "metric": "curve25519_dense_la_bits",
+      "points": [
+        {
+          "commit": "2bd2123ab5e4",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 3.29329
+          },
+          "n": 1,
+          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
+          "reference": 126.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 414.9546
+        }
+      ],
+      "problem": "prime-ecdlp-akshima-btn-crossover",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "higher",
+      "first": 445.0,
+      "latest": 445.0,
+      "latest_derived": {},
+      "metric": "fourier_thm3_exact_matches",
+      "points": [
+        {
+          "commit": "2bd2123ab5e4",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 445,
+          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 445.0
+        }
+      ],
+      "problem": "prime-ecdlp-akshima-btn-crossover",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 48.0,
+      "latest": 48.0,
+      "latest_derived": {},
+      "metric": "hashed_fb_verified_solves",
+      "points": [
+        {
+          "commit": "2bd2123ab5e4",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 48.0
+        }
+      ],
+      "problem": "prime-ecdlp-akshima-btn-crossover",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 8.513,
+      "latest": 8.513,
+      "latest_derived": {},
+      "metric": "suite_wall_clock",
+      "points": [
+        {
+          "commit": "2bd2123ab5e4",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 30,
+          "record": "20261225T1441Z-akshima-btn-crossover-audit-20261223",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED: 30 curves (10..18b) + 6 calib primes in 8.51 s; 100% hashed-FB (30/30 m=2, 18/18 m=3) & tw=2 planted chain (30/30) & calib (6/6) parity; elliptic BTN tw_mf slope=5.90 (R2=0.9924) lags W=16 rho by 4.04e25x at 18b; Theorem 3 Fourier gadget passes 5/5 edge/deg bounds & 445/445 exact products; 0/6 sub-rho partial-contraction configs (16..521b); Curve25519 >=153.31b call / >=414.95b dense LA (guard u=0; b* >> 2^16); 28 zero-dep Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 8.513
+        }
+      ],
+      "problem": "prime-ecdlp-akshima-btn-crossover",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

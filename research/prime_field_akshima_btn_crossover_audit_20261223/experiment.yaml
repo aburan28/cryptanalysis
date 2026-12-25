@@ -3,7 +3,7 @@ id: EXP-AKSHIMA-BTN-CROSSOVER-AUDIT-001
 experiment_tag: AKSHIMA-BTN-CROSSOVER-AUDIT-20261223
 version: 1
 title: "Independent Concrete Audit, Exact Toy Boolean Tensor Network (BTN) Contraction Benchmark, Theorem 3 Fourier-Gadget & Deployed-Curve Crossover Verification of Hashed-Factor-Base Tensor-Contraction ECDL (Akshima et al. v1.0 & ePrint 2026/3020 / 2026/3145)"
-status: frozen
+status: completed
 owner: antigravity
 created: "2026-12-23"
 tags:
@@ -180,3 +180,53 @@ agent:
     git_commit: allowed
     git_push: allowed
     open_pr: allowed
+results:
+  status: completed
+  verdict: CONCRETE-CROSSOVER-BARRIER-CERTIFIED-OPEN-BLOCKED
+  lead_disposition: open_blocked
+  falsifier_triggered: false
+  commit_1_freeze_sha: 66e0b04aec
+  commit_2_implement_sha: 2bd2123ab5
+  measurements_file: research/prime_field_akshima_btn_crossover_audit_20261223/results/measurements.json
+  measurements_sha256: 9b11bb6306fe3d1c53cc9ffe6da0d2bcba02f74158229cfb370db10d4383ae7e
+  benchrec_record: benchmarks/records/20261225T1441Z-akshima-btn-crossover-audit-20261223.json
+  otto_ledger: research/prime_field_akshima_btn_crossover_audit_20261223/otto_lab/ledger.jsonl
+  otto_entries: 15
+  lean_theorems: 28
+  lean_sorry_count: 0
+  summary_metrics:
+    total_curve_instances: 30
+    calib_exact_matches: "6/6"
+    elapsed_s: 8.513
+    wrong_answers_total: 0
+    hashed_fb_m2_verified: "30/30"
+    hashed_fb_m3_verified: "18/18"
+    planted_tw2_chain_verified: "30/30"
+    rho_verified: "30/30"
+    rho_walk_alpha: 0.469695
+    rho_aa_pooled_ratio: 0.912257
+    btn_tw_minfill_slope: 5.9
+    btn_tw_minfill_r2: 0.992445
+    btn_over_rho_16b_ops30_1call: 7.022202e19
+    btn_over_rho_16b_ops30_total: 2.152107e22
+    btn_over_rho_18b_ops30_1call: 7.036441e22
+    btn_over_rho_18b_ops30_total: 4.043352e25
+    fourier_bounds_pass: "5/5"
+    fourier_pairs_matched: "445/445"
+    partial_sub_rho_count: 0
+    all_deployed_above_rho: true
+    curve25519_call_prefix_bits: 153.312049
+    curve25519_dense_la_bits: 414.95456
+    published_recursion_threshold_log2_s: 131072
+  note: >-
+    All 30 prime-order curves (10..18b) and 6 calibration primes completed in 8.513 s with 0 wrong
+    answers [pcc:unverified]. Hashed-FB index calculus is 100% algebraically sound (30/30 m=2, 18/18 m=3),
+    planted tw=2 chain control contracts live (30/30, tw=2), and 6/6 calibration primes match brute
+    force bit-for-bit, while elliptic-addition BTN min-fill treewidth grows linearly (slope=5.90,
+    R2=0.9924) and lags W=16 cycle-free Pollard rho by 2.15e22x (16b) and 4.04e25x (18b) [pcc:unverified].
+    Independent Theorem 3 Fourier gadget passes 5/5 edge/degree bounds and 445/445 exact u64/u128
+    products (d=8..32), hybrid partial-contraction finds 0/6 sub-rho regimes (16..521b), and deployed
+    curves Curve25519 (>=153.31b call / >=414.95b dense LA), secp256k1, P-256, P-384, and P-521 stay
+    strictly above rho with guard u=0 and b* >> 2^16 (28 zero-dep Lean 4 theorems, 0 sorry). External
+    OpenAI D.1 / Anthropic Cla26 contraction theorems are not audited; LEAD-EXO-hashed-factor-base-tensor-ecdl
+    remains open_blocked [pcc:unverified].
