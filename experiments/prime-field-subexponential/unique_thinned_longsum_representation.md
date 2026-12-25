@@ -1842,6 +1842,43 @@ target exponent. The precise new task is to find one
 dependent `d`-subset with an `m`-zero kernel, or certify
 none, without scanning that frontier. [pcc:unverified]
 
+The existing Brill--Noether rank-band count below shows why
+finding an *arbitrary* dependent seed is too weak. For a
+uniform target class and a fixed distinct base, let `X_d`
+count dependent `d`-subsets, `X_m` count full witnesses, and
+`Y_d` count rank-`d-1` seeds whose kernel scan returns a full
+witness. Since `L(-A)` has degree `g-1` for `|A|=d`,
+
+`E[X_d]=binom(K,d)*#W_(g-1)(F_p)/N
+        =p^(g-1+o(1))`,
+`E[X_m]=binom(K,m)/N=p^o(1)`.
+
+Every full witness has `d-1` independent rows. Extending
+one such row basis by any of its remaining `g` rows gives
+`g` distinct good seeds. Conversely, a good seed has a
+unique kernel section and therefore belongs to only one
+full witness. Consequently, target by target,
+
+`g*X_m <= Y_d <= binom(m,d)*X_m`.
+
+If a seed is chosen uniformly from all dependent-seed
+incidences across uniform targets, its chance of being good
+is the ratio `E[Y_d]/E[X_d]`. The bounds above put it between
+`g*binom(K,m)/(binom(K,d)*#W_(g-1))` and
+
+`binom(m,d)*binom(K,m)/(binom(K,d)*#W_(g-1))
+ =binom(K-d,g-1)/#W_(g-1)
+ =p^(-(g-1)+o(1))`.
+
+The lower bound has the same `p` exponent because
+`binom(m,d)=p^o(1)`. Thus an incidence-uniform dependent-seed
+oracle still needs `p^(g-1-o(1))` outputs for a constant
+chance of a useful seed, even if each output is free. This
+generalizes the exact genus-two adjacent-layer calculation
+below. It does **not** screen a target-conditioned oracle
+biased toward the exceptionally extendable seeds.
+[pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
