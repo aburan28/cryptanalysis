@@ -1,7 +1,0 @@
-name = "hnpLattice"
-version = "0.1.0"
-defaultTargets = ["HnpLattice"]
-
-# Core Lean 4 only (no [[require]]).
-[[lean_lib]]
-name = "HnpLattice"

@@ -1,1 +1,0 @@
-literal-derivative.diff whitespace=-blank-at-eol
