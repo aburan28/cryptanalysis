@@ -36,3 +36,18 @@ and scalar sampler require separate verification before claiming the
 `36/2^256` byte-law distance for a working transport. Signer-only framing,
 timing, key secrecy, and S3-backed benchmark custody remain open
 `[pcc:unverified]`.
+
+## Prospective sampler extension (frozen before its first run)
+
+Use `rand` 0.8.8 `StdRng` initialized from the exact 32-byte seed
+`4242424242424242424242424242424242424242424242424242424242424242`.
+For each scalar draw, take 32 little-endian bytes, clear the high three bits,
+and reject integers at least `l`. Draw one more byte and take its low three
+bits for the torsion index. Reject full-group points without an Elligator
+inverse and continue with the same stream. Run four accepted cases, checking
+inverse/direct round-trip, `l`-subgroup membership exactly when torsion index
+is zero, and DH equality for holder scalar `40`. Retain all rejection counts;
+these four deterministic cases are correctness controls, not a sample for
+uniformity or timing inference. The exact Cargo.lock revision and source
+commit precede the run. No independent replicate or population claim follows
+from this extension `[pcc:unverified]`.

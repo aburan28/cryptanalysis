@@ -5,6 +5,7 @@
 use crate::ecc::curve25519::{fe_add, fe_inv, fe_mul, fe_sq, fe_sqrt, fe_sub, p};
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
+use rand::RngCore;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Affine {
@@ -174,6 +175,60 @@ fn torsion_generator() -> Point {
     panic!("no eight-torsion generator found in fixed search")
 }
 
+/// A retained synthetic Elligator representative and its generation cost.
+#[derive(Debug)]
+pub struct FullgroupSample {
+    pub scalar: BigUint,
+    pub torsion_index: u8,
+    pub representative: BigUint,
+    pub attempts: u32,
+}
+
+fn sample_scalar<R: RngCore>(rng: &mut R) -> BigUint {
+    let order = subgroup_order();
+    loop {
+        let mut bytes = [0u8; 32];
+        rng.fill_bytes(&mut bytes);
+        bytes[31] &= 0x1f;
+        let candidate = BigUint::from_bytes_le(&bytes);
+        if candidate < order {
+            return candidate;
+        }
+    }
+}
+
+fn sample_with_base<R: RngCore>(rng: &mut R, g: &Point, torsion: &Point) -> FullgroupSample {
+    let mut attempts = 0u32;
+    loop {
+        attempts = attempts.checked_add(1).expect("attempt counter overflow");
+        let scalar = sample_scalar(rng);
+        let mut torsion_byte = [0u8; 1];
+        rng.fill_bytes(&mut torsion_byte);
+        let torsion_index = torsion_byte[0] & 7;
+        let point = add(
+            &multiply(&scalar, g),
+            &multiply(&BigUint::from(torsion_index), torsion),
+        );
+        if let Some(representative) = inverse(&point) {
+            return FullgroupSample {
+                scalar,
+                torsion_index,
+                representative,
+                attempts,
+            };
+        }
+    }
+}
+
+/// Draw one invertible full-group point with unbiased scalar and torsion draws.
+///
+/// The RNG must supply uniform bytes. This research helper is variable-time.
+pub fn sample_fullgroup_rep<R: RngCore>(rng: &mut R) -> FullgroupSample {
+    let g = basepoint();
+    let torsion = torsion_generator();
+    sample_with_base(rng, &g, &torsion)
+}
+
 /// Check a deterministic full-group Elligator/DH control case.
 ///
 /// Returns whether the point has a canonical representative. The DH identity
@@ -206,6 +261,7 @@ fn check_case(e: u64, torsion_index: u8, holder_scalar: u64, g: &Point, torsion:
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rand::{rngs::StdRng, SeedableRng};
 
     #[test]
     fn published_elligator_direct_inverse_vector() {
@@ -255,5 +311,28 @@ mod tests {
             })),
             Some(BigUint::zero())
         );
+    }
+
+    #[test]
+    fn frozen_sampler_cases() {
+        let mut rng = StdRng::from_seed([0x42u8; 32]);
+        let g = basepoint();
+        let torsion = torsion_generator();
+        let holder_scalar = BigUint::from(40u8);
+        let holder = multiply(&holder_scalar, &g);
+        for case in 0..4 {
+            let sample = sample_with_base(&mut rng, &g, &torsion);
+            let point = direct(&sample.representative);
+            assert_eq!(inverse(&point), Some(sample.representative.clone()));
+            assert_eq!(
+                multiply(&subgroup_order(), &point).is_none(),
+                sample.torsion_index == 0
+            );
+            assert_eq!(
+                multiply(&holder_scalar, &point),
+                multiply(&sample.scalar, &holder)
+            );
+            println!("case={case} attempts={}", sample.attempts);
+        }
     }
 }
