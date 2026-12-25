@@ -1771,6 +1771,43 @@ does not lower-bound circuit size: repeated squaring can produce
 degree `p` with `O(log p)` gates, and a target-conditioned system
 need not be one global hypersurface. [pcc:unverified]
 
+The same degree screen applies to an **adaptive low-degree equality
+tree**, a stronger restricted model than one global polynomial.
+First fix a thinned base with both outcome densities bounded below.
+For a base with `K` kept points, let `M=binom(K,m)` and let `A_base`
+be the fraction of targets with exactly one representation. The
+moment argument gives `E_base[A_base]>=1/4-o(1)`, while the typical
+base calculation above gives `M/N=1/2+o_p(1)`. Restricting to bases
+with `M/N<=2/3` removes only `o(1)` probability, so some such fixed
+base has `A_base>=1/4-o(1)`. On that base, represented targets have
+density at least `1/4-o(1)`, and unrepresented targets have density
+at least `1-M/N>=1/3`. [pcc:unverified]
+
+Consider a randomized target algorithm whose fixed-coin execution
+branches only on zero or nonzero tests of rational functions of the
+target coordinates. Suppose each test along its generic execution
+path has numerator and denominator of theta degree at most `d`,
+and each execution makes at most `Q` tests. Tests whose answer is an
+identity on `J` can be simplified away. The degree/point bound on
+`J` says that each remaining test or pole event is taken by a
+uniform target with probability `O_g(d/p)`. A union bound along the
+generic path gives probability `O_g(Qd/p)` of any different branch.
+Adaptivity causes no extra factor: only tests on that one path need
+be counted. [pcc:unverified]
+
+For each fixed coin string, the tree therefore makes one constant
+yes/no decision on all but `O_g(Qd/p)` of targets. Averaging the
+coins, its membership-decision error on the fixed balanced base is
+at least `1/4-o(1)-O_g(Qd/p)`. If a leaf outputs a fixed indexed
+`m`-subset instead, the generic leaf succeeds for at most one
+target, so witness-extraction success is at most
+`O_g(Qd/p)+1/N`. For `Q,d=p^o(1)`, this is `p^(-1+o(1))` for
+extraction. This theorem concerns equality branching on
+low-degree rational functions. It does not cover comparisons of
+field-element encodings, branching on roots of auxiliary equations,
+or small arithmetic circuits that produce degree `p^Omega(1)`.
+[pcc:unverified]
+
 ### Ten further prime-field inversion leads
 
 These are new leads for this investigation, not claims of priority in the
