@@ -32,3 +32,22 @@ FactorDB was checked before work. The Curve25519 field modulus and prime
 subgroup order returned `P`, respectively fids `1100000000294462680`
 and `1100000001059905418`, rechecked 2026-12-25T16:44:14Z. Recheck before
 reporting; do not redo their primality tests `[pcc:unverified]`.
+
+## Pre-outcome command amendment, 2026-12-25T16:45:20Z
+
+The enumerator was pushed at source commit
+`3113e4e3215323b40f049501f8516c99b8a26d84`, source SHA-256
+`e94c6371b860b1d65c94b541aad899bfc5288b7e0424e64d7f610147e63e7db0`.
+After `CHECKPOINT_TRANSPORT=git scripts/checkpoint.sh gate` from the
+repository root, run these commands in order from `suite/`:
+
+```sh
+CARGO_HOME=/tmp/klepto_asa_cargo_home CARGO_TARGET_DIR=/Users/adamburan/cryptanalysis/suite/target cargo build --release --example klepto_torsion_image
+CARGO_HOME=/tmp/klepto_asa_cargo_home CARGO_TARGET_DIR=/Users/adamburan/cryptanalysis/suite/target cargo test --release --lib klepto_asa -- --nocapture
+/Users/adamburan/cryptanalysis/suite/target/release/examples/klepto_torsion_image
+```
+
+The build and module tests are preparatory controls; the last command is
+the first torsion-image enumeration. Preserve and report the exact output
+line and its SHA-256 before drawing the ideal-support inference
+`[pcc:unverified]`.
