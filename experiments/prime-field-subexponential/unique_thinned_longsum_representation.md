@@ -298,6 +298,48 @@ task when its root-of-unity value is represented explicitly. These are
 limits of this estimator, not circuit or coordinate-aware lower bounds.
 [pcc:unverified]
 
+### A single-sign rational-interpolation target in genus two
+
+On an odd-degree genus-two model `y^2=f(x)`, let the negative target have
+degree-two Mumford pair `(u,v)`, and write `f=v^2+uw`. Assume the sampled
+abscissae are distinct and disjoint from the roots of `u`. At each sampled
+point `(x_i,y_i)` define `t_i=(y_i-v(x_i))/u(x_i)`. These marked data lie
+on the target-dependent quadratic curve
+
+`u(x)*t^2+2*v(x)*t-w(x)=0`.
+
+A degree-`m` representation is equivalent on this regular chart to a
+nonzero pair of polynomials `(H,C)` satisfying the homogeneous
+interpolation equations `C(x_i)=t_i H(x_i)` at `m` marked indices.
+For `m=2d`, take `deg H<=d-2` and `C` monic of degree `d-1`;
+for `m=2d+1`, take `H` monic of degree `d-1` and `deg C<=d-1`.
+Both charts have `m-2` free coefficients. The section
+`F=H(y-v)-uC` has pole order `m+2` at infinity and vanishes on the
+target divisor of degree two. Its other zero divisor has degree `m`.
+The monic abscissa polynomial of that divisor is, respectively,
+
+`U=u*C^2+2*v*H*C-w*H^2` for even `m`, and
+`U=w*H^2-2*v*H*C-u*C^2` for odd `m`.
+
+Thus `m` distinct marked matches give exactly the requested divisor
+class, subject to the stated chart conditions. Conversely, a
+representation with disjoint target support gives such a section by
+Riemann--Roch and its highest-pole coefficient permits the displayed
+normalization. The homogeneous equations still make sense where
+`H(x_i)=0`; treating `C/H` as an ordinary fraction there would lose
+solutions. [pcc:unverified]
+
+At the thinning parameters, `K=p^{o(1)}` but
+`binom(K,m)=p^{g+o(1)}` and `m=o(log p)`. An algorithm that finds a
+unique maximal-agreement `(H,C)` in `K^{O(1)}2^{O(m)}` work would
+therefore be a `p^{o(1)}` inverter for these regular genus-two
+instances. No such algorithm is supplied. The corresponding
+evaluation-code dimension is `m-1`, while only `m` of `K` positions
+must agree; ordinary agreement-based decoding has no useful high
+agreement premise when `K` is much larger than `m`. The quadratic
+relation among the marked `(x_i,t_i)` is the geometric structure a
+faster decoder would need to exploit. [pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
