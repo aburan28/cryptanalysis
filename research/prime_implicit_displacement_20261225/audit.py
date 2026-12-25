@@ -29,12 +29,18 @@ def generator(p,a,b):
             if y*y%p==z and y:return x,min(y,p-y)
     raise AssertionError('generator absent')
 
+def count_points(p,a,b):
+    squares=[0]*p
+    for y in range(p):squares[y*y%p]+=1
+    return 1+sum(squares[(x*x*x+a*x+b)%p] for x in range(p))
+
 def replay(micro,rho):
     assert micro['stage']=='final'
-    rows=0;witnesses=0
+    rows=0;witnesses=0;orders=[]
     for c,d in zip(micro['curves'],rho['curves']):
         assert (c['p'],c['r'])==(d['p'],d['r'])
         p,a,b,r=(c[k] for k in ('p','a','b','r'))
+        actual=count_points(p,a,b);assert actual==r;orders.append({'p':p,'count':actual})
         base,_=base_build(p,a,b,r);G=generator(p,a,b)
         assert scalar(G,r,p,a) is None
         for s,t in zip(c['samples'],d['controls']):
@@ -48,7 +54,7 @@ def replay(micro,rho):
                 for j in ix:V=add(V,base[j],p,a)
                 assert V==Q;witnesses+=1
             rows+=1
-    return rows,witnesses
+    return rows,witnesses,orders
 
 def exceptions():
     p,a,b=101,2,3
@@ -79,9 +85,10 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--final',required=True)
     ap.add_argument('--rho',required=True);ap.add_argument('--output',required=True)
     args=ap.parse_args();m=json.load(open(args.final));r=json.load(open(args.rho))
-    rows,witnesses=replay(m,r)
+    rows,witnesses,orders=replay(m,r)
     out={'schema':'implicit-displacement-audit/v1','rows':rows,
-         'verified_witnesses':witnesses,'exception_branches':exceptions(),
+         'verified_witnesses':witnesses,'point_counts':orders,
+         'exception_branches':exceptions(),
          'final_sha256':hashlib.sha256(Path(args.final).read_bytes()).hexdigest(),
          'rho_sha256':hashlib.sha256(Path(args.rho).read_bytes()).hexdigest()}
     Path(args.output).write_text(json.dumps(out,sort_keys=True,indent=2)+'\n')
