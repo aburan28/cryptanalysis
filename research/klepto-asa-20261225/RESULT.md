@@ -6,6 +6,12 @@ abstract padded byte-channel controls `[pcc:unverified]`.
 The [Elligator2 point-source control](ELLIGATOR_RESULT.md) checks the actual
 Curve25519 map, a prime-subgroup detector, torsion mixing and X25519 DH
 agreement `[pcc:unverified]`.
+The [augmented-session control](FULLTRANSCRIPT_RESULT.md) and its
+[exhaustive eight-torsion follow-up](TORSION_IMAGE_RESULT.md) found `t=3`
+for the implemented Elligator image. The integrated nonzero-ephemeral
+sampler therefore has ideal padded auxiliary-byte TV `48/2^256` under the
+stated uniform-source and map-bijection assumptions; this is not a
+full-transcript stealth claim `[pcc:unverified]`.
 
 All empirical statements here are `[pcc:unverified]`. This is a synthetic,
 toy-only component study, not evidence of a deployed signer or a curve-constant
