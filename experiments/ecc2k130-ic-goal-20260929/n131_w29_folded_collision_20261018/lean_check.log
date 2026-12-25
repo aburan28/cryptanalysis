@@ -1,2 +1,0 @@
-'FoldedCollision.frob_add' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FoldedCollision.collision_linearized' depends on axioms: [propext, Classical.choice, Quot.sound]

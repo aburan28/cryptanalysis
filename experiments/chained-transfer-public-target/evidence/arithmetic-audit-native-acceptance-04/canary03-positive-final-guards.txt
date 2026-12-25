@@ -1,4 +1,0 @@
-./Cargo.lock: OK
-./Cargo.toml: OK
-./src/fpr.rs: OK
-./src/main.rs: OK
