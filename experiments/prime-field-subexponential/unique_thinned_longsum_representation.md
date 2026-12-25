@@ -221,6 +221,48 @@ would suffice. A constant-error average-case oracle, or one analyzed only
 at retention density `q`, does not meet this statement. This reduction
 still assumes the missing decision algorithm. [pcc:unverified]
 
+### A group-only oracle cannot supply the missing decision step
+
+Here is a restricted-model screen for the explicit parameters above.
+Assume `J` has prime order `N` and give an algorithm only opaque generic
+group encodings of the sampled point classes, the target, and the thinning
+mask, together with group operations and equality. It may know `N`, `m`,
+and the mask, but cannot inspect point or Jacobian coordinates. In a
+planted experiment, choose an `m`-subset `A` uniformly, force its indices
+to be kept, thin the others with probability `q`, and set the target to
+the sum indexed by `A`. Write `K` for the resulting number of kept
+indices. Conditional on the mask, `A` is uniform among its `binom(K,m)`
+subsets. In the explicit regime, binomial concentration and
+`m^2/(qB)->0` give `binom(K,m)=(1/2+o(1))N` except with probability
+smaller than any inverse power of `p`. [pcc:unverified]
+
+Every group element computed in this model is a linear form in the base
+point classes and the target over `F_N`. After substituting the planted
+target, an equality between two distinct formal forms is either an
+identity for one possible `A`, with probability at most
+`1/binom(K,m)`, or a nonzero linear relation among the independently
+sampled curve points. In the latter case, fix all but a point with a
+nonzero coefficient. Multiplication by that coefficient is invertible
+on prime-order `J`; injectivity of the Abel map then makes the equality
+probability at most `1/n`. Standard lazy generic encodings keep the
+transcript independent of `A` until such an equality occurs. An
+algorithm using `Q` group operations therefore guesses `A` with
+probability at most
+
+`1/binom(K,m) + O((B+Q)^2(1/n+1/binom(K,m)))`
+
+on typical masks. The planted law has density `X/lambda` relative to
+the uniform-target law, so the bound above on `Pr(X=1)` implies planted
+unique-witness probability at least `1/2-o(1)`. Conditioning on this
+event changes the success bound by only a constant factor. For
+`Q=p^{o(1)}`, the success probability on random planted **unique**
+instances is thus at most `p^(-1+o(1))`. This applies only to the stated
+prime-order, group-only model; it gives no lower bound for algorithms
+using curve coordinates, section equations, or special Jacobian
+arithmetic. Combined with the pooling reduction, it also excludes a
+group-only decision procedure with `p^{o(1)}` work and promised-input
+error `o(1/(m log B))` at the matched `q theta` density. [pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
