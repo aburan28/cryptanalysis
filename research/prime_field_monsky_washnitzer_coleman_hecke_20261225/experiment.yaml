@@ -1,0 +1,222 @@
+# Experiment Spec: MONSKY-WASHNITZER-COLEMAN-HECKE-20261225
+# Probing Monsky-Washnitzer H^1_MW Frobenius Matrices (Kedlaya), Coleman p-Adic Integration on E(Q_p),
+# and Modular-Curve X_0(ell) Hecke Correspondences T_ell for Prime-Field E(F_p) ECDLP
+schema: crypto.experiment/v1
+id: EXP-MW-COLEMAN-HECKE-001
+version: 1
+title: "Monsky-Washnitzer Overconvergent Frobenius Matrix (Kedlaya), Coleman p-Adic Abelian Integration on E(Q_p), and Modular-Curve X_0(ell) Hecke Correspondence T_ell Linearity Audit"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - monsky-washnitzer
+  - kedlaya-frobenius
+  - coleman-integration
+  - padic-cohomology
+  - modular-curve-x0
+  - hecke-correspondence
+  - velu-isogeny
+links:
+  protocol: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/PROTOCOL.md
+  results: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/REPORT.md
+  predecessors:
+    - LEAD-ICP-char0-lifting-xedni-smoothness
+    - LEAD-EXO-ideas-corpus-algebraic-transforms
+    - cryptanalysis#3392
+    - cryptanalysis#3453
+question:
+  summary: >-
+    Strictly extending PR #3392 (Serre-Tate canonical/CM lifts) and PR #3453 (valuation profiles,
+    Witt deformation jets, and division-fiber invariance) to audit two deep characteristic-0 / p-adic
+    cohomology and modular-curve mechanisms for prime-field E(F_p) ECDLP:
+    (1) Across 56 ordinary and anomalous prime-field curves (p in [17..251]), does Kedlaya's exact
+    Monsky-Washnitzer H^1_MW Frobenius matrix M_F mod p^2, p^3 achieve 100% exactness on tr(M_F)=t_E,
+    det(M_F)=p, Cayley-Hamilton, and unit-root eigenvalue alpha_unit, while exposing the sharp
+    invertibility dichotomy v_p(1 - alpha_unit)=0 (ordinary) vs 1 (anomalous);
+    (2) Across 50 ordinary prime-order curves (10b..18b), 48 non-torsion global E(Q) positive controls,
+    and 24 anomalous controls, does Coleman p-adic integration I_Col(S)=int_O^S omega_0 mod p^3 recover
+    k mod p with 100% exactness on non-torsion E(Q) lifts and anomalous curves while vanishing identically
+    (0/50 curves, 0/1600 evaluations) on canonical torsion lifts S_hat in E(Z/p^3 Z)[N] and exposing only
+    lift-choice noise log_E(S_tilde - S_hat) with ~0.000 bits MI about x on non-canonical lifts;
+    (3) Across 48 ordinary prime-order curves (12b..18b) and ell in {2, 3, 5} (624 explicit Velu isogenies),
+    do exact classical modular polynomials Phi_2, Phi_3 and Hecke correspondences T_ell satisfy 100%
+    Phi_ell(j, j')=0, hat{phi}_i(phi_i(P))=[ell]P, and T_ell(P)=[(ell+1)*ell]P (strictly linear in x),
+    with 100% verified 12b..18b E2E solves showing strict >1.0x overhead vs direct W=16 cyclefree_pollard_rho;
+    and (4) does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) formally prove >= 26 theorems
+    (0 sorry, standard axioms only) covering Coleman torsion annihilation, 2x2 Cayley-Hamilton, Hecke
+    linearity, and Phi_2/Phi_3 symmetry?
+  questions:
+    - id: Q1
+      text: "Across 56 ordinary and anomalous curves (p in [17..251]), does Kedlaya's exact H^1_MW Frobenius matrix M_F achieve 100% exact tr(M_F)=t_E, det(M_F)=p, and unit-root alpha_unit mod p^2, p^3, separating v_p(1-alpha_unit)=0 (ordinary) from v_p(1-alpha_unit)=1 (anomalous)?"
+    - id: Q2
+      text: "Does Coleman p-adic integration I_Col(S) mod p^3 recover k mod p on 100% of non-torsion E(Q) (768/768) and anomalous (384/384) positive controls while vanishing identically (0/1600) on ordinary canonical torsion lifts S_hat and returning only lift-choice noise (~0.000 bits MI about x) on non-canonical lifts?"
+    - id: Q3
+      text: "Across 48 ordinary prime-order curves (12b..18b) and ell in {2, 3, 5}, do Phi_2, Phi_3 and 624 Velu isogenies satisfy 100% Phi_ell(j,j')=0, hat{phi}(phi(P))=[ell]P, and T_ell(P)=[(ell+1)*ell]P, with Hecke-assisted walks losing (>1.0x ops30) to cold W=16 cyclefree_pollard_rho on 640/640 verified solves?"
+    - id: Q4
+      text: "Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove >= 26 theorems (0 sorry, standard axioms only) covering Coleman torsion annihilation, lift-noise separation, 2x2 Cayley-Hamilton, Hecke linearity, and Phi_2/Phi_3 symmetry?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "56/56 curves match tr(M_F)=t_E, det(M_F)=p, Cayley-Hamilton, and unit-root alpha_unit mod p^2, p^3; 48/48 ordinary non-anomalous curves have v_p(1-alpha_unit)=0 while 8/8 anomalous curves have v_p(1-alpha_unit)=1."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "Non-torsion E(Q) controls recover 768/768 (100%) and anomalous controls recover 384/384 (100%); ordinary canonical torsion lifts vanish on 1600/1600 (0 nonzero); non-canonical lifts match log_E(S_tilde - S_hat) on 3200/3200 (100%) with MI < 0.01 bits and |Z| < 3.0."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "Phi_2 (144/144) and Phi_3 (192/192) vanish 100%; 624/624 Velu isogenies satisfy hat{phi}(phi(P))=[ell]P; 1152/1152 Hecke traces satisfy T_ell([x]P)=[(ell+1)*ell*x]P; 640/640 E2E solves verify with 0 A/A drift and every Hecke arm > 1.0x cold W=16 rho (active walks in ~1.4x..6.8x)."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "lean/MonskyWashnitzerColemanHecke.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 26 kernel-checked theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-monsky-washnitzer-coleman-hecke-20261225
+paths:
+  root: research/prime_field_monsky_washnitzer_coleman_hecke_20261225
+  out: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results
+matrix:
+  axes:
+    panel1_regime: ["ordinary", "anomalous"]
+    panel2_regime: ["ordinary_canonical", "ordinary_noncanonical", "non_torsion_eq", "anomalous"]
+    panel3_ell: [2, 3, 5]
+    panel3_rung: [12, 14, 16, 18]
+  id_template: "b{{panel3_rung}}-ell{{panel3_ell}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_monsky_washnitzer_coleman_hecke_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of Coleman torsion annihilation, 2x2 Cayley-Hamilton, Hecke linearity, and Phi_2/Phi_3 symmetry"
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-mw-coleman-hecke
+    title: "Execute Panel 1 Kedlaya H^1_MW Frobenius audit, Panel 2 Coleman p-adic integration audit, and Panel 3 X_0(ell) Hecke correspondence linearity & E2E benchmark"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_monsky_washnitzer_coleman_hecke_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.012
+metrics:
+  - id: panel1-exact-match-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 56 ordinary and anomalous curves passing exact Kedlaya H^1_MW tr(M_F)=t_E, det(M_F)=p, Cayley-Hamilton, and unit-root alpha_unit mod p^2, p^3 (required 1.0)."
+    source:
+      file: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results/measurements.json
+      path: panel1_exact_match_rate
+    primary: true
+  - id: panel2-eq-control-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 768 non-torsion global E(Q) scalar multiples recovered mod p by Coleman p-adic integration (required 1.0)."
+    source:
+      file: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results/measurements.json
+      path: panel2_eq_control_recovery_rate
+    primary: true
+  - id: panel2-ordinary-canonical-nonzero-count
+    kind: derived
+    unit: count
+    description: "Number of nonzero Coleman integrals mod p^3 across 1,600 ordinary prime-to-p canonical torsion lifts (required 0)."
+    source:
+      file: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results/measurements.json
+      path: panel2_ordinary_canonical_nonzero_count
+    primary: true
+  - id: panel3-hecke-linearity-match-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 1,152 Hecke trace T_ell([x]P) evaluations matching [((ell+1)*ell)*x mod N]P across 48 curves and ell in {2,3,5} (required 1.0)."
+    source:
+      file: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results/measurements.json
+      path: panel3_hecke_linearity_match_rate
+    primary: true
+  - id: panel3-min-hecke-walk-vs-rho-ops30
+    kind: derived
+    unit: ratio
+    description: "Minimum median E2E ops30 ratio of active Hecke correspondence walks (ell=3,5) over direct cold W=16 cyclefree_pollard_rho across 12b..18b (> 1.0 confirms strict loss)."
+    source:
+      file: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results/measurements.json
+      path: panel3_min_hecke_walk_vs_rho_ops30
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-MW-COLEMAN-HECKE
+      about: [Q1, Q2, Q3]
+      when: "Panel 1 exactness < 1.0 or ordinary curve has p|(1-alpha_unit), OR Panel 2 ordinary canonical torsion has any nonzero I_Col mod p^3 or non-canonical lift MI >= 0.01 bits / |Z| >= 3.0, OR Panel 3 has any Phi_ell/dual/Hecke mismatch or any Hecke arm < 1.0x cold W=16 rho"
+      verdict: "falsifier-triggered (unexpected cohomological, Coleman-integral, or Hecke-correspondence leakage/speedup detected)"
+    - id: CLOSED-OBSTRUCTED-PROOF-AND-EMPIRICAL
+      about: [Q1, Q2, Q3, Q4]
+      when: "all positive controls pass 100% (Panel 1 56/56, Panel 2 E(Q) 768/768 + anomalous 384/384, Panel 3 640/640 verified solves with 0 A/A drift), runtime < 40 s, FALSIFIER-MW-COLEMAN-HECKE is NOT triggered, and Lean 4 proves >= 26 theorems with 0 sorry"
+      verdict: "closed_obstructed (proof + three-panel empirical audit close Monsky-Washnitzer Frobenius, Coleman p-adic integration, and X_0(ell) Hecke correspondence routes for ordinary prime-field ECDLP)"
+  invalidation:
+    - "Any Panel 1 Kedlaya H^1_MW identity failure or Panel 2 E(Q)/anomalous positive control failing 100% recovery."
+    - "Any of the 640 Panel 3 E2E solves failing [x]P == Q, or non-zero rho A/A work drift."
+    - "Any sorry or non-standard axiom in lean/MonskyWashnitzerColemanHecke.lean."
+  censoring:
+    - "Full Panel 1 + Panel 2 + Panel 3 runtime must remain strictly < 40 s."
+reporting:
+  results_file: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results/measurements.json
+    - research/prime_field_monsky_washnitzer_coleman_hecke_20261225/REPORT.md
+    - research/prime_field_monsky_washnitzer_coleman_hecke_20261225/REPORT.svg
+    - research/prime_field_monsky_washnitzer_coleman_hecke_20261225/REPORT.pdf
+    - research/prime_field_monsky_washnitzer_coleman_hecke_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
