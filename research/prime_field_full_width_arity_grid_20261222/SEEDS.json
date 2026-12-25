@@ -1,0 +1,25 @@
+{
+  "experiment_id": "FULL-WIDTH-ARITY-GRID-20261222",
+  "master_seed_hex": "0x20261222F011A217",
+  "domains": {
+    "stream_a_targets": "0x1111222233334444",
+    "stream_a_prime_targets": "0xA9A9B8B8C7C7D6D6",
+    "ic_stream_a": "0x5555666677778888",
+    "ic_stream_a_prime": "0x5A5A6B6B7C7C8D8D",
+    "rho_stream_a": "0x9999AAAABBBBCCCC",
+    "rho_stream_a_prime": "0x9F9FA0A0B1B1C2C2"
+  },
+  "stream_a_targets_per_curve": 8,
+  "stream_a_prime_targets_per_curve": 4,
+  "lp1_multiplier": 4,
+  "rho_batch_w": 16,
+  "arities": [2, 3, 4, 5],
+  "width_regimes": ["narrow", "balanced", "wide"],
+  "curves": [
+    {"id": "p4093", "p": 4093, "A": 1, "B": 22, "r": 4049, "gx": 4, "gy": 1121, "dp_bits": 3},
+    {"id": "p16381", "p": 16381, "A": 1, "B": 61, "r": 16361, "gx": 1, "gy": 3303, "dp_bits": 4},
+    {"id": "p65537", "p": 65537, "A": 2, "B": 25, "r": 65371, "gx": 2, "gy": 13243, "dp_bits": 4},
+    {"id": "p262147", "p": 262147, "A": 1, "B": 6, "r": 262111, "gx": 2, "gy": 4, "dp_bits": 5},
+    {"id": "p1048583", "p": 1048583, "A": 1, "B": 104, "r": 1048601, "gx": 4, "gy": 49280, "dp_bits": 6}
+  ]
+}

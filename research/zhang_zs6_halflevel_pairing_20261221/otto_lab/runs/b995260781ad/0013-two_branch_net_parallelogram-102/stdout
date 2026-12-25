@@ -1,0 +1,1 @@
+arm=two_branch_net_parallelogram seed=102 metrics={"eta_fe_milli": 1069, "eta_g1_milli": 1142, "eta_g2_milli": 1050, "eta_milli": 1037, "max_rank_y289": 286}

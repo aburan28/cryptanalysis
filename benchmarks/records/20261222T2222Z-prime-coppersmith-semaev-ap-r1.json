@@ -1,0 +1,143 @@
+{
+  "branch": "research/prime-coppersmith-semaev-ap-20261222",
+  "closed_utc": "2026-12-22T22:22:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_coppersmith_semaev_ap_20261222/native/target/release/coppersmith-semaev-ap",
+        "--out",
+        "research/prime_field_coppersmith_semaev_ap_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T22:22:48+00:00",
+      "wall_s": 4.273
+    }
+  ],
+  "commit": "43e779164504ae303f800efcbc0bf25ba80f4994",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T22:22:47+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2222Z-prime-coppersmith-semaev-ap-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "hg_p20_stream_a_cold_ops30",
+      "note": "coppersmith_hg_s3 p=20 Stream A mean cold ops30 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 7052696.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "direct_p20_stream_a_cold_ops30",
+      "note": "s3_direct_lookup p=20 Stream A mean cold ops30 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 6985568.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "rho_p20_stream_a_cold_ops30",
+      "note": "cyclefree_pollard_rho p=20 Stream A mean cold ops30 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 101385.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "hg_p20_stream_a_cold_wall_s",
+      "note": "coppersmith_hg_s3 p=20 Stream A mean cold wall_s [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.054976
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "direct_p20_stream_a_cold_wall_s",
+      "note": "s3_direct_lookup p=20 Stream A mean cold wall_s [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.017926
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "rho_p20_stream_a_cold_wall_s",
+      "note": "cyclefree_pollard_rho p=20 Stream A mean cold wall_s [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.000275
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 192,
+      "name": "planted_beta025_recovery_rate",
+      "note": "Planted beta=0.25 control exact root recovery across p=16,18,20 bits (64/64 each, 0 false roots) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    }
+  ],
+  "problem": "ic:coppersmith-semaev-ap",
+  "raw": [
+    {
+      "bytes": 14324,
+      "path": "research/prime_field_coppersmith_semaev_ap_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/29/298c868469393a43ef675c815875582fb6bb64d9e5b2861ce5c11095efb2a305",
+      "sha256": "298c868469393a43ef675c815875582fb6bb64d9e5b2861ce5c11095efb2a305",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_coppersmith_semaev_ap_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_coppersmith_semaev_ap_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-coppersmith-semaev-ap-r1",
+  "status": "measured",
+  "summary": "COPPERSMITH-SEMAEV-AP-20261222 falsifier REFUTED: coppersmith_hg_s3 fails to beat s3_direct_lookup or cyclefree_pollard_rho in cold ops30 and cold wall_s at p=20 bits across both Stream A and Stream A' (192/192 blind solves verified [x]G==Q, 192/192 planted beta=0.25 control recovered, 0 false roots). Lean 4 HowgraveGraham.lean: 9 theorems, 0 sorry, standard axioms only [pcc:unverified].",
+  "validation": null
+}

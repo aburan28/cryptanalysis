@@ -1,0 +1,125 @@
+q20 target 1/24 done (0s)
+q20 target 2/24 done (0s)
+q20 target 3/24 done (0s)
+q20 target 4/24 done (0s)
+q20 target 5/24 done (0s)
+q20 target 6/24 done (0s)
+q20 target 7/24 done (0s)
+q20 target 8/24 done (0s)
+q20 target 9/24 done (0s)
+q20 target 10/24 done (0s)
+q20 target 11/24 done (1s)
+q20 target 12/24 done (1s)
+q20 target 13/24 done (1s)
+q20 target 14/24 done (1s)
+q20 target 15/24 done (1s)
+q20 target 16/24 done (1s)
+q20 target 17/24 done (1s)
+q20 target 18/24 done (1s)
+q20 target 19/24 done (1s)
+q20 target 20/24 done (1s)
+q20 target 21/24 done (1s)
+q20 target 22/24 done (1s)
+q20 target 23/24 done (1s)
+q20 target 24/24 done (1s)
+q22 target 1/24 done (0s)
+q22 target 2/24 done (0s)
+q22 target 3/24 done (0s)
+q22 target 4/24 done (0s)
+q22 target 5/24 done (0s)
+q22 target 6/24 done (0s)
+q22 target 7/24 done (0s)
+q22 target 8/24 done (1s)
+q22 target 9/24 done (1s)
+q22 target 10/24 done (1s)
+q22 target 11/24 done (1s)
+q22 target 12/24 done (1s)
+q22 target 13/24 done (1s)
+q22 target 14/24 done (1s)
+q22 target 15/24 done (1s)
+q22 target 16/24 done (1s)
+q22 target 17/24 done (1s)
+q22 target 18/24 done (1s)
+q22 target 19/24 done (1s)
+q22 target 20/24 done (1s)
+q22 target 21/24 done (1s)
+q22 target 22/24 done (1s)
+q22 target 23/24 done (2s)
+q22 target 24/24 done (2s)
+q24 target 1/24 done (0s)
+q24 target 2/24 done (0s)
+q24 target 3/24 done (0s)
+q24 target 4/24 done (1s)
+q24 target 5/24 done (1s)
+q24 target 6/24 done (1s)
+q24 target 7/24 done (1s)
+q24 target 8/24 done (1s)
+q24 target 9/24 done (1s)
+q24 target 10/24 done (1s)
+q24 target 11/24 done (2s)
+q24 target 12/24 done (2s)
+q24 target 13/24 done (2s)
+q24 target 14/24 done (2s)
+q24 target 15/24 done (2s)
+q24 target 16/24 done (2s)
+q24 target 17/24 done (2s)
+q24 target 18/24 done (2s)
+q24 target 19/24 done (3s)
+q24 target 20/24 done (3s)
+q24 target 21/24 done (3s)
+q24 target 22/24 done (3s)
+q24 target 23/24 done (3s)
+q24 target 24/24 done (3s)
+q26 target 1/24 done (0s)
+q26 target 2/24 done (1s)
+q26 target 3/24 done (1s)
+q26 target 4/24 done (1s)
+q26 target 5/24 done (1s)
+q26 target 6/24 done (2s)
+q26 target 7/24 done (2s)
+q26 target 8/24 done (2s)
+q26 target 9/24 done (2s)
+q26 target 10/24 done (3s)
+q26 target 11/24 done (3s)
+q26 target 12/24 done (3s)
+q26 target 13/24 done (4s)
+q26 target 14/24 done (4s)
+q26 target 15/24 done (4s)
+q26 target 16/24 done (5s)
+q26 target 17/24 done (5s)
+q26 target 18/24 done (5s)
+q26 target 19/24 done (5s)
+q26 target 20/24 done (6s)
+q26 target 21/24 done (6s)
+q26 target 22/24 done (6s)
+q26 target 23/24 done (7s)
+q26 target 24/24 done (7s)
+q20: q=1131103
+  r= 0 mean S=   2.32 geomean ops ratio vs r=0 =   1.00 (sqrt(r+1) =  1.00) relations=  1.0 all_ok=True
+  r= 1 mean S=   3.11 geomean ops ratio vs r=0 =   1.33 (sqrt(r+1) =  1.41) relations=  1.8 all_ok=True
+  r= 3 mean S=   4.02 geomean ops ratio vs r=0 =   1.72 (sqrt(r+1) =  2.00) relations=  3.4 all_ok=True
+  r= 7 mean S=   5.24 geomean ops ratio vs r=0 =   2.28 (sqrt(r+1) =  2.83) relations=  7.3 all_ok=True
+  r=15 mean S=   7.31 geomean ops ratio vs r=0 =   3.13 (sqrt(r+1) =  4.00) relations= 15.1 all_ok=True
+  r=31 mean S=  10.77 geomean ops ratio vs r=0 =   4.76 (sqrt(r+1) =  5.66) relations= 32.0 all_ok=True
+q22: q=4252799
+  r= 0 mean S=   2.11 geomean ops ratio vs r=0 =   1.00 (sqrt(r+1) =  1.00) relations=  1.0 all_ok=True
+  r= 1 mean S=   2.42 geomean ops ratio vs r=0 =   1.14 (sqrt(r+1) =  1.41) relations=  1.6 all_ok=True
+  r= 3 mean S=   3.33 geomean ops ratio vs r=0 =   1.64 (sqrt(r+1) =  2.00) relations=  3.5 all_ok=True
+  r= 7 mean S=   4.57 geomean ops ratio vs r=0 =   2.20 (sqrt(r+1) =  2.83) relations=  7.4 all_ok=True
+  r=15 mean S=   6.68 geomean ops ratio vs r=0 =   3.35 (sqrt(r+1) =  4.00) relations= 15.8 all_ok=True
+  r=31 mean S=   9.55 geomean ops ratio vs r=0 =   4.82 (sqrt(r+1) =  5.66) relations= 32.0 all_ok=True
+q24: q=16813843
+  r= 0 mean S=   2.01 geomean ops ratio vs r=0 =   1.00 (sqrt(r+1) =  1.00) relations=  1.0 all_ok=True
+  r= 1 mean S=   2.25 geomean ops ratio vs r=0 =   1.15 (sqrt(r+1) =  1.41) relations=  1.8 all_ok=True
+  r= 3 mean S=   3.41 geomean ops ratio vs r=0 =   1.75 (sqrt(r+1) =  2.00) relations=  3.9 all_ok=True
+  r= 7 mean S=   4.74 geomean ops ratio vs r=0 =   2.50 (sqrt(r+1) =  2.83) relations=  7.9 all_ok=True
+  r=15 mean S=   6.46 geomean ops ratio vs r=0 =   3.44 (sqrt(r+1) =  4.00) relations= 16.0 all_ok=True
+  r=31 mean S=   9.03 geomean ops ratio vs r=0 =   4.82 (sqrt(r+1) =  5.66) relations= 31.4 all_ok=True
+q26: q=80879977
+  r= 0 mean S=   1.71 geomean ops ratio vs r=0 =   1.00 (sqrt(r+1) =  1.00) relations=  1.0 all_ok=True
+  r= 1 mean S=   1.98 geomean ops ratio vs r=0 =   1.14 (sqrt(r+1) =  1.41) relations=  1.8 all_ok=True
+  r= 3 mean S=   2.89 geomean ops ratio vs r=0 =   1.68 (sqrt(r+1) =  2.00) relations=  3.5 all_ok=True
+  r= 7 mean S=   4.44 geomean ops ratio vs r=0 =   2.67 (sqrt(r+1) =  2.83) relations=  8.0 all_ok=True
+  r=15 mean S=   6.21 geomean ops ratio vs r=0 =   3.77 (sqrt(r+1) =  4.00) relations= 16.0 all_ok=True
+  r=31 mean S=   8.58 geomean ops ratio vs r=0 =   5.23 (sqrt(r+1) =  5.66) relations= 32.0 all_ok=True
+EXIT 0
