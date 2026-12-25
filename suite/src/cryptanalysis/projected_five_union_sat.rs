@@ -18,8 +18,8 @@ use crate::cryptanalysis::projected_s3_sat::{
     add_side_with_product, allocate_field, conversion_rows, model_field, Side,
 };
 use crate::cryptanalysis::projected_weight_sat::{
-    add_linear_map, add_product, add_product_karatsuba, add_product_karatsuba32, frobenius_rows,
-    ProductAdder,
+    add_linear_map, add_product, add_product_karatsuba, add_product_karatsuba128,
+    add_product_karatsuba32, frobenius_rows, ProductAdder,
 };
 use crate::cryptanalysis::sat::{SolveResult, Solver};
 
@@ -186,6 +186,22 @@ pub fn encode_projected_five_union_s3_masked_karatsuba32(
         max_weight,
         adjacent_mask,
         add_product_karatsuba32,
+    )
+}
+
+/// Experimental one-split Karatsuba backend for the same masked family.
+pub fn encode_projected_five_union_s3_masked_karatsuba128(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+    adjacent_mask: [bool; 5],
+) -> Result<ProjectedFiveUnionEncoding, String> {
+    encode_projected_five_union_s3_masked_with_product(
+        curve,
+        target,
+        max_weight,
+        adjacent_mask,
+        add_product_karatsuba128,
     )
 }
 
@@ -453,6 +469,9 @@ mod tests {
             0 => encode_projected_five_union_s3_masked(&kc, &target, 5, adjacent_mask),
             1 => encode_projected_five_union_s3_masked_karatsuba(&kc, &target, 5, adjacent_mask),
             32 => encode_projected_five_union_s3_masked_karatsuba32(&kc, &target, 5, adjacent_mask),
+            128 => {
+                encode_projected_five_union_s3_masked_karatsuba128(&kc, &target, 5, adjacent_mask)
+            }
             _ => panic!("unknown product backend"),
         }
         .unwrap();
@@ -485,6 +504,12 @@ mod tests {
                 adjacent_mask,
             ),
             32 => encode_projected_five_union_s3_masked_karatsuba32(
+                &kc,
+                &wrong_target,
+                5,
+                adjacent_mask,
+            ),
+            128 => encode_projected_five_union_s3_masked_karatsuba128(
                 &kc,
                 &wrong_target,
                 5,
@@ -532,5 +557,10 @@ mod tests {
     #[test]
     fn exact_union_five_s3_two_arm_karatsuba32_fixed_witness_replays() {
         fixed_witness_control(false, [false, true, false, true, false], 32);
+    }
+
+    #[test]
+    fn exact_union_five_s3_two_arm_karatsuba128_fixed_witness_replays() {
+        fixed_witness_control(false, [false, true, false, true, false], 128);
     }
 }

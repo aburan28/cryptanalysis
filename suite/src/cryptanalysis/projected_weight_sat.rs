@@ -274,6 +274,18 @@ pub(crate) fn add_product_karatsuba32(
     add_product_karatsuba_with_threshold(solver, left, right, output, product_is_one, irr, 32);
 }
 
+/// One Karatsuba split at degree 131, with schoolbook leaves of at most 128 bits.
+pub(crate) fn add_product_karatsuba128(
+    solver: &mut Solver,
+    left: u32,
+    right: u32,
+    output: Option<u32>,
+    product_is_one: bool,
+    irr: &IrreduciblePoly,
+) {
+    add_product_karatsuba_with_threshold(solver, left, right, output, product_is_one, irr, 128);
+}
+
 fn add_product_karatsuba_with_threshold(
     solver: &mut Solver,
     left: u32,
@@ -626,6 +638,11 @@ mod tests {
     #[test]
     fn exact_karatsuba32_product_matches_reference_and_rejects_mutation() {
         exact_product_control(add_product_karatsuba32, "karatsuba32");
+    }
+
+    #[test]
+    fn exact_karatsuba128_product_matches_reference_and_rejects_mutation() {
+        exact_product_control(add_product_karatsuba128, "karatsuba128");
     }
 
     fn fix_arithmetic_witness(
