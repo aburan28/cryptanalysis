@@ -1,0 +1,283 @@
+{
+  "all_applicable_quotients_retain_unique_signing": true,
+  "all_center_ranks_at_most_genus": true,
+  "genus": 2,
+  "panels": [
+    {
+      "all_center_recurrences_zero": true,
+      "all_local_quadratics_zero": true,
+      "center_rank": 1,
+      "center_rank_bound": 2,
+      "center_recurrence_checks": 0,
+      "hankel_columns": 1,
+      "hankel_rows": 2,
+      "planted_total_rank": 0,
+      "projected_rank_histogram": {},
+      "projective_section_dimension": 1,
+      "quotient_reduction_applies": false,
+      "quotient_rows": 1,
+      "residual_multilinear_profiles": [],
+      "residual_zero_signings": 0,
+      "tail_slots": 3
+    },
+    {
+      "all_center_recurrences_zero": true,
+      "all_local_quadratics_zero": true,
+      "center_rank": 1,
+      "center_rank_bound": 2,
+      "center_recurrence_checks": 0,
+      "hankel_columns": 1,
+      "hankel_rows": 2,
+      "planted_total_rank": 0,
+      "projected_rank_histogram": {},
+      "projective_section_dimension": 2,
+      "quotient_reduction_applies": false,
+      "quotient_rows": 1,
+      "residual_multilinear_profiles": [],
+      "residual_zero_signings": 0,
+      "tail_slots": 4
+    },
+    {
+      "all_center_recurrences_zero": true,
+      "all_local_quadratics_zero": true,
+      "center_rank": 2,
+      "center_rank_bound": 2,
+      "center_recurrence_checks": 2,
+      "hankel_columns": 2,
+      "hankel_rows": 3,
+      "planted_total_rank": 1,
+      "projected_rank_histogram": {},
+      "projective_section_dimension": 3,
+      "quotient_reduction_applies": false,
+      "quotient_rows": 1,
+      "residual_multilinear_profiles": [],
+      "residual_zero_signings": 0,
+      "tail_slots": 5
+    },
+    {
+      "all_center_recurrences_zero": true,
+      "all_local_quadratics_zero": true,
+      "center_rank": 2,
+      "center_rank_bound": 2,
+      "center_recurrence_checks": 2,
+      "hankel_columns": 2,
+      "hankel_rows": 3,
+      "planted_total_rank": 1,
+      "projected_rank_histogram": {},
+      "projective_section_dimension": 4,
+      "quotient_reduction_applies": false,
+      "quotient_rows": 1,
+      "residual_multilinear_profiles": [],
+      "residual_zero_signings": 0,
+      "tail_slots": 6
+    },
+    {
+      "all_center_recurrences_zero": true,
+      "all_local_quadratics_zero": true,
+      "center_rank": 2,
+      "center_rank_bound": 2,
+      "center_recurrence_checks": 4,
+      "hankel_columns": 3,
+      "hankel_rows": 4,
+      "planted_total_rank": 2,
+      "projected_rank_histogram": {
+        "2": 128
+      },
+      "projective_section_dimension": 5,
+      "quotient_reduction_applies": true,
+      "quotient_rows": 2,
+      "residual_multilinear_profiles": [
+        {
+          "balanced_cut_rank_histogram": {
+            "8": 35
+          },
+          "degree": 3,
+          "degree_histogram": {
+            "1": 7,
+            "2": 21,
+            "3": 35
+          },
+          "maximum_balanced_cut_rank": 8,
+          "maximum_truth_table_cut_rank": 8,
+          "minimum_balanced_cut_rank": 8,
+          "support": 63,
+          "truth_table_cut_ranks": [
+            2,
+            4,
+            8,
+            8,
+            4,
+            2
+          ]
+        },
+        {
+          "balanced_cut_rank_histogram": {
+            "7": 1,
+            "8": 34
+          },
+          "degree": 3,
+          "degree_histogram": {
+            "1": 7,
+            "2": 21,
+            "3": 34
+          },
+          "maximum_balanced_cut_rank": 8,
+          "maximum_truth_table_cut_rank": 8,
+          "minimum_balanced_cut_rank": 7,
+          "support": 62,
+          "truth_table_cut_ranks": [
+            2,
+            4,
+            8,
+            8,
+            4,
+            2
+          ]
+        }
+      ],
+      "residual_zero_signings": 1,
+      "tail_slots": 7
+    },
+    {
+      "all_center_recurrences_zero": true,
+      "all_local_quadratics_zero": true,
+      "center_rank": 2,
+      "center_rank_bound": 2,
+      "center_recurrence_checks": 4,
+      "hankel_columns": 3,
+      "hankel_rows": 4,
+      "planted_total_rank": 2,
+      "projected_rank_histogram": {
+        "2": 256
+      },
+      "projective_section_dimension": 6,
+      "quotient_reduction_applies": true,
+      "quotient_rows": 2,
+      "residual_multilinear_profiles": [
+        {
+          "balanced_cut_rank_histogram": {
+            "10": 70
+          },
+          "degree": 3,
+          "degree_histogram": {
+            "1": 8,
+            "2": 28,
+            "3": 55
+          },
+          "maximum_balanced_cut_rank": 10,
+          "maximum_truth_table_cut_rank": 10,
+          "minimum_balanced_cut_rank": 10,
+          "support": 91,
+          "truth_table_cut_ranks": [
+            2,
+            4,
+            8,
+            10,
+            8,
+            4,
+            2
+          ]
+        },
+        {
+          "balanced_cut_rank_histogram": {
+            "10": 70
+          },
+          "degree": 3,
+          "degree_histogram": {
+            "1": 8,
+            "2": 28,
+            "3": 56
+          },
+          "maximum_balanced_cut_rank": 10,
+          "maximum_truth_table_cut_rank": 10,
+          "minimum_balanced_cut_rank": 10,
+          "support": 92,
+          "truth_table_cut_ranks": [
+            2,
+            4,
+            8,
+            10,
+            8,
+            4,
+            2
+          ]
+        }
+      ],
+      "residual_zero_signings": 1,
+      "tail_slots": 8
+    },
+    {
+      "all_center_recurrences_zero": true,
+      "all_local_quadratics_zero": true,
+      "center_rank": 2,
+      "center_rank_bound": 2,
+      "center_recurrence_checks": 6,
+      "hankel_columns": 4,
+      "hankel_rows": 5,
+      "planted_total_rank": 3,
+      "projected_rank_histogram": {
+        "3": 512
+      },
+      "projective_section_dimension": 7,
+      "quotient_reduction_applies": true,
+      "quotient_rows": 3,
+      "residual_multilinear_profiles": [
+        {
+          "balanced_cut_rank_histogram": {
+            "16": 126
+          },
+          "degree": 4,
+          "degree_histogram": {
+            "1": 9,
+            "2": 36,
+            "3": 82,
+            "4": 126
+          },
+          "maximum_balanced_cut_rank": 16,
+          "maximum_truth_table_cut_rank": 16,
+          "minimum_balanced_cut_rank": 16,
+          "support": 253,
+          "truth_table_cut_ranks": [
+            2,
+            4,
+            8,
+            16,
+            16,
+            8,
+            4,
+            2
+          ]
+        },
+        {
+          "balanced_cut_rank_histogram": {
+            "16": 126
+          },
+          "degree": 4,
+          "degree_histogram": {
+            "1": 9,
+            "2": 36,
+            "3": 81,
+            "4": 126
+          },
+          "maximum_balanced_cut_rank": 16,
+          "maximum_truth_table_cut_rank": 16,
+          "minimum_balanced_cut_rank": 16,
+          "support": 252,
+          "truth_table_cut_ranks": [
+            2,
+            4,
+            8,
+            16,
+            16,
+            8,
+            4,
+            2
+          ]
+        }
+      ],
+      "residual_zero_signings": 1,
+      "tail_slots": 9
+    }
+  ],
+  "prime": 101
+}

@@ -1,0 +1,329 @@
+{
+  "schema": "campaign-synthesis-index/v1",
+  "study_id": "PRIME-FIELD-SYNTHESIS-20261222",
+  "source": "gh pr list --state all --limit 250 + gh pr view + origin/main benchmarks/records/",
+  "pr_range": [
+    3135,
+    3360
+  ],
+  "total_prs_in_range": 226,
+  "key_prs_verified_count": 33,
+  "origin_main_benchmark_records_count": 170,
+  "origin_main_recent_benchmark_records": [
+    "benchmarks/records/20261215T1721Z-hec-fq2mul.json",
+    "benchmarks/records/20261216T1844Z-zhang-stage-a-sphere-sum.json",
+    "benchmarks/records/20261216T2047Z-zhang-zs1a-weight-tables.json",
+    "benchmarks/records/20261216T2238Z-elliptic-net-perf.json",
+    "benchmarks/records/20261217T0608Z-zhang-stage-b-dens.json",
+    "benchmarks/records/20261217T0816Z-zhang-stage-b-crt.json",
+    "benchmarks/records/20261219T2216Z-prime-orbit-filter-aa.json",
+    "benchmarks/records/20261219T2218Z-prime-orbit-filter-panel.json",
+    "benchmarks/records/20261219T2232Z-prime-orbit-cyclic-index-dev.json",
+    "benchmarks/records/20261219T2239Z-prime-orbit-cyclic-index-heldout.json"
+  ],
+  "categories": {
+    "closed_obstructions": {
+      "semaev_grobner_f4_linearization": [
+        3135,
+        3197,
+        3253,
+        3256
+      ],
+      "zhang_lattice_ic": [
+        3178,
+        3193,
+        3247
+      ],
+      "genus3_res_fq3_trichotomy": [
+        3286,
+        3288,
+        3289,
+        3348
+      ],
+      "gfp5_and_cyclic_cover_floors": [
+        3271,
+        3347,
+        3349,
+        3356
+      ],
+      "smith_ciani_prym_descent_scaling": [
+        3276,
+        3354,
+        3355,
+        3359
+      ],
+      "sat_xor_pdp_pricing": [
+        3340
+      ],
+      "lowdeg_query_lower_bounds": [
+        3352
+      ],
+      "advice_tmd_and_grumpy_giants": [
+        3351
+      ],
+      "pairing_recost_k36": [
+        3350
+      ],
+      "m5_finite_size_turnover": [
+        3357,
+        3360
+      ]
+    },
+    "constant_factor_wins": {
+      "cycle_free_glv_orbit_rho": [
+        3171
+      ],
+      "best_of_2_shared_pm_stacking": [
+        3290,
+        3293,
+        3341,
+        3358
+      ],
+      "streaming_2core_colg_pivot_1lp": [
+        3251,
+        3273,
+        3341,
+        3357
+      ],
+      "fast_velu_ciani_fq3_routing": [
+        3270,
+        3355,
+        3359
+      ]
+    }
+  },
+  "key_prs": [
+    {
+      "number": 3135,
+      "title": "research(prime-ic): XEDNI-FF-DEG2 exact prescribed-fibre, two-section, and dimension-surplus lift exponents + Lean 4 SectionFibre",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3135",
+      "headRefName": "research/prime-xedni-ff-deg2-20261220"
+    },
+    {
+      "number": 3171,
+      "title": "research(orbit-rho): cycle-free canonical-representative automorphism-orbit Pollard rho (2m in {2, 4, 6})",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3171",
+      "headRefName": "research/prime-cyclefree-orbit-rho-20261221"
+    },
+    {
+      "number": 3178,
+      "title": "research(zs3-tuple-pruning): multi-level Fourier frequency-tuple pruning in Zhang's L_q[1/2] schedule",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3178",
+      "headRefName": "research/zhang-zs3-tuple-pruning-20261221"
+    },
+    {
+      "number": 3193,
+      "title": "research(zs6-halflevel-pairing): two-branch carry-coupled radix-B kernel rank and level-collapse audit in Zhang's L_q[1/2] schedule",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3193",
+      "headRefName": "research/zhang-zs6-halflevel-pairing-20261221"
+    },
+    {
+      "number": 3197,
+      "title": "research(prime-ic): M5-MOLIEN-SLOPE Semaev F4 slope spectroscopy across generic, j=0, j=1728, and full-E[2] curves + Lean 4 MolienInvariance",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3197",
+      "headRefName": "research/prime-m5-molien-slope-20261221"
+    },
+    {
+      "number": 3247,
+      "title": "research(lattice-ic): LATTICE-IC-LEMMA-T-20261221 Lemma T floor, Gauss/LLL & Newton-shift pipeline",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3247",
+      "headRefName": "research/prime-lattice-ic-lemmat-20261221"
+    },
+    {
+      "number": 3251,
+      "title": "research(prime-ic): streaming 2-core col_G-pivot stopping & G33-010 banded-graph pricing (BANDED-2CORE-COLG-PIVOT-20261221)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3251",
+      "headRefName": "research/prime-banded-2core-colg-20261221"
+    },
+    {
+      "number": 3253,
+      "title": "Research: Quotient-Dixon/Bezoutian vs F4/GCD and e(V) FB prior (DIXON-BEZOUT-AND-LINEARIZATION-EXCESS-20261221)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3253",
+      "headRefName": "research/prime-dixon-bezout-linexcess-20261221"
+    },
+    {
+      "number": 3256,
+      "title": "research(prime-m6): Boolean-Macaulay refutation-degree slope for bit-encoded Semaev (M6-PSEUDO-SLOPE-20261221)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3256",
+      "headRefName": "research/prime-m6-pseudoslope-20261221"
+    },
+    {
+      "number": 3270,
+      "title": "research(fq2-fq3-descent-rho): Weil F_{q^2} & fast-routed Ciani F_{q^3} vs cycle-free Pollard rho [pcc:unverified]",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3270",
+      "headRefName": "research/prime-fq2-fq3-descent-rho-20261222"
+    },
+    {
+      "number": 3271,
+      "title": "research: ODD-GHS-AND-HUMBERT-G5-20261222 (negative / genus-floor obstructed)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3271",
+      "headRefName": "research/prime-odd-ghs-humbert-20261222"
+    },
+    {
+      "number": 3273,
+      "title": "research(lp-2core): LP-2CORE-CYCLEBASIS-20261222 1LP/2LP cycle-basis enrichment + 2-core extraction [pcc:unverified]",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3273",
+      "headRefName": "research/prime-lp-2core-cyclebasis-20261222"
+    },
+    {
+      "number": 3276,
+      "title": "research(prym): prime-field Prym witness diversity, Lean rank proofs & Otto audit",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3276",
+      "headRefName": "research/prime-prym-witness-diversity-20261221"
+    },
+    {
+      "number": 3286,
+      "title": "research(weil-res-jac): Weil-restriction Jacobian isogeny-class census (n=2,3)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3286",
+      "headRefName": "research/prime-weil-res-jac-20261222"
+    },
+    {
+      "number": 3288,
+      "title": "research(res-jac-scale): RES-JAC-SCALE-N3-N5-20261222 (n=3 q=5..13 + n=5 q=2,3)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3288",
+      "headRefName": "research/prime-res-jac-scale-20261222"
+    },
+    {
+      "number": 3289,
+      "title": "research(quartic-bridge-n3): automorphism, involution & Ciani V4 audit on P_E(T^3) plane quartics",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3289",
+      "headRefName": "research/prime-quartic-isogeny-bridge-n3-20261222"
+    },
+    {
+      "number": 3290,
+      "title": "research(bestofk-highpower): high-power n=500 replication of best_of_2_shared_pm vs plain_dp_rho",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3290",
+      "headRefName": "research/prime-bestofk-highpower-20261222"
+    },
+    {
+      "number": 3293,
+      "title": "research(rho-tagtrace): Cheon-Hong-Kim tag tracing vs batched affine rho and best_of_2_shared_pm",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3293",
+      "headRefName": "research/prime-rho-tagtrace-20261222"
+    },
+    {
+      "number": 3340,
+      "title": "research(sat-xor-pricing): SAT-XOR-PDP-PRICING-20261222 host-calibrated repricing & alpha(m)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3340",
+      "headRefName": "research/prime-sat-xor-pricing-20261222"
+    },
+    {
+      "number": 3341,
+      "title": "research(combined-ic-vs-rho): COMBINED-2CORE-LP1-BESTOFK-E2E-20261222 end-to-end IC vs DP rho benchmark",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3341",
+      "headRefName": "research/prime-combined-ic-vs-rho-20261222"
+    },
+    {
+      "number": 3347,
+      "title": "research(cyclic-cover): CYCLIC-COVER-GENUS-SWEEP-20261222 (d={2,3,4,5} genus floors & F_{q^n} census)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3347",
+      "headRefName": "research/prime-cyclic-cover-sweep-20261222"
+    },
+    {
+      "number": 3348,
+      "title": "research: TRIGONAL-RES-N3-PARITY-20261222 \u2014 Picard C_3 curves hit 0/1,172 ordinary non-subfield Res_{F_{q^3}/F_q}(E)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3348",
+      "headRefName": "research/prime-trigonal-res-n3-20261222"
+    },
+    {
+      "number": 3349,
+      "title": "research(d3-tangent-e2e): D3-TANGENT-COVER-E2E-20261222 (complete cold blind d=3 cover DLP vs rho)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3349",
+      "headRefName": "research/prime-d3-tangent-cover-e2e-20261222"
+    },
+    {
+      "number": 3350,
+      "title": "research: PAIRING-RECOST-K36-20261222 small-k Tate transfer & exTNFS target-field recost",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3350",
+      "headRefName": "research/prime-pairing-recost-k36-20261222"
+    },
+    {
+      "number": 3351,
+      "title": "RHO-ADVICE-AND-GRUMPY-20261222: advice-table TMD and store-all collision schedules",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3351",
+      "headRefName": "research/prime-rho-advice-grumpy-20261222"
+    },
+    {
+      "number": 3352,
+      "title": "research(lowdeg-query-lb): exact degree-D algebraic-query and lattice rank lower bound on E(F_p)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3352",
+      "headRefName": "research/prime-lowdeg-query-lb-20261222"
+    },
+    {
+      "number": 3354,
+      "title": "research: ODD-CHAR-SMITH-QUARTIC-20261222 (Ciani & C_3-twisted Ciani plane quartic descent)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3354",
+      "headRefName": "research/prime-odd-char-smith-quartic-20261222"
+    },
+    {
+      "number": 3355,
+      "title": "research(ciani-1lp-2lp-scale): 1-LP/2-LP signed gain-graph Ciani F_{q^3} vs cycle-free Pollard rho [pcc:unverified]",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3355",
+      "headRefName": "research/prime-ciani-1lp-2lp-scale-20261222"
+    },
+    {
+      "number": 3356,
+      "title": "research: GFP5-ODD-CHAR-COVER-20261222 (negative / Weil-floor & IC slower than rho)",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3356",
+      "headRefName": "research/prime-gfp5-odd-char-cover-20261222"
+    },
+    {
+      "number": 3357,
+      "title": "research(full-width-arity-grid): FULL-WIDTH-ARITY-GRID-20261222 (m, |B|, p) IC arity-width grid vs cycle-free rho",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3357",
+      "headRefName": "research/prime-full-width-arity-grid-20261222"
+    },
+    {
+      "number": 3358,
+      "title": "research(glv-bestof2-stack): GLV-BESTOF2-STACK-20261222 6-way GLV + best_of_2_shared_pm stacking",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3358",
+      "headRefName": "research/prime-glv-bestof2-stack-20261222"
+    },
+    {
+      "number": 3359,
+      "title": "CIANI-2LP-Q251-SCALE-20261222: Scale fast Ciani 1-LP/2-LP to q=251 vs n=20 rho [pcc:unverified]",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3359",
+      "headRefName": "research/prime-ciani-2lp-q251-scale-20261222"
+    },
+    {
+      "number": 3360,
+      "title": "research(m5-m6-turnover): M5-M6-EXPONENT-TURNOVER-20261222 wide m=4,5,6 turnover vs cyclefree_pollard_rho",
+      "state": "OPEN",
+      "url": "https://github.com/isogeny-labs/cryptanalysis/pull/3360",
+      "headRefName": "research/prime-m5-m6-turnover-20261222"
+    }
+  ],
+  "evidence_tag": "pcc:unverified"
+}

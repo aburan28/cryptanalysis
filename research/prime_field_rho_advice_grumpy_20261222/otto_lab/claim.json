@@ -1,0 +1,8 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "d60323d92e306d813c4e4045c73a7d6067db009702bb7147daf6051b2af21d44",
+  "lean_file": "TmdTradeoff.lean",
+  "lean_sha256": "ea98c8cf67ed407b539abbe9300e182ef445281641f6517313ea74666b19028e",
+  "exact_solves": 3000,
+  "falsifier_triggered": false
+}

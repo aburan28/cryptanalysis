@@ -1,0 +1,123 @@
+{
+  "arms": {
+    "direct_aa": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "part_b_direct_join"
+      ],
+      "description": "Independent-seed A/A negative control on direct point-join",
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+      ]
+    },
+    "direct_join": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "part_b_direct_join"
+      ],
+      "description": "Direct E(F_p) MITM point-join baseline",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "quad_char": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "part_b_quad_char"
+      ],
+      "description": "Public quadratic-character Semaev-discriminant reliability score + full GS decode",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "weierstrass": {
+      "command": [
+        "python3",
+        "run_arm.py",
+        "part_b_weierstrass"
+      ],
+      "description": "Public Weierstrass cyclic abscissa-proximity score + full GS decode",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "baseline": "direct_join",
+  "budget": {
+    "max_runs": 24,
+    "wall_clock_seconds_per_run": 30
+  },
+  "claim": "Public quadratic-character Semaev-discriminant or Weierstrass abscissa-proximity reliability scores lower charged F_p operations per relation by at least 10% below direct E(F_p) point-join on held-out primes p in {257, 1009, 4099}.",
+  "claim_ceiling": {
+    "forbids": [
+      "any cryptographic-scale attack claim",
+      "any unbounded soft-score impossibility beyond tested public families"
+    ],
+    "tier": "toy"
+  },
+  "code": {
+    "run_arm.py": "702aea4f1cc46f7ebf23fe038b756acd5b5cae70a8b2794561baa8b55dbddde4"
+  },
+  "confounders": [
+    "Concentrated top-3 multiplicity windows achieve strict score 12 > D_w = 11 only when all 3 distinct relation points fall inside the public top-3 window.",
+    "Dense Hasse-derivative interpolation and bivariate resultant root extraction add O(dim^3 + l^3 log p) F_p overhead per target."
+  ],
+  "controls": [
+    {
+      "arm": "direct_aa",
+      "kind": "negative",
+      "max_abs_effect_ppm": 50000,
+      "metric": "charged_fp_ops",
+      "relative_to": "direct_join"
+    }
+  ],
+  "falsification_criterion": "Refuted if ops_per_rel_capped fails to decrease (effect_ppm < 0) relative to direct_join.",
+  "interpretation_limits": "Held-out prime-order curves p in {257, 1009, 4099}, |V| = 16; exact counted F_p operations.",
+  "mechanism": "Rank signed factor-base points by public target-dependent reliability W(P_i, R), assemble local-uniformizer Hasse-derivative Koetter/GS bivariate interpolation Q(P, Y) over L(3O), extract roots in M_R^{(3)} via Sylvester resultant and Cantor-Zassenhaus, and verify curve sums.",
+  "novelty_status": "adaptation",
+  "predictions": [
+    {
+      "arm": "quad_char",
+      "direction": "decrease",
+      "kill_below_ppm": 0,
+      "metric": "ops_per_rel_capped",
+      "minimum_effect_ppm": 100000,
+      "relative_to": "direct_join"
+    },
+    {
+      "arm": "weierstrass",
+      "direction": "decrease",
+      "kill_below_ppm": 0,
+      "metric": "ops_per_rel_capped",
+      "minimum_effect_ppm": 100000,
+      "relative_to": "direct_join"
+    }
+  ],
+  "prior_art": "Cheng 2008; Zhang-Liu elliptic AG list decoding; G33-001 F_101 quadratic reliability matrix analysis.",
+  "question_id": "sha256:71ced9949101b37dca2a1a5710851aa94b6ed711e02f459e2ccab805b08e7898",
+  "title": "G33-001 public non-histogram reliability scores in Guruswami-Sudan elliptic AG list decoding beat direct point-join",
+  "type": "hypothesis"
+}

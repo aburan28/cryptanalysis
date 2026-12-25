@@ -1,0 +1,9 @@
+{
+ "schema": "rel-leads-replay/v1",
+ "instances": [
+  "b10",
+  "b12"
+ ],
+ "compared": "every field except seconds",
+ "identical": true
+}
