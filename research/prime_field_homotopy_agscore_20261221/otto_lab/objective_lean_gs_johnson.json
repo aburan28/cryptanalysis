@@ -1,0 +1,11 @@
+{
+  "question_id": "sha256:71ced9949101b37dca2a1a5710851aa94b6ed711e02f459e2ccab805b08e7898",
+  "statement": "For any N >= 5 signed elliptic factor-base points, positive uniform multiplicity mu >= 1, target multiplicity mR >= 0, and weighted degree Dw >= 0 satisfying 3*mR^2 + 3*N*mu^2 <= Dw^2, the strict Guruswami-Sudan m=3 threshold never holds (mR + 3*mu <= Dw).",
+  "type": "objective",
+  "verifier": {
+    "kind": "lean",
+    "preamble": "open Lean.Grind",
+    "statement": "theorem otto_gs_uniform_m3_obstruction (N mu mR Dw : Int) (hN : 5 \u2264 N) (hmu : 1 \u2264 mu) (_hmR : 0 \u2264 mR) (hDw : 0 \u2264 Dw) (hdim : 3 * (mR * mR) + 3 * N * (mu * mu) \u2264 Dw * Dw) : mR + 3 * mu \u2264 Dw",
+    "timeout_seconds": 120
+  }
+}
