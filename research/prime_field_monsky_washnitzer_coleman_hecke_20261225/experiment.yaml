@@ -1,6 +1,10 @@
 # Experiment Spec: MONSKY-WASHNITZER-COLEMAN-HECKE-20261225
 # Probing Monsky-Washnitzer H^1_MW Frobenius Matrices (Kedlaya), Coleman p-Adic Integration on E(Q_p),
 # and Modular-Curve X_0(ell) Hecke Correspondences T_ell for Prime-Field E(F_p) ECDLP
+# Implementation Commit: d479b7a1b3ac9678823f352e764b3d3db044c0fc
+# Otto Audit Status: accept (score 6120, 4 entries, head sha256:0dd581f8ba595fb0c666cfba63342434061eee25348b474206740320810c8f1b) [pcc:unverified]
+# Lean 4 Verification: 32 theorems (0 sorry) in research/prime_field_monsky_washnitzer_coleman_hecke_20261225/lean/MonskyWashnitzerColemanHecke.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, Panel 1 56/56 exact mod p^2,p^3 ord_vp0=48/48 anom_vp1=8/8, Panel 2 ord_canon_nz=0/1600 noncanon_id=3200/3200 rand_MI=0.000017 det_MI=0.000004 EQ=768/768 Anom=384/384, Panel 3 Phi2=144/144 Phi3=192/192 Dual=624/624 Hecke=1152/1152 E2E=640/640 drift=0 transfer>=1.01x walk=1.04x..1.30x, sweep runtime 36.192s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-MW-COLEMAN-HECKE-001
 version: 1
@@ -75,6 +79,18 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-monsky-washnitzer-coleman-hecke-20261225
+  commit: d479b7a1b3ac9678823f352e764b3d3db044c0fc
+  frozen:
+    - path: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/PROTOCOL.md
+      sha256: 7ee085793bad9730f5c1807b7d63accd82a46bbd31f8cb07b7f08b6d266747f2
+    - path: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/PREDICTIONS.md
+      sha256: bcbe9dabc6e92534341b768e50aaf0d6cedc33cf2dc761686b473d6dc8f0b729
+    - path: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/SEEDS.json
+      sha256: 55c6e152689c404a2ef9012969989a0395ff07f328ddcc6c84a3b7acb36625c5
+    - path: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/native/Cargo.toml
+      sha256: 8310cf30ab52eee2241070d0a9817266918e066f446b3be344c8a599afa8d710
+    - path: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/lean/MonskyWashnitzerColemanHecke.lean
+      sha256: 79facbf53fef442558412ad4f8063ca51e99c344d9bfef87f03b92e03a28e0a2
 paths:
   root: research/prime_field_monsky_washnitzer_coleman_hecke_20261225
   out: research/prime_field_monsky_washnitzer_coleman_hecke_20261225/results
