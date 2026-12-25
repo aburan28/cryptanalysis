@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Extend the cryptanalysis CLI and CUDA rho to break ecdlp.live curve125 (p = 2^125-9, 123-bit prime-order subgroup): wide prime-order Pollard rho for q < 2^256, curve125 public-challenge fixture, Blackwell (sm_120) 2-limb device Montgomery rho kernel; recover d for the round-34945012 target Q and verify [d]G = Q (OpenCode, started 2026-12-19, branch opencode/curve125-wide-rho-20261219, PR #3093)
 - [ ] Prime-field IC experiment `prime_field_threeway_charged_comparison_20261217`: THREEWAY — The three-way charged comparison on one frozen toy set: structural smoothness representation vs descent vs ge (pi, started 2026-12-17, branch `research/prime-ic-exp-threeway-20261217`, PR #2996)
 - [ ] Prime-field IC experiment `prime_field_graeffe_sieve_filter_20261217`: GRAEFFE-FILTER — Graeffe numeric membership as a pre-filter in algebraic decomposition (depends on #2884) (pi, started 2026-12-17, branch `research/prime-ic-exp-graeffefilter-20261217`, PR #2995)
 - [ ] Prime-field IC experiment `prime_field_kummer_mobius_bases_20261217`: KUMMOB — Kummer-Mobius bases: a family of structured bases on one curve (Mobius-conjugated cosets with conjugated chains (pi, started 2026-12-17, branch `research/prime-ic-exp-kummob-20261217`, PR #2994)
