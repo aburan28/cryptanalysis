@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430">
+  <rect x="0" y="0" width="860" height="430" fill="#ffffff"/>
+  <text x="430" y="24" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle">
+    SEMAEV-CP-TENSOR-20261221: S_3/S_4 Flattening Rank &amp; Per-Tuple Field-Op Scaling (p = 16381) [pcc:unverified]
+  </text>
+
+  <!-- Left Panel: Log-Log m=4 Charged Field Ops per Signed 4-Tuple vs Factor-Base Size B -->
+  <rect x="52" y="44" width="380" height="316" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="242" y="61" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#123d68" text-anchor="middle">
+    m = 4 Charged Ops / Signed Tuple vs B (log-log)
+  </text>
+
+  <!-- Horizontal grid lines: log10(y) from -2 (y=340) to +1.6 (y=76); y_px = 266.67 - 73.33 * log10(val) -->
+  <!-- val=10 => log10=1 => y=193.3; val=1 => log10=0 => y=266.7; val=0.1 => y=340.0? Let's map log10 in [-2.0, 1.6] -> [342, 78]: y = 268.67 - 73.33 * log10(v) -->
+  <line x1="52" y1="158.7" x2="432" y2="158.7" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="47" y="162" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569" text-anchor="end">31.6</text>
+  <line x1="52" y1="195.3" x2="432" y2="195.3" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="47" y="198.5" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569" text-anchor="end">10</text>
+  <line x1="52" y1="268.7" x2="432" y2="268.7" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="47" y="272" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569" text-anchor="end">1</text>
+  <line x1="52" y1="342.0" x2="432" y2="342.0" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="47" y="345" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569" text-anchor="end">0.1</text>
+  <text x="47" y="358" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#475569" text-anchor="end">0.02</text>
+
+  <!-- Vertical grid lines: B in {8, 12, 16, 24, 32, 48}; x = 76 + 330 * ln(B/8)/ln(6) -->
+  <!-- B=8: 76.0, B=12: 150.7, B=16: 203.7, B=24: 278.3, B=32: 331.3, B=48: 406.0 -->
+  <line x1="76.0" y1="70" x2="76.0" y2="360" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="76.0" y="373" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">8</text>
+  <line x1="150.7" y1="70" x2="150.7" y2="360" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="150.7" y="373" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">12</text>
+  <line x1="203.7" y1="70" x2="203.7" y2="360" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="203.7" y="373" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">16</text>
+  <line x1="278.3" y1="70" x2="278.3" y2="360" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="278.3" y="373" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">24</text>
+  <line x1="331.3" y1="70" x2="331.3" y2="360" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="331.3" y="373" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">32</text>
+  <line x1="406.0" y1="70" x2="406.0" y2="360" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="406.0" y="373" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#334155" text-anchor="middle">48</text>
+  <text x="242" y="388" font-family="DejaVu Sans, sans-serif" font-size="9.0" fill="#1e293b" text-anchor="middle">Factor-base size B = 2d</text>
+
+  <!-- Map y = 248.0 - 62.0 * log10(v): v=26.54->159.7, v=10->186.0, v=1->248.0, v=0.1->310.0, v=0.0177->356.6 -->
+  <!-- Unblock threshold reference slope -1.5 starting from (8, 2.51 -> y=223.2) to (48, 2.51 * 6^-1.5 = 0.171 -> y=295.6) -->
+  <line x1="76.0" y1="223.2" x2="406.0" y2="295.6" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="315" y="294" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#dc2626" text-anchor="middle">unblock slope -1.5</text>
+
+  <!-- esym_quotient_horner: (8,26.54)->159.7, (12,18.04)->170.1, (16,13.94)->177.1, (24,9.80)->186.5, (32,7.67)->193.1, (48,5.50)->202.1 -->
+  <polyline fill="none" stroke="#7c3aed" stroke-width="2.1" points="76.0,159.7 150.7,170.1 203.7,177.1 278.3,186.5 331.3,193.1 406.0,202.1"/>
+  <circle cx="76.0" cy="159.7" r="3.0" fill="#7c3aed"/>
+  <circle cx="150.7" cy="170.1" r="3.0" fill="#7c3aed"/>
+  <circle cx="203.7" cy="177.1" r="3.0" fill="#7c3aed"/>
+  <circle cx="278.3" cy="186.5" r="3.0" fill="#7c3aed"/>
+  <circle cx="331.3" cy="193.1" r="3.0" fill="#7c3aed"/>
+  <circle cx="406.0" cy="202.1" r="3.0" fill="#7c3aed"/>
+
+  <!-- subproduct_semaev: (8,9.55)->187.2, (12,8.48)->190.4, (16,8.47)->190.5, (24,8.50)->190.4, (32,8.45)->190.5, (48,8.14)->191.5 -->
+  <polyline fill="none" stroke="#d97706" stroke-width="2.1" points="76.0,187.2 150.7,190.4 203.7,190.5 278.3,190.4 331.3,190.5 406.0,191.5"/>
+  <circle cx="76.0" cy="187.2" r="3.0" fill="#d97706"/>
+  <circle cx="150.7" cy="190.4" r="3.0" fill="#d97706"/>
+  <circle cx="203.7" cy="190.5" r="3.0" fill="#d97706"/>
+  <circle cx="278.3" cy="190.4" r="3.0" fill="#d97706"/>
+  <circle cx="331.3" cy="190.5" r="3.0" fill="#d97706"/>
+  <circle cx="406.0" cy="191.5" r="3.0" fill="#d97706"/>
+
+  <!-- direct_semaev: (8,2.51)->223.2, (12,1.86)->231.3, (16,1.70)->233.7, (24,1.60)->235.3, (32,1.57)->235.9, (48,1.54)->236.4 -->
+  <polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="76.0,223.2 150.7,231.3 203.7,233.7 278.3,235.3 331.3,235.9 406.0,236.4"/>
+  <circle cx="76.0" cy="223.2" r="3.0" fill="#1d4ed8"/>
+  <circle cx="150.7" cy="231.3" r="3.0" fill="#1d4ed8"/>
+  <circle cx="203.7" cy="233.7" r="3.0" fill="#1d4ed8"/>
+  <circle cx="278.3" cy="235.3" r="3.0" fill="#1d4ed8"/>
+  <circle cx="331.3" cy="235.9" r="3.0" fill="#1d4ed8"/>
+  <circle cx="406.0" cy="236.4" r="3.0" fill="#1d4ed8"/>
+
+  <!-- pair_table_mitm (non-IC ref): (8,1.02)->247.5, (12,0.370)->274.8, (16,0.190)->292.7, (24,0.0771)->317.0, (32,0.0415)->333.7, (48,0.0177)->356.6 -->
+  <polyline fill="none" stroke="#059669" stroke-width="2.1" stroke-dasharray="3,2" points="76.0,247.5 150.7,274.8 203.7,292.7 278.3,317.0 331.3,333.7 406.0,356.6"/>
+  <circle cx="76.0" cy="247.5" r="3.0" fill="#059669"/>
+  <circle cx="150.7" cy="274.8" r="3.0" fill="#059669"/>
+  <circle cx="203.7" cy="292.7" r="3.0" fill="#059669"/>
+  <circle cx="278.3" cy="317.0" r="3.0" fill="#059669"/>
+  <circle cx="331.3" cy="333.7" r="3.0" fill="#059669"/>
+  <circle cx="406.0" cy="356.6" r="3.0" fill="#059669"/>
+
+  <!-- Legend inside Left Panel -->
+  <rect x="64" y="72" width="235" height="68" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <line x1="72" y1="84" x2="90" y2="84" stroke="#7c3aed" stroke-width="2.1"/>
+  <text x="95" y="87" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#1e293b">esym_quotient_horner (slope -0.86)</text>
+  <line x1="72" y1="99" x2="90" y2="99" stroke="#d97706" stroke-width="2.1"/>
+  <text x="95" y="102" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#1e293b">subproduct_semaev (slope -0.04)</text>
+  <line x1="72" y1="114" x2="90" y2="114" stroke="#1d4ed8" stroke-width="2.2"/>
+  <text x="95" y="117" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#1e293b">direct_semaev Bezout S_4 (slope -0.23)</text>
+  <line x1="72" y1="129" x2="90" y2="129" stroke="#059669" stroke-width="2.1" stroke-dasharray="3,2"/>
+  <text x="95" y="132" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#059669">pair_table_mitm non-IC ref (slope -2.22)</text>
+
+  <!-- Right Panel: Part A Tensor Flattening Ranks + m=3 B=48 Charged Ops -->
+  <rect x="462" y="44" width="376" height="148" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="650" y="61" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#123d68" text-anchor="middle">
+    Part A: Exact S_3 / S_4 Rank Census (100% Full Rank)
+  </text>
+
+  <!-- Rank bars (100% full rank across all tested targets) -->
+  <text x="474" y="84" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">M_3(x_R) 3x3 rank = 3/3</text>
+  <rect x="625" y="74" width="160" height="13" fill="#1d4ed8"/>
+  <text x="790" y="84" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#0f172a">42,978/42,978</text>
+
+  <text x="474" y="108" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">T_4(x_R) 5x25 flat rank = 5/5</text>
+  <rect x="625" y="98" width="160" height="13" fill="#0284c7"/>
+  <text x="790" y="108" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#0f172a">1,393/1,393</text>
+
+  <text x="474" y="132" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">Esym apolarity rank = 4/4</text>
+  <rect x="625" y="122" width="160" height="13" fill="#7c3aed"/>
+  <text x="790" y="132" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#0f172a">384/384</text>
+
+  <text x="474" y="156" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">Sylvester S_4(P_1+P_2+P_3)=0</text>
+  <rect x="625" y="146" width="160" height="13" fill="#059669"/>
+  <text x="790" y="156" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#0f172a">6,000/6,000</text>
+
+  <text x="650" y="180" font-family="DejaVu Sans, sans-serif" font-size="7.8" fill="#475569" text-anchor="middle">
+    Ruling out rank-1 or rank-2 multiplicative CP separation on generic targets
+  </text>
+
+  <!-- Bottom Right Panel: m=3 Total Charged Field Ops per Target at p=16381, B=48 (log10 bar chart) -->
+  <rect x="462" y="206" width="376" height="154" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="650" y="223" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#123d68" text-anchor="middle">
+    Part B: m = 3 Charged Ops / Target at p = 16381, B = 48
+  </text>
+
+  <!-- Bars scaled by 40 * (log10(ops) - 2.5): 1.10M->3.54*40=142; 610k->3.29*40=131; 228k->2.86*40=114; 2.00k->0.80*40=32; 1.17k->0.57*40=23 -->
+  <text x="474" y="248" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">subproduct_semaev</text>
+  <rect x="602" y="238" width="152" height="14" fill="#d97706"/>
+  <text x="760" y="248" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#0f172a">1,097,366 ops</text>
+
+  <text x="474" y="274" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">esym_quotient_horner</text>
+  <rect x="602" y="264" width="139" height="14" fill="#7c3aed"/>
+  <text x="747" y="274" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#0f172a">609,953 ops</text>
+
+  <text x="474" y="300" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#1e293b">direct_semaev (S_4)</text>
+  <rect x="602" y="290" width="118" height="14" fill="#1d4ed8"/>
+  <text x="726" y="300" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#0f172a">228,024 ops</text>
+
+  <text x="474" y="326" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#059669">pair_mitm (amortized)</text>
+  <rect x="602" y="316" width="35" height="14" fill="#059669"/>
+  <text x="643" y="326" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#059669">1,997 ops (non-IC)</text>
+
+  <text x="474" y="350" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#059669">pair_mitm (online)</text>
+  <rect x="602" y="340" width="24" height="14" fill="#10b981"/>
+  <text x="632" y="350" font-family="DejaVu Sans, sans-serif" font-size="8.0" fill="#059669">1,174 ops (non-IC)</text>
+
+  <text x="430" y="414" font-family="DejaVu Sans, sans-serif" font-size="8.2" fill="#64748b" text-anchor="middle">
+    0 relation-bijection mismatches across 36 cells (288 targets, m in {2,3,4}); 0 F4 matrices; falsifier did not fire [pcc:unverified].
+  </text>
+</svg>

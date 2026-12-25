@@ -1,0 +1,131 @@
+{
+  "branch": "research/prime-semaev-cp-tensor-20261221",
+  "closed_utc": "2026-12-21T17:02:11+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_semaev_cp_tensor_20261221/native/target/release/semaev-cp-tensor",
+        "--out",
+        "research/prime_field_semaev_cp_tensor_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T07:09:01+00:00",
+      "wall_s": 6.751
+    }
+  ],
+  "commit": "67be81fcac82a80e48608e8998572249de47a13f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T07:08:52+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T0708Z-prime-semaev-cp-tensor-r2",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 21449,
+      "name": "semaev_m3_rational_full_rank3_fraction",
+      "note": "Exact F_p rank(M_3(x_R)) == 3 across 100% (21,449/21,449) of rational curve abscissae on 6 prime-order curves at p in {1009,4099,16381} [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 384,
+      "name": "semaev_t4_rational_flattening_rank5_fraction",
+      "note": "Exact F_p 5x25 mode-1 flattening rank(F_1(T_4(x_R))) == 5 across 100% (384/384) of rational targets (plus 1009/1009 exhaustive F_1009 sweep) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 18,
+      "name": "semaev_m4_direct_per_tuple_slope_in_b",
+      "note": "Log-log OLS slope of direct Bezout S_4 charged field ops per signed 4-tuple against B over B in {8..48} (set 1 A/A: -0.2217, gap 0.0063) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": -0.228
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 18,
+      "name": "semaev_m4_subproduct_per_tuple_slope_in_b",
+      "note": "Log-log OLS slope of Karatsuba-Tellegen subproduct-tree m=4 charged field ops per signed 4-tuple against B over B in {8..48} (pre-crossover at B<=48) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": -0.0393
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 18,
+      "name": "semaev_m4_esym_horner_per_tuple_slope_in_b",
+      "note": "Log-log OLS slope of elementary-symmetric quotient-ring Horner m=4 charged field ops per signed 4-tuple against B over B in {8..48} (above -1.5 unblock gate) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": -0.8575
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "p16381_b48_m4_direct_over_non_ic_mitm_ops_ratio",
+      "note": "Ratio of best algebraic m=4 decoder (direct Bezout S_4, 4,800,309 ops) over non-IC pair-table MITM online reference (55,070 ops) at p=16381, B=48 [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 87.17
+    }
+  ],
+  "problem": "ic:prime-split-graph-secant-lane1",
+  "raw": [
+    {
+      "bytes": 73238,
+      "path": "research/prime_field_semaev_cp_tensor_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1a/1a6cda49e078566553bfa9e8ed3f5edad138f4718e5a3ac7c2b7b58d6734c5c3",
+      "sha256": "1a6cda49e078566553bfa9e8ed3f5edad138f4718e5a3ac7c2b7b58d6734c5c3",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_semaev_cp_tensor_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_semaev_cp_tensor_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-semaev-cp-tensor-r2",
+  "status": "measured",
+  "summary": "SEMAEV-CP-TENSOR-20261221: M_3(x_R) has rank 3 on 21,449/21,449 rational targets and T_4(x_R) has 5x25 flattening rank 5 on 384/384 rational targets (and 1009/1009 in F_1009), ruling out low-rank CP separation (P1 confirmed). Across B in {8..48} (36 cells, 0 bijection mismatches, 0 F4 matrices), subproduct-tree multipoint stays pre-crossover (m=2 slope 2.0028, m=4 per-tuple -0.0393, P2 refuted), esym quotient Horner has m=4 per-tuple slope -0.8575 (3.57x slower than direct S_4 at B=48), and direct S_4 stays at 1.54 ops/signed-4-tuple (87.2x non-IC pair-table MITM at p=16381, B=48); falsifier did not fire; core Lean 4 SemaevSymmetry.lean (0 sorry) and Otto audit pass [pcc:unverified].",
+  "validation": null
+}
