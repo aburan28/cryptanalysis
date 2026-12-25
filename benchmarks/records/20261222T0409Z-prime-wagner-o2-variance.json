@@ -1,0 +1,118 @@
+{
+  "branch": "research/prime-wagner-o2-variance-20261221",
+  "closed_utc": "2026-12-22T04:10:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_wagner_o2_variance_20261221/native/target/release/wagner_o2_variance",
+        "--out",
+        "research/prime_field_wagner_o2_variance_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T04:09:46+00:00",
+      "wall_s": 2.156
+    }
+  ],
+  "commit": "118edfc7d8eade0fddee954574938a1cf0359a23",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T04:09:45+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_wagner_o2_variance_20261221"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0409Z-prime-wagner-o2-variance",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "w_eff_max_public_p262147",
+      "note": "max W_cond_unb_eff across 5 public filters and M in {4,8,16,32} at p=262147",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.002349
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "i_mm_max_public_p262147",
+      "note": "max I_cond_mm (bits) across 5 public filters at p=262147 (M=32 null is 0.015339)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.015633
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "w_eff_planted_m16_p262147",
+      "note": "positive control full-group W_cond_unb at M=16, p=262147",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 7.000345
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wagner_over_rho_ops_p65537",
+      "note": "wagner_x_high_bits (53466.8) / cyclefree_pollard_rho (20726.8) mean F_p ops at p=65537",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.5796
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "wagner_hit_rate_p65537",
+      "note": "x_high_bits bucket hit rate at M=16, p=65537 (uniform=0.0625, planted=0.5128)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0636
+    }
+  ],
+  "problem": "prime_wagner_o2_variance",
+  "raw": [
+    {
+      "bytes": 70107,
+      "path": "research/prime_field_wagner_o2_variance_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5f/5f2d51af7686b9df9d74422c3ab8673897ba4bc8e1a31bed55b03b40e2470458",
+      "sha256": "5f2d51af7686b9df9d74422c3ab8673897ba4bc8e1a31bed55b03b40e2470458",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_wagner_o2_variance_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_wagner_o2_variance_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-wagner-o2-variance",
+  "status": "measured",
+  "summary": "SMALL-W: all 5 public coordinate-only filters show zero excess bucket variance up to p=262147 (max W_eff=0.002349, max I_mm=0.015633 vs null 0.015339), while planted log mod M gives W=M/2-1 (and M-1 non-wrap). Charged 4-list Wagner join is 1.30x-2.58x worse than cycle-free Pollard rho in F_p ops and widening.",
+  "validation": null
+}

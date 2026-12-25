@@ -1,0 +1,5 @@
+name = "SemaevSolvingDegreeLb"
+defaultTargets = ["SemaevSolvingDegreeLb"]
+
+[[lean_lib]]
+name = "SemaevSolvingDegreeLb"
