@@ -15,10 +15,15 @@
       "date": "2026-12-24",
       "reason": "Independent review of PR #3416 found evidence-serialization and reporting defects",
       "change": "Serialize work_squared as charged_total squared; disclose linear certificate storage and the full public orbit/log table, including direct target-table scalar availability before BSGS; execute random permutations through a fallible extractor API; label replay as same-implementation deterministic reproduction. Acceptance thresholds, targets, seeds, and work counts are unchanged."
+    },
+    {
+      "date": "2026-12-25",
+      "reason": "Final review found two replay-description residues in SEEDS.json",
+      "change": "Describe same-implementation deterministic reproduction and full-document structural JSON equality. This is documentation-only: master seed, logical streams, PRNG, inputs, evidence bytes, work counts, and outcomes are unchanged. Existing evidence retains its original protocol and seed-manifest bindings."
     }
   ],
   "pr": 3416,
-  "seed_manifest_sha256": "09ffb3dbcbcdfd0e31867030145e71400fd2e61f1c1f02c4863683609e7d33e6",
+  "seed_manifest_sha256": "7b7bb6b6b752ba354bb9b0072a30d3f1092ec1963ac43437e1b1ccf398a82264",
   "question": "Does exact translation-by-G on the full affine-coordinate delta-function basis admit coordinate-structure compression whose complete construction, certification, target eigencomponent extraction, scalar extraction, and verification cost is strictly below sqrt(r)?",
   "scope": "Two public prime-order short-Weierstrass toy curves. This is an exact operation-count diagnostic, not a timing benchmark or a claim about production curves. [pcc:unverified]",
   "basis": "delta_O followed by delta_(x,y) for every affine E(F_p) point in lexicographic (x,y) order. No scalar-index basis is available to a candidate. T_G delta_P = delta_(P+G).",

@@ -51,7 +51,8 @@
       "shared_with": "none"
     }
   ],
-  "pairing": "candidate, wrong-d null, and independent replay use the same public E, G, Q coordinates; random-permutation nulls use independent streams",
+  "pairing": "candidate, wrong-d null, and same-implementation deterministic reproduction use the same public E, G, Q coordinates; random-permutation nulls use independent streams",
   "custody": "scalar d exists only in fixture construction and expected-outcome comparison. The PublicInstance and all candidate/certificate/extractor APIs contain E, G, Q coordinates and r only.",
-  "replay": "bitwise equality of canonical mathematical JSON after deleting the software provenance object and output paths; wall time is not measured"
+  "replay": "structural equality of complete canonical mathematical JSON documents without deleting fields, using the same Rust implementation in a separate process; this is deterministic reproduction, not an independent verifier; wall time is not measured",
+  "documentation_correction": "Post-review replay wording correction only. The master seed, logical streams, PRNG, pairing inputs, custody rule, frozen inputs, evidence bytes, and outcomes are unchanged. Existing evidence retains its original protocol and seed-manifest hashes."
 }

@@ -8,8 +8,8 @@ Can exact translation by `G` on functions of `E(F_p)` use coordinate structure t
 
 A candidate matters only if its complete on-the-fly construction, exact certificate, target eigencomponent evaluation, scalar extraction, and coordinate verification satisfy `charged_total^2 < r`. Full `r x r` materialization is a charged control. Generic cyclic Fourier diagonalization is also a control and is not presented as a new solver. The protocol and seeds were committed before any panel run:
 
-- `PROTOCOL.json`, including one dated pre-outcome accounting amendment; SHA-256 \seqsplit{261987c4a8251243820a4c7973f5cfdb9dc7e1f792a2154e685404a6befb96dd}.
-- `SEEDS.json`; SHA-256 \seqsplit{09ffb3dbcbcdfd0e31867030145e71400fd2e61f1c1f02c4863683609e7d33e6}.
+- `PROTOCOL.json`, including one dated pre-outcome accounting amendment; SHA-256 \seqsplit{606a9b79cd756444ddca79440bd265cc9f3754946c63bc569f4ceb6a63f838ab}.
+- `SEEDS.json`; SHA-256 \seqsplit{7b7bb6b6b752ba354bb9b0072a30d3f1092ec1963ac43437e1b1ccf398a82264}. The final documentation-only replay-wording correction leaves all frozen inputs and evidence unchanged; `panel.corrected.json` retains its original protocol binding \seqsplit{261987c4a8251243820a4c7973f5cfdb9dc7e1f792a2154e685404a6befb96dd} and seed binding \seqsplit{09ffb3dbcbcdfd0e31867030145e71400fd2e61f1c1f02c4863683609e7d33e6}.
 - Public toys: `y^2=x^3+2` over `F_211`, `r=199`, `G=(4,53)`; and `y^2=x^3+3x+6` over `F_10007`, `r=10039`, `G=(5,4270)`.
 - Evaluator custody: fixture scalars construct `Q` and compare expected outcomes. `PublicInstance` exposes only the curve, generator, target coordinates, and subgroup order. The small control evaluates every nonzero scalar; the large curve uses four frozen streams.
 - Exact nulls: every target checks nonzero `d+1 mod r`; two seeded Fisher-Yates permutations are passed to a fallible extraction interface that recomputes translation-by-G and must return an error before spectral extraction.
@@ -81,6 +81,7 @@ rm translation-compression.screen.pdf
 - An accidental `cargo fmt --all` with the active formatter touched unrelated files. All unrelated edits were reverted. Changed-file `rustfmt --config skip_children=true --check` passes; the all-suite check still reports pre-existing drift outside this lane.
 - Early release builds hit the 15-minute harness ceiling or were explicitly superseded by the fixes above. Only completed test and CLI commands are cited as verification.
 - Independent review found that `work_squared` serialized `total`, that complete certificate storage and direct table recovery were under-disclosed, and that random-permutation spectral refusal and replay independence were asserted without sufficient execution. Source `245928d511` fixes the field with tests, reports linear storage and direct table scalar exposure, executes both permutations through the fallible extractor, and labels replay as same-implementation deterministic reproduction. Corrected evidence was added without overwriting prior raw files.
+- Final review found residual replay wording in `SEEDS.json`. The documentation-only correction now specifies same-implementation deterministic reproduction and full-document structural JSON equality, without deleting fields. Master seed, streams, PRNG, frozen inputs, evidence bytes, work counts, and outcomes are unchanged; current manifest hashes are listed above and old evidence bindings are retained explicitly.
 
 ## Verification commands and remaining gaps
 
