@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1902Z-bin-cofactor-proj-m3",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -696,6 +696,202 @@
       ],
       "problem": "ecdlp:EC1N83Ce1h35c7ced6b497",
       "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.9924,
+      "latest": 1.9924,
+      "latest_derived": {},
+      "metric": "f2m21_m3_bal_ratio_a_over_b",
+      "points": [
+        {
+          "commit": "5e77b20764f0",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T1902Z-bin-cofactor-proj-m3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            1.83,
+            2.17
+          ],
+          "summary": "Wave 51C binary [h]P m=2/m=3 cofactor-projected IC ladder (9 curves, 25 rungs, 1500/1500 IC + 1440/1440 negation rho solves, f2m27 m=3 5.65x yield 6.03x, fp24 exact 1.0000x, never sub-rho) + 2-torsion V_d emptiness across 13 prime degrees vs [4,3,4] composite + 11 std curves gcd(h,r)=1 + 10 HOLD-O curves 0 extra rels + 62 Lean 4 theorems",
+          "value": 1.9924
+        }
+      ],
+      "problem": "ecdlp:bin-cofactor-proj-m3",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 3.8404,
+      "latest": 3.8404,
+      "latest_derived": {},
+      "metric": "f2m27_m2_bal_ratio_a_over_b",
+      "points": [
+        {
+          "commit": "5e77b20764f0",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T1902Z-bin-cofactor-proj-m3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            3.38,
+            4.38
+          ],
+          "summary": "Wave 51C binary [h]P m=2/m=3 cofactor-projected IC ladder (9 curves, 25 rungs, 1500/1500 IC + 1440/1440 negation rho solves, f2m27 m=3 5.65x yield 6.03x, fp24 exact 1.0000x, never sub-rho) + 2-torsion V_d emptiness across 13 prime degrees vs [4,3,4] composite + 11 std curves gcd(h,r)=1 + 10 HOLD-O curves 0 extra rels + 62 Lean 4 theorems",
+          "value": 3.8404
+        }
+      ],
+      "problem": "ecdlp:bin-cofactor-proj-m3",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 5.6479,
+      "latest": 5.6479,
+      "latest_derived": {},
+      "metric": "f2m27_m3_bal_ratio_a_over_b",
+      "points": [
+        {
+          "commit": "5e77b20764f0",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T1902Z-bin-cofactor-proj-m3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            5.33,
+            5.99
+          ],
+          "summary": "Wave 51C binary [h]P m=2/m=3 cofactor-projected IC ladder (9 curves, 25 rungs, 1500/1500 IC + 1440/1440 negation rho solves, f2m27 m=3 5.65x yield 6.03x, fp24 exact 1.0000x, never sub-rho) + 2-torsion V_d emptiness across 13 prime degrees vs [4,3,4] composite + 11 std curves gcd(h,r)=1 + 10 HOLD-O curves 0 extra rels + 62 Lean 4 theorems",
+          "value": 5.6479
+        }
+      ],
+      "problem": "ecdlp:bin-cofactor-proj-m3",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "fp24_h1_control_ratio",
+      "points": [
+        {
+          "commit": "5e77b20764f0",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T1902Z-bin-cofactor-proj-m3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51C binary [h]P m=2/m=3 cofactor-projected IC ladder (9 curves, 25 rungs, 1500/1500 IC + 1440/1440 negation rho solves, f2m27 m=3 5.65x yield 6.03x, fp24 exact 1.0000x, never sub-rho) + 2-torsion V_d emptiness across 13 prime degrees vs [4,3,4] composite + 11 std curves gcd(h,r)=1 + 10 HOLD-O curves 0 extra rels + 62 Lean 4 theorems",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:bin-cofactor-proj-m3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "hold_o_extra_subgroup_rels",
+      "points": [
+        {
+          "commit": "5e77b20764f0",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 10,
+          "record": "20261225T1902Z-bin-cofactor-proj-m3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51C binary [h]P m=2/m=3 cofactor-projected IC ladder (9 curves, 25 rungs, 1500/1500 IC + 1440/1440 negation rho solves, f2m27 m=3 5.65x yield 6.03x, fp24 exact 1.0000x, never sub-rho) + 2-torsion V_d emptiness across 13 prime degrees vs [4,3,4] composite + 11 std curves gcd(h,r)=1 + 10 HOLD-O curves 0 extra rels + 62 Lean 4 theorems",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:bin-cofactor-proj-m3",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "prime_deg_nontrivial_vd_count",
+      "points": [
+        {
+          "commit": "5e77b20764f0",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 13,
+          "record": "20261225T1902Z-bin-cofactor-proj-m3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51C binary [h]P m=2/m=3 cofactor-projected IC ladder (9 curves, 25 rungs, 1500/1500 IC + 1440/1440 negation rho solves, f2m27 m=3 5.65x yield 6.03x, fp24 exact 1.0000x, never sub-rho) + 2-torsion V_d emptiness across 13 prime degrees vs [4,3,4] composite + 11 std curves gcd(h,r)=1 + 10 HOLD-O curves 0 extra rels + 62 Lean 4 theorems",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:bin-cofactor-proj-m3",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 6.8423,
+      "latest": 6.8423,
+      "latest_derived": {},
+      "metric": "synth_f2m19_h8_m3_ratio_a_over_b",
+      "points": [
+        {
+          "commit": "5e77b20764f0",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 20,
+          "record": "20261225T1902Z-bin-cofactor-proj-m3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            6.18,
+            7.58
+          ],
+          "summary": "Wave 51C binary [h]P m=2/m=3 cofactor-projected IC ladder (9 curves, 25 rungs, 1500/1500 IC + 1440/1440 negation rho solves, f2m27 m=3 5.65x yield 6.03x, fp24 exact 1.0000x, never sub-rho) + 2-torsion V_d emptiness across 13 prime degrees vs [4,3,4] composite + 11 std curves gcd(h,r)=1 + 10 HOLD-O curves 0 extra rels + 62 Lean 4 theorems",
+          "value": 6.8423
+        }
+      ],
+      "problem": "ecdlp:bin-cofactor-proj-m3",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 25.548,
+      "latest": 25.548,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "5e77b20764f0",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1902Z-bin-cofactor-proj-m3",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51C binary [h]P m=2/m=3 cofactor-projected IC ladder (9 curves, 25 rungs, 1500/1500 IC + 1440/1440 negation rho solves, f2m27 m=3 5.65x yield 6.03x, fp24 exact 1.0000x, never sub-rho) + 2-torsion V_d emptiness across 13 prime degrees vs [4,3,4] composite + 11 std curves gcd(h,r)=1 + 10 HOLD-O curves 0 extra rels + 62 Lean 4 theorems",
+          "value": 25.548
+        }
+      ],
+      "problem": "ecdlp:bin-cofactor-proj-m3",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

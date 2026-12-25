@@ -20,7 +20,7 @@
   - Synthetic odd-degree higher-cofactor controls (full coset span `h_eff = h`): `synth_f2m17_h4` (`n=17, h=4`), `synth_f2m19_h8` (`n=19, h=8`), `synth_f2m23_h4` (`n=23, h=4`).
   - Prime-order negative control (`h = 1`): `fp24` (`icv1-fp24-t1577-77336155`, `p=10935329, r=10933753, h=1`).
 - **Three Factor-Base Arms (identical curve, identical 20 planted targets per curve, identical walk seeds):**
-  - **Arm A (`raw`, admissibility-free `A'`):** Scanned raw abscissae in standard low-subspace order without diagnostic `[r]P` overhead (matching the fair `A'` baseline of LEAD-19 so every measured speedup is pure algorithmic lever, zero accounting artifact).
+  - **Arm A (`raw`, admissibility-free `A'`):** Scanned raw abscissae in standard low-subspace order without diagnostic `[r]P` overhead (matching the fair `A'` baseline of LEAD-19 so every measured speedup is pure algorithmic lever, zero accounting artifact [pcc:unverified]).
   - **Arm B (`projected`):** Each raw abscissa point `P` replaced by `[h]P` (deduplicated by abscissa, dropping identity), with exact double-and-add group operations of `[h]P` charged to the base phase.
   - **Arm C (`subgroup`):** Scanned in the same abscissa order keeping only subgroup points until reaching the same `|F|`; membership via Kosters-Yeo trace parity `Tr(x) = Tr(a)` at `h = 2` (native parity priced across the §5a band `w in {0.0, 0.1, 1.0}` GAE/test) and via charged `[r]P = O` at `h > 2`.
 - **Two Summand Arities:**
