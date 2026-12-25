@@ -4034,7 +4034,7 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
     preparation, not only the surviving list sizes.
     [pcc:unverified]
 
-## Exact limit for index calculus
+## Genus-five pencil follow-on
 
 ### Genus-five pair-to-pencil finite control and label collision screen
 
@@ -4095,6 +4095,42 @@ selection, or algebraic elimination of private residual points.
 The toy control's 300 pairs from 48 points are outside this sparse
 base asymptotic. [pcc:unverified]
 
+A stronger **fresh rational residual screen** does not require
+the singular quadric parameter to be rational. Assume the net's
+discriminant is a smooth plane quintic, every candidate quadric
+has rank four with vertex off `C`, and count only residual points
+distinct from their input pair. Fix a rational point `R` and
+make a graph `G_R` on the other rational curve points: `P,Q`
+form an edge when at least one pair-to-pencil candidate has `R`
+in its residual degree-two divisor. For fixed `P!=R`, any such
+quadric contains the line `PR`. The net quadrics containing `PR`
+form a line in the net: this condition cannot vanish on the
+whole net, because then `PR` would lie in all three defining
+quadrics and hence be a line component of `C`. A line meets
+the smooth quintic discriminant in at most five geometric
+points. At each rank-four quadric, at most two ruling planes
+contain `PR`, and each intersects `C` in degree four. After
+`P,R`, each plane has at most two further distinct points.
+Thus `G_R` has maximum degree at most `5*2*2=20`, regardless
+of whether the quadric or the other residual point is rational.
+[pcc:unverified]
+
+Let the initial base be `K=p^o(1)` uniformly sampled distinct
+rational points from `C(F_p)`, of size `N=p+O(sqrt(p))`.
+There are `O(N)` edges in each `G_R` and `O(N)` pairs of
+adjacent edges. Summing over `N` possible `R`, the probability
+that some candidate rational residual point already lies in
+the base is `O(K^3/p)`. The probability that the same rational
+residual point is produced by two **different** input base
+pairs is `O(K^3/p+K^4/p)`: adjacent pair-edges use three
+sampled endpoints, disjoint pair-edges use four. These bounds
+hold even if a later procedure adaptively chooses which of
+the base pairs to query, because they union over all pairs
+in advance. They do not address duplicate outputs within
+one input pair, nonrational residual places, multiple
+generation walks that feed new points back as inputs, or
+structured bases. [pcc:unverified]
+
 ### Ten follow-on designs for the genus-five oracle
 
 These are proposed designs and falsifiable cost questions, not
@@ -4106,9 +4142,10 @@ uniform positive and empty targets with `p^o(1)` total work.
    degree-at-most-five etale algebra of the line-restricted
    determinant, build the residual degree-two divisor there,
    and take its Galois trace. This can remove rational-root and
-   split-residual prerequisites per pair. Test whether the trace
-   class gives a usable target-conditioned relation or merely a
-   rational divisor with fresh support. [pcc:unverified]
+   split-residual prerequisites per pair. The class-only use of
+   this trace is screened below by Albanese rigidity; test whether
+   its explicit support admits a useful factor-base reduction.
+   [pcc:unverified]
 
 2. **Switch the two rulings.** At one split rank-four quadric, its
    two degree-four pencil classes `L_+`, `L_-` obey
@@ -4121,9 +4158,11 @@ uniform positive and empty targets with `p^o(1)` total work.
 3. **Target-conditioned discriminant locator.** Seek a circuit
    taking a target class and returning `p^o(1)` net labels whose
    ruling fibers reduce the target to a small residual divisor.
-   The test is both positive-target coverage and empty-target
-   rejection with degree, output count, and all preprocessing
-   charged. [pcc:unverified]
+   A single-valued rational output of theta degree `p^o(1)` is
+   screened below when the discriminant is smooth; branch/root
+   selection remains a possible route. Test positive-target
+   coverage and empty-target rejection with degree, output count,
+   and all preprocessing charged. [pcc:unverified]
 
 4. **Structured ruling-fiber base.** Build the base as fibers of a
    few known pencils so label collisions are deliberate. Subtract
@@ -4174,6 +4213,97 @@ uniform positive and empty targets with `p^o(1)` total work.
     a random `p^o(1)` base. A viable variant must exploit
     target-conditioned anchors or a structured base without
     losing the relation-rank budget. [pcc:unverified]
+
+### Algebraic trace and rational-locator rigidity
+
+There is a general screen for the **class-only** version of the
+discriminant trace. Fix a rational base point `P_0` on a smooth
+projective curve `C/F_p`, and write `J=Jac(C)`. Suppose a
+Galois-invariant finite algebraic construction assigns an effective
+divisor `R(P,Q)` of fixed degree to a generic unordered pair
+`{P,Q}`. It gives a rational map
+`f:Sym^2(C) --> Pic^d(C)`, hence after translation a rational map
+to `J`. A rational map from a smooth projective variety to an
+abelian variety extends to a morphism. The Albanese of
+`Sym^2(C)` is `J`, with Albanese map
+`{P,Q} |-> [P+Q-2P_0]`. Therefore there are an endomorphism
+`phi in End(J)` and a constant `c in J` such that
+
+`[R(P,Q)-D_0] = phi([P+Q-2P_0]) + c`
+
+on the construction's open domain, for any fixed rational divisor
+`D_0` of degree `d`. For the five-root genus-five construction,
+take `R` to be the Galois trace of the five residual degree-two
+schemes, of total degree ten. On a geometrically generic curve
+with `End(J)=Z`, `phi=[n]` for some integer `n`. This does not
+require finding `n` to show that the **traced class** supplies no
+new nonlinear class coordinate of the pair. The explicitly
+decomposed support can still be useful, and a selected individual
+root is a finite correspondence rather than this traced map.
+[pcc:unverified]
+
+The same argument includes a target parameter. Any rational map
+`J x Sym^r(C) --> J` obtained by tracing all branches of a
+finite algebraic correspondence has the form
+
+`F(T,S)=alpha(T)+beta([S-rP_0])+c`
+
+for `alpha,beta in End(J)`. This follows because the Albanese of
+`J x Sym^r(C)` is `J x J`. In particular, aggregating every
+branch into one Jacobian class cannot by itself implement a
+nonlinear target filter. The statement concerns the aggregate
+class; branch selection, support smoothness, and the cost of
+computing the correspondence remain outside it. [pcc:unverified]
+
+There is also a **single-valued locator screen**. Let `B/F_p`
+be a smooth projective curve of genus at least two in a
+fixed-degree projective embedding; examples are `C` itself and
+a smooth plane-quintic discriminant `D` of the genus-five net.
+Any rational map `J --> B` is constant. Compose it with the
+Abel embedding of `B` into `Jac(B)`: Weil's extension theorem
+extends this rational map into an abelian variety, and the
+result is a translate of a homomorphism from `J` into `Jac(B)`
+whose image is contained in the embedded curve. A
+positive-dimensional abelian subvariety cannot equal that
+genus-at-least-two curve. Thus a globally algebraic rational
+formula cannot choose a varying point of `B` from an arbitrary
+target class. [pcc:unverified]
+
+This geometric statement has a finite-field version for one-shot
+formulas. Suppose projective output coordinates are rational
+functions of theta degree at most `d`, defined on the queried
+targets, and the target is uniform in `J(F_p)`. If their formal
+function-field image is not contained in `B`, pull back one
+fixed-degree defining equation of `B` that does not vanish
+identically. Its nonzero numerator has degree `O_B(d)`, so the
+point-degree bound on `J` makes the fraction of valid outputs
+`O_B(d/p)`, apart from poles. If all defining equations vanish
+identically, the formula is a rational map `J --> B` and hence
+constant. For `d=p^o(1)`, a nonconstant one-shot formula cannot
+output valid varying `B(F_p)` points on a constant fraction of
+targets. A fixed menu of `q=p^o(1)` such formulas has a union
+bound `O_B(qd/p)` for its nonconstant candidates. This does not
+cover auxiliary-root branching, field-value comparisons,
+target-dependent formulas with degree comparable to `p`, or
+algorithms whose successful output is an unordered correspondence
+rather than one rational point. [pcc:unverified]
+
+For a **rational unordered anchor selector**, there is a related
+screen. Assume `J` is geometrically simple and let `gamma` be
+the gonality of `C`. For `1<=r<min(gamma,g)`, any rational map
+`J --> Sym^r(C)` is constant. Compose it with the Abel map to
+`Pic^r(C)`. After translation, it extends to an endomorphism
+of `J` plus a constant. A nonzero endomorphism of simple `J`
+is surjective, whereas the image lies in `W_r`, of dimension
+at most `r<g`. Thus the endomorphism is zero. The remaining
+fiber is the complete linear system of a fixed degree-`r`
+line bundle; it is a point because `r<gamma` forces `h^0<=1`.
+For generic nontrigonal genus five, `gamma=4`, so this covers
+rational selection of one, two, or three unordered anchors from
+a target class. A low-theta-degree finite-field formula that
+outputs valid anchors on a constant fraction must again define
+such a map by the point-degree bound. The screen leaves algebraic
+correspondences and branch selection open. [pcc:unverified]
 
 ## Exact limit for index calculus
 
