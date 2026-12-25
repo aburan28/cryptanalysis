@@ -1,0 +1,37 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "monolithic-global.json": {
+   "sha256": "5c9195ce183c495fc40250f8df5026921a8c37f1024218519476e4c28c75149e",
+   "bytes": 7407
+  },
+  "monolithic-global.txt": {
+   "sha256": "bd093074cfe1092fdc42d72280bf965ff5f8fb937db7652781e347577fa11301",
+   "bytes": 3342
+  },
+  "monolithic-staged.json": {
+   "sha256": "7ce268fee3d9f56c1ec3edef3f6a451133074887f577cfef03567230b39e101e",
+   "bytes": 7710
+  },
+  "monolithic-staged.txt": {
+   "sha256": "4a0b6adb7abfecf830e1fd00e2cf5a3a05220064aef4c3a78f8246f59f881283",
+   "bytes": 3547
+  },
+  "partial-global.json": {
+   "sha256": "c992e6ae5bb92ee8e5464f67daa7492028ef7858ae49e993092784298ea98c97",
+   "bytes": 7880
+  },
+  "partial-global.txt": {
+   "sha256": "9c05d7ec44c36e1a217fb6990bd5d2a15228ebdc7ed16849f8b795b54678a5f5",
+   "bytes": 3591
+  },
+  "partial-staged.json": {
+   "sha256": "db78876b8625b6736bf5b4651594904789800b0e6705c5fe77fcad26eb6277df",
+   "bytes": 8499
+  },
+  "partial-staged.txt": {
+   "sha256": "2faa937c78f601a03aff5285810e96ce52cf7a37bb76d2042d566caf2613020f",
+   "bytes": 4014
+  }
+ }
+}

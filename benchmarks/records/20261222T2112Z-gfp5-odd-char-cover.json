@@ -1,0 +1,130 @@
+{
+  "branch": "research/prime-gfp5-odd-char-cover-20261222",
+  "closed_utc": "2026-12-22T21:12:33+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_gfp5_odd_char_cover_20261222/native/target/release/gfp5-odd-char-cover",
+        "--out",
+        "research/prime_field_gfp5_odd_char_cover_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T21:12:32+00:00",
+      "wall_s": 0.888
+    }
+  ],
+  "commit": "2bfc7414b93f0a616063c0f4161b3c9657e3b04c",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T21:12:32+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_gfp5_odd_char_cover_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2112Z-gfp5-odd-char-cover",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "non_subfield_reducible_frac",
+      "note": "0/100 non-subfield ordinary curves over F_{p^5}, p in {7,11,13,17,19}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "planted_subfield_reducible_frac",
+      "note": "20/20 planted subfield controls split over Z",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "ic_over_rho_fpm_p5",
+      "note": "",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 7.944
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "ic_over_rho_fpm_p7",
+      "note": "",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 26.3778
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "ic_over_rho_fpm_p11",
+      "note": "",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 96.2541
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "jv_n_minus_1_breakeven_c_pdp4_log2",
+      "note": "2^160 / (24 * p^2) at p = 2^64 - 2^32 + 1",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "log2_gae",
+      "value": 27.415
+    }
+  ],
+  "problem": "ecdlp-gfp5-odd-char-cover",
+  "raw": [
+    {
+      "bytes": 3694,
+      "path": "research/prime_field_gfp5_odd_char_cover_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/99/9915b4f1c0036f5e9c6f394696a13021683741b9220f087fe66fc41dbc2f5c04",
+      "sha256": "9915b4f1c0036f5e9c6f394696a13021683741b9220f087fe66fc41dbc2f5c04",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_gfp5_odd_char_cover_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_gfp5_odd_char_cover_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "gfp5-odd-char-cover",
+  "status": "measured",
+  "summary": "Falsifier NOT TRIGGERED: 0/100 non-subfield Weil-restriction reducible (20/20 planted), 63/63 DLP solves verified, cold S4/S5 IC 7.94x-96.25x slower than cyclefree_pollard_rho in FPM [pcc:unverified]",
+  "validation": null
+}

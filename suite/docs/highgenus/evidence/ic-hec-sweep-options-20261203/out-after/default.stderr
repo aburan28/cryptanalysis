@@ -1,0 +1,42 @@
+  hyperelliptic  g=2   p=541 N=15 bits  B=1 |FB|=585 walk  trials=574 verified=true (0.25s)
+                       in additions (c_J = 94 products): IC 7084, rho 1702
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (146424 of them): 4.16 / 12.77 / 90.22 (IC above rho)
+  hyperelliptic  g=3   p=43 N=17 bits  B=1 |FB|=42 walk  trials=303 verified=true (0.04s)
+                       in additions (c_J = 227 products): IC 2578, rho 1882
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (9018 of them): 1.37 / 1.85 / 6.16 (IC above rho)
+  hyperelliptic  g=4   p=127 N=15 bits  B=1 |FB|=144 walk  trials=1785 verified=true (0.14s)
+                       in additions (c_J = 416 products): IC 5241, rho 1522
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (86536 of them): 3.44 / 9.13 / 60.28 (IC above rho)
+  hyperelliptic  g=5   p=23 N=18 bits  B=2 |FB|=200 walk  trials=4893 verified=true (0.11s)
+                       in additions (c_J = 684 products): IC 12537, rho 2525
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (123728 of them): 4.96 / 9.87 / 53.97 (IC above rho)
+  picard         g=2   skipped: usage: picard curves are plane quartics of genus 3
+  picard         g=3   p=157 N=15 bits  B=1 |FB|=120 lines trials=493 verified=true (0.80s)
+                       in additions (c_J = 19828 products): IC 1502, rho 628
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (11173 of them): 2.39 / 4.17 / 20.19 (IC above rho)
+  picard         g=4   skipped: usage: picard curves are plane quartics of genus 3
+  picard         g=5   skipped: usage: picard curves are plane quartics of genus 3
+  c34            g=2   skipped: usage: c34 curves are plane quartics of genus 3
+  c34            g=3   p=67 N=15 bits  B=1 |FB|=74 lines trials=206 verified=true (0.91s)
+                       in additions (c_J = 19083 products): IC 1419, rho 749
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (6247 of them): 1.89 / 2.73 / 10.23 (IC above rho)
+  c34            g=4   skipped: usage: c34 curves are plane quartics of genus 3
+  c34            g=5   skipped: usage: c34 curves are plane quartics of genus 3
+  plane-quartic  g=2   skipped: usage: plane-quartic curves have genus 3
+  plane-quartic  g=3   p=67 N=17 bits  B=1 |FB|=65 lines trials=251 verified=true (0.58s)
+                       in additions (c_J = 4254 products): IC 2401, rho 1223
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (6442 of them): 1.96 / 2.49 / 7.23 (IC above rho)
+  plane-quartic  g=4   skipped: usage: plane-quartic curves have genus 3
+  plane-quartic  g=5   skipped: usage: plane-quartic curves have genus 3
+  trigonal       g=2   p=521 N=14 bits  B=1 |FB|=521 walk  trials=1129 verified=true (1.31s)
+                       in additions (c_J = 10431 products): IC 4982, rho 500
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (338417 of them): 9.97 / 77.70 / 687.29 (IC above rho)
+  trigonal       g=3   p=67 N=14 bits  B=1 |FB|=67 walk  trials=336 verified=true (3.40s)
+                       in additions (c_J = 19443 products): IC 1906, rho 347
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (26605 of them): 5.49 / 13.15 / 82.11 (IC above rho)
+  trigonal       g=4   p=23 N=14 bits  B=1 |FB|=23 walk  trials=892 verified=true (11.94s)
+                       in additions (c_J = 34201 products): IC 2301, rho 644
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (8208 of them): 3.57 / 4.85 / 16.32 (IC above rho)
+  trigonal       g=5   p=13 N=17 bits  B=2 |FB|=82 walk  trials=460 verified=true (2.45s)
+                       in additions (c_J = 47572 products): IC 2410, rho 1800
+                       IC / rho at 0 / 0.1 / 1 GAE per native mulmod (31831 of them): 1.34 / 3.11 / 19.02 (IC above rho)

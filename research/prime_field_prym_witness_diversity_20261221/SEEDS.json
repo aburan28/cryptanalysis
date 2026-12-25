@@ -1,0 +1,36 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "PRYM-WITNESS-RELATION-DIVERSITY-20261221",
+  "root_seed": 2026122101,
+  "primes": [257, 1009, 4099, 16411],
+  "unfolded_atom_fb_sizes": [16, 24, 32],
+  "cover_families": [
+    "bielliptic_cofactor_even_prym",
+    "universal_self_gluing_prime_order"
+  ],
+  "replicates": [
+    {
+      "rep_id": 0,
+      "target_seed_base": 20261221100,
+      "walk_seed_base": 20261221200,
+      "naive_witness_seed_base": 20261221300
+    },
+    {
+      "rep_id": 1,
+      "target_seed_base": 20261221500,
+      "walk_seed_base": 20261221600,
+      "naive_witness_seed_base": 20261221700
+    }
+  ],
+  "naive_attempts_per_cell": 100000,
+  "naive_scaling_trace_attempts": 1000000,
+  "naive_scaling_trace_checkpoints": [1000, 10000, 100000, 1000000],
+  "naive_scaling_trace_cells": [
+    { "family": "bielliptic_cofactor_even_prym", "p": 1009, "b_atoms": 16 },
+    { "family": "universal_self_gluing_prime_order", "p": 4099, "b_atoms": 16 }
+  ],
+  "curve_selection_rules": {
+    "bielliptic_cofactor_even_prym": "Deterministic scan over (x_w, y_0, c_2) in F_p^* x F_p^* x F_p defining F_6(X) = (X^2 - x_w^2)(X^4 + c_2 X^2 - (y_0/x_w)^2) = X^6 + a_4 X^4 + a_2 X^2 + a_0 (a_0 = y_0^2): select first nonsingular cover with j(E_1), j(E_2) not in {0, 1728}, non-supersingular, non-anomalous, #E_2(F_p) = 2 * r with r odd prime >= 101, #E_1(F_p) = 2 * r_1 with r_1 odd and (0, y_0) in [2]E_1(F_p), and at least 20 distinct <G>-lifting iota_1-orbits.",
+    "universal_self_gluing_prime_order": "Deterministic scan over (a, b) in F_p^2 (a != 0, b != 0) defining E : y^2 = x^3 + a x + b: select first nonsingular curve with j(E) not in {0, 1728}, non-supersingular, non-anomalous, #E(F_p) = r odd prime (so f(x) = x^3 + a x + b is irreducible and C_EE : Y^2 = -d X^6 + 3 x_0 X^4 + 3 alpha X^2 + d exists via UniversalGluingSetup), and at least 20 distinct lifting iota_1-orbits."
+  }
+}

@@ -1,0 +1,5 @@
+name = "MahalanobisVeroneseMinors"
+defaultTargets = ["MahalanobisVeroneseMinors"]
+
+[[lean_lib]]
+name = "MahalanobisVeroneseMinors"
