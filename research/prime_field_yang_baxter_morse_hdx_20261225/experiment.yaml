@@ -1,5 +1,9 @@
 # Experiment Spec: PRIME-YANG-BAXTER-MORSE-HDX-20261225
 # Wave 48B: Elliptic Yang-Baxter / Baxter T-Q (IDEA-102), Forman Discrete Morse Collapsing (IDEA-073), and Garland HDX / Miller-Coboundary Expansion (IDEA-164)
+# Implementation Commit: 22c634672b48fc82a0442ec31fb1722bc939181f
+# Otto Audit Status: accept (score 1000, 4 entries, head sha256:69e5686dc59dbe020cc3898f012044edd1bea05fda7248d21d9802463a14315a) [pcc:unverified]
+# Lean 4 Verification: 43 theorems (0 sorry) in research/prime_field_yang_baxter_morse_hdx_20261225/lean/YangBaxterMorseHdx.lean [pcc:unverified]
+# Empirical Verdict: CLOSED_OBSTRUCTED (falsifier_triggered=false, P1 2250/2250 YBE 576/576 [T,T]=0 70/70 pos_ctrl min_krylov=0.9924 18b_Q/rho=56.67x, P2 4/4 Euler/acyclic/chordal>99% 2/2 e2e 0 crit2_rank anti-collapse Z in [-4.10,-1.26], P3 1554/1554 link deg<=2 0 Garland HDX 4/4 2-cluster flagged 2740/2740 Miller+cocycle skel_max|Z|=1.63, runtime 0.685s) [pcc:unverified]
 schema: crypto.experiment/v1
 id: EXP-PRIME-YANG-BAXTER-MORSE-HDX-001
 version: 1
@@ -63,7 +67,7 @@ question:
 source:
   repo: isogeny-labs/cryptanalysis
   ref: research/prime-yang-baxter-morse-hdx-20261225
-  commit: "459465ca8c1dd735a13c7f9df54fceaf3057d513"
+  commit: "22c634672b48fc82a0442ec31fb1722bc939181f"
   frozen:
     - path: research/prime_field_yang_baxter_morse_hdx_20261225/PROTOCOL.md
       sha256: c10b8837f3720cc435c2dca32ac03ae5aecbc1be2a770511776f5d9ad8c695d6
@@ -71,6 +75,10 @@ source:
       sha256: b52f6fe8910a46f8b1b252a793b2aa9387e1873f9581d4ceaf6faa2d3c8f2abc
     - path: research/prime_field_yang_baxter_morse_hdx_20261225/SEEDS.json
       sha256: 123447f4657bb412640c2c58770ca5141bb36fbf4643cd5beb556a7acfc65464
+    - path: research/prime_field_yang_baxter_morse_hdx_20261225/native/src/main.rs
+      sha256: 8a164e797d408092673af3eca21d4720df99c672cea329bf9bf0b1be1d633149
+    - path: research/prime_field_yang_baxter_morse_hdx_20261225/lean/YangBaxterMorseHdx.lean
+      sha256: 432f676cf6e4171f4643bfc474b68afd281fa8beb6b3393046909a148c4d3618
 paths:
   root: research/prime_field_yang_baxter_morse_hdx_20261225
   out: research/prime_field_yang_baxter_morse_hdx_20261225/results

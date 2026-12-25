@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1706Z-prime-yang-baxter-morse-hdx-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -2013,6 +2013,75 @@
         }
       ],
       "problem": "ecdlp:track26-two-lp-replay",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.992366,
+      "latest": 0.992366,
+      "latest_derived": {},
+      "metric": "panel1_min_krylov_ratio",
+      "points": [
+        {
+          "commit": "22c634672b48",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 5,
+          "record": "20261225T1706Z-prime-yang-baxter-morse-hdx-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 48B CLOSED_OBSTRUCTED: IDEA-102 (2250/2250 YBE, 576/576 [T,T]=0, 70/70 pos_ctrl, Theta(N) Krylov losing 56.67x@18b), IDEA-073 (4/4 Forman Euler/acyclic/chordal>99.8%, anti-collapsing Z<0, 0 crit2 rank, 381.4x@18b), IDEA-164 (1554/1554 link deg<=2, 0 Garland HDX, 4/4 2-cluster flagged, 2740/2740 Miller+cocycle, 0 d1_M rank gap), 43 zero-sorry Lean 4 theorems, Otto accept score 1000",
+          "value": 0.992366
+        }
+      ],
+      "problem": "ecdlp:yang-baxter-morse-hdx",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "panel1_ybe_exact_rate",
+      "points": [
+        {
+          "commit": "22c634672b48",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 2250,
+          "record": "20261225T1706Z-prime-yang-baxter-morse-hdx-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 48B CLOSED_OBSTRUCTED: IDEA-102 (2250/2250 YBE, 576/576 [T,T]=0, 70/70 pos_ctrl, Theta(N) Krylov losing 56.67x@18b), IDEA-073 (4/4 Forman Euler/acyclic/chordal>99.8%, anti-collapsing Z<0, 0 crit2 rank, 381.4x@18b), IDEA-164 (1554/1554 link deg<=2, 0 Garland HDX, 4/4 2-cluster flagged, 2740/2740 Miller+cocycle, 0 d1_M rank gap), 43 zero-sorry Lean 4 theorems, Otto accept score 1000",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:yang-baxter-morse-hdx",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "panel3_garland_hdx_pass_count",
+      "points": [
+        {
+          "commit": "22c634672b48",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1522,
+          "record": "20261225T1706Z-prime-yang-baxter-morse-hdx-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 48B CLOSED_OBSTRUCTED: IDEA-102 (2250/2250 YBE, 576/576 [T,T]=0, 70/70 pos_ctrl, Theta(N) Krylov losing 56.67x@18b), IDEA-073 (4/4 Forman Euler/acyclic/chordal>99.8%, anti-collapsing Z<0, 0 crit2 rank, 381.4x@18b), IDEA-164 (1554/1554 link deg<=2, 0 Garland HDX, 4/4 2-cluster flagged, 2740/2740 Miller+cocycle, 0 d1_M rank gap), 43 zero-sorry Lean 4 theorems, Otto accept score 1000",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:yang-baxter-morse-hdx",
       "unit": "count"
     },
     {
