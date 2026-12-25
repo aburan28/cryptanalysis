@@ -1,0 +1,13 @@
+{
+  "falsifier_triggered": false,
+  "lean_file": "BinKoblitzVolcanoFloor.lean",
+  "lean_sha256": "f4656283ce71c46662e62f3423c433e4c87646c8009f102bfd983b1b8732de73",
+  "lean_theorems": 65,
+  "maps_file": "koblitz_floor_maps.json",
+  "maps_sha256": "cdf7cba4637a9784daa32891a5b9911abaaa928591cbbcca9d815d4dd0c9a41b",
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "3fe49b07dec0987679a85c22b161980b32ac934adc96f09d60a37ec71e75ae2d",
+  "panel1_total_solves": 211464,
+  "panel2_map_checks": 7616,
+  "transfers_to_prime_field_fp": false
+}
