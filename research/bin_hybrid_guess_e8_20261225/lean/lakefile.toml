@@ -1,5 +1,0 @@
-name = "bin-hybrid-guess-e8"
-defaultTargets = ["BinHybridGuessE8"]
-
-[[lean_lib]]
-name = "BinHybridGuessE8"

@@ -1,4 +1,0 @@
-'OrbitBase.orbitCoordinates' depends on axioms: [Quot.sound]
-'OrbitBase.operator' does not depend on any axioms
-'OrbitBase.saturated' does not depend on any axioms
-'OrbitBase.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
