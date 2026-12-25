@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1923Z-prime-polymethod-cartier",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,190 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 1.7999,
+      "latest": 1.7999,
+      "latest_derived": {},
+      "metric": "cartier_max_abs_pooled_mi_z",
+      "points": [
+        {
+          "commit": "e4f53bcc9195",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 24576,
+          "record": "20261225T1923Z-prime-polymethod-cartier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52B prime-field L(mO) forced-interp (160/160 verified), small-m splitting (max |Z|=1.67 vs 183..377x planted), Guth-Katz partitioning (max |Z|=0.93 vs 72.5..1,356x parabolic), Hasse-Witt (48/48 & 16/16 SS=0), Cartier MI on 24,576 pts (max |Z|=1.80 vs +5,372 sigma), Deuring distance null (192/192 W=16 rho) + 60 Lean 4 theorems",
+          "value": 1.7999
+        }
+      ],
+      "problem": "ecdlp:prime-polymethod-cartier",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0282,
+      "latest": 0.0282,
+      "latest_derived": {},
+      "metric": "deuring_rho_pearson_r",
+      "points": [
+        {
+          "commit": "e4f53bcc9195",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 48,
+          "record": "20261225T1923Z-prime-polymethod-cartier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52B prime-field L(mO) forced-interp (160/160 verified), small-m splitting (max |Z|=1.67 vs 183..377x planted), Guth-Katz partitioning (max |Z|=0.93 vs 72.5..1,356x parabolic), Hasse-Witt (48/48 & 16/16 SS=0), Cartier MI on 24,576 pts (max |Z|=1.80 vs +5,372 sigma), Deuring distance null (192/192 W=16 rho) + 60 Lean 4 theorems",
+          "value": 0.0282
+        }
+      ],
+      "problem": "ecdlp:prime-polymethod-cartier",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "forced_interp_verified_ratio",
+      "points": [
+        {
+          "commit": "e4f53bcc9195",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 160,
+          "record": "20261225T1923Z-prime-polymethod-cartier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52B prime-field L(mO) forced-interp (160/160 verified), small-m splitting (max |Z|=1.67 vs 183..377x planted), Guth-Katz partitioning (max |Z|=0.93 vs 72.5..1,356x parabolic), Hasse-Witt (48/48 & 16/16 SS=0), Cartier MI on 24,576 pts (max |Z|=1.80 vs +5,372 sigma), Deuring distance null (192/192 W=16 rho) + 60 Lean 4 theorems",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-polymethod-cartier",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.93,
+      "latest": 0.93,
+      "latest_derived": {},
+      "metric": "guth_katz_max_abs_pooled_z",
+      "points": [
+        {
+          "commit": "e4f53bcc9195",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 96,
+          "record": "20261225T1923Z-prime-polymethod-cartier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52B prime-field L(mO) forced-interp (160/160 verified), small-m splitting (max |Z|=1.67 vs 183..377x planted), Guth-Katz partitioning (max |Z|=0.93 vs 72.5..1,356x parabolic), Hasse-Witt (48/48 & 16/16 SS=0), Cartier MI on 24,576 pts (max |Z|=1.80 vs +5,372 sigma), Deuring distance null (192/192 W=16 rho) + 60 Lean 4 theorems",
+          "value": 0.93
+        }
+      ],
+      "problem": "ecdlp:prime-polymethod-cartier",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "hasse_witt_exact_ratio",
+      "points": [
+        {
+          "commit": "e4f53bcc9195",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 64,
+          "record": "20261225T1923Z-prime-polymethod-cartier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52B prime-field L(mO) forced-interp (160/160 verified), small-m splitting (max |Z|=1.67 vs 183..377x planted), Guth-Katz partitioning (max |Z|=0.93 vs 72.5..1,356x parabolic), Hasse-Witt (48/48 & 16/16 SS=0), Cartier MI on 24,576 pts (max |Z|=1.80 vs +5,372 sigma), Deuring distance null (192/192 W=16 rho) + 60 Lean 4 theorems",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-polymethod-cartier",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.1251,
+      "latest": 2.1251,
+      "latest_derived": {},
+      "metric": "pollard_rho_mean_s",
+      "points": [
+        {
+          "commit": "e4f53bcc9195",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 192,
+          "record": "20261225T1923Z-prime-polymethod-cartier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52B prime-field L(mO) forced-interp (160/160 verified), small-m splitting (max |Z|=1.67 vs 183..377x planted), Guth-Katz partitioning (max |Z|=0.93 vs 72.5..1,356x parabolic), Hasse-Witt (48/48 & 16/16 SS=0), Cartier MI on 24,576 pts (max |Z|=1.80 vs +5,372 sigma), Deuring distance null (192/192 W=16 rho) + 60 Lean 4 theorems",
+          "value": 2.1251
+        }
+      ],
+      "problem": "ecdlp:prime-polymethod-cartier",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 1.6672,
+      "latest": 1.6672,
+      "latest_derived": {},
+      "metric": "splitting_max_abs_pooled_z",
+      "points": [
+        {
+          "commit": "e4f53bcc9195",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 96,
+          "record": "20261225T1923Z-prime-polymethod-cartier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52B prime-field L(mO) forced-interp (160/160 verified), small-m splitting (max |Z|=1.67 vs 183..377x planted), Guth-Katz partitioning (max |Z|=0.93 vs 72.5..1,356x parabolic), Hasse-Witt (48/48 & 16/16 SS=0), Cartier MI on 24,576 pts (max |Z|=1.80 vs +5,372 sigma), Deuring distance null (192/192 W=16 rho) + 60 Lean 4 theorems",
+          "value": 1.6672
+        }
+      ],
+      "problem": "ecdlp:prime-polymethod-cartier",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 6.8795,
+      "latest": 6.8795,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "e4f53bcc9195",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1923Z-prime-polymethod-cartier",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52B prime-field L(mO) forced-interp (160/160 verified), small-m splitting (max |Z|=1.67 vs 183..377x planted), Guth-Katz partitioning (max |Z|=0.93 vs 72.5..1,356x parabolic), Hasse-Witt (48/48 & 16/16 SS=0), Cartier MI on 24,576 pts (max |Z|=1.80 vs +5,372 sigma), Deuring distance null (192/192 W=16 rho) + 60 Lean 4 theorems",
+          "value": 6.8795
+        }
+      ],
+      "problem": "ecdlp:prime-polymethod-cartier",
       "unit": "wall_s"
     },
     {

@@ -73,7 +73,7 @@ Across all `32` curves (`12..18b`) and algebraic degrees $d \in \{2, 3, 4\}$ (`9
 4. Measure exact empirical mutual information (bits) and `64`-replicate permutation-null $|Z|$ between features of $\{\Psi_C, \Phi_C, \Lambda_C\}$ (Legendre symbol $\chi_2$, LSB $\bmod 2$, and 8-bin quantile) and scalar targets $k \bmod 2$, $k \bmod 3$, and 8-bin $k \bmod N$ quantiles (both per-curve and pooled across all `24,576` points), validated against a `planted_parity_leak` positive control (`> 10 sigma` on every curve).
 5. Measure exact Pearson $r$ and Spearman $\rho_S$ correlations (with `1000`-permutation Z-scores) between normalized Deuring supersingular distance $d_{\text{ss}}(E) = |t_E| / (2\sqrt{p})$ and:
    - Exact 3-point relation yield $Y_3(E) = N_3(E) / (\binom{B}{3}/N)$ (at $B = \lfloor 3.2 N^{1/3} \rfloor$),
-   - Matched $W = 16$ cycle-free Pollard $\rho$ normalized steps $S_\rho(E) = \overline{\text{ops}} / \sqrt{N}$ (`4` scalar-blind targets per curve, `192` total verified solves!).
+   - Matched $W = 16$ cycle-free Pollard $\rho$ normalized steps $S_\rho(E) = \overline{\text{ops}} / \sqrt{N}$ (`4` scalar-blind targets per curve, `192` total checked solves) `[pcc:unverified]`.
 
 ## 4. Panel 3: Zero-Dependency Lean 4 Formalization
 

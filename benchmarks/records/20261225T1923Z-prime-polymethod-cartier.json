@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-polymethod-cartier-20261225",
+  "closed_utc": "2026-12-25T19:26:08+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_polymethod_cartier_20261225/native/target/release/prime_polymethod_cartier",
+        "--seeds",
+        "research/prime_field_polymethod_cartier_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-polymethod-cartier/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:23:34+00:00",
+      "wall_s": 6.882
+    }
+  ],
+  "commit": "e4f53bcc9195d22d39944fb76af21cf1a14705c1",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T19:23:34+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-polymethod-cartier"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1923Z-prime-polymethod-cartier",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 160,
+      "name": "forced_interp_verified_ratio",
+      "note": "160/160 exact rank=B, ker=1, rem=0, R=-(P_1+...+P_B) in L((B+1)O); 0 sparse relations",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "splitting_max_abs_pooled_z",
+      "note": "Max |Z| across m in {3,4,5} on 32 prime-order curves vs binom(B,m)/p^m (planted median 183x..377x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.6672
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "guth_katz_max_abs_pooled_z",
+      "note": "Max |Z| across d in {2,3,4} on 32 curves vs parabolic F_p^2 control (72.5x..1,356x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.93
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "hasse_witt_exact_ratio",
+      "note": "48/48 ordinary A_p==t_E mod p and 16/16 supersingular A_p==0 mod p",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24576,
+      "name": "cartier_max_abs_pooled_mi_z",
+      "note": "Max pooled MI |Z| across 24,576 scalar-mult points (pos control +5,372 sigma, min +55.6 sigma)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.7999
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "deuring_rho_pearson_r",
+      "note": "Pearson r between |t_E|/(2*sqrt(p)) and W=16 Pollard rho S_rho (vs 3-pt yield r=-0.2339)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0282
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 192,
+      "name": "pollard_rho_mean_s",
+      "note": "192/192 verified W=16 cycle-free Brent Pollard rho solves (0 restarts, median 2.061)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 2.1251
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1+2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 6.8795
+    }
+  ],
+  "problem": "ecdlp:prime-polymethod-cartier",
+  "raw": [
+    {
+      "bytes": 187321,
+      "path": "benchmarks/20261225-prime-polymethod-cartier/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/84/8482ef171f9cc23c5e54fed14d01825402ec7253dcf196bac23d403827f5671f",
+      "sha256": "8482ef171f9cc23c5e54fed14d01825402ec7253dcf196bac23d403827f5671f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_polymethod_cartier_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_polymethod_cartier_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-polymethod-cartier",
+  "status": "measured",
+  "summary": "Wave 52B prime-field L(mO) forced-interp (160/160 verified), small-m splitting (max |Z|=1.67 vs 183..377x planted), Guth-Katz partitioning (max |Z|=0.93 vs 72.5..1,356x parabolic), Hasse-Witt (48/48 & 16/16 SS=0), Cartier MI on 24,576 pts (max |Z|=1.80 vs +5,372 sigma), Deuring distance null (192/192 W=16 rho) + 60 Lean 4 theorems",
+  "validation": null
+}
