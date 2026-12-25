@@ -171,6 +171,27 @@ independent fresh-section sampling, not of a method that forces
 reuse, supplies known point logarithms, or eliminates the points
 symbolically with additional structure. [pcc:unverified]
 
+There is a **Riemann--Roch threshold for a forced-reuse descent**.
+Let `L_T` be any target-conditioned line bundle of degree `d`,
+choose `k` sampled factor-base points `A`, and ask for a nonzero
+section vanishing at them. Its residual bundle `L_T(-A)` has
+degree `h=d-k`. Riemann--Roch guarantees
+`h^0(L_T(-A))>=h-g+1`, so a section is automatic when
+`h>=g`; the resulting divisor still has at least `g`
+unforced zeros. To leave fewer than `g` unknown points, set
+`0<=h<g`. For a uniform target class independent of a
+target-blind choice of `A`, the residual class is uniform in
+`Pic^h(C)(F_p)`, and it is effective with probability exactly
+`#W_h(F_p)/#J(F_p)=p^(h-g+o(1))`. Even `Q=p^o(1)`
+target-blind anchor choices therefore succeed with probability
+at most `p^(h-g+o(1))`. In particular a one-new-point
+relation (`h=1`) retains a positive `p^(g-1-o(1))` trial
+cost for `g>=2`. This sharpens the private-column screen for
+descent that forces old points by linear conditions. It does
+not rule out selecting anchors from the target, exploiting
+special curve families, or eliminating the residual points
+symbolically. [pcc:unverified]
+
 ### Local algebra of a regular hyperelliptic witness
 
 There is a further geometric consequence when `C` is hyperelliptic in odd
@@ -2467,6 +2488,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Result | Lean declaration | Missing formal bridge |
 | --- | --- | --- |
 | Fresh-section disjointness and private-column screen | None | Evaluation probabilities, conditional pair bound, and relation-matrix independence |
+| Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
 | Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
