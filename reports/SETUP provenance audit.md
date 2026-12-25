@@ -83,6 +83,27 @@ Adv_byte(t,q) <= delta_K(t') + delta_PRF(t'',B) + 48/2^256
 
 Here `beta_abort` covers the finite point/nonce caps and any mismatch between the abstract valid-nonce trial law and the implementation's invalid-signature retry rule. In the ideal fresh-coin game with point cap `C` and raw nonce cap `B`, its contribution is at most `(1-alpha)^C + Pr[Bin(B,u)<q] + 8B/(n-1)`, where `alpha=(R-3)/(8l)`, `R=2^254-9`, and `l` is the Curve25519 prime-subgroup order; the last term union-bounds at most eight invalid ECDSA nonce scalars per message. Repeated-`r` dependence is charged separately to the collision term. The frozen control uses `B=C=10000`. The `48/2^256` term is the exact ideal auxiliary-support TV after the [exhaustive eight-torsion control](../research/klepto-asa-20261225/TORSION_IMAGE_RESULT.md) found three image torsion points. After replacing the derived key and HMAC, the auxiliary field is independent of the signatures; the prior owner-known-key random-function coupling bounds the remaining selected-signature view by the displayed collision term, even for adaptive messages. For `b=2,q=150` that term is below `6.24e-72` on secp256k1 under its stated valid-nonce law. ([collision derivation](../research/klepto-asa-20261225/RESULT.md); [torsion result](../research/klepto-asa-20261225/TORSION_IMAGE_RESULT.md)) [pcc:unverified]
 
+That displayed `beta_abort` expression is **not** a bound on all exits of
+the actual evaluator. The [source](../suite/src/cryptanalysis/klepto_asa/mod.rs)
+also rejects equal independently drawn holder scalars, a point/transport
+arithmetic mismatch, a failed signature verification, and any failed
+post-generation decoder control. Under ideal independent uniform clamped
+inputs, `wrong_a==a` alone occurs with probability `2^-251`. More
+materially, the evaluator refuses to return its 150-signature candidate
+unless the decoder retains rank 256 after dropping the first ten: 140
+signatures leave 280 public GF(2) rows. **If** those rows were independent
+uniform 256-bit vectors, the exact rank-failure probability would be
+`1-prod_{j=0}^{255}(1-2^(j-280))`, approximately `5.96046436e-8`
+(`2^-24`). This is much larger than the displayed collision term. Actual
+rows are fixed SHA-256 functions of selected `r`, so this model probability
+is not an empirical or proved abort rate. The frozen one-seed control passed
+the gate; it cannot estimate the rate. Any security game using the evaluator
+as an endpoint must expose or charge these exits, whereas a different
+signer that omits the decoder self-test needs its own source and game.
+Post-selecting successful outputs can change their distribution by the
+abort probability, and an observable error gives a direct event-rate gap
+`[pcc:unverified]`.
+
 This bound is **not** a proved property of the Rust signer. The next subsection gives a conditional computational reduction for `delta_K`, but does not establish the needed DDH and fixed-hash extraction assumptions; `delta_PRF` is not established for this keyed HMAC use, and `beta_abort` has not been bounded for the exact source. The frozen one-seed control does not measure those terms. The bound excludes timing, cache/power, saved-state resets, post-use source or memory inspection, and any extra metadata. It also says nothing about holder recovery probability or asymmetric exclusivity: those need a separate game and independent decoder evidence. A standard ECDSA-only endpoint still distinguishes the extra auxiliary field by syntax in one query. ([Young–Yung](https://cryptome.org/2013/09/klepto-crypto.pdf#page=3); [BPR14](https://opencryptology.org/2014/438/text)) [pcc:unverified]
 
 ### X-only holder law and a conditional key hybrid
