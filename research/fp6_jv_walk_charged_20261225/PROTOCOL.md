@@ -48,15 +48,15 @@ Following `research/jv_sieve_line_vs_rho_20261103/PROTOCOL.md`:
 
 ## 3. Experimental Panels
 
-### Panel 1 — Exact `E(F_{p^6})` Weak-Class Genus-3 Cover & Verified E2E Solves (`p in {17, 37, 53, 101}`)
-- Deterministic weak-class curves `E / F_{p^6}` (`y^2 = x(x - alpha)(x - sigma(alpha))`) with verified `#E(F_{p^6}) = 4 * l` (`l` prime): `2` curves at `p = 17`, `2` at `p = 37`, `1` at `p = 53`, `1` at `p = 101` (`6` curves total; exact seeds frozen in `SEEDS.json`).
+### Panel 1 — Exact `E(F_{p^6})` Weak-Class Genus-3 Cover & Verified E2E Solves (`p in {17, 37, 53, 101}`) `[pcc:unverified]`
+- Deterministic weak-class curves `E / F_{p^6}` (`y^2 = x(x - alpha)(x - sigma(alpha))`) with checked `#E(F_{p^6}) = 4 * l` (`l` prime): `2` curves at `p = 17`, `2` at `p = 37`, `1` at `p = 53`, `1` at `p = 101` (`6` curves total; exact seeds frozen in `SEEDS.json`) `[pcc:unverified]`.
 - Verify `100%` of:
   - Exact `E(F_{p^6})` group law and prime subgroup order `[l]P == O`.
   - Exact GHS genus-3 hyperelliptic cover `H: y^2 = F(x) N(x)` over `F_{p^2}` and conorm-norm transfer homomorphism `Phi(P + Q) == Phi(P) + Phi(Q)` and `Phi([k]P) == [k]Phi(P)`.
   - Exact factor base `F = { [(x, y)] : x in F_p, h(x) square in F_{p^2} }` (`|F| ~ p/2`).
   - Exact relation collection over `F` (with `1`-quadratic-prime `2`-core pruning and exact Cantor verification of `100%` of relations in `Jac_H(F_{p^2})`) + exact Nagao 6-variable Weil-restriction F4/Macaulay calibration.
-  - Exact sparse `2`-core + exact linear algebra mod `l` + target descent + **100% verified E2E DLP recovery `[k_rec]P == Q`** (`6/6` curves).
-  - Matched `W = 16` cycle-free negation Pollard rho on the **exact same `(E, l, P, Q)` instances** (`100%` verified `[k_rec]P == Q`, `6/6` curves).
+  - Exact sparse `2`-core + exact linear algebra mod `l` + target descent + **100% checked E2E DLP recovery `[k_rec]P == Q`** (`6/6` curves) `[pcc:unverified]`.
+  - Matched `W = 16` cycle-free negation Pollard rho on the **exact same `(E, l, P, Q)` instances** (`100%` checked `[k_rec]P == Q`, `6/6` curves) `[pcc:unverified]`.
 
 ### Panel 2 — Fully-Charged Weak-Class vs Rho Ladder (`p in {251, 509, 1009, 1511, 1823}`)
 - Deterministic weak-class `#E = 4 * l` (`l` prime) curves at `p in {251, 509, 1009, 1511, 1823}` (`2` curves at `251, 509, 1009`, `1` curve each at `1511, 1823`, or `2` per prime within the `< 45 s` wall budget; exact schedule frozen in `SEEDS.json`).
@@ -82,7 +82,7 @@ Following `research/jv_sieve_line_vs_rho_20261103/PROTOCOL.md`:
 
 ## 4. Controls, Invalidation Rules, and Runtime Bounds
 
-- **C1 (Arithmetic & Homomorphism Exactness):** `100%` of cover homomorphisms `Phi(P+Q) == Phi(P)+Phi(Q)`, `100%` of sieve/cover relations verified in `Jac_H(F_{p^2})`, and `100%` of affine-isomorphism weak-curve lifts verified. Any failure invalidates the study.
+- **C1 (Arithmetic & Homomorphism Exactness):** `100%` of cover homomorphisms `Phi(P+Q) == Phi(P)+Phi(Q)`, `100%` of sieve/cover relations checked in `Jac_H(F_{p^2})`, and `100%` of affine-isomorphism weak-curve lifts checked `[pcc:unverified]`. Any failure invalidates the study.
 - **C2 (E2E DLP Verification):** `100%` of Panel 1 cover solves and matched `W = 16` Pollard rho solves verify `[k_rec]P == Q` in `E(F_{p^6})`. Any failure invalidates the study.
 - **C3 (Positive Control on Weak-Locus Density):** Measured `weak_fraction * p^2` at `p in {17, 37, 53, 101}` lies within `4` standard errors of `3.0` (exact algebraic `3 / (q - 1)` asymptote).
 - **C4 (Positive Control on Pollard Rho):** Panel 1 measured `steps / sqrt(l)` across `W = 16` negation rho solves is consistent with `sqrt(pi/4) ~ 0.886` (within `[0.25, 2.5]` per finite sample).

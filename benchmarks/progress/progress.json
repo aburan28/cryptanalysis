@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1926Z-fp6-jv-walk-charged",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1067,6 +1067,210 @@
         }
       ],
       "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 6.0,
+      "latest": 6.0,
+      "latest_derived": {},
+      "metric": "panel1_e2e_verified",
+      "points": [
+        {
+          "commit": "16fd2fdc5dcf",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1926Z-fp6-jv-walk-charged",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51A FP6 JV weak-class cover sieve & walk-charged audit: 6/6 E2E cover & W=16 rho solves (p=17..101), 176 live verified sieve rels (p=251..1823), weak-class U2 A+ stays 0.026-0.141x below rho across w in {0,0.1,1} at p=1009..1823, 2-volcano crater exhausts 78.6% requiring 2,3-walk (pushes U2 w=0 to 3.22/2.18/1.69x above rho), transfers_to_fp=false, 47 Lean 4 theorems (0 sorry)",
+          "value": 6.0
+        }
+      ],
+      "problem": "ecdlp:fp6-jv-walk-charged",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.7857,
+      "latest": 0.7857,
+      "latest_derived": {},
+      "metric": "volcano_2only_exhaust_rate",
+      "points": [
+        {
+          "commit": "16fd2fdc5dcf",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1926Z-fp6-jv-walk-charged",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51A FP6 JV weak-class cover sieve & walk-charged audit: 6/6 E2E cover & W=16 rho solves (p=17..101), 176 live verified sieve rels (p=251..1823), weak-class U2 A+ stays 0.026-0.141x below rho across w in {0,0.1,1} at p=1009..1823, 2-volcano crater exhausts 78.6% requiring 2,3-walk (pushes U2 w=0 to 3.22/2.18/1.69x above rho), transfers_to_fp=false, 47 Lean 4 theorems (0 sorry)",
+          "value": 0.7857
+        }
+      ],
+      "problem": "ecdlp:fp6-jv-walk-charged",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 3.2188,
+      "latest": 3.2188,
+      "latest_derived": {
+        "value_over_reference": 3.2188
+      },
+      "metric": "walk23_p1009_u2_w0",
+      "points": [
+        {
+          "commit": "16fd2fdc5dcf",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 3.2188
+          },
+          "n": null,
+          "record": "20261225T1926Z-fp6-jv-walk-charged",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Wave 51A FP6 JV weak-class cover sieve & walk-charged audit: 6/6 E2E cover & W=16 rho solves (p=17..101), 176 live verified sieve rels (p=251..1823), weak-class U2 A+ stays 0.026-0.141x below rho across w in {0,0.1,1} at p=1009..1823, 2-volcano crater exhausts 78.6% requiring 2,3-walk (pushes U2 w=0 to 3.22/2.18/1.69x above rho), transfers_to_fp=false, 47 Lean 4 theorems (0 sorry)",
+          "value": 3.2188
+        }
+      ],
+      "problem": "ecdlp:fp6-jv-walk-charged",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.6883,
+      "latest": 1.6883,
+      "latest_derived": {
+        "value_over_reference": 1.6883
+      },
+      "metric": "walk23_p1823_u2_w0",
+      "points": [
+        {
+          "commit": "16fd2fdc5dcf",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 1.6883
+          },
+          "n": null,
+          "record": "20261225T1926Z-fp6-jv-walk-charged",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Wave 51A FP6 JV weak-class cover sieve & walk-charged audit: 6/6 E2E cover & W=16 rho solves (p=17..101), 176 live verified sieve rels (p=251..1823), weak-class U2 A+ stays 0.026-0.141x below rho across w in {0,0.1,1} at p=1009..1823, 2-volcano crater exhausts 78.6% requiring 2,3-walk (pushes U2 w=0 to 3.22/2.18/1.69x above rho), transfers_to_fp=false, 47 Lean 4 theorems (0 sorry)",
+          "value": 1.6883
+        }
+      ],
+      "problem": "ecdlp:fp6-jv-walk-charged",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 35.931,
+      "latest": 35.931,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "16fd2fdc5dcf",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1926Z-fp6-jv-walk-charged",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51A FP6 JV weak-class cover sieve & walk-charged audit: 6/6 E2E cover & W=16 rho solves (p=17..101), 176 live verified sieve rels (p=251..1823), weak-class U2 A+ stays 0.026-0.141x below rho across w in {0,0.1,1} at p=1009..1823, 2-volcano crater exhausts 78.6% requiring 2,3-walk (pushes U2 w=0 to 3.22/2.18/1.69x above rho), transfers_to_fp=false, 47 Lean 4 theorems (0 sorry)",
+          "value": 35.931
+        }
+      ],
+      "problem": "ecdlp:fp6-jv-walk-charged",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.1244,
+      "latest": 0.1244,
+      "latest_derived": {
+        "value_over_reference": 0.1244
+      },
+      "metric": "weak_p1009_u2_w1_aplus",
+      "points": [
+        {
+          "commit": "16fd2fdc5dcf",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.1244
+          },
+          "n": null,
+          "record": "20261225T1926Z-fp6-jv-walk-charged",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Wave 51A FP6 JV weak-class cover sieve & walk-charged audit: 6/6 E2E cover & W=16 rho solves (p=17..101), 176 live verified sieve rels (p=251..1823), weak-class U2 A+ stays 0.026-0.141x below rho across w in {0,0.1,1} at p=1009..1823, 2-volcano crater exhausts 78.6% requiring 2,3-walk (pushes U2 w=0 to 3.22/2.18/1.69x above rho), transfers_to_fp=false, 47 Lean 4 theorems (0 sorry)",
+          "value": 0.1244
+        }
+      ],
+      "problem": "ecdlp:fp6-jv-walk-charged",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0255,
+      "latest": 0.0255,
+      "latest_derived": {
+        "value_over_reference": 0.0255
+      },
+      "metric": "weak_p1823_u2_w0",
+      "points": [
+        {
+          "commit": "16fd2fdc5dcf",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.0255
+          },
+          "n": null,
+          "record": "20261225T1926Z-fp6-jv-walk-charged",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Wave 51A FP6 JV weak-class cover sieve & walk-charged audit: 6/6 E2E cover & W=16 rho solves (p=17..101), 176 live verified sieve rels (p=251..1823), weak-class U2 A+ stays 0.026-0.141x below rho across w in {0,0.1,1} at p=1009..1823, 2-volcano crater exhausts 78.6% requiring 2,3-walk (pushes U2 w=0 to 3.22/2.18/1.69x above rho), transfers_to_fp=false, 47 Lean 4 theorems (0 sorry)",
+          "value": 0.0255
+        }
+      ],
+      "problem": "ecdlp:fp6-jv-walk-charged",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0401,
+      "latest": 0.0401,
+      "latest_derived": {
+        "value_over_reference": 0.0401
+      },
+      "metric": "weak_p1823_u2_w1_aplus",
+      "points": [
+        {
+          "commit": "16fd2fdc5dcf",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.0401
+          },
+          "n": null,
+          "record": "20261225T1926Z-fp6-jv-walk-charged",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Wave 51A FP6 JV weak-class cover sieve & walk-charged audit: 6/6 E2E cover & W=16 rho solves (p=17..101), 176 live verified sieve rels (p=251..1823), weak-class U2 A+ stays 0.026-0.141x below rho across w in {0,0.1,1} at p=1009..1823, 2-volcano crater exhausts 78.6% requiring 2,3-walk (pushes U2 w=0 to 3.22/2.18/1.69x above rho), transfers_to_fp=false, 47 Lean 4 theorems (0 sorry)",
+          "value": 0.0401
+        }
+      ],
+      "problem": "ecdlp:fp6-jv-walk-charged",
       "unit": "ratio"
     },
     {
