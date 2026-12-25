@@ -1,0 +1,3 @@
+{
+  "proof": ":= by\n  unfold semaevS3\n  grind"
+}

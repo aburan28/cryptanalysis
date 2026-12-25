@@ -1,0 +1,11 @@
+{
+  "question_id": "sha256:71ced9949101b37dca2a1a5710851aa94b6ed711e02f459e2ccab805b08e7898",
+  "statement": "Over any commutative ring R, when x_i * u_i^2 = 1 for i = 1, 2, 3 on the cuspidal cubic E_0 : y^2 = x^3, (u_1 u_2 u_3)^4 * S_3(x_1, x_2, x_3; 0, 0) equals (u_1 + u_2 + u_3)(u_1 + u_2 - u_3)(u_1 - u_2 + u_3)(u_1 - u_2 - u_3).",
+  "type": "objective",
+  "verifier": {
+    "kind": "lean",
+    "preamble": "open Lean.Grind\ndef semaevS3 {R : Type u} [CommRing R] (A B x1 x2 x3 : R) : R :=\n  (x1 - x2) * (x1 - x2) * (x3 * x3) - 2 * ((x1 + x2) * (x1 * x2 + A) + 2 * B) * x3 + (x1 * x2 - A) * (x1 * x2 - A) - 4 * B * (x1 + x2)",
+    "statement": "theorem otto_cusp_cleared_factorization {R : Type u} [CommRing R] (x1 x2 x3 u1 u2 u3 : R) (h1 : x1 * (u1 * u1) = 1) (h2 : x2 * (u2 * u2) = 1) (h3 : x3 * (u3 * u3) = 1) : ((u1 * u2 * u3) * (u1 * u2 * u3) * (u1 * u2 * u3) * (u1 * u2 * u3)) * semaevS3 0 0 x1 x2 x3 = (u1 + u2 + u3) * (u1 + u2 - u3) * (u1 - u2 + u3) * (u1 - u2 - u3)",
+    "timeout_seconds": 120
+  }
+}

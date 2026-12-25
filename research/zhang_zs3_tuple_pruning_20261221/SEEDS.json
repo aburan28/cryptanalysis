@@ -1,0 +1,18 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "ZS3-TUPLE-PRUNING",
+  "root_seed": 2026122103,
+  "a_ladder": [2, 3, 4, 5],
+  "b_ladder": [5, 10, 17, 26],
+  "g_ladder": [1, 2],
+  "h_coords_per_level": 1,
+  "damping_pf": 24.0,
+  "unit_gaussian_sigma": 0.5,
+  "eps_exponents_neg_log2": [10, 20, 30],
+  "replicates_per_cell": 2,
+  "prng": "SplitMix64(root_seed ^ (role_index * 0x9E3779B97F4A7C15))",
+  "streams": {
+    "aux_primes": "role 1: selects 2g distinct odd auxiliary primes ell_i in [1009, 4099] avoiding divisors of D_B for Section 8.1 modular weight reduction across replicates 0 and 1 (A/A paired seed check)",
+    "probe_points": "role 2: selects 64 deterministic multi-level residue tuples u in (Z / P_0 Z)^{2g} per cell to verify exact 2g-dimensional inverse Fourier reconstruction error < 1e-12"
+  }
+}
