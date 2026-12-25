@@ -221,6 +221,27 @@ class has `K/m` growing subexponentially, while these toy classes
 have size at most two. No `p^o(1)` bound for the colored solver or its
 empty instances follows. [pcc:unverified]
 
+The [frozen Hasse-multiplicity control](unique_thinning_hasse_protocol.md)
+used the `p=31, K=9, m=4` signed target without coloring. All ten
+Hasse derivatives of the product of signed point evaluations through
+order three vanished at `(b,c)=(6,10)`. The order-three Jacobian had
+rank two, and the exact `30*31` regular chart grid had only that one
+zero. SymPy Buchberger returned the linear basis `b-6, c-10` after
+115 S-pairs; its ten expanded input equations had 350 terms and
+maximum total degree nine, while the largest raw S-polynomial had
+degree 91 and 98 terms. On this same panel the prior signed equations
+took 38 S-pairs and the designed positive colored equations took
+five. The [raw JSON](unique_thinning_hasse.json) and
+[stage log](unique_thinning_hasse.stderr) replayed byte-for-byte;
+their SHA-256 digests are
+`6ff80066fd005400adb21ac62e5cbacf4aa893d370dbcdc9cdbbfcf5553b4e1c`
+and
+`8436bd846a611e42535032ec9de4669bc813d125b97621150ae700b42268dd70`.
+This validates one finite multiplicity and tangent calculation, while
+the larger expanded SymPy input gives no evidence of an elimination
+speedup. It does not bound a circuit-aware solver as parameters grow.
+[pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json

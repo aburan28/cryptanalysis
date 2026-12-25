@@ -960,6 +960,14 @@ exactly at sections with `m` sampled zeros. There are
 full-rank Jacobian. Finding or excluding roots of that circuit in
 `p^{o(1)}` total work is still open. [pcc:unverified]
 
+The [frozen Hasse control](unique_thinning_elimination_limit.md) on the
+`p=31, K=9, m=4` signed panel confirmed its unique chart point and
+rank-two local Jacobian. Expanded SymPy Buchberger needed 115 S-pairs
+and 350 input terms, versus 38 S-pairs for the earlier signed
+equations and five for the designed colored equations. This finite
+expanded-input result gives no growing-parameter solver bound.
+[pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A
