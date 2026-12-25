@@ -1415,6 +1415,50 @@ is a concrete target for a curve-adapted rank-generating algorithm,
 but each layer near `s=m` still contains `p^(g+o(1))` subsets in
 the polylogarithmic schedule. [pcc:unverified]
 
+The rank band has an exact **factorial-moment interpretation**.
+For a projective nonzero section `[s] in P(V)(F_p)`, let
+`z(s)` be its number of sampled zero evaluations, and define
+
+`M_k=sum_([s] in P(V)(F_p)) binom(z(s),k)`.
+
+Double-counting section--`k`-subset incidences gives, with
+`h_A=h^0(L(-A))`,
+
+`M_k=sum_(A subset [K], |A|=k) (p^(h_A)-1)/(p-1)`.
+
+For every `0<=k<=m-2g+1`, Riemann--Roch makes
+`h_A=r-k` for **every** `A`, so
+
+`M_k=binom(K,k)*(p^(r-k)-1)/(p-1)`.
+
+These factorial moments are exactly independent of the target
+and the locations of the `K` distinct sampled points. Positive
+and empty instances have the same coefficients of
+`G(t)=sum_[s](1+t)^(z(s))` through degree `m-2g+1`.
+All target-dependent information in this zero-count polynomial
+lies in its final `2g-1` coefficients; at the top,
+`M_m` is exactly the number of `m`-point representations.
+An algorithm using only the universal low moments cannot decide
+membership. A `p^o(1)` evaluator of the nonuniversal tail,
+with witness extraction and empty-target certification, would
+be a new fixed-width route to inversion; the formula itself
+does not compute that tail. [pcc:unverified]
+
+In genus two this tail can be sharpened. At `k=m-2`, the
+degree-two residual bundle has one section except when it is
+canonical, in which case it has two. Hence
+`M_(m-2)=binom(K,m-2)+p*E_can`, where `E_can` counts the
+canonical residual subsets. A uniform target has
+`E[E_can]=binom(K,m-2)/#J(F_p)=Theta((m/K)^2)=o(1)`
+in the square-log schedule, so this moment is also universal
+with probability `1-o(1)`. The next moment `M_(m-1)` counts
+degree-one residual partials and has expected size
+`Theta(p*m/K)=p^(1-o(1))`; `M_m` has constant expected size.
+Thus even though only the final two moments normally carry
+the target signal, explicitly listing the penultimate partials
+still has a positive exponent. A compressed relation between
+these two moments is open. [pcc:unverified]
+
 An **exact row-span memoization screen** applies even before that
 correction band. For any `k<=m-2g`, let `A` be a `k`-subset and
 `P` a sampled point outside it. The residual bundle `L(-A)`
@@ -2406,6 +2450,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
 | Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
 | Row-span injectivity through `k=m-2g` | None | Riemann--Roch dimensions after one more point, evaluation duality, and binomial scaling |
+| Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
