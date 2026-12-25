@@ -2587,6 +2587,54 @@ reading the **whole** sampled base, comparing features across
 many candidate sets, or conditioning on a unique-witness event
 can use correlations outside this local bound. [pcc:unverified]
 
+There is also a **near-witness residual-overlap screen** for
+local anchor walks. In the planted independent-point model,
+let `S` be the `m`-point witness, choose an omitted divisor
+`E` of `g+t` witness points, and form an anchor by retaining
+`S-E` and replacing the other `t` positions by distinct
+wrong rational curve points `Q_1,...,Q_t` sampled uniformly
+outside `S`. Its degree-`g` residual bundle is
+
+`L_res ~= O(E-Q_1-...-Q_t)`.
+
+Fix `P in E` and put `F_P=O(E-P)`, of degree
+`d=g+t-1`. Suppose `h^0(F_P)=t`, equivalently that this
+line bundle is nonspecial. At each of the `t` random wrong
+points, a nonzero current section has at most `d` rational
+zeros, so the point is a basepoint of the current section
+space with conditional probability at most
+`d/(M-m-t)`. Otherwise the section-space dimension drops
+by exactly one. A union bound gives
+
+`Pr(h^0(L_res(-P))>0 | S,E,P)
+ <= t*(g+t-1)/(M-m-t)`.
+
+Thus, if every `F_P` for `P in E` is nonspecial, the chance
+that **any** residual section contains an omitted witness
+point is at most
+
+`(g+t)*t*(g+t-1)/(M-m-t)=p^(-1+o(1))`
+
+when `t,m=p^o(1)`. The nonspecial premise is automatic for
+`t>=g`, since `deg F_P>=2g-1`. For smaller `t` it is an
+explicit condition on the planted witness. In particular,
+when `t=1` and `h^0(F_P)=1`, its unique zero divisor is
+exactly `E-P`, contained in `S`; a wrong point outside `S`
+can never leave a residual section containing `P`. For a
+genus-two oriented hyperelliptic base, every distinct pair
+of witness points is nonconjugate, so this one-swap zero
+overlap holds for every omitted `P`. The correct anchor,
+by contrast, has all `g` omitted witness points in its
+residual divisor. [pcc:unverified]
+
+This is a statement about random wrong-point replacements
+and overlap with the *omitted witness*, not a lower bound on
+all target-aware anchor algorithms. A solver may inspect the
+whole base, use non-overlap coordinate features, or choose
+wrong replacements nonuniformly. It also does not make the
+omitted witness points available to an algorithm as a score.
+[pcc:unverified]
+
 Nor does simply **deduplicating degree-`g` residual divisors** collapse
 the prefix family on a typical sampled base. For every `n`-subset
 `A`, choose any nonzero `F_p` section of `L(-A)`, whose existence
@@ -3117,6 +3165,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
 | Local planted-anchor posterior bound | None | Pointwise curve-character mixing and Bayes conditioning on a membership pattern |
+| Near-witness residual-overlap screen | None | Riemann--Roch nonspecial section dimension, adaptive basepoint avoidance, and genus-two canonical-pair criterion |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
 
 The arithmetic lemma was compiled with Lean `v4.35.0` from
@@ -3478,6 +3527,8 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
 9. **Target-family displacement rank.** Compare evaluation matrices
    for many target line bundles under Picard translation and search
    for a bounded-width update rule for their zero-word locators.
+   The near-witness residual-overlap screen rules out simply
+   climbing by omitted-witness point overlap after random swaps.
    It must answer an arbitrary target with `p^o(1)` total setup and
    query work; storing one matrix or witness for each of the
    `p^(g+o(1))` classes fails the end-to-end gate.
