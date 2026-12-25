@@ -1,0 +1,232 @@
+# Structured experiment specification for BIN-HYBRID-GUESS-E8-20261225
+# Schema: crypto.experiment/v1 (validates against tools/expspec/experiment.v1.schema.json)
+schema: crypto.experiment/v1
+id: EXP-BINIC-HYBRIDGUESS-E8-001
+version: 1
+title: "Binary hybrid guess-and-determine k*(l) scaling audit and stretch cell E8 = (3, 22, 8) resolution for LEAD-ICE-hybrid-guess-determine-l7"
+status: draft
+owner: adam
+created: "2026-12-25"
+tags: [binary-ic, semaev-weil-descent, hybrid-guess-determine, e8-stretch-cell, ecc2k130]
+
+links:
+  protocol: research/bin_hybrid_guess_e8_20261225/PROTOCOL.md
+  results: research/bin_hybrid_guess_e8_20261225/REPORT.md
+  predecessors:
+    - research/dreg_hybrid_guess_20261024/RESULTS.md
+    - research/dreg_hybrid_e8_20261118/PROTOCOL.md
+
+question:
+  summary: >-
+    Under variable-specialisation rule R1 (extended as R1+ = [l-1, 2l-1, 3l-1, l-2, 2l-2, 3l-2])
+    on m = 3 chained Weil-descended binary Semaev systems over F_{2^n} across l in {4, 5, 6, 7, 8}
+    including stretch cell E8 = (m, n, l) = (3, 22, 8), does the minimum number of fixed variables
+    k* required so every branch of an UNSAT draw refutes at degree <= 4 stay flat at kappa(8) <= 2
+    (keeping the optimistic constant-k ECC2K-130 m = 4 row at +8.43 bits over rho alive
+    [pcc:unverified]) or grow to kappa(8) >= 3 (moving ECC2K-130 m = 4 to +30.7..+84.8 bits over
+    rho and closing LEAD-ICE-hybrid-guess-determine-l7 permanently [pcc:unverified])?
+  questions:
+    - id: Q1
+      text: >-
+        What is the exact k*(l) distribution (mean, median, max kappa(l), 95% CI) under rule R1
+        across l in {4, 5, 6, 7, 8} including E8 = (3, 22, 8), and does the zero-dependency Rust
+        degree-4 Boolean F4 refutation oracle achieve 100% agreement with live msolve 0.11.0 on
+        matched l in {4, 5, 6} UNSAT/SAT draws and 0% false-UNSAT on planted-SAT controls?
+    - id: Q2
+      text: >-
+        Does kappa(8) >= 3 hold on E8 = (3, 22, 8) (rejecting S_const in favour of S_lin), how does
+        rule R1 compare against matched random_var_order and semi_regular_null controls, what is
+        the implied ECC2K-130 m = 4 cost relative to rho (2^60.81), and is
+        transfers_to_prime_field_fp rigorously false?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Zero-dep Rust degree-4 Boolean F4 oracle matches msolve 0.11.0 100% on l in {4, 5, 6} UNSAT/SAT draws with 0% false-UNSAT and 100% witness verification across all planted-SAT controls [pcc:unverified]."
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: "At l in {4, 5, 6}, k* = 0 on >= 90% of UNSAT draws; at (3, 19, 7), k = 0 fails and k* in {1, 2} (kappa(7) = 2), reproducing historical m3-19-7f draws 0 and 1 [pcc:unverified]."
+      confidence: 0.95
+    - id: P3
+      about: [Q1, Q2]
+      text: "At stretch cell E8 = (3, 22, 8), k = 0 fails on 8/8 draws, frozen draws 0, 3, 5 certify k* >= 4 while frozen draw 6 certifies k* <= 3, and kappa(8) >= 4 > kappa(7) = 2 favours S_lin [pcc:unverified]."
+      confidence: 0.96
+    - id: P4
+      about: [Q2]
+      text: "random_var_order does not beat R1, semi_regular_null fails to refute at degree 4 for l >= 6, ECC2K-130 m = 4 stays >= +7.62 bits above rho even at the k = 0 floor (+30.7..+84.8 bits under S_lin), and transfers_to_prime_field_fp is false [pcc:unverified]."
+      confidence: 0.98
+
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-hybrid-guess-e8-20261225
+  allow_drift: true
+  frozen:
+    - path: research/bin_hybrid_guess_e8_20261225/PROTOCOL.md
+      sha256: "e01b75ce8f6fc0baf086f7afb3fd42b8153ce8671c3b852047fe5de0045fc362"
+    - path: research/bin_hybrid_guess_e8_20261225/PREDICTIONS.md
+      sha256: "193c74bbe0b27c063e61bcab2598571b9199a783182cb2527ad349792c2ca1c5"
+    - path: research/bin_hybrid_guess_e8_20261225/SEEDS.json
+      sha256: "68e13ab0fc99590e776c3f1d01a6542d70a49be98480159d8f5a398272c4c34b"
+
+paths:
+  root: research/bin_hybrid_guess_e8_20261225
+  out: research/bin_hybrid_guess_e8_20261225/results
+
+cells:
+  - {id: ctrl-msolve-l4to6, role: control, params: {kind: msolve_parity_and_planted_sat, ells: "4,5,6"}}
+  - {id: ctrl-random-and-semireg, role: control, params: {kind: random_var_order_and_semi_regular_null, ells: "5,6,7,8"}}
+  - {id: measure-ladder-l4to7, role: measure, params: {m: "3", ells: "4,5,6,7", rule: "R1", k_max: "3"}}
+  - {id: measure-stretch-e8, role: measure, params: {m: "3", n: "22", ell: "8", rule: "R1+", k_max: "3", frozen_draws: "0,3,5,6", fresh_draws: "4"}}
+  - {id: model-ecc2k130-m4, role: measure, params: {n_field: "131", rho_log2: "60.81", transfers_to_prime_field_fp: "false"}}
+
+matrix:
+  axes:
+    ell: ["4", "5", "6", "7", "8"]
+    arm: ["r1", "random-var-order", "semi-regular-null"]
+  id_template: "bin-hybrid-l{{ell}}-{{arm}}"
+
+steps:
+  - id: build
+    title: Build zero-dependency release Rust GF(2) degree-4 Boolean F4 hybrid harness
+    scope: per_host
+    runs_on: host
+    argv: [cargo, build, --release, --manifest-path, "research/bin_hybrid_guess_e8_20261225/native/Cargo.toml"]
+    timeout_s: 300
+    outputs: ["research/bin_hybrid_guess_e8_20261225/native/target/release/bin-hybrid-guess-e8"]
+    on_failure: stop
+  - id: measure
+    title: Run Panel 1 msolve parity, Panel 2 l=4..8 + E8 scaling ladder & controls, and Panel 3 ECC2K-130 cost model
+    scope: once
+    runs_on: host
+    needs: [build]
+    argv: ["research/bin_hybrid_guess_e8_20261225/native/target/release/bin-hybrid-guess-e8", "--seeds", "research/bin_hybrid_guess_e8_20261225/SEEDS.json", "--out", "{{paths.out}}/measurements.json"]
+    timeout_s: 45
+    outputs: ["{{paths.out}}/measurements.json"]
+    gates: {after: [measurements-ok]}
+    evidence: true
+    on_failure: stop
+  - id: verify-lean
+    title: Verify zero-sorry core Lean 4 binary branching, monotonicity, Macaulay shrinkage, and ECC2K-130 floor proofs
+    scope: once
+    runs_on: host
+    needs: [measure]
+    cwd: research/bin_hybrid_guess_e8_20261225/lean
+    argv: [lake, build]
+    timeout_s: 180
+    on_failure: stop
+
+gates:
+  - id: measurements-ok
+    kind: checks
+    description: 100% msolve cross-verification, 0% false-UNSAT on planted-SAT controls, and prime-field non-transfer certified
+    checks:
+      - kind: json
+        json: {file: "{{paths.out}}/measurements.json", path: controls_all_passed}
+        op: eq
+        value: true
+      - kind: json
+        json: {file: "{{paths.out}}/measurements.json", path: transfers_to_prime_field_fp}
+        op: eq
+        value: false
+    on_fail: stop
+
+hosts:
+  selection: ordered
+  candidates:
+    - id: workstation
+      backend: local
+      paid: false
+      provides: {vcpus: 16, memory_gb: 16, arch: x86_64}
+      timing_valid: false
+      preemptible: false
+
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+
+metrics:
+  - id: e8-kappa-lower-bound
+    kind: counted
+    unit: guesses
+    primary: true
+    description: Maximum R1 fixed-variable count k* (or certified lower bound k_max+1 when censored at k_max=3) across E8 = (3, 22, 8) UNSAT draws
+    source: {file: "{{paths.out}}/measurements.json", path: decision.kappa_8_lower_bound}
+  - id: l7-kappa
+    kind: counted
+    unit: guesses
+    description: Maximum R1 fixed-variable count k* across (3, 19, 7) UNSAT draws
+    source: {file: "{{paths.out}}/measurements.json", path: decision.kappa_7}
+  - id: msolve-parity-rate
+    kind: derived
+    unit: ratio
+    description: Exact agreement rate between Rust degree-4 Boolean F4 oracle and live msolve 0.11.0 across matched l in {4, 5, 6} draws
+    source: {file: "{{paths.out}}/measurements.json", path: panel1.msolve_parity_rate}
+  - id: ecc2k130-m4-slin-bits-over-rho
+    kind: derived
+    unit: bits
+    primary: true
+    description: Implied ECC2K-130 m = 4 w = 1 total cost in bits above Koblitz rho (2^60.81) under empirical linear k*(l) scaling
+    source: {file: "{{paths.out}}/measurements.json", path: panel3.ecc2k130_m4_slin_bits_over_rho}
+  - id: peak-rss-mib
+    kind: derived
+    unit: MiB
+    description: Peak resident set size (VmHWM) of the Rust measurement run
+    source: {file: "{{paths.out}}/measurements.json", path: peak_rss_mib}
+
+outcome:
+  decision_rules:
+    - id: R1-slin-lead-closed
+      about: [Q1, Q2]
+      when: >-
+        controls_all_passed == true and kappa_8_lower_bound >= 3 (k*(l) grows with l from l=7 to
+        l=8, moving ECC2K-130 m = 4 into S_lin +30.7..+84.8 bits over rho and closing
+        LEAD-ICE-hybrid-guess-determine-l7 permanently [pcc:unverified])
+      verdict: S_LIN_LEAD_CLOSED
+      checks:
+        - kind: json
+          json: {file: "{{paths.out}}/measurements.json", path: decision.s_lin_favoured}
+          op: eq
+          value: true
+    - id: R2-sconst-alive
+      about: [Q1, Q2]
+      when: >-
+        controls_all_passed == true and kappa_8_lower_bound <= 2 (k* remains flat at <= 2 on E8,
+        keeping S_const at +8.43 bits over rho alive — still above the +7.62 floor [pcc:unverified])
+      verdict: S_CONST_ALIVE_ABOVE_RHO
+      checks:
+        - kind: json
+          json: {file: "{{paths.out}}/measurements.json", path: decision.s_lin_favoured}
+          op: eq
+          value: false
+  invalidation:
+    - Any mismatch between the Rust degree-4 Boolean F4 oracle and msolve 0.11.0 on Panel 1 draws invalidates the run.
+    - Any false-UNSAT refutation on a planted-SAT branch containing a verified solution invalidates the run.
+    - Any disagreement on frozen E8 draws 0, 3, 5, 6 at k = 3 relative to exact degree-4 saturation/refutation invalidates the run.
+  censoring:
+    - Draws failing level k = k_max = 3 are reported honestly as k* > 3 (certified lower bound >= 4), never extrapolated as exact values.
+
+reporting:
+  results_file: research/bin_hybrid_guess_e8_20261225/REPORT.md
+  sections: [executive summary, panel 1 oracle parity and l=7 baseline, panel 2 e8 stretch cell and scaling ladder, panel 3 ecc2k130 cost table and prime-field non-transfer, panel 4 core lean 4 formalization, conclusions]
+  required_artifacts:
+    - "{{paths.out}}/measurements.json"
+    - research/bin_hybrid_guess_e8_20261225/REPORT.md
+    - research/bin_hybrid_guess_e8_20261225/REPORT.svg
+    - research/bin_hybrid_guess_e8_20261225/REPORT.pdf
+  visuals: true
+
+agent:
+  executor_model: antigravity
+  director_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: allowed
+    retry_failed_step: never
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
+  instructions: >-
+    Frozen pre-execution specification for BIN-HYBRID-GUESS-E8-20261225 resolving
+    LEAD-ICE-hybrid-guess-determine-l7 on stretch cell E8 = (3, 22, 8) [pcc:unverified].
