@@ -266,12 +266,53 @@ most `O_g((U_0+R*m)*m/M)` (using the boundary estimate when
 `h_t=2g+1`). A union bound over all calls
 gives total collision probability
 `O((U_0+R*m)*R*m/M)=p^(-1+o(1))`. With high probability
-each relation still introduces private point columns, so these
-rows alone cannot eliminate all unknown point logs. Adaptively
+each relation introduces a point absent from every earlier row.
+Choose one such point per row in time order. The resulting
+row--point submatrix is triangular with nonzero diagonal, even
+if later rows deliberately force earlier fresh points. Hence
+the point-column matrix has full row rank and these rows alone
+cannot eliminate all unknown point logs. Adaptively
 choosing the *forced* old points is insufficient in this
 uniform-residual model. The bound does not cover a nonuniform
 section selector that targets old residual points, residual
 degrees `g<=h<=2g`, or nonlinear elimination. [pcc:unverified]
+
+The same conclusion holds for a **bounded-density adaptive
+selector**. Conditional on its transcript, suppose the law
+`mu_t` of the next completely split residual divisor has
+pointwise density at most `A_t` times the uniform law on split
+divisors of its residual class, with `2g+1<=h_t<=m`. The
+per-call old-point hit bound above increases by at most `A_t`.
+Assume a deterministic cap `A_t<=A` for every transcript.
+Then the probability of any unforced collision
+is at most
+
+`O_g(A*(U_0+R*m)*R*m/M)`.
+
+If `U_0,R,m,A=p^o(1)`, this remains `p^(-1+o(1))`, and the
+triangular full-rank argument still applies. Conversely, for
+`U_0,R,m=p^o(1)`, a constant chance of even one unforced
+old-point collision in this model requires
+
+`A=Omega_g(M/((U_0+R*m)*R*m))=p^(1-o(1))`.
+
+This is a min-entropy requirement on the *accepted split-divisor*
+law. It is distinct from the `p^(g-o(1))` bias needed to make
+square-log sections split in the first place. The bound covers
+no selector whose conditional density can be larger, and says
+nothing about nonlinear elimination. [pcc:unverified]
+
+For clarity, **one forced reuse is easy** in the alternate
+`m~g*(log p)^(2/3)` schedule. Given an old rational point `P`,
+draw uniform sections of `L_T(-P)` until their degree-`m-1`
+residual divisor splits. The uniform count above makes the
+acceptance `(1+o(1))/(m-1)!=p^-o(1)`, so this relation can be
+generated in `p^o(1)` expected work. It contains `P`, but its
+residual points are fresh relative to `p^o(1)` old labels with
+probability `1-p^(-1+o(1))`. A sequence of these relations
+still has the triangular fresh-pivot matrix. Forced sharing
+therefore does not by itself close a relation cycle.
+[pcc:unverified]
 
 There is a **Riemann--Roch threshold for a forced-reuse descent**.
 Let `L_T` be any target-conditioned line bundle of degree `d`,
@@ -288,7 +329,7 @@ target-blind choice of `A`, the residual class is uniform in
 target-blind anchor choices therefore succeed with probability
 at most `p^(h-g+o(1))`. In particular a one-new-point
 relation (`h=1`) retains a positive `p^(g-1-o(1))` trial
-cost for `g>=2`. This sharpens the private-column screen for
+cost for `g>=2`. This sharpens the fresh-pivot rank screen for
 descent that forces old points by linear conditions. It does
 not rule out selecting anchors from the target, exploiting
 special curve families, or eliminating the residual points
@@ -2671,7 +2712,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Result | Lean declaration | Missing formal bridge |
 | --- | --- | --- |
 | Uniform fresh-section split count and private-column screen | None | Curve-character bound, Cauchy coefficient estimate, divisor/section bijection, and accepted-divisor overlap |
-| Adaptive forced-reuse private-column screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, and adaptive union bound |
+| Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
@@ -3010,17 +3051,19 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
    `m-2g` forced old points in `p^o(1)` work; a favorable residual
    stratum alone does not solve this anchor search. [pcc:unverified]
 
-6. **Collective old-point targeting.** Given a set of `U=p^o(1)` old
-   labels and a residual bundle, build one evaluation-matrix operator
-   that outputs a split section meeting the old set. Its output
-   distribution must gain about `p/(m*U)` in point-hit probability over
-   uniform split sampling, with `p^o(1)` construction and query cost.
-   Testing each old point separately does not meet this gate.
+6. **Collective unforced old-point targeting.** After choosing any
+   forced anchors, let `U=p^o(1)` label the other old points.
+   Build one evaluation-matrix operator that outputs a split
+   residual section meeting this set. Its output law must gain
+   about `p/(m*U)` in point-hit probability over uniform split
+   sampling, with `p^o(1)` construction and query cost. Forcing
+   one of these points as another anchor changes the residual
+   problem and still leaves a fresh pivot in each row.
    [pcc:unverified]
 
 7. **Shared-pencil relation cycles.** Generate several split members
    of a target-conditioned pencil while retaining their common
-   divisor as a shared point set. Quantify the private columns left
+   divisor as a shared point set. Quantify the fresh pivots left
    after subtracting rows; a useful construction must close a
    nontrivial cycle in `p^o(1)` work instead of only cancelling the
    points forced into every pencil member. [pcc:unverified]
