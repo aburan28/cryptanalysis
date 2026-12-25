@@ -1,0 +1,58 @@
+{
+  "schema": "icperf.writability.seeds/v1",
+  "experiment_id": "EXP-ICPERF-WRITABILITY-001",
+  "lead_id": "LEAD-ICP-icperf-writability-boundary",
+  "transfers_to_prime_field_fp": false,
+  "rng_algorithm": "splitmix64",
+  "seeds": [20261225, 20261226, 20261227],
+  "panel1_prime_fields": [
+    {"n": 13, "poly_hex": "0x201b", "exponents": [13, 4, 3, 1, 0]},
+    {"n": 17, "poly_hex": "0x20009", "exponents": [17, 3, 0]},
+    {"n": 23, "poly_hex": "0x800021", "exponents": [23, 5, 0]},
+    {"n": 29, "poly_hex": "0x20000005", "exponents": [29, 2, 0]},
+    {"n": 37, "poly_hex": "0x2000000053", "exponents": [37, 6, 4, 1, 0]},
+    {"n": 43, "poly_hex": "0x80000000059", "exponents": [43, 6, 4, 3, 0]}
+  ],
+  "panel1_calibration_fields": [
+    {"n": 8,  "poly_hex": "0x11b", "exponents": [8, 4, 3, 1, 0]},
+    {"n": 9,  "poly_hex": "0x211", "exponents": [9, 4, 0]},
+    {"n": 12, "poly_hex": "0x1053", "exponents": [12, 6, 4, 1, 0]},
+    {"n": 15, "poly_hex": "0x8003", "exponents": [15, 1, 0]},
+    {"n": 16, "poly_hex": "0x1002b", "exponents": [16, 5, 3, 1, 0]}
+  ],
+  "panel1_arities": [3, 4, 5, 6],
+  "panel1_unchained_cells": [
+    {"n": 8,  "m": 2, "l": 4, "tag": "ev784_cal"},
+    {"n": 12, "m": 2, "l": 6, "tag": "ev784_cal"},
+    {"n": 9,  "m": 3, "l": 3, "tag": "ev784_cal"},
+    {"n": 12, "m": 3, "l": 4, "tag": "ev784_cal"},
+    {"n": 15, "m": 3, "l": 5, "tag": "ev784_cal"},
+    {"n": 8,  "m": 4, "l": 2, "tag": "ev784_cal"},
+    {"n": 12, "m": 4, "l": 3, "tag": "ev784_cal"},
+    {"n": 13, "m": 2, "l": 7, "tag": "prime_ladder"},
+    {"n": 13, "m": 3, "l": 4, "tag": "prime_ladder"},
+    {"n": 13, "m": 4, "l": 3, "tag": "prime_ladder"},
+    {"n": 13, "m": 5, "l": 2, "tag": "prime_ladder"},
+    {"n": 17, "m": 2, "l": 8, "tag": "prime_ladder"},
+    {"n": 17, "m": 3, "l": 5, "tag": "prime_ladder"},
+    {"n": 17, "m": 4, "l": 3, "tag": "prime_ladder"},
+    {"n": 17, "m": 5, "l": 3, "tag": "prime_ladder"},
+    {"n": 23, "m": 3, "l": 5, "tag": "prime_ladder"},
+    {"n": 23, "m": 4, "l": 3, "tag": "prime_ladder"},
+    {"n": 29, "m": 3, "l": 4, "tag": "prime_ladder"},
+    {"n": 37, "m": 3, "l": 4, "tag": "prime_ladder"},
+    {"n": 43, "m": 3, "l": 4, "tag": "prime_ladder"}
+  ],
+  "panel2_deployed_curves": [
+    {"n": 113, "label": "sect113", "note": "SECG-adjacent binary degree"},
+    {"n": 127, "label": "M127", "note": "Mersenne-prime extension degree"},
+    {"n": 131, "label": "ECC2K-130", "note": "ECC2K-130 challenge degree"},
+    {"n": 163, "label": "K-163", "note": "NIST K-163 / B-163"},
+    {"n": 233, "label": "B-233", "note": "NIST K-233 / B-233"},
+    {"n": 283, "label": "B-283", "note": "NIST K-283 / B-283"},
+    {"n": 409, "label": "B-409", "note": "NIST K-409 / B-409"},
+    {"n": 571, "label": "B-571", "note": "NIST K-571 / B-571"}
+  ],
+  "panel2_arities": [2, 3, 4, 5, 6],
+  "panel2_crossover_sweep_max_n": 2503
+}
