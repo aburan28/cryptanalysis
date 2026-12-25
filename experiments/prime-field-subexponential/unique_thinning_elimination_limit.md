@@ -36,8 +36,18 @@ This is one small panel with `binom(9,4)=126` candidate subsets versus
 SymPy 1.14's Buchberger S-polynomial calls and raw S-polynomial size;
 they do not charge every internal reduction, memory use, or target setup.
 They give no bound as `p`, base size, or section dimension grows. A denser
-holdout near half occupancy is the next discriminating control. No
+holdout near half occupancy was the next discriminating control. No
 `p^{o(1)}` inverter or improved DLP exponent follows. [pcc:unverified]
+
+The [frozen denser holdout](unique_thinning_elimination_holdout_protocol.md)
+used the first twelve split points, so `binom(12,4)=495` candidates were
+about `0.395#J`. Its single 120-second run exited `124` with empty stdout
+and stderr. The [status record](unique_thinning_elimination_holdout.json)
+preserves that censoring. Because the script printed only at completion,
+the active elimination stage and the signed-versus-unsigned S-pair ratio
+are unknown. The panel was not rerun or replaced. The positive nine-point
+trace therefore has no supporting result at the denser occupancy scale;
+the timeout is not a lower bound on any solver. [pcc:unverified]
 
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
