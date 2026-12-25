@@ -1,0 +1,3 @@
+{"label":"nonbool_f16_deg4_s3_even","poly_deg_before":4,"poly_deg_after":2,"degree_ratio":2.000000,"eval_points_checked":256,"eval_mismatches":0}
+{"label":"nonbool_f16_deg8_s4_even","poly_deg_before":8,"poly_deg_after":4,"degree_ratio":2.000000,"eval_points_checked":256,"eval_mismatches":0}
+{"label":"nonbool_f16_deg16_s5_even","poly_deg_before":16,"poly_deg_after":8,"degree_ratio":2.000000,"eval_points_checked":256,"eval_mismatches":0}

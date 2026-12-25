@@ -27,17 +27,132 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1731Z-bin-icperf-writability",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "chained_anf_discrepancies",
+      "points": [
+        {
+          "commit": "edc6b055f32d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1731Z-bin-icperf-writability",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICP-icperf-writability-boundary: 0/144 chained ANF discrepancies, 0/164 Boolean Frobenius drop vs 2.0x #3482 control, EV-ICPERF-784b25 err<1e-13b, unchained write n*=(383,479,593) under M0/M1/M2, chained S_3 full solve n*=infinity (+166.6b XL / +230.5b D_reg min deficit), 36 Lean theorems [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "binary-ic-writability-boundary",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 230.4757,
+      "latest": 230.4757,
+      "latest_derived": {},
+      "metric": "chained_solve_dreg_m0_min_deficit_bits",
+      "points": [
+        {
+          "commit": "edc6b055f32d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1731Z-bin-icperf-writability",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICP-icperf-writability-boundary: 0/144 chained ANF discrepancies, 0/164 Boolean Frobenius drop vs 2.0x #3482 control, EV-ICPERF-784b25 err<1e-13b, unchained write n*=(383,479,593) under M0/M1/M2, chained S_3 full solve n*=infinity (+166.6b XL / +230.5b D_reg min deficit), 36 Lean theorems [pcc:unverified]",
+          "value": 230.4757
+        }
+      ],
+      "problem": "binary-ic-writability-boundary",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "lower",
+      "first": 383.0,
+      "latest": 383.0,
+      "latest_derived": {},
+      "metric": "crossover_unchained_write_m0",
+      "points": [
+        {
+          "commit": "edc6b055f32d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1731Z-bin-icperf-writability",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICP-icperf-writability-boundary: 0/144 chained ANF discrepancies, 0/164 Boolean Frobenius drop vs 2.0x #3482 control, EV-ICPERF-784b25 err<1e-13b, unchained write n*=(383,479,593) under M0/M1/M2, chained S_3 full solve n*=infinity (+166.6b XL / +230.5b D_reg min deficit), 36 Lean theorems [pcc:unverified]",
+          "value": 383.0
+        }
+      ],
+      "problem": "binary-ic-writability-boundary",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.842e-14,
+      "latest": 2.842e-14,
+      "latest_derived": {},
+      "metric": "ev784_max_abs_err_bits",
+      "points": [
+        {
+          "commit": "edc6b055f32d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1731Z-bin-icperf-writability",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICP-icperf-writability-boundary: 0/144 chained ANF discrepancies, 0/164 Boolean Frobenius drop vs 2.0x #3482 control, EV-ICPERF-784b25 err<1e-13b, unchained write n*=(383,479,593) under M0/M1/M2, chained S_3 full solve n*=infinity (+166.6b XL / +230.5b D_reg min deficit), 36 Lean theorems [pcc:unverified]",
+          "value": 2.842e-14
+        }
+      ],
+      "problem": "binary-ic-writability-boundary",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "frob_boolean_max_deg_drop",
+      "points": [
+        {
+          "commit": "edc6b055f32d",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1731Z-bin-icperf-writability",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICP-icperf-writability-boundary: 0/144 chained ANF discrepancies, 0/164 Boolean Frobenius drop vs 2.0x #3482 control, EV-ICPERF-784b25 err<1e-13b, unchained write n*=(383,479,593) under M0/M1/M2, chained S_3 full solve n*=infinity (+166.6b XL / +230.5b D_reg min deficit), 36 Lean theorems [pcc:unverified]",
+          "value": 0.0
+        }
+      ],
+      "problem": "binary-ic-writability-boundary",
+      "unit": "count"
+    },
     {
       "better": "lower",
       "first": 8.976,
