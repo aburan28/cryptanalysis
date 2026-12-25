@@ -1,0 +1,194 @@
+{
+  "schema": "m31-knownlog-bsgs-manifest/v1",
+  "commit": "3a3703ef9539e298898837e6f9f816e9fada6224",
+  "first_panel_commit": "87b030e4f177e835ab066bdf2a36726adcc0df38",
+  "master_seed_hex": "e6d660d03a85f1ba71a955a0530d0718",
+  "knownlog_source_sha256": "d3fc3e4d1c38647af03cf7ead1a413f2000b66dc275434eaa35930e07085ddab",
+  "targets": [
+    [
+      1767503692,
+      244402461
+    ],
+    [
+      686106551,
+      2137700595
+    ],
+    [
+      949616523,
+      2050168716
+    ],
+    [
+      1568678311,
+      615355077
+    ],
+    [
+      2146214436,
+      1536824028
+    ]
+  ],
+  "seeds": [
+    5144460546973054960,
+    4000205780899124779,
+    3558417963048252169
+  ],
+  "order_seed": 2973064547203708726,
+  "schedule": [
+    {
+      "target": 3,
+      "seed_index": 1,
+      "arms": [
+        "B256",
+        "bsgs",
+        "rho"
+      ]
+    },
+    {
+      "target": 1,
+      "seed_index": 2,
+      "arms": [
+        "bsgs",
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 1,
+      "seed_index": 0,
+      "arms": [
+        "rho",
+        "B256",
+        "bsgs"
+      ]
+    },
+    {
+      "target": 0,
+      "seed_index": 2,
+      "arms": [
+        "B256",
+        "bsgs",
+        "rho"
+      ]
+    },
+    {
+      "target": 3,
+      "seed_index": 2,
+      "arms": [
+        "bsgs",
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 4,
+      "seed_index": 1,
+      "arms": [
+        "rho",
+        "B256",
+        "bsgs"
+      ]
+    },
+    {
+      "target": 4,
+      "seed_index": 0,
+      "arms": [
+        "B256",
+        "bsgs",
+        "rho"
+      ]
+    },
+    {
+      "target": 0,
+      "seed_index": 1,
+      "arms": [
+        "bsgs",
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 4,
+      "seed_index": 2,
+      "arms": [
+        "rho",
+        "B256",
+        "bsgs"
+      ]
+    },
+    {
+      "target": 2,
+      "seed_index": 1,
+      "arms": [
+        "B256",
+        "bsgs",
+        "rho"
+      ]
+    },
+    {
+      "target": 1,
+      "seed_index": 1,
+      "arms": [
+        "bsgs",
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 2,
+      "seed_index": 2,
+      "arms": [
+        "rho",
+        "B256",
+        "bsgs"
+      ]
+    },
+    {
+      "target": 0,
+      "seed_index": 0,
+      "arms": [
+        "B256",
+        "bsgs",
+        "rho"
+      ]
+    },
+    {
+      "target": 2,
+      "seed_index": 0,
+      "arms": [
+        "bsgs",
+        "rho",
+        "B256"
+      ]
+    },
+    {
+      "target": 3,
+      "seed_index": 0,
+      "arms": [
+        "rho",
+        "B256",
+        "bsgs"
+      ]
+    }
+  ],
+  "host": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "source_sha256": {
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/knownlog.rs": "d3fc3e4d1c38647af03cf7ead1a413f2000b66dc275434eaa35930e07085ddab",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/bsgs.rs": "86d95155326188626fcfb98ddc6fc4e90bdb827a0b7b586eb4d2d78d224105b1",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/run.py": "e627b9222626b9d6926b0d5a375c866105b23aec01448850b87e1a822ab84405",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/bsgs_panel.py": "a5d97bcc6449b3f4e3cc13cda898991feb925c67147f30a86279769b382afef6",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/verify.py": "b36cf891eec4985005e1f82dddad1c888f4d9cf2176fe9741357394a02b6d1c4",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/bsgs_verify.py": "c8298679593b6dfb41ad20d3e27ba0299d01a687420cf488e3276e811ad58000",
+    "experiments/prime-field-auxiliary-ic/m31-knownlog-mitm/BSGS_PROTOCOL.md": "90ec5b3a305ccbbda1cdec86644cbf412b745fcb1a4bafb23614138383be1921",
+    "crates/prime-field-auxiliary-ic/src/pair_index.rs": "cd229e27e488da7ad2c53fa6add7a66439b0f2d26e11cb4cef04927ba20403cd",
+    "crates/prime-field-auxiliary-ic/src/circuit.rs": "b90f8120d7032f6793528be0ea7625c42d461cf8690b0b25c52c0b94e09848bc",
+    "crates/prime-field-auxiliary-ic/src/field.rs": "a7ed21f1a3cd689cf12b1732dec53f2e4397f2d0dda4521b3f7a55902df7f7a2"
+  },
+  "rho_source_sha256": {
+    "common.hpp": "7f54ac2b36ebb0bf569a7a5ae2a376706e336582a74e822d9e04c3f7fab3414e",
+    "compare_rho.cpp": "430b7f5e022314f3a2f2fabac66bd0a6a1deee93cd91395520a48ad831a47de2"
+  },
+  "binary_sha256": {
+    "knownlog": "9e081346f6d6e7c613b8251ae7729360ca428281b320f38ce62c50422dc2578f",
+    "bsgs": "c592721a33840c4ba3d5716d6b3133309983adf42205e4502b9ec696e2ca3734",
+    "rho": "2e36712c92ba750df934da5e95afef0b869332c1d01324339724c7689a63fe31"
+  }
+}

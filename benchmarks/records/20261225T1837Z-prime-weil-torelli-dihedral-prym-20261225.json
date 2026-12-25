@@ -1,0 +1,109 @@
+{
+  "branch": "research/prime-weil-torelli-dihedral-prym-20261225",
+  "closed_utc": "2026-12-25T18:41:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/wt47b_cargo_target/release/weil-torelli-dihedral-prym",
+        "--seeds",
+        "research/prime_field_weil_torelli_dihedral_prym_20261225/SEEDS.json",
+        "--out",
+        "research/prime_field_weil_torelli_dihedral_prym_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T18:37:51+00:00",
+      "wall_s": 17.218
+    }
+  ],
+  "commit": "c9fab228d685cac382c406904eb86863fdd237b3",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T18:37:51+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_weil_torelli_dihedral_prym_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1837Z-prime-weil-torelli-dihedral-prym-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "arm_a_q2_pair_coverage",
+      "note": "2/2 irreducible {t,-t} twist pairs over F_2 (exhaustive 15,872 hyper + 32,767 quartics) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "arm_a_q3_pair_coverage",
+      "note": "5/5 irreducible {t,-t} twist pairs over F_3 (exhaustive 17,496 hyper + 7,174,453 quartics via 3 PGL_3(F_3) orbits; 0 odd-t hyper) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "arm_b_bielliptic_18b_ops30",
+      "note": "980.12x matched W=16 Pollard rho ops30 at 18b; OLS slope 0.9870 [0.9455, 1.0285] [pcc:unverified]",
+      "reference": 33594.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 32925995.5
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "arm_b_s3_k3_18b_ops30",
+      "note": "34.70x matched W=16 Pollard rho ops30 at 18b; disjoint K_3 Prym triangle 3-way birthday OLS slope 0.7366 [0.6495, 0.8237] [pcc:unverified]",
+      "reference": 33594.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 1165623.5
+    }
+  ],
+  "problem": "LEAD-TRF-weil-restriction-jacobian-class",
+  "raw": [
+    {
+      "bytes": 44779,
+      "path": "research/prime_field_weil_torelli_dihedral_prym_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/31/31274454ff0e180814a37c4f7cb73262d932121b03358532478f3ea60479a133",
+      "sha256": "31274454ff0e180814a37c4f7cb73262d932121b03358532478f3ea60479a133",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_weil_torelli_dihedral_prym_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_weil_torelli_dihedral_prym_20261225/REPORT.svg",
+      "research/prime_field_weil_torelli_dihedral_prym_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-weil-torelli-dihedral-prym-20261225",
+  "status": "measured",
+  "summary": "Resolved LEAD-TRF-weil-restriction-jacobian-class (2/2 q=2 and 5/5 q=3 {t,-t} pairs hit exhaustively; 0 odd-t hyper/Ciani; odd #E forces isogeny deg >= 27) and closed same-field F_p bielliptic/S_3/D_6/D_4 Prym routes (192/192 homomorphisms, 204/204 E2E+planted solves, bielliptic 980.1x rho OLS 0.987, S_3 K_3 34.7x rho OLS 0.737; 39 zero-sorry Lean 4 theorems; wall 17.22 s) [pcc:unverified]",
+  "validation": null
+}

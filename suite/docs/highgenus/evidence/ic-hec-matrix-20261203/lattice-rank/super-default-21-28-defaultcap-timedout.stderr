@@ -1,0 +1,14 @@
+  superelliptic  g=21  p=5 N=36 bits  B=5 |FB|=801 lines trials=304675 verified=true (188.45s)
+                       order phase: 166.76s, 70353 group ops, 997255099 mulmods mod the CRT primes
+  superelliptic  g=22  p=5 N=24 bits  B=4 |FB|=229 walk  trials=292877 verified=true (399.16s)
+                       order phase: 341.33s, 152459 group ops, 38253736 mulmods mod the CRT primes
+  superelliptic  g=23  p=3 N=32 bits  B=6 |FB|=189 walk  trials=18520 verified=true (1.55s)
+                       order phase: 1.05s, 5344 group ops, 12239400 mulmods mod the CRT primes
+  superelliptic  g=24  p=5 N=34 bits  B=5 |FB|=849 lines trials=52311 verified=true (230.00s)
+                       order phase: 201.10s, 69099 group ops, 1501169779 mulmods mod the CRT primes
+  superelliptic  g=25  p=5 N=46 bits  B=5 |FB|=807 lines trials=579052 verified=true (385.71s)
+                       order phase: 326.43s, 106954 group ops, 1758742708 mulmods mod the CRT primes
+  superelliptic  g=26  p=3 N=23 bits  B=6 |FB|=198 walk  trials=44188 verified=true (548.82s)
+                       order phase: 440.26s, 50650 group ops, 48876801 mulmods mod the CRT primes
+  superelliptic  g=27  p=5 N=30 bits  B=5 |FB|=831 lines trials=105493 verified=true (472.70s)
+                       order phase: 403.88s, 123997 group ops, 2214377068 mulmods mod the CRT primes

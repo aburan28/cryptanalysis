@@ -1,0 +1,59 @@
+keys [] []
+same keys: True
+| arm | bits N | m | cells | old status ok | new status ok | old recovered p | new recovered p |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| compress | 128 | 3 | 3 | 3 | 3 | 3 | 3 |
+| compress | 128 | 4 | 3 | 3 | 3 | 3 | 3 |
+| compress | 192 | 3 | 3 | 3 | 3 | 3 | 3 |
+| compress | 192 | 4 | 3 | 3 | 3 | 3 | 3 |
+| compress | 256 | 3 | 3 | 3 | 3 | 3 | 3 |
+| compress | 256 | 4 | 3 | 3 | 3 | 3 | 3 |
+| compress | 384 | 3 | 3 | 3 | 3 | 3 | 3 |
+| compress | 384 | 4 | 3 | 3 | 3 | 3 | 3 |
+| lll_f64 | 128 | 3 | 3 | 3 | 0 | 3 | 0 |
+| lll_f64 | 128 | 4 | 3 | 3 | 0 | 3 | 0 |
+| lll_f64 | 192 | 3 | 3 | 3 | 0 | 0 | 0 |
+| lll_f64 | 192 | 4 | 3 | 3 | 0 | 0 | 0 |
+| lll_f64 | 256 | 3 | 3 | 3 | 0 | 0 | 0 |
+| lll_f64 | 256 | 4 | 3 | 3 | 0 | 0 | 0 |
+| lll_f64 | 384 | 3 | 3 | 3 | 0 | 0 | 0 |
+| lll_f64 | 384 | 4 | 3 | 3 | 0 | 0 | 0 |
+| lll_hp | 128 | 3 | 3 | 3 | 3 | 3 | 3 |
+| lll_hp | 128 | 4 | 3 | 3 | 3 | 3 | 3 |
+| lll_hp | 192 | 3 | 3 | 3 | 3 | 3 | 3 |
+| lll_hp | 192 | 4 | 3 | 3 | 3 | 3 | 3 |
+| lll_hp | 256 | 3 | 3 | 3 | 3 | 3 | 3 |
+| lll_hp | 256 | 4 | 3 | 3 | 3 | 3 | 3 |
+| lll_hp | 384 | 3 | 3 | 3 | 3 | 3 | 3 |
+| lll_hp | 384 | 4 | 3 | 3 | 0 | 0 | 0 |
+
+rows whose (status, success) changed: 27
+('positive_control_small:coprsa/128/3/46/0', 'lll_f64', 'ok', True, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/128/3/46/1', 'lll_f64', 'ok', True, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/128/3/46/2', 'lll_f64', 'ok', True, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/128/4/45/0', 'lll_f64', 'ok', True, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/128/4/45/1', 'lll_f64', 'ok', True, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/128/4/45/2', 'lll_f64', 'ok', True, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/192/3/64/0', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/192/3/64/1', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/192/3/64/2', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/192/4/62/0', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/192/4/62/1', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/192/4/62/2', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/256/3/82/0', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/256/3/82/1', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/256/3/82/2', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/256/4/80/0', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/256/4/80/1', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/256/4/80/2', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/384/3/119/0', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/384/3/119/1', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/384/3/119/2', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/384/4/116/0', 'lll_hp', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/384/4/116/0', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/384/4/116/1', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/384/4/116/1', 'lll_hp', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/384/4/116/2', 'lll_hp', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+('positive_control_small:coprsa/384/4/116/2', 'lll_f64', 'ok', False, 'reduce_err: basis not LLL-reduced at this precision', False, None)
+Counter({'ok': 45, 'reduce_err: basis not LLL-reduced at this precision': 27})
+[('lll_f64', None), ('lll_f64', None), ('lll_f64', None)]
