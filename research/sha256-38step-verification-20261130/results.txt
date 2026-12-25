@@ -1,0 +1,38 @@
+[selftest] my F(.,.,64) reproduces NIST SHA-256('abc') and SHA-256(''):  OK
+
+[Delta38] from char38.txt : 00000000 00000000 00000000 00000000 00000000 00000000 00000000 20000000 04400800 20000000 050112aa 00081400 00000000 00000000 00000000 04400800
+[Delta38] from LZL26 Tbl5 : 00000000 00000000 00000000 00000000 00000000 00000000 00000000 20000000 04400800 20000000 050112aa 00081400 00000000 00000000 00000000 04400800
+[Delta38] two independent derivations AGREE:  OK
+
+[Delta39] from char39.txt : 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 40000000 08801000 40000000 06022334 00101800 00000000 00000000 00000000
+[Delta39] from LZL26 Tbl23: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 40000000 08801000 40000000 06022334 00101800 00000000 00000000 00000000
+[Delta39] two independent derivations AGREE:  OK
+
+========================================================================
+PART 1 — from-IV 36-step SHA-256 collisions (data/s36/collisions36.txt)
+========================================================================
+records parsed: 18
+  rec 1: H1 match=True  hashA==hashB==True  ==printed=True  M1!=M1p=True  -> OK
+  rec 2: H1 match=True  hashA==hashB==True  ==printed=True  M1!=M1p=True  -> OK
+  ... 18/18 from-IV 36-step collisions VERIFIED under my independent F(.,.,36)
+
+  rec1 full 3-block (padded) 36-step digest of M0||M1 : c0f6f72d8fb52cb177f85f356959eae26cae49e443f3acfd17290b125effc502
+  rec1 full 3-block (padded) 36-step digest of M0||M1': c0f6f72d8fb52cb177f85f356959eae26cae49e443f3acfd17290b125effc502
+  equal to each other: True ; equal to README digest c0f6f72d...: True
+
+  negative control (FULL 64-step SHA-256 of the same 128-byte messages):
+    full(M0||M1 ) = c1de808af6f15fca3bfec9df504e50618eb426e369cfc5d82b0c4f61479b3c03
+    full(M0||M1') = d5d10e556435163f4f915cf78e996eee2eef42912a65c4fbca2a401c0ffe0f32
+    full-SHA-256 collides: False  (expected False -> step-reduced only)
+
+  [prior art] LZL26 Table 2 36-step from-IV collision verifies: True
+
+========================================================================
+PART 2 — semi-free-start (SFS) step-reduced collisions
+========================================================================
+  [prior art] LZL26 Table 5  38-step SFS: VERIFIED
+  [prior art] LZL26 Table 23 39-step SFS: VERIFIED
+  this work s38: 279/279 SFS collisions F_38(H,M)=F_38(H,M^Delta) VERIFIED  (Delta on words [7, 8, 9, 10, 11, 15])
+  this work s39: 40/40 SFS collisions F_39(H,M)=F_39(H,M^Delta) VERIFIED  (Delta on words [8, 9, 10, 11, 12])
+
+DONE.

@@ -1,0 +1,15 @@
+{
+  "message": "refused: index calculus at p of 128 bits, genus 2: the smallest factor base (B = 1) has about 2^127.6 places (cap 12000) and needs about 2^127.6 relation trials; Pollard rho on the planted N of 28 bits needs about 2^13.5 group operations (ic hec rho); give a smaller p, or --bound with --force",
+  "operation": "error",
+  "schema_version": 1,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "7cc98006420bfc33e0923a8bd8a82e2a2848135b2f460deb3fca14a3c706f042",
+    "git_commit": "d9d0f0cb28f349a18584e10484de08490cd9a37d",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "error"
+}

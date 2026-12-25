@@ -1,0 +1,32 @@
+[
+  {
+    "target": 0,
+    "repeat": -1,
+    "arm": "control",
+    "Q": [
+      1767503692,
+      244402461
+    ],
+    "returncode": 0,
+    "timeout": false,
+    "stdout": "{\"schema\":\"m31-bsgs-batch64/v1\",\"status\":\"solved\",\"Q\":[1767503692,244402461],\"scalar\":264620306,\"giant_index\":5710,\"baby_index\":7486,\"baby_ns\":1408542,\"total_ns\":1510167}",
+    "stderr": "",
+    "wall_ns": 30326917,
+    "cpu_ns": 3714000
+  },
+  {
+    "target": 0,
+    "repeat": -1,
+    "arm": "xonly",
+    "Q": [
+      1767503692,
+      244402461
+    ],
+    "returncode": 0,
+    "timeout": false,
+    "stdout": "{\"schema\":\"m31-xonly-bsgs/v1\",\"status\":\"solved\",\"Q\":[1767503692,244402461],\"scalar\":264620306,\"giant_index\":5710,\"baby_index\":7486,\"baby_sign\":1,\"baby_ns\":687958,\"total_ns\":755041}",
+    "stderr": "",
+    "wall_ns": 103519042,
+    "cpu_ns": 3006000
+  }
+]

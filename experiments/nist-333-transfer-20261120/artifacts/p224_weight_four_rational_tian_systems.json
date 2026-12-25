@@ -1,0 +1,2728 @@
+{
+  "additive_fixtures_sha256": "ba474a51272c9733e0a454e3221877128518ac55baaa00e67249adb369e47d00",
+  "all_systems_solved": false,
+  "backend": {
+    "coefficient_field": "F_(p^6)",
+    "groebner": "0.10.12",
+    "julia": "1.11.7",
+    "monomial_order": "degrevlex",
+    "nemo": "0.57.2"
+  },
+  "bridge_sha256": "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84",
+  "control_support_indices": [
+    11,
+    16,
+    28
+  ],
+  "control_system_sha256": "39376441e84f5c69ff9e991e47367a1e9728d664afd695734404c84493ed293b",
+  "curve": "P-224",
+  "format": "nist-p224-weight-four-rational-tian-systems-v1",
+  "heldout_names": [
+    "three_R",
+    "P_plus_three_R",
+    "Q_plus_two_R",
+    "two_P_plus_two_Q_plus_R"
+  ],
+  "input_sha256": {
+    "p224_descended_quartic.json": "9443194d25b7090998946b1486276ba245b88c254668e1a04cb701d7dcad1365",
+    "p224_finite_field_theta.json": "6efda6ea41ce8e544a0c59a88b1f802889b96f131852cb07675d054f94256805",
+    "p224_generic_quartic_points.json": "56e425a455e5ef3e669fa43e78759ac65da6dd78cbd41574eccba8e99346f2bf",
+    "p224_jacobian_prerequisites.json": "23eb32da9768c8b34ca936f4b9e7544762a1056824d8cc4b0b6214c3de3616f6",
+    "p224_marking_descent_verification.json": "36b377107a9adf5be4d00d6e72f27832824a593e26a0de8b46c783aa41f02ca7",
+    "symmetric_lift_space.json": "bb356afc5fc90c8f7ee5ea98eacfb4d6a35dd62321b07f80e26675bd69f6bc5e"
+  },
+  "protocol_sha256": "9ee50b57a56fcd2c854139b28b4807fd338701626abf240ed2258a0cb2f2ab96",
+  "scope": "six exact coordinate-input Tian systems and exporter controls; no new Groebner basis, root, signed divisor, interpolation, transpose, DLP reduction, or speed claim",
+  "signed_destination_fixtures_acquired": false,
+  "source_fixtures_sha256": "9a03ab792405cedf737e1dccdebd2c4fe1866f3c73b2ad75d28d601d57878dd5",
+  "standing": "producer-unverified",
+  "systems": [
+    {
+      "basis": "three_q.basis.txt",
+      "equation_term_counts": [
+        15,
+        15,
+        15,
+        114,
+        165,
+        505,
+        503,
+        769,
+        769,
+        908,
+        55
+      ],
+      "groebner_log": "three_q.gb.log",
+      "julia_script": "three_q.jl",
+      "julia_script_sha256": "cae396870f84a92ef72a91f287a2f3e163bceff97215eaffd0d7bb516767fb3d",
+      "name": "three_Q",
+      "normalized_good_image": [
+        [
+          {
+            "a": [
+              "0x1"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x62d2dec138a84667be88918369d7b5c8407f8a73783c074d51e286c4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xd5f3f25fae988dd0fd40cf5b4145a18e82dcdd95da1527335bdba1ca"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x1c5098268c3bb23b20f4181112f853d8286a97284dcd6421f0fac17f"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x3420e23c5209840fbff82871bc3918f86ddf656ea7f10061d5302f9e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb080a26722473bdc686225ce1fb3978cfca80b192b899a2aa037dac0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb70f174e6504ca38c108af4d250b3dbe0e1f9f39340ed9dfcd27154a"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xb2c1a591a6503444218e5de4bd00b0dba4538f321398ffaa0f2be281"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x5088d71e23e4ebdf005561724d7ca14cf4039c0f8ebfbe70479671b1"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xda963035413ee9ece0ae64c04b8f8e6aab0bf189552c7c49422766f6"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x69b756b3114633f06521df13c4996a64d70af0ed1e9fc192e076479a"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x5b2bb25028baff1b77c285c476fc687e746bc3ef37f5e2fbe31234c4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x79391c4a3bd52bde4d885ae7514436b328ff6cd8247e9b11dc668833"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xd9db4c781a34a8b25d18bc725a9f77eeed36e5419730a21d4a6cf524"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x4973c50a26bb29a1eba282f8f827fc2fab9900a1605d4ef59240e0af"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb9aa453b74061c91c0f58d76b9a9e9d7d299b8b1b05b8d9d1171103d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x22fcb8aed96983d4937204c72914bb634c904bbc8b71d21d4e0b6396"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x23f023f09beb4e1e8eb692ead28dbfcceba9c8fc9b0293803cf17ca6"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x3220e2e47c7ad8bbf8235a5c6e5acd11587e6b2180918e877b66edb"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xabe3f9d9ba9b21f5588637d95970d74e609955591a26c1e0d4ad69a8"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb0aae028974d09f9da2bf691df89f9d1755ea3a1069be6be23c3dec3"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x9dd247f00aa0bdb82ec799a2300f31aa7f45ac3a3f2d8606e6c386a4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "pivot": 0,
+      "role": "training",
+      "roots_log": "three_q.roots.log",
+      "source_argument_sha256": "e13b76a1b2f591022832326d0c74a0d85ae86eb19fd739c94f2e9dcb144128c3",
+      "source_kummer": [
+        [
+          {
+            "a": [
+              "0x10522c40749d47bedb56fc982a1bfaa60727cf107cea529c2bbdcd59"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x3e97f1205ad7cb9dc76c3c415ba50dec29fe4797ca0579e584c8e0ab"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x694efd1e93f867f2062835efa0f055b52d2a4f6f8bf39920c56238b9"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x6a8ec5dcdeb555ceffc81f07203f233695bc459c604c0e3526b6de6e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x27766833c5b783ab211b3ab44c25205a3a0208f0e0c7d8090ba0682e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x8c31e34b05ef77a0d5144b732db2004e5c05be7a379d1f363761f9f3"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x106b32b60491e0ba9edb41a09f684fa04667ac026e015c84faf0e56d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x9df93db4bdfddae3187a5f1cd5f82095296e9b24a2b19c7111ba19b6"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xbf59640c8f112170cb765a6e520a66c49ebef6020a649e0b3cc82b10"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x1a572503c65d00cc2cde4dbc1d404b9d4e28667f44166bf43c8faf4d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x2d647143b16877a5095e4ede0339dcfee4e8e7a4cff754c6532a75c6"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb82f0327bfb94a8ce4ff00e495cabaa031113644faf98014874abbfe"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x65a2bd84a43d1628638657cce76cb8eca93e920be5c8ca3923bf8e2d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xd1f7139c1e5feaaa26e08e8c0845db208c37f798b6899f9ff4ca4c7d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf778c7910525f1a0e35dd6ee52a6019b48e317d625cc39b3759a275d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x21c92e4e85e2fc4855ff536fb588c1104dd90f3edfcf94f3b8f1725"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xabedd222dbc2016ff2ca4e3c65b11f83b5f0021619633261f290b177"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xe8462bb56faf4578d81b221eddfc964800bbce6a6eba6a6482e0544c"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x4e6489723410494d36a838666188ca8377c87674f29df8fc61a54479"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xac498610c19b17a029fc55980e8fdfe6d4413968881574a371429ab4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xaf2b50499da2cda79f42f21eca4a2c68cbdd6ab99b59e8ac32632ab0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x8e0a95dc365a8db06a01e5f75ee2599fbc43e90f6e97177c33a54025"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x5f1d617219ecb049f8f4bd10616596f80781505d7233a9677704d713"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x35c5f8f913934875d679a3849b7e3212f9b37363905adb36299e7d6f"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "system_sha256": "595545bbf32212eb41ac8e4ecd837461bf7bb2adf0229c3a8625c2519eece99b"
+    },
+    {
+      "basis": "four_p.basis.txt",
+      "equation_term_counts": [
+        15,
+        15,
+        15,
+        114,
+        165,
+        505,
+        503,
+        769,
+        769,
+        908,
+        55
+      ],
+      "groebner_log": "four_p.gb.log",
+      "julia_script": "four_p.jl",
+      "julia_script_sha256": "2aec70123ccf184512193fbaf7b7241d8102396403164d16f14f45f1656c3a57",
+      "name": "four_P",
+      "normalized_good_image": [
+        [
+          {
+            "a": [
+              "0x1"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xb4a8d3858b2394dbeb35b4a9bfbc428d30cc261361412862e7fcf27e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xefaf909da1c466ecac4a45d862bce2f5f0d954a5db9d4898b310dd48"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb691e9db28249ee949a0aca9ed76e4044b8c493faccbc02f4ab488a9"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x6404e26959f0c08bd065cb62d974becee11124ec1b2efd56c747416a"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x1529a4b5b771178a662301e959724da5b64ad6d8d7e1323dc95c7ba7"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x41ce09a5b56db1ccdad9cd376e54d583ade1144e01a15a41ef50f388"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xdd64f288a5ed800285b0ba6fcda7e85c1990ae95d294a94271551358"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb9de3aa807811b88f5204989f82ee8205101517f3cc7351501de60e8"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xadfe68ec21470eca5a8d790e49f9c577436c23c7362dbc2a2515c278"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x3417f26fc311c405ce1a4142323c1ae0e625d618ef2b11ee44a30735"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xa233e937ee0c318ed6d7ff114c391899ed686ed072f06c73941d7291"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x782e980f9d2f8630e21cd8e3b610a8caa7468a87615d9b3d85863681"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x72052b9974d97f8c066fd419281628e91c307f17565600220e18e61d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xbb2352c51577b1f530cb985885e06b2b138730579c98a2d2b98dcbf9"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x4911501731e89ee84cc5d9dbfdfe79abb432b92adadd05474b5b2d2"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x41113641005c7cc1c19633618bb0cd442886ad916a1313263f1f4bb6"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb875cf0875a694e6ed974f188f292add87509611df20b280a0d6e1d1"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x5ca2bf7fce4c553426086c83fa7cb8e169001ccbeea021aa23d48937"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xcbe21afabde0da8a0ee57cd7ed4a9f10eb820a32fd9ffe0c96875185"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x378f10b18b6f5824b09db42e7c4adf5ed05bd862c315ff12c068eb74"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xfc49d21cadb3e5059f1559181ba347144dd1c82ef053fb21f7db2c23"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "pivot": 0,
+      "role": "training",
+      "roots_log": "four_p.roots.log",
+      "source_argument_sha256": "8cfbb1fd435659daf84db0086a21ab6ed78490f80624ce43866a4da6aabf3c54",
+      "source_kummer": [
+        [
+          {
+            "a": [
+              "0x5f09cce0c32badda9ce0da137e4739697d38e392313333fa28ab70d8"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xa11b3eb95a2aa6f06a274da84396a5d2537dfbe2e4a261509c52fe26"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x30fd891847eb943bae02ff6cd8626987156ae535d532de62ceb90a84"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x20a9af8b548dc8b748b46ef0532cbee11faaf1d893369afea7cbcae"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xa13ba70cd0695d13f6f6f692a54e234d9a6bd51995a186eb58383b31"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x868252eea71a763f9d8fd49d2370467c0b5c3a64ba6dae8c043906cc"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x3ae97d6667055670ca8e363530384b49387fee4c50765b33e6a548d4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb750078f3cd59c9fdec88857b185eca76b16a652e27b67d5b7e3950c"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x9fbc063a472d416e179f5df4d86e467e305118495b9bc62e8294cf6"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xf76909d66d03f118ad1eb453e8c68da66035edf0073eaa98264ee238"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x896bf3b4523d1a9f88972ca525e33a2fe365264351ce19fcaf863792"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb72a75507a9a698730ac693f35564932ed445eea2206ae5844274ba5"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x4b6141cc70a2402ad3418e6bddca435583fcd71a40125d777fd5e6b6"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xc3b1ff32d0f582dea6707ca0fdbeb05b2d716d4f177d0e6af691a221"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf5717d69715f8a1f40cd20dc774affab4485c53e69b147c013efbcb0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xc6db0bd65ccaade87307d5d4c2fe55f8b707540d1cf3c06f27cfeb8e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x7714e1b34a3344b78a103529afd9e37fb174745ad420f8ab66714daf"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x14d06717c4a98aba46b8eed41310fdf3b9f045ec2068947aed206f15"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xb8942c9f90d3dd05c0269b6433c967163be5741e608bee6531cce345"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x52e549cd49ad5814d8e23791b93760f27b5f09ab21fba4e631c42bc2"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x1de22aacb8a9cb6011c392e66f3cf6e4a8a12a1dd8633c90ec11e834"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x3199b0c48cf646844b8820ec54eea11b95c97bbfa44cae6e48e4f037"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x914fc57326e3e7a4c85d68943da2d80a5b88f08fdf100615e449c542"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf53f7f45ada0a6296de846a5d8a2246795ea644b058fd8871c726c89"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "system_sha256": "3bbbcd54fcccfea12b4e01313ae7c14216e78738d59d0dc123cfec530355901e"
+    },
+    {
+      "basis": "three_r.basis.txt",
+      "equation_term_counts": [
+        15,
+        15,
+        15,
+        114,
+        165,
+        505,
+        503,
+        769,
+        769,
+        908,
+        55
+      ],
+      "groebner_log": "three_r.gb.log",
+      "julia_script": "three_r.jl",
+      "julia_script_sha256": "88c3632f4de3e977296d93de9d3e10e477851dee669830f3ac7b4cfdd09398ad",
+      "name": "three_R",
+      "normalized_good_image": [
+        [
+          {
+            "a": [
+              "0x1"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xa9976562034dad6811e5df09ac2f4ebf3193b9b4d6d50d55a30ec44"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x7971f6479b1793fbd519c6336e9e05dbe19a4ca9363308875807b52c"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x8bcc0c436839606a308163863532e04bc0ed39a47fdb64560d1c3348"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x5570870cffb505664a03ce13034674647b3814a62a3fe7fe93e2a6ab"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x27e89c7aabfa2fd9e0ee2d1bf2f9c23f177f47d0ac097a5ac15e079e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x67c22be2d1dddbc453cd068daa48fb413903739311612afce803f445"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x4e94676e3e35f17de9920884d125cb2458c45c399d2dc341cdccddcd"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x5eff796560b281f297f2f526699fc9b1dcd3d2b68b05bce213d9a09e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf1b2bdbc85ce3782c8fa70b00f4d284e12c749c490b67f768125f1d5"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xe9343ed338a8d1bbfe86e2a29b82696b384ecb0ccce9e035852fcc1f"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x7047d086df12a733d5ad3a3227af4662b43f60989a493c5604e716d4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xd8e922f03512bb01753501198623387817e3e0c451fa1341d0503cd2"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xacf6931beb7fec9222557cebbfa040aa0a5e5698aeecb3f50a639f81"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x1e39503646f9ee2ca6f34b5e61aeb203d8c39fba05aaafcb9051e173"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x9cdb79839f310f12b33c9fc8c9b9c91f0eb2a53f98ef6d9850da738"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x9db46d173b404864c9793e77970dee2e66e1893bde1b40effda4aa55"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb773a27962d873cdeb026d8bedd7feedb046945fff8d208bb6c849b6"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xd7f3ae959793a93a38c3066c7e84d33a2aa2363815d3d7724e99e21b"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xda0eb7d1e7fe69a19f038706771963b5972463e78b1d7499786afb0c"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xe7d64edf1ebab5b3534681df6a274b756ed6a527c1b87b1d1a852d3d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x94c40177daf8ec4146169b34ae0fa1b1bb058aad110fc0f8d9961fd8"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "pivot": 0,
+      "role": "heldout",
+      "roots_log": "three_r.roots.log",
+      "source_argument_sha256": "e9ec88aa3fa087dec686729b5f8a8f1617dcddb23b19fc46cabc291ee1bc6499",
+      "source_kummer": [
+        [
+          {
+            "a": [
+              "0xe1d136af8a1d140476637d4cadf3b98f27fbf2be30d4a59ad5a69225"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xbfe647edce4926134fc8ab80c0771ce0bb821d678528b003490c196f"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xaa82c7e6a2929a011722cea0e250cdacf14ad4da28a12b0a5e2320a2"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xdd68aea04408f1bfa0beb009a85197ff436ee15b436bd72f058352bf"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xc9f4edab26a3ea910e89567bf87a54243809aead6d0f512590b9aee7"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x956d0148efb544e510647b359be6412f4420cbf8b578f956773e14a5"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x59ea1364c2724fe00ad1344689c0e8950af271c22db0224f5c7d54f2"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x3c9ac99493b2e5872a58823a5e35df6b3b06277fbb556db03a80460b"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xfd2e6409706eb01b43005d7d9c233107b14f815ae7c1a3d0176aa5c5"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x6fac899831c803700b6302551e2382fe2ffabdae6815dc66e3b2a6ea"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x68d6feef53b0b65fb82663ea12e8a5ada162c1f3934f5ffda7e5e989"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x5df2711bd71d7c343a8dacc247c92e243ca9a4cd1af136a92840081c"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xb2cd2fbd77a7911aeff77ffc1296f520eae0f3306bc42d840c8ad24c"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xd70a4d3f5fcd47dd61923b8282c4c1c3654c0fc012da7ed3ffa166be"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xddc719ff9d72de6e08ae09cda10b3ab0e3ac1202dbb81d16a797f6c4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x7d7aba0034138c8ffad43f6ba9e5d3f7e1cfd55943ebe7d57d0c7d09"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x931476a2856b2ce4fb7a21151a9bf51d06454644fa97b827b71e9571"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x973317aa4b026013fd0313d33db6b4ff159b40ef7c6bf6b44e0e98ff"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xfd990f5ebe9cb15d74230d55e469ff9ed20c4d4e7216c30b640bd3cd"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf49325ab000903765a5442c59237289c5ea781b454ae87150129835"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x1b59f738ced0c0ba305b5a2b38a0ab5bb85fa45e6e8578ced5819246"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x31c67662f136761ac60e38578595a5d571b18ce088b86e4220ee4b4f"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x13c093cd908004f30fe52db3250c16f02421aa990bfd63b138171bca"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x384bb61507408e69d7e1e05494f4265a737383876db95eb7f0e4b9e3"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "system_sha256": "2e9547aa064e4eb5e762710f3be49a02c28d64d5d441e110fabefa1d2f0b0f6a"
+    },
+    {
+      "basis": "p_plus_three_r.basis.txt",
+      "equation_term_counts": [
+        15,
+        15,
+        15,
+        114,
+        165,
+        505,
+        503,
+        769,
+        769,
+        908,
+        55
+      ],
+      "groebner_log": "p_plus_three_r.gb.log",
+      "julia_script": "p_plus_three_r.jl",
+      "julia_script_sha256": "c5ea9b7db93b6edd24d1e226d4279c93045aac1da6d4ccde47accb02756a490f",
+      "name": "P_plus_three_R",
+      "normalized_good_image": [
+        [
+          {
+            "a": [
+              "0x1"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xefee22ae1342d2975326ef2a4b1641cf41880eb73ff7e7cef547c8e4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x81886fc1978a8769490348661a25a73b1024c2ca58505ec1aba95ed7"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x86472b78a0af90eab5b9ecea266a159c71b49042f6ec60587dbaa9fd"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xbda6db69c6f57349787936dd132dc4f97edb4dcaf0aea8fcb3ac531"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xac5eb0e4b76c047a72fd405ceac79a9789164181ee912e06bb8946d3"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x762125a8461acecc1e3afbdeed44a67fd129dbd136c55a9990609b01"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xd73e7edda5b2b5e6f854f1984d3e378c10e0def317b7861dd2652c66"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x1abb5f25e862d672a9b3670a06ed26dbcab4c736d54e2eb9a0ce0405"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xa3c1bda18f2c80a2f0e9bc9e633d38a8a14a3de0dc833f8e57bf6fad"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x5f5cc9b8f331df8b37110c58bfe7b2cf7cec6d7cf94922207ee02f18"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xe010b29613e8231cbb39bc1d649132726c87f48ed394c9015f571e39"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xffb8f71cc175cce0dc17c0c930712c345defed4249fc41c5b761c9d5"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x82e9ea8c4d3fb1ac245ded845d78784d9268e6a37f7fbadc56c23dc1"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x7b36c621ff3c02ad683476e890413e57bef72f8b4b5758fb88488446"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x5295189f1809115691d9e4cfd9eef47f0d7eb50c008fd9ce204d85d5"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x1f71fa4da21048431666a9f6a1473c2194781912d0ce5abe7c1a5735"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xc9c92541be68175ff01ce427bf3d42e4ab7a77b7aea0a99f888716d3"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x719c91f9ab6d63052923f29402f1eb6f103ed9d6b77b18b3003959e5"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x74c55bcc48f0c1d48470445624c2f969c275251b388abacdf3a43c96"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xd728ce504432acba08ecfb74720e4ec13c8b270409b1f6735ef7358e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x71f6401b3a955452fa71471d7f28751aa455ae8e6bee7af028995199"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "pivot": 0,
+      "role": "heldout",
+      "roots_log": "p_plus_three_r.roots.log",
+      "source_argument_sha256": "43b7d3f158fb98960013bb67f289d403a8334eb77151f25e4f7d1f8c4bd50073",
+      "source_kummer": [
+        [
+          {
+            "a": [
+              "0x9954b2190bbd9d21e8272f74a715128b4174bb0133565e3d794fd05a"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x59057a64a53da1b035f41a98c3dc25d271f35362f0640ab4c95568cc"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x3f6292a16079741af19345cd459ec4bc75b4288b83e7589e945d3b59"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x54e87beaef8b31d012ec52bbefc03676e385af104559edc20448a95d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xd4389c005081f50eb1bf19aa84ce7b4baead9d3467f9266714598286"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x685b04ce3eb2391d6a102609f168f0bc853d60d2c1efd9cccf68abb2"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x7aa7295b743c81d15ea1d7fa4ead23ac6be536f8d9b977233ff69d0a"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x3c2c6d21f6c995d672c32661e6517228842078036a66138883e66bd8"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xc2bfc69675d75b0a5e0b012720f1140070c1f0a21ebfbed875ca8d50"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xe44dc563d36d8a0167ecf22a28f32ba03f52f062a40638ea0c682c19"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xcca653f8827ec3aaefe99e5622bad3e99f67f26af522c3f0dd28beff"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x2720607b444f06748d06716680f6fab45333dee0b12b06d5051088bd"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xe613c2ea1dd2530ef7f8b95de1843fd5551a11aab2ec2751c5005aca"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf35ba5d5c2b48a9889fcf448aa6c10ff08f9424d18471942f631cd27"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x82082c123d01904deddcb9312faeed9e697272a0d48f6487e8c7abe4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xdcb496c70de3c58a7e4c4eb954efac3a0d63ad014d5325b820c7ac39"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xe5f1937b4150d62d45ff91e8a14471db8f18ff412ec1330849d2e24c"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x8775c184cd910129ae5a50916b4e44ea71d46f11e4811a8f33907852"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x94f433ea40fd3097f99b05c3a8ce8f21a9bc99e9a7c206c135c62e8d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x5d0bc5bc3f75a27ab7ca41ccd0429e614116a4827a8c6f3d66e09fd9"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x1f2bcc3e3c734a71cb0ab409e39038e59c7e227ac50a8a4d05ff7e5b"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x72d89cf29c823bd1c2c77c02038cb15fe5cf2bb440ebd701ee429f37"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xa435d2ef31cc35137890678cbbd67498db2a0e99030bbcd251167c6a"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xa8957f6f5beae39191c14138fd20ebaeda702f68c0c8e42e8d905f99"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "system_sha256": "212b586e0ecbfec8a8053cb22e9aee4ee0fe119157c3e2f5139aa7e97a6f9f90"
+    },
+    {
+      "basis": "q_plus_two_r.basis.txt",
+      "equation_term_counts": [
+        15,
+        15,
+        15,
+        114,
+        165,
+        505,
+        503,
+        769,
+        769,
+        908,
+        55
+      ],
+      "groebner_log": "q_plus_two_r.gb.log",
+      "julia_script": "q_plus_two_r.jl",
+      "julia_script_sha256": "ceffd77338640e086157beeb98397bf31ab0e40bdb486776eb5d041114390079",
+      "name": "Q_plus_two_R",
+      "normalized_good_image": [
+        [
+          {
+            "a": [
+              "0x1"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x845183e7a5618c46a5900d335e77bc5c62ec50d7a12221c37fec891e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x9923a802dd69a6661f7502b52f1a1a7689338d85e8451e8e7339b7f2"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xe44a2950209a9f18634c99af141afdcf0603512f80e3203a5682ad"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x8a85e34cf4377408540a48abef24630caeb004082a7ea20187fc10ff"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xc58aa307f6f4f15e27d81b5c6be9fe5fee176986f3ba74aa3bf0bf2d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xfbd0c01068f9f18f07997da31719435fc2ae81891f49a759c26d4797"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xd7989e3069fda611473f56987615215c080a6ac8afbb35f5d171fddc"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb3cbe81ca274ccb5e41be4d9ee0cf8754463ea1e14f14f3539ac7a47"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x908dfb79329e14ab3425369876531d446f1d1909d73c7d1eb0c8ca43"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x968dd8363350c8ba46c143f04993c4be92dc7da01afc71727094870f"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf6ff5107feee18072ae23c50b29425d8d077c36f61ab283399a2816f"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xc5ad7d85c4b874be6e255c4b37d1516b20024259a97c1d80f4b4430e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x1598a1bd16f859515e1bebd276a8efd37eccf469f54c6e18b662825d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x37c76cd2007de54c523da7c8f2daf02496113abf1af24dbc95f5d4bc"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x497d7b91d641d147ba7fdd5c277a73aa64e27e4ded336bb85d569383"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x92c300260973b278522fd8ba59033daa5b34aae306a9166a24f8c66e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x5c5655b17c74b6793e21b37d91d6762ecd50765edfba6956309e4501"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xab938396f2ea3965f7c69458b30d3ec48a1ffe831767e26816fead38"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x7ecd6f4aec2bf4c222d313386fcb0d0c1856c5bfa9b1c599c21bd653"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x77eefe86d0a0a431dd3e272439e71d7a6b656168f87367f26aa25550"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x1d8f014d971c160c6c742a970180d48f38664e8f29148c07bb3ade60"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "pivot": 0,
+      "role": "heldout",
+      "roots_log": "q_plus_two_r.roots.log",
+      "source_argument_sha256": "c9055f5249a20da11c903dd60b623ff86a97f903cb51285f41f5da122e2366f6",
+      "source_kummer": [
+        [
+          {
+            "a": [
+              "0x3ea04256a97e2aeb1dfeb9fd15fa8e869c7067a94c3efe97c81d6630"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x8b58e995453e51a4891936d37bd95dcbabf6461ccf0c7aa0c83103cf"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x24d798a7497318c7c9a3bdffdd489e8cd87bccc558c69a737066fda6"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xb5597350f84a9d6b47e5c85546cf0fc8cea30268604d8210bb8d3a8a"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x4ea9987a0d948d6940c1221e95a2b207c78acc21c3ed1d99c9b99b6f"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x233cb5189a30bfcabace401c17ba14b8b1bb1906d0df193c7ca8759e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x5e3f7cc403250c4459962ac873da440d9dba316ad8bfbb4aa0cfa61a"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x9da93ea5420a23d379145d345564b36e3392d8dc2aaca5115cd284ea"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x781fd48769846edceecf2e72a524d5e5e095f26973e45662063ca5e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x95062988986866af3dfc94d69105429a7f09dbf7fa694bb6871146a3"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x94b5eea6b37c7de9c1cac6c895c7aea9f6bf97a6140bf8828867861"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xb5825a401465b1f5c97e1c277433429d323b31cf6bb2ffe503877954"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x4babb2902ddd6715b3ee9a7f1491e8b94353a64a5010b312cc2ca3da"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xc565f61745b7a7462dc3942dc5a529ee789844a43516f3c68db3b284"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xe109146c47ec79348b24d63e32e98673cad5441a02d7c31c15794355"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x22f742edb014ce7c211dc15435c8a17c548fa676f46f38afc4d22431"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x77b231c0c4f2f043ffc761eed4468887bebd67ad3808def897452438"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x6d17c71cc3c2fee2d5917bf80694a8a22595ed7ff52e16f3551a5e13"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x57622b7ddd3d1b55568eaac87a886f340b105dc391aec4bc976d43d5"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xcf4970c5205640d08541d9e4cbdb42efff86ce6967e3e7844bf2138d"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xbc8178e5c21ae54e4bcf499b852ed41b2b23fe100a3e48d92a9f5d7a"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x469e7c5281682f4dcd99176ee384ff1206b2337957ea5305691542a2"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x4716b51d602f31b4675a3c85a43dd85d34712fc4eb658fdbc0d0dc64"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x1939b1d0edd26517528571e92d199dee6a894d09cd80e3c169a91dbd"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "system_sha256": "3707684f26e26b9ef45f08dbac2b1bbf3b91da6d16eaae393f921a72c5beb452"
+    },
+    {
+      "basis": "two_p_plus_two_q_plus_r.basis.txt",
+      "equation_term_counts": [
+        15,
+        15,
+        15,
+        114,
+        165,
+        505,
+        503,
+        769,
+        769,
+        908,
+        55
+      ],
+      "groebner_log": "two_p_plus_two_q_plus_r.gb.log",
+      "julia_script": "two_p_plus_two_q_plus_r.jl",
+      "julia_script_sha256": "265b18877c6871a7011234c9c650ffe8245ea9e66f5d225d5eb0b8ab25b0efb6",
+      "name": "two_P_plus_two_Q_plus_R",
+      "normalized_good_image": [
+        [
+          {
+            "a": [
+              "0x1"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x0"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x1546c1dc55def6112782a165710e17ea0da1b4e8848a2e3290e21fb4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x4e42cbb31f2f84d61d90bba62a1f1a869fd8140dc5a99afcd4ee543e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf0d539d183d7006c2b6782d65ef8938b851f3f13a8cb29d620918355"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xa5bddb9d17176c665e42b843eff358a47c99c579c493ad5651357c37"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xa7b646f96c780f36145be795a8c5a7f176538eb3ee5b2f64b3c14fc1"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf4aa4e7979d11ad6b4af3beb0b58e124c7e02686b2e2b4475d70baeb"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xa7e4bd13d7f6ee5a8061d8d64b825c2f35d9a973ef6476a23b7ada38"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x976bb35676f14e01719552728279a9d073d7e6f82e56666894ff2a5b"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x634418bfa40b01bf1ef31682cd1a66a5859823943b4624de2b5f7ff4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x4f0466d2259f101dd86578a9114a6aa02ace907aa7a7bdd929ab2cb9"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x8b48d4e8322ee22eaae2199f547da55f4452306b7cb9f54c0aa8e59f"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xed005213364a3ac3f36c4dff692970d47cc6cec44a9a7c232dc13226"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x50884cda3076ffd089132127620d5e222d502daa5e605150da34063a"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x1f0eefc3af5c3c7c55f67d539bcd2416e166796755891d6983a255fb"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x6b129d3bd932af459196570b9a1d9344b27e20f8b578dc7621ac8ef7"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x21bad54722e0593de9a4f664b6654595fa33f4e65c8cd29f4d0e681"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x23b3b631e5de4caa74b20995466682ae8b5499e29d4ee0fa1064ddbc"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x4e73841f6430a6bf31ae4a9fd16bdbfb02a443a1e53031cbb6b1deae"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x2526ce47f4977a163fb6bdbd5ee6e616e78071b2353ff04866152c02"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xc2b09e2f8c4f6a714de8639804add42db70a36e4565ffbc3a3eb2d82"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xda0b662d51ba84bb590492dd5f60a502ce5c16dd494353d9f82d9bfd"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "pivot": 0,
+      "role": "heldout",
+      "roots_log": "two_p_plus_two_q_plus_r.roots.log",
+      "source_argument_sha256": "24b6c4aee6c0f19bf3e1cbdf79e4f13a498ae71affa1a2cac422e300d9330aa3",
+      "source_kummer": [
+        [
+          {
+            "a": [
+              "0xc95ea730f84536e3a32901992427cef07e7a468c55bef0af03e563ac"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf67979494e96e798050920407d297e8c4cfb44f29342240b38e69c59"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf2f30d51357ab191a1c7db15eb238f5d30c97bd194780431dfd2e24c"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x5cadf7dea5ff04d42311d4ed6d1b0b57f54481c050e36708c8e125d4"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x42a9ff3504a567f1ec74564614d347c51bf85c20698d7bb047efc9c7"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x797edafbd20278385052a736a10f43a97c901dc42dcb8d0f86124138"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xbc765200a5c2b31d6fde4dee713518d2b992bb58238b3f40955383a9"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xaf1aa69d5921ae7414adace85d30c384e55c80bea9d1081d3fbd1483"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x3251e78c885e616c84b1c995fbb0ea9c2f466ba1c1e6ffc707271e40"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xcbc9bec6f2fdc8fb617a5dae46d436e4f33c8b4d229cf1c47fd22fb8"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x5c31776c356eef221445ba8ec8041272d711ec0267b6c78fe3995c42"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xa03e1d8d56a3a3ac8f12cfaf7c5f85294cda2b31d61ef0b9e5664e8e"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x2d5e08422a31faa64064100a3bff3e38a5b4c24ab7d5bb82c05b9dcd"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x2f5ffa5129fc603b152623bc26ba03a13b9e8083838aa00c9df30142"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x10bd3b11f6abcb59a6e449f57e2893396d75494dea41db8da30930d9"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x638f8fed2a6ab665917bdf35937d444589fa35cc612e2ed2a295d7da"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x7eb2ab047e1ca355420209136bdb99bbd0da18a278fce9b533d45d0c"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xf0db2cd015c3dbb2bfb6ee9a6dc65c2fd84d665b797d97ef2ff2c580"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0xd3d09b2d10a9b116d24a7fc3b008821e8df320fd8d2c1c5f1bbce6a6"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xc0198f1f6489a4db5512d141fe7f17640e1d71600356aa682ca7c877"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x4527916cf174f72586d7fa6e9f79af225f24459759d67af0c0538171"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ],
+        [
+          {
+            "a": [
+              "0x1658e70a466920dc0d3cd86286ecc8d83a4f05c9e60684358fac029b"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0xed98c9947bea586db8460c55bbeeac2f8591a72cc3675b2f630390ad"
+            ],
+            "b": [
+              "0x0"
+            ]
+          },
+          {
+            "a": [
+              "0x450def971764e88535a0fffbff7ae498a98a244ab192ad783791d60a"
+            ],
+            "b": [
+              "0x0"
+            ]
+          }
+        ]
+      ],
+      "system_sha256": "03418e6b825cf2cda938e33d5b9739cbf328727e5f2dfdec38819fdda3a87a6b"
+    }
+  ],
+  "training_names": [
+    "P",
+    "Q",
+    "P_plus_Q",
+    "two_P",
+    "R",
+    "P_plus_R",
+    "Q_plus_R",
+    "two_R",
+    "P_plus_Q_plus_R",
+    "two_Q",
+    "P_plus_two_Q",
+    "two_P_plus_Q",
+    "three_P",
+    "three_Q",
+    "four_P"
+  ]
+}
