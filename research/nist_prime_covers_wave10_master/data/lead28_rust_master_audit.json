@@ -1,0 +1,9 @@
+{
+  "status": "ALL_10_RUST_MODULES_PASS",
+  "elapsed_sec": 0.005,
+  "test_curve_p": 1439,
+  "test_curve_n": 1423,
+  "arms_verified": 4,
+  "censuses_verified": 3,
+  "k_union_ranks": [25, 50, 72]
+}

@@ -1,0 +1,59 @@
+{
+  "campaign": "NIST Prime Curves Isogenies, Covers, Modular Towers & Pure-IC Audit (10 Waves / 30 Leads)",
+  "verified_utc": "2026-12-25T14:19:36Z",
+  "waves_completed": 10,
+  "leads_completed": 30,
+  "rust_modules": 10,
+  "rust_master_audit": {
+    "status": "ALL_10_RUST_MODULES_PASS",
+    "elapsed_sec": 0.005,
+    "test_curve_p": 1439,
+    "test_curve_n": 1423,
+    "arms_verified": 4,
+    "censuses_verified": 3,
+    "k_union_ranks": [
+      25,
+      50,
+      72
+    ]
+  },
+  "pr_index": {
+    "Waves 1-5 (Leads 1-15)": "https://github.com/aburan28/cryptanalysis/pull/3",
+    "Wave 6 (Leads 16-18)": "https://github.com/aburan28/cryptanalysis/pull/7",
+    "Wave 7 (Leads 19-21)": "https://github.com/aburan28/cryptanalysis/pull/9",
+    "Wave 8 (Leads 22-24)": "https://github.com/aburan28/cryptanalysis/pull/10",
+    "Wave 9 (Leads 25-27)": "https://github.com/aburan28/cryptanalysis/pull/11"
+  },
+  "artifact_count": 28,
+  "artifact_sha256": {
+    "data/lead10_rust_scaling_bench.json": "6314e9ddfe8a4fd9764701ce173de3c2ac132e0c3d9450ec7bb946622a702419",
+    "data/lead11_twist_factordb.json": "5f586eff4d50917d4bd734ffb49ec67c775ee347b62c6be87988a6590daf4e16",
+    "data/lead12_psi78.json": "4a12a17c1dc86f7e006f8c4282635aae50857c353e8cad3445fe3867a7f3d40b",
+    "data/lead13_14_rust_wave5.json": "d575e9ed3a1f453223f1782808fb7d6e0f429b867646019aac784d4e07fd4caf",
+    "data/lead15_gl2_phi11_13.json": "be12826f8fc2b592e4434318b67d4dc164b00fb665ccd7e09a7d7ef8977b2296",
+    "data/lead16_bielliptic_rust.json": "d4634636e360cc17daf6abebbd1192d26992f91ad8263045d046b3c382d5df68",
+    "data/lead17_gl2_phi17_19.json": "5a16f52bcde91ce5b1cb87b08a59c1a66f58f8619702a35e972d83d08529631d",
+    "data/lead18_p521_fp2_3iso.json": "e16ba10ed954bfad8777cf23414b3e4292d04232f4072e633308d48dc997e5d7",
+    "data/lead19_dp_rho_rust.json": "22a79cfcb36c7291d390ae4960c340809d3072a8fe5349195f71295bcdcad349",
+    "data/lead1_covers_44_55.json": "72f806f4c4c9fb390cc53ef33135d54c86e9da4f8dbd3acd66627c44eddfe71f",
+    "data/lead20_tower16.json": "4bc1aa5df864a8392f045a132c9c6a9c0e99174c79337496c3708cde6d4d737c",
+    "data/lead21_deg4_census.json": "a4be24f61b831d62801b9afa09d1c831c408f2357965a86dd9959a5ee874960a",
+    "data/lead22_semaev_m3_rust.json": "ef772a0d95d8b4cc84593ff810ffb74c83802eb89f31385c642c5ecd35bff1ed",
+    "data/lead23_pm1_factordb.json": "77eba9f8ea83a50bfe7f159d979e4f1cfb69b0493bd9c86a4351c3d404010d60",
+    "data/lead24_padic3.json": "187613da5795d10519c89a22d1737fbe4edd411af5a9ec3768d926e91c8b38e0",
+    "data/lead25_k_cover_union_rust.json": "552602bd7f8b8d61927b4eeb0f0abd996dabe90e54948c51f417617506001292",
+    "data/lead26_27_mov_cyc.json": "969600070b6d7b7c9cabd221f24dac97e1b6e5554f25a277ea44392cc448e96c",
+    "data/lead28_rust_master_audit.json": "c5c6181e161fc09d99b5e491ea2a920e8c2ff77228116a7ac82beba9d30cf283",
+    "data/lead2_factordb.json": "3748eeeccf8095471295b21b0e929535b542fbd3c0069902151124b256b4a1e3",
+    "data/lead2_towers.json": "5d76c52890cbec9feae91bce582d2aab273d6370421ebc2286a0da618091b283",
+    "data/lead3_pure_ic_cover_bench.json": "0372f87deea366b72f0bea1b9f70dafba246343c17ff23d4d77dd756f2ae835a",
+    "data/lead4_5_richelot_towers.json": "4b49f94e58dfffe94a46c2292deac3937c47259449773c2d07db9ba676de11ce",
+    "data/lead6_bench_deg4_covers.json": "0013debe91f39660dc298103aa72020fefa84c76430de07b77508d7d034f33ca",
+    "data/lead6_deg4_cover_bench.json": "b749c37c8bcb7e1575a026eded2a530712ebc0ebbf3a51fcade7f6fa3cecb796",
+    "data/lead7_velu_chains.json": "23e47feadced1c93dbc30887fc155e2cfce14974178133236d8f783b869c8422",
+    "data/lead8_lpoly_cert.json": "1ec555b2b29d4fdb745ccf6c0a17fd2af0dee193d080d3f9c8c4a7068aedceb2",
+    "data/lead9_genus3_cyclic_audit.json": "d6079125e3414d459be9a3f672c1f3dedebdd49cee86f182c7d6f7724a899e86",
+    "data/verification_certificate.json": "46bbb9bbf34173e8f7c790cfe2d296bd72fdf56dfd5fd261a05ac1af843b3b67"
+  },
+  "status": "ALL_10_WAVES_PASS"
+}
