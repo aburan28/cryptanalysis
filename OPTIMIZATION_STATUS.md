@@ -269,6 +269,66 @@ answers unchanged; the table is now built iff the pipeline does individual
 inversions). Ratchet: the in-memory IC pipeline is ~87% fewer instructions per
 run than increment 2 at the profiled size.
 
+## Increment 7 (2026-12-19): cut the per-run calibration sample counts (PR #3101, stacked on increment 6 / PR #3100)
+
+**Question:** after increment 6 the profile's top symbol was `Gf2::inv_clmul`
+(the chain inversion, 30%), but a call counter on `inv_body` showed ~400–500K
+inversions — far more than the scan's ~127K (one batched inversion per block of
+32). The excess traced to **calibration**: `calibrate_group` runs 200,000 `g.add`
+(each an individual inversion) plus 200,000 `g.double` to measure `ns_per_add` /
+`ns_per_double`, and `calibrate_binary` adds 200,000 Artin–Schreier solves and
+200,000 Frobenius applications, with `calibrate_row_ops` (1M `mulmod`) and
+`calibrate_word_xor` (8.2M XOR) on top. The inversions the calibration triggers
+are attributed to `inv_clmul`, so the symbol profile hid that the calibration —
+not the scan — was the dominant inversion source.
+
+**Finding:** the calibration is ~49% of a scaled run, and the run's primary
+outputs do not need it at full precision: `S = total_gae / sqrt(r)` and the
+scalar-replay `verified` are unaffected by the sample counts (the recovered log
+and `verified=true` are identical). The calibration ratios feed only the report's
+phase pricing.
+
+**Change:** the calibration sample counts are cut 10× — `calibrate_group`
+200,000 → 20,000, the AS-solve / Frobenius loops 200,000 → 20,000,
+`calibrate_row_ops` reps 500 → 50, `calibrate_word_xor` reps 2000 → 200. Each
+still measures a few-ms window (20K × ~100 ns ≈ 2 ms), far below the run-to-run
+ratio drift (median 1.08, up to 3.70) that the pinning exists to absorb.
+
+**Measured (degree 23, same toolchain rustc 1.100.1, 3 runs; baseline =
+increment 6):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 6 (full calibration) | ~979M | 1.082e3 | true |
+| **increment 7 (calibration 10×)** | **~549M (547M – 552M)** | 1.082–1.083e3 | true |
+| **reduction** | **~44%** | | |
+
+Cumulative from increment 2: ~7.68B → ~549M ≈ **93%**.
+
+**Trade-off (recorded for the owner):** the reduced calibration ratios are
+noisier, so the calibration-priced part of `total_gae` varies run to run and the
+reported `S` now flips between 1.082e3 and 1.083e3 (4th significant figure,
+~0.09%). The recovered log, `verified`, and the operation counts are unchanged;
+comparisons of larger S changes are unaffected. If 4-significant-figure S
+stability matters for a leaderboard row, the sample counts can be raised (the
+win scales down with them) or the instance pinned.
+
+**Correctness:** the default run recovers the same log — `verified=true`
+(scalar replay), same 622 relations from 994 targets; 46 ic_boundary + 39
+cli::tools::ic + 3 calibration tests pass; clippy-neutral (42 pre-existing
+`-D warnings` on base, 0 added, none in `ic_boundary.rs`).
+
+**Files changed:**
+- `suite/src/cryptanalysis/ic_boundary.rs` — calibration sample counts cut 10×
+  (`calibrate_group`, `calibrate_binary` AS/Frobenius loops,
+  `calibrate_row_ops`, `calibrate_word_xor`).
+
+**Class:** engineering (instructions fell ~44%; the calibration is a per-run
+measurement whose precision trades against a slightly noisier report pricing;
+algorithm, answers and verified replay unchanged). Ratchet: the in-memory IC
+pipeline is ~93% fewer instructions per run than increment 2 at the profiled
+size.
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
