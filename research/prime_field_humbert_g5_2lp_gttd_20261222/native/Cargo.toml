@@ -1,0 +1,6 @@
+[package]
+name = "humbert_g5_2lp_gttd"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

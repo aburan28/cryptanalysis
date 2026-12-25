@@ -1,0 +1,103 @@
+# curve125 wide-rho solve on the wrx90 worker.
+#
+# The wrx90 self-hosted runners (org-level, ~/actions-runner/*, 1 CPU / 8 GB
+# slice cap) build the committed branch and run the wide two-limb GPU rho on
+# the local Blackwell GPUs.  Self-hosted jobs are exempt from the Actions
+# billing budget that blocks the GitHub-hosted gates.
+#
+# This job is the CI-visible smoke solve: a capped walk with a small launch
+# geometry so its host memory stays far below the runner slice's 8 GB cap.
+# The durable full run (no --max-ops, checkpointed every hour, running until
+# a collision is found) is launched outside the runner cgroup instead:
+#
+#   exp compute --durable --name curve125-wrx90-d0 --workdir ~ \
+#     --log ~/curve125-runs/d0.log -- \
+#     ~/curve125-runs/ca wide gpu-rho --group ec \
+#       --p 0x1ffffffffffffffffffffffffffffff7 \
+#       --a 0x15555555555555555555555341571e0f \
+#       --b 0x0f684bda12f684bda1308f79f3c0fd9b \
+#       --order 0x07fffffffffffffff86372349fbba0eb \
+#       --g 0x15555555555555555555555555562a79,0x0b976324a6df18ef4c6bca2f90249a7e \
+#       --h 0x1419a442bac286d44546ce4d1f9dde63,0x0b6d4720701f57fb2195f9915db5d7e8 \
+#       --backend cuda --device 0 --seed 34945012 \
+#       --checkpoint ~/curve125-runs/d0.ckpt --checkpoint-secs 3600
+#
+# (device 1 = the RTX PRO 4500; the target Q is the round-34945012 fixture
+# in challenges/ecc/curves/curve125.json; a fresh daily Q comes from
+# https://ecdlp.live/api/curve/curve125 — past-round submittability is an
+# open owner question.)
+name: curve125 wrx90 solve
+on:
+  workflow_dispatch:
+    inputs:
+      max_ops:
+        description: "walk-step cap (smoke default 2^28; 0 would need the durable pattern)"
+        default: "268435456"
+      seed:
+        description: "rho seed (part of the checkpoint identity)"
+        default: "42"
+      device:
+        description: "CUDA device index on wrx90 (0 = RTX PRO 6000, 1 = RTX PRO 4500)"
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  solve:
+    runs-on: wrx90
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: build ca (cached per commit)
+        run: |
+          set -eu
+          ROOT="$HOME/curve125-wrx90"
+          STAMP="$ROOT/$(git rev-parse HEAD).stamp"
+          mkdir -p "$ROOT"
+          if [ ! -x "$ROOT/build/ca" ] || [ ! -f "$STAMP" ]; then
+            export PATH=/usr/local/cuda-13.5/bin:$PATH
+            command -v nvcc >/dev/null || { echo "no nvcc on wrx90"; exit 1; }
+            cmake -B "$ROOT/build" -DCA_CUDA=ON -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_CUDA_COMPILER=/usr/local/cuda-13.5/bin/nvcc . \
+              >"$ROOT/cmake.log" 2>&1 || { tail -20 "$ROOT/cmake.log"; exit 1; }
+            cmake --build "$ROOT/build" --target ca -j 2 \
+              >"$ROOT/build.log" 2>&1 || { tail -30 "$ROOT/build.log"; exit 1; }
+            touch "$STAMP"
+          fi
+          "$ROOT/build/ca" --version 2>/dev/null || true
+          echo "binary: $ROOT/build/ca @ $(git rev-parse HEAD)"
+
+      - name: capped curve125 solve (small geometry, fits the 8 GB slice)
+        run: |
+          set -eu
+          # Round-34945012 target from challenges/ecc/curves/curve125.json.
+          "$HOME/curve125-wrx90/build/ca" wide gpu-rho \
+            --group ec \
+            --p 0x1ffffffffffffffffffffffffffffff7 \
+            --a 0x15555555555555555555555341571e0f \
+            --b 0x0f684bda12f684bda1308f79f3c0fd9b \
+            --order 0x07fffffffffffffff86372349fbba0eb \
+            --g 0x15555555555555555555555555562a79,0x0b976324a6df18ef4c6bca2f90249a7e \
+            --h 0x1419a442bac286d44546ce4d1f9dde63,0x0b6d4720701f57fb2195f9915db5d7e8 \
+            --backend cuda --device "${{ inputs.device }}" \
+            --blocks 8 --tpb 128 \
+            --seed "${{ inputs.seed }}" --max-ops "${{ inputs.max_ops }}" \
+            | tee "$HOME/curve125-wrx90/last-solve.json"
+          test -s "$HOME/curve125-wrx90/last-solve.json"
+
+      - name: collect result
+        if: always()
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/result"
+          cp "$HOME/curve125-wrx90/last-solve.json" "$GITHUB_WORKSPACE/result/" 2>/dev/null || true
+          cp "$HOME/curve125-wrx90/build.log" "$GITHUB_WORKSPACE/result/" 2>/dev/null || true
+
+      - name: upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: curve125-wrx90-solve
+          path: result/
+          if-no-files-found: ignore

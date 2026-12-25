@@ -1,0 +1,317 @@
+{
+  "coarse_partitions": {
+    "16": {
+      "hidden_kummer_interval": {
+        "bucket_fraction_of_group": 0.0893854748603352,
+        "bucket_sizes": {
+          "maximum": 12,
+          "median": 12,
+          "minimum": 10
+        },
+        "buckets": 16,
+        "forward_output_support": {
+          "maximum": 5,
+          "median": 4,
+          "minimum": 2
+        },
+        "relation_density": 0.238525390625,
+        "relation_triples": 977,
+        "reverse_input_pair_degree": {
+          "maximum": 70,
+          "maximum_over_buckets": 4.375,
+          "median": 62,
+          "minimum": 46
+        }
+      },
+      "hidden_scalar_interval": {
+        "bucket_fraction_of_group": 0.0893854748603352,
+        "bucket_sizes": {
+          "maximum": 12,
+          "median": 11,
+          "minimum": 11
+        },
+        "buckets": 16,
+        "forward_output_support": {
+          "maximum": 2,
+          "median": 2,
+          "minimum": 2
+        },
+        "relation_density": 0.125,
+        "relation_triples": 512,
+        "reverse_input_pair_degree": {
+          "maximum": 32,
+          "maximum_over_buckets": 2.0,
+          "median": 32,
+          "minimum": 32
+        }
+      },
+      "matched_random_balanced": {
+        "bucket_fraction_of_group": 0.0893854748603352,
+        "bucket_sizes": {
+          "maximum": 12,
+          "median": 11,
+          "minimum": 11
+        },
+        "buckets": 16,
+        "forward_output_support": {
+          "maximum": 16,
+          "median": 16,
+          "minimum": 15
+        },
+        "relation_density": 0.999267578125,
+        "relation_triples": 4093,
+        "reverse_input_pair_degree": {
+          "maximum": 256,
+          "maximum_over_buckets": 16.0,
+          "median": 256,
+          "minimum": 255
+        }
+      },
+      "mumford_u0": {
+        "bucket_fraction_of_group": 0.0893854748603352,
+        "bucket_sizes": {
+          "maximum": 24,
+          "median": 10,
+          "minimum": 4
+        },
+        "buckets": 16,
+        "forward_output_support": {
+          "maximum": 16,
+          "median": 14,
+          "minimum": 4
+        },
+        "relation_density": 0.8427734375,
+        "relation_triples": 3452,
+        "reverse_input_pair_degree": {
+          "maximum": 250,
+          "maximum_over_buckets": 15.625,
+          "median": 229,
+          "minimum": 156
+        }
+      },
+      "mumford_u1": {
+        "bucket_fraction_of_group": 0.0893854748603352,
+        "bucket_sizes": {
+          "maximum": 16,
+          "median": 11,
+          "minimum": 6
+        },
+        "buckets": 16,
+        "forward_output_support": {
+          "maximum": 16,
+          "median": 15,
+          "minimum": 5
+        },
+        "relation_density": 0.923095703125,
+        "relation_triples": 3781,
+        "reverse_input_pair_degree": {
+          "maximum": 253,
+          "maximum_over_buckets": 15.8125,
+          "median": 240,
+          "minimum": 199
+        }
+      },
+      "mumford_u_linear": {
+        "bucket_fraction_of_group": 0.0893854748603352,
+        "bucket_sizes": {
+          "maximum": 16,
+          "median": 12,
+          "minimum": 4
+        },
+        "buckets": 16,
+        "forward_output_support": {
+          "maximum": 16,
+          "median": 15,
+          "minimum": 5
+        },
+        "relation_density": 0.9111328125,
+        "relation_triples": 3732,
+        "reverse_input_pair_degree": {
+          "maximum": 254,
+          "maximum_over_buckets": 15.875,
+          "median": 241,
+          "minimum": 183
+        }
+      }
+    },
+    "8": {
+      "hidden_kummer_interval": {
+        "bucket_fraction_of_group": 0.0446927374301676,
+        "bucket_sizes": {
+          "maximum": 24,
+          "median": 22,
+          "minimum": 22
+        },
+        "buckets": 8,
+        "forward_output_support": {
+          "maximum": 5,
+          "median": 3,
+          "minimum": 2
+        },
+        "relation_density": 0.419921875,
+        "relation_triples": 215,
+        "reverse_input_pair_degree": {
+          "maximum": 30,
+          "maximum_over_buckets": 3.75,
+          "median": 28,
+          "minimum": 22
+        }
+      },
+      "hidden_scalar_interval": {
+        "bucket_fraction_of_group": 0.0446927374301676,
+        "bucket_sizes": {
+          "maximum": 23,
+          "median": 22,
+          "minimum": 22
+        },
+        "buckets": 8,
+        "forward_output_support": {
+          "maximum": 2,
+          "median": 2,
+          "minimum": 2
+        },
+        "relation_density": 0.25,
+        "relation_triples": 128,
+        "reverse_input_pair_degree": {
+          "maximum": 16,
+          "maximum_over_buckets": 2.0,
+          "median": 16,
+          "minimum": 16
+        }
+      },
+      "matched_random_balanced": {
+        "bucket_fraction_of_group": 0.0446927374301676,
+        "bucket_sizes": {
+          "maximum": 23,
+          "median": 22,
+          "minimum": 22
+        },
+        "buckets": 8,
+        "forward_output_support": {
+          "maximum": 8,
+          "median": 8,
+          "minimum": 8
+        },
+        "relation_density": 1.0,
+        "relation_triples": 512,
+        "reverse_input_pair_degree": {
+          "maximum": 64,
+          "maximum_over_buckets": 8.0,
+          "median": 64,
+          "minimum": 64
+        }
+      },
+      "mumford_u0": {
+        "bucket_fraction_of_group": 0.0446927374301676,
+        "bucket_sizes": {
+          "maximum": 34,
+          "median": 25,
+          "minimum": 10
+        },
+        "buckets": 8,
+        "forward_output_support": {
+          "maximum": 8,
+          "median": 8,
+          "minimum": 6
+        },
+        "relation_density": 0.98828125,
+        "relation_triples": 506,
+        "reverse_input_pair_degree": {
+          "maximum": 64,
+          "maximum_over_buckets": 8.0,
+          "median": 64,
+          "minimum": 60
+        }
+      },
+      "mumford_u1": {
+        "bucket_fraction_of_group": 0.0446927374301676,
+        "bucket_sizes": {
+          "maximum": 30,
+          "median": 22,
+          "minimum": 16
+        },
+        "buckets": 8,
+        "forward_output_support": {
+          "maximum": 8,
+          "median": 8,
+          "minimum": 8
+        },
+        "relation_density": 1.0,
+        "relation_triples": 512,
+        "reverse_input_pair_degree": {
+          "maximum": 64,
+          "maximum_over_buckets": 8.0,
+          "median": 64,
+          "minimum": 64
+        }
+      },
+      "mumford_u_linear": {
+        "bucket_fraction_of_group": 0.0446927374301676,
+        "bucket_sizes": {
+          "maximum": 26,
+          "median": 24,
+          "minimum": 18
+        },
+        "buckets": 8,
+        "forward_output_support": {
+          "maximum": 8,
+          "median": 8,
+          "minimum": 8
+        },
+        "relation_density": 1.0,
+        "relation_triples": 512,
+        "reverse_input_pair_degree": {
+          "maximum": 64,
+          "maximum_over_buckets": 8.0,
+          "median": 64,
+          "minimum": 64
+        }
+      }
+    }
+  },
+  "exact_kummer_orbit": {
+    "bucket_fraction_of_group": 0.5027932960893855,
+    "bucket_sizes": {
+      "maximum": 2,
+      "median": 2,
+      "minimum": 1
+    },
+    "buckets": 90,
+    "forward_output_support": {
+      "maximum": 2,
+      "median": 2,
+      "minimum": 1
+    },
+    "relation_density": 0.02197668038408779,
+    "relation_triples": 16021,
+    "reverse_input_pair_degree": {
+      "maximum": 179,
+      "maximum_over_buckets": 1.988888888888889,
+      "median": 179,
+      "minimum": 90
+    }
+  },
+  "group": {
+    "field_prime": 31,
+    "generator": {
+      "u": [
+        0,
+        1
+      ],
+      "v": [
+        2
+      ]
+    },
+    "jacobian_order": 1253,
+    "subgroup_order": 179
+  },
+  "question": "Does the two-valued Kummer law retain low forward and reverse incidence after a balanced computable coarsening?",
+  "schema": "prime-field-kummer-incidence-control/v1",
+  "scope": [
+    "The exact Kummer label is the scalar orbit {s,-s}; it models the computable J/{plus-or-minus 1} quotient but uses scalar indices in this census.",
+    "Scalar and Kummer interval labels are oracle positive controls and are not DLP-computable.",
+    "Mumford u is negation-invariant and therefore a computable coarse Kummer label.",
+    "A useful Wagner layer additionally needs a nested construction and indexing algorithm; this control tests only its finite incidence prerequisites.",
+    "No wall time is measured and no performance claim is made."
+  ]
+}
