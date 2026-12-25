@@ -1,0 +1,58 @@
+{
+  "branch": "codex/prime-m6-lowbit-strata-20261221",
+  "closed_utc": "2026-12-21T18:17:23+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/Users/adamburan/.codex/worktrees/prime-m6-lowbit/screen-initial"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T18:16:32+00:00",
+      "wall_s": 0.977
+    }
+  ],
+  "commit": "2ea3448eb673ba2dcf3335edbeb38bedc1e8f896",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T18:15:15+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T1815Z-prime-m6-lowbit-initial",
+  "metrics": [],
+  "problem": "prime-field-m6-lowbit-strata",
+  "raw": [
+    {
+      "bytes": 2264,
+      "path": "experiments/prime-m6-lowbit-strata-20261221/raw-initial.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/42/42a8c20822959f43396e036d44350d3a838a693f27bffda9eaf5ea770fdfcbca",
+      "sha256": "42a8c20822959f43396e036d44350d3a838a693f27bffda9eaf5ea770fdfcbca",
+      "uploaded": false
+    },
+    {
+      "bytes": 2264,
+      "path": "experiments/prime-m6-lowbit-strata-20261221/bench-initial.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/42/42a8c20822959f43396e036d44350d3a838a693f27bffda9eaf5ea770fdfcbca",
+      "sha256": "42a8c20822959f43396e036d44350d3a838a693f27bffda9eaf5ea770fdfcbca",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "experiments/prime-m6-lowbit-strata-20261221/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-lowbit-initial",
+  "status": "invalid",
+  "summary": "Initial shuffled control admitted infinity; preserved, superseded by finite-control repeat",
+  "validation": null
+}

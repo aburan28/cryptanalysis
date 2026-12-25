@@ -1,0 +1,91 @@
+{
+  "track": "Prime-field IC arity/oracle-order threshold theorem — Lean 4.35.0 formalisation audit",
+  "rq": "RQ-ECDLP-361f3a",
+  "task": "TASK-20261024-9fbb0f",
+  "source_note": "crypto:research/notes/ecdlp-general/RESEARCH_ALGEBRAIC_IC_LOWER_BOUND.md (2026-10-31; lead L1 of RESEARCH_PRIME_FIELD_LEADS_20261031.md), §4 Theorem 2 + consequence and §5 'The quantitative bar on the solving-degree slope'",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb",
+  "crypto_lean_rev": "be57476e7fe31f6fc017f12cda24423421a7787c",
+  "crypto_lean_pr": "https://github.com/aburan28/crypto-lean/pull/52 (merged 74f8e91395ec7dddc457f858b7aca9b34fe1a7a4)",
+  "mathlib_rev": "cfc55fc58714a59dc06e6e79edc6d1d95140d3c2",
+  "source_file": "crypto-lean:CryptoLean/OpenProblems/PrimeFieldICThreshold.lean",
+  "source_lines": 390,
+  "source_sha256": "1ac9ca6db19b14a7440eff6ca8d1903c76eb293e7a6104b53331bd566d9622d5",
+  "olean_sha256": "9765c2cf879602c009afa7bed91d3b6ebe0d4b02d0d0121417a0b4cdffc12486",
+  "main_theorems": 2,
+  "supporting_lemmas_audited": 17,
+  "trivial_lemmas_not_audited": 5,
+  "sorryAx_count": 0,
+  "custom_axiom_count": 0,
+  "foundations_used": ["propext", "Classical.choice", "Quot.sound"],
+  "lake_build": {
+    "command": "lake build CryptoLean",
+    "exit_code": 0,
+    "jobs": 9199,
+    "note": "full CryptoLean lib (glob CryptoLean.*), Lean 4.35.0 pinned toolchain"
+  },
+  "leanchecker": {
+    "non_fresh_command": "lake env leanchecker CryptoLean.OpenProblems.PrimeFieldICThreshold",
+    "non_fresh_exit_code": 0,
+    "fresh_command": "lake env leanchecker --fresh CryptoLean.OpenProblems.PrimeFieldICThreshold",
+    "fresh_exit_code": 0,
+    "fresh_kernel_replay_verified": true,
+    "fresh_note": "fresh replay re-checks the whole Mathlib dependency chain from source; it completed with exit 0 (runtime between 300 s and 1500 s on this host)"
+  },
+  "audit_method": "#print axioms via `lake env lean` over every substantive declaration in the module",
+  "audited_declarations": [
+    {"decl": "binEntropy_half", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "binEntropy_continuous", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "binEntropy_hasDerivAt", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "binEntropy_deriv_pos", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "binEntropy_nonneg", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "binEntropy_strictMonoOn_half", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "thresholdF_zero_neg", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "thresholdF_g_mono", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "thresholdF_strictMonoOn", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "thresholdF_entropy_half", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "thresholdF_m_eq", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "thresholdF_m_pos_d2", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "thresholdF_m_pos_d3", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "thresholdF_m_pos_d4", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "thresholdF_continuousOn", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "threshold_root_exists_unique", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false},
+    {"decl": "threshold_criterion", "axioms": ["propext", "Classical.choice", "Quot.sound"], "uses_sorryAx": false}
+  ],
+  "proof_map": [
+    {
+      "corpus_result": "§5 threshold equation (m+α)·H₂(α/(m+α)) = ((m−1)/2)·log₂ d and the solving-degree slope bar α*(m,d)",
+      "lean_declarations": ["CryptoLean.thresholdF", "CryptoLean.threshold_root_exists_unique"],
+      "exact_hypotheses": "m d : ℕ, 2 ≤ m, 2 ≤ d, thresholdF m d (m:ℝ) > 0",
+      "statement_formalised": "∃! α ∈ Icc 0 (m:ℝ), thresholdF m d α = 0 (existence via IVT on [0,m] from F(0)<0<F(m) + strict monotonicity; uniqueness via strict monotonicity)",
+      "verification_status": "checked, 0 sorryAx"
+    },
+    {
+      "corpus_result": "Theorem 2 consequence / RQ's 'one measured exponent': the 1/2-exponent bar c ≥ (m−1)/2 is cleared exactly when the solving-degree slope clears α*(m,d)",
+      "lean_declarations": ["CryptoLean.threshold_criterion"],
+      "exact_hypotheses": "m d : ℕ, 2 ≤ m, 2 ≤ d, thresholdF m d (m:ℝ) > 0",
+      "statement_formalised": "∃ αstar ∈ Icc 0 (m:ℝ), thresholdF m d αstar = 0 ∧ ∀ α ∈ Icc 0 (m:ℝ), thresholdF m d α ≥ 0 ↔ α ≥ αstar",
+      "verification_status": "checked, 0 sorryAx"
+    },
+    {
+      "corpus_result": "§5 table positivity: F_{m,d}(m) > 0 for the table's degrees d ∈ {2,3,4}, m ≥ 2 (so the root exists in the table's parameter range)",
+      "lean_declarations": ["CryptoLean.thresholdF_m_pos_d2", "CryptoLean.thresholdF_m_pos_d3", "CryptoLean.thresholdF_m_pos_d4"],
+      "exact_hypotheses": "m : ℕ, 2 ≤ m",
+      "statement_formalised": "thresholdF m d (m:ℝ) > 0 for d = 2 (log₂2=1), d = 3 (log₂3<2 via ln3<ln4=2ln2), d = 4 (log₂4=2)",
+      "verification_status": "checked, 0 sorryAx"
+    },
+    {
+      "corpus_result": "binary entropy H₂ basic analysis used by §5 (endpoint values, continuity, nonnegativity, strict monotonicity on [0,1/2])",
+      "lean_declarations": ["CryptoLean.binEntropy", "CryptoLean.binEntropy_half", "CryptoLean.binEntropy_continuous", "CryptoLean.binEntropy_nonneg", "CryptoLean.binEntropy_strictMonoOn_half"],
+      "exact_hypotheses": "as stated per lemma (domains [0,1], (0,1), [0,1/2])",
+      "statement_formalised": "H₂ continuous on ℝ (via Real.continuous_mul_log), H₂ ≥ 0 on [0,1], H₂ strictly increasing on [0,1/2] (derivative log₂((1−x)/x)>0 via strictMonoOn_of_deriv_pos)",
+      "verification_status": "checked, 0 sorryAx"
+    }
+  ],
+  "remaining_obligation": "The source note labels Theorem 1/2 'PROVED given H_C, H_E, H_T'. This module formalises the self-contained entropy/threshold analysis (exact real analysis, no rounding). The model's asymptotic cost machinery — the relation count r(B) = (B/2)^m/m!·(1+o(1)), the rank bound A4′, the B2 substitution, the o(1) analysis of Theorem 1/2, and the c(α,m,d,ρ) formula linking the solving-degree slope to the oracle-cost exponent — remains a consumer obligation, matching the note's own 'reduced, not proved' label for m ≥ 3. It is NOT formalised here and is not claimed.",
+  "honesty_notes": [
+    "The §5 table's numerical α* values (m=3..8, d∈{2,3,4}) are the note's artifact (bisection on the defining equation); this module formalises the equation's solution structure (existence, uniqueness, criterion equivalence) that makes the table meaningful, and does NOT recompute the table values.",
+    "H₂ at the endpoints uses Mathlib's Real.log 0 = 0 convention; global continuity of x ↦ x·log x makes H₂ continuous on all of ℝ, so the IVT runs on the closed interval [0,m] with no separate endpoint-limit argument.",
+    "thresholdF_m_eq is stated with d a variable so the degree coercion (d:ℝ) is not folded; the table's literal degrees are specialised via norm_num cast rewrites."
+  ]
+}

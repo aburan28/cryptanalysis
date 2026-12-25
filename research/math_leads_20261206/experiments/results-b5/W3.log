@@ -1,0 +1,6 @@
+sampled |S| = 200000 in 2.5 s
+density(S_10) ~ 0.035565  (binomial pred: 0.035377772990614176 )
+closure rate: 30964 / 500000 = 0.061928
+baseline (density): 0.035565
+enrichment: 1.7412624771545058
+curve-x enrichment in S: 0.03572641716786221 vs density 0.035565 ratio: 1.0045386522666162
