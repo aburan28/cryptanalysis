@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1924Z-prime-higher-diff-alg-immunity",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,217 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "bm_fp_lc_ratio",
+      "points": [
+        {
+          "commit": "aca59148d3a1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1924Z-prime-higher-diff-alg-immunity",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52D prime-field E(F_p) higher-order differentials (32 curves, 28,672 F_p + 65,536 F_2, 100% deg-D poly/ANF controls), Courtois-Meier Boolean AI (12/12 match null vs deg-2 ctrl=2) & L(dO) annihilators (287/287 AI=|B|+1 vs 96/96 Abel-Jacobi AI=|B|), Berlekamp-Massey & Stamp-Martin k-error (F_p 1.0000, F_2 1.0009, 7/7 anomalous Smart lifts L=2, 128/128 verified W=16 Pollard rho) + 64 Lean 4 theorems",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-higher-diff-alg-immunity",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 5.0,
+      "latest": 5.0,
+      "latest_derived": {},
+      "metric": "boolean_ai_12b",
+      "points": [
+        {
+          "commit": "aca59148d3a1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1924Z-prime-higher-diff-alg-immunity",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52D prime-field E(F_p) higher-order differentials (32 curves, 28,672 F_p + 65,536 F_2, 100% deg-D poly/ANF controls), Courtois-Meier Boolean AI (12/12 match null vs deg-2 ctrl=2) & L(dO) annihilators (287/287 AI=|B|+1 vs 96/96 Abel-Jacobi AI=|B|), Berlekamp-Massey & Stamp-Martin k-error (F_p 1.0000, F_2 1.0009, 7/7 anomalous Smart lifts L=2, 128/128 verified W=16 Pollard rho) + 64 Lean 4 theorems",
+          "value": 5.0
+        }
+      ],
+      "problem": "ecdlp:prime-higher-diff-alg-immunity",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.1443,
+      "latest": 2.1443,
+      "latest_derived": {},
+      "metric": "max_fp_chi2_over_df",
+      "points": [
+        {
+          "commit": "aca59148d3a1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1924Z-prime-higher-diff-alg-immunity",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52D prime-field E(F_p) higher-order differentials (32 curves, 28,672 F_p + 65,536 F_2, 100% deg-D poly/ANF controls), Courtois-Meier Boolean AI (12/12 match null vs deg-2 ctrl=2) & L(dO) annihilators (287/287 AI=|B|+1 vs 96/96 Abel-Jacobi AI=|B|), Berlekamp-Massey & Stamp-Martin k-error (F_p 1.0000, F_2 1.0009, 7/7 anomalous Smart lifts L=2, 128/128 verified W=16 Pollard rho) + 64 Lean 4 theorems",
+          "value": 2.1443
+        }
+      ],
+      "problem": "ecdlp:prime-higher-diff-alg-immunity",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.000244,
+      "latest": 0.000244,
+      "latest_derived": {},
+      "metric": "max_fp_vanish_rate",
+      "points": [
+        {
+          "commit": "aca59148d3a1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1924Z-prime-higher-diff-alg-immunity",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52D prime-field E(F_p) higher-order differentials (32 curves, 28,672 F_p + 65,536 F_2, 100% deg-D poly/ANF controls), Courtois-Meier Boolean AI (12/12 match null vs deg-2 ctrl=2) & L(dO) annihilators (287/287 AI=|B|+1 vs 96/96 Abel-Jacobi AI=|B|), Berlekamp-Massey & Stamp-Martin k-error (F_p 1.0000, F_2 1.0009, 7/7 anomalous Smart lifts L=2, 128/128 verified W=16 Pollard rho) + 64 Lean 4 theorems",
+          "value": 0.000244
+        }
+      ],
+      "problem": "ecdlp:prime-higher-diff-alg-immunity",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.010498,
+      "latest": 0.010498,
+      "latest_derived": {},
+      "metric": "max_xor_pooled_bias",
+      "points": [
+        {
+          "commit": "aca59148d3a1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1924Z-prime-higher-diff-alg-immunity",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52D prime-field E(F_p) higher-order differentials (32 curves, 28,672 F_p + 65,536 F_2, 100% deg-D poly/ANF controls), Courtois-Meier Boolean AI (12/12 match null vs deg-2 ctrl=2) & L(dO) annihilators (287/287 AI=|B|+1 vs 96/96 Abel-Jacobi AI=|B|), Berlekamp-Massey & Stamp-Martin k-error (F_p 1.0000, F_2 1.0009, 7/7 anomalous Smart lifts L=2, 128/128 verified W=16 Pollard rho) + 64 Lean 4 theorems",
+          "value": 0.010498
+        }
+      ],
+      "problem": "ecdlp:prime-higher-diff-alg-immunity",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.1353,
+      "latest": 2.1353,
+      "latest_derived": {
+        "value_over_reference": 0.004857
+      },
+      "metric": "pollard_rho_18b_s",
+      "points": [
+        {
+          "commit": "aca59148d3a1",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.004857
+          },
+          "n": 16,
+          "record": "20261225T1924Z-prime-higher-diff-alg-immunity",
+          "reference": 439.64,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 52D prime-field E(F_p) higher-order differentials (32 curves, 28,672 F_p + 65,536 F_2, 100% deg-D poly/ANF controls), Courtois-Meier Boolean AI (12/12 match null vs deg-2 ctrl=2) & L(dO) annihilators (287/287 AI=|B|+1 vs 96/96 Abel-Jacobi AI=|B|), Berlekamp-Massey & Stamp-Martin k-error (F_p 1.0000, F_2 1.0009, 7/7 anomalous Smart lifts L=2, 128/128 verified W=16 Pollard rho) + 64 Lean 4 theorems",
+          "value": 2.1353
+        }
+      ],
+      "problem": "ecdlp:prime-higher-diff-alg-immunity",
+      "unit": "S"
+    },
+    {
+      "better": "higher",
+      "first": 100.0,
+      "latest": 100.0,
+      "latest_derived": {},
+      "metric": "rr_non_zero_sum_exact_pct",
+      "points": [
+        {
+          "commit": "aca59148d3a1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1924Z-prime-higher-diff-alg-immunity",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52D prime-field E(F_p) higher-order differentials (32 curves, 28,672 F_p + 65,536 F_2, 100% deg-D poly/ANF controls), Courtois-Meier Boolean AI (12/12 match null vs deg-2 ctrl=2) & L(dO) annihilators (287/287 AI=|B|+1 vs 96/96 Abel-Jacobi AI=|B|), Berlekamp-Massey & Stamp-Martin k-error (F_p 1.0000, F_2 1.0009, 7/7 anomalous Smart lifts L=2, 128/128 verified W=16 Pollard rho) + 64 Lean 4 theorems",
+          "value": 100.0
+        }
+      ],
+      "problem": "ecdlp:prime-higher-diff-alg-immunity",
+      "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 0.9625,
+      "latest": 0.9625,
+      "latest_derived": {},
+      "metric": "stamp_martin_k8_ratio",
+      "points": [
+        {
+          "commit": "aca59148d3a1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1924Z-prime-higher-diff-alg-immunity",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52D prime-field E(F_p) higher-order differentials (32 curves, 28,672 F_p + 65,536 F_2, 100% deg-D poly/ANF controls), Courtois-Meier Boolean AI (12/12 match null vs deg-2 ctrl=2) & L(dO) annihilators (287/287 AI=|B|+1 vs 96/96 Abel-Jacobi AI=|B|), Berlekamp-Massey & Stamp-Martin k-error (F_p 1.0000, F_2 1.0009, 7/7 anomalous Smart lifts L=2, 128/128 verified W=16 Pollard rho) + 64 Lean 4 theorems",
+          "value": 0.9625
+        }
+      ],
+      "problem": "ecdlp:prime-higher-diff-alg-immunity",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 24.296,
+      "latest": 24.296,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "aca59148d3a1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1924Z-prime-higher-diff-alg-immunity",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 52D prime-field E(F_p) higher-order differentials (32 curves, 28,672 F_p + 65,536 F_2, 100% deg-D poly/ANF controls), Courtois-Meier Boolean AI (12/12 match null vs deg-2 ctrl=2) & L(dO) annihilators (287/287 AI=|B|+1 vs 96/96 Abel-Jacobi AI=|B|), Berlekamp-Massey & Stamp-Martin k-error (F_p 1.0000, F_2 1.0009, 7/7 anomalous Smart lifts L=2, 128/128 verified W=16 Pollard rho) + 64 Lean 4 theorems",
+          "value": 24.296
+        }
+      ],
+      "problem": "ecdlp:prime-higher-diff-alg-immunity",
       "unit": "wall_s"
     },
     {
