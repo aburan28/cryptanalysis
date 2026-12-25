@@ -174,6 +174,37 @@ with probability
 
 `q_T=(1+o(1))/m!=p^(-g+o(1))`, uniformly in `T`.
 
+More generally, within the uniform-count range above and assuming
+`p^o(1)` work per uniform-section draw, fresh split rejection takes
+`p^o(1)` expected work exactly when
+`log(m!)=o(log p)`, equivalently `m*log m=o(log p)` as `m` grows.
+The square-log schedule has `log(m!)=(g+o(1))*log p`;
+the alternate schedule `m~g*(log p)^(2/3)` has
+`log(m!)=O((log p)^(2/3)*loglog p)=o(log p)`.
+The class-uniform bound also covers adaptive **target masking**:
+if each of `Q` attempts chooses its target class from the previous
+transcript and then draws a fresh uniform projective section,
+its conditional split probability is at most `(1+o(1))/m!`.
+The probability of any split is at most `Q*(1+o(1))/m!`, hence
+`p^(-g+o(1))` for `Q=p^o(1)` in the square-log schedule.
+This statement requires a fresh uniform draw at each attempt.
+[pcc:unverified]
+
+There is a corresponding **density requirement** for any biased
+section selector. Let `V_T` be the set of projective sections and
+let `mu_T` be a distribution on it with
+`max_(s in V_T) mu_T(s)<=A/|V_T|`. Summing over the split
+sections gives `Pr_(mu_T)(split)<=A*q_T`. This remains valid
+conditional on an adaptive transcript if the same density cap
+holds for that conditional draw. For `Q=p^o(1)` attempts to have
+constant split probability in the square-log schedule, some
+conditional draw must therefore have `A>=p^(g-o(1))`.
+Equivalently, its maximum-point mass must exceed that of the
+uniform distribution by `g*log p-o(log p)` nats of min-entropy
+deficit. The bound says how concentrated a successful selector
+must be; it does not rule out an explicit target-aware sampler.
+[pcc:unverified]
+
 Direct rejection sampling of fresh split sections thus already
 costs `p^(g-o(1))` trials in this schedule; it cannot be a
 `p^o(1)` replacement for target-conditioned long-sum inversion.
@@ -206,23 +237,33 @@ point logs, or eliminate fresh points symbolically. [pcc:unverified]
 
 The uniform split-count argument also screens an **adaptive
 forced-reuse relation graph** when the *unforced* residual degree
-stays at least `2g+2`. The Cauchy bound above is uniform for
+stays at least `2g+1`. The Cauchy bound above is uniform for
 every residual degree `h` in `2g+2<=h<=m=o(sqrt(p))`: its
 relative character error is at most
 `N*exp(O_g(h+sqrt(h)))*(h/M)^(h/2)=o(1)` uniformly in
 this interval. Hence, for every residual line bundle of such a
 degree and every rational `P`, a uniformly selected completely
 split residual divisor contains `P` with probability
-`(1+o(1))*h/M`, uniformly in its class. [pcc:unverified]
+`(1+o(1))*h/M`, uniformly in its class. At the boundary
+`h=2g+1`, the same coefficient bound still makes the total
+split count uniform: its relative error is `O_g(p^(-1/2))`.
+Every degree-`h` line bundle is basepoint free, so a uniform
+projective section vanishes at any specified `P` with probability
+`(p^(h-g)-1)/(p^(h-g+1)-1)=O_g(1/p)`. Since its split
+acceptance is `(1+o(1))/h!`, and `h=2g+1` is fixed, an accepted
+split divisor contains `P` with probability `O_g(1/p)`.
+This weaker boundary estimate suffices for the collision screen.
+[pcc:unverified]
 
 Suppose a procedure keeps an initial set of `U_0=p^o(1)` known
 point labels and makes `R=p^o(1)` relation calls. At each call
 it may choose the target class, old points to force, and residual
-degree `h_t in [2g+2,m]` from the entire previous transcript;
+degree `h_t in [2g+1,m]` from the entire previous transcript;
 then it samples a **fresh uniform split section** of that
 residual line bundle. Conditional on the transcript, the chance
 that its residual divisor meets any earlier point label is at
-most `(1+o(1))*(U_0+R*m)*h_t/M`. A union bound over all calls
+most `O_g((U_0+R*m)*m/M)` (using the boundary estimate when
+`h_t=2g+1`). A union bound over all calls
 gives total collision probability
 `O((U_0+R*m)*R*m/M)=p^(-1+o(1))`. With high probability
 each relation still introduces private point columns, so these
@@ -230,7 +271,7 @@ rows alone cannot eliminate all unknown point logs. Adaptively
 choosing the *forced* old points is insufficient in this
 uniform-residual model. The bound does not cover a nonuniform
 section selector that targets old residual points, residual
-degrees `g<=h<=2g+1`, or nonlinear elimination. [pcc:unverified]
+degrees `g<=h<=2g`, or nonlinear elimination. [pcc:unverified]
 
 There is a **Riemann--Roch threshold for a forced-reuse descent**.
 Let `L_T` be any target-conditioned line bundle of degree `d`,
@@ -2580,7 +2621,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Result | Lean declaration | Missing formal bridge |
 | --- | --- | --- |
 | Uniform fresh-section split count and private-column screen | None | Curve-character bound, Cauchy coefficient estimate, divisor/section bijection, and accepted-divisor overlap |
-| Adaptive forced-reuse private-column screen for residual degree at least `2g+2` | None | Uniform split counts across residual classes, conditional marginal bound, and adaptive union bound |
+| Adaptive forced-reuse private-column screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, and adaptive union bound |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
@@ -2870,6 +2911,89 @@ for independent uniform pairs where all evaluations are defined.
 Thus `R,d,|S|=p^o(1)` cannot give a broad-pair small-carry rule.
 Constant-valued cells, high-degree circuits, and filters that select
 rare correlated pairs are not covered. [pcc:unverified]
+
+### Ten next oracle and relation leads after the split screen
+
+These are research proposals for this investigation, not claims of
+priority in the literature. The uniform-section calculation rules out
+adaptive class changes as a cure for square-log split sampling, and
+the private-point calculation rules out independent uniform split
+rows as a complete relation system. Each lead therefore has a
+specific missing algorithmic step and a cost gate. [pcc:unverified]
+
+1. **Computable zero-count tilt.** Weight a section by an explicit
+   function of how many sampled evaluations vanish, and sample from
+   the tilted distribution using a partition-function oracle. In the
+   square-log schedule the tilt must reach density ratio
+   `p^(g-o(1))` on split sections; evaluating weights on a candidate
+   is insufficient without a `p^o(1)` sampler and normalizer.
+   [pcc:unverified]
+
+2. **Reverse planted-divisor sampler.** Plant a distinct rational
+   divisor, construct its section, and condition its class to the
+   requested target through a reversible transition kernel. Prove
+   `p^o(1)` transition and mixing costs, including the target fiber;
+   ordinary rejection of the planted class pays `N=p^(g+o(1))`.
+   [pcc:unverified]
+
+3. **Compressed top-tail coefficient.** Use the exact low factorial
+   moments of section zero counts to seek a recurrence or circuit for
+   the target-dependent tail through `k=m-1`, then recover
+   the `k=m` witness term. A useful recurrence must compute the tail
+   in `p^o(1)` work on both empty and positive targets; extending
+   universal moments alone gives no inverter. [pcc:unverified]
+
+4. **Exterior-power support locator.** The high derivative of the
+   Cauchy--Binet polynomial tests a proposed near-complete support.
+   Seek a compressed exterior-power operator that finds a nonzero
+   derivative without enumerating `binom(K,m-g)=p^(g+o(1))`
+   supports. Bound its rank or displacement width for target bundles,
+   including negative instances. [pcc:unverified]
+
+5. **Degree-`2g` residual atlas.** The uniform collision screen now
+   reaches residual degree `2g+1`. Classify the split degree-`2g`
+   residual bundles and their point marginals by the exceptional
+   Riemann--Roch strata. An algorithm still needs to choose the
+   `m-2g` forced old points in `p^o(1)` work; a favorable residual
+   stratum alone does not solve this anchor search. [pcc:unverified]
+
+6. **Collective old-point targeting.** Given a set of `U=p^o(1)` old
+   labels and a residual bundle, build one evaluation-matrix operator
+   that outputs a split section meeting the old set. Its output
+   distribution must gain about `p/(m*U)` in point-hit probability over
+   uniform split sampling, with `p^o(1)` construction and query cost.
+   Testing each old point separately does not meet this gate.
+   [pcc:unverified]
+
+7. **Shared-pencil relation cycles.** Generate several split members
+   of a target-conditioned pencil while retaining their common
+   divisor as a shared point set. Quantify the private columns left
+   after subtracting rows; a useful construction must close a
+   nontrivial cycle in `p^o(1)` work instead of only cancelling the
+   points forced into every pencil member. [pcc:unverified]
+
+8. **Symbolic elimination of private points.** Rather than waiting
+   for point collisions, attach principal-divisor equations to fresh
+   points and eliminate their logarithms through a compact
+   resultant or trace operator. Measure the operator's intermediate
+   degree and rank; merely keeping its input circuit small cannot
+   certify `p^o(1)` elimination. [pcc:unverified]
+
+9. **Target-family displacement rank.** Compare evaluation matrices
+   for many target line bundles under Picard translation and search
+   for a bounded-width update rule for their zero-word locators.
+   It must answer an arbitrary target with `p^o(1)` total setup and
+   query work; storing one matrix or witness for each of the
+   `p^(g+o(1))` classes fails the end-to-end gate.
+   [pcc:unverified]
+
+10. **Correlated-pair addition filter.** The broad-pair rational
+    fingerprint screen leaves filters valid only on pairs selected
+    by a structured merge. Construct such a filter with a provably
+    small conditional carry set and retained target coverage at
+    every Wagner level. Count all pair examinations and filter
+    preparation, not only the surviving list sizes.
+    [pcc:unverified]
 
 ## Exact limit for index calculus
 
