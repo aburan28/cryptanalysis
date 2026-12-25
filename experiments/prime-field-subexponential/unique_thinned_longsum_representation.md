@@ -1037,6 +1037,9 @@ fit `p^o(1)` work. No depth-to-solving-degree theorem is known here:
 depth `O(b)` alone does **not** imply degree `O(b)`. A degree
 `Theta(m)` would instead give `log binom(V+Theta(m),Theta(m))`
 of order `m*b=Theta(log p)`, recovering a positive exponent.
+The earlier [semi-regular branch analysis](semiregular_branch_barrier.md)
+predicts a linear-in-dimension degree for a different branch-product
+encoding; it is a warning model, not a theorem for these gate equations.
 The next proof obligation is a curve-specific `o(m)` degree bound or
 a circuit solver avoiding that Macaulay matrix altogether, with
 empty-instance cost included. [pcc:unverified]
