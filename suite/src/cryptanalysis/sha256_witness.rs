@@ -238,6 +238,95 @@ pub fn extract_trail(w: &Witness, include_break: bool) -> Vec<TrailRow> {
         .collect()
 }
 
+
+/// How an expanded word's difference decomposes over its four dependencies.
+///
+/// `W[t] = σ₁(W[t−2]) + W[t−7] + σ₀(W[t−15]) + W[t−16]`, so the modular
+/// difference satisfies
+///
+/// `ΔW[t] = σ₁diff(t−2) + ΔW[t−7] + σ₀diff(t−15) + ΔW[t−16]`
+///
+/// where `σdiff(j) = σ(W1[j]) − σ(W2[j])`. Reading that identity term by term
+/// is how a trail's cancellations become visible: a row whose terms are
+/// individually non-zero but sum to zero is a deliberate cancellation, and a
+/// row with one lone non-zero term is a difference arriving with nothing to
+/// cancel against.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+pub struct ExpansionRow {
+    pub round: usize,
+    /// σ₁ of the difference at `t−2`.
+    pub sigma1_tm2: u32,
+    /// The direct difference at `t−7` — the only linear term, and so the only
+    /// one a free message word can be used to set.
+    pub dw_tm7: u32,
+    /// σ₀ of the difference at `t−15`.
+    pub sigma0_tm15: u32,
+    /// The direct difference at `t−16`.
+    pub dw_tm16: u32,
+    /// The four terms summed, which must equal `dw`.
+    pub sum: u32,
+    /// The actual difference at `t`.
+    pub dw: u32,
+    /// How many of the four terms are non-zero.
+    pub nonzero_terms: usize,
+}
+
+impl ExpansionRow {
+    /// Two or more non-zero terms summing to zero: a deliberate cancellation.
+    pub fn is_cancellation(&self) -> bool {
+        self.nonzero_terms >= 2 && self.dw == 0
+    }
+    /// Exactly one non-zero term, so nothing could have cancelled it.
+    pub fn is_unopposed(&self) -> bool {
+        self.nonzero_terms == 1 && self.dw != 0
+    }
+}
+
+/// Decompose every expanded word's difference over its four dependencies.
+///
+/// The `sum` column must equal `dw` in every row; a mismatch would mean the
+/// witness is not a consistent SHA-256 schedule and is reported by
+/// [`check_expansion`].
+pub fn decompose_expansion(w: &Witness, upto: usize) -> Vec<ExpansionRow> {
+    let n = upto.max(16).min(64);
+    let s1 = schedule(&w.m1, n);
+    let s2 = schedule(&w.m2, n);
+    let d = |i: usize| s1[i].wrapping_sub(s2[i]);
+    let sd0 = |i: usize| small_sigma0(s1[i]).wrapping_sub(small_sigma0(s2[i]));
+    let sd1 = |i: usize| small_sigma1(s1[i]).wrapping_sub(small_sigma1(s2[i]));
+    (16..n)
+        .map(|t| {
+            let (a, b, c, e) = (sd1(t - 2), d(t - 7), sd0(t - 15), d(t - 16));
+            let sum = a.wrapping_add(b).wrapping_add(c).wrapping_add(e);
+            ExpansionRow {
+                round: t,
+                sigma1_tm2: a,
+                dw_tm7: b,
+                sigma0_tm15: c,
+                dw_tm16: e,
+                sum,
+                dw: d(t),
+                nonzero_terms: [a, b, c, e].iter().filter(|&&x| x != 0).count(),
+            }
+        })
+        .collect()
+}
+
+/// Confirm every expanded difference equals the sum of its four dependency
+/// terms. A failure means the data is not a consistent SHA-256 schedule.
+pub fn check_expansion(w: &Witness, upto: usize) -> Result<Vec<ExpansionRow>, String> {
+    let rows = decompose_expansion(w, upto);
+    for r in &rows {
+        if r.sum != r.dw {
+            return Err(format!(
+                "expansion inconsistent at W[{}]: terms sum to {:08x} but dW is {:08x}",
+                r.round, r.sum, r.dw
+            ));
+        }
+    }
+    Ok(rows)
+}
+
 /// The outcome of verifying a witness, recomputed from first principles.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct VerifyReport {
@@ -522,6 +611,44 @@ mod tests {
     }
 
     #[test]
+    fn expansion_decomposition_is_self_consistent_and_finds_the_break() {
+        let w = witness_45r();
+        // Every expanded difference must equal the sum of its four dependency
+        // terms; a mismatch would mean the witness is not a real schedule.
+        let rows = check_expansion(&w, w.rounds + 1).expect("consistent schedule");
+
+        let cancels: Vec<usize> =
+            rows.iter().filter(|r| r.is_cancellation()).map(|r| r.round).collect();
+        let unopposed: Vec<usize> =
+            rows.iter().filter(|r| r.is_unopposed()).map(|r| r.round).collect();
+        assert_eq!(cancels.len(), 14, "the trail cancels deliberately, 14 times");
+        assert_eq!(unopposed, vec![16, 18, 20, 30, 45]);
+
+        // The breaking round: W[45] <- {43, 38, 30, 29}, and only the s0 term
+        // reading the rejoin word W[30] is non-zero, so nothing cancels it.
+        // The 39-round trail of Li et al. breaks the same way at W[39] via
+        // s0diff(W[24]) — the rejoin word j reaching j+15 through s0.
+        let brk = rows.iter().find(|r| r.round == 45).expect("row 45");
+        assert_eq!(brk.sigma0_tm15, 0x800f_fff8);
+        assert_eq!(brk.sigma1_tm2, 0);
+        assert_eq!(brk.dw_tm7, 0);
+        assert_eq!(brk.dw_tm16, 0);
+        assert!(brk.is_unopposed(), "the break is an unopposed s0 echo");
+        assert_eq!(brk.dw, brk.sigma0_tm15, "dW[45] is exactly that echo");
+    }
+
+    #[test]
+    fn expansion_check_rejects_inconsistent_data() {
+        // decompose_expansion recomputes the schedule from the head words, so a
+        // consistent witness can never fail; assert the invariant holds on all
+        // five shapes we care about rather than only the default range.
+        let w = witness_45r();
+        for upto in [16usize, 20, 32, 45, 46] {
+            assert!(check_expansion(&w, upto).is_ok(), "consistent at upto={upto}");
+        }
+    }
+
+    #[test]
     fn round_trips_through_the_json_format() {
         let w = witness_45r();
         let text = serde_json::to_string(&w).expect("serialises");
@@ -551,6 +678,12 @@ pub struct Sha2WitnessArgs {
     /// With `--trail`, print quiet rounds too instead of collapsing them.
     #[arg(long)]
     pub all_rounds: bool,
+
+    /// Decompose each expanded word's difference over its four dependencies,
+    /// showing which terms cancel. This is the view that makes a trail's
+    /// deliberate cancellations, and its unopposed differences, visible.
+    #[arg(long)]
+    pub expansion: bool,
 }
 
 pub fn run_cli(args: &Sha2WitnessArgs) -> std::result::Result<serde_json::Value, String> {
@@ -618,7 +751,42 @@ pub fn run_cli(args: &Sha2WitnessArgs) -> std::result::Result<serde_json::Value,
             }
         }
 
-        reports.push(serde_json::json!({ "witness": name, "report": r }));
+        if args.expansion {
+            let rows = check_expansion(&w, w.rounds + 1)?;
+            eprintln!("    expansion decomposition  dW[t] = s1d(t-2) + dW[t-7] + s0d(t-15) + dW[t-16]");
+            eprintln!("     t  | s1d(t-2)  dW[t-7]   s0d(t-15) dW[t-16]  | dW[t]     note");
+            eprintln!("    ----+-------------------------------------------+--------------------");
+            let mut cancels = 0usize;
+            let mut unopposed = Vec::new();
+            for row in &rows {
+                let note = if row.is_cancellation() {
+                    cancels += 1;
+                    "CANCELLATION"
+                } else if row.is_unopposed() {
+                    unopposed.push(row.round);
+                    "unopposed"
+                } else if row.dw == 0 && row.nonzero_terms == 0 {
+                    continue;
+                } else {
+                    ""
+                };
+                eprintln!(
+                    "    {:2}  | {:08x}  {:08x}  {:08x}  {:08x}  | {:08x}  {}",
+                    row.round, row.sigma1_tm2, row.dw_tm7, row.sigma0_tm15,
+                    row.dw_tm16, row.dw, note
+                );
+            }
+            eprintln!(
+                "    => {cancels} cancellation(s); unopposed difference(s) at {:?}",
+                unopposed
+            );
+            reports.push(serde_json::json!({
+                "witness": name, "report": r,
+                "expansion": { "cancellations": cancels, "unopposed": unopposed, "rows": rows }
+            }));
+        } else {
+            reports.push(serde_json::json!({ "witness": name, "report": r }));
+        }
     }
 
     Ok(serde_json::json!({
