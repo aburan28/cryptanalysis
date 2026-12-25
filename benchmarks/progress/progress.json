@@ -27,7 +27,7 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261220T0124Z-negmap-sqrt2",
+  "latest_record": "20261225T1510Z-negmap-sqrt2",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
@@ -9719,20 +9719,20 @@
       "metric": "speedup_16",
       "points": [
         {
-          "commit": "e43f7f55e5a2",
-          "date": "2026-12-20",
+          "commit": "4aabed179cf1",
+          "date": "2026-12-25",
           "derived": {
             "value_over_reference": 0.965422
           },
           "n": 1024,
-          "record": "20261220T0124Z-negmap-sqrt2",
+          "record": "20261225T1510Z-negmap-sqrt2",
           "reference": 1.4142,
           "reference_kind": "baseline",
           "spread": [
             1.31,
             1.4247
           ],
-          "summary": "16-22 bit walk-kernel measurement (group additions only, excludes step-table build and wall time; generic random curves, not M31/cold-rho). Negation-map rho realises ~98% of sqrt2: pooled paired geomean 1.385 [1.353,1.419], CI includes full sqrt2. 4096 instances, each row fingerprint-pinned (4096 distinct), solver outputs recorded, 0 censored. Per-size speedups do not resolve; restarts do not track speedup.",
+          "summary": "Negation-map rho realises ~98% of sqrt2 (pooled paired geomean 1.385 [1.353,1.419], CI includes full sqrt2), 4096 instances 16-22 bit walk-kernel. SELF-VERIFIED: the NEGMAP_VERIFY command (recorded) re-derives every row from (bits,seed) and confirms [recovered]G==Q for all 8192 logs via the group law. Binary sha256 3dbfc3b2121111d8dc285ce1a0f8630de8d5657b0ae75e03ff0795592be520d8, rustc 1.97.0 (2d8144b78 2026-07-07). Toy tier, non-M31, group-ops only (excludes table build).",
           "value": 1.3653
         }
       ],
@@ -9749,20 +9749,20 @@
       "metric": "speedup_18",
       "points": [
         {
-          "commit": "e43f7f55e5a2",
-          "date": "2026-12-20",
+          "commit": "4aabed179cf1",
+          "date": "2026-12-25",
           "derived": {
             "value_over_reference": 0.946472
           },
           "n": 1024,
-          "record": "20261220T0124Z-negmap-sqrt2",
+          "record": "20261225T1510Z-negmap-sqrt2",
           "reference": 1.4142,
           "reference_kind": "baseline",
           "spread": [
             1.2781,
             1.399
           ],
-          "summary": "16-22 bit walk-kernel measurement (group additions only, excludes step-table build and wall time; generic random curves, not M31/cold-rho). Negation-map rho realises ~98% of sqrt2: pooled paired geomean 1.385 [1.353,1.419], CI includes full sqrt2. 4096 instances, each row fingerprint-pinned (4096 distinct), solver outputs recorded, 0 censored. Per-size speedups do not resolve; restarts do not track speedup.",
+          "summary": "Negation-map rho realises ~98% of sqrt2 (pooled paired geomean 1.385 [1.353,1.419], CI includes full sqrt2), 4096 instances 16-22 bit walk-kernel. SELF-VERIFIED: the NEGMAP_VERIFY command (recorded) re-derives every row from (bits,seed) and confirms [recovered]G==Q for all 8192 logs via the group law. Binary sha256 3dbfc3b2121111d8dc285ce1a0f8630de8d5657b0ae75e03ff0795592be520d8, rustc 1.97.0 (2d8144b78 2026-07-07). Toy tier, non-M31, group-ops only (excludes table build).",
           "value": 1.3385
         }
       ],
@@ -9779,20 +9779,20 @@
       "metric": "speedup_20",
       "points": [
         {
-          "commit": "e43f7f55e5a2",
-          "date": "2026-12-20",
+          "commit": "4aabed179cf1",
+          "date": "2026-12-25",
           "derived": {
             "value_over_reference": 1.005374
           },
           "n": 1024,
-          "record": "20261220T0124Z-negmap-sqrt2",
+          "record": "20261225T1510Z-negmap-sqrt2",
           "reference": 1.4142,
           "reference_kind": "baseline",
           "spread": [
             1.3548,
             1.494
           ],
-          "summary": "16-22 bit walk-kernel measurement (group additions only, excludes step-table build and wall time; generic random curves, not M31/cold-rho). Negation-map rho realises ~98% of sqrt2: pooled paired geomean 1.385 [1.353,1.419], CI includes full sqrt2. 4096 instances, each row fingerprint-pinned (4096 distinct), solver outputs recorded, 0 censored. Per-size speedups do not resolve; restarts do not track speedup.",
+          "summary": "Negation-map rho realises ~98% of sqrt2 (pooled paired geomean 1.385 [1.353,1.419], CI includes full sqrt2), 4096 instances 16-22 bit walk-kernel. SELF-VERIFIED: the NEGMAP_VERIFY command (recorded) re-derives every row from (bits,seed) and confirms [recovered]G==Q for all 8192 logs via the group law. Binary sha256 3dbfc3b2121111d8dc285ce1a0f8630de8d5657b0ae75e03ff0795592be520d8, rustc 1.97.0 (2d8144b78 2026-07-07). Toy tier, non-M31, group-ops only (excludes table build).",
           "value": 1.4218
         }
       ],
@@ -9809,20 +9809,20 @@
       "metric": "speedup_22",
       "points": [
         {
-          "commit": "e43f7f55e5a2",
-          "date": "2026-12-20",
+          "commit": "4aabed179cf1",
+          "date": "2026-12-25",
           "derived": {
             "value_over_reference": 1.002475
           },
           "n": 1024,
-          "record": "20261220T0124Z-negmap-sqrt2",
+          "record": "20261225T1510Z-negmap-sqrt2",
           "reference": 1.4142,
           "reference_kind": "baseline",
           "spread": [
             1.346,
             1.4933
           ],
-          "summary": "16-22 bit walk-kernel measurement (group additions only, excludes step-table build and wall time; generic random curves, not M31/cold-rho). Negation-map rho realises ~98% of sqrt2: pooled paired geomean 1.385 [1.353,1.419], CI includes full sqrt2. 4096 instances, each row fingerprint-pinned (4096 distinct), solver outputs recorded, 0 censored. Per-size speedups do not resolve; restarts do not track speedup.",
+          "summary": "Negation-map rho realises ~98% of sqrt2 (pooled paired geomean 1.385 [1.353,1.419], CI includes full sqrt2), 4096 instances 16-22 bit walk-kernel. SELF-VERIFIED: the NEGMAP_VERIFY command (recorded) re-derives every row from (bits,seed) and confirms [recovered]G==Q for all 8192 logs via the group law. Binary sha256 3dbfc3b2121111d8dc285ce1a0f8630de8d5657b0ae75e03ff0795592be520d8, rustc 1.97.0 (2d8144b78 2026-07-07). Toy tier, non-M31, group-ops only (excludes table build).",
           "value": 1.4177
         }
       ],
@@ -9839,20 +9839,20 @@
       "metric": "speedup_pooled",
       "points": [
         {
-          "commit": "e43f7f55e5a2",
-          "date": "2026-12-20",
+          "commit": "4aabed179cf1",
+          "date": "2026-12-25",
           "derived": {
             "value_over_reference": 0.979635
           },
           "n": 4096,
-          "record": "20261220T0124Z-negmap-sqrt2",
+          "record": "20261225T1510Z-negmap-sqrt2",
           "reference": 1.4142,
           "reference_kind": "baseline",
           "spread": [
             1.3528,
             1.4188
           ],
-          "summary": "16-22 bit walk-kernel measurement (group additions only, excludes step-table build and wall time; generic random curves, not M31/cold-rho). Negation-map rho realises ~98% of sqrt2: pooled paired geomean 1.385 [1.353,1.419], CI includes full sqrt2. 4096 instances, each row fingerprint-pinned (4096 distinct), solver outputs recorded, 0 censored. Per-size speedups do not resolve; restarts do not track speedup.",
+          "summary": "Negation-map rho realises ~98% of sqrt2 (pooled paired geomean 1.385 [1.353,1.419], CI includes full sqrt2), 4096 instances 16-22 bit walk-kernel. SELF-VERIFIED: the NEGMAP_VERIFY command (recorded) re-derives every row from (bits,seed) and confirms [recovered]G==Q for all 8192 logs via the group law. Binary sha256 3dbfc3b2121111d8dc285ce1a0f8630de8d5657b0ae75e03ff0795592be520d8, rustc 1.97.0 (2d8144b78 2026-07-07). Toy tier, non-M31, group-ops only (excludes table build).",
           "value": 1.3854
         }
       ],
