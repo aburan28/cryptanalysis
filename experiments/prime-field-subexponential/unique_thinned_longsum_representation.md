@@ -1275,6 +1275,34 @@ is a concrete target for a curve-adapted rank-generating algorithm,
 but each layer near `s=m` still contains `p^(g+o(1))` subsets in
 the polylogarithmic schedule. [pcc:unverified]
 
+The rank corrections in that band admit an exact Brill--Noether
+description. Write `s=m-t`, where `0<=t<=2g-2`, and let
+`W_h subset Pic^h(C)` be the classes with a nonzero section.
+For `t<=g-1`, the row rank is below `min(s,r)=r` exactly when
+`L(-A) in W_t`. For `t>=g-1`, Riemann--Roch gives
+
+`h^0(L(-A))=t-g+1+h^0(K_C tensor L(-A)^(-1))`,
+
+so the row rank is below `min(s,r)=s` exactly when
+`K_C tensor L(-A)^(-1) in W_(2g-2-t)`. At `t=g-1` the two
+descriptions agree. A uniform target makes either degree-`h`
+class uniform in `Pic^h(C)(F_p)`, which has `N` elements.
+Consequently, for any fixed distinct base, the expected number of
+exceptional `s`-subsets over a uniform target is exactly
+
+`binom(K,m-t)*#W_(min(t,2g-2-t))(F_p)/N`.
+
+For fixed genus, `#W_h(F_p)=Theta_g(p^h)` when `0<=h<=g-1`.
+In the polylogarithmic base schedule the expectation is therefore
+`Theta_g(p^h*(m/K)^t)`, with `h=min(t,2g-2-t)`.
+The desired outer layer `t=0` has constant expected count; the
+middle `t=g-1` has `p^(g-1+o(1))` exceptional subsets; the
+opposite outer layer `t=2g-2` has `o(1)` expected count.
+Thus the constant-width rank correction is still highly
+nonuniform across layers. Traversing all middle-layer anomalies
+does not meet the `p^o(1)` budget; a compressed target-conditioned
+calculation remains the missing step. [pcc:unverified]
+
 The outer adjacent layer already shows the cost of a naive
 partial-divisor search. Take `s=m-1`. A nonzero kernel section has
 a residual degree-one divisor, hence a unique rational curve point
