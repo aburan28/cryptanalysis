@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Screen bounded-height integral lifts of prime-field points as a six-summand relation filter: 2/65 development true relations passed; two untouched final families had B=1 versus N=10/11, 64 arbitrary logs recovered cold by both rho controls, with charged integer/root/field work, independent replay, GCS evidence and scoped failure ledger (Codex, 2026-12-24, branch codex/prime-integral-lift-20261224, PR #3439) [pcc:unverified]
 - [x] Screen a linear-cost Cauchy-Binet second moment of six-point Riemann-Roch minors as a prime-field ECDLP decomposition selector: exact census found zero useful flags, false negatives and positives; 64 family-disjoint coordinate-only cold logs recovered by plain and negation rho, with GCS evidence and a persistent failure-term ledger (Codex, 2026-12-24, branch codex/prime-m6-gram-moment-20261224, PR #3437) [pcc:unverified]
 - [x] Screen multiplication-by-two factor-base hit relations for cold single-target prime-field ECDLP, with exact support bounds, a minimal charged yield harness, held-out rho controls, and a negative-results ledger (Codex, started and completed 2026-12-24, branch codex/prime-doubling-orbit-hit-20261224, PR #3436). Scoped negative: exact `Omega(r/B)=Omega(r^(2/3))` direct-hit work at `B=Theta(r^(1/3))`; both family-disjoint toy logs recovered cold, slower than matched rho. [pcc:unverified]
 - [ ] Screen growing-depth fixed-slope secant trees for cold prime-field ECDLP (Codex, started 2026-12-24, branch codex/prime-secant-tree-depth-20261224, PR #3435)
