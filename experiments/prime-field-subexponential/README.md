@@ -1001,6 +1001,13 @@ linear basis. SymPy used 199 and 111 S-pairs respectively, versus
 115 for the full Hasse system; no asymptotic solver follows.
 [pcc:unverified]
 
+The [frozen empty-target companion](unique_thinning_elimination_limit.md)
+selected a regular target outside all 126 four-subset sums of that
+base. One and four directions returned the unit basis in 197 and 123
+S-pairs respectively, with byte-identical replay. This establishes a
+finite negative control, not a bound on empty-call elimination cost.
+[pcc:unverified]
+
 At a regular witness, the one-direction local ideal is a linear
 restriction of the symmetric-group coinvariant ideal, so its length
 is at most `m!`. If the system has `Y` geometric roots, its final

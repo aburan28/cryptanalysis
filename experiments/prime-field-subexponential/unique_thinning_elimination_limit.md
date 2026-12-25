@@ -269,6 +269,29 @@ the four-direction arm has a slightly lower finite S-pair count but
 a larger expanded input. No growing-parameter solver conclusion
 follows. [pcc:unverified]
 
+The [frozen empty-target directional control](unique_thinning_directional_empty_protocol.md)
+shifted that same target by the first panel point and selected the
+first regular target absent from all 126 four-subset sums. It selected
+shift two, target `u=(4,12,1), v=(19,18)`; all 126 subset sums were
+distinct. The exact 930-point regular chart grid was empty for both
+arms. The single-direction system had four equations, 157 expanded
+terms and maximum input degree nine; Buchberger returned the unit
+basis after 197 S-pairs, with maximum raw S-polynomial degree 143 and
+186 terms. The four-direction system had sixteen equations, 631
+expanded terms and the same maximum input degree; it returned the
+unit basis after 123 S-pairs, with maximum raw degree 105 and 120
+terms. Positive controls on the same base had 199 and 111 S-pairs.
+Both arms exited zero within the 120-second cap; their
+[single JSON](unique_thinning_directional_empty_single.json) and
+[four JSON](unique_thinning_directional_empty_four.json), stderr and
+status files replayed byte-for-byte. The JSON SHA-256 digests are
+`f64f36b65a8aab23e1a5dc59da5eaee0e52458ba76de16646eed305940ee994a`
+and `641862885f9e52a402143a0773d2bc358b4f08261b302f00ff01f8c3dd7e0be8`.
+The finite empty certificate completes at a similar S-pair count to
+the positive solve. This does not bound empty-instance solving cost
+as `p,K,m` grow, and no improved end-to-end exponent follows.
+[pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json

@@ -1167,6 +1167,103 @@ discriminating task is to bound the cost of solving this complete
 remainder circuit, without expanding its `binom(K,m)` possible
 factors. [pcc:unverified]
 
+### Ten follow-on leads after the empty directional control
+
+The finite positive and empty directional controls have similar
+Buchberger S-pair counts. The next algorithm must account for both
+outputs and avoid the expanded Macaulay floor. The following are
+candidate constructions, not algorithms with established bounds;
+each has a check that could retire it. [pcc:unverified]
+
+1. **Circuit Nullstellensatz for empty calls.** Seek an identity
+   `1=sum_j A_j*C_j+sum_h B_h*G_h`, where `C_j` are directional Taylor
+   outputs and `G_h` are product-tree gate equations. Bound the
+   certificate's *gate-variable* degree by `O(b^d)` for a fixed `d`
+   on the alternate `b=(log p)^alpha` supply schedule. Test certificate
+   degree separately on positive and empty frozen panels. A degree
+   growing as `Omega(m)` closes this particular subexponential window.
+
+2. **Output-sensitive border basis from the product tree.** Construct
+   multiplication matrices only for the `Y*m!`-dimensional final
+   algebra, using reductions represented as tree circuits. The
+   essential claim is a `poly(K,m,Y*m!,log p)` setup including
+   consistency tests. Compare intermediate coefficient ranks to the
+   final quotient dimension; a rank near `binom(K,m)` defeats the
+   output-sensitive claim. [pcc:unverified]
+
+3. **Direct mixed-trace evaluation.** Recover the power and mixed
+   traces needed for the separating-form reduction above from
+   residues of `A(X)/U_(H,C)(X)` without building a Groebner basis.
+   The test is whether the residue computation can eliminate the
+   unknown chart variables in `p^o(1)` total work, including `Y=0`.
+   Merely evaluating a trace *after* a quotient is known is circular.
+
+4. **Low-rank separators in the balanced product tree.** Eliminate
+   disjoint leaf blocks through a small interface carrying only their
+   truncated Taylor coefficient vectors. A valid proof must bound the
+   rank of each interface relation by `exp(O(b^d))`, independent of the
+   number of possible leaf subsets. Measure exact separator ranks on
+   success and empty controls; rank `binom(K,m)` kills this route.
+
+5. **Concurrence search in the evaluation hyperplane arrangement.**
+   Treat a representation as a chart point incident to at least `m`
+   of the `K` hyperplanes `ell_i=0`, where chart dimension is `m-g`.
+   Develop a finite-field incidence algorithm whose cost depends on
+   the rare high-multiplicity vertices rather than all
+   `binom(K,m-g)` generic intersections. A direct meet-in-the-middle
+   enumeration still costs `K^((m-g)/2)=p^(g/2+o(1))` in the current
+   schedule, so that is the explicit baseline to beat.
+   [pcc:unverified]
+
+6. **Dual-code short certificate.** View the selected section as a
+   designed-distance codeword with `m` specified zeros. Search for a
+   parity-check or locator certificate that identifies its zero set
+   with only `poly(K,m)` syndrome operations. The certificate must be
+   derivable from the public target and base without guessing a
+   support. Ordinary information-set decoding retains the
+   `p^(g+o(1))` intersection cost here. [pcc:unverified]
+
+7. **Target homotopy with certified branch transport.** Start at a
+   target with a known regular representation, deform its Mumford
+   coefficients toward the requested target, and transport the
+   solution through a finite algebra using modular composition.
+   Measure the algebraic branch degree and exceptional fibers, and
+   include paths ending at empty targets. A path whose degree tracks
+   the full incidence cover gives no saving.
+
+8. **Structured abscissae with retained unique density.** Choose
+   the subexponential sampled `x_i` from additive progressions so
+   multipoint evaluation and product-tree transforms are fast, while
+   orienting split fibers independently. Prove that the factorial
+   moment uniqueness argument survives this structured sampling.
+   Fast transforms alone reduce only polynomial factors, so the
+   required second step is a solver-degree or separator-rank bound.
+   [pcc:unverified]
+
+9. **Closed-point batching.** Replace some rational leaves by fixed
+   degree closed places and impose Frobenius-compatible zero blocks.
+   Test whether this lowers chart-variable count or certificate
+   degree while keeping a constant-density supply and total base
+   enumeration `p^o(1)`. A norm equation that merely hides the
+   former `m` constraints in extension coordinates is no gain.
+
+10. **Coordinate-aware Wagner filters.** Build intermediate lists of
+    Jacobian divisor classes with exact residue conditions preserved
+    under Cantor addition, and prove their conditional distribution
+    remains near uniform after each merge. The target-independent
+    lists must each remain `p^o(1)` and still reach a constant fraction
+    of target classes. Arbitrary coordinate hashes fail this closure
+    requirement and the existing `H^2/N` final-coverage count.
+    [pcc:unverified]
+
+A uniform target-independent affine hyperplane through the chart
+contains any fixed unique witness with probability exactly `1/p`.
+Thus ordinary random codimension-one slicing, even followed by a
+free solver on the slice, needs `Omega(p)` trials on the unique
+instances; it cannot supply the missing `p^o(1)` inverter. A
+target-dependent slice would need its own proved construction cost.
+[pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
