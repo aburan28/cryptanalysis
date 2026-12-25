@@ -23,9 +23,9 @@ def t_critical(df):
 def fit(points):
     points = [(b, w) for b, w in points if b > 1 and w > 0]
     distinct_b = len({b for b, _ in points})
-    if len(points) < 3 or distinct_b < 2:
+    if len(points) < 2 or distinct_b < 2:
         return {"fit": None, "samples": len(points), "distinct_b": distinct_b,
-                "reason": "requires at least three admitted points and two distinct B values"}
+                "reason": "requires at least two admitted points with distinct B values"}
     xs = [math.log(b) for b, _ in points]
     ys = [math.log(w) for _, w in points]
     mean_x = sum(xs) / len(xs)
@@ -49,8 +49,17 @@ def fit(points):
         "rss": rss,
         "slope_standard_error": standard_error,
         "exponent_ci95": ci,
+        "uncertainty_status": "estimated" if ci is not None else "undefined_with_fewer_than_three_points",
         "bits": sorted({point[2] for point in points}) if len(points[0]) > 2 else None,
     }
+
+
+def fixed_p_fit(points):
+    distinct_b = len({b for b, _ in points})
+    if len(points) < 3 or distinct_b <= 2:
+        return {"fit": None, "samples": len(points), "distinct_b": distinct_b,
+                "reason": "fixed-p fits require within-instance more than two distinct admitted B values"}
+    return fit(points)
 
 
 def fit_ladder(points):
@@ -242,6 +251,27 @@ def main():
                 report = {**cell, "status": "timeout" if raw["runs"][0]["timed_out"] else "no_report",
                           "complete": False, "b": None, "rank": 0}
             report["arm"] = arm
+            quadratics = report.get("quadratics", 0)
+            pool_accepted = report.get("pool_accepted", 0)
+            report["split_identity_fraction"] = (
+                report.get("split_discriminants", 0) / quadratics if quadratics else None
+            )
+            report["root_base_membership_rate"] = (
+                report.get("root_base_memberships", 0) / report["root_tests"]
+                if report.get("root_tests", 0) else None
+            )
+            report["full_relation_yield_per_quadratic"] = (
+                report.get("full_relations", 0) / quadratics if quadratics else None
+            )
+            report["full_independent_rank_yield_per_quadratic"] = (
+                report.get("full_independent", 0) / quadratics if quadratics else None
+            )
+            report["pool_cycle_yield_per_accepted_partial"] = (
+                report.get("pool_cycle_relations", 0) / pool_accepted if pool_accepted else None
+            )
+            report["pool_independent_rank_yield_per_accepted_partial"] = (
+                report.get("pool_cycle_independent", 0) / pool_accepted if pool_accepted else None
+            )
             report["admitted"] = admitted
             report["mathematical_json_equal"] = raw.get("mathematical_json_equal")
             report["replay_json_equal"] = raw.get("replay_json_equal")
@@ -273,7 +303,7 @@ def main():
     total_fits = {arm: fit_ladder(total_points.get(arm, [])) for arm in TRACE}
     collection_fits = {arm: fit_ladder(collection_points.get(arm, [])) for arm in TRACE}
     la_fits = {arm: fit_ladder(la_points.get(arm, [])) for arm in TRACE}
-    fixed_fits = {f"{arm}:seed{seed}": fit(points) for (arm, seed), points in sorted(fixed_points.items())}
+    fixed_fits = {f"{arm}:seed{seed}": fixed_p_fit(points) for (arm, seed), points in sorted(fixed_points.items())}
     paired = paired_aggregate(records)
     eligible_paired = paired_aggregate([r for r in records if r.get("beta") == 1 / 3 and r.get("eligible_sub_rho")])
     pair_lookup = {(r["bits"], r["seed"], r["beta"]): r for r in records if r["arm"] == "pair" and r["admitted"]}

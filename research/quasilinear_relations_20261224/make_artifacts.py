@@ -31,6 +31,7 @@ def main():
     sources = [
         STUDY / "PROTOCOL.md",
         STUDY / "PROTOCOL-V3.md",
+        STUDY / "HISTORY-V3.json",
         STUDY / "SEEDS.json",
         STUDY / "S3Discriminant.lean",
         STUDY / "run_ladder.py",
