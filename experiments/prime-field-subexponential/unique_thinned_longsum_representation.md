@@ -4201,6 +4201,37 @@ feedback improvement must charge the growing set of pencil
 classes, find genuinely new closed relations, and show positive
 target coverage on generic curves. [pcc:unverified]
 
+The exact follow-on
+`genus5_feedback_relation_quotient_protocol.md` analyzes **all**
+point-free row combinations of this finite graph, rather than
+one sampled cycle. Let `B` be the signless pair-state incidence
+matrix: each edge column has `+1` at its two endpoint pair states.
+For `c in ker_Q(B)`, summing edge rows with coefficients `c`
+cancels every pair-state divisor and leaves an oriented-pencil
+coefficient vector `z`. The canonical ruling identities span
+exactly those `z` for which, for each quadric `lambda`,
+`z_(lambda,0)=z_(lambda,1)=t_lambda` and
+`sum_lambda t_lambda=0`. The second condition follows from
+`Bc=0` but is checked explicitly. [pcc:unverified]
+
+The frozen exact-rational run
+`genus5_feedback_relation_quotient.json` found
+`dim_Q ker(B)=1048` across the 96 components. Every one of
+the 1,048 free-column basis vectors projects to the canonical
+subspace, so the formal oriented-label quotient rank is zero.
+An exact-byte replay matched the JSON. A separate SymPy 1.14.0
+nullspace calculation using the same frozen edge builder also
+found 1,048 basis vectors and checked their canonical
+coefficients. Thus **every point-free linear combination of
+the 2,000 toy graph rows is explained by the two-ruling
+canonical identities over `Q`**. This closes the toy
+point-free cycle route under the stated quotient test; it
+does not classify target-anchored odd-cycle relations,
+nonrational-place rows, feedback on a generic smooth
+discriminant, or relations from additional algebraic
+operations. No end-to-end exponent change follows.
+[pcc:unverified]
+
 ### Ten follow-on designs for the genus-five oracle
 
 These are proposed designs and falsifiable cost questions, not
