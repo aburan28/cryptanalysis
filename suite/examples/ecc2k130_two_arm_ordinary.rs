@@ -7,7 +7,10 @@ use cryptanalysis_suite::{
     cryptanalysis::{
         binary_semaev_s6::verify_projected_five_sum_with_adjacent,
         ecc2k130_index_calculus::{curve, DEGREE},
-        projected_five_union_sat::{encode_projected_five_union_s3_masked, UnionFiveSearch},
+        projected_five_union_sat::{
+            encode_projected_five_union_s3_masked,
+            encode_projected_five_union_s3_masked_karatsuba128, UnionFiveSearch,
+        },
     },
 };
 use num_bigint::BigUint;
@@ -90,8 +93,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         )?;
         return Ok(());
     }
-    if args.len() != 5 || (args[1] != "query" && args[1] != "verify") {
-        return Err("usage: ecc2k130_two_arm_ordinary generate PANEL | query PANEL ID RESULT | verify PANEL ID RESULT".into());
+    if args.len() != 5 || (args[1] != "query" && args[1] != "query-mixed" && args[1] != "verify") {
+        return Err("usage: ecc2k130_two_arm_ordinary generate PANEL | query|query-mixed PANEL ID RESULT | verify PANEL ID RESULT".into());
     }
     let started = Instant::now();
     let target = point(&selected(Path::new(&args[2]), &args[3])?)?;
@@ -141,8 +144,24 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         )?;
         return Ok(());
     }
-    let mut encoding =
-        encode_projected_five_union_s3_masked(&kc, &target, 5, [false, true, false, true, false])?;
+    let mixed = args[1] == "query-mixed";
+    let mut encoding = if mixed {
+        encode_projected_five_union_s3_masked_karatsuba128(
+            &kc,
+            &target,
+            5,
+            [false, true, false, true, false],
+        )?
+    } else {
+        encode_projected_five_union_s3_masked(&kc, &target, 5, [false, true, false, true, false])?
+    };
+    let conversion_started = Instant::now();
+    let converted = if mixed {
+        Some(encoding.solver.lower_short_xors_to_cnf(4)?)
+    } else {
+        None
+    };
+    let conversion_s = conversion_started.elapsed().as_secs_f64();
     let setup_s = started.elapsed().as_secs_f64();
     let vars = encoding.solver.n_vars();
     let clauses = encoding.solver.n_original_clauses();
@@ -151,9 +170,21 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         "id={} setup_s={setup_s:.6} vars={vars} clauses={clauses} xors={xors}",
         args[3]
     );
+    if let Some((lowered_xors, added_clauses)) = converted {
+        eprintln!(
+            "id={} lowered_xors={lowered_xors} added_clauses={added_clauses} conversion_s={conversion_s:.6}",
+            args[3]
+        );
+    }
     encoding.solver.conflict_budget = 100;
     let solved = encoding.solve_verified(1)?;
     let mut report = json!({"schema":"ecc2k130.two_arm_query/v1","id":args[3],"setup_s":setup_s,"total_s":started.elapsed().as_secs_f64(),"vars":vars,"clauses":clauses,"xors":xors});
+    if let Some((lowered_xors, added_clauses)) = converted {
+        report["encoding"] = json!("karatsuba128_mixed_xor4");
+        report["lowered_xors"] = json!(lowered_xors);
+        report["added_clauses"] = json!(added_clauses);
+        report["conversion_s"] = json!(conversion_s);
+    }
     match solved {
         UnionFiveSearch::Unsat => report["status"] = json!("unsat"),
         UnionFiveSearch::Exhausted => report["status"] = json!("unknown_or_rejected"),

@@ -15,6 +15,7 @@ PANEL = ROOT / "suite/docs/ic/runs/ecc2k130-two-arm-ordinary-20261225/panel.json
 OUT = ROOT / ".resume/two-arm-ordinary"
 BINARY = ROOT / "suite/target/release/examples/ecc2k130_two_arm_ordinary"
 CAP = 4 * 1024**3
+MODE = "query"
 
 
 def cap_memory():
@@ -36,7 +37,7 @@ def main():
     receipt_path = OUT / f"{target_id}.receipt.json"
     if any(path.exists() for path in (stdout_path, stderr_path, result_path, receipt_path)):
         raise FileExistsError("attempt already exists; no retry is admitted")
-    command = ["timeout", "35s", str(BINARY), "query", str(PANEL), target_id, str(result_path)]
+    command = ["timeout", "35s", str(BINARY), MODE, str(PANEL), target_id, str(result_path)]
     started = time.monotonic()
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     with stdout_path.open("x", encoding="utf-8") as stdout, stderr_path.open("x", encoding="utf-8") as stderr:
