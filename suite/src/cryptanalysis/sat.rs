@@ -211,10 +211,10 @@ struct VarHeap {
 
 /// Branching order key: priority class first, then VSIDS activity.
 #[inline]
-fn key_gt(a: u32, b: u32, act: &[f64], prio: &[bool]) -> bool {
+fn key_gt(a: u32, b: u32, act: &[f64], prio: &[u8]) -> bool {
     let (pa, pb) = (prio[a as usize], prio[b as usize]);
     if pa != pb {
-        return pa;
+        return pa > pb;
     }
     act[a as usize] > act[b as usize]
 }
@@ -233,7 +233,7 @@ impl VarHeap {
         self.pos[v as usize] >= 0
     }
 
-    fn percolate_up(&mut self, mut i: usize, act: &[f64], prio: &[bool]) {
+    fn percolate_up(&mut self, mut i: usize, act: &[f64], prio: &[u8]) {
         let v = self.heap[i];
         while i > 0 {
             let parent = (i - 1) >> 1;
@@ -248,7 +248,7 @@ impl VarHeap {
         self.pos[v as usize] = i as i32;
     }
 
-    fn percolate_down(&mut self, mut i: usize, act: &[f64], prio: &[bool]) {
+    fn percolate_down(&mut self, mut i: usize, act: &[f64], prio: &[u8]) {
         let v = self.heap[i];
         loop {
             let left = 2 * i + 1;
@@ -275,7 +275,7 @@ impl VarHeap {
     }
 
     /// Re-insert a variable that left the heap (on unassignment).
-    fn insert(&mut self, v: u32, act: &[f64], prio: &[bool]) {
+    fn insert(&mut self, v: u32, act: &[f64], prio: &[u8]) {
         if self.contains(v) {
             return;
         }
@@ -285,7 +285,7 @@ impl VarHeap {
     }
 
     /// A variable's activity rose; restore the heap property.
-    fn bumped(&mut self, v: u32, act: &[f64], prio: &[bool]) {
+    fn bumped(&mut self, v: u32, act: &[f64], prio: &[u8]) {
         if self.contains(v) {
             let i = self.pos[v as usize] as usize;
             self.percolate_up(i, act, prio);
@@ -293,7 +293,7 @@ impl VarHeap {
     }
 
     /// Rebuild after a wholesale change of the ordering key.
-    fn rebuild(&mut self, n_vars: u32, act: &[f64], prio: &[bool]) {
+    fn rebuild(&mut self, n_vars: u32, act: &[f64], prio: &[u8]) {
         self.heap.clear();
         self.pos.iter_mut().for_each(|p| *p = -1);
         for v in 0..n_vars {
@@ -301,7 +301,7 @@ impl VarHeap {
         }
     }
 
-    fn pop_max(&mut self, act: &[f64], prio: &[bool]) -> Option<u32> {
+    fn pop_max(&mut self, act: &[f64], prio: &[u8]) -> Option<u32> {
         if self.heap.is_empty() {
             return None;
         }
@@ -421,7 +421,7 @@ pub struct Solver {
     order: VarHeap,
     /// Variables to branch on before any others.  See
     /// [`Solver::set_branch_priority`].
-    branch_priority: Vec<bool>,
+    branch_priority: Vec<u8>,
     /// Learnt clauses that have been detached from the watch lists and
     /// are no longer propagated.  They stay in `clauses` so that every
     /// index — in `reason`, in `watches` — remains valid.
@@ -523,7 +523,7 @@ impl Solver {
             redundant_stack: Vec::new(),
             learnt_buf: Vec::new(),
             order: VarHeap::new(n_vars),
-            branch_priority: vec![false; n],
+            branch_priority: vec![0; n],
             detached: Vec::new(),
             max_learnts: 0,
             stats: SolverStats::default(),
@@ -700,7 +700,7 @@ impl Solver {
         self.watches.resize(2 * n, Vec::new());
         self.xor_reason.resize(n, Vec::new());
         self.seen.resize(n, false);
-        self.branch_priority.resize(n, false);
+        self.branch_priority.resize(n, 0);
         self.order.pos.resize(n, -1);
         for row in &mut self.xors {
             row.mask.resize(words, 0);
@@ -734,10 +734,21 @@ impl Solver {
     ///
     /// Variables are 1-indexed, as in [`Solver::add_clause`].
     pub fn set_branch_priority(&mut self, vars: &[u32]) {
-        self.branch_priority.iter_mut().for_each(|p| *p = false);
-        for &v in vars {
-            debug_assert!(v >= 1 && v <= self.n_vars, "priority var {v} out of range");
-            self.branch_priority[(v - 1) as usize] = true;
+        self.set_branch_priority_tiers(&[vars]);
+    }
+
+    /// Exhaust higher numbered free-variable tiers before lower tiers and
+    /// defined auxiliaries. Tiers are supplied from lowest to highest.
+    /// Within a tier the existing activity ordering remains in force.
+    pub fn set_branch_priority_tiers(&mut self, tiers: &[&[u32]]) {
+        assert!(tiers.len() < usize::from(u8::MAX));
+        self.branch_priority.iter_mut().for_each(|p| *p = 0);
+        for (i, vars) in tiers.iter().enumerate() {
+            let tier = (i + 1) as u8;
+            for &v in *vars {
+                assert!(v >= 1 && v <= self.n_vars, "priority var {v} out of range");
+                self.branch_priority[(v - 1) as usize] = tier;
+            }
         }
         self.order
             .rebuild(self.n_vars, &self.activity, &self.branch_priority);
@@ -2632,6 +2643,48 @@ mod tests {
         let model = solver.model();
         assert_eq!(model[2], model[0] ^ model[1]);
         assert!(!seen.is_empty());
+    }
+
+    #[test]
+    fn branch_priority_tiers_order_free_variables_and_preserve_xor_answers() {
+        let mut order = Solver::new(6);
+        order.set_branch_priority_tiers(&[&[2], &[3, 4], &[6]]);
+        assert_eq!(order.pick_branching_variable(), Some(5)); // variable 6, zero indexed
+        let middle = [
+            order.pick_branching_variable(),
+            order.pick_branching_variable(),
+        ];
+        assert!(middle.contains(&Some(2)) && middle.contains(&Some(3)));
+        assert_eq!(order.pick_branching_variable(), Some(1));
+        let rest = [
+            order.pick_branching_variable(),
+            order.pick_branching_variable(),
+        ];
+        assert!(rest.contains(&Some(0)) && rest.contains(&Some(4)));
+
+        for unsat in [false, true] {
+            let make = || {
+                let mut solver = Solver::new(4);
+                assert!(solver.add_xor(&[1, 2, 3], true));
+                assert!(solver.add_clause(vec![1, 4]));
+                if unsat {
+                    assert!(solver.add_clause(vec![-1]));
+                    assert!(solver.add_clause(vec![-2]));
+                    assert!(solver.add_clause(vec![-3]));
+                }
+                solver
+            };
+            let mut old = make();
+            old.set_branch_priority(&[3, 2, 1]);
+            let old_answer = old.solve();
+            let mut tiered = make();
+            tiered.set_branch_priority_tiers(&[&[1], &[2], &[3]]);
+            let tiered_answer = tiered.solve();
+            assert_eq!(old_answer, tiered_answer);
+            if tiered_answer == SolveResult::Sat {
+                assert!(tiered.check_xors(&tiered.model()));
+            }
+        }
     }
 
     #[test]

@@ -737,7 +737,7 @@ impl ProjectedFiveUnionEncoding {
         curve: &KoblitzCurve,
         max_models: usize,
     ) -> Result<(UnionFiveSearch, LazyBridgeStats), String> {
-        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, false)
+        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, false, false)
     }
 
     pub fn solve_verified_target_root_bridge(
@@ -745,7 +745,15 @@ impl ProjectedFiveUnionEncoding {
         curve: &KoblitzCurve,
         max_models: usize,
     ) -> Result<(UnionFiveSearch, LazyBridgeStats), String> {
-        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, true)
+        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, true, false)
+    }
+
+    pub fn solve_verified_target_root_tiered(
+        &mut self,
+        curve: &KoblitzCurve,
+        max_models: usize,
+    ) -> Result<(UnionFiveSearch, LazyBridgeStats), String> {
+        self.solve_verified_lazy_three_leaf_bridge_inner(curve, max_models, true, true)
     }
 
     fn solve_verified_lazy_three_leaf_bridge_inner(
@@ -753,6 +761,7 @@ impl ProjectedFiveUnionEncoding {
         curve: &KoblitzCurve,
         max_models: usize,
         target_root: bool,
+        tiered: bool,
     ) -> Result<(UnionFiveSearch, LazyBridgeStats), String> {
         if self.max_weight != 5 {
             return Err("lazy three-leaf bridge requires the weight-five cap".into());
@@ -777,21 +786,39 @@ impl ProjectedFiveUnionEncoding {
             })
             .collect();
         trigger_vars.sort_unstable();
-        let priority_sides: &[UnionSide] = if target_root {
-            std::slice::from_ref(&last)
+        if tiered {
+            let vars = |slice: &[UnionSide]| -> Vec<u32> {
+                slice
+                    .iter()
+                    .flat_map(|side| {
+                        (0..DEGREE)
+                            .map(move |t| side.source.normal + t)
+                            .chain(side.branch)
+                    })
+                    .collect()
+            };
+            let fourth = vars(std::slice::from_ref(&self.sides[3]));
+            let first_three = vars(&sides);
+            let final_support = vars(std::slice::from_ref(&last));
+            self.solver
+                .set_branch_priority_tiers(&[&fourth, &first_three, &final_support]);
         } else {
-            &self.sides
-        };
-        let mut priorities: Vec<u32> = priority_sides
-            .iter()
-            .flat_map(|side| (0..DEGREE).map(move |t| side.source.normal + t))
-            .collect();
-        priorities.extend(if target_root {
-            last.branch.into_iter().collect::<Vec<_>>()
-        } else {
-            sides.iter().filter_map(|side| side.branch).collect()
-        });
-        self.solver.set_branch_priority(&priorities);
+            let priority_sides: &[UnionSide] = if target_root {
+                std::slice::from_ref(&last)
+            } else {
+                &self.sides
+            };
+            let mut priorities: Vec<u32> = priority_sides
+                .iter()
+                .flat_map(|side| (0..DEGREE).map(move |t| side.source.normal + t))
+                .collect();
+            priorities.extend(if target_root {
+                last.branch.into_iter().collect::<Vec<_>>()
+            } else {
+                sides.iter().filter_map(|side| side.branch).collect()
+            });
+            self.solver.set_branch_priority(&priorities);
+        }
 
         let mut seen = HashSet::new();
         let mut seen_target = HashSet::new();
@@ -1137,7 +1164,7 @@ mod tests {
         }
         let target = partial;
         let bridges: [F2mElement; 3] = bridges.try_into().unwrap();
-        if backend == 131 {
+        if backend == 131 || backend == 132 {
             let roots = target_root_abscissae(&kc, &basis, &target, &seeds[4], branches[4]);
             assert!(roots.contains(&bridges[2].to_biguint()));
             assert!(matches!(
@@ -1202,6 +1229,9 @@ mod tests {
             131 => {
                 encode_projected_five_union_s3_target_root_bridge(&kc, &target, 5, adjacent_mask)
             }
+            132 => {
+                encode_projected_five_union_s3_target_root_bridge(&kc, &target, 5, adjacent_mask)
+            }
             _ => panic!("unknown product backend"),
         }
         .unwrap();
@@ -1221,8 +1251,9 @@ mod tests {
             started.elapsed().as_secs_f64()
         );
         fixed(&mut encoding);
-        let batch32 =
-            backend == 131 || backend == 130 && std::env::var_os("ECC2K130_XOR_BATCH32").is_some();
+        let batch32 = backend == 131
+            || backend == 132
+            || backend == 130 && std::env::var_os("ECC2K130_XOR_BATCH32").is_some();
         let control_polarity = if batch32 {
             std::env::var("ECC2K130_XOR_CONTROL").ok()
         } else {
@@ -1237,17 +1268,19 @@ mod tests {
                 .enable_telemetry(std::time::Duration::from_secs(1));
         }
         if control_polarity.as_deref() != Some("negative") {
-            let positive = if backend == 129 || backend == 130 || backend == 131 {
+            let positive = if backend == 129 || backend == 130 || backend == 131 || backend == 132 {
                 let (result, stats) = if backend == 129 {
                     encoding.solve_verified_lazy_first_bridge(&kc, 1)
                 } else if backend == 131 {
                     encoding.solve_verified_target_root_bridge(&kc, 1)
+                } else if backend == 132 {
+                    encoding.solve_verified_target_root_tiered(&kc, 1)
                 } else {
                     encoding.solve_verified_lazy_three_leaf_bridge(&kc, 1)
                 }
                 .unwrap();
                 assert!(stats.activations > 0);
-                if backend == 131 {
+                if backend == 131 || backend == 132 {
                     assert!(stats.target_activations > 0);
                 }
                 eprintln!("lazy_bridge_positive_stats={stats:?}");
@@ -1308,6 +1341,12 @@ mod tests {
                 5,
                 adjacent_mask,
             ),
+            132 => encode_projected_five_union_s3_target_root_bridge(
+                &kc,
+                &wrong_target,
+                5,
+                adjacent_mask,
+            ),
             _ => panic!("unknown product backend"),
         }
         .unwrap();
@@ -1323,11 +1362,13 @@ mod tests {
                 .solver
                 .enable_telemetry(std::time::Duration::from_secs(1));
         }
-        let negative = if backend == 129 || backend == 130 || backend == 131 {
+        let negative = if backend == 129 || backend == 130 || backend == 131 || backend == 132 {
             let (result, stats) = if backend == 129 {
                 wrong.solve_verified_lazy_first_bridge(&kc, 1)
             } else if backend == 131 {
                 wrong.solve_verified_target_root_bridge(&kc, 1)
+            } else if backend == 132 {
+                wrong.solve_verified_target_root_tiered(&kc, 1)
             } else {
                 wrong.solve_verified_lazy_three_leaf_bridge(&kc, 1)
             }
@@ -1400,5 +1441,10 @@ mod tests {
     #[test]
     fn exact_union_five_s3_target_root_bridge_fixed_witness_replays() {
         fixed_witness_control(true, [false, true, false, true, false], 131);
+    }
+
+    #[test]
+    fn exact_union_five_s3_target_root_tiered_fixed_witness_replays() {
+        fixed_witness_control(true, [false, true, false, true, false], 132);
     }
 }
