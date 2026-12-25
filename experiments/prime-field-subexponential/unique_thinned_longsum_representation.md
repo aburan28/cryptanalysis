@@ -4036,6 +4036,147 @@ specific missing algorithmic step and a cost gate. [pcc:unverified]
 
 ## Exact limit for index calculus
 
+### Genus-five pair-to-pencil finite control and label collision screen
+
+The fixed deterministic control in
+`genus5_pair_pencil_protocol.md` and
+`genus5_pair_pencil_control.py` uses the diagonal canonical
+intersection `Q_k=sum_{i=0}^4 i^k X_i^2=0` for `k=0,1,2`
+over `F_31`. The successful v1.2 run, retained in
+`genus5_pair_pencil_control.json`, found 48 rational points,
+examined the first 300 lexicographic unordered pairs, and produced
+1,372 eligible rank-four quadrics. Of their planes, 1,036 had four
+distinct rational intersection points and 336 did not. One
+certificate has `P=(1,0,5,15,11)`, `Q=(1,7,8,0,14)`,
+`lambda=(0,1,21)`, vertex `e_0`, and residual pair
+`(1,0,26,16,20)`, `(1,24,23,0,17)`. An independent direct
+enumeration checked the rank-four diagonal, line condition, all
+four curve equations, and exact four-point plane intersection;
+an exact replay matched the JSON bytes. Python was 3.12.14,
+and the frozen v1.2 source SHA-256 is
+`7c0965b022b2c5f94aad7570d7dc1c84c15879587a68f74feba0f8fbc9f5875b`.
+The initial run failed on the zero projective vector; the second
+produced an invalid zero-pair output from a wrong kernel equation.
+Both are retained in their `run1` and `run2` files with amendments.
+This is a supplied-pair algebra check on a special diagonal net
+whose determinant splits into five rational lines. The first
+300 lexicographic pairs are not a random sample. Its split ratio
+cannot estimate a generic net or an end-to-end DLP exponent.
+[pcc:unverified]
+
+There is a separate **fresh-pencil-label screen** for a random
+subpolynomial base. Let `C/F_p` be a smooth nontrigonal genus-five
+canonical complete intersection, and restrict to rational
+rank-four quadrics in its net whose vertices miss `C`. There are
+`O(p)` such net parameters: they lie on a fixed-degree plane
+discriminant curve. If a rational pair line lies on such a quadric,
+the quadric is split over `F_p`; each ruling gives a degree-four
+map `C -> P^1`. For a fixed quadric and point `P`, at most three
+other rational points lie with `P` in a fiber of each ruling.
+Consequently the graph of eligible unordered pairs for this
+quadric has maximum degree at most six, `O(p)` edges, and `O(p)`
+ordered pairs of adjacent edges. [pcc:unverified]
+
+Take `K=p^o(1)` distinct uniform rational points without
+replacement, with `K>=2`. A union bound over all net labels and
+over pairs of eligible pair-edges gives
+
+`Pr(two different base pairs share a rank-four quadric)
+ = O(K^3/p + K^4/p) = p^(-1+o(1))`.
+
+For adjacent edges, the count is `O(p)` per label and the chance
+that their three endpoints lie in the base is `O((K/p)^3)`;
+for disjoint edges it is `O(p^2)` per label and
+`O((K/p)^4)`. The curve has `#C(F_p)=p+O(sqrt(p))` by Weil.
+This screens **reuse of the same pencil label across random base
+pairs** at subpolynomial base size. It does not screen a structured
+base, relations across different quadrics, target-conditioned
+selection, or algebraic elimination of private residual points.
+The toy control's 300 pairs from 48 points are outside this sparse
+base asymptotic. [pcc:unverified]
+
+### Ten follow-on designs for the genus-five oracle
+
+These are proposed designs and falsifiable cost questions, not
+claims of priority or of a faster algorithm. Each must handle
+uniform positive and empty targets with `p^o(1)` total work.
+[pcc:unverified]
+
+1. **Trace all five discriminant intersections.** Work in the
+   degree-at-most-five etale algebra of the line-restricted
+   determinant, build the residual degree-two divisor there,
+   and take its Galois trace. This can remove rational-root and
+   split-residual prerequisites per pair. Test whether the trace
+   class gives a usable target-conditioned relation or merely a
+   rational divisor with fresh support. [pcc:unverified]
+
+2. **Switch the two rulings.** At one split rank-four quadric, its
+   two degree-four pencil classes `L_+`, `L_-` obey
+   `L_+ + L_- = K_C`. A ruling-switch operation exposes
+   `2L_+ - K_C` as a class varying over the discriminant cover.
+   Determine whether its image admits compressed subset-sum
+   inversion; counting its `O(p)` labels explicitly fails the
+   subpolynomial setup gate. [pcc:unverified]
+
+3. **Target-conditioned discriminant locator.** Seek a circuit
+   taking a target class and returning `p^o(1)` net labels whose
+   ruling fibers reduce the target to a small residual divisor.
+   The test is both positive-target coverage and empty-target
+   rejection with degree, output count, and all preprocessing
+   charged. [pcc:unverified]
+
+4. **Structured ruling-fiber base.** Build the base as fibers of a
+   few known pencils so label collisions are deliberate. Subtract
+   forced full-fiber relations and compute the rank of the
+   remaining rows. A gain requires target coverage after this
+   subtraction, not merely many repeated pencil labels.
+   [pcc:unverified]
+
+5. **Cross-label incidence cycles.** Regard points, net labels,
+   and split fibers as a three-part incidence hypergraph. Search
+   for short cycles whose point columns cancel across distinct
+   labels. Charge the discovery of all vertices and quantify the
+   surviving row rank; the fresh-label screen only rules out the
+   same-label shortcut. [pcc:unverified]
+
+6. **Pencil-assisted AG-code decoding.** Add a known tetragonal
+   pencil class as side information to the dual evaluation-code
+   shortening test. Check whether its quadratic Schur defect can
+   locate two target witness points before a full `k`-column
+   circuit is specified. The test must include the cost of
+   finding the relevant pencil label. [pcc:unverified]
+
+7. **Discriminant chord walk.** Use low-degree line intersections
+   on the plane quintic discriminant to move among singular
+   quadrics, then transport their ruling classes in `Pic^4(C)`.
+   Measure whether a walk of `p^o(1)` steps revisits point or
+   class support at the rate required for a closed relation;
+   a cheap local step alone is insufficient. [pcc:unverified]
+
+8. **Orbit-factor-base relations.** Accept a non-split residual
+   pair as one rational degree-two place rather than factoring it
+   into rational points. Build a factor base of small-degree
+   places and count its columns and relation probability together;
+   fixed-degree places are abundant, so unrestricted inclusion
+   would be polynomial in `p`. [pcc:unverified]
+
+9. **Universal incidence elimination.** Eliminate the net label
+   and residual pair from the equations for `P,Q,R,S` while
+   retaining a compact target-dependent operator. Bound the
+   intermediate degree, rank, and positive/empty decision cost;
+   the constant-degree per-pair construction alone does not give
+   a compact all-pairs solver. [pcc:unverified]
+
+10. **Higher-genus scroll transfer.** For generic genus six and
+    seven, obtain minimal pencils from canonical scroll syzygies
+    and formulate the analogous pair or tuple-to-pencil map.
+    First apply the existing gonality-fiber incidence bound to
+    a random `p^o(1)` base. A viable variant must exploit
+    target-conditioned anchors or a structured base without
+    losing the relation-rank budget. [pcc:unverified]
+
+## Exact limit for index calculus
+
 The [order-free relation framework](prime_field_subexponential.md) needs an
 inverter that finds representations for a non-negligible fraction of uniform
 targets on a fixed indexed base. The averaging statement above supplies a
