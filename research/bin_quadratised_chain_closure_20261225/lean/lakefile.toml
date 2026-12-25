@@ -1,5 +1,0 @@
-name = "bin_quadratised_chain_closure"
-defaultTargets = ["BinQuadratisedChainClosure"]
-
-[[lean_lib]]
-name = "BinQuadratisedChainClosure"
