@@ -118,6 +118,7 @@ pub mod canonical_lift;
 pub mod certicom_dlp;
 pub mod certicom_dlp_cli;
 pub mod cofactor_pullback_sat;
+pub mod cofactor_pullback_six_sat;
 pub mod cga_hnc;
 pub mod cheon_attack;
 pub mod cipher_registry;

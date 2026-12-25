@@ -125,7 +125,7 @@ pub struct ProjectedFiveWitness {
     pub adjacent_branches: [bool; 5],
 }
 
-fn signed_frobenius_term(
+pub(crate) fn signed_frobenius_term(
     curve: &KoblitzCurve,
     point: &BinaryPoint,
 ) -> Result<(BigUint, BigUint, BinaryPoint), String> {
