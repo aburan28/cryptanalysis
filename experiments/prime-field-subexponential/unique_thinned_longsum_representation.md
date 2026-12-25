@@ -853,6 +853,27 @@ cannot directly feed the ideal tree; increasing the sampled base
 to `mH=p^o(1)` abandons its unique-witness analysis and needs a new
 representation and output-count argument. [pcc:unverified]
 
+This direct-list shortage is not specific to the displayed value of
+`b`. For any constant-expected-witness thinning schedule above with
+`m->infinity` and `qB/m^2->infinity`, the kept size `K` concentrates
+so that `binom(K,m)=Theta(N)` with probability `1-o(1)`.
+Stirling then gives
+
+`log(K/m)=log(N)/m-1+o(1)`.
+
+If `m=2^a`, Wagner's ideal direct leaf size satisfies
+`log H=log(N)/(a+1)`. Consequently
+
+`log H / log(K/m) ~ m/(log_2 m+1) -> infinity`.
+
+Thus *every* such constant-witness unique-thinning regime has
+direct per-color lists asymptotically too small for this ideal
+Wagner tree, even though both `K` and `H` may be `p^o(1)`. Enlarging
+the base and changing the representation law remains possible; the
+calculation rules out only feeding the existing unique base to the
+ideal tree without a new list-amplification mechanism. It also
+does not supply the missing additive filtration. [pcc:unverified]
+
 Even with larger lists, a fresh arbitrary hash of each pair sum does
 not maintain the previous level's bucket constraint after addition.
 If each of the two final retained lists has at most `H` elements and
