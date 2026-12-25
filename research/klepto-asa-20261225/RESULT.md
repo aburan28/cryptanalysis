@@ -29,6 +29,44 @@ exploit the outputs. The [BPR14 ASA framework](https://opencryptology.org/2014/4
 makes the attacker, detector, and state model explicit. These are the games
 against which this study assesses two candidate components.
 
+### Prior-art boundary: asymmetric ASA types
+
+[Hodges and Stebila (2021), Sections 1.2 and 6](https://d1kjwivbowugqa.cloudfront.net/files/research/papers/TOSC-HodSte21.pdf)
+already distinguish two asymmetric goals. **Type 1** asks for augmented
+undetectability even when the detector has the *embedded* subversion key.
+**Type 2** permits that detector to recognize the subversion, but requires
+that possession of the embedded key alone does not enable exploitation.
+Their generic transformations encrypt a leakable value under a public-key
+encryption scheme and feed the resulting ciphertext into a *flexible*
+symmetric ASA. In their type-1 transformation, fresh ciphertext bits are
+leaked one at a time; Theorem 5 bounds augmented reset-detection advantage
+by the underlying random-bit detection advantage plus twice the encryption
+scheme's IND$ advantage. Theorem 6 gives a different type-2 bound, including
+the underlying primitive's security game. Thus neither public-key wrapping,
+nonce rejection sampling, nor a stateless leak index is novel by itself.
+
+Our planted independent-ephemeral experiment instantiates **neither** theorem.
+It assumes external delivery of `E` and has no tested full-transcript
+detectability game. The Elligator experiment rules out one raw X25519
+transport law by a subgroup distinguisher; torsion mixing only removes that
+measured fingerprint. To claim type 1, a complete candidate must specify
+all bytes and timing visible to an owner who knows the signing key **and**
+embedded public key, then bound saved-state reset detection and recovery
+under reordered or erased signatures. To claim type 2, it must additionally
+show that a party with only the embedded key cannot exploit the signer and
+state which signature-security game survives. The current work establishes
+planted recovery for a component, not either asymmetric ASA property
+`[pcc:unverified]`.
+
+The published generic route also sharpens the bootstrap choice: encrypt the
+target value first and leak the ciphertext through a security-analyzed flexible ASA, or
+give a complete, separately indistinguishable public-key channel for `E`.
+The former is prior art and its sequential ciphertext-bit delivery has an
+erasure/reordering and reset-recovery cost; the latter remains open here.
+Public linear redundancy on either route retains the consistency
+distinguisher below. A new construction would need a new security argument
+for its transport and recovery, not just a different curve encoding.
+
 Raw Elligator2 representatives confined to `[0,(p-1)/2]` for
 `p=2^255-19` are readily distinguishable from uniform 256-bit strings. Their
 support has `2^254-9` values, so the exact total variation distance is
