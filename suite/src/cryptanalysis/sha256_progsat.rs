@@ -737,7 +737,7 @@ fn emit_witness(
 }
 
 pub fn solve_progsat(r: usize, timeout: Duration, seed: u64) -> (Outcome, f64, Value) {
-    solve_progsat_opts(r, timeout, seed, None, false, 22, 3, false, false)
+    solve_progsat_opts(r, timeout, seed, None, false, 22, 3, false, false, None)
 }
 
 pub fn solve_progsat_opts(
@@ -750,6 +750,7 @@ pub fn solve_progsat_opts(
     inject_word: usize,
     spread_delta: bool,
     sfs: bool,
+    pin: Option<std::collections::BTreeMap<usize, u32>>,
 ) -> (Outcome, f64, Value) {
     let t0 = Instant::now();
 
@@ -760,6 +761,22 @@ pub fn solve_progsat_opts(
     spec.sfs = sfs;
     if sfs {
         eprintln!("[progsat] semi-free-start: the solver chooses the chaining value");
+    }
+    if let Some(p) = pin {
+        // Pinning a known differential narrows the search to one trail. Note
+        // that this is not always a win: a narrower formula has fewer
+        // solutions, and CDCL exploits solution density. Measured on this
+        // repository's R=19 work, pinning cost more than it bought.
+        eprintln!(
+            "[progsat] trail-guided: pinning {} head-word modular difference(s) {}",
+            p.len(),
+            p.iter()
+                .map(|(w, d)| format!("W[{w}]=0x{d:08x}"))
+                .collect::<Vec<_>>()
+                .join(" ")
+        );
+        spec.diff_words = Some(p.keys().copied().collect());
+        spec.pin_diff = Some(p);
     }
     let inst = sha256_trail_cnf::build(&spec).expect("valid R");
     let n_vars = inst.cnf.n_vars();
@@ -1714,6 +1731,13 @@ pub struct Sha256ProgSatArgs {
     /// `ca-icx sha2-witness` can verify independently.
     #[arg(long, value_name = "PATH")]
     emit_witness: Option<std::path::PathBuf>,
+
+    /// **Trail-guided search**: take the head-word modular differences of an
+    /// existing witness and pin them, searching for a different pair that
+    /// realises the same differential — optionally at a larger `--r` than the
+    /// witness itself, which is how one attempts to extend a published trail.
+    #[arg(long, value_name = "WITNESS")]
+    from_witness: Option<std::path::PathBuf>,
 }
 
 pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
@@ -1721,6 +1745,41 @@ pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
     if !(16..=64).contains(&r) {
         return Err(format!("R must be in 16..=64, got {r}"));
     }
+
+    // A trail to follow, if one was given: the witness's head-word modular
+    // differences become pinned constraints.
+    let pin = match &args.from_witness {
+        Some(path) => {
+            let text = std::fs::read_to_string(path)
+                .map_err(|e| format!("{}: {e}", path.display()))?;
+            let w: super::sha256_witness::Witness = serde_json::from_str(&text)
+                .map_err(|e| format!("{}: {e}", path.display()))?;
+            let rep = super::sha256_witness::verify(&w)?;
+            if !rep.collides {
+                return Err(format!(
+                    "{}: refusing to follow a trail from a witness that does not verify",
+                    path.display()
+                ));
+            }
+            eprintln!(
+                "[progsat] source witness verified: R={} {} active={}/{}",
+                rep.rounds,
+                match rep.start_kind {
+                    super::sha256_witness::StartKind::StandardIv => "standard-IV",
+                    super::sha256_witness::StartKind::SemiFreeStart => "semi-free-start",
+                },
+                rep.active_count,
+                rep.rounds
+            );
+            let map: std::collections::BTreeMap<usize, u32> = rep
+                .diff_words
+                .iter()
+                .map(|&i| (i, w.m2[i].wrapping_sub(w.m1[i])))
+                .collect();
+            Some(map)
+        }
+        None => None,
+    };
 
     let timeout = Duration::from_secs(args.timeout);
     let (outcome, dt, stats) = if args.no_compression_cnf {
@@ -1738,6 +1797,7 @@ pub fn run_cli(args: &Sha256ProgSatArgs) -> std::result::Result<Value, String> {
             args.inject_word,
             args.spread_delta,
             args.sfs,
+            pin,
         )
     };
 
