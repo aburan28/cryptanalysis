@@ -39,7 +39,7 @@ Using `splitmix64-v1` streams from [SEEDS.json](file:///home/adamburan/work/wt-p
 On every specialization:
 1. **On-Curve & Divisor-Sum Identity:** Verify $Y_i^2 \equiv X_i^3 + A X_i + B \pmod p$ for all `4` primary sections (and all `8` Mestre sections) and verify $\sum_{i=1}^8 P_i(t_0) = \mathcal{O}$ (`100.0%` exact `[pcc:unverified]`).
 2. **Specialization Kernel Blindness (`4D` LLL + Exact SVP):**
-   - Compute exact discrete logs $d_i = \log_{P_1(t_0)} P_i(t_0) \bmod N$ via BSGS (verified by $[d_i]P_1 = P_i$).
+   - Compute exact discrete logs $d_i = \log_{P_1(t_0)} P_i(t_0) \bmod N$ via BSGS (checked via $[d_i]P_1 = P_i$ `[pcc:unverified]`).
    - Form the 4D specialization kernel lattice $\Lambda_{\text{sp}} = \{ c \in \mathbb{Z}^4 : c_1 + c_2 d_2 + c_3 d_3 + c_4 d_4 \equiv 0 \pmod N \}$ ($\det(\Lambda_{\text{sp}}) = N$).
    - Compute both LLL-reduced shortest vector norm $\|v_{\text{LLL}}\|_2$ and exact 4D SVP norm $\lambda_1(\Lambda_{\text{sp}})$, normalized by Minkowski scale $N^{1/4}$, for both $(P_1, P_2, P_3, P_4)$ and $(P_1, P_2, P_3, P_8)$.
    - Compare against `64` random 4-point null lattices $(1, r_2, r_3, r_4) \bmod N$ per curve via standardized $Z$-score `[pcc:unverified]`.

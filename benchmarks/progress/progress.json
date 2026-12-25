@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1942Z-prime-elliptic-surface-mpqs",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,171 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 3.074891,
+      "latest": 3.074891,
+      "latest_derived": {},
+      "metric": "elliptic_max_dft",
+      "points": [
+        {
+          "commit": "3d65f9e981b9",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1280,
+          "record": "20261225T1942Z-prime-elliptic-surface-mpqs",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53A prime-field Mestre elliptic-surface specializations (32 curves 12..18b, 128/128 on-curve, 32/32 8D ctrl, 4D svp/null=0.9819 Z=+0.389) and integer MPQS positive control (20/20 factored 24..40b, 73.9x enrich, 0/64805 mismatches) vs 32 E(F_p) parametric polynomial/cut sieves (max DFT=3.075, max pooled |Z|=1.950, 384/384 E2E solves) + 59 Lean 4 theorems",
+          "value": 3.074891
+        }
+      ],
+      "problem": "ecdlp:prime-elliptic-surface-mpqs",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.949965,
+      "latest": 1.949965,
+      "latest_derived": {},
+      "metric": "elliptic_max_pooled_ell_z",
+      "points": [
+        {
+          "commit": "3d65f9e981b9",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 40,
+          "record": "20261225T1942Z-prime-elliptic-surface-mpqs",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53A prime-field Mestre elliptic-surface specializations (32 curves 12..18b, 128/128 on-curve, 32/32 8D ctrl, 4D svp/null=0.9819 Z=+0.389) and integer MPQS positive control (20/20 factored 24..40b, 73.9x enrich, 0/64805 mismatches) vs 32 E(F_p) parametric polynomial/cut sieves (max DFT=3.075, max pooled |Z|=1.950, 384/384 E2E solves) + 59 Lean 4 theorems",
+          "value": 1.949965
+        }
+      ],
+      "problem": "ecdlp:prime-elliptic-surface-mpqs",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": -0.420969,
+      "latest": -0.420969,
+      "latest_derived": {},
+      "metric": "fb_target_section_pooled_z",
+      "points": [
+        {
+          "commit": "3d65f9e981b9",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 32,
+          "record": "20261225T1942Z-prime-elliptic-surface-mpqs",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53A prime-field Mestre elliptic-surface specializations (32 curves 12..18b, 128/128 on-curve, 32/32 8D ctrl, 4D svp/null=0.9819 Z=+0.389) and integer MPQS positive control (20/20 factored 24..40b, 73.9x enrich, 0/64805 mismatches) vs 32 E(F_p) parametric polynomial/cut sieves (max DFT=3.075, max pooled |Z|=1.950, 384/384 E2E solves) + 59 Lean 4 theorems",
+          "value": -0.420969
+        }
+      ],
+      "problem": "ecdlp:prime-elliptic-surface-mpqs",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 73.9132,
+      "latest": 73.9132,
+      "latest_derived": {},
+      "metric": "mpqs_enrich_32_40b",
+      "points": [
+        {
+          "commit": "3d65f9e981b9",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 12,
+          "record": "20261225T1942Z-prime-elliptic-surface-mpqs",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53A prime-field Mestre elliptic-surface specializations (32 curves 12..18b, 128/128 on-curve, 32/32 8D ctrl, 4D svp/null=0.9819 Z=+0.389) and integer MPQS positive control (20/20 factored 24..40b, 73.9x enrich, 0/64805 mismatches) vs 32 E(F_p) parametric polynomial/cut sieves (max DFT=3.075, max pooled |Z|=1.950, 384/384 E2E solves) + 59 Lean 4 theorems",
+          "value": 73.9132
+        }
+      ],
+      "problem": "ecdlp:prime-elliptic-surface-mpqs",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.900815,
+      "latest": 1.900815,
+      "latest_derived": {
+        "value_over_reference": 0.258644
+      },
+      "metric": "pollard_rho_18b_s",
+      "points": [
+        {
+          "commit": "3d65f9e981b9",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.258644
+          },
+          "n": 16,
+          "record": "20261225T1942Z-prime-elliptic-surface-mpqs",
+          "reference": 7.349163,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 53A prime-field Mestre elliptic-surface specializations (32 curves 12..18b, 128/128 on-curve, 32/32 8D ctrl, 4D svp/null=0.9819 Z=+0.389) and integer MPQS positive control (20/20 factored 24..40b, 73.9x enrich, 0/64805 mismatches) vs 32 E(F_p) parametric polynomial/cut sieves (max DFT=3.075, max pooled |Z|=1.950, 384/384 E2E solves) + 59 Lean 4 theorems",
+          "value": 1.900815
+        }
+      ],
+      "problem": "ecdlp:prime-elliptic-surface-mpqs",
+      "unit": "S"
+    },
+    {
+      "better": "neutral",
+      "first": 0.981921,
+      "latest": 0.981921,
+      "latest_derived": {},
+      "metric": "svp4_geom_ratio",
+      "points": [
+        {
+          "commit": "3d65f9e981b9",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 32,
+          "record": "20261225T1942Z-prime-elliptic-surface-mpqs",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53A prime-field Mestre elliptic-surface specializations (32 curves 12..18b, 128/128 on-curve, 32/32 8D ctrl, 4D svp/null=0.9819 Z=+0.389) and integer MPQS positive control (20/20 factored 24..40b, 73.9x enrich, 0/64805 mismatches) vs 32 E(F_p) parametric polynomial/cut sieves (max DFT=3.075, max pooled |Z|=1.950, 384/384 E2E solves) + 59 Lean 4 theorems",
+          "value": 0.981921
+        }
+      ],
+      "problem": "ecdlp:prime-elliptic-surface-mpqs",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 18.992,
+      "latest": 18.992,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "3d65f9e981b9",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1942Z-prime-elliptic-surface-mpqs",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53A prime-field Mestre elliptic-surface specializations (32 curves 12..18b, 128/128 on-curve, 32/32 8D ctrl, 4D svp/null=0.9819 Z=+0.389) and integer MPQS positive control (20/20 factored 24..40b, 73.9x enrich, 0/64805 mismatches) vs 32 E(F_p) parametric polynomial/cut sieves (max DFT=3.075, max pooled |Z|=1.950, 384/384 E2E solves) + 59 Lean 4 theorems",
+          "value": 18.992
+        }
+      ],
+      "problem": "ecdlp:prime-elliptic-surface-mpqs",
       "unit": "wall_s"
     },
     {
