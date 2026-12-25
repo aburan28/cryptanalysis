@@ -1,5 +1,0 @@
-name = "ewalk-nonaut-quotient"
-defaultTargets = ["NonAutQuotient"]
-
-[[lean_lib]]
-name = "NonAutQuotient"
