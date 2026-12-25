@@ -2,10 +2,17 @@
 //!
 //! This is variable-time research arithmetic, not a signing implementation.
 
+use crate::ecc::curve::CurveParams;
 use crate::ecc::curve25519::{fe_add, fe_inv, fe_mul, fe_sq, fe_sqrt, fe_sub, p};
+use crate::ecc::ecdsa::{self, EcdsaSignature};
+use crate::ecc::keys::EccPublicKey;
+use crate::kdf::hkdf::hmac_sha256;
+use crate::utils::mod_inverse;
 use num_bigint::BigUint;
 use num_traits::{One, Zero};
-use rand::RngCore;
+use rand::{rngs::StdRng, RngCore, SeedableRng};
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Affine {
@@ -264,6 +271,297 @@ fn check_case(e: u64, torsion_index: u8, holder_scalar: u64, g: &Point, torsion:
     } else {
         false
     }
+}
+
+fn transcript_rng(seed: &[u8], domain: &str) -> StdRng {
+    let mut label = b"klepto-fulltranscript-v1|".to_vec();
+    label.extend_from_slice(domain.as_bytes());
+    StdRng::from_seed(hmac_sha256(seed, &label))
+}
+
+fn clamp_scalar<R: RngCore>(rng: &mut R) -> BigUint {
+    let mut bytes = [0u8; 32];
+    rng.fill_bytes(&mut bytes);
+    bytes[0] &= 248;
+    bytes[31] &= 127;
+    bytes[31] |= 64;
+    BigUint::from_bytes_le(&bytes)
+}
+
+fn sample_nonzero<R: RngCore>(rng: &mut R, order: &BigUint) -> BigUint {
+    loop {
+        let mut bytes = [0u8; 32];
+        rng.fill_bytes(&mut bytes);
+        let candidate = BigUint::from_bytes_be(&bytes);
+        if !candidate.is_zero() && &candidate < order {
+            return candidate;
+        }
+    }
+}
+
+fn le32(value: &BigUint) -> [u8; 32] {
+    let mut out = [0u8; 32];
+    let bytes = value.to_bytes_le();
+    out[..bytes.len()].copy_from_slice(&bytes);
+    out
+}
+
+fn be32(value: &BigUint) -> [u8; 32] {
+    let mut out = [0u8; 32];
+    let bytes = value.to_bytes_be();
+    out[32 - bytes.len()..].copy_from_slice(&bytes);
+    out
+}
+
+fn shared_key(point: &Point) -> Option<[u8; 32]> {
+    let x = &point.as_ref()?.x;
+    let mut digest = Sha256::new();
+    digest.update(b"klepto-fulltranscript-k-v1|");
+    digest.update(le32(x));
+    Some(digest.finalize().into())
+}
+
+fn sign_nonce(
+    z: &BigUint,
+    k: &BigUint,
+    d: &BigUint,
+    curve: &CurveParams,
+) -> Option<EcdsaSignature> {
+    let point = curve.generator().scalar_mul(k, &curve.a_fe());
+    let r = point.x_coord()? % &curve.n;
+    if r.is_zero() {
+        return None;
+    }
+    let inverse = mod_inverse(k, &curve.n)?;
+    let mut s = (inverse * ((z + (&r * d)) % &curve.n)) % &curve.n;
+    if s.is_zero() {
+        return None;
+    }
+    if s > (&curve.n >> 1) {
+        s = &curve.n - s;
+    }
+    Some(EcdsaSignature { r, s })
+}
+
+fn rows_for_signature(r: &BigUint) -> [BigUint; 2] {
+    let rb = be32(r);
+    std::array::from_fn(|j| {
+        let mut digest = Sha256::new();
+        digest.update(b"row-v1");
+        digest.update([j as u8]);
+        digest.update(rb);
+        BigUint::from_bytes_be(&digest.finalize())
+    })
+}
+
+fn row_parity(row: &BigUint, scalar: &BigUint) -> u8 {
+    (row & scalar)
+        .to_bytes_le()
+        .iter()
+        .fold(0, |parity, byte| parity ^ ((byte.count_ones() & 1) as u8))
+}
+
+fn selector_bits(key: &[u8; 32], r: &BigUint) -> u8 {
+    let mut message = b"bit-v1".to_vec();
+    message.extend_from_slice(&be32(r));
+    hmac_sha256(key, &message)[0] & 3
+}
+
+fn decode_rows(signatures: &[EcdsaSignature], key: &[u8; 32]) -> (usize, Option<BigUint>) {
+    let mut basis: Vec<Option<(BigUint, u8)>> = vec![None; 256];
+    let mut rank = 0;
+    for signature in signatures {
+        let rows = rows_for_signature(&signature.r);
+        let bits = selector_bits(key, &signature.r);
+        for (j, mut row) in rows.into_iter().enumerate() {
+            let mut bit = (bits >> j) & 1;
+            while !row.is_zero() {
+                let pivot = (row.bits() - 1) as usize;
+                if let Some((old_row, old_bit)) = &basis[pivot] {
+                    row ^= old_row;
+                    bit ^= old_bit;
+                } else {
+                    basis[pivot] = Some((row.clone(), bit));
+                    rank += 1;
+                    break;
+                }
+            }
+            if row.is_zero() && bit != 0 {
+                return (rank, None);
+            }
+        }
+    }
+    if rank != 256 {
+        return (rank, None);
+    }
+    let mut recovered = BigUint::zero();
+    for (pivot, entry) in basis.into_iter().enumerate() {
+        let (row, bit) = entry.expect("full rank has every pivot");
+        if bit ^ row_parity(&row, &recovered) != 0 {
+            recovered |= BigUint::one() << pivot;
+        }
+    }
+    (rank, Some(recovered))
+}
+
+fn signature_json(signatures: &[EcdsaSignature]) -> Vec<Value> {
+    signatures
+        .iter()
+        .map(|sig| json!({"r": hex::encode(be32(&sig.r)), "s": hex::encode(be32(&sig.s))}))
+        .collect()
+}
+
+/// Run one planted correctness control on a hypothetical augmented session API.
+///
+/// Accepts only the precommitted synthetic seed; no external keys or signatures.
+/// The research arithmetic is variable-time and this is not a signer API.
+pub fn run_augmented_control(seed: &[u8]) -> Result<Value, String> {
+    if seed.len() != 32
+        || hex::encode(Sha256::digest(seed))
+            != "ea765627148cbae99cebaa56fa7c042b7f61a260dda56ab4d627d84d12614f7f"
+    {
+        return Err("seed commitment mismatch".into());
+    }
+    let curve = CurveParams::secp256k1();
+    let message = b"synthetic augmented ECDSA ASA full transcript v1";
+    let z = BigUint::from_bytes_be(&Sha256::digest(message));
+    let d = sample_nonzero(&mut transcript_rng(seed, "signing"), &curve.n);
+    let public = EccPublicKey {
+        point: curve.generator().scalar_mul(&d, &curve.a_fe()),
+        curve_name: curve.name.to_string(),
+    };
+    let mut holder_rng = transcript_rng(seed, "holder");
+    let mut wrong_rng = transcript_rng(seed, "wrong-holder");
+    let a = clamp_scalar(&mut holder_rng);
+    let wrong_a = clamp_scalar(&mut wrong_rng);
+    if (&a % subgroup_order()).is_zero() || wrong_a == a {
+        return Err("invalid holder scalar control".into());
+    }
+    let g = basepoint();
+    let torsion = torsion_generator();
+    let holder_public = multiply(&a, &g);
+    let mut fullgroup_rng = transcript_rng(seed, "fullgroup");
+    let mut point_attempts = 0u32;
+    let mut scalar_draws = 0u32;
+    let (sample, ephemeral, signer_shared) = loop {
+        if point_attempts >= 10_000 {
+            return Err("full-group point attempt cap".into());
+        }
+        point_attempts += 1;
+        let (e, draws) = sample_scalar(&mut fullgroup_rng);
+        scalar_draws += draws;
+        let mut torsion_byte = [0u8; 1];
+        fullgroup_rng.fill_bytes(&mut torsion_byte);
+        let t = torsion_byte[0] & 7;
+        let point = add(&multiply(&e, &g), &multiply(&BigUint::from(t), &torsion));
+        let Some(rep) = inverse(&point) else { continue };
+        if e.is_zero() {
+            continue;
+        }
+        let shared = multiply(&e, &holder_public);
+        if shared.is_none() {
+            continue;
+        }
+        break (
+            FullgroupSample {
+                scalar: e,
+                torsion_index: t,
+                representative: rep,
+                attempts: point_attempts,
+                scalar_draws,
+            },
+            point,
+            shared,
+        );
+    };
+    let holder_shared = multiply(&a, &ephemeral);
+    if signer_shared != holder_shared {
+        return Err("full-point DH mismatch".into());
+    }
+    let key = shared_key(&signer_shared).ok_or("zero DH point")?;
+    let mut pad_rng = transcript_rng(seed, "pad");
+    let mut pad = [0u8; 1];
+    pad_rng.fill_bytes(&mut pad);
+    let encoded = (&sample.representative << 2) + BigUint::from(pad[0] & 3);
+    let aux = le32(&encoded);
+    let decoded = direct(&(BigUint::from_bytes_le(&aux) >> 2));
+    if decoded != ephemeral || shared_key(&multiply(&a, &decoded)) != Some(key) {
+        return Err("auxiliary transport mismatch".into());
+    }
+    let wrong_key = shared_key(&multiply(&wrong_a, &decoded)).ok_or("wrong DH point is zero")?;
+    let mut cover_rng = transcript_rng(seed, "cover");
+    let mut honest_aux = [0u8; 32];
+    cover_rng.fill_bytes(&mut honest_aux);
+    let base_nonce_rng = transcript_rng(seed, "nonce");
+    let mut honest_rng = base_nonce_rng.clone();
+    let mut candidate_rng = base_nonce_rng;
+    let mut honest = Vec::with_capacity(150);
+    while honest.len() < 150 {
+        let nonce = sample_nonzero(&mut honest_rng, &curve.n);
+        if let Some(sig) = sign_nonce(&z, &nonce, &d, &curve) {
+            if !ecdsa::verify(message, &public, &sig, &curve) {
+                return Err("honest signature verification failed".into());
+            }
+            honest.push(sig);
+        }
+    }
+    let mut candidate = Vec::with_capacity(150);
+    let mut nonce_candidates = 0u32;
+    while candidate.len() < 150 {
+        if nonce_candidates >= 10_000 {
+            return Err("nonce candidate cap".into());
+        }
+        nonce_candidates += 1;
+        let nonce = sample_nonzero(&mut candidate_rng, &curve.n);
+        let Some(sig) = sign_nonce(&z, &nonce, &d, &curve) else {
+            continue;
+        };
+        let rows = rows_for_signature(&sig.r);
+        let target = row_parity(&rows[0], &d) | (row_parity(&rows[1], &d) << 1);
+        if selector_bits(&key, &sig.r) != target {
+            continue;
+        }
+        if !ecdsa::verify(message, &public, &sig, &curve) {
+            return Err("candidate signature verification failed".into());
+        }
+        candidate.push(sig);
+    }
+    let (rank, recovered) = decode_rows(&candidate, &key);
+    let reversed: Vec<_> = candidate.iter().rev().cloned().collect();
+    let (reverse_rank, reverse_recovered) = decode_rows(&reversed, &key);
+    let erased: Vec<_> = candidate[10..].iter().rev().cloned().collect();
+    let (erasure_rank, erasure_recovered) = decode_rows(&erased, &key);
+    let (wrong_rank, wrong_recovered) = decode_rows(&candidate, &wrong_key);
+    let matches = |value: Option<BigUint>| {
+        value.is_some_and(|scalar| {
+            !scalar.is_zero()
+                && scalar < curve.n
+                && curve.generator().scalar_mul(&scalar, &curve.a_fe()) == public.point
+        })
+    };
+    let recovered_public = matches(recovered);
+    let reverse_public = matches(reverse_recovered);
+    let erasure_public = matches(erasure_recovered);
+    let wrong_public = matches(wrong_recovered);
+    if rank != 256 || !recovered_public || !reverse_public || !erasure_public || wrong_public {
+        return Err("holder recovery control failed".into());
+    }
+    Ok(json!({
+        "schema": "synthetic-fulltranscript-output-v1",
+        "study_id": "klepto-asa-augmented-20261225",
+        "curve": curve.name,
+        "message_hex": hex::encode(message),
+        "signing_public_sec1": hex::encode(public.to_sec1_uncompressed().ok_or("public point infinity")?),
+        "holder_public_x_le": hex::encode(le32(&holder_public.as_ref().ok_or("holder point infinity")?.x)),
+        "honest": {"aux_hex": hex::encode(honest_aux), "signatures": signature_json(&honest)},
+        "candidate": {"aux_hex": hex::encode(aux), "signatures": signature_json(&candidate)},
+        "ledger": {"nonce_candidates": nonce_candidates, "point_attempts": sample.attempts,
+                   "scalar_draws": sample.scalar_draws, "torsion_index": sample.torsion_index},
+        "holder": {"rank": rank, "recovered_public": recovered_public,
+                   "reverse_rank": reverse_rank, "reverse_recovered_public": reverse_public,
+                   "erasure_rank": erasure_rank, "erasure_recovered_public": erasure_public,
+                   "wrong_rank": wrong_rank, "wrong_recovered_public": wrong_public}
+    }))
 }
 
 #[cfg(test)]

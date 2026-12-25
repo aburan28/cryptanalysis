@@ -90,3 +90,12 @@ a signature fails, rank or public-key check fails, or wrong-holder recovery
 succeeds. S3 artifact custody currently returns 403, so this control may be
 reported only as a reproducible fixed-case result; a retained benchmark
 requires restored custody and a fresh preregistered run `[pcc:unverified]`.
+
+## Pre-outcome resource amendment, 2026-12-25T15:56:48Z
+
+Abort rather than continue indefinitely if the candidate arm consumes more
+than 10,000 nonce candidates before 150 accepted signatures or the
+full-group point source consumes more than 10,000 inverse attempts before
+an acceptable nonzero-`e` DH point. Count those as censored control failures,
+not mathematical impossibility. No evaluator outcome preceded this amendment
+`[pcc:unverified]`.
