@@ -225,6 +225,14 @@ as `Q = kP` on the exact curve.
   uniform target, while the log-column count is about 25.63 times below the
   weight-five base. The [reused-artifact census](../suite/docs/ic/runs/ecc2k130-weight4-six-20261225/RESULT.md)
   measures no ordinary-target relation yield or cold weight-four setup. [pcc:unverified]
+- **Weight-four dual-endpoint ordinary screen:** Exact weight-four group and
+  signed-row positive plus wrong-target UNSAT controls passed on a 129,821-
+  variable, 367,875-clause, 6,510-XOR circuit. The frozen [two-target,
+  four-branch panel](../suite/docs/ic/runs/ecc2k130-weight4-dual-20261225/RESULT.md)
+  passed its first-branch continuation gate, then all eight branch processes
+  timed out at 60 seconds without a model or verified row. New independent
+  rank remained zero; the high average ordered six-sum count did not become
+  measured relation yield under this solver budget. [pcc:unverified]
 - **Observed:** The retained cold full-rank experiment explicitly concludes
   that its toy-curve controls do not supply n=131 relation yield, rank, target
   descent, or an end-to-end attack. [pcc:unverified]

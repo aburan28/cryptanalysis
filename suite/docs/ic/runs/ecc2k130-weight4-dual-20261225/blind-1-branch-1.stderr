@@ -1,0 +1,75 @@
+blind-1 branch=1 setup_s=1.475673 vars=129821 clauses=367875 xors=6510
+sat_telemetry elapsed_s=0.004 phase=cnf phase_s=0.000 progress=0/18 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
+six_unary block=1 side=1 weight=4 guard=4
+six_first_root activation=1 roots=0 guard=8 clauses=0
+six_unary block=2 side=2 weight=4 guard=4
+six_unary block=3 side=3 weight=4 guard=4
+six_unary block=4 side=4 weight=4 guard=4
+six_target_root activation=1 roots=0 guard=4 clauses=1
+six_unary block=5 side=1 weight=3 guard=131
+six_first_root activation=2 roots=0 guard=135 clauses=0
+six_unary block=6 side=2 weight=3 guard=131
+six_unary block=7 side=3 weight=3 guard=131
+six_unary block=8 side=4 weight=3 guard=131
+six_target_root activation=2 roots=0 guard=131 clauses=1
+six_first_finite pair=3 roots=2
+six_first_root activation=3 roots=2 guard=8 clauses=193
+six_target_root activation=3 roots=2 guard=4 clauses=198
+sat_telemetry elapsed_s=1.005 phase=xor-local phase_s=0.000 progress=256/6510 decisions=3160 conflicts=135 clause_visits=788062 xor_passes=5878 xor_row_ops=0 xor_row_scans=529949 cnf_ns=213966408 xor_ns=744949149
+sat_telemetry elapsed_s=2.005 phase=xor-local phase_s=0.000 progress=256/6510 decisions=4218 conflicts=293 clause_visits=1589089 xor_passes=9650 xor_row_ops=0 xor_row_scans=1048245 cnf_ns=397957663 xor_ns=1499639649
+sat_telemetry elapsed_s=3.006 phase=cnf phase_s=0.000 progress=70480/70481 decisions=6285 conflicts=518 clause_visits=2209423 xor_passes=14229 xor_row_ops=0 xor_row_scans=1489785 cnf_ns=555889523 xor_ns=2264027556
+sat_telemetry elapsed_s=4.007 phase=xor-local phase_s=0.002 progress=512/6510 decisions=6338 conflicts=571 clause_visits=2552922 xor_passes=14680 xor_row_ops=0 xor_row_scans=1630559 cnf_ns=706303583 xor_ns=2905723305
+sat_telemetry elapsed_s=5.010 phase=cnf phase_s=0.004 progress=64464/64465 decisions=7299 conflicts=606 clause_visits=2942610 xor_passes=16002 xor_row_ops=0 xor_row_scans=1818549 cnf_ns=872256080 xor_ns=3560997609
+sat_telemetry elapsed_s=6.011 phase=cnf phase_s=0.004 progress=64087/64088 decisions=7399 conflicts=693 clause_visits=3473654 xor_passes=16517 xor_row_ops=0 xor_row_scans=1955166 cnf_ns=1095892576 xor_ns=4166365004
+sat_telemetry elapsed_s=7.011 phase=xor-local phase_s=0.001 progress=256/6510 decisions=7909 conflicts=780 clause_visits=3961823 xor_passes=17610 xor_row_ops=0 xor_row_scans=2174872 cnf_ns=1302835448 xor_ns=4854193285
+sat_telemetry elapsed_s=8.015 phase=cnf phase_s=0.000 progress=57221/57222 decisions=9045 conflicts=1016 clause_visits=4711338 xor_passes=20049 xor_row_ops=0 xor_row_scans=2580184 cnf_ns=1486368858 xor_ns=5611278357
+sat_telemetry elapsed_s=9.019 phase=cnf phase_s=0.000 progress=58892/58893 decisions=9231 conflicts=1196 clause_visits=5402159 xor_passes=21318 xor_row_ops=0 xor_row_scans=2901117 cnf_ns=1739267273 xor_ns=6287709274
+sat_telemetry elapsed_s=10.019 phase=xor-local phase_s=0.003 progress=768/6510 decisions=10043 conflicts=1262 clause_visits=6061533 xor_passes=22646 xor_row_ops=0 xor_row_scans=3120797 cnf_ns=1987921147 xor_ns=6906053305
+sat_telemetry elapsed_s=11.021 phase=xor-local phase_s=0.002 progress=256/6510 decisions=10911 conflicts=1324 clause_visits=6665169 xor_passes=24084 xor_row_ops=0 xor_row_scans=3356652 cnf_ns=2199134703 xor_ns=7547109061
+sat_telemetry elapsed_s=12.021 phase=xor-local phase_s=0.000 progress=256/6510 decisions=10949 conflicts=1365 clause_visits=7079718 xor_passes=24552 xor_row_ops=0 xor_row_scans=3525542 cnf_ns=2371945498 xor_ns=8171246023
+sat_telemetry elapsed_s=13.022 phase=xor-local phase_s=0.001 progress=512/6510 decisions=11749 conflicts=1457 clause_visits=7655619 xor_passes=26013 xor_row_ops=0 xor_row_scans=3825419 cnf_ns=2554801366 xor_ns=8847241820
+sat_telemetry elapsed_s=14.022 phase=cnf phase_s=0.000 progress=69642/69643 decisions=12260 conflicts=1549 clause_visits=8299088 xor_passes=27177 xor_row_ops=0 xor_row_scans=4099175 cnf_ns=2776360739 xor_ns=9520728380
+sat_telemetry elapsed_s=15.022 phase=cnf phase_s=0.000 progress=70586/72409 decisions=13100 conflicts=1621 clause_visits=8729703 xor_passes=28761 xor_row_ops=0 xor_row_scans=4332272 cnf_ns=2966940629 xor_ns=10210966704
+sat_telemetry elapsed_s=16.023 phase=cnf phase_s=0.000 progress=69935/69936 decisions=14040 conflicts=1736 clause_visits=9373499 xor_passes=30476 xor_row_ops=0 xor_row_scans=4599388 cnf_ns=3202138287 xor_ns=10865598072
+sat_telemetry elapsed_s=17.023 phase=xor-local phase_s=0.000 progress=0/6510 decisions=14909 conflicts=1817 clause_visits=9835662 xor_passes=32099 xor_row_ops=0 xor_row_scans=4875327 cnf_ns=3363748547 xor_ns=11570731716
+sat_telemetry elapsed_s=18.024 phase=xor-local phase_s=0.003 progress=256/6510 decisions=15069 conflicts=1978 clause_visits=10560003 xor_passes=33029 xor_row_ops=0 xor_row_scans=5160880 cnf_ns=3587744878 xor_ns=12276225091
+sat_telemetry elapsed_s=19.024 phase=cnf phase_s=0.000 progress=69157/69162 decisions=15995 conflicts=2104 clause_visits=11050575 xor_passes=34662 xor_row_ops=0 xor_row_scans=5399259 cnf_ns=3775553469 xor_ns=12966162087
+sat_telemetry elapsed_s=20.025 phase=cnf phase_s=0.000 progress=71930/72100 decisions=16089 conflicts=2196 clause_visits=11433420 xor_passes=35385 xor_row_ops=0 xor_row_scans=5588748 cnf_ns=3926690374 xor_ns=13616363031
+sat_telemetry elapsed_s=21.027 phase=cnf phase_s=0.000 progress=67520/67521 decisions=16178 conflicts=2287 clause_visits=11822226 xor_passes=36099 xor_row_ops=0 xor_row_scans=5775343 cnf_ns=4082740089 xor_ns=14238342201
+sat_telemetry elapsed_s=22.028 phase=cnf phase_s=0.000 progress=41100/41101 decisions=16985 conflicts=2400 clause_visits=12354488 xor_passes=37746 xor_row_ops=0 xor_row_scans=6067647 cnf_ns=4252967340 xor_ns=14875897117
+sat_telemetry elapsed_s=23.031 phase=cnf phase_s=0.005 progress=54402/54403 decisions=17253 conflicts=2532 clause_visits=13180928 xor_passes=38840 xor_row_ops=0 xor_row_scans=6335219 cnf_ns=4477821089 xor_ns=15507777383
+sat_telemetry elapsed_s=24.031 phase=cnf phase_s=0.000 progress=57926/57929 decisions=17475 conflicts=2751 clause_visits=14153429 xor_passes=40265 xor_row_ops=0 xor_row_scans=6769431 cnf_ns=4689201905 xor_ns=16230577946
+sat_telemetry elapsed_s=25.031 phase=cnf phase_s=0.000 progress=56736/56755 decisions=17744 conflicts=3019 clause_visits=15228374 xor_passes=42103 xor_row_ops=0 xor_row_scans=7265373 cnf_ns=4892551508 xor_ns=16968014621
+sat_telemetry elapsed_s=26.034 phase=xor-local phase_s=0.003 progress=256/6510 decisions=17888 conflicts=3166 clause_visits=15865285 xor_passes=43134 xor_row_ops=0 xor_row_scans=7541188 cnf_ns=5099425752 xor_ns=17701664339
+sat_telemetry elapsed_s=27.036 phase=xor-local phase_s=0.003 progress=512/6510 decisions=18713 conflicts=3246 clause_visits=16357270 xor_passes=44623 xor_row_ops=0 xor_row_scans=7772788 cnf_ns=5291950375 xor_ns=18394722893
+sat_telemetry elapsed_s=28.039 phase=cnf phase_s=0.003 progress=66809/66810 decisions=18771 conflicts=3299 clause_visits=16768338 xor_passes=45098 xor_row_ops=0 xor_row_scans=7935647 cnf_ns=5496501718 xor_ns=18992486741
+sat_telemetry elapsed_s=29.041 phase=cnf phase_s=0.000 progress=62848/62849 decisions=20489 conflicts=3401 clause_visits=17462092 xor_passes=47609 xor_row_ops=0 xor_row_scans=8249210 cnf_ns=5737117610 xor_ns=19650837397
+sat_telemetry elapsed_s=30.041 phase=cnf phase_s=0.000 progress=67853/67854 decisions=21479 conflicts=3635 clause_visits=18284624 xor_passes=50050 xor_row_ops=0 xor_row_scans=8729385 cnf_ns=5909683227 xor_ns=20376308721
+sat_telemetry elapsed_s=31.042 phase=xor-local phase_s=0.003 progress=768/6510 decisions=22303 conflicts=3717 clause_visits=18838896 xor_passes=51546 xor_row_ops=0 xor_row_scans=8998880 cnf_ns=6114704768 xor_ns=21025912456
+sat_telemetry elapsed_s=32.043 phase=cnf phase_s=0.000 progress=65994/66064 decisions=22374 conflicts=3785 clause_visits=19474372 xor_passes=51964 xor_row_ops=0 xor_row_scans=9158900 cnf_ns=6355182658 xor_ns=21629996433
+sat_telemetry elapsed_s=33.044 phase=xor-local phase_s=0.001 progress=256/6510 decisions=23231 conflicts=3953 clause_visits=20132856 xor_passes=53948 xor_row_ops=0 xor_row_scans=9537079 cnf_ns=6535890958 xor_ns=22368603173
+sat_telemetry elapsed_s=34.044 phase=cnf phase_s=0.005 progress=20787858/0 decisions=24077 conflicts=4042 clause_visits=20787858 xor_passes=55476 xor_row_ops=0 xor_row_scans=9812558 cnf_ns=6755501157 xor_ns=23036995158
+sat_telemetry elapsed_s=35.044 phase=cnf phase_s=0.003 progress=68846/69966 decisions=24163 conflicts=4111 clause_visits=21476343 xor_passes=55984 xor_row_ops=0 xor_row_scans=9984832 cnf_ns=7003828576 xor_ns=23638808438
+sat_telemetry elapsed_s=36.044 phase=xor-local phase_s=0.001 progress=256/6510 decisions=24279 conflicts=4184 clause_visits=22117850 xor_passes=56509 xor_row_ops=0 xor_row_scans=10146298 cnf_ns=7264618814 xor_ns=24234974137
+sat_telemetry elapsed_s=37.044 phase=cnf phase_s=0.000 progress=71952/71957 decisions=24463 conflicts=4249 clause_visits=22751312 xor_passes=57151 xor_row_ops=0 xor_row_scans=10322800 cnf_ns=7505669096 xor_ns=24851932826
+sat_telemetry elapsed_s=38.048 phase=cnf phase_s=0.004 progress=62259/62260 decisions=24505 conflicts=4295 clause_visits=23313776 xor_passes=57535 xor_row_ops=0 xor_row_scans=10462835 cnf_ns=7749818381 xor_ns=25456060511
+sat_telemetry elapsed_s=39.049 phase=xor-local phase_s=0.002 progress=256/6510 decisions=24559 conflicts=4347 clause_visits=23909298 xor_passes=58015 xor_row_ops=0 xor_row_scans=10616551 cnf_ns=7997098286 xor_ns=26073720280
+sat_telemetry elapsed_s=40.049 phase=cnf phase_s=0.001 progress=24411260/0 decisions=24608 conflicts=4397 clause_visits=24411260 xor_passes=58470 xor_row_ops=0 xor_row_scans=10766011 cnf_ns=8230392441 xor_ns=26690882787
+sat_telemetry elapsed_s=41.049 phase=cnf phase_s=0.002 progress=70588/70589 decisions=25851 conflicts=4499 clause_visits=25217011 xor_passes=60696 xor_row_ops=0 xor_row_scans=11137377 cnf_ns=8448810336 xor_ns=27365303364
+sat_telemetry elapsed_s=42.049 phase=cnf phase_s=0.000 progress=51740/51744 decisions=27486 conflicts=4621 clause_visits=25679521 xor_passes=63208 xor_row_ops=0 xor_row_scans=11411527 cnf_ns=8679899777 xor_ns=28020325273
+sat_telemetry elapsed_s=43.049 phase=cnf phase_s=0.001 progress=66809/69539 decisions=27649 conflicts=4755 clause_visits=26226974 xor_passes=64221 xor_row_ops=0 xor_row_scans=11628893 cnf_ns=8891978246 xor_ns=28686015038
+sat_telemetry elapsed_s=44.049 phase=cnf phase_s=0.000 progress=19415/20191 decisions=28067 conflicts=4800 clause_visits=26813959 xor_passes=64976 xor_row_ops=0 xor_row_scans=11797994 cnf_ns=9151594466 xor_ns=29319292401
+sat_telemetry elapsed_s=45.050 phase=xor-local phase_s=0.001 progress=256/6510 decisions=29309 conflicts=4906 clause_visits=27213883 xor_passes=67182 xor_row_ops=0 xor_row_scans=12098419 cnf_ns=9298864240 xor_ns=30064155984
+sat_telemetry elapsed_s=46.050 phase=cnf phase_s=0.000 progress=60754/60791 decisions=29365 conflicts=4961 clause_visits=27768066 xor_passes=67642 xor_row_ops=0 xor_row_scans=12253055 cnf_ns=9536770211 xor_ns=30688104248
+sat_telemetry elapsed_s=47.050 phase=cnf phase_s=0.000 progress=28246141/0 decisions=30165 conflicts=5032 clause_visits=28246141 xor_passes=68866 xor_row_ops=0 xor_row_scans=12432726 cnf_ns=9778729574 xor_ns=31323573644
+sat_telemetry elapsed_s=48.051 phase=cnf phase_s=0.000 progress=70170/70271 decisions=30246 conflicts=5117 clause_visits=28536900 xor_passes=69486 xor_row_ops=0 xor_row_scans=12606552 cnf_ns=9923447203 xor_ns=32083371465
+sat_telemetry elapsed_s=49.051 phase=xor-local phase_s=0.001 progress=512/6510 decisions=30979 conflicts=5200 clause_visits=28874456 xor_passes=70866 xor_row_ops=0 xor_row_scans=12833020 cnf_ns=10073852434 xor_ns=32789064158
+sat_telemetry elapsed_s=50.051 phase=cnf phase_s=0.004 progress=68333/73085 decisions=31154 conflicts=5240 clause_visits=29373324 xor_passes=71362 xor_row_ops=0 xor_row_scans=12955990 cnf_ns=10339519623 xor_ns=33374391407
+sat_telemetry elapsed_s=51.051 phase=xor-local phase_s=0.001 progress=256/6510 decisions=31215 conflicts=5286 clause_visits=29784812 xor_passes=71802 xor_row_ops=0 xor_row_scans=13062325 cnf_ns=10589584543 xor_ns=33960416531
+sat_telemetry elapsed_s=52.051 phase=cnf phase_s=0.000 progress=62570/62586 decisions=31669 conflicts=5395 clause_visits=30121832 xor_passes=72968 xor_row_ops=0 xor_row_scans=13255398 cnf_ns=10757695382 xor_ns=34657545157
+sat_telemetry elapsed_s=53.051 phase=xor-local phase_s=0.001 progress=256/6510 decisions=31843 conflicts=5525 clause_visits=30509490 xor_passes=73991 xor_row_ops=0 xor_row_scans=13491915 cnf_ns=10933573326 xor_ns=35395403680
+sat_telemetry elapsed_s=54.052 phase=xor-local phase_s=0.002 progress=256/6510 decisions=32685 conflicts=5617 clause_visits=30965768 xor_passes=75485 xor_row_ops=0 xor_row_scans=13737470 cnf_ns=11133189071 xor_ns=36093464310
+sat_telemetry elapsed_s=55.053 phase=xor-local phase_s=0.000 progress=0/6510 decisions=32736 conflicts=5663 clause_visits=31424626 xor_passes=75958 xor_row_ops=0 xor_row_scans=13872720 cnf_ns=11360869702 xor_ns=36712318598
+sat_telemetry elapsed_s=56.053 phase=cnf phase_s=0.000 progress=60685/60735 decisions=32833 conflicts=5730 clause_visits=31894203 xor_passes=76593 xor_row_ops=0 xor_row_scans=14014847 cnf_ns=11586981456 xor_ns=37376129225
+sat_telemetry elapsed_s=57.053 phase=xor-local phase_s=0.002 progress=512/6510 decisions=32868 conflicts=5765 clause_visits=32355894 xor_passes=76920 xor_row_ops=0 xor_row_scans=14118454 cnf_ns=11865143609 xor_ns=37961589013
+sat_telemetry elapsed_s=58.054 phase=cnf phase_s=0.000 progress=63911/63979 decisions=32914 conflicts=5806 clause_visits=32791162 xor_passes=77312 xor_row_ops=0 xor_row_scans=14235851 cnf_ns=12116737159 xor_ns=38537758911
