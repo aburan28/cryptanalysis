@@ -1,0 +1,95 @@
+{
+  "schema": "prime-m6-lattes-word-audit/v1",
+  "raw_sha256": "a83278d3419a9c4716745dbffa24ea1c823dfa82f52b8c4c4319c0d55d3d2a59",
+  "rows": [
+    {
+      "p": 4099,
+      "r": 4073,
+      "m": 2,
+      "support": 84,
+      "generic_support": 84,
+      "generic_witnesses": 84,
+      "skipped_witnesses": 0,
+      "max_witness_matches": 1,
+      "captured_sources": 0
+    },
+    {
+      "p": 4099,
+      "r": 4073,
+      "m": 3,
+      "support": 84,
+      "generic_support": 84,
+      "generic_witnesses": 84,
+      "skipped_witnesses": 0,
+      "max_witness_matches": 1,
+      "captured_sources": 0
+    },
+    {
+      "p": 65519,
+      "r": 65831,
+      "m": 2,
+      "support": 2926,
+      "generic_support": 2918,
+      "generic_witnesses": 2994,
+      "skipped_witnesses": 9,
+      "max_witness_matches": 2,
+      "captured_sources": 0
+    },
+    {
+      "p": 65519,
+      "r": 65831,
+      "m": 3,
+      "support": 2926,
+      "generic_support": 2919,
+      "generic_witnesses": 2995,
+      "skipped_witnesses": 8,
+      "max_witness_matches": 2,
+      "captured_sources": 0
+    },
+    {
+      "p": 131071,
+      "r": 131009,
+      "m": 2,
+      "support": 4972,
+      "generic_support": 4970,
+      "generic_witnesses": 5003,
+      "skipped_witnesses": 2,
+      "max_witness_matches": 2,
+      "captured_sources": 0
+    },
+    {
+      "p": 131071,
+      "r": 131009,
+      "m": 3,
+      "support": 4972,
+      "generic_support": 4970,
+      "generic_witnesses": 5003,
+      "skipped_witnesses": 2,
+      "max_witness_matches": 2,
+      "captured_sources": 0
+    },
+    {
+      "p": 524287,
+      "r": 524497,
+      "m": 2,
+      "support": 26007,
+      "generic_support": 26005,
+      "generic_witnesses": 27130,
+      "skipped_witnesses": 2,
+      "max_witness_matches": 2,
+      "captured_sources": 0
+    },
+    {
+      "p": 524287,
+      "r": 524497,
+      "m": 3,
+      "support": 26007,
+      "generic_support": 26002,
+      "generic_witnesses": 27127,
+      "skipped_witnesses": 5,
+      "max_witness_matches": 2,
+      "captured_sources": 0
+    }
+  ],
+  "status": "PASS"
+}

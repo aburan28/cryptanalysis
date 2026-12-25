@@ -1,0 +1,6 @@
+b3da1de81986a1f0f379bfd6c61b30da2aa11d7755aa597914c3d7b037560a68  experiments/prime-field-auxiliary-ic/torus-cubic-residuals-20261206/Cargo.lock
+b3ad988b155ba0605f280df9d7575d94534e06a4101665e52d567a14eb4a738a  experiments/prime-field-auxiliary-ic/torus-cubic-residuals-20261206/Cargo.toml
+258960c6976c513617ec4d69c5974f5e96ac453ce8fd033013fe34b86b6f539a  experiments/prime-field-auxiliary-ic/torus-cubic-residuals-20261206/PROTOCOL.md
+fcf17fe09b2c7d1933d05c07524b133b867841fb50775754a8a27a46d15c501c  experiments/prime-field-auxiliary-ic/torus-cubic-residuals-20261206/compare.rs
+05fae3e6a7613ada2fcd818c9d31fb1069bc005ff949e3dbdf3b6de433b9a6c8  experiments/prime-field-auxiliary-ic/torus-cubic-residuals-20261206/seeds.csv
+57358e1d607ea6601326e30afb7cd46460c370e3b5f98a810bb1f837749c616b  experiments/prime-field-auxiliary-ic/torus-cubic-residuals-20261206/summarize.py

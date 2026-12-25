@@ -1,0 +1,72 @@
+{
+  "record": "benchmarks/records/20261222T1917Z-prime-m6-interpolated-zero-base-controls.json",
+  "exit": 1,
+  "failed_at": {
+    "p": 512009,
+    "target_index": 0,
+    "retry_cap": 128
+  },
+  "partial_verified_log_outputs": [
+    {
+      "p": 8009,
+      "target_index": 0,
+      "log": 5191
+    },
+    {
+      "p": 8009,
+      "target_index": 1,
+      "log": 4756
+    },
+    {
+      "p": 8009,
+      "target_index": 2,
+      "log": 5978
+    },
+    {
+      "p": 8009,
+      "target_index": 3,
+      "log": 7721
+    },
+    {
+      "p": 32003,
+      "target_index": 0,
+      "log": 13833
+    },
+    {
+      "p": 32003,
+      "target_index": 1,
+      "log": 3715
+    },
+    {
+      "p": 32003,
+      "target_index": 2,
+      "log": 2883
+    },
+    {
+      "p": 32003,
+      "target_index": 3,
+      "log": 11253
+    },
+    {
+      "p": 128021,
+      "target_index": 0,
+      "log": 28358
+    },
+    {
+      "p": 128021,
+      "target_index": 1,
+      "log": 23422
+    },
+    {
+      "p": 128021,
+      "target_index": 2,
+      "log": 124856
+    },
+    {
+      "p": 128021,
+      "target_index": 3,
+      "log": 43159
+    }
+  ],
+  "source_sha256_before": "370b26e598b8c7b71f48aef280c8c44ef82a9130b2e29cb8eadbdd4457aaaf8a"
+}

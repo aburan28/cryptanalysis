@@ -1,0 +1,47 @@
+{
+  "projective_infinity": "infinity",
+  "all_equal": "coincident",
+  "coincident_target": "coincident",
+  "repeated_abscissa": "repeated_x",
+  "double_match": "coincident",
+  "proportional_opposite": "repeated_x",
+  "wrong_sign_rejected": true,
+  "wrong_map_rejected": true,
+  "valid_residual": [
+    565,
+    27
+  ],
+  "reducible_conic": {
+    "status": "ok",
+    "residual": [
+      73,
+      441
+    ]
+  },
+  "residual_fixed_point_collision": {
+    "status": "ok",
+    "expected": [
+      0,
+      64
+    ],
+    "residual": [
+      0,
+      64
+    ]
+  },
+  "two_torsion": {
+    "point": [
+      467,
+      0
+    ],
+    "status": "ok",
+    "residual": [
+      522,
+      189
+    ],
+    "fixed_under_negation": true
+  },
+  "identity_fixed_under_negation": true,
+  "natural_degree_drops": 9,
+  "natural_sign_ambiguous": 27
+}
