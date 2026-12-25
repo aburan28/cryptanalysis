@@ -141,8 +141,14 @@ as `Q = kP` on the exact curve.
   masked two-arm) exhausted a 2-GiB address-space cap before SAT/UNSAT. A
   separately frozen 4-GiB test of the same masked two-arm binary passed its
   planted positive and altered-target negative controls in 11.617 s wall,
-  2,470,128 KB peak child RSS. No ordinary-target query or relation yield was
-  measured; the full union circuit remains unvalidated under that cap.
+  2,470,128 KB peak child RSS. A subsequent frozen four-target
+  [ordinary panel](../suite/docs/ic/runs/ecc2k130-two-arm-ordinary-20261225/RESULT.md)
+  used the masked circuit and a native coordinate-input Rust collector. All
+  four fresh 35-second/4-GiB queries timed out after construction without a
+  solver verdict or model; verified yield and rank were zero under this
+  budget. This rejects the bounded implementation as an affordable relation
+  source in that gate, without proving noncoverage. The full union circuit
+  remains unvalidated under that cap.
   [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
@@ -189,13 +195,15 @@ result standing.
 
 ## Next discriminating step
 
-- **Action or proof obligation:** Run the already identified bounded ordinary-
-  target decomposition gate on one wider structured base, using the durable
-  collector interface and preserving all failed probes.
-- **Inputs and controls:** Pin the exact ECC2K-130 curve and subgroup, blind the
-  target set before collection, include the current weight-two profile as a
-  negative/sanity control, verify every returned decomposition by group
-  addition, and report the induced base size and rank obligation.
+- **Action or proof obligation:** Replace the four chained S3 links with a
+  materially cheaper exact decomposition search before expanding the blind
+  panel. A useful candidate must return a natural target witness, not just a
+  fixed-wire control, and expose a costed signed Frobenius row.
+- **Inputs and controls:** Retain the exact ECC2K-130 curve/subgroup, the
+  frozen weight-five source and four blinded target coordinates as a baseline;
+  add prospective targets only under a new protocol. Verify every candidate
+  by independent exact group addition and report base size, rank and full
+  cold costs.
 - **Execution limits and stop condition:** Use the existing reviewed experiment
   and allocation rules; stop at its prospective query and resource limits or
   when its predeclared yield decision threshold is reached. This record does

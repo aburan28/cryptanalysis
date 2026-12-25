@@ -431,6 +431,12 @@ native and mixed-XOR controls and the masked two-arm control each failed at
 the initial 2-GiB address-space cap before a solver verdict. The passing
 control is planted; it establishes no ordinary-target relation yield or
 practical query cost. [pcc:unverified]
+A subsequently frozen [four-target ordinary panel](runs/ecc2k130-two-arm-ordinary-20261225/RESULT.md)
+ran the same masked two-arm circuit in fresh 35-second/4-GiB processes.
+All four constructed the 425,072-variable system and timed out without a
+solver verdict or model. Verified relation yield and independent rank are
+zero under this budget; this is censored solver evidence, not a proof of
+noncoverage or an index-calculus speedup. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation
