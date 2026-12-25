@@ -864,6 +864,17 @@ python3 "$fixture_dir/higher_genus_norm_tensor.py" |
 python3 -m py_compile "$fixture_dir/higher_genus_norm_tensor.py"
 ```
 
+The [short Abel-orbit control](known_log_abel_orbit_limit.md)
+checks the first `p` additive multiples from every affine point on the four
+retained toy genus-two fields. Neither `p=53` nor `p=61` supplies four
+distinct-abscissa hits in a tested orbit prefix. This is a finite source
+limit, not an asymptotic lower bound or a faster DLP algorithm. [pcc:unverified]
+
+```sh
+python3 "$fixture_dir/known_log_abel_orbit.py" |
+  diff -u "$fixture_dir/known_log_abel_orbit.json" -
+```
+
 The [known-log fiber note](known_log_fiber_sourcing_limit.md) rules out a
 tempting deterministic shortcut: fibers from $P_i=2^iG$. For genus at least
 two, curve points whose doubles are curve points form the proper intersection
