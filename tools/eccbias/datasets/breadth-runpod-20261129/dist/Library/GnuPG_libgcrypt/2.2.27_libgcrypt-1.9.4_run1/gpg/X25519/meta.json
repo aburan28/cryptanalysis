@@ -1,0 +1,14 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "records_total": 10000,
+  "sampled": true,
+  "source": {
+    "category": "Library",
+    "curve": "X25519",
+    "generator": "gpg",
+    "name": "GnuPG (libgcrypt)",
+    "version": "2.2.27 libgcrypt-1.9.4 run1"
+  }
+}

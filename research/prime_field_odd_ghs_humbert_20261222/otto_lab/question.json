@@ -1,0 +1,5 @@
+{
+  "type": "question",
+  "title": "ODD-GHS-AND-HUMBERT-G5-20261222",
+  "decision_target": "Whether general ordinary elliptic curves E/F_{q^n} (n=3,5, q odd) admit low-genus odd-char GHS Kummer covers beating Pollard rho, or twisted-Humbert V4 genus-5 covers over F_{q^4} beat cyclefree_pollard_rho in cold F_q FPM at q >= 13."
+}

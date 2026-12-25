@@ -1,0 +1,27 @@
+{
+  "experiment_id": "SAT-XOR-PDP-PRICING-20261222",
+  "lead_id": "LEAD-ICE-sat-xor-pdp-oracle",
+  "hypothesis_id": "H-SATIC-5c526c",
+  "date_frozen": "2026-12-22",
+  "master_seed": 2026122201,
+  "aa_seed_offset": 777001,
+  "bootstrap_seed": 2026122299,
+  "bootstrap_resamples": 10000,
+  "primes": [4099, 16411, 65537],
+  "arities": [2, 3, 4],
+  "factor_base_sizes": [6, 8, 12, 16],
+  "sat_per_cell": 15,
+  "unsat_per_cell": 15,
+  "pricing_weights_gae": [0.0, 0.1, 1.0],
+  "solver_timeout_sec": 5.0,
+  "msolve_timeout_sec": 5.0,
+  "msolve_sample_per_cell": 2,
+  "startup_probe_runs": 50,
+  "ec_calib_warmup_iters": 50000,
+  "ec_calib_measure_iters": 1000000,
+  "solvers": {
+    "cadical": "/usr/bin/cadical",
+    "kissat": "/usr/bin/kissat",
+    "msolve": "/home/adamburan/.local/bin/msolve"
+  }
+}

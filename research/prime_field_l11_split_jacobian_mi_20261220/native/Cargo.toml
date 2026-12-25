@@ -1,0 +1,7 @@
+[package]
+name = "l11_split_jacobian_mi"
+version = "0.1.0"
+edition = "2021"
+
+# Zero external dependencies.
+[dependencies]

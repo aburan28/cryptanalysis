@@ -1,0 +1,7 @@
+name = "genJacCoboundary"
+version = "0.1.0"
+defaultTargets = ["GenJacCoboundary"]
+
+# Core Lean 4 only (no [[require]]).
+[[lean_lib]]
+name = "GenJacCoboundary"

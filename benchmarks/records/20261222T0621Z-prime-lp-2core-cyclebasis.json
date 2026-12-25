@@ -1,0 +1,164 @@
+{
+  "branch": "research/prime-lp-2core-cyclebasis-20261222",
+  "closed_utc": "2026-12-22T06:25:26+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_lp_2core_cyclebasis_20261222/native/target/release/lp_2core_cyclebasis",
+        "--out",
+        "research/prime_field_lp_2core_cyclebasis_20261222/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T06:21:23+00:00",
+      "wall_s": 20.405
+    }
+  ],
+  "commit": "865c018e2d33447c46441e45598be506dd9c4079",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T06:21:23+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T0621Z-prime-lp-2core-cyclebasis",
+  "metrics": [
+    {
+      "baseline": 6886298.7,
+      "better": "lower",
+      "n": 20,
+      "name": "p4194319_m2_lp1_total_charged",
+      "note": "p=4194319 m=2 |L1|=4B lp1_2core vs full_only_2core (baseline) and cyclefree_pollard_rho (ref)",
+      "reference": 36141.4,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 558442.3
+    },
+    {
+      "baseline": 6886298.7,
+      "better": "lower",
+      "n": 20,
+      "name": "p4194319_m2_lp2_total_charged",
+      "note": "p=4194319 m=2 |L1|=4B lp2_2core vs full_only_2core (baseline) and cyclefree_pollard_rho (ref)",
+      "reference": 36141.4,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 734006.7
+    },
+    {
+      "baseline": 12777676.7,
+      "better": "lower",
+      "n": 20,
+      "name": "p4194319_m3_lp1_total_charged",
+      "note": "p=4194319 m=3 |L1|=4B lp1_2core vs full_only_2core (baseline) and cyclefree_pollard_rho (ref)",
+      "reference": 32173.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 7405849.2
+    },
+    {
+      "baseline": 12777676.7,
+      "better": "lower",
+      "n": 20,
+      "name": "p4194319_m3_lp2_total_charged",
+      "note": "p=4194319 m=3 |L1|=4B lp2_2core vs full_only_2core (baseline) and cyclefree_pollard_rho (ref)",
+      "reference": 32173.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 9356819.7
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "m2_lp1_ols_slope",
+      "note": "OLS slope log2(total_charged) vs log2(r) for lp1_2core m=2 (R2=0.991)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.614157
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "m2_lp2_ols_slope",
+      "note": "OLS slope log2(total_charged) vs log2(r) for lp2_2core m=2 (R2=0.982)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.609815
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "m3_lp1_ols_slope",
+      "note": "OLS slope log2(total_charged) vs log2(r) for lp1_2core m=3 (R2=0.975)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.825495
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "m3_lp2_ols_slope",
+      "note": "OLS slope log2(total_charged) vs log2(r) for lp2_2core m=3 (R2=0.996)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.791611
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "m3_rho_ols_slope",
+      "note": "OLS slope log2(total_charged) vs log2(r) for cyclefree_pollard_rho m=3 (R2=0.990)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.532895
+    }
+  ],
+  "problem": "prime_lp_2core_cyclebasis",
+  "raw": [
+    {
+      "bytes": 20672,
+      "path": "research/prime_field_lp_2core_cyclebasis_20261222/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4e/4ebc9a45549b73011a31cab227bfa619681b8f87727f1b6fe1e7a76f9cf79699",
+      "sha256": "4ebc9a45549b73011a31cab227bfa619681b8f87727f1b6fe1e7a76f9cf79699",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_lp_2core_cyclebasis_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_lp_2core_cyclebasis_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-lp-2core-cyclebasis",
+  "status": "measured",
+  "summary": "LP-2CORE-CYCLEBASIS-20261222: lp1_2core & lp2_2core achieve 160/160 blind recovery and cut cold trials 12.9x-95.5x (m=2, full_only censored 5/80) and 1.53x-2.32x (m=3, uncensored) vs full_only_2core; lp1_2core strictly beats lp2_2core on total charged ops in 8/8 primary cells; neither IC arm beats cyclefree_pollard_rho at p>=1048583 and no IC slope drops below 0.50 (falsifier NOT triggered) [pcc:unverified].",
+  "validation": null
+}

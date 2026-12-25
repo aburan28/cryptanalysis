@@ -1,0 +1,7 @@
+# Persistent negative result: target-pinned conic residual
+
+**Mechanism.** A conic through a target shift and four full-point base entries fixes one residual intersection. The exact divisor identity is `R=-(T+P1+P2+P3+P4)`; the conic eliminant computes the same point at higher constant cost than four direct additions. [pcc:unverified]
+
+**Failure term.** For a base of size `B` in a prime-order subgroup of order `r`, each fixed four-tuple has exactly `B` favorable shifts among `r`, before exceptional rejection: `p_rel≤B/r`. At least `B` relation rows require `Ω(B/(B/r))=Ω(r)` trials and `Ω(r C_trial)` underlying `F_p` work, plus base setup, root/sign recovery, rejection, sparse linear algebra, descent and verification. With `B≈r^(1/6)` and a fixed-degree conic, this is `r^(1+o(1))` or worse for the explicit one-residual-per-trial routine; it fails the pre-solver `r^(1/2)` gate and cannot instantiate the conditional `r^(1/3+o(1))` oracle. [pcc:unverified]
+
+**Evidence and limits.** Frozen toy curves `p/r=1019/1033,4079/4129,16381/16567`; 35,000 trials gave 15, 8, 7 accepted residual-base hits, respectively. The independently replayed per-trial ledger, exact cost vector, cold rho log recoveries, curve-selection FactorDB trail and exceptional controls are in [REPORT.md](REPORT.md). This rejects only the specified target-pinned conic residual collector; shared-work conic batching and other six-summand algorithms remain untested. [pcc:unverified]
