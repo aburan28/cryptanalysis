@@ -1614,7 +1614,16 @@ curve, the `d=2` map is the hyperelliptic double cover, so its
 fibers are conjugate pairs or ramified double points. A sampled
 base containing at most one point per abscissa cannot contain a
 full reduced degree-two fiber; the `d=2` completion branch is
-absent. This removes one exceptional shortcut, while typical
+absent. If both conjugate points are instead admitted to the
+base, the degree-two branch still gives no new target relation:
+`P+iota(P) ~ 2*P_0` on the odd-degree hyperelliptic model.
+At a winning prefix, `z=b=g-1`, so its zero divisor consists of
+the prefix `C`, the `g-1` sampled common base points, and one
+conjugate pair. Deleting that pair leaves an `(m-2)`-point
+representation of the same Jacobian target. Any speedup from this
+branch therefore needs a faster solver for the shorter
+representation, not just access to both branches above `x`.
+This removes one exceptional shortcut, while typical
 prefixes with `b=0` still require a `g+1` bucket. Computing or
 using the base-divisor stratum across all prefixes remains open.
 [pcc:unverified]
@@ -1645,6 +1654,19 @@ This is an exact genus-two oracle formulation, but scanning its
 `binom(K,m-3)=p^(2+o(1))` prefixes is still too expensive;
 cheap per-prefix completion does not improve the exponent.
 [pcc:unverified]
+
+Choosing the last triple **before** the prefix is an exact
+self-reduction, not an immediate batch algorithm. For a genus-two
+triple `T` of sampled points, `L(-T)` has degree `m-3` and,
+for `m>=6`, dimension `m-4` by Riemann--Roch. Finding a section
+whose remaining `m-3` zeros lie in the base is the same
+target-conditioned representation problem with length `m'=m-3`
+and the shifted line bundle `L(-T)`. There are only
+`binom(K,3)=p^o(1)` triples to try, but each residual instance
+still has `binom(K-3,m-3)=p^(2+o(1))` candidate supports in
+the square-log schedule. A shared solver for the residual
+instances could help; simply reversing the enumeration order
+does not. [pcc:unverified]
 
 The same heuristic screens a naive **bucket-guided prefix walk**.
 For an ordinary wrong prefix with `z=0`, the chance of even one
@@ -2225,7 +2247,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | --- | --- | --- |
 | Fresh-section disjointness and private-column screen | None | Evaluation probabilities, conditional pair bound, and relation-matrix independence |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
-| Pencil completion, gonality refinement, and repeated-root test | None | Dimension-two kernel classification, common-divisor and gonality facts, and projective-root multiplicity |
+| Pencil completion, gonality/conjugate-pair screens, and repeated-root test | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, and projective-root multiplicity |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
