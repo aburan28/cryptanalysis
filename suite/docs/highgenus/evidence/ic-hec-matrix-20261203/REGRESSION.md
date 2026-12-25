@@ -1,6 +1,15 @@
 # Source regression: the `ic hec` CLI was dropped from `main` by a bad merge
 
-**Status: blocker, needs an owner decision (solver architecture).** Found
+> **RESOLVED 2026-12-21.** This blocker is closed. The `ic hec` CLI was
+> restored and extended by subsequent work on `main`. Verified 2026-12-21
+> on `main`: `cargo build --release --bin ca-ic` succeeds, `ca-ic hec run
+> --order-from auto` solves and verifies, and `cargo test --release --test
+> ic_hec` is 38 passed / 0 failed (including the item-10 deficit-walk test);
+> `--order-from`, the refusal gate and the deficit walk are all present
+> again. The record below is kept as the forensic history of the original
+> break; its "owner decision" ask is no longer open.
+
+**Status (historical): blocker, needs an owner decision (solver architecture).** Found
 2026-12-04 while finishing workspace goal item 31 (the functional matrix).
 This is not about the matrix evidence in this directory, which is real: it
 is about the committed source, which can no longer build the binary the
