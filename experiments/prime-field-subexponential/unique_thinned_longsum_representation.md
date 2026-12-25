@@ -1049,6 +1049,19 @@ This is an existence result: enumerating `H^t` tuples is far beyond
 `p^o(1)`, and no efficient target-conditioned filtering or witness
 extraction follows. [pcc:unverified]
 
+The same estimate applies to a **reused fixed base** in the
+averaged-target sense needed by relation collection. Let `F(B)` be
+the fraction of `T in J(F_p)` with `Z_T=0` for the sampled colored
+base `B`. The preceding failure probability is `o(1)` uniformly
+in each fixed `T`, so averaging over targets gives
+`E_B[F(B)]=o(1)`. Markov's inequality implies `F(B)=o(1)` with
+probability `1-o(1)` over the base sampling (with a suitable
+vanishing threshold). Thus a typical one-time base represents a
+`1-o(1)` fraction of target classes. This improves the supply
+density relative to the unique-witness regime, but the solver must
+still find a representation in `p^o(1)` work for those targets and
+certify or cheaply abandon the others. [pcc:unverified]
+
 Even with larger lists, a fresh arbitrary hash of each pair sum does
 not maintain the previous level's bucket constraint after addition.
 If each of the two final retained lists has at most `H` elements and
