@@ -46,6 +46,19 @@ row schedule avoids the coupon-collection requirement: 256 uniform GF(2)
 rows need `256 + 1.6067...` rows on average for full rank. This is only a
 rank/throughput calculation; row transport and asymmetry still need a game.
 
+A naive *public* fountain code for the 256-bit ephemeral is itself a
+black-box distinguisher. Let `M` be its public `m x 256` GF(2) row matrix of
+rank `r` and let the observable carrier bits be `y`. The encoded transcript
+satisfies `y=M E`; under the ideal honest model of independent uniform
+carrier bits, the probability that *any* `E` satisfies those same equations
+is exactly `2^(r-m)`. At 150 signatures and two bits each, `m=300` and
+full rank `r=256` give honest false-positive probability `2^-44` for the
+public consistency test. Even after ten erased signatures, `m=280` gives
+`2^-24` at full rank. This is a scoped negative for public linear redundancy,
+not an impossibility result for a holder-keyed or computationally hidden
+channel `[pcc:unverified]`. It explains why near-threshold fountain recovery
+alone does not establish SETUP output indistinguishability.
+
 ## Saved-state reset falsification
 
 For the prior q=256, N=117 count-vector carrier, a snapshot taken after the
