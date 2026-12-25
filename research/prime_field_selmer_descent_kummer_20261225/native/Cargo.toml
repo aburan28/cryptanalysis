@@ -1,0 +1,11 @@
+[package]
+name = "prime_selmer_descent_kummer"
+version = "0.1.0"
+edition = "2021"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[dependencies]
