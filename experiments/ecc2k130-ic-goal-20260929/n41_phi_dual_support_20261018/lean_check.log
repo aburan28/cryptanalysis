@@ -1,2 +1,0 @@
-'PairSupport.complete' depends on axioms: [propext, Quot.sound]
-'PairSupport.sound' depends on axioms: [propext, Quot.sound]

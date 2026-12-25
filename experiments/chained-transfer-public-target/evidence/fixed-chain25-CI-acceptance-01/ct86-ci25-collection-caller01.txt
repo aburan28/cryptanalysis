@@ -1,2 +1,0 @@
-Entire artifact verified/extracted: 294 members; 4 full-byte links
-Entire runlogs: 15 members

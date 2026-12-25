@@ -1,3 +1,0 @@
-formula.xcnf -diff
-probe_*.stdout -whitespace
-solver.stdout -whitespace

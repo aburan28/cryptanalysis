@@ -1,1 +1,0 @@
-'N41ForwardRoot.forward_relation_sound' does not depend on any axioms

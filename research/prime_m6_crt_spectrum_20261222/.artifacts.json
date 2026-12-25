@@ -1,6 +1,0 @@
-{
- "schema": "artifacts.manifest/v1",
- "files": {
-  "candidate.json.gz": {"sha256": "38d4692fec6a8fc1902fbf9a95d58c9c7ca4c16dbb9d4fd561879a7760180ded", "bytes": 172514, "store": "gcs"}
- }
-}

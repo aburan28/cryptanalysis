@@ -1,5 +1,0 @@
-{
-  "status": "budget_exhausted",
-  "reason": "estimated factor-base enumeration requires 157481772803551985380 candidates; limit 200000",
-  "challenge_solved": false
-}

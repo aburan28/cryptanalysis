@@ -1,3 +1,0 @@
-*.stdout -diff
-*.stderr -diff
-*.xcnf -diff

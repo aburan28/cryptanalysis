@@ -1,2 +1,0 @@
-cd /Volumes/SSD990/cryptanalysis/experiments/xedni-height-pigeonhole-20261115/formal
-lake build HeightPigeonhole > build-output.txt 2>&1

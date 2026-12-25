@@ -1,2 +1,0 @@
-'QuadraticSourceExpansion.weighted_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuadraticSourceExpansion.weighted_cube' depends on axioms: [propext, Classical.choice, Quot.sound]

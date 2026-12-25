@@ -1,3 +1,0 @@
-/workspace/cryptanalysis/experiments/chained-transfer-public-target/nondual13-next-preflight/lean/NonsquareResidues.lean:11:2: error: maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information

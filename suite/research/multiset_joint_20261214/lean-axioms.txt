@@ -1,3 +1,0 @@
-'Joint.exchange' depends on axioms: [propext, Quot.sound]
-'Joint.transfer' depends on axioms: [propext, Quot.sound]
-'Joint.mandatory' depends on axioms: [propext, Quot.sound]

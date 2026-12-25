@@ -1,2 +1,0 @@
-usage: git sparse-checkout (init | list | set | add | reapply | disable | check-rules | clean) [<options>]
-
