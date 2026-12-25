@@ -107,6 +107,16 @@ giving detector advantage `1-kappa_E`. If both arms cache `E` in the saved
 state, this particular test has no advantage. The lifecycle and cover law
 must therefore be part of any reset claim `[pcc:unverified]`.
 
+The nonce-randomness boundary matters independently of `E`. If a VM snapshot
+clones the subverted candidate generator and selector state, two forks asked
+to sign the same message return the same low-S signature. Against an honest
+reference with *fresh external* uniform valid nonces on each fork, an equal
+signature occurs with probability at most the equal-`r` probability
+`4/(n-9)`, so this equality test has advantage at least `1-4/(n-9)` on the
+tested curves. If the honest reference also clones a deterministic DRBG,
+the same test may have no differential advantage. A reset experiment must
+state which randomness is inside the snapshot `[pcc:unverified]`.
+
 Raw Elligator2 representatives confined to `[0,(p-1)/2]` for
 `p=2^255-19` are readily distinguishable from uniform 256-bit strings. Their
 support has `2^254-9` values, so the exact total variation distance is
