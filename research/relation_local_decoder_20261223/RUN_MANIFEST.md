@@ -88,3 +88,5 @@ Authorized Git checkpoint route: `CHECKPOINT_TRANSPORT=git scripts/checkpoint.sh
 Exact final commands are embedded in every v2 row and replay row. All v2 outcomes are `[pcc:unverified]` and the mathematical decision is unchanged.
 
 The current report PDF, including v2 provenance/replay and the diagram, is five pages and 48,381 bytes. This supersedes the 46,270-byte reviewed-v1 size; the earlier 46,203-byte note was stale bookkeeping.
+
+Replay-binding hardening on 2026-12-25 added complete duplicated-row and exact-status validation. `logs/row-binding-tests-v2.log` records `11 passed; 0 failed; 4593 filtered out`, including target/transcript/exact row tampering. No frozen evidence file or report PDF was changed by this hardening.

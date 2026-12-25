@@ -40,3 +40,10 @@ All research outcomes are `[pcc:unverified]`.
 - Corrected point encoding terminology to sign/orbit-plus-infinity with full-coordinate replay. Preserved the v1 protocol as historical input and placed the correction in versioned `PROTOCOL-V2.md`.
 - Final v2 release units 10/10, binary build and CLI generation/replay integration pass. Final strict Clippy has 42 unrelated pre-existing errors and no decoder diagnostics. Raw final, initial, failed and cancelled logs are committed under `logs/`.
 - The mathematical decision remains negative for the six actual words; v2 changes evidence quality, not recovery, gate admission or any sub-rho claim. The PR remains draft for Actions-budget-blocked CI.
+
+## 2026-12-25 — D4: complete duplicated-row binding
+
+- `replay_binding_ok` now checks every duplicated evidence field: instance, target, polynomial, transcript, both root lists, fixture scalar-multiplication count, exact status, scalar, costs/units and all identity/arm/case/replicate/status fields. It also requires the expected v2 study, identity schema, source-revision form and protocol/seed hashes, plus consistent exact/scalar semantics.
+- Added row-level tamper tests for target-only, transcript-only, negative-`exact=true` and positive-`exact=false` mismatches; all 85 unmodified rows pass the complete binding baseline.
+- Focused release result: 11 passed, 0 failed, 4593 filtered out. Raw output: `logs/row-binding-tests-v2.log`.
+- Frozen v1/v2 evidence was not rewritten. Their raw hashes remain unchanged: v1 `64854f2a265a204b260d816ac15c8b867552ceee7c4a3be24e1f3cebf753e8a7`; v2 generated `89467104235254a596361481261aaca1785920a45d8c09f5dd0f3953f9a45a45`; v2 replay `40da5a51af2722df43c93ae75ddcb5ee4f142636b60c7556c3c3af2be4250c63`. This is verifier hardening only [pcc:unverified].

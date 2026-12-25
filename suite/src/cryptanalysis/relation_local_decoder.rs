@@ -1638,6 +1638,44 @@ pub struct RelationLocalReplayCliArgs {
     pub source_revision: String,
 }
 
+fn replay_binding_ok(row: &ExperimentRow, certificate: &ReplayCertificate) -> bool {
+    let expected_exact = certificate.scalar.is_some()
+        && match certificate.arm.as_str() {
+            "actual_candidate" | "direct_join" => certificate.reason == "exact",
+            "planted_positive" => certificate.reason == "exact_synthetic",
+            _ => false,
+        };
+    row.schema == "rld.experiment-row/v2"
+        && certificate.schema == "rld.replay-certificate/v2"
+        && row.study_id == EVIDENCE_STUDY_ID
+        && row.identity.study_id == EVIDENCE_STUDY_ID
+        && row.identity.schema == "rld.evidence-identity/v2"
+        && valid_revision(&row.identity.source_revision)
+        && row.identity.protocol_sha256 == PROTOCOL_V2_SHA256
+        && row.identity.seeds_sha256 == SEEDS_V2_SHA256
+        && !row.identity.exact_command.is_empty()
+        && row.identity == certificate.identity
+        && row.arm == certificate.arm
+        && row.case_id == certificate.case_id
+        && row.replicate == certificate.replicate
+        && row.instance == certificate.instance
+        && row.target == certificate.target
+        && row.polynomial == certificate.polynomial
+        && row.transcript == certificate.transcript
+        && row.roots_at_target == certificate.roots_at_target
+        && row.roots_shifted == certificate.roots_shifted
+        && row.fixture_scalar_muls == certificate.fixture_scalar_muls
+        && row.cost == certificate.charged
+        && row.total_units == certificate.charged_units
+        && row.total_units == row.cost.total_units()
+        && certificate.charged_units == certificate.charged.total_units()
+        && row.scalar == certificate.scalar
+        && row.status == certificate.reason
+        && row.exact == expected_exact
+        && (expected_exact || certificate.scalar.is_none())
+        && (row.arm != "direct_join" || row.full_enumeration_reference)
+}
+
 pub fn run_replay_cli(args: &RelationLocalReplayCliArgs) -> Result<Value, String> {
     if !valid_revision(&args.source_revision) {
         return Err("source revision must be 40 hexadecimal characters".into());
@@ -1654,15 +1692,7 @@ pub fn run_replay_cli(args: &RelationLocalReplayCliArgs) -> Result<Value, String
             .as_ref()
             .ok_or("every v2 input row must contain a certificate")?;
         let outcome = replay_certificate(certificate);
-        let binding_ok = row.schema == "rld.experiment-row/v2"
-            && row.identity == certificate.identity
-            && row.arm == certificate.arm
-            && row.case_id == certificate.case_id
-            && row.replicate == certificate.replicate
-            && row.cost == certificate.charged
-            && row.total_units == certificate.charged_units
-            && row.scalar == certificate.scalar
-            && row.status == certificate.reason;
+        let binding_ok = replay_binding_ok(&row, certificate);
         let certificate_bytes = serde_json::to_vec(certificate).map_err(|e| e.to_string())?;
         let replay_identity = EvidenceIdentity {
             schema: "rld.evidence-identity/v2".into(),
@@ -2018,6 +2048,54 @@ mod tests {
         tampered.transcript[0].symbol =
             (tampered.transcript[0].symbol + 1) % tampered.synthetic.as_ref().unwrap().modulus;
         assert!(!replay_certificate(&tampered).ok);
+    }
+
+    #[test]
+    fn row_binding_rejects_target_transcript_and_exact_mismatches() {
+        let identity = EvidenceIdentity::test();
+        let mut rows = run_frozen(&master());
+        for row in &mut rows {
+            row.set_identity(&identity);
+        }
+        for row in &rows {
+            assert!(replay_binding_ok(row, row.certificate.as_ref().unwrap()));
+        }
+
+        let actual = rows
+            .iter()
+            .find(|row| row.arm == "actual_candidate")
+            .unwrap();
+        let mut target_tampered = actual.clone();
+        let mut target = target_tampered.target.unwrap();
+        target.x = (target.x + 1) % target_tampered.instance.as_ref().unwrap().p;
+        target_tampered.target = Some(target);
+        assert!(!replay_binding_ok(
+            &target_tampered,
+            target_tampered.certificate.as_ref().unwrap()
+        ));
+
+        let mut transcript_tampered = actual.clone();
+        transcript_tampered.transcript[0].symbol =
+            (transcript_tampered.transcript[0].symbol + 1) % actual.instance.as_ref().unwrap().r;
+        assert!(!replay_binding_ok(
+            &transcript_tampered,
+            transcript_tampered.certificate.as_ref().unwrap()
+        ));
+
+        let mut exact_tampered = actual.clone();
+        exact_tampered.exact = true;
+        assert!(!replay_binding_ok(
+            &exact_tampered,
+            exact_tampered.certificate.as_ref().unwrap()
+        ));
+
+        let direct = rows.iter().find(|row| row.arm == "direct_join").unwrap();
+        let mut positive_exact_tampered = direct.clone();
+        positive_exact_tampered.exact = false;
+        assert!(!replay_binding_ok(
+            &positive_exact_tampered,
+            positive_exact_tampered.certificate.as_ref().unwrap()
+        ));
     }
 
     #[test]
