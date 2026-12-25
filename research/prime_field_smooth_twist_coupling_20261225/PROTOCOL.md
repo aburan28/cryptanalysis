@@ -9,7 +9,7 @@
 
 ## 1. Research Questions
 
-On a prime-order target curve $E(\mathbb{F}_p): y^2 = x^3 + A x + B$ ($\#E(\mathbb{F}_p) = N$ prime), its quadratic twist $E^d(\mathbb{F}_p): d y'^2 = x^3 + A x + B$ ($\#E^d(\mathbb{F}_p) = M = 2p + 2 - N$, with $\left(\frac{d}{p}\right) = -1$) can be **arbitrarily $B$-smooth** (trivially broken in $< 1\text{ ms}$ by Pohlig--Hellman!) while sharing the **exact same $x$-only Semaev summation polynomials $S_m(x_1, \dots, x_m)$, doubling Lattès map $L_2(x)$, and division polynomials $\psi_\ell(x)$** over $\mathbb{F}_p$.
+On a prime-order target curve $E(\mathbb{F}_p): y^2 = x^3 + A x + B$ ($\#E(\mathbb{F}_p) = N$ prime), its quadratic twist $E^d(\mathbb{F}_p): d y'^2 = x^3 + A x + B$ ($\#E^d(\mathbb{F}_p) = M = 2p + 2 - N$, with $\left(\frac{d}{p}\right) = -1$) can be **arbitrarily $B$-smooth** (trivially solved in $< 1\text{ ms}$ by Pohlig--Hellman `[pcc:unverified]`) while sharing the **exact same $x$-only Semaev summation polynomials $S_m(x_1, \dots, x_m)$, doubling Lattès map $L_2(x)$, and division polynomials $\psi_\ell(x)$** over $\mathbb{F}_p$.
 
 We rigorously audit whether a completely solved $101$-smooth quadratic twist $E^d(\mathbb{F}_p)$ can leak **any** sub-$\rho$ advantage into cold coordinate-only ECDLP on prime-order $E(\mathbb{F}_p)$ across three concrete channels:
 
@@ -24,10 +24,10 @@ We rigorously audit whether a completely solved $101$-smooth quadratic twist $E^
 ### 2.1 Smooth-Twist Prime-Order Corpus (`32` Curves)
 Deterministic selection from `SEEDS.json` (`panel1_smooth_twist_curve_gen`) across bit-lengths $b \in \{14, \dots, 22\}$ (`4` curves each at `14..20b`, `2` each at `21b, 22b`, total `32` curves `[pcc:unverified]`):
 - Prime $p$ of bit-length $b$ (`p > 3`, deterministic candidate scan per stream), short Weierstrass $E/\mathbb{F}_p: y^2 = x^3 + A x + B$ ($\Delta \not\equiv 0 \pmod p$), smallest quadratic non-residue $d \in \mathbb{F}_p^*$ ($\left(\frac{d}{p}\right) = -1$).
-- Exact curve order $N = \#E(\mathbb{F}_p)$ verified **strictly prime** via BSGS in the Hasse interval $[p+1-2\sqrt{p}, p+1+2\sqrt{p}]$ (unit-tested against exhaustive Legendre point counting on `14..16b`).
+- Exact curve order $N = \#E(\mathbb{F}_p)$ checked **strictly prime** via BSGS in the Hasse interval $[p+1-2\sqrt{p}, p+1+2\sqrt{p}]$ (unit-tested against exhaustive Legendre point counting on `14..16b` `[pcc:unverified]`).
 - Quadratic twist order $M = \#E^d(\mathbb{F}_p) = 2p + 2 - N$ (necessarily odd since $N$ is an odd prime) required to be:
   1. **$101$-smooth:** $\operatorname{lpf}(M) \le 101$, and
-  2. **Cyclic:** explicit twist generator $R_d \in E^d(\mathbb{F}_p)$ verified to satisfy $[M]R_d = \mathcal{O}$ and $[M/q]R_d \ne \mathcal{O}$ for every prime $q \mid M$.
+  2. **Cyclic:** explicit twist generator $R_d \in E^d(\mathbb{F}_p)$ checked to satisfy $[M]R_d = \mathcal{O}$ and $[M/q]R_d \ne \mathcal{O}$ for every prime $q \mid M$ (`[pcc:unverified]`).
 - Live Pohlig--Hellman + BSGS solver executed on $E^d(\mathbb{F}_p)$ for deterministic random targets on every curve, verifying `100.0%` exact discrete-log recovery in `< 1 ms` per curve (`[pcc:unverified]`).
 
 ### 2.2 Shared-$x$-Only Polynomial Invariance (`11,200` Triples per Curve Family)

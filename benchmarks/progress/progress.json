@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1956Z-prime-smooth-twist-coupling",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,171 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "neutral",
+      "first": 32.0,
+      "latest": 32.0,
+      "latest_derived": {},
+      "metric": "active_oracle_2a_recovered",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 32.0
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "cold_s3_mixed_fp_roots",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "exact_fp2_grid_mi_bits",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "msolve_s3_df4_ratio",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 32.0,
+      "latest": 32.0,
+      "latest_derived": {},
+      "metric": "panel1_smooth_curves",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 32.0
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 2.3603,
+      "latest": 2.3603,
+      "latest_derived": {
+        "value_over_reference": 1.112719
+      },
+      "metric": "pollard_rho_smooth_s",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 1.112719
+          },
+          "n": 64,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": 2.1212,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 2.3603
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 8.959,
+      "latest": 8.959,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "3537b616857c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1956Z-prime-smooth-twist-coupling",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 54A smooth quadratic-twist E^d(F_p) coupling audit (32 101-smooth twist curves 14..22b): 100% shared-x invariance (S_3, L_2, psi_ell) & Frobenius split, 32/32 active oracle (<0.06 ms) vs 0/102,400 cold S_3 roots, 0.000000b exact MI, 1.000x msolve F4 parity (64 runs), 128/128 verified W=16 Pollard rho parity (Z=+1.05) + 76 Lean 4 theorems (0 sorry)",
+          "value": 8.959
+        }
+      ],
+      "problem": "ecdlp:prime-smooth-twist-coupling",
       "unit": "wall_s"
     },
     {
