@@ -24,6 +24,34 @@ In the **ideal uniform-byte model**, an independent uniform subgroup scalar and 
 
 Inverse rejection conditions the scalar distribution, so high entropy alone is not a DH-security result. A narrow reduction is available for a public auxiliary representative: given a prime-subgroup DDH challenge, add uniform torsion, attempt inversion, and output a fair bit on rejection. Under compatible uniform-scalar assumptions, the conditional detector's TV gap is bounded by the underlying DDH TV gap divided by the acceptance probability `R/(8l)`. This does **not** establish static X25519 KDF security, the clamped-scalar law, timing stealth, or asymmetric SETUP. ([RFC 7748](https://www.rfc-editor.org/rfc/rfc7748); [Elligator image theorem](https://www.shiftleft.org/papers/elligator/elligator.pdf)) [pcc:unverified]
 
+### The clamped holder exponent is a separate assumption
+
+[RFC 7748, Section 5](https://www.rfc-editor.org/rfc/rfc7748#section-5)
+maps uniform 32-byte X25519 secret input to an integer
+`a=2^254+8u`, with `u` uniform on `[0,2^251)`. The synthetic control
+implements those exact bit masks in
+[`clamp_scalar`](../suite/src/cryptanalysis/klepto_asa/mod.rs). Write the Curve25519
+prime-subgroup order as `l=2^252+delta`, where
+`delta=27742317777372353535851937790883648493`. Since `l` is odd and
+`2^251<l`, the `2^251` clamped values are distinct modulo `l`. None is
+zero modulo `l`: every value lies strictly between `3l` and `8l` and is
+divisible by eight, while no multiple `ml` with `m=4,5,6,7` is divisible
+by eight. The clamped exponent therefore has exactly 251 bits of support
+entropy. In this augmented protocol, the factor of eight kills the
+order-eight torsion component of `E`, so `a mod l` is the DH exponent on
+the prime subgroup. Its exact TV from a uniform **nonzero** subgroup scalar is
+`1-2^251/(l-1) = 1/2+(delta-1)/(2(l-1))`, about
+`0.5000000000000000000000000000000000000019167`; from a uniform scalar
+including zero it is `1-2^251/l`. The full prime-subgroup point `[a]G`
+inherits that information-theoretic TV by bijection; the exposed
+Montgomery abscissa may have a different law because it identifies `P`
+and `-P`. None of these support facts supplies an efficient x-only
+distinguisher or breaks X25519. They show that a uniform-exponent DDH bound
+cannot be inserted into `delta_K` without a reduction or a stated
+restricted-exponent assumption. FactorDB returned `P` for `l`,
+[fid 1100000001059905418](https://factordb.com/index.php?id=1100000001059905418),
+fetched 2026-12-25T17:49:52Z `[pcc:unverified]`.
+
 ## A bounded augmented byte-output game
 
 Fix the hypothetical `start_session -> aux[32]`, then `sign(m) -> (r,s)` interface, with one fixed auxiliary field per session in *both* arms. Give the detector the ECDSA signing scalar `d`, the published holder abscissa `A_x=x(A)`, adaptive message choice, and all response bytes, but not the holder scalar or internal trial counts. Let the honest arm draw a uniform 256-bit `aux` and fresh independent valid ECDSA nonces. Let the candidate draw the nonzero-`e` full-group Elligator auxiliary field and select each valid nonce when its two HMAC bits match the two public `r`-row parities of `d`. This is a specified byte-only game, distinct from a standard signature-only API and from a time, reset, or state-inspection game. ([augmented control](../research/klepto-asa-20261225/FULLTRANSCRIPT_PROTOCOL.md)) [pcc:unverified]
