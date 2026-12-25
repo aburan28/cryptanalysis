@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Screen Riemann-Roch interpolation prior art, then test an explicit scalar-radix six-summand decomposition (Codex, started and completed 2026-12-25, branch codex/prime-rr-interpolation-20261225, PR #3446; scoped negative: $\Theta(r^{1/2})$ cold time and space, `research/prime_radix_six_20261225/REPORT.md`) [pcc:unverified]
 - [x] Test multiplicative-subgroup x-coordinate bases for full-point triple-key compression: scoped negative, explicit Ω(r^1/2) cold setup and Ω(r^2/3) fixed-scan B-row work, 96 same-target cold rho logs, five GCS raw objects in `research/prime_multsubgroup_triples_20261225/` (GPT-6 Codex, started and completed 2026-12-25, branch codex/prime-multsubgroup-triples-20261225, PR #3445) [pcc:unverified]
 - [x] Test implicit elliptic displacement moments as a six-summand relation selector: scoped negative, exact fallback miss floor Ω(r^5/6), two final curve families, 16 coordinate-only matched cold rho controls, raw GCS evidence in `research/prime_implicit_displacement_20261225/` (GPT-6 Codex, started and completed 2026-12-25, branch codex/prime-implicit-displacement-20261225, PR #3443) [pcc:unverified]
 - [x] Screen the rank-four second displacement of the elliptic x-addition kernel and an explicit batch-inverted pair matrix for six-sum relations, charging output, roots, memory and natural cold rho (Codex, started 2026-12-25, branch codex/prime-displacement-pair-20261225, PR #3442) [pcc:unverified]
