@@ -1,0 +1,287 @@
+{
+  "study_id": "L10-DECODER-TRANSPORT-20261220",
+  "root_seed": 2026122010,
+  "targets_per_curve": 256,
+  "elapsed_seconds": 0.036031,
+  "total_s3_pairs_homomorphism_checked": 20992,
+  "max_group_op_ratio_dev": 0.000000,
+  "min_weighted_fop_ratio": 1.009156,
+  "max_weighted_fop_ratio": 1.413149,
+  "p1_pass": true,
+  "p2_pass": true,
+  "falsifier_fired": false,
+  "cells": [
+    {
+      "p": 131071,
+      "curve_idx": 0,
+      "mont_A": 46,
+      "mont_B": 131070,
+      "order_r": 32797,
+      "smooth_set_size": 64,
+      "targets": 256,
+      "j_invariants": [114250, 13503, 9656],
+      "parity_mismatches": 0,
+      "arms": [
+        {
+          "arm": "sw_e0",
+          "hits": 199,
+          "group_ops": 8206,
+          "muls": 24682,
+          "adds": 55490,
+          "invs": 8206,
+          "weighted_fops": 1943510,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.000000
+        },
+        {
+          "arm": "mont_e0",
+          "hits": 199,
+          "group_ops": 8206,
+          "muls": 24746,
+          "adds": 73054,
+          "invs": 8206,
+          "weighted_fops": 1961714,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.009367
+        },
+        {
+          "arm": "ed_e0",
+          "hits": 199,
+          "group_ops": 8206,
+          "muls": 100072,
+          "adds": 40550,
+          "invs": 8526,
+          "weighted_fops": 2746470,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.413149
+        },
+        {
+          "arm": "sw_e1",
+          "hits": 199,
+          "group_ops": 8206,
+          "muls": 25962,
+          "adds": 56450,
+          "invs": 8526,
+          "weighted_fops": 2021270,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.040010
+        },
+        {
+          "arm": "sw_e2",
+          "hits": 199,
+          "group_ops": 8206,
+          "muls": 27242,
+          "adds": 57410,
+          "invs": 8846,
+          "weighted_fops": 2099030,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.080020
+        }
+      ]
+    },
+    {
+      "p": 131071,
+      "curve_idx": 1,
+      "mont_A": 64,
+      "mont_B": 131070,
+      "order_r": 32713,
+      "smooth_set_size": 64,
+      "targets": 256,
+      "j_invariants": [25167, 64761, 110343],
+      "parity_mismatches": 0,
+      "arms": [
+        {
+          "arm": "sw_e0",
+          "hits": 190,
+          "group_ops": 8739,
+          "muls": 26281,
+          "adds": 59221,
+          "invs": 8739,
+          "weighted_fops": 2069831,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.000000
+        },
+        {
+          "arm": "mont_e0",
+          "hits": 190,
+          "group_ops": 8739,
+          "muls": 26345,
+          "adds": 77851,
+          "invs": 8739,
+          "weighted_fops": 2089101,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.009310
+        },
+        {
+          "arm": "ed_e0",
+          "hits": 190,
+          "group_ops": 8739,
+          "muls": 106468,
+          "adds": 43215,
+          "invs": 9059,
+          "weighted_fops": 2919695,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.410596
+        },
+        {
+          "arm": "sw_e1",
+          "hits": 190,
+          "group_ops": 8739,
+          "muls": 27561,
+          "adds": 60181,
+          "invs": 9059,
+          "weighted_fops": 2147591,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.037568
+        },
+        {
+          "arm": "sw_e2",
+          "hits": 190,
+          "group_ops": 8739,
+          "muls": 28841,
+          "adds": 61141,
+          "invs": 9379,
+          "weighted_fops": 2225351,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.075137
+        }
+      ]
+    },
+    {
+      "p": 262147,
+      "curve_idx": 0,
+      "mont_A": 31,
+      "mont_B": 262146,
+      "order_r": 65423,
+      "smooth_set_size": 80,
+      "targets": 256,
+      "j_invariants": [66678, 148671, 253509],
+      "parity_mismatches": 0,
+      "arms": [
+        {
+          "arm": "sw_e0",
+          "hits": 177,
+          "group_ops": 12173,
+          "muls": 36596,
+          "adds": 82125,
+          "invs": 12172,
+          "weighted_fops": 2882485,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.000000
+        },
+        {
+          "arm": "mont_e0",
+          "hits": 177,
+          "group_ops": 12173,
+          "muls": 36676,
+          "adds": 107717,
+          "invs": 12172,
+          "weighted_fops": 2908877,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.009156
+        },
+        {
+          "arm": "ed_e0",
+          "hits": 177,
+          "group_ops": 12173,
+          "muls": 147756,
+          "adds": 59305,
+          "invs": 12509,
+          "weighted_fops": 4038665,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.401105
+        },
+        {
+          "arm": "sw_e1",
+          "hits": 177,
+          "group_ops": 12173,
+          "muls": 37940,
+          "adds": 83133,
+          "invs": 12508,
+          "weighted_fops": 2964133,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.028326
+        },
+        {
+          "arm": "sw_e2",
+          "hits": 177,
+          "group_ops": 12173,
+          "muls": 39284,
+          "adds": 84141,
+          "invs": 12844,
+          "weighted_fops": 3045781,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.056651
+        }
+      ]
+    },
+    {
+      "p": 262147,
+      "curve_idx": 1,
+      "mont_A": 66,
+      "mont_B": 262146,
+      "order_r": 65563,
+      "smooth_set_size": 80,
+      "targets": 256,
+      "j_invariants": [64750, 50447, 79216],
+      "parity_mismatches": 0,
+      "arms": [
+        {
+          "arm": "sw_e0",
+          "hits": 191,
+          "group_ops": 11203,
+          "muls": 33689,
+          "adds": 75341,
+          "invs": 11203,
+          "weighted_fops": 2652831,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.000000
+        },
+        {
+          "arm": "mont_e0",
+          "hits": 191,
+          "group_ops": 11203,
+          "muls": 33769,
+          "adds": 98995,
+          "invs": 11203,
+          "weighted_fops": 2677285,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.009218
+        },
+        {
+          "arm": "ed_e0",
+          "hits": 191,
+          "group_ops": 11203,
+          "muls": 136116,
+          "adds": 54455,
+          "invs": 11539,
+          "weighted_fops": 3723415,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.403563
+        },
+        {
+          "arm": "sw_e1",
+          "hits": 191,
+          "group_ops": 11203,
+          "muls": 35033,
+          "adds": 76349,
+          "invs": 11539,
+          "weighted_fops": 2734479,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.030778
+        },
+        {
+          "arm": "sw_e2",
+          "hits": 191,
+          "group_ops": 11203,
+          "muls": 36377,
+          "adds": 77357,
+          "invs": 11875,
+          "weighted_fops": 2816127,
+          "group_op_ratio": 1.000000,
+          "weighted_fop_ratio": 1.061555
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "headline_unit": "S",
+  "latest_record": "20261208T0542Z-mu4-local-paired",
+  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared.",
+  "records": {
+    "censored": 0,
+    "invalid": 0,
+    "measured": 1,
+    "open": 0
+  },
+  "repo": "cryptanalysis",
+  "schema": "bench.progress/v1",
+  "series": [
+    {
+      "better": "lower",
+      "first": 0.039524,
+      "latest": 0.039524,
+      "latest_derived": {},
+      "metric": "mu4_cpu",
+      "points": [
+        {
+          "commit": "e5b6a7c3ff26",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0542Z-mu4-local-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 paired toy diagnostic; raw data retained in this PR, S3 archive unavailable; no isolated or general performance claim.",
+          "value": 0.039524
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-local",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "higher",
+      "first": 4.673040499805264,
+      "latest": 4.673040499805264,
+      "latest_derived": {},
+      "metric": "mu4_over_native_relation",
+      "points": [
+        {
+          "commit": "e5b6a7c3ff26",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0542Z-mu4-local-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 paired toy diagnostic; raw data retained in this PR, S3 archive unavailable; no isolated or general performance claim.",
+          "value": 4.673040499805264
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-local",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.000875882,
+      "latest": 0.000875882,
+      "latest_derived": {},
+      "metric": "mu4_relation",
+      "points": [
+        {
+          "commit": "e5b6a7c3ff26",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0542Z-mu4-local-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 paired toy diagnostic; raw data retained in this PR, S3 archive unavailable; no isolated or general performance claim.",
+          "value": 0.000875882
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-local",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.082181514,
+      "latest": 0.082181514,
+      "latest_derived": {},
+      "metric": "mu4_wall",
+      "points": [
+        {
+          "commit": "e5b6a7c3ff26",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0542Z-mu4-local-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 paired toy diagnostic; raw data retained in this PR, S3 archive unavailable; no isolated or general performance claim.",
+          "value": 0.082181514
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-local",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.043396,
+      "latest": 0.043396,
+      "latest_derived": {},
+      "metric": "native_a_cpu",
+      "points": [
+        {
+          "commit": "e5b6a7c3ff26",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0542Z-mu4-local-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 paired toy diagnostic; raw data retained in this PR, S3 archive unavailable; no isolated or general performance claim.",
+          "value": 0.043396
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-local",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "higher",
+      "first": 1.0466714794961316,
+      "latest": 1.0466714794961316,
+      "latest_derived": {},
+      "metric": "native_a_over_b_wall",
+      "points": [
+        {
+          "commit": "e5b6a7c3ff26",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0542Z-mu4-local-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 paired toy diagnostic; raw data retained in this PR, S3 archive unavailable; no isolated or general performance claim.",
+          "value": 1.0466714794961316
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-local",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.000187433,
+      "latest": 0.000187433,
+      "latest_derived": {},
+      "metric": "native_a_relation",
+      "points": [
+        {
+          "commit": "e5b6a7c3ff26",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0542Z-mu4-local-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 paired toy diagnostic; raw data retained in this PR, S3 archive unavailable; no isolated or general performance claim.",
+          "value": 0.000187433
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-local",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.084866107,
+      "latest": 0.084866107,
+      "latest_derived": {},
+      "metric": "native_a_wall",
+      "points": [
+        {
+          "commit": "e5b6a7c3ff26",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0542Z-mu4-local-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 paired toy diagnostic; raw data retained in this PR, S3 archive unavailable; no isolated or general performance claim.",
+          "value": 0.084866107
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-local",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.040404,
+      "latest": 0.040404,
+      "latest_derived": {},
+      "metric": "native_b_cpu",
+      "points": [
+        {
+          "commit": "e5b6a7c3ff26",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0542Z-mu4-local-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 paired toy diagnostic; raw data retained in this PR, S3 archive unavailable; no isolated or general performance claim.",
+          "value": 0.040404
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-local",
+      "unit": "cpu_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.000189926,
+      "latest": 0.000189926,
+      "latest_derived": {},
+      "metric": "native_b_relation",
+      "points": [
+        {
+          "commit": "e5b6a7c3ff26",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0542Z-mu4-local-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 paired toy diagnostic; raw data retained in this PR, S3 archive unavailable; no isolated or general performance claim.",
+          "value": 0.000189926
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-local",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.081081895,
+      "latest": 0.081081895,
+      "latest_derived": {},
+      "metric": "native_b_wall",
+      "points": [
+        {
+          "commit": "e5b6a7c3ff26",
+          "date": "2026-12-08",
+          "derived": {},
+          "n": 5,
+          "record": "20261208T0542Z-mu4-local-paired",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "User-approved local L0 paired toy diagnostic; raw data retained in this PR, S3 archive unavailable; no isolated or general performance claim.",
+          "value": 0.081081895
+        }
+      ],
+      "problem": "ecdlp:binary-mu4-local",
+      "unit": "wall_s"
+    }
+  ],
+  "units": {
+    "S": {
+      "better": "lower",
+      "meaning": "group operations / sqrt(n); the ECDLP cost unit, every phase priced"
+    },
+    "bytes": {
+      "better": "lower",
+      "meaning": "bytes"
+    },
+    "count": {
+      "better": "neutral",
+      "meaning": "a count (relations, rows, solves)"
+    },
+    "cpu_s": {
+      "better": "lower",
+      "meaning": "CPU seconds on the pinned core"
+    },
+    "cycles_per_op": {
+      "better": "lower",
+      "meaning": "CPU cycles per group operation or step (perf stat)"
+    },
+    "fmul": {
+      "better": "lower",
+      "meaning": "field multiplications"
+    },
+    "gae": {
+      "better": "lower",
+      "meaning": "counted group-addition equivalents"
+    },
+    "ipc": {
+      "better": "higher",
+      "meaning": "instructions per cycle (perf stat)"
+    },
+    "ir": {
+      "better": "lower",
+      "meaning": "Callgrind instructions retired (whole run)"
+    },
+    "ir_per_op": {
+      "better": "lower",
+      "meaning": "Callgrind instructions per group operation or step"
+    },
+    "log2_gae": {
+      "better": "lower",
+      "meaning": "log2 of counted group-addition equivalents"
+    },
+    "ns_per_gae": {
+      "better": "lower",
+      "meaning": "wall nanoseconds per group-addition equivalent"
+    },
+    "ops_per_s": {
+      "better": "higher",
+      "meaning": "operations per second"
+    },
+    "percent": {
+      "better": "lower",
+      "meaning": "percent of the reference"
+    },
+    "ratio": {
+      "better": "higher",
+      "meaning": "dimensionless ratio, reference / candidate unless the note says otherwise"
+    },
+    "wall_s": {
+      "better": "lower",
+      "meaning": "wall-clock seconds"
+    }
+  }
+}

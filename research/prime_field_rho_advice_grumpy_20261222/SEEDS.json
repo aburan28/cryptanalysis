@@ -1,0 +1,54 @@
+{
+  "experiment": "RHO-ADVICE-AND-GRUMPY-20261222",
+  "n_solves_per_cell": 100,
+  "k_batch_advice": 16,
+  "batch_width_w": 16,
+  "inv_weights": [10, 30],
+  "seeds": {
+    "stream_a_secrets": 2026122201,
+    "stream_a_solver": 2026122202,
+    "stream_aa_secrets": 2026122203,
+    "stream_aa_solver": 2026122204
+  },
+  "curves": [
+    {
+      "label": "c16",
+      "bits": 16,
+      "p": 65537,
+      "a": 2,
+      "b": 25,
+      "r": 65371,
+      "gx": 2,
+      "gy": 13243,
+      "rho_dp_bits": 4,
+      "advice_t_adv": 64,
+      "advice_dp_bits": 5
+    },
+    {
+      "label": "c18",
+      "bits": 18,
+      "p": 262147,
+      "a": 1,
+      "b": 6,
+      "r": 262111,
+      "gx": 2,
+      "gy": 4,
+      "rho_dp_bits": 5,
+      "advice_t_adv": 128,
+      "advice_dp_bits": 5
+    },
+    {
+      "label": "c20",
+      "bits": 20,
+      "p": 1048583,
+      "a": 2,
+      "b": 22,
+      "r": 1048799,
+      "gx": 1,
+      "gy": 1048578,
+      "rho_dp_bits": 5,
+      "advice_t_adv": 256,
+      "advice_dp_bits": 6
+    }
+  ]
+}

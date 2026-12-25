@@ -1,0 +1,201 @@
+{
+  "branch": "codex/prime-m6-split-line-pencil-20261222",
+  "closed_utc": "2026-12-22T20:06:39+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_split_line_pencil_20261222/select_fibers.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T19:46:03+00:00",
+      "wall_s": 64.663
+    }
+  ],
+  "commit": "b426c54cef16e5c6505d5530425e95dae95f71e6",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T19:45:52+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_split_line_pencil_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1945Z-prime-m6-split-line-pencil-selection-r3",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "group_order_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 9851.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "split_line_rejects_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "selector_peak_rss_p10007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 22904832.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "group_order_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 39901.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "split_line_rejects_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "selector_peak_rss_p40009",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 24674304.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "group_order_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 159977.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "split_line_rejects_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "selector_peak_rss_p160001",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 32014336.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "group_order_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 639311.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "split_line_rejects_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "selector_peak_rss_p640007",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 63766528.0
+    }
+  ],
+  "problem": "prime-m6-split-line-pencil",
+  "raw": [
+    {
+      "bytes": 39921,
+      "path": "research/prime_m6_split_line_pencil_20261222/selection.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4f/4fdb6e0785f795ffa53d1ba2e1d0bf184036ec401c0af92daaaac7289af233bd",
+      "sha256": "4fdb6e0785f795ffa53d1ba2e1d0bf184036ec401c0af92daaaac7289af233bd",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_split_line_pencil_20261222/cost-comparison.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_split_line_pencil_20261222/cost-comparison.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-split-line-pencil-selection-r3",
+  "status": "measured",
+  "summary": "Corrected ordinary full-prime-order curve, split-fiber, paired-base and natural-target selection; two prior selector runs preserved invalid.",
+  "validation": "research/prime_m6_split_line_pencil_20261222/selection.json"
+}

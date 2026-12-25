@@ -1,0 +1,1 @@
+default	0	22.23	sweep --models hyperelliptic,picard,c34,plane-quartic,trigonal --genera 2..5 --n-bits 14,22 --rho

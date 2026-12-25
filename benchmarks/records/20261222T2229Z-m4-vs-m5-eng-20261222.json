@@ -1,0 +1,142 @@
+{
+  "branch": "research/prime-m4-vs-m5-eng-20261222",
+  "closed_utc": "2026-12-22T22:29:41+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_m4_vs_m5_eng_20261222/native/target/release/m4_vs_m5_eng",
+        "--out",
+        "research/prime_field_m4_vs_m5_eng_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T22:29:39+00:00",
+      "wall_s": 1.393
+    }
+  ],
+  "commit": "d7f80d26760b4a8326c80a2ef6cbc4f36dd3dc6f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T22:29:39+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_m4_vs_m5_eng_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2229Z-m4-vs-m5-eng-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p26_rho_median_wall_s",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.0007877
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p26_m5_median_wall_s",
+      "note": "",
+      "reference": 0.0007877,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.0057907
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p26_m4_median_wall_s",
+      "note": "",
+      "reference": 0.0007877,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.0235539
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p26_m6_median_wall_s",
+      "note": "",
+      "reference": 0.0007877,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.0349038
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p26_m5_median_ops30",
+      "note": "",
+      "reference": 148930.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 1788236.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p26_m5_table_bytes",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 2061636.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 240,
+      "name": "verified_fraction",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    }
+  ],
+  "problem": "ecdlp-prime",
+  "raw": [
+    {
+      "bytes": 101382,
+      "path": "research/prime_field_m4_vs_m5_eng_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a4/a480f247038794c49955797a7daec2d14045ea8f0e69a31bdd8143b7d4b5df09",
+      "sha256": "a480f247038794c49955797a7daec2d14045ea8f0e69a31bdd8143b7d4b5df09",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_m4_vs_m5_eng_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_m4_vs_m5_eng_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m4-vs-m5-eng-20261222",
+  "status": "measured",
+  "summary": "M4-VS-M5-ENGINEERED-20261222: clean engineered m=4,5,6 (zero miss-collision cache) vs cyclefree_pollard_rho (W=16) across p in {18,20,22,24,26} bits; 240/240 verified [x]G==Q in 1.376s; falsifier negative (rho wins at every size; m5 dominates m4,m6).",
+  "validation": null
+}
