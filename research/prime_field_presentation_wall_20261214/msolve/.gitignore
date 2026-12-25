@@ -1,0 +1,6 @@
+# >>> artifacts: managed by tools/artifacts; bytes live in the store (see .artifacts.json)
+!.artifacts.json
+/p5767169-m3-N8-kernel-qrs-planted-r0.log
+/p5767169-m3-N8-random-qrs-planted-r0.log
+/p5767169-m3-N8-random-qrs-planted-r1.log
+# <<< artifacts

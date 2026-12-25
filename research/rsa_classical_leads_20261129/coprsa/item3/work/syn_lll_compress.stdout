@@ -1,0 +1,4 @@
+{"arm":"lll_compress","construct_wall_ms":1.546863,"dim":41,"k_known":135,"lattice_sha256":"43724b8270d458f35539bbc04715b91739b2c89bb5fabe6f5aef3648741409c9","m":20,"max_entry_bits":10214,"stage":"constructed","t":20,"theory_asymptotic_bits":127.67120049033743,"theory_finite_bits":123.94697840274253,"u":121}
+{"arm":"lll_compress","max_entry_bits_after":5101,"reduce_cpu_s":3384.494761821,"reduce_wall_s":3411.928683327,"stage":"reduced","status":"ok"}
+{"arm":"lll_compress","certify_cpu_s":61.990434506,"certify_wall_s":62.522717208,"lll_reduced_exact":true,"reduced_sha256":"23f5463bebe162ebd981724550bb7619f194d94e20eb1fa13e33526569021a35","stage":"certified","volume_preserved":true}
+{"arm":"lll_compress","b0_log2":5034.944479617016,"child_total_cpu_s":3495.24638546,"matches_true_p":true,"pm_over_sqrt_d_log2":5098.986240488587,"recover_cpu_s":0.049137513,"recover_wall_s":0.050642907,"stage":"recovered","success":true,"verified_pq_eq_n":true}

@@ -1,0 +1,5 @@
+# LA-phase wall A/B (baseline vs clone-eliminated), interleaved, seed 20260922
+('mitm', '256', '20', '8'): A(base) min=656789 median=693260  B(tuned) min=652920 median=690149  median_ratio=0.996
+('subtract', '128', '18', '8'): A(base) min=240299 median=259694  B(tuned) min=241377 median=259100  median_ratio=0.998
+size512 mitm bits20: A(base) min=1761373 median=1957108  B(tuned) min=1759012 median=1982008
+  min_ratio=0.999 median_ratio=1.013  row_ops A={18556} B={18556}

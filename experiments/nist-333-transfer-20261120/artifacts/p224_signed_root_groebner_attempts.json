@@ -1,0 +1,206 @@
+{
+  "attempts": [
+    {
+      "backend": "Singular 4.4.1 std over (ZZ/p)[a]/(minpoly), missing p_Procs_FieldGeneral.so",
+      "basis_computed": false,
+      "elapsed_seconds_observed": 4021,
+      "log_sha256": "d8f0836d94836d854c65b34d198e1c4d80d46d468197555da72f1f00cda907d6",
+      "name": "ordered-points-unoptimized",
+      "peak_rss_kib_observed": 10367076,
+      "root_computed": false,
+      "terminal_condition": "manually censored after discovering the installed exact coefficient kernel was present but not on Singular's process-module path"
+    },
+    {
+      "backend": "Singular 4.4.1 std over (ZZ/p)[a]/(minpoly), p_Procs_FieldGeneral.so loaded",
+      "basis_computed": false,
+      "elapsed_seconds_observed": 600,
+      "log_sha256": "f613506151e80c1b016f87a43ad00aa6cc16caaa3468b478b225004cf6bcb702",
+      "name": "ordered-points-optimized-kernel",
+      "peak_rss_kib_observed": 4434276,
+      "root_computed": false,
+      "terminal_condition": "manually censored after its first ten minutes reproduced the unoptimized run's time and memory trajectory"
+    },
+    {
+      "available_memory_bytes_at_censor": 3202076672,
+      "backend": "Singular 4.4.1 std over (ZZ/p)[a]/(minpoly), p_Procs_FieldGeneral.so loaded",
+      "basis_computed": false,
+      "elapsed_seconds_observed": 1133,
+      "log_sha256": "f613506151e80c1b016f87a43ad00aa6cc16caaa3468b478b225004cf6bcb702",
+      "name": "symmetric-divisor-optimized-kernel",
+      "peak_rss_kib_observed": 14538592,
+      "root_computed": false,
+      "terminal_condition": "manually censored when available memory crossed below the declared 3 GiB safety boundary"
+    },
+    {
+      "backend": "Julia 1.11.7, Nemo 0.57.2, Groebner.jl 0.10.12 generic extension-field coefficients",
+      "basis_computed": true,
+      "basis_is_unit_ideal": true,
+      "basis_length": 1,
+      "basis_sha256": "b82e6a77a1f47b319a585f18f97c6b454b4b83b7a71d2cb19a5d49bed0811144",
+      "control_passed": true,
+      "elapsed_seconds": 377.4390289783478,
+      "log_sha256": "a983522e90f5a1797855b2a2a8fe38da7a7a258a7de0006f2a0f077600078c66",
+      "name": "ordered-points-groebner-jl-generic-field",
+      "peak_rss_kib_observed": 2112528,
+      "root_computed": false,
+      "terminal_condition": "completed with reduced basis [1]; the controlled known-root system passed in the identical field encoding"
+    },
+    {
+      "backend": "Julia 1.11.7, Nemo 0.57.2, Groebner.jl 0.10.12 generic extension-field coefficients",
+      "basis_computed": true,
+      "basis_is_unit_ideal": false,
+      "basis_length": 17,
+      "basis_sha256": "be39d1d329d1326fe44c7ea02da809d2ab9019dfc28cfc5603820d5efe0aa177",
+      "control_passed": true,
+      "elapsed_seconds": 445.05349802970886,
+      "log_sha256": "144a312d5cf8726559a3b7dd2644d2c0e00e2311a4a1e6c7533f5c2e97f6f432",
+      "name": "ordered-points-groebner-jl-root-normalized",
+      "peak_rss_kib_observed": 1836732,
+      "root_computed": false,
+      "terminal_condition": "completed with a 17-element non-unit degrevlex basis after applying the coherent normal-Weil root factors; triangularization and root extraction remain open"
+    },
+    {
+      "backend": "Julia 1.11.7, Nemo 0.57.2, Groebner.jl 0.10.12 direct lexicographic generic-field F4",
+      "basis_computed": false,
+      "elapsed_seconds_observed": 1200,
+      "log_sha256": "78a8832358a2b9d323843cd5370387b0e5bce79372b0e811f5566ef9a97aaef4",
+      "name": "ordered-points-direct-lexicographic",
+      "peak_rss_kib_observed": 2667512,
+      "root_computed": false,
+      "terminal_condition": "manually censored at the declared 20-minute observation point; process remained CPU-bound, but quotient-algebra extraction from the completed degrevlex basis was preferred"
+    },
+    {
+      "backend": "Julia/Nemo quotient-basis multiplication matrices over a quadratic extension of F_(p^6)",
+      "basis_computed": true,
+      "basis_length": 17,
+      "basis_sha256": "be39d1d329d1326fe44c7ea02da809d2ab9019dfc28cfc5603820d5efe0aa177",
+      "coefficient_field_factor_degrees": [2, 2, 2, 2, 2, 2],
+      "extraction_transcript_sha256": "7dc1a3b11478c331dd4cdd59ff8df6b9f216bbf32efbd9c941b452abab5876c2",
+      "name": "quotient-algebra-quadratic-root-extraction",
+      "quotient_dimension": 12,
+      "root_artifact_sha256": "460aad788b1e6242c8f192a1f27235dd0e3827ea80775fc4ace1a8de43096639",
+      "root_computed": true,
+      "root_count": 12,
+      "root_field_degree": 12,
+      "terminal_condition": "completed; twelve basis-verified ordered roots form two six-permutation descended-divisor orbits; original Tian-system and Kummer replay remains separate"
+    }
+  ],
+  "bridge_sha256": "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84",
+  "curve": "P-224",
+  "field_model": {
+    "format": "large-prime-primitive-element-quotient-v1",
+    "prime": "0xffffffffffffffffffffffffffffffff000000000000000000000001",
+    "primitive_element": "a=z+u",
+    "primitive_minpoly_low_to_high": [
+      "0x113b567373eef26065c836f4e87f42893cda8cc68131f03960c7568e",
+      "0x18b16c9df4be0accc1e36cff0712c45a580efc247a640e49e2ba3756",
+      "0x1a0786c6b6fd7dd2f35d2a0fe6d439abe9a93f677036b1b8e6523ea9",
+      "0x680a150a18096757ea8264aca0896170af7fb1744e16728646abff67",
+      "0x69519d8a3bdfe4465a3b21c24fe07b5953d76f85dc760157fb7c641c",
+      "0x0",
+      "0x1"
+    ]
+  },
+  "format": "nist-p224-tian-groebner-attempts-v1",
+  "corrected_normalization_export": {
+    "basis_sha256": "be39d1d329d1326fe44c7ea02da809d2ab9019dfc28cfc5603820d5efe0aa177",
+    "equation_term_counts": [
+      15,
+      15,
+      15,
+      114,
+      165,
+      505,
+      503,
+      769,
+      769,
+      908,
+      55
+    ],
+    "julia_control_support_indices": [
+      11,
+      16,
+      28
+    ],
+    "julia_control_system_sha256": "70887d7715b8c00afeeabe498a45478eae3fc19650be583af8312d21a8ed6e19",
+    "julia_script_bytes": 824729,
+    "julia_script_sha256": "caa7bffa414f8d3b702f7ca6002975b724e3efd67b185c40c3612d620bbf9925",
+    "log_sha256": "144a312d5cf8726559a3b7dd2644d2c0e00e2311a4a1e6c7533f5c2e97f6f432",
+    "metadata_sha256": "8177513d33dcb2a67ab36a3bce7394ea192bac89397f2fecfe2e9863de03fecb",
+    "qualified_system_sha256": "f37529e5fccbf64cdc50e316e6a4669f49bc84648c30d0a65dbf2190308d39f1",
+    "system_sha256": "72f74e6907f0b7bc7a7d55b9b1686064e78225093087690d4a8128f5ffa96832"
+  },
+  "negative_control_bridge_sha256": "972c33b39cac3ced835ffdba10a47b97b7ebe986a183d4a16b599aa859c78a32",
+  "ordered_export_negative_control": {
+    "equation_term_counts": [
+      15,
+      15,
+      15,
+      114,
+      165,
+      505,
+      503,
+      769,
+      769,
+      908,
+      55
+    ],
+    "julia_control_support_indices": [
+      0,
+      3,
+      11
+    ],
+    "julia_control_system_sha256": "c30c08a654cccd5e93bb6bc9261be52dff64ce9b612ae3ea40d506093f2374b2",
+    "julia_script_bytes": 824819,
+    "julia_script_sha256": "f82342dc3d9595890de3e72268949ade2a8f8822b5fe3a6b5c49249b75ad18c1",
+    "metadata_sha256": "403391725fcf373283bd845396f5d9aabe12c31421adf64ccdeb6af82e7aae46",
+    "script_bytes": 378229,
+    "script_sha256": "7350c418a6b804bd44a7e9be1566c47d1fc35344ec9f1cd576311c05926a4fa6",
+    "system_sha256": "4a4be8a85beb6ef6bfa16961bccb695fef75c9d474108a3262ed7f04e0697bb6"
+  },
+  "negative_control_qualified_system_sha256": "7f68d5a2d406b84dd2ccb62bc4ff00a49d86e4577a7c06f7f13c9a4e29f80034",
+  "qualified_system_sha256": "f37529e5fccbf64cdc50e316e6a4669f49bc84648c30d0a65dbf2190308d39f1",
+  "root_verification": {
+    "changed_t_rejected": true,
+    "destination_kummer_reencoded": true,
+    "divisor_descended_to_coefficient_field": true,
+    "equation_checks": 11,
+    "good_image_reencoded": true,
+    "root_field_degree": 12,
+    "signed_orientation_verified": false,
+    "verification_artifact_sha256": "9074f68286af4e7c2a04a3461a548303559cc8c3b4bc64960fb55686e7ebc82e"
+  },
+  "scope": "exact producer-side exports, measured censored backend attempts, the historical unit-ideal negative control, a controlled non-unit normalized basis, twelve quadratic-extension roots, and one original-system/Kummer-verified descended effective divisor; signed orientation, global correspondence, composition, and DLP speedup are not claimed",
+  "signed_divisor_constructed": false,
+  "unsigned_effective_divisor_constructed": true,
+  "standing": "producer-unverified",
+  "symmetric_export": {
+    "control": {
+      "equation_checks": 11,
+      "good_function_checks": 8,
+      "support_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "equation_term_counts": [
+      77,
+      113,
+      116,
+      43,
+      64,
+      720,
+      720,
+      1386,
+      1386,
+      2105,
+      26
+    ],
+    "metadata_sha256": "0b8d9589a12f2b241ae80c4387e1fd1b6671c73e87506ff7102d6e62624463a7",
+    "model": "U=X^3-s1*X^2+s2*X-s3; V=v0+v1*X+v2*X^2; omega^2=v2^2*disc(U)",
+    "script_bytes": 613353,
+    "script_sha256": "2d735a96e91e4a52298db9b77979110ecfa3587f79c3b3e3848335e0b292855a",
+    "system_sha256": "2db0828967375a96c332041d75bc97b4b0c27882feae1fad292fa090c010e050"
+  }
+}

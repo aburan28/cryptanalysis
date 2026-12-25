@@ -1,0 +1,630 @@
+                                                       UNLIKELY INTERSECTIONS IN FINITE
+                                                               CHARACTERISTIC
+
+
+
+
+arXiv:1610.03552v2 [math.NT] 18 Oct 2016
+                                                          ANANTH N. SHANKAR AND JACOB TSIMERMAN
+
+
+
+
+                                                  Abstract. We present a heuristic argument based on Honda-Tate the-
+                                                  ory against many conjectures in ‘unlikely intersections’ over the algebraic
+                                                  closure of a finite field; notably, we conjecture that every abelian variety
+                                                  of dimension 4 is isogenous to a Jacobian. Using methods of additive
+                                                  combinatorics, we are able to give a negative answer to a related ques-
+                                                  tion of Chai and Oort where the ambient Shimura Variety is a power of
+                                                  the modular curve.
+
+                                                                            1. Introduction
+                                              In [1], Chai and Oort ask the following (folklore) question: For every
+                                           algebraically closed field k and g ≥ 4, does there exist an abelian variety A
+                                           over k which is not isogenous to the Jacobian of a stable curve. It is natural
+                                           to interpret this question by looking the moduli space Ag of principally
+                                           polarized abelian varieties of dimension g: let τg ⊂ Ag be the Torelli locus
+                                           of Jacobians of Stable curves, and Tn τg be the locus abelian varieties with
+                                           a degree n isogeny to the Torelli locus. Then an equivalent formulation of
+                                           the conjecture is the statement that there exists a k-point of Ag outside the
+                                           countable union of these proper subvarieties. In other words,
+                                                                         [
+                                                                           Tn τg (k) 6= Ag (k).
+                                                                            n
+                                           In this form, it becomes natural to replace τg by any proper subvariety and
+                                           retain the statement of the conjecture. Using this interpretation, it becomes
+                                           a simple matter to verify the conjecture for uncountable fields k, and even
+                                                                            2
+                                           those with sufficiently large(≥ g 2+g ) transcendence degree over their prime
+                                           field. However, the cases of Q and Fp prove substantially more difficult.
+                                           The characteristic 0 case was settled by the second-named author in [14],
+                                           using a strategy of Chai and Oort outlined in [1] relying on the Andre-Oort
+                                           conjecture1 about CM points in subvarieties. Though an analogous strategy
+                                           cannot work over Fp as every point is a CM point, the prevailing opinion
+                                           seems to be that the answer to the question should nevertheless be ‘yes’. In
+                                           this paper, we present a heuristic probabilistic argument for deciding such
+                                           conjectures, and conjecture based on this heuristic the answer should be ‘no’
+                                           over Fp for g = 4.
+                                             1Now a theorem for A [15]
+                                                                 g
+                                                                                       1
+2                       ANANTH N. SHANKAR AND JACOB TSIMERMAN
+
+1.1. Plan for the rest of the paper. In §2, we present our heuristic, and
+lay out our main conjectures. In §3 we discuss sizes of isogeny classes of
+Principally Polarized Abelian Varieties. We detail some conjectures about
+sizes of isogeny classes over finite fields and present some partial results. In
+§4, we provide evidence for our conjectures by providing an explicit hyper-
+surface in X(1)270 which we prove intersects every isogney class. Our proof
+relies heavily on results in additive combinatorics.
+1.2. Acknowledgements. It is a pleasure to thank Boris Bukh for help
+with the construction in section 4. It is also a pleasure to thank Vivek
+Shende for many helpful discussions and clarifications regarding sizes of
+isogeny orbits, and Hunter Spink for helpful discussions about section 3.
+Thanks also to Igor Shparlinski and Oliver Roche-Newton for pointing out
+a several references to us, leading to an improvement of the constant in
+Theorem 4.1.
+
+                                  2. The Heuristic
+2.1. Honda-Tate Theory. In this section we describe our heuristic. We
+first restrict to the setting of ordinary abelian varieties: Let V ⊂ Ag be a
+subvariety of dimension d intersecting the ordinary Newton stratum, and
+let V be defined over the finite field Fq . Our idea is to count the number of
+ordinary Fqn -isogeny classes weighted by their size, that show up in Ag (Fqn )
+for large n. By the Honda-Tate theorem, isogeny classes are in bijection
+with certain type of q n -weil numbers. One can count these rather easily by
+                                                                                g 2 +g
+looking at weil-polynomials2 and arrive at an answer of roughly q n 4 . As
+such, one would expect the size of each ordinary isogeny class to also be
+               g 2 +g                        g 2 +g
+roughly q n 4 , to account for the q n 2 points in Ag (Fqn ).
+   Now, we have a natural map from V (Fqn ) to isogeny classes of Abelian
+varieties, and the underlying assumption we make for our heuristic is to
+treat this as a random map. Now, V (Fqn ) has roughly q nd points, which
+leads us to a natural conjecture.
+   There is a caveat to be had: if V is contained in the mod-p reduction of
+a characteristic-0 proper Shimura subvariety of Ag , then there will be Weyl
+CM points that neither V nor its reduction can contain. We rule this out
+by insisting that for a prime ℓ not dividing q, the ℓ-adic monodromy of V is
+Zariski-dense in the symplectic group GSp2g . Thus, our conjecture is:
+Conjecture 2.1 (The ordinary stratum). Let V ⊂ Ag be an irreducible sub-
+variety of dimension d, whose ℓ-adic monodromy is Zariski dense in GSp2g .
+           2            dim A
+If d ≥ g 4+g =      2
+                       g
+                         , then for each ordinary abelian variety A over Fp ,
+there exist infinitely many points in V (Fp ) corresponding to abelian vari-
+eties which are isogenous to A. If, on the other hand, V does not satisfy
+    2Remember our dimension g is fixed and the finite field F n is growing; otherwise this
+                                                             q
+would be quite thorny!
+            UNLIKELY INTERSECTIONS IN FINITE CHARACTERISTIC                     3
+
+either the monodromy condition or the dimension condition, then there ex-
+ists an abelian varietiy A over Fp such that no points in V (Fp ) corresponding
+to abelian varieties which are isogenous to A.
+2.2. Non-ordinary Newton strata. We now deal with the other Newton
+strata. To that end, let A be a principally polarized abelian variety, let W
+be its Newton polygon, and let N (W ) be the open Newton stratum of Ag
+consisting of all abelian varieties whose Newton polygon is W . By work of
+Oort (see [8, §5]), every Newton stratum decomposes into an almost product
+of what he terms as “Central leaves” and “Isogeny leaves”.
+   The central leaf through A consists of all abelian varieties in N (W ) whose
+p-divisible group is isomorphic to A[p∞ ]. The isogeny leaf through A is a
+maximal irreducible subscheme of Ag , conisting of all abelian varieties A′ in
+N (W ) with the property that A′ is isogenous to A through an isogeny with
+the kernel being an extension of αp group schemes. The dimensions of the
+central leaves and isogeny leaves through A depend solely on the Newton
+polygon of A. Using the computations in [9, §5], we see that the number of
+                                                              c
+Weil q n -numbers with Newton polygon W is of size O(q n 2 ), where c is the
+dimension of the central leaf associated to A (it is exactly of size q n 2c when
+n is sufficiently divisible).
+   Suppose that V ⊂ Ag is a d-dimensional subvariety that intersects N (W ).
+Then the assumption we make for our heuristic is to treat the map from
+V (Fqn ) to the set of Weil q n -numbers with Newton polygon W as a random
+map, but we consider the dimension of the projection of V ∩ N (W ) onto
+a central leaf instead of the dimension of V ∩ N (W ). We impose this con-
+dition because we wish to rule out the case of V ∩ N (W ) being a positive
+dimensional fibration over a subvariety over the central leaf. Analogous to
+Conjecture 2.1, our expectation is:
+Conjecture 2.2 (Arbitrary Newton strata). Suppose that W ⊂ Ag is a
+closed subvariety as above, and let d be the dimension of the projection of
+dim V ∩ N (W ) onto a central leaf. If d > c/2, and the ℓ-adic monodromy
+of V ∩ N (W ) is Zariski dense in GSp2g , then for each abelian variety A
+over Fp with Newton polygon W , there exist infinitely many points in V (Fp )
+corresponding to abelian varieties which are isogenous to A. If, on the other
+hand, V does not satisfy either the monodromy condition or the dimension
+condition, then there exists an abelian varietiy A over Fp with Newton poly-
+gon W such that no points in V (Fp ) corresponding to abelian varieties which
+are isogenous to A.
+2.3. Abelian varieties isogenous to Jacobians. We expect that the Tor-
+relli locus τg satisfies the conditions required by Conjecture 2.1 if g ≤ 9 (this
+is certainly the case for the ordinary locus, and the Newton stratum having
+codimension 1, where the central leaf equals the whole Newton stratum).
+Therefore, we expect that every ordinary abelian variety over Fp of dimen-
+sion ≤ 9 is isogenous to the Jacobian of some curve. In the case where g = 4,
+4                ANANTH N. SHANKAR AND JACOB TSIMERMAN
+
+the Newton strata which have codimension ≥ 2 are easy to handle, as we
+demonstrate below:
+Proposition 2.1. Let A be a 4-dimensional principally polarised abelian
+variety over Fp contained in a Newton stratum of codimension ≥ 2. Then
+A is isogenous to a jacobian.
+Proof. Let x ∈ A4 (Fq ) correspond to the point A. We claim that τ4 ⊂ A4
+passes through a point isogenous to x.
+   First, note that τ4 is an effective divisor of A4 , whose picard group is
+Z. Therefore, the class of τ4 is ample. This implies that τ4 will intersect
+the closure of every positive dimensional subvariety of A4 in its Baily-Borel-
+Satake compactification, which we call A4 .
+   By [8, Proposition 4.11], Ix is proper (Oort proves this for every Newton
+stratum), and is positive dimensional (whence the restriction that the New-
+ton stratum of A has codimension ≥ 2). Because Ix is positive dimensional,
+its closure has to intersect the closure of τ4 in A4 . However, because Ix is
+proper, it is closed in A4 . Therefore, this intersection must happen in the
+interior. The proposition follows.                                          
+    We thus end the section with the following conjecture:
+Conjecture 2.3. Every 4-dimensional abelian variety over Fp is isogenous
+to the Jacobian of some curve.
+Remark. While our conjectures imply that for g ≤ 9 every ordinary abelian
+variety should be isogenous to a Jacobian, there are other Newton polygon
+strata which suggest the opposite unless they have excessive intersection with
+the Torelli locus. It seems that it is hard to compute the precise dimension of
+these intersections, so we are hard pressed to formulate a general conjecture
+in this case.
+
+                3. Isogeny classes of Abelian varieties
+   Let A be principally polarised abelian variety of dimension g defined over
+Fq , which is ordinary and geometrically simple. Let α denote the corre-
+sponding Weil-number. Define K = Q(α). The field K is a CM field, and
+define K + to be the maximal totally real subfield of K (of degree g over
+Q). Let α1 , α2 , ..., αg , q/α1 , . . . , q/αg denote the image of α under the 2g
+complex embeddings of K. Let θ1 , . . . θg denote the arguments of α1 , . . . αg .
+   Define I(q n , A) denote the set of principally polarised abelian varieties
+defined over Fqn that are isogenous to A, and let N (q n , A) = #I(q n , A).
+                                                          1
+Conjecture 3.1. We have N (q n , A) ≤ (q n(g(g+1))/2 ) 2 +o(1) . Moreover, for
+                                                                        1
+a positive density of integers n, we have N (q n , A) = q n(g(g+1))/2 ) 2 +o(1) .
+   In this section, we prove Conjecture 3.1 in the case of elliptic curves, prove
+the lower bounds for arbitrary g in the case where there exist g conjugates
+of the Weil-number of A which are multiplicatively independent. Zarhin in
+[16] proves that this always happens if g = 2 or 3.
+            UNLIKELY INTERSECTIONS IN FINITE CHARACTERISTIC                   5
+
+3.1. Deligne’s category. We recall Deligne’s description of the category
+of ordinary abelian varieties over Fq . To ease the exposition, we work with
+abelian varieties which are geometrically simple. Let Rn = Z[αn , (q/α)n ],
+which is an order inside the CM field K. We say that I ⊂ K is a fractional
+ideal of Rn , if I is a non-trivial finitely generated R-submodule of K. Let
+In denote the set of fractional ideals of Rn . We define Cn = In / ∼, where
+I1 ∼ I2 if there exists some x ∈ K × such that xI1 = I2 . The following result
+is proved in [2]
+Theorem 3.1 (Deligne). The set of abelian varieties defined over Fqn isoge-
+nous to A is in bijection with the elements of Cn .
+3.1.1. Polarizations. In his paper [4], Howe describes polarizations on or-
+dinary abelian varieties in terms of their Deligne modules. We recall this
+description for later use. Let Φ denote the CM-type on K induced by A.
+Let I ∈ Cn . By [4, Proposition 4.9], a polarization on the abelian variety
+corresponding to I is given by a Z-valued bilinear form on I which is of the
+form
+                          (x, y) 7→ TraceK/Q (λxy),
+where:
+    (1) y corresponds to complex conjugation on K applied on y.
+    (2) ( , ) restricted to I ⊂ K is integral.
+    (3) The element λ ∈ K, is purely imaginary, and has the property that
+        φ(λ)/i is positive for φ ∈ Φ.
+The pair I, λ is isomorphic to the pair νI, ννλ, for ν ∈ K × . The polarization
+is principal if I is self dual for the form.
+
+3.1.2. Isogeny classes of Elliptic cures. We now prove Conjecture 3.1 in the
+case g = 1. To that end, let E denote an ordinary elliptic curve over Fq . We
+let α, K and R denote the same objects as above.
+                                     1
+Theorem 3.2. N (q n , E) ≤ (q n ) 2 +o(1) . Moreover, for a density-one set of
+                                 1
+n, we have3 N (q n , E) = (q n ) 2 +o(1) .
+                                                 √                        √
+Proof. Write OK = Z[β] where β is either D if D 6= 0 mod 4 or 1+2 D
+if D = 1 mod 4. Then the index of Rn in OK is in = c · Im(αn ) where
+                1         1                                 1
+c is either D − 2 or 2D − 2 . Alternatively, writing α = q 2 e(θ) we see that
+            n
+Im(αn ) = q 2 sin(nθ). Note that since E is an ordinary elliptic curve, θ/π is
+irrational.
+   Every order O ⊂ K is Gorenstein, and hence every element of Cn lies in
+Cℓ(O) for some unique O. Therefore, we have
+                                           [
+                                 Cn =        Cℓ(O).
+                                         Rn ⊂O
+
+  3The upper bound in a more precise form is due to Lenstra[6, Prop 1.19]
+6                 ANANTH N. SHANKAR AND JACOB TSIMERMAN
+
+   Now, for the order Od of index d in OK , the class number Cℓ(Om ) satisfies
+(see [11, Ex. 4.12])
+                                                         
+                            ×    × −1
+                                               Y         D
+               h(Od ) = d[OK : Od ] h(OK ) ·       (1 −      ).
+                                                         p
+                                                        p|d
+
+Thus, we see that
+                          X                                                1
+          N (q n , E) =           h(Od ) ≤ io(1)        1+o(1)
+                                            n h(Rn ) = in      ≤ (q n ) 2 +o(1)
+                           d|in
+
+as desired.
+   On the other hand, for a set density one of integers n we have that
+sin(nθ) > 1/n, and then
+                                                         1             1
+          N (q n , E) ≥ h(Rn ) = in1+o(1) ≥ (q n /n) 2 +o(1) = (q n ) 2 +o(1) .
+                                                                                  
+
+3.2. Class groups and isogeny classes. We retain notation from earlier
+in the section. Let Rn+ = Z[αn + q/αn ], an order of the totally real field K + .
+For brevity, let R+ denote R1+ .
+Proposition 3.3. The subset of I(q, A) with endomorphism ring exactly
+equal to R is either empty, or in bijection with the kernel of the norm map
+                                   N : Cℓ(R) → Cℓ+ (R+ ).
+Here, Cℓ+ (R+ ) is the narrow class group of the totally real order R+ .
+Proof. The set of abelian varieties defined over Fq with endomorphism ring
+R is in bijection with Cℓ(R). Suppose that an invertible ideal I is self dual
+for some ( , ), i.e. there exists a principally polarised abelian variety with
+endomorphism ring R. For any invertible R-ideal J, the lattice dual to IJ
+             −1
+contains IJ . Because R is gorenstein and all the ideals in question are
+                                               −1          −1
+invertible, we have [I : IJ] = [R : J] = [J : R] = [IJ : I]. Therefore,
+                                    −1
+the lattice dual to IJ equals IJ .
+   The abelian variety corresponding to IJ will be principally polarized if
+and only if there exists a totally positive β ∈ R+ ⊗Q such that IJ is self-dual
+for the form
+                           (x, y) 7→ TraceK/Q (βλxy),
+                     −1
+that is if IJ = IJ        /β, that is J is in the kernel of the norm map.         
+Proposition 3.4. Suppose that q 1/2 , α1 , . . . , αg are multiplicatively indepen-
+dent. Then, for a positive density of n, there exists a principally polarized
+abelian variety in I(q n , A) having endomorphism ring Rn .
+Remark. In fact, there exists c ∈ Cℓ+ (R+ ) with the following properties:
+  (1) The class of c in Cℓ(R+ ) is trivial.
+            UNLIKELY INTERSECTIONS IN FINITE CHARACTERISTIC                      7
+
+   (2) The set of principally polarized abelian varieties isogenous to A with
+       endomorphism ring exactly R is in bijection with the pre-image of c
+       in Cℓ(R).
+The content of Proposition 3.4 is to prove that under the above conditions on
+α, there exists a set of integers n with positive density such that c ∈ Cℓ+ (R+ )
+is the trivial element.
+Proof of Proposition 3.4. Recall that the abelian variety A gives rise to a
+CM type Φ of K. We retain the notation of Proposition 3.3. Without loss
+of generality, let φj (α) = αj , where φj ∈ Φ for 1 ≤ j ≤ g. Let gn (x) denote
+the minimal polynomial of αn + (q/α)n over Q. The trace dual of Rn is
+[(αn − (q/α)n )gn′ (αn + (q/α)n )]−1 .
+   We claim that the set of n for which the bilinear form on Rn given by
+                           (x, y) 7→ TraceK/Q (λn xy),
+with λ = (αn − (q/α)n )gn′ (αn + (q/α)n ) satisfies the polarization conditions
+has a density of 1/2g . Indeed, λn is purely imaginary, and we only need
+verify when the positivity conditions hold.
+   Recall that we defined θjY to be the argument of αj = φj (α). Therefore,
+                 g/2
+φj (λn )/i = (4q) sin(nθj ) (cos(nθj ) − cos(nθk )). Thus, the result fol-
+                              k6=j
+lows if we prove that the set of positive integers which for all 1 ≤ j ≤ g
+satisfy
+                             Y
+                   sin(nθj )   (cos(nθj ) − cos(nθk )) > 0
+                              j6=k
+
+has a density of 1/2g .  We have assumed that the set {1, α1 , . . . αg } is a
+multiplicatively independent set. It follows that the elements 2π, θ1 , . . . θg
+are Q-linearly independent, and thus the sequence (nθ1 , . . . nθg ) is equidis-
+tributed modulo the box [0, 2π]g . The locus of points in [0, 2π]g which satisfy
+the necessary inequalities is open, and has measure 1/2g . The proposition
+follows.                                                                      
+Remark. We consider the set of points (θ1 . . . θg ) ∈ Rg which have the
+property that for some 1 ≤ j ≤ g,
+                              Y
+                    sin(nθj )   (cos(nθj ) − cos(nθk )) = 0.
+                             j6=k
+
+This set is clearly a union of hyperplanes of the form θj = mπ and θj ± θk =
+2mπ, as m varies over Z. In fact, the space Rg along with this set of
+hyperplanes is exactly the affine apartment of the simple group Sp2g .
+   We have identified a subset of I(A, q n ) with a fiber of the map N :
+Cℓ(Rn ) → Cℓ+ (Rn+ ), and have proved that if 1, α1 , . . . αg are multiplicatively
+independent, then for a positive proportion of n, the fiber is non-empty. The
+following theorem follows from these facts, and from Lemma 3.6 below:
+8                           ANANTH N. SHANKAR AND JACOB TSIMERMAN
+
+Theorem 3.5. Suppose that q 1/2 , α1 , . . . αg are multiplicatively independent.
+                                    1
+Then N (A, q n ) ≥ (q n(g(g+1))/2 ) 2 +o(1) .
+                                                                  #Cℓ(Rn )
+Lemma 3.6. For a density-one set of positive integers n, we have #Cℓ + (R+ )
+                                                                             =
+                                                                                             n
+         g(g+1)
+                +o(1)
+(q n )      4           .
+Proof. It suffices to prove the result with Cℓ(Rn+ ) in place of Cℓ+ (Rn+ ). For
+ease of notation, let αg+j ∈ C denote q/αj , for 1 ≤ j ≤ g. We also define
+Rn′ = Z[αn ].
+   As n approaches ∞, the class group of Rn (and of Rn+ ) is well approxi-
+mated by the square-root of its discriminant, so it suffices to prove that for
+a positive density of integers n, Disc(Rn )/Disc(Rn+ ) has the same order of
+                              g(g+1)
+magnitude as (q n ) 2 .     Y
+  We have that Disc(Rn+ ) =   (αnj + αng+j − αnk − αng+k )2 . The discrim-
+                                           j<k≤g
+inant of Rn′ equals
+                                                    Y
+                                   Disc(Rn′ ) =             (αnj − αnk )2 .
+                                                   j<k≤2g
+Translating this in terms of polar coordinates, we see that
+                               Y
+                 Disc(Rn+ ) =       4q n (cos nθj − cos nθk )2 ,
+                                           j<k≤g
+and that
+                                Y
+           Disc(Rn′ ) =                q n (cos nθj + i sin nθj − cos nθk − i sin nθk )2 .
+                              j<k≤2g
+
+By Lemma 3.7 below, we have that Disc(R′ ) = q ng(g−1) Disc(R). Therefore,
+the quotient of the orders of the classgroups is approximated by
+              q n2g(2g−1)/4 j<k≤2g (cos nθj + i sin nθj − cos nθk − i sin nθk )
+                             Q
+ #Cℓ(Rn )
+           =                                                                    .
+ #Cℓ(Rn+ )             q ng(g−1)/2 q ng(g−1)/4 j<k≤g (cos nθj − cos nθk )
+                                              Q
+
+   It is easy to see that the term involving sines and cosines is absolutely
+bounded above, and is greater than 1/n for a density-one set of positive
+integers. The result follows.                                             
+Lemma 3.7. We have that Disc(Rn′ ) = q ng(g−1) Disc(Rn ).
+Proof. We do the computation for n = 1, as there is no loss in generality.
+Further, because α is a local unit at every prime l such that l 6= p, the
+discriminants can differ only at p. Suppose that R = R1 and R+ = R1+ .
+   Let K + ⊗ Qp = Kp+ . Because α is ordinary, we have that K ⊗ Qp =
+Kp ⊕ Kp+ . The image of α in K ⊗ Qp will be of the form (γ, q/γ), where γ
+   +
+
+is a unit in OKp+ . The image of β is (q/γ, γ).
+   The order R′ at p, R′ ⊗ Zp splits into a direct sum O1 ⊕ O2 , corresponding
+to the decomposition K ⊗ Qp = Kp+ ⊕ Kp+ . This is because R′ = Zp [α],
+             UNLIKELY INTERSECTIONS IN FINITE CHARACTERISTIC                            9
+
+and αn converges p-adically to (1, 0) ∈ Kp+ ⊕ Kp+ . The same is true of
+R ⊗ Zp. Therefore, R′ ⊗ Zp = Zp [γ] ⊕ Zp [q/γ], and R ⊗ Zp = Zp [γ] ⊕ Zp [1/γ].
+The latter statement is true because γ is a unit in Zp [γ]. We observe that
+Disc(Zp [q/γ]) = q g(g−1) Disc(Zp [1/γ]) which finishes the proof in this case.
+                                                                               
+
+             4. Proofs for powers of the modular curve
+   The analysis in the previous section works just as well (in fact its quite
+a bit easier) for powers of the modular curve X(1)n parametrizing n-tuples
+of elliptic curves. In this case, however, there is also a large advantage in
+that the isogeny orbits break up into product sets which allow us to use
+methods of additive combinatorics. This section is devoted to the proof of
+the following theorem:
+Theorem 4.1. For any n ≥ 270, there exists a proper subvariety V ⊂
+X(1)Fn such that for every point (j(E1 ), . . . , j(En )) there exist elliptic curves
+       p
+(E1′ , . . . , En′ ) such that (j(E1′ ), . . . , j(En′ )) ∈ V (Fp ), where Ei isogenous to
+Ei′ for 1 ≤ i ≤ n.
+   Chai and Oort (see [1, §4]) ask whether there exists a proper subvariety
+of product of modular curves which intersects every ordinary isogeny class.
+The content of Theorem 4.1 is that the answer to the above question is yes.
+   The idea of the proof is to first use sum-product theorems to grow our
+product-sets, and then use billinear forms and a standard trick with com-
+pleting our sum over a finite field. We begin by recalling some lemmas,
+starting with Rusza’s triangle inequalities:
+Lemma 4.2. For every abelian group G and triple of sets A, B, C ⊂ G we
+have
+                      |A ± C||B| ≤ |A ± B||B ± C|
+where the theorem holds for all 8 possible choices of signs.
+Proof. [10, Theorem 1.8.1 and 1.8.7]
+                                                                                       
+  Plugging in A = C in the above gives the following:
+Corollary 4.3. For every abelian group G and pair of sets A, B ⊂ G
+                               |A ± A||B| ≤ |A ± B|2
+for all 4 possible choices of signs.
+  We shall also require sum-product results for finite fields not of prime
+order:
+Lemma 4.4. Let F be a finite field. Suppose that A ⊂ F is such that for
+any field F1 ⊂ F and constant c ∈ F we have
+                                                  9            1
+                       |A ∩ (cF1 )| < max(|A| 11 −o(1) , |F1 | 2 ).
+10                   ANANTH N. SHANKAR AND JACOB TSIMERMAN
+
+                                              12
+     Then max(|A · A|, |A + A|) ≫ |A| 11 −o(1) .
+Proof. This is theorem 1.4 of [7]4, which builds on work Katz-Shen[5]. In
+fact, they prove something slightly stronger by replacing the |A|−o(1) factor
+by a power of log |A|.
+                                                                           
+     We shall need the following slight variation of the above:
+Lemma 4.5. Let F be a finite field of order q. Suppose that A ⊂ F is
+                     1
+such that |A| = q 2 −o(1) , and that if there exists a subfield F1 ⊂ F with
+                                    2
+[F : F1 ] = 2, then |A ∩ F1 | < |A| 3 . Then
+                                                                           12
+               max(|A · A|, |A + A|, |(A + 1) · (A + 1)|) ≫ |A| 11 −o(1) .
+Proof. By Lemma 4.4 we are done unless there exists a field F1 ⊂ F with
+[F : F1 ] = 2 and c ∈ F such that
+                                                         12
+                                    |A ∩ (cF1 )| ≫ |A| 11 ,
+so henceforth we assume this is the case. Now, let A′ = (A ∩ cF1 ) + 1. By
+assumption c 6∈ F1 .
+   Write a1 = cb1 + 1, a2 = cb2 + 1 where bi ∈ F1 . Then
+                                                   1
+                        (a1 a2 − 1)/c2 = b1 b2 + · (b1 + b2 ).
+                                                   c
+        1
+Since c 6∈ F1 we can recover both b1 b2 and b1 + b2 , and thus the set {b1 , b2 }.
+It follows that if a1 a2 = a′1 a′2 where a1 , a2 , a′1 , a′2 ∈ A′ then the sets {a1 , a2 }
+and {a′1 , a′2 } are the same. Thus |A′ · A′ | = |A′ |(|A′ | − 1)/2, and the result
+follows.
+                                                                                       
+     Packaging the above into a single polynomial, we obtain the following:
+Lemma 4.6. Let F be a finite field of order q. Suppose that A, B, C ⊂ F
+                                                  1
+are subsets such that |A|, |B|, |C| are of size q 2 −o(1) , and that if there exists
+a subfield F1 ⊂ F with [F : F1 ] = 2, then max |A ∩ F1 |, |B ∩ F1 |, |C ∩ F1 | <
+  1
+q 3 . Then setting P (x, y, z) = xy + z , we have that
+                                                                           23
+              max(|P (A, B, C)|, |P (A + 1, B + 1, C + 1)|) ≥ q 44 −o(1) .
+Proof. Note that A, B, C satisfy the condition of Lemma 4.5. Suppose first
+                  6
+that |A + A| ≫ q 11 −o(1) . Then for any non-zero b ∈ B, we have by Corollary
+                           23
+4.3 that |Ab + C| ≥ q 44 −o(1) . Since AB + C is a superset of Ab + C,
+the result follows in this case. We likewise handle the cases when AA is
+large, by applying Corollary 4.3 to the group F × . What remains is the case
+     4The paper has the slightly more restrictive condition |A ∩ (cF )| < |F | 12 , but this is
+                                                                       1        1
+amended in the thesis of Roche-Newton
+              UNLIKELY INTERSECTIONS IN FINITE CHARACTERISTIC                                         11
+
+                                        23
+when (A + 1)(A + 1) ≥ q 44 −o(1) . In this case, arguing as above gives that
+                        23
+|(A + 1) · (B + 1)| ≥ q 44 −o(1) , and the result follows.
+                                                                                
+
+   For x, y ∈ Fnq we define x · y =
+                                         P
+                                            i xi yi . We shall need the following
+combinatorial lemma, due to Shparlinski[12, Lemma 5], for which we give a
+proof for completeness.
+Lemma 4.7. Let Fq be a finite field, n be a positive integer, an A, B be
+subsets of Fnq not containing ~0. Suppose that A × B does not intersect the
+variety x · y = 0. Then |A| · |B| ≤ q n+2 .
+Proof. Let f (x, y) be 1 iff x · y = 0, and 0 otherwise. Then applying Cauchy-
+Schwartz, we get:
+
+                                                2
+|A|2 |B|2         XX1
+            =                     − f (x, y)
+   q2                          q
+                  x∈A y∈B
+                                                     2
+                    X         X1
+            ≤ |A|                       − f (x, y)
+                                    q
+                    x∈A    y∈B
+                                                      2
+                    X          X1
+            ≤ |A|                           − f (x, y)
+                                     q
+                    x∈Fn
+                       q       y∈B
+                                                                                                          
+                                                  2X X                        X X
+            = |A| |B|2 q n−2 − |B| ·                            f (x, y) +                f (x, y)f (x, z)
+                                                  q
+                                                      y∈B x∈Fn
+                                                             q                y,z∈B x∈Fn
+                                                                                       q
+
+
+
+
+  Now, for any non-zero y there are q n−1 values of x for which x · y = 0, and
+unless y and z are parallel there are q n−2 values of x for which x·y = x·z = 0.
+Thus, plugging this into the above we get
+
+            |A|2 |B|2
+                      = |A|(q n−1 − q n−2 )#{y, z ∈ B, y || z} ≤ |A||B|q n
+               q2
+and the result follows.
+                                                                                                      
+
+  Now fix N > 44, and consider the polynomial
+
+                                   N
+                                   X
+     Q(x1 , . . . , x6N ) :=             P (x6i+1 , x6i+2 , x6i+3 )P (x6i+4 , x6i+5 , x6i+6 ).
+                                   i=1
+12                    ANANTH N. SHANKAR AND JACOB TSIMERMAN
+
+     For a vector ~c ∈ {0, 1}2N , define
+                             N
+                             X
+Q~c (x1 , . . . , x6N ) :=         P (x6i+1 +c2i−1 , x6i+2 +c2i−1 , x6i+3 +c2i−1 )P (x6i+4 +c2i , x6i+5 +c2i , x6i+6 +c2i ).
+                             i=1
+                                         Q
+  And let R(x1 , . . . , x6N ) =           ~c∈{0,1}2N Qc . Combining Lemmas 4.7 and 4.6
+we obtain:
+Lemma 4.8. Let F be a finite field of order q. Suppose that A1 , . . . , A6N ⊂
+                                            1
+F are subsets such that |Ai | are of size q 2 −o(1) , and that if there exists a
+                                                                1         Q
+subfield F1 ⊂ F with [F : F1 ] = 2, then maxi |Ai ∩ F1 | < q 3 . Then i Ai
+intersects the variety R = 0.
+Proof. By Lemma 4.6 there is some ~c such that
+                                                                        23
+                  |P (A3i+1 + ci , A3i+2 + ci , A6i+3 + ci )| ≥ q 44 −o(1)
+                                                             23N
+for all i ≤ N . By Lemma 4.7, we’re done if q 22 +o(1) > q N +2 , which holds
+since N > 44.
+                                                                           
+ Proof. of Theorem 4.1. Note that it is enough to handle the case of n = 270,
+ since for m > n we can just pull back under the co-ordinate projection
+ X(1)m → X(1)n . Hence, we assume that n = 270. Assume first that
+~x = (x1 , . . . , xn ) ∈ X(1)n with all the xi corresponding to ordinary elliptic
+ curves. Then by Theorem 3.2, we see that for q a large power of p, the set
+                                                                  1
+ Ii = I(xi )(Fq ) of points isogenousQto xi over Fq is of size q 2 −o(1) . Hence,
+ by Lemma 4.8 there is a point on i Ii which lies on R = 0 (where we take
+ N = 45).
+    We thus define our variety V to be the union of R = 0 and the hy-
+ persurface S defined by any of the co-ordinates being supersingular. This
+ completes the proof.
+                                                                                
+
+                                             References
+ [1] Ching-Li Chai and Frans Oort, Abelian varieties isogenous to a Jacobian. Ann. of
+     Math. (2) 176 (2012), no. 1, 589–635.
+ [2] Pierre Deligne, Varietes abeliennes ordinaires sur un corps fini. Invent. Math. 8 1969
+     238–243
+ [3] Derrick Hart, Alex Ioevich and Joszef Solymosi, Sum-product estimates in finite
+     fields via Kloosterman sums International Mathematics Research Notices, Vol. 2007,
+     , Article ID rnm007
+ [4] Everett Howe, Principlly polarized ordinary abelian varieties over finite fields. Trans.
+     Amer. Math. Soc. 347 (1995), no. 7, 2361–2401.
+ [5] Net Hawk Katz and Chun-Yen Shen, Garaev’s inequality in Finite fields not of prime
+     order, http://www.math.rochester.edu/ojac/vol3/Katz 2008.pdf
+ [6] H.W. Lenstra, Jr., Factoring integers with elliptic curves, Annals of Mathematics,
+     126, 1987, pages 649-673.
+ [7] L.Li, O.Roche-Newton, An improved sum-product estimate for general finite fields,
+     SIAM J. Discrete Math, Vol. 25, No. 3, 2011, pages 1285-1296.
+              UNLIKELY INTERSECTIONS IN FINITE CHARACTERISTIC                              13
+
+ [8] Frans Oort, Foliations in moduli spaces of abelian varieties. J. Amer. Soc. 17 (2004),
+     no. 2, 267 – 296.
+ [9] Frans Oort, Foliations in moduli spaces of abelian varieties and dimensions of leaves.
+     Algebra, arithmetic, and geometry: in honor of Yu. I. Manin. Vol. II, 465–501, Prog.
+     Math., 270, Birkhauser Boston, Inc., Boston, MA 2009
+[10] Imre Z. Ruzsa. Sumsets and structure. In Combinatorial number theory and additive
+     group theory, Adv. Courses Math. CRM Barcelona, pages 87-210. Birkhäuser Verlag,
+     Basel, 2009.
+[11] Goro Shimura, Introduction to the theory of automorphic functions, Publications of
+     the Mathematica Society of Japan 11
+[12] I.E. Shparlinski, On the additive energy of the distance set in finite fields, Finite
+     Fields and Their Applications, 42, 2016, pages187?199
+[13] T.Tao, expanding polynomials over finite fields of large characteristic, and a regularity
+     lemma for definable sets, http://arxiv.org/pdf/1211.2894v4.pdf
+[14] Jacob Tsimerman, The existence of an abelian varietiy over Q isogenous to no Jaco-
+     bian. Ann. of Math. (2) 176 (2012), no. 1, 637–650.
+[15] Jacob Tsimerman,         A proof of the Andre-Oort conjecture for Ag .
+     https://arxiv.org/pdf/1506.01466v5.pdf
+[16] Y.Zarhin, Eigenvalues of Frobenius endomorphisms of abelian varieties of low dimen-
+     sion, Journal of Pure and Applied Algebra, 219, 2015, pages 2076-2098
+

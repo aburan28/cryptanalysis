@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "yang_baxter_morse_hdx",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

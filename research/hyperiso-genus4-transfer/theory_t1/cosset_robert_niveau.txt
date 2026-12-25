@@ -1,0 +1,1377 @@
+MATHEMATICS OF COMPUTATION
+Volume 00, Number 0, Pages 000–000
+S 0025-5718(XX)0000-0
+
+
+
+
+    COMPUTING (ℓ, ℓ)-ISOGENIES IN POLYNOMIAL TIME ON
+            JACOBIANS OF GENUS 2 CURVES
+
+
+   ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+
+         Abstract. In this paper, we compute ℓ-isogenies between abelian varieties
+         over a field of characteristic diﬀerent from 2 in polynomial time in ℓ, when
+         ℓ is an odd prime which is coprime to the characteristic. We use level n
+         symmetric theta structure where n = 2 or n = 4. In a second part of this
+         paper we explain how to convert between Mumford coordinates of Jacobians
+         of genus 2 hyperelliptic curves to theta coordinates of level 2 or 4. Combined
+         with the preceding algorithm, this gives a method to compute (ℓ, ℓ)-isogenies
+         in polynomial time on Jacobians of genus 2 curves.
+
+
+
+
+                                     1. Introduction
+    The discrete logarithm problem on the group of rational points of an elliptic
+curve E/Fq is believed to be hard (except for some special families of elliptic curves
+[25, 14]. . . ). In fact, if #E(Fq ) is a prime p, then the best known algorithm to solve
+the DLP in E(Fq ) is the generic Pollard-rho algorithm in O(       e √p). Thus in recent
+years [19], elliptic curves have been used in public key cryptography. Moreover,
+there exist natural pairings on elliptic curves, which allow for the construction of
+many new and interesting protocols [17, 5, 4, 42, 36, 15].
+    Another solution is to work over the group of rational points of the Jacobian
+of a curve C defined over Fq (or even any abelian variety). If the genus g of C is
+strictly greater than 2, we have better algorithms than Pollard-ρ to solve the DLP
+on the Jacobian of C [10] (these algorithms are still exponential in the largest prime
+dividing the group when the genus is not too large). Jacobians of genus 2 curves are
+particularly interesting since they allow the same security as with elliptic curves,
+while working with fields of half the size.
+    In the genus 2 case, we still lack some of the eﬃcient algorithms that we have for
+elliptic curves. One of them is the eﬃcient computation of isogenies. They are used
+in the elliptic curves case for the construction of Hilbert class polynomials [40], for
+endomorphism ring computations [20, 12, 3], for modular polynomials [7], and they
+form a basic ingredient of the amelioration by Atkin and Elkies of the Schoof point
+counting algorithm [37, 38, 1, 9]. For elliptic curves, one can compute isogenies
+using Vélu’s formulae and modular polynomials (the latter are more suited for the
+computation of isogeny graphs). For higher dimensional abelian varieties, Richelot
+formulae [33, 34] allow to compute (2, 2)-isogenies between Jacobians of genus 2
+curves, and [39] give an algorithm to compute (2, 2, 2)-isogenies between Jacobians
+of genus 3 curves. In [6], the authors explain how to compute (3, 3)-isogeny graphs
+
+   2010 Mathematics Subject Classification. Primary: 11Y40, 14K02; Secondary: 94A60, 14G50.
+
+                                                            ⃝XXXX American Mathematical Society
+                                                            c
+
+                                               1
+2     ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+
+of abelian varieties of dimension 2 (but not the explicit form of the isogenies) using
+theta constants of level 4. A generalisation of Vélu’s formulae is given in [24], which
+describes algorithm which takes for input a basis of a maximal isotropic subgroup K
+of an abelian variety A and outputs the isogeny A → A/K is described. One
+drawback of this algorithm is that it needs to work with theta functions of diﬀerent
+levels on A and on A/K. The authors also describe an algorithm to compute
+isogenies while working on theta functions of a fixed level n, but it only allows
+to compute ℓ2 -isogenies. In this paper, we show how one can use the addition
+formulae from Koizumi [21] to obtain an explicit algorithm for the conversion of
+theta coordinates of diﬀerent level. Combined with the algorithm of [24], this yields
+an algorithm to compute ℓ-isogenies between abelian varieties described by theta
+coordinates of the same level n:
+Theorem 1.1. Let (Ak , L, Θn ) be a polarised abelian variety of dimension g defined
+over k with a symmetric theta structure of level n (since L is totally symmetric, n
+is even). Let ℓ be prime to n and assume that the characteristic of k is prime to
+ℓn. Let K be a maximal isotropic subgroup of A[ℓ] (for the pairing induced by the
+polarisation L). Then we can compute the isogeny A → A/K in theta coordinates
+                    e rg
+of level n by using O(ℓ 2 ) arithmetic operations in k ′ , where k ′ is the field extension
+
+where the theta coordinates of the geometric points of K are defined, and r = 2 if
+ℓ ≡ 1 mod 4, r = 4 otherwise.
+   One drawback of using theta functions of level n is that they are not rational.
+If C is an hyperelliptic curve of genus g, Mumford coordinates [31, Section III.a.1]
+give rational coordinates on the Jacobian of C. In the second part of this paper,
+we focus on the genus 2 case. Thomae’s formulae only give the fourth power of the
+coordinates of the theta null point of level 4. When g = 2, we show how to take
+canonical roots up to the action of PSp(4, Z) in Section 5.1. We describe formulae
+to convert between Mumford coordinates on the Jacobian of an hyperelliptic curve
+of genus 2 and theta coordinates of level 2 and 4. Combined with Theorem 1.1 we
+obtain:
+Theorem 1.2. Let J be the Jacobian of an hyperelliptic curve of genus 2 over a
+field k of characteristic diﬀerent from 2. Let K be a maximal isotropic subgroup
+of J[ℓ] for the Weil pairing. Then we can compute the isogeny J → J/K in Mumford
+                       e r ) arithmetic operations in k ′ , where k ′ is the field extension
+coordinates by using O(ℓ
+where the Mumford coordinates of the geometric points of K are defined, and r = 2
+if ℓ ≡ 1 mod 4, r = 4 otherwise.
+    In particular, if k is a finite field, and K is rational, then we can compute the
+isogeny using e O(ℓ2+r ) arithmetic operations in k.
+   Theorem 1.1 is proved in Section 4 and Theorem 1.2 is proved in Section 5. For
+simplicity, we assume that we work over a subfield k of C. However our formulae
+and algorithms apply to any field (of characteristic diﬀerent from 2). To prove the
+formulae over a finite field (the cryptographically relevant case), if the abelian vari-
+ety is ordinary we can consider its canonical lift and invoke Lefschetz’s principle. To
+prove them over any field (and relax the ordinary condition), we can use Mumford
+theory of algebraic theta functions [27, 28, 29]. We then need an algebraic version
+of Koizumi’s addition formulae [21] given by Kempf [18]. The reader interested to
+an algebraic proof is referred to [35, Section 7.8].
+           COMPUTING (ℓ, ℓ)-ISOGENIES ON JACOBIANS OF GENUS 2 CURVES                     3
+
+
+   For the convenience of the reader, we try to be as self contained as possible, so
+rather than just explaining how to use Koizumi’s addition formulae to change the
+level of theta coordinates and refer to [24], we describe the full isogeny algorithm.
+In Section 2 we recall some well known facts about analytic theta functions, and
+describe the basis of theta functions we are going to use through the paper. Sec-
+tion 3 gives Koizumi’s addition formulae, and as a first application how one can use
+them to obtain an algorithm for diﬀerential additions. The isogeny computation is
+described in Section 4, and the special case of Jacobians of genus 2 hyperelliptic
+curves where we have complete formulae for the conversion between Mumford and
+theta coordinates is treated in Section 5. Some of these formulae are quite lengthy,
+and given in the Appendix.
+
+                  2. Theta coordinates on abelian varieties
+   Over C, an abelian variety A of dimension g is analytically isomorphic to a torus
+Cg /(ΩZg + Zg ) where Ω is an element of the Siegel half-space Hg :
+                    Hg = {Ω ∈ Mg×g (C), t Ω = Ω and ℑ(Ω) > 0}.
+   There is a canonical principal polarisation L associated to the choice of Ω and
+given by the Riemann form E(Ωx1 + x2 , Ωy1 + y2 ) = t x1 y2 − t y1 x2 on ΩZg + Zg [2].
+We will call a section of Ln a theta function of level n.
+   We recall that the classical Riemann theta function associated to Ω is an analytic
+function from Cg to C. It is defined by [30]
+                                   ∑      (                 )
+                       Θ(z, Ω) =      exp πit nΩn + 2πit nz .
+                                   n∈Zg
+
+For a, b ∈ Q , the theta function of characteristics a, b is a translation of the classical
+            g
+
+theta up to an exponential factor:
+                                                  (                         )
+(1)         Θ [ ab ] (z, Ω) = Θ(z + Ωa + b, Ω) exp πit aΩa + 2πit a(z + b) .
+These characteristics can be considered modulo Z2g since for α, β in Zg we have
+                       [    ]
+                     Θ a+α                a                 t
+                         b+β (z, Ω) = Θ [ b ] (z, Ω) exp(2πi aβ).
+
+   A basis of the theta functions of level n is given by [30]
+                             (              )
+                                   0      Ω
+                               Θ [ b ] (z, )            .
+                                          n b∈ 1 Zg /Zg
+                                                     n
+
+To ease the notations, we note Z(n) = Zg /nZg , and[ we] fix once and for all a section
+                                                     0 (      )
+Z(n) → Zg . We then define for b ∈ Z(n): θb := Θ nb ·, Ω     n .
+   When n = k 2 , another choice for the basis of level n theta functions is given by
+                              (Θ [ ab ] (kz, Ω))a,b∈( 1 Zg )/Zg .
+                                                      k
+
+We will call this the basis of level (k, k). The linear transformations between the
+basis of level n = k 2 and the basis of level (k, k) are given by [30]:
+           [     ]                  ∑         (           )                (     )
+                             1                       t
+                                                       ab      [         ]     Ω
+        Θ a/kb/k
+                   (kz, Ω) =              exp   −2πi         Θ      0
+                                                                 b/n+β/k    z,     ,
+                             kg                        k                       n
+                                β∈Zg /kZg
+                               (      )      ∑        [      ]
+                         [ 0 ]      Ω
+                       Θ b/n     z,     =           Θ α/kb/k
+                                                               (kz, Ω).
+                                    n         g   g
+                                           α∈Z /kZ
+4      ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+
+The advantage of the latter choice is that it comes more naturally as analytic
+functions over the abelian variety. On the other hand, the former are more general
+and “symmetric”: θi (−z) = θ−i (z).
+   A well known result of Lefschetz ([32, Lecture III, p.267], [30, Th 1.3 p. 128])
+states that when n ≥ 3, the theta functions of level n give a projective embedding:
+                      φL : Cg /(Zg + ΩZg ) → Pn −1 (C)z(θi (z))i∈Z(n) .
+                                                                g
+
+
+
+
+When n = 2, and the abelian variety is simple, then the theta functions of level 2
+give a projective embedding of the Kummer variety KA = A/ ± 1.
+   The point (θi (0))i∈Z(n) = φL (0A ) ∈ Pn −1 (C) is called the theta null point (of
+                                            g
+
+
+level n) of A. This point determines (φL (A), φL (A[n])) [27].
+   For arithmetic reasons we want to deal with theta functions of level as small as
+possible. The reason is that if A is defined over a subfield K0 ⊂ C, a necessary
+condition for the theta functions of level n to be generated by a basis defined over
+K0 is that there exists a K0 -rational symplectic isomorphism between A[n] (with
+the induced Riemann form) and Z(n)⊕ Ẑ(n), where Ẑ(n) is the Cartier dual of Z(n).
+Here, if µn is the group of n-roots of unity in C∗ , then Ẑ(n) = ⊕gi=1 µn . Since we
+will heavily use the duplication formulae [16, Th 2 p. 139, p. 141] (and the Riemann
+relations [30, Th 6.1 p.211]), we need 2 | n. For these reasons, in this article, we
+only work with n = 2 or n = 4. The case n = 2 is a bit more tricky since we work
+over the Kummer variety, but it is worthwhile in practice.
+
+                                   3. The addition formulae
+   An extension of the usual Riemann relations between theta functions is given in
+a general form by [21, Theorem 1.3]:
+Theorem 3.1 (Koizumi). Let (γ1 , . . . , γr ) ∈ Qr , (δ1 , . . . , δr ) ∈ Qr and F ∈ Glr (Q)
+be such that                                                     
+                      γ1           0              δ1              0
+                 t       ..                         ..           
+                  F         .        F =                .        .
+                                   0               γr                 0              δr
+Let (x1 , . . . , xr ) ∈ (C ) , and (y1 , . . . , yr ) = (x1 , . . . , xr )F . Let (a1 , . . . , ar ) and
+                            g r
+
+(b1 , . . . , br ) be elements of (Cg )r , and note
+                                                                            t
+                                  (a′1 , . . . , a′r ) = (a1 , . . . , ar ) F −1 ,
+                                       (b′1 , . . . , b′r ) = (b1 , . . . , br )F.
+ Let d be the index [Mg×r (Z) + Mg×r (Z) t F : Mg×r (Z)] We have:
+         [a ]                      [a ]
+(2) d Θ b11 (x1 , γ1 Ω) × · · · × Θ brr (xr , γr Ω)
+                                ∑ [ a′ +α ]                          [ ′
+                                                                      a +α
+                                                                              ]
+                            =      Θ b′1 +β 1 (y1 , δ1 Ω) × · · · × Θ b′r +β r (yr , δr Ω)
+                                                      1    1                              r   r
+
+
+where the sum is over the elements α and β such that
+                                     (        ∩            )
+             α ∈ Mg×r (Z) t F −1 / Mg×r (Z) Mg×r (Z) t F −1 ,
+                                 (         ∩         )
+             β ∈ Mg×r (Z)F/ Mg×r (Z) Mg×r (Z)F .
+           COMPUTING (ℓ, ℓ)-ISOGENIES ON JACOBIANS OF GENUS 2 CURVES                              5
+
+
+Corollary
+       [ ]3.2 (Riemann relations). Recall that for b ∈ Z(n), we have defined
+        0 ( Ω)
+θb := Θ b ·, n . Let x1 , y1 , u1 and v1 in Cg such that x1 + y1 + u1 + v1 = 2z. We
+          n
+
+define x2 = z−x1 , y2 = z−y1 , u2 = z−u1 and v2 = z−v1 . For all i, j, k, l, m ∈ Z(n)
+with i + j + k + l = 2m, if we let i′ = m − i, j ′ = m − j, k ′ = m − k and l′ = m − l
+then for all characters χ ∈ Ẑ(2) we have:
+      ( ∑                             )( ∑                         )
+(3)           χ(t)θi+t (x1 )θj+t (y1 ) .   χ(t)θk+t (u1 )θl+t (v1 ) =
+       t∈Z(2)                             t∈Z(2)
+                     ( ∑                                    )( ∑                             )
+                               χ(t)θi′ +t (x2 )θj ′ +t (y2 ) .   χ(t)θk′ +t (u2 )θl′ +t (v2 ) .
+                      t∈Z(2)                                t∈Z(2)
+
+   As a particular case, if x, y ∈ C , we have the following diﬀerential addition
+                                          g
+
+formulae:
+     ( ∑                                )( ∑                       )
+(4)         χ(t)θi+t (x + y)θj+t (x − y) .     χ(t)θk+t (0)θl+t (0) =
+       t∈Z(2)                                      t∈Z(2)
+                       ( ∑                                  )( ∑                         )
+                                  χ(t)θ−i′ +t (y)θj ′ +t (y) .   χ(t)θk′ +t (x)θl′ +t (x) .
+                         t∈Z(2)                               t∈Z(2)
+
+Proof. Equation (3) is a modified form of the usual Riemann relations obtained
+from Theorem 3.1 with the matrix
+                                                 
+                                   1 1     1    1
+                               1 1 1 −1 −1
+                          F =                    .
+                               2 1 −1 1 −1
+                                   1 −1 −1 1
+The usual Riemann relations can be found in [30, p. 212], and the transformation
+that gives (3) in [27, p. 334–335].                                            □
+   Assume we are in level 4. As was shown in [24], one can use the diﬀerential
+addition formulae (4) to compute (θi (x + y))i∈Z(n) when x, y ∈ Cg , provided one
+knows (θi (x))i∈Z(n) , (θi (y))i∈Z(n) , (θi (x − y))i∈Z(n) . Indeed, for suﬃciently many
+                                  (∑                                 )
+χ ∈ Ẑ(2), k, l ∈ Z(n), we have        t∈Z(2) χ(t)θk+t (0)θl+t (0) ̸= 0. It is also possible
+to compute “normal” additions, that is the addition law on the abelian variety.
+Suppose that we know the theta coordinates x, y ∈ A = Cg /(Zg + ΩZg ). Here
+we are working modulo the lattice and we see the theta coordinates as projective
+coordinates. But the addition formulae allows to recover (θi (x + y))i∈Z(n) up to a
+projective factor, so we can indeed compute normal additions.
+   When the level n is 2, then the embedding of the Kummer variety KA given by
+the theta functions of level 2 is projectively normal if and only if the even theta
+constants          { [        ](        )                                }
+                                      Ω                        t
+                      Θ a/2
+                          b/2
+                                 0, 2      | a, b ∈ Z(2), (−1)   a·b
+                                                                     = 1
+                                      n
+are not zero. In this case, we can also always compute diﬀerential additions in level 2
+[23]. Moreover, when we know ±P ∈ KA , ±Q ∈ KA and the even theta constants
+are not zero, we can use formulae (4) to recover {±(P +Q), ±(P −Q)} ⊂ KA with a
+square root. We note that this condition excludes Jacobians of hyperelliptic curves
+of genus g ≥ 3, we thus have to work with n = 4 to treat them.
+   A small technical detail is that in the algebraic setting, an abelian variety will be
+represented by its theta null point given in projective coordinates. Thus in practice
+6     ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+                                                             [ ](      )
+                                                               0
+we will work on it with theta coordinates of the form θb = λΘ nb ·, Ωn where λ
+is a projective factor. But since Theorem 3.1 is homogeneous, all our algorithms
+remain valid in this case.
+
+             4. Computing ℓ-isogenies between abelian varieties
+  In this section, we show how we can improve the results of [24] by using Theo-
+rem 3.1. We will give an algorithm to compute the isogeny
+                f : A = Cg /(ΩZg + Zg )           −→ B = Cg /(ℓΩZg + Zg ) ,
+                                     z            7−→ ℓ.z
+provided that we know its kernel 1ℓ Zg /Zg .
+   Now any maximal isotropic subgroup K of the ℓ-torsion is isomorphic to 1ℓ Zg /Zg .
+Suppose that we want to compute the isogeny associated to K. Let Λ = ΩZg + Zg
+be the lattice associated to A. The choice of Ω ∈ Hg is equivalent to the choice
+of a symplectic basis of Λ for the Riemann form (see also Section 5.1). If K is
+any maximal isotropic subgroup of A[ℓ] (for the induced Riemann form), then we
+can always choose a symplectic basis of Λ such that if Λ = Ω0 Zg + Zg is the
+corresponding decomposition, we have K = 1ℓ Zg /Zg [2, 11]. Thus we can apply the
+preceding algorithm to compute the isogeny associated to any maximal isotropic
+subgroup.
+   In the end, given
+     (1) An abelian variety A over a field k given by a theta null point of level n;
+     (2) A basis of K, an isotropic kernel of the ℓ-torsion of A, where the points of
+         the basis are given by their theta coordinates of level n;
+we obtain an explicit description of the isogeny A → B = A/K where B is also
+given by theta functions of level n. This is described in Algorithms 4.3,4.6; their
+complexity is given in Section refsubsec@complexity.
+   We proceed in two steps: we first explain how to compute the theta null point
+of level n of B, and then how to compute f (x) where x is a geometric point in A.
+For simplicity, we assume here that n = 4, we will then discuss how to make the
+necessary adjustments when n = 2. To simplify the notations, we let as in Section 2
+for b ∈ Z(n):
+                            [ ] ( Ω)                 [ ] ( ℓΩ )
+                              0                        0
+                   θbA := Θ nb     ·,    , θbB := Θ nb       ·,    .
+                                      n                         n
+Let F(be a matrix
+              )       of rank r such that t F F = ℓ Idr . If ℓ = a2 + b2 , we can take
+         a b
+F =              and r = 2. In general, we can always write ℓ = a2 + b2 + c2 + d2
+        −b a
+and take the matrix of multiplication by a + bi + cj + dk in the quaternions algebra
+over R, so r = 4. With these notations, we get as a particular case of Theorem 3.1:
+Proposition 4.1. Let F be a matrix of rank r such that t F F = ℓ Idr . Let Y
+in (Cg )r and X = Y F −1 ∈ (Cg )r . Let i ∈ (Z(n))r and j = iF −1 . Then we have
+                                        ∑
+(5)       θiB1 (Y1 ) . . . θiBr (Yr ) =        θjA1 (X1 + t1 ) . . . θjAr (Xr + tr ),
+                                   t1 ,...,tr ∈ 1ℓ Zg /Zg
+                                 (t1 ,...,tr )F =(0,...,0)
+
+
+Proof. This is a special case of Theorem 3.1 applied to 1ℓ t F , and with (a1 , . . . , ar ) =
+                                  [ 0 ] ( Ω)            (          )
+(0, . . . , 0), remembering that Θ b+β   x, n = Θ [ 0b ] x + β, Ω n by (1).                  □
+            COMPUTING (ℓ, ℓ)-ISOGENIES ON JACOBIANS OF GENUS 2 CURVES                           7
+
+
+   We explain how to use these formulae to compute explicitly the isogeny.
+
+4.1. Computing the theta null point of B. Now we assume that we know the
+coordinates of a basis (e1 , . . . , eg ) of K in A. Up to a symplectic change of basis, we
+can assume that this basis is the reduction of the canonical basis (ẽ1 , . . . , ẽg ) of 1ℓ Zg
+to A. This mean that we know the coordinates (θkA (ẽi ))k∈Z(n) up to an unknown
+projective factor λi for i = 1, . . . , g.
+
+   Since we are( assuming n) = 4, we can compute ei + ej ∈ A for i ̸= j ∈ [1, g], so
+that we know θkA (ẽi + ẽj ) up to an unknown projective            ( factor λij . Now )by using
+the Riemann relations, we can compute all the points θkA (n1 ẽ1 + . . . ng ẽg ) exactly
+in terms of the λi and λij .
+   More precisely, if x is a point of the abelian variety A = Cg /Λ, the theta coor-
+dinates describe x embedded in the projective space. An aﬃne lift is an element
+z ∈ Cg such that z = x modulo Λ. Here the theta coordinates of z are well defined
+(whereas for x they were defined up to a projective factor), so we call z an aﬃne lift
+of x. Now the isomorphism K ≃ 1ℓ Zg /Zg gives a canonical aﬃne lift above every
+points of K. To compute these canonical lifts, we can use diﬀerential additions: if
+we already have canonical lifts x̃, ỹ and x̃ − ỹ over the points x, y and x − y, then
+the diﬀerential addition gives the canonical lift x̃ + ỹ over x + y. Unfortunately,
+we don’t know the canonical lifts of the basis e1 , . . . , eg so for all i we take any
+random lift e′i of ei and note ẽi = λi e′i where λi is the unknown projective factor
+from above. Now using the Riemann relations, in particular diﬀerential additions,
+we can compute the canonical lift of any points x in the kernel, up to a projective
+factor given by a polynomial in the λi , λij .
+   We detail this step. First, it is important to note that the result does not
+depend ( on the order of the     ) Riemann relations used to compute a point of the
+form θkA (n1 ẽ1 + . . . ng ẽg ) . Indeed, the(same proof as in [23,        ) Lemma 2] applies
+here. Now, if we had all the coordinates θkA (n1 ẽ1 + . . . ng ẽg ) with nk ∈ {0, 1} for
+k = 1, . . . , g, we could use diﬀerential additions to compute the rest. To get these
+coordinates we can proceed as follow: assume for example that g = 3. Then by
+using diﬀerential additions, we can compute ẽ1 − ẽ3 . We can then use a diﬀerential
+addition on ẽ1 + ẽ2 and ẽ2 + ẽ3 to compute ẽ1 + 2ẽ2 + ẽ3 . Since ℓ is odd, we can
+use diﬀerential additions to compute ẽ1 + (ℓ + 1)ẽ2 + ẽ3 . Using this method, we can
+compute an aﬃne lift of any element in the kernel. We need some care with this
+method, because the polynomial giving the projective factor in terms of the λi , λij
+for ẽ1 + (ℓ + 1)ẽ2 + ẽ3 diﬀers from the one for ẽ1 + ẽ2 + ẽ3 by a factor in C[λℓi , λℓij ].
+This is not a problem for the rest of the algorithm, as we can keep track of this
+factor, and as we will see the ℓ-th power of the λi are known.
+   Perhaps an easier way is to use more general Riemann relations than the ones
+coming from the diﬀerential additions. For instance by setting x1 = ẽ1 + ẽ2 + ẽ3 ,
+y1 = ẽ1 , u1 = ẽ2 , v1 = ẽ3 , in equation (3), we can compute directly the (aﬃne)
+theta coordinates of ẽ1 + ẽ2 + ẽ3 in terms of the theta null point and the theta
+coordinates of ẽ1 , ẽ2 , ẽ3 , ẽ2 + ẽ3 , ẽ1 + ẽ3 , ẽ1 + ẽ2 . We will call this an extended
+diﬀerential addition. With( ∑ this method, we need to)be sure that suﬃciently many
+elements of the form             t∈Z(2) χ(t)θk+t (ẽ2 )θl+t (ẽ3 ) are not zero, so that we can
+indeed compute the extended diﬀerential addition. This follows from the fact that
+since we are working with an isotropic kernel, we can interpret the theta coordinates
+8      ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+
+of level n of points of this kernel as the theta coordinates of level ℓn of the theta
+null point of an ℓ-isogenous abelian variety (for the proof, see [24, Section 3.3]).
+   We can also recover some informations on the λi , λij . Indeed, write ℓ = 2ℓ′ + 1.
+Then we have θkA ((ℓ′ + 1)ẽi ) = θ−k
+                                   A
+                                      (ℓ′ ẽi ) since (ℓ′ + 1)ẽi = −(ℓ′ )ẽi modulo Zg and
+the θk are invariants by translation by an element in Zg . In terms of the λi , we get
+      A
+                                     (ℓ′ +1)2           (ℓ′ )2
+an equation of the form λi                  = αi λi . We thus know explicitly λℓi since it is
+equal to αi ∈ C. Likewise, by considering ei + ej , we recover λℓij explicitly.
+   For more informations on aﬃne lifts, we refer to [24].
+                              (           )
+   We want to compute θkB (0) k∈Z(n) projectively. From equation (5) with i1 = k,
+i2 = · · · = ir = 0 and X = 0 we get:
+                                                    ∑
+(6)             θkB (0)θ0B (0) . . . θ0B (0) =               θjA1 (t1 ) . . . θjAr (tr ),
+                                                           t1 ,...,tr ∈K
+                                                    (t1 ,...,tr )F =(0,...,0)
+
+where j = (k, 0, . . . , 0)F −1 ∈ Z(n) (since ℓ is prime to n, F is bijective on Z(n)).
+   For the rest of the discussion, we will suppose that θ0B (0) ̸= 0, so if we know how
+to compute the right hand term, we can recover the theta null point of B up to a
+non zero projective factor. Of course if this is not the case, we just need to apply
+Equation (5) with i2 = · · · = ir equal to a non zero coordinate. As we have seen,
+we can compute exactly the monomials in the sum of the right hand term up to the
+unknown factors λi and λij . But the following lemma shows that the monomials
+appearing only depend on these factors to the power of ℓ, which we know.
+Lemma 4.2. Let (t1 , . . . , tr ) ∈ K r such that (t1 , . . . , tr )F = (0, 0, . . . , 0) and let
+(j1 , . . . , jr ) ∈ Z(n)r such that (j1 , . . . , jr )F = (k, 0, . . . , 0). Then when we write the
+product θjA1 (t1 ) . . . θjAr (tr ) in terms of the λi , λij seen as indeterminates, it lies in
+C[λℓi , λℓij ].
+Proof. We want to show that a monomial θjA1 (t1 ) . . . θjAr (tr ) is invariant under any
+transformation T of C[λi , λij ] that acts on the generators by a ℓth-root of unity.
+   Fix i0 ∈ Z(n). We first show that the expression is invariant under the transfor-
+mation T of C[λi , λij ] such that
+                                   T (λi0 ) = ζλi0 ,         T (λi0 j ) = ζλi0 j
+where ζ is a ℓth-root of unity, j ̸= i0 , and T leaves invariant the other generators.
+We let
+                          u = [ℓ] ((t1 )i0 , (t2 )i0 , . . . , (tr )i0 ) .
+Here, we see ti ∈ K as an element of 1ℓ Zg /Zg that we identify to Zg /ℓZg via the
+map [ℓ] : x 7→ ℓ.x. We then have
+                                                             2           2
+                     T (θjA1 (t1 ) . . . θjAr (tr )) = ζ (u1 +...+ur ) θjA1 (t1 ) . . . θjAr (tr ).
+But we have (t1 , . . . , tr )F = 0 ∈ K so we are reduced to the following problem:
+show that for an element u in (Z/ℓZ)r such that uF = 0, we have u · t u = 0. But
+since uF = 0, u is of the form u′ t F , so
+                               u · t u = u′ · t F · F · u′ = ℓu′ · u′ = 0.
+                                                             t                  t
+
+
+   Now we fix i0 , j0 ∈ Z(n) and we consider this time the transformation T such
+that T (λi0 ,j0 ) = ζλi0 ,j0 and T leaves invariant the other generators. Let
+          u = [ℓ] ((t1 )i0 , (t2 )i0 , . . . , (tr )i0 ) ,       v = [ℓ] ((t1 )j0 , (t2 )j0 , . . . , (tr )j0 ) .
+           COMPUTING (ℓ, ℓ)-ISOGENIES ON JACOBIANS OF GENUS 2 CURVES                           9
+
+
+We then compute:
+                                                        t
+                    T (θjA1 (t1 ) . . . θjAr (tr )) = ζ u·v θjA1 (t1 ) . . . θjAr (tr ).
+But since (t1 , . . . , tr )F = 0, we have uF = vF = 0, and so t uv = u′ t F F v ′ = 0
+                                                                                           t
+
+(where u′ and v ′ are some elements of (Z/ℓZ)r ).
+   The transformations T we have considered generate all the transformations we
+are looking at, this concludes the proof.                                           □
+                                                  ( B )
+   Now this gives us an algorithm to compute θk (0) k∈Z(n) (projectively), since
+we may take any ℓth-root of the λℓi , λℓij , and apply Equation (6). In fact, Lemma 4.2
+states that we get the correct result even if we make the wrong choice. Actually,
+we do not need to take any ℓth-root, we just need to work symbolically over the
+ring C[λi , λij ]/{λℓi = αi , λℓij = αij }.
+   For the convenience of the reader we give a complete algorithm for g = 2, the
+advantage of this case being that we need only diﬀerential additions, not extended
+diﬀerentials. We leave to the reader the complete algorithm for g > 2 using extended
+diﬀerential additions.
+Algorithm 4.3. Input: The basis e1 , e2 given in theta coordinates of a maximal
+isotropic subgroup K ⊂ A[ℓ], a complex abelian variety of dimension 2.
+Output: The theta null point of B = A/K.
+      • Fix an integer matrix F of rank r such that t F F = ℓ Id.
+      • Compute e1 + e2 in A.
+      • Write the aﬃne theta coordinates of e˜1 , e˜2 and e˜1 + e˜2 up to the unknown
+         projective factors λ1 , λ2 and λ1,2 that we see as indeterminates.
+      • Use diﬀerential additions to compute the aﬃne theta coordinates of all
+         points of K = 1ℓ Zg /Zg in C[λ1 , λ2 , λ1,2 ].
+      • From the aﬃne coordinates of ℓ′ ẽ1 and (ℓ′ +1)ẽ1 (where ℓ = 2ℓ′ +1), recover
+        a relation λℓ1 = α1 . Likewise, recover relations λℓ2 = α2 and λℓ1,2 = α1,2 .
+      • For all k ∈ Z(n), let j = (k, 0, . . . , 0) F −1 and compute
+                                                ∑
+              θkB (0)θ0B (0) . . . θ0B (0) =               θjA1 (t1 ) . . . θjAr (tr ),
+                                                     t1 ,...,tr ∈K
+                                              (t1 ,...,tr )F =(0,...,0)
+
+        in the ring C[λ1 , λ2 , λ1,2 ]/{λℓ1 = α1 , λℓ2 = α2 , λℓ1,2 = α1,2 }. By Lemma 4.2
+        this is actually an element of C.
+Example 4.4. Let H be the hyperelliptic curve y 2 = x5 + 82x4 + 24x3 + 95x2 + 16x
+over F109 . The Jacobian J of H has a unique rational maximal isotropic subgroup
+K of the 3-torsion. K is generated by the points {(x2 + 53x + 28, 29x), (x2 + 32x +
+1, 52x + 41)} (in Mumford coordinates).
+    Computing the level 2 theta coordinates (See Section 5) we get that the theta
+null point of J is (2 : 97 : 44 : 70) and that K is generated by the two points
+P = (35 : 63 : 68 : 67) and Q = (18 : 99 : 47 : 99) (where we use the numbering of
+Section A.1). We also compute that P + Q = (99 : 66 : 52 : 79) (we can’t compute
+a direct addition in level 2 theta coordinates, so we computed P + Q in Mumford
+coordinates before converting it to level 2 theta coordinates).
+    Now we note zP = λ1 (35, 63, 68, 67), zQ = λ2 (18, 99, 47, 99) and zP +Q = λ1,2 (99, 66, 52, 79)
+the “canonical” aﬃne lifts of P , Q and P + Q where the projective factors λ1 , λ2
+and λ1,2 are unknown.
+10     ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+
+   We compute 2.zP using a diﬀerential addition, we find 2.zP = λ41 (100, 23, 71, 98).
+But 2.zP = −zP = λ1 (35, 63, 68, 67) . So we find that λ31 = 93. Likewise, we find
+that λ32 = 27 and λ31,2 = 43.
+   Now in the change level formula, let’s look at t = (Q, P + Q, P + 2Q, P ), which is
+in the kernel of the matrix F associated to the decomposition 3 = 02 + 12 + 12 + 12 :
+                                                       
+                                    0     1    1     1
+                                 −1 0 −1 1 
+                             F =                       
+                                 −1 1         0 −1
+                                   −1 −1 1           0.
+     We compute
+             θ0 (zQ )θ0 (zP +Q )θ0 (zP +2Q )θ0 (zP ) = 87λ2 λ1,2 (λ1,2 λ22 λ−1
+                                                                            1 )λ1
+
+                                                         = 87λ32 λ31,2 = 87 × 71 = 73.
+Summing up along all elements of the kernel of F , we find that θ0 (0J/K ) = 38.
+   We proceed similarly to find the other coeﬃcients of the theta null point of J/K
+and we find it is equal to (38 : 46 : 71 : 8). Finally, we get that J/K is the Jacobian
+of the hyperelliptic curve y 2 = x6 + 108.
+4.2. Computing the image of a point. Now we explain how to compute f (x)
+from a point x ∈ A. Actually, we fix once and for all an aﬃne lift z ∈ Cg of x
+and explain how to compute (θiB (ℓz))i∈Z(n) (projectively). Let Y = (ℓz, 0, . . . , 0)
+and X = Y F −1 (so that X1 , . . . , Xr are integral multiples of z), let k ∈ Z(n) and
+j = (k, 0, . . . , 0)F −1 . Proposition 4.1 gives
+                                            ∑
+(7)   θkB (ℓz)θ0B (0) . . . θ0B (0) =              θjA1 (X1 + t1 ) . . . θjAr (Xr + tr ).
+                                            t1 ,...,tr ∈K
+                                     (t1 ,...,tr )F =(0,...,0)
+
+It remains to explain how to compute the θjAα (Xα + tα ). As with the preceding case,
+we will only compute them up to unknown projective factors, and then find enough
+relations on these factors to be able to compute the product
+                                θjA1 (X1 + t1 ) . . . θjAr (Xr + tr ).
+As before, we let (ẽi )i∈[1,g] be the canonical basis of 1ℓ Zg , and (e1 , . . . , eg ) the
+reduced basis on K.
+   First, we compute x + ei using normal additions. This means that we recover
+the aﬃne theta coordinates of z + ẽi up to an unknown projective factor µi . Then
+we can use diﬀerential additions (or extended diﬀerential additions) to recover the
+theta coordinates of z + n1 e˜1 + · · · + ng e˜g in terms of the µi for any n1 , . . . , ng ∈ Z.
+Moreover we know that
+                        ( A             )           (      )
+                         θk (z + ℓẽi ) k∈Z(n) = θkA (z) k∈Z(n) ,
+
+                                                                             = βi′ for i ∈ [1, g].
+                                                                         ℓ(ℓ−1)
+so we can recover from it a relation of the form µℓi λi
+(Remember that we know ẽi only up to the projective factor λi .) But since we
+know the value λℓi = αi , we thus recover an equation of the form µℓi = βi where βi
+is in C. Now X is of the form (a11 z, a12 z, . . . , a1r z) if (aij )i,j∈[1,r] are the coeﬃcients
+of the matrix F −1 . By using diﬀerential additions we can then recover the theta
+coordinates of the point Xi + n1 ẽ1 + · · · + ng ẽg for i ∈ [1, g] up to the unknown
+{µi , λi , λij i, j ∈ [1, g], i ̸= j}. But as in the preceding case, the relations we know
+on the µi , λi and λij are suﬃcient for our purpose:
+             COMPUTING (ℓ, ℓ)-ISOGENIES ON JACOBIANS OF GENUS 2 CURVES                                                    11
+
+
+Lemma 4.5. Let (t1 , . . . , tr ) ∈ K r such that (t1 , . . . , tr )F = (0, 0, . . . , 0) and let
+(j1 , . . . , jr ) ∈ Z(n)r such that (j1 , . . . , jr )F = (k, 0, . . . , 0). Note X = (ℓz, 0, . . . , 0)F −1 .
+Then, when we write the product θjA1 (X1 + t1 ) . . . θjAr (Xr + tr ) in terms of the µi , λi
+and λij seen as indeterminates, it lies in C[µℓi , λℓi , λℓij ].
+Proof. Let i0 ∈ Z(n) and T be the transformation of C[µi , λi , λij ] such that T (µi0 ) =
+ζµi0 (where ζ is a ℓth-root of unity) and T leaves invariant the other generators.
+We let
+          u = [ℓ] ((t1 )i0 , (t2 )i0 , . . . , (tr )i0 ) ,       (m1 , . . . , mr ) = (ℓ, 0, . . . , 0)F −1 .
+We then have
+  T (θjA1 (X1 + t1 ) . . . θjAr (Xr + tr )) = ζ (m1 u1 +...+mr ur ) θjA1 (X1 + t1 ) . . . θjAr (Xr + tr ).
+Since we have mF = uF = 0 in (Z/ℓZ)r , we know (see the proof of Lemma 4.2)
+that m · t t = 0.
+   Now we let T be the transformation of C[µi , λi , λij ] such that T (λi0 ) = ζλi0 and
+T leaves invariant the other generators. With the notations from the last paragraph,
+we then have
+                                                             2           2
+                                                         ζ u1 +...+ur
+   T (θjA1 (X1 + t1 ) . . . θjAr (Xr + tr )) =                                   θjA1 (X1 + t1 ) . . . θjAr (Xr + tr ).
+                                                     ζ m1 u1 +...+mr ur
+                                                                 2           2
+We have already seen that the numerator ζ u1 +...+ur and the denominator ζ m1 u1 +...+mr ur
+are equals to one.
+   Finally, we fix i0 and j0 ̸= i0 in Z(n) and let T be the transformation thus that
+T (λi0 ,j0 ) = ζλi0 ,j0 and T leaves invariant the other generators. Let
+          u = [ℓ] ((t1 )i0 , (t2 )i0 , . . . , (tr )i0 ) ,       v = [ℓ] ((t1 )j0 , (t2 )j0 , . . . , (tr )j0 ) .
+We compute:
+                                                                 t
+          T (θjA1 (X1 + t1 ) . . . θjAr (Xr + tr )) = ζ u·v θjA1 (X1 + t1 ) . . . θjAr (Xr + tr );
+and we have already treated this case in the proof of Lemma 4.2.                                                          □
+
+   Another small technical detail is that in the algebraic setting, we can’t fix a lift
+z ∈ Cg . The best we can do is choose an aﬃne point x̃ such that θi (x̃) = µ0 θi (z).
+But we have just seen that for an aﬃne lift z, we get a correct result. Since there
+are infinitely many such aﬃne lift, corresponding to infinitely many µ0 , and the
+corrective factors are polynomials in µ0 , the result is correct for any aﬃne lift.
+(The courageous reader who does the computation will find that multiplying the
+chosen lift of the theta null point by µ will change each term in the sum by µr .
+One has to be careful when doing the computation that the error terms λi are also
+aﬀected.)
+   Once again, we give the full algorithm for g = 2.
+Algorithm 4.6. Input: The basis e1 , e2 given in theta coordinates of a maximal
+isotropic subgroup K ⊂ A[ℓ], a complex abelian variety of dimension 2, and a
+geometric point x of A.
+Output: The point f (x) where f is the isogeny A 7→ A/K.
+       • Fix an integer matrix F of rank r such that t F F = ℓ Id.
+       • Compute x + e1 and x + e2 in A.
+12      ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+
+       • Write the aﬃne theta coordinates of z + e˜1 , z + e˜2 up to the unknown
+           projective factors µ1 , µ2 that we see as indeterminates (here z is any aﬃne
+           lift of x).
+       • Use (extended) diﬀerential additions to compute the aﬃne theta coordinates
+          of the points z + t for t ∈ K = 1ℓ Zg /Zg in C[µ1 , µ2 , λ1 , λ2 , λ1,2 ]. Use
+          diﬀerential additions again to compute the points mi z + t for i = 1, . . . , r
+           where (m1 , . . . , mr ) are equal to (ℓ, 0, . . . , 0)F −1 . (With ∑     our choice of F ,
+                                                                                       r
+          (m1 , . . . , mr ) simply correspond to the decomposition ℓ = i=1 m2i that we
+           use.)
+       • From the aﬃne coordinates of z + ℓe˜1 and z recover a relation µℓ1 = β1 .
+           Likewise, recover a relation µℓ2 = β2 .
+       • For all k ∈ Z(n), let j = (k, 0, . . . , 0) F −1 and compute
+                                           ∑
+       θkB (ℓx̃)θ0B (0) . . . θ0B (0) =                 θjA1 (m1 z + t1 ) . . . θjAr (mr z + tr ),
+                                            t1 ,...,tr ∈K
+                                     (t1 ,...,tr )F =(0,...,0)
+
+          in the ring C[µ1 , µ2 , λ1 , λ2 , λ1,2 ]/{µℓ1 = β1 , µℓ2 = β2 , λℓ1 = α1 , λℓ2 = α2 , λℓ1,2 =
+          α1,2 }. By Lemma 4.5 this is actually an element of C.
+Example 4.7. We continue Example 4.4 with the same notations. Let x ∈ J be
+the point given in Mumford coordinates by (x2 + 104x + 80, 43x + 56). (This point
+was taken randomly.) In theta coordinates, we have x = (71 : 82 : 72 : 25).
+   We compute the aﬃne lift of x + P as µ1 (61, 49, 91, 104) and the lift of x + Q as
+µ2 (69, 101, 21, 97) where µ1 and µ2 are unknown projective factors.
+   We then use diﬀerential additions to compute x + 3zP = µ31 λ61 (38, 27, 37, 84) =
+(71, 82, 72, 25) from which we get that µ31 = 43. Likewise, we get that µ32 = 9.
+   Now in the change level formula, let’s look at t = (Q, P + Q, P + 2Q, P ) again.
+We compute
+     θ0 (zQ )θ0 (x + zP +Q )θ0 (x + zP +2Q )θ0 (x + zP )
+                                                 = 48λ2 (λ1,2 µ1 µ2 λ−1 −1   2       2 −2
+                                                                     1 λ2 )(λ1,2 µ1 µ2 λ1 )µ1
+
+                                                 = 48λ−3
+                                                      1 λ1,2 µ1 µ2 = 48 × 71 = 29.
+                                                         3    3 3
+
+
+    Summing up along the kernel of F , and computing each coordinates, we finally
+get that the image of x is the point (68 : 104 : 24 : 56). Converting back to
+Mumford coordinates, we get that the point is given by u = x2 + x + 24 and
+v 2 = 42x2 + 64x + 35 (since we did the computation in level 2 here, we can only
+recover v 2 ).
+4.3. Complexity. Our algorithms depends on many parameters:
+      • the dimension g of the abelian variety,
+      • the field k where it is defined,
+      • the degree ℓ of the isogeny,
+      • the level n of the theta structure.
+The dimension g will be fixed and we assume that n is fixed (remember that in
+practice we use n = 2 or n = 4). We thus look at the complexity in ℓ (and k).
+   For Algorithms 4.3 and 4.6, the first important step is the computation of O(ℓg )
+points using diﬀerential additions (or extended diﬀerential additions). For comput-
+ing the theta null point we need all the points in the kernel, so ℓg points, and for
+computing the image of a point we need rℓg points. In the first case we can compute
+            COMPUTING (ℓ, ℓ)-ISOGENIES ON JACOBIANS OF GENUS 2 CURVES                             13
+
+
+all the points with ℓg diﬀerential additions (or extended additions). In the second
+case, we also need ℓg diﬀerential additions (or extended additions) to compute the
+points {z + t, t ∈ K}, and then rℓg 2 log(ℓ) diﬀerential additions to compute the
+points {mi z + t, t ∈ K} with the notations of algorithm 4.6.
+    Let k ′ be the field where the geometric points of the kernel (and also the point
+we want to send) are defined. Then the scalars αi and βi from above live in k ′ .
+Since the number of coordinates, ng , is fixed we need in total e         O(ℓg ) operations in
+  ′                                                 ′
+k . (Actually we work over the algebra k [λi , λij , µi ], but by homogeneity of the
+addition law we only deal with monomials, so we just need to update the powers
+in the λi ).
+    Next for changing level using Proposition 4.1, the cost is O(ℓrg/2 ) operations
+in k ′ . Indeed the space of points (t1 , . . . , tr ) ∈ K r such that (t1 , . . . , tr )F = 0 is an
+Z/lZ-vector space of dimension rg/2, so we sum over O(ℓrg/2 ) terms. For each such
+tuple, we have to reduce the corresponding monomial in the λi and µi modulo the
+relations λℓi = αi , µℓi = βi . But the highest power appearing in λi or µi is rℓ2 , so
+we just need to precompute the powers αi , αi2 , . . . , αirℓ . With this precomputation,
+for each term we then do at most (g + g(g + 1)/2) + (r − 1) multiplications. Since
+r = 2 or r = 4, this gives the complexity O(ℓ      e rg/2 ) appearing in Theorem 1.1.
+    In fact, if we only want to compute the isogenous theta null point, the complex-
+ity is actually O(ℓrg/2 ). This is also the case when r = 4, because in that case
+the complexity O(ℓ2g ) of the level formula dominates the complexity O(ℓ                 e g ) of the
+diﬀerential and extended additions.
+4.4. The case of level 2. Here we assume that the embedding given by the theta
+functions of level 2 is projectively normal (in particular the abelian variety is simple),
+so that the even theta null coordinates are non zero.
+   We can of course still use Proposition 4.1 in this case, so we just need to explain
+how we can compute the points
+                               n1 ẽ1 + . . . ng ẽg ∈ KA = A/ ± 1
+starting from the points ẽ1 , . . . , ẽg ∈ KA . In fact, since we can still do diﬀerential
+additions, the only diﬃculty is to compute the points ẽi +ẽj . By the discussion from
+Section 3, we can compute {ẽi ± ẽj } ⊂ KA , but we need to make compatible choices.
+Fix an element in each of the sets {ẽ1 ± e˜i }. Then we choose the other elements in
+{ẽi ± ẽj } by doing “compatible additions”, as described in [24, Section 3.2.1].
+    For pushing a point x via the isogeny, likewise we make a choice for the set
+{x ± e1 }, and we make choice for the other sets {x ± ei } compatible with the choice
+for x ± e1 and the choice e1 ± ei .
+
+                          5. Application to genus 2 curves
+   In this section, we apply the preceding results in the case where the abelian
+variety is the Jacobian of an hyperelliptic curve C of genus 2. To compute the
+isogenous curve we procede as follows:
+Algorithm 5.1. Input: A genus 2 curve C over a field k, a maximal isotropic
+subgroup K of Jac(C)[ℓ].
+Output: A curve C ′ over k such that Jac(C ′ ) = Jac(C)/K.
+      • Find a basis of K in Mumford’s coordinates.
+      • Find a Rosenhain equation of the curve C.
+14   ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+
+     • Use Thomae’s formulae to compute the 4th power of theta constants of
+       level n of the corresponding abelian variety Ak′′ (Section 5.1).
+     • Extract the roots to get the theta constants (Section 5.1).
+     • Convert the basis of K from Mumford coordinates to Theta coordinates in
+       Ak′′ (Section 5.3 and the appendix).
+     • Apply algorithms 4.3 and 4.6 to get the theta constants of the isogenous
+       abelian variety Bk′′ .
+     • Recover a Rosenhain form of C ′ (Section 5.2).
+     • If needed, apply Mestre’s algorithm to recover a rational equation of C ′ .
+   We want to compute an ℓ-isogeny between Jac(C) and Jac(C ′ ) where the points
+are represented by their Mumford’s polynomials. We compute the following com-
+mutative diagram where points on the abelian varieties A and B are given by theta
+functions of level n. Remember that for arithmetic reasons we use n = 4 or n = 2
+if we work on the Kummer variety.
+
+                 Ak′′                        Bk′′                          thetas of level n
+                 ≃                               ≃
+               Jack (C)                   Jack (C ′ )               Mumford’s coordinates
+   In Section 5.4, we insist on the rationality of the process. Finally, we look
+at the complexity of computing isogenies in Section 5.5 and give an example of
+computation.
+
+   These sections heavily use the following formulae which link the thetas of level
+2 with the squares of the thetas of level (2, 2): for all a, b ∈ 21 Z2 /Z2 ,
+                            ∑                         (       )         (      )
+                         2               t     [ 0 ]        Ω       [ ]      Ω
+         4Θ [ ab ] (z, Ω) =         (−1)4 aβ Θ b+β       z,     Θ β0      0,
+                                                            2                2
+                            1 2
+                                 β∈ 2 Z /Z
+                                  2
+
+                           (          )              (          )          ∑
+                                  Ω                         Ω                                            2
+                Θ [ 0b ]       z,         Θ [ 00 ]       0,         =                  Θ [ αb ] (z, Ω)
+                                  2                         2
+                                                                        α∈ 12 Z2 /Z2
+
+Note that the theta functions of level (2, 2) are evaluated at z and not at 2z.
+   To have compact formulae we number the theta functions of level 4 as given in
+the appendix (we follow Dupont [8]). Moreover, for the theta constants, we omit
+the argument 0 and write Θi instead of Θi (0).
+5.1. Computing theta constants from the equation of the curve. Let C be
+an hyperelliptic curve of genus 2 given by the equation y 2 = f (x) over C. Thomae’s
+formulae [31, III.8] give relations between the roots of f and the fourth power of
+the theta constants of level (2, 2) with period matrix Ω associated to C.
+   For instance, assumes that the curve is in Rosenhaim form
+                               y 2 = x(x − 1)(x − λ)(x − µ)(x − ν)
+then the ordering {0, 1, λ, µ, ν} leads to the following relations:
+            ( )4                               ( )4
+              Θ4
+              Θ0      =          µ
+                                 λν
+                                                 Θ8
+                                                 Θ0     = µ(ν−1)(λ−µ)µ
+                                                             ν(µ−1)(λ−ν)
+            ( )4                               ( )4
+              Θ1            µ(ν−1)(λ−1)          Θ2          µ(λ−1)(ν−µ)
+              Θ0      =       λν(µ−1)            Θ0     = λ(µ−1)(ν−λ)
+          COMPUTING (ℓ, ℓ)-ISOGENIES ON JACOBIANS OF GENUS 2 CURVES                       15
+
+
+   We keep this choice for the rest of the paper. Note that another choice of
+ordering leads to an isomorphic variety (over C). In previous
+                                                           √ work [13] the ordering
+{ν, µ, λ, 1, 0} was used but this choice implies the use of −1 which is not the case
+with our ordering.
+   To get the equations defining the abelian variety A, we need to know how to
+take the roots in Thomae’s formulae. Of course this is easy if we are in a subfield
+of C since we can evaluate the theta constants. However, this cannot be done in
+finite fields.
+   Since we are only interested in finding an abelian variety Ak′′ (given by theta
+constants of level n) isomorphic to the Jacobian of the curve, we can choose Ak′′
+up to isomorphism. (         )
+                      A B
+   A matrix γ =                in the group Sp(4, Z) acts on C2 × H2 in the following
+                      C D
+way
+    C2 × H2    −→     C2 × H2          (                                              )
+                                                      −1                         −1
+     (z, Ω)    7−→ (γ.z, γ.Ω)      =       t
+                                               (CΩ + D)    z, (AΩ + B) (CΩ + D)
+
+This action defines an isomorphism between the two tori:
+                          (        )          (          )
+                     C2 / ΩZ2 + Z2     ≃ C2 / γ.ΩZ2 + Z2
+                            z         7→         γ.z
+On the other hand, each isomorphism between two tori comes from a matrix γ
+in Sp(4, Z). The only matrix γ ∈ Sp(4, Z) such that
+                                                  ( γ.Ω = Ω)for all Ω ∈ H2 are the
+matrices γ = ± Id4 . The matrix − Id4 acts on C2 / ΩZ2 + Z2 by the automorphism
+z 7→ −z and the equation of A is invariant under this automorphism, thus we will
+identify γ with −γ.
+   We will need the following subgroups of Sp(4, Z):
+                  Γ′ (n) = Γ′ (n, n) = {γ ∈ Sp(4, Z), γ ≡ ± Id4 [n]}
+                  {(            )                                      }
+       ′                A B           ′
+                                                (t    )       (t    )
+      Γ (n, 2n) =                  ∈ Γ (n), diag AC ≡ diag BD ≡ 0 [2n]
+                        C D
+Note that Γ′ (n) corresponds to the group of isomorphisms which fix the n-torsion
+of the torus modulo the automorphism z 7→ −z. Let’s study the action of these
+groups on the theta constants of level n for n even. Mumford [30] showed that for
+γ ∈ Γ′ (1, 2) it is given by
+                                                         (                )
+                                                                      −1
+              Θ [ 00 ] (γ.z, γ.Ω) = Θ [ 00 ] (z, Ω)Cγ exp πit (CΩ + D) Cz
+
+where Cγ is a complex number    ( which depends
+                                         )       only on γ and Ω. for characteristics
+                                   A  B
+(a, b) in n1 Z4 /Z4 and for γ =            in Γ′ (n) we put z = γ −1 .(Ωa + b) in the
+                                   C D
+preceding equation to obtain
+    Θ [ ab ] (0, γ.Ω)   Θ [ ab ] (0, Ω)    (                                         )
+        0
+                      =     0
+                                        exp πit at DBa − πit bt ACb − 2πit a(A − Id)b
+    Θ [ 0 ] (0, γ.Ω)    Θ [ 0 ] (0, Ω)
+In fact an element γ not in Γ′ (n) does not preserve the characteristics of the theta
+constants in the quotient. Thus Γ′ (n) is exactly the group of isomorphisms which fix
+the 2n-th power of the theta constants of level (n, n) (modulo a constant), Γ′ (n, 2n)
+the n-th power and Γ′ (n2 , 2n2 ) the theta constants of level (n, n).
+16     ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+
+    The choice of the ordering of the roots of the hyperelliptic polynomial corre-
+sponds to the choice of a numbering of the two-torsion, thus of a fixed class in
+Γ′ (1)/Γ′ (2). With the possible use of an element of Γ′ (2)/Γ′ (2, 4) we can take the
+square roots of the following quotients in an arbitrary way:
+                     ( )4        ( )4       ( )4       ( )4
+                       Θ1         Θ2          Θ4          Θ8
+                             ,           ,          ,            .
+                       Θ0         Θ0          Θ0          Θ0
+The other squares of theta constants of level (2, 2) are given by the formulae:
+                              2   2                                          2   2
+                          1 Θ0 Θ2                                       1 Θ0 Θ8
+               Θ26   =    ν Θ24                             Θ212   =    λ Θ24
+                                       Θ24 Θ26                                       Θ24 Θ212
+               Θ23   =    (ν − 1)       Θ21
+                                                             Θ29   = (λ − 1)           Θ21
+
+                                                 Θ20 Θ23 − Θ21 Θ22
+                                      Θ215 =                       .
+                                                        Θ212
+                              2             2
+   For each quotient Θ [ ab ] /Θ [ 00 ] with a, b in ( 12 Z2 )/Z2 , there exists an element
+of Γ′ (2, 4)/Γ′ (4, 8) which changes its sign but leaves invariant the other quotients
+(Note that this works because some theta constants are zero). Therefore to get the
+variety A in level 4 we can take arbitrary square roots of each quotient.
+
+5.2. Computing the equation of the curve from theta constants. From the
+squares of the theta constants of level (2, 2), the underlying hyperelliptic curve is
+given by the equation
+                          y 2 = x(x − 1)(x − λ)(x − µ)(x − ν)
+with
+                          Θ20 Θ28                     Θ28 Θ22               Θ22 Θ20
+                     λ=            ,             µ=            ,       ν=           .
+                          Θ24 Θ212                    Θ212 Θ26              Θ26 Θ24
+5.3. Maps between abelian varieties and Jacobians. We need to link divisors
+in the Jacobian of the curve (given by their Mumford’s coordinates (u, v)) and points
+on the abelian variety given by theta functions of level n. The formulae are given
+in the appendix. They come from Mumford [31] and Van Wamelen [41].
+    Of course, it is not possible to compute v from the theta of level 2. In fact only
+its square is computable. This is coherent with the fact that level 2 corresponds to
+the Kummer variety.                                             √
+    For the level n = 4, we still have to find the value of c1,2 a2 − a1 in the formulae
+of
+√ the appendix.√ With our numbering of the roots of the hyperelliptic polynomial,
+   a2 − a1 = 1 − 0 can be chosen to be 1. The constant c1,2 is just a sign and
+corresponds to the action of the automorphism P 7→ −P in the abelian variety.
+Thus it can be chosen arbitrary. Over C the choice of this sign corresponds to the
+choice of the orientation of the paths used to compute the Abel-Jacobi map.
+
+5.4. Rationality considerations. Although the process of computing isogenies
+can be made rational, our algorithms clearly use arithmetic in field extensions. The
+first extension comes from the fact that an abelian variety of level n associated to
+a given curve cannot be defined on the same field as the curve. If the base field is
+k, we will denote k ′′ the extension where the theta null point of level n lives. Then
+if P is a rational point on the Jacobian, its theta coordinates will live in k ′′ . If
+the curve is defined over a finite field then the arithmetic must be performed in an
+           COMPUTING (ℓ, ℓ)-ISOGENIES ON JACOBIANS OF GENUS 2 CURVES                   17
+
+
+extension field of degree at most 2 if n = 2 or 4 if n = 4. This requires to find
+quadratic non-residues.
+   In particular, if one is interested in computing all the isogenous curves, he must
+compute the possible kernels of the isogeny as a rational subgroup of Jac(C) and
+not as rational subgroup of A (where we can only look at k ′′ -rational isogenies).
+Thus for computing chains of isogenies, one must always return to the curves in
+Weierstrass form for the isogenies to be rational.
+   The second extension comes from the fact that for the isogeny algorithm we work
+over the field of definition of the theta coordinates of the points of the kernel. If
+the points live in an extension k ′ of k, then by the above discussion, their theta
+coordinates will live in the composite extension of k ′ and k ′′ over k. Since the result
+of the isogeny computation of Section 4 give elements of k ′′ , it should be possible to
+not take this extension by decomposing the right side member of (5) as elementary
+symmetric functions on the points of the kernel.
+
+    With our method, we compute the Rosenhain invariants of the isogenous curves.
+Hence, as remarked above, its equation may not be on the same base field as the
+original curve. To avoid this we can compute its absolute Igusa invariants [26]
+which are elements of the base field since the isogenous curve is defined over the
+same field as the curve. With Mestre’s algorithm [26, 22], an equation over the base
+field can be found. It remains to find an isomorphism between the two equations
+and to push the points.
+    In the case where the two-torsion is rational on the first curve, the two-torsion
+will be rational on the isogenous curve (the degree ℓ of the isogeny being odd). Thus
+the isogenous curve admits an equation in Rosenhain form over the base field. In
+this case we don’t need Mestre’s algorithm since our algorithm returns the correct
+curve.
+
+5.5. Complexity. Let C be an hyperelliptic curve of genus 2 over a field k. Assume
+that we are given a rational isotropic subgroup K of the ℓ-torsion defined by two
+generators in Mumford coordinates (possibly over an extension field). The cost of
+computing the abelian variety A of level n associated to C and of sending the two
+generators of K and their sum can be done in O(1). Computing the abelian variety
+B = A/K is O(ℓr ) operations in the composite field k0 of the field of definition k ′
+of the geometric points of K and k ′′ (notations as in the Section 5.4). Finally the
+reconstruction of the isogenous curve is O(1).
+   However, k ′′ is the field of definition of the theta null point of level n of A. Since
+the theta null point is rational when the 2n-torsion is, the degree of this extension
+is bounded by a function of n. For instance, over a finite field it is bounded by
+(2n)2g . Since n (and g) are fixed, this means that computing B/K can be done in
+O(ℓr ) operations in k ′ .
+   For sending a point between two Jacobians, the cost of the morphisms is also a
+O(1) while the cost of pushing the point between A and B is O(ℓr ) operations in k0
+(and thus in k ′ ).
+   Lastly, if C is defined over a finite field k and K is rational, then the field k ′
+where the geometric points of K are defined lie in an extension of degree at most
+ℓ2 − 1 of k. This concludes the proof of Theorem 1.2. (We can even bound the
+extension degree by ℓ − 1 when ℓ splits completely in the endomorphism ring of the
+Jacobian).
+18   ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+
+5.6. Implementations. Together with Gaetan Bisson we have implemented the
+computation of ℓ-isogenies in a Magma package called AVIsogenies (it can be found
+at http://avisogenies.gforge.inria.fr/). To have an eﬃcient implementation
+we designed some specific codes for genus 2 and level 2. In particular, it avoids
+taking some of the field extensions.
+   For instance, take the hyperelliptic curve:
+                 y 2 = x5 + 41691x4 + 24583x3 + 2509x2 + 15574x
+over the finite field F42179 . The cardinality of the Jacobian is 210 13212 and there
+is one rational isotropic subgroup K of ℓ = 1321 torsion. The isogenous curve with
+respect to K is
+     y 2 = 33266x6 + 20155x5 + 31203x4 + 9732x3 + 4204x2 + 18026x + 29732
+The computation took around two hours on a core 2 with 32 GB of RAM. This
+example was specifically chosen so that the theta null point of level 2 is rational
+over the base field, and also all the geometric points in the kernel. Thus we avoided
+some intermediate field extensions. Taking a field extension would increase the
+computation by a quadratic or linear factor (depending on whether asymptotically
+fast algorithms are used for the arithmetic).
+
+   Even if the morphisms are O(1) in theory, we saw that in practice their computa-
+tions are not negligible. This is especially the case when ℓ is small: most of the time
+is spend by converting points from Mumford’s coordinates to theta coordinates.
+
+
+                                  6. Conclusion
+   In Section 4, we have explained how to compute isogenies between abelian va-
+rieties described by theta coordinates of level n. In fact, the algorithms from this
+section can be seen as a composition from the algorithms of [24], which describe
+the isogeny with theta functions of level n on the domain, and theta functions of
+level ℓn on the codomain, and an algorithm to convert from level ℓn theta functions
+to level n theta functions induced by Koizumi’s addition formulae. The techniques
+developed in this paper also allow to convert from level n theta coordinates to
+level ℓn theta coordinates (provided that we know the level n coordinates of the
+points of ℓ-torsion), thus an easy adaptation of Algorithm 4.3 gives a method to
+convert between theta functions of diﬀerent level. More details on this method can
+be found in [35, Section 7.8].
+   One drawback of Theorems 1.1 and 1.2 is that they apply only to maximal
+isotropic kernels. When we look at isogenies graphs in genus 2 for instance, we
+do not always recover the full isogenies graphs by only looking at (ℓ, ℓ)-isogenies.
+It would be interesting to relax this condition of maximality, and in particular to
+obtain an algorithm to compute an isogeny with a cyclic kernel. The major diﬃculty
+of looking at isogenies whose kernel is not maximally isotropic is that the pullback
+of the polarisation by this isogeny is much harder to describe algebraically.
+
+
+Appendix A. Explicit formulae for the conversion between Mumford
+                            and theta coordinates
+           COMPUTING (ℓ, ℓ)-ISOGENIES ON JACOBIANS OF GENUS 2 CURVES                             19
+
+
+A.1. Numbering.
+                        [       ]                                     [ (0 0) ]
+       Θ0 (z)    =    Θ (0   0)
+                                  (z, Ω) ,                 Θ1 (z)   =Θ ( 1 0) (z, Ω) ,
+                       [ (0  0)
+                          (0 0)
+                                ]                                     [ (02 0) ]
+       Θ2 (z)    =    Θ (0 1 ) (z, Ω) ,                    Θ3 (z) = Θ ( 1 1 ) (z, Ω) ,
+                       [ 12 ]                                         [ 21 2 ]
+                                                                        ( 0)
+                      Θ ((02 0)) (z, Ω) ,
+                             0
+       Θ4 (z)    =                                         Θ5 (z) = Θ 21 0 (z, Ω) ,
+                       [ 1 ]                                          [ ( 21 ) ]
+                         ( 0)                                           ( 0)
+       Θ6 (z)    =    Θ 02 1 (z, Ω) ,                      Θ7 (z) = Θ 12 1 (z, Ω) ,
+                         ( 2)                                         [ 2 12 ) ]
+                                                                        (
+                       [ 1 ]
+                                                                        (0 )
+       Θ8 (z)    =    Θ ((00 0)
+                             2)
+                                  (z, Ω) ,                 Θ9 (z) = Θ 1 20 (z, Ω) ,
+                       [ 1 ]                                          [ (2 1) ]
+                         (0 )                                           (0 )
+      Θ10 (z) =       Θ 0 21 (z, Ω) ,                      Θ11 (z) = Θ 1 21 (z, Ω) ,
+                         ( 2)                                         [ 12 21 ) ]
+                                                                        (
+                       [ 1 1 ]
+                         (   2)
+                                                                        ( )
+      Θ12 (z) =       Θ (02 0)     (z, Ω) ,                Θ13 (z) = Θ 21 02 (z, Ω) ,
+                       [ 1 1 ]                                        [ (12 1) ]
+                         ( )                                            ( )
+      Θ14 (z) =       Θ 02 12 (z, Ω) ,                     Θ15 (z) = Θ 21 21 (z, Ω) .
+                         ( 2)                                           (2 2)
+A.2. Notations. In this section we recall some notations of Van Wamelen [41]
+which we apply in the genus 2 case. Assume that the roots of f (which is of
+degree 5) are numbered: {a1 , . . . , a5 }. Let
+              [          ]                   [         ]       [             ]
+     η1 = [ 12 , 0; 0, 0 ]        η2 = [ 12 , 0; 12 , 0]  η3 = 0, 21 ; 12 , 0
+     η4 = 0, 21 ; 12 , 12         η5 = 0, 0; 21 , 12     η∞ = [0, 0; 0, 0]
+For a subset S in {1, . . . , 5, ∞}, we set
+                                                    ∑
+                                           ηS =           ηi
+                                                    i∈S
+
+We define ηS′ and ηS′′ to be the∑  first and second part of ηS . This notation comes
+from the fact that the divisor i∈S ai − #S(∞) is mapped to ΩηS′ + ηS′′ by the
+Abel-Jacobi map.
+   All theta functions of level (2, 2) can be written as Θ [ηU oA ] with U = {1, 3, 5}
+and a subset A of {1, . . . , 5} of odd cardinality where o denote the symmetric
+diﬀerence of two sets. For each such subset, Van Wamelen defines (definition 3)
+the function tA (z) to be tA (z) = fA Θ [ηU oA ] (z) where fA is a constant which is
+fA = Θ [0] /Θ [ηU oA ] for the even functions (i.e. #A = 3) and for the others
+ f1   =    √ −1     Θ0 Θ4 Θ6 Θ12
+                                                               f2   =   √ −1    Θ4 Θ6 Θ12
+             a2 −a1 Θ1 Θ3 Θ9 Θ15                                         a2 −a1 Θ2 Θ8 Θ15
+           √  −1    Θ0 Θ6                                               √  1    Θ4
+ f3   =      a2 −a1 Θ2 Θ3
+                                                               f4   =    a2 −a1 Θ1
+                                                                                     Θ24 Θ26 Θ212
+ f5   =    √ −1     Θ0 Θ12
+                                               f{1,2,3,4,5} = f∅    =   √ −1 3
+             a2 −a1 Θ8 Θ9                                                a2 −a1 Θ1 Θ2 Θ3 Θ8 Θ9 Θ15
+   Note that we made a choice of the sign of the last six fA . If A is not of even cardi-
+nality, we write tA and fA instead of tAc and fAc where Ac denotes the complement
+set of A in {1, . . . , 5}. We have the following Theorem:
+Theorem A.1. Let D = P1 + P2 − 2(∞) be a non theta divisor which corresponds
+to a vector z ∈ C2 /(ΩZ2 + Z2 ). Let (xi , yi ) be the coordinates of the point Pi . Write
+(u, v) for the Mumford’s polynomials of D. For k ∈ {1, . . . , 5}, and l, m two distinct
+elements of {1, . . . , 5} \ {k} we have
+                                   t2k (z)                     Yk,m − Yk,l
+                        u(ak ) =           ,       v(ak ) =                ,
+                                   t2∅ (z)                      al − am
+20      ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+
+               y1 (x2 − al )(x2 − am ) − y2 (x1 − al )(x1 − am )        tl (z)tm (z)t{l,m} (z)
+     Yl,m :=                                                     = c1,2
+                                   x2 − x1                                      t3∅ (z)
+where c1,2 is just a sign ±1.
+   This is Theorems 4, 5, 6 and 7 of Van Wamelen. By using a similar argument as
+                                                     2
+in the proof of Theorem 6 for Yl,m Yl,k instead of Yl,m , we can compute the products
+cl,m cl,k (where ci,j are the signs in Wamelen’s theorems) in terms of theta constants.
+With our choice of constants fA , we find that ci,j = c1,2 . With (almost) the same
+proof as Van Wamelen we have
+Theorem A.2. With the previous notations and choices,
+                                                     ∏
+                                                     5
+                                                       tl (z)
+                                      Y := y1 y2 =
+                                                        t (z)
+                                                     l=1 ∅
+
+  The above formulae are valids only for generic divisors. Non generic divisors D
+can easily be recognized in Mumford’s coordinates (u, v). Let z be the image of D
+by the Abel-Jacobi map. Let Θ be the set of all theta divisors in the Jacobian,
+                D ∈ Θ ⇐⇒ deg(u) ≤ 1 ⇐⇒ t∅ (z) = 0 ⇐⇒ Θ14 (z) = 0.
+                                                          [       ]
+       D ∈ Θ + (ak − (∞)) ⇐⇒ u(ak ) = 0 ⇐⇒ tk (z) = 0 ⇐⇒ Θ ηU ◦{k} (z) = 0.
+Thus we can recognize non generic divisors in theta coordinates. One particular
+case is two torsion divisors. In genus 2, only two torsion divisors have two odd theta
+functions (i.e. corresponding to t∅ (z) or tℓ (z) for ℓ ∈ {1, . . . , 5}) that are zero.
+
+A.3. From theta to Mumford. Let C be the hyperelliptic curve y 2 = f (x). Write
+ai for the roots of f with a choice of an ordering. Assume that the divisor D in
+Jac(C) \ Θ is given by the mean of theta functions of level n with n = 2 or n = 4.
+   The following formulae allow to compute u, v by using Lagrange interpolation.
+                                              2                                                 2
+                          Θ20 Θ22 Θ28 Θ10 (z)                               Θ21 Θ23 Θ29 Θ11 (z)
+ u(a1 ) = (a2 − a1 )2                           ,    u(a2 ) = (a2 − a1 )2                         .
+                          Θ24 Θ26 Θ212 Θ14 (z)2                             Θ24 Θ26 Θ212 Θ14 (z)2
+
+                      1                                 1
+           v(a1 ) =        (Y1,2 − Y1,3 ) , v(a2 ) =         (Y1,2 − Y2,3 ) .
+                   a3 − a2                           a3 − a1
+     Applying the previous theorem, we have
+
+                            √          2 2 2 2 2 2
+                                    7 Θ Θ Θ Θ Θ Θ Θ10 (z)Θ11 (z)Θ15 (z)
+               Y1,2   = c1,2 a2 − a1 0 14 24 34 8 9                           ,
+                                         Θ4 Θ6 Θ12           Θ14 (z)3
+                            √          3 2 2 3 2 2
+                                    7Θ Θ Θ Θ Θ Θ        Θ3 (z)Θ7 (z)Θ10 (z)
+               Y1,3   = c1,2 a2 − a1 0 1 5 2 4 8 5 9 15                     ,
+                                         Θ4 Θ6 Θ12           Θ14 (z)3
+                            √          2 2 3 2 3 2
+                                    7Θ Θ Θ Θ Θ Θ        Θ2 (z)Θ7 (z)Θ11 (z)
+               Y2,3   = c1,2 a2 − a1 0 1 5 3 4 8 5 9 15                     .
+                                         Θ4 Θ6 Θ12           Θ14 (z)3
+   The products of theta functions involved can be computed from the theta of
+level 4 by:
+4Θ14 (z)4        = Θ0 (2z)Θ30 − Θ1 (2z)Θ31 − Θ2 (2z)Θ32 + Θ3 (2z)Θ33 + Θ4 (2z)Θ34
+                      −Θ6 (2z)Θ36 − Θ8 (2z)Θ38 + Θ9 (2z)Θ39 − Θ12 (2z)Θ312 − Θ15 (2z)Θ315 .
+            COMPUTING (ℓ, ℓ)-ISOGENIES ON JACOBIANS OF GENUS 2 CURVES                           21
+
+
+    4Θ10 (z)2 Θ14 (z)2        = Θ0 (2z)Θ0 Θ24 + Θ4 (2z)Θ4 Θ20 − Θ2 (2z)Θ2 Θ26
+                                    −Θ6 (2z)Θ6 Θ22 − Θ8 (2z)Θ8 Θ212 − Θ12 (2z)Θ12 Θ28 ,
+    4Θ11 (z)2 Θ14 (z)2        = Θ1 (2z)Θ1 Θ24 + Θ4 (2z)Θ4 Θ21 − Θ3 (2z)Θ3 Θ26
+                                    −Θ6 (2z)Θ6 Θ23 − Θ9 (2z)Θ9 Θ212 − Θ12 (2z)Θ12 Θ29 .
+
+        4Θ10 (z)Θ11 (z)Θ14 (z)Θ15 (z) =          Θ5 (2z)Θ0 Θ1 Θ4 − Θ7 (2z)Θ2 Θ3 Θ6
+                                                      −Θ13 (2z)Θ8 Θ9 Θ12 ,
+         4Θ4 (z)Θ7 (z)Θ10 (z)Θ14 (z) = Θ5 (2z)Θ1 Θ8 Θ12 − Θ11 (2z)Θ2 Θ6 Θ15
+                                            −Θ13 (2z)Θ0 Θ4 Θ9 ,
+         4Θ2 (z)Θ7 (z)Θ11 (z)Θ14 (z) =           Θ5 (2z)Θ0 Θ9 Θ12 − Θ10 (2z)Θ3 Θ6 Θ15
+                                                      −Θ13 (2z)Θ1 Θ4 Θ8 .
+
+   From the theta functions of level 2 we can compute the Θi (z)2 and thus find
+the polynomial u. Since we have quotiented the abelian variety by {±1}, we can’t
+                                                    2     2         2
+recover v but only its square. The formulae for Y1,2  , Y1,3 and Y2,3 involve only
+squares. It remains to compute the products Y1,2 Y1,3 , Y1,2 Y2,3 and Y1,3 Y2,3 and
+thus we need the following products of theta functions:
+
+  Θ3 (z)Θ7 (z)Θ11 (z)Θ15 (z)Θ0 Θ4 Θ8 Θ12 = −Θ0 (z)2 Θ3 (z)2 Θ20 Θ23
+                         + Θ3 (z)2 Θ15 (z)2 Θ20 Θ212 + Θ0 (z)Θ1 (z)Θ2 (z)Θ3 (z)Θ0 Θ1 Θ2 Θ3 ,
+
+
+  Θ2 (z)Θ10 (z)Θ14 (z)Θ15 (z)Θ1 Θ4 Θ9 Θ12 = Θ1 (z)2 Θ2 (z)2 Θ21 Θ22
+                         + Θ2 (z)2 Θ15 (z)2 Θ21 Θ212 − Θ0 (z)Θ1 (z)Θ2 (z)Θ3 (z)Θ0 Θ1 Θ2 Θ3 ,
+
+
+  Θ2 (z)Θ3 (z)Θ10 (z)Θ11 (z)Θ0 Θ1 Θ8 Θ9 = Θ2 (z)2 Θ3 (z)2 Θ20 Θ21
+                                                     − Θ0 (z)Θ1 (z)Θ2 (z)Θ3 (z)Θ0 Θ1 Θ2 Θ3 .
+
+If we write x, y, z, t for Θ0 (z), Θ1 (z), Θ2 (z), Θ3 (z) and a, b, c, d for the corresponding
+theta constants then
+
+        2E ′ abcd xyzt     = F (x2 t2 + y 2 z 2 ) + G(x2 z 2 + y 2 t2 ) + H(x2 y 2 + z 2 t2 )
+                                     −(x4 + y 4 + z 4 + t4 )
+
+where
+            A′   =   a2 + b2 + c2 + d2 ,                B′     = a2 + b2 − c2 − d2 ,
+            C′   =   a2 − b2 + c2 − d2 ,                D′     = a2 − b2 − c2 + d2 ,
+
+                                               A′ B ′ C ′ D′
+                     E′ =                                                        ,
+                              (a2 d2 − b2 c2 )(a2 c2 − b2 d2 )(a2 b2 − c2 d2 )
+
+                          F    = (a4 − b4 − c4 + d4 )/(a2 d2 − b2 c2 ),
+                          G    = (a4 − b4 + c4 − d4 )/(a2 c2 − b2 d2 ),
+                         H     = (a4 + b4 − c4 − d4 )/(a2 b2 − c2 d2 ).
+22    ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+                                              ∑g
+A.4. From Mumford to Theta. Let D = i=1 Pi − gP∞ be a divisor in Jac(C)
+corresponding to z ∈ C2 /(ΩZ2 + Z2 ). Assume that D is given by its Mumford’s
+coordinates (u, v) (or u and v 2 if we work on the Kummer surface). As before,
+we assume here that the divisor is generic. Note that we work with projective
+coordinates so we only want the theta functions of level n up to a constant factor
+(which will be 1/Θ14 (z) for n = 2 and 1/Θ14 (z)4 for n = 4).
+   From v 2 it is possible to compute the squares of the Yi,j since the formulae
+              2
+defining Yi,j    can be made algebraic in terms of the coeﬃcient of u and v 2 . By
+evaluating u at the root of f , we obtain formulae for all the Θi (z)2 /Θ14 (z)2 with
+0 ≤ i ≤ 15. If we want the theta of level 2 we are done.
+   For level n = 4, we can invert the previous formulae and use the Frobenius
+relations. A more natural way is to use the doubling formulae [13]:
+                                    2
+                                       ∑      (        ) [      ] 2       α     2
+    4Θ [ ab ] (2z) Θ [ ab ] Θ [ 00 ] =    exp −4iπ t aβ Θ a+α
+                                                            b+β (z) Θ [ β ] (z)
+                                    α,β∈ 12 Z2 /Z2
+
+4Θ [ ab ] (2z) Θ [ a0 ] Θ [ 0b ] Θ [ 00 ]
+              ∑                (          ) [    ]      [ a+α ]          α
+      =                 exp −4iπ t aβ Θ a+α   b+β (z) Θ    β    (z) Θ [ b+β ] (z) Θ [ α
+                                                                                      β ] (z) .
+        α,β∈ 12 Z2 /Z2
+
+The first formula allows to recover the even theta functions. For the odd theta
+functions, we will use the second formula. The products on the right side can be
+expressed in terms of the constants fA and the functions Yl,m , Y and u(ai ). Since
+we need to divide by some u(ai ), we make the hypothesis that the divisor is not of
+2-torsion.
+   For instance,
+  Θ14 (2z)Θ0 Θ2 Θ12      = Θ0 (z)Θ2 (z)Θ12 (z)Θ14 (z) − Θ5 (z)Θ7 (z)Θ9 (z)Θ11 (z)
+                              +Θ4 (z)Θ6 (z)Θ8 (z)Θ10 (z) − Θ1 (z)Θ3 (z)Θ13 (z)Θ15 (z)
+                           t2,4 (z)t2,3 (z)t3,4 (z)t∅ (z) t1,5 (z)t2 (z)t4 (z)t3 (z)
+  Θ14 (2z)Θ0 Θ2 Θ12      =                                  +
+                                  f2,4 f2,3 f3,4 f∅                f1,5 f2 f4 f3
+                                 t3,5 (z)t4,5 (z)t2,5 (z)t1 (z) t1,3 (z)t1,4 (z)t1,2 (z)t5 (z)
+                              +                                +                               ,
+                                        f3,5 f4,5 f2,5 f1               f1,3 f1,4 f1,2 f5
+ Θ14 (2z)Θ0 Θ2 Θ12            Y2,4 Y2,3 Y3,4              1            Y1,5 Y           1
+                         =                                       +
+       t4∅ (z)             u(a2 )u(a3 )u(a4 ) f2,4 f2,3 f3,4 f∅     u(a1 )u(a5 ) f1,5 f2 f3 f4
+                                       Y2,5 Y3,5 Y4,5 Y             1
+                              +
+                                 u(a2 )u(a3 )u(a4 )u(a5 )2 f2,5 f3,5 f4,5 f1
+                                       Y1,2 Y1,3 Y1,4 Y             1
+                              +                                               .
+                                 u(a1 )2 u(a2 )u(a3 )u(a4 ) f1,2 f1,3 f1,4 f5
+
+   We only worked in the generic case but the formulae can be extended to degen-
+erate divisors: see for instance Gaudry [13] for level n = 2.
+
+                                          References
+ [1] A.O.L. Atkin. The number of points on an elliptic curve modulo a prime. manuscript, Chicago
+     IL, 1988.
+ [2] C. Birkenhake and H. Lange. Complex abelian varieties, volume 302 of Grundlehren der Math-
+     ematischen Wissenschaften [Fundamental Principles of Mathematical Sciences]. Springer-
+     Verlag, Berlin, second edition, 2004.
+           COMPUTING (ℓ, ℓ)-ISOGENIES ON JACOBIANS OF GENUS 2 CURVES                           23
+
+
+ [3] G. Bisson and A.V. Sutherland. Computing the endomorphism ring of an ordinary elliptic
+     curve over a finite field. Journal of Number Theory, 2009.
+ [4] D. Boneh and M. Franklin. Identity-based encryption from the Weil pairing. SIAM Journal
+     on Computing, 32(3):586–615, 2003.
+ [5] D. Boneh, B. Lynn, and H. Shacham. Short signatures from the Weil pairing. Journal of
+     Cryptology, 17(4):297–319, 2004.
+ [6] Reinier Bröker, David Gruenewald, and Kristin Lauter. Explicit cm theory for level 2-
+     structures on abelian surfaces. Algebra & Number Theory, 5(4):495–528, 2011.
+ [7] Reinier Bröker, Kristin Lauter, and Andrew Sutherland. Modular polynomials via isogeny
+     volcanoes. Mathematics of Computation, 81(278):1201–1231, 2012.
+ [8] R. Dupont. Moyenne arithmético-géométrique, suites de Borchardt et applications. PhD the-
+     sis, École polytechnique, 2006.
+ [9] N.D. Elkies. Explicit isogenies. manuscript, Boston MA, 1992.
+[10] A. Enge, P. Gaudry, and E. Thomé. An L(1/3) discrete logarithm algorithm for low degree
+     curves. J. Cryptology, 24(1):24–41, 2010.
+[11] Jean-Charles Faugère, David Lubicz, and Damien Robert. Computing modular correspon-
+     dences for abelian varieties. Journal of Algebra, 343(1):248–277, 10 2011.
+[12] M. Fouquet and F. Morain. Isogeny volcanoes and the SEA algorithm. In Algorithmic num-
+     ber theory (Sydney, 2002), volume 2369 of Lecture Notes in Comput. Sci., pages 276–291.
+     Springer, Berlin, 2002.
+[13] P. Gaudry. Fast genus 2 arithmetic based on theta functions. Journal of Mathematical Cryp-
+     tology, 1(3):243–265, 2007.
+[14] P. Gaudry. Index calculus for abelian varieties of small dimension and the elliptic curve
+     discrete logarithm problem. Journal of Symbolic Computation, 44(12):1690–1702, 2009.
+[15] V. Goyal, O. Pandey, A. Sahai, and B. Waters. Attribute-based encryption for fine-grained
+     access control of encrypted data. In Proceedings of the 13th ACM conference on Computer
+     and communications security, page 98. ACM, 2006.
+[16] Jun-ichi Igusa. Theta functions. Springer-Verlag, New York, 1972. Die Grundlehren der math-
+     ematischen Wissenschaften, Band 194.
+[17] A. Joux. A one round protocol for tripartite Diﬃe–Hellman. Journal of Cryptology, 17(4):263–
+     276, 2004.
+[18] G.R. Kempf. Linear systems on abelian varieties. American Journal of Mathematics,
+     111(1):65–94, 1989.
+[19] N. Koblitz. Elliptic curve cryptosystems. Mathematics of computation, 48(177):203–209,
+     1987.
+[20] D. Kohel. Endomorphism rings of elliptic curves over finite fields. PhD thesis, University of
+     California, 1996.
+[21] S. Koizumi. Theta relations and projective normality of abelian varieties. American Journal
+     of Mathematics, pages 865–889, 1976.
+[22] K. Lauter and T. Yang. Computing genus 2 curves from invariants on the hilbert moduli
+     space. Journal of Number Theory, 131(5):936 – 958, 2011.
+[23] D. Lubicz and Robert D. Eﬃcient pairing computation with theta functions. Algorithmic
+     Number Theory, 6197, 07 2010. 9th International Symposium, Nancy, France, ANTS-IX,
+     July 19-23, 2010, Proceedings.
+[24] David Lubicz and Damien Robert. Computing isogenies between abelian varieties. Compositio
+     Mathematica, 148(05):1483–1515, 09 2012.
+[25] A. Menezes, T. Okamoto, and S. Vanstone. Reducing elliptic curve logarithms to logarithms
+     in a finite field. In Proceedings of the twenty-third annual ACM symposium on Theory of
+     computing, page 89. ACM, 1991.
+[26] J.-F. Mestre. Construction de courbes de genre 2 à partir de leurs modules. In T. Mora and
+     C. Traverso, editors, Eﬀective methods in algebraic geometry, volume 94 of Progr. Math.,
+     pages 313–334. Birkhäuser, 1991.
+[27] D. Mumford. On the equations defining abelian varieties. I. Invent. Math., 1:287–354, 1966.
+[28] D. Mumford. On the equations defining abelian varieties. II. Invent. Math., 3:75–135, 1967.
+[29] D. Mumford. On the equations defining abelian varieties. III. Invent. Math., 3:215–244, 1967.
+[30] D. Mumford. Tata lectures on theta I, volume 28 of Progress in Mathematics. Birkhäuser
+     Boston Inc., Boston, MA, 1983. With the assistance of C. Musili, M. Nori, E. Previato and
+     M. Stillman.
+24    ROMAIN COSSET, DAMIEN ROBERT, ROMAIN COSSET, AND DAMIEN ROBERT
+
+
+[31] D. Mumford. Tata lectures on theta II, volume 43 of Progress in Mathematics. Birkhäuser
+     Boston Inc., Boston, MA, 1984. Jacobian theta functions and diﬀerential equations, With the
+     collaboration of C. Musili, M. Nori, E. Previato, M. Stillman and H. Umemura.
+[32] David Mumford. The Red Book of Varieties and Schemes., volume 1358 of Lecture Notes
+     in Mathematics. Springer, 1999. Second, expanded edition. Includes the Michigan lectures
+     (1974) on curves and their Jacobians. With contributions by Enrico Arbarello.
+[33] F. Richelot. Essai sur une méthode générale pour déterminer la valeur des intégrales ultra-
+     elliptiques, fondée sur des transformations remarquables de ces transcendantes. C. R. Acad.
+     Sci. Paris, 2:622–627, 1836.
+[34] F. Richelot. De transformatione Integralium Abelianorum primiordinis commentation. J.
+     reine angew. Math., 16:221–341, 1837.
+[35] D. Robert. Theta functions and applications in cryptography. PhD thesis, Université Henri-
+     Poincarré, Nancy 1, France, July 2010.
+[36] A. Sahai and B. Waters. Fuzzy identity-based encryption. Advances in Cryptology–
+     EUROCRYPT 2005, pages 457–473, 2005.
+[37] R. Schoof. Elliptic curves over finite fields and the computation of square roots mod p. Math-
+     ematics of computation, 44(170):483–494, 1985.
+[38] R. Schoof. Counting points on elliptic curves over finite fields. J. Théor. Nombres Bordeaux,
+     7(1):219–254, 1995.
+[39] B. Smith. Isogenies and the discrete logarithm problem in jacobians of genus 3 hyperelliptic
+     curves, 2 2009.
+[40] Andrew Sutherland. Computing hilbert class polynomials with the chinese remainder theorem.
+     Mathematics of Computation, 80(273):501–538, 2011.
+[41] P. Van Wamelen. Equations for the Jacobian of a hyperelliptic curve. AMS, 350(8):3083–3106,
+     08 1999.
+[42] E. Verheul. Self-blindable credential certificates from the Weil pairing. Advances in Cryptol-
+     ogy—ASIACRYPT 2001, pages 533–551, 2001.
+
+  LORIA, Campus Scientifique, 615 Rue du Jardin Botanique, 54506 Vandœuvre-lès-
+Nancy FRANCE
+  E-mail address: romain.cosset@crans.org
+
+  INRIA Bordeaux–Sud-Ouest, 200 avenue de la Vieille Tour, 33405 Talence Cedex
+FRANCE
+  E-mail address: damien.robert@inria.fr
+  URL: http://www.normalesup.org/~robert/
+

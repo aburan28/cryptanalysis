@@ -1,0 +1,21 @@
+{
+  "experiment_id": "LOWDEG-QUERY-LOWER-BOUND-20261222",
+  "prng": "splitmix64",
+  "master_seed": "0x4c4f574445473236",
+  "interp_null_seed": "0x4c4f574445473031",
+  "trace_curve_seed": "0x4c4f574445473032",
+  "trace_null_seed": "0x4c4f574445473033",
+  "lattice_sample_seed": "0x4c4f574445473034",
+  "lattice_null_seed": "0x4c4f574445473035",
+  "trace_trials": 30,
+  "lattice_samples": 100,
+  "degrees_rank": [1, 2, 4, 8],
+  "degrees_annihilator": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  "curves": [
+    {"label": "ord-101", "p": 101, "a": 1, "b": 46, "r": 109, "kind": "ordinary"},
+    {"label": "ord-257", "p": 257, "a": 1, "b": 7, "r": 281, "kind": "ordinary"},
+    {"label": "ord-509", "p": 509, "a": 1, "b": 17, "r": 503, "kind": "ordinary"},
+    {"label": "ord-1009", "p": 1009, "a": 1, "b": 14, "r": 1013, "kind": "ordinary"},
+    {"label": "anom-257", "p": 257, "a": 1, "b": 99, "r": 257, "kind": "anomalous"}
+  ]
+}

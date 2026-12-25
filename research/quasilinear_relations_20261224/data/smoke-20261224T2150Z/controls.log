@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/adamburan/work/wt-quasilinear-relations-20261224/suite/target/release/examples/quasilinear_relations",
+    "controls"
+  ],
+  "cpu_s": 0.0,
+  "exit_code": 0,
+  "peak_rss_kib": 23940,
+  "stderr": "",
+  "stdout": "{\"controls\":\"pass\",\"d_solv\":2}\n",
+  "timed_out": false,
+  "wall_s": 0.00419597901054658
+}
