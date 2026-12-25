@@ -1001,6 +1001,42 @@ that **expanded** implementation, not sparse, circuit-aware, or
 graded methods that avoid allocating the monomial basis.
 [pcc:unverified]
 
+A different parameter choice creates a precise **low-degree circuit
+window**. Keep `L=log p`, put `b=L^(1/3)`, `B=ceil(exp(b))`, and set
+
+`m=ceil(g*L/b + 3*g*L*log(L)/b^2)`,
+`q=(p^g/(2*binom(B,m)))^(1/m)`.
+
+Stirling's formula, with `m^2/B=o(1)`, gives
+`log q=-(7/3)*log L+O_g(1)`. Thus `0<q<1`,
+the mean kept size is `qB=exp(b-O(log L))`, and the random kept size
+`K=(1+o_p(1))*qB` satisfies `K/m^2 -> infinity` in probability.
+The same factorial-moment proof yields `lambda=1/2+o(1)` and the
+unique-witness lower bound `1/4-o(1)`. Here
+`m=g*L^(2/3)*(1+o(1))`, while `log K=Theta(L^(1/3))=o(m)`.
+Sampling, thinning, and verification remain `p^o(1)`.
+[pcc:unverified]
+
+Compute the one-direction Taylor coefficients by a balanced binary
+product tree. Introduce at most `V=O(K*m)` coefficient gate variables;
+each internal convolution equation is quadratic and has `O(m)`
+terms, and the tree depth is `O(log K)=O(b)`. This is a bounded-degree
+`p^o(1)`-size polynomial-system encoding of the exact oracle.
+If a **complete** Macaulay-style algorithm for this encoding, including
+empty instances, had solving degree `D=O(log K)=O(b)` and work
+polynomial in its monomial matrix size, then
+
+`log binom(V+D,D)=O(D*log(V+D))=O(b^2)=O(L^(2/3))=o(L)`.
+
+Its setup, solve, and the order-free relation framework would all
+fit `p^o(1)` work. No depth-to-solving-degree theorem is known here:
+depth `O(b)` alone does **not** imply degree `O(b)`. A degree
+`Theta(m)` would instead give `log binom(V+Theta(m),Theta(m))`
+of order `m*b=Theta(log p)`, recovering a positive exponent.
+The next proof obligation is a curve-specific `o(m)` degree bound or
+a circuit solver avoiding that Macaulay matrix altogether, with
+empty-instance cost included. [pcc:unverified]
+
 The affine normalization can be randomized without losing the
 representation supply. For a target class represented by a degree-`g`
 effective divisor `D`, take

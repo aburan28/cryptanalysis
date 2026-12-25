@@ -1017,6 +1017,14 @@ explicit schedule. The small final quotient does not make that
 expanded solver subexponential; a circuit-aware construction remains
 the open requirement. [pcc:unverified]
 
+An alternate supply schedule with `log B=(log p)^(1/3)` and
+`m~g*(log p)^(2/3)` still gives a constant-density unique-witness
+event. A balanced truncated-product tree has `O(Km)` quadratic gate
+variables and depth `O((log p)^(1/3))`. **If** a complete circuit
+solver, including empty instances, had solving degree at most that
+depth, its Macaulay matrix would have `p^{o(1)}` size. No such degree
+bound is proved; depth alone does not imply it. [pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A
