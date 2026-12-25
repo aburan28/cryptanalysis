@@ -1,2 +1,0 @@
-'FixedLeftCoverage.eraseDups_length_le' depends on axioms: [propext, Quot.sound]
-'FixedLeftCoverage.fixed_left_output_bound' depends on axioms: [propext, Quot.sound]
