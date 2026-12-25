@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1954Z-prime-hgj-bcj-representation",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,194 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.365689,
+      "latest": 0.365689,
+      "latest_derived": {},
+      "metric": "p1_bcj_slope",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 0.365689
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.38021,
+      "latest": 0.38021,
+      "latest_derived": {},
+      "metric": "p1_hgj_slope",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 0.38021
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.514042,
+      "latest": 0.514042,
+      "latest_derived": {},
+      "metric": "p1_mitm_slope",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 0.514042
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.739283,
+      "latest": 1.739283,
+      "latest_derived": {},
+      "metric": "p2_prime_max_abs_z_curve",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 24,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 1.739283
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.998991,
+      "latest": 0.998991,
+      "latest_derived": {},
+      "metric": "p2_prime_r_times_survival",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 0.998991
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.8767,
+      "latest": 1.8767,
+      "latest_derived": {
+        "value_over_reference": 0.140059
+      },
+      "metric": "p2_rho_22b_s",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.140059
+          },
+          "n": 8,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": 13.3994,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 1.8767
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "S"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "p2_smooth_survival",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 32768,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 9.977,
+      "latest": 9.977,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "21a26dcdbe7a",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1954Z-prime-hgj-bcj-representation",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53D HGJ & BCJ representation splitting: Z/2^b Z pos control 64/64 verified (HGJ 0.3802, BCJ 0.3657 vs MITM 0.5140); smooth-cofactor 32768/32768 (100.0%) vs 24 prime-order curves 1/R cancellation (R*p=0.9990, max|Z|=1.74); 96/96 E2E ECDLP non-hom HGJ 0.5126 & BCJ 0.6183 lose to W=16 rho 0.5117; 67 Lean 4 theorems (0 sorry)",
+          "value": 9.977
+        }
+      ],
+      "problem": "ecdlp:prime-hgj-bcj-representation",
       "unit": "wall_s"
     },
     {
