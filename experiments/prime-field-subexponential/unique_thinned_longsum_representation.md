@@ -1017,11 +1017,15 @@ unique-witness lower bound `1/4-o(1)`. Here
 Sampling, thinning, and verification remain `p^o(1)`.
 [pcc:unverified]
 
-Compute the one-direction Taylor coefficients by a balanced binary
-product tree. Introduce at most `V=O(K*m)` coefficient gate variables;
+Compute the Taylor coefficients for `R=n+2=O(m)` accepted
+transversal directions by balanced binary product trees. Introduce
+at most `V=O(R*K*m)=O(K*m^2)` coefficient gate variables;
 each internal convolution equation is quadratic and has `O(m)`
-terms, and the tree depth is `O(log K)=O(b)`. This is a bounded-degree
-`p^o(1)`-size polynomial-system encoding of the exact oracle.
+terms, and each tree has depth `O(log K)=O(b)`. All the trees retain
+the exact geometric zero set, while their regular roots are reduced
+with high probability under the rank calculation above. This is a
+bounded-degree `p^o(1)`-size polynomial-system encoding of the exact
+oracle.
 If a **complete** Macaulay-style algorithm for this encoding, including
 empty instances, had solving degree `D=O(log K)=O(b)` and work
 polynomial in its monomial matrix size, then

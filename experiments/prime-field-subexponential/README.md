@@ -1019,8 +1019,9 @@ the open requirement. [pcc:unverified]
 
 An alternate supply schedule with `log B=(log p)^(1/3)` and
 `m~g*(log p)^(2/3)` still gives a constant-density unique-witness
-event. A balanced truncated-product tree has `O(Km)` quadratic gate
-variables and depth `O((log p)^(1/3))`. **If** a complete circuit
+event. Using `m-g+2` transversal balanced product trees gives
+`O(Km^2)` quadratic gate variables, reduced regular roots with high
+probability, and depth `O((log p)^(1/3))`. **If** a complete circuit
 solver, including empty instances, had solving degree at most that
 depth, its Macaulay matrix would have `p^{o(1)}` size. No such degree
 bound is proved; depth alone does not imply it. [pcc:unverified]
