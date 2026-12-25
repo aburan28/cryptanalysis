@@ -294,10 +294,15 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
                     let end = (i + 64).min(n);
                     self.x_tests += (end - i) as u64;
                     counters.lookups += (end - i) as u64;
-                    let below = self.sums_x[i..end]
-                        .iter()
-                        .filter(|&&x| x < abscissa_bound)
-                        .count();
+                    // Increment 21: the bound count vectorises eight
+                    // lanes at a time (the SoA path guarantees runtime
+                    // AVX-512); the scalar chunk loop the compiler would
+                    // not vectorise is gone.
+                    let below =
+                        crate::cryptanalysis::koblitz_fast::count_below_bound(
+                            &self.sums_x[i..end],
+                            abscissa_bound,
+                        );
                     if below > 0 {
                         for (offset, &x) in self.sums_x[i..end].iter().enumerate() {
                             if x >= abscissa_bound || !fb.x_index.contains_key(&x) {
