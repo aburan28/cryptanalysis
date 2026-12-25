@@ -1,0 +1,115 @@
+{
+  "branch": "research/prime-l7-volcano-router-20261221",
+  "closed_utc": "2026-12-21T18:14:22+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_l7_volcano_router_20261221/native/target/release/l7-volcano-router",
+        "--seeds",
+        "research/prime_field_l7_volcano_router_20261221/SEEDS.json",
+        "--out",
+        "research/prime_field_l7_volcano_router_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T18:08:59+00:00",
+      "wall_s": 0.535
+    }
+  ],
+  "commit": "370a1e75448642ea664570ed7dfd97e925a4de47",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T18:08:59+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1808Z-prime-l7-volcano-router",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 5,
+      "name": "max_depth_ratio_across_classes",
+      "note": "Max over min per-vertex mean m=3 Semaev target-descent tree depth across 5 ordinary {2,3,5,7} isogeny volcanoes (35 curves, 20 targets/vertex); 0/5 classes reach >= 2.0x [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.125,
+        1.444444
+      ],
+      "unit": "ratio",
+      "value": 1.444444
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 100,
+      "name": "pooled_unrouted_v0_fp_ops",
+      "note": "Summed charged F_p ops (mul=1, sqr=1, inv=12) for unrouted blind m=3 Semaev target descent on challenge floor vertex v_0 across 100 class-target pairs (A/A replicate 4872514, drift 1.29%) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4936165.0
+    },
+    {
+      "baseline": 4936165.0,
+      "better": "lower",
+      "n": 100,
+      "name": "pooled_crater_routed_fp_ops",
+      "note": "Summed charged F_p ops for Dijkstra shortest priced Velu/Kohel crater routing (f=1) plus blind m=3 Semaev target descent across 100 class-target pairs (-133799 ppm vs unrouted v_0) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 5596621.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 5,
+      "name": "planted_volcano_min_speedup",
+      "note": "Positive control planted_weighted_volcano (tau(v)=20000*f(v)) unrouted/routed cost speedup across all 5 classes (0 hop error on 5/5 classes) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        4.982809,
+        8.950771
+      ],
+      "unit": "ratio",
+      "value": 4.982809
+    }
+  ],
+  "problem": "prime_l7_volcano_router",
+  "raw": [
+    {
+      "bytes": 43729,
+      "path": "research/prime_field_l7_volcano_router_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e1/e17e437fbce9835abbbdd14436ea0d79c21ea0c5d17448028e54034fb3f94222",
+      "sha256": "e17e437fbce9835abbbdd14436ea0d79c21ea0c5d17448028e54034fb3f94222",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_l7_volcano_router_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_l7_volcano_router_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-l7-volcano-router",
+  "status": "measured",
+  "summary": "Executed L7-VOLCANO-ROUTER-20261221 across 5 ordinary F_p-isogeny classes (p in [67979, 280603], 35 curves, 147 directed {2,3,5,7} Velu/Kohel edges incl. prime-order 3/5/7-volcanoes, j=0, j=1728). Falsifier did not fire: per-vertex mean m=3 Semaev target-descent tree depth ratio stayed in [1.125, 1.444] (< 2.0x on 5/5 classes), 1400/1400 blind DLP recoveries succeeded (0 failures), crater routing changed pooled F_p ops by -133799 ppm (A/A drift 12894 ppm), planted_weighted_volcano positive control hit 4.98x..8.95x speedup (0 edge error on 5/5 classes), core Lean 4 VolcanoRouting.lean built with 0 sorry, and Otto audit --reverify exited 0 [pcc:unverified].",
+  "validation": null
+}

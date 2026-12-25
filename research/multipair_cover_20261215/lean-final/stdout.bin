@@ -1,0 +1,15 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'MultiPair.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiPair.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiPair.mem_grid' depends on axioms: [propext, Quot.sound]
+'MultiPair.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiPair.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiPair.sumRows' depends on axioms: [propext, Quot.sound]
+'MultiPair.count' depends on axioms: [propext, Quot.sound]
+'MultiPair.unique' depends on axioms: [propext, Quot.sound]
+'MultiPair.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiPair.valid' depends on axioms: [propext]
+'MultiPair.dispersed' depends on axioms: [propext]
+'MultiPair.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MultiPair with --fresh
+Multi-pair cover bounds verified

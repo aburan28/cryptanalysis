@@ -1,0 +1,38 @@
+{
+  "1": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl Ed25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl Ed25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256"
+  ],
+  "2": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-224"
+  ],
+  "3": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-384"
+  ],
+  "4": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-521"
+  ],
+  "5": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl X25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl X25519"
+  ],
+  "6": [
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256"
+  ],
+  "7": [
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256"
+  ],
+  "8": [
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256"
+  ]
+}

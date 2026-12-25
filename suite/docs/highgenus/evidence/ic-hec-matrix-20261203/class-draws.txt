@@ -1,0 +1,8 @@
+# target/release/examples/hec_class_draws 3 4 2 2 0 2 2 2 2 2 2 1 1 0 0 1 1 0 2 1 1 0 2 1
+# built from 430d91943, 2026-12-03T21:17Z, shared 4-core container with the matrix running; single run [pcc:unverified]
+y^4 = F(x), deg F = 21, over F_3: genus 30
+places of degree <= 2: drawn classes of degree 2 and 2; chain degrees [2, 2, 4, 2, 2, 4, 2, 2, 4, 2, 2, 4]
+  178.8 us per addition on the chain
+places of degree <= 6: drawn classes of degree 25 and 28; chain degrees [25, 28, 30, 30, 30, 27, 29, 28, 30, 29, 30, 29]
+  6927.8 us per addition on the chain
+walk steps: 4023.7 us per addition, mean degree 29.2
