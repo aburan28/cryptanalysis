@@ -178,6 +178,15 @@ as `Q = kP` on the exact curve.
   yield and independent rank were zero. This indicates more bounded SAT
   exploration, not an index-calculus relation oracle or a matched speedup;
   solver time remains the observed bottleneck. [pcc:unverified]
+- **Unary rational-lift pruning on dual endpoints:** Exact singleton seed
+  guards blocked unliftable first and middle sources in capped controls while
+  preserving a constructed six-point group and signed-row witness. On eight
+  prospectively frozen coordinate-only [ordinary branches](../suite/docs/ic/runs/ecc2k130-dual-unary-20261225/RESULT.md),
+  each query logged unary blocks and a finite first pair, then timed out at
+  60 seconds without a solver verdict or model. Verified yield and new rank
+  remained zero. The repeated early source-support behavior and absence of
+  a model leave a joint decomposition-search obstruction, not a proved
+  coverage obstruction or an asymptotic result. [pcc:unverified]
 - **Karatsuba product resource gate:** An optional exact GF(2^131) Boolean
   product uses 2,699 coefficient ANDs instead of 17,161, and passed four
   true-product SAT / flipped-output UNSAT pairs. The standalone gadget
