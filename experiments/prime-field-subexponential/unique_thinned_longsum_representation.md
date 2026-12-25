@@ -1248,9 +1248,11 @@ group uncertainty inequality gives
 `#A=O_g(p^(g-1))` and `N=p^(g+o(1))`, so every exact separated
 factorization of this full difference kernel has rank
 `Omega_g(p)`. This excludes a `p^o(1)`-rank **global** theta
-lookup table. It does not bound an `H` by `H` submatrix on sampled
-Wagner lists, an approximate kernel, or a target-conditioned
-pair-selection algorithm. [pcc:unverified]
+lookup table. For two independent uniform lists of length
+`H=p^o(1)`, expected theta-difference hits are also only
+`H^2*#A/N=p^(-1+o(1))`; Markov makes the list matrix zero with
+high probability. These screens do not bound correlated
+target-conditioned lists or approximate kernels. [pcc:unverified]
 
 There is an exact **matroid rank formulation** of the regular
 target-conditioned section search. Let `D` be the degree-`g` target
