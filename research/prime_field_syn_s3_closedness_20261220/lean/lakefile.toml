@@ -1,0 +1,7 @@
+name = "nowrapClosed"
+version = "0.1.0"
+defaultTargets = ["NowrapClosed"]
+
+# Core Lean 4 only (no [[require]]).
+[[lean_lib]]
+name = "NowrapClosed"

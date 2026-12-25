@@ -1,0 +1,6 @@
+[package]
+name = "zs3-tuple-pruning"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]

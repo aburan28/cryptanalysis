@@ -1,0 +1,60 @@
+{
+  "experiment_id": "IDEAS-CORPUS-TRANSFORMS-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_leads": [
+    "LEAD-EXO-ideas-corpus-algebraic-transforms"
+  ],
+  "corpus_hypotheses": [
+    "ECDLP-IDEA-050",
+    "ECDLP-IDEA-006",
+    "ECDLP-IDEA-059",
+    "ECDLP-IDEA-434"
+  ],
+  "master_seed_hex": "0x1DEA050006059434",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "streams": ["A", "A_prime"],
+  "panel_a_idea_050": {
+    "bit_rungs": [11, 12, 13, 14, 15, 16, 17, 18],
+    "curves_per_rung_per_stream": 6,
+    "total_curves": 96,
+    "exhaustive_gl2_search_primes": [3, 5],
+    "factor_base_exponent_beta": 0.333333
+  },
+  "panel_b_idea_006": {
+    "bit_rungs": [10, 11, 12, 13, 14, 15, 16],
+    "curves_per_rung_per_stream": 8,
+    "total_curves": 112,
+    "withheld_validation_samples": 32,
+    "hankel_window_cap": 64,
+    "planted_lrs_order": 4,
+    "falsification_slope_lower95_gate": 0.25
+  },
+  "panel_c_idea_059": {
+    "bit_rungs": [11, 12, 13, 14, 15, 16],
+    "curves_per_rung_per_stream": 8,
+    "total_curves": 96,
+    "arities": [3, 4],
+    "de_jonquieres_shift_c": 2,
+    "bkk_positive_control_expected_mv_ratio": 0.5
+  },
+  "panel_d_idea_434": {
+    "bit_rungs": [12, 14, 16, 18],
+    "classes_per_rung_per_stream": 2,
+    "total_isogeny_classes": 16,
+    "min_class_curves": 4,
+    "velu_primes": [2, 3, 5, 7],
+    "semaev_arity_m": 3,
+    "rho_walk_branches_w": 16
+  },
+  "domains": {
+    "panel_a_stream_a": "0x050A202612230001",
+    "panel_a_stream_a_prime": "0x050B202612230002",
+    "panel_b_stream_a": "0x006A202612230003",
+    "panel_b_stream_a_prime": "0x006B202612230004",
+    "panel_c_stream_a": "0x059A202612230005",
+    "panel_c_stream_a_prime": "0x059B202612230006",
+    "panel_d_stream_a": "0x434A202612230007",
+    "panel_d_stream_a_prime": "0x434B202612230008"
+  },
+  "falsifier": "All four representation/sequence sub-rho hypotheses (ECDLP-IDEA-050, ECDLP-IDEA-006, ECDLP-IDEA-059, ECDLP-IDEA-434) are falsified on their preregistered toy preflight gates iff: (A) 100% of 96 ordinary curves (11..18b) violate the GL_2(F_p)^4 spinor-matchgate orbit while planted planar matchgates pass at 100%; (B) normalized rank-2 elliptic-net ratio sequences across 112 prime-order curves (10..16b) exhibit minimal annihilator order slope rho_lower95 >= 0.25 (predicted ~1.00) while planted r*=4 LRS recovers 100% of shifts in O(1); (C) 100% of 96 curves (11..16b) preserve open-torus witnesses under Cremona saturation with MV_sat / MV_orig >= 1.000 on S_3 and S_4 while BKK positive control drops MV by 0.50x; and (D) across 16 ordinary isogeny classes (12..18b, |C_t|>=4), intra-class m=3 yield spread decays with p (slope <= 0.05 -> H0 monodromy invariance) and cold Velu-enum + best-curve Pure-IC is dominated by both single-curve Pure-IC and W=16 Pollard rho with 100% verified [k]G==Q solves."
+}

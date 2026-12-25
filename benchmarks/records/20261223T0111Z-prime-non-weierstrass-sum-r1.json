@@ -1,0 +1,167 @@
+{
+  "branch": "research/prime-non-weierstrass-sum-20261222",
+  "closed_utc": "2026-12-23T01:14:27+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_non_weierstrass_summation_20261222/native/target/release/non_weierstrass_summation",
+        "--out",
+        "research/prime_field_non_weierstrass_summation_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T01:11:29+00:00",
+      "wall_s": 20.732
+    }
+  ],
+  "commit": "2077a8bfada5a83d186f5896261d9cec68d38e99",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T01:11:16+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0111Z-prime-non-weierstrass-sum-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "edwards_m5_ic_p22_stream_a_median_ops30",
+      "note": "edwards_m5_ic 22-bit Stream A median cold ops30 [pcc:unverified]",
+      "reference": 23989.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 1876759.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "montgomery_m5_ic_p22_stream_a_median_ops30",
+      "note": "montgomery_m5_ic 22-bit Stream A median cold ops30 [pcc:unverified]",
+      "reference": 23989.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 1711831.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "weierstrass_m5_ic_p22_stream_a_median_ops30",
+      "note": "weierstrass_m5_ic 22-bit Stream A median cold ops30 [pcc:unverified]",
+      "reference": 23989.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 1411991.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "edwards_coppersmith_s3_p22_stream_a_median_ops30",
+      "note": "edwards_coppersmith_s3 22-bit Stream A median cold ops30 [pcc:unverified]",
+      "reference": 23989.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "fmul",
+      "value": 134095877.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "rho_p22_stream_a_median_ops30",
+      "note": "cyclefree_pollard_rho 22-bit Stream A median cold ops30 [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 23989.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "edwards_m5_ic_p22_stream_a_median_wall_s",
+      "note": "edwards_m5_ic 22-bit Stream A median cold wall_s [pcc:unverified]",
+      "reference": 0.000347,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.00592
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "rho_p22_stream_a_median_wall_s",
+      "note": "cyclefree_pollard_rho 22-bit Stream A median cold wall_s [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.000347
+    },
+    {
+      "baseline": 0.120714,
+      "better": "higher",
+      "n": 256,
+      "name": "sa19_edwards_y_beta_star",
+      "note": "SA-19 p62 form-lattice 50%-crossing reach beta* Edwards y (w=8) vs Weierstrass x (w=9) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.129286
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 320,
+      "name": "blind_dlp_verification_rate",
+      "note": "Exact [x]G==Q verification rate across E_Ed, E_Mont, and E_W over 320 blind solves [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    }
+  ],
+  "problem": "ic:non-weierstrass-summation",
+  "raw": [
+    {
+      "bytes": 40197,
+      "path": "research/prime_field_non_weierstrass_summation_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/13/1315e07461fae309b8d5350032ce121af982bbcd31cb42558a4a849b16658a4d",
+      "sha256": "1315e07461fae309b8d5350032ce121af982bbcd31cb42558a4a849b16658a4d",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_non_weierstrass_summation_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_non_weierstrass_summation_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-non-weierstrass-sum-r1",
+  "status": "measured",
+  "summary": "NON-WEIERSTRASS-SUMMATION-MODELS-20261222 falsifier REFUTED: 7-row S_3 census verifies Edwards y w=8 (9 monoms, p62 reach 0.1293) vs Weierstrass/Montgomery w=9 (0.1207/0.1229), Jacobi u w=18, Jacobi v w=110, Hesse u w=126; all multidegrees >= (2,2,2), all small-root reaches < 0.50, 320/320 blind solves verified [x]G==Q across E_Ed/E_Mont/E_W, and all IC/Coppersmith arms lose to cyclefree_pollard_rho by >=58.9x ops30 and >=17.0x wall at 22 bits. Lean 4: 29 theorems, 0 sorry [pcc:unverified].",
+  "validation": null
+}

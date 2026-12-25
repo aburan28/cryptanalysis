@@ -1,0 +1,1 @@
+{"curve":"p65537","walk":"plain_dp_rho","w":64,"seed":27,"matched":true,"steps":745,"muls":3758,"sqrs":745,"invs":12,"cost_w10":4623,"cost_w30":4863,"escapes":0,"fallbacks":0}
