@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Test adaptive quadratic preimage-tree factor bases for explicit ordinary prime-field six-summand decomposition, including cold split cost, natural relation yield, exact Fp ledger and rho controls (Codex, started 2026-12-22, branch codex/prime-m6-quadratic-tree-20261222, PR #3325) [pcc:unverified]
 - [x] Screen fixed-triple bivariate S6 resultants for natural six-summand point decomposition, including output degree, root recovery, field costs, exact per-trial yield and independent replay (Codex, started 2026-12-22, branch codex/prime-m6-bivar-resultant-20261222, PR #3324) [pcc:unverified]
 - [x] Screen iterated resultant norms for six-summand point decomposition: explicit symmetric-power factor visiting has a conditional Omega(N^6/p_rel) cold N-row floor; corrected repeated-abscissa resultants, exact natural support and independent Sage/affine replay are recorded, with no candidate DLP solve (Codex, started and completed 2026-12-22, branch codex/prime-m6-resultant-norm-20261222, PR #3323) [pcc:unverified]
 - [x] Screen dual-line collinearity for cold ordinary prime-field six-summand relations: explicit per-third-pair route is a scoped negative; 19/128 toy relation hits matched direct 3+3 at 14.74-48.56 times its cold Fp cost (Codex, started 2026-12-22, branch codex/prime-m6-dual-line-20261222, PR #3315, Conductor T-14122/T-14123). [pcc:unverified]
