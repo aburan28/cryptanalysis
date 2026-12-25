@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T2352Z-prime-glv-loop-orbit-rho-ic",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -11936,6 +11936,125 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "lower",
+      "first": 1.2489,
+      "latest": 1.2489,
+      "latest_derived": {},
+      "metric": "am3_pure_add_diff_max",
+      "points": [
+        {
+          "commit": "7978514de890",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2352Z-prime-glv-loop-orbit-rho-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56D closes LEAD-STR-glv-gls-isogeny-loop-scalar-mult revisit_when: 56/56 units in {2,3,4,6}, 48/48 non-units > sqrt(N) (slope +0.4626), GLV-2 positive control 1.66x M+S / 1.35x wall (49152/49152 parity), incremental 1-add dominates fresh GLV-2 IC by 15.9x..25.3x M+S (432/432 verified cold solves), a=-3 gives 0.00% pure-add step saving, 53 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 1.2489
+        }
+      ],
+      "problem": "prime_ecdlp",
+      "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 1.6626,
+      "latest": 1.6626,
+      "latest_derived": {},
+      "metric": "glv2_pos_control_ms_speedup",
+      "points": [
+        {
+          "commit": "7978514de890",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2352Z-prime-glv-loop-orbit-rho-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56D closes LEAD-STR-glv-gls-isogeny-loop-scalar-mult revisit_when: 56/56 units in {2,3,4,6}, 48/48 non-units > sqrt(N) (slope +0.4626), GLV-2 positive control 1.66x M+S / 1.35x wall (49152/49152 parity), incremental 1-add dominates fresh GLV-2 IC by 15.9x..25.3x M+S (432/432 verified cold solves), a=-3 gives 0.00% pure-add step saving, 53 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 1.6626
+        }
+      ],
+      "problem": "prime_ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 25.2713,
+      "latest": 25.2713,
+      "latest_derived": {},
+      "metric": "ic_inc_vs_glv2_ms_20b",
+      "points": [
+        {
+          "commit": "7978514de890",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2352Z-prime-glv-loop-orbit-rho-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56D closes LEAD-STR-glv-gls-isogeny-loop-scalar-mult revisit_when: 56/56 units in {2,3,4,6}, 48/48 non-units > sqrt(N) (slope +0.4626), GLV-2 positive control 1.66x M+S / 1.35x wall (49152/49152 parity), incremental 1-add dominates fresh GLV-2 IC by 15.9x..25.3x M+S (432/432 verified cold solves), a=-3 gives 0.00% pure-add step saving, 53 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 25.2713
+        }
+      ],
+      "problem": "prime_ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 18.1238,
+      "latest": 18.1238,
+      "latest_derived": {},
+      "metric": "nonunit_ord_ratio_min",
+      "points": [
+        {
+          "commit": "7978514de890",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2352Z-prime-glv-loop-orbit-rho-ic",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56D closes LEAD-STR-glv-gls-isogeny-loop-scalar-mult revisit_when: 56/56 units in {2,3,4,6}, 48/48 non-units > sqrt(N) (slope +0.4626), GLV-2 positive control 1.66x M+S / 1.35x wall (49152/49152 parity), incremental 1-add dominates fresh GLV-2 IC by 15.9x..25.3x M+S (432/432 verified cold solves), a=-3 gives 0.00% pure-add step saving, 53 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 18.1238
+        }
+      ],
+      "problem": "prime_ecdlp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.996,
+      "latest": 1.996,
+      "latest_derived": {
+        "value_over_reference": 0.149569
+      },
+      "metric": "rho_w16_20b",
+      "points": [
+        {
+          "commit": "7978514de890",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.149569
+          },
+          "n": null,
+          "record": "20261225T2352Z-prime-glv-loop-orbit-rho-ic",
+          "reference": 13.345,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 56D closes LEAD-STR-glv-gls-isogeny-loop-scalar-mult revisit_when: 56/56 units in {2,3,4,6}, 48/48 non-units > sqrt(N) (slope +0.4626), GLV-2 positive control 1.66x M+S / 1.35x wall (49152/49152 parity), incremental 1-add dominates fresh GLV-2 IC by 15.9x..25.3x M+S (432/432 verified cold solves), a=-3 gives 0.00% pure-add step saving, 53 Lean 4 theorems (0 sorry) [pcc:unverified]",
+          "value": 1.996
+        }
+      ],
+      "problem": "prime_ecdlp",
+      "unit": "S"
     },
     {
       "better": "neutral",
