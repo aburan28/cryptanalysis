@@ -1,0 +1,6 @@
+name = "binSemaevMergeTreeDp"
+version = "0.1.0"
+defaultTargets = ["BinSemaevMergeTreeDp"]
+
+[[lean_lib]]
+name = "BinSemaevMergeTreeDp"
