@@ -16,7 +16,7 @@ def stream(domain, p):
 
 
 def factordb(n):
-    raw = subprocess.check_output(['curl', '-fsS', '--max-time', '15',
+    raw = subprocess.check_output(['/usr/bin/curl', '-fsS', '--max-time', '15',
                                    f'https://factordb.com/api?query={n}'])
     d = json.loads(raw)
     if int(d['id']) != n:
