@@ -1,0 +1,453 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "pdp-rep0-m2-interval.json": {
+   "sha256": "1cefa45a5b84a8581415318bdea3a33f647d5a78dbf76add43f76663713ed612",
+   "bytes": 1865
+  },
+  "pdp-rep0-m2-interval.txt": {
+   "sha256": "1cefa45a5b84a8581415318bdea3a33f647d5a78dbf76add43f76663713ed612",
+   "bytes": 1865
+  },
+  "pdp-rep0-m2-torus-direct.json": {
+   "sha256": "95007e0c1e47c42b69e5800ccc07e01a11910dbeeceafb949c95c95343b7279b",
+   "bytes": 1909
+  },
+  "pdp-rep0-m2-torus-direct.txt": {
+   "sha256": "95007e0c1e47c42b69e5800ccc07e01a11910dbeeceafb949c95c95343b7279b",
+   "bytes": 1909
+  },
+  "pdp-rep0-m2-torus.json": {
+   "sha256": "aecffa8ab6f00879a1560cd9afe93abcbabf4970464ec57a88b2a621dab85d42",
+   "bytes": 1941
+  },
+  "pdp-rep0-m2-torus.txt": {
+   "sha256": "aecffa8ab6f00879a1560cd9afe93abcbabf4970464ec57a88b2a621dab85d42",
+   "bytes": 1941
+  },
+  "pdp-rep0-m3-interval.json": {
+   "sha256": "3772a266bb6dac5bac7a697582ea8088ee68ccf6c171287e3f4b72855da1beb5",
+   "bytes": 2001
+  },
+  "pdp-rep0-m3-interval.txt": {
+   "sha256": "3772a266bb6dac5bac7a697582ea8088ee68ccf6c171287e3f4b72855da1beb5",
+   "bytes": 2001
+  },
+  "pdp-rep0-m3-torus-direct.json": {
+   "sha256": "f6805d76022f838e39d3d6d7c6bb77451a1223fee4ef7cdb92c6aee8cd84c50e",
+   "bytes": 2042
+  },
+  "pdp-rep0-m3-torus-direct.txt": {
+   "sha256": "f6805d76022f838e39d3d6d7c6bb77451a1223fee4ef7cdb92c6aee8cd84c50e",
+   "bytes": 2042
+  },
+  "pdp-rep0-m3-torus.json": {
+   "sha256": "84101ff7ea23ee653cc511a7d8aecdc4d441ae81a62d2fec6d21e4ab20cc4d07",
+   "bytes": 2074
+  },
+  "pdp-rep0-m3-torus.txt": {
+   "sha256": "84101ff7ea23ee653cc511a7d8aecdc4d441ae81a62d2fec6d21e4ab20cc4d07",
+   "bytes": 2074
+  },
+  "pdp-rep0-m4-interval.json": {
+   "sha256": "1b98f8d71796101859130b60b4bcc126859d12788ba01a9fe1887958bcd61935",
+   "bytes": 2057
+  },
+  "pdp-rep0-m4-interval.txt": {
+   "sha256": "1b98f8d71796101859130b60b4bcc126859d12788ba01a9fe1887958bcd61935",
+   "bytes": 2057
+  },
+  "pdp-rep0-m4-torus-direct.json": {
+   "sha256": "e11111bae3336264fc690020d084bfb93eb0113a0f8f7253cbb676af3df6eeed",
+   "bytes": 2100
+  },
+  "pdp-rep0-m4-torus-direct.txt": {
+   "sha256": "e11111bae3336264fc690020d084bfb93eb0113a0f8f7253cbb676af3df6eeed",
+   "bytes": 2100
+  },
+  "pdp-rep0-m4-torus.json": {
+   "sha256": "6e93da087fb680d7b3c76432921d457a3ca07535c82a43681c633215c4491f71",
+   "bytes": 2132
+  },
+  "pdp-rep0-m4-torus.txt": {
+   "sha256": "6e93da087fb680d7b3c76432921d457a3ca07535c82a43681c633215c4491f71",
+   "bytes": 2132
+  },
+  "pdp-rep1-m2-interval.json": {
+   "sha256": "1cefa45a5b84a8581415318bdea3a33f647d5a78dbf76add43f76663713ed612",
+   "bytes": 1865
+  },
+  "pdp-rep1-m2-interval.txt": {
+   "sha256": "1cefa45a5b84a8581415318bdea3a33f647d5a78dbf76add43f76663713ed612",
+   "bytes": 1865
+  },
+  "pdp-rep1-m2-torus-direct.json": {
+   "sha256": "95007e0c1e47c42b69e5800ccc07e01a11910dbeeceafb949c95c95343b7279b",
+   "bytes": 1909
+  },
+  "pdp-rep1-m2-torus-direct.txt": {
+   "sha256": "95007e0c1e47c42b69e5800ccc07e01a11910dbeeceafb949c95c95343b7279b",
+   "bytes": 1909
+  },
+  "pdp-rep1-m2-torus.json": {
+   "sha256": "aecffa8ab6f00879a1560cd9afe93abcbabf4970464ec57a88b2a621dab85d42",
+   "bytes": 1941
+  },
+  "pdp-rep1-m2-torus.txt": {
+   "sha256": "aecffa8ab6f00879a1560cd9afe93abcbabf4970464ec57a88b2a621dab85d42",
+   "bytes": 1941
+  },
+  "pdp-rep1-m3-interval.json": {
+   "sha256": "3772a266bb6dac5bac7a697582ea8088ee68ccf6c171287e3f4b72855da1beb5",
+   "bytes": 2001
+  },
+  "pdp-rep1-m3-interval.txt": {
+   "sha256": "3772a266bb6dac5bac7a697582ea8088ee68ccf6c171287e3f4b72855da1beb5",
+   "bytes": 2001
+  },
+  "pdp-rep1-m3-torus-direct.json": {
+   "sha256": "f6805d76022f838e39d3d6d7c6bb77451a1223fee4ef7cdb92c6aee8cd84c50e",
+   "bytes": 2042
+  },
+  "pdp-rep1-m3-torus-direct.txt": {
+   "sha256": "f6805d76022f838e39d3d6d7c6bb77451a1223fee4ef7cdb92c6aee8cd84c50e",
+   "bytes": 2042
+  },
+  "pdp-rep1-m3-torus.json": {
+   "sha256": "84101ff7ea23ee653cc511a7d8aecdc4d441ae81a62d2fec6d21e4ab20cc4d07",
+   "bytes": 2074
+  },
+  "pdp-rep1-m3-torus.txt": {
+   "sha256": "84101ff7ea23ee653cc511a7d8aecdc4d441ae81a62d2fec6d21e4ab20cc4d07",
+   "bytes": 2074
+  },
+  "pdp-rep1-m4-interval.json": {
+   "sha256": "1b98f8d71796101859130b60b4bcc126859d12788ba01a9fe1887958bcd61935",
+   "bytes": 2057
+  },
+  "pdp-rep1-m4-interval.txt": {
+   "sha256": "1b98f8d71796101859130b60b4bcc126859d12788ba01a9fe1887958bcd61935",
+   "bytes": 2057
+  },
+  "pdp-rep1-m4-torus-direct.json": {
+   "sha256": "e11111bae3336264fc690020d084bfb93eb0113a0f8f7253cbb676af3df6eeed",
+   "bytes": 2100
+  },
+  "pdp-rep1-m4-torus-direct.txt": {
+   "sha256": "e11111bae3336264fc690020d084bfb93eb0113a0f8f7253cbb676af3df6eeed",
+   "bytes": 2100
+  },
+  "pdp-rep1-m4-torus.json": {
+   "sha256": "6e93da087fb680d7b3c76432921d457a3ca07535c82a43681c633215c4491f71",
+   "bytes": 2132
+  },
+  "pdp-rep1-m4-torus.txt": {
+   "sha256": "6e93da087fb680d7b3c76432921d457a3ca07535c82a43681c633215c4491f71",
+   "bytes": 2132
+  },
+  "rho-rep0-m2-interval.json": {
+   "sha256": "ee15582b9f2a04aefa537adbfbca0b2a7cf361dd434a34041744680270561629",
+   "bytes": 3801
+  },
+  "rho-rep0-m2-interval.txt": {
+   "sha256": "ee15582b9f2a04aefa537adbfbca0b2a7cf361dd434a34041744680270561629",
+   "bytes": 3801
+  },
+  "rho-rep1-m2-interval.json": {
+   "sha256": "f2f33749df3121d5c20e02d0ae135d2333de910e5bba6b078903be24c26ae440",
+   "bytes": 3799
+  },
+  "rho-rep1-m2-interval.txt": {
+   "sha256": "f2f33749df3121d5c20e02d0ae135d2333de910e5bba6b078903be24c26ae440",
+   "bytes": 3799
+  },
+  "solve-rep0-m2-interval.json": {
+   "sha256": "b80cf060174f02e3439291a8841c57796c374b0e7198dc6be4e91597edf974f3",
+   "bytes": 3795
+  },
+  "solve-rep0-m2-interval.txt": {
+   "sha256": "b80cf060174f02e3439291a8841c57796c374b0e7198dc6be4e91597edf974f3",
+   "bytes": 3795
+  },
+  "solve-rep0-m2-torus-direct.json": {
+   "sha256": "8205a75731ffd35f2470158ad2b4691ed756706de4473c68ce98af20fa4de2d0",
+   "bytes": 3839
+  },
+  "solve-rep0-m2-torus-direct.txt": {
+   "sha256": "8205a75731ffd35f2470158ad2b4691ed756706de4473c68ce98af20fa4de2d0",
+   "bytes": 3839
+  },
+  "solve-rep0-m2-torus.json": {
+   "sha256": "ac0375b20899ad672bf3fbb53b3ba7ae05b1095054953f0a58d3328e0b1d9c85",
+   "bytes": 3866
+  },
+  "solve-rep0-m2-torus.txt": {
+   "sha256": "ac0375b20899ad672bf3fbb53b3ba7ae05b1095054953f0a58d3328e0b1d9c85",
+   "bytes": 3866
+  },
+  "solve-rep0-m3-interval.json": {
+   "sha256": "7323bcd4eaeff0d47b6d504de65971e46f8d573db51bfb5c15ddb653378f9363",
+   "bytes": 3783
+  },
+  "solve-rep0-m3-interval.txt": {
+   "sha256": "7323bcd4eaeff0d47b6d504de65971e46f8d573db51bfb5c15ddb653378f9363",
+   "bytes": 3783
+  },
+  "solve-rep0-m3-torus-direct.json": {
+   "sha256": "d9c804c44988960eb96871da9c8a45d17a30a6d7830c8391a6ed2adfdb449d29",
+   "bytes": 3835
+  },
+  "solve-rep0-m3-torus-direct.txt": {
+   "sha256": "d9c804c44988960eb96871da9c8a45d17a30a6d7830c8391a6ed2adfdb449d29",
+   "bytes": 3835
+  },
+  "solve-rep0-m3-torus.json": {
+   "sha256": "7e966e58e79d6e32e3e7d3b4be1f64eda1602bcf3567880791f116db7ef316f9",
+   "bytes": 3854
+  },
+  "solve-rep0-m3-torus.txt": {
+   "sha256": "7e966e58e79d6e32e3e7d3b4be1f64eda1602bcf3567880791f116db7ef316f9",
+   "bytes": 3854
+  },
+  "solve-rep0-m4-interval.json": {
+   "sha256": "5269ee6492ad0be2a1f83c73229b64b4397c56a7f906665decd717ef2d396f82",
+   "bytes": 3774
+  },
+  "solve-rep0-m4-interval.txt": {
+   "sha256": "5269ee6492ad0be2a1f83c73229b64b4397c56a7f906665decd717ef2d396f82",
+   "bytes": 3774
+  },
+  "solve-rep0-m4-torus-direct.json": {
+   "sha256": "0ed7ebc6dff7683d21a2b5e149bfb086529512ea2f4cdb1fe72bd4b8d414e2f3",
+   "bytes": 3826
+  },
+  "solve-rep0-m4-torus-direct.txt": {
+   "sha256": "0ed7ebc6dff7683d21a2b5e149bfb086529512ea2f4cdb1fe72bd4b8d414e2f3",
+   "bytes": 3826
+  },
+  "solve-rep0-m4-torus.json": {
+   "sha256": "1474908019a6296d677a962b51b6f70b1b444a91ae9eddc28a5423db7e5f673e",
+   "bytes": 3847
+  },
+  "solve-rep0-m4-torus.txt": {
+   "sha256": "1474908019a6296d677a962b51b6f70b1b444a91ae9eddc28a5423db7e5f673e",
+   "bytes": 3847
+  },
+  "solve-rep1-m2-interval.json": {
+   "sha256": "a277e4bb1493736ecc7935ddf62e23934cbe69346b92b8576d9d34ecaec870b9",
+   "bytes": 3794
+  },
+  "solve-rep1-m2-interval.txt": {
+   "sha256": "a277e4bb1493736ecc7935ddf62e23934cbe69346b92b8576d9d34ecaec870b9",
+   "bytes": 3794
+  },
+  "solve-rep1-m2-torus-direct.json": {
+   "sha256": "6bbc2139651ce564b5a42c316614e0b440150ec21bd999287b4c5a0d80707c66",
+   "bytes": 3862
+  },
+  "solve-rep1-m2-torus-direct.txt": {
+   "sha256": "6bbc2139651ce564b5a42c316614e0b440150ec21bd999287b4c5a0d80707c66",
+   "bytes": 3862
+  },
+  "solve-rep1-m2-torus.json": {
+   "sha256": "b0619b406802fc7e8c0d4b54d734eb1965116a99b1fb003e83ba590ea3d2b834",
+   "bytes": 3864
+  },
+  "solve-rep1-m2-torus.txt": {
+   "sha256": "b0619b406802fc7e8c0d4b54d734eb1965116a99b1fb003e83ba590ea3d2b834",
+   "bytes": 3864
+  },
+  "solve-rep1-m3-interval.json": {
+   "sha256": "3572d31cc8ea07c2b4f67cf75a708f4b50fb1d64192b807fc30e2d4cf659e5f5",
+   "bytes": 3793
+  },
+  "solve-rep1-m3-interval.txt": {
+   "sha256": "3572d31cc8ea07c2b4f67cf75a708f4b50fb1d64192b807fc30e2d4cf659e5f5",
+   "bytes": 3793
+  },
+  "solve-rep1-m3-torus-direct.json": {
+   "sha256": "e967b9c5abaea1bc9c1eeff5acbd8df9a10e9fc56c356fc00a9ed7735bc9c44c",
+   "bytes": 3827
+  },
+  "solve-rep1-m3-torus-direct.txt": {
+   "sha256": "e967b9c5abaea1bc9c1eeff5acbd8df9a10e9fc56c356fc00a9ed7735bc9c44c",
+   "bytes": 3827
+  },
+  "solve-rep1-m3-torus.json": {
+   "sha256": "e904907c9fff9b959ca154731c70ac8815b033c608bf5feab4709454e3cd513a",
+   "bytes": 3867
+  },
+  "solve-rep1-m3-torus.txt": {
+   "sha256": "e904907c9fff9b959ca154731c70ac8815b033c608bf5feab4709454e3cd513a",
+   "bytes": 3867
+  },
+  "solve-rep1-m4-interval.json": {
+   "sha256": "a8b51151fd519ed79b9e7e8f6edfc01aeacd19135fb559298207fc435f812c35",
+   "bytes": 3785
+  },
+  "solve-rep1-m4-interval.txt": {
+   "sha256": "a8b51151fd519ed79b9e7e8f6edfc01aeacd19135fb559298207fc435f812c35",
+   "bytes": 3785
+  },
+  "solve-rep1-m4-torus-direct.json": {
+   "sha256": "b8e5dcfb98cee0ee1920a127a03d23e1cbb1115f923f6922934cc3259031db38",
+   "bytes": 3817
+  },
+  "solve-rep1-m4-torus-direct.txt": {
+   "sha256": "b8e5dcfb98cee0ee1920a127a03d23e1cbb1115f923f6922934cc3259031db38",
+   "bytes": 3817
+  },
+  "solve-rep1-m4-torus.json": {
+   "sha256": "a07df957d5625997a1433a4011d8e9ba60545ddb19b76bafa7b2c0cab601f6a0",
+   "bytes": 3845
+  },
+  "solve-rep1-m4-torus.txt": {
+   "sha256": "a07df957d5625997a1433a4011d8e9ba60545ddb19b76bafa7b2c0cab601f6a0",
+   "bytes": 3845
+  },
+  "yield-rep0-m2-interval.json": {
+   "sha256": "8882ecf6f4da8c9d447c3b55be72a3e709e9965a9438c4b184a5b97998409d35",
+   "bytes": 3201
+  },
+  "yield-rep0-m2-interval.txt": {
+   "sha256": "8882ecf6f4da8c9d447c3b55be72a3e709e9965a9438c4b184a5b97998409d35",
+   "bytes": 3201
+  },
+  "yield-rep0-m2-torus-direct.json": {
+   "sha256": "801738d590855ebf21069769ac5a7dbafc49c9eceb1834610d67cc44aab2937a",
+   "bytes": 3250
+  },
+  "yield-rep0-m2-torus-direct.txt": {
+   "sha256": "801738d590855ebf21069769ac5a7dbafc49c9eceb1834610d67cc44aab2937a",
+   "bytes": 3250
+  },
+  "yield-rep0-m2-torus.json": {
+   "sha256": "17390f843f2d508842a13f8e65edf4365cf68865a6a32f7d310c9db009a2bede",
+   "bytes": 3287
+  },
+  "yield-rep0-m2-torus.txt": {
+   "sha256": "17390f843f2d508842a13f8e65edf4365cf68865a6a32f7d310c9db009a2bede",
+   "bytes": 3287
+  },
+  "yield-rep0-m3-interval.json": {
+   "sha256": "5615b624a6a088ad9260716dca98adb048a906a50f7b7ed6598f58cfbbb38697",
+   "bytes": 3227
+  },
+  "yield-rep0-m3-interval.txt": {
+   "sha256": "5615b624a6a088ad9260716dca98adb048a906a50f7b7ed6598f58cfbbb38697",
+   "bytes": 3227
+  },
+  "yield-rep0-m3-torus-direct.json": {
+   "sha256": "ed9c43eb584647b991b7b5d3ecc3cbfda6f2af6b1989ef67136e21318db295a6",
+   "bytes": 3261
+  },
+  "yield-rep0-m3-torus-direct.txt": {
+   "sha256": "ed9c43eb584647b991b7b5d3ecc3cbfda6f2af6b1989ef67136e21318db295a6",
+   "bytes": 3261
+  },
+  "yield-rep0-m3-torus.json": {
+   "sha256": "399161bb9b18f82b2cf67e7a9c3fca1cb9960b08d1e55184e46e54e3e03a26c3",
+   "bytes": 3303
+  },
+  "yield-rep0-m3-torus.txt": {
+   "sha256": "399161bb9b18f82b2cf67e7a9c3fca1cb9960b08d1e55184e46e54e3e03a26c3",
+   "bytes": 3303
+  },
+  "yield-rep0-m4-interval.json": {
+   "sha256": "649356b3da2098ff1c01a1fa7c678491738e057d0d67f94f12588bd4b84cf58e",
+   "bytes": 3214
+  },
+  "yield-rep0-m4-interval.txt": {
+   "sha256": "649356b3da2098ff1c01a1fa7c678491738e057d0d67f94f12588bd4b84cf58e",
+   "bytes": 3214
+  },
+  "yield-rep0-m4-torus-direct.json": {
+   "sha256": "f97cd9f26be6315d0aa1ed0841f12a8bf6fc4b0690a604fe1cabb478864416d5",
+   "bytes": 3272
+  },
+  "yield-rep0-m4-torus-direct.txt": {
+   "sha256": "f97cd9f26be6315d0aa1ed0841f12a8bf6fc4b0690a604fe1cabb478864416d5",
+   "bytes": 3272
+  },
+  "yield-rep0-m4-torus.json": {
+   "sha256": "ff478e843dae06d9cf2bd11d6f3fb230f5897847082802ba482ab5587c5d3feb",
+   "bytes": 3286
+  },
+  "yield-rep0-m4-torus.txt": {
+   "sha256": "ff478e843dae06d9cf2bd11d6f3fb230f5897847082802ba482ab5587c5d3feb",
+   "bytes": 3286
+  },
+  "yield-rep1-m2-interval.json": {
+   "sha256": "2083caa6bebcd069730894b51d74b95982a27d851b286ee3f11315764f28f58e",
+   "bytes": 3206
+  },
+  "yield-rep1-m2-interval.txt": {
+   "sha256": "2083caa6bebcd069730894b51d74b95982a27d851b286ee3f11315764f28f58e",
+   "bytes": 3206
+  },
+  "yield-rep1-m2-torus-direct.json": {
+   "sha256": "3896db0f1e724e408082d639ff433d16599ffcb8b1e6b715ba01ff78bf38d3af",
+   "bytes": 3261
+  },
+  "yield-rep1-m2-torus-direct.txt": {
+   "sha256": "3896db0f1e724e408082d639ff433d16599ffcb8b1e6b715ba01ff78bf38d3af",
+   "bytes": 3261
+  },
+  "yield-rep1-m2-torus.json": {
+   "sha256": "0b41020e3597d377bcd8e65d2a8637fd8804c24b915e0c94b295b849a56b9f88",
+   "bytes": 3286
+  },
+  "yield-rep1-m2-torus.txt": {
+   "sha256": "0b41020e3597d377bcd8e65d2a8637fd8804c24b915e0c94b295b849a56b9f88",
+   "bytes": 3286
+  },
+  "yield-rep1-m3-interval.json": {
+   "sha256": "92dfff7b83157c9b416f8a95d4cd2ffe3593851150355afcdaf309edfe88e526",
+   "bytes": 3231
+  },
+  "yield-rep1-m3-interval.txt": {
+   "sha256": "92dfff7b83157c9b416f8a95d4cd2ffe3593851150355afcdaf309edfe88e526",
+   "bytes": 3231
+  },
+  "yield-rep1-m3-torus-direct.json": {
+   "sha256": "7a633c4bc169f1a02146c7c5b0164257be8f4e9af10620a6fd38f763537fa485",
+   "bytes": 3257
+  },
+  "yield-rep1-m3-torus-direct.txt": {
+   "sha256": "7a633c4bc169f1a02146c7c5b0164257be8f4e9af10620a6fd38f763537fa485",
+   "bytes": 3257
+  },
+  "yield-rep1-m3-torus.json": {
+   "sha256": "bd509e89fac7438b23dfefafc52a0547d2c28f7a260b622d7e1db127d035765e",
+   "bytes": 3288
+  },
+  "yield-rep1-m3-torus.txt": {
+   "sha256": "bd509e89fac7438b23dfefafc52a0547d2c28f7a260b622d7e1db127d035765e",
+   "bytes": 3288
+  },
+  "yield-rep1-m4-interval.json": {
+   "sha256": "87a977782910ce77a3e4ee812103ab03c2e5d1511b8464e377282ee440a3edd5",
+   "bytes": 3238
+  },
+  "yield-rep1-m4-interval.txt": {
+   "sha256": "87a977782910ce77a3e4ee812103ab03c2e5d1511b8464e377282ee440a3edd5",
+   "bytes": 3238
+  },
+  "yield-rep1-m4-torus-direct.json": {
+   "sha256": "31d83f72471835080f70521352f2caacf6984b6149d264db5f1db574473afb3f",
+   "bytes": 3271
+  },
+  "yield-rep1-m4-torus-direct.txt": {
+   "sha256": "31d83f72471835080f70521352f2caacf6984b6149d264db5f1db574473afb3f",
+   "bytes": 3271
+  },
+  "yield-rep1-m4-torus.json": {
+   "sha256": "694ebdd9a062d2a323944319b26d7372024abc19fe1b5ded29a5fd52c4706e03",
+   "bytes": 3293
+  },
+  "yield-rep1-m4-torus.txt": {
+   "sha256": "694ebdd9a062d2a323944319b26d7372024abc19fe1b5ded29a5fd52c4706e03",
+   "bytes": 3293
+  }
+ }
+}

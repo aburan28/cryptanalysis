@@ -1,0 +1,165 @@
+{
+  "type": "hypothesis",
+  "title": "MOON-8 combined-span U^2 spectral excess on ordinary prime-order curve p=65537 (beta=0.5)",
+  "claim": "The x-interval factor base V on y^2 = x^3 + 3x + b over F_65537 (beta=0.5) exhibits at least +15% higher top U^2 additive-energy eigenvalue lambda_max(E_2) in the combined coordinate feature span than size-matched random negation-closed nulls.",
+  "mechanism": "If log_G(V) had hidden additive structure visible in bits/grid/Legendre coordinates of V + V, the U^2 Gram operator E_2 = (1/N_aff) sum c_S^2 phi(S) phi(S)^T would show an elevated top eigenvalue.",
+  "novelty_status": "unverified",
+  "prior_art": "PR #2796 reported flat U^2 norms on ordinary prime-order curves; MOON-8 tests whether maximizing over a coordinate feature span uncovers a signal.",
+  "arms": {
+    "null": {
+      "command": [
+        "python3",
+        "run_moon8.py",
+        "null",
+        "--prime",
+        "65537",
+        "--beta-idx",
+        "1",
+        "--span",
+        "combined"
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Size-matched random negation-closed subsets drawn uniformly without replacement."
+    },
+    "x_interval": {
+      "command": [
+        "python3",
+        "run_moon8.py",
+        "x_interval",
+        "--prime",
+        "65537",
+        "--beta-idx",
+        "1",
+        "--span",
+        "combined"
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Negation-closed x-interval factor base V of size m ~ r^0.5."
+    },
+    "planted": {
+      "command": [
+        "python3",
+        "run_moon8.py",
+        "planted",
+        "--prime",
+        "65537",
+        "--beta-idx",
+        "1",
+        "--span",
+        "combined"
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Positive control: negation-closed arithmetic progression in log_G of size m."
+    },
+    "aa": {
+      "command": [
+        "python3",
+        "run_moon8.py",
+        "aa",
+        "--prime",
+        "65537",
+        "--beta-idx",
+        "1",
+        "--span",
+        "combined"
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Negative control: independent random negation-closed subsets."
+    }
+  },
+  "baseline": "null",
+  "predictions": [
+    {
+      "metric": "lambda_e2_ppm",
+      "arm": "x_interval",
+      "relative_to": "null",
+      "direction": "increase",
+      "minimum_effect_ppm": 150000,
+      "kill_below_ppm": 50000,
+      "aggregate": "median"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "lambda_e2_ppm",
+      "arm": "aa",
+      "relative_to": "null",
+      "max_abs_effect_ppm": 100000,
+      "aggregate": "median"
+    },
+    {
+      "kind": "positive",
+      "metric": "lambda_e2_ppm",
+      "arm": "planted",
+      "relative_to": "null",
+      "direction": "increase",
+      "minimum_effect_ppm": 500000,
+      "aggregate": "median"
+    }
+  ],
+  "confounders": [
+    "Power iteration runs for a fixed 200 steps from a deterministic unit vector.",
+    "Finite-sample variance at m=256/512 and 10 Otto seeds per null arm (40 nulls in the full Rust sweep)."
+  ],
+  "falsification_criterion": "Refuted if x_interval median lambda_e2_ppm is less than +5% above null median while both positive and negative controls pass.",
+  "interpretation_limits": "Toy prime-order curves p in {65537, 262147}; does not constitute an ECDLP solver or cryptographic-size claim.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any statement about curves of cryptographic size",
+      "any sub-rho ECDLP claim"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 60
+  },
+  "code": {
+    "run_moon8.py": "f2c528becfc163aeada2c1387a54b1ab0590d9f2ef4a4cbb0c29b6067352ba22"
+  }
+}

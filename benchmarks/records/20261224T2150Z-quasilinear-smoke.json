@@ -1,0 +1,51 @@
+{
+  "branch": "research/quasilinear-relations-20261224",
+  "closed_utc": null,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/quasilinear_relations_20261224/run_ladder.py",
+        "--bits",
+        "16",
+        "--seed",
+        "11",
+        "--repeat",
+        "--out",
+        "research/quasilinear_relations_20261224/data/smoke-20261224T2150Z"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-24T21:51:02+00:00",
+      "wall_s": 2438.011
+    }
+  ],
+  "commit": "50de77122a6e704d03398451be3120b295481e64",
+  "commit_dirty": true,
+  "created_utc": "2026-12-24T21:50:52+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261224T2150Z-quasilinear-smoke",
+  "metrics": [],
+  "problem": "ecdlp:quasilinear-relations-smoke",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "quasilinear-smoke",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}

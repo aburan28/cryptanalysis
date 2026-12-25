@@ -1,0 +1,30 @@
+# Symmetric-power resultant norm for six-summand roots
+
+## Decision
+
+The exact ordered iterated resultant against the split factor-base polynomial equals the product of `S6` over all ordered five-tuples. Symmetry reduces its **zero event** to a scalar product over `M=C(N+3,5)=Theta(N^5)` five-multisets after one base point is pinned. This makes a valid x-only detector, but the tested explicit specialize-and-multiply implementation visits every factor, including diagonal tuples, and does not accelerate decomposition. Its cold one-source costs were 422,439 to 31,217,345 underlying Fp M+S+A on four ordinary prime-field toys. The stronger signed direct 2+3 control took 65,375 to 1,509,926 Fp for **all 16** same-law sources per rung. [pcc:unverified]
+
+For this explicit evaluator, `M=Theta(N^5)` is a per-source factor-visit term. Conditional on at most one independent row per successful source, `Theta(N/p_rel)` sources cost `Omega(N^6/p_rel)` visits before sparse linear algebra, factor-base logs, target descent or verification. At `N=Theta(r^(1/6))`, exact distinct signed pinned support has `p_rel<=32*C(N-1,5)/(r-2)=O(r^(-1/6))`, giving this implementation an optimistic `Omega(r^(7/6))` factor-visit floor for N rows. Even granting constant yield gives `Omega(r)` visits. This is **not** a lower bound for a symbolic resultant, implicit norm circuit, trace formula or compressed witness extractor that avoids the explicit factors. The scalar norm alone carries no root labels or signs. [pcc:unverified]
+
+## Algebra and semantics
+
+Let `A={x(P1),...,x(P_(N-1))}`, `g(X)=prod_(a in A)(X-a)`, and `f_R=S6(X1,...,X5,x(R))` for `R=T-P0`. Because `g` splits into distinct linear factors, iterated resultants give `Res_(X5)(g,...Res_(X1)(g,f_R))=prod_(a1,...,a5 in A^5) f_R(a1,...,a5)`. The symmetric-power detector evaluates one factor per multiset, so its product has the same zero event as the ordered resultant. Diagonals represent repeated abscissae; a zero is only an x-only candidate. Rational signs, full-point addition and canonical coefficients are checked separately. The distinct-label target event excludes repeated labels; duplicate support is reported separately, not treated as a certified independent row. See [Semaev's summation polynomial](https://eprint.iacr.org/2004/031.pdf) for the root relation. [pcc:unverified]
+
+## Frozen natural-source screen
+
+The [protocol](PROTOCOL.md) and [harness](harness.py) were pushed at `9d1b57d9a08ba36f2727e403bf0f569cf689755a` before outcomes. A first [candidate](candidate.json) frozen at `2026-12-22T14:16:35Z` failed the independent repeated-abscissa degree check. The [dated amendment](AMENDMENT.md) records the bug and correction; the corrected source was pushed at `94376ee39a16778d099f1f3b7245265de11e3be1`, then [v2 output](candidate-v2.json) was frozen at `2026-12-22T14:19:37Z` before independent replay, SHA-256 `4d3058625f4b1425ee423acfe0dd0bc832ca3bf7ea36f0d04471ac6d56a7af86`. The four reused curve families have newly permuted coordinate-selected factor bases and coordinate-only Q outside the base. This is a toy component diagnostic, not a growing-size exponent fit. [pcc:unverified]
+
+| r | N | multiset factors | corrected zero tuples (distinct) | exact distinct p_rel | raw norm p | distinct/raw hits of 16 | norm cold one-source Fp | direct 2+3 cold 16-source Fp | optimistic N-row norm Fp |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4,073 | 11 | 2,002 | 8 (1) | 3644/4071 | 4069/4071 | 15/16 | 422,439 | 65,375 | 5,191,339 |
+| 65,831 | 17 | 15,504 | 1 (1) | 57551/65829 | 65074/65829 | 16/16 | 4,988,728 | 403,111 | 97,007,013 |
+| 131,009 | 19 | 26,334 | 1 (1) | 110911/131007 | 125637/131007 | 15/16 | 9,154,730 | 658,933 | 205,456,091 |
+| 524,497 | 24 | 80,730 | 5 (4) | 452225/524495 | 506565/524495 | 14/16 | 31,217,345 | 1,509,926 | 868,948,406 |
+
+The optimistic N-row calculation is `(N/p_rel)*one-source-cold-Fp`; it assumes independent useful rows, reuses the first-source cost and omits downstream work. It is a rejection screen, not an ECDLP runtime estimate. The raw norm was positive on 64/64 sources in the exact scalar support census, including four duplicate-only source events beyond the 60 distinct hits. Repeated-label rows may be useful after coefficient canonicalization and rank certification, but this run did not count them as distinct-label relations. There were no x-only zeros lacking a rational sign witness in these four chosen sources. Peak process RSS was 23.2, 24.5, 25.5 and 29.2 MB; the explicit evaluator stores only caches and a scalar product, while performing all factor visits. [pcc:unverified]
+
+## Independent checks and limits
+
+The [Sage replay](symbolic.py) rebuilt `S3/S4/S6` and independently recomputed **all 124,570** multiset factors across the four rungs. It matched the corrected scalar products, every zero tuple, and degree-drop counts 1,210; 6,951; 10,830; 27,600. The [separate affine and post-freeze BSGS audit](audit.py) rebuilt the coordinate-only bases and sources, certified exact distinct/raw signed support, checked every direct 2+3 witness and norm zero witness, and exercised wrong-sign, wrong-source, inverse, doubling, infinity, all-equal and rational 2-torsion controls. The audit's fresh same-Q plain cold rho recovered all four target logs with 16,153; 54,654; 124,348; 166,791 Fp operations, respectively. These rho solves are correctness controls; plain rho is not the strongest automorphism-aware baseline. [pcc:unverified]
+
+The candidate did not recover any target logarithm. There is no common certified rank, sparse linear algebra, descent, family-disjoint final holdout or end-to-end attack speed claim. The [negative ledger](NEGATIVE_RESULTS.md) closes only explicit factor visiting for the symmetric-power norm. Symbolic norm elimination and compact witness extraction remain open. FactorDB p/r fids equal the eight panel integers and statuses were `P` when rechecked at `2026-12-22T14:26:22Z`. [pcc:unverified]

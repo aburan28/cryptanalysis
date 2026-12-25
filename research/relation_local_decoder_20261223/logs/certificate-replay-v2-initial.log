@@ -1,0 +1,18 @@
+{
+  "claim_status": "pcc:unverified",
+  "input": "../research/relation_local_decoder_20261223/results-v2.jsonl",
+  "operation": "relation_local_certificate_replay",
+  "output": "../research/relation_local_decoder_20261223/certificate-replay-v2.jsonl",
+  "replayed": 85,
+  "rows": 85,
+  "schema_version": 2,
+  "software": {
+    "arch": "x86_64",
+    "field_backend": "x86_64:vpclmulqdq",
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "source_revision": "c50a39e3b94d9c842d347112de8fc68dff09c688",
+  "status": "complete",
+  "study_id": "RLD-20261223-v2"
+}
