@@ -1,0 +1,43 @@
+{
+  "study_id": "PRIME-COPPERSMITH-SEMAEV-ROOTS-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T19:40:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255303,
+  "streams": {
+    "panel1_curve_gen": 202612255311,
+    "panel1_planted_targets": 202612255312,
+    "panel1_cz_roots": 202612255313,
+    "panel2_s4_targets": 202612255321,
+    "panel2_e2e_curve_gen": 202612255331,
+    "panel2_e2e_targets": 202612255332,
+    "panel2_rho_walks": 202612255333,
+    "panel2_ic_trials": 202612255334
+  },
+  "panel1_params": {
+    "bit_lengths": [28, 32, 36, 40],
+    "curves_per_bit": 3,
+    "delta_grid": [0.08, 0.10, 0.115, 0.13, 0.145, 0.165, 0.20, 0.25, 0.34, 0.45],
+    "sym_t_values": [2, 3, 4],
+    "sym_targets_per_curve_t23": 2,
+    "sym_targets_per_curve_t4": 1,
+    "raw_t_values": [1, 2, 3],
+    "raw_targets_per_curve_t12": 1,
+    "raw_t3_min_bits": 32,
+    "max_lll_swaps": 200000
+  },
+  "panel2_params": {
+    "higher_arity_m_values": [2, 3, 4, 5],
+    "higher_arity_t_values": [1, 2, 3, 4, 6, 10, 50],
+    "s4_live_bit_lengths": [28, 32, 36, 40],
+    "s4_live_delta_grid": [0.04, 0.08, 0.15, 0.25],
+    "e2e_bit_lengths": [14, 15, 16, 17, 18, 19, 20],
+    "e2e_curves_per_bit": 4,
+    "rho_targets_per_curve": 2,
+    "rho_walk_width": 16,
+    "ic_delta_grid": [0.25, 0.30, 0.3333333333333333],
+    "ic_low_delta_max_bits": 18,
+    "ic_low_delta": 0.20,
+    "lll_pricing_samples_per_bit": 8
+  }
+}
