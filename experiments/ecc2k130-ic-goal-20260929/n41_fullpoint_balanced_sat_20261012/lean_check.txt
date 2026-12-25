@@ -1,1 +1,0 @@
-'N41FullPointTree.nine_link_sound' depends on axioms: [propext]
