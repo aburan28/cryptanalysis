@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-ciani-2lp-q251-scale-20261222",
+  "closed_utc": "2026-12-22T21:24:04+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_ciani_2lp_q251_scale_20261222/native/target/release/ciani_2lp_q251_scale",
+        "--out",
+        "research/prime_field_ciani_2lp_q251_scale_20261222/results/measurements.json",
+        "--budget-secs",
+        "90"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T21:24:00+00:00",
+      "wall_s": 3.229
+    }
+  ],
+  "commit": "607e1376b6195e3dbd75c018f153e705955f6428",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T21:23:52+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_ciani_2lp_q251_scale_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2123Z-prime-ciani-2lp-q251-scale",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "q251_2lp_vs_full_fpm_ratio",
+      "note": "mean 2lp/full cold FPM at q=251 (Stream A + A')",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9399
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "q251_2lp_vs_rho20_fpm_ratio",
+      "note": "mean cold 2lp / n=20 rho mean FPM at q=251",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 156.37
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "q251_k50_vs_rho20_fpm_ratio",
+      "note": "amortized K=50 2lp / n=20 rho mean FPM at q=251",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 11.378
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "q251_pure_ic_ratio",
+      "note": "max |B U L|/sqrt(r) across q=67..251 (< 0.45 Pure IC)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4196
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ols_slope_2lp_cold",
+      "note": "OLS log2(mean cold FPM) vs log2(r) for ciani_2lp_gain_2core (q=67..251)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.7114
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ols_slope_full_cold",
+      "note": "OLS log2(mean cold FPM) vs log2(r) for ciani_full_only (q=67..251)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.662
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ols_slope_2lp_k50",
+      "note": "OLS log2(amort K=50 FPM) vs log2(r) for ciani_2lp_gain_2core (q=67..251)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6183
+    }
+  ],
+  "problem": "ecdlp:ciani_2lp_q251_scale_fq3",
+  "raw": [
+    {
+      "bytes": 30846,
+      "path": "research/prime_field_ciani_2lp_q251_scale_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/72/72b9478a86207f51184815714a1d7172451eb40e073fc4d84d415abc765684a0",
+      "sha256": "72b9478a86207f51184815714a1d7172451eb40e073fc4d84d415abc765684a0",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_ciani_2lp_q251_scale_20261222/REPORT.md",
+    "png": [],
+    "svg": [
+      "research/prime_field_ciani_2lp_q251_scale_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-ciani-2lp-q251-scale",
+  "status": "measured",
+  "summary": "PRIMARY & SECONDARY FALSIFIED: pushed all 7 primes q in {67,83,103,127,151,199,251} (r up to 1,977,187, 20.91 bits) in 3.15s after fixing BSGS sign bug in ec.rs. 2-LP logged 2,690 total edges (922 at q=251) with 0 balanced cycles (1.0000x vs 1-LP). At q=251, cold 2lp/rho20 = 156.370x FPM; amortized K=50 2lp/rho20 = 11.378x FPM. Cold OLS slopes: 0.6620 (full), 0.7114 (1lp/2lp), 0.6183 (K=50). Strict Pure IC max=0.4196 < 0.45, 100% recovery, Lean 4 0 sorry, Otto accept.",
+  "validation": null
+}

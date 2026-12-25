@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "«m3-epsilon-parity»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

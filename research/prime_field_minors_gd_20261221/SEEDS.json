@@ -1,0 +1,13 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "MINORS-GUESS-AND-DETERMINE-20261221",
+  "root_seed": 2026122101,
+  "aa_seed": 2026122102,
+  "control_seed": 2026122103,
+  "primes": [16411, 65537, 262147, 1048583],
+  "arities": [3, 4],
+  "targets_per_rung": 20,
+  "planted_controls_per_cell": 50,
+  "bootstrap_resamples": 2000,
+  "curve_selection_rule": "First smooth short Weierstrass curve y^2 = x^3 + a*x + b (mod p) scanning a=1.. with b=1.. such that 4*a^3+27*b^2 != 0 (mod p) and #E(F_p) is prime; generator G is the first affine point by ascending (x, y) of order r."
+}
