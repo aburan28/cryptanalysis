@@ -2081,6 +2081,31 @@ decoding, target-dependent nonzero received values, or methods
 that extract `f` without forcing `Q(f)=0` by its zero count.
 [pcc:unverified]
 
+**Formalization status for the new directional, residual-divisor,
+anchor, and interpolation bounds:** the written implications above
+have no checked Lean declaration. The proof map is:
+
+| Result | Lean declaration | Missing formal bridge |
+| --- | --- | --- |
+| Directional prefix count for `k<=m-g` | None | Riemann--Roch and section--subset incidences |
+| Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
+| Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
+| Weighted zero-word interpolation screen | None | Local multiplicity of `Q_j`, divisor degree, and score inequality |
+
+The purely arithmetic interpolation inequality is a feasible first
+lemma, but does not by itself formalize the line-bundle statement.
+The shared-library revision inspected was
+`aburan28/crypto-lean` at `74f8e91395ec7dddc457f858b7aca9b34fe1a7a4`,
+pinning Lean `v4.35.0` and Mathlib
+`cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`. In this Cloud
+workspace, `elan toolchain install leanprover/lean4:v4.35.0`
+failed during extraction with `No space left on device` on a
+32 GB filesystem; the incomplete temporary toolchain was removed.
+No Lean theorem, axiom audit, or kernel check is claimed. The next
+formal step requires enough workspace storage to install the
+pinned toolchain and build the actual theorem module.
+[pcc:unverified]
+
 A uniform target-independent affine hyperplane through the chart
 contains any fixed unique witness with probability exactly `1/p`.
 Thus ordinary random codimension-one slicing, even followed by a
