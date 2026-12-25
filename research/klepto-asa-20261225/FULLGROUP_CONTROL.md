@@ -68,3 +68,14 @@ third replay surface for the same four seeded sampler cases. It must print
 the amended test's attempt counts, scalar draw counts, and torsion indices
 byte-for-byte; it adds no new randomness or independent evidence
 `[pcc:unverified]`.
+
+## Exceptional algebra extension, 2026-12-25T15:17:45Z
+
+Before executing the new unit control, check two field obstructions and
+the representative endpoints. The elements `-1/2` and `A^2-4` must be
+quadratic nonresidues modulo `p=2^255-19`; the former excludes a zero
+Elligator denominator, and the latter excludes extra rational 2-torsion
+abscissae. Check `direct(0)=(0,0)`, `inverse(direct(R-1))=R-1` for
+`R=(p+1)/2`, and `direct(R)` rejects. These fixed checks support a separate
+algebraic bijection argument; they do not exhaust all `R` representatives
+or independently certify the group order `[pcc:unverified]`.

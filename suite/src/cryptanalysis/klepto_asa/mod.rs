@@ -292,6 +292,21 @@ mod tests {
     }
 
     #[test]
+    fn exceptional_field_and_rep_endpoints() {
+        let exponent = (p() - BigUint::one()) >> 1;
+        let nonresidue = p() - BigUint::one();
+        let minus_half = neg(&fe_inv(&BigUint::from(2u8)));
+        assert_eq!(minus_half.modpow(&exponent, &p()), nonresidue);
+        let discriminant = fe_sub(&fe_sq(&curve_a()), &BigUint::from(4u8));
+        assert_eq!(discriminant.modpow(&exponent, &p()), nonresidue);
+        let zero = BigUint::zero();
+        assert_eq!(inverse(&direct(&zero)), Some(zero));
+        let highest = rep_count() - BigUint::one();
+        assert_eq!(inverse(&direct(&highest)), Some(highest));
+        assert_eq!(direct(&rep_count()), None);
+    }
+
+    #[test]
     fn fullgroup_dh_and_inverse_controls() {
         let g = basepoint();
         assert!(multiply(&subgroup_order(), &g).is_none());
