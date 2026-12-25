@@ -1,0 +1,9 @@
+{
+  "schema": "prime-m6-lattes-word-seeds/v1",
+  "randomness": "none",
+  "source_law": "exact uniform source over the r-element prime-order group; all six-distinct-subset support enumerated",
+  "received_word_law": "deterministic g_{m,R}(P)=x([m]P-R) for the pinned m arms and generic R",
+  "query_rule": "coordinate-only first even-y point in upper x third; no target scalar is supplied",
+  "panel": "PANEL.json",
+  "scalar_optimization": "all nonzero F_p multiples of each relation codeword are considered by exact ratio frequencies"
+}

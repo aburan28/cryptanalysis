@@ -1,0 +1,6 @@
+# Centered-height factor-base screen
+
+Frozen on 2026-12-21 UTC before the first run. Public synthetic controls only.
+For each p in 127, 251, 499, 1019, 2039, 4099 (FactorDB status P, fetched 2026-12-21 UTC), use E: y²=x³+2x+3 over F_p. The discriminant is nonzero for all listed p. Reject any anomalous curve. Set H=floor(p^(2/3)) and retain both signs of points with centered |x|,|y|≤H. Use the first point outside the base as a coordinate-only residual target. SplitMix64 seed is 0x2026122100000000 XOR p. Sample 20,000 ordered five-tuples with replacement and test whether target minus their sum lies in the base. Include all rejected x values, Legendre work, square-root exponentiation, five additions, and residual addition in field multiply/square counts. Report zero-hit cases as censored.
+
+Primary screen is (per-trial field M+S / measured hit fraction) times B needed relations, plus base construction. Compare this quantity with sqrt(p) and p^(1/3), without fitting a security exponent. The strongest direct six-term join, same-base IC and same-target rho remain required before any end-to-end performance claim. A held-out cold logarithm solve is also required. This screen alone can classify only the finite-field selector mechanism, not an ECDLP algorithm.

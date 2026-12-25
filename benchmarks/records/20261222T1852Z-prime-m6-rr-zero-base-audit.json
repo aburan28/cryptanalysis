@@ -1,0 +1,76 @@
+{
+  "branch": "codex/prime-m6-rr-zero-base-20261222",
+  "closed_utc": "2026-12-22T18:57:23+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_rr_zero_base_20261222/audit.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T18:52:48+00:00",
+      "wall_s": 17.68
+    }
+  ],
+  "commit": "c51def02387a68b9743ac2a437bc920fffeec3a9",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T18:52:40+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_rr_zero_base_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1852Z-prime-m6-rr-zero-base-audit",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1024,
+      "name": "direct_replayed_trials",
+      "note": "Independent direct full-curve evaluation of every frozen candidate trial",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1024.0
+    }
+  ],
+  "problem": "kernel:rr_zero_base",
+  "raw": [
+    {
+      "bytes": 1224,
+      "path": "research/prime_m6_rr_zero_base_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/54/54bf4c93240b8f88ffbd545b6f7f89ed00f4cd7adc02efda493b15e0a6da94ee",
+      "sha256": "54bf4c93240b8f88ffbd545b6f7f89ed00f4cd7adc02efda493b15e0a6da94ee",
+      "uploaded": false
+    },
+    {
+      "bytes": 1155,
+      "path": "research/prime_m6_rr_zero_base_20261222/summary.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/af/af1c7e244e35e84c7ab17355521977a56f7218e950ebd1d35ade8d1fcda143f4",
+      "sha256": "af1c7e244e35e84c7ab17355521977a56f7218e950ebd1d35ade8d1fcda143f4",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_rr_zero_base_20261222/cost-comparison.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_rr_zero_base_20261222/cost-comparison.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-rr-zero-base-audit",
+  "status": "measured",
+  "summary": "Independent full-curve replay of 1024 trial zero sets and 16 control logs",
+  "validation": "research/prime_m6_rr_zero_base_20261222/audit.json"
+}

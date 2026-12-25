@@ -1,0 +1,59 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study_id": "BILINEAR-SECTION-AND-PADIC-COHOMOLOGY-20261221",
+  "manifest_version": 1,
+  "frozen_at_utc": "2026-12-21T17:50:00Z",
+  "master_seed_hex": "0x20261221b4392065e19e0b50eae2592b",
+  "prng": {
+    "algorithm": "SplitMix64",
+    "version": "1.0-zero-dep-rust",
+    "seed_width_bits": 64,
+    "byte_order": "little-endian",
+    "kdf": "Domain-separated FNV-1a-64 + SplitMix64 finalizer over ASCII key 'BILINEAR-PADIC-20261221|<stream>|<cell>|<replicate>|<index>' XOR low/high 64-bit halves of master_seed_hex"
+  },
+  "otto_seed_panels": {
+    "primary_seeds": [101, 102, 103, 104, 105, 106, 107, 108],
+    "aa_control_seeds": [201, 202, 203, 204, 205, 206, 207, 208]
+  },
+  "logical_streams": [
+    {
+      "stream_id": "part_a_sat_targets",
+      "scope": "Part A planted decomposable SAT targets R = P_1 + ... + P_m with pairwise distinct x_i in mu_B and x_R not in mu_B (10 targets per (m, B) cell)",
+      "pairing": "shared_identical_targets_across_det_semaev_bilinear_section_shared_norm_circuit"
+    },
+    {
+      "stream_id": "part_a_unsat_targets",
+      "scope": "Part A uniform random non-decomposable UNSAT targets R in E(F_p) \\ {O} with x_R not in mu_B verified UNSAT by exact subset-sum oracle (10 targets per (m, B) cell)",
+      "pairing": "shared_identical_targets_across_det_semaev_bilinear_section_shared_norm_circuit"
+    },
+    {
+      "stream_id": "part_a_aa_replicate",
+      "scope": "Part A A/A timing and determinism control stream on disjoint target draws",
+      "pairing": "independent_aa_control"
+    },
+    {
+      "stream_id": "part_b_quad_pairs",
+      "scope": "Part B (P, k) quadratic-scaling test pairs (32 pairs per curve across 20 ordinary non-anomalous curves)",
+      "pairing": "shared_across_ward_eds_and_canonical_padic_height"
+    },
+    {
+      "stream_id": "part_b_perm_null",
+      "scope": "Part B permutation-null baseline shuffling secret scalar labels k in 1..N-1 (64 permutations per curve) for quantized mutual-information comparison",
+      "pairing": "paired_per_curve"
+    },
+    {
+      "stream_id": "part_b_aa_replicate",
+      "scope": "Part B A/A replicate stream for Otto negative control",
+      "pairing": "independent_aa_control"
+    },
+    {
+      "stream_id": "matched_rho_reference",
+      "scope": "Matched same-curve 32-partition negation-map Pollard rho DLP reference walks (16 targets per calibration curve)",
+      "pairing": "paired_reference_anchor"
+    }
+  ],
+  "custody_and_reproducibility": {
+    "secret_scalar_custody": "Evaluator-only: all Part B coordinate evaluators receive only public curve parameters (p, a, b, N) and point coordinates (x_P, y_P), with zero access to secret scalar k.",
+    "reproducibility_mode": "Bitwise-exact algebraic outputs (SAT/UNSAT decisions, D_wall, max F4 matrix columns, Z/p^8Z lifts, heights, Coleman integrals, Cartier defects, and interpolation degrees); wall-clock times subject to single-host OS scheduling noise."
+  }
+}

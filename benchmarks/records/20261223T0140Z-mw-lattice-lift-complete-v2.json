@@ -1,0 +1,123 @@
+{
+  "branch": "research/mw-lattice-lift-20261222",
+  "closed_utc": "2026-12-23T01:51:21+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "suite/Cargo.toml",
+        "--example",
+        "mw_lattice_lift",
+        "--",
+        "benchmarks/20261223-mw-lattice-lift-complete/results.json",
+        "git+https://github.com/isogeny-labs/cryptanalysis#refs/heads/checkpoints/cryptanalysis/research__mw-lattice-lift-20261222:snapshots/20261223T014012Z-94ccb34f9988/"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T01:40:37+00:00",
+      "wall_s": 268.127
+    }
+  ],
+  "commit": "94ccb34f998863208745bef1085ca70210387ae4",
+  "commit_dirty": true,
+  "created_utc": "2026-12-23T01:40:26+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261223-mw-lattice-lift-complete"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0140Z-mw-lattice-lift-complete-v2",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "enumeration_slope_bits_per_unknown",
+      "note": "Exact recursion-node diagnostic at U=7,12,17",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8253954896299731
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "solver_slope_bits_per_unknown",
+      "note": "Includes output certification; exploratory shared-host wall slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9832860412019693
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2000,
+      "name": "complete_cold_slope_bits_per_unknown",
+      "note": "Complete discovery/setup/closure/enumeration/output-certificate work; AT_OR_ABOVE_1_2; three-cell fit, not asymptotic",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.5924945156122436,
+        1.593410135343845
+      ],
+      "unit": "ratio",
+      "value": 1.5928754980877462
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "complete_cold_median_u17",
+      "note": "Includes archived discovery, setup, closure, target enumeration, and output certificates",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 38.9298474775
+    }
+  ],
+  "problem": "ecdlp:sa23-mw-lattice-lift-complete",
+  "raw": [
+    {
+      "bytes": 714084,
+      "path": "benchmarks/20261223-mw-lattice-lift-complete/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ae/ae8f1517e9f2b3f374156c3b29b060c84a95aa3344b77ee5e9d7aaec7bf04420",
+      "sha256": "ae8f1517e9f2b3f374156c3b29b060c84a95aa3344b77ee5e9d7aaec7bf04420",
+      "uploaded": false
+    },
+    {
+      "bytes": 6412,
+      "path": "benchmarks/20261223-mw-lattice-lift-complete/hardware.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/38/38c30590741e3e57768122e0ac214452d35d2d8e871fa2684e4da8a249bdc325",
+      "sha256": "38c30590741e3e57768122e0ac214452d35d2d8e871fa2684e4da8a249bdc325",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/mw_lattice_lift_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/mw_lattice_lift_20261222/figure.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "mw-lattice-lift-complete-v2",
+  "status": "measured",
+  "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
+  "validation": null
+}
