@@ -1,0 +1,73 @@
+{
+  "branch": "codex/prime-m6-hensel-carry-20261221",
+  "closed_utc": "2026-12-21T19:54:45+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "/usr/bin/time -l -o experiments/prime-m6-hensel-carry-20261221/rss.txt python3 experiments/prime-m6-hensel-carry-20261221/screen.py > experiments/prime-m6-hensel-carry-20261221/raw.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T19:51:56+00:00",
+      "wall_s": 4.823
+    }
+  ],
+  "commit": "0c6cce69f31573ce83b7c5147c3a94b4d4fefbd7",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T19:51:29+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T1951Z-prime-m6-hensel-carry",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 94,
+      "name": "coordinate_lift_retained_direct_relations",
+      "note": "Zero of 94 direct toy-panel relation tuples match under arbitrary fixed-x Hensel lifts; no asymptotic claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "ic:prime-m6-hensel-carry",
+  "raw": [
+    {
+      "bytes": 7975,
+      "path": "experiments/prime-m6-hensel-carry-20261221/raw.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/82/8284bb091b119cc7d4626985093db658f2b52c80a9ec97ee97347bea0eb563fc",
+      "sha256": "8284bb091b119cc7d4626985093db658f2b52c80a9ec97ee97347bea0eb563fc",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "experiments/prime-m6-hensel-carry-20261221/rss.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d8/d8e308497e2baf28c2587b5429edcf939e2fbdeaae9dabdb006f176628c6970a",
+      "sha256": "d8e308497e2baf28c2587b5429edcf939e2fbdeaae9dabdb006f176628c6970a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "experiments/prime-m6-hensel-carry-20261221/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-hensel-carry",
+  "status": "measured",
+  "summary": "The unique order-r torsion lift preserves every relation and exact B/r yield; arbitrary coordinate lifts discard all 94 direct target triples in this toy panel; explicit B-hit probes retain an Omega(r) count.",
+  "validation": null
+}

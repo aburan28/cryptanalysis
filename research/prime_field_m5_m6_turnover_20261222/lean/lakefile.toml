@@ -1,0 +1,5 @@
+name = "m5_m6_turnover"
+defaultTargets = ["M5M6Turnover"]
+
+[[lean_lib]]
+name = "M5M6Turnover"

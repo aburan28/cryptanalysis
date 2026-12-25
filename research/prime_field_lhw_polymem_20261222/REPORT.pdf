@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Length 2383 >>
+stream
+BT
+/F1 7.2 Tf
+36 560 Td
+12 TL
+(LHW-POLYMEM-COLLISION-20261222 -- Empirical Summary [pcc:unverified]) Tj
+T* (======================================================================) Tj
+T* (Curve: p=33554467 a=1 b=234 r=33562153) Tj
+T* (Targets: 270 primary + 30 A/A replicate \(m20_w5\); A/A mismatches: 0) Tj
+T* (Recovery: 100% blind exact recovery across all 3 arms \(270/270 + 30/30\)) Tj
+T* (Falsifier Verdict: FALSIFIED \(4 dyn entries < 10, but ratio 29.85x-68.35x > 2.5x\)) Tj
+T* () Tj
+T* (Cell    sqrt\(C\)  PolyMed  P/sqC  Pmem  Pss   PolyFp   MitmMed  M/sqC  Mmem  MitmFp   RhoMed   Rmem   RhoFp) Tj
+T* (------  -------  -------  -----  ----  ----  -------  -------  -----  ----  -------  -------  -----  -------) Tj
+T* (m16_w4     42.7    838.0  19.64     4    11    13262     56.0   1.31    28     1294   7477.5   1029    89362) Tj
+T* (m16_w5     66.1   2669.5  40.39     4    28    54039    130.5   1.97    28     3300   6879.5   1279    83144) Tj
+T* (m16_w6     89.5   4406.0  49.24     4    26   112520    223.5   2.50    56     6143   6755.0   1037    81784) Tj
+T* (m20_w4     69.6   3079.5  44.24     4    37    47831     73.0   1.05    45     1549   9338.0   1272   108818) Tj
+T* (m20_w5    124.5   3716.5  29.85     4    31    77322    263.5   2.12    45     6806   7761.5   1175    92150) Tj
+T* (m20_w6    196.9   9013.0  45.78     4    44   230326    544.0   2.76   120    14108   6586.0    857    80234) Tj
+T* (m24_w4    103.1   4814.5  46.71     4    45    75172    213.0   2.07    66     3597   8328.5   1207    98339) Tj
+T* (m24_w5    206.2  14091.0  68.35     4    98   290502    539.5   2.62    66    14597   7142.0    781    85995) Tj
+T* (m24_w6    366.9  17554.0  47.85     4    60   448369    771.5   2.10   220    19724   6796.5   1103    82626) Tj
+T* () Tj
+T* (Focal falsifier checks \(rule: ratio <= 2.5x AND dyn mem < 10 AND 100% recovery\):) Tj
+T* (  m20_w4: ratio=44.24x \(pass=False\), dyn_mem=4 \(pass=True\), rec=100%) Tj
+T* (  m20_w5: ratio=29.85x \(pass=False\), dyn_mem=4 \(pass=True\), rec=100%) Tj
+T* (  m24_w4: ratio=46.71x \(pass=False\), dyn_mem=4 \(pass=True\), rec=100%) Tj
+T* (  m24_w5: ratio=68.35x \(pass=False\), dyn_mem=4 \(pass=True\), rec=100%) Tj
+T* () Tj
+T* (Lean 4: lean/LhwCollision.lean \(v4.34.1, 0 sorry, axioms: [propext, Quot.sound]\).) Tj
+T* (All empirical figures tagged [pcc:unverified]; zero PCC-* IDs minted.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000309 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2744
+%%EOF

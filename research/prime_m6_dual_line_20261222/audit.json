@@ -1,0 +1,56 @@
+{
+  "candidate_sha256": "6259a1db484c13c21685160c65fc549df4f062ccfa3e82181e930096b1406831",
+  "exceptional_controls": {
+    "all_equal": true,
+    "fid": 101,
+    "inverse_x": true,
+    "p": 101,
+    "projective_infinity": true,
+    "status": "P",
+    "two_torsion": true
+  },
+  "rho_reference_sha256": "f0d2327362bec48fe0b44cbb229926fb48e221323b8569f893662fca6e5b9e66",
+  "rows": [
+    {
+      "base_x_tests": 28,
+      "direct_verified": 2,
+      "dual_verified": 2,
+      "natural_true": 2,
+      "r": 4073,
+      "rho_cold_fp_ops": 26394,
+      "rho_scalar": 2984,
+      "support_size": 447
+    },
+    {
+      "base_x_tests": 30,
+      "direct_verified": 5,
+      "dual_verified": 5,
+      "natural_true": 5,
+      "r": 65831,
+      "rho_cold_fp_ops": 116913,
+      "rho_scalar": 6531,
+      "support_size": 11448
+    },
+    {
+      "base_x_tests": 47,
+      "direct_verified": 7,
+      "dual_verified": 7,
+      "natural_true": 7,
+      "r": 131009,
+      "rho_cold_fp_ops": 546145,
+      "rho_scalar": 11451,
+      "support_size": 24561
+    },
+    {
+      "base_x_tests": 47,
+      "direct_verified": 5,
+      "dual_verified": 5,
+      "natural_true": 5,
+      "r": 524497,
+      "rho_cold_fp_ops": 6990283,
+      "rho_scalar": 233849,
+      "support_size": 117798
+    }
+  ],
+  "schema": "prime-m6-dual-line-audit/1"
+}
