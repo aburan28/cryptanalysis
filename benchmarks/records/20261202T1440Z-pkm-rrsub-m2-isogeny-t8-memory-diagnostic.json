@@ -1,0 +1,119 @@
+{
+  "branch": "aburan28/practical-einstein-ly6kso",
+  "closed_utc": "2026-12-02T14:49:11+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "research/relation_leads_20261202/l1_rr_presentation/diag_rrsub_m2_isogeny_t8/run.sh"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-02T14:40:16+00:00",
+      "wall_s": 441.884
+    }
+  ],
+  "commit": "05322c5903ec8e1cc202f335fa5b90f84fcf361f",
+  "commit_dirty": true,
+  "created_utc": "2026-12-02T14:40:11+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+  },
+  "id": "20261202T1440Z-pkm-rrsub-m2-isogeny-t8-memory-diagnostic",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "raw_over_rrsub_max_cols_m2_isogeny_t8_random",
+      "note": "post-hoc diagnostic, not a gate input: the 3 random m = 2 isogeny t = 8 rows rrsub lost in phase 1, rerun one job at a time with an 11 GiB ceiling; all 3 identical (14138 / 11438 cols); sym on the same rows: 1.233",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.2360552544151076
+    },
+    {
+      "baseline": 2592979130.0,
+      "better": "lower",
+      "n": null,
+      "name": "rrsub_peak_rss_bytes",
+      "note": "peak RSS of the rrsub arm (7.31 GiB; raw arm 2.41 GiB on the same 6 rows); the peak comes from the 3 planted rows, which time out in every arm (rrsub widest 35480 cols vs raw 15720-15753); phase-1 per-job ceiling was 5.83 GiB",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 7844328269.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 6,
+      "name": "raw_replay_mismatches_vs_phase1",
+      "note": "diagnostic raw arm vs phase-1 raw rows on the same 6 targets: max_cols, n_vars, solving_degree_max, x_r, planted_ok",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "pkm-tower-presentation-max-cols",
+  "raw": [
+    {
+      "bytes": 16260,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/diag_rrsub_m2_isogeny_t8/raw.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ae/aefb499b679277c5a7e8d0750d415aa9295848a1ce975915192c2afebd8b65a2",
+      "sha256": "aefb499b679277c5a7e8d0750d415aa9295848a1ce975915192c2afebd8b65a2",
+      "uploaded": false
+    },
+    {
+      "bytes": 16245,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/diag_rrsub_m2_isogeny_t8/rrsub.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5c/5c56f19fa13d7dce4f3a1c3c687647cc1c5d59dabb283622940ff6c746ba73b8",
+      "sha256": "5c56f19fa13d7dce4f3a1c3c687647cc1c5d59dabb283622940ff6c746ba73b8",
+      "uploaded": false
+    },
+    {
+      "bytes": 733,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/diag_rrsub_m2_isogeny_t8/raw.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4a/4aa799e47ee58d3f48573e9626a6da8f8443b3726dca829c6eb518aaf75877a8",
+      "sha256": "4aa799e47ee58d3f48573e9626a6da8f8443b3726dca829c6eb518aaf75877a8",
+      "uploaded": false
+    },
+    {
+      "bytes": 737,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/diag_rrsub_m2_isogeny_t8/rrsub.status.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2c/2c3ee52decb6b44ba82127cd7561e03a85ad2120e635a3a0fcd2f47bef49566b",
+      "sha256": "2c3ee52decb6b44ba82127cd7561e03a85ad2120e635a3a0fcd2f47bef49566b",
+      "uploaded": false
+    },
+    {
+      "bytes": 2375,
+      "path": "research/relation_leads_20261202/l1_rr_presentation/diag_rrsub_m2_isogeny_t8/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4d/4d93aa33f419226942e1615adc9d68cfc7d79a1acb39109c8224df943bbcf197",
+      "sha256": "4d93aa33f419226942e1615adc9d68cfc7d79a1acb39109c8224df943bbcf197",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/relation_leads_20261202/l1_rr_presentation/diag_rrsub_m2_isogeny_t8/diag.pdf",
+    "png": [],
+    "svg": [
+      "research/relation_leads_20261202/l1_rr_presentation/diag_rrsub_m2_isogeny_t8/diag.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "pkm-rrsub-m2-isogeny-t8-memory-diagnostic",
+  "status": "measured",
+  "summary": "Post-hoc diagnostic, not a gate input: rrsub's 6 m = 2 isogeny t = 8 rows lost in phase 1, rerun with an 11 GiB ceiling. rrsub completes all 3 random rows at raw/rrsub max_cols 1.24 (sym 1.23); its 7.31 GiB peak (raw 2.41) comes from the planted rows, which time out in every arm. Raw replays phase 1 exactly (6 rows). The phase-1 verdict is unchanged. [pcc:unverified]",
+  "validation": null
+}

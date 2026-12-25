@@ -1,0 +1,7 @@
+name = "equivariantPropagator"
+version = "0.1.0"
+defaultTargets = ["EquivariantPropagator"]
+
+# Core Lean 4 only (no external dependencies).
+[[lean_lib]]
+name = "EquivariantPropagator"
