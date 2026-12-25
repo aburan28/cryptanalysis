@@ -90,6 +90,14 @@ as `Q = kP` on the exact curve.
   a 30 s internal limit. The full process took 33.177 s wall and 302,596 KB
   peak RSS. No model or relation was produced. This one censored run does not
   establish a solver speed comparison or noncoverage. [pcc:unverified]
+- **S3 algebraic reduction:** The equivalent binary form
+  `((x+y)z+xy)^2+xyz+1=0` reduced the exact five-sum circuit to 389,700
+  variables, 1,105,520 stored CNF clauses, and 8,253 XOR rows. A fixed
+  witness still passed independent S6/group replay and an altered fixed
+  target was UNSAT. Cold public-Q construction took 2.510 s wall and
+  648,132 KB peak RSS; an unrestricted public-Q query still timed out at
+  30.076 s wall and 1,052,596 KB peak RSS without a verdict. This is a
+  bounded structural reduction, not ordinary-target yield. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]

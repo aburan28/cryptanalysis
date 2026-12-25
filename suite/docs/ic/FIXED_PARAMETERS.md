@@ -366,6 +366,16 @@ after a 31.066 s one-thread solve under a 30 s internal limit; the full
 process took 33.177 s wall and peaked at 302,596 KB RSS. There was no model
 to replay. This is one censored backend screen, not ordinary-target relation
 yield or a comparative speed result. [pcc:unverified]
+An equivalent characteristic-two S3 form,
+`((x+y)z+xy)^2+xyz+1=0`, reduced the chained exact-width circuit to
+389,700 variables, 1,105,520 stored CNF clauses, and 8,253 XOR rows.
+The fixed five-point witness still passed independent S6/group replay and
+the altered fixed target was UNSAT (9.145 s for that whole control test).
+Cold public-Q construction took 2.510 s wall and 648,132 KB peak RSS in a
+separate test. The unrestricted public-Q query again reached a 30 s external
+cap without a verdict (30.076 s wall, 1,052,596 KB peak RSS). This is a
+smaller circuit, not a successful ordinary-target relation query or a speed
+comparison. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation

@@ -31,8 +31,9 @@ pub struct ProjectedFiveSatEncoding {
     max_weight: usize,
 }
 
-/// Append S3(x,y,z)=0 over the exact binary field. All three coordinates are
-/// variables; the final target is fixed separately by unit clauses.
+/// Append S3(x,y,z)=0 as `((x+y)z+xy)^2+xyz+1=0` over the exact
+/// binary field. Squaring the combined term saves one field register and
+/// 131 parity rows compared with squaring three terms separately.
 fn add_variable_s3(
     solver: &mut Solver,
     x: u32,
@@ -42,33 +43,26 @@ fn add_variable_s3(
     square: &[Vec<usize>],
 ) {
     let pair_product = allocate_field(solver);
-    let pair_squared = allocate_field(solver);
     let sum = allocate_field(solver);
-    let sum_squared = allocate_field(solver);
-    let z_squared = allocate_field(solver);
+    let sum_product = allocate_field(solver);
+    let squared_input = allocate_field(solver);
     let first_product = allocate_field(solver);
     let second_product = allocate_field(solver);
     add_product(solver, x, y, Some(pair_product), false, irr);
-    add_linear_map(solver, pair_product, pair_squared, square);
     for t in 0..DEGREE {
         solver.add_xor(&[sum + t, x + t, y + t], false);
     }
-    add_linear_map(solver, sum, sum_squared, square);
-    add_linear_map(solver, z, z_squared, square);
-    add_product(
-        solver,
-        sum_squared,
-        z_squared,
-        Some(first_product),
-        false,
-        irr,
-    );
-    add_product(solver, pair_product, z, Some(second_product), false, irr);
+    add_product(solver, sum, z, Some(sum_product), false, irr);
     for t in 0..DEGREE {
         solver.add_xor(
-            &[first_product + t, second_product + t, pair_squared + t],
-            t == 0,
+            &[squared_input + t, sum_product + t, pair_product + t],
+            false,
         );
+    }
+    add_linear_map(solver, squared_input, first_product, square);
+    add_product(solver, pair_product, z, Some(second_product), false, irr);
+    for t in 0..DEGREE {
+        solver.add_xor(&[first_product + t, second_product + t], t == 0);
     }
 }
 
