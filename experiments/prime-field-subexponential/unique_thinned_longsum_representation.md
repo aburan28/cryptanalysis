@@ -997,6 +997,26 @@ would itself be a `p^o(1)` DLP algorithm. This does not exclude a
 different approximate filtration derived directly from curve
 coordinates. [pcc:unverified]
 
+This suggests a quantitative gate for a proposed coordinate bucket.
+For `A subset J(F_p)` of size `M~N/H`, define its additive energy
+
+`E(A)=#{(a,b,c,d) in A^4 : a+b=c+d}`.
+
+Writing `r_A(x)=#{(a,b) in A^2:a+b=x}`, Cauchy--Schwarz gives
+`E(A)=sum_x r_A(x)^2 >= M^4/|A+A|`. Thus if a Wagner level needs
+`|A+A|<=C*M` for a constant carry factor `C`, it necessarily has
+`E(A)>=M^3/C`. For an independent Bernoulli bucket of density
+`1/H`, let `M_0=N/H` be its expected size. Direct quadruple
+counting gives
+`E[E(A)]=M_0^4/N+O(M_0^2+M_0^3/N)=M_0^3/H*(1+o(1))` when
+`N/H^2->infinity`. The random bucket misses the required energy by
+a factor of order `H` in expectation; Markov bounds the chance of
+energy at least `c*M_0^3` by `O(1/H)` for fixed `c>0`. A coordinate
+filter should therefore be
+tested for energy at least `Omega(M^3)` together with a nested
+target-steering law; energy alone is not sufficient. This is an
+algebraic screen, not a runtime lower bound. [pcc:unverified]
+
 An alternative **high-multiplicity oracle** avoids colorings. In the
 oriented point chart with affine coordinates `s in F_p^n`, put
 `P(s)=prod_(i=1)^K ell_i(s)`, and define the Hasse derivative
