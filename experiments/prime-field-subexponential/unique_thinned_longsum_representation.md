@@ -176,11 +176,12 @@ candidate scan. This is a bound on that scan, not on structured solvers.
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
 inverter that finds representations for a non-negligible fraction of uniform
-targets on a fixed logged base. The averaging statement above supplies a
+targets on a fixed indexed base. The averaging statement above supplies a
 constant fraction of suitable random bases and target classes, but **does
-not find the unique subset**. A separate larger logged base can generate
-the near-uniform known-log masks used in relation collection; its labels
-and the thinned oracle base together still have `p^{o(1)}` size. This only
+not find the unique subset**. A separate larger indexed base can generate
+the near-uniform masks with known coefficient vectors used in relation
+collection. Its labels and the thinned oracle base together still have
+`p^{o(1)}` size. This only
 shows compatibility with the framework conditional on an efficient unique
 witness solver. No such solver or complete `p^{o(1)}` fixed-genus DLP
 algorithm is established. [pcc:unverified]
