@@ -569,6 +569,17 @@ This bounds the **final quotient degree** on a positive fraction of
 instances, not the degree or cost of intermediate elimination.
 [pcc:unverified]
 
+The distinction is quantitative. Long division keeps the equation
+circuit at `O(K*m)` operations, but its expanded coefficient equations
+can have degree `O(K)` in `n=m-g` variables. A generic degree-only
+Bezout estimate for `n` equations is then `(O(K))^n`;
+in the explicit regime, `n*log K=g*log p+o(log p)`, so that estimate
+is `p^(g+o(1))`. The actual reduced zero-dimensional quotient has
+only `p^o(1)` points on the positive-density instances above.
+An output-sensitive solver still needs a bound on intermediate
+elimination degrees, or a way to work with the circuit without
+expanding those varieties. [pcc:unverified]
+
 The full norm-factor condition has a small **equation circuit**. Because
 `U_(H,C)` is monic in `X`, polynomial long division computes
 `R_(H,C)(X)=A(X) mod U_(H,C)(X)` with `O(K*m)` additions and
