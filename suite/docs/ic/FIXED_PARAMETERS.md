@@ -326,6 +326,17 @@ published target returned UNSAT in 29.62 s for the whole negative-control
 test and agreed with the group-preimage predicate. These single runs on
 an unisolated editing VM are correctness controls, not a cost comparison
 or ordinary-target relation yield. [pcc:unverified]
+An exact-width joint S3 circuit now constrains two variable projected
+normal-weight abscissae through the inversion-free identity and a single
+binary Semaev S3 equation. Candidate models are replayed by rational lifting,
+cofactor multiplication, and exact group addition; rejected models are
+blocked before another SAT solve. On the exact curve, a fully fixed-wire
+constructed pair passed SAT and group replay, while the same wires with an
+altered target were UNSAT (0.64 s for the whole control test). Fixing only
+the seeds in an earlier version and leaving the complete constructed-pair
+query free each exceeded a 30 s cap without a verdict. These censored runs
+establish no free-query cost or ordinary-target relation yield, and S3 here
+handles two summands, not the needed five. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation

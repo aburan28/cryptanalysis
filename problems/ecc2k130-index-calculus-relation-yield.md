@@ -61,6 +61,13 @@ as `Q = kP` on the exact curve.
   group-preimage predicate. The total unisolated test times were 0.19 s and
   29.62 s respectively, so no uniform query-cost or five-summand relation
   yield conclusion follows. [pcc:unverified]
+- **Joint projected S3:** An exact-width SAT circuit now joins two implicit
+  projected normal-weight domains to binary S3, with rational-lift and group
+  replay of candidate pairs. A fully fixed constructed pair passes and an
+  altered target fails; both fixed-seed/free-arithmetic and fully free
+  constructed-pair queries exceeded separate 30 s caps without a verdict.
+  This is a two-summand correctness control, not a five-summand relation
+  oracle or ordinary-target yield. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]

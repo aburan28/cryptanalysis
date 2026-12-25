@@ -47,7 +47,7 @@ impl ProjectedWeightSatEncoding {
 }
 
 /// A Sinz sequential counter for at most `k` of the listed positive literals.
-fn add_at_most(solver: &mut Solver, lits: &[u32], k: usize) {
+pub(crate) fn add_at_most(solver: &mut Solver, lits: &[u32], k: usize) {
     let n = lits.len();
     if k >= n {
         return;
@@ -78,7 +78,7 @@ fn add_at_most(solver: &mut Solver, lits: &[u32], k: usize) {
 }
 
 /// Rows of the Frobenius square map, in polynomial-basis coordinates.
-fn frobenius_rows(irr: &IrreduciblePoly, squarings: usize) -> Vec<Vec<usize>> {
+pub(crate) fn frobenius_rows(irr: &IrreduciblePoly, squarings: usize) -> Vec<Vec<usize>> {
     let n = irr.degree as usize;
     let mut rows = vec![Vec::new(); n];
     for i in 0..n {
@@ -97,7 +97,7 @@ fn frobenius_rows(irr: &IrreduciblePoly, squarings: usize) -> Vec<Vec<usize>> {
     rows
 }
 
-fn add_linear_map(solver: &mut Solver, input: u32, output: u32, rows: &[Vec<usize>]) {
+pub(crate) fn add_linear_map(solver: &mut Solver, input: u32, output: u32, rows: &[Vec<usize>]) {
     for (t, row) in rows.iter().enumerate() {
         let mut vars = vec![output + t as u32];
         vars.extend(row.iter().map(|i| input + *i as u32));
@@ -107,7 +107,7 @@ fn add_linear_map(solver: &mut Solver, input: u32, output: u32, rows: &[Vec<usiz
 
 /// Constrain a field product to its output, or to one, using exact 131-bit
 /// polynomial reduction and a Tseitin AND for every coefficient product.
-fn add_product(
+pub(crate) fn add_product(
     solver: &mut Solver,
     left: u32,
     right: u32,
