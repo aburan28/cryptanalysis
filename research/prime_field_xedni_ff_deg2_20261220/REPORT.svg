@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#222} .t{font-size:12px;font-weight:bold} .a{font-size:10px;fill:#444} .l{font-size:9.5px}</style>
+<text x="227" y="24" text-anchor="middle" class="t">Exact lift probability P(p) vs p (log-log)</text>
+<line x1="70" y1="55" x2="70" y2="270" stroke="#333"/>
+<line x1="70" y1="270" x2="385" y2="270" stroke="#333"/>
+<line x1="70.0" y1="270" x2="70.0" y2="275" stroke="#333"/>
+<text x="70.0" y="287" text-anchor="middle" class="a">5</text>
+<line x1="130.3" y1="270" x2="130.3" y2="275" stroke="#333"/>
+<text x="130.3" y="287" text-anchor="middle" class="a">7</text>
+<line x1="211.3" y1="270" x2="211.3" y2="275" stroke="#333"/>
+<text x="211.3" y="287" text-anchor="middle" class="a">11</text>
+<line x1="241.2" y1="270" x2="241.2" y2="275" stroke="#333"/>
+<text x="241.2" y="287" text-anchor="middle" class="a">13</text>
+<line x1="289.3" y1="270" x2="289.3" y2="275" stroke="#333"/>
+<text x="289.3" y="287" text-anchor="middle" class="a">17</text>
+<line x1="343.5" y1="270" x2="343.5" y2="275" stroke="#333"/>
+<text x="343.5" y="287" text-anchor="middle" class="a">23</text>
+<line x1="385.0" y1="270" x2="385.0" y2="275" stroke="#333"/>
+<text x="385.0" y="287" text-anchor="middle" class="a">29</text>
+<line x1="65" y1="55.0" x2="70" y2="55.0" stroke="#333"/>
+<line x1="70" y1="55.0" x2="385" y2="55.0" stroke="#eee"/>
+<text x="61" y="58.0" text-anchor="end" class="a">10^-0</text>
+<line x1="65" y1="114.7" x2="70" y2="114.7" stroke="#333"/>
+<line x1="70" y1="114.7" x2="385" y2="114.7" stroke="#eee"/>
+<text x="61" y="117.7" text-anchor="end" class="a">10^-1</text>
+<line x1="65" y1="174.4" x2="70" y2="174.4" stroke="#333"/>
+<line x1="70" y1="174.4" x2="385" y2="174.4" stroke="#eee"/>
+<text x="61" y="177.4" text-anchor="end" class="a">10^-2</text>
+<line x1="65" y1="234.2" x2="70" y2="234.2" stroke="#333"/>
+<line x1="70" y1="234.2" x2="385" y2="234.2" stroke="#eee"/>
+<text x="61" y="237.2" text-anchor="end" class="a">10^-3</text>
+<text x="227" y="308" text-anchor="middle" class="a">Prime p</text>
+<polyline points="70.0,75.9 385.0,98.7" fill="none" stroke="#888" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="383.0" y="93.7" text-anchor="end" class="l" fill="#666">reopen bar: p^-0.5</text>
+<polyline points="70.0,180.2 130.3,206.4 211.3,241.6 241.2,254.6" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="70.0" cy="180.2" r="2.6" fill="#dc2626"/>
+<circle cx="130.3" cy="206.4" r="2.6" fill="#dc2626"/>
+<circle cx="211.3" cy="241.6" r="2.6" fill="#dc2626"/>
+<circle cx="241.2" cy="254.6" r="2.6" fill="#dc2626"/>
+<polyline points="70.0,138.9 130.3,156.2 211.3,179.5 241.2,188.1" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="70.0" cy="138.9" r="2.6" fill="#ea580c"/>
+<circle cx="130.3" cy="156.2" r="2.6" fill="#ea580c"/>
+<circle cx="211.3" cy="179.5" r="2.6" fill="#ea580c"/>
+<circle cx="241.2" cy="188.1" r="2.6" fill="#ea580c"/>
+<polyline points="70.0,97.8 130.3,106.0 211.3,117.4 241.2,121.7" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+<circle cx="70.0" cy="97.8" r="2.6" fill="#7c3aed"/>
+<circle cx="130.3" cy="106.0" r="2.6" fill="#7c3aed"/>
+<circle cx="211.3" cy="117.4" r="2.6" fill="#7c3aed"/>
+<circle cx="241.2" cy="121.7" r="2.6" fill="#7c3aed"/>
+<polyline points="70.0,96.7 130.3,71.6 211.3,117.2 241.2,84.8 289.3,128.5 309.2,92.7 343.5,136.3 385.0,142.3" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="70.0" cy="96.7" r="2.6" fill="#2563eb"/>
+<circle cx="130.3" cy="71.6" r="2.6" fill="#2563eb"/>
+<circle cx="211.3" cy="117.2" r="2.6" fill="#2563eb"/>
+<circle cx="241.2" cy="84.8" r="2.6" fill="#2563eb"/>
+<circle cx="289.3" cy="128.5" r="2.6" fill="#2563eb"/>
+<circle cx="309.2" cy="92.7" r="2.6" fill="#2563eb"/>
+<circle cx="343.5" cy="136.3" r="2.6" fill="#2563eb"/>
+<circle cx="385.0" cy="142.3" r="2.6" fill="#2563eb"/>
+<polyline points="70.0,79.8 130.3,91.5 211.3,98.4 241.2,101.1 289.3,104.2 309.2,107.2 343.5,108.6" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+<circle cx="70.0" cy="79.8" r="2.6" fill="#0f766e"/>
+<circle cx="130.3" cy="91.5" r="2.6" fill="#0f766e"/>
+<circle cx="211.3" cy="98.4" r="2.6" fill="#0f766e"/>
+<circle cx="241.2" cy="101.1" r="2.6" fill="#0f766e"/>
+<circle cx="289.3" cy="104.2" r="2.6" fill="#0f766e"/>
+<circle cx="309.2" cy="107.2" r="2.6" fill="#0f766e"/>
+<circle cx="343.5" cy="108.6" r="2.6" fill="#0f766e"/>
+<rect x="215" y="182" width="165" height="82" fill="#fff" fill-opacity="0.92" stroke="#ddd"/>
+<line x1="221" y1="195" x2="236" y2="195" stroke="#dc2626" stroke-width="2"/>
+<text x="241" y="198" class="l">A/B/E presc. (alpha=3.00)</text>
+<line x1="221" y1="209" x2="236" y2="209" stroke="#ea580c" stroke-width="2"/>
+<text x="241" y="212" class="l">B deg2 exist. (1.99)</text>
+<line x1="221" y1="223" x2="236" y2="223" stroke="#7c3aed" stroke-width="2"/>
+<text x="241" y="226" class="l">E 2-param exist. (0.97)</text>
+<line x1="221" y1="237" x2="236" y2="237" stroke="#2563eb" stroke-width="2"/>
+<text x="241" y="240" class="l">C 2-sec deg1 (1.14)</text>
+<line x1="221" y1="251" x2="236" y2="251" stroke="#0f766e" stroke-width="2"/>
+<text x="241" y="254" class="l">D 2-sec deg2 (0.68; O(1/p))</text>
+<text x="627" y="24" text-anchor="middle" class="t">Scaled two-section rate p x rate (O(1) = alpha 1)</text>
+<line x1="470" y1="55" x2="470" y2="270" stroke="#333"/>
+<line x1="470" y1="270" x2="785" y2="270" stroke="#333"/>
+<line x1="470.0" y1="270" x2="470.0" y2="275" stroke="#333"/>
+<text x="470.0" y="287" text-anchor="middle" class="a">5</text>
+<line x1="530.3" y1="270" x2="530.3" y2="275" stroke="#333"/>
+<text x="530.3" y="287" text-anchor="middle" class="a">7</text>
+<line x1="611.3" y1="270" x2="611.3" y2="275" stroke="#333"/>
+<text x="611.3" y="287" text-anchor="middle" class="a">11</text>
+<line x1="641.2" y1="270" x2="641.2" y2="275" stroke="#333"/>
+<text x="641.2" y="287" text-anchor="middle" class="a">13</text>
+<line x1="689.3" y1="270" x2="689.3" y2="275" stroke="#333"/>
+<text x="689.3" y="287" text-anchor="middle" class="a">17</text>
+<line x1="743.5" y1="270" x2="743.5" y2="275" stroke="#333"/>
+<text x="743.5" y="287" text-anchor="middle" class="a">23</text>
+<line x1="785.0" y1="270" x2="785.0" y2="275" stroke="#333"/>
+<text x="785.0" y="287" text-anchor="middle" class="a">29</text>
+<line x1="465" y1="270.0" x2="470" y2="270.0" stroke="#333"/>
+<line x1="470" y1="270.0" x2="785" y2="270.0" stroke="#eee"/>
+<text x="461" y="273.0" text-anchor="end" class="a">0</text>
+<line x1="465" y1="227.0" x2="470" y2="227.0" stroke="#333"/>
+<line x1="470" y1="227.0" x2="785" y2="227.0" stroke="#eee"/>
+<text x="461" y="230.0" text-anchor="end" class="a">1</text>
+<line x1="465" y1="184.0" x2="470" y2="184.0" stroke="#333"/>
+<line x1="470" y1="184.0" x2="785" y2="184.0" stroke="#eee"/>
+<text x="461" y="187.0" text-anchor="end" class="a">2</text>
+<line x1="465" y1="141.0" x2="470" y2="141.0" stroke="#333"/>
+<line x1="470" y1="141.0" x2="785" y2="141.0" stroke="#eee"/>
+<text x="461" y="144.0" text-anchor="end" class="a">3</text>
+<line x1="465" y1="98.0" x2="470" y2="98.0" stroke="#333"/>
+<line x1="470" y1="98.0" x2="785" y2="98.0" stroke="#eee"/>
+<text x="461" y="101.0" text-anchor="end" class="a">4</text>
+<line x1="465" y1="55.0" x2="470" y2="55.0" stroke="#333"/>
+<line x1="470" y1="55.0" x2="785" y2="55.0" stroke="#eee"/>
+<text x="461" y="58.0" text-anchor="end" class="a">5</text>
+<text x="627" y="308" text-anchor="middle" class="a">Prime p</text>
+<polyline points="470.0,227.0 530.3,90.1 611.3,227.0 641.2,74.3 689.3,227.0 709.2,68.3 743.5,227.0 785.0,227.0" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="470.0" cy="227.0" r="2.6" fill="#2563eb"/>
+<circle cx="530.3" cy="90.1" r="2.6" fill="#2563eb"/>
+<circle cx="611.3" cy="227.0" r="2.6" fill="#2563eb"/>
+<circle cx="641.2" cy="74.3" r="2.6" fill="#2563eb"/>
+<circle cx="689.3" cy="227.0" r="2.6" fill="#2563eb"/>
+<circle cx="709.2" cy="68.3" r="2.6" fill="#2563eb"/>
+<circle cx="743.5" cy="227.0" r="2.6" fill="#2563eb"/>
+<circle cx="785.0" cy="227.0" r="2.6" fill="#2563eb"/>
+<polyline points="470.0,173.7 530.3,175.2 611.3,156.3 641.2,160.1 689.3,153.3 709.2,154.2 743.5,143.0" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+<circle cx="470.0" cy="173.7" r="2.6" fill="#0f766e"/>
+<circle cx="530.3" cy="175.2" r="2.6" fill="#0f766e"/>
+<circle cx="611.3" cy="156.3" r="2.6" fill="#0f766e"/>
+<circle cx="641.2" cy="160.1" r="2.6" fill="#0f766e"/>
+<circle cx="689.3" cy="153.3" r="2.6" fill="#0f766e"/>
+<circle cx="709.2" cy="154.2" r="2.6" fill="#0f766e"/>
+<circle cx="743.5" cy="143.0" r="2.6" fill="#0f766e"/>
+<polyline points="470.0,187.4 530.3,196.3 611.3,181.2 641.2,175.3 689.3,160.5 709.2,160.7 743.5,144.8" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,3"/>
+<circle cx="470.0" cy="187.4" r="2.6" fill="#0f766e"/>
+<circle cx="530.3" cy="196.3" r="2.6" fill="#0f766e"/>
+<circle cx="611.3" cy="181.2" r="2.6" fill="#0f766e"/>
+<circle cx="641.2" cy="175.3" r="2.6" fill="#0f766e"/>
+<circle cx="689.3" cy="160.5" r="2.6" fill="#0f766e"/>
+<circle cx="709.2" cy="160.7" r="2.6" fill="#0f766e"/>
+<circle cx="743.5" cy="144.8" r="2.6" fill="#0f766e"/>
+<rect x="478" y="62" width="168" height="50" fill="#fff" fill-opacity="0.92" stroke="#ddd"/>
+<line x1="484" y1="75" x2="499" y2="75" stroke="#2563eb" stroke-width="2"/><text x="504" y="78" class="l">Arm C: p x mean_sol</text>
+<line x1="484" y1="90" x2="499" y2="90" stroke="#0f766e" stroke-width="2"/><text x="504" y="93" class="l">Arm D: p x mean_sol (~3)</text>
+<line x1="484" y1="105" x2="499" y2="105" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,3"/><text x="504" y="108" class="l">Arm D: p x P(hit)</text>
+</svg>

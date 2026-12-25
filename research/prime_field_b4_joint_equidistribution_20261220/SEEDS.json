@@ -1,0 +1,11 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "B4-GAP-20261220",
+  "root_seed": 2026122004,
+  "primes": [1009, 4099, 16411],
+  "curves_per_prime": 2,
+  "tuples_per_arm_per_curve": 16,
+  "frequencies_per_t": 64,
+  "box_grid_m": 8,
+  "curve_selection_rule": "For each prime p, scan b = 1, 2, ... for E: y^2 = x^3 + 3x + b (mod p) with 4*27 + 27*b^2 != 0 (mod p), r = #E(F_p) prime, r != p, j != 0, 1728; select first two curves (curve_idx = 0 primary, curve_idx = 1 A/A replicate). Generator G is lexicographically smallest affine point (x, y) with 0 <= y <= (p-1)/2."
+}

@@ -1,0 +1,14 @@
+default	0	22.03	sweep --models hyperelliptic,picard,c34,plane-quartic,trigonal --genera 2..5 --n-bits 14,22 --rho
+full-f5	0	3.51	sweep --genera 8,12,16 --p 5 --subgroup full --rho
+full-f3	0	2.35	sweep --genera 20,24 --p 3 --subgroup full --rho
+full-known	0	13.77	sweep --models hyperelliptic,picard,quartic-y4 --genera 3..5 --n-bits 24,32 --subgroup full --rho
+lattice-hec	0	5.16	sweep --genera 3..6 --p 31 --order-from lattice --rho
+lattice-quartics	0	17.63	sweep --models picard,c34,plane-quartic,trigonal --genera 3,4 --p 103 --order-from lattice --rho
+bsgs-hec	0	3.42	sweep --genera 3..6 --p 31 --order-from bsgs --rho
+count-hec	0	5.68	sweep --genera 3..6 --p 31 --order-from count --rho
+m3	0	18.80	sweep --models superelliptic --genera 3..8 --m 3 --n-bits 14,24
+m4	0	19.95	sweep --models superelliptic --genera 3..6 --m 4 --n-bits 14,24
+min-p	0	0.29	sweep --genera 3,4 --min-p 200 --n-bits 14,24
+fallback-run	0	1.67	run --genus 5 --p 13 --order-from lattice --n-bits 8,16 --seed 5
+fallback-given	1	1.51	run --genus 5 --p 13 --order-from lattice --n-bits 8,16 --seed 5 --bound 1
+fallback-sweep	0	1.68	sweep --genera 5 --p 13 --order-from lattice --n-bits 8,16 --seed 5

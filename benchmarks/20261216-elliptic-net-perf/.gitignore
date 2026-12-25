@@ -1,0 +1,9 @@
+# The inspected report PDF is over the artifact-store size policy
+# (docs/artifacts.md: a data-suffixed file over 64 KiB belongs in the store),
+# and this runtime has no AWS credentials to push it there. One copy is kept,
+# in the study directory, which the bench record's `reports.pdf` names:
+#   ../../ecdlp-ideas/elliptic-net-performance-20261216/report.pdf
+# Rebuild it with:
+#   report-venv/bin/python -c "import typst; typst.compile('report.typ', output='report.pdf')"
+# run in that directory.
+report.pdf

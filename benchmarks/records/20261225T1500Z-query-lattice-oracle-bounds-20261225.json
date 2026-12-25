@@ -1,0 +1,123 @@
+{
+  "branch": "research/prime-query-lattice-oracle-bounds-20261225",
+  "closed_utc": "2026-12-25T15:03:21+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_query_lattice_oracle_bounds_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/prime_field_query_lattice_oracle_bounds_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T15:00:55+00:00",
+      "wall_s": 0.935
+    }
+  ],
+  "commit": "b64e51aef6dade7aa6b67af67cce62fa656d94c9",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T15:00:55+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_query_lattice_oracle_bounds_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1500Z-query-lattice-oracle-bounds-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 3116,
+      "name": "total_verified_audit_events",
+      "note": "48 P1A curves + 60 P1A rho + 384 P1B planted + 384 P1B col + 160 Coppersmith + 1920 blind LLL/BKZ-4 + 160 P2 rho in 0.915s",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3116.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 384,
+      "name": "panel1b_min_dl_work_ratio_vs_d1",
+      "note": "Minimum DL-charged work ratio W_DL(D)/W_DL(1) for D>=2 (range 1.237x-6.922x, D-exp=0.503)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.236679
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 160,
+      "name": "panel2_m2_sa13c_slope",
+      "note": "SA-13c level-2 (m=2) lattice-query scaling slope vs p (theoretical 13/15=0.8667)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.910598
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 160,
+      "name": "panel2_m3_charged_slope",
+      "note": "m=3 lattice-query scaling slope vs p (theoretical 3/5=0.6000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.595377
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 160,
+      "name": "panel2_rho_slope",
+      "note": "Matched W=16 cyclefree_pollard_rho scaling slope vs N across 14b..22b (theoretical 0.5000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.536148
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 40123,
+      "path": "research/prime_field_query_lattice_oracle_bounds_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/50/504ea77d9bb15884161c7ab691da4f4441bb062dc1df531f637415b67bebe2f0",
+      "sha256": "504ea77d9bb15884161c7ab691da4f4441bb062dc1df531f637415b67bebe2f0",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_query_lattice_oracle_bounds_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_query_lattice_oracle_bounds_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "query-lattice-oracle-bounds-20261225",
+  "status": "measured",
+  "summary": "QUERY-LATTICE-ORACLE-BOUNDS-20261225: P1A 48/48 exact separation (0 coll) vs 60/60 rho (0.4674); P1B 384/384 planted + 384/384 col (W_DL 1.237x-6.922x of D=1); P2 160/160 Coppersmith vs 1920 blind LLL+BKZ-4 (0 excess, m2=0.9106 m3=0.5954 m4=0.6569 vs rho=0.5361) in 0.915s; Otto audit --reverify exit 0; Lean 4 36 theorems 0 sorry [pcc:unverified]",
+  "validation": null
+}
