@@ -193,6 +193,34 @@ that method's success distribution. No `p^{o(1)}` decision procedure is
 known for the target-conditioned rank-drop or factor equations.
 [pcc:unverified]
 
+There is also a nonadaptive reduction using only `O(m log B)` decisions.
+For `m>=2`, retain each index of the unique-witness base independently
+with probability `theta=1-1/m`, and query whether the resulting subbase
+has a witness. Repeat this independently
+`R=ceil(8m log B)` times. Mark an index as absent from the witness if
+some **yes** query omitted it. A witness index can never be marked. For
+each non-witness index, a query is yes and omits that index with
+probability `theta^m(1-theta)>=1/(4m)`. Its probability of remaining
+unmarked after `R` queries is at most `B^(-2)`, so all non-witness indices
+are marked with probability at least `1-1/B`. Direct group addition
+verifies the remaining `m` indices. In the explicit parameter regime
+above, `m log B=O(log p)`. [pcc:unverified]
+
+The random tests also give a precise average-case version. Let `a` be
+the probability that the first `q`-thinned base has exactly one witness,
+so `a>=1/4-o(1)` here. Before conditioning on this event, each further
+thinned query has exactly the random-base distribution with retention
+probability `q theta`. Suppose a zero-versus-positive decision procedure
+has unconditional probability at most `epsilon` of an incorrect answer
+**on inputs with at most one witness** drawn from that distribution.
+Conditioned on the first base having a unique witness, every query keeps
+the promise. A union bound then makes the chance of any incorrect answer
+at most `R epsilon/a`; the witness recovery probability is at least
+`1-1/B-R epsilon/a`. Thus average-case error `epsilon=o(1/(m log B))`
+would suffice. A constant-error average-case oracle, or one analyzed only
+at retention density `q`, does not meet this statement. This reduction
+still assumes the missing decision algorithm. [pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
