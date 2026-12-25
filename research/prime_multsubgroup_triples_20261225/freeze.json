@@ -1,0 +1,52 @@
+{
+  "B_rule": "least B with (5B)^6 >= 14^6 r",
+  "candidate": "first multiplicative subgroup order D dividing p-1, B<=D<=8B, containing B rational x coordinates; keep first B with deterministic signs; deduplicated full-point triple-sum table",
+  "control": "same-size random-coordinate base with same triple algorithm and same coordinate-only targets",
+  "curve_groups": {
+    "dev": [
+      [
+        4099,
+        2231,
+        777,
+        4073
+      ],
+      [
+        5003,
+        3239,
+        581,
+        5011
+      ]
+    ],
+    "final": [
+      [
+        40009,
+        1424,
+        25718,
+        40111
+      ],
+      [
+        65519,
+        2776,
+        11967,
+        65831
+      ],
+      [
+        131071,
+        57600,
+        14428,
+        131009
+      ]
+    ]
+  },
+  "inference": "toy component only; no end-to-end candidate logarithm claim; exact p_rel from measurement-only six-sum census",
+  "memory": "full retained triple labels plus map, pair map and base; process peak RSS separately",
+  "primary_endpoint": "cold base+triple setup plus mean field operations per full trial times optimistic B/exact p_rel, divided by sqrt(r)",
+  "schema": "prime-multsubgroup-triples-freeze/v1",
+  "source_sha256": "6f3748cc87914af349dcd2be769099dd31d8c37f34b9f88a64d729091c2a5e39",
+  "subgroup_order_cap": "8B",
+  "target_law": "SHA256-seeded uniform x rejection with random y sign; reject both bases, their negatives, infinity and duplicates",
+  "targets_per_curve": {
+    "dev": 16,
+    "final": 32
+  }
+}
