@@ -150,6 +150,16 @@ as `Q = kP` on the exact curve.
   source in that gate, without proving noncoverage. The full union circuit
   remains unvalidated under that cap.
   [pcc:unverified]
+- **Fixed-target S3 A/B:** Specializing the last S3 link to its known target
+  abscissa removed two general field multipliers, 35,108 Boolean variables,
+  68,775 clauses and 655 XOR rows from the masked circuit. Constructed
+  exact-witness and altered-target controls passed. On the same four frozen
+  [ordinary targets](../suite/docs/ic/runs/ecc2k130-fixed-target-ordinary-20261225/RESULT.md),
+  all four updated queries again timed out at 35 seconds without a model.
+  Peak RSS fell about 12.3% per matched target, but verified relation yield
+  and rank remained zero under the cap. This closes the bounded SAT
+  reduction as a viable relation source under that budget, without a
+  noncoverage or asymptotic conclusion. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]

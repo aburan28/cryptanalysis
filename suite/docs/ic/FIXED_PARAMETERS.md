@@ -437,6 +437,14 @@ All four constructed the 425,072-variable system and timed out without a
 solver verdict or model. Verified relation yield and independent rank are
 zero under this budget; this is censored solver evidence, not a proof of
 noncoverage or an index-calculus speedup. [pcc:unverified]
+The [fixed-target S3 reduction](runs/ecc2k130-fixed-target-s3-20261225/RESULT.md)
+specializes the last equation to one general field multiplier, reducing the
+masked circuit by 35,108 variables, 68,775 clauses and 655 XOR rows. Exact
+constructed positives and altered-target negatives passed. In a
+[matched four-target ordinary A/B](runs/ecc2k130-fixed-target-ordinary-20261225/RESULT.md),
+peak RSS fell about 12.3% per target, but all four still reached the same
+35-second cap without a verdict or relation. No solve-time or rho speedup
+is established. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation
