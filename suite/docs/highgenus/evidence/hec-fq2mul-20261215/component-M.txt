@@ -1,0 +1,4 @@
+M p=101 k=2 N=8000000 off=1.0112s (126.40 ns/mul) on=0.1824s (22.79 ns/mul) ratio=0.1803
+M p=163 k=2 N=8000000 off=0.9955s (124.43 ns/mul) on=0.1777s (22.22 ns/mul) ratio=0.1785
+M p=197 k=2 N=8000000 off=0.9783s (122.29 ns/mul) on=0.1777s (22.21 ns/mul) ratio=0.1816
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.52s

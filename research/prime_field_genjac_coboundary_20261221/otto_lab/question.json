@@ -1,0 +1,5 @@
+{
+  "type": "question",
+  "title": "Do cuspidal G_a (Semaev second-kind differential and Z/p^2 Z Witt-carry) or nodal G_m (split F_p^* and inert T_1(F_p)) generalized-Jacobian extensions leak any non-coboundary information about the discrete logarithm k on ordinary prime-order E(F_p) (p >= 17, r != p), as opposed to the anomalous (r = p) and MOV/Frey-Ruck (r | p - 1, r | p + 1) transfer regimes?",
+  "decision_target": "Whether O(log r) extension fiber extraction on ordinary prime-order E(F_p) lowers remaining conditional scalar entropy below 1,000,000 ppm (falsifying Schur-Zassenhaus coboundary triviality) or stays at 1,000,000 ppm (0 ppm entropy reduction, 0.000000 bits I(K; C | G, Q)) while all three gcd(r, #ker) = r positive transfer controls drop remaining scalar entropy to 0 ppm (100% k recovery)."
+}

@@ -1,0 +1,43 @@
+{
+  "experiment_id": "XEDNI-E8-SHIODA-SURFACE-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "atlas_leads": [
+    "LEAD-TRF-function-field-xedni-lift",
+    "LEAD-EXO-global-lift-height"
+  ],
+  "master_seed_hex": "0xE8510DA202612231",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "panel1_primes": [101, 257, 509, 1009],
+  "panel1_section_counts_k": [6, 7, 8, 9, 10],
+  "panel1_trials_per_stream": 8,
+  "panel2_primes": [19, 31, 61, 101, 257, 509, 1009, 2003, 4093],
+  "panel2_section_counts_k": [7, 8, 9],
+  "panel2_tuples_per_stream": 64,
+  "panel2_planted_per_stream": 32,
+  "panel3_dlp_targets_per_stream": 16,
+  "domains": {
+    "stream_a_panel1_jac": "0x1111E80120261223",
+    "stream_a_prime_panel1_jac": "0x2222E80120261223",
+    "stream_a_panel2_random_tuples": "0x3333E80220261223",
+    "stream_a_prime_panel2_random_tuples": "0x4444E80220261223",
+    "stream_a_panel2_jksss_ctrl": "0x5555E80220261223",
+    "stream_a_prime_panel2_jksss_ctrl": "0x6666E80220261223",
+    "stream_a_panel2_planted_e8": "0x7777E80220261223",
+    "stream_a_prime_panel2_planted_e8": "0x8888E80220261223",
+    "stream_a_panel3_blind_dlp": "0x9999E80320261223",
+    "stream_a_prime_panel3_blind_dlp": "0xAAAAE80320261223",
+    "rho_walker_salt": "0xCAFEBABE20261223"
+  },
+  "curves": [
+    {"p": 19,   "bits": 5,  "a": 2, "b": 9,  "n": 23,   "j": 8,    "gx": 3, "gy": 2},
+    {"p": 31,   "bits": 5,  "a": 1, "b": 3,  "n": 41,   "j": 1,    "gx": 1, "gy": 6},
+    {"p": 61,   "bits": 6,  "a": 1, "b": 9,  "n": 73,   "j": 45,   "gx": 2, "gy": 18},
+    {"p": 101,  "bits": 7,  "a": 1, "b": 46, "n": 109,  "j": 12,   "gx": 2, "gy": 37},
+    {"p": 257,  "bits": 9,  "a": 1, "b": 7,  "n": 281,  "j": 238,  "gx": 1, "gy": 3},
+    {"p": 509,  "bits": 9,  "a": 1, "b": 17, "n": 503,  "j": 490,  "gx": 4, "gy": 175},
+    {"p": 1009, "bits": 10, "a": 1, "b": 14, "n": 1013, "j": 928,  "gx": 1, "gy": 4},
+    {"p": 2003, "bits": 11, "a": 1, "b": 20, "n": 2083, "j": 123,  "gx": 1, "gy": 45},
+    {"p": 4093, "bits": 12, "a": 1, "b": 22, "n": 4049, "j": 3823, "gx": 4, "gy": 1121}
+  ],
+  "falsifier": "Random independent k = 9 tuples on E(F_p) admit non-isotrivial rational elliptic surface lifts with asymptotic probability p^{-alpha_9} for alpha_9 < 0.50 across p in {257, 509, 1009, 2003, 4093} (n > 232), OR xedni_e8_surface_blind_dlp achieves lower mean charged F_p multiplications (total_fpm) than cyclefree_pollard_rho across p in {509, 1009, 2003, 4093}."
+}

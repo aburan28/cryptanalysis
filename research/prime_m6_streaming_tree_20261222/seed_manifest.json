@@ -1,0 +1,14 @@
+{
+  "study": "prime-m6-streaming-tree-20261222",
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "master_seed_hex": "1f2e3d4c5b6a79888796a5b4c3d2e1f0ffeeddccbbaa99887766554433221100",
+  "replicate_ids": ["deterministic-panel-0"],
+  "algorithm": "SHA-256 priority sampling, Python hashlib",
+  "version": "1",
+  "stream_derivation": "SHA256(master_bytes || 0x00 || ascii(p) || 0x00 || ascii(side) || 0x00 || triple indices as three unsigned 16-bit big-endian integers)",
+  "sides": ["L", "R"],
+  "shared_inputs": "Curve and coordinate factor base are identical for both sides; L and R triple priorities are domain-separated.",
+  "target_law": "Exact full-group eligible-source census; no sampled target stream.",
+  "tie_break": "Ascending lexicographic triple indices",
+  "sample_size": "K=floor(real cube root of r), exact integer arithmetic"
+}

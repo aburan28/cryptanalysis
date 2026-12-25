@@ -1,0 +1,32 @@
+{
+  "study_id": "ISOGENY-WALK-RHO-20261222",
+  "frozen_date": "2026-12-22",
+  "bit_sizes": [16, 18, 20, 22],
+  "isogeny_degrees": [2, 3],
+  "dp_bits_by_size": {
+    "16": 4,
+    "18": 5,
+    "20": 6,
+    "22": 7
+  },
+  "walk_branches": 16,
+  "solves_per_cell": 200,
+  "streams": {
+    "stream_a": {
+      "seed_hex": "0x20261222_5a1e_a001",
+      "description": "Primary blind Stream A (SplitMix64 PRNG)"
+    },
+    "stream_a_prime": {
+      "seed_hex": "0x20261222_9c3f_b002",
+      "description": "Independent blind Stream A' (SplitMix64 PRNG)"
+    }
+  },
+  "curve_search_seed_hex": "0x20261222_c0ffee_01",
+  "falsifier": {
+    "pooled_bits": [20, 22],
+    "steps_ratio_lt": 0.90,
+    "wall_ns_ratio_lt": 0.95,
+    "upper_95ci_lt": 0.99,
+    "correctness_required": 1.0
+  }
+}

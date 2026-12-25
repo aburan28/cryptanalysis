@@ -1,0 +1,63 @@
+{
+  "experiment": "MONSKY-WASHNITZER-COLEMAN-HECKE-20261225",
+  "atlas_leads": [
+    "LEAD-ICP-char0-lifting-xedni-smoothness",
+    "LEAD-EXO-ideas-corpus-algebraic-transforms"
+  ],
+  "predecessors": [
+    "cryptanalysis#3392",
+    "cryptanalysis#3453"
+  ],
+  "panel1": {
+    "primes": [17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 79, 89, 101, 113, 131, 151, 173, 197, 223, 251],
+    "ordinary_curves_per_prime": 2,
+    "anomalous_primes": [17, 29, 43, 61, 89, 131, 197, 251],
+    "anomalous_curves_per_prime": 1,
+    "kedlaya_working_precision_w": 9,
+    "kedlaya_valuation_shift_s": 4,
+    "kedlaya_binomial_terms_k": 4,
+    "target_precisions_r": [2, 3]
+  },
+  "panel2": {
+    "ordinary_rungs_bits": [10, 12, 14, 16, 18],
+    "ordinary_curves_per_rung": 10,
+    "targets_per_ordinary_curve": 32,
+    "coleman_precision_r": 3,
+    "working_precision_r": 4,
+    "eq_control_curves": [
+      {"id": "eq_m1_p1", "a": -1, "b": 1, "gx": 1, "gy": 1},
+      {"id": "eq_p1_p1", "a": 1, "b": 1, "gx": 0, "gy": 1},
+      {"id": "eq_m2_p2", "a": -2, "b": 2, "gx": 1, "gy": 1},
+      {"id": "eq_p2_p1", "a": 2, "b": 1, "gx": 0, "gy": 1},
+      {"id": "eq_m3_p3", "a": -3, "b": 3, "gx": 1, "gy": 1},
+      {"id": "eq_m4_p4", "a": -4, "b": 4, "gx": 0, "gy": 2}
+    ],
+    "eq_primes_per_curve": 8,
+    "eq_multiples_per_instance": 16,
+    "anomalous_rungs_bits": [10, 12, 14, 16, 18],
+    "anomalous_curves_total": 24,
+    "anomalous_targets_per_curve": 16
+  },
+  "panel3": {
+    "rungs_bits": [12, 14, 16, 18],
+    "curves_per_rung": 12,
+    "isogeny_degrees_ell": [2, 3, 5],
+    "hecke_linearity_scalars_per_curve": 8,
+    "bench_curves_per_rung": 4,
+    "bench_targets_per_curve": 8,
+    "rho_batch_width": 16,
+    "inv_weight_ops30": 30,
+    "hecke_walk_active_branches_of_16": 2
+  },
+  "seeds": {
+    "panel1_curve_seed": 2026122551,
+    "panel2_ordinary_seed": 2026122561,
+    "panel2_lift_sample_seed": 2026122562,
+    "panel2_eq_control_seed": 2026122563,
+    "panel2_anomalous_seed": 2026122564,
+    "panel3_curve_seed": 2026122571,
+    "panel3_hecke_check_seed": 2026122572,
+    "panel3_bench_targets_seed": 2026122573,
+    "panel3_rho_walk_seed": 2026122574
+  }
+}

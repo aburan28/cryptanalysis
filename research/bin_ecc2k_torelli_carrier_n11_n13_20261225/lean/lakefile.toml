@@ -1,0 +1,5 @@
+name = "ecc2k_torelli_carrier"
+defaultTargets = ["Ecc2kTorelliCarrier"]
+
+[[lean_lib]]
+name = "Ecc2kTorelliCarrier"

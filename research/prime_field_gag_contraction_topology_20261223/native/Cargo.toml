@@ -1,0 +1,6 @@
+[package]
+name = "gag_contraction_topology"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
