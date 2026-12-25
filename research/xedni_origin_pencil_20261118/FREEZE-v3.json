@@ -1,0 +1,33 @@
+{
+  "schema_version": 3,
+  "supersedes_execution_binding_only": "FREEZE-v2.json",
+  "frozen_at_local_date": "2026-12-20 America/Los_Angeles",
+  "pre_outcome": true,
+  "source_commit": "ddcb7a96e28417836e98e2612b161cb2bfc91f05",
+  "original_runner_commit": "b31c01eb1a4756d18f51a09818a942b69fb7ca37",
+  "master_seed": "xedni-origin-pencil-20261118-v1",
+  "grid": {
+    "primes": [31, 67, 127, 251],
+    "families": ["generic", "j0"],
+    "lifts": ["balanced", "wide"],
+    "r_values": [6, 7, 8, 9],
+    "trials_per_cell": 25,
+    "expected_rows": 1600
+  },
+  "binary": {
+    "path": "suite/target/release/ca-icx",
+    "sha256": "efd71ab6b79108c8dba8af62591af3349175607fa72e9129a0f91ad0e6c3066b"
+  },
+  "files": {
+    "research/xedni_origin_pencil_20261118/FREEZE.json": "3e447db705666b38c7dc8c379c311f4a320bebd6e06130c985268006040ab634",
+    "research/xedni_origin_pencil_20261118/FREEZE-v2.json": "aa3456b57eff5b1c1ea9fd640ce31454c5e8864436b8c6500ecca6d3eb784b03",
+    "research/xedni_origin_pencil_20261118/PROTOCOL.md": "5bd79ed70d1e4525ab68fd75c30e8bdd761b3b90b763e7e9005b4679b260f501",
+    "research/xedni_origin_pencil_20261118/AMENDMENT.md": "0749c57b433641022fef336f65defe417f32b549e697e86110a36560501e23be",
+    "research/xedni_origin_pencil_20261118/runner.py": "b2304b0acbaf6b45e1c5570f5bc346848af238bce48d3b2e35a3c17f2a10dc4f",
+    "research/xedni_origin_pencil_20261118/analyze-v2.py": "2679ec08e9a5d4d653934966993c61123725b6aeffcdaa791ae9a03f2df14c9f",
+    "research/xedni_plane_group_20261117/sweep.py": "3ba120d6a7cb27205a7c24e1c1eb97a50e395e9768760a5b70cd4eb26bb039d5",
+    "research/xedni_lift_success_20261112/sweep.py": "19892a888a1e2bb99b16cf43e8d31b07773e843441f488c1db0dbf4e1b16a3ba"
+  },
+  "run_command": "timeout 7200 python3 research/xedni_origin_pencil_20261118/runner.py run --binary suite/target/release/ca-icx --output research/xedni_origin_pencil_20261118/run/rows.jsonl --master xedni-origin-pencil-20261118-v1 --primes 31,67,127,251 --families generic,j0 --lifts balanced,wide --r-values 6,7,8,9 --trials 25",
+  "analysis_command": "python3 research/xedni_origin_pencil_20261118/analyze-v2.py research/xedni_origin_pencil_20261118/run/rows.jsonl research/xedni_origin_pencil_20261118/run/summary-v2.json"
+}
