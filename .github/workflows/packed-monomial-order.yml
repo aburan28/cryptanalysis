@@ -47,6 +47,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: packed-monomial-order-${{ matrix.os }}
           path: packed-monomial-order-evidence
           if-no-files-found: error

@@ -105,4 +105,4 @@ jobs:
         with:
           name: ct138-batch-width-evidence
           path: ct138-evidence/
-          retention-days: 30
+          retention-days: 7

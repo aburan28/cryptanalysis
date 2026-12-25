@@ -58,4 +58,4 @@ jobs:
         with:
           name: ct136-batched-cold-matched-prospective
           path: ct136-artifacts/
-          retention-days: 30
+          retention-days: 7

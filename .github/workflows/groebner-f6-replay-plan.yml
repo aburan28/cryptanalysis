@@ -89,6 +89,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-f6-replay-plan-${{ matrix.os }}
           path: |
             f6-replay-plan-evidence

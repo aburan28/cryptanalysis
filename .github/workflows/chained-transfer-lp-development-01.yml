@@ -136,6 +136,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
+          retention-days: 7
           name: lp-development-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/lp-development-custody
           if-no-files-found: error

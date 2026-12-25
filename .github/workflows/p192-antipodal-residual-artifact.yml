@@ -57,4 +57,4 @@ jobs:
           name: p192-antipodal-residual-${{ github.run_id }}
           path: ${{ runner.temp }}/p192-antipodal-residual/
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7

@@ -93,6 +93,7 @@ jobs:
       - name: Export storage pointers for a normal reviewed Git commit
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: quartic-original-census-pointers
           include-hidden-files: true
           path: |
@@ -149,6 +150,7 @@ jobs:
       - name: Retain the exact verified checkpoint for independent replay
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: quartic-original-checkpoint
           path: experiments/hecke-432-j1728-relative-quartic-splitting-20261026/rnf-checkpoint.bin
           if-no-files-found: error
@@ -170,6 +172,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: quartic-integer-replay
           path: ${{ runner.temp }}/quartic-integer/
           if-no-files-found: warn
@@ -219,6 +222,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: quartic-formal-replay
           path: |
             ${{ runner.temp }}/quartic-formal/results.json

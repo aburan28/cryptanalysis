@@ -89,7 +89,7 @@ jobs:
           name: fuzz-smoke-artifacts
           path: artifacts/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7
 
   # -------------------------------------------------------------- nightly --
   # One harness per matrix job so a slow target cannot starve the others and
@@ -146,7 +146,7 @@ jobs:
           name: fuzz-nightly-${{ matrix.harness }}-artifacts
           path: artifacts/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
       - name: Upload the grown corpus
         if: success()

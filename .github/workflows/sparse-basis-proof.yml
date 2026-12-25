@@ -89,4 +89,4 @@ jobs:
           name: sparse-proof-measurement-${{ matrix.os }}
           path: sparse-proof-measurement/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7

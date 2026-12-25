@@ -204,4 +204,4 @@ jobs:
         with:
           name: ct245-ct244-release-typecheck-evidence
           path: ct245-evidence/
-          retention-days: 30
+          retention-days: 7

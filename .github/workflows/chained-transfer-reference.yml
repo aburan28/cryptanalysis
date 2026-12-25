@@ -68,6 +68,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-independent-${{ github.sha }}
           path: |
             ${{ runner.temp }}/independent.txt
@@ -117,6 +118,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-reference-${{ github.sha }}
           path: ${{ runner.temp }}/differential.txt
           if-no-files-found: ignore
@@ -182,6 +184,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-partial-${{ github.sha }}
           path: |
             ${{ runner.temp }}/partial.txt
@@ -254,6 +257,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-proper-${{ github.sha }}
           path: |
             ${{ runner.temp }}/proper.txt
@@ -329,6 +333,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-prime-norms-${{ github.sha }}
           path: |
             ${{ runner.temp }}/prime-norms.txt
@@ -427,6 +432,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-fp-chain-${{ github.sha }}
           path: |
             ${{ runner.temp }}/fp-chain.txt
@@ -540,6 +546,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 7
           name: chained-transfer-g3-norm-${{ github.sha }}
           path: ${{ runner.temp }}/g3-norm-output
           if-no-files-found: ignore

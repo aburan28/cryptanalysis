@@ -47,4 +47,4 @@ jobs:
             experiments/chained-transfer-public-target/ct130-prime31/ct133_2026121*.time
             experiments/chained-transfer-public-target/ct130-prime31/ct133_audit*.json
             experiments/chained-transfer-public-target/ct130-prime31/ct133_sources.sha256
-          retention-days: 30
+          retention-days: 7

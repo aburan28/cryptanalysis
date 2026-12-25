@@ -77,4 +77,4 @@ jobs:
           name: packed-affine-sharing-${{ matrix.os }}
           path: block-affine-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

@@ -151,4 +151,4 @@ jobs:
         with:
           name: ct137-original-reuse-native-compile-evidence
           path: ct137-evidence/
-          retention-days: 30
+          retention-days: 7

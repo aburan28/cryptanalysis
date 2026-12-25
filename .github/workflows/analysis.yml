@@ -230,4 +230,4 @@ jobs:
           name: coverage
           path: coverage-html/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7

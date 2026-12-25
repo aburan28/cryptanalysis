@@ -110,4 +110,4 @@ jobs:
           name: first-relation-evidence-${{ matrix.os }}
           path: first-relation-evidence/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7

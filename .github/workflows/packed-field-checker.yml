@@ -57,4 +57,4 @@ jobs:
           name: packed-field-checker-${{ matrix.os }}
           path: packed-field-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

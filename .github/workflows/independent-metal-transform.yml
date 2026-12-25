@@ -131,4 +131,4 @@ jobs:
           name: independent-metal-transform-${{ matrix.os }}
           path: independent-metal-transform-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

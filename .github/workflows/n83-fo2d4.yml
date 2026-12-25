@@ -211,4 +211,4 @@ jobs:
           name: n83-fo2d4-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n83-fo2d4/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7

@@ -103,4 +103,4 @@ jobs:
           name: coefficient-metal-measurement-${{ matrix.os }}
           path: coefficient-metal-measurement/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7

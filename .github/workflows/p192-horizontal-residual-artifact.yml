@@ -52,4 +52,4 @@ jobs:
           name: p192-horizontal-residual-${{ github.run_id }}
           path: ${{ runner.temp }}/p192-horizontal-residual/
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7

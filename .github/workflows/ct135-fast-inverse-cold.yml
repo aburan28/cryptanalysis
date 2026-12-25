@@ -54,4 +54,4 @@ jobs:
         with:
           name: ct135-native-prospective-cold
           path: ct135-artifacts/
-          retention-days: 30
+          retention-days: 7

@@ -52,4 +52,4 @@ jobs:
         with:
           name: ct324-public-raw-panel
           path: /tmp/ct324-panel.json
-          retention-days: 30
+          retention-days: 7

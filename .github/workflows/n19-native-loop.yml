@@ -211,7 +211,7 @@ jobs:
           name: n19-native-loop-smoke-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n19nl
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7
 
   timed:
     needs: sage-smoke
@@ -336,4 +336,4 @@ jobs:
           name: n19-native-loop-timed-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n19nlt
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7

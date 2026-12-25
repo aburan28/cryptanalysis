@@ -136,6 +136,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: ic-bench-ci
           path: experiments/ic-bench/bench-out/
           if-no-files-found: warn

@@ -119,4 +119,4 @@ jobs:
           name: independent-replay-evidence-${{ matrix.os }}
           path: independent-replay-evidence/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7

@@ -204,4 +204,4 @@ jobs:
         with:
           name: ct141-original-reuse-native-pricing-unsigned
           path: ct141-evidence/
-          retention-days: 30
+          retention-days: 7

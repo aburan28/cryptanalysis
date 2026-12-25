@@ -88,4 +88,4 @@ jobs:
           name: partial-affine-${{ matrix.os }}
           path: partial-affine-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

@@ -99,4 +99,4 @@ jobs:
           name: mapped-metal-measurement-${{ matrix.os }}
           path: mapped-metal-measurement/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

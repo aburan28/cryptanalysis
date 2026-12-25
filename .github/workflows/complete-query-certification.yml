@@ -47,6 +47,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: complete-query-certification-${{ matrix.os }}
           path: complete-query-certification-evidence
           if-no-files-found: error

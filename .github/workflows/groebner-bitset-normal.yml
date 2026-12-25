@@ -69,6 +69,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-bitset-${{ matrix.os }}
           path: ${{ runner.temp }}/f4-bitset-evidence
           if-no-files-found: error

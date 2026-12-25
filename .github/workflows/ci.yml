@@ -270,4 +270,4 @@ jobs:
             build-cuda-kernel/*.ptx
             build-cuda-kernel/*.cubin
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

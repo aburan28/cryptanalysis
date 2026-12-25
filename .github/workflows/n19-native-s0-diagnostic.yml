@@ -86,4 +86,4 @@ jobs:
           name: n19-native-s0-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/n19diag
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7

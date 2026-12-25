@@ -57,4 +57,4 @@ jobs:
           name: public-curve-replay-${{ matrix.os }}
           path: public-replay-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

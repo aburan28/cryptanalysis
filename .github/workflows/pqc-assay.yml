@@ -53,6 +53,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: pqc-assay-c-modarith
           path: verification/pqc-assay/build/*.txt
           if-no-files-found: warn

@@ -47,6 +47,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: producer-budget-profile-${{ matrix.os }}
           path: producer-budget-profile-evidence
           if-no-files-found: error

@@ -89,4 +89,4 @@ jobs:
           name: producer-coefficient-transform-${{ matrix.os }}
           path: ${{ runner.temp }}/producer-transform-*
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

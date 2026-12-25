@@ -47,6 +47,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: groebner-early-parity-${{ matrix.os }}
           path: groebner-early-parity-evidence
           if-no-files-found: error
