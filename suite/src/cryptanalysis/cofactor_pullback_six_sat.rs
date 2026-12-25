@@ -375,8 +375,8 @@ impl SixPullbackEncoding {
         max_models: usize,
         unary_filter: bool,
     ) -> Result<(SixPullbackSearch, SixTargetRootStats), String> {
-        if !self.target_root || self.max_weight != 5 {
-            return Err("target-root search requires its weight-five encoding".into());
+        if !self.target_root || !matches!(self.max_weight, 4 | 5) {
+            return Err("target-root search requires weight four or five".into());
         }
         let first_root = self.first_root;
         let max_weight = self.max_weight;
@@ -638,18 +638,18 @@ mod tests {
         dual_endpoint: bool,
         event_xor: bool,
         unary_filter: bool,
+        max_weight: usize,
     ) {
         let started = std::time::Instant::now();
         let kc = curve().unwrap();
         let basis = CheckpointBasis::new().unwrap();
         let mut seeds = Vec::new();
         let mut sources = Vec::new();
-        for tail in 1..DEGREE - 3 {
-            let seed = BigUint::one()
-                | (BigUint::one() << tail)
-                | (BigUint::one() << (tail + 1))
-                | (BigUint::one() << (tail + 2))
-                | (BigUint::one() << (tail + 3));
+        for tail in 1..DEGREE - (max_weight as u32 - 2) {
+            let mut seed = BigUint::one();
+            for offset in 0..max_weight - 1 {
+                seed |= BigUint::one() << (tail + offset as u32);
+            }
             let x = basis.from_coordinates(&seed).unwrap();
             if let Some(lift) = points_with_x(&kc.curve, &x).first() {
                 seeds.push(seed);
@@ -679,18 +679,18 @@ mod tests {
             branches.iter().filter(|point| **point == partial).count(),
             1
         );
-        let witness = verify_six_pullback_witness(&kc, &target, branch, &seeds, 5)
+        let witness = verify_six_pullback_witness(&kc, &target, branch, &seeds, max_weight)
             .unwrap()
             .unwrap();
         assert_eq!(witness.source_points, sources);
         assert!(!witness.signed_frobenius_row.is_empty());
 
         let mut encoding = if dual_endpoint {
-            encode_pullback_six_dual_endpoint(&kc, &target, branch, 5).unwrap()
+            encode_pullback_six_dual_endpoint(&kc, &target, branch, max_weight).unwrap()
         } else if target_root {
-            encode_pullback_six_target_root(&kc, &target, branch, 5).unwrap()
+            encode_pullback_six_target_root(&kc, &target, branch, max_weight).unwrap()
         } else {
-            encode_pullback_six_s3(&kc, &target, branch, 5).unwrap()
+            encode_pullback_six_s3(&kc, &target, branch, max_weight).unwrap()
         };
         let (lowered, clauses) = encoding.solver.lower_short_xors_to_cnf(4).unwrap();
         if event_xor {
@@ -744,11 +744,11 @@ mod tests {
         let wrong_target = kc.mul(kc.generator(), &BigUint::from(17u8));
         assert_ne!(wrong_target, target);
         let mut wrong = if dual_endpoint {
-            encode_pullback_six_dual_endpoint(&kc, &wrong_target, branch, 5).unwrap()
+            encode_pullback_six_dual_endpoint(&kc, &wrong_target, branch, max_weight).unwrap()
         } else if target_root {
-            encode_pullback_six_target_root(&kc, &wrong_target, branch, 5).unwrap()
+            encode_pullback_six_target_root(&kc, &wrong_target, branch, max_weight).unwrap()
         } else {
-            encode_pullback_six_s3(&kc, &wrong_target, branch, 5).unwrap()
+            encode_pullback_six_s3(&kc, &wrong_target, branch, max_weight).unwrap()
         };
         wrong.solver.lower_short_xors_to_cnf(4).unwrap();
         if event_xor {
@@ -787,27 +787,32 @@ mod tests {
 
     #[test]
     fn exact_six_pullback_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(false, false, false, false);
+        fixed_witness_and_wrong_target(false, false, false, false, 5);
     }
 
     #[test]
     fn exact_six_target_root_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(true, false, false, false);
+        fixed_witness_and_wrong_target(true, false, false, false, 5);
     }
 
     #[test]
     fn exact_six_dual_endpoint_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(true, true, false, false);
+        fixed_witness_and_wrong_target(true, true, false, false, 5);
     }
 
     #[test]
     fn exact_six_dual_endpoint_event_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(true, true, true, false);
+        fixed_witness_and_wrong_target(true, true, true, false, 5);
     }
 
     #[test]
     fn exact_six_dual_unary_fixed_witness_and_wrong_target() {
-        fixed_witness_and_wrong_target(true, true, true, true);
+        fixed_witness_and_wrong_target(true, true, true, true, 5);
+    }
+
+    #[test]
+    fn exact_six_weight_four_dual_unary_fixed_witness_and_wrong_target() {
+        fixed_witness_and_wrong_target(true, true, true, true, 4);
     }
 
     #[test]
@@ -816,8 +821,10 @@ mod tests {
         let weight_four = (BigUint::one() << 4u8) - BigUint::one();
         let weight_five = (BigUint::one() << 5u8) - BigUint::one();
         let guard_four = sparse_seed_guard(&weight_four, start, 5);
+        let guard_four_saturated = sparse_seed_guard(&weight_four, start, 4);
         let guard_five = sparse_seed_guard(&weight_five, start, 5);
         assert_eq!(guard_four.len(), DEGREE as usize);
+        assert_eq!(guard_four_saturated, vec![-1, -2, -3, -4]);
         assert_eq!(guard_five.len(), 5);
         let fires = |guard: &[i32], seed: &BigUint| {
             guard.iter().any(|&lit| {
