@@ -1,0 +1,5 @@
+name = "nonkummer_artin_schreier_covers"
+defaultTargets = ["NonKummerArtinSchreierCovers"]
+
+[[lean_lib]]
+name = "NonKummerArtinSchreierCovers"

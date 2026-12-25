@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1723 >>
+stream
+BT
+/F1 9 Tf
+40 755 Td
+12 TL
+(RES-JAC-SCALE-N3-N5-20261222 -- Summary Report [pcc:unverified]) Tj
+T* (=================================================================) Tj
+T* () Tj
+T* (Part A: n=3 Genus-3 Weil Restriction Res_{F_{q^3}/F_q}\(E\) Census) Tj
+T* (Family              Samples   Slice     Slice%    Even   Odd   TargetsHit) Tj
+T* (q=5  hyper           200000    4910  2.4550%   2318     0    8/28  \(28.57%\)) Tj
+T* (q=5  quart           200000    5087  2.5435%   1144  2030   25/28  \(89.29%\)) Tj
+T* (q=7  hyper           200000    3382  1.6910%   2641     0   26/58  \(44.83%\)) Tj
+T* (q=7  quart           200000    2946  1.4730%   1221  1077   55/58  \(94.83%\)) Tj
+T* (q=11 hyper           250000    2201  0.8804%   1632     0   53/120 \(44.17%\)) Tj
+T* (q=11 quart           150000    1154  0.7693%    494   448  112/120 \(93.33%\)) Tj
+T* (q=13 hyper           250000    1527  0.6108%   1166     0   72/162 \(44.44%\)) Tj
+T* (q=13 quart           100000     609  0.6090%    262   240  134/162 \(82.72%\)) Tj
+T* () Tj
+T* (Part B: n=5 Genus-5 Sparsity Check) Tj
+T* (q=2 Artin-Schreier: samples=100000 slice=12138 \(12.1380%, q^-4=6.2500%\) matches=0) Tj
+T* (q=3 Hyperelliptic:  samples=100000 slice=246 \(0.2460%, q^-4=1.2346%\) matches=149 targets=18) Tj
+T* () Tj
+T* (Falsifier Verdict: NOT TRIGGERED \(parity_falsified=false, density_falsified=false\)) Tj
+T* (q=13 plane-quartic slice density: 0.6090% <= 1.0000%) Tj
+T* (Hyperelliptic odd-q patterns \(all 12,020 slice curves\): ONLY {\(1,1,3,3\),\(1,1,6\),\(2,3,3\),\(2,6\)}) Tj
+T* (2-adic obstruction: Phi_9\(T\) = T^6+T^3+1 is irred/F2 of root order 9 > 8 Weierstrass pts.) Tj
+T* (Lean 4: lean/WeilResParity.lean -- 0 sorry, standard axioms only.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002016 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2086
+%%EOF

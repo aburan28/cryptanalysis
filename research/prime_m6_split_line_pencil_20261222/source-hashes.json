@@ -1,0 +1,29 @@
+{
+  "generated_utc": "2026-12-22T20:06:14Z",
+  "sha256": {
+    "AMENDMENT.md": "6f947b649d1aaf78c60d2c2c6e4a0f092d8d991e1b8210338bc675cd694a1507",
+    "DEV_DECISION.md": "3b9f70358ccedca29e93c03c55c45590af005125ddab3fd1ced0669004c40a3f",
+    "HOLDOUT_FREEZE.md": "b8e43e6a6e1d88f131ae50470f190df38e42ca4c855e200ccd99a9d238c87cf6",
+    "PROTOCOL.md": "631148e7623c12dbe8e1b976bf49470b031e7fd82919ca24b2e3c473ef76d132",
+    "audit.json": "4000b4aafd1e570ca0bb94de5e863621c16735149765cd4543cc4cfb53c0725d",
+    "audit.py": "d4f2a709a87da84b9bd1bfa32fb9d05187daf84c559b95fe81d3a28d4744a027",
+    "candidate-dev.json": "ace01c286bd85e45e0b8b46d588b1c107ccebdf6cec51618e9a0e3ca95607782",
+    "candidate-holdout.json": "3442a1b2fe5c8504db3e5c5fd5b23ef8e193aa26c54afe966cbfec59c14c3b61",
+    "controls.json": "0047c00d846f85ab34d94cfea3ed474e57c0d725dc92a68e6d38066e6906d049",
+    "cost-comparison.pdf": "4139366f82045915ba1ab2d1377bef161aba8a81eb6fd1a3f8dbcfee8f8e3ba4",
+    "cost-comparison.svg": "221aed80879ca34fdd29a2eaa215f18738adbf6e5440845e4e35c56a58b2ed85",
+    "exceptions.json": "554ae651b950d95b0faf896f8190243203f8540ca967230bc08d875d65bff369",
+    "exceptions.py": "dcc6e48a3e7937618d1f1df9e6d205c213f8b61a407ae3b325249847a18ae45e",
+    "factordb-recheck.json": "af8672bf7ca06b8ff918ce193d43603cbacbd6bdbc40a60f794dcfb5f4e9e6e0",
+    "probe.py": "44424b3408c31daec0b929d2a76e9447e40e2eb05a9d30cf6843f62b022fa334",
+    "render_report.py": "80b11709dff8093f44e8fcb65380d58300516ef0782b9954034def4c557fa142",
+    "select_fibers.py": "1271bf43c20068de10bcaaad33ad19d18a6385084073468fbb6053dea6a05944",
+    "selection-import-failure.json": "2eb94f6664ebba7c8384b3261ac363722a6f5fd324d7c09b02d81125009614e1",
+    "selection-r2-raw.json": "a70c157a7ee29d5613d88c781ed6603fe3126c737fe9d147cc5be09306a598ea",
+    "selection.json": "4fdb6e0785f795ffa53d1ba2e1d0bf184036ec401c0af92daaaac7289af233bd",
+    "solve_controls.py": "a98a91272cbb94347baf916942be92fb0690289dfd98485a6b69f1d67c3f7f58",
+    "summary.csv": "f7462966b3ca52c831564c74c0b20bb07574e6ae18c43e97eff28a004b811c31",
+    "target-rank.json": "e4074847d45b83939fc001f65413ffdef57d01598d049319f3c038ca72e946f5",
+    "target_rank.py": "dd88b04ead177560d3a1b2d64e5a9ad4d03f13f5c3ecbc0cfc52ccd1bf8c715b"
+  }
+}

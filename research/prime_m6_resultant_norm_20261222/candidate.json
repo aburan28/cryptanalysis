@@ -1,0 +1,4597 @@
+{
+  "curves": [
+    {
+      "G": [
+        2,
+        1636
+      ],
+      "N": 11,
+      "Q": [
+        3522,
+        3628
+      ],
+      "a": 3368,
+      "b": 1303,
+      "base": [
+        [
+          3615,
+          3184
+        ],
+        [
+          1712,
+          1904
+        ],
+        [
+          3908,
+          676
+        ],
+        [
+          2005,
+          2010
+        ],
+        [
+          395,
+          416
+        ],
+        [
+          2591,
+          2574
+        ],
+        [
+          3470,
+          198
+        ],
+        [
+          1860,
+          1536
+        ],
+        [
+          4056,
+          1544
+        ],
+        [
+          2446,
+          3660
+        ],
+        [
+          543,
+          2146
+        ]
+      ],
+      "base_counts": {
+        "A": 48,
+        "I": 0,
+        "M": 120,
+        "S": 420,
+        "legendre": 24,
+        "sqrt": 12
+      },
+      "direct23": {
+        "branches": {
+          "doubling": 0,
+          "identity": 1155,
+          "inverse": 0,
+          "ordinary": 2537
+        },
+        "pair_entries": 180,
+        "query_counts": {
+          "A": 2622,
+          "I": 437,
+          "M": 1748,
+          "S": 5681,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "setup_counts": {
+          "A": 12600,
+          "I": 2100,
+          "M": 8400,
+          "S": 27300,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "sources": [
+          {
+            "counts": {
+              "A": 252,
+              "I": 42,
+              "M": 168,
+              "S": 546,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 6,
+            "probes": 39,
+            "witness": {
+              "five_ids": [
+                2,
+                3,
+                5,
+                7,
+                9
+              ],
+              "pair_ids": [
+                2,
+                3
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                5,
+                7,
+                9
+              ],
+              "triple_sign_mask": 6
+            }
+          },
+          {
+            "counts": {
+              "A": 48,
+              "I": 8,
+              "M": 32,
+              "S": 104,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 5,
+            "witness": {
+              "five_ids": [
+                1,
+                3,
+                5,
+                8,
+                9
+              ],
+              "pair_ids": [
+                1,
+                3
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                5,
+                8,
+                9
+              ],
+              "triple_sign_mask": 7
+            }
+          },
+          {
+            "counts": {
+              "A": 36,
+              "I": 6,
+              "M": 24,
+              "S": 78,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 3,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                3,
+                5,
+                7
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                3,
+                5,
+                7
+              ],
+              "triple_sign_mask": 1
+            }
+          },
+          {
+            "counts": {
+              "A": 288,
+              "I": 48,
+              "M": 192,
+              "S": 624,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 22,
+            "probes": 45,
+            "witness": {
+              "five_ids": [
+                2,
+                5,
+                6,
+                7,
+                10
+              ],
+              "pair_ids": [
+                2,
+                5
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                6,
+                7,
+                10
+              ],
+              "triple_sign_mask": 1
+            }
+          },
+          {
+            "counts": {
+              "A": 72,
+              "I": 12,
+              "M": 48,
+              "S": 156,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 1,
+            "probes": 9,
+            "witness": {
+              "five_ids": [
+                1,
+                4,
+                5,
+                6,
+                7
+              ],
+              "pair_ids": [
+                1,
+                4
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                5,
+                6,
+                7
+              ],
+              "triple_sign_mask": 2
+            }
+          },
+          {
+            "counts": {
+              "A": 60,
+              "I": 10,
+              "M": 40,
+              "S": 130,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 7,
+            "witness": {
+              "five_ids": [
+                1,
+                3,
+                4,
+                5,
+                6
+              ],
+              "pair_ids": [
+                1,
+                3
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                4,
+                5,
+                6
+              ],
+              "triple_sign_mask": 5
+            }
+          },
+          {
+            "counts": {
+              "A": 54,
+              "I": 9,
+              "M": 36,
+              "S": 117,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 6,
+            "witness": {
+              "five_ids": [
+                1,
+                3,
+                7,
+                8,
+                9
+              ],
+              "pair_ids": [
+                1,
+                3
+              ],
+              "pair_sign_mask": 1,
+              "triple_ids": [
+                7,
+                8,
+                9
+              ],
+              "triple_sign_mask": 2
+            }
+          },
+          {
+            "counts": {
+              "A": 36,
+              "I": 6,
+              "M": 24,
+              "S": 78,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 3,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                3,
+                5,
+                9
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                3,
+                5,
+                9
+              ],
+              "triple_sign_mask": 3
+            }
+          },
+          {
+            "counts": {
+              "A": 36,
+              "I": 6,
+              "M": 24,
+              "S": 78,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 3,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                4,
+                5,
+                9
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                4,
+                5,
+                9
+              ],
+              "triple_sign_mask": 0
+            }
+          },
+          {
+            "counts": {
+              "A": 36,
+              "I": 6,
+              "M": 24,
+              "S": 78,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 3,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                4,
+                6,
+                10
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                4,
+                6,
+                10
+              ],
+              "triple_sign_mask": 0
+            }
+          },
+          {
+            "counts": {
+              "A": 456,
+              "I": 76,
+              "M": 304,
+              "S": 988,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 4,
+            "probes": 73,
+            "witness": {
+              "five_ids": [
+                3,
+                5,
+                8,
+                9,
+                10
+              ],
+              "pair_ids": [
+                3,
+                5
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                8,
+                9,
+                10
+              ],
+              "triple_sign_mask": 3
+            }
+          },
+          {
+            "counts": {
+              "A": 48,
+              "I": 8,
+              "M": 32,
+              "S": 104,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 5,
+            "witness": {
+              "five_ids": [
+                1,
+                3,
+                5,
+                8,
+                10
+              ],
+              "pair_ids": [
+                1,
+                3
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                5,
+                8,
+                10
+              ],
+              "triple_sign_mask": 7
+            }
+          },
+          {
+            "counts": {
+              "A": 42,
+              "I": 7,
+              "M": 28,
+              "S": 91,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 4,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                5,
+                8,
+                9
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                5,
+                8,
+                9
+              ],
+              "triple_sign_mask": 3
+            }
+          },
+          {
+            "counts": {
+              "A": 1080,
+              "I": 180,
+              "M": 720,
+              "S": 2340,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": false,
+            "label_overlaps": 22,
+            "probes": 180,
+            "witness": null
+          },
+          {
+            "counts": {
+              "A": 36,
+              "I": 6,
+              "M": 24,
+              "S": 78,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 1,
+            "probes": 3,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                4,
+                6,
+                9
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                4,
+                6,
+                9
+              ],
+              "triple_sign_mask": 1
+            }
+          },
+          {
+            "counts": {
+              "A": 42,
+              "I": 7,
+              "M": 28,
+              "S": 91,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 4,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                4,
+                5,
+                8
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                4,
+                5,
+                8
+              ],
+              "triple_sign_mask": 0
+            }
+          }
+        ],
+        "triple_entries": 960
+      },
+      "direct23_cold_16_fp": 65375,
+      "norm": {
+        "branches": {
+          "doubling": 44,
+          "identity": 225,
+          "inverse": 44,
+          "ordinary": 600
+        },
+        "counts": {
+          "A": 150729,
+          "I": 16652,
+          "M": 230162,
+          "S": 201062,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "degree_drop_evaluations": 0,
+        "distinct_factors": 252,
+        "false_zeros": 0,
+        "multiset_factors": 2002,
+        "norm_value": 0,
+        "pair_cache": 55,
+        "triple_cache": 220,
+        "zero_tuples": [
+          {
+            "coeffs": {
+              "1": -2,
+              "3": -1,
+              "4": -1,
+              "9": 1
+            },
+            "distinct": false,
+            "ids": [
+              1,
+              1,
+              3,
+              4,
+              9
+            ],
+            "sign_mask": 15
+          },
+          {
+            "coeffs": {
+              "1": 1,
+              "3": 1,
+              "4": 1,
+              "7": -2
+            },
+            "distinct": false,
+            "ids": [
+              1,
+              3,
+              4,
+              7,
+              7
+            ],
+            "sign_mask": 24
+          },
+          {
+            "coeffs": {
+              "1": 1,
+              "3": 1,
+              "7": 1,
+              "8": -2
+            },
+            "distinct": false,
+            "ids": [
+              1,
+              3,
+              7,
+              8,
+              8
+            ],
+            "sign_mask": 24
+          },
+          {
+            "coeffs": {
+              "1": 1,
+              "6": -1,
+              "9": -1,
+              "10": 2
+            },
+            "distinct": false,
+            "ids": [
+              1,
+              6,
+              9,
+              10,
+              10
+            ],
+            "sign_mask": 6
+          },
+          {
+            "coeffs": {
+              "2": 1,
+              "3": -1,
+              "5": 1,
+              "7": -1,
+              "9": -1
+            },
+            "distinct": true,
+            "ids": [
+              2,
+              3,
+              5,
+              7,
+              9
+            ],
+            "sign_mask": 26
+          },
+          {
+            "coeffs": {
+              "2": 1,
+              "4": 2,
+              "10": -2
+            },
+            "distinct": false,
+            "ids": [
+              2,
+              4,
+              4,
+              10,
+              10
+            ],
+            "sign_mask": 24
+          },
+          {
+            "coeffs": {
+              "3": -3,
+              "6": 1,
+              "9": -1
+            },
+            "distinct": false,
+            "ids": [
+              3,
+              3,
+              3,
+              6,
+              9
+            ],
+            "sign_mask": 23
+          },
+          {
+            "coeffs": {
+              "3": -2,
+              "6": -2,
+              "9": -1
+            },
+            "distinct": false,
+            "ids": [
+              3,
+              3,
+              6,
+              6,
+              9
+            ],
+            "sign_mask": 31
+          }
+        ]
+      },
+      "norm_source_index": 0,
+      "one_source_cold_fp": 582985,
+      "p": 4099,
+      "peak_rss_bytes": 23265280,
+      "q_nonce": 1,
+      "r": 4073,
+      "sources": [
+        {
+          "R": [
+            219,
+            3762
+          ],
+          "T": [
+            947,
+            3715
+          ],
+          "branches": {
+            "doubling": 10,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 108,
+            "I": 18,
+            "M": 92,
+            "S": 244,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 1389
+        },
+        {
+          "R": [
+            960,
+            2632
+          ],
+          "T": [
+            150,
+            2747
+          ],
+          "branches": {
+            "doubling": 10,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 5
+          },
+          "counts": {
+            "A": 90,
+            "I": 15,
+            "M": 80,
+            "S": 205,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 1169
+        },
+        {
+          "R": [
+            2791,
+            3917
+          ],
+          "T": [
+            3130,
+            1374
+          ],
+          "branches": {
+            "doubling": 9,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 114,
+            "I": 19,
+            "M": 94,
+            "S": 256,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 1015
+        },
+        {
+          "R": [
+            3155,
+            3389
+          ],
+          "T": [
+            3453,
+            1823
+          ],
+          "branches": {
+            "doubling": 11,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 7
+          },
+          "counts": {
+            "A": 108,
+            "I": 18,
+            "M": 94,
+            "S": 245,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 2702
+        },
+        {
+          "R": [
+            3892,
+            3218
+          ],
+          "T": [
+            1302,
+            1924
+          ],
+          "branches": {
+            "doubling": 11,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 5
+          },
+          "counts": {
+            "A": 96,
+            "I": 16,
+            "M": 86,
+            "S": 219,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 2188
+        },
+        {
+          "R": [
+            1237,
+            446
+          ],
+          "T": [
+            3495,
+            605
+          ],
+          "branches": {
+            "doubling": 9,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 6
+          },
+          "counts": {
+            "A": 90,
+            "I": 15,
+            "M": 78,
+            "S": 204,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 920
+        },
+        {
+          "R": [
+            3148,
+            3120
+          ],
+          "T": [
+            1878,
+            2022
+          ],
+          "branches": {
+            "doubling": 11,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 9
+          },
+          "counts": {
+            "A": 120,
+            "I": 20,
+            "M": 102,
+            "S": 271,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 3050
+        },
+        {
+          "R": [
+            3122,
+            2591
+          ],
+          "T": [
+            2502,
+            3027
+          ],
+          "branches": {
+            "doubling": 10,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 6
+          },
+          "counts": {
+            "A": 96,
+            "I": 16,
+            "M": 84,
+            "S": 218,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 1586
+        },
+        {
+          "R": [
+            607,
+            1251
+          ],
+          "T": [
+            3333,
+            3530
+          ],
+          "branches": {
+            "doubling": 11,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 6
+          },
+          "counts": {
+            "A": 102,
+            "I": 17,
+            "M": 90,
+            "S": 232,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 2091
+        },
+        {
+          "R": [
+            3498,
+            2701
+          ],
+          "T": [
+            113,
+            27
+          ],
+          "branches": {
+            "doubling": 11,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 114,
+            "I": 19,
+            "M": 98,
+            "S": 258,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 2894
+        },
+        {
+          "R": [
+            1762,
+            1938
+          ],
+          "T": [
+            3258,
+            779
+          ],
+          "branches": {
+            "doubling": 9,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 7
+          },
+          "counts": {
+            "A": 96,
+            "I": 16,
+            "M": 82,
+            "S": 217,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 980
+        },
+        {
+          "R": [
+            3024,
+            338
+          ],
+          "T": [
+            3992,
+            667
+          ],
+          "branches": {
+            "doubling": 3,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 3
+          },
+          "counts": {
+            "A": 36,
+            "I": 6,
+            "M": 30,
+            "S": 81,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 12
+        },
+        {
+          "R": [
+            2305,
+            305
+          ],
+          "T": [
+            1408,
+            518
+          ],
+          "branches": {
+            "doubling": 5,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 4
+          },
+          "counts": {
+            "A": 54,
+            "I": 9,
+            "M": 46,
+            "S": 122,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 38
+        },
+        {
+          "R": [
+            989,
+            888
+          ],
+          "T": [
+            2574,
+            2999
+          ],
+          "branches": {
+            "doubling": 11,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 7
+          },
+          "counts": {
+            "A": 108,
+            "I": 18,
+            "M": 94,
+            "S": 245,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 3366
+        },
+        {
+          "R": [
+            3087,
+            4023
+          ],
+          "T": [
+            4076,
+            2944
+          ],
+          "branches": {
+            "doubling": 10,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 108,
+            "I": 18,
+            "M": 92,
+            "S": 244,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 1863
+        },
+        {
+          "R": [
+            151,
+            1035
+          ],
+          "T": [
+            3586,
+            3457
+          ],
+          "branches": {
+            "doubling": 11,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 9
+          },
+          "counts": {
+            "A": 120,
+            "I": 20,
+            "M": 102,
+            "S": 271,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 2423
+        }
+      ],
+      "wall_s": 0.0737959160032915,
+      "x_tests": 24
+    },
+    {
+      "G": [
+        0,
+        23000
+      ],
+      "N": 17,
+      "Q": [
+        29066,
+        53758
+      ],
+      "a": 35217,
+      "b": 65113,
+      "base": [
+        [
+          37223,
+          52096
+        ],
+        [
+          22251,
+          39574
+        ],
+        [
+          57826,
+          38970
+        ],
+        [
+          12910,
+          17940
+        ],
+        [
+          63457,
+          39808
+        ],
+        [
+          48485,
+          56588
+        ],
+        [
+          33513,
+          1128
+        ],
+        [
+          18541,
+          20492
+        ],
+        [
+          3569,
+          10736
+        ],
+        [
+          39144,
+          24480
+        ],
+        [
+          59747,
+          56254
+        ],
+        [
+          14831,
+          57660
+        ],
+        [
+          65378,
+          46200
+        ],
+        [
+          35434,
+          47882
+        ],
+        [
+          5490,
+          38406
+        ],
+        [
+          56037,
+          56992
+        ],
+        [
+          61668,
+          26420
+        ]
+      ],
+      "base_counts": {
+        "A": 66,
+        "I": 0,
+        "M": 744,
+        "S": 747,
+        "legendre": 33,
+        "sqrt": 18
+      },
+      "direct23": {
+        "branches": {
+          "doubling": 2,
+          "identity": 4976,
+          "inverse": 2,
+          "ordinary": 10166
+        },
+        "pair_entries": 480,
+        "query_counts": {
+          "A": 4380,
+          "I": 730,
+          "M": 11680,
+          "S": 11680,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "setup_counts": {
+          "A": 56630,
+          "I": 9438,
+          "M": 151012,
+          "S": 151010,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "sources": [
+          {
+            "counts": {
+              "A": 126,
+              "I": 21,
+              "M": 336,
+              "S": 336,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 18,
+            "witness": {
+              "five_ids": [
+                1,
+                6,
+                7,
+                11,
+                15
+              ],
+              "pair_ids": [
+                1,
+                6
+              ],
+              "pair_sign_mask": 1,
+              "triple_ids": [
+                7,
+                11,
+                15
+              ],
+              "triple_sign_mask": 7
+            }
+          },
+          {
+            "counts": {
+              "A": 48,
+              "I": 8,
+              "M": 128,
+              "S": 128,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 5,
+            "witness": {
+              "five_ids": [
+                1,
+                3,
+                6,
+                8,
+                9
+              ],
+              "pair_ids": [
+                1,
+                3
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                6,
+                8,
+                9
+              ],
+              "triple_sign_mask": 5
+            }
+          },
+          {
+            "counts": {
+              "A": 1056,
+              "I": 176,
+              "M": 2816,
+              "S": 2816,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 4,
+            "probes": 173,
+            "witness": {
+              "five_ids": [
+                4,
+                6,
+                10,
+                15,
+                16
+              ],
+              "pair_ids": [
+                4,
+                6
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                10,
+                15,
+                16
+              ],
+              "triple_sign_mask": 5
+            }
+          },
+          {
+            "counts": {
+              "A": 390,
+              "I": 65,
+              "M": 1040,
+              "S": 1040,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 62,
+            "witness": {
+              "five_ids": [
+                2,
+                3,
+                6,
+                9,
+                15
+              ],
+              "pair_ids": [
+                2,
+                3
+              ],
+              "pair_sign_mask": 1,
+              "triple_ids": [
+                6,
+                9,
+                15
+              ],
+              "triple_sign_mask": 4
+            }
+          },
+          {
+            "counts": {
+              "A": 48,
+              "I": 8,
+              "M": 128,
+              "S": 128,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 5,
+            "witness": {
+              "five_ids": [
+                1,
+                3,
+                8,
+                10,
+                14
+              ],
+              "pair_ids": [
+                1,
+                3
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                8,
+                10,
+                14
+              ],
+              "triple_sign_mask": 4
+            }
+          },
+          {
+            "counts": {
+              "A": 150,
+              "I": 25,
+              "M": 400,
+              "S": 400,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 22,
+            "witness": {
+              "five_ids": [
+                1,
+                7,
+                9,
+                11,
+                13
+              ],
+              "pair_ids": [
+                1,
+                7
+              ],
+              "pair_sign_mask": 1,
+              "triple_ids": [
+                9,
+                11,
+                13
+              ],
+              "triple_sign_mask": 3
+            }
+          },
+          {
+            "counts": {
+              "A": 72,
+              "I": 12,
+              "M": 192,
+              "S": 192,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 9,
+            "witness": {
+              "five_ids": [
+                1,
+                4,
+                8,
+                10,
+                12
+              ],
+              "pair_ids": [
+                1,
+                4
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                8,
+                10,
+                12
+              ],
+              "triple_sign_mask": 7
+            }
+          },
+          {
+            "counts": {
+              "A": 102,
+              "I": 17,
+              "M": 272,
+              "S": 272,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 14,
+            "witness": {
+              "five_ids": [
+                1,
+                5,
+                10,
+                12,
+                15
+              ],
+              "pair_ids": [
+                1,
+                5
+              ],
+              "pair_sign_mask": 1,
+              "triple_ids": [
+                10,
+                12,
+                15
+              ],
+              "triple_sign_mask": 6
+            }
+          },
+          {
+            "counts": {
+              "A": 30,
+              "I": 5,
+              "M": 80,
+              "S": 80,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 2,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                7,
+                11,
+                15
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 1,
+              "triple_ids": [
+                7,
+                11,
+                15
+              ],
+              "triple_sign_mask": 3
+            }
+          },
+          {
+            "counts": {
+              "A": 42,
+              "I": 7,
+              "M": 112,
+              "S": 112,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 4,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                3,
+                6,
+                8
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                3,
+                6,
+                8
+              ],
+              "triple_sign_mask": 7
+            }
+          },
+          {
+            "counts": {
+              "A": 762,
+              "I": 127,
+              "M": 2032,
+              "S": 2032,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 3,
+            "probes": 124,
+            "witness": {
+              "five_ids": [
+                3,
+                5,
+                6,
+                10,
+                14
+              ],
+              "pair_ids": [
+                3,
+                5
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                6,
+                10,
+                14
+              ],
+              "triple_sign_mask": 4
+            }
+          },
+          {
+            "counts": {
+              "A": 144,
+              "I": 24,
+              "M": 384,
+              "S": 384,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 21,
+            "witness": {
+              "five_ids": [
+                1,
+                7,
+                8,
+                10,
+                16
+              ],
+              "pair_ids": [
+                1,
+                7
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                8,
+                10,
+                16
+              ],
+              "triple_sign_mask": 6
+            }
+          },
+          {
+            "counts": {
+              "A": 42,
+              "I": 7,
+              "M": 112,
+              "S": 112,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 4,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                3,
+                12,
+                14
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                3,
+                12,
+                14
+              ],
+              "triple_sign_mask": 0
+            }
+          },
+          {
+            "counts": {
+              "A": 516,
+              "I": 86,
+              "M": 1376,
+              "S": 1376,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 1,
+            "probes": 83,
+            "witness": {
+              "five_ids": [
+                2,
+                8,
+                10,
+                11,
+                14
+              ],
+              "pair_ids": [
+                2,
+                8
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                10,
+                11,
+                14
+              ],
+              "triple_sign_mask": 7
+            }
+          },
+          {
+            "counts": {
+              "A": 810,
+              "I": 135,
+              "M": 2160,
+              "S": 2160,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 132,
+            "witness": {
+              "five_ids": [
+                3,
+                7,
+                9,
+                10,
+                15
+              ],
+              "pair_ids": [
+                3,
+                7
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                9,
+                10,
+                15
+              ],
+              "triple_sign_mask": 6
+            }
+          },
+          {
+            "counts": {
+              "A": 42,
+              "I": 7,
+              "M": 112,
+              "S": 112,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 4,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                7,
+                14,
+                15
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                7,
+                14,
+                15
+              ],
+              "triple_sign_mask": 7
+            }
+          }
+        ],
+        "triple_entries": 4480
+      },
+      "direct23_cold_16_fp": 403111,
+      "norm": {
+        "branches": {
+          "doubling": 0,
+          "identity": 30,
+          "inverse": 0,
+          "ordinary": 121
+        },
+        "counts": {
+          "A": 1057241,
+          "I": 124131,
+          "M": 3177319,
+          "S": 1863990,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "degree_drop_evaluations": 21,
+        "distinct_factors": 4368,
+        "false_zeros": 0,
+        "multiset_factors": 15504,
+        "norm_value": 0,
+        "pair_cache": 136,
+        "triple_cache": 816,
+        "zero_tuples": [
+          {
+            "coeffs": {
+              "1": -1,
+              "6": 1,
+              "7": -1,
+              "11": -1,
+              "15": -1
+            },
+            "distinct": true,
+            "ids": [
+              1,
+              6,
+              7,
+              11,
+              15
+            ],
+            "sign_mask": 29
+          }
+        ]
+      },
+      "norm_source_index": 0,
+      "one_source_cold_fp": 6101026,
+      "p": 65519,
+      "peak_rss_bytes": 24559616,
+      "q_nonce": 0,
+      "r": 65831,
+      "sources": [
+        {
+          "R": [
+            34244,
+            45833
+          ],
+          "T": [
+            5667,
+            30830
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 138,
+            "I": 23,
+            "M": 398,
+            "S": 383,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 50821
+        },
+        {
+          "R": [
+            49383,
+            30155
+          ],
+          "T": [
+            14953,
+            40537
+          ],
+          "branches": {
+            "doubling": 12,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 9
+          },
+          "counts": {
+            "A": 126,
+            "I": 21,
+            "M": 360,
+            "S": 348,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 5007
+        },
+        {
+          "R": [
+            26150,
+            31743
+          ],
+          "T": [
+            8707,
+            62311
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 150,
+            "I": 25,
+            "M": 430,
+            "S": 415,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 55708
+        },
+        {
+          "R": [
+            61155,
+            8003
+          ],
+          "T": [
+            14676,
+            4310
+          ],
+          "branches": {
+            "doubling": 14,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 144,
+            "I": 24,
+            "M": 412,
+            "S": 398,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 23101
+        },
+        {
+          "R": [
+            3934,
+            14028
+          ],
+          "T": [
+            12345,
+            22106
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 150,
+            "I": 25,
+            "M": 430,
+            "S": 415,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 36239
+        },
+        {
+          "R": [
+            24238,
+            47421
+          ],
+          "T": [
+            51735,
+            21519
+          ],
+          "branches": {
+            "doubling": 12,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 120,
+            "I": 20,
+            "M": 344,
+            "S": 332,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 5306
+        },
+        {
+          "R": [
+            38956,
+            27480
+          ],
+          "T": [
+            6675,
+            49675
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 12
+          },
+          "counts": {
+            "A": 162,
+            "I": 27,
+            "M": 462,
+            "S": 447,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 62901
+        },
+        {
+          "R": [
+            24408,
+            16031
+          ],
+          "T": [
+            47171,
+            60404
+          ],
+          "branches": {
+            "doubling": 13,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 9
+          },
+          "counts": {
+            "A": 132,
+            "I": 22,
+            "M": 378,
+            "S": 365,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 14675
+        },
+        {
+          "R": [
+            51344,
+            17120
+          ],
+          "T": [
+            64935,
+            28746
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 13
+          },
+          "counts": {
+            "A": 168,
+            "I": 28,
+            "M": 478,
+            "S": 463,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 57175
+        },
+        {
+          "R": [
+            53505,
+            62041
+          ],
+          "T": [
+            24156,
+            17167
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 138,
+            "I": 23,
+            "M": 398,
+            "S": 383,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 33111
+        },
+        {
+          "R": [
+            57511,
+            42983
+          ],
+          "T": [
+            15942,
+            51269
+          ],
+          "branches": {
+            "doubling": 13,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 7
+          },
+          "counts": {
+            "A": 120,
+            "I": 20,
+            "M": 346,
+            "S": 333,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 12341
+        },
+        {
+          "R": [
+            51649,
+            46591
+          ],
+          "T": [
+            31685,
+            10038
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 7
+          },
+          "counts": {
+            "A": 132,
+            "I": 22,
+            "M": 382,
+            "S": 367,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 38025
+        },
+        {
+          "R": [
+            59364,
+            51684
+          ],
+          "T": [
+            48734,
+            21334
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 14
+          },
+          "counts": {
+            "A": 174,
+            "I": 29,
+            "M": 494,
+            "S": 479,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 65485
+        },
+        {
+          "R": [
+            21198,
+            34745
+          ],
+          "T": [
+            36406,
+            29055
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 150,
+            "I": 25,
+            "M": 430,
+            "S": 415,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 60499
+        },
+        {
+          "R": [
+            26605,
+            46356
+          ],
+          "T": [
+            56027,
+            41219
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 9
+          },
+          "counts": {
+            "A": 144,
+            "I": 24,
+            "M": 414,
+            "S": 399,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 37531
+        },
+        {
+          "R": [
+            23350,
+            57889
+          ],
+          "T": [
+            46399,
+            59429
+          ],
+          "branches": {
+            "doubling": 14,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 9
+          },
+          "counts": {
+            "A": 138,
+            "I": 23,
+            "M": 396,
+            "S": 382,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 25545
+        }
+      ],
+      "wall_s": 0.6740074589979486,
+      "x_tests": 33
+    },
+    {
+      "G": [
+        1,
+        58832
+      ],
+      "N": 19,
+      "Q": [
+        38767,
+        86850
+      ],
+      "a": 35095,
+      "b": 108302,
+      "base": [
+        [
+          22831,
+          26722
+        ],
+        [
+          118247,
+          44690
+        ],
+        [
+          46937,
+          77606
+        ],
+        [
+          35388,
+          70394
+        ],
+        [
+          59494,
+          128308
+        ],
+        [
+          119255,
+          95506
+        ],
+        [
+          12290,
+          51170
+        ],
+        [
+          60502,
+          122920
+        ],
+        [
+          24847,
+          27032
+        ],
+        [
+          48953,
+          85956
+        ],
+        [
+          13298,
+          8794
+        ],
+        [
+          108714,
+          112890
+        ],
+        [
+          37404,
+          12598
+        ],
+        [
+          97165,
+          105172
+        ],
+        [
+          61510,
+          60470
+        ],
+        [
+          121271,
+          21598
+        ],
+        [
+          85616,
+          120506
+        ],
+        [
+          49961,
+          56042
+        ],
+        [
+          14306,
+          103566
+        ]
+      ],
+      "base_counts": {
+        "A": 78,
+        "I": 0,
+        "M": 722,
+        "S": 944,
+        "legendre": 39,
+        "sqrt": 20
+      },
+      "direct23": {
+        "branches": {
+          "doubling": 0,
+          "identity": 7155,
+          "inverse": 0,
+          "ordinary": 15605
+        },
+        "pair_entries": 612,
+        "query_counts": {
+          "A": 11622,
+          "I": 1937,
+          "M": 34866,
+          "S": 32929,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "setup_counts": {
+          "A": 82008,
+          "I": 13668,
+          "M": 246024,
+          "S": 232356,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "sources": [
+          {
+            "counts": {
+              "A": 204,
+              "I": 34,
+              "M": 612,
+              "S": 578,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 31,
+            "witness": {
+              "five_ids": [
+                1,
+                9,
+                13,
+                14,
+                17
+              ],
+              "pair_ids": [
+                1,
+                9
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                13,
+                14,
+                17
+              ],
+              "triple_sign_mask": 0
+            }
+          },
+          {
+            "counts": {
+              "A": 882,
+              "I": 147,
+              "M": 2646,
+              "S": 2499,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 144,
+            "witness": {
+              "five_ids": [
+                3,
+                6,
+                7,
+                12,
+                17
+              ],
+              "pair_ids": [
+                3,
+                6
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                7,
+                12,
+                17
+              ],
+              "triple_sign_mask": 6
+            }
+          },
+          {
+            "counts": {
+              "A": 1668,
+              "I": 278,
+              "M": 5004,
+              "S": 4726,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 1,
+            "probes": 275,
+            "witness": {
+              "five_ids": [
+                5,
+                12,
+                13,
+                14,
+                16
+              ],
+              "pair_ids": [
+                5,
+                12
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                13,
+                14,
+                16
+              ],
+              "triple_sign_mask": 0
+            }
+          },
+          {
+            "counts": {
+              "A": 114,
+              "I": 19,
+              "M": 342,
+              "S": 323,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 16,
+            "witness": {
+              "five_ids": [
+                1,
+                5,
+                8,
+                17,
+                18
+              ],
+              "pair_ids": [
+                1,
+                5
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                8,
+                17,
+                18
+              ],
+              "triple_sign_mask": 0
+            }
+          },
+          {
+            "counts": {
+              "A": 36,
+              "I": 6,
+              "M": 108,
+              "S": 102,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 3,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                7,
+                10,
+                18
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                7,
+                10,
+                18
+              ],
+              "triple_sign_mask": 0
+            }
+          },
+          {
+            "counts": {
+              "A": 3672,
+              "I": 612,
+              "M": 11016,
+              "S": 10404,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": false,
+            "label_overlaps": 4,
+            "probes": 612,
+            "witness": null
+          },
+          {
+            "counts": {
+              "A": 162,
+              "I": 27,
+              "M": 486,
+              "S": 459,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 24,
+            "witness": {
+              "five_ids": [
+                1,
+                7,
+                10,
+                12,
+                13
+              ],
+              "pair_ids": [
+                1,
+                7
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                10,
+                12,
+                13
+              ],
+              "triple_sign_mask": 1
+            }
+          },
+          {
+            "counts": {
+              "A": 438,
+              "I": 73,
+              "M": 1314,
+              "S": 1241,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 70,
+            "witness": {
+              "five_ids": [
+                2,
+                3,
+                10,
+                15,
+                17
+              ],
+              "pair_ids": [
+                2,
+                3
+              ],
+              "pair_sign_mask": 1,
+              "triple_ids": [
+                10,
+                15,
+                17
+              ],
+              "triple_sign_mask": 4
+            }
+          },
+          {
+            "counts": {
+              "A": 72,
+              "I": 12,
+              "M": 216,
+              "S": 204,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 1,
+            "probes": 9,
+            "witness": {
+              "five_ids": [
+                1,
+                4,
+                7,
+                13,
+                14
+              ],
+              "pair_ids": [
+                1,
+                4
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                7,
+                13,
+                14
+              ],
+              "triple_sign_mask": 1
+            }
+          },
+          {
+            "counts": {
+              "A": 834,
+              "I": 139,
+              "M": 2502,
+              "S": 2363,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 2,
+            "probes": 136,
+            "witness": {
+              "five_ids": [
+                3,
+                4,
+                5,
+                11,
+                16
+              ],
+              "pair_ids": [
+                3,
+                4
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                5,
+                11,
+                16
+              ],
+              "triple_sign_mask": 3
+            }
+          },
+          {
+            "counts": {
+              "A": 876,
+              "I": 146,
+              "M": 2628,
+              "S": 2482,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 143,
+            "witness": {
+              "five_ids": [
+                3,
+                6,
+                11,
+                12,
+                17
+              ],
+              "pair_ids": [
+                3,
+                6
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                11,
+                12,
+                17
+              ],
+              "triple_sign_mask": 5
+            }
+          },
+          {
+            "counts": {
+              "A": 162,
+              "I": 27,
+              "M": 486,
+              "S": 459,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 1,
+            "probes": 24,
+            "witness": {
+              "five_ids": [
+                1,
+                7,
+                15,
+                16,
+                18
+              ],
+              "pair_ids": [
+                1,
+                7
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                15,
+                16,
+                18
+              ],
+              "triple_sign_mask": 1
+            }
+          },
+          {
+            "counts": {
+              "A": 1530,
+              "I": 255,
+              "M": 4590,
+              "S": 4335,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 252,
+            "witness": {
+              "five_ids": [
+                5,
+                6,
+                9,
+                10,
+                17
+              ],
+              "pair_ids": [
+                5,
+                6
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                9,
+                10,
+                17
+              ],
+              "triple_sign_mask": 2
+            }
+          },
+          {
+            "counts": {
+              "A": 900,
+              "I": 150,
+              "M": 2700,
+              "S": 2550,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 147,
+            "witness": {
+              "five_ids": [
+                3,
+                7,
+                11,
+                14,
+                17
+              ],
+              "pair_ids": [
+                3,
+                7
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                11,
+                14,
+                17
+              ],
+              "triple_sign_mask": 5
+            }
+          },
+          {
+            "counts": {
+              "A": 42,
+              "I": 7,
+              "M": 126,
+              "S": 119,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 4,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                3,
+                5,
+                10
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                3,
+                5,
+                10
+              ],
+              "triple_sign_mask": 7
+            }
+          },
+          {
+            "counts": {
+              "A": 30,
+              "I": 5,
+              "M": 90,
+              "S": 85,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 2,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                5,
+                7,
+                18
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 1,
+              "triple_ids": [
+                5,
+                7,
+                18
+              ],
+              "triple_sign_mask": 3
+            }
+          }
+        ],
+        "triple_entries": 6528
+      },
+      "direct23_cold_16_fp": 658933,
+      "norm": {
+        "branches": {
+          "doubling": 0,
+          "identity": 3,
+          "inverse": 0,
+          "ordinary": 13
+        },
+        "counts": {
+          "A": 1774600,
+          "I": 210684,
+          "M": 5797284,
+          "S": 3373579,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "degree_drop_evaluations": 0,
+        "distinct_factors": 8568,
+        "false_zeros": 0,
+        "multiset_factors": 26334,
+        "norm_value": 0,
+        "pair_cache": 171,
+        "triple_cache": 1140,
+        "zero_tuples": [
+          {
+            "coeffs": {
+              "1": 1,
+              "9": -1,
+              "13": 1,
+              "14": 1,
+              "17": 1
+            },
+            "distinct": true,
+            "ids": [
+              1,
+              9,
+              13,
+              14,
+              17
+            ],
+            "sign_mask": 2
+          }
+        ]
+      },
+      "norm_source_index": 0,
+      "one_source_cold_fp": 10948274,
+      "p": 131071,
+      "peak_rss_bytes": 25837568,
+      "q_nonce": 0,
+      "r": 131009,
+      "sources": [
+        {
+          "R": [
+            4973,
+            48130
+          ],
+          "T": [
+            107948,
+            112909
+          ],
+          "branches": {
+            "doubling": 14,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 11
+          },
+          "counts": {
+            "A": 150,
+            "I": 25,
+            "M": 478,
+            "S": 439,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 23451
+        },
+        {
+          "R": [
+            68457,
+            79448
+          ],
+          "T": [
+            105923,
+            101248
+          ],
+          "branches": {
+            "doubling": 16,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 11
+          },
+          "counts": {
+            "A": 162,
+            "I": 27,
+            "M": 518,
+            "S": 475,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 113844
+        },
+        {
+          "R": [
+            19749,
+            57073
+          ],
+          "T": [
+            13823,
+            32736
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 150,
+            "I": 25,
+            "M": 480,
+            "S": 440,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 39479
+        },
+        {
+          "R": [
+            96301,
+            106910
+          ],
+          "T": [
+            48748,
+            3553
+          ],
+          "branches": {
+            "doubling": 16,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 144,
+            "I": 24,
+            "M": 464,
+            "S": 424,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 70798
+        },
+        {
+          "R": [
+            99519,
+            27513
+          ],
+          "T": [
+            97212,
+            58715
+          ],
+          "branches": {
+            "doubling": 16,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 9
+          },
+          "counts": {
+            "A": 150,
+            "I": 25,
+            "M": 482,
+            "S": 441,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 108601
+        },
+        {
+          "R": [
+            21888,
+            26319
+          ],
+          "T": [
+            62659,
+            111930
+          ],
+          "branches": {
+            "doubling": 16,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 11
+          },
+          "counts": {
+            "A": 162,
+            "I": 27,
+            "M": 518,
+            "S": 475,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 107943
+        },
+        {
+          "R": [
+            94128,
+            109571
+          ],
+          "T": [
+            43392,
+            16685
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 150,
+            "I": 25,
+            "M": 480,
+            "S": 440,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 62147
+        },
+        {
+          "R": [
+            73796,
+            36159
+          ],
+          "T": [
+            86719,
+            28870
+          ],
+          "branches": {
+            "doubling": 14,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 132,
+            "I": 22,
+            "M": 424,
+            "S": 388,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 18019
+        },
+        {
+          "R": [
+            117938,
+            102363
+          ],
+          "T": [
+            9409,
+            90967
+          ],
+          "branches": {
+            "doubling": 14,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 132,
+            "I": 22,
+            "M": 424,
+            "S": 388,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 17230
+        },
+        {
+          "R": [
+            69902,
+            30638
+          ],
+          "T": [
+            54939,
+            60333
+          ],
+          "branches": {
+            "doubling": 16,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 12
+          },
+          "counts": {
+            "A": 168,
+            "I": 28,
+            "M": 536,
+            "S": 492,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 93870
+        },
+        {
+          "R": [
+            98817,
+            37282
+          ],
+          "T": [
+            19733,
+            70681
+          ],
+          "branches": {
+            "doubling": 16,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 13
+          },
+          "counts": {
+            "A": 174,
+            "I": 29,
+            "M": 554,
+            "S": 509,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 73655
+        },
+        {
+          "R": [
+            128121,
+            78194
+          ],
+          "T": [
+            97935,
+            86080
+          ],
+          "branches": {
+            "doubling": 16,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 12
+          },
+          "counts": {
+            "A": 168,
+            "I": 28,
+            "M": 536,
+            "S": 492,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 123881
+        },
+        {
+          "R": [
+            10526,
+            64075
+          ],
+          "T": [
+            37397,
+            41802
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 150,
+            "I": 25,
+            "M": 480,
+            "S": 440,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 62023
+        },
+        {
+          "R": [
+            128521,
+            9182
+          ],
+          "T": [
+            109262,
+            91174
+          ],
+          "branches": {
+            "doubling": 16,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 144,
+            "I": 24,
+            "M": 464,
+            "S": 424,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 77444
+        },
+        {
+          "R": [
+            103830,
+            6953
+          ],
+          "T": [
+            33056,
+            83012
+          ],
+          "branches": {
+            "doubling": 15,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 7
+          },
+          "counts": {
+            "A": 132,
+            "I": 22,
+            "M": 426,
+            "S": 389,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 38465
+        },
+        {
+          "R": [
+            53912,
+            62457
+          ],
+          "T": [
+            102104,
+            113994
+          ],
+          "branches": {
+            "doubling": 16,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 12
+          },
+          "counts": {
+            "A": 168,
+            "I": 28,
+            "M": 536,
+            "S": 492,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 109429
+        }
+      ],
+      "wall_s": 1.1746018750054645,
+      "x_tests": 39
+    },
+    {
+      "G": [
+        0,
+        415214
+      ],
+      "N": 24,
+      "Q": [
+        193858,
+        149906
+      ],
+      "a": 45093,
+      "b": 323012,
+      "base": [
+        [
+          212097,
+          331802
+        ],
+        [
+          134181,
+          492394
+        ],
+        [
+          502636,
+          56108
+        ],
+        [
+          424720,
+          503080
+        ],
+        [
+          268888,
+          447290
+        ],
+        [
+          113056,
+          169240
+        ],
+        [
+          35140,
+          58730
+        ],
+        [
+          247763,
+          466698
+        ],
+        [
+          169847,
+          199576
+        ],
+        [
+          304554,
+          523544
+        ],
+        [
+          148722,
+          409454
+        ],
+        [
+          517177,
+          321252
+        ],
+        [
+          439261,
+          356354
+        ],
+        [
+          361345,
+          90470
+        ],
+        [
+          283429,
+          320258
+        ],
+        [
+          496052,
+          434526
+        ],
+        [
+          418136,
+          368862
+        ],
+        [
+          262304,
+          211496
+        ],
+        [
+          184388,
+          269060
+        ],
+        [
+          28556,
+          290850
+        ],
+        [
+          397011,
+          298266
+        ],
+        [
+          319095,
+          476830
+        ],
+        [
+          163263,
+          139284
+        ],
+        [
+          85347,
+          13226
+        ]
+      ],
+      "base_counts": {
+        "A": 110,
+        "I": 0,
+        "M": 1125,
+        "S": 1440,
+        "legendre": 55,
+        "sqrt": 25
+      },
+      "direct23": {
+        "branches": {
+          "doubling": 0,
+          "identity": 15194,
+          "inverse": 0,
+          "ordinary": 33026
+        },
+        "pair_entries": 1012,
+        "query_counts": {
+          "A": 22068,
+          "I": 3678,
+          "M": 73560,
+          "S": 69882,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "setup_counts": {
+          "A": 176088,
+          "I": 29348,
+          "M": 586960,
+          "S": 557612,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "sources": [
+          {
+            "counts": {
+              "A": 72,
+              "I": 12,
+              "M": 240,
+              "S": 228,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 9,
+            "witness": {
+              "five_ids": [
+                1,
+                4,
+                7,
+                9,
+                10
+              ],
+              "pair_ids": [
+                1,
+                4
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                7,
+                9,
+                10
+              ],
+              "triple_sign_mask": 4
+            }
+          },
+          {
+            "counts": {
+              "A": 2064,
+              "I": 344,
+              "M": 6880,
+              "S": 6536,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 341,
+            "witness": {
+              "five_ids": [
+                5,
+                9,
+                12,
+                13,
+                19
+              ],
+              "pair_ids": [
+                5,
+                9
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                12,
+                13,
+                19
+              ],
+              "triple_sign_mask": 5
+            }
+          },
+          {
+            "counts": {
+              "A": 156,
+              "I": 26,
+              "M": 520,
+              "S": 494,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 23,
+            "witness": {
+              "five_ids": [
+                1,
+                7,
+                11,
+                16,
+                23
+              ],
+              "pair_ids": [
+                1,
+                7
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                11,
+                16,
+                23
+              ],
+              "triple_sign_mask": 2
+            }
+          },
+          {
+            "counts": {
+              "A": 570,
+              "I": 95,
+              "M": 1900,
+              "S": 1805,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 92,
+            "witness": {
+              "five_ids": [
+                2,
+                3,
+                7,
+                12,
+                19
+              ],
+              "pair_ids": [
+                2,
+                3
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                7,
+                12,
+                19
+              ],
+              "triple_sign_mask": 7
+            }
+          },
+          {
+            "counts": {
+              "A": 36,
+              "I": 6,
+              "M": 120,
+              "S": 114,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 3,
+            "witness": {
+              "five_ids": [
+                1,
+                2,
+                12,
+                18,
+                21
+              ],
+              "pair_ids": [
+                1,
+                2
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                12,
+                18,
+                21
+              ],
+              "triple_sign_mask": 4
+            }
+          },
+          {
+            "counts": {
+              "A": 2106,
+              "I": 351,
+              "M": 7020,
+              "S": 6669,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 1,
+            "probes": 348,
+            "witness": {
+              "five_ids": [
+                5,
+                10,
+                12,
+                17,
+                18
+              ],
+              "pair_ids": [
+                5,
+                10
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                12,
+                17,
+                18
+              ],
+              "triple_sign_mask": 5
+            }
+          },
+          {
+            "counts": {
+              "A": 150,
+              "I": 25,
+              "M": 500,
+              "S": 475,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 22,
+            "witness": {
+              "five_ids": [
+                1,
+                7,
+                11,
+                14,
+                21
+              ],
+              "pair_ids": [
+                1,
+                7
+              ],
+              "pair_sign_mask": 1,
+              "triple_ids": [
+                11,
+                14,
+                21
+              ],
+              "triple_sign_mask": 6
+            }
+          },
+          {
+            "counts": {
+              "A": 2028,
+              "I": 338,
+              "M": 6760,
+              "S": 6422,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 2,
+            "probes": 335,
+            "witness": {
+              "five_ids": [
+                5,
+                7,
+                15,
+                16,
+                22
+              ],
+              "pair_ids": [
+                5,
+                7
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                15,
+                16,
+                22
+              ],
+              "triple_sign_mask": 5
+            }
+          },
+          {
+            "counts": {
+              "A": 1704,
+              "I": 284,
+              "M": 5680,
+              "S": 5396,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 281,
+            "witness": {
+              "five_ids": [
+                4,
+                12,
+                13,
+                19,
+                23
+              ],
+              "pair_ids": [
+                4,
+                12
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                13,
+                19,
+                23
+              ],
+              "triple_sign_mask": 4
+            }
+          },
+          {
+            "counts": {
+              "A": 60,
+              "I": 10,
+              "M": 200,
+              "S": 190,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 7,
+            "witness": {
+              "five_ids": [
+                1,
+                3,
+                8,
+                9,
+                15
+              ],
+              "pair_ids": [
+                1,
+                3
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                8,
+                9,
+                15
+              ],
+              "triple_sign_mask": 6
+            }
+          },
+          {
+            "counts": {
+              "A": 768,
+              "I": 128,
+              "M": 2560,
+              "S": 2432,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 125,
+            "witness": {
+              "five_ids": [
+                2,
+                12,
+                13,
+                21,
+                22
+              ],
+              "pair_ids": [
+                2,
+                12
+              ],
+              "pair_sign_mask": 0,
+              "triple_ids": [
+                13,
+                21,
+                22
+              ],
+              "triple_sign_mask": 6
+            }
+          },
+          {
+            "counts": {
+              "A": 6072,
+              "I": 1012,
+              "M": 20240,
+              "S": 19228,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": false,
+            "label_overlaps": 3,
+            "probes": 1012,
+            "witness": null
+          },
+          {
+            "counts": {
+              "A": 60,
+              "I": 10,
+              "M": 200,
+              "S": 190,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 7,
+            "witness": {
+              "five_ids": [
+                1,
+                3,
+                6,
+                12,
+                18
+              ],
+              "pair_ids": [
+                1,
+                3
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                6,
+                12,
+                18
+              ],
+              "triple_sign_mask": 6
+            }
+          },
+          {
+            "counts": {
+              "A": 84,
+              "I": 14,
+              "M": 280,
+              "S": 266,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 11,
+            "witness": {
+              "five_ids": [
+                1,
+                4,
+                7,
+                17,
+                18
+              ],
+              "pair_ids": [
+                1,
+                4
+              ],
+              "pair_sign_mask": 2,
+              "triple_ids": [
+                7,
+                17,
+                18
+              ],
+              "triple_sign_mask": 4
+            }
+          },
+          {
+            "counts": {
+              "A": 66,
+              "I": 11,
+              "M": 220,
+              "S": 209,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": true,
+            "label_overlaps": 0,
+            "probes": 8,
+            "witness": {
+              "five_ids": [
+                1,
+                3,
+                4,
+                10,
+                16
+              ],
+              "pair_ids": [
+                1,
+                3
+              ],
+              "pair_sign_mask": 3,
+              "triple_ids": [
+                4,
+                10,
+                16
+              ],
+              "triple_sign_mask": 2
+            }
+          },
+          {
+            "counts": {
+              "A": 6072,
+              "I": 1012,
+              "M": 20240,
+              "S": 19228,
+              "legendre": 0,
+              "sqrt": 0
+            },
+            "hit": false,
+            "label_overlaps": 6,
+            "probes": 1012,
+            "witness": null
+          }
+        ],
+        "triple_entries": 14168
+      },
+      "direct23_cold_16_fp": 1509926,
+      "norm": {
+        "branches": {
+          "doubling": 3,
+          "identity": 47,
+          "inverse": 2,
+          "ordinary": 178
+        },
+        "counts": {
+          "A": 5342974,
+          "I": 646016,
+          "M": 18975906,
+          "S": 11633624,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "degree_drop_evaluations": 0,
+        "distinct_factors": 33649,
+        "false_zeros": 0,
+        "multiset_factors": 80730,
+        "norm_value": 0,
+        "pair_cache": 276,
+        "triple_cache": 2300,
+        "zero_tuples": [
+          {
+            "coeffs": {
+              "1": 1,
+              "4": 1,
+              "7": 1,
+              "9": 1,
+              "10": -1
+            },
+            "distinct": true,
+            "ids": [
+              1,
+              4,
+              7,
+              9,
+              10
+            ],
+            "sign_mask": 16
+          },
+          {
+            "coeffs": {
+              "1": 1,
+              "11": -1,
+              "15": 1,
+              "19": -1,
+              "20": 1
+            },
+            "distinct": true,
+            "ids": [
+              1,
+              11,
+              15,
+              19,
+              20
+            ],
+            "sign_mask": 10
+          },
+          {
+            "coeffs": {
+              "5": 1,
+              "9": -1,
+              "11": 1,
+              "12": -1,
+              "20": 1
+            },
+            "distinct": true,
+            "ids": [
+              5,
+              9,
+              11,
+              12,
+              20
+            ],
+            "sign_mask": 10
+          },
+          {
+            "coeffs": {
+              "11": 1,
+              "16": 1,
+              "17": 1,
+              "19": 1,
+              "22": 1
+            },
+            "distinct": true,
+            "ids": [
+              11,
+              16,
+              17,
+              19,
+              22
+            ],
+            "sign_mask": 0
+          },
+          {
+            "coeffs": {
+              "15": 2,
+              "19": -1,
+              "21": 1,
+              "22": 1
+            },
+            "distinct": false,
+            "ids": [
+              15,
+              15,
+              19,
+              21,
+              22
+            ],
+            "sign_mask": 4
+          }
+        ]
+      },
+      "norm_source_index": 0,
+      "one_source_cold_fp": 35956490,
+      "p": 524287,
+      "peak_rss_bytes": 29212672,
+      "q_nonce": 6,
+      "r": 524497,
+      "sources": [
+        {
+          "R": [
+            274672,
+            329693
+          ],
+          "T": [
+            295271,
+            146123
+          ],
+          "branches": {
+            "doubling": 17,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 11
+          },
+          "counts": {
+            "A": 168,
+            "I": 28,
+            "M": 594,
+            "S": 549,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 206493
+        },
+        {
+          "R": [
+            107772,
+            61963
+          ],
+          "T": [
+            176205,
+            630
+          ],
+          "branches": {
+            "doubling": 18,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 13
+          },
+          "counts": {
+            "A": 186,
+            "I": 31,
+            "M": 656,
+            "S": 607,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 381629
+        },
+        {
+          "R": [
+            415406,
+            336663
+          ],
+          "T": [
+            109196,
+            69024
+          ],
+          "branches": {
+            "doubling": 17,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 14
+          },
+          "counts": {
+            "A": 186,
+            "I": 31,
+            "M": 654,
+            "S": 606,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 228127
+        },
+        {
+          "R": [
+            117619,
+            438995
+          ],
+          "T": [
+            429021,
+            293633
+          ],
+          "branches": {
+            "doubling": 16,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 9
+          },
+          "counts": {
+            "A": 150,
+            "I": 25,
+            "M": 532,
+            "S": 491,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 110152
+        },
+        {
+          "R": [
+            445606,
+            186377
+          ],
+          "T": [
+            349058,
+            76122
+          ],
+          "branches": {
+            "doubling": 18,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 156,
+            "I": 26,
+            "M": 556,
+            "S": 512,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 477313
+        },
+        {
+          "R": [
+            478122,
+            230485
+          ],
+          "T": [
+            211285,
+            425160
+          ],
+          "branches": {
+            "doubling": 18,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 168,
+            "I": 28,
+            "M": 596,
+            "S": 550,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 316368
+        },
+        {
+          "R": [
+            111953,
+            481447
+          ],
+          "T": [
+            271365,
+            255019
+          ],
+          "branches": {
+            "doubling": 18,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 168,
+            "I": 28,
+            "M": 596,
+            "S": 550,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 406946
+        },
+        {
+          "R": [
+            57143,
+            188128
+          ],
+          "T": [
+            399132,
+            97231
+          ],
+          "branches": {
+            "doubling": 18,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 12
+          },
+          "counts": {
+            "A": 180,
+            "I": 30,
+            "M": 636,
+            "S": 588,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 310186
+        },
+        {
+          "R": [
+            124412,
+            319724
+          ],
+          "T": [
+            201049,
+            142753
+          ],
+          "branches": {
+            "doubling": 18,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 168,
+            "I": 28,
+            "M": 596,
+            "S": 550,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 284860
+        },
+        {
+          "R": [
+            178263,
+            20238
+          ],
+          "T": [
+            24076,
+            371428
+          ],
+          "branches": {
+            "doubling": 17,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 150,
+            "I": 25,
+            "M": 534,
+            "S": 492,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 251912
+        },
+        {
+          "R": [
+            198089,
+            221311
+          ],
+          "T": [
+            283833,
+            206033
+          ],
+          "branches": {
+            "doubling": 18,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 11
+          },
+          "counts": {
+            "A": 174,
+            "I": 29,
+            "M": 616,
+            "S": 569,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 427923
+        },
+        {
+          "R": [
+            374067,
+            389574
+          ],
+          "T": [
+            249520,
+            374512
+          ],
+          "branches": {
+            "doubling": 17,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 13
+          },
+          "counts": {
+            "A": 180,
+            "I": 30,
+            "M": 634,
+            "S": 587,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 219855
+        },
+        {
+          "R": [
+            433925,
+            33544
+          ],
+          "T": [
+            211462,
+            18298
+          ],
+          "branches": {
+            "doubling": 17,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 13
+          },
+          "counts": {
+            "A": 180,
+            "I": 30,
+            "M": 634,
+            "S": 587,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 249658
+        },
+        {
+          "R": [
+            293297,
+            162865
+          ],
+          "T": [
+            103265,
+            110897
+          ],
+          "branches": {
+            "doubling": 18,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 10
+          },
+          "counts": {
+            "A": 168,
+            "I": 28,
+            "M": 596,
+            "S": 550,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 336820
+        },
+        {
+          "R": [
+            210047,
+            245228
+          ],
+          "T": [
+            500133,
+            41451
+          ],
+          "branches": {
+            "doubling": 18,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 13
+          },
+          "counts": {
+            "A": 186,
+            "I": 31,
+            "M": 656,
+            "S": 607,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 417181
+        },
+        {
+          "R": [
+            173437,
+            469841
+          ],
+          "T": [
+            483411,
+            354626
+          ],
+          "branches": {
+            "doubling": 14,
+            "identity": 1,
+            "inverse": 0,
+            "ordinary": 8
+          },
+          "counts": {
+            "A": 132,
+            "I": 22,
+            "M": 468,
+            "S": 432,
+            "legendre": 0,
+            "sqrt": 0
+          },
+          "nonce": 0,
+          "u": 31490
+        }
+      ],
+      "wall_s": 3.7776752499994473,
+      "x_tests": 55
+    }
+  ],
+  "mechanism": "explicit symmetric-power S6 norm",
+  "schema": 1
+}

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380.0" y="22" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">FULL-WIDTH-ARITY-GRID-20261222: Cold Blind total_ops30 vs log2(r)</text>
+<line x1="62" y1="274.0" x2="736" y2="274.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="278.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1e2</text>
+<line x1="62" y1="234.7" x2="736" y2="234.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="238.7" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1e3</text>
+<line x1="62" y1="195.3" x2="736" y2="195.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="199.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1e4</text>
+<line x1="62" y1="156.0" x2="736" y2="156.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="160.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1e5</text>
+<line x1="62" y1="116.7" x2="736" y2="116.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="120.7" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1e6</text>
+<line x1="62" y1="77.3" x2="736" y2="77.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="81.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1e7</text>
+<line x1="62" y1="38.0" x2="736" y2="38.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="42.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">1e8</text>
+<line x1="85.5" y1="38" x2="85.5" y2="274" stroke="#f1f5f9" stroke-width="1"/>
+<text x="85.5" y="289" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">p4093 (12.0b)</text>
+<line x1="243.1" y1="38" x2="243.1" y2="274" stroke="#f1f5f9" stroke-width="1"/>
+<text x="243.1" y="289" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">p16381 (14.0b)</text>
+<line x1="399.4" y1="38" x2="399.4" y2="274" stroke="#f1f5f9" stroke-width="1"/>
+<text x="399.4" y="289" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">p65537 (16.0b)</text>
+<line x1="556.1" y1="38" x2="556.1" y2="274" stroke="#f1f5f9" stroke-width="1"/>
+<text x="556.1" y="289" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">p262147 (18.0b)</text>
+<line x1="712.5" y1="38" x2="712.5" y2="274" stroke="#f1f5f9" stroke-width="1"/>
+<text x="712.5" y="289" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#475569">p1048583 (20.0b)</text>
+<line x1="62" y1="38" x2="62" y2="274" stroke="#334155" stroke-width="1.2"/>
+<line x1="62" y1="274" x2="736" y2="274" stroke="#334155" stroke-width="1.2"/>
+<text x="399.0" y="310" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155">log2(r) (ordinary prime-order curve)</text>
+<text x="16" y="156.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#334155" transform="rotate(-90 16 156.0)">mean total_ops30 (log10)</text>
+<path d="M85.5,139.1 L243.1,112.8 L399.4,92.5 L556.1,72.9 L712.5,52.2" fill="none" stroke="#b91c1c" stroke-width="2.0"/>
+<circle cx="85.5" cy="139.1" r="2.8" fill="#b91c1c"/>
+<circle cx="243.1" cy="112.8" r="2.8" fill="#b91c1c"/>
+<circle cx="399.4" cy="92.5" r="2.8" fill="#b91c1c"/>
+<circle cx="556.1" cy="72.9" r="2.8" fill="#b91c1c"/>
+<circle cx="712.5" cy="52.2" r="2.8" fill="#b91c1c"/>
+<line x1="74" y1="50" x2="90" y2="50" stroke="#b91c1c" stroke-width="2.2"/>
+<text x="95" y="53.5" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">ic_plain_mitm m=2 bal</text>
+<path d="M85.5,167.8 L243.1,146.0 L399.4,125.3 L556.1,111.4 L712.5,87.6" fill="none" stroke="#ea580c" stroke-width="2.0"/>
+<circle cx="85.5" cy="167.8" r="2.8" fill="#ea580c"/>
+<circle cx="243.1" cy="146.0" r="2.8" fill="#ea580c"/>
+<circle cx="399.4" cy="125.3" r="2.8" fill="#ea580c"/>
+<circle cx="556.1" cy="111.4" r="2.8" fill="#ea580c"/>
+<circle cx="712.5" cy="87.6" r="2.8" fill="#ea580c"/>
+<line x1="74" y1="64" x2="90" y2="64" stroke="#ea580c" stroke-width="2.2"/>
+<text x="95" y="67.5" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">ic_2core_lp1 m=2 bal</text>
+<path d="M85.5,173.9 L243.1,162.3 L399.4,149.0 L556.1,136.5 L712.5,123.2" fill="none" stroke="#ca8a04" stroke-width="2.0"/>
+<circle cx="85.5" cy="173.9" r="2.8" fill="#ca8a04"/>
+<circle cx="243.1" cy="162.3" r="2.8" fill="#ca8a04"/>
+<circle cx="399.4" cy="149.0" r="2.8" fill="#ca8a04"/>
+<circle cx="556.1" cy="136.5" r="2.8" fill="#ca8a04"/>
+<circle cx="712.5" cy="123.2" r="2.8" fill="#ca8a04"/>
+<line x1="74" y1="78" x2="90" y2="78" stroke="#ca8a04" stroke-width="2.2"/>
+<text x="95" y="81.5" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">ic_2core_lp1 m=3 wide</text>
+<path d="M85.5,178.5 L243.1,166.8 L399.4,155.8 L556.1,141.1 L712.5,125.0" fill="none" stroke="#2563eb" stroke-width="2.0"/>
+<circle cx="85.5" cy="178.5" r="2.8" fill="#2563eb"/>
+<circle cx="243.1" cy="166.8" r="2.8" fill="#2563eb"/>
+<circle cx="399.4" cy="155.8" r="2.8" fill="#2563eb"/>
+<circle cx="556.1" cy="141.1" r="2.8" fill="#2563eb"/>
+<circle cx="712.5" cy="125.0" r="2.8" fill="#2563eb"/>
+<line x1="74" y1="92" x2="90" y2="92" stroke="#2563eb" stroke-width="2.2"/>
+<text x="95" y="95.5" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">ic_2core_lp1 m=4 wide</text>
+<path d="M85.5,174.6 L243.1,167.3 L399.4,152.0 L556.1,141.6 L712.5,135.5" fill="none" stroke="#7c3aed" stroke-width="2.0"/>
+<circle cx="85.5" cy="174.6" r="2.8" fill="#7c3aed"/>
+<circle cx="243.1" cy="167.3" r="2.8" fill="#7c3aed"/>
+<circle cx="399.4" cy="152.0" r="2.8" fill="#7c3aed"/>
+<circle cx="556.1" cy="141.6" r="2.8" fill="#7c3aed"/>
+<circle cx="712.5" cy="135.5" r="2.8" fill="#7c3aed"/>
+<line x1="74" y1="106" x2="90" y2="106" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="95" y="109.5" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">ic_plain_mitm m=5 wide</text>
+<path d="M85.5,234.9 L243.1,221.5 L399.4,216.3 L556.1,201.5 L712.5,191.0" fill="none" stroke="#059669" stroke-width="2.0"/>
+<circle cx="85.5" cy="234.9" r="2.8" fill="#059669"/>
+<circle cx="243.1" cy="221.5" r="2.8" fill="#059669"/>
+<circle cx="399.4" cy="216.3" r="2.8" fill="#059669"/>
+<circle cx="556.1" cy="201.5" r="2.8" fill="#059669"/>
+<circle cx="712.5" cy="191.0" r="2.8" fill="#059669"/>
+<line x1="74" y1="120" x2="90" y2="120" stroke="#059669" stroke-width="2.2"/>
+<text x="95" y="123.5" font-family="DejaVu Sans, sans-serif" font-size="8.8" fill="#1e293b">cyclefree_pollard_rho</text>
+</svg>

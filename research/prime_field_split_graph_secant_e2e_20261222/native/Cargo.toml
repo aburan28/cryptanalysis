@@ -1,0 +1,6 @@
+[package]
+name = "split_graph_secant_e2e"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
