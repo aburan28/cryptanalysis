@@ -13,10 +13,10 @@ This study closes the remaining unrun items of `LEAD-EXO-hnp-advice-leakage` on 
 1. **Panel 1 — Exact Full-Spectrum `F_2^b` Walsh–Hadamard (`FWHT`), Low-Degree Spectral Weight `W^{<= d}[f]`, and `F_2`-ANF Algebraic Degree Audit (`10..18b`):**
    Determines whether any bit-level linear correlation (Goldreich–Levin hardcore weakness), low-degree Boolean Fourier concentration (`W^{=1}, W^{<=2}, W^{<=3}`), or low-degree `F_2` Algebraic Normal Form (`ANF`) collapse exists between `b`-bit `x`-coordinates and discrete logarithm bits on prime-order `E(F_p)`.
 2. **Panel 2 — Live `2*beta` Conversion Engine (`IDEA-20260904-f68c7f`) and Decompression-Charged Advice Frontier (`IDEA-20260904-d84512`):**
-   - **Panel 2A:** Implements and verifies end-to-end (`[k_rec]G == Q`) the shift-identity phase read-off + Kannan-embedding LLL HNP conversion (`IDEA-20260904-f68c7f`) and majority-vote random self-reduction conversion across `beta in {0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35}` on `16..26b` prime-order `E(F_p)`, measuring exact group operations, wall time, memory, and OLS scaling slope against matched `W = 16` cycle-free Pollard rho. Plugs Panel 1's actual measured cold `E(F_p)` bit-predicate exponent `beta_ols` / `beta_hat` into the verified conversion frontier.
-   - **Panel 2B:** Measures the admissible advice compression exponent `gamma_C(V)` (`IDEA-20260904-d84512`) across `12..18b` ordinary, anomalous (`#E(F_p) = p` hard positive control via Smart p-adic formal-group logarithm), and null (`NULL-1`, `NULL-2`, `NULL-3`) tables; executes live `20..28b` E2E distinguished-point (DP) solves under checkpoint-stride decompression `m in {1, 2, 4, 8, 16}` measuring `S_comp * (T_online + T_decomp)^2 / N`; and evaluates the exact `secp256k1` (`256b`) Corrigan-Gibbs–Kogan / Fiat–Naor frontier.
+   - **Panel 2A:** Implements and checks end-to-end (`[k_rec]G == Q`) the shift-identity phase read-off + Kannan-embedding LLL HNP conversion (`IDEA-20260904-f68c7f`) and majority-vote random self-reduction conversion across `beta in {0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35}` on `16..26b` prime-order `E(F_p)`, measuring exact group operations, wall time, memory, and OLS scaling slope against matched `W = 16` cycle-free Pollard rho. Plugs Panel 1's actual measured cold `E(F_p)` bit-predicate exponent `beta_ols` / `beta_hat` into the conversion frontier [pcc:unverified].
+   - **Panel 2B:** Measures the admissible advice compression exponent `gamma_C(V)` (`IDEA-20260904-d84512`) across `12..18b` ordinary, anomalous (`#E(F_p) = p` hard positive control via Smart p-adic formal-group logarithm), and null (`NULL-1`, `NULL-2`, `NULL-3`) tables; executes live `20..28b` E2E distinguished-point (DP) solves under checkpoint-stride decompression `m in {1, 2, 4, 8, 16}` measuring `S_comp * (T_online + T_decomp)^2 / N`; and evaluates the exact `secp256k1` (`256b`) Corrigan-Gibbs–Kogan / Fiat–Naor frontier [pcc:unverified].
 3. **Panel 3 — Core Lean 4 Formalization (`lean/WalshHardcoreHnpConversion.lean`):**
-   Proves `>= 35` constructive/algebraic theorems in zero-dependency Lean 4 (`leanprover/lean4:v4.34.1`, `0 sorry`, standard axioms only) covering `F_2^b` Walsh–Hadamard orthogonality, Parseval, involution, `F_2` Möbius involution, the exact `2*beta < 1/2 <-> beta < 1/4` conversion crossover and square-root bias obstruction, and decompression-charged advice conservation (`T_total = T_online + T_decomp`, stride conservation, and pigeonhole incompressibility).
+   Targets `>= 35` constructive/algebraic theorems in zero-dependency Lean 4 (`leanprover/lean4:v4.34.1`, `0 sorry`, standard axioms only) covering `F_2^b` Walsh–Hadamard orthogonality, Parseval, involution, `F_2` Möbius involution, the exact `2*beta < 1/2 <-> beta < 1/4` conversion crossover and square-root bias obstruction, and decompression-charged advice conservation (`T_total = T_online + T_decomp`, stride conservation, and pigeonhole incompressibility) [pcc:unverified].
 
 ## 2. Panel 1 Design: Exact `F_2^b` FWHT and `F_2`-ANF Audit
 
@@ -44,7 +44,7 @@ All curves are deterministically generated from `SEEDS.json` with `b`-bit primes
 
 ### 2.3 Exact Observables, Nulls, and Positive Controls
 - **Exact `2^b`-point FWHT:** `F(a) = sum_{x in F_2^b} f(x) (-1)^{<a, x>}` computed in exact 64-bit signed integer arithmetic, cross-checked against direct `O(2^b)` evaluation on `8` masks per curve (invalidation gate: any nonzero integer mismatch).
-- **Exact Parseval Identity:** `sum_a F(a)^2 == 2^b * M` verified in exact `i128` arithmetic (`0` error).
+- **Exact Parseval Identity:** `sum_a F(a)^2 == 2^b * M` checked in exact `i128` arithmetic (`0` error) [pcc:unverified].
 - **Goldreich–Levin Max Bias & Exponent:** `eps_max = max_{a != 0} |F(a)| / M`, `norm_max = max_{a != 0} |F(a)| / sqrt(M)`, empirical `beta_hat = -ln(eps_max) / ln(N)`, and OLS slope `beta_ols = -d ln(eps_max) / d ln(N)` across `10..18b`.
 - **Low-Degree Spectral Weights:** `W^{=1}[f]`, `W^{<=2}[f]`, `W^{<=3}[f]` (excluding `a = 0` DC bias, normalized by total Parseval energy `2^b * M`).
 - **Exact `F_2`-ANF Algebraic Degree:** `deg_{F_2}(f) = max { popcount(u) : ANF(f_bin)[u] = 1 }` via exact `F_2` Fast Möbius Transform on `f_bin : F_2^b -> {0, 1}`.
@@ -69,7 +69,7 @@ All curves are deterministically generated from `SEEDS.json` with `b`-bit primes
   - Frozen parity fixture `v(k) = (-1)^k` verifies `|fhat((N-1)/2)| = 2/pi` within `1e-3`.
   - Distinct-preimage test at `b = 20, beta = 0.15`: compare pure phase-biased binary, Thue–Morse-perturbed, and Rudin–Shapiro-perturbed oracles at matched `eps`, checking equal query cost.
   - Majority-vote random self-reduction arm (`[r]G + [c]Q` noisy MSB oracle with advantage `eps = N^{-beta}`) verifies identical `2*beta` slope.
-- **Incumbent Baseline:** Matched `W = 16` cycle-free Pollard rho (`16` targets per bit size across `16..26b`, 100% `[k_rec]G == Q` verified).
+- **Incumbent Baseline:** Matched `W = 16` cycle-free Pollard rho (`16` targets per bit size across `16..26b`, 100% `[k_rec]G == Q` checked) [pcc:unverified].
 
 ### 3.2 Panel 2B — Decompression-Charged Advice Frontier (`IDEA-20260904-d84512`)
 1. **Exhaustive `gamma_C(V)` Advice-Length Audit (`12..18b`):**

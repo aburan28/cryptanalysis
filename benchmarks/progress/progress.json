@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1935Z-prime-walsh-hardcore-hnp",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,217 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "anom_pos_control_gamma_c3",
+      "points": [
+        {
+          "commit": "939bb16dc8d2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1935Z-prime-walsh-hardcore-hnp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51D prime-field E(F_p) F_2^b FWHT/ANF bit-hardcore audit (36 curves, 360 cells, 0 Parseval err, cold 2*beta=0.880 >> 0.50, deg>=b-1, F_p* >=68.5 sigma, planted linear 308 sigma), live 16..26b 2*beta HNP conversion (168/168 phase + 60/60 maj + 96/96 rho, sharp beta=0.25 crossover), 12..18b anomalous-controlled advice audit (anom gamma=1.000 vs ord/null=0.000) & 20..28b/secp256k1 decompression-charged DP frontier (200/200 solves, min ST^2/N=2.08) + 59 Lean 4 theorems",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-walsh-hardcore-hnp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.0778,
+      "latest": 2.0778,
+      "latest_derived": {},
+      "metric": "dp_min_st2_over_n",
+      "points": [
+        {
+          "commit": "939bb16dc8d2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1935Z-prime-walsh-hardcore-hnp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51D prime-field E(F_p) F_2^b FWHT/ANF bit-hardcore audit (36 curves, 360 cells, 0 Parseval err, cold 2*beta=0.880 >> 0.50, deg>=b-1, F_p* >=68.5 sigma, planted linear 308 sigma), live 16..26b 2*beta HNP conversion (168/168 phase + 60/60 maj + 96/96 rho, sharp beta=0.25 crossover), 12..18b anomalous-controlled advice audit (anom gamma=1.000 vs ord/null=0.000) & 20..28b/secp256k1 decompression-charged DP frontier (200/200 solves, min ST^2/N=2.08) + 59 Lean 4 theorems",
+          "value": 2.0778
+        }
+      ],
+      "problem": "ecdlp:prime-walsh-hardcore-hnp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.436144,
+      "latest": 0.436144,
+      "latest_derived": {},
+      "metric": "fwd_beta_ols",
+      "points": [
+        {
+          "commit": "939bb16dc8d2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1935Z-prime-walsh-hardcore-hnp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51D prime-field E(F_p) F_2^b FWHT/ANF bit-hardcore audit (36 curves, 360 cells, 0 Parseval err, cold 2*beta=0.880 >> 0.50, deg>=b-1, F_p* >=68.5 sigma, planted linear 308 sigma), live 16..26b 2*beta HNP conversion (168/168 phase + 60/60 maj + 96/96 rho, sharp beta=0.25 crossover), 12..18b anomalous-controlled advice audit (anom gamma=1.000 vs ord/null=0.000) & 20..28b/secp256k1 decompression-charged DP frontier (200/200 solves, min ST^2/N=2.08) + 59 Lean 4 theorems",
+          "value": 0.436144
+        }
+      ],
+      "problem": "ecdlp:prime-walsh-hardcore-hnp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.496916,
+      "latest": 0.496916,
+      "latest_derived": {
+        "value_over_reference": 0.993832
+      },
+      "metric": "hnp_beta025_slope",
+      "points": [
+        {
+          "commit": "939bb16dc8d2",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.993832
+          },
+          "n": null,
+          "record": "20261225T1935Z-prime-walsh-hardcore-hnp",
+          "reference": 0.5,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 51D prime-field E(F_p) F_2^b FWHT/ANF bit-hardcore audit (36 curves, 360 cells, 0 Parseval err, cold 2*beta=0.880 >> 0.50, deg>=b-1, F_p* >=68.5 sigma, planted linear 308 sigma), live 16..26b 2*beta HNP conversion (168/168 phase + 60/60 maj + 96/96 rho, sharp beta=0.25 crossover), 12..18b anomalous-controlled advice audit (anom gamma=1.000 vs ord/null=0.000) & 20..28b/secp256k1 decompression-charged DP frontier (200/200 solves, min ST^2/N=2.08) + 59 Lean 4 theorems",
+          "value": 0.496916
+        }
+      ],
+      "problem": "ecdlp:prime-walsh-hardcore-hnp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 0.440183,
+      "latest": 0.440183,
+      "latest_derived": {},
+      "metric": "inv_beta_ols",
+      "points": [
+        {
+          "commit": "939bb16dc8d2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1935Z-prime-walsh-hardcore-hnp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51D prime-field E(F_p) F_2^b FWHT/ANF bit-hardcore audit (36 curves, 360 cells, 0 Parseval err, cold 2*beta=0.880 >> 0.50, deg>=b-1, F_p* >=68.5 sigma, planted linear 308 sigma), live 16..26b 2*beta HNP conversion (168/168 phase + 60/60 maj + 96/96 rho, sharp beta=0.25 crossover), 12..18b anomalous-controlled advice audit (anom gamma=1.000 vs ord/null=0.000) & 20..28b/secp256k1 decompression-charged DP frontier (200/200 solves, min ST^2/N=2.08) + 59 Lean 4 theorems",
+          "value": 0.440183
+        }
+      ],
+      "problem": "ecdlp:prime-walsh-hardcore-hnp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 68.4778,
+      "latest": 68.4778,
+      "latest_derived": {},
+      "metric": "mul_pos_control_min_z",
+      "points": [
+        {
+          "commit": "939bb16dc8d2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1935Z-prime-walsh-hardcore-hnp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51D prime-field E(F_p) F_2^b FWHT/ANF bit-hardcore audit (36 curves, 360 cells, 0 Parseval err, cold 2*beta=0.880 >> 0.50, deg>=b-1, F_p* >=68.5 sigma, planted linear 308 sigma), live 16..26b 2*beta HNP conversion (168/168 phase + 60/60 maj + 96/96 rho, sharp beta=0.25 crossover), 12..18b anomalous-controlled advice audit (anom gamma=1.000 vs ord/null=0.000) & 20..28b/secp256k1 decompression-charged DP frontier (200/200 solves, min ST^2/N=2.08) + 59 Lean 4 theorems",
+          "value": 68.4778
+        }
+      ],
+      "problem": "ecdlp:prime-walsh-hardcore-hnp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "ordinary_max_gamma",
+      "points": [
+        {
+          "commit": "939bb16dc8d2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1935Z-prime-walsh-hardcore-hnp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51D prime-field E(F_p) F_2^b FWHT/ANF bit-hardcore audit (36 curves, 360 cells, 0 Parseval err, cold 2*beta=0.880 >> 0.50, deg>=b-1, F_p* >=68.5 sigma, planted linear 308 sigma), live 16..26b 2*beta HNP conversion (168/168 phase + 60/60 maj + 96/96 rho, sharp beta=0.25 crossover), 12..18b anomalous-controlled advice audit (anom gamma=1.000 vs ord/null=0.000) & 20..28b/secp256k1 decompression-charged DP frontier (200/200 solves, min ST^2/N=2.08) + 59 Lean 4 theorems",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-walsh-hardcore-hnp",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 307.9732,
+      "latest": 307.9732,
+      "latest_derived": {},
+      "metric": "planted_18b_eps25_z",
+      "points": [
+        {
+          "commit": "939bb16dc8d2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1935Z-prime-walsh-hardcore-hnp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51D prime-field E(F_p) F_2^b FWHT/ANF bit-hardcore audit (36 curves, 360 cells, 0 Parseval err, cold 2*beta=0.880 >> 0.50, deg>=b-1, F_p* >=68.5 sigma, planted linear 308 sigma), live 16..26b 2*beta HNP conversion (168/168 phase + 60/60 maj + 96/96 rho, sharp beta=0.25 crossover), 12..18b anomalous-controlled advice audit (anom gamma=1.000 vs ord/null=0.000) & 20..28b/secp256k1 decompression-charged DP frontier (200/200 solves, min ST^2/N=2.08) + 59 Lean 4 theorems",
+          "value": 307.9732
+        }
+      ],
+      "problem": "ecdlp:prime-walsh-hardcore-hnp",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 24.85,
+      "latest": 24.85,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "939bb16dc8d2",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1935Z-prime-walsh-hardcore-hnp",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 51D prime-field E(F_p) F_2^b FWHT/ANF bit-hardcore audit (36 curves, 360 cells, 0 Parseval err, cold 2*beta=0.880 >> 0.50, deg>=b-1, F_p* >=68.5 sigma, planted linear 308 sigma), live 16..26b 2*beta HNP conversion (168/168 phase + 60/60 maj + 96/96 rho, sharp beta=0.25 crossover), 12..18b anomalous-controlled advice audit (anom gamma=1.000 vs ord/null=0.000) & 20..28b/secp256k1 decompression-charged DP frontier (200/200 solves, min ST^2/N=2.08) + 59 Lean 4 theorems",
+          "value": 24.85
+        }
+      ],
+      "problem": "ecdlp:prime-walsh-hardcore-hnp",
       "unit": "wall_s"
     },
     {
