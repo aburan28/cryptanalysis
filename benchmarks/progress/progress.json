@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T2049Z-prime-basechange-tracefiber-descent",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1068,6 +1068,217 @@
       ],
       "problem": "ecdlp:ciani_1lp_2lp_scale_fq3",
       "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 226.4533,
+      "latest": 226.4533,
+      "latest_derived": {},
+      "metric": "basechange_f2_max_cell_inflation",
+      "points": [
+        {
+          "commit": "756d9d08c71c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 9,
+          "record": "20261225T2049Z-prime-basechange-tracefiber-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56C prime-field base-change trace-fiber lifting (24 curves 12..18b, 24000/24000 trace IDs, 219840 tuples / 0 counterexamples, |Z|<=1.31; 12/12 non-subfield E_ext/F_{p^3} O(p^0) msolve pos control vs base-changed F_{p^2} 93.8x..226.5x Macaulay inflation at 9/9 parity; 64/64 verified E2E solves with 3.56x/10.86x field-op inflation behind W=16 Pollard rho) + 78 Lean 4 theorems",
+          "value": 226.4533
+        }
+      ],
+      "problem": "ecdlp:prime-basechange-tracefiber-descent",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "conservation_counterexamples",
+      "points": [
+        {
+          "commit": "756d9d08c71c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 219840,
+          "record": "20261225T2049Z-prime-basechange-tracefiber-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56C prime-field base-change trace-fiber lifting (24 curves 12..18b, 24000/24000 trace IDs, 219840 tuples / 0 counterexamples, |Z|<=1.31; 12/12 non-subfield E_ext/F_{p^3} O(p^0) msolve pos control vs base-changed F_{p^2} 93.8x..226.5x Macaulay inflation at 9/9 parity; 64/64 verified E2E solves with 3.56x/10.86x field-op inflation behind W=16 Pollard rho) + 78 Lean 4 theorems",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-basechange-tracefiber-descent",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 3.5649,
+      "latest": 3.5649,
+      "latest_derived": {},
+      "metric": "e2e_f2_fp_ops_inflation",
+      "points": [
+        {
+          "commit": "756d9d08c71c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 16,
+          "record": "20261225T2049Z-prime-basechange-tracefiber-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56C prime-field base-change trace-fiber lifting (24 curves 12..18b, 24000/24000 trace IDs, 219840 tuples / 0 counterexamples, |Z|<=1.31; 12/12 non-subfield E_ext/F_{p^3} O(p^0) msolve pos control vs base-changed F_{p^2} 93.8x..226.5x Macaulay inflation at 9/9 parity; 64/64 verified E2E solves with 3.56x/10.86x field-op inflation behind W=16 Pollard rho) + 78 Lean 4 theorems",
+          "value": 3.5649
+        }
+      ],
+      "problem": "ecdlp:prime-basechange-tracefiber-descent",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 10.8597,
+      "latest": 10.8597,
+      "latest_derived": {},
+      "metric": "e2e_f3_fp_ops_inflation",
+      "points": [
+        {
+          "commit": "756d9d08c71c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 16,
+          "record": "20261225T2049Z-prime-basechange-tracefiber-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56C prime-field base-change trace-fiber lifting (24 curves 12..18b, 24000/24000 trace IDs, 219840 tuples / 0 counterexamples, |Z|<=1.31; 12/12 non-subfield E_ext/F_{p^3} O(p^0) msolve pos control vs base-changed F_{p^2} 93.8x..226.5x Macaulay inflation at 9/9 parity; 64/64 verified E2E solves with 3.56x/10.86x field-op inflation behind W=16 Pollard rho) + 78 Lean 4 theorems",
+          "value": 10.8597
+        }
+      ],
+      "problem": "ecdlp:prime-basechange-tracefiber-descent",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.3053,
+      "latest": 1.3053,
+      "latest_derived": {},
+      "metric": "max_abs_yield_z",
+      "points": [
+        {
+          "commit": "756d9d08c71c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2049Z-prime-basechange-tracefiber-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56C prime-field base-change trace-fiber lifting (24 curves 12..18b, 24000/24000 trace IDs, 219840 tuples / 0 counterexamples, |Z|<=1.31; 12/12 non-subfield E_ext/F_{p^3} O(p^0) msolve pos control vs base-changed F_{p^2} 93.8x..226.5x Macaulay inflation at 9/9 parity; 64/64 verified E2E solves with 3.56x/10.86x field-op inflation behind W=16 Pollard rho) + 78 Lean 4 theorems",
+          "value": 1.3053
+        }
+      ],
+      "problem": "ecdlp:prime-basechange-tracefiber-descent",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 57.2057,
+      "latest": 57.2057,
+      "latest_derived": {
+        "value_over_reference": 0.262655
+      },
+      "metric": "pollard_rho_18b_s_fp",
+      "points": [
+        {
+          "commit": "756d9d08c71c",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.262655
+          },
+          "n": 2,
+          "record": "20261225T2049Z-prime-basechange-tracefiber-descent",
+          "reference": 217.7981,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 56C prime-field base-change trace-fiber lifting (24 curves 12..18b, 24000/24000 trace IDs, 219840 tuples / 0 counterexamples, |Z|<=1.31; 12/12 non-subfield E_ext/F_{p^3} O(p^0) msolve pos control vs base-changed F_{p^2} 93.8x..226.5x Macaulay inflation at 9/9 parity; 64/64 verified E2E solves with 3.56x/10.86x field-op inflation behind W=16 Pollard rho) + 78 Lean 4 theorems",
+          "value": 57.2057
+        }
+      ],
+      "problem": "ecdlp:prime-basechange-tracefiber-descent",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 11.0,
+      "latest": 11.0,
+      "latest_derived": {},
+      "metric": "pos_control_max_d_f4",
+      "points": [
+        {
+          "commit": "756d9d08c71c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 12,
+          "record": "20261225T2049Z-prime-basechange-tracefiber-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56C prime-field base-change trace-fiber lifting (24 curves 12..18b, 24000/24000 trace IDs, 219840 tuples / 0 counterexamples, |Z|<=1.31; 12/12 non-subfield E_ext/F_{p^3} O(p^0) msolve pos control vs base-changed F_{p^2} 93.8x..226.5x Macaulay inflation at 9/9 parity; 64/64 verified E2E solves with 3.56x/10.86x field-op inflation behind W=16 Pollard rho) + 78 Lean 4 theorems",
+          "value": 11.0
+        }
+      ],
+      "problem": "ecdlp:prime-basechange-tracefiber-descent",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "trace_id_failures",
+      "points": [
+        {
+          "commit": "756d9d08c71c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 24000,
+          "record": "20261225T2049Z-prime-basechange-tracefiber-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56C prime-field base-change trace-fiber lifting (24 curves 12..18b, 24000/24000 trace IDs, 219840 tuples / 0 counterexamples, |Z|<=1.31; 12/12 non-subfield E_ext/F_{p^3} O(p^0) msolve pos control vs base-changed F_{p^2} 93.8x..226.5x Macaulay inflation at 9/9 parity; 64/64 verified E2E solves with 3.56x/10.86x field-op inflation behind W=16 Pollard rho) + 78 Lean 4 theorems",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-basechange-tracefiber-descent",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 5.625,
+      "latest": 5.625,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "756d9d08c71c",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2049Z-prime-basechange-tracefiber-descent",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56C prime-field base-change trace-fiber lifting (24 curves 12..18b, 24000/24000 trace IDs, 219840 tuples / 0 counterexamples, |Z|<=1.31; 12/12 non-subfield E_ext/F_{p^3} O(p^0) msolve pos control vs base-changed F_{p^2} 93.8x..226.5x Macaulay inflation at 9/9 parity; 64/64 verified E2E solves with 3.56x/10.86x field-op inflation behind W=16 Pollard rho) + 78 Lean 4 theorems",
+          "value": 5.625
+        }
+      ],
+      "problem": "ecdlp:prime-basechange-tracefiber-descent",
+      "unit": "wall_s"
     },
     {
       "better": "lower",

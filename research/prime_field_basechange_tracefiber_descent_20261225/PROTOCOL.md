@@ -36,7 +36,7 @@ For each prime $p \equiv 1 \pmod 3$:
   1. $\mathrm{Tr}_r(R) = \sum_{j=0}^{r-1} \pi^j(R) \in E(\mathbb{F}_p)$ (zero non-base coordinates and satisfies $E/\mathbb{F}_p$).
   2. $\mathrm{Tr}_r(R_1 + R_2) = \mathrm{Tr}_r(R_1) + \mathrm{Tr}_r(R_2)$ (homomorphism).
   3. $\mathrm{Tr}_r(P) = [r]P$ for all $P \in E(\mathbb{F}_p)$.
-  4. For every $Z = R - \pi(R) \in T_r(E)$: $\mathrm{Tr}_r(Z) = \mathcal{O}$ AND $[|T_r(E)|]Z = \mathcal{O}$, where $|T_2(E)| = \#E^d(\mathbb{F}_p) = p + 1 + t_E$ (independently confirmed by exact point counting of the quadratic twist $E^d(\mathbb{F}_p)$ on all `24` curves) and $|T_3(E)| = p^2 - p + 1 + (p + 1) t_E + t_E^2$ (`t_E = p + 1 - N`).
+  4. For every $Z = R - \pi(R) \in T_r(E)$: $\mathrm{Tr}_r(Z) = \mathcal{O}$ AND $[|T_r(E)|]Z = \mathcal{O}$, where $|T_2(E)| = \#E^d(\mathbb{F}_p) = p + 1 + t_E$ (independently checked by exact point counting of the quadratic twist $E^d(\mathbb{F}_p)$ on all `24` curves `[pcc:unverified]`) and $|T_3(E)| = p^2 - p + 1 + (p + 1) t_E + t_E^2$ (`t_E = p + 1 - N`).
 
 ### 2.3 Two-Way Trace-Fiber Conservation (`> 100,000` Tuples) & Projected Yield Comparison
 - For each curve and $r \in \{2, 3\}$, construct the extension-field line factor base $\mathcal{F}_{\text{ext}}^{(r)} = \{ (c_{\text{line}} + t \alpha, y_t) \in E(\mathbb{F}_{p^r}) \setminus E(\mathbb{F}_p) : t \in [1..L] \}$ of size `64` (`alpha = u` for `r = 2`, `alpha = v` for `r = 3`, canonical `y_t` sign).
