@@ -1,0 +1,51 @@
+{
+  "experiment_id": "LHW-POLYMEM-COLLISION-20261222",
+  "lead_id": "LEAD-RHO-lhw-polymem-collision-walks",
+  "exp_id": "EXP-LHW-b49bc6",
+  "frozen_date": "2026-12-22",
+  "prng": "splitmix64",
+  "curve_selection": {
+    "min_p_bits": 25,
+    "target_p_seed": "0x20261222_4c485701",
+    "a": 1,
+    "b_search_start": 1
+  },
+  "grid": {
+    "m_values": [16, 20, 24],
+    "w_values": [4, 5, 6],
+    "targets_per_cell": 30
+  },
+  "cell_seeds": {
+    "m16_w4": "0x1604_20261222_0001",
+    "m16_w5": "0x1605_20261222_0002",
+    "m16_w6": "0x1606_20261222_0003",
+    "m20_w4": "0x2004_20261222_0004",
+    "m20_w5": "0x2005_20261222_0005",
+    "m20_w6": "0x2006_20261222_0006",
+    "m24_w4": "0x2404_20261222_0007",
+    "m24_w5": "0x2405_20261222_0008",
+    "m24_w6": "0x2406_20261222_0009"
+  },
+  "solver_seeds": {
+    "lhw_polymem_rho": "0x706f6c79_20261222",
+    "lhw_mitm_reference": "0x6d69746d_20261222",
+    "cyclefree_pollard_rho": "0x72686f30_20261222"
+  },
+  "aa_control": {
+    "m": 20,
+    "w": 5,
+    "targets": 30,
+    "seed_key": "m20_w5"
+  },
+  "falsifier": {
+    "focal_cells": [
+      [20, 4],
+      [20, 5],
+      [24, 4],
+      [24, 5]
+    ],
+    "max_median_step_ratio": 2.5,
+    "max_dynamic_entries_exclusive": 10,
+    "required_recovery_rate": 1.0
+  }
+}

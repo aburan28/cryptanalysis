@@ -1,0 +1,85 @@
+{
+  "cells": {
+    "biquad_bicubic_correspondence|A": {
+      "acq_exponent_micro": 1043635,
+      "curves": 40
+    },
+    "biquad_bicubic_correspondence|A_prime": {
+      "acq_exponent_micro": 1033586,
+      "curves": 40
+    },
+    "cold_miller_sunit_descent_18b|A": {
+      "mean_18b_ops": 67980,
+      "verified_solves": 18
+    },
+    "cold_miller_sunit_descent_18b|A_prime": {
+      "mean_18b_ops": 67176,
+      "verified_solves": 18
+    },
+    "elliptic_period_chain_18b|A": {
+      "mean_18b_ops": 653850,
+      "verified_solves": 6
+    },
+    "elliptic_period_chain_18b|A_prime": {
+      "mean_18b_ops": 596104,
+      "verified_solves": 6
+    },
+    "fp_star_multiplicative_period_18b|A": {
+      "mean_18b_ops": 503,
+      "verified_solves": 6
+    },
+    "fp_star_multiplicative_period_18b|A_prime": {
+      "mean_18b_ops": 483,
+      "verified_solves": 6
+    },
+    "oracle_cheon_recovery|A": {
+      "acq_exponent_micro": 291321,
+      "curves": 40
+    },
+    "oracle_cheon_recovery|A_prime": {
+      "acq_exponent_micro": 291321,
+      "curves": 40
+    },
+    "ordinary_commuting_endomorphisms|A": {
+      "ek_pairs": 72,
+      "trace_zero_transfer_ppm": 0
+    },
+    "ordinary_commuting_endomorphisms|A_prime": {
+      "ek_pairs": 72,
+      "trace_zero_transfer_ppm": 0
+    },
+    "ordinary_rational_self_weil|A": {
+      "curves": 40,
+      "nondegenerate_pairing_ppm": 0
+    },
+    "ordinary_rational_self_weil|A_prime": {
+      "curves": 40,
+      "nondegenerate_pairing_ppm": 0
+    },
+    "pollard_rho_w16_mod2_18b|A": {
+      "mean_18b_ops": 3242,
+      "verified_solves": 18
+    },
+    "pollard_rho_w16_mod2_18b|A_prime": {
+      "mean_18b_ops": 2786,
+      "verified_solves": 18
+    },
+    "ss_and_k3_oracle_trace_zero_ctrl|A": {
+      "controls": 12,
+      "trace_zero_transfer_ppm": 1000000
+    },
+    "ss_and_k3_oracle_trace_zero_ctrl|A_prime": {
+      "controls": 12,
+      "trace_zero_transfer_ppm": 1000000
+    },
+    "supersingular_distortion_pairing|A": {
+      "curves": 10,
+      "nondegenerate_pairing_ppm": 1000000
+    },
+    "supersingular_distortion_pairing|A_prime": {
+      "curves": 10,
+      "nondegenerate_pairing_ppm": 1000000
+    }
+  },
+  "experiment_id": "CORPUS-FINAL5-SCALAR-SUNIT-20261223"
+}

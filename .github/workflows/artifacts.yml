@@ -1,0 +1,162 @@
+name: artifacts
+# Data files live in object storage with a manifest in Git (docs/artifacts.md). This runs the
+# tool's own tests, fails a pull request that adds or modifies a file the policy
+# says belongs in the store, and checks that every workflow naming moved data
+# pulls it. A PR that must commit such a file anyway carries the `large-file-ok`
+# label; the check then reports the files and passes. It runs no experiment.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  required-store:
+    # Preserve the existing required context while the canonical validation
+    # remains displayed as "artifacts". A skipped/failed/cancelled producer fails.
+    name: store
+    needs: [store]
+    if: ${{ always() }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Require the canonical artifact validation to succeed
+        env:
+          ARTIFACT_RESULT: ${{ needs.store.result }}
+        run: test "$ARTIFACT_RESULT" = success
+
+  size:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/artifacts/
+            /.artifacts/
+      - name: No added or modified file that belongs in the store
+        if: github.event_name == 'pull_request'
+        env:
+          LARGE_FILE_OK: ${{ contains(github.event.pull_request.labels.*.name, 'large-file-ok') }}
+        run: |
+          if python3 tools/artifacts/artifacts.py check HEAD^1 HEAD; then exit 0; fi
+          if [ "$LARGE_FILE_OK" = true ]; then
+            echo "::warning::store-policy files committed under the large-file-ok label"
+            exit 0
+          fi
+          exit 1
+
+  store:
+    name: artifacts
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    # A large integration's lazy Git blobs are checked before workflow wiring.
+    # Run 40604596682 passed policy/unit checks but was cancelled at ten minutes
+    # during wiring. Keep the complete checks and allow their cold I/O to finish.
+    timeout-minutes: 30
+    steps:
+      # The merge commit and its first parent (the base); blobs on demand only.
+      # Every manifest is in the sparse set: wire_workflows.py --check reads all
+      # of them, and a manifest missing from disk costs one lazy blob fetch, a
+      # round trip each (690 of them cancelled this job at its cap twice on
+      # 2026-11-03). The checkout fetches the whole set in one batch instead.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/artifacts/
+            /.artifacts/
+            /.github/workflows/
+            **/.artifacts.json
+      # The tests, changed-file policy and workflow scan read manifests only.
+      - name: Unit tests
+        env:
+          GIT_AUTHOR_NAME: ci
+          GIT_AUTHOR_EMAIL: ci@example.invalid
+          GIT_COMMITTER_NAME: ci
+          GIT_COMMITTER_EMAIL: ci@example.invalid
+        run: python3 -m unittest tools/artifacts/test_artifacts.py
+      - name: No added or modified file that belongs in the store
+        if: github.event_name == 'pull_request'
+        env:
+          LARGE_FILE_OK: ${{ contains(github.event.pull_request.labels.*.name, 'large-file-ok') }}
+        run: |
+          if python3 tools/artifacts/artifacts.py check HEAD^1 HEAD; then exit 0; fi
+          if [ "$LARGE_FILE_OK" = true ]; then
+            echo "::warning::store-policy files committed under the large-file-ok label"
+            exit 0
+          fi
+          exit 1
+      - name: Workflows that name moved data pull it
+        run: python3 tools/artifacts/wire_workflows.py --check
+
+  gcs-smoke:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'gcs-artifacts')
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/artifacts/
+            /.artifacts/config.json
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.ARTIFACTS_GCS_WIF_PROVIDER }}
+          service_account: ${{ vars.ARTIFACTS_GCS_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Verify a content-addressed GCS object
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import tempfile
+          from dataclasses import replace
+          from pathlib import Path
+          from tools.artifacts.artifacts import Config, Remote
+
+          digest = 'c1435a13a4023a86024ce85a0312cd4cb925d2af78d3f9110614322dd5138afe'
+          cfg = Config.load(Path.cwd())
+          remote = Remote(replace(cfg, remote=cfg.gcs_remote, read_url=None))
+          with tempfile.TemporaryDirectory() as tmp:
+              path = Path(tmp) / 'sample.pdf'
+              remote.get(digest, path)
+              assert path.stat().st_size == 67521
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+          PY
+
+  # Preserve the canonical store check and expose the literal merge context.
+  required-artifacts:
+    name: artifacts
+    needs: [store, gcs-smoke]
+    if: always()
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Require the canonical store job to succeed
+        env:
+          ARTIFACT_RESULT: ${{ needs.store.result }}
+          GCS_RESULT: ${{ needs.gcs-smoke.result }}
+          GCS_REQUIRED: ${{ contains(github.event.pull_request.labels.*.name, 'gcs-artifacts') }}
+        run: |
+          test "$ARTIFACT_RESULT" = success
+          if [ "$GCS_REQUIRED" = true ]; then test "$GCS_RESULT" = success; fi

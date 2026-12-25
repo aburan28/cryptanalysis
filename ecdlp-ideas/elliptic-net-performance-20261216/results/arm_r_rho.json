@@ -1,0 +1,1367 @@
+{
+  "all_verified": true,
+  "config": {
+    "cap": "rho_cap(r, 64): 64 x sqrt(pi r / 2) + 4096 operations per run",
+    "char2_degrees": [],
+    "generated_primes": false,
+    "jumps": [],
+    "max_cofactor": 8,
+    "prime_bits": [
+      10,
+      12,
+      14,
+      16
+    ],
+    "runs": 3,
+    "seed": 963969131106775462
+  },
+  "fits": [
+    {
+      "alpha": 0.20875364216835754,
+      "r_squared": 0.9010678618228968,
+      "regime": "prime",
+      "sizes": 4,
+      "walk": "frozen-plain"
+    },
+    {
+      "alpha": 0.30771992852910385,
+      "r_squared": 0.8578461837386695,
+      "regime": "prime",
+      "sizes": 4,
+      "walk": "tuned-plain"
+    },
+    {
+      "alpha": 0.41151048758007147,
+      "r_squared": 0.9811357905027217,
+      "regime": "prime",
+      "sizes": 4,
+      "walk": "negation"
+    },
+    {
+      "alpha": 0.22693803125472053,
+      "r_squared": 0.6257077790969826,
+      "regime": "koblitz",
+      "sizes": 3,
+      "walk": "frozen-plain"
+    },
+    {
+      "alpha": 0.25407850278334976,
+      "r_squared": 0.9992471488170557,
+      "regime": "koblitz",
+      "sizes": 3,
+      "walk": "negation"
+    },
+    {
+      "alpha": 0.12325024923264319,
+      "r_squared": 0.9986215341768873,
+      "regime": "koblitz",
+      "sizes": 3,
+      "walk": "signed-frobenius"
+    }
+  ],
+  "instances": [
+    {
+      "cofactor": 1,
+      "exclusions": {
+        "a_is_zero": false,
+        "additional_automorphisms": null,
+        "b_is_zero": false,
+        "matched_rho_eligible": "negation only (A = 2)"
+      },
+      "instance": "bench-10bit",
+      "log2_r": 9.684748620421626,
+      "r": 823,
+      "regime": "prime",
+      "walks": [
+        {
+          "all_verified": true,
+          "automorphisms": 1,
+          "counters_summed": {},
+          "floor_s_own": 1.2533141373155001,
+          "mean_gae": 691.0,
+          "mean_s": 24.086745824682158,
+          "mean_s_walk": 4.264271933265003,
+          "mean_wall_ms": 0.045482333333333326,
+          "median_s": 24.888475425214267,
+          "method": "r-adding walk, distinguished points, 16 jumps",
+          "per_run": [
+            {
+              "gae": 714.0,
+              "planted": 459,
+              "s": 24.888475425214267,
+              "s_walk": 6.134974334506598,
+              "seed": 8336735813667572758,
+              "steps": 176,
+              "verified": true
+            },
+            {
+              "gae": 544.0,
+              "planted": 795,
+              "s": 18.962647943020396,
+              "s_walk": 0.7320139830945374,
+              "seed": 7784017217020042237,
+              "steps": 21,
+              "verified": true
+            },
+            {
+              "gae": 815.0,
+              "planted": 601,
+              "s": 28.409114105811806,
+              "s_walk": 5.925827482193873,
+              "seed": 16895090263205394187,
+              "steps": 170,
+              "verified": true
+            }
+          ],
+          "r": 823,
+          "runs": 3,
+          "walk": "frozen-plain",
+          "walk_over_own_floor": 3.4023967386171328
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 1,
+          "counters_summed": {
+            "canonicalisations_uncharged": 0,
+            "cycle_escape_doublings": 0,
+            "cycles_length_2": 0,
+            "cycles_length_4": 0,
+            "cycles_other_length": 0,
+            "distinguished_point_bits": 6,
+            "jump_coefficient_bits": 18,
+            "jumps": 12,
+            "look_ahead_additions": 0,
+            "setup_additions": 66,
+            "setup_doublings": 83,
+            "start_additions": 31,
+            "useless_collisions": 0,
+            "verification_operations": 40,
+            "walk_operations": 166,
+            "walks_abandoned_in_a_cycle": 0,
+            "walks_capped": 0
+          },
+          "floor_s_own": 1.2533141373155001,
+          "mean_gae": 128.66666666666666,
+          "mean_s": 4.485038055150658,
+          "mean_s_walk": 1.9287987491062413,
+          "mean_wall_ms": 0.011965000000000002,
+          "median_s": 4.217794854973286,
+          "method": "r-adding walk: distinguished points, stride starts",
+          "per_run": [
+            {
+              "gae": 95.0,
+              "planted": 459,
+              "s": 3.3114918282848116,
+              "s_walk": 0.9760186441260498,
+              "seed": 8336735813667572758,
+              "steps": 28,
+              "verified": true
+            },
+            {
+              "gae": 170.0,
+              "planted": 795,
+              "s": 5.925827482193873,
+              "s_walk": 3.1372027846908743,
+              "seed": 7784017217020042237,
+              "steps": 90,
+              "verified": true
+            },
+            {
+              "gae": 121.0,
+              "planted": 601,
+              "s": 4.217794854973286,
+              "s_walk": 1.6731748185017996,
+              "seed": 16895090263205394187,
+              "steps": 48,
+              "verified": true
+            }
+          ],
+          "r": 823,
+          "runs": 3,
+          "walk": "tuned-plain",
+          "walk_over_own_floor": 1.5389587428077494
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 2,
+          "counters_summed": {
+            "canonicalisations_uncharged": 126,
+            "cycle_escape_doublings": 3,
+            "cycles_length_2": 1,
+            "cycles_length_4": 1,
+            "cycles_other_length": 1,
+            "distinguished_point_bits": 6,
+            "jump_coefficient_bits": 18,
+            "jumps": 12,
+            "look_ahead_additions": 19,
+            "setup_additions": 66,
+            "setup_doublings": 83,
+            "start_additions": 18,
+            "useless_collisions": 0,
+            "verification_operations": 40,
+            "walk_operations": 105,
+            "walks_abandoned_in_a_cycle": 0,
+            "walks_capped": 0
+          },
+          "floor_s_own": 0.8862269254527579,
+          "mean_gae": 104.0,
+          "mean_s": 3.6252121067538994,
+          "mean_s_walk": 1.2200233051575622,
+          "mean_wall_ms": 0.010265666666666666,
+          "median_s": 3.904074576504199,
+          "method": "negation-map r-adding walk: look-ahead, short-cycle escape by doubling, distinguished points, stride starts",
+          "per_run": [
+            {
+              "gae": 112.0,
+              "planted": 459,
+              "s": 3.904074576504199,
+              "s_walk": 1.4640279661890747,
+              "seed": 8336735813667572758,
+              "steps": 30,
+              "verified": true
+            },
+            {
+              "gae": 80.0,
+              "planted": 795,
+              "s": 2.7886246975029994,
+              "s_walk": 0.5577249395005999,
+              "seed": 7784017217020042237,
+              "steps": 13,
+              "verified": true
+            },
+            {
+              "gae": 120.0,
+              "planted": 601,
+              "s": 4.182937046254499,
+              "s_walk": 1.638317009783012,
+              "seed": 16895090263205394187,
+              "steps": 40,
+              "verified": true
+            }
+          ],
+          "r": 823,
+          "runs": 3,
+          "walk": "negation",
+          "walk_over_own_floor": 1.3766488809108044
+        }
+      ]
+    },
+    {
+      "cofactor": 1,
+      "exclusions": {
+        "a_is_zero": false,
+        "additional_automorphisms": null,
+        "b_is_zero": false,
+        "matched_rho_eligible": "negation only (A = 2)"
+      },
+      "instance": "bench-12bit",
+      "log2_r": 11.925183519434208,
+      "r": 3889,
+      "regime": "prime",
+      "walks": [
+        {
+          "all_verified": true,
+          "automorphisms": 1,
+          "counters_summed": {},
+          "floor_s_own": 1.2533141373155001,
+          "mean_gae": 951.0,
+          "mean_s": 15.249708612098834,
+          "mean_s_walk": 1.598199395379443,
+          "mean_wall_ms": 0.06385466666666667,
+          "median_s": 15.313850393853192,
+          "method": "r-adding walk, distinguished points, 16 jumps",
+          "per_run": [
+            {
+              "gae": 955.0,
+              "planted": 3821,
+              "s": 15.313850393853192,
+              "s_walk": 1.0904102898241017,
+              "seed": 6967151958391620973,
+              "steps": 68,
+              "verified": true
+            },
+            {
+              "gae": 843.0,
+              "planted": 625,
+              "s": 13.517880504731142,
+              "s_walk": 1.7478635528062807,
+              "seed": 16741627516390299017,
+              "steps": 109,
+              "verified": true
+            },
+            {
+              "gae": 1055.0,
+              "planted": 306,
+              "s": 16.917394937712164,
+              "s_walk": 1.9563243435079471,
+              "seed": 7999257959222589845,
+              "steps": 122,
+              "verified": true
+            }
+          ],
+          "r": 3889,
+          "runs": 3,
+          "walk": "frozen-plain",
+          "walk_over_own_floor": 1.275178622657732
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 1,
+          "counters_summed": {
+            "canonicalisations_uncharged": 0,
+            "cycle_escape_doublings": 4,
+            "cycles_length_2": 0,
+            "cycles_length_4": 0,
+            "cycles_other_length": 7,
+            "distinguished_point_bits": 9,
+            "jump_coefficient_bits": 18,
+            "jumps": 12,
+            "look_ahead_additions": 0,
+            "setup_additions": 64,
+            "setup_doublings": 85,
+            "start_additions": 54,
+            "useless_collisions": 0,
+            "verification_operations": 43,
+            "walk_operations": 515,
+            "walks_abandoned_in_a_cycle": 3,
+            "walks_capped": 0
+          },
+          "floor_s_own": 1.2533141373155001,
+          "mean_gae": 253.66666666666666,
+          "mean_s": 4.067657992922261,
+          "mean_s_walk": 2.7527514669579034,
+          "mean_wall_ms": 0.021032333333333333,
+          "median_s": 4.265428486664868,
+          "method": "r-adding walk: distinguished points, stride starts",
+          "per_run": [
+            {
+              "gae": 325.0,
+              "planted": 3821,
+              "s": 5.211519767541662,
+              "s_walk": 3.800400568945766,
+              "seed": 6967151958391620973,
+              "steps": 233,
+              "verified": true
+            },
+            {
+              "gae": 170.0,
+              "planted": 625,
+              "s": 2.726025724560254,
+              "s_walk": 1.5554382075432038,
+              "seed": 16741627516390299017,
+              "steps": 97,
+              "verified": true
+            },
+            {
+              "gae": 266.0,
+              "planted": 306,
+              "s": 4.265428486664868,
+              "s_walk": 2.902415624384741,
+              "seed": 7999257959222589845,
+              "steps": 181,
+              "verified": true
+            }
+          ],
+          "r": 3889,
+          "runs": 3,
+          "walk": "tuned-plain",
+          "walk_over_own_floor": 2.1963778952131503
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 2,
+          "counters_summed": {
+            "canonicalisations_uncharged": 279,
+            "cycle_escape_doublings": 3,
+            "cycles_length_2": 1,
+            "cycles_length_4": 2,
+            "cycles_other_length": 0,
+            "distinguished_point_bits": 9,
+            "jump_coefficient_bits": 18,
+            "jumps": 12,
+            "look_ahead_additions": 37,
+            "setup_additions": 64,
+            "setup_doublings": 85,
+            "start_additions": 26,
+            "useless_collisions": 0,
+            "verification_operations": 43,
+            "walk_operations": 250,
+            "walks_abandoned_in_a_cycle": 0,
+            "walks_capped": 0
+          },
+          "floor_s_own": 0.8862269254527579,
+          "mean_gae": 156.0,
+          "mean_s": 2.501529488419998,
+          "mean_s_walk": 1.3362871198824775,
+          "mean_wall_ms": 0.013722999999999999,
+          "median_s": 2.7099902791216643,
+          "method": "negation-map r-adding walk: look-ahead, short-cycle escape by doubling, distinguished points, stride starts",
+          "per_run": [
+            {
+              "gae": 175.0,
+              "planted": 3821,
+              "s": 2.806202951753203,
+              "s_walk": 1.5554382075432038,
+              "seed": 6967151958391620973,
+              "steps": 79,
+              "verified": true
+            },
+            {
+              "gae": 169.0,
+              "planted": 625,
+              "s": 2.7099902791216643,
+              "s_walk": 1.5554382075432038,
+              "seed": 16741627516390299017,
+              "steps": 83,
+              "verified": true
+            },
+            {
+              "gae": 124.0,
+              "planted": 306,
+              "s": 1.9883952343851266,
+              "s_walk": 0.8979849445610248,
+              "seed": 7999257959222589845,
+              "steps": 48,
+              "verified": true
+            }
+          ],
+          "r": 3889,
+          "runs": 3,
+          "walk": "negation",
+          "walk_over_own_floor": 1.5078385473334512
+        }
+      ]
+    },
+    {
+      "cofactor": 1,
+      "exclusions": {
+        "a_is_zero": false,
+        "additional_automorphisms": null,
+        "b_is_zero": false,
+        "matched_rho_eligible": "negation only (A = 2)"
+      },
+      "instance": "bench-14bit",
+      "log2_r": 13.986464267334126,
+      "r": 16231,
+      "regime": "prime",
+      "walks": [
+        {
+          "all_verified": true,
+          "automorphisms": 1,
+          "counters_summed": {},
+          "floor_s_own": 1.2533141373155001,
+          "mean_gae": 1029.0,
+          "mean_s": 8.076863361911547,
+          "mean_s_walk": 0.9183605571852779,
+          "mean_wall_ms": 0.07423500000000001,
+          "median_s": 7.441075283860201,
+          "method": "r-adding walk, distinguished points, 16 jumps",
+          "per_run": [
+            {
+              "gae": 1351.0,
+              "planted": 15583,
+              "s": 10.604317203053936,
+              "s_walk": 1.6404902260831034,
+              "seed": 16487300864318247857,
+              "steps": 209,
+              "verified": true
+            },
+            {
+              "gae": 948.0,
+              "planted": 3236,
+              "s": 7.441075283860201,
+              "s_walk": 0.9419082637797722,
+              "seed": 8689507684269478788,
+              "steps": 120,
+              "verified": true
+            },
+            {
+              "gae": 788.0,
+              "planted": 7907,
+              "s": 6.185197598820505,
+              "s_walk": 0.17268318169295824,
+              "seed": 12924521870067446426,
+              "steps": 22,
+              "verified": true
+            }
+          ],
+          "r": 16231,
+          "runs": 3,
+          "walk": "frozen-plain",
+          "walk_over_own_floor": 0.7327457098284502
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 1,
+          "counters_summed": {
+            "canonicalisations_uncharged": 0,
+            "cycle_escape_doublings": 0,
+            "cycles_length_2": 0,
+            "cycles_length_4": 0,
+            "cycles_other_length": 0,
+            "distinguished_point_bits": 9,
+            "jump_coefficient_bits": 18,
+            "jumps": 12,
+            "look_ahead_additions": 0,
+            "setup_additions": 76,
+            "setup_doublings": 95,
+            "start_additions": 49,
+            "useless_collisions": 0,
+            "verification_operations": 58,
+            "walk_operations": 430,
+            "walks_abandoned_in_a_cycle": 0,
+            "walks_capped": 0
+          },
+          "floor_s_own": 1.2533141373155001,
+          "mean_gae": 236.0,
+          "mean_s": 1.8524195854335523,
+          "mean_s_walk": 1.1250570928480614,
+          "mean_wall_ms": 0.019892000000000003,
+          "median_s": 2.001555060532016,
+          "method": "r-adding walk: distinguished points, stride starts",
+          "per_run": [
+            {
+              "gae": 255.0,
+              "planted": 15583,
+              "s": 2.001555060532016,
+              "s_walk": 1.2087822718507077,
+              "seed": 16487300864318247857,
+              "steps": 154,
+              "verified": true
+            },
+            {
+              "gae": 171.0,
+              "planted": 3236,
+              "s": 1.3422192758861755,
+              "s_walk": 0.6750342557088368,
+              "seed": 8689507684269478788,
+              "steps": 86,
+              "verified": true
+            },
+            {
+              "gae": 282.0,
+              "planted": 7907,
+              "s": 2.2134844198824646,
+              "s_walk": 1.4913547509846394,
+              "seed": 12924521870067446426,
+              "steps": 190,
+              "verified": true
+            }
+          ],
+          "r": 16231,
+          "runs": 3,
+          "walk": "tuned-plain",
+          "walk_over_own_floor": 0.897665684405224
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 2,
+          "counters_summed": {
+            "canonicalisations_uncharged": 705,
+            "cycle_escape_doublings": 16,
+            "cycles_length_2": 2,
+            "cycles_length_4": 8,
+            "cycles_other_length": 6,
+            "distinguished_point_bits": 9,
+            "jump_coefficient_bits": 18,
+            "jumps": 12,
+            "look_ahead_additions": 95,
+            "setup_additions": 76,
+            "setup_doublings": 95,
+            "start_additions": 51,
+            "useless_collisions": 0,
+            "verification_operations": 58,
+            "walk_operations": 651,
+            "walks_abandoned_in_a_cycle": 0,
+            "walks_capped": 0
+          },
+          "floor_s_own": 0.8862269254527579,
+          "mean_gae": 310.3333333333333,
+          "mean_s": 2.435879426608244,
+          "mean_s_walk": 1.703284110335088,
+          "mean_wall_ms": 0.029360666666666663,
+          "median_s": 2.762930907087332,
+          "method": "negation-map r-adding walk: look-ahead, short-cycle escape by doubling, distinguished points, stride starts",
+          "per_run": [
+            {
+              "gae": 352.0,
+              "planted": 15583,
+              "s": 2.762930907087332,
+              "s_walk": 1.9623088828745254,
+              "seed": 16487300864318247857,
+              "steps": 215,
+              "verified": true
+            },
+            {
+              "gae": 353.0,
+              "planted": 3236,
+              "s": 2.77078014261883,
+              "s_walk": 2.080047415846997,
+              "seed": 8689507684269478788,
+              "steps": 205,
+              "verified": true
+            },
+            {
+              "gae": 226.0,
+              "planted": 7907,
+              "s": 1.7739272301185711,
+              "s_walk": 1.067496032283742,
+              "seed": 12924521870067446426,
+              "steps": 120,
+              "verified": true
+            }
+          ],
+          "r": 16231,
+          "runs": 3,
+          "walk": "negation",
+          "walk_over_own_floor": 1.9219503057469278
+        }
+      ]
+    },
+    {
+      "cofactor": 1,
+      "exclusions": {
+        "a_is_zero": false,
+        "additional_automorphisms": null,
+        "b_is_zero": false,
+        "matched_rho_eligible": "negation only (A = 2)"
+      },
+      "instance": "bench-16bit",
+      "log2_r": 15.988218682078955,
+      "r": 65003,
+      "regime": "prime",
+      "walks": [
+        {
+          "all_verified": true,
+          "automorphisms": 1,
+          "counters_summed": {},
+          "floor_s_own": 1.2533141373155001,
+          "mean_gae": 1859.0,
+          "mean_s": 7.2914296426181595,
+          "mean_s_walk": 3.3155936119203244,
+          "mean_wall_ms": 0.148377,
+          "median_s": 5.973559626523645,
+          "method": "r-adding walk, distinguished points, 16 jumps",
+          "per_run": [
+            {
+              "gae": 1523.0,
+              "planted": 2317,
+              "s": 5.973559626523645,
+              "s_walk": 1.6120374304013252,
+              "seed": 10469460541835349101,
+              "steps": 411,
+              "verified": true
+            },
+            {
+              "gae": 993.0,
+              "planted": 32298,
+              "s": 3.8947765654221795,
+              "s_walk": 0.984480279880128,
+              "seed": 10155188773134323910,
+              "steps": 251,
+              "verified": true
+            },
+            {
+              "gae": 3061.0,
+              "planted": 6876,
+              "s": 12.005952735908652,
+              "s_walk": 7.350263125479521,
+              "seed": 10745014452615898099,
+              "steps": 1874,
+              "verified": true
+            }
+          ],
+          "r": 65003,
+          "runs": 3,
+          "walk": "frozen-plain",
+          "walk_over_own_floor": 2.645460952847835
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 1,
+          "counters_summed": {
+            "canonicalisations_uncharged": 0,
+            "cycle_escape_doublings": 1,
+            "cycles_length_2": 0,
+            "cycles_length_4": 0,
+            "cycles_other_length": 1,
+            "distinguished_point_bits": 12,
+            "jump_coefficient_bits": 27,
+            "jumps": 24,
+            "look_ahead_additions": 0,
+            "setup_additions": 179,
+            "setup_doublings": 231,
+            "start_additions": 63,
+            "useless_collisions": 0,
+            "verification_operations": 56,
+            "walk_operations": 1231,
+            "walks_abandoned_in_a_cycle": 0,
+            "walks_capped": 0
+          },
+          "floor_s_own": 1.2533141373155001,
+          "mean_gae": 586.6666666666666,
+          "mean_s": 2.301042885244389,
+          "mean_s_walk": 1.6094226089408201,
+          "mean_wall_ms": 0.052394666666666666,
+          "median_s": 2.1062386864367677,
+          "method": "r-adding walk: distinguished points, stride starts",
+          "per_run": [
+            {
+              "gae": 811.0,
+              "planted": 2317,
+              "s": 3.180930306704318,
+              "s_walk": 2.4866952089402434,
+              "seed": 10469460541835349101,
+              "steps": 633,
+              "verified": true
+            },
+            {
+              "gae": 537.0,
+              "planted": 32298,
+              "s": 2.1062386864367677,
+              "s_walk": 1.3884701955281487,
+              "seed": 10155188773134323910,
+              "steps": 354,
+              "verified": true
+            },
+            {
+              "gae": 412.0,
+              "planted": 6876,
+              "s": 1.6159596625920827,
+              "s_walk": 0.9531024223540682,
+              "seed": 10745014452615898099,
+              "steps": 243,
+              "verified": true
+            }
+          ],
+          "r": 65003,
+          "runs": 3,
+          "walk": "tuned-plain",
+          "walk_over_own_floor": 1.2841334514809482
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 2,
+          "counters_summed": {
+            "canonicalisations_uncharged": 1372,
+            "cycle_escape_doublings": 4,
+            "cycles_length_2": 1,
+            "cycles_length_4": 1,
+            "cycles_other_length": 2,
+            "distinguished_point_bits": 12,
+            "jump_coefficient_bits": 27,
+            "jumps": 24,
+            "look_ahead_additions": 81,
+            "setup_additions": 179,
+            "setup_doublings": 231,
+            "start_additions": 73,
+            "useless_collisions": 0,
+            "verification_operations": 56,
+            "walk_operations": 1296,
+            "walks_abandoned_in_a_cycle": 0,
+            "walks_capped": 0
+          },
+          "floor_s_own": 0.8862269254527579,
+          "mean_gae": 611.6666666666666,
+          "mean_s": 2.3990986900133264,
+          "mean_s_walk": 1.6944043064072325,
+          "mean_wall_ms": 0.06098499999999999,
+          "median_s": 2.3964838685528216,
+          "method": "negation-map r-adding walk: look-ahead, short-cycle escape by doubling, distinguished points, stride starts",
+          "per_run": [
+            {
+              "gae": 611.0,
+              "planted": 2317,
+              "s": 2.3964838685528216,
+              "s_walk": 1.7100932351702622,
+              "seed": 10469460541835349101,
+              "steps": 406,
+              "verified": true
+            },
+            {
+              "gae": 588.0,
+              "planted": 32298,
+              "s": 2.3062725281653993,
+              "s_walk": 1.5885040372567802,
+              "seed": 10155188773134323910,
+              "steps": 376,
+              "verified": true
+            },
+            {
+              "gae": 636.0,
+              "planted": 6876,
+              "s": 2.4945396733217584,
+              "s_walk": 1.7846156467946543,
+              "seed": 10745014452615898099,
+              "steps": 429,
+              "verified": true
+            }
+          ],
+          "r": 65003,
+          "runs": 3,
+          "walk": "negation",
+          "walk_over_own_floor": 1.9119305199868422
+        }
+      ]
+    },
+    {
+      "cofactor": 4,
+      "exclusions": {
+        "defined_over_proper_subfields_of_degree": [
+          1
+        ],
+        "koblitz": true,
+        "matched_rho_eligible": "Koblitz: signed Frobenius (A = 2n) and negation"
+      },
+      "instance": "K_0 / GF(2^13)",
+      "log2_r": 10.967946705812707,
+      "r": 2003,
+      "regime": "koblitz",
+      "walks": [
+        {
+          "all_verified": true,
+          "automorphisms": 1,
+          "counters_summed": {},
+          "floor_s_own": 1.2533141373155001,
+          "mean_gae": 927.0,
+          "mean_s": 20.712821356521648,
+          "mean_s_walk": 1.3257397344339639,
+          "mean_wall_ms": 0.06883166666666667,
+          "median_s": 17.8304546305332,
+          "method": "r-adding walk, distinguished points, 16 jumps",
+          "per_run": [
+            {
+              "gae": 1215.0,
+              "planted": 1920,
+              "s": 27.147872651751676,
+              "s_walk": 2.2790806670606343,
+              "seed": 8930969311148833803,
+              "steps": 102,
+              "verified": true
+            },
+            {
+              "gae": 768.0,
+              "planted": 1644,
+              "s": 17.16013678728007,
+              "s_walk": 0.6479739151446902,
+              "seed": 1534617276164739493,
+              "steps": 29,
+              "verified": true
+            },
+            {
+              "gae": 798.0,
+              "planted": 589,
+              "s": 17.8304546305332,
+              "s_walk": 1.050164621096567,
+              "seed": 3056672427885706938,
+              "steps": 47,
+              "verified": true
+            }
+          ],
+          "r": 2003,
+          "runs": 3,
+          "walk": "frozen-plain",
+          "walk_over_own_floor": 1.0577872657477505
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 2,
+          "counters_summed": {
+            "canonicalisations_uncharged": 318,
+            "cycle_escape_doublings": 2,
+            "cycles_length_2": 0,
+            "cycles_length_4": 1,
+            "cycles_other_length": 1,
+            "distinguished_point_bits": 6,
+            "jump_coefficient_bits": 18,
+            "jumps": 12,
+            "look_ahead_additions": 45,
+            "setup_additions": 75,
+            "setup_doublings": 85,
+            "start_additions": 55,
+            "useless_collisions": 0,
+            "verification_operations": 41,
+            "walk_operations": 260,
+            "walks_abandoned_in_a_cycle": 0,
+            "walks_capped": 0
+          },
+          "floor_s_own": 0.8862269254527579,
+          "mean_gae": 172.0,
+          "mean_s": 3.843155634651266,
+          "mean_s_walk": 1.9364737693979246,
+          "mean_wall_ms": 0.01609966666666667,
+          "median_s": 3.8654995627597035,
+          "method": "negation-map r-adding walk: look-ahead, short-cycle escape by doubling, distinguished points, stride starts",
+          "per_run": [
+            {
+              "gae": 160.0,
+              "planted": 1920,
+              "s": 3.5750284973500146,
+              "s_walk": 1.7428263924581322,
+              "seed": 8930969311148833803,
+              "steps": 66,
+              "verified": true
+            },
+            {
+              "gae": 183.0,
+              "planted": 1644,
+              "s": 4.08893884384408,
+              "s_walk": 2.0556413859762586,
+              "seed": 1534617276164739493,
+              "steps": 75,
+              "verified": true
+            },
+            {
+              "gae": 173.0,
+              "planted": 589,
+              "s": 3.8654995627597035,
+              "s_walk": 2.0109535297593832,
+              "seed": 3056672427885706938,
+              "steps": 72,
+              "verified": true
+            }
+          ],
+          "r": 2003,
+          "runs": 3,
+          "walk": "negation",
+          "walk_over_own_floor": 2.1850766590155377
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 26,
+          "counters_summed": {
+            "canonicalisations_uncharged": 17,
+            "failed_collisions": 0,
+            "frobenius_maps_uncharged": 221,
+            "jump_table_rebuilds": 3,
+            "negations_examined_uncharged": 221,
+            "partition_hashes_uncharged": 14,
+            "setup_group_additions": 51,
+            "setup_scalar_multiplications": 102,
+            "verification_scalar_multiplications": 3,
+            "walk_group_additions": 14
+          },
+          "floor_s_own": 0.24579512472436318,
+          "mean_gae": 597.4838687218338,
+          "mean_s": 13.35013660867182,
+          "mean_s_walk": 0.1266155926144797,
+          "mean_wall_ms": 0.132505,
+          "median_s": 13.335240656599527,
+          "method": "signed-Frobenius r-adding walk, distinguished points (koblitz_signed_frobenius_rho_reference)",
+          "per_run": [
+            {
+              "gae": 596.8172020551672,
+              "planted": 1920,
+              "s": 13.335240656599527,
+              "s_walk": 0.11171964054218796,
+              "seed": 8930969311148833803,
+              "steps": 5,
+              "verified": true
+            },
+            {
+              "gae": 595.8172020551672,
+              "planted": 1644,
+              "s": 13.31289672849109,
+              "s_walk": 0.08937571243375037,
+              "seed": 1534617276164739493,
+              "steps": 4,
+              "verified": true
+            },
+            {
+              "gae": 599.8172020551672,
+              "planted": 589,
+              "s": 13.402272440924841,
+              "s_walk": 0.17875142486750073,
+              "seed": 3056672427885706938,
+              "steps": 8,
+              "verified": true
+            }
+          ],
+          "r": 2003,
+          "runs": 3,
+          "walk": "signed-frobenius",
+          "walk_over_own_floor": 0.5151265418973119
+        }
+      ]
+    },
+    {
+      "cofactor": 2,
+      "exclusions": {
+        "defined_over_proper_subfields_of_degree": [
+          1
+        ],
+        "koblitz": true,
+        "matched_rho_eligible": "Koblitz: signed Frobenius (A = 2n) and negation"
+      },
+      "instance": "K_1 / GF(2^17)",
+      "log2_r": 16.001122266128682,
+      "r": 65587,
+      "regime": "koblitz",
+      "walks": [
+        {
+          "all_verified": true,
+          "automorphisms": 1,
+          "counters_summed": {},
+          "floor_s_own": 1.2533141373155001,
+          "mean_gae": 1084.6666666666667,
+          "mean_s": 4.235331523379318,
+          "mean_s_walk": 1.055578938371428,
+          "mean_wall_ms": 0.06770933333333333,
+          "median_s": 4.490440613293991,
+          "method": "r-adding walk, distinguished points, 16 jumps",
+          "per_run": [
+            {
+              "gae": 1150.0,
+              "planted": 54766,
+              "s": 4.490440613293991,
+              "s_walk": 1.132371980743702,
+              "seed": 11655023062187285679,
+              "steps": 290,
+              "verified": true
+            },
+            {
+              "gae": 790.0,
+              "planted": 63769,
+              "s": 3.084737464784568,
+              "s_walk": 0.4099967516485818,
+              "seed": 3804493103933596129,
+              "steps": 105,
+              "verified": true
+            },
+            {
+              "gae": 1314.0,
+              "planted": 55090,
+              "s": 5.130816492059395,
+              "s_walk": 1.6243680827220002,
+              "seed": 8485880313324817430,
+              "steps": 416,
+              "verified": true
+            }
+          ],
+          "r": 65587,
+          "runs": 3,
+          "walk": "frozen-plain",
+          "walk_over_own_floor": 0.8422301376352418
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 2,
+          "counters_summed": {
+            "canonicalisations_uncharged": 816,
+            "cycle_escape_doublings": 3,
+            "cycles_length_2": 0,
+            "cycles_length_4": 3,
+            "cycles_other_length": 0,
+            "distinguished_point_bits": 12,
+            "jump_coefficient_bits": 27,
+            "jumps": 24,
+            "look_ahead_additions": 45,
+            "setup_additions": 170,
+            "setup_doublings": 230,
+            "start_additions": 38,
+            "useless_collisions": 0,
+            "verification_operations": 71,
+            "walk_operations": 775,
+            "walks_abandoned_in_a_cycle": 0,
+            "walks_capped": 0
+          },
+          "floor_s_own": 0.8862269254527579,
+          "mean_gae": 428.0,
+          "mean_s": 1.6712248543389812,
+          "mean_s_walk": 1.0087221667544473,
+          "mean_wall_ms": 0.034549666666666666,
+          "median_s": 1.9679844079131925,
+          "method": "negation-map r-adding walk: look-ahead, short-cycle escape by doubling, distinguished points, stride starts",
+          "per_run": [
+            {
+              "gae": 528.0,
+              "planted": 54766,
+              "s": 2.061697951147154,
+              "s_walk": 1.3627511078605241,
+              "seed": 11655023062187285679,
+              "steps": 327,
+              "verified": true
+            },
+            {
+              "gae": 504.0,
+              "planted": 63769,
+              "s": 1.9679844079131925,
+              "s_walk": 1.2885612194669713,
+              "seed": 3804493103933596129,
+              "steps": 310,
+              "verified": true
+            },
+            {
+              "gae": 252.0,
+              "planted": 55090,
+              "s": 0.9839922039565963,
+              "s_walk": 0.3748541729358462,
+              "seed": 8485880313324817430,
+              "steps": 90,
+              "verified": true
+            }
+          ],
+          "r": 65587,
+          "runs": 3,
+          "walk": "negation",
+          "walk_over_own_floor": 1.138221078353164
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 34,
+          "counters_summed": {
+            "canonicalisations_uncharged": 142,
+            "failed_collisions": 0,
+            "frobenius_maps_uncharged": 2414,
+            "jump_table_rebuilds": 3,
+            "negations_examined_uncharged": 2414,
+            "partition_hashes_uncharged": 139,
+            "setup_group_additions": 51,
+            "setup_scalar_multiplications": 102,
+            "verification_scalar_multiplications": 3,
+            "walk_group_additions": 139
+          },
+          "floor_s_own": 0.21494160128871234,
+          "mean_gae": 903.3922523050892,
+          "mean_s": 3.5275037039007864,
+          "mean_s_walk": 0.18482393248920195,
+          "mean_wall_ms": 0.33194799999999997,
+          "median_s": 3.5301068578795074,
+          "method": "signed-Frobenius r-adding walk, distinguished points (koblitz_signed_frobenius_rho_reference)",
+          "per_run": [
+            {
+              "gae": 904.0589189717558,
+              "planted": 54766,
+              "s": 3.5301068578795074,
+              "s_walk": 0.1874270864679231,
+              "seed": 11655023062187285679,
+              "steps": 48,
+              "verified": true
+            },
+            {
+              "gae": 915.0589189717558,
+              "planted": 63769,
+              "s": 3.5730588985284064,
+              "s_walk": 0.23037912711682215,
+              "seed": 3804493103933596129,
+              "steps": 59,
+              "verified": true
+            },
+            {
+              "gae": 891.0589189717558,
+              "planted": 55090,
+              "s": 3.479345355294445,
+              "s_walk": 0.1366655838828606,
+              "seed": 8485880313324817430,
+              "steps": 35,
+              "verified": true
+            }
+          ],
+          "r": 65587,
+          "runs": 3,
+          "walk": "signed-frobenius",
+          "walk_over_own_floor": 0.8598797598094753
+        }
+      ]
+    },
+    {
+      "cofactor": 2,
+      "exclusions": {
+        "defined_over_proper_subfields_of_degree": [
+          1
+        ],
+        "koblitz": true,
+        "matched_rho_eligible": "Koblitz: signed Frobenius (A = 2n) and negation"
+      },
+      "instance": "K_1 / GF(2^19)",
+      "log2_r": 18.002194205049015,
+      "r": 262543,
+      "regime": "koblitz",
+      "walks": [
+        {
+          "all_verified": true,
+          "automorphisms": 1,
+          "counters_summed": {},
+          "floor_s_own": 1.2533141373155001,
+          "mean_gae": 3468.3333333333335,
+          "mean_s": 6.768939120375138,
+          "mean_s_walk": 3.476521927850527,
+          "mean_wall_ms": 0.301581,
+          "median_s": 6.772191854214818,
+          "method": "r-adding walk, distinguished points, 16 jumps",
+          "per_run": [
+            {
+              "gae": 3470.0,
+              "planted": 198173,
+              "s": 6.772191854214818,
+              "s_walk": 3.331449998600777,
+              "seed": 2404370168804702021,
+              "steps": 1707,
+              "verified": true
+            },
+            {
+              "gae": 4485.0,
+              "planted": 183789,
+              "s": 8.753106762580249,
+              "s_walk": 5.255767338155765,
+              "seed": 6873412853942637206,
+              "steps": 2693,
+              "verified": true
+            },
+            {
+              "gae": 2450.0,
+              "planted": 136678,
+              "s": 4.781518744330348,
+              "s_walk": 1.84234844679504,
+              "seed": 1964296333354913895,
+              "steps": 944,
+              "verified": true
+            }
+          ],
+          "r": 262543,
+          "runs": 3,
+          "walk": "frozen-plain",
+          "walk_over_own_floor": 2.7738631715245496
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 2,
+          "counters_summed": {
+            "canonicalisations_uncharged": 1271,
+            "cycle_escape_doublings": 8,
+            "cycles_length_2": 1,
+            "cycles_length_4": 7,
+            "cycles_other_length": 0,
+            "distinguished_point_bits": 12,
+            "jump_coefficient_bits": 27,
+            "jumps": 24,
+            "look_ahead_additions": 96,
+            "setup_additions": 184,
+            "setup_doublings": 237,
+            "start_additions": 65,
+            "useless_collisions": 0,
+            "verification_operations": 77,
+            "walk_operations": 1203,
+            "walks_abandoned_in_a_cycle": 0,
+            "walks_capped": 0
+          },
+          "floor_s_own": 0.8862269254527579,
+          "mean_gae": 588.6666666666666,
+          "mean_s": 1.1488655921751556,
+          "mean_s_walk": 0.7826077618271303,
+          "mean_wall_ms": 0.060345666666666666,
+          "median_s": 1.120241534385967,
+          "method": "negation-map r-adding walk: look-ahead, short-cycle escape by doubling, distinguished points, stride starts",
+          "per_run": [
+            {
+              "gae": 662.0,
+              "planted": 198173,
+              "s": 1.291985881121098,
+              "s_walk": 0.9309324249165615,
+              "seed": 2404370168804702021,
+              "steps": 436,
+              "verified": true
+            },
+            {
+              "gae": 574.0,
+              "planted": 183789,
+              "s": 1.120241534385967,
+              "s_walk": 0.7435749557509642,
+              "seed": 6873412853942637206,
+              "steps": 352,
+              "verified": true
+            },
+            {
+              "gae": 530.0,
+              "planted": 136678,
+              "s": 1.0343693610184017,
+              "s_walk": 0.6733159048138653,
+              "seed": 1964296333354913895,
+              "steps": 311,
+              "verified": true
+            }
+          ],
+          "r": 262543,
+          "runs": 3,
+          "walk": "negation",
+          "walk_over_own_floor": 0.8830782944529808
+        },
+        {
+          "all_verified": true,
+          "automorphisms": 38,
+          "counters_summed": {
+            "canonicalisations_uncharged": 404,
+            "failed_collisions": 0,
+            "frobenius_maps_uncharged": 7676,
+            "jump_table_rebuilds": 3,
+            "negations_examined_uncharged": 7676,
+            "partition_hashes_uncharged": 400,
+            "setup_group_additions": 51,
+            "setup_scalar_multiplications": 102,
+            "verification_scalar_multiplications": 3,
+            "walk_group_additions": 401
+          },
+          "floor_s_own": 0.2033144004785961,
+          "mean_gae": 1095.78186243174,
+          "mean_s": 2.1385720469039113,
+          "mean_s_walk": 0.26086925394237676,
+          "mean_wall_ms": 0.9791546666666667,
+          "median_s": 2.119706190633764,
+          "method": "signed-Frobenius r-adding walk, distinguished points (koblitz_signed_frobenius_rho_reference)",
+          "per_run": [
+            {
+              "gae": 1064.1151957650732,
+              "planted": 198173,
+              "s": 2.0767701039499813,
+              "s_walk": 0.20101895129225542,
+              "seed": 2404370168804702021,
+              "steps": 103,
+              "verified": true
+            },
+            {
+              "gae": 1086.1151957650732,
+              "planted": 183789,
+              "s": 2.119706190633764,
+              "s_walk": 0.23810011706461323,
+              "seed": 6873412853942637206,
+              "steps": 122,
+              "verified": true
+            },
+            {
+              "gae": 1137.1151957650732,
+              "planted": 136678,
+              "s": 2.2192398461279876,
+              "s_walk": 0.3434886934702617,
+              "seed": 1964296333354913895,
+              "steps": 176,
+              "verified": true
+            }
+          ],
+          "r": 262543,
+          "runs": 3,
+          "walk": "signed-frobenius",
+          "walk_over_own_floor": 1.2830830149182657
+        }
+      ]
+    }
+  ],
+  "markdown": "| regime | instance | log₂ r | walk | A | jumps | runs | S | S median | S walk | walk / own floor | vs floor (A=2) | vs matched | ok |\n|:--|:--|--:|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|:--|\n| prime | bench-10bit | 9.7 | frozen-plain | 1 | 16 | 3 | 24.1 | 24.9 | 4.264 | 3.402 | 27.2× | 6.644× | ✓ |\n| prime | bench-10bit | 9.7 | tuned-plain | 1 | 4 | 3 | 4.485 | 4.218 | 1.929 | 1.539 | 5.061× | 1.237× | ✓ |\n| prime | bench-10bit | 9.7 | negation | 2 | 4 | 3 | 3.625 | 3.904 | 1.220 | 1.377 | 4.091× | 1.000× | ✓ |\n| prime | bench-12bit | 11.9 | frozen-plain | 1 | 16 | 3 | 15.2 | 15.3 | 1.598 | 1.275 | 17.2× | 6.096× | ✓ |\n| prime | bench-12bit | 11.9 | tuned-plain | 1 | 4 | 3 | 4.068 | 4.265 | 2.753 | 2.196 | 4.590× | 1.626× | ✓ |\n| prime | bench-12bit | 11.9 | negation | 2 | 4 | 3 | 2.502 | 2.710 | 1.336 | 1.508 | 2.823× | 1.000× | ✓ |\n| prime | bench-14bit | 14.0 | frozen-plain | 1 | 16 | 3 | 8.077 | 7.441 | 0.918 | 0.733 | 9.114× | 3.316× | ✓ |\n| prime | bench-14bit | 14.0 | tuned-plain | 1 | 4 | 3 | 1.852 | 2.002 | 1.125 | 0.898 | 2.090× | 0.760× | ✓ |\n| prime | bench-14bit | 14.0 | negation | 2 | 4 | 3 | 2.436 | 2.763 | 1.703 | 1.922 | 2.749× | 1.000× | ✓ |\n| prime | bench-16bit | 16.0 | frozen-plain | 1 | 16 | 3 | 7.291 | 5.974 | 3.316 | 2.645 | 8.227× | 3.039× | ✓ |\n| prime | bench-16bit | 16.0 | tuned-plain | 1 | 8 | 3 | 2.301 | 2.106 | 1.609 | 1.284 | 2.596× | 0.959× | ✓ |\n| prime | bench-16bit | 16.0 | negation | 2 | 8 | 3 | 2.399 | 2.396 | 1.694 | 1.912 | 2.707× | 1.000× | ✓ |\n| koblitz | K_0 / GF(2^13) | 11.0 | frozen-plain | 1 | 16 | 3 | 20.7 | 17.8 | 1.326 | 1.058 | 23.4× | 5.390× | ✓ |\n| koblitz | K_0 / GF(2^13) | 11.0 | negation | 2 | 4 | 3 | 3.843 | 3.865 | 1.936 | 2.185 | 4.337× | 1.000× | ✓ |\n| koblitz | K_0 / GF(2^13) | 11.0 | signed-frobenius | 26 | 16 | 3 | 13.4 | 13.3 | 0.127 | 0.515 | 15.1× | 3.474× | ✓ |\n| koblitz | K_1 / GF(2^17) | 16.0 | frozen-plain | 1 | 16 | 3 | 4.235 | 4.490 | 1.056 | 0.842 | 4.779× | 2.534× | ✓ |\n| koblitz | K_1 / GF(2^17) | 16.0 | negation | 2 | 8 | 3 | 1.671 | 1.968 | 1.009 | 1.138 | 1.886× | 1.000× | ✓ |\n| koblitz | K_1 / GF(2^17) | 16.0 | signed-frobenius | 34 | 16 | 3 | 3.528 | 3.530 | 0.185 | 0.860 | 3.980× | 2.111× | ✓ |\n| koblitz | K_1 / GF(2^19) | 18.0 | frozen-plain | 1 | 16 | 3 | 6.769 | 6.772 | 3.477 | 2.774 | 7.638× | 5.892× | ✓ |\n| koblitz | K_1 / GF(2^19) | 18.0 | negation | 2 | 8 | 3 | 1.149 | 1.120 | 0.783 | 0.883 | 1.296× | 1.000× | ✓ |\n| koblitz | K_1 / GF(2^19) | 18.0 | signed-frobenius | 38 | 16 | 3 | 2.139 | 2.120 | 0.261 | 1.283 | 2.413× | 1.861× | ✓ |\n\n| regime | walk | α (total ops ∝ r^α) | R² | sizes |\n|:--|:--|--:|--:|--:|\n| prime | frozen-plain | 0.209 | 0.901 | 4 |\n| prime | tuned-plain | 0.308 | 0.858 | 4 |\n| prime | negation | 0.412 | 0.981 | 4 |\n| koblitz | frozen-plain | 0.227 | 0.626 | 3 |\n| koblitz | negation | 0.254 | 0.999 | 3 |\n| koblitz | signed-frobenius | 0.123 | 0.999 | 3 |\n",
+  "operation": "rho",
+  "schema_version": 1,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "a3d950fa8ddc02005851beb1f1f741d865de9b994f146d0611908f55b190ab72",
+    "git_commit": "278ba848c79000f472e4dfd30265305d6675a25b",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "what_this_is": "Counted Pollard rho walks run paired on the same instances, planted logarithms and seeds: the plain walk the boundary ledger priced every row against through section 17, the same tuning on points, and the negation-map walk that is the matched reference (A = 2). S = group-addition equivalents / sqrt(r), everything inside: table, starts, walk, verification.",
+  "what_this_is_not": [
+    "not an index-calculus result: no relation is collected here",
+    "not a wall-clock benchmark: wall time is a practicality note",
+    "not a claim about any deployed curve"
+  ]
+}

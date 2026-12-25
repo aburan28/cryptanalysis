@@ -1,0 +1,71 @@
+{
+  "branch": "codex/prime-m6-lowbit-strata-20261221",
+  "closed_utc": "2026-12-21T18:17:23+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/Users/adamburan/.codex/worktrees/prime-m6-lowbit/screen"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T18:16:33+00:00",
+      "wall_s": 0.835
+    }
+  ],
+  "commit": "2ea3448eb673ba2dcf3335edbeb38bedc1e8f896",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T18:15:16+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T1815Z-prime-m6-lowbit-finite-control",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 8,
+      "name": "structured_top_hit_fraction_p63211",
+      "note": "Toy component hit fraction; no ECDLP performance claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.03622656
+    }
+  ],
+  "problem": "prime-field-m6-lowbit-strata",
+  "raw": [
+    {
+      "bytes": 2272,
+      "path": "experiments/prime-m6-lowbit-strata-20261221/raw.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/26/2668fd8cbd4ed918d971d7d444a241af1ad78fe1d2108f1c7a87113fd9769eb6",
+      "sha256": "2668fd8cbd4ed918d971d7d444a241af1ad78fe1d2108f1c7a87113fd9769eb6",
+      "uploaded": false
+    },
+    {
+      "bytes": 2272,
+      "path": "experiments/prime-m6-lowbit-strata-20261221/bench-corrected.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/26/2668fd8cbd4ed918d971d7d444a241af1ad78fe1d2108f1c7a87113fd9769eb6",
+      "sha256": "2668fd8cbd4ed918d971d7d444a241af1ad78fe1d2108f1c7a87113fd9769eb6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "experiments/prime-m6-lowbit-strata-20261221/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-lowbit-finite-control",
+  "status": "measured",
+  "summary": "Scoped low-bit postfilter screen on three prime-order toy curves; no ECDLP claim",
+  "validation": null
+}

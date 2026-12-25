@@ -1,0 +1,17 @@
+{
+  "experiment_id": "SIG-D6-SYZYGY-CASCADE-20261222",
+  "n_values": [6, 9, 12, 15],
+  "degrees": [2, 3, 4, 5, 6],
+  "irreducible_polys": {
+    "2": "z^2 + z + 1",
+    "3": "z^3 + z + 1",
+    "4": "z^4 + z + 1",
+    "5": "z^5 + z^2 + 1"
+  },
+  "primary_seeds": [101, 202, 303, 404, 505],
+  "null_seeds": [1101, 1202, 1303, 1404, 1505],
+  "aa_seeds_a": [2101, 2202, 2303, 2404, 2505],
+  "aa_seeds_b": [3101, 3202, 3303, 3404, 3505],
+  "planted_control_seeds": [4101, 4202, 4303],
+  "planted_multiplicities": [0, 1, 2, 3]
+}
