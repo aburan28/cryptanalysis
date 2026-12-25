@@ -74,6 +74,14 @@ as `Q = kP` on the exact curve.
   passed with row replay; the same fixed seeds did not verify against the
   published target. This supplies no candidate-generation algorithm or
   ordinary-target relation yield. [pcc:unverified]
+- **Joint five-summand SAT screen:** An exact-width chain of four S3 equations
+  joins five implicit projected weight-five domains. It has 390,224 Boolean
+  variables, 1,122,681 CNF clauses, and 8,777 XOR rows for the published
+  target. A fixed constructed five-point witness passes exact replay and an
+  altered target is UNSAT; unrestricted public-target queries with and without
+  seed-bit branch priority each timed out at 30 s with no verdict. Peak RSS
+  was about 1.1 GB for the bounded query. No natural relation or yield rate
+  follows. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]

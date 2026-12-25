@@ -1,0 +1,345 @@
+//! Full-width five-summand candidate circuit over an implicit projected
+//! normal-weight base. Four chained S3 equations replace a direct S6
+//! resultant circuit. Every SAT model remains provisional until the exact
+//! five-point verifier checks it; no useful free-query yield is assumed.
+
+use num_bigint::BigUint;
+
+use crate::binary_ecc::{BinaryPoint, F2mElement, IrreduciblePoly};
+use crate::cryptanalysis::binary_semaev_s6::{verify_projected_five_sum, ProjectedFiveWitness};
+use crate::cryptanalysis::ecc2k130_index_calculus::DEGREE;
+use crate::cryptanalysis::koblitz_index_calculus::KoblitzCurve;
+use crate::cryptanalysis::projected_s3_sat::{
+    add_side, allocate_field, conversion_rows, model_field, Side,
+};
+use crate::cryptanalysis::projected_weight_sat::{add_linear_map, add_product, frobenius_rows};
+use crate::cryptanalysis::sat::{SolveResult, Solver};
+
+/// A bounded query separates proof of nonexistence from budget exhaustion.
+pub enum FiveSearch {
+    Witness(Box<ProjectedFiveWitness>),
+    Unsat,
+    Exhausted,
+}
+
+pub struct ProjectedFiveSatEncoding {
+    pub solver: Solver,
+    sides: [Side; 5],
+    #[cfg(test)]
+    bridges: [u32; 3],
+    target: BinaryPoint,
+    max_weight: usize,
+}
+
+/// Append S3(x,y,z)=0 over the exact binary field. All three coordinates are
+/// variables; the final target is fixed separately by unit clauses.
+fn add_variable_s3(
+    solver: &mut Solver,
+    x: u32,
+    y: u32,
+    z: u32,
+    irr: &IrreduciblePoly,
+    square: &[Vec<usize>],
+) {
+    let pair_product = allocate_field(solver);
+    let pair_squared = allocate_field(solver);
+    let sum = allocate_field(solver);
+    let sum_squared = allocate_field(solver);
+    let z_squared = allocate_field(solver);
+    let first_product = allocate_field(solver);
+    let second_product = allocate_field(solver);
+    add_product(solver, x, y, Some(pair_product), false, irr);
+    add_linear_map(solver, pair_product, pair_squared, square);
+    for t in 0..DEGREE {
+        solver.add_xor(&[sum + t, x + t, y + t], false);
+    }
+    add_linear_map(solver, sum, sum_squared, square);
+    add_linear_map(solver, z, z_squared, square);
+    add_product(
+        solver,
+        sum_squared,
+        z_squared,
+        Some(first_product),
+        false,
+        irr,
+    );
+    add_product(solver, pair_product, z, Some(second_product), false, irr);
+    for t in 0..DEGREE {
+        solver.add_xor(
+            &[first_product + t, second_product + t, pair_squared + t],
+            t == 0,
+        );
+    }
+}
+
+/// Build five implicit projected normal-weight domains and four chained S3
+/// equations for a coordinate-input prime-subgroup target on ECC2K-130 K0.
+/// The circuit is sound only after independent group replay of a SAT model.
+pub fn encode_projected_five_s3(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+) -> Result<ProjectedFiveSatEncoding, String> {
+    if curve.n != DEGREE
+        || curve.a != 0
+        || curve.cofactor != BigUint::from(4u8)
+        || curve.curve.b != F2mElement::one(DEGREE)
+        || max_weight > DEGREE as usize
+    {
+        return Err("five-sum SAT requires ECC2K-130 K0".into());
+    }
+    let BinaryPoint::Affine { x: target_x, .. } = target else {
+        return Err("five-sum target must be nonzero".into());
+    };
+    if !curve.curve.is_on_curve(target)
+        || curve.mul(target, &curve.subgroup_order) != BinaryPoint::Infinity
+    {
+        return Err("five-sum target must be in the prime subgroup".into());
+    }
+    let irr = &curve.curve.irreducible;
+    let conversion = conversion_rows()?;
+    let f4 = frobenius_rows(irr, 2);
+    let f8 = frobenius_rows(irr, 3);
+    let f16 = frobenius_rows(irr, 4);
+    let square = frobenius_rows(irr, 1);
+    let mut solver = Solver::new(0);
+    let sides = std::array::from_fn(|_| {
+        add_side(&mut solver, irr, &conversion, &f4, &f8, &f16, max_weight)
+    });
+    let bridges: [u32; 3] = std::array::from_fn(|_| allocate_field(&mut solver));
+    let fixed_target = allocate_field(&mut solver);
+    let target_bits = target_x.to_biguint();
+    for t in 0..DEGREE {
+        let var = (fixed_target + t) as i32;
+        solver.add_clause(vec![if target_bits.bit(t as u64) { var } else { -var }]);
+    }
+    for (x, y, z) in [
+        (sides[0].projected_x, sides[1].projected_x, bridges[0]),
+        (bridges[0], sides[2].projected_x, bridges[1]),
+        (bridges[1], sides[3].projected_x, bridges[2]),
+        (bridges[2], sides[4].projected_x, fixed_target),
+    ] {
+        add_variable_s3(&mut solver, x, y, z, irr, &square);
+    }
+    let priorities: Vec<u32> = sides
+        .iter()
+        .flat_map(|side| (0..DEGREE).map(move |t| side.normal + t))
+        .collect();
+    solver.set_branch_priority(&priorities);
+    Ok(ProjectedFiveSatEncoding {
+        solver,
+        sides,
+        #[cfg(test)]
+        bridges,
+        target: target.clone(),
+        max_weight,
+    })
+}
+
+impl ProjectedFiveSatEncoding {
+    /// Decode the five normal-coordinate seed abscissae from a SAT model.
+    pub fn seed_coordinates(&self) -> [BigUint; 5] {
+        let model = self.solver.model();
+        self.sides.map(|side| model_field(&model, side.normal))
+    }
+
+    /// Fix one seed for a deterministic encoding control.
+    pub fn fix_seed(&mut self, side: usize, coordinates: &BigUint) -> Result<(), String> {
+        if side >= 5 || coordinates.bits() > u64::from(DEGREE) {
+            return Err("invalid five-sum seed".into());
+        }
+        for t in 0..DEGREE {
+            let var = (self.sides[side].normal + t) as i32;
+            self.solver
+                .add_clause(vec![if coordinates.bit(t as u64) { var } else { -var }]);
+        }
+        Ok(())
+    }
+
+    /// Query the circuit and replay each candidate by the independent S6 and
+    /// group verifier. The caller may set `solver.conflict_budget` before use.
+    pub fn solve_verified(&mut self, max_models: usize) -> Result<FiveSearch, String> {
+        for _ in 0..max_models {
+            match self.solver.solve() {
+                SolveResult::Unsat => return Ok(FiveSearch::Unsat),
+                SolveResult::Unknown => return Ok(FiveSearch::Exhausted),
+                SolveResult::Sat => {
+                    let seeds = self.seed_coordinates();
+                    if let Some(witness) =
+                        verify_projected_five_sum(&self.target, &seeds, self.max_weight as u32)?
+                    {
+                        return Ok(FiveSearch::Witness(Box::new(witness)));
+                    }
+                    let model = self.solver.model();
+                    let mut block = Vec::with_capacity(5 * DEGREE as usize);
+                    for side in self.sides {
+                        for t in 0..DEGREE {
+                            let var = side.normal + t;
+                            block.push(if model[(var - 1) as usize] {
+                                -(var as i32)
+                            } else {
+                                var as i32
+                            });
+                        }
+                    }
+                    self.solver.reset_search();
+                    self.solver.add_clause(block);
+                }
+            }
+        }
+        Ok(FiveSearch::Exhausted)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::cryptanalysis::ecc2k130_index_calculus::{curve, target, CheckpointBasis};
+    use crate::cryptanalysis::koblitz_index_calculus::points_with_x;
+    use num_traits::One;
+
+    fn fix_field(solver: &mut Solver, first: u32, value: &F2mElement) {
+        let bits = value.to_biguint();
+        for t in 0..DEGREE {
+            let var = (first + t) as i32;
+            solver.add_clause(vec![if bits.bit(t as u64) { var } else { -var }]);
+        }
+    }
+
+    fn constructed_inputs() -> ([BigUint; 5], [BinaryPoint; 5], [F2mElement; 3], BinaryPoint) {
+        let kc = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let mut seeds = Vec::new();
+        let mut points = Vec::new();
+        for tail in 1..DEGREE - 3 {
+            let seed = BigUint::one()
+                | (BigUint::one() << tail)
+                | (BigUint::one() << (tail + 1))
+                | (BigUint::one() << (tail + 2))
+                | (BigUint::one() << (tail + 3));
+            let x = basis.from_coordinates(&seed).unwrap();
+            if let Some(lift) = points_with_x(&kc.curve, &x).first() {
+                let point = kc.mul(lift, &BigUint::from(4u8));
+                if point != BinaryPoint::Infinity {
+                    seeds.push(seed);
+                    points.push(point);
+                }
+            }
+            if seeds.len() == 5 {
+                break;
+            }
+        }
+        let points: [BinaryPoint; 5] = points.try_into().unwrap();
+        let mut partial = BinaryPoint::Infinity;
+        let mut bridges = Vec::new();
+        for (i, point) in points.iter().enumerate() {
+            partial = kc.add(&partial, point);
+            if (1..4).contains(&i) {
+                let BinaryPoint::Affine { x, .. } = &partial else {
+                    panic!("constructed partial sum is infinity")
+                };
+                bridges.push(x.clone());
+            }
+        }
+        (
+            seeds.try_into().unwrap(),
+            points,
+            bridges.try_into().unwrap(),
+            partial,
+        )
+    }
+
+    fn fix_constructed_inputs(
+        encoding: &mut ProjectedFiveSatEncoding,
+        seeds: &[BigUint; 5],
+        points: &[BinaryPoint; 5],
+        bridges: &[F2mElement; 3],
+    ) {
+        let kc = curve().unwrap();
+        let basis = CheckpointBasis::new().unwrap();
+        let irr = &kc.curve.irreducible;
+        for (i, seed) in seeds.iter().enumerate() {
+            encoding.fix_seed(i, seed).unwrap();
+            let first = encoding.sides[i].normal;
+            let seed_x = basis.from_coordinates(seed).unwrap();
+            let u4 = seed_x.square(irr).square(irr);
+            let u8 = u4.square(irr);
+            let product = u4.mul(&u8, irr);
+            let denominator = product.add(&u4);
+            let BinaryPoint::Affine { x, .. } = &points[i] else {
+                unreachable!()
+            };
+            let projected_product = x.mul(&denominator, irr);
+            for (start, value) in [
+                (first + DEGREE, &seed_x),
+                (first + 2 * DEGREE, &u4),
+                (first + 3 * DEGREE, &u8),
+                (first + 4 * DEGREE, &product),
+                (first + 5 * DEGREE, &denominator),
+                (first + 6 * DEGREE, x),
+                (first + 7 * DEGREE, &projected_product),
+            ] {
+                fix_field(&mut encoding.solver, start, value);
+            }
+        }
+        for (first, value) in encoding.bridges.into_iter().zip(bridges) {
+            fix_field(&mut encoding.solver, first, value);
+        }
+    }
+
+    #[test]
+    fn exact_five_s3_fixed_witness_replays() {
+        let kc = curve().unwrap();
+        let (seeds, points, bridges, target) = constructed_inputs();
+        let mut encoding = encode_projected_five_s3(&kc, &target, 5).unwrap();
+        fix_constructed_inputs(&mut encoding, &seeds, &points, &bridges);
+        let FiveSearch::Witness(witness) = encoding.solve_verified(1).unwrap() else {
+            panic!("fixed five-point witness did not solve and replay");
+        };
+        assert!(!witness.signed_frobenius_row.is_empty());
+
+        let wrong_target = kc.mul(kc.generator(), &BigUint::from(17u8));
+        let mut wrong = encode_projected_five_s3(&kc, &wrong_target, 5).unwrap();
+        fix_constructed_inputs(&mut wrong, &seeds, &points, &bridges);
+        assert!(matches!(
+            wrong.solve_verified(1).unwrap(),
+            FiveSearch::Unsat
+        ));
+    }
+
+    #[test]
+    fn exact_five_s3_circuit_constructs_for_public_target() {
+        let kc = curve().unwrap();
+        let public_target = target(&kc).unwrap();
+        let encoding = encode_projected_five_s3(&kc, &public_target, 5).unwrap();
+        eprintln!(
+            "five_s3_size vars={} clauses={} xors={}",
+            encoding.solver.n_vars(),
+            encoding.solver.n_original_clauses(),
+            encoding.solver.n_xors()
+        );
+        assert!(encoding.solver.n_vars() > 300_000);
+        assert!(encoding.solver.n_original_clauses() > 1_000_000);
+        assert!(encoding.solver.n_xors() > 2_000);
+    }
+
+    #[test]
+    #[ignore = "bounded separately: ordinary-target five-sum SAT query"]
+    fn exact_five_s3_public_target_query() {
+        let kc = curve().unwrap();
+        let public_target = target(&kc).unwrap();
+        let mut encoding = encode_projected_five_s3(&kc, &public_target, 5).unwrap();
+        encoding.solver.conflict_budget = 100;
+        match encoding.solve_verified(1).unwrap() {
+            FiveSearch::Witness(witness) => {
+                let sum = witness
+                    .points
+                    .iter()
+                    .fold(BinaryPoint::Infinity, |acc, point| kc.add(&acc, point));
+                assert_eq!(sum, public_target);
+            }
+            FiveSearch::Unsat => eprintln!("UNSAT: exact chained S3 five-sum circuit"),
+            FiveSearch::Exhausted => eprintln!("censored: SAT budget exhausted"),
+        }
+    }
+}

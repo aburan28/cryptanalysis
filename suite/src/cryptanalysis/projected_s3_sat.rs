@@ -14,9 +14,9 @@ use crate::cryptanalysis::projected_weight_sat::{
 use crate::cryptanalysis::sat::{SolveResult, Solver};
 
 #[derive(Clone, Copy)]
-struct Side {
-    normal: u32,
-    projected_x: u32,
+pub(crate) struct Side {
+    pub(crate) normal: u32,
+    pub(crate) projected_x: u32,
 }
 
 /// A pair whose projected rational lifts sum exactly to the requested target.
@@ -41,7 +41,7 @@ pub struct ProjectedS3Encoding {
     target: BinaryPoint,
 }
 
-fn model_field(model: &[bool], first: u32) -> BigUint {
+pub(crate) fn model_field(model: &[bool], first: u32) -> BigUint {
     let mut bits = BigUint::zero();
     for i in 0..DEGREE {
         if model[(first + i - 1) as usize] {
@@ -51,11 +51,11 @@ fn model_field(model: &[bool], first: u32) -> BigUint {
     bits
 }
 
-fn allocate_field(solver: &mut Solver) -> u32 {
+pub(crate) fn allocate_field(solver: &mut Solver) -> u32 {
     *solver.add_vars(DEGREE).start()
 }
 
-fn conversion_rows() -> Result<Vec<Vec<usize>>, String> {
+pub(crate) fn conversion_rows() -> Result<Vec<Vec<usize>>, String> {
     let conversion = CheckpointBasis::new()?;
     let mut rows = vec![Vec::new(); DEGREE as usize];
     for i in 0..DEGREE as usize {
@@ -74,7 +74,7 @@ fn conversion_rows() -> Result<Vec<Vec<usize>>, String> {
 /// Append a variable-target version of the inversion-free projection identity
 /// `x*(u^12+u^4)=u^16+u^8+1`. Without a rational point for `x`, this identity
 /// permits nonrational seed lifts; `replay_model` filters those models.
-fn add_side(
+pub(crate) fn add_side(
     solver: &mut Solver,
     irr: &IrreduciblePoly,
     conversion: &[Vec<usize>],

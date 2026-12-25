@@ -203,24 +203,6 @@ pub fn verify_projected_five_sum(
         projected_xs.push(x.clone());
         choices.push(projected);
     }
-    let BinaryPoint::Affine { x: target_x, .. } = target else {
-        unreachable!()
-    };
-    if !s6_eval(
-        [
-            &projected_xs[0],
-            &projected_xs[1],
-            &projected_xs[2],
-            &projected_xs[3],
-            &projected_xs[4],
-            target_x,
-        ],
-        &curve.curve.irreducible,
-    )
-    .is_zero()
-    {
-        return Ok(None);
-    }
     for mask in 0..32usize {
         let points: [BinaryPoint; 5] = std::array::from_fn(|i| {
             choices[i][((mask >> i) & 1).min(choices[i].len() - 1)].clone()
@@ -230,6 +212,24 @@ pub fn verify_projected_five_sum(
             .fold(BinaryPoint::Infinity, |acc, point| curve.add(&acc, point));
         if &sum != target {
             continue;
+        }
+        let BinaryPoint::Affine { x: target_x, .. } = target else {
+            unreachable!()
+        };
+        if !s6_eval(
+            [
+                &projected_xs[0],
+                &projected_xs[1],
+                &projected_xs[2],
+                &projected_xs[3],
+                &projected_xs[4],
+                target_x,
+            ],
+            &curve.curve.irreducible,
+        )
+        .is_zero()
+        {
+            return Err("exact group witness failed the independent S6 check".into());
         }
         let mut columns: BTreeMap<BigUint, (BigUint, BinaryPoint)> = BTreeMap::new();
         for point in &points {

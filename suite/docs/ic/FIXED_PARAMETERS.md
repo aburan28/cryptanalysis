@@ -348,6 +348,16 @@ ordinary-target relation yield. [pcc:unverified]
 At weight at most five, the projected base has at most 619,388,176 points;
 for a uniform target, each fixed four-point complement test hits it with
 probability at most `619388176/N < 9.11e-31`. [pcc:unverified]
+An exact-width five-summand candidate circuit chains four binary S3
+equations across five implicit projected weight-five domains. The public-Q
+construction has 390,224 Boolean variables, 1,122,681 original CNF clauses,
+and 8,777 native XOR rows; cold construction took 2.92 s and peaked at
+679,104 KB RSS in one unisolated run. A fully fixed constructed five-point
+witness passed exact S6/group replay and an altered fixed target was UNSAT
+(11.05 s for both encodings). Unrestricted public-Q queries, with and without
+priority on the 655 seed bits, each exceeded a 30 s cap without a verdict;
+the priority run peaked at 1,107,844 KB RSS. These are censored solver runs,
+not relation absence, yield, or an advantage over rho. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation
