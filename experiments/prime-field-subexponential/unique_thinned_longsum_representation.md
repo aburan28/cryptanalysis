@@ -340,6 +340,50 @@ agreement premise when `K` is much larger than `m`. The quadratic
 relation among the marked `(x_i,t_i)` is the geometric structure a
 faster decoder would need to exploit. [pcc:unverified]
 
+There is also an exact limit for the ordinary all-point bivariate
+interpolation step, on regular targets with `gcd(u,v)=1`. Let
+`Q(X,Y)=sum_(j=0)^L q_j(X)Y^j` vanish at every marked `(x_i,t_i)`.
+Write `h=d-2`, `c=d-1` for even `m=2d`, and `h=c=d-1` for odd
+`m=2d+1`. The standard termwise root-forcing certificate is
+`max_(q_j != 0) (deg q_j+j*c+(L-j)*h)<m`: it guarantees
+`deg_X(H^L Q(X,C/H))<m` for every allowed `(H,C)`. For `m>=9`,
+the leading `Y` term forces `L<=2`, and every nonzero `q_j` has
+degree at most `m-1`. Put
+`Q_0(X,Y)=u(X)Y^2+2v(X)Y-w(X)`. The resultant
+`Res_Y(Q,Q_0)` has `X`-degree at most `2m+4`, since
+`deg_X Q_0<=3`. Every sampled abscissa is a root. If
+`K>2m+4`, the resultant is zero. The curve equation `Q_0` is
+irreducible over `F_p(X)` because its discriminant is `4f`, so `Q`
+is a multiple of `Q_0` over that rational-function field. The stated
+coprimality makes `Q_0` primitive over `F_p[X]`, so Gauss's lemma
+makes this a polynomial multiple. Since `L<=2`, it has the form
+`R(X)Q_0`. But `H^2 Q_0(X,C/H)` is, up to sign, the norm-root
+polynomial of degree exactly `m`; multiplying by nonzero `R` cannot
+satisfy the strict termwise bound. Thus this **all-point,
+below-`m` interpolation template** produces no nonzero decoder
+polynomial in the regular chart at long-sum scale. The argument does
+not exclude partial-point or other structured decoders. [pcc:unverified]
+
+The same obstruction covers the standard all-point multiplicity variant.
+Assume in addition that each marked point is unramified (`y_i!=0`).
+Require ambient vanishing order at least `s>=1` at every marked
+`(x_i,t_i)` and the termwise certificate
+`W(Q)=max_(q_j != 0)(deg q_j+j*c+(L-j)*h)<s*m`.
+Since `L*c<=W(Q)` and `m/c<=3` for `m>=9`, we have `L<3s`;
+also `deg q_j<=s*m-1`. Consequently
+`deg_X Res_Y(Q,Q_0)<s*(2m+9)` unless the resultant is zero.
+At an unramified marked point, ambient order `s` gives at least order
+`s` in `X-x_i` after restriction to the local branch of `Q_0`.
+Thus `K>=2m+9` forces the resultant to vanish identically and
+`Q=Q_0 R` for a polynomial `R`. The weighted degree is additive:
+`W(Q_0 R)=m+W(R)` in both parity charts. Since `Q_0` is a local
+parameter at each smooth marked point, `R` retains ambient vanishing
+order at least `s-1`, while `W(R)<(s-1)*m`. Iterating ends at an
+impossible nonzero polynomial of negative weighted degree. Hence no
+nonzero `Q` meets these all-point multiplicity and termwise degree
+conditions. This still leaves subset-selective interpolation and
+nonstandard certificates open. [pcc:unverified]
+
 ## Exact limit for index calculus
 
 The [order-free relation framework](prime_field_subexponential.md) needs an
