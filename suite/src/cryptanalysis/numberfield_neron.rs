@@ -252,12 +252,12 @@ impl Candidate {
 #[derive(Clone, Debug, Eq, PartialEq)]
 enum GlobalPoint {
     Infinity,
-    Affine(Quadratic, Quadratic),
+    Affine(Quadratic, Box<Quadratic>),
 }
 
 impl GlobalPoint {
     fn integer(d: i64, x: i64, y: i64) -> Self {
-        Self::Affine(Quadratic::integer(d, x), Quadratic::integer(d, y))
+        Self::Affine(Quadratic::integer(d, x), Box::new(Quadratic::integer(d, y)))
     }
 
     fn reduce(&self, residue: &Residue, work: &mut StageCost) -> Result<FpPoint, String> {
@@ -311,9 +311,10 @@ impl GlobalCurve {
         work.number_field_group_operations += 1;
         match point {
             GlobalPoint::Infinity => GlobalPoint::Infinity,
-            GlobalPoint::Affine(x, y) => {
-                GlobalPoint::Affine(x.clone(), y.neg().sub(&self.a1.mul(x, work)).sub(&self.a3))
-            }
+            GlobalPoint::Affine(x, y) => GlobalPoint::Affine(
+                x.clone(),
+                Box::new(y.neg().sub(&self.a1.mul(x, work)).sub(&self.a3)),
+            ),
         }
     }
 
@@ -373,7 +374,7 @@ impl GlobalCurve {
                     .neg()
                     .sub(&nu)
                     .sub(&self.a3);
-                let result = GlobalPoint::Affine(x3, y3);
+                let result = GlobalPoint::Affine(x3, Box::new(y3));
                 if !self.on_curve(&result, work) {
                     return Err("global group formula produced an off-curve point".into());
                 }
@@ -572,7 +573,7 @@ fn is_prime(value: u64) -> bool {
     }
     let mut divisor = 3u64;
     while divisor * divisor <= value {
-        if value % divisor == 0 {
+        if value.is_multiple_of(divisor) {
             return false;
         }
         divisor += 2;
@@ -1061,29 +1062,25 @@ fn screen_source(
     root: u64,
     work: &mut StageCost,
 ) -> Result<SourceSpec, String> {
-    let mut work = &mut *work;
-    let residue = Residue::new(candidate.d, prime, root, &mut work)?;
-    if residue.reduce(&candidate.discriminant, &mut work)? == 0 {
+    let residue = Residue::new(candidate.d, prime, root, work)?;
+    if residue.reduce(&candidate.discriminant, work)? == 0 {
         return Err("source_bad_reduction".into());
     }
-    let curve = candidate.curve.reduce(&residue, &mut work)?;
-    let points = curve.enumerate_points(&mut work);
+    let curve = candidate.curve.reduce(&residue, work)?;
+    let points = curve.enumerate_points(work);
     let trace = prime as i64 + 1 - points.len() as i64;
     if trace.rem_euclid(prime as i64) == 0 {
         return Err("source_supersingular_or_anomalous_trace".into());
     }
     let reduced: Result<Vec<FpPoint>, String> = multiples
         .iter()
-        .map(|point| point.reduce(&residue, &mut work))
+        .map(|point| point.reduce(&residue, work))
         .collect();
     let reduced = reduced?;
     if reduced.iter().collect::<BTreeSet<_>>().len() != 13 {
         return Err("source_section_not_injective".into());
     }
-    if reduced
-        .iter()
-        .any(|point| !curve.on_curve(point, &mut work))
-    {
+    if reduced.iter().any(|point| !curve.on_curve(point, work)) {
         return Err("source_section_off_curve".into());
     }
     Ok(SourceSpec {
@@ -1101,36 +1098,35 @@ fn screen_auxiliary(
     root: u64,
     work: &mut StageCost,
 ) -> Result<AuxiliarySpec, String> {
-    let mut work = &mut *work;
-    let residue = Residue::new(candidate.d, prime, root, &mut work)?;
-    let delta = residue.reduce(&candidate.discriminant, &mut work)?;
+    let residue = Residue::new(candidate.d, prime, root, work)?;
+    let delta = residue.reduce(&candidate.discriminant, work)?;
     if delta != 0 {
         return Err("auxiliary_good_reduction".into());
     }
-    if residue.reduce(&candidate.c4, &mut work)? == 0 {
+    if residue.reduce(&candidate.c4, work)? == 0 {
         return Err("auxiliary_not_multiplicative_c4".into());
     }
     let lifted = Residue::new(
         candidate.d,
         prime * prime,
-        hensel_root(candidate.d, prime, root, &mut work)?,
-        &mut work,
+        hensel_root(candidate.d, prime, root, work)?,
+        work,
     )?;
-    if lifted.reduce(&candidate.discriminant, &mut work)? == 0 {
+    if lifted.reduce(&candidate.discriminant, work)? == 0 {
         return Err("auxiliary_discriminant_valuation_not_one".into());
     }
-    let nodal = NodalModel::new(candidate.curve.reduce(&residue, &mut work)?, &mut work)?;
+    let nodal = NodalModel::new(candidate.curve.reduce(&residue, work)?, work)?;
     let reduced: Result<Vec<FpPoint>, String> = multiples
         .iter()
-        .map(|point| point.reduce(&residue, &mut work))
+        .map(|point| point.reduce(&residue, work))
         .collect();
     let reduced = reduced?;
     let torus: Result<Vec<u64>, String> = reduced
         .iter()
-        .map(|point| nodal.torus_forward(point, &mut work))
+        .map(|point| nodal.torus_forward(point, work))
         .collect();
     let torus = torus?;
-    if torus[1] == 1 || residue.field().pow(torus[1], 13, &mut work) != 1 {
+    if torus[1] == 1 || residue.field().pow(torus[1], 13, work) != 1 {
         return Err("auxiliary_section_image_not_order_13".into());
     }
     if torus.iter().collect::<BTreeSet<_>>().len() != 13 || (prime - 1) % 13 != 0 {
