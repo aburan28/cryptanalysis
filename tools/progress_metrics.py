@@ -42,7 +42,7 @@ def ls(ref, path=""):
 
 def file_history(ref, path, since):
     """Yield (date, commit, text) for the newest commit per day touching `path`, newest first."""
-    out = _git("log", "--first-parent", ref, f"--since={since}", "--format=%H %cs", "--", path, check=False)
+    out = _git("log", "--first-parent", ref, f"--since={since}T00:00:00Z", "--format=%H %cs", "--", path, check=False)
     seen = set()
     for line in out.splitlines():
         h, d = line.split()
