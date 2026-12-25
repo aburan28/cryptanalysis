@@ -1,0 +1,3 @@
+# Dated protocol correction before candidate output
+
+2026-12-22T11:57:43Z. The first invocation of the frozen harness exited with `ZeroDivisionError` before writing any output because the r=4,073, m=1 arm had N=5, hence no six-distinct subsets and `p_rel=0`. The failed command was `python3 research/prime_m6_multiplier_closure_20261222/harness.py --output research/prime_m6_multiplier_closure_20261222/candidate.json`; its exit code was 1 and its traceback identified division by zero in the optimistic quotient. The amendment changes only the first rung to N=6, the minimum legal six-distinct base. All other curve, target, source, arm, and accounting rules remain as frozen. This correction is committed before any candidate output. [pcc:unverified]

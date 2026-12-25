@@ -1,0 +1,10 @@
+{
+  "experiment_id": "ODD-GHS-AND-HUMBERT-G5-20261222",
+  "ghs_n3_seed": "0x4f44444748533033",
+  "ghs_n5_seed": "0x4f44444748533035",
+  "humbert_fq4_seed": "0x48554d4245525434",
+  "pollard_rho_seed": "0x52484f4651343031",
+  "planted_control_seed": "0x504c414e54454431",
+  "aa_replicate_seed_a": "0x4141434f4e545241",
+  "aa_replicate_seed_b": "0x4141434f4e545242"
+}
