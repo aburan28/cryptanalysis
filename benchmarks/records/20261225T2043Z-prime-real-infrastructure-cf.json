@@ -1,0 +1,168 @@
+{
+  "branch": "research/prime-real-infrastructure-cf-20261225",
+  "closed_utc": "2026-12-25T20:45:15+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_real_infrastructure_cf_20261225/native/target/release/prime_real_infra_cf",
+        "--seeds",
+        "research/prime_field_real_infrastructure_cf_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-real-infrastructure-cf/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T20:43:02+00:00",
+      "wall_s": 0.298
+    }
+  ],
+  "commit": "2bef889490d17774042858a2ec549406154edb34",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T20:43:01+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-real-infrastructure-cf"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2043Z-prime-real-infrastructure-cf",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12000,
+      "name": "birational_pass_rate",
+      "note": "Exact birational isomorphism checks passed across 24 curves (12000/12000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 117056,
+      "name": "g1_multi_factor_splits",
+      "note": "Multi-factor splittings across 117,056 g=1 reduced ideals (0.00%)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 32000,
+      "name": "g3_complete_split_rate",
+      "note": "g=3 positive control complete 3-linear split rate (4710/32000, 16.51% at p=251)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.147187
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "infra_rho_ops30_ols_exp",
+      "note": "OLS log2(ops30) vs log2(N) exponent for C_4 infrastructure Pollard rho (12..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.491244
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "bsgs_ops30_ols_exp",
+      "note": "OLS log2(ops30) vs log2(N) exponent for C_4 infrastructure BSGS (12..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.460485
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "weier_rho_ops30_ols_exp",
+      "note": "OLS log2(ops30) vs log2(N) exponent for matched Weierstrass W=16 Pollard rho (12..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.453997
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 128,
+      "name": "infra_rho_over_weier_ops30",
+      "note": "Mean C_4 infrastructure Pollard rho / Weierstrass Pollard rho ops30 overhead (23.30x fmul, 18.15x wall)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 5.9633
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 56,
+      "name": "bsgs_over_weier_ops30_16_18b",
+      "note": "Mean C_4 infrastructure BSGS / Weierstrass Pollard rho ops30 overhead at 16..18b (+ O(sqrt N) memory)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.9333
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1+2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.298
+    }
+  ],
+  "problem": "ecdlp:prime-real-infrastructure-cf",
+  "raw": [
+    {
+      "bytes": 30036,
+      "path": "benchmarks/20261225-prime-real-infrastructure-cf/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2b/2bc7d4c9cd335aa0d2d7b69a354ddf696ffeba39a47e7ed2d9e9153e264c5336",
+      "sha256": "2bc7d4c9cd335aa0d2d7b69a354ddf696ffeba39a47e7ed2d9e9153e264c5336",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_real_infrastructure_cf_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_real_infrastructure_cf_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-real-infrastructure-cf",
+  "status": "measured",
+  "summary": "Wave 56A prime-field E(F_p) real-quadratic CF infrastructure (24 curves 10..18b, 12000/12000 birational, 12/12 exact R_CF==N, 117056 g=1 ideals with 0 splits vs g=3 positive control 4710/32000=14.72% verified 3-linear splits, 384/384 verified E2E solves with OLS ops30 exps 0.460/0.491/0.454 and 5.96x infra_rho ops30 overhead) + 67 Lean 4 theorems",
+  "validation": null
+}

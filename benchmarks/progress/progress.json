@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T2043Z-prime-real-infrastructure-cf",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1256,6 +1256,213 @@
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
       "unit": "wall_s"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "birational_pass_rate",
+      "points": [
+        {
+          "commit": "2bef889490d1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 12000,
+          "record": "20261225T2043Z-prime-real-infrastructure-cf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56A prime-field E(F_p) real-quadratic CF infrastructure (24 curves 10..18b, 12000/12000 birational, 12/12 exact R_CF==N, 117056 g=1 ideals with 0 splits vs g=3 positive control 4710/32000=14.72% verified 3-linear splits, 384/384 verified E2E solves with OLS ops30 exps 0.460/0.491/0.454 and 5.96x infra_rho ops30 overhead) + 67 Lean 4 theorems",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-real-infrastructure-cf",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.460485,
+      "latest": 0.460485,
+      "latest_derived": {},
+      "metric": "bsgs_ops30_ols_exp",
+      "points": [
+        {
+          "commit": "2bef889490d1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 16,
+          "record": "20261225T2043Z-prime-real-infrastructure-cf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56A prime-field E(F_p) real-quadratic CF infrastructure (24 curves 10..18b, 12000/12000 birational, 12/12 exact R_CF==N, 117056 g=1 ideals with 0 splits vs g=3 positive control 4710/32000=14.72% verified 3-linear splits, 384/384 verified E2E solves with OLS ops30 exps 0.460/0.491/0.454 and 5.96x infra_rho ops30 overhead) + 67 Lean 4 theorems",
+          "value": 0.460485
+        }
+      ],
+      "problem": "ecdlp:prime-real-infrastructure-cf",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.9333,
+      "latest": 1.9333,
+      "latest_derived": {},
+      "metric": "bsgs_over_weier_ops30_16_18b",
+      "points": [
+        {
+          "commit": "2bef889490d1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 56,
+          "record": "20261225T2043Z-prime-real-infrastructure-cf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56A prime-field E(F_p) real-quadratic CF infrastructure (24 curves 10..18b, 12000/12000 birational, 12/12 exact R_CF==N, 117056 g=1 ideals with 0 splits vs g=3 positive control 4710/32000=14.72% verified 3-linear splits, 384/384 verified E2E solves with OLS ops30 exps 0.460/0.491/0.454 and 5.96x infra_rho ops30 overhead) + 67 Lean 4 theorems",
+          "value": 1.9333
+        }
+      ],
+      "problem": "ecdlp:prime-real-infrastructure-cf",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "g1_multi_factor_splits",
+      "points": [
+        {
+          "commit": "2bef889490d1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 117056,
+          "record": "20261225T2043Z-prime-real-infrastructure-cf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56A prime-field E(F_p) real-quadratic CF infrastructure (24 curves 10..18b, 12000/12000 birational, 12/12 exact R_CF==N, 117056 g=1 ideals with 0 splits vs g=3 positive control 4710/32000=14.72% verified 3-linear splits, 384/384 verified E2E solves with OLS ops30 exps 0.460/0.491/0.454 and 5.96x infra_rho ops30 overhead) + 67 Lean 4 theorems",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-real-infrastructure-cf",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.147187,
+      "latest": 0.147187,
+      "latest_derived": {},
+      "metric": "g3_complete_split_rate",
+      "points": [
+        {
+          "commit": "2bef889490d1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 32000,
+          "record": "20261225T2043Z-prime-real-infrastructure-cf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56A prime-field E(F_p) real-quadratic CF infrastructure (24 curves 10..18b, 12000/12000 birational, 12/12 exact R_CF==N, 117056 g=1 ideals with 0 splits vs g=3 positive control 4710/32000=14.72% verified 3-linear splits, 384/384 verified E2E solves with OLS ops30 exps 0.460/0.491/0.454 and 5.96x infra_rho ops30 overhead) + 67 Lean 4 theorems",
+          "value": 0.147187
+        }
+      ],
+      "problem": "ecdlp:prime-real-infrastructure-cf",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.491244,
+      "latest": 0.491244,
+      "latest_derived": {},
+      "metric": "infra_rho_ops30_ols_exp",
+      "points": [
+        {
+          "commit": "2bef889490d1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 16,
+          "record": "20261225T2043Z-prime-real-infrastructure-cf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56A prime-field E(F_p) real-quadratic CF infrastructure (24 curves 10..18b, 12000/12000 birational, 12/12 exact R_CF==N, 117056 g=1 ideals with 0 splits vs g=3 positive control 4710/32000=14.72% verified 3-linear splits, 384/384 verified E2E solves with OLS ops30 exps 0.460/0.491/0.454 and 5.96x infra_rho ops30 overhead) + 67 Lean 4 theorems",
+          "value": 0.491244
+        }
+      ],
+      "problem": "ecdlp:prime-real-infrastructure-cf",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 5.9633,
+      "latest": 5.9633,
+      "latest_derived": {},
+      "metric": "infra_rho_over_weier_ops30",
+      "points": [
+        {
+          "commit": "2bef889490d1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 128,
+          "record": "20261225T2043Z-prime-real-infrastructure-cf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56A prime-field E(F_p) real-quadratic CF infrastructure (24 curves 10..18b, 12000/12000 birational, 12/12 exact R_CF==N, 117056 g=1 ideals with 0 splits vs g=3 positive control 4710/32000=14.72% verified 3-linear splits, 384/384 verified E2E solves with OLS ops30 exps 0.460/0.491/0.454 and 5.96x infra_rho ops30 overhead) + 67 Lean 4 theorems",
+          "value": 5.9633
+        }
+      ],
+      "problem": "ecdlp:prime-real-infrastructure-cf",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.298,
+      "latest": 0.298,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "2bef889490d1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T2043Z-prime-real-infrastructure-cf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56A prime-field E(F_p) real-quadratic CF infrastructure (24 curves 10..18b, 12000/12000 birational, 12/12 exact R_CF==N, 117056 g=1 ideals with 0 splits vs g=3 positive control 4710/32000=14.72% verified 3-linear splits, 384/384 verified E2E solves with OLS ops30 exps 0.460/0.491/0.454 and 5.96x infra_rho ops30 overhead) + 67 Lean 4 theorems",
+          "value": 0.298
+        }
+      ],
+      "problem": "ecdlp:prime-real-infrastructure-cf",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 0.453997,
+      "latest": 0.453997,
+      "latest_derived": {},
+      "metric": "weier_rho_ops30_ols_exp",
+      "points": [
+        {
+          "commit": "2bef889490d1",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 16,
+          "record": "20261225T2043Z-prime-real-infrastructure-cf",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 56A prime-field E(F_p) real-quadratic CF infrastructure (24 curves 10..18b, 12000/12000 birational, 12/12 exact R_CF==N, 117056 g=1 ideals with 0 splits vs g=3 positive control 4710/32000=14.72% verified 3-linear splits, 384/384 verified E2E solves with OLS ops30 exps 0.460/0.491/0.454 and 5.96x infra_rho ops30 overhead) + 67 Lean 4 theorems",
+          "value": 0.453997
+        }
+      ],
+      "problem": "ecdlp:prime-real-infrastructure-cf",
+      "unit": "ratio"
     },
     {
       "better": "lower",
