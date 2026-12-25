@@ -1,5 +1,0 @@
-name = "glv_bestof2_lowcost"
-defaultTargets = ["GlvBestOf2Lowcost"]
-
-[[lean_lib]]
-name = "GlvBestOf2Lowcost"
