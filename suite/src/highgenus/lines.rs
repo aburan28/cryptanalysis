@@ -56,6 +56,7 @@ use num_traits::Zero;
 use rand::RngCore;
 
 use super::cantor::HyperellipticCurve;
+use super::fp::{Fe, Fp};
 use super::ic::{resolve_places, FactorBase, IndexCalculusCurve, LargePrimes, PlaceKey, Relation};
 use super::kummer::SuperellipticCurve;
 use super::poly::Poly;
@@ -180,6 +181,10 @@ pub struct LineParams {
     pub prescribed_max_degree: usize,
     /// Give up after this many candidate functions.
     pub max_trials: u64,
+    /// Use Montgomery-batched degree-1 line intersections (`--batch-lines`,
+    /// G3-M) when `ℓ = 1` and prescribed places have degree 1 (all plane
+    /// quartics: `plane-quartic`, `c34`, `picard`, `quartic-y4`). Off by default.
+    pub batch_lines: bool,
 }
 
 impl Default for LineParams {
@@ -188,6 +193,7 @@ impl Default for LineParams {
             degree: None,
             prescribed_max_degree: 1,
             max_trials: 50_000_000,
+            batch_lines: false,
         }
     }
 }
@@ -298,6 +304,218 @@ fn norm_of_line(l: &Poly, m: u32, f: &Poly, k: &super::fp::Fp) -> Poly {
     acc.sub(f, k)
 }
 
+/// Montgomery's batch inversion: computes `vals[i]^{-1}` for all nonzero
+/// `vals[i]` using one field inversion and `3*(n - 1)` multiplications.
+fn batch_invert(vals: &[Fe], f: &Fp) -> Vec<Fe> {
+    let n = vals.len();
+    if n == 0 {
+        return Vec::new();
+    }
+    let mut prefix = Vec::with_capacity(n);
+    let mut acc = Fe::ONE;
+    for &v in vals {
+        acc = f.mul(acc, v);
+        prefix.push(acc);
+    }
+    let mut inv_acc = f.inv(acc).expect("all batch_invert inputs must be nonzero");
+    let mut out = vec![Fe::ZERO; n];
+    for i in (1..n).rev() {
+        out[i] = f.mul(inv_acc, prefix[i - 1]);
+        inv_acc = f.mul(inv_acc, vals[i]);
+    }
+    out[0] = inv_acc;
+    out
+}
+
+/// Batched degree-1 line-relation collector (`G3-M`, `--batch-lines`):
+/// precomputes rational coordinates `(x_i, y_i)` of degree-1 factor-base
+/// places, samples pairs `(i, j)` with `x_i != x_j` in batches of 64,
+/// computes all slopes with one Montgomery batch inversion, divides out
+/// `(x - x_i)(x - x_j)` directly without generic CRT, screens the degree-2
+/// residual with `is_1_smooth_fast` / `is_smooth_staged`, and retains the
+/// polar-divisor (`κ`) column on general plane quartics (`plane-quartic`,
+/// `c34`, `picard`, `quartic-y4`).
+pub fn collect_line_relations_batched<C: LineModel>(
+    curve: &C,
+    fb: &FactorBase<C::Elem>,
+    count: usize,
+    params: &LineParams,
+    seen: &mut HashSet<Vec<(usize, i64)>>,
+    mut lp: Option<&mut LargePrimes>,
+    rng: &mut impl RngCore,
+) -> Result<(Vec<Relation>, LineStats), HgError> {
+    if fb.is_empty() {
+        return Err(HgError::Unsupported("empty factor base"));
+    }
+    let k = curve.field();
+    let m = curve.y_exponent();
+    let n = curve.rhs_degree();
+    let ell = 1usize;
+    let mut stats = LineStats {
+        degree: ell,
+        residual_degree: residual_degree(m, n, ell),
+        ..Default::default()
+    };
+    let polar = curve.polar_place();
+    // Precompute (fb_index, x_i, y_i) for all degree-1 non-polar places.
+    let pts: Vec<(usize, Fe, Fe)> = (0..fb.len())
+        .filter(|&i| fb.places[i].degree == 1 && polar.as_ref() != Some(&fb.places[i].key))
+        .map(|i| {
+            let key = &fb.places[i].key;
+            let xi = k.neg(key.pi.coeff(0));
+            let yi = key.r.coeff(0);
+            (i, xi, yi)
+        })
+        .collect();
+    if pts.len() < 2 {
+        return Err(HgError::Unsupported(
+            "need at least two degree-1 factor-base places for batched lines",
+        ));
+    }
+    let mut out = Vec::with_capacity(count);
+    let decomp_bound = lp
+        .as_deref()
+        .map_or(fb.bound, |l| l.decomp_bound(fb.bound));
+    let mut since_new = 0u64;
+    let mut duplicate_streak = 0u64;
+    const BATCH_SIZE: usize = 64;
+    let mut pairs: Vec<(usize, usize)> = Vec::with_capacity(BATCH_SIZE);
+    let mut dxs: Vec<Fe> = Vec::with_capacity(BATCH_SIZE);
+
+    'outer: while out.len() < count {
+        if stats.trials >= params.max_trials {
+            stats.exhausted = true;
+            break;
+        }
+        if duplicate_streak >= STALL_DUPLICATES
+            || since_new > STALL_TRIALS.max(64 * (out.len() as u64 + fb.len() as u64))
+        {
+            stats.exhausted = true;
+            stats.stalled = true;
+            break;
+        }
+        pairs.clear();
+        dxs.clear();
+        let remaining_budget = (params.max_trials - stats.trials) as usize;
+        let batch_target = BATCH_SIZE.min(remaining_budget.max(1));
+        let mut draw_guard = 0usize;
+        while pairs.len() < batch_target && draw_guard < batch_target * 16 {
+            draw_guard += 1;
+            let a = (rng.next_u64() as usize) % pts.len();
+            let b = (rng.next_u64() as usize) % pts.len();
+            let dx = k.sub(pts[b].1, pts[a].1);
+            if dx.is_zero() {
+                continue;
+            }
+            pairs.push((a, b));
+            dxs.push(dx);
+        }
+        if pairs.is_empty() {
+            stats.degenerate += 1;
+            stats.exhausted = true;
+            stats.stalled = true;
+            break;
+        }
+        let dx_invs = batch_invert(&dxs, k);
+        for (&(a, b), &dx_inv) in pairs.iter().zip(dx_invs.iter()) {
+            if out.len() >= count {
+                break 'outer;
+            }
+            if stats.trials >= params.max_trials {
+                stats.exhausted = true;
+                break 'outer;
+            }
+            stats.trials += 1;
+            since_new += 1;
+            let (idx_a, xa, ya) = pts[a];
+            let (idx_b, xb, yb) = pts[b];
+            let slope = k.mul(k.sub(yb, ya), dx_inv);
+            let intercept = k.sub(ya, k.mul(slope, xa));
+            let l = Poly::from_fe(vec![intercept, slope], k);
+            let norm = curve.line_norm(&l);
+            if norm.is_zero() {
+                stats.degenerate += 1;
+                continue;
+            }
+            // Known quadratic factor (x - xa)(x - xb) = x^2 - (xa + xb)x + xa*xb.
+            let known_quad = Poly::from_fe(
+                vec![k.mul(xa, xb), k.neg(k.add(xa, xb)), Fe::ONE],
+                k,
+            );
+            let Some(residual) = norm.div_exact(&known_quad, k) else {
+                stats.degenerate += 1;
+                continue;
+            };
+            let res_deg = residual.degree().unwrap_or(0);
+            if res_deg > 0 {
+                let smooth = if decomp_bound == 1 {
+                    residual
+                        .is_1_smooth_fast(k)
+                        .unwrap_or_else(|| residual.is_smooth_staged(1, k))
+                } else {
+                    residual.is_smooth_staged(decomp_bound, k)
+                };
+                if !smooth {
+                    continue;
+                }
+            }
+            stats.smooth += 1;
+            let mut places: Vec<(PlaceKey, i64)> = Vec::with_capacity(res_deg + 3);
+            let pi_a = &fb.places[idx_a].key.pi;
+            let pi_b = &fb.places[idx_b].key.pi;
+            places.push((
+                PlaceKey {
+                    pi: pi_a.clone(),
+                    r: curve.line_place_r(pi_a, &l),
+                },
+                1,
+            ));
+            places.push((
+                PlaceKey {
+                    pi: pi_b.clone(),
+                    r: curve.line_place_r(pi_b, &l),
+                },
+                1,
+            ));
+            if res_deg > 0 {
+                for (pi, e) in residual.factor(k, rng) {
+                    let r = curve.line_place_r(&pi, &l);
+                    places.push((PlaceKey { pi, r }, e as i64));
+                }
+            }
+            if let Some(key) = &polar {
+                let c = curve.polar_coefficient(norm.degree().unwrap_or(0));
+                if c != 0 {
+                    places.push((key.clone(), c));
+                }
+            }
+            let Some(resolved) = resolve_places(fb, lp.as_deref_mut(), places) else {
+                stats.outside_factor_base += 1;
+                continue;
+            };
+            let mut coeffs: HashMap<usize, i64> = HashMap::new();
+            for (i, c) in resolved {
+                *coeffs.entry(i).or_insert(0) += c;
+            }
+            let mut v: Vec<(usize, i64)> = coeffs.into_iter().filter(|&(_, c)| c != 0).collect();
+            v.sort_unstable();
+            if !seen.insert(v.clone()) {
+                stats.duplicates += 1;
+                duplicate_streak += 1;
+                continue;
+            }
+            since_new = 0;
+            duplicate_streak = 0;
+            out.push(Relation {
+                coeffs: v,
+                alpha: BigUint::zero(),
+                beta: BigUint::zero(),
+            });
+        }
+    }
+    Ok((out, stats))
+}
+
 /// Collect `count` distinct line relations over `fb` (homogeneous rows).
 ///
 /// Prescribed places are drawn from the factor-base places of degree
@@ -322,12 +540,15 @@ pub fn collect_line_relations<C: LineModel>(
     let n = curve.rhs_degree();
     let (best, _) = best_line_degree(m, n);
     let ell = params.degree.unwrap_or(best);
+    let pres_max = params.prescribed_max_degree.max(1);
+    if params.batch_lines && ell == 1 && pres_max == 1 {
+        return collect_line_relations_batched(curve, fb, count, params, seen, lp, rng);
+    }
     let mut stats = LineStats {
         degree: ell,
         residual_degree: residual_degree(m, n, ell),
         ..Default::default()
     };
-    let pres_max = params.prescribed_max_degree.max(1);
     let polar = curve.polar_place();
     let candidates: Vec<usize> = (0..fb.len())
         .filter(|&i| fb.places[i].degree <= pres_max)
@@ -339,7 +560,9 @@ pub fn collect_line_relations<C: LineModel>(
         ));
     }
     let mut out = Vec::with_capacity(count);
-    let bound = fb.bound;
+    let bound = lp
+        .as_deref()
+        .map_or(fb.bound, |l| l.decomp_bound(fb.bound));
     let mut since_new = 0u64;
     let mut duplicate_streak = 0u64;
     while out.len() < count {
@@ -607,6 +830,69 @@ mod tests {
         assert_eq!(rels.len(), 10, "{stats:?}");
         for r in &rels {
             assert!(relation_holds(&hec, &fb, r, None), "{r:?}");
+        }
+    }
+
+    #[test]
+    fn batched_line_relations_hold_on_all_plane_quartics() {
+        use crate::highgenus::c34::C34Curve;
+        use crate::highgenus::quartic::QuarticCurve;
+
+        let mut rng = StdRng::seed_from_u64(31415);
+        let params = LineParams {
+            degree: Some(1),
+            prescribed_max_degree: 1,
+            max_trials: 50_000,
+            batch_lines: true,
+        };
+        // 1. General smooth plane quartic (retains polar κ column).
+        let f_pq = Fp::new(67).unwrap();
+        let pq = QuarticCurve::random(f_pq, &mut rng).unwrap();
+        let fb_pq = build_factor_base(&pq, 1, &mut rng).unwrap();
+        let mut seen = HashSet::new();
+        let (rels, stats) =
+            collect_line_relations(&pq, &fb_pq, 25, &params, &mut seen, None, &mut rng).unwrap();
+        assert_eq!(rels.len(), 25, "plane-quartic batched: {stats:?}");
+        for r in &rels {
+            assert!(relation_holds(&pq, &fb_pq, r, None), "plane-quartic: {r:?}");
+        }
+
+        // 2. Picard quartic y^3 = F_4.
+        let f_pic = Fp::new(109).unwrap();
+        let f4 = Poly::random_squarefree_monic(4, &f_pic, &mut rng);
+        let pic = SuperellipticCurve::from_squarefree(f_pic, 3, f4).unwrap();
+        let fb_pic = build_factor_base(&pic, 1, &mut rng).unwrap();
+        let mut seen = HashSet::new();
+        let (rels, stats) =
+            collect_line_relations(&pic, &fb_pic, 30, &params, &mut seen, None, &mut rng).unwrap();
+        assert_eq!(rels.len(), 30, "picard batched: {stats:?}");
+        for r in &rels {
+            assert!(relation_holds(&pic, &fb_pic, r, None), "picard: {r:?}");
+        }
+
+        // 3. y^4 = F_3 quartic.
+        let f_q4 = Fp::new(113).unwrap();
+        let f3 = Poly::random_squarefree_monic(3, &f_q4, &mut rng);
+        let q4 = SuperellipticCurve::from_squarefree(f_q4, 4, f3).unwrap();
+        let fb_q4 = build_factor_base(&q4, 1, &mut rng).unwrap();
+        let mut seen = HashSet::new();
+        let (rels, stats) =
+            collect_line_relations(&q4, &fb_q4, 20, &params, &mut seen, None, &mut rng).unwrap();
+        assert_eq!(rels.len(), 20, "quartic-y4 batched: {stats:?}");
+        for r in &rels {
+            assert!(relation_holds(&q4, &fb_q4, r, None), "quartic-y4: {r:?}");
+        }
+
+        // 4. C34 hyperflex quartic.
+        let f_c34 = Fp::new(43).unwrap();
+        let c34 = C34Curve::random(f_c34, &mut rng).unwrap();
+        let fb_c34 = build_factor_base(&c34, 1, &mut rng).unwrap();
+        let mut seen = HashSet::new();
+        let (rels, stats) =
+            collect_line_relations(&c34, &fb_c34, 20, &params, &mut seen, None, &mut rng).unwrap();
+        assert_eq!(rels.len(), 20, "c34 batched: {stats:?}");
+        for r in &rels {
+            assert!(relation_holds(&c34, &fb_c34, r, None), "c34: {r:?}");
         }
     }
 }

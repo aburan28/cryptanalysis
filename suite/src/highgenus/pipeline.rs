@@ -3854,11 +3854,125 @@ fn ic_refusal<C: IndexCalculusCurveExt>(
     }
 }
 
+/// How the automatic factor-base bound `B` is selected (`G9-C`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum BoundSelector {
+    /// Static proxy score (`predicted_trials + places^2 / 256`).
+    #[default]
+    Proxy,
+    /// Measured cutoff selector: benchmarks per-trial smoothness cost and
+    /// empirical smoothness rate on a small deterministic calibration sample
+    /// per admissible candidate bound, plus calibrated linear-algebra cost.
+    Measured,
+}
+
+impl BoundSelector {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Proxy => "proxy",
+            Self::Measured => "measured",
+        }
+    }
+
+    pub fn parse(s: &str) -> Result<Self, String> {
+        match s.to_ascii_lowercase().as_str() {
+            "proxy" => Ok(Self::Proxy),
+            "measured" => Ok(Self::Measured),
+            other => Err(format!(
+                "usage: --bound-selector takes proxy or measured (got {other:?})"
+            )),
+        }
+    }
+}
+
 fn chosen_bound(plan: &[BoundCandidate]) -> Option<usize> {
     plan.iter()
         .filter(|c| c.admissible)
         .min_by(|a, b| a.score.total_cmp(&b.score))
         .map(|c| c.bound)
+}
+
+/// Measured bound selector (`G9-C`, `--bound-selector measured`): runs a small
+/// deterministic calibration sample of reduced divisors on `prep.curve` for each
+/// admissible candidate bound `B`, measures the actual wall-time per smoothness
+/// test and empirical hit rate, combines with a calibrated sparse-LA cost
+/// estimate, and returns `(selected_bound, diagnostics_json)`.
+fn choose_bound_measured<C: IndexCalculusCurveExt>(
+    prep: &Prepared<C>,
+    plan: &[BoundCandidate],
+    seed: u64,
+) -> (Option<usize>, Value) {
+    let admissible: Vec<&BoundCandidate> = plan.iter().filter(|c| c.admissible).collect();
+    if admissible.is_empty() {
+        return (None, Value::Null);
+    }
+    let proxy_best = chosen_bound(plan);
+    let mut cal_rng = StdRng::seed_from_u64(seed ^ 0x69c0_cafe);
+    // Draw a small deterministic sample of reduced curve elements via random
+    // group steps so every candidate bound is benchmarked on the exact same
+    // divisors.
+    const SAMPLE_TRIALS: usize = 48;
+    let mut samples: Vec<C::Elem> = Vec::with_capacity(SAMPLE_TRIALS);
+    let step = prep
+        .planted
+        .as_ref()
+        .map(|pl| pl.d1.clone())
+        .or_else(|| {
+            prep.curve
+                .enumerate_places(1, &mut cal_rng)
+                .ok()
+                .and_then(|v| v.into_iter().next().map(|p| p.elem))
+        })
+        .unwrap_or_else(|| prep.curve.identity());
+    let t_add0 = Instant::now();
+    let mut cur = step.clone();
+    for _ in 0..SAMPLE_TRIALS {
+        cur = prep.curve.add(&cur, &step);
+        samples.push(cur.clone());
+    }
+    let t_add_s = t_add0.elapsed().as_secs_f64() / SAMPLE_TRIALS as f64;
+    // Calibrate sparse-LA row-elimination unit cost (~1e-7 s per (places^2 / 64)).
+    let la_unit_s = 1.5e-9_f64;
+
+    let mut best_b: Option<usize> = None;
+    let mut best_score = f64::INFINITY;
+    let mut rows: Vec<Value> = Vec::with_capacity(admissible.len());
+    for c in admissible {
+        let mut s_rng = StdRng::seed_from_u64(seed ^ (c.bound as u64).wrapping_mul(0x9e37_79b9));
+        let t0 = Instant::now();
+        let mut hits = 0usize;
+        for elem in &samples {
+            if prep.curve.decompose(elem, c.bound, &mut s_rng).is_some() {
+                hits += 1;
+            }
+        }
+        let elapsed_s = t0.elapsed().as_secs_f64();
+        let t_smooth_s = elapsed_s / SAMPLE_TRIALS as f64;
+        let t_rel_est_s = c.predicted_trials * (t_add_s + t_smooth_s);
+        let t_la_est_s = c.places_estimate * c.places_estimate * la_unit_s;
+        let measured_score = t_rel_est_s + t_la_est_s;
+        if measured_score < best_score {
+            best_score = measured_score;
+            best_b = Some(c.bound);
+        }
+        rows.push(json!({
+            "bound": c.bound,
+            "proxy_score": c.score,
+            "measured_score_s": measured_score,
+            "t_add_us": t_add_s * 1.0e6,
+            "t_smooth_us": t_smooth_s * 1.0e6,
+            "sample_trials": SAMPLE_TRIALS,
+            "sample_hits": hits,
+            "t_rel_est_s": t_rel_est_s,
+            "t_la_est_s": t_la_est_s,
+        }));
+    }
+    let diag = json!({
+        "selected_by_proxy": proxy_best,
+        "selected_by_measured": best_b,
+        "candidates": rows,
+    });
+    (best_b, diag)
 }
 
 /// What index calculus at one planned bound is predicted to take on this
@@ -4086,6 +4200,32 @@ pub struct RunParams {
     /// applications of `ρ` per step. Needs the curve of [`OrbitFold`];
     /// refused with the reason otherwise. Off by default.
     pub rho_automorphism: bool,
+    /// Kummer-level (sign-invariant) smoothness screen before signed divisor
+    /// reconstruction (`--kummer-filter`, G2-M). Off by default.
+    pub kummer_filter: bool,
+    /// Maximum degree of a large prime place (`--lp-max-deg`, 0 = `fb.bound`;
+    /// G2-R). Setting `> fb.bound` admits higher-degree places into the LP pool.
+    pub lp_max_deg: usize,
+    /// Maximum number of distinct large-prime vertices admitted (`--lp-cap`,
+    /// 0 = uncapped; G2-R / G5-C).
+    pub lp_cap: usize,
+    /// Rank-aware involution & Picard orbit folding (`--rank-fold`, G2-C / G3-C):
+    /// enables folding on both walk and line relations, targets `reps + extra`
+    /// relations, and tracks exact folded rank modulo `N`. Off by default.
+    pub rank_fold: bool,
+    /// Montgomery-batched degree-1 line intersections (`--batch-lines`, G3-M)
+    /// for plane quartics (`plane-quartic`, `c34`, `picard`, `quartic-y4`).
+    /// Off by default.
+    pub batch_lines: bool,
+    /// Exact staged smoothness rejection (`--staged-smooth`, G8-R). Off by default.
+    pub staged_smooth: bool,
+    /// Frobenius-orbit column folding over a proper subfield (`--frobenius-fold`,
+    /// G8-C). Declines cleanly on non-subfield curves or non-scalar targets.
+    /// Off by default.
+    pub frobenius_fold: bool,
+    /// Automatic factor-base bound selector (`--bound-selector proxy|measured`,
+    /// G9-C). Default: `Proxy`.
+    pub bound_selector: BoundSelector,
 }
 
 /// Default cap on the factor base when the order must come from the
@@ -4139,6 +4279,14 @@ impl Default for RunParams {
             explicit_add: false,
             rho_predict_only: false,
             rho_automorphism: false,
+            kummer_filter: false,
+            lp_max_deg: 0,
+            lp_cap: 0,
+            rank_fold: false,
+            batch_lines: false,
+            staged_smooth: false,
+            frobenius_fold: false,
+            bound_selector: BoundSelector::Proxy,
         }
     }
 }
@@ -4276,6 +4424,9 @@ struct WalkTotals {
     setup_ops: u64,
     walks: u64,
     exhausted: bool,
+    kummer_tested: u64,
+    kummer_rejected: u64,
+    kummer_survivors: u64,
 }
 
 impl WalkTotals {
@@ -4287,6 +4438,9 @@ impl WalkTotals {
         self.setup_ops += s.setup_ops;
         self.walks += s.walks;
         self.exhausted |= s.exhausted;
+        self.kummer_tested += s.kummer_tested;
+        self.kummer_rejected += s.kummer_rejected;
+        self.kummer_survivors += s.kummer_survivors;
     }
 
     fn json(&self) -> Value {
@@ -4294,7 +4448,10 @@ impl WalkTotals {
             "trials": self.trials, "smooth": self.smooth, "duplicates": self.duplicates,
             "smooth_rate": if self.trials == 0 { 0.0 } else { self.smooth as f64 / self.trials as f64 },
             "walk_group_ops": self.walk_ops, "setup_group_ops": self.setup_ops,
-            "walks": self.walks, "exhausted": self.exhausted
+            "walks": self.walks, "exhausted": self.exhausted,
+            "kummer_tested": self.kummer_tested,
+            "kummer_rejected": self.kummer_rejected,
+            "kummer_survivors": self.kummer_survivors
         })
     }
 }
@@ -4561,6 +4718,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
     prep.curve.set_fast_places(params.fast_places);
     super::fpext::set_fast_small_k(params.fast_fq_mul);
     prep.curve.set_fast_smooth(params.fast_smooth);
+    prep.curve.set_staged_smooth(params.staged_smooth);
     prep.curve.set_explicit_add(params.explicit_add);
     let ops_run0 = prep.curve.group_ops();
     let err = |e: HgError| e.to_string();
@@ -4646,6 +4804,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
                 .to_string(),
         );
     }
+    let mut measured_selector_diag = Value::Null;
     let mut bound = match params.bound {
         // The kept relations fix the factor base.
         _ if store.is_some() => store.as_ref().map_or(0, |s| s.bound),
@@ -4666,7 +4825,16 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             }
             b
         }
-        None => chosen_bound(&plan).ok_or_else(|| ic_refusal(&plan, &prep, cap))?,
+        None => match params.bound_selector {
+            BoundSelector::Proxy => {
+                chosen_bound(&plan).ok_or_else(|| ic_refusal(&plan, &prep, cap))?
+            }
+            BoundSelector::Measured => {
+                let (selected, diag) = choose_bound_measured(&prep, &plan, params.seed);
+                measured_selector_diag = diag;
+                selected.ok_or_else(|| ic_refusal(&plan, &prep, cap))?
+            }
+        },
     };
     // The automatic bound's predicted time, priced on this curve; refused
     // above --max-seconds (as rho is) unless --force.
@@ -4919,6 +5087,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         degree: Some(ell),
         prescribed_max_degree: bound,
         max_trials: trial_budget,
+        batch_lines: params.batch_lines,
     };
     let ic_params = IcParams {
         extra_relations: params.extra,
@@ -4929,6 +5098,7 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         weight_cap: params.weight_cap,
         fold_conjugate: decomp_fold,
         fold_orbit: fold14.clone().map(std::sync::Arc::new),
+        kummer_filter: params.kummer_filter,
         seed: params.seed,
     };
     let target = fb.len() + params.extra;
@@ -5234,6 +5404,8 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         })),
         "places_by_degree": known_places,
         "trial_budget": trial_budget,
+        "bound_selector": params.bound_selector.name(),
+        "measured_selector": measured_selector_diag,
     });
     if !params.index_calculus {
         report["index_calculus"] = Value::Null;
@@ -5249,7 +5421,14 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         let mut rounds = 0;
         let mut anchors_wanted = params.anchors.max(2);
         let mut target_now = target;
-        let mut lp_reg = kept_lp.unwrap_or_else(|| LargePrimes::new(fb.len(), params.large_primes));
+        let mut lp_reg = kept_lp.unwrap_or_else(|| {
+            LargePrimes::with_limits(
+                fb.len(),
+                params.large_primes,
+                params.lp_max_deg,
+                params.lp_cap,
+            )
+        });
         let lp_on = params.large_primes > 0;
         // The large-prime decomposition arm needs the off-base places to
         // recur before the structured solver can recombine them, so it may
@@ -5271,26 +5450,59 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
         // then, the outcome is a measured negative, not a reason to collect
         // without end.
         let decomp_rel_cap = 3 * fb_full;
-        // Fold the curve automorphism into the columns when it applies: the
-        // full factor base (no reduced base, no large primes), folding on.
-        // The recovered logarithm is verified regardless, so an invalid
-        // fold cannot pass. Built only for the collection-bound line-relation
-        // regime (hyperelliptic walks are linear-algebra-bound); `--no-fold`
-        // disables it. `[pcc:unverified]`.
-        let fold_plan = if params.fold
+        // Fold the curve automorphism or subfield Frobenius into the columns
+        // when it applies: the full factor base (no reduced base, no large
+        // primes). The recovered logarithm is verified regardless, so an
+        // invalid fold cannot pass.
+        // - `--frobenius-fold` (G8-C): folds Frob_p orbits over a proper
+        //   subfield when Frob_p(D₁) = [λ]D₁; declines cleanly otherwise.
+        // - `--rank-fold` (G2-C / G3-C): enables automorphism folding for both
+        //   line and walk relations, targets `plan.reps + extra`, and tracks
+        //   exact folded rank mod N.
+        // - Default: automorphism fold for line relations (`--no-fold` disables).
+        let mut fold_kind: Option<&'static str> = None;
+        let mut fold_declined_reason: Option<String> = None;
+        let fold_plan = if params.frobenius_fold && !lp_on && params.fb_limit == 0 {
+            match fold::build_frobenius_fold(&prep.curve, &fb, &planted.n, &planted.d1) {
+                Ok(plan) => {
+                    fold_kind = Some("frobenius");
+                    Some(plan)
+                }
+                Err(reason) => {
+                    fold_declined_reason = Some(reason);
+                    None
+                }
+            }
+        } else if params.fold
             && !lp_on
             && params.fb_limit == 0
-            && source == RelationSource::Lines
+            && (source == RelationSource::Lines || params.rank_fold)
         {
-            fold::build_fold(&prep.curve, &fb, &planted.n, &planted.d1)
+            match fold::build_fold(&prep.curve, &fb, &planted.n, &planted.d1) {
+                Some(plan) => {
+                    fold_kind = Some("automorphism");
+                    Some(plan)
+                }
+                None => {
+                    if params.rank_fold {
+                        fold_declined_reason = Some(
+                            "no F_q-rational scalar-acting curve automorphism on <D1>".into(),
+                        );
+                    }
+                    None
+                }
+            }
         } else {
             None
         };
-        if params.fold_relations {
-            if let Some(plan) = &fold_plan {
+        if let Some(plan) = &fold_plan {
+            if params.rank_fold || params.frobenius_fold {
+                target_now = plan.reps + params.extra;
+            } else if params.fold_relations {
                 target_now = 2 * plan.reps + params.extra;
             }
         }
+        let mut last_folded_rank: Option<usize> = None;
         // Fast parallel walk (hyperelliptic over small binary fields) and
         // its relation checkpoint.
         let fast_params = FastWalkParams {
@@ -5532,7 +5744,13 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             } else {
                 match &fold_plan {
                     Some(plan) => match fold::fold_relations(&all, plan, &planted.n) {
-                        Ok(w) => solve_log_sparse_weighted(&w, plan.reps, &planted.n),
+                        Ok(w) => {
+                            if params.rank_fold || params.frobenius_fold {
+                                last_folded_rank =
+                                    Some(fold::folded_rank_mod_n(&w, plan.reps, &planted.n));
+                            }
+                            solve_log_sparse_weighted(&w, plan.reps, &planted.n)
+                        }
                         Err(_) => solve_log_sparse(&all, lp_reg.columns(), &planted.n),
                     },
                     None => solve_log_sparse(&all, lp_reg.columns(), &planted.n),
@@ -5703,6 +5921,9 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             "fast_places": params.fast_places,
             "fast_fq_mul": params.fast_fq_mul,
             "fast_smooth": params.fast_smooth,
+            "staged_smooth": params.staged_smooth,
+            "kummer_filter": params.kummer_filter,
+            "batch_lines": params.batch_lines,
             "explicit_add": params.explicit_add,
             "explicit_fallbacks": prep.curve.explicit_fallbacks(),
             "reused": reused.map(|(rows, other, from)| json!({
@@ -5750,11 +5971,42 @@ fn run_with<C: IndexCalculusCurveExt + ElemJson + Clone + fold::Foldable>(
             Value::Null
         };
         report["large_primes"] = if lp_on {
+            let mut all_rels = homogeneous.clone();
+            all_rels.extend(projected.iter().cloned());
+            all_rels.extend(anchor_rows.iter().cloned());
+            let diag = lp_reg.graph_diagnostics(&all_rels);
             json!({
                 "max_per_relation": params.large_primes,
+                "max_degree": lp_reg.decomp_bound(fb.bound),
+                "pool_cap": lp_reg.pool_cap,
                 "columns": lp_reg.keys.len(),
                 "accepted_by_count": lp_reg.accepted_by_count,
+                "rejected_by_count": lp_reg.rejected_by_count,
+                "rejected_by_cap": lp_reg.rejected_by_cap,
+                "graph_diagnostics": diag,
                 "note": "large places are extra columns; singleton filtering drops unmatched partial relations and the elimination combines the rest",
+            })
+        } else {
+            Value::Null
+        };
+        report["fold"] = if let Some(plan) = &fold_plan {
+            json!({
+                "kind": fold_kind,
+                "order": plan.order,
+                "original_columns": plan.original_columns,
+                "representative_columns": plan.reps,
+                "lambda": plan.lambda.to_string(),
+                "orbit_histogram": plan.orbit_hist,
+                "rank_fold": params.rank_fold,
+                "frobenius_fold": params.frobenius_fold,
+                "folded_rank_mod_n": last_folded_rank,
+            })
+        } else if let Some(reason) = &fold_declined_reason {
+            json!({
+                "applied": false,
+                "declined_reason": reason,
+                "rank_fold": params.rank_fold,
+                "frobenius_fold": params.frobenius_fold,
             })
         } else {
             Value::Null
@@ -6478,6 +6730,7 @@ pub fn inspect<C: IndexCalculusCurveExt>(prep: &Prepared<C>, params: &RunParams)
     prep.curve.set_fast_places(params.fast_places);
     super::fpext::set_fast_small_k(params.fast_fq_mul);
     prep.curve.set_fast_smooth(params.fast_smooth);
+    prep.curve.set_staged_smooth(params.staged_smooth);
     prep.curve.set_explicit_add(params.explicit_add);
     let g = prep.genus as usize;
     let deg_f = prep.curve.rhs_degree();
@@ -7343,5 +7596,167 @@ mod tests {
             .as_str()
             .unwrap()
             .starts_with("relation lattice"));
+    }
+
+    #[test]
+    fn end_to_end_hecdlp_and_plane_quartic_leads() {
+        // G2-M: Kummer-level rejection before divisor reconstruction.
+        {
+            let mut spec = CurveSpec::new(Model::Hyperelliptic);
+            spec.genus = Some(2);
+            spec.source = Some(Source::Random);
+            spec.p = Some(BigUint::from(29u32));
+            spec.seed = 3;
+            let prep = prepare(&spec).unwrap();
+            let params = RunParams {
+                relations: RelationSource::Walk,
+                kummer_filter: true,
+                ..Default::default()
+            };
+            let v = run_any(prep, &params).unwrap();
+            assert_eq!(v["index_calculus"]["verified"], true, "G2-M: {v:#}");
+            assert_eq!(v["relations"]["kummer_filter"], true);
+            let tested = v["relations"]["walk"]["kummer_tested"].as_u64().unwrap();
+            let rejected = v["relations"]["walk"]["kummer_rejected"].as_u64().unwrap();
+            let survivors = v["relations"]["walk"]["kummer_survivors"].as_u64().unwrap();
+            assert!(tested > 0, "G2-M should run Kummer filter trials");
+            assert_eq!(rejected + survivors, tested);
+        }
+
+        // G2-R / G3-R / G5-C: higher-degree capped large-prime pool + graph diagnostics.
+        {
+            let mut spec = CurveSpec::new(Model::Hyperelliptic);
+            spec.genus = Some(2);
+            spec.source = Some(Source::Random);
+            spec.p = Some(BigUint::from(19u32));
+            spec.seed = 4;
+            let prep = prepare(&spec).unwrap();
+            let params = RunParams {
+                bound: Some(1),
+                relations: RelationSource::Walk,
+                large_primes: 2,
+                lp_max_deg: 2,
+                lp_cap: 96,
+                ..Default::default()
+            };
+            let v = run_any(prep, &params).unwrap();
+            assert_eq!(v["index_calculus"]["verified"], true, "G2-R/G5-C: {v:#}");
+            assert_eq!(v["large_primes"]["max_degree"], 2);
+            assert!(v["large_primes"]["columns"].as_u64().unwrap() <= 96);
+            assert!(v["large_primes"]["graph_diagnostics"].is_object());
+        }
+
+        // G2-C / G3-C: rank-aware involution (walk) and Picard orbit folding (lines).
+        {
+            let mut spec = CurveSpec::new(Model::Hyperelliptic);
+            spec.genus = Some(2);
+            spec.source = Some(Source::Random);
+            spec.p = Some(BigUint::from(29u32));
+            spec.seed = 3;
+            let prep = prepare(&spec).unwrap();
+            let params = RunParams {
+                relations: RelationSource::Walk,
+                rank_fold: true,
+                ..Default::default()
+            };
+            let v = run_any(prep, &params).unwrap();
+            assert_eq!(v["index_calculus"]["verified"], true, "G2-C walk: {v:#}");
+            assert_eq!(v["fold"]["kind"], "automorphism");
+            assert_eq!(v["fold"]["rank_fold"], true);
+            assert!(v["fold"]["folded_rank_mod_n"].is_u64());
+
+            let mut pic = CurveSpec::new(Model::Picard);
+            pic.source = Some(Source::Random);
+            pic.p = Some(BigUint::from(19u32));
+            pic.seed = 2;
+            let prep_pic = prepare(&pic).unwrap();
+            let params_pic = RunParams {
+                relations: RelationSource::Lines,
+                rank_fold: true,
+                ..Default::default()
+            };
+            let vp = run_any(prep_pic, &params_pic).unwrap();
+            assert_eq!(vp["index_calculus"]["verified"], true, "G3-C picard: {vp:#}");
+        }
+
+        // G3-M: batched general smooth plane-quartic line intersections.
+        {
+            let mut spec = CurveSpec::new(Model::PlaneQuartic);
+            spec.source = Some(Source::Random);
+            spec.p = Some(BigUint::from(13u32));
+            spec.seed = 1;
+            let prep = prepare(&spec).unwrap();
+            let params = RunParams {
+                relations: RelationSource::Lines,
+                batch_lines: true,
+                ..Default::default()
+            };
+            let v = run_any(prep, &params).unwrap();
+            assert_eq!(v["index_calculus"]["verified"], true, "G3-M: {v:#}");
+            assert_eq!(v["relations"]["batch_lines"], true);
+            assert_eq!(v["relations"]["replay_failures"], 0);
+        }
+
+        // G8-R: exact staged smoothness rejection.
+        {
+            let mut spec = CurveSpec::new(Model::Hyperelliptic);
+            spec.genus = Some(3);
+            spec.source = Some(Source::Random);
+            spec.p = Some(BigUint::from(11u32));
+            spec.seed = 2;
+            let prep = prepare(&spec).unwrap();
+            let params = RunParams {
+                relations: RelationSource::Walk,
+                staged_smooth: true,
+                ..Default::default()
+            };
+            let v = run_any(prep, &params).unwrap();
+            assert_eq!(v["index_calculus"]["verified"], true, "G8-R: {v:#}");
+            assert_eq!(v["relations"]["staged_smooth"], true);
+        }
+
+        // G8-C: Frobenius-orbit column folding over a proper subfield.
+        {
+            let mut spec = CurveSpec::new(Model::Hyperelliptic);
+            spec.genus = Some(2);
+            spec.source = Some(Source::Subfield);
+            spec.p = Some(BigUint::from(5u32));
+            spec.ext_degree = 2;
+            spec.n_bits = (5, 14);
+            spec.seed = 2;
+            let prep = prepare(&spec).unwrap();
+            let params = RunParams {
+                relations: RelationSource::Walk,
+                frobenius_fold: true,
+                ..Default::default()
+            };
+            let v = run_any(prep, &params).unwrap();
+            assert_eq!(v["index_calculus"]["verified"], true, "G8-C: {v:#}");
+            assert!(v["fold"].is_object(), "G8-C should report fold status: {v:#}");
+        }
+
+        // G9-C: measured cutoff selector vs proxy selector.
+        {
+            let mut spec = CurveSpec::new(Model::Hyperelliptic);
+            spec.genus = Some(3);
+            spec.source = Some(Source::Random);
+            spec.p = Some(BigUint::from(11u32));
+            spec.seed = 2;
+            let prep = prepare(&spec).unwrap();
+            let params = RunParams {
+                bound: None,
+                bound_selector: BoundSelector::Measured,
+                ..Default::default()
+            };
+            let v = run_any(prep, &params).unwrap();
+            assert_eq!(v["index_calculus"]["verified"], true, "G9-C: {v:#}");
+            assert_eq!(v["plan"]["bound_selector"], "measured");
+            assert!(
+                v["plan"]["measured_selector"]["candidates"]
+                    .as_array()
+                    .is_some_and(|a| !a.is_empty()),
+                "G9-C should report candidate calibration scores: {v:#}"
+            );
+        }
     }
 }
