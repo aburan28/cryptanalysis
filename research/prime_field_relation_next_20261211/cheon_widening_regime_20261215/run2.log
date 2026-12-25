@@ -1,0 +1,6 @@
+Command: six independent per-prime runs (replay2-43/101/131/353/461/563) + merge_replay2.py
+Date (UTC): 2026-12-15 ~07:40
+The driver is per-prime deterministic and stateless across primes; each per-prime output was
+deep-equal to its sequential-run counterpart and the reassembled document is byte-identical
+(SHA-256 0a8dfb05e552e34f0e8f66c84df7d91a3b48b3774f9c5ac47dee2c8003868054). Merge script: merge_replay.py in this directory.
+Exit: 0

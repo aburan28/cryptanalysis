@@ -1,0 +1,98 @@
+{
+  "branch": "research/prime-kummer-mobius-20261220",
+  "closed_utc": "2026-12-21T05:40:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_kummer_mobius_20261220/native/target/release/kummob",
+        "run",
+        "--out",
+        "research/prime_field_kummer_mobius_20261220/results-summary.json",
+        "--svg",
+        "research/prime_field_kummer_mobius_20261220/REPORT.svg"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T05:37:51+00:00",
+      "wall_s": 8.342
+    }
+  ],
+  "commit": "2aa42a06ddc38c48f9308a9df2f47ac35655fe10",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T05:37:50+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T0537Z-prime-kummer-mobius-r1",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": 24,
+      "name": "mobius_to_kummer_gb_cols_n32",
+      "note": "Part 1 ratio of mobius-0..3 to kummer-qrs first_gb_max_cols at |V|=32 (1046 vs 600 cols, both D=6, 0/108 bijection mismatches) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.7433
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 10,
+      "name": "four_conj_to_single_rank_p12289_n128",
+      "note": "Part 2 ratio of four-conjugates to single-coset independent rank per 1e6 charged field muls at p=12289, 4N=128 (2568.1 vs 2680.3, 0 invalid relations) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9581
+    },
+    {
+      "baseline": 1.0,
+      "better": "higher",
+      "n": 10,
+      "name": "four_conj_to_single_rank_p786433_n128",
+      "note": "Part 2 ratio of four-conjugates to single-coset independent rank per 1e6 charged field muls at p=786433, 4N=128 (244.6 vs 256.4, 0 invalid relations) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9542
+    }
+  ],
+  "problem": "prime-field-ecdlp-ic",
+  "raw": [
+    {
+      "bytes": 35003,
+      "path": "research/prime_field_kummer_mobius_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f4/f4c2d38d60bafbbd34a8956c3c8a855eeeeb9cada75df190a329ac5e47294383",
+      "sha256": "f4c2d38d60bafbbd34a8956c3c8a855eeeeb9cada75df190a329ac5e47294383",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_kummer_mobius_20261220/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_kummer_mobius_20261220/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-kummer-mobius-r1",
+  "status": "measured",
+  "summary": "KUMMOB-20261220 closure: conjugated squaring chains keep constant D=6 (vs random D=11,19,35) across |V|=8,16,32 but widen first-GB columns 1.74x-2.52x over kummer-qrs (320/569/1046 vs 127/281/600); 4 Mobius conjugates yield 0.919x-0.958x of single-coset independent rank per 1e6 muls on well-sampled cells; neither falsifier fired; Otto audit passed [pcc:unverified].",
+  "validation": null
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="270" viewBox="0 0 700 270">
+<rect width="700" height="270" fill="white"/>
+<text x="25" y="30" font-family="sans-serif" font-size="18">KT-032 amended toy pilot controls</text>
+<text x="25" y="51" font-family="sans-serif" font-size="12">Two identical local runs per case; original registry C5 remains blocked.</text>
+<text x="220" y="80" font-family="sans-serif" font-size="13">At ceiling: checked tower</text>
+<text x="455" y="80" font-family="sans-serif" font-size="13">Above ceiling: exit 3</text>
+<text x="25" y="120" font-family="sans-serif" font-size="14">kummer</text>
+<rect x="220" y="101" width="205" height="27" rx="4" fill="#2b7d59"/>
+<text x="230" y="120" font-family="sans-serif" font-size="12" fill="white">2/2 matching receipts</text>
+<rect x="455" y="101" width="205" height="27" rx="4" fill="#2464a4"/>
+<text x="465" y="120" font-family="sans-serif" font-size="12" fill="white">2/2 exact refusals</text>
+<text x="25" y="158" font-family="sans-serif" font-size="14">dickson</text>
+<rect x="220" y="139" width="205" height="27" rx="4" fill="#2b7d59"/>
+<text x="230" y="158" font-family="sans-serif" font-size="12" fill="white">2/2 matching receipts</text>
+<rect x="455" y="139" width="205" height="27" rx="4" fill="#2464a4"/>
+<text x="465" y="158" font-family="sans-serif" font-size="12" fill="white">2/2 exact refusals</text>
+<text x="25" y="196" font-family="sans-serif" font-size="14">torus</text>
+<rect x="220" y="177" width="205" height="27" rx="4" fill="#2b7d59"/>
+<text x="230" y="196" font-family="sans-serif" font-size="12" fill="white">2/2 matching receipts</text>
+<rect x="455" y="177" width="205" height="27" rx="4" fill="#2464a4"/>
+<text x="465" y="196" font-family="sans-serif" font-size="12" fill="white">2/2 exact refusals</text>
+<text x="25" y="234" font-family="sans-serif" font-size="14">isogeny</text>
+<rect x="220" y="215" width="205" height="27" rx="4" fill="#2b7d59"/>
+<text x="230" y="234" font-family="sans-serif" font-size="12" fill="white">2/2 matching receipts</text>
+<rect x="455" y="215" width="205" height="27" rx="4" fill="#2464a4"/>
+<text x="465" y="234" font-family="sans-serif" font-size="12" fill="white">2/2 exact refusals</text>
+</svg>

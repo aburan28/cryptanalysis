@@ -1,0 +1,6 @@
+name = "glv_bestof2_fused_1mul"
+version = "0.1.0"
+defaultTargets = ["GlvBestOf2Fused1Mul"]
+
+[[lean_lib]]
+name = "GlvBestOf2Fused1Mul"
