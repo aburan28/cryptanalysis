@@ -1,0 +1,93 @@
+{
+  "branch": "research/prime-syn-s3-closedness-20261220",
+  "closed_utc": "2026-12-21T06:07:54+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_syn_s3_closedness_20261220/native/target/release/syn_s3_closedness",
+        "--full-sweep",
+        "--out",
+        "research/prime_field_syn_s3_closedness_20261220/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T06:04:53+00:00",
+      "wall_s": 5.709
+    }
+  ],
+  "commit": "a74feeba05db2d2c1acb0cd5496baff94843ddab",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T06:04:52+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T0604Z-prime-syn-s3-closedness",
+  "metrics": [
+    {
+      "baseline": 3.0,
+      "better": "higher",
+      "n": 16,
+      "name": "tower_t5_d5_rank",
+      "note": "Exact F_p evaluation rank at t=5, D=5 for kummer/coset/dickson/map_image vs dense_t0 baseline 3",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 176.0
+    },
+    {
+      "baseline": 3.0,
+      "better": "higher",
+      "n": 16,
+      "name": "tower_t5_d5_rank_gain",
+      "note": "Exact variable-multiplication rank gain at t=5, D=5 confirming non-closedness",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 210.0
+    },
+    {
+      "baseline": 0.0,
+      "better": "lower",
+      "n": 16,
+      "name": "tower_t5_d5_kernel_dim",
+      "note": "Exact left-kernel dimension at t=5, D=5 from omitted top-level closing equations",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 22.0
+    }
+  ],
+  "problem": "research:syn_s3_closedness",
+  "raw": [
+    {
+      "bytes": 79729,
+      "path": "research/prime_field_syn_s3_closedness_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/63/63cb0f1a46c2d5b7e7215f33e65cea2c4c3c212660e2d8aa592e10419d8c86d1",
+      "sha256": "63cb0f1a46c2d5b7e7215f33e65cea2c4c3c212660e2d8aa592e10419d8c86d1",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_syn_s3_closedness_20261220/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_syn_s3_closedness_20261220/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-syn-s3-closedness",
+  "status": "measured",
+  "summary": "SYN-S3 no-wrap closedness screen: 288 primary + 64 control cells over F_2689 and F_6529; all 4 towers stay strictly non-closed through D=5 (rank=176, gain=210, ker=22 at t=5, D=5); dense_t0 closes at D=4 for t=0 and tracks Macaulay bound for t=3..5; falsifier NOT fired; 0 identity violations; Otto audit passed; Lean 4 NowrapClosed.lean 0 sorry [pcc:unverified]",
+  "validation": null
+}

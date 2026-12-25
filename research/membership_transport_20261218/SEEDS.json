@@ -1,0 +1,14 @@
+{
+  "experiment-seeds/v2": {
+    "study": "membership_transport_20261218",
+    "created": "2026-12-18T22:29:33Z",
+    "frozen_before_outcomes": true,
+    "status": "design_accepted_R8_blocked",
+    "public_conformance_master": "7b724a31c690918b383e498b11efa4230b994297128c8a6ab2ba311d3e304315",
+    "public_streams": "key=SHA-256('mt-panel-v2|public|'||domain||'|'||label); ChaCha20-IETF; nonce=SHA-256('nonce|'||label)[0..12], counter=0. Integer bytes are masked to bit length and rejected when >=M.",
+    "custody": "After config freeze H_cfg, evaluator generates K_eval with OS CSPRNG and publishes SHA-256('commit|'||K_eval||H_cfg). K_eval is revealed only after all arms, baselines and result tables are hashed. Solver manifests never contain K_eval-derived streams.",
+    "evaluator_streams": "ChaCha20 key=SHA-256(K_eval||label), nonce=SHA-256('nonce|'||label)[0..12], counter=0; labels instance/F/k/j, target-x/F/k/j/t, t2/F/k/j/t, salt/F/k/j/t. Integers are fixed-width unsigned big-endian with rejection sampling.",
+    "target_rule": "T1 x uniform [1,l-1] from evaluator stream with 32-byte salt and commitment SHA-256(x||salt); T2 uses the registered t2 evaluator stream. T1/T2 log-cost differences are averaged on the log scale within each seed.",
+    "execution_gate": "R8 is absolute: immutable C0 pins/tolerances, complete Lean map and passing build, END-TO-END implementation/replay/full-cost evidence, and numeric budgets are required before holdout. Otherwise all G0-G5 outcomes are BLOCKED."
+  }
+}
