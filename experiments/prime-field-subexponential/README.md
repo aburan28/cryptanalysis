@@ -883,3 +883,15 @@ python3 "$fixture_dir/known_log_divisor_atom_tradeoff.py" |
   diff -u "$fixture_dir/known_log_divisor_atom_tradeoff.json" -
 python3 -m py_compile "$fixture_dir/known_log_divisor_atom_tradeoff.py"
 ```
+
+The [compact root-factor selector note](compact_root_factor_selector_limit.md)
+encodes a long-sum divisor by a monic factor of the split-root polynomial.
+The exact genus-two controls over `p=31,53,61` retain substantial target
+coverage at degree four, but the full factor coordinate algebra has
+dimension `binom(s,m)=p^(g+o(1))` at long-sum occupancy. A targeted solver
+that avoids this full algebra remains open. [pcc:unverified]
+
+```sh
+python3 "$fixture_dir/compact_root_factor_selector.py" |
+  cmp - <(gzip -dc "$fixture_dir/compact_root_factor_selector.json.gz")
+```
