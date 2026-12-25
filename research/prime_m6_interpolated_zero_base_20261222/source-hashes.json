@@ -1,0 +1,19 @@
+{
+  "PROTOCOL.md": "953a64d6c6a8e4f4e396e4364a2a00c6b0ef54f824082018a01c9288eb66753a",
+  "AMENDMENT.md": "8460a82929ad445e2ea436a6780d00d84c0fc07c23a79eefbc84e8d73dea5b36",
+  "polys.py": "69c19297e2e479fa76edad4e6f692d9c4805722b17d38d9919c61fa152ae4837",
+  "screen.py": "f1b8866ceaa69b1b3b253ea1a60f9c69706747429df751fcd4f9370b00f3f064",
+  "solve_controls.py": "508943377395df3eb2d0902e8073c43c773996230ab765a4d30baf1ae0fd0e2d",
+  "audit.py": "630f3ac54864e2102922809ded17a5fd64cb781e716436a3955f2e217a2a5891",
+  "exceptions.py": "722aeeb61dd02cad4af22ec3071c43e29ec5b28e2e4533a94ea9c51be98604e0",
+  "render_report.py": "51c27bd2c033893c8c13554df2a9ed606dea498457dfd97b292de78a0d69e1af",
+  "curve-selection.json": "979d9c10ba1287cff147180f2c858c30f93530e19d11e815366d1d5cb248ac7f",
+  "candidate-dev.json": "0cc36236b059b0907ee9bde24625b7197707121ca1001c71dbc1f1fe16085e45",
+  "candidate-holdout.json": "2d8c210b3f63dd27286b2a21edd240c5b7c8c5ac7e7a9c522c48e3d3002b8b44",
+  "controls.json": "0d1a03ff9f3d005fa49dcaf933b0722b816846e5ef0d1911ab0f49ed21116bc9",
+  "control-failure.json": "1eca44d12c6fcbc68e006539ea089cd5a7b07c09ce7ca9aab667fad8af28d119",
+  "audit.json": "3e216e0b089c5ab13b7c18bcbd87ea5860a933d0e90fe4707951b12ccd9abd7e",
+  "exceptions.json": "db6a1d3a7d9e77b6fad58687f5a8b3e0c19ebbcf4a5f067b3291aa25b03e93ba",
+  "factordb-recheck.json": "dec9f4f4ec0aa7f5daada47482de5879dbbbd1b0fa73005b107f449c6ccc21e5",
+  "summary.csv": "ccf03f0c8708b93eeb33e8fe8fe9b8191029b8dce38280b94546375d8c878b17"
+}

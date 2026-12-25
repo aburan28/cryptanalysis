@@ -1,0 +1,25 @@
+{
+  "schema": "curve-transfer-sweep-request/v1",
+  "selector": {
+    "kind": "model",
+    "value": {
+      "v": "1",
+      "form": "y^2=x^3+a*x+b",
+      "p": "5",
+      "field": "fp-5",
+      "a": "0",
+      "b": "1"
+    }
+  },
+  "families": [
+    "prime_plane_quartic_picard_v1"
+  ],
+  "bounds": {
+    "prime_shift_start": 0,
+    "prime_shift_end": 0,
+    "max_attempts": 1,
+    "max_field_bits": 3,
+    "max_genus": 3,
+    "max_degree": 2
+  }
+}

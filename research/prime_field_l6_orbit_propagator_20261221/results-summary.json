@@ -1,0 +1,678 @@
+{
+  "study_id": "L6-ORBIT-PROPAGATOR-20261221",
+  "root_seed": 2026122106,
+  "aa_conflict_ratio_plain": 1.002624,
+  "aa_conflict_ratio_l6": 1.000255,
+  "binary_index_diag_b8": {"empirical_16_survivors": 383, "universal_sound": 0},
+  "binary_index_diag_b16": {"empirical_16_survivors": 3954, "universal_sound": 0},
+  "num_cells": 24,
+  "cadical_checked": 192,
+  "cadical_matches": 192,
+  "total_d2_spurious_clauses": 0,
+  "total_d3_spurious_clauses": 22971,
+  "unseparated_d3_false_unsat_on_480_sat": 217,
+  "zb_target_shift_false_unsat_on_480_sat": 261,
+  "exponents": [
+    {"arm": "plain_cdcl", "e_norm": 1.075389, "e_norm_ci": [1.024212, 1.131797], "e_b": 2.993677, "e_b_ci": [2.851223, 3.150509]},
+    {"arm": "c5_plain_macaulay_d2_k32", "e_norm": 1.089296, "e_norm_ci": [1.033659, 1.143183], "e_b": 3.032429, "e_b_ci": [2.877541, 3.182643]},
+    {"arm": "l6_orbit_equivariant_general_d2_k32", "e_norm": 1.009683, "e_norm_ci": [0.956284, 1.068135], "e_b": 2.810143, "e_b_ci": [2.660916, 2.972103]},
+    {"arm": "l6_orbit_equivariant_stride_d2_k32", "e_norm": 0.942963, "e_norm_ci": [0.855992, 1.029869], "e_b": 2.624751, "e_b_ci": [2.384435, 2.866400]},
+    {"arm": "l6_orbit_equivariant_pooled_d2_k32", "e_norm": 0.980591, "e_norm_ci": [0.929384, 1.029831], "e_b": 2.729294, "e_b_ci": [2.586792, 2.866174]}
+  ],
+  "planted_symmetric_control": [
+    {"b": 8, "plain_conflicts": 10680, "c5_k16_conflicts": 9260, "l6_k16_conflicts": 640, "soundness_matches": 40, "total_instances": 40, "collapse_vs_plain": 16.6875, "collapse_vs_c5": 14.4688},
+    {"b": 12, "plain_conflicts": 36120, "c5_k16_conflicts": 33560, "l6_k16_conflicts": 960, "soundness_matches": 40, "total_instances": 40, "collapse_vs_plain": 37.6250, "collapse_vs_c5": 34.9583},
+    {"b": 16, "plain_conflicts": 84700, "c5_k16_conflicts": 84240, "l6_k16_conflicts": 2280, "soundness_matches": 40, "total_instances": 40, "collapse_vs_plain": 37.1491, "collapse_vs_c5": 36.9474},
+    {"b": 20, "plain_conflicts": 164560, "c5_k16_conflicts": 164240, "l6_k16_conflicts": 4920, "soundness_matches": 40, "total_instances": 40, "collapse_vs_plain": 33.4472, "collapse_vs_c5": 33.3821}
+  ],
+  "cells": [
+    {
+      "p": 65537, "order_r": 65167, "b": 8, "fb_mode": "general_fb", "unordered_triples": 120,
+      "direct_first_hit_total_ops": 123690, "direct_full_enum_total_ops": 182400, "direct_cached_full_total_ops": 80480, "direct_ops_per_decomposing_target": 6184.5000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 84, "univ": 84, "spurious": 0, "fp_ops": 235569},
+      "macaulay_d3": {"emp": 377, "univ": 84, "spurious": 293, "fp_ops": 99162078},
+      "unseparated_d3_sat_false_unsat": 14, "zb_target_shift_sat_false_unsat": 14,
+      "plain_cdcl": {"soundness": 40, "conflicts": 12300, "sat_conflicts": 2080, "unsat_conflicts": 10220, "leaf_evals": 12494, "online_ops": 1135175},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 11983, "fired": 4841, "fired_per_conflict": 0.403989, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 5066, "fired": 7456, "fired_per_conflict": 1.471773, "reps": 28, "expanded_clauses": 84},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 12070, "sat_conflicts": 1850, "unsat_conflicts": 10220, "fired": 1689, "fired_per_conflict": 0.139934, "online_ops": 1132853, "amortized_ops": 1368413, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 12061, "sat_conflicts": 1841, "unsat_conflicts": 10220, "fired": 3557, "fired_per_conflict": 0.294918, "online_ops": 1158657, "amortized_ops": 1394217, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 11983, "sat_conflicts": 1763, "unsat_conflicts": 10220, "fired": 6935, "fired_per_conflict": 0.578737, "online_ops": 1244895, "amortized_ops": 1480455, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 12070, "sat_conflicts": 1850, "unsat_conflicts": 10220, "fired": 1689, "fired_per_conflict": 0.139934, "online_ops": 1132853, "amortized_ops": 100294893, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 12061, "sat_conflicts": 1841, "unsat_conflicts": 10220, "fired": 3557, "fired_per_conflict": 0.294918, "online_ops": 1158657, "amortized_ops": 100320697, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 11983, "sat_conflicts": 1763, "unsat_conflicts": 10220, "fired": 6935, "fired_per_conflict": 0.578737, "online_ops": 1244895, "amortized_ops": 100406935, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 5066, "sat_conflicts": 1086, "unsat_conflicts": 3980, "fired": 4374, "online_orbit_fired": 11296, "fired_per_conflict": 0.863403, "online_ops": 406865, "amortized_ops": 642425, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 5066, "sat_conflicts": 1086, "unsat_conflicts": 3980, "fired": 7456, "online_orbit_fired": 9384, "fired_per_conflict": 1.471773, "online_ops": 429047, "amortized_ops": 664607, "reps": 28, "expanded": 84},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 5066, "sat_conflicts": 1086, "unsat_conflicts": 3980, "fired": 7456, "online_orbit_fired": 9384, "fired_per_conflict": 1.471773, "online_ops": 429047, "amortized_ops": 664607, "reps": 28, "expanded": 84},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 5066, "sat_conflicts": 1086, "unsat_conflicts": 3980, "fired": 4374, "online_orbit_fired": 11296, "fired_per_conflict": 0.863403, "online_ops": 406865, "amortized_ops": 99568905, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 5066, "sat_conflicts": 1086, "unsat_conflicts": 3980, "fired": 7456, "online_orbit_fired": 9384, "fired_per_conflict": 1.471773, "online_ops": 429047, "amortized_ops": 99591087, "reps": 28, "expanded": 84},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 5066, "sat_conflicts": 1086, "unsat_conflicts": 3980, "fired": 7456, "online_orbit_fired": 9384, "fired_per_conflict": 1.471773, "online_ops": 429047, "amortized_ops": 99591087, "reps": 28, "expanded": 84}
+      ]
+    },
+    {
+      "p": 65537, "order_r": 65167, "b": 8, "fb_mode": "stride_fb", "unordered_triples": 120,
+      "direct_first_hit_total_ops": 100472, "direct_full_enum_total_ops": 182400, "direct_cached_full_total_ops": 80480, "direct_ops_per_decomposing_target": 5023.6000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 84, "univ": 84, "spurious": 0, "fp_ops": 235569},
+      "macaulay_d3": {"emp": 153, "univ": 84, "spurious": 69, "fp_ops": 82336906},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 5,
+      "plain_cdcl": {"soundness": 40, "conflicts": 10432, "sat_conflicts": 212, "unsat_conflicts": 10220, "leaf_evals": 10786, "online_ops": 1026580},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 10585, "fired": 7198, "fired_per_conflict": 0.680019, "expanded_clauses": 84},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 4167, "fired": 6705, "fired_per_conflict": 1.609071, "reps": 4, "expanded_clauses": 84},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 10439, "sat_conflicts": 219, "unsat_conflicts": 10220, "fired": 1532, "fired_per_conflict": 0.146757, "online_ops": 1043455, "amortized_ops": 1279015, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 10423, "sat_conflicts": 203, "unsat_conflicts": 10220, "fired": 3260, "fired_per_conflict": 0.312770, "online_ops": 1058557, "amortized_ops": 1294117, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 10585, "sat_conflicts": 365, "unsat_conflicts": 10220, "fired": 6298, "fired_per_conflict": 0.594993, "online_ops": 1145359, "amortized_ops": 1380919, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 10439, "sat_conflicts": 219, "unsat_conflicts": 10220, "fired": 1532, "fired_per_conflict": 0.146757, "online_ops": 1043455, "amortized_ops": 83380335, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 10423, "sat_conflicts": 203, "unsat_conflicts": 10220, "fired": 3260, "fired_per_conflict": 0.312770, "online_ops": 1058557, "amortized_ops": 83395437, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 10585, "sat_conflicts": 365, "unsat_conflicts": 10220, "fired": 6298, "fired_per_conflict": 0.594993, "online_ops": 1145359, "amortized_ops": 83482239, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 4167, "sat_conflicts": 187, "unsat_conflicts": 3980, "fired": 6705, "online_orbit_fired": 8240, "fired_per_conflict": 1.609071, "online_ops": 358654, "amortized_ops": 594214, "reps": 4, "expanded": 84},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 4167, "sat_conflicts": 187, "unsat_conflicts": 3980, "fired": 6705, "online_orbit_fired": 8240, "fired_per_conflict": 1.609071, "online_ops": 358654, "amortized_ops": 594214, "reps": 4, "expanded": 84},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 4167, "sat_conflicts": 187, "unsat_conflicts": 3980, "fired": 6705, "online_orbit_fired": 8240, "fired_per_conflict": 1.609071, "online_ops": 358654, "amortized_ops": 594214, "reps": 4, "expanded": 84},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 4167, "sat_conflicts": 187, "unsat_conflicts": 3980, "fired": 6705, "online_orbit_fired": 8240, "fired_per_conflict": 1.609071, "online_ops": 358654, "amortized_ops": 82695534, "reps": 4, "expanded": 84},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 4167, "sat_conflicts": 187, "unsat_conflicts": 3980, "fired": 6705, "online_orbit_fired": 8240, "fired_per_conflict": 1.609071, "online_ops": 358654, "amortized_ops": 82695534, "reps": 4, "expanded": 84},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 4167, "sat_conflicts": 187, "unsat_conflicts": 3980, "fired": 6705, "online_orbit_fired": 8240, "fired_per_conflict": 1.609071, "online_ops": 358654, "amortized_ops": 82695534, "reps": 4, "expanded": 84}
+      ]
+    },
+    {
+      "p": 65537, "order_r": 65167, "b": 12, "fb_mode": "general_fb", "unordered_triples": 364,
+      "direct_first_hit_total_ops": 381368, "direct_full_enum_total_ops": 553280, "direct_cached_full_total_ops": 221520, "direct_ops_per_decomposing_target": 19068.4000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 198, "univ": 198, "spurious": 0, "fp_ops": 975681},
+      "macaulay_d3": {"emp": 901, "univ": 198, "spurious": 703, "fp_ops": 1110380344},
+      "unseparated_d3_sat_false_unsat": 18, "zb_target_shift_sat_false_unsat": 14,
+      "plain_cdcl": {"soundness": 40, "conflicts": 40379, "sat_conflicts": 5759, "unsat_conflicts": 34620, "leaf_evals": 40595, "online_ops": 5438887},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 41220, "fired": 6895, "fired_per_conflict": 0.167273, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 14544, "fired": 28224, "fired_per_conflict": 1.940594, "reps": 66, "expanded_clauses": 198},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 41125, "sat_conflicts": 6525, "unsat_conflicts": 34600, "fired": 976, "fired_per_conflict": 0.023733, "online_ops": 5530788, "amortized_ops": 6506468, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 41225, "sat_conflicts": 6525, "unsat_conflicts": 34700, "fired": 2560, "fired_per_conflict": 0.062098, "online_ops": 5685900, "amortized_ops": 6661580, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 41145, "sat_conflicts": 6525, "unsat_conflicts": 34620, "fired": 6888, "fired_per_conflict": 0.167408, "online_ops": 5947721, "amortized_ops": 6923401, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 41125, "sat_conflicts": 6525, "unsat_conflicts": 34600, "fired": 976, "fired_per_conflict": 0.023733, "online_ops": 5530788, "amortized_ops": 1115911108, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 41225, "sat_conflicts": 6525, "unsat_conflicts": 34700, "fired": 2560, "fired_per_conflict": 0.062098, "online_ops": 5685900, "amortized_ops": 1116066220, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 41145, "sat_conflicts": 6525, "unsat_conflicts": 34620, "fired": 6888, "fired_per_conflict": 0.167408, "online_ops": 5947721, "amortized_ops": 1116328041, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 14995, "sat_conflicts": 3955, "unsat_conflicts": 11040, "fired": 5747, "online_orbit_fired": 52895, "fired_per_conflict": 0.383261, "online_ops": 1900696, "amortized_ops": 2876376, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 15076, "sat_conflicts": 3876, "unsat_conflicts": 11200, "fired": 11369, "online_orbit_fired": 47264, "fired_per_conflict": 0.754112, "online_ops": 1967040, "amortized_ops": 2942720, "reps": 32, "expanded": 96},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 14364, "sat_conflicts": 3084, "unsat_conflicts": 11280, "fired": 25756, "online_orbit_fired": 33861, "fired_per_conflict": 1.793094, "online_ops": 1980722, "amortized_ops": 2956402, "reps": 64, "expanded": 192},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 14995, "sat_conflicts": 3955, "unsat_conflicts": 11040, "fired": 5747, "online_orbit_fired": 52895, "fired_per_conflict": 0.383261, "online_ops": 1900696, "amortized_ops": 1112281016, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 15076, "sat_conflicts": 3876, "unsat_conflicts": 11200, "fired": 11369, "online_orbit_fired": 47264, "fired_per_conflict": 0.754112, "online_ops": 1967040, "amortized_ops": 1112347360, "reps": 32, "expanded": 96},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 14364, "sat_conflicts": 3084, "unsat_conflicts": 11280, "fired": 25756, "online_orbit_fired": 33861, "fired_per_conflict": 1.793094, "online_ops": 1980722, "amortized_ops": 1112361042, "reps": 64, "expanded": 192}
+      ]
+    },
+    {
+      "p": 65537, "order_r": 65167, "b": 12, "fb_mode": "stride_fb", "unordered_triples": 364,
+      "direct_first_hit_total_ops": 299212, "direct_full_enum_total_ops": 553280, "direct_cached_full_total_ops": 221520, "direct_ops_per_decomposing_target": 14960.6000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 198, "univ": 198, "spurious": 0, "fp_ops": 975681},
+      "macaulay_d3": {"emp": 511, "univ": 198, "spurious": 313, "fp_ops": 914377805},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 6,
+      "plain_cdcl": {"soundness": 40, "conflicts": 34957, "sat_conflicts": 337, "unsat_conflicts": 34620, "leaf_evals": 35372, "online_ops": 5117129},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 35414, "fired": 22299, "fired_per_conflict": 0.629666, "expanded_clauses": 198},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 11801, "fired": 24900, "fired_per_conflict": 2.109991, "reps": 6, "expanded_clauses": 198},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 34938, "sat_conflicts": 338, "unsat_conflicts": 34600, "fired": 940, "fired_per_conflict": 0.026905, "online_ops": 5131594, "amortized_ops": 6107274, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 35038, "sat_conflicts": 338, "unsat_conflicts": 34700, "fired": 2440, "fired_per_conflict": 0.069639, "online_ops": 5278413, "amortized_ops": 6254093, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 34958, "sat_conflicts": 338, "unsat_conflicts": 34620, "fired": 6560, "fired_per_conflict": 0.187654, "online_ops": 5524063, "amortized_ops": 6499743, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 34938, "sat_conflicts": 338, "unsat_conflicts": 34600, "fired": 940, "fired_per_conflict": 0.026905, "online_ops": 5131594, "amortized_ops": 919509394, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 35038, "sat_conflicts": 338, "unsat_conflicts": 34700, "fired": 2440, "fired_per_conflict": 0.069639, "online_ops": 5278413, "amortized_ops": 919656213, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 34958, "sat_conflicts": 338, "unsat_conflicts": 34620, "fired": 6560, "fired_per_conflict": 0.187654, "online_ops": 5524063, "amortized_ops": 919901863, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 11801, "sat_conflicts": 341, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109991, "online_ops": 1711144, "amortized_ops": 2686824, "reps": 6, "expanded": 198},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 11801, "sat_conflicts": 341, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109991, "online_ops": 1711144, "amortized_ops": 2686824, "reps": 6, "expanded": 198},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 11801, "sat_conflicts": 341, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109991, "online_ops": 1711144, "amortized_ops": 2686824, "reps": 6, "expanded": 198},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 11801, "sat_conflicts": 341, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109991, "online_ops": 1711144, "amortized_ops": 916088944, "reps": 6, "expanded": 198},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 11801, "sat_conflicts": 341, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109991, "online_ops": 1711144, "amortized_ops": 916088944, "reps": 6, "expanded": 198},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 11801, "sat_conflicts": 341, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109991, "online_ops": 1711144, "amortized_ops": 916088944, "reps": 6, "expanded": 198}
+      ]
+    },
+    {
+      "p": 65537, "order_r": 65167, "b": 16, "fb_mode": "general_fb", "unordered_triples": 816,
+      "direct_first_hit_total_ops": 918156, "direct_full_enum_total_ops": 1240320, "direct_cached_full_total_ops": 470720, "direct_ops_per_decomposing_target": 45907.8000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 360, "univ": 360, "spurious": 0, "fp_ops": 2813313},
+      "macaulay_d3": {"emp": 1332, "univ": 360, "spurious": 972, "fp_ops": 6177097783},
+      "unseparated_d3_sat_false_unsat": 20, "zb_target_shift_sat_false_unsat": 18,
+      "plain_cdcl": {"soundness": 40, "conflicts": 98122, "sat_conflicts": 15982, "unsat_conflicts": 82140, "leaf_evals": 98182, "online_ops": 23338867},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 99189, "fired": 8127, "fired_per_conflict": 0.081934, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 33848, "fired": 80154, "fired_per_conflict": 2.368057, "reps": 120, "expanded_clauses": 360},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 99421, "sat_conflicts": 17281, "unsat_conflicts": 82140, "fired": 732, "fired_per_conflict": 0.007363, "online_ops": 23577340, "amortized_ops": 26390620, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 99359, "sat_conflicts": 17259, "unsat_conflicts": 82100, "fired": 5619, "fired_per_conflict": 0.056553, "online_ops": 23623167, "amortized_ops": 26436447, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 97437, "sat_conflicts": 15317, "unsat_conflicts": 82120, "fired": 11348, "fired_per_conflict": 0.116465, "online_ops": 21151169, "amortized_ops": 23964449, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 99421, "sat_conflicts": 17281, "unsat_conflicts": 82140, "fired": 732, "fired_per_conflict": 0.007363, "online_ops": 23577340, "amortized_ops": 6200675100, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 99359, "sat_conflicts": 17259, "unsat_conflicts": 82100, "fired": 5619, "fired_per_conflict": 0.056553, "online_ops": 23623167, "amortized_ops": 6200720927, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 97437, "sat_conflicts": 15317, "unsat_conflicts": 82120, "fired": 11348, "fired_per_conflict": 0.116465, "online_ops": 21151169, "amortized_ops": 6198248929, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 33806, "sat_conflicts": 8846, "unsat_conflicts": 24960, "fired": 8652, "online_orbit_fired": 159343, "fired_per_conflict": 0.255931, "online_ops": 6108135, "amortized_ops": 8921415, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 34233, "sat_conflicts": 8753, "unsat_conflicts": 25480, "fired": 16620, "online_orbit_fired": 153774, "fired_per_conflict": 0.485496, "online_ops": 6204816, "amortized_ops": 9018096, "reps": 32, "expanded": 96},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 33665, "sat_conflicts": 8525, "unsat_conflicts": 25140, "fired": 38072, "online_orbit_fired": 121433, "fired_per_conflict": 1.130907, "online_ops": 6644955, "amortized_ops": 9458235, "reps": 64, "expanded": 192},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 33806, "sat_conflicts": 8846, "unsat_conflicts": 24960, "fired": 8652, "online_orbit_fired": 159343, "fired_per_conflict": 0.255931, "online_ops": 6108135, "amortized_ops": 6183205895, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 34233, "sat_conflicts": 8753, "unsat_conflicts": 25480, "fired": 16620, "online_orbit_fired": 153774, "fired_per_conflict": 0.485496, "online_ops": 6204816, "amortized_ops": 6183302576, "reps": 32, "expanded": 96},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 33665, "sat_conflicts": 8525, "unsat_conflicts": 25140, "fired": 38072, "online_orbit_fired": 121433, "fired_per_conflict": 1.130907, "online_ops": 6644955, "amortized_ops": 6183742715, "reps": 64, "expanded": 192}
+      ]
+    },
+    {
+      "p": 65537, "order_r": 65167, "b": 16, "fb_mode": "stride_fb", "unordered_triples": 816,
+      "direct_first_hit_total_ops": 667850, "direct_full_enum_total_ops": 1240320, "direct_cached_full_total_ops": 470720, "direct_ops_per_decomposing_target": 33392.5000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 360, "univ": 360, "spurious": 0, "fp_ops": 2813313},
+      "macaulay_d3": {"emp": 1471, "univ": 360, "spurious": 1111, "fp_ops": 4817488500},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 5,
+      "plain_cdcl": {"soundness": 40, "conflicts": 83066, "sat_conflicts": 926, "unsat_conflicts": 82140, "leaf_evals": 83526, "online_ops": 21685906},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 83301, "fired": 64594, "fired_per_conflict": 0.775429, "expanded_clauses": 360},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 25825, "fired": 66808, "fired_per_conflict": 2.586951, "reps": 8, "expanded_clauses": 360},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 83438, "sat_conflicts": 1298, "unsat_conflicts": 82140, "fired": 684, "fired_per_conflict": 0.008198, "online_ops": 21751300, "amortized_ops": 24564580, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 83398, "sat_conflicts": 1298, "unsat_conflicts": 82100, "fired": 4927, "fired_per_conflict": 0.059078, "online_ops": 21792787, "amortized_ops": 24606067, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 83271, "sat_conflicts": 1151, "unsat_conflicts": 82120, "fired": 9431, "fired_per_conflict": 0.113257, "online_ops": 19922103, "amortized_ops": 22735383, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 83438, "sat_conflicts": 1298, "unsat_conflicts": 82140, "fired": 684, "fired_per_conflict": 0.008198, "online_ops": 21751300, "amortized_ops": 4839239780, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 83398, "sat_conflicts": 1298, "unsat_conflicts": 82100, "fired": 4927, "fired_per_conflict": 0.059078, "online_ops": 21792787, "amortized_ops": 4839281267, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 83271, "sat_conflicts": 1151, "unsat_conflicts": 82120, "fired": 9431, "fired_per_conflict": 0.113257, "online_ops": 19922103, "amortized_ops": 4837410583, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 25825, "sat_conflicts": 685, "unsat_conflicts": 25140, "fired": 66808, "online_orbit_fired": 76879, "fired_per_conflict": 2.586951, "online_ops": 5902498, "amortized_ops": 8715778, "reps": 8, "expanded": 360},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 25825, "sat_conflicts": 685, "unsat_conflicts": 25140, "fired": 66808, "online_orbit_fired": 76879, "fired_per_conflict": 2.586951, "online_ops": 5902498, "amortized_ops": 8715778, "reps": 8, "expanded": 360},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 25825, "sat_conflicts": 685, "unsat_conflicts": 25140, "fired": 66808, "online_orbit_fired": 76879, "fired_per_conflict": 2.586951, "online_ops": 5902498, "amortized_ops": 8715778, "reps": 8, "expanded": 360},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 25825, "sat_conflicts": 685, "unsat_conflicts": 25140, "fired": 66808, "online_orbit_fired": 76879, "fired_per_conflict": 2.586951, "online_ops": 5902498, "amortized_ops": 4823390978, "reps": 8, "expanded": 360},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 25825, "sat_conflicts": 685, "unsat_conflicts": 25140, "fired": 66808, "online_orbit_fired": 76879, "fired_per_conflict": 2.586951, "online_ops": 5902498, "amortized_ops": 4823390978, "reps": 8, "expanded": 360},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 25825, "sat_conflicts": 685, "unsat_conflicts": 25140, "fired": 66808, "online_orbit_fired": 76879, "fired_per_conflict": 2.586951, "online_ops": 5902498, "amortized_ops": 4823390978, "reps": 8, "expanded": 360}
+      ]
+    },
+    {
+      "p": 65537, "order_r": 65167, "b": 20, "fb_mode": "general_fb", "unordered_triples": 1540,
+      "direct_first_hit_total_ops": 1641638, "direct_full_enum_total_ops": 2340800, "direct_cached_full_total_ops": 858800, "direct_ops_per_decomposing_target": 82081.9000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 570, "univ": 570, "spurious": 0, "fp_ops": 6522033},
+      "macaulay_d3": {"emp": 1915, "univ": 570, "spurious": 1345, "fp_ops": 23423626577},
+      "unseparated_d3_sat_false_unsat": 20, "zb_target_shift_sat_false_unsat": 17,
+      "plain_cdcl": {"soundness": 40, "conflicts": 185998, "sat_conflicts": 25338, "unsat_conflicts": 160660, "leaf_evals": 185761, "online_ops": 55380220},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 178913, "fired": 12884, "fired_per_conflict": 0.072013, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 57995, "fired": 174131, "fired_per_conflict": 3.002517, "reps": 190, "expanded_clauses": 570},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 194185, "sat_conflicts": 33845, "unsat_conflicts": 160340, "fired": 640, "fired_per_conflict": 0.003296, "online_ops": 56906197, "amortized_ops": 63428197, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 197737, "sat_conflicts": 37437, "unsat_conflicts": 160300, "fired": 6021, "fired_per_conflict": 0.030450, "online_ops": 56311405, "amortized_ops": 62833405, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 195339, "sat_conflicts": 35079, "unsat_conflicts": 160260, "fired": 17680, "fired_per_conflict": 0.090509, "online_ops": 55982421, "amortized_ops": 62504421, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 194185, "sat_conflicts": 33845, "unsat_conflicts": 160340, "fired": 640, "fired_per_conflict": 0.003296, "online_ops": 56906197, "amortized_ops": 23480532757, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 197737, "sat_conflicts": 37437, "unsat_conflicts": 160300, "fired": 6021, "fired_per_conflict": 0.030450, "online_ops": 56311405, "amortized_ops": 23479937965, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 195339, "sat_conflicts": 35079, "unsat_conflicts": 160260, "fired": 17680, "fired_per_conflict": 0.090509, "online_ops": 55982421, "amortized_ops": 23479608981, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 59969, "sat_conflicts": 12029, "unsat_conflicts": 47940, "fired": 10875, "online_orbit_fired": 362425, "fired_per_conflict": 0.181344, "online_ops": 15580114, "amortized_ops": 22102114, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 61996, "sat_conflicts": 13576, "unsat_conflicts": 48420, "fired": 21965, "online_orbit_fired": 372843, "fired_per_conflict": 0.354297, "online_ops": 15192650, "amortized_ops": 21714650, "reps": 32, "expanded": 96},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 56764, "sat_conflicts": 11384, "unsat_conflicts": 45380, "fired": 35287, "online_orbit_fired": 259942, "fired_per_conflict": 0.621644, "online_ops": 15238134, "amortized_ops": 21760134, "reps": 64, "expanded": 192},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 59969, "sat_conflicts": 12029, "unsat_conflicts": 47940, "fired": 10875, "online_orbit_fired": 362425, "fired_per_conflict": 0.181344, "online_ops": 15580114, "amortized_ops": 23439206674, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 61996, "sat_conflicts": 13576, "unsat_conflicts": 48420, "fired": 21965, "online_orbit_fired": 372843, "fired_per_conflict": 0.354297, "online_ops": 15192650, "amortized_ops": 23438819210, "reps": 32, "expanded": 96},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 56764, "sat_conflicts": 11384, "unsat_conflicts": 45380, "fired": 35287, "online_orbit_fired": 259942, "fired_per_conflict": 0.621644, "online_ops": 15238134, "amortized_ops": 23438864694, "reps": 64, "expanded": 192}
+      ]
+    },
+    {
+      "p": 65537, "order_r": 65167, "b": 20, "fb_mode": "stride_fb", "unordered_triples": 1540,
+      "direct_first_hit_total_ops": 1243854, "direct_full_enum_total_ops": 2340800, "direct_cached_full_total_ops": 858800, "direct_ops_per_decomposing_target": 62192.7000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 570, "univ": 570, "spurious": 0, "fp_ops": 6522033},
+      "macaulay_d3": {"emp": 3936, "univ": 570, "spurious": 3366, "fp_ops": 19053849705},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 9,
+      "plain_cdcl": {"soundness": 40, "conflicts": 162093, "sat_conflicts": 1433, "unsat_conflicts": 160660, "leaf_evals": 162261, "online_ops": 52820839},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 162439, "fired": 132590, "fired_per_conflict": 0.816245, "expanded_clauses": 570},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 47480, "fired": 149716, "fired_per_conflict": 3.153243, "reps": 10, "expanded_clauses": 570},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 161966, "sat_conflicts": 1626, "unsat_conflicts": 160340, "fired": 640, "fired_per_conflict": 0.003951, "online_ops": 52670728, "amortized_ops": 59192728, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 161926, "sat_conflicts": 1626, "unsat_conflicts": 160300, "fired": 4983, "fired_per_conflict": 0.030773, "online_ops": 51629733, "amortized_ops": 58151733, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 161886, "sat_conflicts": 1626, "unsat_conflicts": 160260, "fired": 14502, "fired_per_conflict": 0.089582, "online_ops": 51885501, "amortized_ops": 58407501, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 161966, "sat_conflicts": 1626, "unsat_conflicts": 160340, "fired": 640, "fired_per_conflict": 0.003951, "online_ops": 52670728, "amortized_ops": 19106520408, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 161926, "sat_conflicts": 1626, "unsat_conflicts": 160300, "fired": 4983, "fired_per_conflict": 0.030773, "online_ops": 51629733, "amortized_ops": 19105479413, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 161886, "sat_conflicts": 1626, "unsat_conflicts": 160260, "fired": 14502, "fired_per_conflict": 0.089582, "online_ops": 51885501, "amortized_ops": 19105735181, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 47480, "sat_conflicts": 1280, "unsat_conflicts": 46200, "fired": 149716, "online_orbit_fired": 161483, "fired_per_conflict": 3.153243, "online_ops": 14943758, "amortized_ops": 21465758, "reps": 10, "expanded": 570},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 47480, "sat_conflicts": 1280, "unsat_conflicts": 46200, "fired": 149716, "online_orbit_fired": 161483, "fired_per_conflict": 3.153243, "online_ops": 14943758, "amortized_ops": 21465758, "reps": 10, "expanded": 570},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 47480, "sat_conflicts": 1280, "unsat_conflicts": 46200, "fired": 149716, "online_orbit_fired": 161483, "fired_per_conflict": 3.153243, "online_ops": 14943758, "amortized_ops": 21465758, "reps": 10, "expanded": 570},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 47480, "sat_conflicts": 1280, "unsat_conflicts": 46200, "fired": 149716, "online_orbit_fired": 161483, "fired_per_conflict": 3.153243, "online_ops": 14943758, "amortized_ops": 19068793438, "reps": 10, "expanded": 570},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 47480, "sat_conflicts": 1280, "unsat_conflicts": 46200, "fired": 149716, "online_orbit_fired": 161483, "fired_per_conflict": 3.153243, "online_ops": 14943758, "amortized_ops": 19068793438, "reps": 10, "expanded": 570},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 47480, "sat_conflicts": 1280, "unsat_conflicts": 46200, "fired": 149716, "online_orbit_fired": 161483, "fired_per_conflict": 3.153243, "online_ops": 14943758, "amortized_ops": 19068793438, "reps": 10, "expanded": 570}
+      ]
+    },
+    {
+      "p": 131101, "order_r": 131113, "b": 8, "fb_mode": "general_fb", "unordered_triples": 120,
+      "direct_first_hit_total_ops": 135926, "direct_full_enum_total_ops": 182400, "direct_cached_full_total_ops": 80480, "direct_ops_per_decomposing_target": 6796.3000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 84, "univ": 84, "spurious": 0, "fp_ops": 235569},
+      "macaulay_d3": {"emp": 337, "univ": 84, "spurious": 253, "fp_ops": 99300906},
+      "unseparated_d3_sat_false_unsat": 16, "zb_target_shift_sat_false_unsat": 15,
+      "plain_cdcl": {"soundness": 40, "conflicts": 13056, "sat_conflicts": 2836, "unsat_conflicts": 10220, "leaf_evals": 13203, "online_ops": 1189765},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 12817, "fired": 5120, "fired_per_conflict": 0.399469, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 5445, "fired": 7590, "fired_per_conflict": 1.393939, "reps": 28, "expanded_clauses": 84},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 12933, "sat_conflicts": 2713, "unsat_conflicts": 10220, "fired": 1783, "fired_per_conflict": 0.137864, "online_ops": 1196738, "amortized_ops": 1432298, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 12170, "sat_conflicts": 1950, "unsat_conflicts": 10220, "fired": 3561, "fired_per_conflict": 0.292605, "online_ops": 1154893, "amortized_ops": 1390453, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 12817, "sat_conflicts": 2597, "unsat_conflicts": 10220, "fired": 7348, "fired_per_conflict": 0.573301, "online_ops": 1312963, "amortized_ops": 1548523, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 12933, "sat_conflicts": 2713, "unsat_conflicts": 10220, "fired": 1783, "fired_per_conflict": 0.137864, "online_ops": 1196738, "amortized_ops": 100497618, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 12170, "sat_conflicts": 1950, "unsat_conflicts": 10220, "fired": 3561, "fired_per_conflict": 0.292605, "online_ops": 1154893, "amortized_ops": 100455773, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 12817, "sat_conflicts": 2597, "unsat_conflicts": 10220, "fired": 7348, "fired_per_conflict": 0.573301, "online_ops": 1312963, "amortized_ops": 100613843, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 5445, "sat_conflicts": 1465, "unsat_conflicts": 3980, "fired": 4499, "online_orbit_fired": 11590, "fired_per_conflict": 0.826263, "online_ops": 431840, "amortized_ops": 667400, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 5445, "sat_conflicts": 1465, "unsat_conflicts": 3980, "fired": 7590, "online_orbit_fired": 9673, "fired_per_conflict": 1.393939, "online_ops": 456143, "amortized_ops": 691703, "reps": 28, "expanded": 84},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 5445, "sat_conflicts": 1465, "unsat_conflicts": 3980, "fired": 7590, "online_orbit_fired": 9673, "fired_per_conflict": 1.393939, "online_ops": 456143, "amortized_ops": 691703, "reps": 28, "expanded": 84},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 5445, "sat_conflicts": 1465, "unsat_conflicts": 3980, "fired": 4499, "online_orbit_fired": 11590, "fired_per_conflict": 0.826263, "online_ops": 431840, "amortized_ops": 99732720, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 5445, "sat_conflicts": 1465, "unsat_conflicts": 3980, "fired": 7590, "online_orbit_fired": 9673, "fired_per_conflict": 1.393939, "online_ops": 456143, "amortized_ops": 99757023, "reps": 28, "expanded": 84},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 5445, "sat_conflicts": 1465, "unsat_conflicts": 3980, "fired": 7590, "online_orbit_fired": 9673, "fired_per_conflict": 1.393939, "online_ops": 456143, "amortized_ops": 99757023, "reps": 28, "expanded": 84}
+      ]
+    },
+    {
+      "p": 131101, "order_r": 131113, "b": 8, "fb_mode": "stride_fb", "unordered_triples": 120,
+      "direct_first_hit_total_ops": 114874, "direct_full_enum_total_ops": 182400, "direct_cached_full_total_ops": 80480, "direct_ops_per_decomposing_target": 5743.7000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 84, "univ": 84, "spurious": 0, "fp_ops": 235569},
+      "macaulay_d3": {"emp": 94, "univ": 84, "spurious": 10, "fp_ops": 83961504},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 8,
+      "plain_cdcl": {"soundness": 40, "conflicts": 10959, "sat_conflicts": 739, "unsat_conflicts": 10220, "leaf_evals": 11260, "online_ops": 1052093},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 11460, "fired": 7644, "fired_per_conflict": 0.667016, "expanded_clauses": 84},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 4554, "fired": 6935, "fired_per_conflict": 1.522837, "reps": 4, "expanded_clauses": 84},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 11078, "sat_conflicts": 858, "unsat_conflicts": 10220, "fired": 1596, "fired_per_conflict": 0.144069, "online_ops": 1078655, "amortized_ops": 1314215, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 10887, "sat_conflicts": 667, "unsat_conflicts": 10220, "fired": 3342, "fired_per_conflict": 0.306972, "online_ops": 1083030, "amortized_ops": 1318590, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 11460, "sat_conflicts": 1240, "unsat_conflicts": 10220, "fired": 6702, "fired_per_conflict": 0.584817, "online_ops": 1214282, "amortized_ops": 1449842, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 11078, "sat_conflicts": 858, "unsat_conflicts": 10220, "fired": 1596, "fired_per_conflict": 0.144069, "online_ops": 1078655, "amortized_ops": 85040135, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 10887, "sat_conflicts": 667, "unsat_conflicts": 10220, "fired": 3342, "fired_per_conflict": 0.306972, "online_ops": 1083030, "amortized_ops": 85044510, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 11460, "sat_conflicts": 1240, "unsat_conflicts": 10220, "fired": 6702, "fired_per_conflict": 0.584817, "online_ops": 1214282, "amortized_ops": 85175762, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 4554, "sat_conflicts": 574, "unsat_conflicts": 3980, "fired": 6935, "online_orbit_fired": 8630, "fired_per_conflict": 1.522837, "online_ops": 386959, "amortized_ops": 622519, "reps": 4, "expanded": 84},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 4554, "sat_conflicts": 574, "unsat_conflicts": 3980, "fired": 6935, "online_orbit_fired": 8630, "fired_per_conflict": 1.522837, "online_ops": 386959, "amortized_ops": 622519, "reps": 4, "expanded": 84},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 4554, "sat_conflicts": 574, "unsat_conflicts": 3980, "fired": 6935, "online_orbit_fired": 8630, "fired_per_conflict": 1.522837, "online_ops": 386959, "amortized_ops": 622519, "reps": 4, "expanded": 84},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 4554, "sat_conflicts": 574, "unsat_conflicts": 3980, "fired": 6935, "online_orbit_fired": 8630, "fired_per_conflict": 1.522837, "online_ops": 386959, "amortized_ops": 84348439, "reps": 4, "expanded": 84},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 4554, "sat_conflicts": 574, "unsat_conflicts": 3980, "fired": 6935, "online_orbit_fired": 8630, "fired_per_conflict": 1.522837, "online_ops": 386959, "amortized_ops": 84348439, "reps": 4, "expanded": 84},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 4554, "sat_conflicts": 574, "unsat_conflicts": 3980, "fired": 6935, "online_orbit_fired": 8630, "fired_per_conflict": 1.522837, "online_ops": 386959, "amortized_ops": 84348439, "reps": 4, "expanded": 84}
+      ]
+    },
+    {
+      "p": 131101, "order_r": 131113, "b": 12, "fb_mode": "general_fb", "unordered_triples": 364,
+      "direct_first_hit_total_ops": 398316, "direct_full_enum_total_ops": 553280, "direct_cached_full_total_ops": 221520, "direct_ops_per_decomposing_target": 19915.8000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 198, "univ": 198, "spurious": 0, "fp_ops": 975681},
+      "macaulay_d3": {"emp": 807, "univ": 198, "spurious": 609, "fp_ops": 1111656959},
+      "unseparated_d3_sat_false_unsat": 19, "zb_target_shift_sat_false_unsat": 18,
+      "plain_cdcl": {"soundness": 40, "conflicts": 42848, "sat_conflicts": 8228, "unsat_conflicts": 34620, "leaf_evals": 43041, "online_ops": 5655142},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 41077, "fired": 6818, "fired_per_conflict": 0.165981, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 14869, "fired": 28508, "fired_per_conflict": 1.917278, "reps": 66, "expanded_clauses": 198},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 40983, "sat_conflicts": 6383, "unsat_conflicts": 34600, "fired": 957, "fired_per_conflict": 0.023351, "online_ops": 5496111, "amortized_ops": 6471791, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 41083, "sat_conflicts": 6383, "unsat_conflicts": 34700, "fired": 2511, "fired_per_conflict": 0.061120, "online_ops": 5649452, "amortized_ops": 6625132, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 41003, "sat_conflicts": 6383, "unsat_conflicts": 34620, "fired": 6786, "fired_per_conflict": 0.165500, "online_ops": 5909640, "amortized_ops": 6885320, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 40983, "sat_conflicts": 6383, "unsat_conflicts": 34600, "fired": 957, "fired_per_conflict": 0.023351, "online_ops": 5496111, "amortized_ops": 1117153031, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 41083, "sat_conflicts": 6383, "unsat_conflicts": 34700, "fired": 2511, "fired_per_conflict": 0.061120, "online_ops": 5649452, "amortized_ops": 1117306372, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 41003, "sat_conflicts": 6383, "unsat_conflicts": 34620, "fired": 6786, "fired_per_conflict": 0.165500, "online_ops": 5909640, "amortized_ops": 1117566560, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 14223, "sat_conflicts": 3183, "unsat_conflicts": 11040, "fired": 5439, "online_orbit_fired": 49351, "fired_per_conflict": 0.382409, "online_ops": 1768850, "amortized_ops": 2744530, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 14302, "sat_conflicts": 3102, "unsat_conflicts": 11200, "fired": 10764, "online_orbit_fired": 44127, "fired_per_conflict": 0.752622, "online_ops": 1831409, "amortized_ops": 2807089, "reps": 32, "expanded": 96},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 14689, "sat_conflicts": 3409, "unsat_conflicts": 11280, "fired": 26041, "online_orbit_fired": 34087, "fired_per_conflict": 1.772823, "online_ops": 2012900, "amortized_ops": 2988580, "reps": 64, "expanded": 192},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 14223, "sat_conflicts": 3183, "unsat_conflicts": 11040, "fired": 5439, "online_orbit_fired": 49351, "fired_per_conflict": 0.382409, "online_ops": 1768850, "amortized_ops": 1113425770, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 14302, "sat_conflicts": 3102, "unsat_conflicts": 11200, "fired": 10764, "online_orbit_fired": 44127, "fired_per_conflict": 0.752622, "online_ops": 1831409, "amortized_ops": 1113488329, "reps": 32, "expanded": 96},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 14689, "sat_conflicts": 3409, "unsat_conflicts": 11280, "fired": 26041, "online_orbit_fired": 34087, "fired_per_conflict": 1.772823, "online_ops": 2012900, "amortized_ops": 1113669820, "reps": 64, "expanded": 192}
+      ]
+    },
+    {
+      "p": 131101, "order_r": 131113, "b": 12, "fb_mode": "stride_fb", "unordered_triples": 364,
+      "direct_first_hit_total_ops": 299934, "direct_full_enum_total_ops": 553280, "direct_cached_full_total_ops": 221520, "direct_ops_per_decomposing_target": 14996.7000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 198, "univ": 198, "spurious": 0, "fp_ops": 975681},
+      "macaulay_d3": {"emp": 616, "univ": 198, "spurious": 418, "fp_ops": 854530806},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 6,
+      "plain_cdcl": {"soundness": 40, "conflicts": 35058, "sat_conflicts": 438, "unsat_conflicts": 34620, "leaf_evals": 35490, "online_ops": 5123623},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 35410, "fired": 22299, "fired_per_conflict": 0.629737, "expanded_clauses": 198},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 11806, "fired": 24900, "fired_per_conflict": 2.109097, "reps": 6, "expanded_clauses": 198},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 35026, "sat_conflicts": 426, "unsat_conflicts": 34600, "fired": 940, "fired_per_conflict": 0.026837, "online_ops": 5137617, "amortized_ops": 6113297, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 35126, "sat_conflicts": 426, "unsat_conflicts": 34700, "fired": 2441, "fired_per_conflict": 0.069493, "online_ops": 5284573, "amortized_ops": 6260253, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 35046, "sat_conflicts": 426, "unsat_conflicts": 34620, "fired": 6566, "fired_per_conflict": 0.187354, "online_ops": 5530463, "amortized_ops": 6506143, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 35026, "sat_conflicts": 426, "unsat_conflicts": 34600, "fired": 940, "fired_per_conflict": 0.026837, "online_ops": 5137617, "amortized_ops": 859668417, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 35126, "sat_conflicts": 426, "unsat_conflicts": 34700, "fired": 2441, "fired_per_conflict": 0.069493, "online_ops": 5284573, "amortized_ops": 859815373, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 35046, "sat_conflicts": 426, "unsat_conflicts": 34620, "fired": 6566, "fired_per_conflict": 0.187354, "online_ops": 5530463, "amortized_ops": 860061263, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 11806, "sat_conflicts": 346, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109097, "online_ops": 1711385, "amortized_ops": 2687065, "reps": 6, "expanded": 198},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 11806, "sat_conflicts": 346, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109097, "online_ops": 1711385, "amortized_ops": 2687065, "reps": 6, "expanded": 198},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 11806, "sat_conflicts": 346, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109097, "online_ops": 1711385, "amortized_ops": 2687065, "reps": 6, "expanded": 198},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 11806, "sat_conflicts": 346, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109097, "online_ops": 1711385, "amortized_ops": 856242185, "reps": 6, "expanded": 198},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 11806, "sat_conflicts": 346, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109097, "online_ops": 1711385, "amortized_ops": 856242185, "reps": 6, "expanded": 198},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 11806, "sat_conflicts": 346, "unsat_conflicts": 11460, "fired": 24900, "online_orbit_fired": 30352, "fired_per_conflict": 2.109097, "online_ops": 1711385, "amortized_ops": 856242185, "reps": 6, "expanded": 198}
+      ]
+    },
+    {
+      "p": 131101, "order_r": 131113, "b": 16, "fb_mode": "general_fb", "unordered_triples": 816,
+      "direct_first_hit_total_ops": 992940, "direct_full_enum_total_ops": 1240320, "direct_cached_full_total_ops": 470720, "direct_ops_per_decomposing_target": 49647.0000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 360, "univ": 360, "spurious": 0, "fp_ops": 2813313},
+      "macaulay_d3": {"emp": 1878, "univ": 360, "spurious": 1518, "fp_ops": 6181854494},
+      "unseparated_d3_sat_false_unsat": 20, "zb_target_shift_sat_false_unsat": 19,
+      "plain_cdcl": {"soundness": 40, "conflicts": 101634, "sat_conflicts": 19494, "unsat_conflicts": 82140, "leaf_evals": 101579, "online_ops": 23698387},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 94886, "fired": 7915, "fired_per_conflict": 0.083416, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 34509, "fired": 80500, "fired_per_conflict": 2.332725, "reps": 120, "expanded_clauses": 360},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 103930, "sat_conflicts": 21790, "unsat_conflicts": 82140, "fired": 742, "fired_per_conflict": 0.007139, "online_ops": 24236555, "amortized_ops": 27049835, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 103954, "sat_conflicts": 21854, "unsat_conflicts": 82100, "fired": 5917, "fired_per_conflict": 0.056919, "online_ops": 24324499, "amortized_ops": 27137779, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 105137, "sat_conflicts": 23017, "unsat_conflicts": 82120, "fired": 12136, "fired_per_conflict": 0.115430, "online_ops": 22139642, "amortized_ops": 24952922, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 103930, "sat_conflicts": 21790, "unsat_conflicts": 82140, "fired": 742, "fired_per_conflict": 0.007139, "online_ops": 24236555, "amortized_ops": 6206091035, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 103954, "sat_conflicts": 21854, "unsat_conflicts": 82100, "fired": 5917, "fired_per_conflict": 0.056919, "online_ops": 24324499, "amortized_ops": 6206178979, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 105137, "sat_conflicts": 23017, "unsat_conflicts": 82120, "fired": 12136, "fired_per_conflict": 0.115430, "online_ops": 22139642, "amortized_ops": 6203994122, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 34351, "sat_conflicts": 9391, "unsat_conflicts": 24960, "fired": 8650, "online_orbit_fired": 160018, "fired_per_conflict": 0.251812, "online_ops": 6120443, "amortized_ops": 8933723, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 34872, "sat_conflicts": 9392, "unsat_conflicts": 25480, "fired": 16748, "online_orbit_fired": 155182, "fired_per_conflict": 0.480271, "online_ops": 6250036, "amortized_ops": 9063316, "reps": 32, "expanded": 96},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 34752, "sat_conflicts": 9612, "unsat_conflicts": 25140, "fired": 38470, "online_orbit_fired": 124297, "fired_per_conflict": 1.106987, "online_ops": 6835025, "amortized_ops": 9648305, "reps": 64, "expanded": 192},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 34351, "sat_conflicts": 9391, "unsat_conflicts": 24960, "fired": 8650, "online_orbit_fired": 160018, "fired_per_conflict": 0.251812, "online_ops": 6120443, "amortized_ops": 6187974923, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 34872, "sat_conflicts": 9392, "unsat_conflicts": 25480, "fired": 16748, "online_orbit_fired": 155182, "fired_per_conflict": 0.480271, "online_ops": 6250036, "amortized_ops": 6188104516, "reps": 32, "expanded": 96},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 34752, "sat_conflicts": 9612, "unsat_conflicts": 25140, "fired": 38470, "online_orbit_fired": 124297, "fired_per_conflict": 1.106987, "online_ops": 6835025, "amortized_ops": 6188689505, "reps": 64, "expanded": 192}
+      ]
+    },
+    {
+      "p": 131101, "order_r": 131113, "b": 16, "fb_mode": "stride_fb", "unordered_triples": 816,
+      "direct_first_hit_total_ops": 755554, "direct_full_enum_total_ops": 1240320, "direct_cached_full_total_ops": 470720, "direct_ops_per_decomposing_target": 37777.7000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 360, "univ": 360, "spurious": 0, "fp_ops": 2813313},
+      "macaulay_d3": {"emp": 1266, "univ": 360, "spurious": 906, "fp_ops": 4438157450},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 9,
+      "plain_cdcl": {"soundness": 40, "conflicts": 85168, "sat_conflicts": 3028, "unsat_conflicts": 82140, "leaf_evals": 85564, "online_ops": 21807878},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 84357, "fired": 64818, "fired_per_conflict": 0.768377, "expanded_clauses": 360},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 26955, "fired": 68721, "fired_per_conflict": 2.549471, "reps": 8, "expanded_clauses": 360},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 86949, "sat_conflicts": 4809, "unsat_conflicts": 82140, "fired": 704, "fired_per_conflict": 0.008097, "online_ops": 22002731, "amortized_ops": 24816011, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 86909, "sat_conflicts": 4809, "unsat_conflicts": 82100, "fired": 5046, "fired_per_conflict": 0.058061, "online_ops": 22047400, "amortized_ops": 24860680, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 87365, "sat_conflicts": 5245, "unsat_conflicts": 82120, "fired": 10144, "fired_per_conflict": 0.116111, "online_ops": 20257031, "amortized_ops": 23070311, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 86949, "sat_conflicts": 4809, "unsat_conflicts": 82140, "fired": 704, "fired_per_conflict": 0.008097, "online_ops": 22002731, "amortized_ops": 4460160171, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 86909, "sat_conflicts": 4809, "unsat_conflicts": 82100, "fired": 5046, "fired_per_conflict": 0.058061, "online_ops": 22047400, "amortized_ops": 4460204840, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 87365, "sat_conflicts": 5245, "unsat_conflicts": 82120, "fired": 10144, "fired_per_conflict": 0.116111, "online_ops": 20257031, "amortized_ops": 4458414471, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 26955, "sat_conflicts": 1815, "unsat_conflicts": 25140, "fired": 68721, "online_orbit_fired": 78310, "fired_per_conflict": 2.549471, "online_ops": 6014730, "amortized_ops": 8828010, "reps": 8, "expanded": 360},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 26955, "sat_conflicts": 1815, "unsat_conflicts": 25140, "fired": 68721, "online_orbit_fired": 78310, "fired_per_conflict": 2.549471, "online_ops": 6014730, "amortized_ops": 8828010, "reps": 8, "expanded": 360},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 26955, "sat_conflicts": 1815, "unsat_conflicts": 25140, "fired": 68721, "online_orbit_fired": 78310, "fired_per_conflict": 2.549471, "online_ops": 6014730, "amortized_ops": 8828010, "reps": 8, "expanded": 360},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 26955, "sat_conflicts": 1815, "unsat_conflicts": 25140, "fired": 68721, "online_orbit_fired": 78310, "fired_per_conflict": 2.549471, "online_ops": 6014730, "amortized_ops": 4444172170, "reps": 8, "expanded": 360},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 26955, "sat_conflicts": 1815, "unsat_conflicts": 25140, "fired": 68721, "online_orbit_fired": 78310, "fired_per_conflict": 2.549471, "online_ops": 6014730, "amortized_ops": 4444172170, "reps": 8, "expanded": 360},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 26955, "sat_conflicts": 1815, "unsat_conflicts": 25140, "fired": 68721, "online_orbit_fired": 78310, "fired_per_conflict": 2.549471, "online_ops": 6014730, "amortized_ops": 4444172170, "reps": 8, "expanded": 360}
+      ]
+    },
+    {
+      "p": 131101, "order_r": 131113, "b": 20, "fb_mode": "general_fb", "unordered_triples": 1540,
+      "direct_first_hit_total_ops": 1735840, "direct_full_enum_total_ops": 2340800, "direct_cached_full_total_ops": 858800, "direct_ops_per_decomposing_target": 86792.0000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 570, "univ": 570, "spurious": 0, "fp_ops": 6522033},
+      "macaulay_d3": {"emp": 1996, "univ": 570, "spurious": 1426, "fp_ops": 23426768190},
+      "unseparated_d3_sat_false_unsat": 19, "zb_target_shift_sat_false_unsat": 19,
+      "plain_cdcl": {"soundness": 40, "conflicts": 198445, "sat_conflicts": 37785, "unsat_conflicts": 160660, "leaf_evals": 198147, "online_ops": 57856937},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 192147, "fired": 13728, "fired_per_conflict": 0.071445, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 62208, "fired": 184256, "fired_per_conflict": 2.961934, "reps": 190, "expanded_clauses": 570},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 205487, "sat_conflicts": 45147, "unsat_conflicts": 160340, "fired": 640, "fired_per_conflict": 0.003115, "online_ops": 59331298, "amortized_ops": 65853298, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 192075, "sat_conflicts": 31775, "unsat_conflicts": 160300, "fired": 5826, "fired_per_conflict": 0.030332, "online_ops": 54803741, "amortized_ops": 61325741, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 192033, "sat_conflicts": 31773, "unsat_conflicts": 160260, "fired": 17286, "fired_per_conflict": 0.090016, "online_ops": 55102163, "amortized_ops": 61624163, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 205487, "sat_conflicts": 45147, "unsat_conflicts": 160340, "fired": 640, "fired_per_conflict": 0.003115, "online_ops": 59331298, "amortized_ops": 23486099458, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 192075, "sat_conflicts": 31775, "unsat_conflicts": 160300, "fired": 5826, "fired_per_conflict": 0.030332, "online_ops": 54803741, "amortized_ops": 23481571901, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 192033, "sat_conflicts": 31773, "unsat_conflicts": 160260, "fired": 17286, "fired_per_conflict": 0.090016, "online_ops": 55102163, "amortized_ops": 23481870323, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 67452, "sat_conflicts": 19512, "unsat_conflicts": 47940, "fired": 11854, "online_orbit_fired": 400512, "fired_per_conflict": 0.175740, "online_ops": 17059440, "amortized_ops": 23581440, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 66260, "sat_conflicts": 17840, "unsat_conflicts": 48420, "fired": 22956, "online_orbit_fired": 389794, "fired_per_conflict": 0.346453, "online_ops": 15865158, "amortized_ops": 22387158, "reps": 32, "expanded": 96},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 61000, "sat_conflicts": 15620, "unsat_conflicts": 45380, "fired": 37019, "online_orbit_fired": 269003, "fired_per_conflict": 0.606869, "online_ops": 15926215, "amortized_ops": 22448215, "reps": 64, "expanded": 192},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 67452, "sat_conflicts": 19512, "unsat_conflicts": 47940, "fired": 11854, "online_orbit_fired": 400512, "fired_per_conflict": 0.175740, "online_ops": 17059440, "amortized_ops": 23443827600, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 66260, "sat_conflicts": 17840, "unsat_conflicts": 48420, "fired": 22956, "online_orbit_fired": 389794, "fired_per_conflict": 0.346453, "online_ops": 15865158, "amortized_ops": 23442633318, "reps": 32, "expanded": 96},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 61000, "sat_conflicts": 15620, "unsat_conflicts": 45380, "fired": 37019, "online_orbit_fired": 269003, "fired_per_conflict": 0.606869, "online_ops": 15926215, "amortized_ops": 23442694375, "reps": 64, "expanded": 192}
+      ]
+    },
+    {
+      "p": 131101, "order_r": 131113, "b": 20, "fb_mode": "stride_fb", "unordered_triples": 1540,
+      "direct_first_hit_total_ops": 1241688, "direct_full_enum_total_ops": 2340800, "direct_cached_full_total_ops": 858800, "direct_ops_per_decomposing_target": 62084.4000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 570, "univ": 570, "spurious": 0, "fp_ops": 6522033},
+      "macaulay_d3": {"emp": 3598, "univ": 570, "spurious": 3028, "fp_ops": 16629292378},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 6,
+      "plain_cdcl": {"soundness": 40, "conflicts": 162074, "sat_conflicts": 1414, "unsat_conflicts": 160660, "leaf_evals": 162261, "online_ops": 52820820},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 162383, "fired": 132590, "fired_per_conflict": 0.816526, "expanded_clauses": 570},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 47505, "fired": 149737, "fired_per_conflict": 3.152026, "reps": 10, "expanded_clauses": 570},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 161947, "sat_conflicts": 1607, "unsat_conflicts": 160340, "fired": 640, "fired_per_conflict": 0.003952, "online_ops": 52670709, "amortized_ops": 59192709, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 161907, "sat_conflicts": 1607, "unsat_conflicts": 160300, "fired": 4983, "fired_per_conflict": 0.030777, "online_ops": 51629714, "amortized_ops": 58151714, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 161867, "sat_conflicts": 1607, "unsat_conflicts": 160260, "fired": 14502, "fired_per_conflict": 0.089592, "online_ops": 51885482, "amortized_ops": 58407482, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 161947, "sat_conflicts": 1607, "unsat_conflicts": 160340, "fired": 640, "fired_per_conflict": 0.003952, "online_ops": 52670709, "amortized_ops": 16681963069, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 161907, "sat_conflicts": 1607, "unsat_conflicts": 160300, "fired": 4983, "fired_per_conflict": 0.030777, "online_ops": 51629714, "amortized_ops": 16680922074, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 161867, "sat_conflicts": 1607, "unsat_conflicts": 160260, "fired": 14502, "fired_per_conflict": 0.089592, "online_ops": 51885482, "amortized_ops": 16681177842, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 47505, "sat_conflicts": 1305, "unsat_conflicts": 46200, "fired": 149737, "online_orbit_fired": 161498, "fired_per_conflict": 3.152026, "online_ops": 14945395, "amortized_ops": 21467395, "reps": 10, "expanded": 570},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 47505, "sat_conflicts": 1305, "unsat_conflicts": 46200, "fired": 149737, "online_orbit_fired": 161498, "fired_per_conflict": 3.152026, "online_ops": 14945395, "amortized_ops": 21467395, "reps": 10, "expanded": 570},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 47505, "sat_conflicts": 1305, "unsat_conflicts": 46200, "fired": 149737, "online_orbit_fired": 161498, "fired_per_conflict": 3.152026, "online_ops": 14945395, "amortized_ops": 21467395, "reps": 10, "expanded": 570},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 47505, "sat_conflicts": 1305, "unsat_conflicts": 46200, "fired": 149737, "online_orbit_fired": 161498, "fired_per_conflict": 3.152026, "online_ops": 14945395, "amortized_ops": 16644237755, "reps": 10, "expanded": 570},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 47505, "sat_conflicts": 1305, "unsat_conflicts": 46200, "fired": 149737, "online_orbit_fired": 161498, "fired_per_conflict": 3.152026, "online_ops": 14945395, "amortized_ops": 16644237755, "reps": 10, "expanded": 570},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 47505, "sat_conflicts": 1305, "unsat_conflicts": 46200, "fired": 149737, "online_orbit_fired": 161498, "fired_per_conflict": 3.152026, "online_ops": 14945395, "amortized_ops": 16644237755, "reps": 10, "expanded": 570}
+      ]
+    },
+    {
+      "p": 262147, "order_r": 262111, "b": 8, "fb_mode": "general_fb", "unordered_triples": 120,
+      "direct_first_hit_total_ops": 114570, "direct_full_enum_total_ops": 182400, "direct_cached_full_total_ops": 80480, "direct_ops_per_decomposing_target": 5728.5000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 84, "univ": 84, "spurious": 0, "fp_ops": 235569},
+      "macaulay_d3": {"emp": 333, "univ": 84, "spurious": 249, "fp_ops": 99176007},
+      "unseparated_d3_sat_false_unsat": 12, "zb_target_shift_sat_false_unsat": 11,
+      "plain_cdcl": {"soundness": 40, "conflicts": 12232, "sat_conflicts": 2012, "unsat_conflicts": 10220, "leaf_evals": 12458, "online_ops": 1141016},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 12091, "fired": 4893, "fired_per_conflict": 0.404681, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 4792, "fired": 7054, "fired_per_conflict": 1.472037, "reps": 28, "expanded_clauses": 84},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 11894, "sat_conflicts": 1674, "unsat_conflicts": 10220, "fired": 1679, "fired_per_conflict": 0.141164, "online_ops": 1127927, "amortized_ops": 1363487, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 11777, "sat_conflicts": 1557, "unsat_conflicts": 10220, "fired": 3496, "fired_per_conflict": 0.296850, "online_ops": 1138833, "amortized_ops": 1374393, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 12091, "sat_conflicts": 1871, "unsat_conflicts": 10220, "fired": 6983, "fired_per_conflict": 0.577537, "online_ops": 1261988, "amortized_ops": 1497548, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 11894, "sat_conflicts": 1674, "unsat_conflicts": 10220, "fired": 1679, "fired_per_conflict": 0.141164, "online_ops": 1127927, "amortized_ops": 100303927, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 11777, "sat_conflicts": 1557, "unsat_conflicts": 10220, "fired": 3496, "fired_per_conflict": 0.296850, "online_ops": 1138833, "amortized_ops": 100314833, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 12091, "sat_conflicts": 1871, "unsat_conflicts": 10220, "fired": 6983, "fired_per_conflict": 0.577537, "online_ops": 1261988, "amortized_ops": 100437988, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 4792, "sat_conflicts": 812, "unsat_conflicts": 3980, "fired": 4151, "online_orbit_fired": 10606, "fired_per_conflict": 0.866235, "online_ops": 381736, "amortized_ops": 617296, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 4792, "sat_conflicts": 812, "unsat_conflicts": 3980, "fired": 7054, "online_orbit_fired": 8854, "fired_per_conflict": 1.472037, "online_ops": 402855, "amortized_ops": 638415, "reps": 28, "expanded": 84},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 4792, "sat_conflicts": 812, "unsat_conflicts": 3980, "fired": 7054, "online_orbit_fired": 8854, "fired_per_conflict": 1.472037, "online_ops": 402855, "amortized_ops": 638415, "reps": 28, "expanded": 84},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 4792, "sat_conflicts": 812, "unsat_conflicts": 3980, "fired": 4151, "online_orbit_fired": 10606, "fired_per_conflict": 0.866235, "online_ops": 381736, "amortized_ops": 99557736, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 4792, "sat_conflicts": 812, "unsat_conflicts": 3980, "fired": 7054, "online_orbit_fired": 8854, "fired_per_conflict": 1.472037, "online_ops": 402855, "amortized_ops": 99578855, "reps": 28, "expanded": 84},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 4792, "sat_conflicts": 812, "unsat_conflicts": 3980, "fired": 7054, "online_orbit_fired": 8854, "fired_per_conflict": 1.472037, "online_ops": 402855, "amortized_ops": 99578855, "reps": 28, "expanded": 84}
+      ]
+    },
+    {
+      "p": 262147, "order_r": 262111, "b": 8, "fb_mode": "stride_fb", "unordered_triples": 120,
+      "direct_first_hit_total_ops": 98952, "direct_full_enum_total_ops": 182400, "direct_cached_full_total_ops": 80480, "direct_ops_per_decomposing_target": 4947.6000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 84, "univ": 84, "spurious": 0, "fp_ops": 235569},
+      "macaulay_d3": {"emp": 166, "univ": 84, "spurious": 82, "fp_ops": 84545991},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 2,
+      "plain_cdcl": {"soundness": 40, "conflicts": 10329, "sat_conflicts": 109, "unsat_conflicts": 10220, "leaf_evals": 10680, "online_ops": 1021060},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 10439, "fired": 7140, "fired_per_conflict": 0.683974, "expanded_clauses": 84},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 4146, "fired": 6700, "fired_per_conflict": 1.616015, "reps": 4, "expanded_clauses": 84},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 10329, "sat_conflicts": 109, "unsat_conflicts": 10220, "fired": 1520, "fired_per_conflict": 0.147158, "online_ops": 1037060, "amortized_ops": 1272620, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 10345, "sat_conflicts": 125, "unsat_conflicts": 10220, "fired": 3240, "fired_per_conflict": 0.313195, "online_ops": 1053099, "amortized_ops": 1288659, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 10439, "sat_conflicts": 219, "unsat_conflicts": 10220, "fired": 6240, "fired_per_conflict": 0.597758, "online_ops": 1136778, "amortized_ops": 1372338, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 10329, "sat_conflicts": 109, "unsat_conflicts": 10220, "fired": 1520, "fired_per_conflict": 0.147158, "online_ops": 1037060, "amortized_ops": 85583020, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 10345, "sat_conflicts": 125, "unsat_conflicts": 10220, "fired": 3240, "fired_per_conflict": 0.313195, "online_ops": 1053099, "amortized_ops": 85599059, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 10439, "sat_conflicts": 219, "unsat_conflicts": 10220, "fired": 6240, "fired_per_conflict": 0.597758, "online_ops": 1136778, "amortized_ops": 85682738, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 4146, "sat_conflicts": 166, "unsat_conflicts": 3980, "fired": 6700, "online_orbit_fired": 8225, "fired_per_conflict": 1.616015, "online_ops": 357498, "amortized_ops": 593058, "reps": 4, "expanded": 84},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 4146, "sat_conflicts": 166, "unsat_conflicts": 3980, "fired": 6700, "online_orbit_fired": 8225, "fired_per_conflict": 1.616015, "online_ops": 357498, "amortized_ops": 593058, "reps": 4, "expanded": 84},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 4146, "sat_conflicts": 166, "unsat_conflicts": 3980, "fired": 6700, "online_orbit_fired": 8225, "fired_per_conflict": 1.616015, "online_ops": 357498, "amortized_ops": 593058, "reps": 4, "expanded": 84},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 4146, "sat_conflicts": 166, "unsat_conflicts": 3980, "fired": 6700, "online_orbit_fired": 8225, "fired_per_conflict": 1.616015, "online_ops": 357498, "amortized_ops": 84903458, "reps": 4, "expanded": 84},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 4146, "sat_conflicts": 166, "unsat_conflicts": 3980, "fired": 6700, "online_orbit_fired": 8225, "fired_per_conflict": 1.616015, "online_ops": 357498, "amortized_ops": 84903458, "reps": 4, "expanded": 84},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 4146, "sat_conflicts": 166, "unsat_conflicts": 3980, "fired": 6700, "online_orbit_fired": 8225, "fired_per_conflict": 1.616015, "online_ops": 357498, "amortized_ops": 84903458, "reps": 4, "expanded": 84}
+      ]
+    },
+    {
+      "p": 262147, "order_r": 262111, "b": 12, "fb_mode": "general_fb", "unordered_triples": 364,
+      "direct_first_hit_total_ops": 390222, "direct_full_enum_total_ops": 553280, "direct_cached_full_total_ops": 221520, "direct_ops_per_decomposing_target": 19511.1000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 198, "univ": 198, "spurious": 0, "fp_ops": 975681},
+      "macaulay_d3": {"emp": 755, "univ": 198, "spurious": 557, "fp_ops": 1109344001},
+      "unseparated_d3_sat_false_unsat": 19, "zb_target_shift_sat_false_unsat": 15,
+      "plain_cdcl": {"soundness": 40, "conflicts": 39441, "sat_conflicts": 4821, "unsat_conflicts": 34620, "leaf_evals": 39639, "online_ops": 5360321},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 40274, "fired": 6833, "fired_per_conflict": 0.169663, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 15023, "fired": 28999, "fired_per_conflict": 1.930307, "reps": 66, "expanded_clauses": 198},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 39751, "sat_conflicts": 5151, "unsat_conflicts": 34600, "fired": 957, "fired_per_conflict": 0.024075, "online_ops": 5416567, "amortized_ops": 6392247, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 39851, "sat_conflicts": 5151, "unsat_conflicts": 34700, "fired": 2502, "fired_per_conflict": 0.062784, "online_ops": 5568188, "amortized_ops": 6543868, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 39771, "sat_conflicts": 5151, "unsat_conflicts": 34620, "fired": 6729, "fired_per_conflict": 0.169194, "online_ops": 5824020, "amortized_ops": 6799700, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 39751, "sat_conflicts": 5151, "unsat_conflicts": 34600, "fired": 957, "fired_per_conflict": 0.024075, "online_ops": 5416567, "amortized_ops": 1114760567, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 39851, "sat_conflicts": 5151, "unsat_conflicts": 34700, "fired": 2502, "fired_per_conflict": 0.062784, "online_ops": 5568188, "amortized_ops": 1114912188, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 39771, "sat_conflicts": 5151, "unsat_conflicts": 34620, "fired": 6729, "fired_per_conflict": 0.169194, "online_ops": 5824020, "amortized_ops": 1115168020, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 14673, "sat_conflicts": 3633, "unsat_conflicts": 11040, "fired": 5570, "online_orbit_fired": 51145, "fired_per_conflict": 0.379609, "online_ops": 1833762, "amortized_ops": 2809442, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 14855, "sat_conflicts": 3655, "unsat_conflicts": 11200, "fired": 11118, "online_orbit_fired": 45897, "fired_per_conflict": 0.748435, "online_ops": 1911492, "amortized_ops": 2887172, "reps": 32, "expanded": 96},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 14838, "sat_conflicts": 3558, "unsat_conflicts": 11280, "fired": 26504, "online_orbit_fired": 34882, "fired_per_conflict": 1.786225, "online_ops": 2042775, "amortized_ops": 3018455, "reps": 64, "expanded": 192},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 14673, "sat_conflicts": 3633, "unsat_conflicts": 11040, "fired": 5570, "online_orbit_fired": 51145, "fired_per_conflict": 0.379609, "online_ops": 1833762, "amortized_ops": 1111177762, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 14855, "sat_conflicts": 3655, "unsat_conflicts": 11200, "fired": 11118, "online_orbit_fired": 45897, "fired_per_conflict": 0.748435, "online_ops": 1911492, "amortized_ops": 1111255492, "reps": 32, "expanded": 96},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 14838, "sat_conflicts": 3558, "unsat_conflicts": 11280, "fired": 26504, "online_orbit_fired": 34882, "fired_per_conflict": 1.786225, "online_ops": 2042775, "amortized_ops": 1111386775, "reps": 64, "expanded": 192}
+      ]
+    },
+    {
+      "p": 262147, "order_r": 262111, "b": 12, "fb_mode": "stride_fb", "unordered_triples": 364,
+      "direct_first_hit_total_ops": 290700, "direct_full_enum_total_ops": 553280, "direct_cached_full_total_ops": 221520, "direct_ops_per_decomposing_target": 14535.0000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 198, "univ": 198, "spurious": 0, "fp_ops": 975681},
+      "macaulay_d3": {"emp": 475, "univ": 198, "spurious": 277, "fp_ops": 894732713},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 5,
+      "plain_cdcl": {"soundness": 40, "conflicts": 34779, "sat_conflicts": 159, "unsat_conflicts": 34620, "leaf_evals": 35240, "online_ops": 5110408},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 35126, "fired": 22280, "fired_per_conflict": 0.634288, "expanded_clauses": 198},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 11704, "fired": 24820, "fired_per_conflict": 2.120643, "reps": 6, "expanded_clauses": 198},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 34759, "sat_conflicts": 159, "unsat_conflicts": 34600, "fired": 940, "fired_per_conflict": 0.027043, "online_ops": 5124328, "amortized_ops": 6100008, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 34859, "sat_conflicts": 159, "unsat_conflicts": 34700, "fired": 2440, "fired_per_conflict": 0.069996, "online_ops": 5271108, "amortized_ops": 6246788, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 34779, "sat_conflicts": 159, "unsat_conflicts": 34620, "fired": 6560, "fired_per_conflict": 0.188620, "online_ops": 5516688, "amortized_ops": 6492368, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 34759, "sat_conflicts": 159, "unsat_conflicts": 34600, "fired": 940, "fired_per_conflict": 0.027043, "online_ops": 5124328, "amortized_ops": 899857008, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 34859, "sat_conflicts": 159, "unsat_conflicts": 34700, "fired": 2440, "fired_per_conflict": 0.069996, "online_ops": 5271108, "amortized_ops": 900003788, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 34779, "sat_conflicts": 159, "unsat_conflicts": 34620, "fired": 6560, "fired_per_conflict": 0.188620, "online_ops": 5516688, "amortized_ops": 900249368, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 11704, "sat_conflicts": 244, "unsat_conflicts": 11460, "fired": 24820, "online_orbit_fired": 30285, "fired_per_conflict": 2.120643, "online_ops": 1704559, "amortized_ops": 2680239, "reps": 6, "expanded": 198},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 11704, "sat_conflicts": 244, "unsat_conflicts": 11460, "fired": 24820, "online_orbit_fired": 30285, "fired_per_conflict": 2.120643, "online_ops": 1704559, "amortized_ops": 2680239, "reps": 6, "expanded": 198},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 11704, "sat_conflicts": 244, "unsat_conflicts": 11460, "fired": 24820, "online_orbit_fired": 30285, "fired_per_conflict": 2.120643, "online_ops": 1704559, "amortized_ops": 2680239, "reps": 6, "expanded": 198},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 11704, "sat_conflicts": 244, "unsat_conflicts": 11460, "fired": 24820, "online_orbit_fired": 30285, "fired_per_conflict": 2.120643, "online_ops": 1704559, "amortized_ops": 896437239, "reps": 6, "expanded": 198},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 11704, "sat_conflicts": 244, "unsat_conflicts": 11460, "fired": 24820, "online_orbit_fired": 30285, "fired_per_conflict": 2.120643, "online_ops": 1704559, "amortized_ops": 896437239, "reps": 6, "expanded": 198},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 11704, "sat_conflicts": 244, "unsat_conflicts": 11460, "fired": 24820, "online_orbit_fired": 30285, "fired_per_conflict": 2.120643, "online_ops": 1704559, "amortized_ops": 896437239, "reps": 6, "expanded": 198}
+      ]
+    },
+    {
+      "p": 262147, "order_r": 262111, "b": 16, "fb_mode": "general_fb", "unordered_triples": 816,
+      "direct_first_hit_total_ops": 840104, "direct_full_enum_total_ops": 1240320, "direct_cached_full_total_ops": 470720, "direct_ops_per_decomposing_target": 42005.2000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 360, "univ": 360, "spurious": 0, "fp_ops": 2813313},
+      "macaulay_d3": {"emp": 1314, "univ": 360, "spurious": 954, "fp_ops": 6182553151},
+      "unseparated_d3_sat_false_unsat": 20, "zb_target_shift_sat_false_unsat": 17,
+      "plain_cdcl": {"soundness": 40, "conflicts": 97199, "sat_conflicts": 15059, "unsat_conflicts": 82140, "leaf_evals": 97244, "online_ops": 23320610},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 94268, "fired": 7928, "fired_per_conflict": 0.084101, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 32930, "fired": 78060, "fired_per_conflict": 2.370483, "reps": 120, "expanded_clauses": 360},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 92178, "sat_conflicts": 10038, "unsat_conflicts": 82140, "fired": 726, "fired_per_conflict": 0.007876, "online_ops": 22358876, "amortized_ops": 25172156, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 92138, "sat_conflicts": 10038, "unsat_conflicts": 82100, "fired": 5201, "fired_per_conflict": 0.056448, "online_ops": 22406336, "amortized_ops": 25219616, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 94756, "sat_conflicts": 12636, "unsat_conflicts": 82120, "fired": 10989, "fired_per_conflict": 0.115972, "online_ops": 20999524, "amortized_ops": 23812804, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 92178, "sat_conflicts": 10038, "unsat_conflicts": 82140, "fired": 726, "fired_per_conflict": 0.007876, "online_ops": 22358876, "amortized_ops": 6204911996, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 92138, "sat_conflicts": 10038, "unsat_conflicts": 82100, "fired": 5201, "fired_per_conflict": 0.056448, "online_ops": 22406336, "amortized_ops": 6204959456, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 94756, "sat_conflicts": 12636, "unsat_conflicts": 82120, "fired": 10989, "fired_per_conflict": 0.115972, "online_ops": 20999524, "amortized_ops": 6203552644, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 33282, "sat_conflicts": 8322, "unsat_conflicts": 24960, "fired": 8643, "online_orbit_fired": 158052, "fired_per_conflict": 0.259690, "online_ops": 6081538, "amortized_ops": 8894818, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 33894, "sat_conflicts": 8414, "unsat_conflicts": 25480, "fired": 16508, "online_orbit_fired": 153367, "fired_per_conflict": 0.487048, "online_ops": 6210505, "amortized_ops": 9023785, "reps": 32, "expanded": 96},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 33248, "sat_conflicts": 8108, "unsat_conflicts": 25140, "fired": 37540, "online_orbit_fired": 120690, "fired_per_conflict": 1.129090, "online_ops": 6646373, "amortized_ops": 9459653, "reps": 64, "expanded": 192},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 33282, "sat_conflicts": 8322, "unsat_conflicts": 24960, "fired": 8643, "online_orbit_fired": 158052, "fired_per_conflict": 0.259690, "online_ops": 6081538, "amortized_ops": 6188634658, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 33894, "sat_conflicts": 8414, "unsat_conflicts": 25480, "fired": 16508, "online_orbit_fired": 153367, "fired_per_conflict": 0.487048, "online_ops": 6210505, "amortized_ops": 6188763625, "reps": 32, "expanded": 96},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 33248, "sat_conflicts": 8108, "unsat_conflicts": 25140, "fired": 37540, "online_orbit_fired": 120690, "fired_per_conflict": 1.129090, "online_ops": 6646373, "amortized_ops": 6189199493, "reps": 64, "expanded": 192}
+      ]
+    },
+    {
+      "p": 262147, "order_r": 262111, "b": 16, "fb_mode": "stride_fb", "unordered_triples": 816,
+      "direct_first_hit_total_ops": 636462, "direct_full_enum_total_ops": 1240320, "direct_cached_full_total_ops": 470720, "direct_ops_per_decomposing_target": 31823.1000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 360, "univ": 360, "spurious": 0, "fp_ops": 2813313},
+      "macaulay_d3": {"emp": 1474, "univ": 360, "spurious": 1114, "fp_ops": 4899938098},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 2,
+      "plain_cdcl": {"soundness": 40, "conflicts": 82335, "sat_conflicts": 195, "unsat_conflicts": 82140, "leaf_evals": 82840, "online_ops": 21647085},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 82562, "fired": 64540, "fired_per_conflict": 0.781716, "expanded_clauses": 360},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 25505, "fired": 66073, "fired_per_conflict": 2.590590, "reps": 8, "expanded_clauses": 360},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 82335, "sat_conflicts": 195, "unsat_conflicts": 82140, "fired": 680, "fired_per_conflict": 0.008259, "online_ops": 21678045, "amortized_ops": 24491325, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 82295, "sat_conflicts": 195, "unsat_conflicts": 82100, "fired": 4900, "fired_per_conflict": 0.059542, "online_ops": 21718785, "amortized_ops": 24532065, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 82315, "sat_conflicts": 195, "unsat_conflicts": 82120, "fired": 9320, "fired_per_conflict": 0.113224, "online_ops": 19858645, "amortized_ops": 22671925, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 82335, "sat_conflicts": 195, "unsat_conflicts": 82140, "fired": 680, "fired_per_conflict": 0.008259, "online_ops": 21678045, "amortized_ops": 4921616125, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 82295, "sat_conflicts": 195, "unsat_conflicts": 82100, "fired": 4900, "fired_per_conflict": 0.059542, "online_ops": 21718785, "amortized_ops": 4921656865, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 82315, "sat_conflicts": 195, "unsat_conflicts": 82120, "fired": 9320, "fired_per_conflict": 0.113224, "online_ops": 19858645, "amortized_ops": 4919796725, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 25505, "sat_conflicts": 365, "unsat_conflicts": 25140, "fired": 66073, "online_orbit_fired": 76377, "fired_per_conflict": 2.590590, "online_ops": 5868564, "amortized_ops": 8681844, "reps": 8, "expanded": 360},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 25505, "sat_conflicts": 365, "unsat_conflicts": 25140, "fired": 66073, "online_orbit_fired": 76377, "fired_per_conflict": 2.590590, "online_ops": 5868564, "amortized_ops": 8681844, "reps": 8, "expanded": 360},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 25505, "sat_conflicts": 365, "unsat_conflicts": 25140, "fired": 66073, "online_orbit_fired": 76377, "fired_per_conflict": 2.590590, "online_ops": 5868564, "amortized_ops": 8681844, "reps": 8, "expanded": 360},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 25505, "sat_conflicts": 365, "unsat_conflicts": 25140, "fired": 66073, "online_orbit_fired": 76377, "fired_per_conflict": 2.590590, "online_ops": 5868564, "amortized_ops": 4905806644, "reps": 8, "expanded": 360},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 25505, "sat_conflicts": 365, "unsat_conflicts": 25140, "fired": 66073, "online_orbit_fired": 76377, "fired_per_conflict": 2.590590, "online_ops": 5868564, "amortized_ops": 4905806644, "reps": 8, "expanded": 360},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 25505, "sat_conflicts": 365, "unsat_conflicts": 25140, "fired": 66073, "online_orbit_fired": 76377, "fired_per_conflict": 2.590590, "online_ops": 5868564, "amortized_ops": 4905806644, "reps": 8, "expanded": 360}
+      ]
+    },
+    {
+      "p": 262147, "order_r": 262111, "b": 20, "fb_mode": "general_fb", "unordered_triples": 1540,
+      "direct_first_hit_total_ops": 1814538, "direct_full_enum_total_ops": 2340800, "direct_cached_full_total_ops": 858800, "direct_ops_per_decomposing_target": 90726.9000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 570, "univ": 570, "spurious": 0, "fp_ops": 6522033},
+      "macaulay_d3": {"emp": 1019, "univ": 360, "spurious": 659, "fp_ops": 23424026657},
+      "unseparated_d3_sat_false_unsat": 20, "zb_target_shift_sat_false_unsat": 18,
+      "plain_cdcl": {"soundness": 40, "conflicts": 204707, "sat_conflicts": 44047, "unsat_conflicts": 160660, "leaf_evals": 204398, "online_ops": 58249220},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 196377, "fired": 13992, "fired_per_conflict": 0.071251, "expanded_clauses": 48},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 68389, "fired": 201721, "fired_per_conflict": 2.949612, "reps": 190, "expanded_clauses": 570},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 208081, "sat_conflicts": 47741, "unsat_conflicts": 160340, "fired": 640, "fired_per_conflict": 0.003076, "online_ops": 59064255, "amortized_ops": 65586255, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 215214, "sat_conflicts": 54914, "unsat_conflicts": 160300, "fired": 6591, "fired_per_conflict": 0.030625, "online_ops": 59389843, "amortized_ops": 65911843, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 213709, "sat_conflicts": 53449, "unsat_conflicts": 160260, "fired": 19661, "fired_per_conflict": 0.091999, "online_ops": 59306857, "amortized_ops": 65828857, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 208843, "sat_conflicts": 48463, "unsat_conflicts": 160380, "fired": 1159, "fired_per_conflict": 0.005550, "online_ops": 59126654, "amortized_ops": 23483153294, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 211959, "sat_conflicts": 51659, "unsat_conflicts": 160300, "fired": 7384, "fired_per_conflict": 0.034837, "online_ops": 58548347, "amortized_ops": 23482574987, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 210790, "sat_conflicts": 50450, "unsat_conflicts": 160340, "fired": 18704, "fired_per_conflict": 0.088733, "online_ops": 59029834, "amortized_ops": 23483056474, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 66977, "sat_conflicts": 19037, "unsat_conflicts": 47940, "fired": 11879, "online_orbit_fired": 400336, "fired_per_conflict": 0.177359, "online_ops": 17261867, "amortized_ops": 23783867, "reps": 16, "expanded": 48},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 72740, "sat_conflicts": 24320, "unsat_conflicts": 48420, "fired": 25181, "online_orbit_fired": 439660, "fired_per_conflict": 0.346178, "online_ops": 17937094, "amortized_ops": 24459094, "reps": 32, "expanded": 96},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 64226, "sat_conflicts": 18846, "unsat_conflicts": 45380, "fired": 38704, "online_orbit_fired": 286644, "fired_per_conflict": 0.602622, "online_ops": 17151968, "amortized_ops": 23673968, "reps": 64, "expanded": 192},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 67576, "sat_conflicts": 20116, "unsat_conflicts": 47460, "fired": 13124, "online_orbit_fired": 418681, "fired_per_conflict": 0.194211, "online_ops": 16617948, "amortized_ops": 23440644588, "reps": 16, "expanded": 48},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 67364, "sat_conflicts": 21544, "unsat_conflicts": 45820, "fired": 24591, "online_orbit_fired": 397455, "fired_per_conflict": 0.365047, "online_ops": 16307498, "amortized_ops": 23440334138, "reps": 32, "expanded": 96},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 72055, "sat_conflicts": 22515, "unsat_conflicts": 49540, "fired": 71661, "online_orbit_fired": 346181, "fired_per_conflict": 0.994532, "online_ops": 19118067, "amortized_ops": 23443144707, "reps": 64, "expanded": 192}
+      ]
+    },
+    {
+      "p": 262147, "order_r": 262111, "b": 20, "fb_mode": "stride_fb", "unordered_triples": 1540,
+      "direct_first_hit_total_ops": 1198710, "direct_full_enum_total_ops": 2340800, "direct_cached_full_total_ops": 858800, "direct_ops_per_decomposing_target": 59935.5000,
+      "cadical_checked": 8, "cadical_matches": 8,
+      "macaulay_d2": {"emp": 570, "univ": 570, "spurious": 0, "fp_ops": 6522033},
+      "macaulay_d3": {"emp": 3309, "univ": 570, "spurious": 2739, "fp_ops": 15673447250},
+      "unseparated_d3_sat_false_unsat": 0, "zb_target_shift_sat_false_unsat": 3,
+      "plain_cdcl": {"soundness": 40, "conflicts": 160911, "sat_conflicts": 251, "unsat_conflicts": 160660, "leaf_evals": 161160, "online_ops": 52749779},
+      "l6_transfer_only_k16": {"soundness": 40, "conflicts": 161243, "fired": 132520, "fired_per_conflict": 0.821865, "expanded_clauses": 570},
+      "l6_full_orbit_d2": {"soundness": 40, "conflicts": 46605, "fired": 148401, "fired_per_conflict": 3.184229, "reps": 10, "expanded_clauses": 570},
+      "c5_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 160591, "sat_conflicts": 251, "unsat_conflicts": 160340, "fired": 640, "fired_per_conflict": 0.003985, "online_ops": 52585139, "amortized_ops": 59107139, "stored": 16},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 160551, "sat_conflicts": 251, "unsat_conflicts": 160300, "fired": 4960, "fired_per_conflict": 0.030894, "online_ops": 51543279, "amortized_ops": 58065279, "stored": 32},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 160511, "sat_conflicts": 251, "unsat_conflicts": 160260, "fired": 14400, "fired_per_conflict": 0.089713, "online_ops": 51798219, "amortized_ops": 58320219, "stored": 64},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 160591, "sat_conflicts": 251, "unsat_conflicts": 160340, "fired": 640, "fired_per_conflict": 0.003985, "online_ops": 52585139, "amortized_ops": 15726032379, "stored": 16},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 160551, "sat_conflicts": 251, "unsat_conflicts": 160300, "fired": 4960, "fired_per_conflict": 0.030894, "online_ops": 51543279, "amortized_ops": 15724990519, "stored": 32},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 160511, "sat_conflicts": 251, "unsat_conflicts": 160260, "fired": 14400, "fired_per_conflict": 0.089713, "online_ops": 51798219, "amortized_ops": 15725245459, "stored": 64}
+      ],
+      "l6_arms": [
+        {"d": 2, "k": 16, "soundness": 40, "conflicts": 46605, "sat_conflicts": 405, "unsat_conflicts": 46200, "fired": 148401, "online_orbit_fired": 160842, "fired_per_conflict": 3.184229, "online_ops": 14857431, "amortized_ops": 21379431, "reps": 10, "expanded": 570},
+        {"d": 2, "k": 32, "soundness": 40, "conflicts": 46605, "sat_conflicts": 405, "unsat_conflicts": 46200, "fired": 148401, "online_orbit_fired": 160842, "fired_per_conflict": 3.184229, "online_ops": 14857431, "amortized_ops": 21379431, "reps": 10, "expanded": 570},
+        {"d": 2, "k": 64, "soundness": 40, "conflicts": 46605, "sat_conflicts": 405, "unsat_conflicts": 46200, "fired": 148401, "online_orbit_fired": 160842, "fired_per_conflict": 3.184229, "online_ops": 14857431, "amortized_ops": 21379431, "reps": 10, "expanded": 570},
+        {"d": 3, "k": 16, "soundness": 40, "conflicts": 46605, "sat_conflicts": 405, "unsat_conflicts": 46200, "fired": 148401, "online_orbit_fired": 160842, "fired_per_conflict": 3.184229, "online_ops": 14857431, "amortized_ops": 15688304671, "reps": 10, "expanded": 570},
+        {"d": 3, "k": 32, "soundness": 40, "conflicts": 46605, "sat_conflicts": 405, "unsat_conflicts": 46200, "fired": 148401, "online_orbit_fired": 160842, "fired_per_conflict": 3.184229, "online_ops": 14857431, "amortized_ops": 15688304671, "reps": 10, "expanded": 570},
+        {"d": 3, "k": 64, "soundness": 40, "conflicts": 46605, "sat_conflicts": 405, "unsat_conflicts": 46200, "fired": 148401, "online_orbit_fired": 160842, "fired_per_conflict": 3.184229, "online_ops": 14857431, "amortized_ops": 15688304671, "reps": 10, "expanded": 570}
+      ]
+    }
+  ]
+}

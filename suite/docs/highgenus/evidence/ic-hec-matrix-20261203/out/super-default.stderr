@@ -1,0 +1,11 @@
+  superelliptic  g=2   p=641 N=19 bits  B=1 |FB|=600 walk  trials=1056 verified=true (3.44s)
+  superelliptic  g=3   p=313 N=17 bits  B=1 |FB|=324 lines trials=490 verified=true (0.63s)
+  superelliptic  g=4   p=61 N=18 bits  B=1 |FB|=30 walk  trials=8570 verified=true (3.07s)
+  superelliptic  g=5   p=23 N=24 bits  B=2 |FB|=243 walk  trials=653 verified=true (55.07s)
+  superelliptic  g=6   p=43 N=28 bits  B=2 |FB|=1032 lines trials=1785 verified=true (2.76s)
+  superelliptic  g=7   p=73 N=21 bits  B=2 |FB|=2836 lines trials=15018 verified=true (3.41s)
+  superelliptic  g=8   skipped: refused: index calculus at the automatic bound B = 1 (239 places, walk relations) is predicted to take 7.6 days: 8.938e6 group operations at 73931.4 us each (c_J = 11632666 products, measured) and 1.133e10 field products in smoothness tests; the limit is 60.0 min (--max-seconds); pass --force or a larger --max-seconds to run anyway
+  superelliptic  g=9   p=5 N=14 bits  B=3 |FB|=52 walk  trials=6599 verified=true (12.70s)
+                       order phase: 1.25s, 2563 group ops, 609632 mulmods mod the CRT primes
+  superelliptic  g=10  p=5 N=18 bits  B=3 |FB|=51 walk  trials=36717 verified=true (17.20s)
+                       order phase: 2.25s, 3393 group ops, 733061 mulmods mod the CRT primes

@@ -1,0 +1,3 @@
+# Pre-run follow-up amendment, 2026-12-21 UTC
+
+The first frozen six-curve screen completed. All six E(F_p) groups had composite order, so that screen cannot address the prime-subgroup part of the user goal. Before running the follow-up, append three independently published strictly ordinary prime-order curve fixtures from cryptanalysis PR #3177: (p,a,b,r)=(2579,983,1748,2621), (2467,1762,180,2437), (3079,551,876,3169). FactorDB returned P for each p and r on 2026-12-21 UTC. Keep H, target rule, SplitMix64 seed, trial count, and operation counters unchanged. The source parameterization changes only a and b per fixture. Preserve the first six raw rows separately and append the follow-up rows. This still does not constitute an end-to-end ECDLP performance claim.

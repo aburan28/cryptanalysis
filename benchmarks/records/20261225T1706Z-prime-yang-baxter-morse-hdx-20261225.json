@@ -1,0 +1,99 @@
+{
+  "branch": "research/prime-yang-baxter-morse-hdx-20261225",
+  "closed_utc": "2026-12-25T17:11:58+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_yang_baxter_morse_hdx_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/prime_field_yang_baxter_morse_hdx_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T17:06:03+00:00",
+      "wall_s": 0.7
+    }
+  ],
+  "commit": "22c634672b48fc82a0442ec31fb1722bc939181f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T17:06:03+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_yang_baxter_morse_hdx_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1706Z-prime-yang-baxter-morse-hdx-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2250,
+      "name": "panel1_ybe_exact_rate",
+      "note": "2250/2250 exact 8x8 F_p Yang-Baxter equality; 576/576 [T_L,T_L]=0; 70/70 small-N pos_ctrl recovery",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "panel1_min_krylov_ratio",
+      "note": "Min KrylovDim/N across 10..18b (Q, Lambda_0, Tr T_2..5); 18b Krylov_Q/Rho = 56.67x",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.992366
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1522,
+      "name": "panel3_garland_hdx_pass_count",
+      "note": "0/1522 non-trivial links pass lambda_2<0.5 (1554/1554 vertices deg<=2); 4/4 planted 2-cluster controls flagged; 2740/2740 Miller collinearity & delta^1 o delta^0 = 0; 0 Miller coboundary rank gap",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "ecdlp:yang-baxter-morse-hdx",
+  "raw": [
+    {
+      "bytes": 14308,
+      "path": "research/prime_field_yang_baxter_morse_hdx_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/75/75f8f81ad4c61d021ed3834b48c279d89862aec9747020cff330ca4a17821952",
+      "sha256": "75f8f81ad4c61d021ed3834b48c279d89862aec9747020cff330ca4a17821952",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_yang_baxter_morse_hdx_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_yang_baxter_morse_hdx_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-yang-baxter-morse-hdx-20261225",
+  "status": "measured",
+  "summary": "Wave 48B CLOSED_OBSTRUCTED: IDEA-102 (2250/2250 YBE, 576/576 [T,T]=0, 70/70 pos_ctrl, Theta(N) Krylov losing 56.67x@18b), IDEA-073 (4/4 Forman Euler/acyclic/chordal>99.8%, anti-collapsing Z<0, 0 crit2 rank, 381.4x@18b), IDEA-164 (1554/1554 link deg<=2, 0 Garland HDX, 4/4 2-cluster flagged, 2740/2740 Miller+cocycle, 0 d1_M rank gap), 43 zero-sorry Lean 4 theorems, Otto accept score 1000",
+  "validation": null
+}
