@@ -69,6 +69,58 @@ def fmt(value):
     return f"{value:.8g}" if isinstance(value, float) else str(value)
 
 
+def write_visuals(result, output):
+    arms = ["d0", "d1", "c"]
+    counts = {arm: sum(row["admitted"] for row in result["rows"] if row["arm"] == arm) for arm in arms}
+    bars = []
+    maximum = max(counts.values()) or 1
+    for index, arm in enumerate(arms):
+        height = 180 * counts[arm] / maximum
+        x = 90 + index * 240
+        bars.append(f'<rect x="{x}" y="{240-height}" width="100" height="{height}" fill="#3568a8"/>')
+        bars.append(f'<text x="{x+50}" y="265" text-anchor="middle">{arm}</text>')
+        bars.append(f'<text x="{x+50}" y="{230-height}" text-anchor="middle">{counts[arm]}</text>')
+    output.with_suffix(".svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="850" height="340" viewBox="0 0 850 340">
+<rect width="100%" height="100%" fill="white"/><text x="30" y="35" font-family="sans-serif" font-size="20">Structured 2LP: admitted complete cells</text>
+<line x1="50" y1="240" x2="800" y2="240" stroke="black"/>{''.join(bars)}
+<text x="30" y="305" font-family="sans-serif" font-size="12">Source: results.json and frozen rows; [pcc:unverified]</text></svg>''')
+    lines = ["Structured two-lane 2LP BSGS", "[pcc:unverified]", f"Admitted D0/D1/C: {counts['d0']}/{counts['d1']}/{counts['c']}", f"Compression eligible: {result['compression_eligible']}"]
+    for arm, fitted in sorted(result["complete_fits"].items()):
+        if fitted:
+            lines.append(f"{arm} complete exponent {fitted['exponent']:.6f}, n={fitted['samples']}")
+    for arm, fitted in sorted(result["reporter_fits"].items()):
+        if fitted:
+            lines.append(f"{arm} reporter exponent {fitted['exponent']:.6f}, n={fitted['samples']}")
+    lines.append("No strict-subquadratic or sub-rho claim; see REPORT.md and results.json.")
+    stream_lines = ["BT", "/F1 10 Tf", "45 800 Td", "14 TL"]
+    for line in lines:
+        escaped = line.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+        stream_lines.append(f"({escaped}) Tj T*")
+    stream_lines.append("ET")
+    stream_lines.append("0.2 0.2 0.2 RG 45 120 m 550 120 l S")
+    for index, arm in enumerate(arms):
+        height = 120 * counts[arm] / maximum
+        x = 90 + index * 160
+        stream_lines.append(f"0.21 0.41 0.66 rg {x} 120 70 {height:.2f} re f")
+        stream_lines.append(f"BT /F1 9 Tf 0 0 0 rg {x} 105 Td ({arm}) Tj ET")
+    stream = "\n".join(stream_lines).encode("latin-1", "replace")
+    objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>", b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>", b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream", b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    data = bytearray(b"%PDF-1.4\n")
+    offsets = [0]
+    for index, obj in enumerate(objects, 1):
+        offsets.append(len(data))
+        data.extend(f"{index} 0 obj\n".encode())
+        data.extend(obj)
+        data.extend(b"\nendobj\n")
+    xref = len(data)
+    data.extend(f"xref\n0 {len(objects)+1}\n".encode())
+    data.extend(b"0000000000 65535 f \n")
+    for offset in offsets[1:]:
+        data.extend(f"{offset:010d} 00000 n \n".encode())
+    data.extend(f"trailer << /Size {len(objects)+1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode())
+    output.with_suffix(".pdf").write_bytes(data)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("run", type=Path)
@@ -85,6 +137,30 @@ def main():
             row["replay_repeatable"] = raw.get("replay_json_equal")
             row["admitted"] = admitted(row)
             rows.append(row)
+    d1_all = {(row["bits"], row["seed"]): row for row in rows if row["arm"] == "d1"}
+    prefix_checks = []
+    for c_row in rows:
+        if c_row["arm"] != "c":
+            continue
+        key = (c_row["bits"], c_row["seed"])
+        d1_row = d1_all[key]
+        shard = Path(c_row["source_shard"])
+        stem = f"b{key[0]}-s{key[1]}"
+        c_doc = json.loads((shard / f"{stem}-c.replay.json").read_text())
+        d1_doc = json.loads((shard / f"{stem}-d1.replay.json").read_text())
+        checks = {
+            "bits": key[0],
+            "seed": key[1],
+            "public_inputs_equal": all(c_doc[field] == d1_doc[field] for field in ["p", "a", "b", "r", "g", "q", "factor_base", "pool"]),
+            "partial_prefix": c_doc["partials"] == d1_doc["partials"][:len(c_doc["partials"])],
+            "relation_prefix": c_doc["relations"] == d1_doc["relations"][:len(c_doc["relations"])],
+        }
+        checks["pass"] = checks["public_inputs_equal"] and checks["partial_prefix"] and checks["relation_prefix"]
+        prefix_checks.append(checks)
+    if not all(check["pass"] for check in prefix_checks):
+        result = {"schema": "structured-2lp-bsgs-fit/v1", "correctness": "FAILED_D1_C_PREFIX", "prefix_checks": prefix_checks, "claim_status": "[pcc:unverified]"}
+        args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        raise SystemExit("D1/C mathematical prefix mismatch; correctness killed")
     complete_points = defaultdict(list)
     reporter_points = defaultdict(list)
     for row in rows:
@@ -102,6 +178,8 @@ def main():
     result = {
         "schema": "structured-2lp-bsgs-fit/v1",
         "claim_status": "[pcc:unverified]",
+        "d1_c_prefix_checks": prefix_checks,
+        "correctness": "all D1/C public inputs and C prefixes match",
         "admission": "rank B+1, correct target, complete replay, within cap, repeat and replay equality",
         "complete_fits": {arm: fit(points) for arm, points in complete_points.items()},
         "reporter_fits": {arm: fit(points) for arm, points in reporter_points.items()},
@@ -134,6 +212,7 @@ def main():
         pre = row.get("reporter_preflight") or {}
         lines.append(f"| {row['bits']} | {row['seed']} | {row['arm']} | {row.get('b')} | {row.get('pool_size')} | {fmt(pre.get('m'))} | {fmt(pre.get('s'))} | {fmt(pre.get('g'))} | {fmt(pre.get('q0'))} | {fmt(row.get('rank'))} | {fmt(row.get('reporter_work'))} | {fmt(row.get('complete_work'))} | {row['admitted']} |")
     args.out.with_suffix(".md").write_text("\n".join(lines) + "\n")
+    write_visuals(result, args.out)
     print(json.dumps({key: result[key] for key in ["complete_fits", "reporter_fits", "c_vs_d1_complete", "c_vs_d1_reporter", "compression_rungs_m_at_most_half_s"]}, indent=2))
 
 
