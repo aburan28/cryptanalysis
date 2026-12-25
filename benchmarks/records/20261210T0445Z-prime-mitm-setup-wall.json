@@ -1,0 +1,103 @@
+{
+  "branch": "claude/ic-prime-mitm-setup-perf-20261209",
+  "closed_utc": "2026-12-10T04:46:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "benchmarks/20261209-prime-mitm-setup-tuning/ab.py",
+        "/tmp/claude-1000/s/745487920143/scratchpad/ca-icx.baseline",
+        "/tmp/claude-1000/s/745487920143/scratchpad/ca-icx.tuned",
+        "4",
+        "20",
+        "20260922"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-10T04:45:39+00:00",
+      "wall_s": 0.626
+    }
+  ],
+  "commit": "518f099355bd212a804636576c0b70ab10546c18",
+  "commit_dirty": true,
+  "created_utc": "2026-12-10T04:45:05+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261209-prime-mitm-setup-tuning"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261210T0445Z-prime-mitm-setup-wall",
+  "metrics": [
+    {
+      "baseline": 1.0,
+      "better": "lower",
+      "n": null,
+      "name": "h1_tuned_over_baseline_min_ratio",
+      "note": "H1 (temp-buffer removal) interleaved A/B min ratio; >1 => slower; fingerprint byte-identical 34e44f9b61d5778f; NULL/rejected",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0143
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "setup_wall_min_baseline",
+      "note": "min of 800 samples (40x20 interleaved), seed 20260922, secp256k1 --bits 20 prime-abscissa:size=256 --oracle mitm",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.001897171
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "setup_wall_median_baseline",
+      "note": "median of 800 samples, same instance",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.001967712
+    }
+  ],
+  "problem": "prime-ic-pair-table-setup-wall",
+  "raw": [
+    {
+      "bytes": 196,
+      "path": "benchmarks/20261209-prime-mitm-setup-tuning/data/ab_h1.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5c/5c854ae31fb73788a9b5f83520e30a02967cf28226867f0b100d4b8ed3821253",
+      "sha256": "5c854ae31fb73788a9b5f83520e30a02967cf28226867f0b100d4b8ed3821253",
+      "uploaded": false
+    },
+    {
+      "bytes": 344,
+      "path": "benchmarks/20261209-prime-mitm-setup-tuning/data/baseline_measure.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/14/1408e27fea17335fb58f383372bdf1ae288003ea2b416463ccd85e090b8d0883",
+      "sha256": "1408e27fea17335fb58f383372bdf1ae288003ea2b416463ccd85e090b8d0883",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "benchmarks/20261209-prime-mitm-setup-tuning/report.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-mitm-setup-wall",
+  "status": "measured",
+  "summary": "Baseline wall for the prime MITM pair-table setup build (secp256k1 20-bit analogue, size=256, mitm). H1 (remove flush_pairs temp-buffer round-trip) is performance-neutral (interleaved A/B min ratio ~1.01, within ~3% noise) with a byte-identical integer-count fingerprint 34e44f9b61d5778f; rejected. Engine unchanged; null result. Raw S3 upload deferred (no AWS creds).",
+  "validation": null
+}

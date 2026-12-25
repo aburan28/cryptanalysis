@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+  .title { font: 700 18px sans-serif; fill: #0f172a; }
+  .sub { font: 400 12px sans-serif; fill: #475569; }
+  .ax { font: 500 11px sans-serif; fill: #334155; }
+  .val { font: 600 10px monospace; fill: #0f172a; }
+  .leg { font: 500 11px sans-serif; fill: #1e293b; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .th { font: 700 10px sans-serif; fill: #0f172a; }
+  .td { font: 400 10px monospace; fill: #334155; }
+</style>
+<text x="30" y="32" class="title">RHO-ADVICE-AND-GRUMPY-20261222 — Collision Schedule Comparison (Stream A)</text>
+<text x="30" y="50" class="sub">Prime-order E/F_p (p in {65537, 262147, 1048583}), n = 100 blind solves/cell, 3000/3000 exact, falsifier NOT triggered [pcc:unverified]</text>
+<line x1="60" y1="378.0" x2="490" y2="378.0" class="grid"/>
+<text x="52" y="382.0" text-anchor="end" class="ax">0.0</text>
+<line x1="60" y1="320.0" x2="490" y2="320.0" class="grid"/>
+<text x="52" y="324.0" text-anchor="end" class="ax">0.5</text>
+<line x1="60" y1="285.2" x2="490" y2="285.2" stroke-dasharray="5,4" stroke="#dc2626"/>
+<text x="52" y="289.2" text-anchor="end" class="ax" fill="#dc2626">0.80*</text>
+<line x1="60" y1="262.0" x2="490" y2="262.0" class="grid"/>
+<text x="52" y="266.0" text-anchor="end" class="ax">1.0</text>
+<line x1="60" y1="204.0" x2="490" y2="204.0" class="grid"/>
+<text x="52" y="208.0" text-anchor="end" class="ax">1.5</text>
+<line x1="60" y1="146.0" x2="490" y2="146.0" class="grid"/>
+<text x="52" y="150.0" text-anchor="end" class="ax">2.0</text>
+<line x1="60" y1="88.0" x2="490" y2="88.0" class="grid"/>
+<text x="52" y="92.0" text-anchor="end" class="ax">2.5</text>
+<line x1="60" y1="88" x2="60" y2="378" stroke="#475569" stroke-width="1.2"/>
+<line x1="60" y1="378" x2="490" y2="378" stroke="#475569" stroke-width="1.2"/>
+<text x="275.0" y="78" text-anchor="middle" class="leg">Normalized Steps c = E[steps] / sqrt(r)  (* red = 0.80 grumpy falsifier)</text>
+<text x="131.66666666666669" y="396" text-anchor="middle" class="ax">c16</text>
+<rect x="82.0" y="351.0" width="19" height="27.0" fill="#2563eb" rx="2"/>
+<text x="91.5" y="347.0" text-anchor="middle" class="val" transform="rotate(-55 91.5 347.0)" dx="8">0.23</text>
+<rect x="104.0" y="223.4" width="19" height="154.6" fill="#059669" rx="2"/>
+<text x="113.5" y="219.4" text-anchor="middle" class="val" transform="rotate(-55 113.5 219.4)" dx="8">1.33</text>
+<rect x="126.0" y="222.3" width="19" height="155.7" fill="#64748b" rx="2"/>
+<text x="135.5" y="218.3" text-anchor="middle" class="val" transform="rotate(-55 135.5 218.3)" dx="8">1.34</text>
+<rect x="148.0" y="157.4" width="19" height="220.6" fill="#d97706" rx="2"/>
+<text x="157.5" y="153.4" text-anchor="middle" class="val" transform="rotate(-55 157.5 153.4)" dx="8">1.90</text>
+<rect x="170.0" y="169.6" width="19" height="208.4" fill="#dc2626" rx="2"/>
+<text x="179.5" y="165.6" text-anchor="middle" class="val" transform="rotate(-55 179.5 165.6)" dx="8">1.80</text>
+<text x="275.0" y="396" text-anchor="middle" class="ax">c18</text>
+<rect x="225.3" y="353.7" width="19" height="24.3" fill="#2563eb" rx="2"/>
+<text x="234.8" y="349.7" text-anchor="middle" class="val" transform="rotate(-55 234.8 349.7)" dx="8">0.21</text>
+<rect x="247.3" y="232.1" width="19" height="145.9" fill="#059669" rx="2"/>
+<text x="256.8" y="228.1" text-anchor="middle" class="val" transform="rotate(-55 256.8 228.1)" dx="8">1.26</text>
+<rect x="269.3" y="219.4" width="19" height="158.6" fill="#64748b" rx="2"/>
+<text x="278.8" y="215.4" text-anchor="middle" class="val" transform="rotate(-55 278.8 215.4)" dx="8">1.37</text>
+<rect x="291.3" y="155.8" width="19" height="222.2" fill="#d97706" rx="2"/>
+<text x="300.8" y="151.8" text-anchor="middle" class="val" transform="rotate(-55 300.8 151.8)" dx="8">1.92</text>
+<rect x="313.3" y="88.0" width="19" height="290.0" fill="#dc2626" rx="2"/>
+<text x="322.8" y="84.0" text-anchor="middle" class="val" transform="rotate(-55 322.8 84.0)" dx="8">7.3^</text>
+<text x="418.33333333333337" y="396" text-anchor="middle" class="ax">c20</text>
+<rect x="368.7" y="362.8" width="19" height="15.2" fill="#2563eb" rx="2"/>
+<text x="378.2" y="358.8" text-anchor="middle" class="val" transform="rotate(-55 378.2 358.8)" dx="8">0.13</text>
+<rect x="390.7" y="242.9" width="19" height="135.1" fill="#059669" rx="2"/>
+<text x="400.2" y="238.9" text-anchor="middle" class="val" transform="rotate(-55 400.2 238.9)" dx="8">1.16</text>
+<rect x="412.7" y="213.9" width="19" height="164.1" fill="#64748b" rx="2"/>
+<text x="422.2" y="209.9" text-anchor="middle" class="val" transform="rotate(-55 422.2 209.9)" dx="8">1.41</text>
+<rect x="434.7" y="191.0" width="19" height="187.0" fill="#d97706" rx="2"/>
+<text x="444.2" y="187.0" text-anchor="middle" class="val" transform="rotate(-55 444.2 187.0)" dx="8">1.61</text>
+<rect x="456.7" y="88.0" width="19" height="290.0" fill="#dc2626" rx="2"/>
+<text x="466.2" y="84.0" text-anchor="middle" class="val" transform="rotate(-55 466.2 84.0)" dx="8">10.3^</text>
+<rect x="40" y="413" width="11" height="11" fill="#2563eb" rx="2"/>
+<text x="56" y="422" class="leg">Advice BL (online)</text>
+<rect x="205" y="413" width="11" height="11" fill="#059669" rx="2"/>
+<text x="221" y="422" class="leg">Grumpy store-all</text>
+<rect x="370" y="413" width="11" height="11" fill="#64748b" rx="2"/>
+<text x="386" y="422" class="leg">BSGS balanced (ref)</text>
+<rect x="40" y="433" width="11" height="11" fill="#d97706" rx="2"/>
+<text x="56" y="442" class="leg">Plain DP rho W=16</text>
+<rect x="205" y="433" width="11" height="11" fill="#dc2626" rx="2"/>
+<text x="221" y="442" class="leg">Best-of-2 ±R W=16</text>
+<text x="725" y="78" text-anchor="middle" class="leg">Cost &amp; Memory Summary (Stream A, [pcc:unverified])</text>
+<text x="520" y="100" class="th">Curve/Sched</text>
+<text x="668" y="100" class="th">c</text>
+<text x="718" y="100" class="th">ops10/s</text>
+<text x="772" y="100" class="th">ops30/s</text>
+<text x="826" y="100" class="th">mem</text>
+<text x="878" y="100" class="th">rst</text>
+<line x1="520" y1="105" x2="925" y2="105" stroke="#475569" stroke-width="1"/>
+<rect x="520" y="112" width="6" height="9" fill="#d97706" rx="1"/>
+<text x="530" y="120" class="td">c16 plain_dp</text>
+<text x="668" y="120" class="td"> 1.90</text>
+<text x="718" y="120" class="td"> 6.49</text>
+<text x="772" y="120" class="td"> 7.76</text>
+<text x="826" y="120" class="td">  29.0</text>
+<text x="878" y="120" class="td">0.00</text>
+<rect x="520" y="129" width="6" height="9" fill="#dc2626" rx="1"/>
+<text x="530" y="137" class="td">c16 best_of_2</text>
+<text x="668" y="137" class="td"> 1.80</text>
+<text x="718" y="137" class="td"> 8.49</text>
+<text x="772" y="137" class="td"> 9.76</text>
+<text x="826" y="137" class="td">  37.8</text>
+<text x="878" y="137" class="td">2.10</text>
+<rect x="520" y="146" width="6" height="9" fill="#059669" rx="1"/>
+<text x="530" y="154" class="td">c16 grumpy_all</text>
+<text x="668" y="154" class="td"> 1.33</text>
+<text x="718" y="154" class="td">13.00</text>
+<text x="772" y="154" class="td">33.00</text>
+<text x="826" y="154" class="td"> 340.8</text>
+<text x="878" y="154" class="td">0.00</text>
+<rect x="520" y="163" width="6" height="9" fill="#2563eb" rx="1"/>
+<text x="530" y="171" class="td">c16 advice_on</text>
+<text x="668" y="171" class="td"> 0.23</text>
+<text x="718" y="171" class="td">13.00</text>
+<text x="772" y="171" class="td">33.00</text>
+<text x="826" y="171" class="td">  64.0</text>
+<text x="878" y="171" class="td">0.89</text>
+<rect x="520" y="180" width="6" height="9" fill="#64748b" rx="1"/>
+<text x="530" y="188" class="td">c16 bsgs_ref</text>
+<text x="668" y="188" class="td"> 1.34</text>
+<text x="718" y="188" class="td">12.97</text>
+<text x="772" y="188" class="td">32.91</text>
+<text x="826" y="188" class="td"> 180.0</text>
+<text x="878" y="188" class="td">0.00</text>
+<line x1="520" y1="194" x2="925" y2="194" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="520" y="202" width="6" height="9" fill="#d97706" rx="1"/>
+<text x="530" y="210" class="td">c18 plain_dp</text>
+<text x="668" y="210" class="td"> 1.92</text>
+<text x="718" y="210" class="td"> 6.46</text>
+<text x="772" y="210" class="td"> 7.72</text>
+<text x="826" y="210" class="td">  29.4</text>
+<text x="878" y="210" class="td">0.00</text>
+<rect x="520" y="219" width="6" height="9" fill="#dc2626" rx="1"/>
+<text x="530" y="227" class="td">c18 best_of_2</text>
+<text x="668" y="227" class="td"> 7.27</text>
+<text x="718" y="227" class="td"> 8.44</text>
+<text x="772" y="227" class="td"> 9.70</text>
+<text x="826" y="227" class="td">  43.7</text>
+<text x="878" y="227" class="td">5.01</text>
+<rect x="520" y="236" width="6" height="9" fill="#059669" rx="1"/>
+<text x="530" y="244" class="td">c18 grumpy_all</text>
+<text x="668" y="244" class="td"> 1.26</text>
+<text x="718" y="244" class="td">13.00</text>
+<text x="772" y="244" class="td">33.00</text>
+<text x="826" y="244" class="td"> 643.9</text>
+<text x="878" y="244" class="td">0.00</text>
+<rect x="520" y="253" width="6" height="9" fill="#2563eb" rx="1"/>
+<text x="530" y="261" class="td">c18 advice_on</text>
+<text x="668" y="261" class="td"> 0.21</text>
+<text x="718" y="261" class="td">13.00</text>
+<text x="772" y="261" class="td">33.00</text>
+<text x="826" y="261" class="td"> 128.0</text>
+<text x="878" y="261" class="td">1.93</text>
+<rect x="520" y="270" width="6" height="9" fill="#64748b" rx="1"/>
+<text x="530" y="278" class="td">c18 bsgs_ref</text>
+<text x="668" y="278" class="td"> 1.37</text>
+<text x="718" y="278" class="td">12.98</text>
+<text x="772" y="278" class="td">32.96</text>
+<text x="826" y="278" class="td"> 362.0</text>
+<text x="878" y="278" class="td">0.00</text>
+<line x1="520" y1="284" x2="925" y2="284" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="520" y="292" width="6" height="9" fill="#d97706" rx="1"/>
+<text x="530" y="300" class="td">c20 plain_dp</text>
+<text x="668" y="300" class="td"> 1.61</text>
+<text x="718" y="300" class="td"> 6.45</text>
+<text x="772" y="300" class="td"> 7.71</text>
+<text x="826" y="300" class="td">  50.5</text>
+<text x="878" y="300" class="td">0.00</text>
+<rect x="520" y="309" width="6" height="9" fill="#dc2626" rx="1"/>
+<text x="530" y="317" class="td">c20 best_of_2</text>
+<text x="668" y="317" class="td">10.28</text>
+<text x="718" y="317" class="td"> 8.44</text>
+<text x="772" y="317" class="td"> 9.69</text>
+<text x="826" y="317" class="td">  81.5</text>
+<text x="878" y="317" class="td">15.89</text>
+<rect x="520" y="326" width="6" height="9" fill="#059669" rx="1"/>
+<text x="530" y="334" class="td">c20 grumpy_all</text>
+<text x="668" y="334" class="td"> 1.16</text>
+<text x="718" y="334" class="td">13.00</text>
+<text x="772" y="334" class="td">33.00</text>
+<text x="826" y="334" class="td">1192.8</text>
+<text x="878" y="334" class="td">0.00</text>
+<rect x="520" y="343" width="6" height="9" fill="#2563eb" rx="1"/>
+<text x="530" y="351" class="td">c20 advice_on</text>
+<text x="668" y="351" class="td"> 0.13</text>
+<text x="718" y="351" class="td">13.00</text>
+<text x="772" y="351" class="td">33.00</text>
+<text x="826" y="351" class="td"> 256.0</text>
+<text x="878" y="351" class="td">1.15</text>
+<rect x="520" y="360" width="6" height="9" fill="#64748b" rx="1"/>
+<text x="530" y="368" class="td">c20 bsgs_ref</text>
+<text x="668" y="368" class="td"> 1.41</text>
+<text x="718" y="368" class="td">12.99</text>
+<text x="772" y="368" class="td">32.98</text>
+<text x="826" y="368" class="td"> 724.0</text>
+<text x="878" y="368" class="td">0.00</text>
+<line x1="520" y1="374" x2="925" y2="374" stroke="#e2e8f0" stroke-width="0.8"/>
+<rect x="520" y="395" width="405" height="68" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+<text x="532" y="414" class="th">Falsifier &amp; Formal Proof Check</text>
+<text x="532" y="431" class="td">min grumpy c = 1.165 (&gt;= 0.80) | min advice TMD ops = 24.17 (&gt;= 0.50)</text>
+<text x="532" y="447" class="td">Lean 4 v4.34.1: 6/6 theorems, 0 sorry, [propext, Quot.sound]</text>
+</svg>

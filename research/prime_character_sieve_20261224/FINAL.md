@@ -1,0 +1,14 @@
+# Family-disjoint cold target result
+
+The final families were first run after development commit `974e61b0bb`. A first final run used the root routine's arbitrary square-root orientation before drawing the target sign, contrary to the frozen canonical-root law. The source was corrected to canonicalize each root **before** the PRNG sign bit; the first run is void as a target-law control. All numbers below are from the corrected deterministic replay, audited independently from raw coordinates. This correction did not use logarithms or result-based target selection. [pcc:unverified]
+
+| `(p,a,b,r)` | Base `N` | True / 32 | Passed / useful | Verified six-point witnesses | Median character `F_p` ops | Median plain rho `F_p` ops | Median negation rho `F_p` ops | Median candidate plus rho fallback `F_p` ops |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `(10009,5,8,10039)` | 10 | 1 | 16 / 1 | 1 | 18 | 12,037 | 85,937.5 | 18,100.5 |
+| `(20011,6,19,20249)` | 11 | 1 | 16 / 1 | 1 | 20 | 15,444 | 93,301.5 | 25,870 |
+
+Both plain and negation-canonical rho recovered and independently verified every log on the same 64 coordinate-only natural targets, cold. The candidate cost includes per-target cold factor-base construction, character test, a three-sum table and search when the character passes, and plain rho fallback. One verified six-point witness on each curve is a relation, **not** a recovered discrete logarithm: no factor-base log matrix or descent was computed. The candidate therefore needed the rho fallback on every target and cost more than the stronger measured plain rho. Raw rows retain `F_p` A/M/S, `F_r` arithmetic, inversions via charged exponentiation, failed match trials, table entries/keys, overlaps, witness checks and root setup. The only multi-target amortization possible here would share the triple table; it is excluded from the primary cold cost and could not change the `Θ(N⁴)` N-row work term for this explicit scan. [pcc:unverified]
+
+The independent audit checked 8,612 development rows, 64 final rows, all 128 recovered logs, and both six-point witnesses. Directed tests cover all branches used by the character and match routines. FactorDB recheck 2026-12-24 UTC: final p/r fids `10009,10039,20011,20249` each have status `P`; exact group counts and nonsingularity checks passed. These are ordinary, nonanomalous, nonspecial prime-field toy curves. No growing-size exponent or end-to-end gain is claimed. [pcc:unverified]
+
+Corrected final replay peak RSS was 24,166,400 bytes by `/usr/bin/time -l`, below the frozen 128 MiB cap. The three-sum table had 120 or 165 stored triple entries per passed target, with charged pair and triple setup on each cold trial. No rank, sparse linear algebra, or descent result is credited to these relation witnesses. [pcc:unverified]
