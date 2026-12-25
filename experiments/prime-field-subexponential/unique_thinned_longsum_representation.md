@@ -1041,6 +1041,18 @@ The next proof obligation is a curve-specific `o(m)` degree bound or
 a circuit solver avoiding that Macaulay matrix altogether, with
 empty-instance cost included. [pcc:unverified]
 
+The window extends to any **fixed polynomial** degree bound in tree
+depth. For fixed `0<alpha<1`, choose `b=L^alpha` and
+`m=ceil(gL/b + A*L*log L/b^2)` with fixed
+`A>g*(1-alpha)`, then define `B` and `q` as above.
+The same Stirling calculation gives
+`q=L^(1-alpha-A/g+o(1))`, `K=exp(b-O(log L))` with high
+probability, and `m~gL/b`. If the complete solving degree were
+`O(b^d)` for a fixed `d>=1`, choose `alpha<1/(d+1)`;
+then the quadratic-gate Macaulay log-size would be
+`O(b^(d+1))=o(L)`. This only tunes the supply conditional on a
+solver theorem; it supplies no bound on that degree. [pcc:unverified]
+
 The affine normalization can be randomized without losing the
 representation supply. For a target class represented by a degree-`g`
 effective divisor `D`, take
