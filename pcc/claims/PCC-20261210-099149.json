@@ -1,0 +1,26 @@
+{
+ "claim_type": "data",
+ "created_at": "2026-12-10T07:43:26Z",
+ "id": "PCC-20261210-099149",
+ "kind": "speedup",
+ "producer": {
+  "commit": "588714416ef2a804c167b673fb5259b2a9a3a6b9",
+  "model": "Kimi K3.1 Pro",
+  "session": "opencode picard-fold-scaling"
+ },
+ "proofs": [
+  {
+   "kind": "recompute",
+   "path": "suite/docs/highgenus/evidence/fold-genus3-scaling-20261209/VALIDATION.json",
+   "sha256": "88f3ab9a5390613c66ddcd2ce74b038df7add614cd53f817ac4210e6a4550f19"
+  },
+  {
+   "kind": "recompute",
+   "path": "suite/src/highgenus/pipeline.rs",
+   "sha256": "b3a4bb8bb1361ccfec174d017a47015391b81f54d2245ed424765cd2171bd38c"
+  }
+ ],
+ "schema": "pcc.claim/v1",
+ "scope": "public synthetic Picard Jacobi instances; shared cloud container; original 27-bit admission refusals retained and Amendment 1 uses fb-cap 30000; producer structural validation only",
+ "statement": "On the frozen fresh-seed Picard genus-3 plane-quartic panel (18/21/24/27 requested bits, 3 seeds, 5 repetitions), the order-3 fold lowers LA-mulmod fitted slope to 1.33314 from 1.37257 and reduces LA mulmods by 2.10x, 2.51x, 4.25x and 2.34x; all 120 selected logs verify and four semantic replays match. External-wall NOFOLD/FOLD is 0.9700, 1.0435, 0.6890, 0.5749, so this is a phase-level scaling improvement, not an end-to-end speedup or asymptotic proof."
+}

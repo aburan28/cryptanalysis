@@ -1,0 +1,1 @@
+arm=ordinary_prime_order seed=103 metrics={"cocycle_defects": 0, "recovery_ppm": 0, "remaining_entropy_ppm": 1000000}
