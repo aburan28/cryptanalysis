@@ -1339,7 +1339,44 @@ either: if `|A|>=m+1`, the section zero bound gives
 not `A` contains a witness `m`-subset. A
 curve-adapted coefficient-support search or shared restriction
 algorithm remains a distinct full-row lead; Cauchy--Binet alone
-does not improve the end-to-end exponent. [pcc:unverified]
+does not improve the end-to-end exponent. The zero coefficients
+are not a small output list either: they are exactly the
+`r=m-g+1` subsets with residual class in `W_(g-1)`, whose
+uniform-target expected count is `p^(g-1+o(1))` by the
+Brill--Noether calculation below. Complete zero-coefficient
+enumeration still has a positive exponent. [pcc:unverified]
+
+The determinant has a **sparse high-derivative formulation** of the
+same search. For an `n=r-1=m-g` subset `I`, its squarefree
+mixed derivative is the linear form
+
+`partial_I D_E(w)
+ = sum_(j notin I) det(E_(I union {j}))^2*w_j`.
+
+If `rank(E_I)=n`, its kernel is a unique projective section `s_I`.
+The coefficient of `w_j` is zero exactly when `s_I(P_j)=0`.
+Since `s_I` already vanishes at `n` sampled points and has degree
+`m=n+g`, at most `g` further coefficients can vanish. Exactly
+`g` zero coefficients give a verified `m`-point representation.
+For a genus-two oriented base, every witness has such a rank-`n`
+prefix: the alternative rank drop would make the residual
+degree-two bundle canonical and its omitted pair hyperelliptic
+conjugates, which the orientation excludes. Thus genus-two
+inversion can be phrased as finding one high-order derivative
+whose `K-n` coefficients have two zeros. A supplied derivative
+is evaluated in `p^o(1)` work, but there are
+`binom(K,n)=p^(g+o(1))` choices of `I`. Automatically
+differentiating the compact determinant circuit one chosen time
+does not solve the **search over derivative indices**. A circuit
+that locates a sparse high derivative, including empty-target
+certification, is a distinct algebraic lead. For a precommitted
+`I` in the uniform-point model, conditional on its points and
+`rank(E_I)=n`, the residual zero divisor has degree `g`.
+The probability that `g` of the other sampled points hit it is
+at most `binom(K-n,g)*(g/(M-K))^g=p^(-g+o(1))`.
+Thus random derivative-index trials alone retain a positive
+exponent; the full coefficient values or shared circuit structure
+would have to guide selection. [pcc:unverified]
 
 Riemann--Roch confines **all** rank deviations from the uniform
 rank-`r` matroid to a narrow cardinality band. For any row subset
@@ -2321,6 +2358,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Fresh-section disjointness and private-column screen | None | Evaluation probabilities, conditional pair bound, and relation-matrix independence |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
+| Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
