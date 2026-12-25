@@ -52,7 +52,6 @@ on:
       - "ecc2k130/scripts/fetch_cuda.sh"
       - "ecc2k130/tests/campaign-kat.hex"
       - "fpga/model/**"
-      - ".github/workflows/gpu-health.yml"
   workflow_dispatch:
 
 permissions:

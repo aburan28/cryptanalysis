@@ -114,4 +114,4 @@ jobs:
           name: fixed-width-affine-proof-${{ matrix.os }}
           path: fixed-width-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

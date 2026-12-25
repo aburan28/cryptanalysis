@@ -1,6 +1,7 @@
 name: Active panel Metal RREF
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -12,7 +13,6 @@ on:
     paths:
       - 'experiments/groebner-perf-20260924/round29/**'
       - 'experiments/groebner-perf-20260924/round7/local*'
-      - '.github/workflows/active-panel-rref.yml'
 
 permissions:
   contents: read
@@ -105,6 +105,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: active-rref-${{ matrix.threads }}
           path: ${{ runner.temp }}/active-rref
           if-no-files-found: error

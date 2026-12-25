@@ -125,13 +125,15 @@ jobs:
           done
           python3 "$RECONCILE/restore_sources.py" --crypto-repo "$PL_CRYPTO_REPO"
 
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUSTUP_TOOLCHAIN }}
       - name: Build the pointer chase, the IC producer and the tuned rho
         shell: bash
         run: |
           set -euo pipefail
           gcc --version | head -1 | tee "$PL_RECEIPT_DIR/gcc.txt"
           gcc -O2 -Wall -Wextra -Werror -o "$RUNNER_TEMP/pchase" "$EXPERIMENT/pchase.c"
-          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustc --version | tee "$PL_RECEIPT_DIR/rustc.txt"
           (cd "$RECONCILE/crates/r770" && cargo build --release --locked --bin ic_online_logcache_r770 --bin rho_tuned_r770)
           sha256sum "$RUNNER_TEMP/pchase" "$CARGO_TARGET_DIR"/release/{ic_online_logcache_r770,rho_tuned_r770} \
@@ -197,4 +199,4 @@ jobs:
           name: ic-probe-latency-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ic-probe-latency/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7

@@ -87,4 +87,4 @@ jobs:
           name: wide-metal-${{ matrix.os }}
           path: wide-metal-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

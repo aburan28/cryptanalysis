@@ -659,9 +659,9 @@ mod tests {
 //!   subgroup certificate.\n\
 pub(crate) use rational_cover::genus3_quadratic_source_coefficients;\n\
 pub use rational_cover::{\n\
-    PrimeGenus3DegreeSeparabilityWitness, PrimeGenus3GeometryCertificate,\n\
-    PrimeGenus3LocalValuationWitness, PrimeGenus3QuadraticCoverError, PrimeGenus3QuadraticCoverP,\n\
-    PrimeGenus3SourcePointP,\n\
+\x20   PrimeGenus3DegreeSeparabilityWitness, PrimeGenus3GeometryCertificate,\n\
+\x20   PrimeGenus3LocalValuationWitness, PrimeGenus3QuadraticCoverError, PrimeGenus3QuadraticCoverP,\n\
+\x20   PrimeGenus3SourcePointP,\n\
 };\n";
         let adapted = prime_module_adapter(source.as_bytes());
         let adapted = std::str::from_utf8(&adapted).unwrap();

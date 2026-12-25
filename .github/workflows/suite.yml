@@ -273,7 +273,7 @@ jobs:
         working-directory: .
         run: tools/bootstrap_crypto_analysis_core.sh
       - name: Install libfplll
-        run: sudo apt-get update && sudo apt-get install -y libfplll-dev libgmp-dev libmpfr-dev
+        run: sudo apt-get -o DPkg::Lock::Timeout=300 update && sudo apt-get -o DPkg::Lock::Timeout=300 install -y libfplll-dev libgmp-dev libmpfr-dev
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy

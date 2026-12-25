@@ -1,5 +1,6 @@
 name: First verified target relation
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
@@ -15,7 +16,6 @@ on:
       - 'experiments/pdp-scaling/**'
       - 'experiments/ic-bench/**'
       - 'experiments/ic-candidate-catalog/**'
-      - '.github/workflows/first-verified-target.yml'
   push:
     branches: [main]
     paths:
@@ -110,4 +110,4 @@ jobs:
           name: first-relation-evidence-${{ matrix.os }}
           path: first-relation-evidence/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7

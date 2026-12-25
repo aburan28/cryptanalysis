@@ -9,7 +9,6 @@ on:
       - 'experiments/sage-binary-point-construction/**'
       - 'experiments/sage-binary-native-frobenius/**'
       - 'experiments/sage-binary-storage/**'
-      - '.github/workflows/sage-binary-batch.yml'
   push:
     branches: [main]
     paths:

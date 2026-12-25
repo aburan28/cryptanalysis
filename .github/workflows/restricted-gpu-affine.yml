@@ -122,4 +122,4 @@ jobs:
           name: restricted-affine-${{ matrix.os }}
           path: restricted-affine-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

@@ -1,6 +1,7 @@
 name: Bounded bielliptic quartic diagnostic
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
@@ -11,7 +12,6 @@ on:
       - 'tools/check_bielliptic_quartic.*'
       - 'research/bielliptic_quartic_20261005/**'
       - 'experiments/bielliptic-quartic/**'
-      - '.github/workflows/bielliptic-quartic.yml'
   push:
     branches: [main]
     paths:

@@ -98,4 +98,4 @@ jobs:
           name: quadratic-certificates-${{ matrix.os }}
           path: certificate-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

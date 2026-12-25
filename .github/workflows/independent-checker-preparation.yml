@@ -121,4 +121,4 @@ jobs:
           name: independent-preparation-${{ matrix.os }}
           path: independent-preparation-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

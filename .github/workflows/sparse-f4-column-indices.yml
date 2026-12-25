@@ -57,4 +57,4 @@ jobs:
           name: sparse-f4-column-indices-${{ matrix.os }}
           path: column-index-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

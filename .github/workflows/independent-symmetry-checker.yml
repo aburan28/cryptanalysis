@@ -119,4 +119,4 @@ jobs:
           name: symmetry-checker-${{ matrix.os }}
           path: symmetry-checker-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

@@ -1,5 +1,6 @@
 name: Independent GPU certificate experiment
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
@@ -8,7 +9,6 @@ on:
       - 'experiments/groebner-perf-20260924/round14/**'
       - 'experiments/groebner-perf-20260924/round4/**'
       - 'experiments/pdp-scaling/**'
-      - '.github/workflows/gpu-independent-certificate.yml'
   push:
     branches: [main]
     paths:

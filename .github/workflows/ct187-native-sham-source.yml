@@ -2,13 +2,19 @@ name: CT187 native-sham producer and reader source contracts (no native executio
 on:
   pull_request:
     paths:
-      - '.github/workflows/ct187-native-sham-source.yml'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/ct187_native_sham_panel.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/test_ct187_native_sham_panel.py'
       - 'experiments/chained-transfer-public-target/primitive-pricing-01/CT187_*'
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   source-only-native-sham:
     runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}

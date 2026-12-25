@@ -125,4 +125,4 @@ jobs:
           name: grouped-checker-${{ matrix.os }}
           path: grouped-checker-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

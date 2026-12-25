@@ -122,4 +122,4 @@ jobs:
           name: lazy-nullspace-${{ matrix.os }}
           path: lazy-nullspace-evidence/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7

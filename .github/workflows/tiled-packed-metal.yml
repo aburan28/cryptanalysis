@@ -97,4 +97,4 @@ jobs:
           name: tiled-metal-measurement-${{ matrix.os }}
           path: tiled-metal-measurement/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7
