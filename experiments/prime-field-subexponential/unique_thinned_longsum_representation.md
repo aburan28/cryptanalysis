@@ -912,6 +912,30 @@ prime-order Jacobian subgroup. A coordinate-aware controlled-carry
 filter would need proved closure, retained-list concentration,
 target success, and charged setup. [pcc:unverified]
 
+The enlarged leaves can at least be made **individually usable**.
+For each color, select `H` distinct `r`-subsets uniformly from its
+`M=binom(K_c,r)>=H` candidates, independently of the sampled curve
+points. Each selected sum has law `nu^{*r}`. The character estimate
+above and Parseval give
+
+`TV(nu^{*r}, uniform_J) <= sqrt(N)*delta^r/2=o(1)`,
+
+because `r=m/t->infinity`. To bound repeated *group sums* within a
+leaf, classify a pair of selected subsets by
+`k=|I\J|=|J\I|`. For `k>=g+1`, the pair-collision bound is
+`c_k<=(1+o(1))/N`, giving total expected collisions
+`O(H^2/N)=p^(-g+o(1))`. For `1<=k<=g`, a fixed subset has at most
+`sum_(k=1)^g binom(r,k)binom(K_c-r,k)=(rK_c)^(O_g(1))`
+nearby subsets among `M>=H` choices. Their collision chance is
+`O_g(1/p)` each, so their total contribution is
+`H*(rK_c)^(O_g(1))/p=p^(-1+o(1))`. A union bound over the
+`t=p^o(1)` colors still tends to zero. Therefore all `H` retained
+sums in every leaf are distinct with probability `1-o(1)`, and each
+entry has a nearly uniform marginal. This does **not** establish
+independence among entries or their behavior after Wagner's
+target-conditioned merge filters. Those conditional distributions,
+and the filter itself, remain the central open step. [pcc:unverified]
+
 Even with larger lists, a fresh arbitrary hash of each pair sum does
 not maintain the previous level's bucket constraint after addition.
 If each of the two final retained lists has at most `H` elements and
