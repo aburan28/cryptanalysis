@@ -8,7 +8,7 @@ Development curves `(p,a,b,r)`: `(5003,3,343,5011)` and `(10009,5,478,10093)`. U
 
 Choose `B=ceil(3r^(1/7))` by integer arithmetic. Build a full-point factor base from the first B valid x coordinates in increasing order; for each x compute rhs, a charged square root, and choose a deterministic sign bit from SHA-256 of `pair-collision-v1|20261224|base|p|x`. Exclude 2-torsion and inverse collisions. All failed x candidates and root work are charged. Do not use hidden scalar logs in base selection. [pcc:unverified]
 
-Final and development targets are coordinate-only: `random.Random(int(SHA256("pair-collision-v1|20261224|target:<p>"),16))`, uniform x, charged root recovery, then canonical y with one random sign bit. Reject nonsquares, base points, inverse base points, duplicates and identity. Draw exactly 256 development and 32 final targets per curve. Freeze the final Q and table output before log recovery. These are natural arbitrary targets; no planted scalar determines them. Generator for verification is the first valid canonical point, with root cost charged. [pcc:unverified]
+Final and development targets are coordinate-only: Python 3.13.1 `random.Random(int(SHA256("pair-collision-v1|20261224|target:<p>"),16))`, uniform x, charged root recovery, then canonical y with one random sign bit. Reject nonsquares, base points, inverse base points, duplicates and identity. Draw exactly 256 development and 32 final targets per curve. Freeze the final Q and table output before log recovery. These are natural arbitrary targets; no planted scalar determines them. Generator for verification is the first valid canonical point, with root cost charged. [pcc:unverified]
 
 ## Explicit routine and semantics
 

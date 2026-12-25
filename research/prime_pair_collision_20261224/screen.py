@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Counted full-point 4+2 collision screen and cold target controls."""
-import argparse, hashlib, itertools, json, math, random, sys, time
+import argparse, hashlib, itertools, json, math, random, sys
 from collections import defaultdict
 
 DEV=((5003,3,343,5011),(10009,5,478,10093))
@@ -98,7 +98,7 @@ def base_build(p,a,b,r):
     return base,{'fp_ops':op.fp(),'counts':op.snap(),'rejected':rejected,
                  'bytes_base':sys.getsizeof(base)+sum(sys.getsizeof(P) for P in base)}
 
-def tables(p,a,base):
+def tables(p,a,base,include_three=True):
     op4=Ops(p);pairs={};pair_list=[]
     for i,j in itertools.combinations(range(len(base)),2):
         S=op4.add(base[i],base[j],a);pairs[i,j]=S;pair_list.append((i,j,S))
@@ -108,9 +108,10 @@ def tables(p,a,base):
         four[S].append(I)
     four_entries=sum(map(len,four.values()))
     op3=Ops(p);three=defaultdict(list)
-    for I in itertools.combinations(range(len(base)),3):
-        S=op3.add(op3.add(base[I[0]],base[I[1]],a),base[I[2]],a)
-        three[S].append(I)
+    if include_three:
+        for I in itertools.combinations(range(len(base)),3):
+            S=op3.add(op3.add(base[I[0]],base[I[1]],a),base[I[2]],a)
+            three[S].append(I)
     three_items=sorted((I,S) for S,items in three.items() for I in items)
     three_entries=len(three_items)
     def size(d):
@@ -130,8 +131,9 @@ def query4(p,a,Q,pairs,four):
         key=op.add(Q,neg(S,p),a)
         for I in four.get(key,()):
             matches+=1;op.c['comparisons']+=1
-            if i in I or j in I:overlaps+=1;continue
+            if len(set(I))!=4 or i in I or j in I:overlaps+=1;continue
             J=tuple(sorted((i,j)+I))
+            if len(set(J))!=6:overlaps+=1;continue
             op.c['comparisons']+=1
             if op.add(S,key,a)==Q and (witness is None or J<witness):witness=J
     return witness,op.fp(),op.snap(),overlaps,matches
@@ -142,7 +144,7 @@ def query3(p,a,Q,three,three_items):
         op.c['hash_lookups']+=1
         for J in three.get(op.add(Q,neg(S,p),a),()):
             matches+=1;op.c['comparisons']+=1
-            if set(I)&set(J):overlaps+=1;continue
+            if len(set(I))!=3 or len(set(J))!=3 or set(I)&set(J):overlaps+=1;continue
             K=tuple(sorted(I+J));op.c['comparisons']+=1
             if (witness is None or K<witness):witness=K
     return witness,op.fp(),op.snap(),overlaps,matches
@@ -227,10 +229,17 @@ def rho_neg(op,fr,G,Q,a,r,child):
 def cold_rho(method,p,a,b,Q,r,child):
     op,fr=Ops(p),Ops(r);G=generator(op,a,b);root_cost=op.fp()
     assert op.scalar(G,r,a) is None
-    k,attempts=method(op,fr,G,Q,a,r,child)
+    for outer in range(32):
+        try:
+            k,attempts=method(op,fr,G,Q,a,r,f'{child}:outer:{outer}')
+            break
+        except RuntimeError:
+            continue
+    else:
+        raise RuntimeError('cold rho outer restart cap')
     assert op.scalar(G,k,a)==Q
     return {'log':k,'fp_ops':op.fp(),'fr_ops':fr.fp(),'root_fp_ops':root_cost,
-            'counts':op.snap(),'fr_counts':fr.snap(),'attempts':attempts}
+            'counts':op.snap(),'fr_counts':fr.snap(),'attempts':attempts,'outer_attempts':outer+1}
 
 def final_prep(p,a,b,r,out):
     assert (4*a*a*a+27*b*b)%p and r!=p and group_order(p,a,b)==r
@@ -258,7 +267,7 @@ def final_solve(p,a,b,r,freeze,out):
     for row in freeze:
         Q=tuple(row['Q']);i=row['index']
         base,bc=base_build(p,a,b,r)
-        pairs,four,three,three_items,tc=tables(p,a,base)
+        pairs,four,three,three_items,tc=tables(p,a,base,include_three=False)
         w,c,counts,overlaps,matches=query4(p,a,Q,pairs,four)
         assert (list(w) if w else None)==row['witness4']
         assert c==row['query4_fp_ops'] and counts==row['query4_counts']
@@ -302,7 +311,7 @@ def development(p,a,b,r,out):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--stage',choices=('development','final-prep','final-solve'),default='development');ap.add_argument('--rows',required=True);ap.add_argument('--summary',required=True);ap.add_argument('--freeze')
-    args=ap.parse_args();start=time.monotonic();summaries=[]
+    args=ap.parse_args();summaries=[]
     with open(args.rows,'w') as out:
         if args.stage=='development':
             for p,a,b,r in DEV:summaries.append(development(p,a,b,r,out))
@@ -317,6 +326,6 @@ def main():
                 final_solve(p,a,b,r,q,out)
                 summaries.append({'p':p,'a':a,'b':b,'r':r,'targets':len(q)})
     with open(args.summary,'w') as out:
-        json.dump({'stage':args.stage,'curves':summaries,'wall_seconds':time.monotonic()-start},out,indent=2,sort_keys=True);out.write('\n')
+        json.dump({'stage':args.stage,'curves':summaries},out,indent=2,sort_keys=True);out.write('\n')
 
 if __name__=='__main__':main()
