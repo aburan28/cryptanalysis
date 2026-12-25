@@ -1149,6 +1149,36 @@ vectorises eight lanes at a time; algorithm, answer, S and verified
 replay unchanged). Ratchet: the in-memory IC pipeline is ~97.6% fewer
 instructions per run than increment 2 at the profiled size.
 
+## Increment 17 (2026-12-20): boundary-suite linalg wiring (PR #3121, stacked on increment 15 / PR #3116)
+
+**Question:** can the boundary ledger select the relation-matrix solver per run, and
+does structured-gauss pay there?
+
+**Change:** `BoundaryConfig.linalg` — empty or `incremental-gauss` keeps the
+ledger-canonical direct path byte-for-byte; any registry name routes the same shared
+loop through the boxed solver (`matrix_by_name`). CLI `ca-ic boundary --linalg
+<name>` validates against the registry before the ladder starts.
+
+**Measured (flag-only differences, `perf stat -e instructions:u`, interleaved pairs,
+all arms carrying `verified=true`):**
+
+| workload | dense (median) | structured-gauss | delta |
+|---|---|---|---|
+| quick ladder (3 pairs) | 1,049.101M | 1,049.284M | +0.017% (deterministic, slightly worse at tiny degrees) |
+| char2 degree 24 (2 pairs) | 36.184B | 36.185B | identical within noise |
+
+The boundary instance at degree 24 is dominated by its table oracles — the matrix
+phase is a rounding error at that scale; the run-path degree-23 win (−9.4%, increment
+15) is workload-specific (scan oracle, 2053-column base) and unchanged. Conclusion:
+null-to-slightly-negative for a boundary default flip; the wiring ships with the
+default unchanged, the flag enables per-run selection [pcc:unverified]. Verification:
+`--linalg bogus-matrix` rejected with the registry error; structured-gauss arms
+60/60 (quick) and 23/23 (d24). Tests: boundary 67/67, ic_run 3/3; clippy-neutral
+(41 pre-existing errors, none in touched files).
+
+**Class:** engineering/plumbing (null-to-slightly-negative measurement; no default
+changes; existing paths byte-identical when the flag is absent).
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
@@ -1171,12 +1201,13 @@ per-n specialized fold could be measured, but the table is already tuned.
 ### 2. Linear Algebra Phase
 **Current:** increment 14 landed the sparse relation-insertion plumbing
 (`add_row_sparse` trait + sparse part-key lookup at both pipeline sites,
-−3.1% over increment 11 at degree 23); the boundary path still hardcodes
-`IncrementalGauss`, and the dense path still clones matrix/RHS on every
-attempt.
-**Opportunity:** wire the `--solver`/linalg choice into the boundary path
-(`run_binary_variant` → `collect_and_solve`), then measure structured-vs-dense
-there for real; avoid the remaining per-attempt clones.
+−3.1% over increment 11 at degree 23); increment 15 flipped the `run`
+default to structured-gauss (−9.4% at degree 23); increment 17 wired the
+boundary-suite linalg choice (`ca-ic boundary --linalg`, default unchanged —
+measured null-to-slightly-negative on the boundary ladders). The dense
+path still clones matrix/RHS on every attempt.
+**Opportunity:** avoid the remaining per-attempt clones; flip the
+bench-harness default after row re-measurement.
 
 ### 3. Relation Collection Parallelization
 **Current:** `collect_swept` processes probes sequentially.
