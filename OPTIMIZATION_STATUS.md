@@ -1179,6 +1179,65 @@ default unchanged, the flag enables per-run selection [pcc:unverified]. Verifica
 **Class:** engineering/plumbing (null-to-slightly-negative measurement; no default
 changes; existing paths byte-identical when the flag is absent).
 
+## Increment 18 (2026-12-20): Euclidean inverse replaces the chain inverse (PR #3124, stacked on increment 17 / PR #3121)
+
+**Question:** the inc17-tip profile put the inversion stack at 26.1% of the degree-23
+workload — the kernel inverts 8 lane products per call via Montgomery's trick, and the
+one inversion per batch was the exponentiation-chain inverse (~45 field multiplications
+at n=23). The gated Euclidean inverse (`set_euclidean_inverse`, n ≤ 32) was dead
+config: no caller, no recorded negative measurement. Does it pay?
+
+**Change:** `Gf2` defaults `euclidean_inverse` on for n ≤ 32; `KIC_EUCLIDEAN_INV=0`
+restores the chain as the control (mirroring `KIC_SCAN_SIMD=0`). n > 32 keeps the
+chain (the setter's gate).
+
+**Measured (shipped binary, `perf stat -e instructions:u`, interleaved pairs, arm =
+control env):**
+
+| workload | chain control (median) | Euclidean (new default) | delta |
+|---|---|---|---|
+| degree 23 (3 pairs) | 218.660M | 210.746M | **−3.6%**, spread ≤0.0005%, `verified=true` all six runs, S unchanged |
+| degree 13 | 46.769M | 40.326M | **−13.8%**, S +0.07% (rounding-level) |
+
+Boundary ladder not comparable this session: its trial budget is load-dependent through
+calibration (the two arms ran under different host loads); a pre-existing measurement
+property. Cumulative increments 14–18 vs increment 11: 249.279M → 210.746M = −15.5%
+[pcc:unverified]. Tests: semaev_decomp 25/25, ic_framework 156/156, binary_subtract
+5/5, ic_run 3/3, boundary 67/67, parallel_relation_phase 1/1; clippy-neutral.
+
+**Class:** engineering (field-arithmetic swap inside the batched inversion; algorithm,
+answer, S and the replayed answer unchanged).
+
+## Increment 19 (2026-12-20): column-to-rows bitset for the pivot elimination scan (PR #3128, stacked on increment 18 / PR #3124)
+
+**Question:** the run report's LA stats put the `StructuredGauss::add_row_sparse_inner`
+cost precisely: rank 622 with only 4828 total row-ops (7.8 per insertion) — the matrix
+arithmetic is tiny; the bulk of the 5.56% self is the backward-elimination loop
+binary-searching EVERY stored row for the new pivot column (622²/2 ≈ 193K searches/run).
+
+**Change:** a flat column→rows bitset (`col_rows`, stride `ceil(cols/64)`) built when
+`cols ≤ 8192` (layout ≤ 8 MiB; larger bases keep the scan fallback). Elimination reads
+the holder list from it; maintenance is diff-based (clear the old row's columns, set the
+new row's) on every stored-row mutation, exact by construction; the per-row binary search
+stays as a defensive skip, so a missed maintenance bit can never subtract the wrong row.
+`row_ops` is untouched — the counted metric and the row-by-row agreement with
+IncrementalGauss are unchanged by design.
+
+**Measured (degree 23, 3 interleaved pairs, `perf stat -e instructions:u`):**
+
+| arm | instructions (median) | spread | S | verified |
+|---|---|---|---|---|
+| increment 18 (baseline) | 210.772M | ≤0.0006% | 1.119e3 | true |
+| **increment 19 (bitset)** | **202.787M** | ≤0.0016% | 1.119e3 | true |
+| **reduction** | **−3.8%** | | unchanged | |
+
+Degree 13: 40.331M vs 40.313M (neutral — the matrix is tiny there); both arms verified,
+S identical. Tests: linalg 6/6 (incl. `structured_and_dense_agree_row_by_row`),
+ic_framework 156/156; clippy-neutral. [pcc:unverified]
+
+**Class:** engineering (index lookup swap; algorithm, answer, S and the row-by-row
+agreement unchanged).
+
 ## Next Optimization Targets
 
 Corrected by the increment-2 profile (batch inversion is NOT the bottleneck — 3.2% of
@@ -1202,10 +1261,13 @@ per-n specialized fold could be measured, but the table is already tuned.
 **Current:** increment 14 landed the sparse relation-insertion plumbing
 (`add_row_sparse` trait + sparse part-key lookup at both pipeline sites,
 −3.1% over increment 11 at degree 23); increment 15 flipped the `run`
-default to structured-gauss (−9.4% at degree 23); increment 17 wired the
-boundary-suite linalg choice (`ca-ic boundary --linalg`, default unchanged —
-measured null-to-slightly-negative on the boundary ladders). The dense
-path still clones matrix/RHS on every attempt.
+default to structured-gauss (−9.4% at degree 23, holds at −8.5% on the
+combined chain); increment 17 wired the boundary-suite linalg choice
+(`ca-ic boundary --linalg`, default unchanged — measured
+null-to-slightly-negative on the boundary ladders); increment 19 replaced
+the per-insertion backward-elimination scan with a column→rows bitset
+(−3.8% at degree 23). The dense path still clones matrix/RHS on every
+attempt.
 **Opportunity:** avoid the remaining per-attempt clones; flip the
 bench-harness default after row re-measurement.
 

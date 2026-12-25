@@ -127,6 +127,16 @@ pub struct StructuredGauss {
     row_of_pivot: Vec<Option<usize>>,
     /// Non-zeros per column across stored rows, for the pivot choice and early-exit scan.
     weight: Vec<u32>,
+    /// Flat column->rows bitset, increment 19: with
+    /// `col_bits_stride > 0`, `col_rows[c * col_bits_stride + (i >> 6)]`
+    /// bit `i & 63` set iff stored row `i` holds a non-zero in column `c`.
+    /// Maintained by diff (clear the old columns, set the new ones) on
+    /// every stored-row mutation, so the elimination of a new pivot only
+    /// touches the rows that actually hold the pivot column instead of
+    /// binary-searching every stored row. Zeroed (scan fallback) when
+    /// `cols` exceeds `BITSET_MAX_COLS`.
+    col_rows: Vec<u64>,
+    col_bits_stride: usize,
     scratch_a: Sparse,
     scratch_b: Sparse,
     pub row_ops: u64,
@@ -136,8 +146,20 @@ pub struct StructuredGauss {
     pub peak_nonzeros: u64,
 }
 
+/// Largest `cols` for which the flat column->rows bitset is built; the
+/// layout costs `cols * ceil(cols/64)` u64s (<= 8 MiB at this bound).
+const BITSET_MAX_COLS: usize = 8192;
+
 impl StructuredGauss {
     pub fn new(cols: usize, modulus: u64) -> Self {
+        // Increment 19: the column->rows bitset stride is a bound on the
+        // words per column (a stored row's index is always < rows.len()
+        // <= cols, since every stored row claims a distinct pivot column).
+        let stride = if cols <= BITSET_MAX_COLS {
+            cols.div_ceil(64)
+        } else {
+            0
+        };
         Self {
             modulus,
             reciprocal: U32Reciprocal::new(modulus),
@@ -147,6 +169,12 @@ impl StructuredGauss {
             pivot_of_row: Vec::new(),
             row_of_pivot: vec![None; cols],
             weight: vec![0; cols],
+            col_rows: if stride > 0 {
+                vec![0u64; cols * stride]
+            } else {
+                Vec::new()
+            },
+            col_bits_stride: stride,
             scratch_a: Vec::new(),
             scratch_b: Vec::new(),
             row_ops: 0,
@@ -162,6 +190,32 @@ impl StructuredGauss {
         for &(c, _) in row {
             let w = &mut weight[c];
             *w = (*w as i32 + delta).max(0) as u32;
+        }
+    }
+
+    /// Set the bits of every column `row` holds, for stored row `i`.
+    fn bitset_set(&mut self, i: usize, row: &Sparse) {
+        let s = self.col_bits_stride;
+        if s == 0 {
+            return;
+        }
+        let w = i >> 6;
+        let b = 1u64 << (i & 63);
+        for &(c, _) in row {
+            self.col_rows[c * s + w] |= b;
+        }
+    }
+
+    /// Clear the bits of every column `row` holds, for stored row `i`.
+    fn bitset_clear(&mut self, i: usize, row: &Sparse) {
+        let s = self.col_bits_stride;
+        if s == 0 {
+            return;
+        }
+        let w = i >> 6;
+        let b = !(1u64 << (i & 63));
+        for &(c, _) in row {
+            self.col_rows[c * s + w] &= b;
         }
     }
 }
@@ -289,36 +343,83 @@ impl StructuredGauss {
         let mut row = Vec::with_capacity(self.scratch_a.len());
         row.extend_from_slice(&self.scratch_a);
 
-        // Eliminate the new pivot column from stored rows holding `pc`.
-        // `self.weight[pc]` equals the exact count of stored rows containing `pc`,
-        // allowing immediate exit once all `rem` matching rows have been updated.
-        let mut rem = self.weight[pc];
-        if rem > 0 {
-            for i in 0..self.rows.len() {
-                let f = match self.rows[i].binary_search_by_key(&pc, |&(c, _)| c) {
-                    Ok(k) => self.rows[i][k].1,
-                    Err(_) => continue,
-                };
-                let mut before = std::mem::take(&mut self.rows[i]);
-                sparse_sub_scaled_into(
-                    &before,
-                    f,
-                    &row,
-                    m,
-                    recip,
-                    &mut self.row_ops,
-                    &mut self.scratch_b,
-                );
-                self.rhs[i] = submod(self.rhs[i], mul_with_recip(f, rhs, m, recip), m);
-                self.row_ops += 1;
-                self.nonzeros = self.nonzeros - before.len() as u64 + self.scratch_b.len() as u64;
-                Self::note_weight(&mut self.weight, &before, -1);
-                Self::note_weight(&mut self.weight, &self.scratch_b, 1);
-                std::mem::swap(&mut before, &mut self.scratch_b);
-                self.rows[i] = before;
-                rem -= 1;
-                if rem == 0 {
-                    break;
+        // Eliminate the new pivot column from every stored row that holds
+        // it.  With the column->rows bitset (increment 19) the holder list
+        // is read straight from it; without it (huge bases, where the flat
+        // layout would be large) the weight-count early-exit scan remains.
+        if self.col_bits_stride > 0 {
+            let s = self.col_bits_stride;
+            // Copy the holder words out first: the loop mutates
+            // `self.rows` (and the bitset) while iterating.
+            let words: Vec<u64> = self.col_rows[pc * s..pc * s + s].to_vec();
+            for (wi, &wv0) in words.iter().enumerate() {
+                let mut wv = wv0;
+                while wv != 0 {
+                    let bit = wv.trailing_zeros() as usize;
+                    wv &= wv - 1;
+                    let i = wi * 64 + bit;
+                    if i >= self.rows.len() {
+                        continue;
+                    }
+                    let f = match self.rows[i].binary_search_by_key(&pc, |&(c, _)| c) {
+                        Ok(k) => self.rows[i][k].1,
+                        // The bitset says the row holds it; the search
+                        // staying exact is what keeps a missed maintenance
+                        // bit from ever subtracting the wrong row.
+                        Err(_) => continue,
+                    };
+                    let mut before = std::mem::take(&mut self.rows[i]);
+                    sparse_sub_scaled_into(
+                        &before,
+                        f,
+                        &row,
+                        m,
+                        recip,
+                        &mut self.row_ops,
+                        &mut self.scratch_b,
+                    );
+                    self.rhs[i] = submod(self.rhs[i], mul_with_recip(f, rhs, m, recip), m);
+                    self.row_ops += 1;
+                    let after = std::mem::take(&mut self.scratch_b);
+                    self.nonzeros = self.nonzeros - before.len() as u64 + after.len() as u64;
+                    Self::note_weight(&mut self.weight, &before, -1);
+                    Self::note_weight(&mut self.weight, &after, 1);
+                    self.bitset_clear(i, &before);
+                    self.bitset_set(i, &after);
+                    self.rows[i] = after;
+                }
+            }
+        } else {
+            let mut rem = self.weight[pc];
+            if rem > 0 {
+                for i in 0..self.rows.len() {
+                    let f = match self.rows[i].binary_search_by_key(&pc, |&(c, _)| c) {
+                        Ok(k) => self.rows[i][k].1,
+                        Err(_) => continue,
+                    };
+                    let mut before = std::mem::take(&mut self.rows[i]);
+                    sparse_sub_scaled_into(
+                        &before,
+                        f,
+                        &row,
+                        m,
+                        recip,
+                        &mut self.row_ops,
+                        &mut self.scratch_b,
+                    );
+                    self.rhs[i] = submod(self.rhs[i], mul_with_recip(f, rhs, m, recip), m);
+                    self.row_ops += 1;
+                    let after = std::mem::take(&mut self.scratch_b);
+                    self.nonzeros = self.nonzeros - before.len() as u64 + after.len() as u64;
+                    Self::note_weight(&mut self.weight, &before, -1);
+                    Self::note_weight(&mut self.weight, &after, 1);
+                    self.bitset_clear(i, &before);
+                    self.bitset_set(i, &after);
+                    self.rows[i] = after;
+                    rem -= 1;
+                    if rem == 0 {
+                        break;
+                    }
                 }
             }
         }
@@ -328,6 +429,7 @@ impl StructuredGauss {
         self.nonzeros += row.len() as u64;
         Self::note_weight(&mut self.weight, &row, 1);
         self.peak_nonzeros = self.peak_nonzeros.max(self.nonzeros);
+        self.bitset_set(self.rows.len(), &row);
         self.rows.push(row);
         self.rhs.push(rhs);
         RowStatus::Independent
