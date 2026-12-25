@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Prime-field IC experiment `prime_field_kummer_mobius_bases_20261217`: KUMMOB — Kummer-Mobius bases: a family of structured bases on one curve (Mobius-conjugated cosets with conjugated chains (pi, started 2026-12-17, branch `research/prime-ic-exp-kummob-20261217`, PR #2994)
 - [ ] Prime-field IC experiment `prime_field_xedni_ff_degree2_exponents_20261217`: XEDNI-FF-DEG2 — Function-field Xedni: prescribed-fibre lift exponents for degree-2 and dimension-surplus section familie (pi, started 2026-12-17, branch `research/prime-ic-exp-xedniffdeg2-20261217`, PR #2993)
 - [ ] Prime-field IC experiment `prime_field_cnf_qrs_wall_20261217`: S4 — CDCL on CNF encodings of the tower/QRS systems: is the F4 wall visible as conflicts, and does base structure help C (pi, started 2026-12-17, branch `research/prime-ic-exp-s4-20261217`, PR #2991)
 - [ ] Prime-field IC experiment `prime_field_maxsat_residual_repair_20261217`: S3 — MaxSAT repair of partial relations (runs LEAD-SMOOTH-maxsat-partial-relations; no MaxSAT solver on the host) (pi, started 2026-12-17, branch `research/prime-ic-exp-s3-20261217`, PR #2990)
