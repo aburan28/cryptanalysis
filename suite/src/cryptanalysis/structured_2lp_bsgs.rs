@@ -138,10 +138,10 @@ impl ReporterPreflight {
 }
 
 fn lane_coefficient_count(m: usize) -> usize {
-    if m < 2 {
-        0
-    } else {
-        2 * (3 * m - 4)
+    match m {
+        0 | 1 => 0,
+        2 => 4,
+        _ => 4 * m - 2,
     }
 }
 

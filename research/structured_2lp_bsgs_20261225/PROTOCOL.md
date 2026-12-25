@@ -127,8 +127,9 @@ preflight definitions are clarified as follows.
 
 `Q0` is the distinct valid coefficient-vector count, computed without enumeration as
 
-`Q0 = 4*m1*m2 + A(m1) + A(m2)`, where `A(m)=0` for `m<2` and
-`A(m)=2*(3*m-4)` otherwise.
+`Q0 = 4*m1*m2 + A(m1) + A(m2)`, where `A(m)=0` for `m<2`,
+`A(2)=4`, and `A(m)=4*m-2` for `m>=3`. For a same-lane axis, sums occupy
+`3..2m-1` and differences occupy `1..m-1`; their overlap must be counted once.
 
 Baby coefficients remain `[0,bx) x [0,by)`. Giant origins are signed:
 `i` ranges from `floor(-X/bx)` through `floor(X/bx)`, and `j` ranges from
@@ -141,3 +142,11 @@ The exhaustive D1/C equality controls must include `(-X,-Y)`, `(-X,Y)`, `(X,-Y)`
 mixed-sign cross-lane extremes, and negative same-lane axes. Any missed or extra
 witness remains a correctness kill. This amendment changes no arm, schedule, density,
 cap, accounting, or acceptance rule.
+
+### Q0 correction after controls, before ladder outcomes
+
+The first exact coefficient census rejected the initial `2*(3*m-4)` axis formula at an
+overlapping sum/difference value (one test read 74 predicted versus 72 enumerated).
+The corrected `A(2)=4`, `A(m)=4*m-2` for `m>=3` formula above is part of the frozen
+preflight before any D0/D1/C cell. The census remains a required control. No ladder
+cell, reporter timing, work comparison, or scaling outcome existed at this correction.
