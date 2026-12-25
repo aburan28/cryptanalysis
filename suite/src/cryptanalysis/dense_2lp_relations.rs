@@ -359,6 +359,8 @@ impl SignedLpGraph {
         let expression_v = self.expressions[v].clone();
         let connecting = add_scaled(work, self.r, &residual, &expression_u, -1);
         let connecting = add_scaled(work, self.r, &connecting, &expression_v, -1);
+        let component_u_edges_before_connect =
+            (anchor_u != 0 && anchor_v == 0).then(|| self.component_tree_edges(component_u));
         self.tree.push(TreeEdge {
             partial: partial.clone(),
             component: component_u,
@@ -396,7 +398,7 @@ impl SignedLpGraph {
                 let anchor_expression = scale_relation(work, self.r, &connecting, anchor_u);
                 self.set_anchor(work, component_u, &anchor_expression, cap)?;
                 self.stats.anchored_components += 1;
-                for edge in self.component_tree_edges(component_u) {
+                for edge in component_u_edges_before_connect.expect("captured before connecting edge") {
                     cap_guard(work, cap)?;
                     if let Some(projection) = self.projection(work, &edge) {
                         projections.push(projection);
@@ -988,6 +990,36 @@ mod tests {
             !relation.coeffs.is_empty()
                 && verify_relation(&collector.base.public, &collector.base.base, relation)
         }));
+    }
+
+    #[test]
+    fn anchored_to_unanchored_merge_emits_connecting_projection_once() {
+        let work = Work::default();
+        let mut graph = SignedLpGraph::new(&work, 101, 4);
+        for (index, (u, v)) in [(0, 1), (1, 2), (2, 0)].into_iter().enumerate() {
+            let partial = PartialRelation {
+                da: (index * 7 + 1) as u64,
+                db: (index * 11 + 2) as u64,
+                base_index: index,
+                base_coefficient: 1,
+                u,
+                su: 1,
+                v,
+                sv: 1,
+            };
+            graph.insert(&work, partial);
+        }
+        let connecting = PartialRelation {
+            da: 42,
+            db: 17,
+            base_index: 3,
+            base_coefficient: 1,
+            u: 3,
+            su: 1,
+            v: 0,
+            sv: 1,
+        };
+        assert_eq!(graph.insert(&work, connecting).len(), 1);
     }
 
     #[test]
