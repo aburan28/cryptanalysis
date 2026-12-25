@@ -1,0 +1,72 @@
+{
+  "study_id": "PRIME-HIGHER-DIFF-ALG-IMMUNITY-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T19:15:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255204,
+  "streams": {
+    "panel1_curve_gen_generic": 202612255211,
+    "panel1_curve_gen_j0": 202612255212,
+    "panel1_fp_diff_samples": 202612255213,
+    "panel1_xor_diff_samples": 202612255214,
+    "panel1_random_null": 202612255215,
+    "panel1_poly_pos_control": 202612255216,
+    "panel2a_curve_gen_generic": 202612255221,
+    "panel2a_curve_gen_j0": 202612255222,
+    "panel2a_random_bool_null": 202612255223,
+    "panel2b_random_fb": 202612255224,
+    "panel3_curve_gen_generic": 202612255231,
+    "panel3_curve_gen_j0": 202612255232,
+    "panel3_anomalous_curve_gen": 202612255233,
+    "panel3_random_null": 202612255234,
+    "panel3_k_error_perturb": 202612255235,
+    "panel3_lfsr_control": 202612255236,
+    "panel3_rho_targets": 202612255241,
+    "panel3_rho_walks": 202612255242
+  },
+  "panel1_bit_schedule": {
+    "generic": [12, 12, 12, 13, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18],
+    "j0": [12, 12, 12, 13, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18]
+  },
+  "panel1_params": {
+    "fp_orders": [1, 2, 3, 4, 6, 8, 12],
+    "fp_samples_per_curve_order": 128,
+    "fp_hist_bins": 16,
+    "xor_orders": [1, 2, 3, 4, 5, 6, 7, 8],
+    "xor_samples_per_curve_order": 128,
+    "xor_bits": ["lsb", "msb"],
+    "poly_control_degrees": [1, 2, 3, 4, 6, 8, 11],
+    "poly_control_samples_per_curve_deg": 32
+  },
+  "panel2a_bit_schedule": {
+    "generic": [8, 8, 10, 10, 11, 11, 12, 12],
+    "j0": [8, 10, 11, 12]
+  },
+  "panel2a_params": {
+    "min_prime_fraction_of_2_pow_b": 0.8,
+    "random_null_replicates": 3,
+    "predicates": ["lsb_dlog", "msb_dlog"],
+    "planted_annihilator_degree": 2
+  },
+  "panel2b_params": {
+    "factor_base_sizes": [16, 32, 64],
+    "factor_base_families": ["interval_x", "qr_coset_x", "random_x"],
+    "zero_sum_control_enabled": true
+  },
+  "panel3_bit_schedule": {
+    "generic": [10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16],
+    "j0": [10, 11, 12, 13, 14, 15, 16],
+    "anomalous": [10, 11, 12, 13, 14, 15, 16]
+  },
+  "panel3_params": {
+    "fp_lengths": [256, 512, 1024],
+    "f2_lengths": [256, 512, 1024, 2048],
+    "k_error_values": [0, 1, 2, 4, 8],
+    "stamp_martin_k_values": [0, 1, 2, 4, 8, 16, 32],
+    "perturb_trials_per_k": 32,
+    "random_null_replicates": 3,
+    "lfsr_control_degree": 16,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

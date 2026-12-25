@@ -1,0 +1,6 @@
+name = "higherDiffAlgImmunity"
+version = "0.1.0"
+defaultTargets = ["HigherDiffAlgImmunity"]
+
+[[lean_lib]]
+name = "HigherDiffAlgImmunity"
