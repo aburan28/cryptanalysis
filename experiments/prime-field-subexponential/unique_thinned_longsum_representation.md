@@ -1623,6 +1623,29 @@ detect a canonical-bundle rank drop in a
 enumerating `binom(K,k)=p^(g+o(1))` subsets.
 [pcc:unverified]
 
+An **adaptive rank-query shortcut** does not find that circuit
+in a simple planted-matroid oracle model. Put
+`r=k+g-1` and plant one uniformly random `k`-set `A` as
+the only circuit of size at most `r`; assume every other
+subset has the generic rank compatible with this circuit.
+A query set `S` of size below `k` has rank `|S|`.
+For `k<=|S|<=r`, its rank differs from the generic value
+only if `A subset S`. For `|S|>r`, rank is already
+saturated at `r`, so the answer reveals nothing about `A`.
+Before the first informative answer, an adaptive query is
+independent of the hidden `A`. Hence `Q` rank queries and a
+final guess succeed with probability at most
+
+`(Q*binom(r,k)+1)/binom(K,k)
+ = p^(-g+o(1))` when `Q,k=p^o(1)` and
+`binom(K,k)=p^(g+o(1))`.
+
+This is a lower bound only for that planted **rank-oracle**
+model. Actual AG-code matrices expose field entries and can
+have further structured rank anomalies. A useful canonical-
+circuit algorithm must exploit that coordinate structure or
+an oracle richer than generic subset ranks. [pcc:unverified]
+
 Two standard AG-code/subset-sum searches do not exploit that defect
 enough. First, choose `n=m-g` sampled positions uniformly and solve
 for a section vanishing there. On the unique-witness event, this
@@ -3391,6 +3414,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Row-span injectivity through `k=m-2g` | None | Riemann--Roch dimensions after one more point, evaluation duality, and binomial scaling |
 | Schur-square compression and cross-point tensor screen | None | Section multiplication rank, evaluation injectivity, polar bilinear argument, and any compact operator for the high Hasse tensors |
 | Dual canonical-circuit criterion for target representations | None | AG-code residue/evaluation duality, Riemann--Roch rank at degrees `2g-1` and `2g-2`, and any fast no-circuit detector |
+| Adaptive planted rank-oracle circuit screen | None | Formal planted-matroid rank model, transcript independence before first hit, and query union bound |
 | Growing-degree completed-fiber supply and branch-versus-subset tradeoff | None | Uniform character/Cauchy estimate with growing degree, effective fiber sampling/factoring, and a joint solver across slot choices |
 | Universal low factorial moments | None | Section--subset incidence double count, Riemann--Roch dimensions, and top-moment witness identity |
 | Nonnegative factorial-tilt sampler screen | None | Universal moments, monotone ratio, Riemann--Roch lower bound, and operational section sampling |
