@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="350" viewBox="0 0 820 350">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#172033} .t{font-size:12px;font-weight:bold} .a{font-size:10px;fill:#475569} .l{font-size:9.2px}</style>
+
+<!-- Left panel: First-GB max columns vs |V| (log10 scale: 10^1 to 10^4.6, y=275 to y=55) -->
+<text x="230" y="24" text-anchor="middle" class="t">First-GB F4 max columns vs |V| (p=12289, log scale)</text>
+<line x1="72" y1="50" x2="72" y2="275" stroke="#334155"/>
+<line x1="72" y1="275" x2="392" y2="275" stroke="#334155"/>
+
+<!-- X ticks: |V| = 6, 12, 18, 24 -> x = 92, 184, 276, 368 -->
+<line x1="92" y1="275" x2="92" y2="280" stroke="#334155"/><text x="92" y="292" text-anchor="middle" class="a">6</text>
+<line x1="184" y1="275" x2="184" y2="280" stroke="#334155"/><text x="184" y="292" text-anchor="middle" class="a">12</text>
+<line x1="276" y1="275" x2="276" y2="280" stroke="#334155"/><text x="276" y="292" text-anchor="middle" class="a">18</text>
+<line x1="368" y1="275" x2="368" y2="280" stroke="#334155"/><text x="368" y="292" text-anchor="middle" class="a">24</text>
+<text x="232" y="312" text-anchor="middle" class="a">Gamma-invariant factor-base size |V|</text>
+
+<!-- Y ticks: 10^1 (275), 10^2 (215), 10^3 (155), 10^4 (95), 10^4.67 (55) -> y = 275 - 60*(log10(c) - 1) -->
+<line x1="67" y1="275" x2="72" y2="275" stroke="#334155"/><text x="63" y="278" text-anchor="end" class="a">10</text>
+<line x1="67" y1="215" x2="392" y2="215" stroke="#e2e8f0"/><text x="63" y="218" text-anchor="end" class="a">10^2</text>
+<line x1="67" y1="155" x2="392" y2="155" stroke="#e2e8f0"/><text x="63" y="158" text-anchor="end" class="a">10^3</text>
+<line x1="67" y1="95" x2="392" y2="95" stroke="#e2e8f0"/><text x="63" y="98" text-anchor="end" class="a">10^4</text>
+
+<!-- m=3 point_level generic: [823, 2327, 7147, 19514.5] -> log10=[2.915, 3.367, 3.854, 4.290] -> y=[160.1, 133.0, 103.8, 77.6] -->
+<polyline points="92,160.1 184,133.0 276,103.8 368,77.6" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="92" cy="160.1" r="2.6" fill="#dc2626"/><circle cx="184" cy="133.0" r="2.6" fill="#dc2626"/>
+<circle cx="276" cy="103.8" r="2.6" fill="#dc2626"/><circle cx="368" cy="77.6" r="2.6" fill="#dc2626"/>
+
+<!-- m=3 point_level j1728: [1043, 2292, 6058, 13947] -> log10=[3.018, 3.360, 3.782, 4.144] -> y=[153.9, 133.4, 108.1, 86.3] -->
+<polyline points="92,153.9 184,133.4 276,108.1 368,86.3" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="3,3"/>
+<circle cx="92" cy="153.9" r="2.3" fill="#ea580c"/><circle cx="184" cy="133.4" r="2.3" fill="#ea580c"/>
+<circle cx="276" cy="108.1" r="2.3" fill="#ea580c"/><circle cx="368" cy="86.3" r="2.3" fill="#ea580c"/>
+
+<!-- m=3 molien_sym ALL 4 STRATA IDENTICAL: [95, 377, 969, 2300] -> log10=[1.978, 2.576, 2.986, 3.362] -> y=[216.3, 180.4, 155.8, 133.3] -->
+<polyline points="92,216.3 184,180.4 276,155.8 368,133.3" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+<circle cx="92" cy="216.3" r="3.2" fill="#1d4ed8"/><circle cx="184" cy="180.4" r="3.2" fill="#1d4ed8"/>
+<circle cx="276" cy="155.8" r="3.2" fill="#1d4ed8"/><circle cx="368" cy="133.3" r="3.2" fill="#1d4ed8"/>
+
+<!-- m=2 point_level generic/full_e2: [58, 169, 361, 625] -> log10=[1.763, 2.228, 2.558, 2.796] -> y=[229.2, 201.3, 181.5, 167.2] -->
+<polyline points="92,229.2 184,201.3 276,181.5 368,167.2" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="5,3"/>
+<circle cx="92" cy="229.2" r="2.4" fill="#7c3aed"/><circle cx="184" cy="201.3" r="2.4" fill="#7c3aed"/>
+<circle cx="276" cy="181.5" r="2.4" fill="#7c3aed"/><circle cx="368" cy="167.2" r="2.4" fill="#7c3aed"/>
+
+<!-- m=2 molien_sym ALL 4 STRATA IDENTICAL: [21, 78, 171, 300] -> log10=[1.322, 1.892, 2.233, 2.477] -> y=[255.7, 221.5, 201.0, 186.4] -->
+<polyline points="92,255.7 184,221.5 276,201.0 368,186.4" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+<circle cx="92" cy="255.7" r="3.2" fill="#0f766e"/><circle cx="184" cy="221.5" r="3.2" fill="#0f766e"/>
+<circle cx="276" cy="201.0" r="3.2" fill="#0f766e"/><circle cx="368" cy="186.4" r="3.2" fill="#0f766e"/>
+
+<rect x="80" y="54" width="212" height="72" fill="#ffffff" fill-opacity="0.94" stroke="#cbd5e1"/>
+<line x1="86" y1="66" x2="103" y2="66" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/><text x="108" y="69" class="l">m=3 point_level (generic / j1728)</text>
+<line x1="86" y1="81" x2="103" y2="81" stroke="#1d4ed8" stroke-width="2.4"/><text x="108" y="84" class="l">m=3 molien_sym (all 4 strata: 7.38x cut)</text>
+<line x1="86" y1="96" x2="103" y2="96" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="5,3"/><text x="108" y="99" class="l">m=2 point_level (generic / full_e2)</text>
+<line x1="86" y1="111" x2="103" y2="111" stroke="#0f766e" stroke-width="2.4"/><text x="108" y="114" class="l">m=2 molien_sym (all 4 strata: 2.23x cut)</text>
+
+<!-- Right panel: OLS log-column growth slope beta_col across strata vs -15% falsifier bar -->
+<text x="625" y="24" text-anchor="middle" class="t">Molien OLS log-column slope beta_col vs -15% falsifier</text>
+<line x1="468" y1="50" x2="468" y2="275" stroke="#334155"/>
+<line x1="468" y1="275" x2="795" y2="275" stroke="#334155"/>
+
+<!-- Y scale: beta_col from 0.00 (275) to 0.20 (55) -> y = 275 - 1100 * beta -->
+<line x1="463" y1="275" x2="468" y2="275" stroke="#334155"/><text x="459" y="278" text-anchor="end" class="a">0.00</text>
+<line x1="463" y1="220" x2="795" y2="220" stroke="#e2e8f0"/><text x="459" y="223" text-anchor="end" class="a">0.05</text>
+<line x1="463" y1="165" x2="795" y2="165" stroke="#e2e8f0"/><text x="459" y="168" text-anchor="end" class="a">0.10</text>
+<line x1="463" y1="110" x2="795" y2="110" stroke="#e2e8f0"/><text x="459" y="113" text-anchor="end" class="a">0.15</text>
+<line x1="463" y1="55" x2="795" y2="55" stroke="#e2e8f0"/><text x="459" y="58" text-anchor="end" class="a">0.20</text>
+
+<!-- Falsifier dashed lines:
+     m=3 generic = 0.17507 -> y=82.4; -15% bar = 0.14881 -> y=111.3
+     m=2 generic = 0.14605 -> y=114.3; -15% bar = 0.12414 -> y=138.4 -->
+<line x1="468" y1="111.3" x2="795" y2="111.3" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="792" y="107" text-anchor="end" class="l" fill="#1d4ed8">m=3 -15% falsifier (0.1488)</text>
+<line x1="468" y1="138.4" x2="795" y2="138.4" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="792" y="150" text-anchor="end" class="l" fill="#0f766e">m=2 -15% falsifier (0.1241)</text>
+
+<!-- Grouped bars for 5 arms: generic, j0, j1728, full_e2, j0_shuffled
+     Centers: 505, 568, 631, 694, 757
+     m=2 molien beta_col = 0.146046 -> top y = 114.3, height = 160.7
+     m=3 molien beta_col = 0.175073 -> top y = 82.4, height = 192.6 -->
+<rect x="487" y="114.3" width="16" height="160.7" fill="#0f766e"/><rect x="505" y="82.4" width="16" height="192.6" fill="#1d4ed8"/>
+<text x="504" y="292" text-anchor="middle" class="a">generic</text>
+
+<rect x="550" y="114.3" width="16" height="160.7" fill="#0f766e"/><rect x="568" y="82.4" width="16" height="192.6" fill="#1d4ed8"/>
+<text x="567" y="292" text-anchor="middle" class="a">j=0</text>
+
+<rect x="613" y="114.3" width="16" height="160.7" fill="#0f766e"/><rect x="631" y="82.4" width="16" height="192.6" fill="#1d4ed8"/>
+<text x="630" y="292" text-anchor="middle" class="a">j=1728</text>
+
+<rect x="676" y="114.3" width="16" height="160.7" fill="#0f766e"/><rect x="694" y="82.4" width="16" height="192.6" fill="#1d4ed8"/>
+<text x="693" y="292" text-anchor="middle" class="a">full_e2</text>
+
+<rect x="739" y="114.3" width="16" height="160.7" fill="#64748b"/><rect x="757" y="82.4" width="16" height="192.6" fill="#475569"/>
+<text x="756" y="292" text-anchor="middle" class="a">j0_shuf</text>
+
+<text x="631" y="312" text-anchor="middle" class="a">Curve stratum (0.00% Molien slope delta across all strata and primes)</text>
+
+<rect x="478" y="54" width="210" height="24" fill="#ffffff" fill-opacity="0.94" stroke="#cbd5e1"/>
+<rect x="485" y="61" width="10" height="10" fill="#0f766e"/><text x="500" y="70" class="l">m=2 (0.1460)</text>
+<rect x="575" y="61" width="10" height="10" fill="#1d4ed8"/><text x="590" y="70" class="l">m=3 (0.1751)</text>
+</svg>

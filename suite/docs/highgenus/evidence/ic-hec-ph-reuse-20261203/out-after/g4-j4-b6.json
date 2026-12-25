@@ -1,0 +1,170 @@
+{
+  "curve_draws": 1,
+  "group": {
+    "factorization": [
+      {
+        "e": 1,
+        "q": "19"
+      },
+      {
+        "e": 1,
+        "q": "127"
+      },
+      {
+        "e": 1,
+        "q": "110233"
+      }
+    ],
+    "n": "265992229",
+    "n_bits": 28,
+    "order": "265992229",
+    "order_bits": 28,
+    "order_source": "jacobi-sum (exact #Jac)"
+  },
+  "group_ops_total": 3467,
+  "index_calculus": {
+    "group_ops": 3252,
+    "matches_planted": true,
+    "order_phase_group_ops": null,
+    "recovered": "19409604",
+    "verified": true,
+    "via": "pohlig-hellman"
+  },
+  "instance": {
+    "d1": {
+      "mumford": {
+        "u": [
+          32,
+          14,
+          47,
+          41,
+          1
+        ],
+        "v": [
+          39,
+          98,
+          92,
+          81
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          46,
+          13,
+          18,
+          80,
+          1
+        ],
+        "v": [
+          99,
+          48,
+          1,
+          33
+        ]
+      }
+    },
+    "planted_k": "19409604"
+  },
+  "notes": [
+    "Pohlig-Hellman over 3 prime power(s) of N",
+    "a digit solved by a sub-run counts that run's group_ops (factor base and relations, or rho's set-up and walk) in group_ops_here, the method's total and group_ops_total; the projections and BSGS are counted on the curve",
+    "each index-calculus sub-run starts from the factor base and relations kept so far (the relation-lattice order phase's, then each sub-run's: its homogeneous rows, and its rows with targets for another prime, which are homogeneous modulo the next one), and collects only what its prime still needs"
+  ],
+  "operation": "hec-run",
+  "pcc": "unverified",
+  "plan": null,
+  "pohlig_hellman": {
+    "bsgs_below": 64,
+    "note": "x mod q^e digit by digit in the subgroup of order q; CRT over the prime powers",
+    "subproblems": [
+      {
+        "digit": "2",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 8,
+        "q": "19",
+        "q_bits": 5,
+        "seconds": 0.000063534,
+        "solver": "bsgs",
+        "sub_run": null
+      },
+      {
+        "digit": "67",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 1605,
+        "q": "127",
+        "q_bits": 7,
+        "seconds": 0.023982712,
+        "solver": "index_calculus",
+        "sub_run": {
+          "factor_base": 180,
+          "group_ops": 1605,
+          "relations": 204,
+          "reused_relations": null,
+          "seconds": 0.02391927,
+          "status": "complete"
+        }
+      },
+      {
+        "digit": "8596",
+        "digit_index": 0,
+        "exponent": 1,
+        "for": "index_calculus",
+        "group_ops_here": 1639,
+        "q": "110233",
+        "q_bits": 17,
+        "seconds": 0.020265864,
+        "solver": "index_calculus",
+        "sub_run": {
+          "factor_base": 180,
+          "group_ops": 1639,
+          "relations": 210,
+          "reused_relations": 204,
+          "seconds": 0.020230505,
+          "status": "complete"
+        }
+      }
+    ]
+  },
+  "rho": null,
+  "run_seed": 4,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_total": 0.045758541,
+  "seed": 4,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^9 + 42 over F_109",
+    "deg_f": 9,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_109",
+    "genus": 4,
+    "h": null,
+    "line_degree": 4,
+    "line_residual_degree": 4,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 109,
+    "plane_quartic": false,
+    "q": "109",
+    "source": "jacobi"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "1f9f6a18e85b529b8c61f0e8cbf9c73468ba9dbefe88810fc4a1f7e2bb13d7f2",
+    "git_commit": "1fda7410929a12f91dcdd5184ad787da4c4e9866",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

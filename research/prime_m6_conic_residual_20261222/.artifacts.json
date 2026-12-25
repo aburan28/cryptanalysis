@@ -1,0 +1,6 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "audit-trials.tsv": {"sha256": "ed0f5f394062625c00a32247a7e3c0861f606dc3414d868b98f1d4f83193c907", "bytes": 2608284, "store": "gcs"}
+ }
+}
