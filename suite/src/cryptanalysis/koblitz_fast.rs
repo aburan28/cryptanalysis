@@ -363,10 +363,14 @@ impl FastCurve {
         false
     }
 
-    /// [`Self::add_many_lazy_soa`] returning the abscissae as a `u64`
-    /// vector (increment 16) — the decomposition probe scans them
-    /// directly and completes only the rare hits.  Same degenerate
-    /// contract: `false` means the caller takes the per-block path.
+    /// [`Self::add_many_lazy_soa`] writing the abscissae and slopes
+    /// **directly into the caller's output buffers** (increment 16/17):
+    /// `out_x` and `lambdas` serve as the kernel's prefix-product and
+    /// denominator arrays and end up holding the results (the vectors
+    /// hold `padded` entries; the first `n = mx.len()` are the block's).
+    /// The decomposition probe scans them directly and completes only
+    /// the rare hits.  Same degenerate contract: `false` means the
+    /// caller takes the per-block path.
     pub fn add_many_lazy_soa_x(
         &self,
         p: FastPoint,
@@ -2363,13 +2367,17 @@ mod simd512 {
             true
         }
 
-        /// Increment 16: the single-block SoA path returning the
-        /// abscissae as a `u64` vector instead of constructed
-        /// `FastPoint`s — the decomposition probe scans the abscissae
-        /// directly (contiguous and vectorisable) and completes only
-        /// the rare hits with [`FastCurve::finish_lazy`].  Same kernel,
-        /// same denominators, same slopes; `false` on a degenerate
-        /// block, as always.
+        /// Increment 16/17: the single-block SoA path writing the sums'
+        /// abscissae and slopes **directly into the caller's output
+        /// buffers** — `out_x` serves as the kernel's prefix-product
+        /// array (the forward pass writes prefix products there, the
+        /// peel overwrites them with the abscissae) and `lambdas` as
+        /// its denominator array (the extraction writes denominators,
+        /// the peel overwrites the real lanes with the slopes).  The
+        /// abscissae never round-trip through scratch and the output
+        /// copies disappear.  Same kernel, same values; the vectors
+        /// hold `padded` entries — the caller reads the first `n`.
+        /// `false` on a degenerate block, as always.
         pub(super) fn add_many_lazy_soa_x(
             &self,
             curve: &FastCurve,
@@ -2385,8 +2393,7 @@ mod simd512 {
             }
             let n = mx.len();
             let padded = n.div_ceil(8) * 8;
-            let BatchScratch { dens, acc, qx, qy } = scratch;
-            dens.clear();
+            let BatchScratch { qx, qy, .. } = scratch;
             qx.clear();
             qy.clear();
             // Size the scratch to whole vectors first: the extraction
@@ -2394,20 +2401,25 @@ mod simd512 {
             // padding region must already hold its harmless values.
             qx.resize(padded, 0);
             qy.resize(padded, 0);
-            dens.resize(padded, 1);
-            acc.clear();
-            acc.resize(padded, 0);
-            if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, dens) } {
+            // `lambdas` is the denominator buffer: padding lanes keep 1
+            // (a harmless factor for the batch inversion); the
+            // extraction overwrites the real lanes.
+            lambdas.clear();
+            lambdas.resize(padded, 1);
+            // `out_x` is the prefix-product buffer: the forward pass
+            // overwrites every slot, so the fill value is immaterial.
+            out_x.clear();
+            out_x.resize(padded, 0);
+            if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, lambdas) } {
+                // Nothing computed: the caller's buffers go back empty,
+                // so a fallback path that appends to them starts clean.
+                out_x.clear();
+                lambdas.clear();
                 return false;
             }
             // SAFETY: a `Simd512` is only built after detecting avx512f
             // and vpclmulqdq; every slice holds `padded` words.
-            unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
-            // `acc` now holds the abscissae and `dens` the slopes.
-            out_x.reserve(n);
-            lambdas.reserve(n);
-            out_x.extend_from_slice(&acc[..n]);
-            lambdas.extend_from_slice(&dens[..n]);
+            unsafe { self.kernel(curve, p, lambdas, out_x, qx, qy) };
             true
         }
 
