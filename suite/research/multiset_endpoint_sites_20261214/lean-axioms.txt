@@ -1,3 +1,0 @@
-'EndpointSites.exchange' depends on axioms: [propext]
-'EndpointSites.forced' does not depend on any axioms
-'EndpointSites.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
