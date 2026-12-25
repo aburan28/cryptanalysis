@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="290" viewBox="0 0 760 290">
+<rect width="760" height="290" fill="#ffffff"/>
+<text x="380" y="20" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">Wave 48B: Prime-Field E(F_p) Yang-Baxter T-Q, Forman Morse, and Garland HDX / Miller Probes [pcc:unverified]</text>
+<rect x="42" y="46" width="200" height="190" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="142.0" y="39" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#1f2937">P1: Baxter T-Q Krylov vs Rho</text>
+<line x1="42" y1="236.0" x2="242" y2="236.0" stroke="#e5e7eb" stroke-width="0.7"/>
+<text x="38" y="239.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">10^1</text>
+<line x1="42" y1="188.5" x2="242" y2="188.5" stroke="#e5e7eb" stroke-width="0.7"/>
+<text x="38" y="191.5" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">10^2</text>
+<line x1="42" y1="141.0" x2="242" y2="141.0" stroke="#e5e7eb" stroke-width="0.7"/>
+<text x="38" y="144.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">10^3</text>
+<line x1="42" y1="93.5" x2="242" y2="93.5" stroke="#e5e7eb" stroke-width="0.7"/>
+<text x="38" y="96.5" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">10^4</text>
+<line x1="42" y1="46.0" x2="242" y2="46.0" stroke="#e5e7eb" stroke-width="0.7"/>
+<text x="38" y="49.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">10^5</text>
+<text x="60.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">10b</text>
+<text x="101.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">12b</text>
+<text x="142.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">14b</text>
+<text x="183.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">16b</text>
+<text x="224.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">18b</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="60.0,182.9 101.0,154.9 142.0,126.3 183.0,97.7 224.0,69.1"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="60.0,212.9 101.0,198.5 142.0,178.7 183.0,171.3 224.0,152.4"/>
+<circle cx="60.0" cy="182.9" r="3" fill="#dc2626"/>
+<circle cx="101.0" cy="154.9" r="3" fill="#dc2626"/>
+<circle cx="142.0" cy="126.3" r="3" fill="#dc2626"/>
+<circle cx="183.0" cy="97.7" r="3" fill="#dc2626"/>
+<circle cx="224.0" cy="69.1" r="3" fill="#dc2626"/>
+<circle cx="60.0" cy="212.9" r="3" fill="#2563eb"/>
+<circle cx="101.0" cy="198.5" r="3" fill="#2563eb"/>
+<circle cx="142.0" cy="178.7" r="3" fill="#2563eb"/>
+<circle cx="183.0" cy="171.3" r="3" fill="#2563eb"/>
+<circle cx="224.0" cy="152.4" r="3" fill="#2563eb"/>
+<text x="52" y="62" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#dc2626">Baxter Q Krylov ~ N (56.7x @18b)</text>
+<text x="52" y="74" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#2563eb">W=16 Pollard Rho ~ sqrt(N)</text>
+<rect x="286" y="46" width="200" height="190" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="386.0" y="39" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#1f2937">P2: Forman Morse Collapse Ratio</text>
+<line x1="286" y1="236.0" x2="486" y2="236.0" stroke="#e5e7eb" stroke-width="0.7"/>
+<text x="282" y="239.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">60%</text>
+<line x1="286" y1="188.5" x2="486" y2="188.5" stroke="#e5e7eb" stroke-width="0.7"/>
+<text x="282" y="191.5" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">70%</text>
+<line x1="286" y1="141.0" x2="486" y2="141.0" stroke="#e5e7eb" stroke-width="0.7"/>
+<text x="282" y="144.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">80%</text>
+<line x1="286" y1="93.5" x2="486" y2="93.5" stroke="#e5e7eb" stroke-width="0.7"/>
+<text x="282" y="96.5" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">90%</text>
+<line x1="286" y1="46.0" x2="486" y2="46.0" stroke="#e5e7eb" stroke-width="0.7"/>
+<text x="282" y="49.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">100%</text>
+<rect x="302.0" y="193.6" width="10" height="42.4" fill="#dc2626"/>
+<rect x="314.0" y="187.7" width="10" height="48.3" fill="#6b7280"/>
+<rect x="326.0" y="46.8" width="10" height="189.2" fill="#16a34a"/>
+<text x="319.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">12b</text>
+<rect x="348.0" y="188.6" width="10" height="47.4" fill="#dc2626"/>
+<rect x="360.0" y="186.8" width="10" height="49.2" fill="#6b7280"/>
+<rect x="372.0" y="46.4" width="10" height="189.6" fill="#16a34a"/>
+<text x="365.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">14b</text>
+<rect x="394.0" y="194.9" width="10" height="41.1" fill="#dc2626"/>
+<rect x="406.0" y="193.6" width="10" height="42.4" fill="#6b7280"/>
+<rect x="418.0" y="46.2" width="10" height="189.8" fill="#16a34a"/>
+<text x="411.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">16b</text>
+<rect x="440.0" y="195.6" width="10" height="40.4" fill="#dc2626"/>
+<rect x="452.0" y="194.3" width="10" height="41.7" fill="#6b7280"/>
+<rect x="464.0" y="46.1" width="10" height="189.9" fill="#16a34a"/>
+<text x="457.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">18b</text>
+<text x="294" y="264" font-family="Helvetica,Arial,sans-serif" font-size="7.5" fill="#dc2626">■ E(F_p) (Z&lt;0)</text>
+<text x="360" y="264" font-family="Helvetica,Arial,sans-serif" font-size="7.5" fill="#6b7280">■ Rand Null</text>
+<text x="416" y="264" font-family="Helvetica,Arial,sans-serif" font-size="7.5" fill="#16a34a">■ Chordal &gt;99%</text>
+<rect x="532" y="46" width="200" height="190" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="632.0" y="39" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#1f2937">P3: Garland Link &amp; 1-Skel lambda_2</text>
+<line x1="532" y1="236.0" x2="732" y2="236.0" stroke="#e5e7eb" stroke-width="0.9"/>
+<text x="528" y="239.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">0.4</text>
+<line x1="532" y1="204.3" x2="732" y2="204.3" stroke="#f59e0b" stroke-width="0.9" stroke-dasharray="3,2"/>
+<text x="528" y="207.3" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">0.5</text>
+<line x1="532" y1="172.7" x2="732" y2="172.7" stroke="#e5e7eb" stroke-width="0.9"/>
+<text x="528" y="175.7" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">0.6</text>
+<line x1="532" y1="109.3" x2="732" y2="109.3" stroke="#e5e7eb" stroke-width="0.9"/>
+<text x="528" y="112.3" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">0.8</text>
+<line x1="532" y1="46.0" x2="732" y2="46.0" stroke="#e5e7eb" stroke-width="0.9"/>
+<text x="528" y="49.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#4b5563">1.0</text>
+<rect x="548.0" y="175.2" width="7" height="60.8" fill="#2563eb"/>
+<rect x="557.0" y="168.4" width="7" height="67.6" fill="#6b7280"/>
+<rect x="566.0" y="63.0" width="7" height="173.0" fill="#d97706"/>
+<rect x="575.0" y="46.0" width="7" height="190.0" fill="#dc2626"/>
+<text x="565.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">12b</text>
+<rect x="594.0" y="163.9" width="7" height="72.1" fill="#2563eb"/>
+<rect x="603.0" y="159.1" width="7" height="76.9" fill="#6b7280"/>
+<rect x="612.0" y="66.2" width="7" height="169.8" fill="#d97706"/>
+<rect x="621.0" y="46.0" width="7" height="190.0" fill="#dc2626"/>
+<text x="611.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">14b</text>
+<rect x="640.0" y="168.0" width="7" height="68.0" fill="#2563eb"/>
+<rect x="649.0" y="159.9" width="7" height="76.1" fill="#6b7280"/>
+<rect x="658.0" y="60.9" width="7" height="175.1" fill="#d97706"/>
+<rect x="667.0" y="46.0" width="7" height="190.0" fill="#dc2626"/>
+<text x="657.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">16b</text>
+<rect x="686.0" y="163.4" width="7" height="72.6" fill="#2563eb"/>
+<rect x="695.0" y="153.1" width="7" height="82.9" fill="#6b7280"/>
+<rect x="704.0" y="63.2" width="7" height="172.8" fill="#d97706"/>
+<rect x="713.0" y="46.0" width="7" height="190.0" fill="#dc2626"/>
+<text x="703.0" y="249" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#374151">18b</text>
+<text x="536" y="264" font-family="Helvetica,Arial,sans-serif" font-size="7" fill="#2563eb">■ EC 1-Sk</text>
+<text x="582" y="264" font-family="Helvetica,Arial,sans-serif" font-size="7" fill="#6b7280">■ Null</text>
+<text x="614" y="264" font-family="Helvetica,Arial,sans-serif" font-size="7" fill="#d97706">■ 2-Clust</text>
+<text x="660" y="264" font-family="Helvetica,Arial,sans-serif" font-size="7" fill="#dc2626">■ Lk(v)=1.0</text>
+</svg>
