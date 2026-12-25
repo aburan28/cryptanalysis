@@ -1743,9 +1743,10 @@ literature. Each must supply a positive-and-empty target algorithm with
 3. **Piecewise theta addition atlas.** Allow a bounded-degree rational
    fingerprint on each of `p^o(1)` cells, with a small branch state passed
    through Wagner merges. Prove both the cell lookup cost and a
-   `p^o(1)` conditional output support per merge. The rational-function
-   screen applies to each full-density cell but does not by itself exclude
-   a target-dependent sparse atlas. [pcc:unverified]
+   `p^o(1)` conditional output support per merge. The extension below
+   also screens a broad-pair piecewise rational carry rule with
+   `p^o(1)` cells. A rule that only holds on correlated selected pairs
+   still needs separate analysis. [pcc:unverified]
 
 4. **Kummer differential state reuse.** Differential addition computes a
    Kummer image of `x+y` from images of `x`, `y`, and `x-y`. Construct a
@@ -1837,6 +1838,26 @@ far below the density of a useful broad-pair carry rule. This is a
 degree screen for one global rational coordinate, not a circuit-size
 lower bound, nor a statement about pairs selected by a correlated
 Wagner filter. [pcc:unverified]
+
+The same argument covers a simple **piecewise** version. Partition
+`J(F_p)` into at most `R` arbitrary cells and attach to each cell a
+nonconstant rational function `f_i=u_i/v_i` of theta degree at most
+`d`, defined wherever that cell is used. For each triple of cell
+indices `(i,j,k)` and each `c`, the function
+`f_k(x+y)-f_i(x)-f_j(y)-c` is not identically zero on `J x J`.
+Indeed, an identity would make the `x`-translation differences of
+`f_k` independent of `x` for all generic `y`; the polar-divisor
+argument above would make `f_k` constant, and then the identity
+would make `f_i` and `f_j` constant. Taking a union bound over the
+`R^3` triples and `|S|` allowed defects gives
+
+`Pr[f_cell(x+y)(x+y)-f_cell(x)(x)-f_cell(y)(y) in S]
+ <= O_g(R^3 |S| d/p)`
+
+for independent uniform pairs where all evaluations are defined.
+Thus `R,d,|S|=p^o(1)` cannot give a broad-pair small-carry rule.
+Constant-valued cells, high-degree circuits, and filters that select
+rare correlated pairs are not covered. [pcc:unverified]
 
 ## Exact limit for index calculus
 
