@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Use Mythos 5.1 to design and review controlled Rust experiments for j=0/1728 automorphism-orbit index calculus, Frobenius-invariant bases, arithmetic speedups, and matched rho baselines (OpenCode, started 2026-12-18, branch opencode/special-endomorphism-ic-20261218, Conductor T-14029).
 - [ ] Use Mythos 5.1 to design and review controlled Rust experiments for twist splitting, torsion summation presentations, and first-order ribbon/pullback membership, with frozen seeds, replay evidence, and PRs (OpenCode, started 2026-12-18, branch opencode/jets-torsion-twist-experiments-20261218, Conductor T-14028).
 - [ ] Assess jets, integral, differential, ML-distinguisher, fiber, isogeny, and torsion-structure leads for prime-field ECDLP using Mythos 5.1 max reasoning and reviewed research PRs (OpenCode, started 2026-12-18, branch opencode/jets-integral-differential-ml-fibers-isogenies-20261218, PR #3046, Conductor T-14027).
 - [ ] Assess ribbons, pushforward, and pullback constructions for relation finding and solving that could overcome measured prime-field index-calculus bottlenecks using Mythos 5.1 max reasoning and reviewed research PRs (OpenCode, started 2026-12-18, branch opencode/ribbons-pushforward-pullback-leads-20261218, PR #3045, Conductor T-14026).

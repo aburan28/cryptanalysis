@@ -362,6 +362,7 @@ pub mod signature_corpus;
 pub mod smaller_box;
 pub mod solinas_correlations;
 pub mod sparse_macaulay;
+pub mod special_endomorphism_ic;
 pub mod supersingular_ladder;
 pub use crypto_analysis_core::statistical;
 pub mod sym_bridge;
