@@ -2087,7 +2087,7 @@ have no **full geometric** Lean theorem. The proof map is:
 
 | Result | Lean declaration | Missing formal bridge |
 | --- | --- | --- |
-| Directional prefix count for `k<=m-g` | None | Riemann--Roch and section--subset incidences |
+| Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch, bucket construction, zero bound, and binomial counts |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
@@ -2100,7 +2100,11 @@ declarations' `#print axioms` output lists only `propext` and
 `Quot.sound`. A compiled `.olean` also passed both
 `leanchecker CryptoLeanCore.WeightedZeroWord` and
 `leanchecker --fresh CryptoLeanCore.WeightedZeroWord` locally,
-each with exit status zero. The project pins Mathlib
+each with exit status zero. The same draft PR's commit
+`c15ed8c48453148ace286a2a5dd0ced38adb6c07` adds the
+`Init`-only incidence-capacity lemma; it compiled and passed
+`leanchecker --fresh CryptoLeanCore.IncidenceBuckets` with the
+same axiom set. The project pins Mathlib
 `cfc55fc58714a59dc06e6e79edc6d1d95140d3c2`. In this Cloud
 workspace, `elan toolchain install leanprover/lean4:v4.35.0`
 failed during extraction with `No space left on device` on a
