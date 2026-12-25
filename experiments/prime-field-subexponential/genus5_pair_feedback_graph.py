@@ -104,14 +104,29 @@ def cycle_record(cycle, edges):
     labels = []
     for u, v in zip(cycle, cycle[1:] + cycle[:1]):
         labels.append(edges[tuple(sorted((u, v)))])
-    return {"length": len(cycle), "pair_states": cycle, "quadric_labels": labels}
+    out = {"length": len(cycle), "pair_states": cycle,
+           "pencil_labels": [{"quadric": lam, "ruling": ruling}
+                             for lam, ruling in labels]}
+    if len(cycle) % 2 == 0:
+        coeff = {}
+        for j, label in enumerate(labels):
+            coeff[label] = coeff.get(label, 0) + (1 if j % 2 == 0 else -1)
+        out["alternating_pencil_coefficients"] = [
+            {"quadric": lam, "ruling": ruling, "coefficient": value}
+            for (lam, ruling), value in sorted(coeff.items()) if value]
+        quadrics = {lam for lam, _ in labels}
+        out["canonical_ruling_identity"] = (
+            all(coeff.get((lam, 0), 0) == coeff.get((lam, 1), 0)
+                for lam in quadrics)
+            and sum(coeff.get((lam, 0), 0) for lam in quadrics) == 0)
+    return out
 
 
 def run():
     pts = base.points()
     assert len(pts) == 48
     assert all(all(base.q(k, x) == 0 for k in range(3)) for x in pts)
-    directed = set()
+    records = []
     totals = {"input_pairs": 0, "eligible_quadrics": 0,
               "split_four_point_candidates": 0,
               "other_rational_point_counts": 0}
@@ -128,23 +143,36 @@ def run():
             residual = tuple(sorted(fiber - set(pair)))
             assert len(residual) == 2 and residual != pair
             totals["split_four_point_candidates"] += 1
-            directed.add((pair, residual, lam))
-    assert len(directed) == totals["split_four_point_candidates"]
+            records.append((pair, residual, lam, (a, b, vertex)))
+    assert len(records) == totals["split_four_point_candidates"]
+    references = {}
+    for pair, residual, lam, plane in sorted(records):
+        references.setdefault(lam, plane)
+    directed = set()
+    for pair, residual, lam, plane in records:
+        span_rank = base.rank(references[lam] + plane)
+        assert span_rank in (3, 4, 5)
+        ruling = int(span_rank == 4)
+        directed.add((pair, residual, lam, ruling))
+    assert len(directed) == len(records)
     edges = {}
-    for pair, residual, lam in sorted(directed):
-        assert (residual, pair, lam) in directed
+    for pair, residual, lam, ruling in sorted(directed):
+        assert (residual, pair, lam, ruling) in directed
         key = tuple(sorted((pair, residual)))
-        assert key not in edges or edges[key] == lam
-        edges[key] = lam
+        label = (lam, ruling)
+        assert key not in edges or edges[key] == label
+        edges[key] = label
     assert len(directed) == 2 * len(edges)
     adj, component_sizes, shortest, shortest_even = graph_stats(edges)
     here = Path(__file__)
     source = Path(base.__file__)
-    return {"study": "genus5-pair-feedback-graph-v1", "field_prime": base.P,
+    return {"study": "genus5-pair-feedback-graph-v1.1", "field_prime": base.P,
             "script_sha256": sha256(here.read_bytes()).hexdigest(),
             "base_source_sha256": sha256(source.read_bytes()).hexdigest(),
             "curve_point_count": len(pts), "counts": totals,
             "directed_edges": len(directed), "undirected_edges": len(edges),
+            "quadric_parameter_count": len(references),
+            "oriented_pencil_label_count": len(set(edges.values())),
             "active_pair_states": len(adj), "component_sizes": component_sizes,
             "cycle_rank": len(edges) - len(adj) + len(component_sizes),
             "shortest_cycle": cycle_record(shortest, edges),
