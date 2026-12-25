@@ -644,6 +644,39 @@ at degree 13; the algorithm, answer, S and verified replay are unchanged;
 gain is small but deterministic (arm spreads <0.12%) and zero-risk; the
 larger memset pool it exposed (malloc zeroing in relation storage) is the
 next measurement target.
+## Increment 14 (2026-12-20): sparse relation insertion in the LA path (PR #3115, stacked on increment 11 / PR #3109)
+
+**Question:** after increment 11, what does the relation-linear-algebra insertion
+path still pay? The boundary pipeline scanned every row densely per insertion
+(`column_part_key`) and rebuilt column-entry vectors per row.
+
+**Change:** `RelationSolver` gains `add_row_sparse` + `columns`; `StructuredGauss`
+overrides `add_row_sparse` with merged/sorted sparse-entry insertion. Both boundary
+pipeline sites (`collect_and_solve_with` closure, `Commit::take_row`) build merged
+sparse rows, and `column_part_key_sparse` replaces the dense key scan. The boundary
+path still hardcodes `IncrementalGauss` regardless of `--solver`, so this is trait
+plumbing for the ic_framework path; wiring the solver choice into the boundary path
+and testing structured-vs-dense there is follow-up.
+
+**Measured (degree 23, 3 interleaved pairs, `perf stat -e instructions:u`,
+baseline = inc11 verification build sha256 `1c92fd4aecebcce0…`, candidate
+`c7d19bc71b` build sha256 `7c407a0bcaa888ee…`):**
+
+| arm | instructions (median) | spread | S |
+|---|---|---|---|
+| increment 11 (baseline) | 249.279M | ≤0.0005% | 1.119e3 |
+| **increment 14 (candidate)** | **241.529M** | ≤0.0015% | 1.119e3 |
+| **reduction** | **−3.1%** | | unchanged |
+
+`verified=true` in both arms. Degree 13: 46.783M vs 46.782M (neutral); S 1.476e2/1.477e2. The earlier −5.6%
+figure was against increment 10; increment 11's scan win shrank the LA share of
+the total (Amdahl), so −3.1% is the honest increment-over-#3109 delta
+[pcc:unverified]. Applies clean (cherry-pick tested) on top of PRs #3114 and
+#3113. Tests on the committed state: ic_framework 156/156, binary_subtract 5/5,
+ic_run 3/3, parallel_relation_phase 1/1.
+
+**Class:** engineering (insertion-path instructions fell; algorithm, answer, S and
+the replayed answer unchanged).
 
 ## Increment 13 (2026-12-20): paired two-block kernel — NEGATIVE RESULT, reverted
 
@@ -1104,8 +1137,14 @@ the table at n=53), so headroom is limited; a wider-index fold (fewer lookups) o
 per-n specialized fold could be measured, but the table is already tuned.
 
 ### 2. Linear Algebra Phase
-**Current:** Dense path clones matrix/RHS on every attempt.
-**Opportunity:** Avoid unnecessary clones; use incremental updates or in-place operations.
+**Current:** increment 14 landed the sparse relation-insertion plumbing
+(`add_row_sparse` trait + sparse part-key lookup at both pipeline sites,
+−3.1% over increment 11 at degree 23); the boundary path still hardcodes
+`IncrementalGauss`, and the dense path still clones matrix/RHS on every
+attempt.
+**Opportunity:** wire the `--solver`/linalg choice into the boundary path
+(`run_binary_variant` → `collect_and_solve`), then measure structured-vs-dense
+there for real; avoid the remaining per-attempt clones.
 
 ### 3. Relation Collection Parallelization
 **Current:** `collect_swept` processes probes sequentially.
