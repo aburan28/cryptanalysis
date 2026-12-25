@@ -1,0 +1,68 @@
+{
+  "branch": "research/prime-m6-addition-chain-20261221",
+  "closed_utc": "2026-12-22T00:00:12+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_chain_gate > research/prime_m6_addition_chain_20261221/raw.csv"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T23:57:51+00:00",
+      "wall_s": 0.123
+    }
+  ],
+  "commit": "a96d0982e45958dc5a851a4fd1257d77cac460be",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T23:57:32+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2357Z-prime-m6-chain-d3",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "sparse-macaulay-d3-rank",
+      "note": "Exact modular rank on each of four frozen toy rungs; no flat-base membership rows at degree 3.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 626.0
+    }
+  ],
+  "problem": "prime-field-six-summand-decomposition",
+  "raw": [
+    {
+      "bytes": 582,
+      "path": "research/prime_m6_addition_chain_20261221/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ea/eadc61f2906aed8ebbd8ac2646b02f2ba706a01f4c02db82cbefd8ffb9a79251",
+      "sha256": "eadc61f2906aed8ebbd8ac2646b02f2ba706a01f4c02db82cbefd8ffb9a79251",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_addition_chain_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_addition_chain_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-chain-d3",
+  "status": "measured",
+  "summary": "Exact degree-3 sparse Macaulay ranks on four frozen toy curves; flat-base membership begins at degree N, and the truncated system produces no certified decomposition.",
+  "validation": null
+}

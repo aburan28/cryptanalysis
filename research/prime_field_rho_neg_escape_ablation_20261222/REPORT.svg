@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440">
+  <rect width="820" height="440" fill="#f8fafc"/>
+  <text x="410" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#0f172a">
+    RHO-NEG-ESCAPE-ABLATION-20261222: Pooled 22–24 Bit Ratios vs rho_plain_no_neg
+  </text>
+  <text x="410" y="49" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#475569">
+    Generic ordinary j != 0, 1728 curves · W=16 batch-inverted DP · 4800/4800 verified · 0 hangs [pcc:unverified]
+  </text>
+
+  <!-- Panel 1: Pooled Steps Ratio vs plain -->
+  <rect x="45" y="70" width="350" height="295" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="220" y="92" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#123d68">
+    Pooled Steps / plain (lower is better)
+  </text>
+  <!-- Grid & axes -->
+  <line x1="85" y1="320" x2="375" y2="320" stroke="#334155" stroke-width="1"/>
+  <line x1="85" y1="115" x2="85" y2="320" stroke="#334155" stroke-width="1"/>
+  <!-- 0.78 threshold line: y = 320 - (0.78/1.5)*200 = 216 -->
+  <line x1="85" y1="216" x2="375" y2="216" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="372" y="211" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#dc2626">0.78x gate</text>
+  <!-- 0.707 ideal line: y = 320 - (0.707/1.5)*200 = 225.7 -->
+  <line x1="85" y1="226" x2="375" y2="226" stroke="#059669" stroke-width="1" stroke-dasharray="2,3"/>
+  <text x="90" y="236" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#059669">1/sqrt(2)=0.707</text>
+
+  <!-- Bars: scale 200px = 1.5 -->
+  <!-- plain: 1.000 -> h=133.3, y=186.7 -->
+  <rect x="102" y="187" width="46" height="133" fill="#64748b"/>
+  <text x="125" y="181" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0f172a">1.000</text>
+  <text x="125" y="336" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">plain</text>
+
+  <!-- doubling r16: 0.847 -> h=112.9, y=207.1; CI [0.803, 0.894] -> y=[212.9, 200.8] -->
+  <rect x="172" y="207" width="46" height="113" fill="#2563eb"/>
+  <line x1="195" y1="201" x2="195" y2="213" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="189" y1="201" x2="201" y2="201" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="189" y1="213" x2="201" y2="213" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="195" y="196" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0f172a">0.847</text>
+  <text x="195" y="336" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">doub r16</text>
+
+  <!-- tag perturb: 0.907 -> h=121.0, y=199.0; CI [0.856, 0.962] -> y=[205.9, 191.7] -->
+  <rect x="242" y="199" width="46" height="121" fill="#d97706"/>
+  <line x1="265" y1="192" x2="265" y2="206" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="259" y1="192" x2="271" y2="192" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="259" y1="206" x2="271" y2="206" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="265" y="187" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0f172a">0.907</text>
+  <text x="265" y="336" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">tag r16</text>
+
+  <!-- doubling r32: 0.768 -> h=102.4, y=217.6; CI [0.733, 0.804] -> y=[222.3, 212.8] -->
+  <rect x="312" y="218" width="46" height="102" fill="#059669"/>
+  <line x1="335" y1="213" x2="335" y2="222" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="329" y1="213" x2="341" y2="213" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="329" y1="222" x2="341" y2="222" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="335" y="208" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0f172a">0.768</text>
+  <text x="335" y="336" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">doub r32</text>
+
+  <text x="79" y="323" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">0.0</text>
+  <text x="79" y="256" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">0.5</text>
+  <text x="79" y="190" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">1.0</text>
+  <text x="79" y="123" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">1.5</text>
+
+  <!-- Panel 2: Pooled Wall-clock ns/solve Ratio vs plain -->
+  <rect x="425" y="70" width="350" height="295" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="600" y="92" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#123d68">
+    Pooled Wall-Clock ns/solve / plain
+  </text>
+  <line x1="465" y1="320" x2="755" y2="320" stroke="#334155" stroke-width="1"/>
+  <line x1="465" y1="115" x2="465" y2="320" stroke="#334155" stroke-width="1"/>
+  <!-- 1.0 baseline: y = 320 - (1.0/1.5)*200 = 186.7 -->
+  <line x1="465" y1="187" x2="755" y2="187" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- plain: 1.000 -> y=187, h=133 -->
+  <rect x="482" y="187" width="46" height="133" fill="#64748b"/>
+  <text x="505" y="181" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0f172a">1.000</text>
+  <text x="505" y="336" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">plain</text>
+
+  <!-- doubling r16: 1.093 -> h=145.8, y=174.2 -->
+  <rect x="552" y="174" width="46" height="146" fill="#2563eb"/>
+  <text x="575" y="168" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0f172a">1.093</text>
+  <text x="575" y="336" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">doub r16</text>
+
+  <!-- tag perturb: 1.116 -> h=148.8, y=171.2 -->
+  <rect x="622" y="171" width="46" height="149" fill="#d97706"/>
+  <text x="645" y="165" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0f172a">1.116</text>
+  <text x="645" y="336" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">tag r16</text>
+
+  <!-- doubling r32: 1.377 -> h=183.7, y=136.3 -->
+  <rect x="692" y="136" width="46" height="184" fill="#059669"/>
+  <text x="715" y="130" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#0f172a">1.377</text>
+  <text x="715" y="336" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9" fill="#334155">doub r32</text>
+
+  <text x="459" y="323" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">0.0</text>
+  <text x="459" y="256" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">0.5</text>
+  <text x="459" y="190" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">1.0</text>
+  <text x="459" y="123" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="8.5" fill="#475569">1.5</text>
+
+  <!-- Summary footer bar -->
+  <rect x="45" y="380" width="730" height="42" fill="#e2e8f0" rx="4"/>
+  <text x="410" y="398" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#0f172a">
+    Restarts (22–24b): plain 0.000 · doub r16 1.945 · tag r16 0.328 (-83.2%) · doub r32 0.898 (-53.9%) [pcc:unverified]
+  </text>
+  <text x="410" y="414" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">
+    Verdict: FALSIFIER TRIGGERED (r16 doub 0.847x, tag 0.907x miss 0.78x; r32 setup dominates 22–24b wall clock) [pcc:unverified]
+  </text>
+</svg>

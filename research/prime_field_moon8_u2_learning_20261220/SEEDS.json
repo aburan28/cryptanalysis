@@ -1,0 +1,13 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "MOON-8-20261220",
+  "root_seed": 2026122008,
+  "primes": [65537, 262147],
+  "betas": [0.3, 0.5],
+  "spans": ["bits", "grid", "legendre", "combined"],
+  "num_nulls": 40,
+  "power_iter_steps": 200,
+  "curve_selection_rule": "Ordinary prime-order curve y^2 = x^3 + 3x + b over F_p with smallest b >= 1 such that 4*27 + 27*b^2 != 0 (mod p), j != 0, 1728, r = #E(F_p) is prime, and r != p.",
+  "null_seed_formula": "splitmix64(root_seed ^ (prime << 20) ^ (beta_idx << 12) ^ (null_idx + 1))",
+  "aa_seed_formula": "splitmix64(root_seed ^ (prime << 20) ^ (beta_idx << 12) ^ 0xAA0001)"
+}

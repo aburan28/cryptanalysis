@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+5 0 obj << /Length 1793 >> stream
+BT
+/F1 9 Tf
+40 750 Td
+13 TL
+(D3-TANGENT-COVER-E2E-20261222 -- Complete Cold Blind E2E Report [pcc:unverified]) Tj
+T* (Follow-up to PR #3347 \(CYCLIC-COVER-GENUS-SWEEP-20261222, Branch 2 caveat\)) Tj
+T* (==============================================================================) Tj
+T* (Blind recoveries: cover=18/18, rho=18/18, pm16=18/18 [pcc:unverified]) Tj
+T* (Falsifier \(>=2 primes q>=61 beat rho\): NOT TRIGGERED \(0/3\) [pcc:unverified]) Tj
+T* (F_{q^3} base-field obstruction: 3/3 obstructed \(minimal degree 3\) [pcc:unverified]) Tj
+T* (Lean 4 v4.34.1: 8 theorems, 0 sorry, axioms: propext, Quot.sound [pcc:unverified]) Tj
+T* (Rust native/: #![forbid\(unsafe_code\)], zero-dep, test 4/4, clippy clean) Tj
+T* () Tj
+T* (q     r     rho_FPM    pm16_FPM   cover_FPM   P1      P2       P3     P4    cov/rho) Tj
+T* (------------------------------------------------------------------------------------) Tj
+T* (13    13    946.00     932.67     1070.00     235.0   785.7    35.7   13.7  1.131x) Tj
+T* (19    19    1411.33    1178.00    1916.67     503.0   1342.3   33.3   38.0  1.358x) Tj
+T* (31    41    1621.33    1826.00    2897.67     704.0   2073.0   92.0   28.7  1.787x) Tj
+T* (61    73    2289.67    2462.67    6759.67     2324.0  4205.3   155.0  75.3  2.952x) Tj
+T* (103   103   2814.00    2844.67    8976.33     2646.0  6092.7   161.7  76.0  3.190x) Tj
+T* (199   197   4115.33    3832.67    24392.00    8991.0  14967.0  318.0  116.0 5.927x) Tj
+T* () Tj
+T* (Conclusion: Once setup, factor-base lifts, divisor pullback, cube-root) Tj
+T* (extraction, 2-core col_G-pivot LA, and verification are honestly charged,) Tj
+T* (the d=3, g=3 tangent cover solver is 1.13x-5.93x SLOWER than Pollard rho) Tj
+T* (and 1.15x-6.36x SLOWER than best_of_2_shared_pm \(W=16\) across q=13..199.) Tj
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2154
+%%EOF

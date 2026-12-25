@@ -1,0 +1,17 @@
+{
+  "experiment_id": "FP6-JV-WALK-AND-TESKE-20261222",
+  "all_verified": true,
+  "total_full2_weak_class": 1850,
+  "total_full2_d_gt4": 144,
+  "frac_d_gt4": 0.077838,
+  "mean_walk_over_sieve": 0.173504,
+  "teske_dist_triggered": false,
+  "teske_cost_triggered": true,
+  "jv_beats_rho_pge11": false,
+  "falsifier_triggered": true,
+  "per_prime_main": {
+    "7": {"n":6,"mean_walk_fpm":209066.67,"mean_sieve_fpm":568030.67,"mean_la_fpm":1793.50,"mean_jv_total_fpm":778890.83,"mean_rho_fpm":65999.83,"jv_over_rho":11.801406},
+    "11": {"n":6,"mean_walk_fpm":131680.00,"mean_sieve_fpm":1759817.00,"mean_la_fpm":1965.67,"mean_jv_total_fpm":1893462.67,"mean_rho_fpm":68691.00,"jv_over_rho":27.564931},
+    "13": {"n":6,"mean_walk_fpm":370546.00,"mean_sieve_fpm":4744582.67,"mean_la_fpm":4112.17,"mean_jv_total_fpm":5119240.83,"mean_rho_fpm":151572.83,"jv_over_rho":33.774132}
+  }
+}

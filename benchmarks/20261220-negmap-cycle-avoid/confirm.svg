@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="312" font-family="sans-serif">
+<rect width="720" height="312" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold">Cycle-avoidance: restarts cut, op cost unchanged</text>
+<text x="20" y="46" font-size="12" fill="#555">pooled avoid-vs-neg op ratio 1.0046 [0.9983, 1.0109] — no significant change (1.0 = identical cost)</text>
+<text x="20" y="64" font-size="12" fill="#555">bars: 95% CI of neg_ops/avoid_ops per size; red line = 1.0 (no change)</text>
+<line x1="320.0" y1="78" x2="320.0" y2="296" stroke="#c03030" stroke-width="2"/>
+<text x="20" y="108" font-size="12">16-bit  rst 55&#8594;6</text>
+<line x1="289.3" y1="104" x2="352.0" y2="104" stroke="#4c6ef5" stroke-width="3"/>
+<line x1="289.3" y1="99" x2="289.3" y2="109" stroke="#4c6ef5" stroke-width="2"/>
+<line x1="352.0" y1="99" x2="352.0" y2="109" stroke="#4c6ef5" stroke-width="2"/>
+<circle cx="320.3" cy="104" r="4" fill="#1c3faa"/>
+<text x="360.0" y="108" font-size="11">1.0001</text>
+<text x="20" y="156" font-size="12">18-bit  rst 95&#8594;4</text>
+<line x1="273.8" y1="152" x2="349.1" y2="152" stroke="#4c6ef5" stroke-width="3"/>
+<line x1="273.8" y1="147" x2="273.8" y2="157" stroke="#4c6ef5" stroke-width="2"/>
+<line x1="349.1" y1="147" x2="349.1" y2="157" stroke="#4c6ef5" stroke-width="2"/>
+<circle cx="312.5" cy="152" r="4" fill="#1c3faa"/>
+<text x="357.1" y="156" font-size="11">0.9981</text>
+<text x="20" y="204" font-size="12">20-bit  rst 201&#8594;14</text>
+<line x1="310.9" y1="200" x2="422.4" y2="200" stroke="#4c6ef5" stroke-width="3"/>
+<line x1="310.9" y1="195" x2="310.9" y2="205" stroke="#4c6ef5" stroke-width="2"/>
+<line x1="422.4" y1="195" x2="422.4" y2="205" stroke="#4c6ef5" stroke-width="2"/>
+<circle cx="366.5" cy="200" r="4" fill="#1c3faa"/>
+<text x="430.4" y="204" font-size="11">1.0116</text>
+<text x="20" y="252" font-size="12">22-bit  rst 431&#8594;24</text>
+<line x1="289.4" y1="248" x2="423.6" y2="248" stroke="#4c6ef5" stroke-width="3"/>
+<line x1="289.4" y1="243" x2="289.4" y2="253" stroke="#4c6ef5" stroke-width="2"/>
+<line x1="423.6" y1="243" x2="423.6" y2="253" stroke="#4c6ef5" stroke-width="2"/>
+<circle cx="354.8" cy="248" r="4" fill="#1c3faa"/>
+<text x="431.6" y="252" font-size="11">1.0087</text>
+</svg>

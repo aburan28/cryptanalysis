@@ -1,0 +1,5 @@
+name = "lowdeg_query_lb"
+defaultTargets = ["LowDegQueryLB"]
+
+[[lean_lib]]
+name = "LowDegQueryLB"
