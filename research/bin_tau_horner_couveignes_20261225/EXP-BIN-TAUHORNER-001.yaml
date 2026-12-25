@@ -1,0 +1,189 @@
+schema: crypto.experiment/v1
+id: EXP-BIN-TAUHORNER-001
+version: 1
+title: "Wave 49D: Koblitz tau-Horner chain discrimination and g=1..6 F_2 Weil-polynomial census"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - ic-binary
+  - koblitz
+  - tau-horner
+  - weil-polynomials
+  - honda-tate
+links:
+  protocol: research/bin_tau_horner_couveignes_20261225/PROTOCOL.md
+  results: research/bin_tau_horner_couveignes_20261225/REPORT.md
+  predecessors:
+    - LEAD-ICB-tau-horner-chain
+    - LEAD-ICB-nonlinear-frob-stable-bases
+    - IDEA-20261018-f2cd4d
+    - EV-FROB-a85eaf
+    - EV-BINSTD-2d41c3
+question:
+  summary: >-
+    Resolve LEAD-ICB-tau-horner-chain (whether tau-Horner saves m! over symmetry-broken chains or
+    only 1/m non-tau-specifically) and complete the exact g=1..6 over-F_2 Weil-polynomial and
+    Honda-Tate census for 131 | #A(F_2) and 163 | #A(F_2), plus verify the w=2 Frobenius-stable
+    Hamming-ball orbit-repeat penalty at n=17, 19 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does tau-Horner decomposition achieve an m! cost-per-distinct-relation gain over
+        symmetry-broken chains on Koblitz curves n in {17,19,23}, m in {2,3}, or only a non-tau-specific
+        1/m lookup factor (1.0x against full-m! symmetry breaking)?
+    - id: Q2
+      text: >-
+        Does the Frobenius-stable w=2 normal-basis Hamming ball suffer an orbit-repeat rank penalty
+        on Koblitz n in {17,19} relative to 20 size-matched random-basis w=2 balls?
+    - id: Q3
+      text: >-
+        Across all g in {1..6} over F_2 (matching LMFDB unfiltered totals 5, 35, 215, 1645, 14325,
+        164937), which dimensions admit abelian varieties with 131 | #A(F_2) or 163 | #A(F_2), and
+        does any g <= 6 survivor yield a sub-rho factor base at n = 131?
+  predictions:
+    - id: P1A-1
+      about: [Q1]
+      text: >-
+        Lookup cost(tau_horner)/cost(symmetry_broken) lies near 1/m (0.50 at m=2, 0.33 at m=3),
+        and full-m! SB ratio lies in [0.85, 1.15] [pcc:unverified].
+      confidence: 0.95
+    - id: P1A-2
+      about: [Q1]
+      text: >-
+        Size-matched ordinary non-Koblitz curves with fixed multiplier phi=[2] match Koblitz
+        horner/sb ratio within 15% [pcc:unverified].
+      confidence: 0.95
+    - id: P1B-1
+      about: [Q2]
+      text: >-
+        Frobenius-stable w=2 normal-basis ball does not beat matched random-basis balls by >2x on
+        complete solves and exhibits Frobenius-orbit relation repeats [pcc:unverified].
+      confidence: 0.9
+    - id: P2-1
+      about: [Q3]
+      text: >-
+        Exact integer Sturm + Rolle enumerator reproduces all six LMFDB unfiltered totals (5, 35,
+        215, 1645, 14325, 164937) with zero ambiguity, 0 hits for 131 at g<=4, 24 hits at g=5, and
+        completes g=6 [pcc:unverified].
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-tau-horner-couveignes-20261225
+paths:
+  root: research/bin_tau_horner_couveignes_20261225
+  out: research/bin_tau_horner_couveignes_20261225/results
+steps:
+  - id: build-rust
+    title: "Build release zero-dep Rust experiment binary and run unit tests"
+    scope: once
+    runs_on: host
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/bin_tau_horner_couveignes_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: run-study
+    title: "Execute Panel 1A, Panel 1B, and Panel 2 deterministic experiments"
+    scope: once
+    runs_on: host
+    needs: [build-rust]
+    argv:
+      - research/bin_tau_horner_couveignes_20261225/native/target/release/bin_tau_horner_couveignes
+      - --seeds
+      - research/bin_tau_horner_couveignes_20261225/SEEDS.json
+      - --out-dir
+      - research/bin_tau_horner_couveignes_20261225/results
+    timeout_s: 45
+  - id: build-lean
+    title: "Verify zero-dep Lean 4 formalization"
+    scope: once
+    runs_on: host
+    argv:
+      - lake
+      - build
+    cwd: research/bin_tau_horner_couveignes_20261225/lean
+    timeout_s: 120
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.1
+metrics:
+  - id: tau-horner-vs-sb-m2
+    kind: derived
+    unit: ratio
+    description: "Mean cost(tau_horner)/cost(symmetry_broken_lookup) across Koblitz m=2 cells"
+    primary: true
+  - id: tau-horner-vs-sb-m3
+    kind: derived
+    unit: ratio
+    description: "Mean cost(tau_horner)/cost(symmetry_broken_lookup) across Koblitz m=3 cells"
+    primary: true
+  - id: koblitz-vs-ordinary-ratio
+    kind: derived
+    unit: ratio
+    description: "Cross-curve ratio (tau_horner/sb on Koblitz) / (ord_horner/sb on ordinary null)"
+    primary: true
+  - id: weil-g6-unfiltered-count
+    kind: counted
+    unit: count
+    description: "Exact integer-Sturm certified unfiltered g=6 real Weil 2-polynomial count"
+    primary: true
+  - id: weil-g6-mod131-hits
+    kind: counted
+    unit: count
+    description: "Exact g=6 real Weil 2-polynomials with 131 | #A(F_2)"
+    primary: true
+outcome:
+  decision_rules:
+    - id: R1-close-tau-horner
+      about: [Q1]
+      when: >-
+        Koblitz lookup ratio is ~1/m (not 1/m!), full-m! SB ratio is within [0.85, 1.15], and
+        ordinary-curve null ratio matches Koblitz within 15%.
+      verdict: "CLOSE LEAD-ICB-tau-horner-chain (non-tau-specific accounting; no m! gain over SB)."
+    - id: R2-hamming-ball-penalty
+      about: [Q2]
+      when: >-
+        Frobenius-stable w=2 ball fails to cut complete-solve cost by >2x vs random-basis balls and
+        shows orbit-repeat rank degradation.
+      verdict: "CONFIRM w=2 stable Hamming ball orbit-repeat penalty on un-folded solves."
+    - id: R3-weil-census-complete
+      about: [Q3]
+      when: >-
+        All 6 LMFDB unfiltered totals match with ambiguous_count=0, exact 131/163 hit tables are
+        classified for g=1..6, and no g<=6 survivor beats matched sqrt(2n)-rho.
+      verdict: "COMPLETE g=1..6 Honda-Tate census; no sub-rho Couveignes-Lercier base at g<=6."
+  censoring:
+    - "Any step exceeding 45s benchrec wall budget is censored and never interpreted as exclusion."
+reporting:
+  results_file: research/bin_tau_horner_couveignes_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_tau_horner_couveignes_20261225/REPORT.md
+    - research/bin_tau_horner_couveignes_20261225/REPORT.svg
+    - research/bin_tau_horner_couveignes_20261225/REPORT.pdf
+    - research/bin_tau_horner_couveignes_20261225/results/summary.json
+  visuals: true
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

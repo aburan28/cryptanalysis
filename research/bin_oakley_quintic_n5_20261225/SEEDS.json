@@ -1,0 +1,66 @@
+{
+  "schema": "crypto.seeds/v1",
+  "experiment": "BIN-OAKLEY-QUINTIC-N5-20261225",
+  "frozen_at": "2026-12-25",
+  "master_seed": 2026122548,
+  "panel_1_oakley_curves": [
+    {
+      "name": "Oakley-Group-3",
+      "rfc_group_id": 3,
+      "m": 155,
+      "n": 5,
+      "p": 31,
+      "poly_hex": "0x0800000000000000000000004000000000000001",
+      "a_hex": "0x0",
+      "b_hex": "0x07338f",
+      "gx_hex": "0x7b",
+      "order_hex": "0x0800000000000000000057db5698537193aef944",
+      "cofactor": 12,
+      "ghs_m0_adv_bits": 1.1
+    },
+    {
+      "name": "Oakley-Group-4",
+      "rfc_group_id": 4,
+      "m": 185,
+      "n": 5,
+      "p": 37,
+      "poly_hex": "0x020000000000000000000000000000200000000000000001",
+      "a_hex": "0x0",
+      "b_hex": "0x1ee9",
+      "gx_hex": "0x18",
+      "order_hex": "0x01ffffffffffffffffffffffdbf2f889b73e484175f94ebc",
+      "cofactor": 4,
+      "ghs_m0_adv_bits": 10.9
+    }
+  ],
+  "panel_1_non_transfer_controls": {
+    "prime_degree_binary_c2tnb": [191, 239, 359, 431],
+    "prime_field_fp": ["secp256k1", "NIST-P256"]
+  },
+  "panel_2_groebner": {
+    "stage0_f17_prime": 17,
+    "stage0_f17_a": 1,
+    "stage0_f17_b": 1,
+    "boolean_p_rungs": [2, 3, 4],
+    "boolean_sat_draws_per_rung": 2,
+    "boolean_unsat_draws_per_rung": 2,
+    "msolve_boolean_timeout_s": 3,
+    "algebraic_ladder_n": [3, 4, 5],
+    "algebraic_crosscheck_seed": 271828183
+  },
+  "panel_3_sat": {
+    "p_rungs": [2, 3, 4, 5],
+    "n5_planted_draws_per_rung": [4, 4, 3, 2],
+    "n5_unsat_draws_per_rung": [4, 4, 2, 1],
+    "n3_bridge_draws_per_rung": [4, 4, 4, 4],
+    "rand_subspace_p_rungs": [2, 3],
+    "rand_subspace_draws_per_rung": 4,
+    "solver_timeout_ms": 1500,
+    "solver_conflict_cap": 200000,
+    "sat_seed": 314159266
+  },
+  "panel_4_pricing": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 918273646
+  }
+}
