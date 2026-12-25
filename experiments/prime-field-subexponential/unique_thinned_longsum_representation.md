@@ -2135,6 +2135,31 @@ field-element encodings, branching on roots of auxiliary equations,
 or small arithmetic circuits that produce degree `p^Omega(1)`.
 [pcc:unverified]
 
+The same equality-tree screen reaches **partial-support selection**.
+Use the fixed base above, on which the unique-target density is
+`alpha>=1/4-o(1)` and `M/N<=2/3`. Condition a uniform target on
+having one representation. For fixed coins, the generic branch of
+an equality tree outputs one fixed `a`-subset of anchor indices.
+The anchor-count bound above makes its conditional hit probability
+at most
+
+`(M/(alpha*N))*binom(m,a)/binom(K,a)
+ <= (8/3+o(1))*binom(m,a)/binom(K,a)`.
+
+The exceptional branches occupy at most `O_g(Qd/p)` of all targets,
+or `O_g(Qd/(alpha*p))` after conditioning. Averaging the coins,
+an `a=floor(c*m)` selector with fixed `0<c<1` therefore hits a
+unique witness with probability at most
+
+`O_g(Qd/p)+p^(-c*g+o(1))`.
+
+If `Q,d=p^o(1)`, this is `o(1)`. Hence a constant-success
+target-conditioned anchor selector must use a mechanism outside
+low-degree equality branching: for example, high-degree small
+circuits, auxiliary-root branching, or field-value comparisons.
+The bound does not rule out any of those mechanisms, nor does it
+bound full symbolic solving. [pcc:unverified]
+
 ### Ten further prime-field inversion leads
 
 These are new leads for this investigation, not claims of priority in the
