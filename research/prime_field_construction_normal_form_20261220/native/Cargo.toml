@@ -1,7 +1,0 @@
-[package]
-name = "constr_nf"
-version = "0.1.0"
-edition = "2021"
-description = "CONSTR-NF: prime-field factor-base construction normal forms and exact arity-3 yield"
-
-[dependencies]
