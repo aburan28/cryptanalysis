@@ -89,6 +89,7 @@ impl FieldOpCounts {
 
 #[inline(always)]
 pub fn addm(a: u64, b: u64, p: u64) -> u64 {
+    debug_assert!(a < p && b < p);
     let s = a + b;
     if s >= p {
         s - p
@@ -99,6 +100,7 @@ pub fn addm(a: u64, b: u64, p: u64) -> u64 {
 
 #[inline(always)]
 pub fn subm(a: u64, b: u64, p: u64) -> u64 {
+    debug_assert!(a < p && b < p);
     if a >= b {
         a - b
     } else {
@@ -301,6 +303,7 @@ impl MontFp {
 
     #[inline(always)]
     pub fn to_mont(&self, a: u64) -> u64 {
+        debug_assert!(a < self.p);
         self.redc((a as u128) * (self.r2_mod_p as u128))
     }
 
@@ -605,21 +608,13 @@ impl OrdinaryCurveFp {
         acc
     }
 
-    /// Classical modular polynomials `Phi_2(j, 0)`, `Phi_2(j, 1728)`, `Phi_3(j, 0)`, `Phi_3(j, 1728)` mod `p`.
+    /// Screen out rational 2- and 3-isogenous neighbors of `j in {0, 1728}` mod `p`
+    /// (`j in {0, 1728, 54000, 287496, -12288000}`). All-degree `F_p`-isogeny to
+    /// `j in {0, 1728}` (including the quadratic factor of `Phi_3(j, 1728)`) is ruled
+    /// out unconditionally by the Tate-Cornacchia Frobenius discriminant test below.
     fn check_non_2_3_isogenous(j: u64, p: u64) -> Result<(), String> {
         let m = |v: i128| -> u64 { ((v % p as i128 + p as i128) % p as i128) as u64 };
-        // Phi_2(X, 0) = (X - 54000)^2? Wait: exact roots of Phi_2(X, 0): X = 0, X = 54000.
-        // Phi_2(X, 1728): roots are X = 1728, X = 287496, X = -3375 (mod p) — wait:
-        // 2-isogenous to j=1728 are j=1728 (self, endomorphism 1+i) and j=287496!
-        // 3-isogenous to j=0 are j=0 and j=-12288000!
-        // 3-isogenous to j=1728: j satisfies X^2 + ... (we also check Tate-Cornacchia ALL degrees!).
-        let special_neighbors = [
-            0i128,
-            1728,
-            54000,
-            287496,
-            -12288000,
-        ];
+        let special_neighbors = [0i128, 1728, 54000, 287496, -12288000];
         for &sp in &special_neighbors {
             if j == m(sp) {
                 return Err(format!("j={j} hits special 2/3-isogenous neighbor {sp} mod {p}"));
@@ -792,9 +787,9 @@ pub fn certified_ordinary_ladder() -> Vec<OrdinaryCurveFp> {
     ];
     let mut out = Vec::new();
     for &(name, p) in small_primes {
-        if let Ok(c) = OrdinaryCurveFp::build_certified_small_nist_curve(name, p) {
-            out.push(c);
-        }
+        let c = OrdinaryCurveFp::build_certified_small_nist_curve(name, p)
+            .unwrap_or_else(|e| panic!("failed to certify {name}: {e}"));
+        out.push(c);
     }
     // 24-bit, 31-bit (Mersenne-31), 36-bit, and 39-bit certified ordinary prime-order NIST-shape curves.
     let larger: &[(&str, u64, u64, u64, u64, u64)] = &[
@@ -804,18 +799,20 @@ pub fn certified_ordinary_ladder() -> Vec<OrdinaryCurveFp> {
         ("nist_a3_L39", 549_755_813_723, 549_755_813_720, 91, 549_755_036_827, 1),
     ];
     for &(name, p, a, b, order, cof) in larger {
+        let mut found = None;
         for x in 1..200u64 {
             let rhs = addm(addm(mulm(x, mulm(x, x, p), p), mulm(a, x, p), p), b, p);
             if let Some(y) = sqrtm(rhs, p) {
                 if y != 0 {
                     let g = AffinePt::new(x, y.min(p - y));
                     if let Ok(c) = OrdinaryCurveFp::certify(name, p, a, b, order, cof, g) {
-                        out.push(c);
+                        found = Some(c);
                         break;
                     }
                 }
             }
         }
+        out.push(found.unwrap_or_else(|| panic!("failed to certify pre-certified curve {name}")));
     }
     out
 }
@@ -941,6 +938,124 @@ pub fn solve_linear_system_mod_n(
         sol[i] = rows[i][num_vars];
     }
     Some(sol)
+}
+
+/// Incremental row-echelon linear basis over `Z/nZ` (prime `n`).
+///
+/// Retains only linearly independent rows (never discarding newly collected
+/// relations via tail truncation) and triggers back-substitution ONLY once full
+/// rank is achieved (eliminating redundant Gaussian elimination on rank-deficient
+/// probe iterations).
+#[derive(Clone, Debug)]
+pub struct IncrementalLinearBasis {
+    num_b: usize,
+    include_q: bool,
+    num_vars: usize,
+    n: u64,
+    pivots: Vec<Option<Vec<u64>>>,
+    rank: usize,
+    total_inserted: usize,
+}
+
+impl IncrementalLinearBasis {
+    pub fn new(num_b: usize, include_q: bool, n: u64) -> Self {
+        let num_vars = num_b + usize::from(include_q);
+        Self {
+            num_b,
+            include_q,
+            num_vars,
+            n,
+            pivots: vec![None; num_vars],
+            rank: 0,
+            total_inserted: 0,
+        }
+    }
+
+    pub fn rank(&self) -> usize {
+        self.rank
+    }
+
+    pub fn total_inserted(&self) -> usize {
+        self.total_inserted
+    }
+
+    pub fn is_full_rank(&self) -> bool {
+        self.rank == self.num_vars
+    }
+
+    /// Reduce `rel` against existing pivots; insert if linearly independent.
+    /// Returns `true` iff `rank` increased.
+    pub fn insert(&mut self, rel: &SparseRel, ops: &mut FieldOpCounts) -> bool {
+        self.total_inserted += 1;
+        let n = self.n;
+        let nv = self.num_vars;
+        let mut row = vec![0u64; nv + 1];
+        for &(col, coeff) in &rel.terms {
+            row[col] = addm(row[col], coeff % n, n);
+        }
+        if self.include_q {
+            row[self.num_b] = rel.coeff_q % n;
+        }
+        row[nv] = rel.rhs_g % n;
+
+        for col in 0..nv {
+            let factor = row[col];
+            if factor == 0 {
+                continue;
+            }
+            if let Some(ref piv) = self.pivots[col] {
+                row[col] = 0;
+                for c in (col + 1)..=nv {
+                    if piv[c] != 0 {
+                        let prod = mulm(factor, piv[c], n);
+                        row[c] = subm(row[c], prod, n);
+                        ops.muls += 1;
+                        ops.adds += 1;
+                    }
+                }
+            } else {
+                let Some(inv_piv) = invm(factor, n) else {
+                    return false;
+                };
+                ops.invs += 1;
+                row[col] = 1;
+                for v in row.iter_mut().skip(col + 1) {
+                    if *v != 0 {
+                        *v = mulm(*v, inv_piv, n);
+                        ops.muls += 1;
+                    }
+                }
+                self.pivots[col] = Some(row);
+                self.rank += 1;
+                return true;
+            }
+        }
+        false
+    }
+
+    /// Back-substitute once `is_full_rank()` holds.
+    pub fn solve(&self, ops: &mut FieldOpCounts) -> Option<Vec<u64>> {
+        if !self.is_full_rank() {
+            return None;
+        }
+        let n = self.n;
+        let nv = self.num_vars;
+        let mut sol = vec![0u64; nv];
+        for col in (0..nv).rev() {
+            let piv = self.pivots[col].as_ref()?;
+            let mut acc = piv[nv];
+            for c in (col + 1)..nv {
+                if piv[c] != 0 && sol[c] != 0 {
+                    let prod = mulm(piv[c], sol[c], n);
+                    acc = subm(acc, prod, n);
+                    ops.muls += 1;
+                    ops.adds += 1;
+                }
+            }
+            sol[col] = acc;
+        }
+        Some(sol)
+    }
 }
 
 // ============================================================================
@@ -1070,7 +1185,7 @@ pub fn solve_cold_2lp_ilp_pure_ic(
     }
 
     let mut reservoir: HashMap<u64, ReservoirHit> = HashMap::new();
-    let mut rels: Vec<SparseRel> = Vec::with_capacity(fb_len + 16);
+    let mut basis = IncrementalLinearBasis::new(fb_len, true, curve.order_n);
     let mut rng = SplitMix64::new(seed ^ 0xA5A5_1337_C0DE_2026);
 
     let lanes = match ilp {
@@ -1110,7 +1225,6 @@ pub fn solve_cold_2lp_ilp_pure_ic(
 
     let mut probes = 0u64;
     let mut s3_tests = 0u64;
-    let target_rels = fb_len + 6;
     let max_probes = ((curve.order_n as f64).powf(0.92) as u64).max(200_000);
 
     let g_xm = mont.to_mont(curve.gen_g.x);
@@ -1243,11 +1357,12 @@ pub fn solve_cold_2lp_ilp_pure_ic(
                                             terms.push((j_idx, c_j));
                                         }
                                         if !terms.is_empty() || b_s != 0 {
-                                            rels.push(SparseRel {
+                                            let rel = SparseRel {
                                                 terms,
                                                 coeff_q: b_s % curve.order_n,
                                                 rhs_g: negm(a_s % curve.order_n, curve.order_n),
-                                            });
+                                            };
+                                            basis.insert(&rel, &mut ops);
                                         }
                                     }
                                 } else if in_l {
@@ -1260,7 +1375,7 @@ pub fn solve_cold_2lp_ilp_pure_ic(
                                     };
                                     if let Some(&prev) = reservoir.get(&x_res) {
                                         if let Some(rel) = combine_reservoir_hits(prev, hit, curve.order_n) {
-                                            rels.push(rel);
+                                            basis.insert(&rel, &mut ops);
                                         }
                                     } else {
                                         reservoir.insert(x_res, hit);
@@ -1275,20 +1390,14 @@ pub fn solve_cold_2lp_ilp_pure_ic(
 
         probes += lanes as u64;
 
-        // Try solving once enough pure B-only relations have accumulated
-        if rels.len() >= target_rels {
-            if let Some(sol) =
-                solve_linear_system_mod_n(&rels, fb_len, true, curve.order_n, &mut ops)
-            {
+        // Solve ONLY once incremental row-echelon basis reaches full rank (zero wasted LA calls!)
+        if basis.is_full_rank() {
+            if let Some(sol) = basis.solve(&mut ops) {
                 let x_rec = sol[fb_len];
                 if curve.mul(curve.gen_g, x_rec) == target_q {
                     solved_x = Some(x_rec);
                     break;
                 }
-            }
-            // Need a few more independent relations if rank was deficient
-            if rels.len() > fb_len + 64 {
-                rels.truncate(fb_len + 32);
             }
         }
 
@@ -1355,6 +1464,7 @@ pub fn solve_cold_2lp_ilp_pure_ic(
                         curve.mul(target_q, b0)
                     },
                 );
+                ops.muls += 2 * (64 - curve.order_n.leading_zeros()) as u64 * 6;
             }
         }
     }
@@ -1382,7 +1492,7 @@ pub fn solve_cold_2lp_ilp_pure_ic(
             active_lp_slots: reservoir.len(),
             probes,
             s3_tests,
-            relations_emitted: rels.len(),
+            relations_emitted: basis.total_inserted(),
             ops,
             wall_secs,
             muls_per_sec,
@@ -1421,7 +1531,7 @@ pub fn solve_cold_0lp_s3_baseline(
         fb_lookup.insert(pt.x, i);
     }
 
-    let mut rels: Vec<SparseRel> = Vec::with_capacity(fb_len + 16);
+    let mut basis = IncrementalLinearBasis::new(fb_len, true, curve.order_n);
     let mut rng = SplitMix64::new(seed ^ 0x0101_0000_5333_2026);
 
     let mut stream_a = [0u64; 4];
@@ -1452,7 +1562,6 @@ pub fn solve_cold_0lp_s3_baseline(
     let mut out4: [Vec<u64>; 4] = std::array::from_fn(|_| vec![0u64; fb_len]);
     let mut probes = 0u64;
     let mut s3_tests = 0u64;
-    let target_rels = fb_len + 6;
     let max_probes = ((curve.order_n as f64) * 2.0) as u64 + 100_000;
     let mut solved_x: Option<u64> = None;
 
@@ -1532,11 +1641,12 @@ pub fn solve_cold_0lp_s3_baseline(
                                         terms.push((j_idx, c_j));
                                     }
                                     if !terms.is_empty() || b_s != 0 {
-                                        rels.push(SparseRel {
+                                        let rel = SparseRel {
                                             terms,
                                             coeff_q: b_s % curve.order_n,
                                             rhs_g: negm(a_s % curve.order_n, curve.order_n),
-                                        });
+                                        };
+                                        basis.insert(&rel, &mut ops);
                                     }
                                 }
                             }
@@ -1546,10 +1656,8 @@ pub fn solve_cold_0lp_s3_baseline(
             }
         }
         probes += 4;
-        if rels.len() >= target_rels {
-            if let Some(sol) =
-                solve_linear_system_mod_n(&rels, fb_len, true, curve.order_n, &mut ops)
-            {
+        if basis.is_full_rank() {
+            if let Some(sol) = basis.solve(&mut ops) {
                 let x_rec = sol[fb_len];
                 if curve.mul(curve.gen_g, x_rec) == target_q {
                     solved_x = Some(x_rec);
@@ -1578,7 +1686,7 @@ pub fn solve_cold_0lp_s3_baseline(
             active_lp_slots: 0,
             probes,
             s3_tests,
-            relations_emitted: rels.len(),
+            relations_emitted: basis.total_inserted(),
             ops,
             wall_secs,
             muls_per_sec: if wall_secs > 0.0 {
@@ -1653,7 +1761,7 @@ pub fn solve_multitarget_shared_reservoir_2lp(
 
     // Stage 1: Offline G-only 2-LP collection + B linear algebra
     let mut reservoir: HashMap<u64, ReservoirHit> = HashMap::new();
-    let mut rels: Vec<SparseRel> = Vec::with_capacity(fb_len + 16);
+    let mut basis = IncrementalLinearBasis::new(fb_len, false, curve.order_n);
     let mut rng = SplitMix64::new(seed ^ 0xBEEF_4444_0001_2026);
 
     let mut stream_a = [0u64; 4];
@@ -1744,7 +1852,7 @@ pub fn solve_multitarget_shared_reservoir_2lp(
                                         if let Some(rel) =
                                             combine_reservoir_hits(prev, hit, curve.order_n)
                                         {
-                                            rels.push(rel);
+                                            basis.insert(&rel, &mut off_ops);
                                         }
                                     }
                                 } else {
@@ -1774,11 +1882,12 @@ pub fn solve_multitarget_shared_reservoir_2lp(
                                         terms.push((j_idx, c_j));
                                     }
                                     if !terms.is_empty() {
-                                        rels.push(SparseRel {
+                                        let rel = SparseRel {
                                             terms,
                                             coeff_q: 0,
                                             rhs_g: negm(a_s % curve.order_n, curve.order_n),
-                                        });
+                                        };
+                                        basis.insert(&rel, &mut off_ops);
                                     }
                                 }
                             }
@@ -1789,10 +1898,8 @@ pub fn solve_multitarget_shared_reservoir_2lp(
         }
         probes += 4;
 
-        if fb_logs.is_none() && rels.len() >= fb_len + 6 {
-            if let Some(sol) =
-                solve_linear_system_mod_n(&rels, fb_len, false, curve.order_n, &mut off_ops)
-            {
+        if fb_logs.is_none() && basis.is_full_rank() {
+            if let Some(sol) = basis.solve(&mut off_ops) {
                 // Certify every single factor-base logarithm [log_i]G == B[i]
                 let all_ok = (0..fb_len).all(|i| curve.mul(curve.gen_g, sol[i]) == fb_pts[i]);
                 if all_ok {
@@ -2272,8 +2379,7 @@ pub fn solve_cold_2lp_8way_mont_locus_parallel(
     ops.muls += (workers * 8 * 2 * (64 - curve.order_n.leading_zeros()) as usize * 6) as u64;
 
     let mut reservoir: HashMap<u64, ReservoirHit> = HashMap::new();
-    let mut rels: Vec<SparseRel> = Vec::with_capacity(fb_len + 16);
-    let target_rels = fb_len + 6;
+    let mut basis = IncrementalLinearBasis::new(fb_len, true, curve.order_n);
     // Scale chunk size with sqrt(n) so sync overhead is negligible on large curves
     let chunk_iters: usize = (((curve.order_n as f64).powf(0.25) * 4.0) as usize).clamp(64, 16_384);
     let max_rounds: usize = 50_000;
@@ -2444,6 +2550,7 @@ pub fn solve_cold_2lp_8way_mont_locus_parallel(
                             st.b[s] = b0;
                             st.rxm[s] = mont.to_mont(pt.x);
                             st.rym[s] = mont.to_mont(pt.y);
+                            w_ops.muls += 2 * (64 - curve.order_n.leading_zeros()) as u64 * 6;
                         }
                     }
                 }
@@ -2472,16 +2579,17 @@ pub fn solve_cold_2lp_8way_mont_locus_parallel(
                             terms.push((j_idx, c_j));
                         }
                         if !terms.is_empty() || hit.b != 0 {
-                            rels.push(SparseRel {
+                            let rel = SparseRel {
                                 terms,
                                 coeff_q: hit.b % curve.order_n,
                                 rhs_g: negm(hit.a % curve.order_n, curve.order_n),
-                            });
+                            };
+                            basis.insert(&rel, &mut ops);
                         }
                     }
                 } else if let Some(&prev) = reservoir.get(&x_res_m) {
                     if let Some(rel) = combine_reservoir_hits(prev, hit, curve.order_n) {
-                        rels.push(rel);
+                        basis.insert(&rel, &mut ops);
                     }
                 } else {
                     reservoir.insert(x_res_m, hit);
@@ -2489,18 +2597,13 @@ pub fn solve_cold_2lp_8way_mont_locus_parallel(
             }
         }
 
-        if rels.len() >= target_rels {
-            if let Some(sol) =
-                solve_linear_system_mod_n(&rels, fb_len, true, curve.order_n, &mut ops)
-            {
+        if basis.is_full_rank() {
+            if let Some(sol) = basis.solve(&mut ops) {
                 let x_rec = sol[fb_len];
                 if curve.mul(curve.gen_g, x_rec) == target_q {
                     solved_x = Some(x_rec);
                     break;
                 }
-            }
-            if rels.len() > fb_len + 64 {
-                rels.truncate(fb_len + 32);
             }
         }
     }
@@ -2529,7 +2632,7 @@ pub fn solve_cold_2lp_8way_mont_locus_parallel(
             active_lp_slots: reservoir.len(),
             probes: total_probes,
             s3_tests: total_s3_tests,
-            relations_emitted: rels.len(),
+            relations_emitted: basis.total_inserted(),
             ops,
             wall_secs,
             muls_per_sec,
@@ -2672,5 +2775,127 @@ mod tests {
         assert!(obstructed);
         assert!((beta_cop - 1.0 / 3.0).abs() < 1e-6);
         assert!((beta_exist - 0.5).abs() < 1e-12);
+    }
+
+    #[test]
+    fn test_incremental_basis_recovers_after_rank_deficient_prefix() {
+        // Feed 100 redundant relations missing column 3, then add column 3 at row 101:
+        // IncrementalLinearBasis must retain independent pivots and solve exactly.
+        let n = 65563u64;
+        let truth = [111u64, 222, 333, 444, 555]; // 4 FB vars + 1 Q var
+        let mut basis = IncrementalLinearBasis::new(4, true, n);
+        let mut ops = FieldOpCounts::default();
+        for k in 1..=100u64 {
+            // Only touches cols 0, 1, 2 and Q (col 4) with independent Vandermonde powers, never col 3
+            let c0 = k % n;
+            let c1 = mulm(c0, c0, n);
+            let c2 = mulm(c1, c0, n);
+            let cq = addm(mulm(c2, c0, n), 7, n);
+            let rhs = addm(
+                addm(mulm(c0, truth[0], n), mulm(c1, truth[1], n), n),
+                addm(mulm(c2, truth[2], n), mulm(cq, truth[4], n), n),
+                n,
+            );
+            basis.insert(
+                &SparseRel {
+                    terms: vec![(0, c0), (1, c1), (2, c2)],
+                    coeff_q: cq,
+                    rhs_g: rhs,
+                },
+                &mut ops,
+            );
+        }
+        assert_eq!(basis.rank(), 4);
+        assert!(!basis.is_full_rank());
+        // Row 101 finally introduces col 3
+        let rhs_final = addm(truth[3], truth[4], n);
+        assert!(basis.insert(
+            &SparseRel {
+                terms: vec![(3, 1)],
+                coeff_q: 1,
+                rhs_g: rhs_final,
+            },
+            &mut ops
+        ));
+        assert!(basis.is_full_rank());
+        let sol = basis.solve(&mut ops).expect("full-rank solve");
+        assert_eq!(sol, truth);
+    }
+
+    #[test]
+    fn test_combine_reservoir_hits_all_sign_combinations() {
+        // Verify all 16 combinations of (s_b1, s_l1, s_b2, s_l2) against exact dlog mod n.
+        let n = 1009u64;
+        let x_b = [137u64, 419u64];
+        let x_q = 733u64;
+        let x_l = 521u64;
+        for &sb1 in &[false, true] {
+            for &sl1 in &[false, true] {
+                for &sb2 in &[false, true] {
+                    for &sl2 in &[false, true] {
+                        let b1 = 17u64;
+                        let b2 = 43u64;
+                        let signed = |neg: bool, v: u64| if neg { negm(v, n) } else { v };
+                        // a + b*x_q + s_b*x_b[idx] == s_l*x_l (mod n)
+                        let a1 = subm(
+                            subm(signed(sl1, x_l), mulm(b1, x_q, n), n),
+                            signed(sb1, x_b[0]),
+                            n,
+                        );
+                        let a2 = subm(
+                            subm(signed(sl2, x_l), mulm(b2, x_q, n), n),
+                            signed(sb2, x_b[1]),
+                            n,
+                        );
+                        let h1 = ReservoirHit {
+                            a: a1,
+                            b: b1,
+                            b_idx: 0,
+                            s_b_neg: sb1,
+                            s_l_neg: sl1,
+                        };
+                        let h2 = ReservoirHit {
+                            a: a2,
+                            b: b2,
+                            b_idx: 1,
+                            s_b_neg: sb2,
+                            s_l_neg: sl2,
+                        };
+                        let rel = combine_reservoir_hits(h1, h2, n).expect("valid relation");
+                        let mut lhs = mulm(rel.coeff_q, x_q, n);
+                        for &(col, coeff) in &rel.terms {
+                            lhs = addm(lhs, mulm(coeff, x_b[col], n), n);
+                        }
+                        assert_eq!(lhs, rel.rhs_g, "sign mismatch for ({sb1},{sl1},{sb2},{sl2})");
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn test_batch_inv_matches_serial_invm() {
+        let p = 68_719_476_731u64;
+        let mont = MontFp::new(p);
+        let mut rng = SplitMix64::new(0x5E21_A110_0001);
+        let len = 11usize;
+        let raw8: [Vec<u64>; 8] = std::array::from_fn(|_| {
+            (0..len)
+                .map(|_| mont.to_mont(1 + rng.next_range(p - 1)))
+                .collect()
+        });
+        let refs8: [&[u64]; 8] = [
+            &raw8[0], &raw8[1], &raw8[2], &raw8[3], &raw8[4], &raw8[5], &raw8[6], &raw8[7],
+        ];
+        let mut pref8: [Vec<u64>; 8] = std::array::from_fn(|_| vec![0; len]);
+        let mut out8: [Vec<u64>; 8] = std::array::from_fn(|_| vec![0; len]);
+        let mut ops = FieldOpCounts::default();
+        assert!(mont.batch_inv_8way(&refs8, &mut pref8, &mut out8, &mut ops));
+        for s in 0..8 {
+            for i in 0..len {
+                let expected = invm(mont.from_mont(raw8[s][i]), p).unwrap();
+                assert_eq!(mont.from_mont(out8[s][i]), expected);
+            }
+        }
     }
 }

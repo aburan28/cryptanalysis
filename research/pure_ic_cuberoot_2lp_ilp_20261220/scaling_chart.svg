@@ -1,107 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" font-family="system-ui, -apple-system, sans-serif">
   <rect width="880" height="540" fill="#0f172a" rx="10"/>
-  <text x="440" y="34" fill="#f8fafc" font-size="17" font-weight="700" text-anchor="middle">Pure Algebraic IC Scaling on Strictly Ordinary Prime-Field Curves (16–39 bits, 8.38M× Span)</text>
-  <text x="440" y="54" fill="#94a3b8" font-size="12" text-anchor="middle">log2(F_p mul-equivs) vs log2(n) — 14-Core 8-Way ILP MontLocus vs 1T 8W-ML vs 4W-1T vs 0-LP S_3 vs Rho &amp; Cube-Root Ref</text>
-
-  <!-- Plot area: x in [90, 810] (log2(n) in [15, 40]), y in [80, 450] (log2(muls) in [5, 38]) -->
+  <text x="440" y="34" fill="#f8fafc" font-size="16" font-weight="700" text-anchor="middle">Pure Algebraic IC Scaling on Strictly Ordinary Prime-Field Curves (16–39 bits, Multi-Rep Medians)</text>
+  <text x="440" y="54" fill="#94a3b8" font-size="12" text-anchor="middle">log2(F_p mul-equivs) vs log2(n) — Generated Directly from results.json (IncrementalLinearBasis, |B|=8)</text>
   <rect x="90" y="80" width="720" height="370" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-
-  <!-- Grid lines -->
   <g stroke="#334155" stroke-dasharray="3,3" stroke-width="1">
-    <line x1="90" y1="394" x2="810" y2="394"/>
-    <line x1="90" y1="338" x2="810" y2="338"/>
-    <line x1="90" y1="282" x2="810" y2="282"/>
-    <line x1="90" y1="226" x2="810" y2="226"/>
-    <line x1="90" y1="170" x2="810" y2="170"/>
-    <line x1="90" y1="114" x2="810" y2="114"/>
-    <line x1="119" y1="80" x2="119" y2="450"/>
-    <line x1="234" y1="80" x2="234" y2="450"/>
-    <line x1="349" y1="80" x2="349" y2="450"/>
-    <line x1="551" y1="80" x2="551" y2="450"/>
-    <line x1="695" y1="80" x2="695" y2="450"/>
-    <line x1="781" y1="80" x2="781" y2="450"/>
+    <line x1="90" y1="393.9" x2="810" y2="393.9"/>
+    <line x1="90" y1="337.9" x2="810" y2="337.9"/>
+    <line x1="90" y1="281.8" x2="810" y2="281.8"/>
+    <line x1="90" y1="225.8" x2="810" y2="225.8"/>
+    <line x1="90" y1="169.7" x2="810" y2="169.7"/>
+    <line x1="90" y1="113.6" x2="810" y2="113.6"/>
+    <line x1="118.8" y1="80" x2="118.8" y2="450"/>
+    <line x1="234.0" y1="80" x2="234.0" y2="450"/>
+    <line x1="349.2" y1="80" x2="349.2" y2="450"/>
+    <line x1="550.8" y1="80" x2="550.8" y2="450"/>
+    <line x1="694.8" y1="80" x2="694.8" y2="450"/>
+    <line x1="781.2" y1="80" x2="781.2" y2="450"/>
   </g>
-
-  <!-- Y axis labels -->
   <g fill="#cbd5e1" font-size="11" text-anchor="end">
-    <text x="82" y="398">10</text>
-    <text x="82" y="342">15</text>
-    <text x="82" y="286">20</text>
-    <text x="82" y="230">25</text>
-    <text x="82" y="174">30</text>
-    <text x="82" y="118">35</text>
+    <text x="82" y="393.9">10</text>
+    <text x="82" y="337.9">15</text>
+    <text x="82" y="281.8">20</text>
+    <text x="82" y="225.8">25</text>
+    <text x="82" y="169.7">30</text>
+    <text x="82" y="113.6">35</text>
   </g>
   <text x="26" y="265" fill="#e2e8f0" font-size="12" text-anchor="middle" transform="rotate(-90 26 265)">log2(F_p mul-equivalents)</text>
-
-  <!-- X axis labels -->
   <g fill="#cbd5e1" font-size="11" text-anchor="middle">
-    <text x="119" y="468">16</text>
-    <text x="234" y="468">20</text>
-    <text x="349" y="468">24</text>
-    <text x="551" y="468">31</text>
-    <text x="695" y="468">36</text>
-    <text x="781" y="468">39</text>
+    <text x="118.8" y="468">16</text>
+    <text x="234.0" y="468">20</text>
+    <text x="349.2" y="468">24</text>
+    <text x="550.8" y="468">31</text>
+    <text x="694.8" y="468">36</text>
+    <text x="781.2" y="468">39</text>
   </g>
   <text x="450" y="492" fill="#e2e8f0" font-size="12" text-anchor="middle">Prime Subgroup Bit Length log2(n)</text>
-
-  <!-- Cube-root reference n^(1/3) -->
-  <polyline fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4"
-    points="119,446 234,431 349,416 551,390 695,372 781,360"/>
-
-  <!-- Matched Pollard rho reference (1.2533 * sqrt(n) * 8) -->
-  <polyline fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="6,4"
-    points="119,380 234,358 349,335 551,296 695,268 781,251"/>
-
-  <!-- 0-LP S_3 Baseline (16..22 bits) -->
-  <polyline fill="none" stroke="#f97316" stroke-width="2.5"
-    points="119,287 176,258 234,229 292,213"/>
-  <g fill="#f97316">
-    <circle cx="119" cy="287" r="3.5"/><circle cx="176" cy="258" r="3.5"/>
-    <circle cx="234" cy="229" r="3.5"/><circle cx="292" cy="213" r="3.5"/>
-  </g>
-
-  <!-- 4-Way ILP 1T (16..31 bits) -->
-  <polyline fill="none" stroke="#eab308" stroke-width="2.5"
-    points="119,317 176,293 234,269 292,250 349,224 551,143"/>
-  <g fill="#eab308">
-    <circle cx="119" cy="317" r="3.5"/><circle cx="176" cy="293" r="3.5"/>
-    <circle cx="234" cy="269" r="3.5"/><circle cx="292" cy="250" r="3.5"/>
-    <circle cx="349" cy="224" r="3.5"/><circle cx="551" cy="143" r="3.5"/>
-  </g>
-
-  <!-- 8-Way ILP MontLocus 1T (16..31 bits) -->
-  <polyline fill="none" stroke="#14b8a6" stroke-width="2.5"
-    points="119,322 176,299 234,291 292,264 349,250 551,167"/>
-  <g fill="#14b8a6">
-    <circle cx="119" cy="322" r="3.5"/><circle cx="176" cy="299" r="3.5"/>
-    <circle cx="234" cy="291" r="3.5"/><circle cx="292" cy="264" r="3.5"/>
-    <circle cx="349" cy="250" r="3.5"/><circle cx="551" cy="167" r="3.5"/>
-  </g>
-
-  <!-- 8-Way ILP MontLocus 14T Rayon (16..39 bits, 1.35B muls/s) -->
-  <polyline fill="none" stroke="#22c55e" stroke-width="3"
-    points="119,293 176,287 234,282 292,272 349,255 551,192 695,158 781,123"/>
-  <g fill="#22c55e">
-    <circle cx="119" cy="293" r="4"/><circle cx="176" cy="287" r="4"/>
-    <circle cx="234" cy="282" r="4"/><circle cx="292" cy="272" r="4"/>
-    <circle cx="349" cy="255" r="4"/><circle cx="551" cy="192" r="4"/>
-    <circle cx="695" cy="158" r="4.5"/><circle cx="781" cy="123" r="4.5"/>
-  </g>
-
-  <!-- Legend -->
-  <g transform="translate(105, 90)">
-    <rect width="340" height="132" fill="#0f172a" fill-opacity="0.90" stroke="#475569" rx="6"/>
-    <line x1="12" y1="20" x2="36" y2="20" stroke="#f97316" stroke-width="2.5"/>
-    <text x="44" y="24" fill="#f8fafc" font-size="11">0-LP S_3 Baseline (alpha=1.115)</text>
-    <line x1="12" y1="40" x2="36" y2="40" stroke="#eab308" stroke-width="2.5"/>
-    <text x="44" y="44" fill="#f8fafc" font-size="11">4-Way ILP 1T (alpha=1.035)</text>
-    <line x1="12" y1="60" x2="36" y2="60" stroke="#14b8a6" stroke-width="2.5"/>
-    <text x="44" y="64" fill="#f8fafc" font-size="11">8-Way ILP MontLocus 1T (alpha=0.917, 9.5x @ 31b)</text>
-    <line x1="12" y1="80" x2="36" y2="80" stroke="#22c55e" stroke-width="3"/>
-    <text x="44" y="84" fill="#f8fafc" font-size="11">8-Way ILP MontLocus 14T (24..39b slope 0.787, 1.35B/s)</text>
-    <line x1="12" y1="100" x2="36" y2="100" stroke="#a855f7" stroke-width="2" stroke-dasharray="6,4"/>
-    <text x="44" y="104" fill="#e2e8f0" font-size="11">Matched Pollard rho ref (n^0.500)</text>
-    <line x1="12" y1="120" x2="36" y2="120" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4"/>
-    <text x="44" y="124" fill="#e2e8f0" font-size="11">Cube-root threshold ref (n^0.333)</text>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4" points="118.8,446.3 176.5,438.8 233.9,431.3 291.6,423.8 349.2,416.4 550.8,390.2 694.8,371.5 781.2,360.3"/>
+  <polyline fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="6,4" points="118.8,379.1 176.5,367.8 233.9,356.7 291.6,345.4 349.2,334.2 550.8,295.0 694.8,267.0 781.2,250.1"/>
+  <polyline fill="none" stroke="#f97316" stroke-width="2.5" points="118.8,287.0 176.5,267.7 233.9,242.3 291.6,217.3"/>
+  <g fill="#f97316"><circle cx="118.8" cy="287.0" r="3.5"/><circle cx="176.5" cy="267.7" r="3.5"/><circle cx="233.9" cy="242.3" r="3.5"/><circle cx="291.6" cy="217.3" r="3.5"/></g>
+  <polyline fill="none" stroke="#eab308" stroke-width="2.5" points="118.8,315.0 176.5,296.7 233.9,279.3 291.6,252.2 349.2,234.8 550.8,157.5"/>
+  <g fill="#eab308"><circle cx="118.8" cy="315.0" r="3.5"/><circle cx="176.5" cy="296.7" r="3.5"/><circle cx="233.9" cy="279.3" r="3.5"/><circle cx="291.6" cy="252.2" r="3.5"/><circle cx="349.2" cy="234.8" r="3.5"/><circle cx="550.8" cy="157.5" r="3.5"/></g>
+  <polyline fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="3,2" points="118.8,320.2 176.5,302.4 233.9,283.2 291.6,264.3 349.2,244.8 550.8,173.1"/>
+  <g fill="#60a5fa"><circle cx="118.8" cy="320.2" r="3.0"/><circle cx="176.5" cy="302.4" r="3.0"/><circle cx="233.9" cy="283.2" r="3.0"/><circle cx="291.6" cy="264.3" r="3.0"/><circle cx="349.2" cy="244.8" r="3.0"/><circle cx="550.8" cy="173.1" r="3.0"/></g>
+  <polyline fill="none" stroke="#14b8a6" stroke-width="2.5" points="118.8,324.7 176.5,301.7 233.9,283.5 291.6,267.7 349.2,248.8 550.8,167.0"/>
+  <g fill="#14b8a6"><circle cx="118.8" cy="324.7" r="3.5"/><circle cx="176.5" cy="301.7" r="3.5"/><circle cx="233.9" cy="283.5" r="3.5"/><circle cx="291.6" cy="267.7" r="3.5"/><circle cx="349.2" cy="248.8" r="3.5"/><circle cx="550.8" cy="167.0" r="3.5"/></g>
+  <polyline fill="none" stroke="#22c55e" stroke-width="3" points="118.8,293.1 176.5,287.6 233.9,281.9 291.6,265.0 349.2,252.8 550.8,195.2 694.8,149.9 781.2,123.0"/>
+  <g fill="#22c55e"><circle cx="118.8" cy="293.1" r="4.0"/><circle cx="176.5" cy="287.6" r="4.0"/><circle cx="233.9" cy="281.9" r="4.0"/><circle cx="291.6" cy="265.0" r="4.0"/><circle cx="349.2" cy="252.8" r="4.0"/><circle cx="550.8" cy="195.2" r="4.0"/><circle cx="694.8" cy="149.9" r="4.0"/><circle cx="781.2" cy="123.0" r="4.0"/></g>
+  <g transform="translate(470, 305)">
+    <rect width="330" height="136" fill="#0f172a" fill-opacity="0.92" stroke="#475569" rx="6"/>
+    <line x1="12" y1="18" x2="34" y2="18" stroke="#f97316" stroke-width="2.5"/>
+    <text x="42" y="22" fill="#f8fafc" font-size="10.5">0-LP S_3 Baseline (OLS=1.046)</text>
+    <line x1="12" y1="36" x2="34" y2="36" stroke="#eab308" stroke-width="2.5"/>
+    <text x="42" y="40" fill="#f8fafc" font-size="10.5">4W-Std-1T (OLS=0.945)</text>
+    <line x1="12" y1="54" x2="34" y2="54" stroke="#60a5fa" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="42" y="58" fill="#f8fafc" font-size="10.5">8W-Std-1T (ILP ablation)</text>
+    <line x1="12" y1="72" x2="34" y2="72" stroke="#14b8a6" stroke-width="2.5"/>
+    <text x="42" y="76" fill="#f8fafc" font-size="10.5">8W-MontLocus-1T (OLS=0.922)</text>
+    <line x1="12" y1="90" x2="34" y2="90" stroke="#22c55e" stroke-width="3"/>
+    <text x="42" y="94" fill="#f8fafc" font-size="10.5">8W-MontLocus-14T (24..39b OLS=0.772)</text>
+    <line x1="12" y1="108" x2="34" y2="108" stroke="#a855f7" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="42" y="112" fill="#e2e8f0" font-size="10.5">Matched Pollard rho ref (1.2533*sqrt(n)*8)</text>
+    <line x1="12" y1="126" x2="34" y2="126" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="42" y="130" fill="#e2e8f0" font-size="10.5">Cube-root threshold ref (n^(1/3))</text>
   </g>
 </svg>
