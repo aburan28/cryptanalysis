@@ -1,5 +1,0 @@
-name = "chained-semaev-dreg-null"
-defaultTargets = ["ChainedSemaevDregNull"]
-
-[[lean_lib]]
-name = "ChainedSemaevDregNull"
