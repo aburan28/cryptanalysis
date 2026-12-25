@@ -26,8 +26,8 @@ increment. Baseline gate refs captured in /tmp/ic-optloop/baseline-deg{13,23}.js
 (deg-23 41.39M / deg-13 2.02M instructions:u; pinned constants hold).
 
 ## Open threads (next concrete steps)
-1. Draft PR for this increment (stacked on the inc68 stack, #3427's branch);
-   fill the PR number into the ACTIVE.md line.
+1. Track PR #3464 (draft, stacked on #3427's branch) to merge; fix any CI
+   failures it causes.
 2. Fleet check: `deploy/gpu-health/` on the campaign fleet's nodes before
    the fleet adopts the 512x1 preset (verified on this node's two sm_120
    devices only).
