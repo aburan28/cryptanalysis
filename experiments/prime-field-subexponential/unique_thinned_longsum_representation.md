@@ -370,6 +370,23 @@ This classifies deterministic basepoint reuse at this degree;
 it does not bound accidental split-divisor overlap in
 non-basepoint bundles. [pcc:unverified]
 
+The canonical-basepoint condition itself is exactly a
+**shorter mixed-base long-sum inversion**. For an anchor `A`
+of size `m-2g+1` and an old point `P`,
+
+`L_T(-A) ~= K_C(P)
+ iff L_T tensor K_C^(-1) ~= O(A+P)`.
+
+Thus an oracle returning `(A,P)` for this condition has already
+expressed the shifted target as a sum of `m-2g+2` old point
+classes. Conversely, such a mixed-base representation gives
+the canonical residual class. Choosing a section of `K_C(P)`
+afterward changes its canonical zero divisor but not its
+Jacobian class, so that step adds no new relation among point
+logarithms. This equivalence holds in every genus; it leaves
+open a fast inverter for the shifted shorter sum.
+[pcc:unverified]
+
 There is a stronger **fixed-base coverage screen** for this
 canonical route in the square-log schedule. Write
 `L_0=log p`, `B=ceil(L_0^2)`, let `m` be the least integer
@@ -404,7 +421,7 @@ larger factor bases lie outside this supply screen.
 [pcc:unverified]
 
 For a genus-two hyperelliptic curve in odd characteristic, this
-exceptional class would make **completion** cheap once its
+exceptional class makes **geometric completion** cheap once its
 anchor is supplied. Every section of `K_C(P)` has divisor
 `P+Q+iota(Q)`, a fixed `P` plus a canonical degree-two fiber.
 Among the `p+1` rational fibers of the degree-two map, the
@@ -416,7 +433,10 @@ limiting fraction. Thus a uniform section
 of `K_C(P)` gives a reduced rational triple with probability
 `1/2+O_g(p^(-1/2))`. The unresolved step on an expanded
 reservoir is finding the target-conditioned `m-3` old-point
-anchor with `p^o(1)` work.
+anchor with `p^o(1)` work. Here `Q+iota(Q) ~ K_C`, so the
+completed relation is precisely the shifted `(m-2)`-point
+long-sum equation already supplied by `(A,P)`. This is the
+same conjugate-fiber limit analyzed in the pencil screen below.
 [pcc:unverified]
 
 ### Local algebra of a regular hyperelliptic witness
@@ -2798,7 +2818,7 @@ have no **full geometric** Lean theorem. The proof map is:
 | Uniform fresh-section split count and private-column screen | None | Curve-character bound, Cauchy coefficient estimate, divisor/section bijection, and accepted-divisor overlap |
 | Adaptive forced-reuse fresh-pivot rank screen for residual degree at least `2g+1` | None | Uniform split counts across residual classes, basepoint-free boundary bound, bounded-density union bound, and triangular rank |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
-| Canonical basepoint locus and fixed-base coverage at residual degree `2g-1` | None | Riemann--Roch classification, Abel--Jacobi point injectivity, Picard uniformity, binomial coverage, and genus-two split-fiber count |
+| Canonical basepoint locus, shorter-sum equivalence, and fixed-base coverage at residual degree `2g-1` | None | Riemann--Roch classification, line-bundle class identity, Abel--Jacobi point injectivity, Picard uniformity, binomial coverage, and genus-two split-fiber count |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
 | Cauchy--Binet coordinate-flat and sparse high-derivative formulations | None | Determinant expansion, rank/section identification, genus-two canonical-pair exclusion, and conditional sampling |
