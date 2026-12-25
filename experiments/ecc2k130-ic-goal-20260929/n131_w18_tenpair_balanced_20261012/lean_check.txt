@@ -1,1 +1,0 @@
-'BalancedTen.ten_sum_eq_serial' depends on axioms: [propext]

@@ -1,1 +1,0 @@
-'CRTProjectionIdentity.projection_scalar_identity' depends on axioms: [propext, Quot.sound]

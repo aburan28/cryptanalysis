@@ -1,2 +1,0 @@
-'P1231ChainCoverage.generated_keys_perm_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
-'P1231ChainCoverage.fiber_total' does not depend on any axioms

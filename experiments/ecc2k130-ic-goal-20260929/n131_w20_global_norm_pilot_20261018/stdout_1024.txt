@@ -1,1 +1,0 @@
-ROW 0 gcd 1 pairs [[3, 16722]] seconds 43.58610125

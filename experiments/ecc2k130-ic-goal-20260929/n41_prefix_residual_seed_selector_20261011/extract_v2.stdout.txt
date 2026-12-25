@@ -1,1 +1,0 @@
-COMPLETE rows=100000 identity=0

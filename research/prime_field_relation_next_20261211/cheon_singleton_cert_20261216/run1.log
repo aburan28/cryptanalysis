@@ -1,5 +1,0 @@
-Command: exp compute -- ./suite/target/release/cheon-singleton-cert-replay --input research/prime_field_relation_next_20261211/cheon_singleton_cert_20261216/input.json --output /var/tmp/opencode/singcert-run1.json
-Date (UTC): 2026-12-16 (launched 12:26 -0800)
-Wall: ~1 min (complete panel: 8 primes x arms A/F/G/H + targets on arms A and G; the debug-mode unit test took 498 s, the release panel ~60 s; the frozen budget is 120 min per panel run)
-Exit: 0 (all hard controls passed: arm agreement, target agreement, cell validity, dev re-certification agreement on all three cert arms)
-Output SHA-256: ecaab15769756b6a88bd85594a534d9823d14ebd82ba0264219b47aca07ec2f4

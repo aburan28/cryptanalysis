@@ -1,3 +1,0 @@
-'HalfCount.rowFloor' depends on axioms: [propext, Quot.sound]
-'HalfCount.budget' depends on axioms: [propext, Quot.sound]
-'HalfCount.half' depends on axioms: [propext, Quot.sound]

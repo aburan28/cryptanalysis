@@ -1,5 +1,0 @@
-# Preserve this imported engine and generated headers byte for byte so the
-# recorded source hashes and codegen --check results remain reproducible.
-# Python cloud orchestration is maintained separately from the C/CUDA import.
-DisableFormat: true
-SortIncludes: false

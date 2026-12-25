@@ -1,1 +1,0 @@
-ALL2 inherited whole records exact; NO masks; allTHREE current records present.

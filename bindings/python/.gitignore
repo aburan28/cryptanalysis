@@ -1,9 +1,0 @@
-build/
-dist/
-*.egg-info/
-__pycache__/
-*.py[cod]
-*.so
-*.so.*
-*.dylib
-*.dll

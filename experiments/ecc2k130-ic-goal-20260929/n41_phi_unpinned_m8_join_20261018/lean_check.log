@@ -1,2 +1,0 @@
-'EightJoin.four_plus_four_is_eight' depends on axioms: [propext]
-'EightJoin.target_lookup' does not depend on any axioms
