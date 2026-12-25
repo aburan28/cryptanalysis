@@ -54,7 +54,7 @@
   "remote_git_blob_sha": {
     "suite/examples/pplus1_solinas.rs": "91dbb26769816b9e926d8c614e768a561c1e64b0",
     "BOUNDS.svg": "e9afb2a1dd7568f4f164ef09ae5cba6c3c30c7ac",
-    "PROTOCOL.md": "d96aed71cbc29e51fa1e34c505fb21d3f07b0dc9",
+    "PROTOCOL.md": "7a52200d9901ca010b1dbdd04479291fd22f19e0",
     "REPORT.md": "1faf0b5543b52fb3532ed9234f844d4927e347e3",
     "REPORT.pdf": "b2e37813431261c8bb3f2264b4b1f33eb5f1c367",
     "render_report.py": "244278c02c01145955b4a8dcd3289a02c6f71dba"
