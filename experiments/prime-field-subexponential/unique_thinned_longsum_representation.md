@@ -1313,6 +1313,34 @@ rank-generating calculation; evaluating the displayed sum by
 enumeration retains `p^(g+o(1))` work. It applies to regular
 hyperelliptic and non-hyperelliptic curves alike. [pcc:unverified]
 
+A **Cauchy--Binet coordinate-flat oracle** makes the compact-circuit
+opportunity precise. Introduce one variable `w_i` per sampled row
+and form
+
+`D_E(w)=det(E^T*diag(w_1,...,w_K)*E)
+ = sum_(I subset [K], |I|=r) det(E_I)^2*prod_(i in I)w_i`.
+
+The determinant gives an `O(K*r^2+poly(r))` arithmetic circuit,
+so constructing `D_E` takes `p^o(1)` work in the square-log
+schedule even though its expanded coefficient list has
+`binom(K,r)=p^(g+o(1))` entries. For an `m`-subset `A`, set
+`w_i=0` outside `A`. Distinct squarefree monomials cannot cancel,
+so this restricted polynomial is identically zero exactly when
+`rank(E_A)<r`, equivalently when `A` is a representation.
+The missing task is to find an `m`-coordinate flat on which this
+compact determinant vanishes identically, with a fast empty
+certificate. Scalar evaluation is not that test: `D_E` is
+nonzero because `K>m` forces `E` to have full column rank, and
+Schwartz--Zippel gives `Pr_w(D_E(w)=0)<=r/p=p^(-1+o(1))`
+for uniform weights on both positive and empty targets. A
+near-full-pool restriction is not a pooling decision oracle
+either: if `|A|>=m+1`, the section zero bound gives
+`rank(E_A)=r`, so `D_E` restricted to `A` is nonzero whether or
+not `A` contains a witness `m`-subset. A
+curve-adapted coefficient-support search or shared restriction
+algorithm remains a distinct full-row lead; Cauchy--Binet alone
+does not improve the end-to-end exponent. [pcc:unverified]
+
 Riemann--Roch confines **all** rank deviations from the uniform
 rank-`r` matroid to a narrow cardinality band. For any row subset
 `A` of size `s<=m-2g+1`, the line bundle `L(-A)` has degree at
