@@ -27,17 +27,135 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1649Z-bin-c2pnb-gaudry-n4",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
   "series": [
+    {
+      "better": "lower",
+      "first": 22.5376,
+      "latest": 22.5376,
+      "latest_derived": {},
+      "metric": "ctrial_304_frob_sparse",
+      "points": [
+        {
+          "commit": "38ccb659bd58",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1649Z-bin-c2pnb-gaudry-n4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": [
+            22.5268,
+            22.5466
+          ],
+          "summary": "Resolved LEAD-ICB-composite-degree-c2pnb: Frobenius-square reduction (D=4096->512, 100% msolve 0.11.0 agreement) yields c_trial(304w1)=2^22.54 [22.53,22.55] <= 2^27 keeping M1 mesh-a alive (+6.01b at 304w1, +4.15b at 368w1), while M2 TxM-p0 (-29.54b max) & MM-1 (-4.05b max) remain dominated on all 5 rows; c2tnb has 0 subfields; transfers_to_prime_field_fp=false; 6/6 toy DLP; 32 zero-sorry Lean 4 theorems [pcc:unverified]",
+          "value": 22.5376
+        }
+      ],
+      "problem": "ecdlp-binary-c2pnb",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "lower",
+      "first": 32.392,
+      "latest": 32.392,
+      "latest_derived": {},
+      "metric": "ctrial_304_unreduced_dense",
+      "points": [
+        {
+          "commit": "38ccb659bd58",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1649Z-bin-c2pnb-gaudry-n4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICB-composite-degree-c2pnb: Frobenius-square reduction (D=4096->512, 100% msolve 0.11.0 agreement) yields c_trial(304w1)=2^22.54 [22.53,22.55] <= 2^27 keeping M1 mesh-a alive (+6.01b at 304w1, +4.15b at 368w1), while M2 TxM-p0 (-29.54b max) & MM-1 (-4.05b max) remain dominated on all 5 rows; c2tnb has 0 subfields; transfers_to_prime_field_fp=false; 6/6 toy DLP; 32 zero-sorry Lean 4 theorems [pcc:unverified]",
+          "value": 32.392
+        }
+      ],
+      "problem": "ecdlp-binary-c2pnb",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "dlp_recovery_rate",
+      "points": [
+        {
+          "commit": "38ccb659bd58",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 6,
+          "record": "20261225T1649Z-bin-c2pnb-gaudry-n4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICB-composite-degree-c2pnb: Frobenius-square reduction (D=4096->512, 100% msolve 0.11.0 agreement) yields c_trial(304w1)=2^22.54 [22.53,22.55] <= 2^27 keeping M1 mesh-a alive (+6.01b at 304w1, +4.15b at 368w1), while M2 TxM-p0 (-29.54b max) & MM-1 (-4.05b max) remain dominated on all 5 rows; c2tnb has 0 subfields; transfers_to_prime_field_fp=false; 6/6 toy DLP; 32 zero-sorry Lean 4 theorems [pcc:unverified]",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp-binary-c2pnb",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 6.0059,
+      "latest": 6.0059,
+      "latest_derived": {},
+      "metric": "m1_mesh_a_304_margin",
+      "points": [
+        {
+          "commit": "38ccb659bd58",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1649Z-bin-c2pnb-gaudry-n4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICB-composite-degree-c2pnb: Frobenius-square reduction (D=4096->512, 100% msolve 0.11.0 agreement) yields c_trial(304w1)=2^22.54 [22.53,22.55] <= 2^27 keeping M1 mesh-a alive (+6.01b at 304w1, +4.15b at 368w1), while M2 TxM-p0 (-29.54b max) & MM-1 (-4.05b max) remain dominated on all 5 rows; c2tnb has 0 subfields; transfers_to_prime_field_fp=false; 6/6 toy DLP; 32 zero-sorry Lean 4 theorems [pcc:unverified]",
+          "value": 6.0059
+        }
+      ],
+      "problem": "ecdlp-binary-c2pnb",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "higher",
+      "first": -29.5363,
+      "latest": -29.5363,
+      "latest_derived": {},
+      "metric": "m2_txm_p0_max_margin",
+      "points": [
+        {
+          "commit": "38ccb659bd58",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1649Z-bin-c2pnb-gaudry-n4",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Resolved LEAD-ICB-composite-degree-c2pnb: Frobenius-square reduction (D=4096->512, 100% msolve 0.11.0 agreement) yields c_trial(304w1)=2^22.54 [22.53,22.55] <= 2^27 keeping M1 mesh-a alive (+6.01b at 304w1, +4.15b at 368w1), while M2 TxM-p0 (-29.54b max) & MM-1 (-4.05b max) remain dominated on all 5 rows; c2tnb has 0 subfields; transfers_to_prime_field_fp=false; 6/6 toy DLP; 32 zero-sorry Lean 4 theorems [pcc:unverified]",
+          "value": -29.5363
+        }
+      ],
+      "problem": "ecdlp-binary-c2pnb",
+      "unit": "log2_gae"
+    },
     {
       "better": "lower",
       "first": 8.976,
