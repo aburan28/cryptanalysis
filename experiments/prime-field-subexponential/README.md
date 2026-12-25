@@ -923,6 +923,14 @@ also finished in five S-pairs with unit basis. Typical random
 colorings and growing-field cost remain open.
 [pcc:unverified]
 
+On the earlier `p=31, K=11, m=6` panel, a
+[frozen colored comparison](unique_thinning_elimination_limit.md)
+completed a designed positive solve in 51 S-pairs and an empty solve
+in 49, while both earlier signed Buchberger and F5B arms timed out at
+120 seconds after equation construction. The toy color classes have
+size at most two; no growing-class solver bound follows.
+[pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A

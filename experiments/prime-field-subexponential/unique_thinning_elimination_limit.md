@@ -196,6 +196,31 @@ and
 This is one designed empty toy case. It shows neither a typical
 empty-coloring cost nor a growing-parameter bound. [pcc:unverified]
 
+The [frozen six-point colored comparison](unique_thinning_m6_colored_protocol.md)
+reused the deterministic `p=31, K=11, m=6` signed panel on which both
+the signed Buchberger and F5B runs had timed out at 120 seconds. Its
+designed balanced color classes have sizes `(2,2,2,2,2,1)`. The
+[positive arm](unique_thinning_m6_colored_positive.json) had six
+product-of-linear-form equations, 74 expanded input terms, and maximum
+degree two. SymPy Buchberger returned the rank-four linear basis
+`b0+8, b1-1, c0+11, c1-14` after 51 S-pairs, with maximum raw
+S-polynomial degree 26 and 31 terms. The planted section, norm-root
+selector, unique signed target, and direct Jacobian sum replayed.
+The [empty arm](unique_thinning_m6_colored_empty.json) used the same
+target with one repeated witness color; its six equations had 72
+terms and maximum degree two. It returned the unit basis after 49
+S-pairs, with maximum raw degree 26 and 30 terms. Both runs exited
+zero and their JSON and stderr replayed byte-for-byte. JSON SHA-256
+digests are
+`36b34545d3ae28db8b89b3bccdcc23e3fa12bdbf085f4e9fc5debb3c30a50d81`
+and
+`a9fbe9ed3ebf23f7146c6842f5ec44ace2a69501a5fb99a4ddf426cf33e91c61`.
+This finite completion does not turn either earlier censored timeout
+into a numeric speedup ratio. In the asymptotic schedule each color
+class has `K/m` growing subexponentially, while these toy classes
+have size at most two. No `p^o(1)` bound for the colored solver or its
+empty instances follows. [pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json
