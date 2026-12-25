@@ -1,3 +1,0 @@
-{
-  "proof": ":= by\n  exact \u27e8by rw [Nat.mul_left_comm, Nat.mul_assoc], by decide\u27e9"
-}
