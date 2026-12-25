@@ -32,13 +32,13 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261225T1825Z-prime-character-tensor-rank",
+  "latest_record": "20261225T1955Z-prime-coppersmith-semaev-roots",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 112,
-    "open": 6
+    "measured": 113,
+    "open": 11
   },
   "repo": "cryptanalysis",
   "schema": "bench.progress/v1",
@@ -1255,6 +1255,198 @@
         }
       ],
       "problem": "ecdlp:prime-character-tensor-rank",
+      "unit": "wall_s"
+    },
+    {
+      "better": "lower",
+      "first": 33.38,
+      "latest": 33.38,
+      "latest_derived": {
+        "value_over_reference": 2.258457
+      },
+      "metric": "ic_delta_one_third_live_lll_ops30",
+      "points": [
+        {
+          "commit": "4801fc562e7f",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 2.258457
+          },
+          "n": null,
+          "record": "20261225T1955Z-prime-coppersmith-semaev-roots",
+          "reference": 14.78,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Wave 53C prime-field Coppersmith/Howgrave-Graham LLL on Semaev polynomials: 900 live BigInt LLL runs (100% pos ctrl, exact collapse at (4t-1)/(24t+12)->1/6, 0/300 sym>=0.165, 0/180 raw>=0.145), exact m=2..5 delta_HG=2/(m(m+1)2^(m-1)) + 16/16 live S_4^sym, verified 14..20b E2E 56/56 W=16 rho vs 104/104 S_3^sym IC (398000x worse at 30b with live LLL), and 50 zero-dep Lean 4 theorems (0 sorry)",
+          "value": 33.38
+        }
+      ],
+      "problem": "ecdlp:prime-coppersmith-semaev-roots",
+      "unit": "log2_gae"
+    },
+    {
+      "better": "lower",
+      "first": 0.6453,
+      "latest": 0.6453,
+      "latest_derived": {},
+      "metric": "ic_delta_one_third_ols_slope",
+      "points": [
+        {
+          "commit": "4801fc562e7f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 28,
+          "record": "20261225T1955Z-prime-coppersmith-semaev-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53C prime-field Coppersmith/Howgrave-Graham LLL on Semaev polynomials: 900 live BigInt LLL runs (100% pos ctrl, exact collapse at (4t-1)/(24t+12)->1/6, 0/300 sym>=0.165, 0/180 raw>=0.145), exact m=2..5 delta_HG=2/(m(m+1)2^(m-1)) + 16/16 live S_4^sym, verified 14..20b E2E 56/56 W=16 rho vs 104/104 S_3^sym IC (398000x worse at 30b with live LLL), and 50 zero-dep Lean 4 theorems (0 sorry)",
+          "value": 0.6453
+        }
+      ],
+      "problem": "ecdlp:prime-coppersmith-semaev-roots",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.911,
+      "latest": 1.911,
+      "latest_derived": {
+        "value_over_reference": 0.176781
+      },
+      "metric": "pollard_rho_20b_s",
+      "points": [
+        {
+          "commit": "4801fc562e7f",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 0.176781
+          },
+          "n": 8,
+          "record": "20261225T1955Z-prime-coppersmith-semaev-roots",
+          "reference": 10.81,
+          "reference_kind": "baseline",
+          "spread": null,
+          "summary": "Wave 53C prime-field Coppersmith/Howgrave-Graham LLL on Semaev polynomials: 900 live BigInt LLL runs (100% pos ctrl, exact collapse at (4t-1)/(24t+12)->1/6, 0/300 sym>=0.165, 0/180 raw>=0.145), exact m=2..5 delta_HG=2/(m(m+1)2^(m-1)) + 16/16 live S_4^sym, verified 14..20b E2E 56/56 W=16 rho vs 104/104 S_3^sym IC (398000x worse at 30b with live LLL), and 50 zero-dep Lean 4 theorems (0 sorry)",
+          "value": 1.911
+        }
+      ],
+      "problem": "ecdlp:prime-coppersmith-semaev-roots",
+      "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "s3_raw_ge_0145_recovered",
+      "points": [
+        {
+          "commit": "4801fc562e7f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 180,
+          "record": "20261225T1955Z-prime-coppersmith-semaev-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53C prime-field Coppersmith/Howgrave-Graham LLL on Semaev polynomials: 900 live BigInt LLL runs (100% pos ctrl, exact collapse at (4t-1)/(24t+12)->1/6, 0/300 sym>=0.165, 0/180 raw>=0.145), exact m=2..5 delta_HG=2/(m(m+1)2^(m-1)) + 16/16 live S_4^sym, verified 14..20b E2E 56/56 W=16 rho vs 104/104 S_3^sym IC (398000x worse at 30b with live LLL), and 50 zero-dep Lean 4 theorems (0 sorry)",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-coppersmith-semaev-roots",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "s3_sym_ge_0165_recovered",
+      "points": [
+        {
+          "commit": "4801fc562e7f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 300,
+          "record": "20261225T1955Z-prime-coppersmith-semaev-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53C prime-field Coppersmith/Howgrave-Graham LLL on Semaev polynomials: 900 live BigInt LLL runs (100% pos ctrl, exact collapse at (4t-1)/(24t+12)->1/6, 0/300 sym>=0.165, 0/180 raw>=0.145), exact m=2..5 delta_HG=2/(m(m+1)2^(m-1)) + 16/16 live S_4^sym, verified 14..20b E2E 56/56 W=16 rho vs 104/104 S_3^sym IC (398000x worse at 30b with live LLL), and 50 zero-dep Lean 4 theorems (0 sorry)",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-coppersmith-semaev-roots",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "s3_sym_pos_control_rate",
+      "points": [
+        {
+          "commit": "4801fc562e7f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 60,
+          "record": "20261225T1955Z-prime-coppersmith-semaev-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53C prime-field Coppersmith/Howgrave-Graham LLL on Semaev polynomials: 900 live BigInt LLL runs (100% pos ctrl, exact collapse at (4t-1)/(24t+12)->1/6, 0/300 sym>=0.165, 0/180 raw>=0.145), exact m=2..5 delta_HG=2/(m(m+1)2^(m-1)) + 16/16 live S_4^sym, verified 14..20b E2E 56/56 W=16 rho vs 104/104 S_3^sym IC (398000x worse at 30b with live LLL), and 50 zero-dep Lean 4 theorems (0 sorry)",
+          "value": 1.0
+        }
+      ],
+      "problem": "ecdlp:prime-coppersmith-semaev-roots",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 0.0,
+      "latest": 0.0,
+      "latest_derived": {},
+      "metric": "s4_sym_live_zero_polys",
+      "points": [
+        {
+          "commit": "4801fc562e7f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 16,
+          "record": "20261225T1955Z-prime-coppersmith-semaev-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53C prime-field Coppersmith/Howgrave-Graham LLL on Semaev polynomials: 900 live BigInt LLL runs (100% pos ctrl, exact collapse at (4t-1)/(24t+12)->1/6, 0/300 sym>=0.165, 0/180 raw>=0.145), exact m=2..5 delta_HG=2/(m(m+1)2^(m-1)) + 16/16 live S_4^sym, verified 14..20b E2E 56/56 W=16 rho vs 104/104 S_3^sym IC (398000x worse at 30b with live LLL), and 50 zero-dep Lean 4 theorems (0 sorry)",
+          "value": 0.0
+        }
+      ],
+      "problem": "ecdlp:prime-coppersmith-semaev-roots",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 11.344,
+      "latest": 11.344,
+      "latest_derived": {},
+      "metric": "wall_s",
+      "points": [
+        {
+          "commit": "4801fc562e7f",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": null,
+          "record": "20261225T1955Z-prime-coppersmith-semaev-roots",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 53C prime-field Coppersmith/Howgrave-Graham LLL on Semaev polynomials: 900 live BigInt LLL runs (100% pos ctrl, exact collapse at (4t-1)/(24t+12)->1/6, 0/300 sym>=0.165, 0/180 raw>=0.145), exact m=2..5 delta_HG=2/(m(m+1)2^(m-1)) + 16/16 live S_4^sym, verified 14..20b E2E 56/56 W=16 rho vs 104/104 S_3^sym IC (398000x worse at 30b with live LLL), and 50 zero-dep Lean 4 theorems (0 sorry)",
+          "value": 11.344
+        }
+      ],
+      "problem": "ecdlp:prime-coppersmith-semaev-roots",
       "unit": "wall_s"
     },
     {
