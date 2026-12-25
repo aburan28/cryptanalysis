@@ -1,0 +1,2 @@
+sat_telemetry elapsed_s=0.000 phase=cnf phase_s=0.000 progress=0/2 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
+sat_telemetry elapsed_s=0.000 phase=cnf phase_s=0.000 progress=0/3 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
