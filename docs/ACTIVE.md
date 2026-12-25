@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Restore N83 opcounts artifact history in CI (Codex, completed 2026-12-12, branch codex/cryptanalysis-n83-opcounts-history-20261212, PR #2722; hosted artifact-history-gate restored all six manifest objects; main-only experiment remains unrun)
 - [x] Build a read-only rho distinguished-point monitoring dashboard (Codex, started 2026-12-11, branch codex/rho-dashboard, PR #2623).
 - [x] Prove exact curve and twist lift moments and check all 15 F127 torus configurations (Codex, 2026-12-11, branch codex/torus-twist-moments, PR #2601 stacked on #2595). Lean checked the moment identities. Rust covered all 125 smooth shifts per configuration and the empty set.
 - [ ] Compare cold recovery with horizontal torus seed rows and fixed public anchors on synthetic toy curves (Codex, started 2026-12-11, branch codex/auxiliary-torus-horizontal-anchors, PR #2595). The Lean shift count and F127 twist checks cover fixture eligibility. Cold comparison pending.
