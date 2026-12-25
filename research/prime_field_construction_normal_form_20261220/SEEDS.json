@@ -1,0 +1,12 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "CONSTR-NF-20261220",
+  "root_seed": 2026122002,
+  "primes": [12289, 65537],
+  "ambient_sizes": {
+    "12289": 48,
+    "65537": 64
+  },
+  "seeds_per_construction": 10,
+  "curve_selection_rule": "Smallest integer b >= 1 such that y^2 = x^3 + 3x + b over F_p is nonsingular, ordinary, non-special (j != 0, 1728; n != p), and has prime group order n = |E(F_p)|."
+}

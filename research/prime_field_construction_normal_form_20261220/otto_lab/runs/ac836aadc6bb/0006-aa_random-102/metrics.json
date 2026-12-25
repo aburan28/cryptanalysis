@@ -1,0 +1,10 @@
+{
+  "yield_ppm": 240789,
+  "covered_count": 15888,
+  "group_adds": 19600,
+  "field_muls": 58896,
+  "field_invs": 19600,
+  "kummer_orbit_match": 0,
+  "neg_closed": 1,
+  "integrity_violations": 0
+}
