@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Test the opposite-trace P-224 polynomial with independent triples (Codex, started 2026-12-13, branch codex/p224-rank-20261213) PR #2770
 - [ ] Mirror the `pcc` `verify_lean` file-pin fix from `crypto` (owner of the shared-code lock entry), PR isogeny-labs/crypto#8043: the verifier bound `decl_sha256` but never compared a `lean` proof's pinned **file** digest, and the `claim:pinned digest mismatch` canary was planted only on a `solve` claim. Canary 70/70 -> 73/73; on the unfixed verifier the new class returns `not_covered`, i.e. the tampered file is not rejected (Claude Code, started 2026-12-13, branch claude/pcc-lean-file-pin-mirror-20261213) [pcc:unverified]
 - [ ] Restore the `suite` CI verdict and unbreak `suite/`: `cancel-in-progress` on a 15 min-4 h job cancelled 96 of the last 100 main runs, so clippy, `cargo test` and `cargo doc` have produced no verdict on main since 2026-10-11, and under that blind spot `suite/` stopped compiling at HEAD (`examples/ic_affine_pipeline_probe.rs` missing `Calibration::ns_per_fp_mul`, added by 57a7862de) (Claude Code, started 2026-12-12, branch claude/suite-ci-verdict-20261212)
 - [x] Restore N83 opcounts artifact history in CI (Codex, completed 2026-12-12, branch codex/cryptanalysis-n83-opcounts-history-20261212, PR #2722; hosted artifact-history-gate restored all six manifest objects; main-only experiment remains unrun)
