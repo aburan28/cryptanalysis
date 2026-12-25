@@ -21,6 +21,7 @@
 //! Every subcommand supports `--json` for a machine-readable report carrying a
 //! provenance block (binary hash, git commit, host, dispatched field backend).
 
+mod cover;
 mod isogeny_class;
 mod summation_gb;
 
@@ -64,6 +65,8 @@ pub struct Cli {
 enum Action {
     /// Compute the reduced lex S4 basis and field counts on a shared domain.
     SummationGb(summation_gb::SummationGbArgs),
+    /// Covers C -> E of a supplied curve by genus: same-field rational pullbacks and Frobenius fibre-product descents, verified; no solve, no speed claim.
+    Cover(cover::CoverArgs),
     /// Horizontal ℓ-isogeny class of a prime-field curve: verified
     /// neighbours, transported instance, model census, exact yield
     /// identity and the `ic bench --prime-curve` manifest.
@@ -227,8 +230,11 @@ struct RunArgs {
     /// crossbred-f2 | fes-f2 | fes-f2-wide | sat-cdcl | buchberger-f2 | exhaustive).
     #[arg(long)]
     solver: Option<String>,
-    /// Relation matrix (incremental-gauss | structured-gauss).
-    #[arg(long, default_value = "incremental-gauss")]
+    /// Relation matrix (incremental-gauss | structured-gauss). Default
+    /// `structured-gauss` since increment 15: −9.4% instructions at the
+    /// degree-23 analogue with identical S and verified log; the
+    /// incremental-gauss arm stays selectable.
+    #[arg(long, default_value = "structured-gauss")]
     linalg: String,
     /// Analogue field degree for binary/Koblitz families.
     #[arg(long)]
@@ -611,6 +617,7 @@ fn display(report: &Value) {
     match report["operation"].as_str() {
         Some("summation-gb") => summation_gb::display(report),
         Some("isogeny-class") => isogeny_class::display(report),
+        Some("cover") => cover::display(report),
         Some("solve") => crate::cryptanalysis::certicom_dlp_cli::display(report),
         Some("list") => {
             println!(
@@ -1066,6 +1073,7 @@ fn update_cmd(args: &UpdateArgs) -> Result<Value, String> {
 fn execute(cli: &Cli) -> Result<Value, String> {
     match &cli.command {
         Some(Action::SummationGb(a)) => summation_gb::run(a),
+        Some(Action::Cover(a)) => cover::run(a),
         Some(Action::IsogenyClass(a)) => {
             let report = isogeny_class::run(a)?;
             if let Some(path) = &a.out {

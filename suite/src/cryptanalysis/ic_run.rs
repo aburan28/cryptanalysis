@@ -43,6 +43,7 @@ use crate::cryptanalysis::ic_framework::stages::{
 };
 use crate::cryptanalysis::ic_framework::{run_pipeline, PipelineSpec, RunReport};
 use crate::cryptanalysis::ic_progress::ProgressReporter;
+use crate::cryptanalysis::semaev_decomp::set_gf2_log_table_enabled;
 
 /// Roster prime-field sizes `roster_prime_instance` can build.
 pub const PRIME_ROSTER_BITS: &[u32] = &[7, 10, 12, 14, 16, 18, 20];
@@ -79,7 +80,7 @@ impl Default for RunConfig {
             factor_base: None,
             oracle: None,
             solver: None,
-            linalg: "incremental-gauss".to_string(),
+            linalg: "structured-gauss".to_string(),
             degree: None,
             bits: None,
             seed: 20_260_922,
@@ -231,7 +232,24 @@ fn build_spec(family: Family, cfg: &RunConfig, r: u64, field_degree: Option<u32>
             {
                 spec.factor_base_params.set("dimension", dim.to_string());
             }
-            spec.oracle = cfg.oracle.clone().unwrap_or_else(|| "mitm".to_string());
+            // Increment 5 (2026-12-19): the default binary decomposition
+            // oracle is the online native-field scan, not the pair-table MITM.
+            // The mitm[m=2] build pays n(n+1)/2 pair additions plus a random
+            // probe per insert into a ~70 MB map (~900 ms of the run at the
+            // profiled size, 53% of instructions); the scan replaces the whole
+            // table with a per-target abscissa sweep over the (tiny, L2-resident)
+            // base point index. Measured on the degree-23 analogue: ~60% fewer
+            // instructions and ~3x wall (0.86-1.16 s -> 0.30-0.33 s), same
+            // verified log and relation count (622/994), and ~3.8x fewer counted
+            // group operations (S 4.117e3 -> 1.082e3) because the scan never
+            // pays the build's additions. `mitm` stays selectable explicitly
+            // (and remains the better single-target *online-excluding-precompute*
+            // metric: a probe is ~1 us against the scan's ~100 us); the scan
+            // wins cold-total and batch wall, which is what this loop targets.
+            spec.oracle = cfg
+                .oracle
+                .clone()
+                .unwrap_or_else(|| "subtract-binary-batch".to_string());
             if spec.oracle == "mitm" {
                 spec.oracle_params.set("m", "2");
             }
@@ -523,6 +541,20 @@ pub fn run_curve(
         }
         Family::BinaryRandom | Family::Koblitz => {
             let degree = cfg.degree.unwrap_or(13);
+            // Increment 6: gate the log/alog inversion table on the oracle.
+            // mitm's pair build does ~n^2/2 individual inversions and pays the
+            // one-time ~2^n build; the default online scan batches inversions
+            // (Montgomery within each block), so the build does not pay for
+            // itself (measured at degree 23: 979M vs 1.161B instructions). The
+            // default oracle is the scan (non-mitm), so an unset `cfg.oracle`
+            // skips the table. Restored to the default after the instance is
+            // built so later `Gf2` use is unaffected; the table cache is keyed
+            // by the policy, so a later mitm run is not served the empty arc.
+            let build_log_table = cfg
+                .oracle
+                .as_deref()
+                .is_some_and(|o| o.starts_with("mitm"));
+            set_gf2_log_table_enabled(build_log_table);
             let inst = if family == Family::Koblitz {
                 koblitz_instance(1, degree)
                     .or_else(|| koblitz_instance(0, degree))
@@ -531,6 +563,7 @@ pub fn run_curve(
                 random_binary_instance(degree, cfg.seed, 8)
                     .ok_or_else(|| format!("could not build a degree-{degree} binary analogue"))?
             };
+            set_gf2_log_table_enabled(true);
             progress.info(&format!(
                 "analogue: {} instance {} (F_2^{}, r = {} bits) — scaled study for {}",
                 family.tag(),

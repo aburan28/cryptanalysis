@@ -33,11 +33,11 @@ digraph XedniScalingPipeline {
         lean [label="ModularKernelAndSurfaceBridge.lean (11 theorems, 0 sorryAx)\n- globalRelation_le_iInf_modularRelation & incremental_kernel_step_complete\n- torsion_relation_specializes_zero (char 0 & F_p(t) surfaces)\n- fresh_mask_hits_card (= q^(2k-1)) & union bound (<= |M| / q)", fillcolor="#f3e8ff", color="#7c3aed"];
     }
 
-    out [label="Verified x = log_G(Q) mod n  +  Cold Cost Ratio S / S_rho\nPhase 1 raises non-collinear Xedni solves beyond p=31 to p=67..509+\nPhase 2 target: escape fixed-rank S <= 8 fresh-mask ceiling", fillcolor="#fef3c7", color="#d97706"];
+    out [label="Verified x = log_G(Q) mod n  +  Cold Cost Ratio S / S_rho\nToy solves reach p=67..1021; full-work ratio remains above rho\nIncidence rank does not certify point independence", fillcolor="#fef3c7", color="#d97706"];
 
     pool -> frame [label="W candidates"];
     frame -> kern [label="smooth low-height C/Q\n+ chord origin O"];
     lean -> kern [label="certifies completeness"];
     kern -> out [label="exact Q cert +\nsource [x]G == Q"];
-    lean -> out [label="explains S/S_rho slope\nfor fixed rank r <= 9"];
+    lean -> out [label="bounds fresh-mask candidate hits\nunder stated hypotheses"];
 }

@@ -114,6 +114,28 @@ pub trait IndexCalculusCurve: JacobianGroup {
         bound: usize,
         rng: &mut impl RngCore,
     ) -> Result<Vec<Place<Self::Elem>>, HgError>;
+    /// [`enumerate_places`](Self::enumerate_places) with an explicit cap on
+    /// the enumeration cost `Σ q^d` instead of [`DEFAULT_MAX_ENUMERATION`].
+    /// `enumerate_places` is this with the default cap on the models that
+    /// override it ([`HyperellipticCurve`], [`SuperellipticCurve`]). The
+    /// default body serves a model that has not been given the cap: a cap
+    /// at or below the default is checked here and the model's own
+    /// enumeration runs; a cost above the default is refused with a clear
+    /// error rather than silently capped at the old limit.
+    fn enumerate_places_capped(
+        &self,
+        bound: usize,
+        max_enumeration: f64,
+        rng: &mut impl RngCore,
+    ) -> Result<Vec<Place<Self::Elem>>, HgError> {
+        check_enumeration_cap(self.field(), bound, max_enumeration)?;
+        check_enumeration_cap(self.field(), bound, DEFAULT_MAX_ENUMERATION).map_err(|_| {
+            HgError::Unsupported(
+                "enumeration above the default cap is not implemented for this curve model",
+            )
+        })?;
+        self.enumerate_places(bound, rng)
+    }
     /// Decompose a canonical element over the places of degree `≤ bound`,
     /// or `None` when some prime in its support has degree `> bound` (or
     /// residue degree above one for the superelliptic model).
@@ -125,16 +147,37 @@ pub trait IndexCalculusCurve: JacobianGroup {
     ) -> Option<Vec<(PlaceKey, u32)>>;
 }
 
-/// Guard on the enumeration cost `Σ_d p^d` of the factor base.
-const MAX_ENUMERATION: f64 = 1.0e8;
+/// Default guard on the enumeration cost `Σ_d q^d` of the factor base
+/// (`q` the field size). Every entry point that takes no explicit cap uses
+/// this value; the `*_capped` variants take their own.
+pub const DEFAULT_MAX_ENUMERATION: f64 = 1.0e8;
 
+/// [`check_enumeration_cap`] with [`DEFAULT_MAX_ENUMERATION`]: the check the
+/// curve models without a cap parameter still call.
 pub(crate) fn check_enumeration(field: &Fp, bound: usize) -> Result<(), HgError> {
+    check_enumeration_cap(field, bound, DEFAULT_MAX_ENUMERATION)
+}
+
+/// Refuse a factor base whose enumeration cost `Σ_{d ≤ bound} q^d` exceeds
+/// `max_enumeration` (`q` the field size). The cap must be a positive
+/// number (`f64::INFINITY` lifts the guard); a NaN or non-positive cap is
+/// refused rather than read as "no limit". The cost equal to the cap passes.
+pub fn check_enumeration_cap(
+    field: &Fp,
+    bound: usize,
+    max_enumeration: f64,
+) -> Result<(), HgError> {
+    if max_enumeration.is_nan() || max_enumeration <= 0.0 {
+        return Err(HgError::Unsupported(
+            "the enumeration cap must be a positive number",
+        ));
+    }
     let p = field.q_f64();
     let mut total = 0f64;
     for d in 1..=bound {
         total += p.powi(d as i32);
     }
-    if total > MAX_ENUMERATION {
+    if total > max_enumeration {
         return Err(HgError::Unsupported(
             "factor-base enumeration p^B too large",
         ));
@@ -219,8 +262,17 @@ impl IndexCalculusCurve for HyperellipticCurve {
         bound: usize,
         rng: &mut impl RngCore,
     ) -> Result<Vec<Place<Divisor>>, HgError> {
+        self.enumerate_places_capped(bound, DEFAULT_MAX_ENUMERATION, rng)
+    }
+
+    fn enumerate_places_capped(
+        &self,
+        bound: usize,
+        max_enumeration: f64,
+        rng: &mut impl RngCore,
+    ) -> Result<Vec<Place<Divisor>>, HgError> {
         let k = &self.field;
-        check_enumeration(k, bound)?;
+        check_enumeration_cap(k, bound, max_enumeration)?;
         let mut out = Vec::new();
         for d in 1..=bound {
             if d == 1 && self.fast_places_applies() {
@@ -310,8 +362,17 @@ impl IndexCalculusCurve for SuperellipticCurve {
         bound: usize,
         rng: &mut impl RngCore,
     ) -> Result<Vec<Place<Ideal>>, HgError> {
+        self.enumerate_places_capped(bound, DEFAULT_MAX_ENUMERATION, rng)
+    }
+
+    fn enumerate_places_capped(
+        &self,
+        bound: usize,
+        max_enumeration: f64,
+        rng: &mut impl RngCore,
+    ) -> Result<Vec<Place<Ideal>>, HgError> {
         let k = &self.field;
-        check_enumeration(k, bound)?;
+        check_enumeration_cap(k, bound, max_enumeration)?;
         let mut out = Vec::new();
         for d in 1..=bound {
             for pi in Poly::all_monic_irreducibles(d, k) {
@@ -395,7 +456,20 @@ pub fn build_factor_base<C: IndexCalculusCurve>(
     bound: usize,
     rng: &mut impl RngCore,
 ) -> Result<FactorBase<C::Elem>, HgError> {
-    let places = curve.enumerate_places(bound, rng)?;
+    build_factor_base_capped(curve, bound, DEFAULT_MAX_ENUMERATION, rng)
+}
+
+/// [`build_factor_base`] with an explicit cap on the enumeration cost
+/// `Σ_{d ≤ bound} q^d` (default [`DEFAULT_MAX_ENUMERATION`], `1e8`). The
+/// enumeration itself is unchanged, so with the default cap the factor base
+/// is identical to [`build_factor_base`]'s.
+pub fn build_factor_base_capped<C: IndexCalculusCurve>(
+    curve: &C,
+    bound: usize,
+    max_enumeration: f64,
+    rng: &mut impl RngCore,
+) -> Result<FactorBase<C::Elem>, HgError> {
+    let places = curve.enumerate_places_capped(bound, max_enumeration, rng)?;
     let mut index = HashMap::with_capacity(places.len());
     for (i, pl) in places.iter().enumerate() {
         index.insert(pl.key.clone(), i);
@@ -1647,6 +1721,15 @@ fn independent_rows(dense: &[Vec<i64>], ncols: usize, order: &[usize]) -> Vec<us
 
 /// The index of the lattice spanned by the relation rows in `Z^{fb_size}`:
 /// gcd of the determinants of `minors` random maximal minors.
+///
+/// This is a **candidate**, not a certified order. With `φ: Z^m → G` the
+/// evaluation map, `K = ker φ` and `L ⊆ K` the lattice of the collected
+/// (verified) relations, `[Z^m : L] = |⟨FB⟩| · [K : L]`: always a multiple
+/// of the order of the subgroup generated by the factor base, equal to it
+/// exactly when the relations span all of `K`, and in general neither `|G|`
+/// nor `#Jac`. The gcd of a few sampled minors is a multiple of `[Z^m : L]`
+/// and can carry a further spurious common factor. See
+/// `docs/highgenus/ORDER_CERTIFICATION_AUDIT.md`.
 pub fn lattice_index(
     relations: &[Relation],
     fb_size: usize,
@@ -1724,7 +1807,10 @@ pub fn lattice_index(
     acc.abs().to_biguint().ok_or(HgError::Exhausted("gcd"))
 }
 
-/// Order report.
+/// Order report. `order` is the **candidate** lattice index of the collected
+/// relations: a multiple of the factor-base subgroup's order, equal to it
+/// only when the collected lattice is complete, and not a certified `#Jac`;
+/// see [`lattice_index`].
 #[derive(Clone, Debug)]
 pub struct OrderReport {
     pub order: BigUint,
@@ -1824,6 +1910,65 @@ pub fn index_calculus_dlp_with_seed_relations<C: IndexCalculusCurve>(
         .to_u64()
         .filter(|&v| v < (1u64 << 63) && is_prime_u64(v))
         .ok_or(HgError::Unsupported("N must be a prime below 2^63"))?;
+    dlp_core(curve, fb, d1, d2, n, seeds, params, |all, fb_size| {
+        let (sol, dim) = solve_log_mod_n(all, fb_size, n64);
+        (sol.map(BigUint::from), dim)
+    })
+}
+
+/// [`index_calculus_dlp`] for a prime `N` of any size `5 ≤ N < 2^256`
+/// ([`solve_log_mod_n_wide`] for the linear algebra, the scalar-multiplication
+/// check unchanged). For `N < 2^63` it returns the same logarithm as
+/// [`index_calculus_dlp`]. Not available with `params.fold_orbit` (the orbit
+/// fold reduces its coefficients modulo a `u64` `N`).
+pub fn index_calculus_dlp_wide<C: IndexCalculusCurve>(
+    curve: &C,
+    fb: &FactorBase<C::Elem>,
+    d1: &C::Elem,
+    d2: &C::Elem,
+    n: &BigUint,
+    params: &IcParams,
+) -> Result<DlpReport, HgError> {
+    index_calculus_dlp_wide_with_seed_relations(curve, fb, d1, d2, n, &[], params)
+}
+
+/// [`index_calculus_dlp_with_seed_relations`] for a prime `5 ≤ N < 2^256`.
+pub fn index_calculus_dlp_wide_with_seed_relations<C: IndexCalculusCurve>(
+    curve: &C,
+    fb: &FactorBase<C::Elem>,
+    d1: &C::Elem,
+    d2: &C::Elem,
+    n: &BigUint,
+    seeds: &[Relation],
+    params: &IcParams,
+) -> Result<DlpReport, HgError> {
+    if !wide_modulus_ok(n) {
+        return Err(HgError::Unsupported("N must be a prime in 5..2^256"));
+    }
+    if params.fold_orbit.is_some() {
+        return Err(HgError::Unsupported(
+            "the orbit fold needs N below 2^60; use the narrow solver",
+        ));
+    }
+    dlp_core(curve, fb, d1, d2, n, seeds, params, |all, fb_size| {
+        solve_log_mod_n_wide(all, fb_size, n)
+    })
+}
+
+/// The DLP loop shared by the narrow and wide entry points: replay the seed
+/// rows in the group, collect relations, call `solve`, and accept a
+/// logarithm only if `k·D₁ = D₂` in the curve group.
+#[allow(clippy::too_many_arguments)]
+fn dlp_core<C: IndexCalculusCurve>(
+    curve: &C,
+    fb: &FactorBase<C::Elem>,
+    d1: &C::Elem,
+    d2: &C::Elem,
+    n: &BigUint,
+    seeds: &[Relation],
+    params: &IcParams,
+    solve: impl Fn(&[Relation], usize) -> (Option<BigUint>, usize),
+) -> Result<DlpReport, HgError> {
     for relation in seeds {
         let mut lhs = curve.identity();
         for &(index, coefficient) in &relation.coeffs {
@@ -1882,13 +2027,12 @@ pub fn index_calculus_dlp_with_seed_relations<C: IndexCalculusCurve>(
                 fb.len()
             );
         }
-        let (sol, dim) = solve_log_mod_n(&all, fb.len(), n64);
+        let (sol, dim) = solve(&all, fb.len());
         let la_ms = t0.elapsed().as_millis();
         if std::env::var_os("HG_VERBOSE").is_some() {
             eprintln!("[ic] solve {la_ms} ms dim {dim} -> {sol:?}");
         }
-        if let Some(x) = sol {
-            let k = BigUint::from(x);
+        if let Some(k) = sol {
             if curve.scalar_mul(&k, d1) == *d2 {
                 return Ok(DlpReport {
                     k,
@@ -2032,6 +2176,40 @@ pub fn solve_log_mod_n(relations: &[Relation], fb_size: usize, n: u64) -> (Optio
         }
     }
     (None, ncols + 1)
+}
+
+/// Whether `n` is a modulus [`solve_log_mod_n_wide`] accepts: a (probable)
+/// prime with `5 ≤ n < 2^256`.
+pub fn wide_modulus_ok(n: &BigUint) -> bool {
+    if n < &BigUint::from(5u32) || n.bits() > 256 {
+        return false;
+    }
+    match n.to_u64() {
+        Some(v) => is_prime_u64(v),
+        None => super::fp::is_probable_prime(n),
+    }
+}
+
+/// [`solve_log_mod_n`] for a prime modulus of any size `5 ≤ n < 2^256`:
+/// the same system `Σ r_P y_P − β x ≡ α (mod n)`, solved by
+/// [`super::sparse::solve_log_sparse`] (structured elimination with a dense
+/// or Wiedemann finish, in `u64`, 128/192-bit or 256-bit Montgomery
+/// arithmetic as `n` requires). Returns `(x, columns + 1)`, `columns` being
+/// the number of factor-base columns that occur; `x` is `None` for a
+/// modulus that is not accepted ([`wide_modulus_ok`]), an underdetermined
+/// system or an inconsistent one. As for the narrow solver the caller must
+/// verify `x` by a scalar multiplication in the group; this only solves.
+pub fn solve_log_mod_n_wide(
+    relations: &[Relation],
+    fb_size: usize,
+    n: &BigUint,
+) -> (Option<BigUint>, usize) {
+    if !wide_modulus_ok(n) {
+        return (None, 0);
+    }
+    let solved = super::sparse::solve_log_sparse(relations, fb_size, n);
+    let dim = solved.stats.columns_in + 1;
+    (solved.x, dim)
 }
 
 /// Largest prime factor of `h` found by trial division and Brent rho,
@@ -2488,6 +2666,229 @@ mod tests {
         let d2 = c.scalar_mul(&kk, &d1);
         let rep = index_calculus_dlp(&c, &fb, &d1, &d2, &n, &params).unwrap();
         assert_eq!(rep.k, kk);
+    }
+
+    /// A random consistent system `Σ c_i y_i − β x ≡ α (mod n)` with planted
+    /// `y` and `x`: returns the relations and `x`.
+    fn synthetic_system(
+        n: &BigUint,
+        cols: usize,
+        rows: usize,
+        seed: u64,
+    ) -> (Vec<Relation>, BigUint) {
+        let mut rng = StdRng::seed_from_u64(seed);
+        let y: Vec<BigUint> = (0..cols).map(|_| random_below(&mut rng, n)).collect();
+        let x = random_below(&mut rng, n);
+        let nn = BigInt::from(n.clone());
+        let mut rels = Vec::new();
+        for _ in 0..rows {
+            let width = 2 + (rng.next_u64() % 3) as usize;
+            let mut coeffs: Vec<(usize, i64)> = Vec::new();
+            while coeffs.len() < width {
+                let col = (rng.next_u64() as usize) % cols;
+                if coeffs.iter().any(|&(i, _)| i == col) {
+                    continue;
+                }
+                let mut c = (rng.next_u64() % 11) as i64 - 5;
+                if c == 0 {
+                    c = 7;
+                }
+                coeffs.push((col, c));
+            }
+            let beta = random_below(&mut rng, n);
+            let mut acc = -(BigInt::from(beta.clone()) * BigInt::from(x.clone()));
+            for &(i, c) in &coeffs {
+                acc += BigInt::from(c) * BigInt::from(y[i].clone());
+            }
+            let alpha = acc.mod_floor(&nn).to_biguint().unwrap();
+            rels.push(Relation {
+                coeffs,
+                alpha,
+                beta,
+            });
+        }
+        (rels, x)
+    }
+
+    /// The wide solver recovers a planted logarithm modulo primes of 65,
+    /// 130, 255 and 256 bits (all beyond the narrow solver's `2^63`).
+    #[test]
+    fn solve_log_mod_n_wide_recovers_the_log_beyond_64_bits() {
+        let two = BigUint::from(2u32);
+        let moduli = [
+            two.pow(64) + 13u32,  // 65 bits
+            two.pow(129) + 17u32, // 130 bits
+            two.pow(255) - 19u32, // 255 bits
+            two.pow(256) - 189u32, // largest prime below 2^256
+        ];
+        for (idx, n) in moduli.iter().enumerate() {
+            assert!(wide_modulus_ok(n), "test modulus {idx} must be prime");
+            assert!(n.to_u64().is_none(), "test modulus {idx} must not fit u64");
+            let (rels, x) = synthetic_system(n, 10, 40, 100 + idx as u64);
+            let (sol, dim) = solve_log_mod_n_wide(&rels, 10, n);
+            assert_eq!(sol, Some(x), "modulus {idx} ({} bits)", n.bits());
+            assert!(dim >= 1 && dim <= 11, "dim {dim}");
+        }
+    }
+
+    /// Below `2^63` the wide and narrow solvers return the same logarithm
+    /// (this fails if either one's convention for `α`, `β` or signs drifts).
+    #[test]
+    fn wide_and_narrow_solvers_agree_below_2p63() {
+        let primes: [u64; 5] = [101, 1_000_003, 4_294_967_311, (1u64 << 61) - 1, (1u64 << 63) - 25];
+        for (idx, &n64) in primes.iter().enumerate() {
+            let n = BigUint::from(n64);
+            let (rels, x) = synthetic_system(&n, 10, 40, 7 + idx as u64);
+            let (narrow, _) = solve_log_mod_n(&rels, 10, n64);
+            let (wide, _) = solve_log_mod_n_wide(&rels, 10, &n);
+            assert_eq!(narrow.map(BigUint::from), wide, "N = {n64}");
+            assert_eq!(wide, Some(x), "N = {n64}");
+        }
+    }
+
+    /// Moduli outside `5 ≤ N < 2^256`, composites and an inconsistent system
+    /// are refused by the wide solver instead of giving a wrong logarithm.
+    #[test]
+    fn wide_solver_refuses_bad_moduli_and_inconsistent_systems() {
+        let two = BigUint::from(2u32);
+        let (rels, _) = synthetic_system(&BigUint::from(101u32), 4, 12, 1);
+        for bad in [
+            BigUint::from(0u32),
+            BigUint::from(2u32),
+            BigUint::from(3u32),
+            BigUint::from(4u32),
+            BigUint::from(100u32),
+            two.pow(130) + 1u32, // divisible by 5
+            two.pow(256),        // 257 bits
+            two.pow(256) + 297u32,
+        ] {
+            assert!(!wide_modulus_ok(&bad), "{bad}");
+            assert_eq!(solve_log_mod_n_wide(&rels, 4, &bad), (None, 0), "{bad}");
+        }
+        assert!(wide_modulus_ok(&BigUint::from(5u32)));
+        assert!(wide_modulus_ok(&(two.pow(255) - 19u32)));
+        // Same system, one right-hand side shifted: x is not determined.
+        let n = two.pow(129) + 17u32;
+        let (mut rels, _) = synthetic_system(&n, 4, 30, 5);
+        rels[0].alpha = (&rels[0].alpha + 1u32) % &n;
+        let (sol, _) = solve_log_mod_n_wide(&rels, 4, &n);
+        assert_eq!(sol, None, "an inconsistent system must not give a log");
+    }
+
+    /// End to end on the genus-2 toy: the wide DLP entry point finds the
+    /// same logarithm as the narrow one, and refuses a modulus outside its range.
+    #[test]
+    fn index_calculus_dlp_wide_agrees_with_narrow_on_a_genus_two_toy() {
+        let k = Fp::new(23).unwrap();
+        let c = HyperellipticCurve::new(k, Poly::from_coeffs(vec![1, 1, 2, 3, 0, 1], &k)).unwrap();
+        let mut rng = StdRng::seed_from_u64(11);
+        let fb = build_factor_base(&c, 1, &mut rng).unwrap();
+        let params = IcParams {
+            extra_relations: 12,
+            seed: 3,
+            ..Default::default()
+        };
+        let rep = index_calculus_group_order(&c, &fb, &params).unwrap();
+        let (n, cof) = largest_prime_factor(&rep.order, 1_000_000).unwrap();
+        let mut d1 = c.identity();
+        while c.is_identity(&d1) {
+            d1 = c.scalar_mul(&cof, &c.random_element(2, &mut rng));
+        }
+        let kk = BigUint::from(1234567u32) % &n;
+        let d2 = c.scalar_mul(&kk, &d1);
+        let narrow = index_calculus_dlp(&c, &fb, &d1, &d2, &n, &params).unwrap();
+        let wide = index_calculus_dlp_wide(&c, &fb, &d1, &d2, &n, &params).unwrap();
+        assert_eq!(narrow.k, kk);
+        assert_eq!(wide.k, kk);
+        // Same collection stream, same relations.
+        assert_eq!(wide.relations, narrow.relations);
+        // Out-of-range moduli: the narrow API still refuses 2^63 and above,
+        // the wide one refuses what is not a prime in 5..2^256.
+        let big = BigUint::from(2u32).pow(129) + 17u32;
+        assert!(index_calculus_dlp(&c, &fb, &d1, &d2, &big, &params).is_err());
+        let composite = &n * 2u32;
+        assert!(index_calculus_dlp_wide(&c, &fb, &d1, &d2, &composite, &params).is_err());
+        assert!(
+            index_calculus_dlp_wide(&c, &fb, &d1, &d2, &BigUint::from(3u32), &params).is_err()
+        );
+    }
+
+    /// The enumeration cap: the default refuses just above `1e8`, an explicit
+    /// higher cap accepts the same field and bound, the boundary is
+    /// inclusive, and a NaN or non-positive cap is refused.
+    #[test]
+    fn enumeration_cap_default_refuses_above_1e8_and_a_higher_cap_accepts() {
+        // 9973 + 9973² = 99 470 702 < 1e8; 10007 + 10007² = 100 150 056 > 1e8.
+        let below = Fp::new(9973).unwrap();
+        let above = Fp::new(10007).unwrap();
+        assert_eq!(DEFAULT_MAX_ENUMERATION, 1.0e8);
+        assert!(check_enumeration(&below, 2).is_ok());
+        assert!(matches!(
+            check_enumeration(&above, 2),
+            Err(HgError::Unsupported(_))
+        ));
+        assert!(check_enumeration_cap(&above, 2, DEFAULT_MAX_ENUMERATION).is_err());
+        assert!(check_enumeration_cap(&above, 2, 1.0e9).is_ok());
+        assert!(check_enumeration_cap(&above, 2, f64::INFINITY).is_ok());
+        // A lower cap also works.
+        assert!(check_enumeration_cap(&below, 2, 5.0e7).is_err());
+        // Inclusive boundary: 31 + 31² = 992.
+        let f31 = Fp::new(31).unwrap();
+        assert!(check_enumeration_cap(&f31, 2, 991.0).is_err());
+        assert!(check_enumeration_cap(&f31, 2, 992.0).is_ok());
+        for bad in [f64::NAN, 0.0, -1.0] {
+            assert!(check_enumeration_cap(&f31, 1, bad).is_err(), "{bad}");
+        }
+    }
+
+    /// `build_factor_base` (and so every old caller) keeps the `1e8` cap and
+    /// the same factor base; `build_factor_base_capped` with the default is
+    /// identical, a lower cap refuses before enumerating, and a cap raised
+    /// above the default is honoured by the hyperelliptic and superelliptic
+    /// models while the trait default refuses a model without the override.
+    #[test]
+    fn build_factor_base_capped_keeps_the_old_paths_and_threads_the_cap() {
+        let k = Fp::new(31).unwrap();
+        let c = HyperellipticCurve::new(k, Poly::from_coeffs(vec![1, 1, 2, 3, 0, 1], &k)).unwrap();
+        let old = build_factor_base(&c, 2, &mut StdRng::seed_from_u64(0)).unwrap();
+        let same = build_factor_base_capped(
+            &c,
+            2,
+            DEFAULT_MAX_ENUMERATION,
+            &mut StdRng::seed_from_u64(0),
+        )
+        .unwrap();
+        assert!(old.len() > 31, "degree-2 places enumerated");
+        assert_eq!(old.len(), same.len());
+        assert_eq!(crate::highgenus::relfile::fb_digest(&old), crate::highgenus::relfile::fb_digest(&same));
+        // Cap 991 < 992 = 31 + 31²: refused before any enumeration; 992 passes.
+        assert!(build_factor_base_capped(&c, 2, 991.0, &mut StdRng::seed_from_u64(0)).is_err());
+        let exact = build_factor_base_capped(&c, 2, 992.0, &mut StdRng::seed_from_u64(0)).unwrap();
+        assert_eq!(exact.len(), old.len());
+        // A prime too large for the default: refused by the old entry points
+        // (p = 10007, bound 2 would enumerate 1e8 polynomials) without
+        // enumerating; the capped one refuses it as well when the cap is the default.
+        let kb = Fp::new(10007).unwrap();
+        let cb = HyperellipticCurve::new(kb, Poly::from_coeffs(vec![1, 1, 2, 3, 0, 1], &kb)).unwrap();
+        let mut rng = StdRng::seed_from_u64(0);
+        assert!(build_factor_base(&cb, 2, &mut rng).is_err());
+        assert!(build_factor_base_capped(&cb, 2, DEFAULT_MAX_ENUMERATION, &mut rng).is_err());
+        assert!(cb.enumerate_places(2, &mut rng).is_err());
+        // The trait default (a model with no override: the C_{3,4} curve)
+        // checks a lower cap itself and refuses a cost above the default
+        // rather than ignoring the raised cap.
+        let c34 = crate::highgenus::c34::C34Curve::random(kb, &mut StdRng::seed_from_u64(1)).unwrap();
+        let e = c34
+            .enumerate_places_capped(2, 1.0e9, &mut StdRng::seed_from_u64(0))
+            .unwrap_err();
+        assert!(
+            matches!(e, HgError::Unsupported(m) if m.contains("not implemented")),
+            "{e:?}"
+        );
+        assert!(c34
+            .enumerate_places_capped(2, 5.0e7, &mut StdRng::seed_from_u64(0))
+            .is_err());
+        assert!(c34.enumerate_places(2, &mut StdRng::seed_from_u64(0)).is_err());
     }
 
     /// Remap a relation set to its used columns, so the iterative Wiedemann

@@ -110,6 +110,7 @@ use rand::{Rng, SeedableRng};
 use serde::Serialize;
 
 use crate::binary_ecc::{BinaryCurve, BinaryPoint, IrreduciblePoly};
+use crate::cryptanalysis::ic_framework::linalg::matrix_by_name;
 use crate::cryptanalysis::koblitz_fast::{FastCurve, FastPoint, FrobeniusCanon};
 use crate::cryptanalysis::koblitz_index_calculus::{
     all_factors_of_x_n_minus_1, available_subspace_dimensions,
@@ -826,6 +827,9 @@ pub struct IncrementalGauss {
     rhs: Vec<u64>,
     pivot_of_row: Vec<usize>,
     row_of_pivot: Vec<Option<usize>>,
+    /// Reusable scratch for the new pivot's non-zero column list, so a
+    /// row insertion does not allocate a fresh `Vec` per call.
+    nnz_scratch: Vec<usize>,
     /// Multiply-subtracts performed on matrix entries.
     pub row_ops: u64,
     pub dependent: u64,
@@ -842,6 +846,7 @@ impl IncrementalGauss {
             rhs: Vec::new(),
             pivot_of_row: Vec::new(),
             row_of_pivot: vec![None; cols],
+            nnz_scratch: Vec::new(),
             row_ops: 0,
             dependent: 0,
             inconsistent: 0,
@@ -917,18 +922,25 @@ impl IncrementalGauss {
             self.inconsistent += 1;
             return RowStatus::Inconsistent;
         };
-        // Normalise.
+        // Normalise.  Increment 12: collect the new pivot's non-zero
+        // columns inside this scan — the separate filter pass over the
+        // row is redundant — into a scratch vector reused across calls
+        // (taken out so the elimination loop can borrow `self.rows`/
+        // `self.rhs` mutably without aliasing; restored before
+        // returning, so a row insertion neither allocates nor rescans).
         let inv = invmod(row[pc], m).expect("prime modulus");
-        for v in row.iter_mut() {
+        self.nnz_scratch.clear();
+        let mut nnz = std::mem::take(&mut self.nnz_scratch);
+        for (j, v) in row.iter_mut().enumerate() {
             if *v != 0 {
                 *v = multiply(*v, inv);
                 self.row_ops += 1;
+                nnz.push(j);
             }
         }
         rhs = multiply(rhs, inv);
         self.row_ops += 1;
         // Eliminate the new pivot column from every existing row.
-        let nnz: Vec<usize> = (0..self.cols).filter(|&j| row[j] != 0).collect();
         for i in 0..self.rows.len() {
             let f = self.rows[i][pc];
             if f == 0 {
@@ -942,6 +954,7 @@ impl IncrementalGauss {
             self.rhs[i] = submod(self.rhs[i], multiply(f, rhs), m);
             self.row_ops += 1;
         }
+        self.nnz_scratch = nnz;
         self.row_of_pivot[pc] = Some(self.rows.len());
         self.pivot_of_row.push(pc);
         self.rows.push(row);
@@ -3149,6 +3162,37 @@ impl BinaryInstance {
         }
     }
 
+    /// Increment 18: [`Self::points_with_x`] for a whole batch of
+    /// abscissae with the inversions batched — one field inversion for
+    /// the batch (Montgomery's trick) instead of one chain inversion
+    /// per abscissa.  Identical points: the batched inverse is the same
+    /// field inverse, and `x == 0` takes the same inversion-free
+    /// branch as [`Self::points_with_x`] (the batch leaves it zero).
+    pub fn points_with_x_batch(&self, xs: &[u64]) -> Vec<Vec<FastPoint>> {
+        let f = &self.fast.field;
+        let mut invs = xs.to_vec();
+        f.batch_inv(&mut invs, &mut Vec::new());
+        xs.iter()
+            .zip(&invs)
+            .map(|(&x, &inv)| {
+                if x == 0 {
+                    let y = f.sqr_k(self.b, self.n - 1);
+                    vec![FastPoint::affine(0, y)]
+                } else {
+                    let c = x ^ self.a ^ f.mul(self.b, f.sqr(inv));
+                    match self.artin_schreier.solve(c) {
+                        Some(u) => {
+                            let y = f.mul(x, u);
+                            let p = FastPoint::affine(x, y);
+                            vec![p, self.fast.neg(p)]
+                        }
+                        None => Vec::new(),
+                    }
+                }
+            })
+            .collect()
+    }
+
     pub fn describe(&self) -> serde_json::Value {
         serde_json::json!({
             "name": self.name,
@@ -3583,15 +3627,24 @@ pub fn binary_affine_subspace_factor_base(
     });
     let mut solves = 0u64;
     let first = if offset == 0 { 1 } else { 0 };
-    for idx in first..(1u64 << l) {
-        let mut x = offset;
-        for (j, &e) in basis.iter().enumerate() {
-            if (idx >> j) & 1 == 1 {
-                x ^= e;
+    // Increment 18: batch the inversions — the subspace abscissae are
+    // known ahead, so `points_with_x_batch` (one field inversion for
+    // the whole batch) replaces the per-abscissa chain inversions of
+    // `points_with_x`.  Identical points.
+    let xs: Vec<u64> = (first..(1u64 << l))
+        .map(|idx| {
+            let mut x = offset;
+            for (j, &e) in basis.iter().enumerate() {
+                if (idx >> j) & 1 == 1 {
+                    x ^= e;
+                }
             }
-        }
+            x
+        })
+        .collect();
+    let all_pts = inst.points_with_x_batch(&xs);
+    for (&x, pts) in xs.iter().zip(all_pts) {
         solves += 1;
-        let pts = inst.points_with_x(x);
         if pts.is_empty() {
             continue;
         }
@@ -5060,6 +5113,23 @@ pub struct PipelineOutcome {
 pub trait RelationSolver {
     /// Add a relation row over `Z/rZ` with right-hand side `rhs`.
     fn add_row(&mut self, row: Vec<u64>, rhs: u64) -> RowStatus;
+    /// Add a relation given as its non-zero `(column, value)` entries,
+    /// in increasing column order, with distinct columns and values
+    /// already reduced mod `r`.  The index-calculus relation phase
+    /// produces rows with a couple of non-zeros over thousands of
+    /// columns; a solver that stores sparsely takes the entries
+    /// directly and skips the dense conversion scan.  The default
+    /// materialises the dense row, so a dense solver loses nothing
+    /// but gains nothing either.
+    fn add_row_sparse(&mut self, entries: &[(usize, u64)], rhs: u64) -> RowStatus {
+        let mut row = vec![0u64; self.columns()];
+        for &(c, v) in entries {
+            row[c] = v;
+        }
+        self.add_row(row, rhs)
+    }
+    /// The width of the relation rows this solver accepts.
+    fn columns(&self) -> usize;
     /// The value of column `col`, once the matrix determines it.
     fn pinned(&self, col: usize) -> Option<u64>;
     fn rank(&self) -> usize;
@@ -5073,6 +5143,9 @@ pub trait RelationSolver {
 impl RelationSolver for IncrementalGauss {
     fn add_row(&mut self, row: Vec<u64>, rhs: u64) -> RowStatus {
         IncrementalGauss::add_row(self, row, rhs)
+    }
+    fn columns(&self) -> usize {
+        self.cols
     }
     fn pinned(&self, col: usize) -> Option<u64> {
         IncrementalGauss::pinned(self, col)
@@ -5233,12 +5306,13 @@ fn draw_pool_offset<G: CountedGroup>(
 
 /// A key for the column part of a row: the same for two relations with
 /// the same summand columns and coefficients, whatever their target.
-fn column_part_key(row: &[u64]) -> u64 {
+/// The non-zero `(column, value)` entries of a relation row, in
+/// increasing column order, hashed the way the dense column scan used
+/// to hash them: the same mix sequence, without materialising the row.
+fn column_part_key_sparse(entries: &[(usize, u64)]) -> u64 {
     let mut acc = 0x9E37_79B9_7F4A_7C15u64;
-    for (c, &v) in row.iter().enumerate() {
-        if v != 0 {
-            acc = mix(acc ^ mix((c as u64) << 32 ^ v));
-        }
+    for &(c, v) in entries {
+        acc = mix(acc ^ mix((c as u64) << 32 ^ v));
     }
     acc
 }
@@ -5542,30 +5616,39 @@ pub fn collect_and_solve_with<G: CountedGroup, L: RelationSolver + ?Sized>(
         };
         found += 1;
         let la_start = Instant::now();
-        let mut row = vec![0u64; cols];
+        // The relation's non-zero entries, merged per column. A sum of
+        // two points of one signed orbit is a single-column row, and two
+        // of those on one column pin the logarithm by themselves. The
+        // solver's sparse path takes the entries directly, skipping the
+        // dense conversion scan over the untouched columns.
+        let mut entries: Vec<(usize, u64)> = Vec::with_capacity(summands.len() + 1);
         for &i in &summands {
             let c = fb.col_of[i];
-            row[c] = addmod(row[c], fb.coef_of[i], r);
+            match entries.iter_mut().find(|e| e.0 == c) {
+                Some((_, ev)) => *ev = addmod(*ev, fb.coef_of[i], r),
+                None => entries.push((c, fb.coef_of[i])),
+            }
         }
-        // How many columns the row touches: with orbit columns a sum of
-        // two points of one signed orbit is a single-column row, and two
-        // of those on one column pin the logarithm by themselves.
-        let support = row[..d_col].iter().filter(|&&c| c != 0).count();
+        entries.sort_unstable_by_key(|&(c, _)| c);
+        // A column whose summands cancel is a zero entry: drop it, the
+        // dense form never held it.
+        entries.retain(|&(_, v)| v != 0);
+        let support = entries.len();
         match support {
             1 => single_column_rows += 1,
             2 => two_column_rows += 1,
             _ => {}
         }
         let repeated = column_parts
-            .insert(column_part_key(&row[..d_col]), ())
+            .insert(column_part_key_sparse(&entries), ())
             .is_some();
         if repeated {
             repeated_column_rows += 1;
         }
         // h·a + h·b·d = Σ coef·x  ⇒  Σ coef·x − h·b·d = h·a
-        row[d_col] = submod(0, mulmod(h_mod, b, r), r);
+        entries.push((d_col, submod(0, mulmod(h_mod, b, r), r)));
         let rhs = mulmod(h_mod, a, r);
-        match matrix.add_row(row, rhs) {
+        match matrix.add_row_sparse(&entries, rhs) {
             RowStatus::Inconsistent => {
                 la_ns += la_start.elapsed().as_nanos() as u64;
                 la.count("inconsistent", 1);
@@ -6094,16 +6177,23 @@ impl<'c, E: Copy + PartialEq, L: RelationSolver + ?Sized> Commit<'c, E, L> {
         };
         self.found += 1;
         let la_start = Instant::now();
-        let mut row = vec![0u64; self.cols];
+        // The relation's non-zero entries, merged per column — see the
+        // matching site in `collect_and_solve_with` for the rationale.
+        let mut entries: Vec<(usize, u64)> = Vec::with_capacity(summands.len() + 1);
         for &i in &summands {
             let c = self.fb.col_of[i];
-            row[c] = addmod(row[c], self.fb.coef_of[i], r);
+            match entries.iter_mut().find(|e| e.0 == c) {
+                Some((_, ev)) => *ev = addmod(*ev, self.fb.coef_of[i], r),
+                None => entries.push((c, self.fb.coef_of[i])),
+            }
         }
+        entries.sort_unstable_by_key(|&(c, _)| c);
+        entries.retain(|&(_, v)| v != 0);
         // How many columns the row touches: with orbit columns a sum of
         // two points of one signed orbit is a single-column row, and two
         // of those on one column pin the logarithm by themselves.
         let d_col = self.d_col;
-        let support = row[..d_col].iter().filter(|&&c| c != 0).count();
+        let support = entries.len();
         match support {
             1 => self.single_column_rows += 1,
             2 => self.two_column_rows += 1,
@@ -6111,15 +6201,15 @@ impl<'c, E: Copy + PartialEq, L: RelationSolver + ?Sized> Commit<'c, E, L> {
         }
         let repeated = self
             .column_parts
-            .insert(column_part_key(&row[..d_col]), ())
+            .insert(column_part_key_sparse(&entries), ())
             .is_some();
         if repeated {
             self.repeated_column_rows += 1;
         }
         // h·a + h·b·d = Σ coef·x  ⇒  Σ coef·x − h·b·d = h·a
-        row[d_col] = submod(0, mulmod(self.h_mod, t.b, r), r);
+        entries.push((d_col, submod(0, mulmod(self.h_mod, t.b, r), r)));
         let rhs = mulmod(self.h_mod, t.a, r);
-        match self.matrix.add_row(row, rhs) {
+        match self.matrix.add_row_sparse(&entries, rhs) {
             RowStatus::Inconsistent => {
                 self.la_ns += la_start.elapsed().as_nanos() as u64;
                 self.la.count("inconsistent", 1);
@@ -6468,7 +6558,16 @@ where
 pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Calibration) {
     let mut ops = GroupOps::default();
     let n = points.len();
-    let samples = 200_000u64;
+    // Increment 7: ~20k samples is a few-ms measurement, far below the
+    // run-to-run ratio drift the pinning exists to absorb; 200k made the
+    // calibration ~49% of a scaled run (200k g.add inversions dominate).
+    // Increment 15: 20k -> 10k.  ns_per_add is the one calibration value
+    // S depends on (every native conversion divides by it), so the cut is
+    // gated on measured S-stability: 10 runs at 10k samples must keep S
+    // at the 20k value (see OPTIMIZATION_STATUS.md increment 15).  The
+    // mean's noise grows by sqrt(2); the per-run drift the pinning
+    // absorbs is a frequency/cache bias, not sample variance.
+    let samples = 10_000u64;
     let mut acc = points[0];
     let start = Instant::now();
     for i in 0..samples {
@@ -6479,15 +6578,24 @@ pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Ca
     }
     calib.ns_per_add = start.elapsed().as_nanos() as f64 / samples as f64;
     std::hint::black_box(acc);
+    // Increment 14: the doubling loop is a 20k-sample chain of one
+    // inversion each — ~6% of a scaled run — but nothing consumes
+    // `ns_per_double`: `GroupOps::gae()` counts doubles one-for-one, no
+    // conversion divides by it, and the report does not carry it (only
+    // `pin()` may rebind it, and only a table row would).  A 256-sample
+    // chain keeps the struct a real measurement at ~1/80th the cost;
+    // `ns_per_add` stays at the full sample count because every native
+    // conversion — and therefore S — divides by it.
+    let double_samples = 256u64;
     let mut acc = points[1];
     let start = Instant::now();
-    for i in 0..samples {
+    for i in 0..double_samples {
         acc = g.double(&mut ops, acc);
         if g.is_identity(&acc) {
             acc = points[(i as usize + 5) % n];
         }
     }
-    calib.ns_per_double = start.elapsed().as_nanos() as f64 / samples as f64;
+    calib.ns_per_double = start.elapsed().as_nanos() as f64 / double_samples as f64;
     std::hint::black_box(acc);
 }
 
@@ -6497,7 +6605,13 @@ pub fn calibrate_row_ops(modulus: u64, calib: &mut Calibration) {
     let cols = 2048usize;
     let pivot: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
     let mut row: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
-    let reps = 500u64;
+    // Increment 7: few-ms measurement (see calibrate_group).
+    // Increment 19: 50 -> 20.  ns_per_row_ops prices the row_ops
+    // counter — and therefore S — through the native conversion, so
+    // the cut is gated on measured S-stability exactly as increment 15
+    // gated the add loop: 10 consecutive runs must keep S at the 50-rep
+    // value (see OPTIMIZATION_STATUS.md increment 19).
+    let reps = 20u64;
     let start = Instant::now();
     for k in 0..reps {
         let f = (k + 3) % modulus;
@@ -6515,7 +6629,7 @@ pub fn calibrate_word_xor() -> f64 {
     let words = 4096usize;
     let mut a: Vec<u64> = (0..words as u64).map(mix).collect();
     let b: Vec<u64> = (0..words as u64).map(|i| mix(i + 77)).collect();
-    let reps = 2000u64;
+    let reps = 200u64; // increment 7: few-ms measurement (see calibrate_group)
     let start = Instant::now();
     for k in 0..reps {
         let shift = (k % 7) as usize;
@@ -6678,6 +6792,13 @@ fn assemble_variant(
 #[derive(Clone, Debug, Serialize)]
 pub struct BoundaryConfig {
     pub seed: u64,
+    /// The relation-matrix solver for every binary variant, by registry
+    /// name (`ic_framework::linalg::matrix_by_name`). Empty or
+    /// `incremental-gauss` keeps the ledger-canonical direct path; any
+    /// other registered name (e.g. `structured-gauss`, increment 15's
+    /// `run` default) routes the shared loop through the boxed solver.
+    /// Validated at the CLI before the ladder starts.
+    pub linalg: String,
     /// Repeats per instance (fresh target each; rho and every variant
     /// see the same target within a repeat).
     pub repeats: usize,
@@ -6728,6 +6849,7 @@ impl Default for BoundaryConfig {
     fn default() -> Self {
         Self {
             seed: 0x1C_B0_0B_DA_7A,
+            linalg: String::new(),
             repeats: 3,
             rho_repeats: 8,
             prime_bits: vec![10, 12, 14, 16, 18, 20, 22, 24],
@@ -7159,19 +7281,43 @@ fn run_binary_variant(
     let g = BinaryGroup(&inst.fast);
     let space = inst.group_order as f64;
     let budget = trial_budget(cfg, fb, oracle.summands(), space);
-    let outcome = collect_and_solve(
-        &g,
-        inst.generator,
-        target,
-        inst.r,
-        inst.cofactor,
-        fb,
-        seed,
-        budget,
-        targets,
-        cfg.restart_pool(),
-        |ops, ctr, point| decompose_binary(inst, fb, oracle, ops, ctr, point),
-    );
+    let outcome = if cfg.linalg.is_empty() || cfg.linalg == "incremental-gauss" {
+        collect_and_solve(
+            &g,
+            inst.generator,
+            target,
+            inst.r,
+            inst.cofactor,
+            fb,
+            seed,
+            budget,
+            targets,
+            cfg.restart_pool(),
+            |ops, ctr, point| decompose_binary(inst, fb, oracle, ops, ctr, point),
+        )
+    } else {
+        // Any other registered solver (validated at the CLI) runs the
+        // same shared loop through the boxed matrix; increment 15 made
+        // `structured-gauss` the `run` default, and the boundary ledger
+        // can price it the same way.
+        let mut matrix: Box<dyn RelationSolver> =
+            matrix_by_name(&cfg.linalg, fb.columns + 1, inst.r)
+                .unwrap_or_else(|e| panic!("boundary config: {e}"));
+        collect_and_solve_with(
+            &g,
+            inst.generator,
+            target,
+            inst.r,
+            inst.cofactor,
+            fb,
+            seed,
+            budget,
+            targets,
+            cfg.restart_pool(),
+            matrix.as_mut(),
+            |ops, ctr, point| decompose_binary(inst, fb, oracle, ops, ctr, point),
+        )
+    };
     let mut v = assemble_variant(
         name,
         oracle.name(),
@@ -7235,7 +7381,7 @@ fn calibrate_binary(inst: &BinaryInstance, calib: &mut Calibration) {
         .collect();
     calibrate_group(&g, &pts, calib);
     calibrate_row_ops(inst.r, calib);
-    let samples = 200_000u64;
+    let samples = 20_000u64; // increment 7: few-ms measurement (see calibrate_group)
     let cs: Vec<u64> = (0..1024).map(|_| rng.gen::<u64>() & inst.gf.mask).collect();
     let start = Instant::now();
     let mut acc = 0u64;
@@ -8900,6 +9046,45 @@ mod tests {
                 .map(|x| points_with_x(&curve, &gf.to_element(x)).len() as u64)
                 .sum::<u64>();
         assert_eq!(binary_point_count(&gf, &ash, a, b), brute);
+    }
+
+    #[test]
+    fn points_with_x_batch_matches_the_per_abscissa_method() {
+        // A Koblitz instance: cheap to construct (known order).
+        let inst = koblitz_instance(1, 19).unwrap();
+        let mut rng = StdRng::seed_from_u64(0xB1A7);
+        let mut xs = vec![0u64];
+        for _ in 0..300 {
+            xs.push(rng.gen::<u64>() & inst.gf.mask);
+        }
+        // The batch covers x = 0 (the inversion-free branch), solvable
+        // abscissae and trace-one (no-solution) ones.
+        let want: Vec<Vec<FastPoint>> =
+            xs.iter().map(|&x| inst.points_with_x(x)).collect();
+        let got = inst.points_with_x_batch(&xs);
+        assert_eq!(got, want, "batched points differ from per-abscissa");
+        // And the factor-base builder built from the batch agrees with
+        // the per-abscissa enumeration it replaced.
+        let basis: Vec<u64> = (0..8).map(|k| 1u64 << k).collect();
+        let fb = binary_affine_subspace_factor_base(&inst, &basis, 0);
+        let mut ref_points: Vec<FastPoint> = Vec::new();
+        let mut ref_abscissae = 0usize;
+        for idx in 1u64..(1u64 << 8) {
+            let mut x = 0u64;
+            for (j, &e) in basis.iter().enumerate() {
+                if (idx >> j) & 1 == 1 {
+                    x ^= e;
+                }
+            }
+            let pts = inst.points_with_x(x);
+            if pts.is_empty() {
+                continue;
+            }
+            ref_abscissae += 1;
+            ref_points.extend(pts);
+        }
+        assert_eq!(fb.points, ref_points);
+        assert_eq!(fb.abscissae, ref_abscissae);
     }
 
     #[test]

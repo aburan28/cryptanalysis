@@ -48,8 +48,8 @@ bridges.
 
 ## Charged end-to-end boundary
 
-There are at most `Theta(B^4)` distinct-abscissa four-words, while a
-genus-two Jacobian has `Theta(p^2)` classes.  Under the frozen mixing
+There are at most `O(B^4)` distinct-abscissa four-words, while a
+genus-two Jacobian has `Theta(p^2)` classes. Under the frozen mixing
 reference, a fixed target therefore has mean relation count
 
 `lambda = Theta(B^4/p^2)`.
@@ -62,6 +62,29 @@ the individual-target requirement. [pcc:unverified]
 
 This capacity calculation is not an unconditional lower bound: a correlated
 target distribution or a different implicit set can evade the mixing model.
+There is, however, an exact bound for a uniform group target. Let `S` be a
+fixed set of `B` rational point classes, chosen independently of a uniform
+`U` in a subgroup `H` of order `r`. Each ordered four-word of `S` has one
+sum, so for any fixed known offset `A`,
+
+`Pr[U in A+S+S+S+S] <= min(1,B^4/r)`.
+
+Requiring four distinct abscissae only reduces the count. More precisely, if
+`m_x` is the number of seed points over abscissa `x`, the bound is
+`min(1,e_4((m_x)_x)/r)`, where `e_4` is the fourth elementary symmetric
+polynomial. It holds with arbitrary correlations among section relations and
+even if all seed logarithms are supplied for free. For `r=p^(2+o(1))`, a
+`p^-o(1)` success probability requires `B>=p^(1/2-o(1))` for this one-step
+explicit-seed method. Repeated independently rerandomized tries multiply
+their success bound by the number of trials. [pcc:unverified]
+
+The finite cascade controls choose targets from the degree-one curve image,
+which has only `Theta(p)` points. The uniform-subgroup bound does not apply to
+that conditional distribution; those observed bridges remain exactly as
+reported. Nor does the bound cover a seed constructed after seeing `U`, an
+implicit set with more than `B` represented points, or a recursive descent
+with new atoms. These are separate constructive obligations. [pcc:unverified]
+
 The exact advance is narrower and constructive.  The missing operator from
 the bootstrap ledger now exists for an explicit small seed, including its
 exceptional fibers.  What remains is harder: represent a sufficiently large
