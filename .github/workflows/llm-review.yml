@@ -22,7 +22,7 @@ permissions:
 jobs:
   review:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 20
     steps:
       # Check out trusted base branch only. The PR patch is fetched as data.
