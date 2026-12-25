@@ -1689,6 +1689,16 @@ polylogarithmic in `p` under the explicit schedule, with
 every panel charged.
 [pcc:unverified]
 
+The same fixed panel family classifies every subset size
+`d<=s<=m` simultaneously: complementing the determinant
+on an `s`-subset gives degree `s-d<=g-1`, and the total
+number of subsets across these fixed `g` layers is still
+`p^(g+o(1))`. At size `d` the determinant is already a
+single nonzero monomial for a full-rank subset. This makes
+the panels compatible with the rank-drop ladder below, but
+does not reduce its number of false survivors.
+[pcc:unverified]
+
 The low-degree complement also gives a **deterministic
 prime-field panel family**. For every `J subset [K]` with
 `|J|<=g-1`, use the sign panel that is `-1` at indices in
@@ -2080,6 +2090,41 @@ a unique full witness, at most `binom(m,d)=p^o(1)` dependent
 seeds can be good, so a uniform dependent-seed draw has
 success probability at most `p^(-(g-1)+o(1))` on that
 instance. [pcc:unverified]
+
+The same second-moment argument covers the entire **proper
+rank-drop ladder**. For each fixed `0<=a<=g-2`, let
+`s_a=d+a=m-(g-1-a)` and let `Z_a` count dependent
+`s_a`-subsets entirely outside the planted witness. Their
+residual line bundles have degree `g-1-a`, so put
+
+`b_a=binom(M,s_a)=p^(g+o(1))`,
+`theta_a=#W_(g-1-a)(F_p)/N=p^(-(a+1)+o(1))`.
+
+Pointwise mixing gives
+`E[Z_a | S,P_S]=b_a*theta_a*(1+O_g(1/p))
+ =p^(g-1-a+o(1))`.
+For pairs with at least `2g+2` indices unique to each,
+the joint probability is
+`theta_a^2*(1+O_g(1/p))`; all closer pairs and the
+diagonal contribute at most `b_a*theta_a*p^o(1)` to
+the second moment, by the same overlap count above.
+Since `b_a*theta_a -> infinity`, Chebyshev and a union
+bound over the fixed `g-1` levels give, simultaneously,
+
+`Z_a=(1+o_p(1))*b_a*theta_a
+    =p^(g-1-a+o_p(1)) for 0<=a<=g-2`
+
+on planted instances, and, by the planted-law transfer
+below, likewise after conditioning on a unique
+uniform-target witness. In particular the
+penultimate size `m-1` still has `p^(1+o_p(1))`
+rank-deficient subsets disjoint from the witness. At the
+final size `m`, the corresponding mean is only `Theta(1)`,
+so this concentration argument stops exactly at the
+witness layer. Explicitly processing every survivor of
+any proper rank-drop layer cannot be a `p^o(1)` solver.
+A collective jump to the final layer remains open.
+[pcc:unverified]
 
 Finally, the planted law has density `X_m/E[X_m]` relative
 to the independent-base/uniform-target law, as used in the
