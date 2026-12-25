@@ -993,6 +993,14 @@ local tangent rank at a fixed regular witness with failure
 `p^{-2+o(1)}`. Finding or excluding the roots in `p^{o(1)}` total
 work remains unresolved. [pcc:unverified]
 
+A [frozen directional control](unique_thinning_elimination_limit.md)
+on the `p=31, K=9, m=4` signed panel found the same sole chart point
+with one transversal direction, but its basis had a double root and
+Jacobian rank one. Four directions restored rank two and a reduced
+linear basis. SymPy used 199 and 111 S-pairs respectively, versus
+115 for the full Hasse system; no asymptotic solver follows.
+[pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A

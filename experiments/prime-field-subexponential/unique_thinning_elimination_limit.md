@@ -242,6 +242,33 @@ the larger expanded SymPy input gives no evidence of an elimination
 speedup. It does not bound a circuit-aware solver as parameters grow.
 [pcc:unverified]
 
+The [frozen directional Hasse control](unique_thinning_directional_protocol.md)
+used the same `p=31, K=9, m=4` signed target. A deterministic scan
+found the first transversal direction `(1,1)`. Its four Taylor
+coefficient equations had 155 expanded terms and maximum degree
+nine; their sole regular grid zero was `(6,10)`, but the local
+Jacobian had rank one. SymPy Buchberger returned
+`b-8*c+12, c^2+11*c+7` after 199 S-pairs, with maximum raw
+S-polynomial degree 143 and 184 terms. Over `F_31` the quadratic is
+`(c-10)^2`, so this is one nonreduced geometric point, as the
+one-direction tangent calculation predicts. The
+[single-arm JSON](unique_thinning_directional_single.json) SHA-256
+is `229ecdce39994dae9b4bd4d85a3510441ccaa8c29893dd4865cd0a79463277eb`.
+[pcc:unverified]
+
+The first four transversal directions were `(1,1),(1,3),(1,4),(1,5)`.
+Their sixteen equations had 629 expanded terms and maximum degree
+nine. They retained the same sole chart zero, restored Jacobian rank
+two, and returned the reduced basis `b-6, c-10` after 111 S-pairs;
+the maximum raw S-polynomial had degree 99 and 106 terms. The
+[four-arm JSON](unique_thinning_directional_four.json) SHA-256 is
+`8474f5f23040c3875a70d9b01272921a0fd3c00885764598bd03c6f843520afa`.
+Both arm outputs and stage logs replayed byte-for-byte. The full
+ten-equation Hasse baseline took 115 S-pairs with 350 input terms;
+the four-direction arm has a slightly lower finite S-pair count but
+a larger expanded input. No growing-parameter solver conclusion
+follows. [pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json

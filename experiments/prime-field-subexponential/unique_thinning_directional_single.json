@@ -1,0 +1,53 @@
+{
+  "algorithm_claimed": false,
+  "arm": "single",
+  "directional": {
+    "basis": [
+      "b - 8*c + 12",
+      "c**2 + 11*c + 7"
+    ],
+    "basis_total_terms": 6,
+    "input_equations": 4,
+    "input_max_total_degree": 9,
+    "input_total_terms": 155,
+    "max_raw_s_degree": 143,
+    "max_raw_s_terms": 184,
+    "s_pairs": 199
+  },
+  "directions": [
+    [
+      1,
+      1
+    ]
+  ],
+  "field_zeros": [
+    [
+      6,
+      10
+    ]
+  ],
+  "full_hasse_s_pairs": 115,
+  "jacobian_rank": 1,
+  "length": 4,
+  "panel_sha256": "6698551be8101f2546665d7b99d4ceaf4b0c5194a0554f4bc5ef0a64e13ab78f",
+  "planted_coordinates": [
+    6,
+    10
+  ],
+  "pool_size": 9,
+  "prime": 31,
+  "protocol": "unique_thinning_directional_protocol.md",
+  "slopes": [
+    [
+      17,
+      9,
+      26,
+      11,
+      25,
+      2,
+      28,
+      28,
+      12
+    ]
+  ]
+}
