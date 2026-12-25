@@ -1,3 +1,0 @@
-'GridBoundary.root_pair' depends on axioms: [propext]
-'GridBoundary.exact_shift' depends on axioms: [propext]
-'GridBoundary.commute' depends on axioms: [propext, Quot.sound]
