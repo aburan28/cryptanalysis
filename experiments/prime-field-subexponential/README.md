@@ -976,6 +976,14 @@ conditional input to the order-free end-to-end DLP reduction.
 The root finder, including empty-instance cost, remains missing.
 [pcc:unverified]
 
+A generalized-birthday tree for `N=#J` would need lists of size
+`N^(1/(log_2 m+1))=p^{o(1)}` and nested sum filters that survive
+addition. The unique-thinning base is too small to feed those lists
+directly; replacing the filters with arbitrary coordinate hashes
+leaves at most `H^2/N` final-target coverage for `H` retained entries
+per side. A coordinate-aware additive or controlled-carry filter is
+an open alternative. [pcc:unverified]
+
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
 on the frozen `p=31, K=9, m=4` panel timed out after equation
 construction at 120 seconds, without a basis or S-pair count. A

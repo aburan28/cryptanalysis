@@ -839,6 +839,34 @@ ordinary meet-in-the-middle still has a positive exponent and
 comparable memory. These are costs for the specified algorithms,
 not lower bounds for algebraic AG-code decoding. [pcc:unverified]
 
+A **generalized-birthday filtration** is a separate possible escape,
+but two requirements are missing. For `m=2^a` lists over a group of
+size `N`, the ideal Wagner scale uses about
+`H=N^(1/(a+1))` entries per list and repeatedly keeps pair sums in
+nested additive buckets of index about `H`. If `a` grows like
+`log_2 m`, then `H=p^o(1)` for fixed `g`; a fully filterable
+construction would have the desired subexponential size. The
+specific unique-thinning schedule above supplies only
+`K/m=exp(O(sqrt(log p*loglog p)))` points per color, whereas
+`log H=Theta(log p/log m)` is asymptotically larger. That schedule
+cannot directly feed the ideal tree; increasing the sampled base
+to `mH=p^o(1)` abandons its unique-witness analysis and needs a new
+representation and output-count argument. [pcc:unverified]
+
+Even with larger lists, a fresh arbitrary hash of each pair sum does
+not maintain the previous level's bucket constraint after addition.
+If each of the two final retained lists has at most `H` elements and
+was formed independently of a uniform target, their pair sums cover
+at most `H^2` targets, so final success is at most `H^2/N`, far from
+constant when `a` grows. The usual birthday tree relies on a nested
+additive filtration, not just fast arbitrary hashing. On a cyclic
+prime-order target subgroup there is no nontrivial exact quotient of
+intermediate index below its order. A new coordinate-aware **sum
+filter** with controlled carry or another verifiable closure law,
+plus its full setup and pair-enumeration cost, would be the needed
+oracle. This screens the naive hash replacement; it does not rule
+out a geometric approximate filtration. [pcc:unverified]
+
 An alternative **high-multiplicity oracle** avoids colorings. In the
 oriented point chart with affine coordinates `s in F_p^n`, put
 `P(s)=prod_(i=1)^K ell_i(s)`, and define the Hasse derivative
