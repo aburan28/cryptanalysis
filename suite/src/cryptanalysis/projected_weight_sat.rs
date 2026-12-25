@@ -157,6 +157,109 @@ pub(crate) fn add_product(
     }
 }
 
+/// A recursive binary polynomial product with Karatsuba's three subproducts.
+/// Every nonlinear leaf is one Tseitin AND; all split/combine work is XOR.
+/// The final coefficients are reduced by the same exact field polynomial as
+/// `add_product`. This is an optional encoding, not an arithmetic shortcut.
+fn karatsuba_coefficients(solver: &mut Solver, left: &[u32], right: &[u32]) -> Vec<u32> {
+    debug_assert_eq!(left.len(), right.len());
+    let n = left.len();
+    if n == 1 {
+        let q = *solver.add_vars(1).start();
+        solver.add_clause(vec![-(q as i32), left[0] as i32]);
+        solver.add_clause(vec![-(q as i32), right[0] as i32]);
+        solver.add_clause(vec![q as i32, -(left[0] as i32), -(right[0] as i32)]);
+        return vec![q];
+    }
+    let k = n / 2;
+    let m = n - k;
+    let mut left_sum = Vec::with_capacity(m);
+    let mut right_sum = Vec::with_capacity(m);
+    for i in 0..m {
+        if i < k {
+            let a = *solver.add_vars(1).start();
+            let b = *solver.add_vars(1).start();
+            solver.add_xor(&[a, left[i], left[k + i]], false);
+            solver.add_xor(&[b, right[i], right[k + i]], false);
+            left_sum.push(a);
+            right_sum.push(b);
+        } else {
+            left_sum.push(left[k + i]);
+            right_sum.push(right[k + i]);
+        }
+    }
+    let low = karatsuba_coefficients(solver, &left[..k], &right[..k]);
+    let high = karatsuba_coefficients(solver, &left[k..], &right[k..]);
+    let mixed = karatsuba_coefficients(solver, &left_sum, &right_sum);
+    let mut coefficients = Vec::with_capacity(2 * n - 1);
+    for t in 0..2 * n - 1 {
+        let mut terms = Vec::with_capacity(5);
+        if t < low.len() {
+            terms.push(low[t]);
+        }
+        if (k..k + low.len()).contains(&t) {
+            terms.push(low[t - k]);
+        }
+        if (k..k + mixed.len()).contains(&t) {
+            terms.push(mixed[t - k]);
+        }
+        if (k..k + high.len()).contains(&t) {
+            terms.push(high[t - k]);
+        }
+        if (2 * k..2 * k + high.len()).contains(&t) {
+            terms.push(high[t - 2 * k]);
+        }
+        if terms.len() == 1 {
+            coefficients.push(terms[0]);
+        } else {
+            let output = *solver.add_vars(1).start();
+            terms.push(output);
+            solver.add_xor(&terms, false);
+            coefficients.push(output);
+        }
+    }
+    coefficients
+}
+
+/// Constrain a full-width field multiplication with a Karatsuba Boolean
+/// circuit. `output=None, product_is_one=true` asserts an inverse product.
+pub(crate) fn add_product_karatsuba(
+    solver: &mut Solver,
+    left: u32,
+    right: u32,
+    output: Option<u32>,
+    product_is_one: bool,
+    irr: &IrreduciblePoly,
+) {
+    let n = irr.degree as usize;
+    let left_bits: Vec<_> = (0..n).map(|i| left + i as u32).collect();
+    let right_bits: Vec<_> = (0..n).map(|i| right + i as u32).collect();
+    let coefficients = karatsuba_coefficients(solver, &left_bits, &right_bits);
+    let mut rows = vec![Vec::new(); n];
+    let mut residue = BigUint::one();
+    for &coefficient in &coefficients {
+        for (t, row) in rows.iter_mut().enumerate() {
+            if residue.bit(t as u64) {
+                row.push(coefficient);
+            }
+        }
+        residue <<= 1usize;
+        if residue.bit(n as u64) {
+            residue.set_bit(n as u64, false);
+            for &term in &irr.low_terms {
+                let old = residue.bit(term as u64);
+                residue.set_bit(term as u64, !old);
+            }
+        }
+    }
+    for (t, row) in rows.iter_mut().enumerate() {
+        if let Some(first) = output {
+            row.push(first + t as u32);
+        }
+        solver.add_xor(row, product_is_one && t == 0);
+    }
+}
+
 fn trace_basis_bits(irr: &IrreduciblePoly) -> Vec<usize> {
     let n = irr.degree as usize;
     let mut bits = Vec::new();
@@ -268,6 +371,26 @@ pub fn encode_projected_weight_x_polynomial(
     target: &BinaryPoint,
     max_weight: usize,
 ) -> Result<ProjectedWeightSatEncoding, String> {
+    encode_projected_weight_x_polynomial_with_backend(curve, target, max_weight, false)
+}
+
+/// The same exact projected membership equation with a recursive Karatsuba
+/// Boolean product. Candidate witnesses still require independent group
+/// replay; lower CNF storage alone does not imply faster search.
+pub fn encode_projected_weight_x_polynomial_karatsuba(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+) -> Result<ProjectedWeightSatEncoding, String> {
+    encode_projected_weight_x_polynomial_with_backend(curve, target, max_weight, true)
+}
+
+fn encode_projected_weight_x_polynomial_with_backend(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+    karatsuba: bool,
+) -> Result<ProjectedWeightSatEncoding, String> {
     if curve.n != DEGREE
         || curve.a != 0
         || curve.cofactor != BigUint::from(4u8)
@@ -311,7 +434,11 @@ pub fn encode_projected_weight_x_polynomial(
     }
     add_linear_map(&mut solver, u, u4, &frobenius_rows(irr, 2));
     add_linear_map(&mut solver, u, u8, &frobenius_rows(irr, 3));
-    add_product(&mut solver, u4, u8, Some(product), false, irr);
+    if karatsuba {
+        add_product_karatsuba(&mut solver, u4, u8, Some(product), false, irr);
+    } else {
+        add_product(&mut solver, u4, u8, Some(product), false, irr);
+    }
 
     let u16_rows = frobenius_rows(irr, 4);
     let mut multiplied_rows = vec![Vec::new(); n];
@@ -352,6 +479,85 @@ mod tests {
         for i in 0..DEGREE {
             let var = (first + i) as i32;
             solver.add_clause(vec![if bits.bit(i as u64) { var } else { -var }]);
+        }
+    }
+
+    #[test]
+    fn exact_karatsuba_product_matches_reference_and_rejects_mutation() {
+        let kc = curve().unwrap();
+        let irr = &kc.curve.irreducible;
+        let zero = F2mElement::zero(DEGREE);
+        let one = F2mElement::one(DEGREE);
+        let high = F2mElement::from_bit_positions(&[130], DEGREE);
+        let next_high = F2mElement::from_bit_positions(&[129], DEGREE);
+        let BinaryPoint::Affine { x: generator_x, .. } = kc.generator() else {
+            unreachable!()
+        };
+        let BinaryPoint::Affine { x: target_x, .. } = target(&kc).unwrap() else {
+            unreachable!()
+        };
+        let pairs = [
+            (zero.clone(), zero),
+            (one.clone(), one),
+            (high, next_high),
+            (generator_x.clone(), target_x),
+        ];
+        let mut baseline = Solver::new(0);
+        let (a, b, c) = (
+            allocate_field(&mut baseline),
+            allocate_field(&mut baseline),
+            allocate_field(&mut baseline),
+        );
+        let started = std::time::Instant::now();
+        add_product(&mut baseline, a, b, Some(c), false, irr);
+        eprintln!(
+            "schoolbook_product vars={} clauses={} xors={} setup_s={:.6}",
+            baseline.n_vars(),
+            baseline.n_original_clauses(),
+            baseline.n_xors(),
+            started.elapsed().as_secs_f64()
+        );
+        let mut candidate = Solver::new(0);
+        let (a, b, c) = (
+            allocate_field(&mut candidate),
+            allocate_field(&mut candidate),
+            allocate_field(&mut candidate),
+        );
+        let started = std::time::Instant::now();
+        add_product_karatsuba(&mut candidate, a, b, Some(c), false, irr);
+        eprintln!(
+            "karatsuba_product vars={} clauses={} xors={} setup_s={:.6}",
+            candidate.n_vars(),
+            candidate.n_original_clauses(),
+            candidate.n_xors(),
+            started.elapsed().as_secs_f64()
+        );
+        assert!(candidate.n_original_clauses() < baseline.n_original_clauses());
+        for (i, (left, right)) in pairs.iter().enumerate() {
+            let expected = left.mul(right, irr);
+            for flip in [false, true] {
+                let mut solver = Solver::new(0);
+                let (a, b, c) = (
+                    allocate_field(&mut solver),
+                    allocate_field(&mut solver),
+                    allocate_field(&mut solver),
+                );
+                add_product_karatsuba(&mut solver, a, b, Some(c), false, irr);
+                fix_field(&mut solver, a, left);
+                fix_field(&mut solver, b, right);
+                let output = if flip {
+                    F2mElement::from_biguint(&(expected.to_biguint() ^ BigUint::one()), DEGREE)
+                } else {
+                    expected.clone()
+                };
+                fix_field(&mut solver, c, &output);
+                let result = solver.solve();
+                eprintln!("karatsuba_case={i} flipped={flip} result={result:?}");
+                assert!(matches!(
+                    (flip, result),
+                    (false, SolveResult::Sat) | (true, SolveResult::Unsat)
+                ));
+            }
         }
     }
 
