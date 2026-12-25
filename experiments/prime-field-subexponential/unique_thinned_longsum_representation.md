@@ -121,6 +121,24 @@ the same estimate excludes two sampled points with the same abscissa, so the
 distinct-root factor encoding loses only `o(1)` probability. The analogous
 statement holds for any fixed-degree map to `P^1`. [pcc:unverified]
 
+A smaller **polylogarithmic-base schedule** also meets the same
+moment hypotheses. Let `L=log p`, `B=ceil(L^2)`, and let `m` be the
+least integer with `binom(B,m)>=p^g`. Define
+
+`q=(p^g/(2*binom(B,m)))^(1/m)`.
+
+Stirling and monotonicity of `binom(B,m)` below `B/2` give
+`m=(g+o(1))*L/log L`. The one-step overshoot is at most
+`(B-m+1)/m=O_g(L*log L)`, so
+`0>=log q>=-O_g((log L)^2/L)` and `q=1-o(1)`. Consequently
+`lambda=p^g/(2N)=1/2+o(1)` and
+`qB/m^2~(log L)^2/g^2->infinity`. Also `B^2/p=o(1)`, so the
+distinct-point and unramified-fiber restrictions remain negligible.
+The same second-moment argument gives a unique representation with
+probability at least `1/4-o(1)`. The sampled and kept bases both
+have only `Theta((log p)^2)` points. This is still a supply result,
+not an inverter. [pcc:unverified]
+
 ### Local algebra of a regular hyperelliptic witness
 
 There is a further geometric consequence when `C` is hyperelliptic in odd
@@ -1328,7 +1346,9 @@ Compute the Taylor coefficients for `R=n+2=O(m)` accepted
 transversal directions by balanced binary product trees. Introduce
 at most `V=O(R*K*m)=O(K*m^2)` coefficient gate variables;
 each internal convolution equation is quadratic and has `O(m)`
-terms, and each tree has depth `O(log K)=O(b)`. All the trees retain
+terms, and each tree has `O(log K)=O(b)` coefficient layers. If
+each `O(m)`-term sum is implemented with binary addition gates,
+ordinary arithmetic-circuit depth is `O(log K*log m)`. All the trees retain
 the exact geometric zero set, while their regular roots are reduced
 with high probability under the rank calculation above. This is a
 bounded-degree `p^o(1)`-size polynomial-system encoding of the exact
@@ -1341,7 +1361,8 @@ polynomial in its monomial matrix size, then
 
 Its setup, solve, and the order-free relation framework would all
 fit `p^o(1)` work. No depth-to-solving-degree theorem is known here:
-depth `O(b)` alone does **not** imply degree `O(b)`. A degree
+coefficient-layer depth `O(b)` alone does **not** imply degree
+`O(b)`. A degree
 `Theta(m)` would instead give `log binom(V+Theta(m),Theta(m))`
 of order `m*b=Theta(log p)`, recovering a positive exponent.
 The earlier [semi-regular branch analysis](semiregular_branch_barrier.md)
@@ -1362,6 +1383,27 @@ probability, and `m~gL/b`. If the complete solving degree were
 then the quadratic-gate Macaulay log-size would be
 `O(b^(d+1))=o(L)`. This only tunes the supply conditional on a
 solver theorem; it supplies no bound on that degree. [pcc:unverified]
+
+The polylogarithmic-base schedule above sharpens the same
+**conditional** circuit-degree window. Its kept size is
+`K=(1+o_p(1))*L^2`, its length is `m=(g+o(1))*L/log L`, and the
+`R=m-g+2` directional product trees have
+`V=Theta_g(K*m^2)=Theta_g(L^4/(log L)^2)` quadratic coefficient
+variables. They have `O(log L)` coefficient layers and
+`O((log L)^2)` binary arithmetic-circuit depth. If a complete
+positive-and-empty solver had solving degree
+`D=o(L/log L)=o(m)` and work polynomial in the dense monomial
+matrix for this **gate-variable** encoding, then
+
+`log binom(V+D,D)=O(D*log L)=o(L)`.
+
+All setup and the order-free relation framework would then fit
+`p^o(1)` total work. In contrast, `D=Theta(m)` gives
+`log binom(V+D,D)=Theta(L)` for this matrix. The small circuit and
+the `o(m)` degree condition are exact quantitative targets; no
+theorem establishes that degree bound or an alternative fast
+solver. The expanded equations still have the separate dense
+Macaulay floor. [pcc:unverified]
 
 The affine normalization can be randomized without losing the
 representation supply. For a target class represented by a degree-`g`
