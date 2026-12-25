@@ -1,5 +1,0 @@
-name = "ConstructionNormalFormBias"
-defaultTargets = ["ConstructionNormalFormBias"]
-
-[[lean_lib]]
-name = "ConstructionNormalFormBias"
