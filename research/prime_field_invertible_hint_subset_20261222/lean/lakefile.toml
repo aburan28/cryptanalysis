@@ -1,5 +1,0 @@
-name = "invertible_hint_subset"
-defaultTargets = ["InvertibleHintSubset"]
-
-[[lean_lib]]
-name = "InvertibleHintSubset"
