@@ -2758,6 +2758,9 @@ pub struct NegRhoRun {
     pub group_ops: u64,
     /// Restarts on a sterile collision (same `(a, b)` coefficients).
     pub restarts: u32,
+    /// Fruitless 2-/4-cycles escaped by the cycle-avoidance rule before they
+    /// turned into a sterile collision (0 when `cycle_avoid` is off).
+    pub avoided: u32,
     /// Recovered log; equals `inst.d` on success.
     pub recovered: u64,
 }
@@ -2792,6 +2795,31 @@ pub fn negation_rho_ops(
     use_negation: bool,
     max_ops: u64,
 ) -> Option<NegRhoRun> {
+    negation_rho_ops_opt(inst, r, seed, use_negation, false, max_ops)
+}
+
+/// [`negation_rho_ops`] with an optional fruitless-cycle escape.
+///
+/// Under the negation map a step can land the walk on the canonical class of
+/// a point it visited two or four committed steps back — a short "fruitless"
+/// cycle (Gallant–Lambert–Vanstone 2000; Bos–Kleinjung–Lenstra 2010;
+/// Bernstein–Lange–Schwabe 2011). The baseline leaves these to become a
+/// sterile `(a, b)` collision and then restarts the walk, discarding its
+/// progress. With `cycle_avoid`, before committing a step the walk checks the
+/// candidate class against the last four committed classes; on a 2- or 4-back
+/// match it advances the step index (deterministically, up to `r` probes) to
+/// a step that does not reproduce a recent class, counting one `avoided`
+/// event. This is the op-count analogue of `ca_rho_solve`'s "F" rule. When
+/// `cycle_avoid` is false the behaviour is byte-identical to
+/// [`negation_rho_ops`].
+pub fn negation_rho_ops_opt(
+    inst: &Instance,
+    r: usize,
+    seed: u64,
+    use_negation: bool,
+    cycle_avoid: bool,
+    max_ops: u64,
+) -> Option<NegRhoRun> {
     let c = &inst.curve;
     let n = c.n;
     let mut rng =
@@ -2823,8 +2851,13 @@ pub fn negation_rho_ops(
 
     let mut seen: FxMap<Pt, (u64, u64)> = FxMap::default();
     let mut restarts = 0u32;
+    let mut avoided = 0u32;
     let (mut pt, mut a, mut b) = fresh(&mut rng);
     let mut last: i64 = -1;
+    // Ring of the last four committed classes, newest last, for the 2-/4-back
+    // fruitless-cycle test. `recent_len` tracks fill before it is full.
+    let mut recent: [Pt; 4] = [Pt::INFINITY; 4];
+    let mut recent_len = 0usize;
     while c.ops() < max_ops {
         if let Some(&(a2, b2)) = seen.get(&pt) {
             let db = (b + n - b2) % n;
@@ -2833,6 +2866,7 @@ pub fn negation_rho_ops(
                 return Some(NegRhoRun {
                     group_ops: c.ops(),
                     restarts,
+                    avoided,
                     recovered,
                 });
             }
@@ -2842,19 +2876,53 @@ pub fn negation_rho_ops(
             a = a3;
             b = b3;
             last = -1;
+            recent_len = 0;
             continue;
         }
         seen.insert(pt, (a, b));
-        let mut j = if pt.inf { 0 } else { (pt.x as usize) % r };
+        // Push the committed class into the ring.
+        if recent_len < 4 {
+            recent[recent_len] = pt;
+            recent_len += 1;
+        } else {
+            recent.rotate_left(1);
+            recent[3] = pt;
+        }
+
+        let base_j = if pt.inf { 0 } else { (pt.x as usize) % r };
+        let mut j = base_j;
         if j as i64 == last {
             j = (j + 1) % r;
         }
+        let two_back = if recent_len >= 2 {
+            Some(recent[recent_len - 2])
+        } else {
+            None
+        };
+        let four_back = if recent_len >= 4 { Some(recent[0]) } else { None };
+        // Take a step. Under `cycle_avoid`, if the resulting class closes a 2-
+        // or 4-back fruitless cycle, reject it and re-step with the next index.
+        // Each attempted step is a real group addition and is CHARGED: the cost
+        // of looking ahead is honestly counted, traded against the restart's
+        // discarding of all progress. At most `r` attempts per step.
+        let mut tries = 0usize;
+        let (np, na, nb) = loop {
+            let (step, cj, dj) = table[j];
+            let cand = canon(&c.add(&pt, &step), (a + cj) % n, (b + dj) % n);
+            tries += 1;
+            let fruitless =
+                cycle_avoid && (Some(cand.0) == two_back || Some(cand.0) == four_back);
+            if fruitless && tries < r && c.ops() < max_ops {
+                avoided += 1;
+                j = (j + 1) % r;
+                continue;
+            }
+            break cand;
+        };
         last = j as i64;
-        let (step, cj, dj) = table[j];
-        let (p2, a2, b2) = canon(&c.add(&pt, &step), (a + cj) % n, (b + dj) % n);
-        pt = p2;
-        a = a2;
-        b = b2;
+        pt = np;
+        a = na;
+        b = nb;
     }
     None
 }
@@ -3807,6 +3875,38 @@ mod tests {
             ratio < 0.95,
             "negation saving too small to be real: ratio={ratio:.3}"
         );
+    }
+
+    #[test]
+    fn cycle_avoid_recovers_log_and_cuts_restarts() {
+        // Over a panel that includes restart-heavy instances, the
+        // cycle-avoidance arm must still recover d everywhere and must reduce
+        // the total restart count versus plain negation (fewer sterile
+        // collisions reached), while `avoided` accounts for the escapes.
+        let mut neg_restarts = 0u32;
+        let mut av_restarts = 0u32;
+        let mut av_avoided = 0u32;
+        for seed in 0..64u64 {
+            let inst = generate_instance(16, 1_000 + seed);
+            let neg = negation_rho_ops_opt(&inst, 32, seed, true, false, 1 << 24)
+                .expect("neg converges");
+            let av = negation_rho_ops_opt(&inst, 32, seed, true, true, 1 << 24)
+                .expect("neg+avoid converges");
+            assert_eq!(neg.recovered, inst.d, "neg wrong log seed={seed}");
+            assert_eq!(av.recovered, inst.d, "neg+avoid wrong log seed={seed}");
+            assert_eq!(neg.avoided, 0, "baseline must not avoid");
+            neg_restarts += neg.restarts;
+            av_restarts += av.restarts;
+            av_avoided += av.avoided;
+        }
+        // Plain negation does hit sterile cycles on this panel; avoidance must
+        // strictly reduce them and must actually fire.
+        assert!(neg_restarts > 0, "panel has no restarts to cut");
+        assert!(
+            av_restarts < neg_restarts,
+            "avoid did not cut restarts: avoid={av_restarts} neg={neg_restarts}"
+        );
+        assert!(av_avoided > 0, "cycle-avoidance never fired");
     }
 
     #[test]
