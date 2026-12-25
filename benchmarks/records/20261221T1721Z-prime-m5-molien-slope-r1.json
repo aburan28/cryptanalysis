@@ -1,0 +1,107 @@
+{
+  "branch": "research/prime-m5-molien-slope-20261221",
+  "closed_utc": "2026-12-21T17:33:02+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_m5_molien_slope_20261221/native/target/release/m5-molien-slope",
+        "--out",
+        "research/prime_field_m5_molien_slope_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T17:21:49+00:00",
+      "wall_s": 326.852
+    }
+  ],
+  "commit": "ffd2072cf04ba9611e70cbd27632b8b116c33932",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T17:21:49+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1721Z-prime-m5-molien-slope-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 384,
+      "name": "molien_col_cut_geomean_all",
+      "note": "Geometric-mean first-GB column reduction factor point_level / molien_sym across 384 paired cells (2.2274x at m=2, 7.3758x at m=3) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.0532
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "molien_beta_col_m2",
+      "note": "OLS log-column growth slope d ln(cols)/d|V| over |V| in {6,12,18,24} at m=2 under molien_sym (identical 21,78,171,300 cols across generic, j0, j1728, full_e2; 0.0000% stratum delta) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.146046
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "molien_beta_col_m3",
+      "note": "OLS log-column growth slope d ln(cols)/d|V| over |V| in {6,12,18,24} at m=3 under molien_sym (identical 95,377,969,2300 cols across generic, j0, j1728, full_e2; 0.0000% stratum delta) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.175073
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 18,
+      "name": "max_special_stratum_molien_slope_delta_pct",
+      "note": "Maximum relative difference in molien_sym log-column or solving-degree growth slope vs generic across j0, j1728, and full_e2 over p in {769,12289,40897} and m in {2,3} (falsifier >15% drop did not fire) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 0.0
+    }
+  ],
+  "problem": "ic:m5-molien-slope",
+  "raw": [
+    {
+      "bytes": 69585,
+      "path": "research/prime_field_m5_molien_slope_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4c/4c41eaacba8f66ac3c53c9ece0b3c86e827a11d9e1ef6b311ed2a6a1e716bf09",
+      "sha256": "4c41eaacba8f66ac3c53c9ece0b3c86e827a11d9e1ef6b311ed2a6a1e716bf09",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_m5_molien_slope_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_m5_molien_slope_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m5-molien-slope-r1",
+  "status": "measured",
+  "summary": "Symmetry and monodromy-reduced Semaev F4 slope spectroscopy (M5-MOLIEN-SLOPE-20261221) across generic, j=0, j=1728, and full-E[2] curves over p in {769,12289,40897} (p=1 mod 48), m in {2,3}, |V| in {6,12,18,24} in msolve 0.11.0 (-v 2 -t 1), plus Otto lab audit and core Lean 4 MolienInvariance.lean (0 sorry, standard axioms only). 384/384 (100%) three-way SAT/UNSAT bijection agreement; S_m Molien presentation cuts first-GB columns by 2.2274x (m=2), 7.3758x (m=3), and 4.0532x overall, while special-j and full_e2 strata produce an exact 0.0000% change in both Molien log-column growth slope (0.146046 at m=2, 0.175073 at m=3) and solving-degree slope (1.000000). Falsifier (>15% slope drop) did not fire [pcc:unverified].",
+  "validation": null
+}

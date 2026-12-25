@@ -1,0 +1,10 @@
+{
+  "type": "question",
+  "title": "Does any tropical weight vector w in Z_{>0}^n (pole-weighted 2^k, reverse-tower 2^{t-1-k}, or 32 searched weight vectors in {1..8}^n) lower the weighted quotient-Macaulay matrix column count of the Kummer squaring-chain + Semaev S_3/S_4 system by >=2x below degrevlex across t = 3..6?",
+  "decision_target": "Decide on paired planted and random targets over F_p (p in {12289, 40961}, m=2 at t in {3,4,5,6} and m=3 at t in {2,3,4}) whether any tropical weight cone cuts Macaulay matrix columns at minimal solving degree by >=2.0x below uniform degrevlex with a smaller per-level growth exponent (breakthrough falsifier), or whether the invariant 2^{m t} Kummer staircase floor forces exponential column growth across every tropical cone.",
+  "motivation": "If a tropical deformation w induces a sparser effective staircase before degree fall, solving degree and Macaulay matrix width could drop below degrevlex; conversely, by Macaulay's theorem dim_{F_p}(R_tower / I_tower) = 2^{m t} is invariant across all Groebner cones.",
+  "scope": "Public synthetic toy ordinary prime-order Weierstrass curves over F_p at p in {12289, 40961}; every empirical result carries [pcc:unverified]; no cryptographic-size or sub-rho claim.",
+  "constraints": "Zero-dependency Rust engine (#![forbid(unsafe_code)]) computing exact G_w(I_tower), in_w(G_w), and weighted quotient-Macaulay filtrations, paired with msolve 0.11.0 across 7 schedules, positive ray-scaling control (3*w), and disjoint-seed A/A negative control.",
+  "author": "antigravity",
+  "created_at": "2026-12-21T17:45:00+00:00"
+}
