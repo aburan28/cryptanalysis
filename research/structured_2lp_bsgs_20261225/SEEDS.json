@@ -1,0 +1,27 @@
+{
+  "schema": "structured-2lp-bsgs-seeds/v1",
+  "study": "STRUCTURED-2LP-BSGS-20261225",
+  "master_seed": "0x7374727563742d32",
+  "seed_width_bits": 64,
+  "instances": "residual_walk::generate_instance existing StdRng; planted scalar held by evaluator",
+  "prng": "SplitMix64 unsigned wrapping; standard two xor/multiply rounds and final xor",
+  "bits": [18, 20, 22, 24, 26, 28],
+  "curve_seeds": [11, 23, 37],
+  "beta": 0.3333333333333333,
+  "pool_epsilon": 0.1,
+  "arms": ["d0", "d1", "c"],
+  "streams": {
+    "shared_walk": "0x7374727563",
+    "rewire": "0x726577697265",
+    "erdos_renyi": "0x6572646f73",
+    "mutation_control": "0x6d7574617465",
+    "fixed_reporter_control": "0x626f78636f6e"
+  },
+  "child_derivation": "initial state = 0x7374727563742d32 XOR stream_tag XOR curve_seed XOR (bits<<32)",
+  "baby_dimensions": "k=ceil(Q0^0.25); bx=by=k; M=bx*by; natural nondividing dimensions retained",
+  "null_replicates": {"rewire": 32, "erdos_renyi": 32, "swaps": "max(1,4*unique_edges)"},
+  "repeatability": "one identical rerun; mathematical and replay JSON byte equality",
+  "inversion_weight": 16,
+  "inversion_sensitivity": [0, 32],
+  "caps": {"complete_work": 100000000, "memory_gib": 2, "cpu_seconds": 120}
+}
