@@ -1,0 +1,14 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "L5-BOX-TRANSPORT-20261220",
+  "root_seed": 2026122005,
+  "primes": [100003, 131071, 199999],
+  "curve_a": 3,
+  "curve_selection_rule": "Smallest integer b >= 1 such that E: y^2 = x^3 + 3x + b over F_p is nonsingular, j != 0, 1728, #E(F_p) is prime, and #E(F_p) != p.",
+  "random_translations_per_prime": 200,
+  "small_x_translations_per_prime": 20,
+  "small_x_target_bound": 40,
+  "null_trials_per_prime": 200,
+  "null_aa_seed_offset": 1000003,
+  "prng": "splitmix64"
+}

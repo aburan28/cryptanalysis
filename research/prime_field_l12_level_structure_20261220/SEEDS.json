@@ -1,0 +1,16 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "L12-LEVEL-STRUCTURE-20261220",
+  "root_seed": 2026122012,
+  "primes": [100003, 131071],
+  "curves_per_prime": 2,
+  "a_coeff": 3,
+  "curve_selection_rule": "For each prime p, select the two smallest positive integers b >= 1 such that E: y^2 = x^3 + 3x + b is nonsingular, r = #E(F_p) is prime, and r != p.",
+  "targets_per_curve": 4000,
+  "n_div_values": [3, 5, 7],
+  "permutations_per_test": 1000,
+  "bonferroni_alpha": 0.01,
+  "otto_seeds_baseline": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+  "otto_seeds_aa": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210],
+  "otto_seeds_planted": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110]
+}

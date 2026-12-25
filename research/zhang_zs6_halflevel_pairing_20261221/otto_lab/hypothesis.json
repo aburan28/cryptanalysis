@@ -1,0 +1,126 @@
+{
+  "type": "hypothesis",
+  "question_id": "sha256:f485bcb8063a64800c335cddc00433b0d0e45f13ba87a7b03a8d76b75b7942c1",
+  "title": "Two-branch radix-B carry-coupled quadratic-congruence kernels collapse in SVD rank to O(Y^{<= 0.5}) across B in {5, 10, 17} and g in {1, 2}",
+  "claim": "Across A in {2, 3, 4} (B = A^2 + 1 in {5, 10, 17}) and g in {1, 2} (Y = B^g in {5..289}), the numerical SVD rank R_eps (eps = 1e-9) of Zhang's two-branch carry-coupled quadratic-congruence kernels (carry_coupled_box, carry_coupled_sphere, and two_branch_net_parallelogram) scales as R_eps ~ Y^eta with eta <= 0.50 (decreasing eta_milli by at least 50% relative to full_rank_baseline).",
+  "mechanism": "Testing whether 3^g radix-B boundary-carry confinement (c_l in {-1, 0, +1}) and O(g B^2) digit-norm slices collapse the two-branch (u, v) congruence kernel rank from Theta(Y) toward O(Y^{<= 0.5}) (validating fewer-levels 2g -> g, Y^4 -> Y^2 in PR #2970's constant map), or whether intra-level 2 u_l v_l, cross-level 2 B^{l+m} d_l d_m, and two-branch (u + v, u - v) couplings force Theta(Y) rank.",
+  "novelty_status": "speculative",
+  "prior_art": "Zhang (2026-12-16) Proposition 8.1 uses 2g frequency axes (N_f <= D* Y^4); PR #2969 (ZS-1a) fixed per-level period at Theta(B^2), PR #2970 mapped fewer-levels (e_node: 6 -> 4, c = 2.8868 single-tape / 2.8284 RAM), PR #2973 (ZS-2) closed smooth-cutoffs, PR #3172 (ZS-4) closed Pade node reduction, and PR #3178 (ZS-3) closed tuple-pruning, leaving ZS-6 fewer-levels as the final untested lever.",
+  "arms": {
+    "full_rank_baseline": {
+      "command": ["python3", "run_arm.py", "full_rank_baseline"],
+      "description": "Unitary Y x Y DFT baseline U_Y(u, v) = exp(2 pi i idx(u) idx(v) / Y) with exact R_eps = Y (eta_milli = 1000)",
+      "seeds": [101, 102, 103, 104]
+    },
+    "full_rank_aa": {
+      "command": ["python3", "run_arm.py", "full_rank_aa"],
+      "description": "Negative A/A control: identical unitary DFT baseline evaluated on disjoint seeds",
+      "seeds": [201, 202, 203, 204]
+    },
+    "carry_free_polarized_box": {
+      "command": ["python3", "run_arm.py", "carry_free_polarized_box"],
+      "description": "Positive polarization calibration control: carry-free digitwise polarized phase ((u_l+v_l)^2 + (u_l-v_l)^2)/2 = u_l^2 + v_l^2 with exact R_eps = 1 (eta_milli = 0)",
+      "seeds": [101, 102, 103, 104]
+    },
+    "smooth_nonwrapping_control": {
+      "command": ["python3", "run_arm.py", "smooth_nonwrapping_control"],
+      "description": "Positive low-rank SVD calibration control: non-modular bounded-aperture phase exp(2 pi i (u+v)^2 / (8 Y^2)) concentrating via Taylor/Slepian to R_eps <= 15 (eta_milli <= 300)",
+      "seeds": [101, 102, 103, 104]
+    },
+    "carry_coupled_box": {
+      "command": ["python3", "run_arm.py", "carry_coupled_box"],
+      "description": "Candidate 1 (Falsifier target): full integer quadratic-congruence phase exp(2 pi i a ((u+v)^2 mod M) / M) on D_B^g x D_B^g",
+      "seeds": [101, 102, 103, 104]
+    },
+    "carry_coupled_sphere": {
+      "command": ["python3", "run_arm.py", "carry_coupled_sphere"],
+      "description": "Candidate 2: joint sphere-cutoff + carry-coupled quadratic-congruence kernel exp(2 pi i a ((u+v)^2 mod M) / M) * 1_{||u||_B^2 + ||v||_B^2 <= J_max}",
+      "seeds": [101, 102, 103, 104]
+    },
+    "two_branch_net_parallelogram": {
+      "command": ["python3", "run_arm.py", "two_branch_net_parallelogram"],
+      "description": "Candidate 3: Zhang Section 5.3/6.1 two-branch parallelogram congruence + Lemma 6.1 digit-weight product on (u + v, u - v) with sphere cutoff",
+      "seeds": [101, 102, 103, 104]
+    }
+  },
+  "baseline": "full_rank_baseline",
+  "predictions": [
+    {
+      "metric": "eta_milli",
+      "arm": "carry_coupled_box",
+      "relative_to": "full_rank_baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 200000,
+      "aggregate": "median"
+    },
+    {
+      "metric": "eta_milli",
+      "arm": "carry_coupled_sphere",
+      "relative_to": "full_rank_baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 200000,
+      "aggregate": "median"
+    },
+    {
+      "metric": "eta_milli",
+      "arm": "two_branch_net_parallelogram",
+      "relative_to": "full_rank_baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 500000,
+      "kill_below_ppm": 200000,
+      "aggregate": "median"
+    }
+  ],
+  "controls": [
+    {
+      "kind": "negative",
+      "metric": "eta_milli",
+      "arm": "full_rank_aa",
+      "relative_to": "full_rank_baseline",
+      "max_abs_effect_ppm": 5000,
+      "aggregate": "median"
+    },
+    {
+      "kind": "positive",
+      "metric": "eta_milli",
+      "arm": "carry_free_polarized_box",
+      "relative_to": "full_rank_baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 950000,
+      "aggregate": "median"
+    },
+    {
+      "kind": "positive",
+      "metric": "eta_milli",
+      "arm": "smooth_nonwrapping_control",
+      "relative_to": "full_rank_baseline",
+      "direction": "decrease",
+      "minimum_effect_ppm": 650000,
+      "aggregate": "median"
+    }
+  ],
+  "confounders": [
+    "Forming K^* K squares the condition number and loses singular values below 1e-8 * sigma_1 in f64; direct one-sided Hestenes-Jacobi column orthogonalization preserves singular values down to 1e-15 * sigma_1.",
+    "At even B = 10, strictly symmetric digits |u_l| < 5 only span 9 residues; half-open balanced digits [-floor(B/2), ceil(B/2)-1] = [-5, 4] span all B = 10 residues while preserving carries strictly in {-1, 0, +1}.",
+    "Only non-wrapping low frequencies |2a/M mod 1| = O(1/Y^2) exhibit Slepian O(1) rank; generic congruence DFT modes (1 - O(1/Y^2) of Z/MZ) have |2a/M mod 1| = Theta(1)."
+  ],
+  "falsification_criterion": "Refuted if carry_coupled_box, carry_coupled_sphere, and two_branch_net_parallelogram decrease eta_milli by less than 20% (staying at eta >= 0.80) relative to full_rank_baseline while full_rank_aa, carry_free_polarized_box, and smooth_nonwrapping_control all pass.",
+  "interpretation_limits": "Toy radix-level grid A in {2, 3, 4} (B in {5, 10, 17}), g in {1, 2} (Y <= 289) on the published preprint's Section 6/8 two-branch quadratic-congruence and sphere-cutoff construction; evaluates no elliptic curve or ECDLP instance.",
+  "claim_ceiling": {
+    "tier": "toy",
+    "forbids": [
+      "any claim on cryptographic-size curves",
+      "any ECDLP speedup or security claim",
+      "any unverified PCC claim"
+    ]
+  },
+  "budget": {
+    "wall_clock_seconds_per_run": 60,
+    "max_runs": 28
+  },
+  "code": {
+    "run_arm.py": "a7388512e527c0818dfd246b69da4bcc3986ad70c23720c06a9620e858460096"
+  }
+}

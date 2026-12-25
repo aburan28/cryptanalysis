@@ -1,0 +1,118 @@
+{
+  "branch": "research/prime-invertible-hint-subset-20261222",
+  "closed_utc": "2026-12-23T01:50:32+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_invertible_hint_subset_20261222/native/target/release/invertible_hint_subset",
+        "--out",
+        "research/prime_field_invertible_hint_subset_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T01:40:53+00:00",
+      "wall_s": 85.77
+    }
+  ],
+  "commit": "bf12d0901b736eaa2e3e7a6d83f64f8c33d12fd4",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T01:40:53+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_invertible_hint_subset_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0140Z-invertible-hint-subset-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 30,
+      "name": "planted_recovery_rate",
+      "note": "30/30 blind Guruswami-Sudan alpha=0.65 planted polynomial recoveries across d=1..3 and p=101..2053",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 320,
+      "name": "planted_dlp_exact_recovery_rate",
+      "note": "320/320 blind synthetic DLP random self-reduction solves verified against [k]G_plant == Q",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "p2053_exact_a1_log_ratio_stream_a",
+      "note": "log A(1)/log n = log(12)/log(2081) on Gamma_E vs matched permutation null mean 12.625",
+      "reference": 0.331854,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.325224
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "ols_a1_slope_stream_a",
+      "note": "4-prime OLS slope d log A(1) / d log n across p=257..2053 on Stream A (0.099482 on Stream A_prime)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.133798
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "p2053_planted_dlp_ratio_vs_sqrt_n",
+      "note": "13.3125 mean group ops vs sqrt(2081)=45.6180 on planted alpha=0.65 control (0.288116 on Stream A_prime)",
+      "reference": 1.0,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.291826
+    }
+  ],
+  "problem": "ecdlp-prime",
+  "raw": [
+    {
+      "bytes": 40107,
+      "path": "research/prime_field_invertible_hint_subset_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/40/409eb5832e707debea7ca14713409d7e8344771f0833fd74d790aa643b4f40a0",
+      "sha256": "409eb5832e707debea7ca14713409d7e8344771f0833fd74d790aa643b4f40a0",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_invertible_hint_subset_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_invertible_hint_subset_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "invertible-hint-subset-20261222",
+  "status": "measured",
+  "summary": "INVERTIBLE-HINT-MAX-AGREEMENT-20261222: 10/10 ordinary E(F_p) cells in 85.71s; falsifier NOT triggered (exact A(1)=12 at p=2053, log A(1)/log n=0.325, OLS slopes 0.134/0.099 << 0.50; A_alg(2,2)=17 << sqrt(n)=45.6; 0/40 GS hits); planted alpha=0.65 control 30/30 blind GS recovery and 320/320 sub-sqrt(n) DLP (0.29x sqrt(n) at p=2053)",
+  "validation": null
+}

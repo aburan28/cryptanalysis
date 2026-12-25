@@ -1,0 +1,7 @@
+# Frozen development decision before holdout
+
+The explicit coefficient-pair dictionary is a **scoped negative** for the cube-root oracle. A full-point six-sum row has known `(A,C)` and one nonzero-`C` row reveals the target log. For a dictionary of `S` useful group points, explicit setup charges at least `S` entries and a uniform random source test hits with probability `S/r`, giving the architecture's optimistic `Omega(S+r/S)>=Omega(sqrt(r))` group-work gate. Early informative table collisions are a birthday route with the same generic `sqrt(r)` scale. The implemented cold curve/base setup also scans `Theta(p)` field elements. This does not rule out an unimplemented implicit membership circuit. [pcc:unverified]
+
+On the three frozen development curves `p/r=1237/1231,5003/5081,20011/19927`, the primary `B=ceil(r^(1/6))` useful support sizes were `19,25,31` for `d=1`; `74,151,285` for `d=2`; and `84,205,398` for `d=3`. Each candidate arm recovered its coordinate-only target log from cold start, but rho has not yet been run or revealed; no speed claim is made. The stress `2B` arm is separately labelled and did not tune the holdout. [pcc:unverified]
+
+The frozen development output SHA-256 is `2f1ddaca4c3d38cdfbca82cff115d6f97643e21dde2c19729018a857f7e94850`; source SHA-256 is `81acc382f23acd299e7141fe46351568d0610969136bcec42b3d44f5a0a9d879`. Holdout `p=80021` and all `d,B`, source laws and costs remain unchanged. Proceed once with the untouched holdout, then an independent verifier and same-target cold rho. [pcc:unverified]

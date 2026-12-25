@@ -1,0 +1,14 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "records_total": 100000,
+  "sampled": true,
+  "source": {
+    "category": "Library",
+    "curve": "secp256k1",
+    "generator": "java-sunec",
+    "name": "Java SunEC",
+    "version": "11.0.33 run2"
+  }
+}

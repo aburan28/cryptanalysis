@@ -1,0 +1,7 @@
+name = "sectionFibre"
+version = "0.1.0"
+defaultTargets = ["SectionFibre"]
+
+# Core Lean 4 only (no [[require]]).
+[[lean_lib]]
+name = "SectionFibre"

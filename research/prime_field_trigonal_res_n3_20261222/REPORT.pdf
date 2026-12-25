@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+5 0 obj << /Length 1438 >> stream
+BT
+/F1 9 Tf
+40 750 Td
+13 TL
+(TRIGONAL-RES-N3-PARITY-20261222 Report [pcc:unverified]) Tj
+T* (Cyclic C3 Trigonal Genus-3 \(Picard\) Curves vs Res_{F_{q^3}/F_q}\(E\)) Tj
+T* () Tj
+T* (Falsifier Triggered: FALSE \(0 / 1,172 ordinary non-subfield matches across q in {7,13,19,31}\)) Tj
+T* () Tj
+T* (q   | Smooth\(Exh\) | Slice\(a1,a2=0\) | Rate    | 1/q^2   | Ratio | OrdNonSub Matches) Tj
+T* (----+-------------+----------------+---------+---------+-------+------------------) Tj
+T* (7   |         882 |             42 |  4.762% |  2.041% | 2.33x | 0/58) Tj
+T* (13  |        6084 |            240 |  3.945% |  0.592% | 6.67x | 0/162) Tj
+T* (19  |       19494 |            459 |  2.355% |  0.277% | 8.50x | 0/302) Tj
+T* (31  |       86490 |            855 |  0.989% |  0.104% | 9.50x | 0/650) Tj
+T* () Tj
+T* (Sample verification arm: 200,000 smooth Picard curves per prime \(800,000 total\),) Tj
+T* (mod-3 congruence #C\(F_q\) == 1 + #roots\(f\) \(mod 3\): 100% pass \(112,950 exh + 800,000 samp\).) Tj
+T* (Slice root counts: only 1 or 4 F_q-roots appear \(100% match Lean 4 theorem\).) Tj
+T* (Lean 4: PicardMod3Parity.lean, 0 sorry, axioms: [propext, Quot.sound].) Tj
+T* (Rust: #![forbid\(unsafe_code\)], zero deps, cargo test 4/4, clippy -D warnings clean.) Tj
+T* (Additional observation \(q in {7,13,19}\): 100% of slice curves satisfy t_E == 2 \(mod 3\)) Tj
+T* (and every non-subfield slice curve satisfies q | t_E \(non-ordinary\).) Tj
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1799
+%%EOF
