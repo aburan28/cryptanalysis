@@ -2048,28 +2048,37 @@ each has a check that could retire it. [pcc:unverified]
     requirement and the existing `H^2/N` final-coverage count.
     [pcc:unverified]
 
-The usual **all-point zero-word interpolation** does not implement
-lead 6 at the exact `m`-zero threshold. Let `L` be the degree-`m`
-section line bundle, and let an interpolation polynomial be
-`Q(Y)=sum_j Q_j*Y^j`, with
+Even **support-selective zero-word interpolation** does not
+implement lead 6 through the usual degree root-forcing step. Let
+`L` be the degree-`m` section line bundle and let
+`Q(Y)=sum_j Q_j*Y^j`, where
 `Q_j in H^0(M tensor L^(-j))` for a line bundle `M` of degree
-`D`. Require multiplicity at least `s>=1` at every `(P_i,0)`,
-as in Guruswami--Sudan interpolation against the zero word.
-For `j<s`, the local multiplicity condition forces `Q_j` to
-vanish to order at least `s-j` at **each** of the `K` sampled
-points. If `D<s*m` and `K>m`, this is impossible for a nonzero
-`Q_j`: its degree is `D-j*m<(s-j)*m<(s-j)*K`.
-For `j>=s`, `D-j*m<0`, so `Q_j=0` as well. Hence `Q=0` is the
-only interpolant of weighted degree `D<s*m`. [pcc:unverified]
+`D`. Assign any nonnegative integer multiplicities `s_i` at the
+points `(P_i,0)`; setting some `s_i=0` selects a smaller
+interpolation set. Local multiplicity forces `Q_j` to vanish to
+order at least `max(s_i-j,0)` at `P_i`. If `Q_j` is nonzero, its
+zero-divisor degree therefore gives
 
-The strict inequality `D<s*m` is exactly what would force
-`Q(f)=0` for every sought section `f` with `m` sampled zeros:
-those points give at least `s*m` zeros to the section `Q(f)` of
-degree `D`. Thus standard all-point interpolation supplies no
-nonzero polynomial in the range needed for this root-forcing
-argument, regardless of its multiplicity parameter. This screens
-that interpolation construction, not support-selective
-interpolation, nonlinear code decoding, or other AG-code methods.
+`D >= j*m + sum_(i=1)^K max(s_i-j,0)`.
+
+For any section `f` whose sampled zero set is `S`, the degree
+bound gives `|S|<=m`, and its interpolation score satisfies
+
+`sum_(i in S) s_i
+ <= j*|S| + sum_(i in S) max(s_i-j,0)
+ <= j*m + sum_(i=1)^K max(s_i-j,0) <= D`.
+
+This holds for the index `j` of any nonzero coefficient of `Q`.
+The standard interpolation root-forcing argument would need the
+strict opposite inequality `sum_(i in S) s_i>D`, because the
+score is the guaranteed number of zeros of `Q(f)` as a section
+of degree `D`. Thus no nonzero zero-word interpolant, with any
+support selection or multiplicity profile, can force `Q(f)=0`
+by this degree argument. Uniform `s_i=s` on all `K>m` points
+recovers the earlier all-point result: `D<s*m` forces `Q=0`.
+This screens that interpolation mechanism, not nonlinear code
+decoding, target-dependent nonzero received values, or methods
+that extract `f` without forcing `Q(f)=0` by its zero count.
 [pcc:unverified]
 
 A uniform target-independent affine hyperplane through the chart
