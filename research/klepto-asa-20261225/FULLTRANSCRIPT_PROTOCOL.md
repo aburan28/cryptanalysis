@@ -99,3 +99,19 @@ full-group point source consumes more than 10,000 inverse attempts before
 an acceptable nonzero-`e` DH point. Count those as censored control failures,
 not mathematical impossibility. No evaluator outcome preceded this amendment
 `[pcc:unverified]`.
+
+## Pre-outcome command amendment, 2026-12-25T16:05:31Z
+
+The source commit `fdbb287855` builds as a release example. From the
+repository root, after a successful Git-transport checkpoint gate, run this
+exact single evaluator command:
+
+```sh
+/Users/adamburan/cryptanalysis/suite/target/release/examples/klepto_fulltranscript_control --seed-file /tmp/klepto_fulltranscript_seed_20261225.bin --out /tmp/klepto_fulltranscript_output_20261225.json
+```
+
+The runner prints the SHA-256 of its canonical JSON output. Verify that
+digest independently against the output file, then commit only the output
+root and a scoped result note. Do not commit the raw output or reveal the
+seed until the output-root commit is pushed. This command freezes a local
+correctness control; no population benchmark is run `[pcc:unverified]`.
