@@ -44,3 +44,21 @@ without revising the input. Record the full booleans and source hash; classify
 success as tuple coherence only. This audit does not test the paper's
 selection-frequency claims, historical parameter provenance, signer ASA,
 or arbitrary-target ECDLP advantage `[pcc:unverified]`.
+
+## Pre-outcome command amendment, 2026-12-25T16:27:58Z
+
+The normalized Rust source and example were pushed at source commit
+`5ff7e8b9753d39293c277bc5d9b8373e4b4c076e`; the module's SHA-256 is
+`a6c6ed92da7b5e70e2a990c7cd3a817965724d72c8c7bc6fae234db0aca5cc14`.
+After `CHECKPOINT_TRANSPORT=git scripts/checkpoint.sh gate` succeeds from
+the repository root, use these exact commands from `suite/`, in order:
+
+```sh
+CARGO_HOME=/tmp/klepto_asa_cargo_home CARGO_TARGET_DIR=/Users/adamburan/cryptanalysis/suite/target cargo build --release --example klepto_secp1024_tuple_audit
+CARGO_HOME=/tmp/klepto_asa_cargo_home CARGO_TARGET_DIR=/Users/adamburan/cryptanalysis/suite/target cargo test --release --lib paper_tuple_identity_controls -- --nocapture
+/Users/adamburan/cryptanalysis/suite/target/release/examples/klepto_secp1024_tuple_audit
+```
+
+The build is preparatory; the targeted test is the first tuple-audit
+execution. Preserve any failure exactly and do not revise the asserted
+input after observing it `[pcc:unverified]`.
