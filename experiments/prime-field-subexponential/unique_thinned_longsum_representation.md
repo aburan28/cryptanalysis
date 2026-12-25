@@ -1725,6 +1725,123 @@ for its **successful output**, provided it really reaches an
 and certify empty targets within the total budget.
 [pcc:unverified]
 
+The compressed determinant has an exact **kernel-incidence
+resolution**. Put `V=H^0(L)`, `W=H^0(L^2)`, and identify the
+`D`-dimensional additive state with `W^*` through the dual of
+section multiplication. For `z in W^*`, its matrix is the
+bilinear form `G_z(u,v)=z(u*v)` on `V`. For nonzero `s in V`,
+multiplication `s*:V -> W` is injective because the curve is
+integral. Hence
+
+`A_s={z in W^*: G_z(s,-)=0}=(s*V)^perp`
+
+is linear of codimension `d` and dimension `D-d=m`. Over an
+algebraic closure, the incidence variety
+
+`I={([s],[z]) in P(V) x P(W^*): z in A_s}`
+
+is a projective bundle with fiber `P^(m-1)` over `P^(d-1)`.
+It has dimension `D-2`, and its image is exactly the
+projective hypersurface `Delta(z)=0`. The image is
+irreducible. It contains a corank-one point: take `d-1`
+independent evaluation rows and sum their outer products
+with unit coefficients. At any corank-one point with kernel
+`[s]`, the determinant derivative is a nonzero scalar times
+
+`d Delta_z(delta z)=delta z(s^2)`.
+
+Since `s^2` is nonzero, `Delta` is geometrically irreducible
+and reduced. The map from `I` is one-to-one over the
+corank-one open set, and the Gauss normal there is `[s^2]`
+in `P(W)`. This argument works in every characteristic.
+[pcc:unverified]
+
+For a true witness `S`, its weighted state lies in `A_s`
+for the vanishing section `s`. The global random-panel
+guarantee above makes the union of fibers an exact classifier
+on all size-`m` subsets with high probability. Directly
+enumerating the `(p^d-1)/(p-1)=p^(d-1+o(1))` rational
+kernel lines exceeds the `p^o(1)` budget. Irreducibility
+also prevents factoring this determinant into lower-degree
+hypersurface tests. These facts do not rule out a circuit
+that searches the union implicitly. [pcc:unverified]
+
+Ten **new-to-this-investigation solver leads** follow from
+this resolution. These are proposals, not speedup or
+literature-priority claims. [pcc:unverified]
+
+1. **Implicit fiber join.** Split `m` choices into two
+   colored halves and encode partial sums by circuits. Meet
+   their sumset with the union of `A_s` without enumerating
+   the `p^(g/2+o(1))` half-supports; bound positive and empty
+   costs. [pcc:unverified]
+2. **Gauss-normal locator.** Extract an approximate `[s^2]`
+   from partial sums and filter merges. Supply a predicate
+   computable before a singular terminal state exists, with
+   proven witness retention at every level.
+3. **Shared contraction transform.** Batch the maps
+   `z |-> z(s*V)` over kernel sections via the multiplication
+   tensor. Cover relevant kernel lines in `p^o(1)` total
+   work, rather than speeding up one known-fiber test.
+4. **Kernel-family elimination.** Parametrize pencils or
+   other low-degree families of `[s]`, eliminate their
+   parameters from `z(s*V)=0`, and prove `p^o(1)` such
+   families retain a constant fraction of witnesses.
+5. **Critical-support equations.** At a regular witness,
+   differentiation with respect to Boolean coefficient
+   `xi_i` gives a scalar multiple of
+   `omega_i*s(P_i)^2`, zero on selected indices. Solve these
+   equations jointly with weight `m`, accounting for
+   elimination degree and empty certification.
+6. **Determinant-aware additive sieve.** Apply a product tree
+   and a compressed character transform to the weight-`m`
+   sum distribution. Bound all transform states by `p^o(1)`;
+   the full transform over `F_Q^D` is too large.
+7. **Restricted-weight panel.** Correlate weights to support
+   a small-carry merge rule. Reprove simultaneous
+   discrimination of all nonwitness subsets under the new
+   distribution; the current proof uses independence.
+8. **Secant-geometry search.** Intersect the join of partial
+   sums of evaluation functionals with `Delta=0` using an
+   output-sensitive algorithm. Include empty intersections
+   and every intermediate representation cost.
+9. **Low-corank avoidance certificate.** Derive a compact
+   algebraic certificate that all Boolean weight-`m` sums
+   avoid `Delta=0` on an empty target. Bound its degree and
+   verification size by `p^o(1)`.
+10. **Target-family reuse.** Transport the multiplication
+    tensor and an incidence solver across target bundles.
+    Charge reusable setup once; a table per Jacobian class
+    costs `p^(g+o(1))`.
+
+Lead 1 has the first decisive obligation: represent partial
+sumsets compactly while supporting intersection with the
+*union* of kernel fibers, including an empty-case certificate.
+The incidence theorem gives the union, not that algorithm.
+[pcc:unverified]
+
+There is a sharper **first nontrivial search frontier**. A
+weighted sum of fewer than `d` rank-one evaluation matrices
+is always singular, so determinant tests below size `d`
+cannot select a witness prefix. Suppose a size-`m` witness
+has `rank E_S=d-1`. Choose `d-1` independent rows from it
+and one further row in `S`. Their `d`-subset `A` has
+`rank E_A=d-1` and the same one-line kernel as `E_S`.
+Conversely, from *any* such `d`-subset `A`, compute its
+kernel section and scan all `K` points. If it vanishes at
+exactly `m` sampled points, those points form a target
+representation; otherwise discard the seed. The scan and
+Jacobian check are `p^o(1)` for each supplied seed.
+The determinant panel also classifies all size-`d`
+subsets simultaneously with high probability: at this
+schedule `binom(K,d)=p^(g+o(1))`, so the same
+`binom(K,d)*d/Q=p^(-1+o(1))` union bound applies.
+Directly finding a useful seed among the
+`binom(K,d)=p^(g+o(1))` possibilities still fails the
+target exponent. The precise new task is to find one
+dependent `d`-subset with an `m`-zero kernel, or certify
+none, without scanning that frontier. [pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
