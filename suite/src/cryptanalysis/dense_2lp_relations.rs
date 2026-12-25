@@ -2,6 +2,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 
 use serde::{Deserialize, Serialize};
 
+use super::fast_signed_graph::FastSignedLpGraph;
 use super::quasilinear_relations::{
     scalar_inverse, verify_relation, FactorBase, PublicInstance, RankSystem, Relation, Work,
     WorkCapExceeded,
@@ -20,7 +21,7 @@ pub struct PartialRelation {
 }
 
 impl PartialRelation {
-    fn residual_mod(&self, work: &Work, r: u64) -> Relation {
+    pub(crate) fn residual_mod(&self, work: &Work, r: u64) -> Relation {
         Relation::new(
             work,
             r,
@@ -77,7 +78,7 @@ fn factor_mod(r: u64, factor: i64) -> u64 {
     }
 }
 
-fn scale_relation(work: &Work, r: u64, relation: &Relation, factor: i64) -> Relation {
+pub(crate) fn scale_relation(work: &Work, r: u64, relation: &Relation, factor: i64) -> Relation {
     if factor == 0 {
         return Relation::new(work, r, 0, 0, Vec::new());
     }
@@ -99,7 +100,7 @@ fn scale_relation(work: &Work, r: u64, relation: &Relation, factor: i64) -> Rela
     Relation::new(work, r, da, db, coeffs)
 }
 
-fn add_scaled(
+pub(crate) fn add_scaled(
     work: &Work,
     r: u64,
     left: &Relation,
@@ -154,7 +155,7 @@ pub struct SignedLpGraph {
     stats: SignedGraphStats,
 }
 
-fn cap_guard(work: &Work, cap: u64) -> Result<(), WorkCapExceeded> {
+pub(crate) fn cap_guard(work: &Work, cap: u64) -> Result<(), WorkCapExceeded> {
     if work.complete_work() > cap {
         Err(WorkCapExceeded)
     } else {
@@ -505,14 +506,14 @@ impl BaseCollector {
 pub struct Dense2lpCollector {
     pub base: BaseCollector,
     pub pool: FactorBase,
-    pub graph: SignedLpGraph,
+    pub graph: FastSignedLpGraph,
     pub partials: Vec<PartialRelation>,
     pub failed_partial_replay: usize,
 }
 
 impl Dense2lpCollector {
     pub fn new(public: PublicInstance, base: FactorBase, pool: FactorBase) -> Self {
-        let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
+        let graph = FastSignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
         Self {
             base: BaseCollector::new(public, base),
             pool,

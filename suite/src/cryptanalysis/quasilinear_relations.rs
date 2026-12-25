@@ -545,6 +545,21 @@ impl FactorBase {
         (points.len() == size).then_some(Self { points, by_x })
     }
 
+    pub fn from_points(curve: &CountedCurve, points: Vec<Pt>) -> Option<Self> {
+        let mut by_x = HashMap::with_capacity(points.len());
+        for (index, point) in points.iter().enumerate() {
+            if point.inf || point.y == 0 || !curve.is_on_curve(point) {
+                return None;
+            }
+            curve.work.hash();
+            curve.work.probe();
+            if by_x.insert(point.x, index).is_some() {
+                return None;
+            }
+        }
+        Some(Self { points, by_x })
+    }
+
     pub fn lookup(&self, curve: &CountedCurve, point: &Pt) -> Option<(usize, i64)> {
         if point.inf {
             return None;

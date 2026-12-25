@@ -10,6 +10,9 @@ use cryptanalysis_suite::cryptanalysis::quasilinear_relations::{
     OperationCounts, PublicInstance, Relation, Work,
 };
 use cryptanalysis_suite::cryptanalysis::residual_walk;
+use cryptanalysis_suite::cryptanalysis::structured_2lp_bsgs::{
+    BsgsReporter, ExplicitReporter, ReporterPreflight, StructuredPool,
+};
 use serde::{Deserialize, Serialize};
 
 const CAP: u64 = 100_000_000;
@@ -21,6 +24,9 @@ enum DenseArm {
     Pair,
     OneLp,
     Dense2lp,
+    D0,
+    D1,
+    C,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -71,6 +77,9 @@ struct Report {
     nulls: Option<NullSummary>,
     replay: ReplayOutcome,
     independent_replay_group_ops: u64,
+    reporter_preflight: Option<ReporterPreflight>,
+    reporter_work: Option<u64>,
+    pool_retries: Option<usize>,
 }
 
 #[derive(Clone)]
@@ -115,7 +124,7 @@ impl Walk {
 }
 
 fn stream(tag: u64, bits: u32, seed: u64) -> u64 {
-    0x64656e73652d326c ^ tag ^ seed ^ ((bits as u64) << 32)
+    0x7374727563742d32 ^ tag ^ seed ^ ((bits as u64) << 32)
 }
 
 fn pair_arm(public: PublicInstance, b: usize, bits: u32, seed: u64) -> BaseCollector {
@@ -385,7 +394,7 @@ fn dense_arm(
     }
     let table_entries = table.values().map(Vec::len).sum();
     let mut collector = Dense2lpCollector::new(public, base, pool);
-    let mut walk = Walk::new(&collector.base.public, stream(0x64656e7365, bits, seed));
+    let mut walk = Walk::new(&collector.base.public, stream(0x7374727563, bits, seed));
     while !collector.base.complete() && collector.base.public.curve.work.complete_work() <= CAP {
         walk.step(&collector.base.public);
         if walk.point.inf {
@@ -435,6 +444,128 @@ fn dense_arm(
         }
     }
     (collector, table_entries)
+}
+
+#[derive(Clone, Copy)]
+enum StructuredMode {
+    D1,
+    C,
+}
+
+enum StructuredReporter {
+    Explicit(ExplicitReporter),
+    Bsgs(BsgsReporter),
+}
+
+impl StructuredReporter {
+    fn report(
+        &self,
+        curve: &cryptanalysis_suite::cryptanalysis::quasilinear_relations::CountedCurve,
+        pool: &StructuredPool,
+        residual: &residual_walk::Pt,
+    ) -> Vec<cryptanalysis_suite::cryptanalysis::structured_2lp_bsgs::StructuredWitness> {
+        match self {
+            Self::Explicit(reporter) => reporter.report(curve, residual),
+            Self::Bsgs(reporter) => reporter.report(curve, pool, residual),
+        }
+    }
+}
+
+fn structured_arm(
+    public: PublicInstance,
+    b: usize,
+    pool_size: usize,
+    bits: u32,
+    seed: u64,
+    mode: StructuredMode,
+) -> (Dense2lpCollector, ReporterPreflight, u64, usize, usize) {
+    let base = FactorBase::build(&public.curve, b).expect("frozen factor base");
+    let (structured, pool) =
+        StructuredPool::natural(&public.curve, &base, pool_size).expect("frozen structured pool");
+    let retries = structured.retries;
+    let preflight = ReporterPreflight::new(pool_size);
+    let mut collector = Dense2lpCollector::new(public, base, pool);
+    let reporter_started = collector.base.public.curve.work.snapshot();
+    let reporter = match mode {
+        StructuredMode::D1 => {
+            ExplicitReporter::build_capped(&collector.base.public.curve, &structured, CAP)
+                .map(StructuredReporter::Explicit)
+        }
+        StructuredMode::C => {
+            BsgsReporter::build_capped(&collector.base.public.curve, &structured, CAP)
+                .map(StructuredReporter::Bsgs)
+        }
+    };
+    let mut reporter_work = collector
+        .base
+        .public
+        .curve
+        .work
+        .snapshot()
+        .saturating_sub(reporter_started)
+        .complete_work();
+    let Ok(reporter) = reporter else {
+        return (collector, preflight, reporter_work, retries, 0);
+    };
+    let mut walk = Walk::new(&collector.base.public, stream(0x7374727563, bits, seed));
+    while !collector.base.complete() && collector.base.public.curve.work.complete_work() <= CAP {
+        walk.step(&collector.base.public);
+        if walk.point.inf {
+            continue;
+        }
+        for i in 0..b {
+            let residual = collector
+                .base
+                .public
+                .curve
+                .sub_point(&walk.point, &collector.base.base.points[i]);
+            if residual.inf {
+                continue;
+            }
+            let (key, sign) = canonical(&collector.base.public.curve, residual);
+            let before = collector.base.public.curve.work.snapshot();
+            let witnesses = reporter.report(&collector.base.public.curve, &structured, &key);
+            reporter_work += collector
+                .base
+                .public
+                .curve
+                .work
+                .snapshot()
+                .saturating_sub(before)
+                .complete_work();
+            for witness in witnesses {
+                let accepted = collector.accept_capped(
+                    PartialRelation {
+                        da: walk.a,
+                        db: walk.b,
+                        base_index: i,
+                        base_coefficient: 1,
+                        u: witness.u,
+                        su: sign * witness.su,
+                        v: witness.v,
+                        sv: sign * witness.sv,
+                    },
+                    CAP,
+                );
+                if accepted.is_err() {
+                    break;
+                }
+                if collector.base.complete()
+                    || collector.base.public.curve.work.complete_work() > CAP
+                {
+                    break;
+                }
+            }
+            if collector.base.complete() || collector.base.public.curve.work.complete_work() > CAP {
+                break;
+            }
+        }
+    }
+    let table_entries = match mode {
+        StructuredMode::D1 => preflight.s,
+        StructuredMode::C => preflight.m,
+    };
+    (collector, preflight, reporter_work, retries, table_entries)
 }
 
 fn mean(values: &[usize]) -> Option<f64> {
@@ -670,6 +801,7 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         signed,
         nulls,
         null_work,
+        structured,
     ) = match arm {
         DenseArm::Pair => {
             let collector = pair_arm(PublicInstance::from_raw(&instance), b, bits, seed);
@@ -685,6 +817,7 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 None,
                 None,
                 OperationCounts::default(),
+                None,
             )
         }
         DenseArm::OneLp => {
@@ -707,9 +840,10 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 None,
                 None,
                 OperationCounts::default(),
+                None,
             )
         }
-        DenseArm::Dense2lp => {
+        DenseArm::Dense2lp | DenseArm::D0 => {
             let (dense, table_entries) = dense_arm(
                 PublicInstance::from_raw(&instance),
                 b,
@@ -738,6 +872,45 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 Some(signed),
                 Some(nulls),
                 null_work,
+                None,
+            )
+        }
+        DenseArm::D1 | DenseArm::C => {
+            let mode = if matches!(arm, DenseArm::D1) {
+                StructuredMode::D1
+            } else {
+                StructuredMode::C
+            };
+            let (dense, preflight, reporter_work, retries, table_entries) = structured_arm(
+                PublicInstance::from_raw(&instance),
+                b,
+                pool_size,
+                bits,
+                seed,
+                mode,
+            );
+            let (graph_summary, nulls, null_work) = null_analysis(&dense, bits, seed);
+            let Dense2lpCollector {
+                base,
+                pool,
+                graph: signed_graph,
+                partials,
+                failed_partial_replay,
+            } = dense;
+            let signed = signed_graph.stats().clone();
+            (
+                base,
+                Some(pool),
+                partials,
+                signed.accepted_edges,
+                0,
+                table_entries,
+                failed_partial_replay,
+                Some(graph_summary),
+                Some(signed),
+                Some(nulls),
+                null_work,
+                Some((preflight, reporter_work, retries)),
             )
         }
     };
@@ -753,8 +926,11 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         && replay_outcome.partials_replayed == partials.len()
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
+    let (reporter_preflight, reporter_work, pool_retries) = structured
+        .map(|(preflight, work, retries)| (Some(preflight), Some(work), Some(retries)))
+        .unwrap_or((None, None, None));
     let report = Report {
-        schema: "dense-2lp-relations-row/v1",
+        schema: "structured-2lp-bsgs-row/v1",
         arm,
         bits,
         seed,
@@ -787,6 +963,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         nulls,
         replay: replay_outcome.clone(),
         independent_replay_group_ops: replay_outcome.independent_group_ops,
+        reporter_preflight,
+        reporter_work,
+        pool_retries,
     };
     (report, replay)
 }
@@ -796,6 +975,9 @@ fn parse_arm(value: &str) -> DenseArm {
         "pair" => DenseArm::Pair,
         "1lp" => DenseArm::OneLp,
         "dense2lp" => DenseArm::Dense2lp,
+        "d0" => DenseArm::D0,
+        "d1" => DenseArm::D1,
+        "c" => DenseArm::C,
         _ => panic!("unknown arm"),
     }
 }
