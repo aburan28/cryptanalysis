@@ -52,6 +52,30 @@ independent backend check of ECDSA signature validity, not of Elligator
 inversion, DH agreement, GF(2) recovery, timing, or owner-known-key stealth
 `[pcc:unverified]`.
 
+## Cross-arm pairing audit, 2026-12-25T18:23:22Z
+
+A separate read-only check rehashed the local 44,160-byte JSON to the
+frozen root above and compared canonical `(r,s)` pairs. The honest and
+candidate arms each contain 150 signatures, with **34 exact pairs shared
+across arms** and none at the same list position. This is expected from
+the [frozen protocol](FULLTRANSCRIPT_PROTOCOL.md): both arms clone the
+same initial `nonce` stream, and the candidate selects a subset of its
+successive valid signatures. In an ideal independent two-bit selector,
+the number shared with the honest stream's first 150 would have mean
+`150/4=37.5`; 34 is one fixed observation, not a PRF test.
+
+For comparison, two genuinely independent 150-signature arms on this
+same key and message, each drawing uniform valid ECDSA nonce scalars,
+would have probability at most `2*150^2/(n-9)`, about `3.8863e-73`, of
+even **one** identical low-S signature. A fixed `(r,s)` and owner key
+determine the nonce up to sign, so at most two nonce scalars lead to it.
+The 34 overlaps therefore expose the *paired test harness* if both arm
+outputs are supplied together. A standard single-hidden-arm detection
+game never supplies that pair, so this is not an ASA byte-output
+distinguisher. The frozen pair is a correctness control and must not be
+treated as independent samples for a two-arm population test
+`[pcc:unverified]`.
+
 ## State exposure and trial-count limits
 
 The evaluator creates the signing scalar `d`, holder scalar `a`, ephemeral
