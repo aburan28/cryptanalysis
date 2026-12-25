@@ -1679,6 +1679,22 @@ nearby prefixes on a curve. A viable local search needs a
 target-conditioned signal stronger than its current bucket size.
 [pcc:unverified]
 
+The earlier **low-degree equality-tree selector bound** also applies
+at the pencil prefix size `a=n-1=m-g-1`. On its fixed balanced
+base, a generic leaf emitting one prefix hits a uniform unique
+witness with probability at most
+`(8/3+o(1))*binom(m,a)/binom(K,a)=p^(-g+o(1))`.
+If the selector makes at most `Q` zero/nonzero tests of
+theta-rational functions of degree at most `d` along its generic
+path, exceptional branches contribute at most `O_g(Qd/p)`.
+For `Q,d=p^o(1)`, even `p^o(1)` repeated selectors have
+success `p^(-1+o(1))`, so this restricted decision model cannot
+provide the missing prefix finder. This uses only the
+hypergeometric hit count, which is valid for this `a` even when
+the dimension-removal range `a<=m-2g+1` is unavailable.
+High-degree small circuits, auxiliary roots, and field-value
+comparisons remain outside the bound. [pcc:unverified]
+
 A target-blind random affine slice does not make that jump cheaply.
 For any final chart zero set of size `Y` and `1<=d<=n`, one uniform codimension-`d`
 affine slice contains a fixed zero with probability `p^(-d)`.
