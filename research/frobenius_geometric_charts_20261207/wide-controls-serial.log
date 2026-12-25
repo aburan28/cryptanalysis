@@ -1,0 +1,263 @@
+warning: struct `BitSampleIndex` is never constructed
+  --> /tmp/crax-frobenius-chart-control/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:14:19
+   |
+14 | pub(crate) struct BitSampleIndex {
+   |                   ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `signature`, and `contains_exact` are never used
+  --> /tmp/crax-frobenius-chart-control/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:21:19
+   |
+20 | impl BitSampleIndex {
+   | ------------------- associated items in this implementation
+21 |     pub(crate) fn new(
+   |                   ^^^
+...
+79 |     fn signature(&self, point: &Point) -> Option<u32> {
+   |        ^^^^^^^^^
+...
+97 |     pub(crate) fn contains_exact(
+   |                   ^^^^^^^^^^^^^^
+
+warning: `hashed-ecdl-tensor` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running unittests src/lib.rs (/home/adamburan/cryptanalysis-make-install/suite/target/release/build/cryptanalysis-suite/36e5cb8caa6a6198/out/cryptanalysis_suite-36e5cb8caa6a6198)
+
+running 8 tests
+test cryptanalysis::frobenius_geometric_charts::tests::all_subgroup_point_coordinates_match_exhaustive_group_addition ... point=Affine { x: F2mElement { bits: [38], m: 7 }, y: F2mElement { bits: [5], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [82], m: 7 }, y: F2mElement { bits: [100], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [48], m: 7 }, y: F2mElement { bits: [26], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [88], m: 7 }, y: F2mElement { bits: [91], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(2)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [102], m: 7 }, y: F2mElement { bits: [115], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [108], m: 7 }, y: F2mElement { bits: [123], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [12], m: 7 }, y: F2mElement { bits: [17], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [30], m: 7 }, y: F2mElement { bits: [92], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [80], m: 7 }, y: F2mElement { bits: [87], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(2)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [46], m: 7 }, y: F2mElement { bits: [112], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [124], m: 7 }, y: F2mElement { bits: [56], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [76], m: 7 }, y: F2mElement { bits: [126], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [40], m: 7 }, y: F2mElement { bits: [59], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [98], m: 7 }, y: F2mElement { bits: [104], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [98], m: 7 }, y: F2mElement { bits: [10], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [40], m: 7 }, y: F2mElement { bits: [19], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [76], m: 7 }, y: F2mElement { bits: [50], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [124], m: 7 }, y: F2mElement { bits: [68], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [46], m: 7 }, y: F2mElement { bits: [94], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [80], m: 7 }, y: F2mElement { bits: [7], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(2)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [30], m: 7 }, y: F2mElement { bits: [66], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [12], m: 7 }, y: F2mElement { bits: [29], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [108], m: 7 }, y: F2mElement { bits: [23], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [102], m: 7 }, y: F2mElement { bits: [21], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [88], m: 7 }, y: F2mElement { bits: [3], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(2)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [48], m: 7 }, y: F2mElement { bits: [42], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(2)), (false, Some(2))]
+point=Affine { x: F2mElement { bits: [82], m: 7 }, y: F2mElement { bits: [54], m: 7 } } shift_found_degree=[(false, Some(3)), (false, Some(3)), (false, Some(3))]
+point=Affine { x: F2mElement { bits: [38], m: 7 }, y: F2mElement { bits: [35], m: 7 } } shift_found_degree=[(false, Some(2)), (false, Some(3)), (false, Some(2))]
+ok
+test cryptanalysis::frobenius_geometric_charts::tests::exact_131_chart_dimensions ... ok
+test cryptanalysis::frobenius_geometric_charts::tests::heldout_union_scan_matches_independent_group_enumeration ... n=7 target=Affine { x: F2mElement { bits: [38], m: 7 }, y: F2mElement { bits: [5], m: 7 } } base=28 found=true charts=1/49 incomplete=0 roots=1 degree=3 reductions=5 splits=2 construction_ns=6700 solve_ns=81793 verify_ns=5869 total_ns=92950
+n=7 target=Affine { x: F2mElement { bits: [82], m: 7 }, y: F2mElement { bits: [100], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=1 degree=3 reductions=13 splits=4 construction_ns=7632 solve_ns=86811 verify_ns=2834 total_ns=96075
+n=7 target=Affine { x: F2mElement { bits: [48], m: 7 }, y: F2mElement { bits: [26], m: 7 } } base=28 found=true charts=3/49 incomplete=0 roots=3 degree=3 reductions=23 splits=6 construction_ns=10186 solve_ns=137387 verify_ns=8653 total_ns=149766
+n=7 target=Affine { x: F2mElement { bits: [88], m: 7 }, y: F2mElement { bits: [91], m: 7 } } base=28 found=true charts=4/49 incomplete=0 roots=4 degree=3 reductions=33 splits=11 construction_ns=14191 solve_ns=198059 verify_ns=7451 total_ns=215366
+n=7 target=Affine { x: F2mElement { bits: [102], m: 7 }, y: F2mElement { bits: [115], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=4 degree=3 reductions=16 splits=4 construction_ns=7200 solve_ns=96946 verify_ns=10185 total_ns=105589
+n=7 target=Affine { x: F2mElement { bits: [108], m: 7 }, y: F2mElement { bits: [123], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=3 degree=3 reductions=17 splits=6 construction_ns=7292 solve_ns=120792 verify_ns=8233 total_ns=129485
+n=7 target=Affine { x: F2mElement { bits: [12], m: 7 }, y: F2mElement { bits: [17], m: 7 } } base=28 found=true charts=3/49 incomplete=0 roots=3 degree=3 reductions=18 splits=6 construction_ns=10155 solve_ns=119191 verify_ns=6980 total_ns=131499
+n=7 target=Affine { x: F2mElement { bits: [30], m: 7 }, y: F2mElement { bits: [92], m: 7 } } base=28 found=true charts=3/49 incomplete=0 roots=3 degree=3 reductions=17 splits=6 construction_ns=10066 solve_ns=132029 verify_ns=6280 total_ns=144298
+n=7 target=Affine { x: F2mElement { bits: [80], m: 7 }, y: F2mElement { bits: [87], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=1 degree=3 reductions=8 splits=2 construction_ns=6750 solve_ns=45910 verify_ns=4828 total_ns=54082
+n=7 target=Affine { x: F2mElement { bits: [46], m: 7 }, y: F2mElement { bits: [112], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=2 degree=3 reductions=15 splits=5 construction_ns=7502 solve_ns=109815 verify_ns=6840 total_ns=118759
+n=7 target=Affine { x: F2mElement { bits: [124], m: 7 }, y: F2mElement { bits: [56], m: 7 } } base=28 found=true charts=4/49 incomplete=0 roots=4 degree=3 reductions=30 splits=11 construction_ns=13371 solve_ns=194242 verify_ns=8944 total_ns=210548
+n=7 target=Affine { x: F2mElement { bits: [76], m: 7 }, y: F2mElement { bits: [126], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=6 degree=3 reductions=23 splits=7 construction_ns=6590 solve_ns=129616 verify_ns=11658 total_ns=137618
+n=7 target=Affine { x: F2mElement { bits: [40], m: 7 }, y: F2mElement { bits: [59], m: 7 } } base=28 found=true charts=1/49 incomplete=0 roots=1 degree=3 reductions=7 splits=1 construction_ns=3345 solve_ns=35103 verify_ns=2704 total_ns=39189
+n=7 target=Affine { x: F2mElement { bits: [98], m: 7 }, y: F2mElement { bits: [104], m: 7 } } base=28 found=true charts=1/49 incomplete=0 roots=1 degree=3 reductions=6 splits=2 construction_ns=3285 solve_ns=45368 verify_ns=5148 total_ns=49414
+n=7 target=Affine { x: F2mElement { bits: [98], m: 7 }, y: F2mElement { bits: [10], m: 7 } } base=28 found=true charts=1/49 incomplete=0 roots=1 degree=3 reductions=6 splits=2 construction_ns=2604 solve_ns=28342 verify_ns=2945 total_ns=31778
+n=7 target=Affine { x: F2mElement { bits: [40], m: 7 }, y: F2mElement { bits: [19], m: 7 } } base=28 found=true charts=1/49 incomplete=0 roots=1 degree=3 reductions=7 splits=1 construction_ns=2924 solve_ns=29424 verify_ns=4907 total_ns=33120
+n=7 target=Affine { x: F2mElement { bits: [76], m: 7 }, y: F2mElement { bits: [50], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=6 degree=3 reductions=23 splits=7 construction_ns=6310 solve_ns=121824 verify_ns=13449 total_ns=129516
+n=7 target=Affine { x: F2mElement { bits: [124], m: 7 }, y: F2mElement { bits: [68], m: 7 } } base=28 found=true charts=4/49 incomplete=0 roots=4 degree=3 reductions=30 splits=11 construction_ns=13330 solve_ns=193922 verify_ns=10517 total_ns=210187
+n=7 target=Affine { x: F2mElement { bits: [46], m: 7 }, y: F2mElement { bits: [94], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=2 degree=3 reductions=15 splits=5 construction_ns=7230 solve_ns=110637 verify_ns=5188 total_ns=119310
+n=7 target=Affine { x: F2mElement { bits: [80], m: 7 }, y: F2mElement { bits: [7], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=1 degree=3 reductions=8 splits=2 construction_ns=16905 solve_ns=44198 verify_ns=3345 total_ns=62505
+n=7 target=Affine { x: F2mElement { bits: [30], m: 7 }, y: F2mElement { bits: [66], m: 7 } } base=28 found=true charts=3/49 incomplete=0 roots=3 degree=3 reductions=17 splits=6 construction_ns=10236 solve_ns=130948 verify_ns=8212 total_ns=143677
+n=7 target=Affine { x: F2mElement { bits: [12], m: 7 }, y: F2mElement { bits: [29], m: 7 } } base=28 found=true charts=3/49 incomplete=0 roots=3 degree=3 reductions=18 splits=6 construction_ns=10057 solve_ns=118478 verify_ns=9303 total_ns=130678
+n=7 target=Affine { x: F2mElement { bits: [108], m: 7 }, y: F2mElement { bits: [23], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=3 degree=3 reductions=17 splits=6 construction_ns=6830 solve_ns=114954 verify_ns=5498 total_ns=123256
+n=7 target=Affine { x: F2mElement { bits: [102], m: 7 }, y: F2mElement { bits: [21], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=4 degree=3 reductions=16 splits=4 construction_ns=7000 solve_ns=91619 verify_ns=7149 total_ns=100041
+n=7 target=Affine { x: F2mElement { bits: [88], m: 7 }, y: F2mElement { bits: [3], m: 7 } } base=28 found=true charts=4/49 incomplete=0 roots=4 degree=3 reductions=33 splits=11 construction_ns=13841 solve_ns=195305 verify_ns=10336 total_ns=212100
+n=7 target=Affine { x: F2mElement { bits: [48], m: 7 }, y: F2mElement { bits: [42], m: 7 } } base=28 found=true charts=3/49 incomplete=0 roots=3 degree=3 reductions=23 splits=6 construction_ns=8973 solve_ns=129105 verify_ns=5527 total_ns=140121
+n=7 target=Affine { x: F2mElement { bits: [82], m: 7 }, y: F2mElement { bits: [54], m: 7 } } base=28 found=true charts=2/49 incomplete=0 roots=1 degree=3 reductions=13 splits=4 construction_ns=6840 solve_ns=80962 verify_ns=5468 total_ns=89184
+n=7 target=Affine { x: F2mElement { bits: [38], m: 7 }, y: F2mElement { bits: [35], m: 7 } } base=28 found=true charts=1/49 incomplete=0 roots=1 degree=3 reductions=5 splits=2 construction_ns=3816 solve_ns=36475 verify_ns=4867 total_ns=41032
+n=9 target=Affine { x: F2mElement { bits: [110], m: 9 }, y: F2mElement { bits: [303], m: 9 } } base=18 found=true charts=5/81 incomplete=0 roots=1 degree=3 reductions=13 splits=3 construction_ns=20992 solve_ns=141582 verify_ns=4286 total_ns=167032
+n=9 target=Affine { x: F2mElement { bits: [132], m: 9 }, y: F2mElement { bits: [283], m: 9 } } base=18 found=true charts=6/81 incomplete=0 roots=1 degree=3 reductions=16 splits=4 construction_ns=21973 solve_ns=166972 verify_ns=3446 total_ns=194454
+n=9 target=Affine { x: F2mElement { bits: [286], m: 9 }, y: F2mElement { bits: [105], m: 9 } } base=18 found=true charts=26/81 incomplete=0 roots=4 degree=3 reductions=76 splits=18 construction_ns=102363 solve_ns=746338 verify_ns=11816 total_ns=874130
+n=9 target=Affine { x: F2mElement { bits: [396], m: 9 }, y: F2mElement { bits: [399], m: 9 } } base=18 found=false charts=81/81 incomplete=0 roots=12 degree=3 reductions=230 splits=55 construction_ns=326677 solve_ns=2267682 verify_ns=29052 total_ns=2675299
+n=9 target=Affine { x: F2mElement { bits: [478], m: 9 }, y: F2mElement { bits: [23], m: 9 } } base=18 found=true charts=15/81 incomplete=0 roots=2 degree=3 reductions=45 splits=9 construction_ns=65599 solve_ns=426775 verify_ns=9594 total_ns=506876
+n=9 target=Affine { x: F2mElement { bits: [112], m: 9 }, y: F2mElement { bits: [181], m: 9 } } base=18 found=true charts=16/81 incomplete=0 roots=2 degree=3 reductions=45 splits=11 construction_ns=62243 solve_ns=448670 verify_ns=9645 total_ns=526384
+n=9 target=Affine { x: F2mElement { bits: [22], m: 9 }, y: F2mElement { bits: [466], m: 9 } } base=18 found=true charts=34/81 incomplete=0 roots=2 degree=3 reductions=89 splits=17 construction_ns=135113 solve_ns=854613 verify_ns=6169 total_ns=1023655
+n=9 target=Affine { x: F2mElement { bits: [122], m: 9 }, y: F2mElement { bits: [104], m: 9 } } base=18 found=true charts=21/81 incomplete=0 roots=5 degree=3 reductions=62 splits=15 construction_ns=84851 solve_ns=601489 verify_ns=13029 total_ns=707338
+ok
+test cryptanalysis::frobenius_geometric_charts::tests::mixed_equations_match_field_arithmetic_and_report_degree_controls ... target=0 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=1 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=2 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=3 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=4 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=5 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=6 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=7 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=8 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=9 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=10 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=11 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=12 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=13 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=14 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=15 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=16 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=17 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=18 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=19 shifts_0_1_2=[Some(2), None, Some(3)]
+target=20 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=21 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=22 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=23 shifts_0_1_2=[None, Some(3), Some(3)]
+target=24 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=25 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=26 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=27 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=28 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=29 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=30 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=31 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=32 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=33 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=34 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=35 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=36 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=37 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=38 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=39 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=40 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=41 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=42 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=43 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=44 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=45 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=46 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=47 shifts_0_1_2=[Some(2), Some(2), Some(3)]
+target=48 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=49 shifts_0_1_2=[Some(2), Some(2), Some(3)]
+target=50 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=51 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=52 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=53 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=54 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=55 shifts_0_1_2=[None, Some(3), Some(3)]
+target=56 shifts_0_1_2=[Some(3), Some(2), Some(3)]
+target=57 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=58 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=59 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=60 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=61 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=62 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=63 shifts_0_1_2=[None, Some(3), None]
+target=64 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=65 shifts_0_1_2=[None, Some(3), Some(3)]
+target=66 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=67 shifts_0_1_2=[None, None, Some(3)]
+target=68 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=69 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=70 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=71 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=72 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=73 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=74 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=75 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=76 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=77 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=78 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=79 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=80 shifts_0_1_2=[Some(3), Some(2), Some(3)]
+target=81 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=82 shifts_0_1_2=[Some(3), Some(3), Some(3)]
+target=83 shifts_0_1_2=[Some(3), Some(3), Some(3)]
+target=84 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=85 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=86 shifts_0_1_2=[Some(2), Some(2), Some(3)]
+target=87 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=88 shifts_0_1_2=[Some(3), Some(2), Some(3)]
+target=89 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=90 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=91 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=92 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=93 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=94 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=95 shifts_0_1_2=[Some(3), Some(2), Some(2)]
+target=96 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=97 shifts_0_1_2=[None, None, Some(3)]
+target=98 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=99 shifts_0_1_2=[None, Some(3), Some(3)]
+target=100 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=101 shifts_0_1_2=[None, None, None]
+target=102 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=103 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=104 shifts_0_1_2=[Some(2), Some(2), Some(3)]
+target=105 shifts_0_1_2=[Some(2), None, Some(3)]
+target=106 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=107 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=108 shifts_0_1_2=[Some(2), Some(3), Some(2)]
+target=109 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=110 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=111 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=112 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=113 shifts_0_1_2=[Some(2), Some(2), Some(3)]
+target=114 shifts_0_1_2=[Some(3), Some(2), Some(2)]
+target=115 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=116 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=117 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=118 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=119 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=120 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=121 shifts_0_1_2=[Some(3), Some(3), Some(3)]
+target=122 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=123 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=124 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+target=125 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=126 shifts_0_1_2=[Some(2), Some(2), Some(2)]
+target=127 shifts_0_1_2=[Some(2), Some(3), Some(3)]
+ok
+test cryptanalysis::frobenius_geometric_charts::tests::public_ecc2k130_chart_degree_and_cost_control ... n=131 shift=0 found=false negative=true roots=0 degree=2 reductions=1 splits=0 construction_ns=43736 solve_ns=49985 verify_ns=0
+n=131 shift=1 found=false negative=true roots=0 degree=2 reductions=1 splits=0 construction_ns=44778 solve_ns=32850 verify_ns=0
+n=131 shift=2 found=false negative=true roots=0 degree=2 reductions=1 splits=0 construction_ns=38608 solve_ns=31788 verify_ns=0
+n=131 shift=65 found=false negative=true roots=0 degree=2 reductions=1 splits=0 construction_ns=37977 solve_ns=29875 verify_ns=0
+n=131 shift=130 found=false negative=true roots=0 degree=2 reductions=1 splits=0 construction_ns=37006 solve_ns=28593 verify_ns=0
+ok
+test cryptanalysis::frobenius_geometric_charts::tests::wide_descent_checks_public_ecc2k130_coordinates ... ok
+test cryptanalysis::frobenius_geometric_charts::tests::wide_descent_matches_existing_backend_on_toy_fields ... ok
+test cryptanalysis::frobenius_geometric_charts::tests::wider_chart_has_a_positive_group_witness ... point=Affine { x: F2mElement { bits: [38], m: 7 }, y: F2mElement { bits: [5], m: 7 } } shift_found_degree=[(true, None), (true, None), (false, Some(4))]
+point=Affine { x: F2mElement { bits: [82], m: 7 }, y: F2mElement { bits: [100], m: 7 } } shift_found_degree=[(false, Some(4)), (true, None), (true, Some(4))]
+point=Affine { x: F2mElement { bits: [48], m: 7 }, y: F2mElement { bits: [26], m: 7 } } shift_found_degree=[(false, Some(4)), (false, Some(4)), (true, None)]
+point=Affine { x: F2mElement { bits: [88], m: 7 }, y: F2mElement { bits: [91], m: 7 } } shift_found_degree=[(false, Some(4)), (false, Some(4)), (false, None)]
+point=Affine { x: F2mElement { bits: [102], m: 7 }, y: F2mElement { bits: [115], m: 7 } } shift_found_degree=[(false, None), (true, None), (false, Some(4))]
+point=Affine { x: F2mElement { bits: [108], m: 7 }, y: F2mElement { bits: [123], m: 7 } } shift_found_degree=[(false, Some(4)), (true, None), (true, Some(4))]
+point=Affine { x: F2mElement { bits: [12], m: 7 }, y: F2mElement { bits: [17], m: 7 } } shift_found_degree=[(false, None), (false, Some(4)), (true, None)]
+point=Affine { x: F2mElement { bits: [30], m: 7 }, y: F2mElement { bits: [92], m: 7 } } shift_found_degree=[(false, Some(4)), (false, Some(4)), (true, None)]
+point=Affine { x: F2mElement { bits: [80], m: 7 }, y: F2mElement { bits: [87], m: 7 } } shift_found_degree=[(false, Some(4)), (true, None), (false, Some(4))]
+point=Affine { x: F2mElement { bits: [46], m: 7 }, y: F2mElement { bits: [112], m: 7 } } shift_found_degree=[(false, Some(4)), (true, Some(4)), (false, Some(4))]
+point=Affine { x: F2mElement { bits: [124], m: 7 }, y: F2mElement { bits: [56], m: 7 } } shift_found_degree=[(false, Some(4)), (false, None), (false, Some(4))]
+point=Affine { x: F2mElement { bits: [76], m: 7 }, y: F2mElement { bits: [126], m: 7 } } shift_found_degree=[(false, None), (true, None), (true, None)]
+point=Affine { x: F2mElement { bits: [40], m: 7 }, y: F2mElement { bits: [59], m: 7 } } shift_found_degree=[(true, Some(4)), (true, Some(4)), (true, None)]
+point=Affine { x: F2mElement { bits: [98], m: 7 }, y: F2mElement { bits: [104], m: 7 } } shift_found_degree=[(true, None), (false, Some(4)), (false, Some(4))]
+point=Affine { x: F2mElement { bits: [98], m: 7 }, y: F2mElement { bits: [10], m: 7 } } shift_found_degree=[(true, None), (false, Some(4)), (false, Some(4))]
+point=Affine { x: F2mElement { bits: [40], m: 7 }, y: F2mElement { bits: [19], m: 7 } } shift_found_degree=[(true, Some(4)), (true, Some(4)), (true, None)]
+point=Affine { x: F2mElement { bits: [76], m: 7 }, y: F2mElement { bits: [50], m: 7 } } shift_found_degree=[(false, None), (true, None), (true, None)]
+point=Affine { x: F2mElement { bits: [124], m: 7 }, y: F2mElement { bits: [68], m: 7 } } shift_found_degree=[(false, Some(4)), (false, None), (false, Some(4))]
+point=Affine { x: F2mElement { bits: [46], m: 7 }, y: F2mElement { bits: [94], m: 7 } } shift_found_degree=[(false, Some(4)), (true, Some(4)), (false, Some(4))]
+point=Affine { x: F2mElement { bits: [80], m: 7 }, y: F2mElement { bits: [7], m: 7 } } shift_found_degree=[(false, Some(4)), (true, None), (false, Some(4))]
+point=Affine { x: F2mElement { bits: [30], m: 7 }, y: F2mElement { bits: [66], m: 7 } } shift_found_degree=[(false, Some(4)), (false, Some(4)), (true, None)]
+point=Affine { x: F2mElement { bits: [12], m: 7 }, y: F2mElement { bits: [29], m: 7 } } shift_found_degree=[(false, None), (false, Some(4)), (true, None)]
+point=Affine { x: F2mElement { bits: [108], m: 7 }, y: F2mElement { bits: [23], m: 7 } } shift_found_degree=[(false, Some(4)), (true, None), (true, Some(4))]
+point=Affine { x: F2mElement { bits: [102], m: 7 }, y: F2mElement { bits: [21], m: 7 } } shift_found_degree=[(false, None), (true, None), (false, Some(4))]
+point=Affine { x: F2mElement { bits: [88], m: 7 }, y: F2mElement { bits: [3], m: 7 } } shift_found_degree=[(false, Some(4)), (false, Some(4)), (false, None)]
+point=Affine { x: F2mElement { bits: [48], m: 7 }, y: F2mElement { bits: [42], m: 7 } } shift_found_degree=[(false, Some(4)), (false, Some(4)), (true, None)]
+point=Affine { x: F2mElement { bits: [82], m: 7 }, y: F2mElement { bits: [54], m: 7 } } shift_found_degree=[(false, Some(4)), (true, None), (true, Some(4))]
+point=Affine { x: F2mElement { bits: [38], m: 7 }, y: F2mElement { bits: [35], m: 7 } } shift_found_degree=[(true, None), (true, None), (false, Some(4))]
+ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 3935 filtered out; finished in 0.05s
+

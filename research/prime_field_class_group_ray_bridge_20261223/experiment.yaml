@@ -1,0 +1,256 @@
+# Structured experiment specification for CLASS-GROUP-RAY-FIBER-BRIDGE-20261223
+# Schema: crypto.experiment/v1 (validates against tools/expspec/experiment.v1.schema.json)
+schema: crypto.experiment/v1
+id: EXP-PRIMEIC-CLASSGROUPRAY-001
+version: 1
+title: "Class-group horizontal crater CHM edge characters, Z/p^2 Z p-volcano collapse, and Cl(ell^v O)/Cl(O) ray-fiber selectors on prime-order ordinary E(F_p)"
+status: draft
+owner: adam
+created: "2026-12-23"
+tags: [prime-field-ic, class-group-bridge, volcano-ray-fiber, chm-self-pairing]
+
+links:
+  protocol: research/prime_field_class_group_ray_bridge_20261223/PROTOCOL.md
+  results: research/prime_field_class_group_ray_bridge_20261223/REPORT.md
+  predecessors: [research/prime_field_padic_canonical_cm_lift_20261222/REPORT.md]
+  prs: [isogeny-labs/cryptanalysis#3392]
+
+question:
+  summary: >-
+    On ordinary prime-field curves with non-trivial class group h(D_0) = 3 (|D_0| in {23, 31, 59})
+    across 12..20-bit primes, does any remaining non-generic candidate in LEAD-STR-class-group-ecdlp-bridge —
+    (Arm A) Z/p^2 Z canonical-lift p-isogeny codomain / partial-Velu / Greenberg 1-jet invariants or
+    depth v >= 2 Cl(ell^2 O)/Cl(O) volcano-floor selectors (ell in {2, 3}), or (Arm B) horizontal
+    crater-cycle Castryck-Houben-Merz / Velu denominator character vectors, loop-endomorphism
+    self-pairings, or cross-curve Cl(O) crater walks — leak > 3.5 sigma mutual information on
+    prime-order <G> or beat single-curve cyclefree_pollard_rho at 18-20 bits?
+  questions:
+    - id: Q1
+      text: >-
+        Does j(E_0^can / <[r](P_tilde + k*T)>) mod p^2 collapse identically to 1 constant j-invariant
+        by unique prime-order E_1(Z/p^2 Z) subgroup generation, and do partial-Velu w_1(P_tilde),
+        Greenberg 1-jet xi_can(P), or depth v >= 2 Cl(ell^2 O)/Cl(O) volcano-floor selectors
+        (twist_torsion_ray_fiber, velu_branch_selector) stay within <= 3.5 sigma of permutation null?
+    - id: Q2
+      text: >-
+        Along closed h = 3 horizontal ell-isogeny crater cycles (|D_0| in {23, 31, 59}), does the
+        CHM Velu denominator character extract 100% d mod 2 on planted cofactor-2 <G_{2r}> while
+        collapsing identically to (+1,+1,+1) on prime-order <G>, do odd-ell half-denominator sign
+        vectors stay <= 3.5 sigma, and does crater_bridged_rho fail to beat cyclefree_pollard_rho
+        at 18-20 bits?
+  predictions:
+    - id: P1
+      about: [Q1, Q2]
+      text: "Planted cofactor-2 CHM control achieves 100% d mod 2 recovery; Z/p^2 Z E_1 subgroup quotient collapses 100% to constant j_0^can; composed crater loop endomorphism phi_a acts linearly as [lambda_a]."
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: "All Arm A1 (velu_w1_hensel, greenberg_can_jet1) and Arm A2 (twist_torsion_ray_fiber, velu_branch_selector) prime-order features remain <= 3.5 sigma without stream replication."
+      confidence: 0.96
+    - id: P3
+      about: [Q2]
+      text: "Prime-order full Velu denominator CHM vector collapses 100% to (+1,+1,+1) (0.000 bits MI), and odd-ell half-denominator sign vectors remain <= 3.5 sigma across 12..20 bits."
+      confidence: 0.96
+    - id: P4
+      about: [Q2]
+      text: "Cold blind crater_bridged_rho and cyclefree_pollard_rho both verify 100% [d]G == Q with ~0.50 log-log slope, and crater_bridged_rho exceeds rho in ops30 at 18-20 bits across |D_0| in {23, 31, 59}."
+      confidence: 0.95
+
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-class-group-ray-bridge-20261223
+  allow_drift: true
+  frozen:
+    - path: research/prime_field_class_group_ray_bridge_20261223/PROTOCOL.md
+      sha256: "c956a28655219942ddca184ee6742e69686172a2dad17556c1c426f801a9d5fd"
+    - path: research/prime_field_class_group_ray_bridge_20261223/PREDICTIONS.md
+      sha256: "4d95005f6f0934cd247ecef1bad06497135f00f5807c11fa58b3fafac6ba73ec"
+    - path: research/prime_field_class_group_ray_bridge_20261223/SEEDS.json
+      sha256: "bb9b4d2bff7728b49fe7a1c7fd29f1d910259ba0a7173c31f0e88d4fda8d4992"
+
+paths:
+  root: research/prime_field_class_group_ray_bridge_20261223
+  out: research/prime_field_class_group_ray_bridge_20261223/results
+
+cells:
+  - {id: ctrl-planted-cofactor2-chm, role: control, params: {kind: planted_cofactor2_chm, discs: "23,31", bits: "12,14,16,18,20"}}
+  - {id: ctrl-padic-e1-collapse, role: control, params: {kind: padic_e1_subgroup_collapse, discs: "23,31,59", bits: "12"}}
+  - {id: ctrl-loop-endo-selfpair, role: control, params: {kind: crater_loop_linearity_and_tate_k1, discs: "23,31,59"}}
+  - {id: arm-a1-padic-12b, role: measure, params: {discs: "23,31,59", bits: "12", features: "velu_w1_hensel,greenberg_can_jet1"}}
+  - {id: arm-b2-crater-walk-14to20, role: measure, params: {discs: "23,31,59", bits: "14,16,18,20", baseline: "cyclefree_pollard_rho"}}
+
+matrix:
+  axes:
+    disc: ["23", "31", "59"]
+    bits: ["12", "14", "16", "18", "20"]
+  id_template: "ray-d{{disc}}-b{{bits}}"
+
+steps:
+  - id: build
+    title: Build zero-dependency release Rust experiment harness
+    scope: per_host
+    runs_on: host
+    argv: [cargo, build, --release, --manifest-path, "research/prime_field_class_group_ray_bridge_20261223/native/Cargo.toml"]
+    timeout_s: 300
+    outputs: ["research/prime_field_class_group_ray_bridge_20261223/native/target/release/class-group-ray-bridge"]
+    on_failure: stop
+  - id: measure
+    title: Execute Arm A volcano-floor/padic ray-fiber and Arm B crater-cycle CHM/walk benchmark suite
+    scope: once
+    runs_on: host
+    needs: [build]
+    argv: ["research/prime_field_class_group_ray_bridge_20261223/native/target/release/class-group-ray-bridge", "--out", "{{paths.out}}/measurements.json"]
+    timeout_s: 90
+    outputs: ["{{paths.out}}/measurements.json"]
+    gates: {after: [measurements-ok]}
+    evidence: true
+    on_failure: stop
+  - id: verify-lean
+    title: Verify zero-sorry core Lean 4 E_1 collapse, odd-order character triviality, and loop-scalar proofs
+    scope: once
+    runs_on: host
+    needs: [measure]
+    cwd: research/prime_field_class_group_ray_bridge_20261223/lean
+    argv: [lake, build]
+    timeout_s: 180
+    on_failure: stop
+
+gates:
+  - id: measurements-ok
+    kind: checks
+    description: Positive controls pass 100% and all cold blind crater/rho DLP solves verify [d]G == Q
+    checks:
+      - kind: json
+        json: {file: "{{paths.out}}/measurements.json", path: controls_all_passed}
+        op: eq
+        value: true
+      - kind: json
+        json: {file: "{{paths.out}}/measurements.json", path: dlp_summary.all_verified}
+        op: eq
+        value: true
+    on_fail: stop
+
+hosts:
+  selection: ordered
+  candidates:
+    - id: workstation
+      backend: local
+      paid: false
+      provides: {vcpus: 4, memory_gb: 16, arch: x86_64}
+      timing_valid: false
+      preemptible: false
+
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+
+metrics:
+  - id: max-prime-order-mi-sigma
+    kind: derived
+    unit: sigma
+    primary: true
+    description: Maximum pooled permutation-null mutual-information z-score across all Arm A and Arm B prime-order features
+    source: {file: "{{paths.out}}/measurements.json", path: census_summary.max_pooled_sigma}
+  - id: planted-cofactor2-chm-accuracy
+    kind: derived
+    unit: ratio
+    description: Exact d mod 2 recovery rate of horizontal 2-isogeny CHM Velu denominator character on planted cofactor-2 <G_{2r}>
+    source: {file: "{{paths.out}}/measurements.json", path: controls.planted_cofactor2_accuracy}
+  - id: padic-e1-collapse-rate
+    kind: derived
+    unit: ratio
+    description: Fraction of non-zero formal lifts in E^can(Z/p^2 Z) collapsing j(E^can / <[r]P_tilde>) to constant j_0^can
+    source: {file: "{{paths.out}}/measurements.json", path: controls.padic_e1_collapse_rate}
+  - id: crater-min-ops30-ratio-18to20
+    kind: counted
+    unit: ratio
+    primary: true
+    description: Minimum pooled crater_bridged_rho / cyclefree_pollard_rho ops30 ratio across |D_0| in {23, 31, 59} at 18-20 bits
+    source: {file: "{{paths.out}}/measurements.json", path: dlp_summary.min_ops30_ratio_18_20}
+  - id: crater-min-wall-ratio-18to20
+    kind: timing
+    unit: ratio
+    description: Minimum pooled crater_bridged_rho / cyclefree_pollard_rho wall_ns ratio across |D_0| in {23, 31, 59} at 18-20 bits
+    source: {file: "{{paths.out}}/measurements.json", path: dlp_summary.min_wall_ratio_18_20}
+
+outcome:
+  decision_rules:
+    - id: R1-obstruction-confirmed
+      about: [Q1, Q2]
+      when: >-
+        controls_all_passed == true, dlp_summary.all_verified == true, and falsifier_fired == false
+        (no prime-order feature exceeds 3.5 sigma with Stream A + A' replication and crater_bridged_rho
+        does not beat cyclefree_pollard_rho in both ops30 and wall_ns at 18-20 bits)
+      verdict: OBSTRUCTION_CONFIRMED
+      checks:
+        - kind: json
+          json: {file: "{{paths.out}}/measurements.json", path: falsifier_fired}
+          op: eq
+          value: false
+    - id: R2-falsifier-fired
+      about: [Q1, Q2]
+      when: >-
+        controls_all_passed == true and falsifier_fired == true
+        (a prime-order ray-fiber or crater-character feature exceeds 3.5 sigma with replication
+        or crater_bridged_rho beats cyclefree_pollard_rho at 18-20 bits)
+      verdict: FALSIFIER_FIRED_OPEN_LEAD
+      checks:
+        - kind: json
+          json: {file: "{{paths.out}}/measurements.json", path: falsifier_fired}
+          op: eq
+          value: true
+  invalidation:
+    - Any failure of ctrl_planted_cofactor2_chm, ctrl_e1_subgroup_collapse, or ctrl_loop_endomorphism_linearity invalidates the run.
+    - Any unverified [d]G != Q return in crater_bridged_rho or cyclefree_pollard_rho invalidates Arm B(ii) readings.
+  censoring:
+    - Timeouts (> 90 s) or host interruptions are recorded as censored and never counted toward falsifier triggers.
+
+reporting:
+  results_file: research/prime_field_class_group_ray_bridge_20261223/REPORT.md
+  sections: [executive summary, arm A volcano-floor and padic E_1 fiber test, arm B crater-cycle CHM characters and walk vs rho, formal Lean 4 proofs, conclusions]
+  required_artifacts:
+    - "{{paths.out}}/measurements.json"
+    - research/prime_field_class_group_ray_bridge_20261223/REPORT.md
+    - research/prime_field_class_group_ray_bridge_20261223/REPORT.svg
+    - research/prime_field_class_group_ray_bridge_20261223/REPORT.pdf
+  visuals: true
+
+agent:
+  executor_model: claude-haiku-5-5
+  director_model: claude-sonnet-5-5
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: allowed
+    retry_failed_step: never
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
+  instructions: >-
+    Measured on clean commit a6e2482e2de1393bc91cb5a8b1bca85dcfa59ca6 [pcc:unverified]:
+    verdict=OBSTRUCTION_CONFIRMED, falsifier_fired=false (falsifier_f1_fired=false,
+    falsifier_f2_fired=false), controls_all_passed=true (planted cofactor-2 CHM 10240/10240,
+    prime-order CHM (+1,+1,+1) 15360/15360, Z/p^2 Z E_1 collapse 68320/68320, Greenberg 1-jet
+    shift invariance 68344/68344, crater loop linearity 480/480, k=1 Tate self-pairing 64/64
+    at p=197887, r=59), max_pooled_sigma=3.232262 (range [-1.733322, +3.232262] across 66 cells),
+    max_abs_delta_mi_bits=0.053073, odd_half_denom_pos_rate=0.497201, dlp_all_verified=true
+    (384/384 crater_bridged_rho and 384/384 cyclefree_pollard_rho), min_ops30_ratio_18_20=1.609468
+    (up to 2.234197x at 20b), min_wall_ratio_18_20=1.638469 (up to 2.157989x at 20b),
+    total_wall_s=15.629000 [pcc:unverified].
+
+# Measured Results Summary (machine-readable mirror of results/measurements.json) [pcc:unverified]:
+# results:
+#   verdict: OBSTRUCTION_CONFIRMED
+#   falsifier_fired: false
+#   controls_all_passed: true
+#   planted_cofactor2_accuracy: 1.000000
+#   padic_e1_collapse_rate: 1.000000
+#   max_pooled_sigma: 3.232262
+#   min_pooled_sigma: -1.733322
+#   odd_half_denom_pos_rate: 0.497201
+#   min_ops30_ratio_18_20: 1.609468
+#   max_ops30_ratio_18_20: 2.234197
+#   min_wall_ratio_18_20: 1.638469
+#   max_wall_ratio_18_20: 2.157989
+#   total_wall_s: 15.629000

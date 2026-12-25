@@ -1,0 +1,8 @@
+{
+  "type": "fact",
+  "kind": "dead_end",
+  "statement": "On prime-order curves at 14-20 bits (p in {16411, 65537, 262147, 1048583}), Riemann-Roch zero-minor cofactor search and incremental (n-1)-minor guess-and-determine remain 7.8x-425.7x slower than matched cycle-free Pollard rho at 18-20 bits with scaling exponents 0.815-0.965 vs rho 0.662 (unit-inv 0.591) [pcc:unverified].",
+  "scope": "prime-order elliptic curves over F_p, 14-20 bits, n in {3,4}",
+  "tags": ["ecdlp", "prime-field", "minors", "riemann-roch", "dead-end"],
+  "backing": ["sha256:cdd61b80213c673bb397406c299ee39c715a9a003060fb7b9bdf069005cfbbfe"]
+}

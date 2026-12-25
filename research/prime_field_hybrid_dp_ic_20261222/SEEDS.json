@@ -1,0 +1,22 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "HYBRID-DP-IC-20261222",
+  "bit_sizes": [16, 18, 20, 22],
+  "fb_ratios": [0.02, 0.05, 0.10],
+  "dp_mask_bits": 4,
+  "dp_density_denom": 16,
+  "walk_branches": 16,
+  "curves_per_bit_size": 8,
+  "targets_per_curve": 4,
+  "streams": {
+    "A": {
+      "root_seed": 2026122201,
+      "role": "primary"
+    },
+    "A_prime": {
+      "root_seed": 2026122299,
+      "role": "independent_replication"
+    }
+  },
+  "curve_selection_rule": "Deterministic seeded scan for prime p of target bit size and small (a, b) with a != 0, b != 0, 4a^3 + 27b^2 != 0 (mod p) (j != 0, 1728), and prime group order n = #E(F_p) with exact bit_length == target_bits."
+}

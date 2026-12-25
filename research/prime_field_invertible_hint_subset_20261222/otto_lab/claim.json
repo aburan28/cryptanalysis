@@ -1,0 +1,9 @@
+{
+  "falsifier_triggered": false,
+  "lean_file": "InvertibleHintSubset.lean",
+  "lean_sha256": "64cc067794d21d8ca3c21ae4d0ed9d35d020bfe25107905752c9f04d5412eac7",
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "409eb5832e707debea7ca14713409d7e8344771f0833fd74d790aa643b4f40a0",
+  "planted_cells_recovered": 30,
+  "planted_dlp_solves_verified": 320
+}
