@@ -161,15 +161,43 @@ pub(crate) fn add_product(
 /// Every nonlinear leaf is one Tseitin AND; all split/combine work is XOR.
 /// The final coefficients are reduced by the same exact field polynomial as
 /// `add_product`. This is an optional encoding, not an arithmetic shortcut.
-fn karatsuba_coefficients(solver: &mut Solver, left: &[u32], right: &[u32]) -> Vec<u32> {
+fn schoolbook_coefficients(solver: &mut Solver, left: &[u32], right: &[u32]) -> Vec<u32> {
+    let n = left.len();
+    let mut coefficients = vec![Vec::new(); 2 * n - 1];
+    for i in 0..n {
+        for j in 0..n {
+            let q = *solver.add_vars(1).start();
+            solver.add_clause(vec![-(q as i32), left[i] as i32]);
+            solver.add_clause(vec![-(q as i32), right[j] as i32]);
+            solver.add_clause(vec![q as i32, -(left[i] as i32), -(right[j] as i32)]);
+            coefficients[i + j].push(q);
+        }
+    }
+    coefficients
+        .into_iter()
+        .map(|mut terms| {
+            if terms.len() == 1 {
+                terms[0]
+            } else {
+                let output = *solver.add_vars(1).start();
+                terms.push(output);
+                solver.add_xor(&terms, false);
+                output
+            }
+        })
+        .collect()
+}
+
+fn karatsuba_coefficients(
+    solver: &mut Solver,
+    left: &[u32],
+    right: &[u32],
+    leaf_threshold: usize,
+) -> Vec<u32> {
     debug_assert_eq!(left.len(), right.len());
     let n = left.len();
-    if n == 1 {
-        let q = *solver.add_vars(1).start();
-        solver.add_clause(vec![-(q as i32), left[0] as i32]);
-        solver.add_clause(vec![-(q as i32), right[0] as i32]);
-        solver.add_clause(vec![q as i32, -(left[0] as i32), -(right[0] as i32)]);
-        return vec![q];
+    if n <= leaf_threshold {
+        return schoolbook_coefficients(solver, left, right);
     }
     let k = n / 2;
     let m = n - k;
@@ -188,9 +216,9 @@ fn karatsuba_coefficients(solver: &mut Solver, left: &[u32], right: &[u32]) -> V
             right_sum.push(right[k + i]);
         }
     }
-    let low = karatsuba_coefficients(solver, &left[..k], &right[..k]);
-    let high = karatsuba_coefficients(solver, &left[k..], &right[k..]);
-    let mixed = karatsuba_coefficients(solver, &left_sum, &right_sum);
+    let low = karatsuba_coefficients(solver, &left[..k], &right[..k], leaf_threshold);
+    let high = karatsuba_coefficients(solver, &left[k..], &right[k..], leaf_threshold);
+    let mixed = karatsuba_coefficients(solver, &left_sum, &right_sum, leaf_threshold);
     let mut coefficients = Vec::with_capacity(2 * n - 1);
     for t in 0..2 * n - 1 {
         let mut terms = Vec::with_capacity(5);
@@ -231,10 +259,34 @@ pub(crate) fn add_product_karatsuba(
     product_is_one: bool,
     irr: &IrreduciblePoly,
 ) {
+    add_product_karatsuba_with_threshold(solver, left, right, output, product_is_one, irr, 1);
+}
+
+/// Hybrid product with a fixed schoolbook leaf width of 32 bits.
+pub(crate) fn add_product_karatsuba32(
+    solver: &mut Solver,
+    left: u32,
+    right: u32,
+    output: Option<u32>,
+    product_is_one: bool,
+    irr: &IrreduciblePoly,
+) {
+    add_product_karatsuba_with_threshold(solver, left, right, output, product_is_one, irr, 32);
+}
+
+fn add_product_karatsuba_with_threshold(
+    solver: &mut Solver,
+    left: u32,
+    right: u32,
+    output: Option<u32>,
+    product_is_one: bool,
+    irr: &IrreduciblePoly,
+    leaf_threshold: usize,
+) {
     let n = irr.degree as usize;
     let left_bits: Vec<_> = (0..n).map(|i| left + i as u32).collect();
     let right_bits: Vec<_> = (0..n).map(|i| right + i as u32).collect();
-    let coefficients = karatsuba_coefficients(solver, &left_bits, &right_bits);
+    let coefficients = karatsuba_coefficients(solver, &left_bits, &right_bits, leaf_threshold);
     let mut rows = vec![Vec::new(); n];
     let mut residue = BigUint::one();
     for &coefficient in &coefficients {
@@ -488,8 +540,7 @@ mod tests {
         }
     }
 
-    #[test]
-    fn exact_karatsuba_product_matches_reference_and_rejects_mutation() {
+    fn exact_product_control(product_adder: ProductAdder, label: &str) {
         let kc = curve().unwrap();
         let irr = &kc.curve.irreducible;
         let zero = F2mElement::zero(DEGREE);
@@ -530,9 +581,9 @@ mod tests {
             allocate_field(&mut candidate),
         );
         let started = std::time::Instant::now();
-        add_product_karatsuba(&mut candidate, a, b, Some(c), false, irr);
+        product_adder(&mut candidate, a, b, Some(c), false, irr);
         eprintln!(
-            "karatsuba_product vars={} clauses={} xors={} setup_s={:.6}",
+            "{label}_product vars={} clauses={} xors={} setup_s={:.6}",
             candidate.n_vars(),
             candidate.n_original_clauses(),
             candidate.n_xors(),
@@ -548,7 +599,7 @@ mod tests {
                     allocate_field(&mut solver),
                     allocate_field(&mut solver),
                 );
-                add_product_karatsuba(&mut solver, a, b, Some(c), false, irr);
+                product_adder(&mut solver, a, b, Some(c), false, irr);
                 fix_field(&mut solver, a, left);
                 fix_field(&mut solver, b, right);
                 let output = if flip {
@@ -558,13 +609,23 @@ mod tests {
                 };
                 fix_field(&mut solver, c, &output);
                 let result = solver.solve();
-                eprintln!("karatsuba_case={i} flipped={flip} result={result:?}");
+                eprintln!("{label}_case={i} flipped={flip} result={result:?}");
                 assert!(matches!(
                     (flip, result),
                     (false, SolveResult::Sat) | (true, SolveResult::Unsat)
                 ));
             }
         }
+    }
+
+    #[test]
+    fn exact_karatsuba_product_matches_reference_and_rejects_mutation() {
+        exact_product_control(add_product_karatsuba, "karatsuba");
+    }
+
+    #[test]
+    fn exact_karatsuba32_product_matches_reference_and_rejects_mutation() {
+        exact_product_control(add_product_karatsuba32, "karatsuba32");
     }
 
     fn fix_arithmetic_witness(

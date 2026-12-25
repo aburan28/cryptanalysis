@@ -18,7 +18,8 @@ use crate::cryptanalysis::projected_s3_sat::{
     add_side_with_product, allocate_field, conversion_rows, model_field, Side,
 };
 use crate::cryptanalysis::projected_weight_sat::{
-    add_linear_map, add_product, add_product_karatsuba, frobenius_rows, ProductAdder,
+    add_linear_map, add_product, add_product_karatsuba, add_product_karatsuba32, frobenius_rows,
+    ProductAdder,
 };
 use crate::cryptanalysis::sat::{SolveResult, Solver};
 
@@ -169,6 +170,22 @@ pub fn encode_projected_five_union_s3_masked_karatsuba(
         max_weight,
         adjacent_mask,
         add_product_karatsuba,
+    )
+}
+
+/// Experimental threshold-32 Karatsuba backend for the same masked family.
+pub fn encode_projected_five_union_s3_masked_karatsuba32(
+    curve: &KoblitzCurve,
+    target: &BinaryPoint,
+    max_weight: usize,
+    adjacent_mask: [bool; 5],
+) -> Result<ProjectedFiveUnionEncoding, String> {
+    encode_projected_five_union_s3_masked_with_product(
+        curve,
+        target,
+        max_weight,
+        adjacent_mask,
+        add_product_karatsuba32,
     )
 }
 
@@ -344,7 +361,7 @@ mod tests {
         }
     }
 
-    fn fixed_witness_control(lower_short_xors: bool, adjacent_mask: [bool; 5], karatsuba: bool) {
+    fn fixed_witness_control(lower_short_xors: bool, adjacent_mask: [bool; 5], backend: u8) {
         let started = std::time::Instant::now();
         let kc = curve().unwrap();
         let basis = CheckpointBasis::new().unwrap();
@@ -432,10 +449,11 @@ mod tests {
                 fix_field(&mut encoding.solver, start, value);
             }
         };
-        let mut encoding = if karatsuba {
-            encode_projected_five_union_s3_masked_karatsuba(&kc, &target, 5, adjacent_mask)
-        } else {
-            encode_projected_five_union_s3_masked(&kc, &target, 5, adjacent_mask)
+        let mut encoding = match backend {
+            0 => encode_projected_five_union_s3_masked(&kc, &target, 5, adjacent_mask),
+            1 => encode_projected_five_union_s3_masked_karatsuba(&kc, &target, 5, adjacent_mask),
+            32 => encode_projected_five_union_s3_masked_karatsuba32(&kc, &target, 5, adjacent_mask),
+            _ => panic!("unknown product backend"),
         }
         .unwrap();
         if lower_short_xors {
@@ -458,10 +476,21 @@ mod tests {
         assert!(!witness.signed_frobenius_row.is_empty());
 
         let wrong_target = kc.mul(kc.generator(), &BigUint::from(17u8));
-        let mut wrong = if karatsuba {
-            encode_projected_five_union_s3_masked_karatsuba(&kc, &wrong_target, 5, adjacent_mask)
-        } else {
-            encode_projected_five_union_s3_masked(&kc, &wrong_target, 5, adjacent_mask)
+        let mut wrong = match backend {
+            0 => encode_projected_five_union_s3_masked(&kc, &wrong_target, 5, adjacent_mask),
+            1 => encode_projected_five_union_s3_masked_karatsuba(
+                &kc,
+                &wrong_target,
+                5,
+                adjacent_mask,
+            ),
+            32 => encode_projected_five_union_s3_masked_karatsuba32(
+                &kc,
+                &wrong_target,
+                5,
+                adjacent_mask,
+            ),
+            _ => panic!("unknown product backend"),
         }
         .unwrap();
         if lower_short_xors {
@@ -481,22 +510,27 @@ mod tests {
     #[test]
     #[ignore = "original native-XOR fixed control exceeded the frozen 2-GiB cap"]
     fn exact_union_five_s3_fixed_witness_replays() {
-        fixed_witness_control(false, [true; 5], false);
+        fixed_witness_control(false, [true; 5], 0);
     }
 
     #[test]
     #[ignore = "mixed-XOR full-union fixed control exceeded the frozen 2-GiB cap"]
     fn exact_union_five_s3_mixed_xor_fixed_witness_replays() {
-        fixed_witness_control(true, [true; 5], false);
+        fixed_witness_control(true, [true; 5], 0);
     }
 
     #[test]
     fn exact_union_five_s3_two_arm_fixed_witness_replays() {
-        fixed_witness_control(false, [false, true, false, true, false], false);
+        fixed_witness_control(false, [false, true, false, true, false], 0);
     }
 
     #[test]
     fn exact_union_five_s3_two_arm_karatsuba_fixed_witness_replays() {
-        fixed_witness_control(false, [false, true, false, true, false], true);
+        fixed_witness_control(false, [false, true, false, true, false], 1);
+    }
+
+    #[test]
+    fn exact_union_five_s3_two_arm_karatsuba32_fixed_witness_replays() {
+        fixed_witness_control(false, [false, true, false, true, false], 32);
     }
 }
