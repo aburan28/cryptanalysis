@@ -1,0 +1,13 @@
+{
+  "name": "nonce_v1",
+  "level": "sig",
+  "description": "Per ECDSA signature, with the private key known: the nonce k = (z + r d)/s mod n is recovered and read as kc = min(k, n - k), because an implementation that normalises s to the low half has in effect replaced k by n - k; kc is the same for both choices. Features: top 5 bits and bit-length deficit of kc in the curve width (uniform k gives kc uniform on [1, n/2): deficit >= 1 always, msb5 < 16), its low 3 bits, whether s is in the low half, and how r and s were DER-encoded (content length relative to ceil(W/8): -1 stripped leading zero, 0 exact, 1 sign byte; DER-correct encoders give 0 or 1 about half each). Nonce generation (random, RFC 6979, hedged) and DER habits differ between implementations; a nonce bit-length bias is also the Minerva/LadderLeak attack surface.",
+  "features": [
+    {"name": "k_msb5", "fn": "msb", "input": "kc", "bits": 5},
+    {"name": "k_deficit", "fn": "bitlen_deficit", "input": "kc", "cap": 4},
+    {"name": "k_lsb3", "fn": "lsb", "input": "kc", "bits": 3},
+    {"name": "low_s", "fn": "low_s", "input": "s"},
+    {"name": "r_len", "fn": "int_len_class", "input": "sig.r_len"},
+    {"name": "s_len", "fn": "int_len_class", "input": "sig.s_len"}
+  ]
+}
