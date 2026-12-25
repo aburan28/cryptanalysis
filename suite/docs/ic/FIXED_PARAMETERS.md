@@ -385,6 +385,14 @@ pilot reached a 30 s cap without a verdict (30.059 s wall, 1,052,780 KB peak
 RSS). For any one fixed point, the four-summand uniform-target coverage
 ceiling is `(619388176)^4/N < 0.00021627`; this is an upper bound, not a
 yield estimate. The pilot establishes no relation or noncoverage. [pcc:unverified]
+An opt-in mixed parity backend lowered the revised five-S3 circuit's 3,003
+XOR rows of arity at most four into 13,108 stored CNF clauses, leaving 5,250
+native XOR rows and 389,700 variables for public Q. Exhaustive three- and
+four-bit parity equivalence controls and a fixed five-point S6/group witness
+with altered-target negative control passed. The unrestricted public-Q run
+again reached a 30 s external cap without a verdict (30.048 s wall,
+746,028 KB peak RSS, including 2.446 s of setup). This one run does not
+establish a timing improvement, relation yield, or noncoverage. [pcc:unverified]
 The slide 13 torus construction supplies multiplicative smoothness relations;
 its pointwise rational-kernel premise over the only proper subfield `F₂` is
 not met by a degree-131 elliptic kernel. No elliptic point-sum relation

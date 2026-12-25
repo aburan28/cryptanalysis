@@ -106,6 +106,13 @@ as `Q = kP` on the exact curve.
   passed. A fixed point's four-summand uniform-target coverage ceiling is
   below `0.00021627`; this single censored pilot provides no relation or
   noncoverage finding. [pcc:unverified]
+- **Mixed parity backend:** Opt-in lowering of XOR rows with at most four
+  literals moved 3,003 rows into 13,108 stored CNF clauses, leaving 5,250
+  native XOR rows for the exact public-Q five-S3 circuit. Exhaustive small
+  parity equivalence and fixed exact-curve S6/group controls passed. The
+  unrestricted public-Q query timed out at 30.048 s wall, 746,028 KB peak
+  RSS, without a verdict; setup took 2.446 s. This censored run is no
+  relation or speed result. [pcc:unverified]
 - **Derived:** The native weight-at-most-three projected census has 1,392 signed
   columns and 364,704 subgroup points. Its five-sum uniform-target coverage is
   at most `364704^5 / N < 9.49e-12`; a five-sum counting ceiling of one needs at least 58,421,660 base points. [pcc:unverified]

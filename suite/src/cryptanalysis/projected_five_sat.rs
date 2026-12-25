@@ -413,6 +413,58 @@ mod tests {
     }
 
     #[test]
+    fn exact_five_s3_short_xor_lowering_replays() {
+        let kc = curve().unwrap();
+        let (seeds, points, bridges, target) = constructed_inputs();
+        let mut encoding = encode_projected_five_s3(&kc, &target, 5).unwrap();
+        let (rows, clauses) = encoding.solver.lower_short_xors_to_cnf(4).unwrap();
+        assert!(rows > 2_000 && clauses > rows);
+        fix_constructed_inputs(&mut encoding, &seeds, &points, &bridges, 0);
+        assert!(matches!(
+            encoding.solve_verified(1).unwrap(),
+            FiveSearch::Witness(_)
+        ));
+
+        let wrong_target = kc.mul(kc.generator(), &BigUint::from(17u8));
+        let mut wrong = encode_projected_five_s3(&kc, &wrong_target, 5).unwrap();
+        wrong.solver.lower_short_xors_to_cnf(4).unwrap();
+        fix_constructed_inputs(&mut wrong, &seeds, &points, &bridges, 0);
+        assert!(matches!(
+            wrong.solve_verified(1).unwrap(),
+            FiveSearch::Unsat
+        ));
+    }
+
+    #[test]
+    #[ignore = "bounded separately: short-XOR-lowered public-target SAT query"]
+    fn exact_five_s3_short_xor_public_target_query() {
+        let started = std::time::Instant::now();
+        let kc = curve().unwrap();
+        let public_target = target(&kc).unwrap();
+        let mut encoding = encode_projected_five_s3(&kc, &public_target, 5).unwrap();
+        let (rows, clauses) = encoding.solver.lower_short_xors_to_cnf(4).unwrap();
+        eprintln!(
+            "short_xor_setup rows_lowered={rows} clauses_added={clauses} vars={} clauses={} xors={} setup_s={:.3}",
+            encoding.solver.n_vars(),
+            encoding.solver.n_original_clauses(),
+            encoding.solver.n_xors(),
+            started.elapsed().as_secs_f64()
+        );
+        encoding.solver.conflict_budget = 100;
+        match encoding.solve_verified(1).unwrap() {
+            FiveSearch::Witness(witness) => {
+                let sum = witness
+                    .points
+                    .iter()
+                    .fold(BinaryPoint::Infinity, |acc, point| kc.add(&acc, point));
+                assert_eq!(sum, public_target);
+            }
+            FiveSearch::Unsat => eprintln!("UNSAT: short-XOR-lowered five-S3 circuit"),
+            FiveSearch::Exhausted => eprintln!("censored: short-XOR SAT budget exhausted"),
+        }
+    }
+
+    #[test]
     fn exact_five_s3_circuit_constructs_for_public_target() {
         let kc = curve().unwrap();
         let public_target = target(&kc).unwrap();

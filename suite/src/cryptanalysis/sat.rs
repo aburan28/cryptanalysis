@@ -554,6 +554,57 @@ impl Solver {
         self.xors.len()
     }
 
+    /// Move short parity rows into equivalent CNF before search. A row of
+    /// arity `k` contributes `2^(k-1)` clauses, while longer rows keep native
+    /// Gauss-Jordan reasoning. This is an opt-in matrix-size experiment;
+    /// callers should not use a cutoff above eight.
+    pub fn lower_short_xors_to_cnf(&mut self, max_arity: usize) -> Result<(usize, usize), String> {
+        if max_arity > 8 || !self.trail_lim.is_empty() || self.conflicts != 0 {
+            return Err("short XOR lowering requires cutoff <= 8 before search".into());
+        }
+        let old_clauses = self.n_orig_clauses;
+        let mut kept = Vec::with_capacity(self.xors.len());
+        let mut lowered = 0;
+        for row in std::mem::take(&mut self.xors) {
+            let mut vars = Vec::new();
+            for (word_index, &word) in row.mask.iter().enumerate() {
+                let mut bits = word;
+                while bits != 0 {
+                    let bit = bits.trailing_zeros() as usize;
+                    vars.push((word_index * 64 + bit + 1) as Lit);
+                    bits &= bits - 1;
+                }
+            }
+            if vars.len() > max_arity {
+                kept.push(row);
+                continue;
+            }
+            lowered += 1;
+            for assignment in 0..(1usize << vars.len()) {
+                if (assignment.count_ones() & 1 == 1) == row.rhs {
+                    continue;
+                }
+                let clause = vars
+                    .iter()
+                    .enumerate()
+                    .map(|(bit, &var)| {
+                        if assignment & (1 << bit) != 0 {
+                            -var
+                        } else {
+                            var
+                        }
+                    })
+                    .collect();
+                self.add_clause(clause);
+            }
+        }
+        self.xors = kept;
+        self.matrix.clear();
+        self.pivot.clear();
+        self.xor_epoch = u64::MAX;
+        Ok((lowered, self.n_orig_clauses - old_clauses))
+    }
+
     /// **Add `count` fresh variables**, returning their 1-indexed
     /// range.  Every per-variable structure grows, the parity bitmasks
     /// are widened, and the live Gauss-Jordan matrix is rebuilt on the
@@ -2317,6 +2368,42 @@ mod tests {
             parse_dimacs_xor(src_bad).expect("parse").solve(),
             SolveResult::Unsat
         );
+    }
+
+    #[test]
+    fn short_xor_lowering_matches_all_three_and_four_bit_assignments() {
+        for arity in [3u32, 4] {
+            let vars: Vec<u32> = (1..=arity).collect();
+            for rhs in [false, true] {
+                for assignment in 0..(1u32 << arity) {
+                    let mut solver = Solver::new(arity);
+                    assert!(solver.add_xor(&vars, rhs));
+                    assert_eq!(
+                        solver.lower_short_xors_to_cnf(4).unwrap(),
+                        (1, 1usize << (arity - 1))
+                    );
+                    assert_eq!(solver.n_xors(), 0);
+                    for var in 1..=arity {
+                        let lit = if assignment & (1 << (var - 1)) != 0 {
+                            var as Lit
+                        } else {
+                            -(var as Lit)
+                        };
+                        solver.add_clause(vec![lit]);
+                    }
+                    let expected = (assignment.count_ones() & 1 == 1) == rhs;
+                    assert_eq!(
+                        solver.solve() == SolveResult::Sat,
+                        expected,
+                        "arity={arity} rhs={rhs} assignment={assignment}"
+                    );
+                }
+            }
+        }
+        let mut long = Solver::new(5);
+        assert!(long.add_xor(&[1, 2, 3, 4, 5], true));
+        assert_eq!(long.lower_short_xors_to_cnf(4).unwrap(), (0, 0));
+        assert_eq!(long.n_xors(), 1);
     }
 
     #[test]
