@@ -286,6 +286,7 @@ pub mod quartic_symmetry;
 pub mod quartic_order;
 pub mod quartic_two_count;
 pub mod quasi_subfield;
+pub mod quasilinear_relations;
 pub mod research_bench;
 pub mod residual_walk;
 pub mod s3_affine_projection;
