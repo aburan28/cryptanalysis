@@ -1,0 +1,21 @@
+{
+  "schema": "synthetic-asa-study-v1",
+  "study_id": "klepto-asa-20261225",
+  "protocol_revision": 1,
+  "secret_seed_sha256": "1aa927d96f7bcee622cf97d31ec17949a20e8bd38c34018541dde1e7a900af17",
+  "secret_seed_width_bytes": 32,
+  "secret_seed_custody": "Withheld outside the repository until output-root freeze; revealed only for synthetic replay",
+  "stream_kdf": "HMAC-SHA256(seed, ASCII('klepto-asa-v1|') || UTF8(domain) || 0x00 || uint64_be(counter)); counter starts at zero per domain",
+  "byte_order": "big-endian for scalar and signature values",
+  "python_version": "3.13.1",
+  "cryptography_version": "48.0.0",
+  "curve_arms": ["secp256k1", "P-256"],
+  "signatures_per_curve": 150,
+  "equations_per_signature": 2,
+  "fixed_erasure_count": 10,
+  "snapshot_forks": 512,
+  "count_code": {"bucket_count": 256, "carriers": 117},
+  "distribution_arm": {"curve": "secp256k1", "samples_per_arm": 4000, "r_modulus_bins": 32},
+  "statistical_status": "Exploratory single-seed diagnostics; no equivalence or security claim",
+  "timing_status": "Analytic candidate-count boundary only; no wall-clock performance claim"
+}
