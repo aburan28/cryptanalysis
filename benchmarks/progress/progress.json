@@ -27,12 +27,12 @@
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
     }
   ],
-  "latest_record": "20261219T2239Z-prime-orbit-cyclic-index-heldout",
+  "latest_record": "20261225T1648Z-prime-ladder-polylog-sea-20261225",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 107,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -948,6 +948,129 @@
       ],
       "problem": "ecdlp:ca-bench-generic-ec",
       "unit": "S"
+    },
+    {
+      "better": "lower",
+      "first": 2.280042,
+      "latest": 2.280042,
+      "latest_derived": {
+        "value_over_reference": 4.294884
+      },
+      "metric": "f4_cells_exponent",
+      "points": [
+        {
+          "commit": "ddcabd7dcac0",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 4.294884
+          },
+          "n": 36,
+          "record": "20261225T1648Z-prime-ladder-polylog-sea-20261225",
+          "reference": 0.530874,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Wave 48A prime-field structural probe (13.67s clean tree): IDEA-111 refuted (F4 rows slope 1.39, cells 2.28 vs rho 0.53, 36/36 exact); IDEA-119 refuted (1024/1024 Weil reciprocity, 60/60 Fp* control, prime-order max MI 0.0012b); SEA orthogonal (192/192 match, 82/82 Velu, 100% cofactor control, prime-order max MI 0.0044b); 38 Lean 4.34.1 theorems [pcc:unverified]",
+          "value": 2.280042
+        }
+      ],
+      "problem": "ecdlp:prime-ladder-polylog-sea",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1.389924,
+      "latest": 1.389924,
+      "latest_derived": {
+        "value_over_reference": 2.618181
+      },
+      "metric": "f4_rows_exponent",
+      "points": [
+        {
+          "commit": "ddcabd7dcac0",
+          "date": "2026-12-25",
+          "derived": {
+            "value_over_reference": 2.618181
+          },
+          "n": 36,
+          "record": "20261225T1648Z-prime-ladder-polylog-sea-20261225",
+          "reference": 0.530874,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Wave 48A prime-field structural probe (13.67s clean tree): IDEA-111 refuted (F4 rows slope 1.39, cells 2.28 vs rho 0.53, 36/36 exact); IDEA-119 refuted (1024/1024 Weil reciprocity, 60/60 Fp* control, prime-order max MI 0.0012b); SEA orthogonal (192/192 match, 82/82 Velu, 100% cofactor control, prime-order max MI 0.0044b); 38 Lean 4.34.1 theorems [pcc:unverified]",
+          "value": 1.389924
+        }
+      ],
+      "problem": "ecdlp:prime-ladder-polylog-sea",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 1024.0,
+      "latest": 1024.0,
+      "latest_derived": {},
+      "metric": "polylog_reciprocity_verified",
+      "points": [
+        {
+          "commit": "ddcabd7dcac0",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1024,
+          "record": "20261225T1648Z-prime-ladder-polylog-sea-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 48A prime-field structural probe (13.67s clean tree): IDEA-111 refuted (F4 rows slope 1.39, cells 2.28 vs rho 0.53, 36/36 exact); IDEA-119 refuted (1024/1024 Weil reciprocity, 60/60 Fp* control, prime-order max MI 0.0012b); SEA orthogonal (192/192 match, 82/82 Velu, 100% cofactor control, prime-order max MI 0.0044b); 38 Lean 4.34.1 theorems [pcc:unverified]",
+          "value": 1024.0
+        }
+      ],
+      "problem": "ecdlp:prime-ladder-polylog-sea",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 192.0,
+      "latest": 192.0,
+      "latest_derived": {},
+      "metric": "sea_classification_matches",
+      "points": [
+        {
+          "commit": "ddcabd7dcac0",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 192,
+          "record": "20261225T1648Z-prime-ladder-polylog-sea-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 48A prime-field structural probe (13.67s clean tree): IDEA-111 refuted (F4 rows slope 1.39, cells 2.28 vs rho 0.53, 36/36 exact); IDEA-119 refuted (1024/1024 Weil reciprocity, 60/60 Fp* control, prime-order max MI 0.0012b); SEA orthogonal (192/192 match, 82/82 Velu, 100% cofactor control, prime-order max MI 0.0044b); 38 Lean 4.34.1 theorems [pcc:unverified]",
+          "value": 192.0
+        }
+      ],
+      "problem": "ecdlp:prime-ladder-polylog-sea",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 13.6704,
+      "latest": 13.6704,
+      "latest_derived": {},
+      "metric": "wall_total_s",
+      "points": [
+        {
+          "commit": "ddcabd7dcac0",
+          "date": "2026-12-25",
+          "derived": {},
+          "n": 1,
+          "record": "20261225T1648Z-prime-ladder-polylog-sea-20261225",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 48A prime-field structural probe (13.67s clean tree): IDEA-111 refuted (F4 rows slope 1.39, cells 2.28 vs rho 0.53, 36/36 exact); IDEA-119 refuted (1024/1024 Weil reciprocity, 60/60 Fp* control, prime-order max MI 0.0012b); SEA orthogonal (192/192 match, 82/82 Velu, 100% cofactor control, prime-order max MI 0.0044b); 38 Lean 4.34.1 theorems [pcc:unverified]",
+          "value": 13.6704
+        }
+      ],
+      "problem": "ecdlp:prime-ladder-polylog-sea",
+      "unit": "wall_s"
     },
     {
       "better": "lower",
