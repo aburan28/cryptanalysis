@@ -180,6 +180,22 @@ toy solve does not measure the random coloring success rate or the
 cost of certifying empty systems, and its S-pair reduction does not
 establish a growing-parameter bound. [pcc:unverified]
 
+The [frozen empty-coloring control](unique_thinning_colored_empty_protocol.md)
+kept the same panel but assigned colors so the unique signed witness
+repeats a color. Four products of linear forms had 26 expanded terms
+and maximum degree three. SymPy Buchberger returned the unit basis
+`1` after five S-pairs; the largest raw S-polynomial had degree four
+and nine terms. Both source equations and basis had no zeros on the
+`30*31` regular chart grid. The
+[raw JSON](unique_thinning_colored_empty.json) and
+[stage log](unique_thinning_colored_empty.stderr) replayed
+byte-for-byte; their SHA-256 digests are
+`bedb4898d4754e88432306b3ea78850a8bfb988200a11892ae78e28db9eed766`
+and
+`2f2706ea041d7fc28b34b9845bb2bcb731c9a3a91183f908aab53276e75e73ae`.
+This is one designed empty toy case. It shows neither a typical
+empty-coloring cost nor a growing-parameter bound. [pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json

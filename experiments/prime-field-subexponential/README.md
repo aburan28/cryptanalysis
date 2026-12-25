@@ -918,7 +918,9 @@ A [frozen colored-linear positive control](unique_thinning_elimination_limit.md)
 on the `p=31, K=9, m=4` signed panel gave the same unique chart point
 with five SymPy Buchberger S-pairs, versus 38 for the prior signed
 equations. Its coloring was chosen to retain that known witness; the
-many empty random colorings and growing-field cost remain open.
+matching [designed empty control](unique_thinning_elimination_limit.md)
+also finished in five S-pairs with unit basis. Typical random
+colorings and growing-field cost remain open.
 [pcc:unverified]
 
 The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
