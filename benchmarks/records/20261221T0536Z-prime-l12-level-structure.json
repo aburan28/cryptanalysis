@@ -1,0 +1,107 @@
+{
+  "branch": "research/prime-l12-level-structure-20261220",
+  "closed_utc": "2026-12-21T05:38:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_l12_level_structure_20261220/native/target/release/prime_field_l12_level_structure",
+        "--output",
+        "research/prime_field_l12_level_structure_20261220/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T05:36:52+00:00",
+      "wall_s": 2.187
+    }
+  ],
+  "commit": "28ea05ca5ac359936ddf03cdd164977863ba9230",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T05:36:52+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T0536Z-prime-l12-level-structure",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 56,
+      "name": "min_p_bonf",
+      "note": "Min Bonferroni-corrected p across 56 (curve, N_div, feature) tests [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.298752
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 56,
+      "name": "min_p_raw",
+      "note": "Min raw chi-square p across 56 tests [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.005335
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 56,
+      "name": "bonf_sig_count",
+      "note": "Tests with p_bonf < 0.01 (0/56; falsifier_fired=false) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "planted_ctrl_chi2_over_df",
+      "note": "Planted mod-3 parity positive control chi2/df=4000/8 (p=0.0) on 4/4 curves [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 500.0
+    }
+  ],
+  "problem": "prime-field-ecdlp-l12-level-structure",
+  "raw": [
+    {
+      "bytes": 15749,
+      "path": "research/prime_field_l12_level_structure_20261220/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/58/582b10fed981d35a10e86f28583dd8633a44fe8b23cb278dbe9dd79d2f09d34b",
+      "sha256": "582b10fed981d35a10e86f28583dd8633a44fe8b23cb278dbe9dd79d2f09d34b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_l12_level_structure_20261220/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_l12_level_structure_20261220/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-l12-level-structure",
+  "status": "measured",
+  "summary": "L12 closed (independence confirmed; falsifier did not fire): 0/56 tests reach Bonferroni p<0.01 (min_p_bonf=0.298752, min_p_raw=0.005335), planted mod-3 positive control triggers chi2=4000 (p=0.0) on 4/4 curves, Otto audit clean, Lean 4 3-torsion proof 0 sorry 0 axioms [pcc:unverified].",
+  "validation": null
+}

@@ -1,0 +1,8 @@
+[package]
+name = "l2-tropical-staircase"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "l2-tropical-staircase"
+path = "src/main.rs"

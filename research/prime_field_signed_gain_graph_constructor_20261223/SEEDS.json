@@ -1,0 +1,143 @@
+{
+  "experiment_id": "PRIME-SIGNED-GAIN-GRAPH-CONSTRUCTOR-20261223",
+  "policy": "isogeny-labs/experiment-seeds/v1",
+  "leads": [
+    "docs/known-label-next-leads-20261028",
+    "docs/known-label-pair-index-20261029",
+    "problems/known-label-thin-coordinate-construction.md",
+    "ECDLP-IDEA-173",
+    "LEAD-ICE-relation-graph-rank-large-prime"
+  ],
+  "master_seed_hex": "0x51696A1920261223",
+  "prng": "SplitMix64 (exact 64-bit wrapping Weyl+avalanche stream, deterministic domain-keyed)",
+  "calibration_fixture_827": {
+    "curve_id": "EC1P10Cfphcf15d87ab724",
+    "curve_uid": "urn:ec-record:1:sha256:cf15d87ab724c8d1fc74d88af320937e4c1cc7e706d4e0e8a0d11734831342a3",
+    "p": 827,
+    "a": 1,
+    "b": 15,
+    "r": 823,
+    "generator": [2, 822],
+    "test_secret": 23,
+    "vertex_scalars": [2, 7, 16, 27, 45, 63, 90],
+    "coset_exponent": 7
+  },
+  "panel1_known_label_ladder": {
+    "instances_per_rung": 16,
+    "coset_instances_per_stream": 4,
+    "small_abscissa_instances_per_stream": 4,
+    "query_batch_size": 256,
+    "arms": [
+      "poly_tree_signed_graph",
+      "hash_pair_dict_signed_graph",
+      "cubic_prony_4seed",
+      "reusable_multitarget_bsgs",
+      "cyclefree_pollard_rho"
+    ],
+    "rungs": [
+      {"bits": 12, "p": 4159,    "ambient_b": 22,  "prim_root": 3,  "a": 1, "b": 4,  "r": 4049,    "j": 1275,   "gx": 4, "gy": 1168},
+      {"bits": 14, "p": 16661,   "ambient_b": 34,  "prim_root": 10, "a": 1, "b": 28, "r": 16447,   "j": 5405,   "gx": 1, "gy": 4645},
+      {"bits": 16, "p": 65557,   "ambient_b": 54,  "prim_root": 5,  "a": 1, "b": 4,  "r": 65537,   "j": 43921,  "gx": 3, "gy": 16246},
+      {"bits": 18, "p": 262501,  "ambient_b": 84,  "prim_root": 2,  "a": 1, "b": 74, "r": 263167,  "j": 145411, "gx": 1, "gy": 2510},
+      {"bits": 20, "p": 1048681, "ambient_b": 120, "prim_root": 19, "a": 1, "b": 24, "r": 1046657, "j": 194690, "gx": 1, "gy": 85298}
+    ]
+  },
+  "panel2_zaslavsky_gain_audit": {
+    "total_curves": 48,
+    "curves_per_rung": 12,
+    "factor_base_size": 8,
+    "diamond_basepoints": 6,
+    "planted_relation_cycles": 24,
+    "gain_families": [
+      "planted_scalar_diff_zmod_r",
+      "chord_slope_fp_add",
+      "miller_line_ratio_fp_mul",
+      "abscissa_diff_step_fp_add",
+      "semaev_s3_ratio_fp_mul",
+      "nonabelian_pgl2_mobius"
+    ],
+    "curves": [
+      {"bits": 12, "stream": "A",       "idx": 0,  "p": 4099,   "a": 1, "b": 34, "r": 4049,   "j": 4053,   "gx": 1, "gy": 6},
+      {"bits": 12, "stream": "A",       "idx": 1,  "p": 4111,   "a": 1, "b": 8,  "r": 4177,   "j": 811,    "gx": 1, "gy": 1683},
+      {"bits": 12, "stream": "A",       "idx": 2,  "p": 4127,   "a": 1, "b": 13, "r": 4159,   "j": 616,    "gx": 2, "gy": 652},
+      {"bits": 12, "stream": "A",       "idx": 3,  "p": 4129,   "a": 1, "b": 22, "r": 4051,   "j": 1077,   "gx": 1, "gy": 2032},
+      {"bits": 12, "stream": "A",       "idx": 4,  "p": 4133,   "a": 1, "b": 40, "r": 4157,   "j": 211,    "gx": 5, "gy": 1182},
+      {"bits": 12, "stream": "A",       "idx": 5,  "p": 4139,   "a": 1, "b": 7,  "r": 4049,   "j": 969,    "gx": 1, "gy": 3},
+      {"bits": 12, "stream": "A_prime", "idx": 6,  "p": 4153,   "a": 1, "b": 7,  "r": 4073,   "j": 1135,   "gx": 1, "gy": 3},
+      {"bits": 12, "stream": "A_prime", "idx": 7,  "p": 4157,   "a": 1, "b": 12, "r": 4127,   "j": 3676,   "gx": 1, "gy": 359},
+      {"bits": 12, "stream": "A_prime", "idx": 8,  "p": 4159,   "a": 1, "b": 4,  "r": 4049,   "j": 1275,   "gx": 4, "gy": 1168},
+      {"bits": 12, "stream": "A_prime", "idx": 9,  "p": 4177,   "a": 1, "b": 23, "r": 4261,   "j": 3258,   "gx": 1, "gy": 5},
+      {"bits": 12, "stream": "A_prime", "idx": 10, "p": 4201,   "a": 1, "b": 3,  "r": 4099,   "j": 62,     "gx": 1, "gy": 2028},
+      {"bits": 12, "stream": "A_prime", "idx": 11, "p": 4211,   "a": 1, "b": 32, "r": 4259,   "j": 2862,   "gx": 1, "gy": 2049},
+      {"bits": 14, "stream": "A",       "idx": 0,  "p": 16381,  "a": 1, "b": 61, "r": 16361,  "j": 1675,   "gx": 1, "gy": 3303},
+      {"bits": 14, "stream": "A",       "idx": 1,  "p": 16411,  "a": 1, "b": 36, "r": 16657,  "j": 2917,   "gx": 2, "gy": 5113},
+      {"bits": 14, "stream": "A",       "idx": 2,  "p": 16417,  "a": 1, "b": 20, "r": 16363,  "j": 15512,  "gx": 1, "gy": 1960},
+      {"bits": 14, "stream": "A",       "idx": 3,  "p": 16421,  "a": 1, "b": 13, "r": 16267,  "j": 16027,  "gx": 3, "gy": 6216},
+      {"bits": 14, "stream": "A",       "idx": 4,  "p": 16427,  "a": 1, "b": 55, "r": 16553,  "j": 1714,   "gx": 2, "gy": 3014},
+      {"bits": 14, "stream": "A",       "idx": 5,  "p": 16433,  "a": 1, "b": 9,  "r": 16519,  "j": 11351,  "gx": 2, "gy": 1767},
+      {"bits": 14, "stream": "A_prime", "idx": 6,  "p": 16447,  "a": 1, "b": 23, "r": 16301,  "j": 9865,   "gx": 1, "gy": 5},
+      {"bits": 14, "stream": "A_prime", "idx": 7,  "p": 16451,  "a": 1, "b": 32, "r": 16487,  "j": 11787,  "gx": 1, "gy": 2028},
+      {"bits": 14, "stream": "A_prime", "idx": 8,  "p": 16453,  "a": 1, "b": 3,  "r": 16421,  "j": 4824,   "gx": 5, "gy": 2131},
+      {"bits": 14, "stream": "A_prime", "idx": 9,  "p": 16477,  "a": 1, "b": 9,  "r": 16369,  "j": 131,    "gx": 2, "gy": 2768},
+      {"bits": 14, "stream": "A_prime", "idx": 10, "p": 16481,  "a": 1, "b": 4,  "r": 16493,  "j": 12112,  "gx": 3, "gy": 1634},
+      {"bits": 14, "stream": "A_prime", "idx": 11, "p": 16493,  "a": 1, "b": 3,  "r": 16699,  "j": 12982,  "gx": 2, "gy": 5703},
+      {"bits": 16, "stream": "A",       "idx": 0,  "p": 65539,  "a": 1, "b": 4,  "r": 65423,  "j": 57137,  "gx": 1, "gy": 27168},
+      {"bits": 16, "stream": "A",       "idx": 1,  "p": 65543,  "a": 1, "b": 6,  "r": 65353,  "j": 47284,  "gx": 1, "gy": 14778},
+      {"bits": 16, "stream": "A",       "idx": 2,  "p": 65551,  "a": 1, "b": 72, "r": 65717,  "j": 30877,  "gx": 2, "gy": 1933},
+      {"bits": 16, "stream": "A",       "idx": 3,  "p": 65557,  "a": 1, "b": 4,  "r": 65537,  "j": 43921,  "gx": 3, "gy": 16246},
+      {"bits": 16, "stream": "A",       "idx": 4,  "p": 65563,  "a": 1, "b": 7,  "r": 65167,  "j": 25598,  "gx": 1, "gy": 3},
+      {"bits": 16, "stream": "A",       "idx": 5,  "p": 65579,  "a": 1, "b": 48, "r": 65927,  "j": 22377,  "gx": 2, "gy": 16062},
+      {"bits": 16, "stream": "A_prime", "idx": 6,  "p": 65581,  "a": 1, "b": 18, "r": 65587,  "j": 36448,  "gx": 1, "gy": 15213},
+      {"bits": 16, "stream": "A_prime", "idx": 7,  "p": 65587,  "a": 1, "b": 9,  "r": 65413,  "j": 40894,  "gx": 2, "gy": 16854},
+      {"bits": 16, "stream": "A_prime", "idx": 8,  "p": 65599,  "a": 1, "b": 29, "r": 65293,  "j": 58514,  "gx": 1, "gy": 6305},
+      {"bits": 16, "stream": "A_prime", "idx": 9,  "p": 65609,  "a": 1, "b": 35, "r": 65713,  "j": 24763,  "gx": 2, "gy": 6699},
+      {"bits": 16, "stream": "A_prime", "idx": 10, "p": 65617,  "a": 1, "b": 22, "r": 65609,  "j": 45057,  "gx": 1, "gy": 20041},
+      {"bits": 16, "stream": "A_prime", "idx": 11, "p": 65629,  "a": 1, "b": 82, "r": 65761,  "j": 46340,  "gx": 1, "gy": 3559},
+      {"bits": 18, "stream": "A",       "idx": 0,  "p": 262147, "a": 1, "b": 6,  "r": 262111, "j": 42982,  "gx": 2, "gy": 4},
+      {"bits": 18, "stream": "A",       "idx": 1,  "p": 262151, "a": 1, "b": 22, "r": 262627, "j": 238728, "gx": 1, "gy": 1983},
+      {"bits": 18, "stream": "A",       "idx": 2,  "p": 262153, "a": 1, "b": 5,  "r": 261631, "j": 34758,  "gx": 3, "gy": 7765},
+      {"bits": 18, "stream": "A",       "idx": 3,  "p": 262187, "a": 1, "b": 19, "r": 261229, "j": 55014,  "gx": 3, "gy": 7},
+      {"bits": 18, "stream": "A",       "idx": 4,  "p": 262193, "a": 1, "b": 23, "r": 262027, "j": 150761, "gx": 1, "gy": 5},
+      {"bits": 18, "stream": "A",       "idx": 5,  "p": 262217, "a": 1, "b": 61, "r": 262261, "j": 235565, "gx": 1, "gy": 15808},
+      {"bits": 18, "stream": "A_prime", "idx": 6,  "p": 262231, "a": 1, "b": 28, "r": 261601, "j": 6540,   "gx": 2, "gy": 86415},
+      {"bits": 18, "stream": "A_prime", "idx": 7,  "p": 262237, "a": 1, "b": 16, "r": 262511, "j": 213097, "gx": 3, "gy": 93574},
+      {"bits": 18, "stream": "A_prime", "idx": 8,  "p": 262253, "a": 1, "b": 34, "r": 262567, "j": 213190, "gx": 1, "gy": 6},
+      {"bits": 18, "stream": "A_prime", "idx": 9,  "p": 262261, "a": 1, "b": 3,  "r": 263023, "j": 202829, "gx": 1, "gy": 104225},
+      {"bits": 18, "stream": "A_prime", "idx": 10, "p": 262271, "a": 1, "b": 15, "r": 262649, "j": 228922, "gx": 2, "gy": 5},
+      {"bits": 18, "stream": "A_prime", "idx": 11, "p": 262303, "a": 1, "b": 20, "r": 263183, "j": 45741,  "gx": 1, "gy": 80612}
+    ]
+  },
+  "panel3_2lp_percolation_and_ic": {
+    "arity_m": 5,
+    "mitm_split": "3+2",
+    "instances_per_rung": 8,
+    "instances_per_stream": 4,
+    "null_replicates": 32,
+    "percolation_deltas": [0.20, 0.60, 1.10],
+    "whole_solve_arms": [
+      "1lp_2core_ic",
+      "2lp_gaingraph_ic",
+      "2lp_supercritical_ic",
+      "cyclefree_pollard_rho"
+    ],
+    "rungs": [
+      {"bits": 16, "p": 65557,   "fb_b": 9,  "lp_l": 84,  "a": 1, "b": 4,  "r": 65537,   "j": 43921,   "gx": 3, "gy": 16246},
+      {"bits": 18, "p": 262501,  "fb_b": 12, "lp_l": 147, "a": 1, "b": 74, "r": 263167,  "j": 145411,  "gx": 1, "gy": 2510},
+      {"bits": 20, "p": 1048681, "fb_b": 16, "lp_l": 256, "a": 1, "b": 24, "r": 1046657, "j": 194690,  "gx": 1, "gy": 85298},
+      {"bits": 22, "p": 4195441, "fb_b": 21, "lp_l": 446, "a": 1, "b": 4,  "r": 4195307, "j": 4079986, "gx": 1, "gy": 832100}
+    ]
+  },
+  "domains": {
+    "stream_a_panel1_targets": "0x1111516920261223",
+    "stream_a_prime_panel1_targets": "0x2222516920261223",
+    "panel1_query_stream": "0x3333516920261223",
+    "panel1_prony_seeds": "0x4444516920261223",
+    "panel2_transition_graph": "0x5555516920261223",
+    "stream_a_panel3_targets": "0x6666516920261223",
+    "stream_a_prime_panel3_targets": "0x7777516920261223",
+    "panel3_probe_stream": "0x8888516920261223",
+    "panel3_rewire_null": "0x9999516920261223",
+    "panel3_er_null": "0xAAAA516920261223",
+    "rho_walk_salt": "0xCAFE516920261223"
+  }
+}

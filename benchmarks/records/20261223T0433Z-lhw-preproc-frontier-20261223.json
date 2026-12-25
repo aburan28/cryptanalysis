@@ -1,0 +1,123 @@
+{
+  "branch": "research/prime-lhw-preproc-frontier-20261223",
+  "closed_utc": "2026-12-23T04:38:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_lhw_preprocessing_frontier_20261223/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/prime_field_lhw_preprocessing_frontier_20261223/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T04:34:19+00:00",
+      "wall_s": 1.759
+    }
+  ],
+  "commit": "33e1aa48fe53c10bb449c41a4c16c712734218ec",
+  "commit_dirty": false,
+  "created_utc": "2026-12-23T04:33:57+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_lhw_preprocessing_frontier_20261223"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0433Z-lhw-preproc-frontier-20261223",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6144,
+      "name": "exact_blind_recoveries",
+      "note": "192/192 cells (Stream A and A'), 32/32 verified [x]G == Q each",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 6144.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "min_st_over_u",
+      "note": "Minimum S*T/|U| across all 192 cells (falsifier < 0.50 -> false)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.017529
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32,
+      "name": "m40_w5_s4096_perm_vs_fixed_ops30_gain",
+      "note": "Stream A (40,5,S=4096) online ops30 speedup of randomized_perm_split_advice vs coppersmith_split_advice (A': 10.303x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 8.0861
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32,
+      "name": "m40_w6_s4096_perm_vs_fixed_ops30_gain",
+      "note": "Stream A (40,6,S=4096) online ops30 speedup of randomized_perm_split_advice vs coppersmith_split_advice (A': 2.432x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.4435
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32,
+      "name": "m40_w6_s4096_bl_st2_over_u",
+      "note": "Stream A (40,6,S=4096) weight_restricted_bl_dp S*T^2/|U| confirming walk-region blowup",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 110887.5
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 98780,
+      "path": "research/prime_field_lhw_preprocessing_frontier_20261223/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f8/f86117913bb6323c2efea2598b2e672b30bf9489dd19782f4956933c74374d8b",
+      "sha256": "f86117913bb6323c2efea2598b2e672b30bf9489dd19782f4956933c74374d8b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_lhw_preprocessing_frontier_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_lhw_preprocessing_frontier_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "lhw-preproc-frontier-20261223",
+  "status": "measured",
+  "summary": "LHW-PREPROCESSING-FRONTIER-20261223: 6144/6144 exact blind LHW solves in 1.752s, falsifier not triggered (min S*T/|U| = 1.017529 >= 0.50), randomized_perm_split_advice 1.44x-10.30x faster at m=40 S=4096, Otto audit --reverify exit 0, Lean 4 26 theorems 0 sorry [pcc:unverified]",
+  "validation": null
+}

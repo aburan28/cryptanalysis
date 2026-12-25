@@ -1,0 +1,432 @@
+{
+  "checks": {
+    "all_23_fixtures_have_selected_and_inverse_acceptances": true,
+    "all_46_destination_kummer_images_reencoded": true,
+    "all_46_lifts_reached_rank_six": true,
+    "certificate_artifact_was_not_emitted_by_source_run": true,
+    "failure_occurred_only_in_post_check_separator_finalizer": true
+  },
+  "curve": "P-224",
+  "format": "nist-p224-tian-sign-execution-receipt-v1",
+  "lift_checks": [
+    {
+      "accepted_cumulative_seconds": 296.982,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "1aa0d9783991",
+      "family": "additive",
+      "fixture": "P",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 335.233,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "871b1dfa1ea0",
+      "family": "additive",
+      "fixture": "P",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 487.362,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "81104bf8ca7f",
+      "family": "additive",
+      "fixture": "Q",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 525.301,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "c609bf277c91",
+      "family": "additive",
+      "fixture": "Q",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 674.352,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "29efa4713651",
+      "family": "additive",
+      "fixture": "P_plus_Q",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 712.749,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "888ae9dc9d26",
+      "family": "additive",
+      "fixture": "P_plus_Q",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 867.922,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "c09c1d2fcc8f",
+      "family": "additive",
+      "fixture": "two_P",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 906.817,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "c79b9b473d69",
+      "family": "additive",
+      "fixture": "two_P",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 1059.046,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "85401ff2a4e6",
+      "family": "interpolation",
+      "fixture": "R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 1098.709,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "934f36d94c6d",
+      "family": "interpolation",
+      "fixture": "R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 1251.302,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "522e91d92855",
+      "family": "interpolation",
+      "fixture": "P_plus_R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 1290.034,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "ae6a378fc960",
+      "family": "interpolation",
+      "fixture": "P_plus_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 1442.775,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "225db6dbc2c4",
+      "family": "interpolation",
+      "fixture": "Q_plus_R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 1481.494,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "4a1caa3753b3",
+      "family": "interpolation",
+      "fixture": "Q_plus_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 1639.211,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "d085e6b70d60",
+      "family": "interpolation",
+      "fixture": "two_R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 1677.257,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "f54e41dceeb5",
+      "family": "interpolation",
+      "fixture": "two_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 1833.489,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "a7049d2453c0",
+      "family": "interpolation",
+      "fixture": "P_plus_Q_plus_R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 1874.281,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "c1f4e065f83f",
+      "family": "interpolation",
+      "fixture": "P_plus_Q_plus_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 2026.911,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "407312543b74",
+      "family": "interpolation",
+      "fixture": "two_Q",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 2065.523,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "b501ac52e8a7",
+      "family": "interpolation",
+      "fixture": "two_Q",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 2221.567,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "43325a617bbd",
+      "family": "interpolation",
+      "fixture": "P_plus_two_Q",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 2261.229,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "e86e4f85b47a",
+      "family": "interpolation",
+      "fixture": "P_plus_two_Q",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 2427.058,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "15b6773ec7e5",
+      "family": "interpolation",
+      "fixture": "two_P_plus_Q",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 2466.607,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "9b5213cad3ba",
+      "family": "interpolation",
+      "fixture": "two_P_plus_Q",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 2622.525,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "9c6aaa206b3a",
+      "family": "interpolation",
+      "fixture": "three_P",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 2668.876,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "b17350682ceb",
+      "family": "interpolation",
+      "fixture": "three_P",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 2825.622,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "b42c1d8133ad",
+      "family": "interpolation",
+      "fixture": "two_P_plus_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 2865.334,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "d7f22c59d6ba",
+      "family": "interpolation",
+      "fixture": "two_P_plus_R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 3017.053,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "adae57a3bd73",
+      "family": "interpolation",
+      "fixture": "P_plus_two_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 3055.285,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "fe4d27c1cea9",
+      "family": "interpolation",
+      "fixture": "P_plus_two_R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 3206.51,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "9f9cab4ddf4b",
+      "family": "interpolation",
+      "fixture": "two_Q_plus_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 3244.772,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "f11f9cfee6cf",
+      "family": "interpolation",
+      "fixture": "two_Q_plus_R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 3396.268,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "2a40874ca460",
+      "family": "interpolation",
+      "fixture": "P_plus_Q_plus_two_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 3434.79,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "c49f1d2c80b7",
+      "family": "interpolation",
+      "fixture": "P_plus_Q_plus_two_R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 3587.007,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "9efa957a222f",
+      "family": "weight_four_rational",
+      "fixture": "three_Q",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 3625.369,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "f84928ab1ea3",
+      "family": "weight_four_rational",
+      "fixture": "three_Q",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 3780.856,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "31d300261625",
+      "family": "weight_four_rational",
+      "fixture": "four_P",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 3818.599,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "cebbf08dc7b6",
+      "family": "weight_four_rational",
+      "fixture": "four_P",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 3971.051,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "c828d375fcfd",
+      "family": "weight_four_rational",
+      "fixture": "three_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 4010.091,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "ed9873828ab8",
+      "family": "weight_four_rational",
+      "fixture": "three_R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 4164.022,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "bd971af27313",
+      "family": "weight_four_rational",
+      "fixture": "P_plus_three_R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 4202.681,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "dcbe26ec1d5a",
+      "family": "weight_four_rational",
+      "fixture": "P_plus_three_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 4364.382,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "1c336180b07a",
+      "family": "weight_four_rational",
+      "fixture": "Q_plus_two_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 4404.128,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "d1d62751b708",
+      "family": "weight_four_rational",
+      "fixture": "Q_plus_two_R",
+      "orientation": "selected"
+    },
+    {
+      "accepted_cumulative_seconds": 4558.48,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "1180812480c3",
+      "family": "weight_four_rational",
+      "fixture": "two_P_plus_two_Q_plus_R",
+      "orientation": "inverse"
+    },
+    {
+      "accepted_cumulative_seconds": 4597.264,
+      "destination_jacobian_rank": 6,
+      "destination_kummer_reencoded": true,
+      "divisor_sha256_prefix": "68d27f5a9cd9",
+      "family": "weight_four_rational",
+      "fixture": "two_P_plus_two_Q_plus_R",
+      "orientation": "selected"
+    }
+  ],
+  "measured_wall_seconds": 4597.82,
+  "producer_commit": "a66c4488984cdd4bd45b4af7e70a2b76edb962de",
+  "scope": "producer log receipt for 46 completed local-rank and destination-Kummer checks before a post-check finalizer failure; not an independent verification or certificate artifact",
+  "source_log_sha256": "631e025414e143f67a8fb08b54ec7a084e13e14735223ee5b11e9fb1b75f22e9",
+  "standing": "producer-unverified"
+}

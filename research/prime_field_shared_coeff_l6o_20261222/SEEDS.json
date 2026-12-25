@@ -1,0 +1,62 @@
+{
+  "experiment_id": "SHARED-COEFF-MEMBERSHIP-L6O-20261222",
+  "atlas_lead_id": "LEAD-ICP-shared-coefficient-membership",
+  "inv_weight": 30,
+  "rho_batch_w": 16,
+  "rho_r_steps": 32,
+  "mitm_batch_w": 64,
+  "msolve_path": "/home/adamburan/.local/bin/msolve",
+  "msolve_timeout_ms": 4000,
+  "panel1_stream_a_trials": 256,
+  "panel1_stream_a_prime_trials": 128,
+  "panel1_t_values": [3, 4, 5],
+  "panel2_k_t_grid": [
+    {"k": 2, "t_values": [1, 2, 3, 4], "role": "negative_control"},
+    {"k": 3, "t_values": [1, 2, 3, 4], "role": "measure"},
+    {"k": 4, "t_values": [1, 2], "role": "measure"},
+    {"k": 5, "t_values": [1, 2], "role": "measure_l6o"}
+  ],
+  "panel3_stream_a_targets": 8,
+  "panel3_stream_a_prime_targets": 4,
+  "panel3b_e2e_f4_stream_a_targets": 2,
+  "panel3b_e2e_f4_stream_a_prime_targets": 2,
+  "domains": {
+    "stream_a_targets": "0x51A2ED60EFF160A1",
+    "stream_a_prime_targets": "0x51A2ED60EFF160A2",
+    "panel1_stream_a": "0xC1A27CE4505000A1",
+    "panel1_stream_a_prime": "0xC1A27CE4505000A2",
+    "panel2_stream_a": "0xF4620EB4E20000A1",
+    "panel2_stream_a_prime": "0xF4620EB4E20000A2",
+    "panel3_shared_a": "0x62AEFFE70E2000A1",
+    "panel3_shared_a_prime": "0x62AEFFE70E2000A2",
+    "panel3_mitm_a": "0x41741600000000A1",
+    "panel3_mitm_a_prime": "0x41741600000000A2",
+    "panel3_rho_a": "0x210DCA1D000000A1",
+    "panel3_rho_a_prime": "0x210DCA1D000000A2"
+  },
+  "primary_curves": [
+    {"id": "c15_40961", "p": 40961, "log2_p": 15.32, "h_proth": 5, "v2_p_minus_1": 13, "g_fp": 3, "a": 3, "b": 39, "r": 40699, "gx": 1, "gy": 4690, "dp_bits": 4, "panel3_coset_t": 11, "mitm_t": 4},
+    {"id": "c16_65537", "p": 65537, "log2_p": 16.00, "h_proth": 1, "v2_p_minus_1": 16, "g_fp": 3, "a": 3, "b": 73, "r": 65983, "gx": 1, "gy": 8894, "dp_bits": 4, "panel3_coset_t": 12, "mitm_t": 4},
+    {"id": "c17_114689", "p": 114689, "log2_p": 16.81, "h_proth": 7, "v2_p_minus_1": 14, "g_fp": 3, "a": 3, "b": 55, "r": 114467, "gx": 2, "gy": 15604, "dp_bits": 5, "panel3_coset_t": 12, "mitm_t": 4},
+    {"id": "c17b_147457", "p": 147457, "log2_p": 17.17, "h_proth": 9, "v2_p_minus_1": 14, "g_fp": 10, "a": 3, "b": 7, "r": 147107, "gx": 2, "gy": 61885, "dp_bits": 5, "panel3_coset_t": 12, "mitm_t": 4},
+    {"id": "c17c_163841", "p": 163841, "log2_p": 17.32, "h_proth": 5, "v2_p_minus_1": 15, "g_fp": 3, "a": 3, "b": 68, "r": 163483, "gx": 1, "gy": 67839, "dp_bits": 5, "panel3_coset_t": 13, "mitm_t": 4},
+    {"id": "c20_786433", "p": 786433, "log2_p": 19.58, "h_proth": 3, "v2_p_minus_1": 18, "g_fp": 10, "a": 3, "b": 28, "r": 785333, "gx": 1, "gy": 160689, "dp_bits": 6, "panel3_coset_t": 16, "mitm_t": 4}
+  ],
+  "aux_f4_e2e_curve": {
+    "id": "c12_3329",
+    "p": 3329,
+    "log2_p": 11.70,
+    "h_proth": 13,
+    "v2_p_minus_1": 8,
+    "g_fp": 3,
+    "a": 3,
+    "b": 17,
+    "r": 3407,
+    "gx": 3,
+    "gy": 690,
+    "dp_bits": 3,
+    "f4_k": 3,
+    "f4_t": 3
+  },
+  "falsifier": "graeffe_tower or quotient_mod_u algebraic solve achieves e < k/2 - 1 AND beats both engineered MITM and cyclefree_pollard_rho in cold ops30 and wall ns/solve at the largest tested prime (c20_786433, p = 786433) with 100% [x]G == Q."
+}

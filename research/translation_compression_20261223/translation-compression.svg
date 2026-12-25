@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#263442"/>
+    </marker>
+    <style>
+      .title { font: 700 28px sans-serif; fill: #14202b; }
+      .head { font: 700 18px sans-serif; fill: #14202b; }
+      .text { font: 15px sans-serif; fill: #263442; }
+      .small { font: 13px sans-serif; fill: #425466; }
+      .box { fill: #f4f7fb; stroke: #476582; stroke-width: 2; rx: 12; }
+      .control { fill: #fff7e6; stroke: #a96800; stroke-width: 2; rx: 12; }
+      .decision { fill: #eef4ff; stroke: #334f9a; stroke-width: 2; rx: 12; }
+      .arrow { stroke: #263442; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="white"/>
+  <text x="600" y="45" text-anchor="middle" class="title">Translation-by-G compression: exact evaluator and charges</text>
+  <text id="verdict" x="600" y="76" text-anchor="middle" class="head">Outcome: KILL_FULL_RANK_AND_FULL_COST · 202/202 recovered · 0 paths with work² &lt; r</text>
+
+  <rect x="35" y="110" width="240" height="110" class="box"/>
+  <text x="155" y="140" text-anchor="middle" class="head">Coordinate-only input</text>
+  <text x="55" y="168" class="text">E(F_p), G, Q=(x_Q,y_Q), r</text>
+  <text x="55" y="193" class="small">d stays in evaluator custody</text>
+
+  <rect x="350" y="110" width="245" height="110" class="box"/>
+  <text x="472" y="140" text-anchor="middle" class="head">Function basis</text>
+  <text x="370" y="168" class="text">δ_O and δ_(x,y), lexicographic</text>
+  <text x="370" y="193" class="small">r points; no scalar-index input</text>
+
+  <rect x="670" y="110" width="230" height="110" class="box"/>
+  <text x="785" y="140" text-anchor="middle" class="head">On-the-fly action</text>
+  <text x="690" y="168" class="text">T_G δ_P = δ_(P+G)</text>
+  <text x="690" y="193" class="small">affine group law per entry</text>
+
+  <rect x="955" y="110" width="210" height="110" class="box"/>
+  <text x="1060" y="140" text-anchor="middle" class="head">Exact certificate</text>
+  <text x="975" y="168" class="text">all r images + orbit</text>
+  <text x="975" y="193" class="small">[orbit]G=P cross-check</text>
+  <text x="975" y="211" class="small">linear storage; public log table</text>
+
+  <path d="M275 165 H345" class="arrow"/>
+  <path d="M595 165 H665" class="arrow"/>
+  <path d="M900 165 H950" class="arrow"/>
+
+  <rect x="105" y="315" width="390" height="160" class="control"/>
+  <text x="300" y="347" text-anchor="middle" class="head">Charged dense low-rank control</text>
+  <text x="130" y="378" class="text">r=199 only: 199² entries</text>
+  <text x="130" y="405" class="text">exact rank over F_211</text>
+  <text x="130" y="432" class="small">retain only rank ≤ 8</text>
+  <text x="130" y="455" class="small">dense writes + rank work charged</text>
+
+  <rect x="705" y="315" width="390" height="160" class="control"/>
+  <text x="900" y="347" text-anchor="middle" class="head">Charged spectral extraction control</text>
+  <text x="730" y="378" class="text">Σ_P δ_Q(P) ζ^orbit(P) = ζ^d</text>
+  <text x="730" y="405" class="text">multiplicative BSGS → candidate d</text>
+  <text x="730" y="432" class="small">accept only [d]G = Q</text>
+  <text x="730" y="455" class="small">generic diagonalization, not a new solver</text>
+
+  <path d="M1000 220 L300 310" class="arrow"/>
+  <path d="M1110 220 L900 310" class="arrow"/>
+
+  <rect x="195" y="550" width="810" height="125" class="decision"/>
+  <text x="600" y="582" text-anchor="middle" class="head">Escalation gate</text>
+  <text x="600" y="615" text-anchor="middle" class="text">exact action + all recoveries + nulls + deterministic reproduction</text>
+  <text x="600" y="646" text-anchor="middle" class="head">and charged_total² &lt; r</text>
+
+  <path d="M300 475 V545" class="arrow"/>
+  <path d="M900 475 V545" class="arrow"/>
+
+  <text x="600" y="716" text-anchor="middle" class="small">Wrong-d: require [d+1]G ≠ Q. Random permutations: refuse spectral extraction.</text>
+  <text x="600" y="740" text-anchor="middle" class="small">Protocol: research/translation_compression_20261223/PROTOCOL.json · [pcc:unverified]</text>
+</svg>
