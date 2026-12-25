@@ -1485,13 +1485,15 @@ zero sets, not of scheme structures or solving costs.
 
 The same directional equations give a **prefix-root obstruction** to
 enumerative solving. Set `n=m-g` and
-`L=O((m+g)P_0-D)`, so `deg L=m` and `dim H^0(L)=n+1`.
+`L=O((m+g)P_0-D)`, so `deg L=m` and, for `m>2g-2`,
+Riemann--Roch gives `dim H^0(L)=n+1`.
 For every `n`-subset `A` of the `K` distinct sampled rational
-points, `deg L(-A)=g`; Riemann--Roch gives
-`h^0(L(-A))>=1`. Hence some `F_p` projective section vanishes
-on `A`. Any nonzero section of `L` vanishes at no more than `m`
-distinct sampled points, and therefore accounts for at most
-`binom(m,n)=binom(m,g)` such subsets. Counting section--subset
+points, the evaluation map `H^0(L)->F_p^A` has `n+1`
+input dimensions and at most `n` output dimensions. Rank-nullity
+therefore gives `h^0(L(-A))>=1`. Hence some `F_p` projective
+section vanishes on `A`. Any nonzero section of `L` vanishes at
+no more than `m` distinct sampled points, and therefore accounts
+for at most `binom(m,n)=binom(m,g)` such subsets. Counting section--subset
 incidences gives at least
 
 `binom(K,n)/binom(m,g)
@@ -1514,20 +1516,20 @@ simultaneous circuit solver, a different equation order, or
 target-conditioned selection of one promising prefix root.
 [pcc:unverified]
 
-More generally, for `k<=n`, Riemann--Roch gives
-`h^0(L(-A))>=n-k+1` for each `k`-subset `A`. Counting
+More generally, for `k<=n`, the same evaluation-map rank bound
+gives `h^0(L(-A))>=n-k+1` for each `k`-subset `A`. Counting
 projective-section--subset incidences as above yields at least
 
 `((p^(n-k+1)-1)/(p-1))*binom(K,k)/binom(m,k)`
 
 distinct `F_p` projective sections with at least `k` base zeros.
 This gives an exact lower-bound hierarchy for the directional
-prefix through `k=n`; it does not extend by Riemann--Roch to
-`k=n+1`, where the residual line bundle has degree `g-1` and a
-section is no longer guaranteed. One possible route is therefore
-to jump directly across this threshold by a compressed test for
-the last `g` zeros, without constructing the degree-`g` prefix
-fiber. Such a test must handle empty targets within the same
+prefix through `k=n`; rank-nullity no longer forces a kernel at
+`k=n+1`. The residual line bundle then has degree `g-1`, so
+Riemann--Roch likewise does not guarantee a section. One possible
+route is therefore to jump directly across this threshold by a
+compressed test for the last `g` zeros, without constructing the
+degree-`g` prefix fiber. Such a test must handle empty targets within the same
 `p^o(1)` budget. [pcc:unverified]
 
 A target-blind random affine slice does not make that jump cheaply.
@@ -2087,7 +2089,7 @@ have no **full geometric** Lean theorem. The proof map is:
 
 | Result | Lean declaration | Missing formal bridge |
 | --- | --- | --- |
-| Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch, bucket construction, zero bound, and binomial counts |
+| Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Distinct degree-`g` residual divisors | None | Divisor-class implication and sampled-sum collision bound |
 | Point-anchor and equality-tree hit bounds | None | Hypergeometric count and theta-degree exceptional-path bound |
 | Weighted zero-word interpolation screen | `CryptoLean.WeightedZeroWord.no_strict_score` checks the arithmetic implication | Local multiplicity of `Q_j` and divisor-degree premise |
