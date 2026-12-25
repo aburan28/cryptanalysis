@@ -49,6 +49,23 @@ are unknown. The panel was not rerun or replaced. The positive nine-point
 trace therefore has no supporting result at the denser occupancy scale;
 the timeout is not a lower bound on any solver. [pcc:unverified]
 
+The subsequent [frozen signed-first diagnostic](unique_thinning_signed_first_protocol.md)
+kept that same twelve-point pool and target but computed only the signed
+basis. It completed its exact `30*31` grid and Jacobian replay. Its
+[raw JSON](unique_thinning_signed_first.json) records 191 S-pairs, a
+largest raw S-polynomial of 150 terms and total degree 105, and the sole
+chart solution `(b,c)=(6,10)`. All four [stage markers](unique_thinning_signed_first.stderr)
+appeared. Both files replayed byte-for-byte. Their SHA-256 digests are
+`bf8d372675bfc181b5ab7e8ac6e44d4ca4f270b1e6c3c1cb4d71b6fdcb76247b`
+and
+`5b946d1508f446b0482848aba28c1029f473250b0a906c7f933208fb03ef40fd`,
+respectively. This shows that the signed solve finishes on this denser
+toy panel even though the prior unsigned-first pipeline timed out. It
+does not identify the exact point of that pipeline's timeout. From nine
+to twelve points the signed S-pair count rose from 38 to 191 and peak
+raw degree from 13 to 105, with no family-uniform work bound.
+[pcc:unverified]
+
 ~~~sh
 timeout 120s python3 experiments/prime-field-subexponential/unique_thinning_elimination.py > /tmp/unique_thinning_elimination_replay.json
 cmp experiments/prime-field-subexponential/unique_thinning_elimination.json /tmp/unique_thinning_elimination_replay.json
