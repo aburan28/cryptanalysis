@@ -1,0 +1,50 @@
+{
+  "study_id": "PRIME-CHARACTER-TENSOR-RANK-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T18:15:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255002,
+  "streams": {
+    "panel1_curve_gen_j0": 202612255011,
+    "panel1_curve_gen_j1728": 202612255012,
+    "panel1_curve_gen_generic": 202612255013,
+    "panel1_kloosterman_freqs": 202612255021,
+    "panel1_dlog_shift_a": 202612255022,
+    "panel1_perm_null": 202612255023,
+    "panel1_mul_pos_control": 202612255024,
+    "panel2_curve_gen": 202612255031,
+    "panel2_random_fb": 202612255032,
+    "panel2_target_q": 202612255033,
+    "panel2_strassen_probes": 202612255034,
+    "panel2_sparse_null": 202612255035,
+    "panel2_rho_targets": 202612255041,
+    "panel2_rho_walks": 202612255042
+  },
+  "panel1_bit_schedule": {
+    "j0": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 18],
+    "j1728": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 18],
+    "generic": [12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 18, 18]
+  },
+  "panel1_params": {
+    "kloosterman_pairs_per_curve": 16,
+    "kloosterman_x_only": 4,
+    "kloosterman_y_only": 4,
+    "kloosterman_mixed": 8,
+    "dlog_additive_shifts_per_curve": 4,
+    "perm_null_replicates": 3,
+    "fft_direct_crosscheck_freqs": 8
+  },
+  "panel2_bit_schedule": {
+    "generic": [10, 11, 12, 13, 14, 15, 16],
+    "j0": [10, 11, 12, 13, 14, 15, 16]
+  },
+  "panel2_params": {
+    "factor_base_sizes": [16, 24, 32, 48, 64],
+    "factor_base_families": ["interval_x", "qr_coset_x", "random_x"],
+    "strassen_probe_triples": 12,
+    "slice_comb_probes": 16,
+    "sparse_null_replicates": 3,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

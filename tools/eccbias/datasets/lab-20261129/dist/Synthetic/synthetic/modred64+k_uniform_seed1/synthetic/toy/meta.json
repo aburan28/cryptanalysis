@@ -1,0 +1,14 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "source": {
+    "category": "Synthetic",
+    "curve": "toy",
+    "generator": "synthetic",
+    "name": "synthetic",
+    "order": "a000000000000000000000000000000000000000000000000000000000000001",
+    "seed": 1,
+    "version": "modred64+k_uniform seed1"
+  }
+}

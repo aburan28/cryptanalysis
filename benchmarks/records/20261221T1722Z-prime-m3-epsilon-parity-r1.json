@@ -1,0 +1,119 @@
+{
+  "branch": "research/prime-m3-epsilon-parity-20261221",
+  "closed_utc": "2026-12-21T17:29:00+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "RAYON_NUM_THREADS=1",
+        "OMP_NUM_THREADS=1",
+        "research/prime_field_m3_epsilon_parity_20261221/native/target/release/m3-epsilon-parity",
+        "--out",
+        "research/prime_field_m3_epsilon_parity_20261221/results-summary.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T17:22:42+00:00",
+      "wall_s": 214.547
+    }
+  ],
+  "commit": "af07b3ae8eb73a13812d43339df5527d6e68c407",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T17:22:42+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261221T1722Z-prime-m3-epsilon-parity-r1",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21000,
+      "name": "total_algebraic_mismatches",
+      "note": "Exact 512-bit integer Weierstrass membership and mod-p d-scaled reduction mismatches across 12,000 primary screen lifts + 9,000 Stage-2 confirmation lifts [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 228,
+      "name": "max_abs_rho_all_228_cells",
+      "note": "Maximum |rho(w(E_0), pred(k))| across 6 ordinary prime-order curves x 2 lift rules x 19 hardcore k-predicates (N=1,000/cell; within <= 0.12 Bonferroni ceiling) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.10291
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 19,
+      "name": "stage2_replicated_gt_005_predicates",
+      "note": "Predicates replicating consistent-sign |rho(w(E_0), pred(k))| > 0.05 on >= 2 curves under randomized_lift upon held-out N=3,000 confirmation (max |rho| 0.047499 < 0.05; falsifier did not fire) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 57,
+      "name": "selmer_2descent_vs_rootno_rho",
+      "note": "Positive control A: exact agreement (-1)^r_max == w(E_0) across 57/57 converged p4099-c0 algebraic 2-descent lifts (200/200 height rank >= 2, 0/200 nontrivial rational torsion) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "mean_planted_lsb_control_rho",
+      "note": "Positive control B: mean |rho| of planted 85%-agreement LSB(k) channel across all 12 primary cells (min 0.681006 > 0.50) [pcc:unverified].",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.704015
+    }
+  ],
+  "problem": "ecdlp:m3-epsilon-parity",
+  "raw": [
+    {
+      "bytes": 23340,
+      "path": "research/prime_field_m3_epsilon_parity_20261221/results-summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fe/fe48e2a5010e9a270561e466d0f6f1162b7a10f3708926dc37211e63ff8f644f",
+      "sha256": "fe48e2a5010e9a270561e466d0f6f1162b7a10f3708926dc37211e63ff8f644f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_m3_epsilon_parity_20261221/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_m3_epsilon_parity_20261221/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m3-epsilon-parity-r1",
+  "status": "measured",
+  "summary": "Mythos M3 (M3-EPSILON-PARITY-20261221): 21,000 exact denominator-cleared integral two-point Weierstrass lifts E_0/Z across 6 ordinary prime-order curves (p in {4099,16411,65537}), core Lean 4 EpsilonParity.lean (7 theorems, 0 sorry), and Otto lab (60 entries, H1 corroborated 24/24, H2 refuted, audit ok). Falsifier did not fire: 0/21,000 algebraic mismatches, max |rho(w(E_0), pred(k))| = 0.102910 across 228 cells (<= 0.12 Bonferroni), 0/19 predicates replicate |rho| > 0.05 on Stage-2 N=3,000 confirmation (max 0.047499), 57/57 converged p4099-c0 2-descents match (-1)^r_max == w(E_0) (rho=1.000), 200/200 lifts have height rank >= 2 and trivial torsion, and planted LSB positive control fires at mean |rho| = 0.704015 [pcc:unverified].",
+  "validation": null
+}

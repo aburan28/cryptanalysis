@@ -1,0 +1,115 @@
+name: hashed ECDL tensor correctness
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'bindings/rust/hashed-ecdl-tensor/**'
+      - 'bindings/rust/cryptanalysis/**'
+      - 'bindings/rust/curve-audit/**'
+      - 'bindings/rust/Cargo.toml'
+      - 'bindings/rust/Cargo.lock'
+      - 'crates/hashed-ecdl-tensor/**'
+      - 'crates/prime-field-auxiliary-ic/**'
+  push:
+    branches: [main]
+    paths:
+      - 'bindings/rust/hashed-ecdl-tensor/**'
+      - 'bindings/rust/cryptanalysis/**'
+      - 'bindings/rust/curve-audit/**'
+      - 'bindings/rust/Cargo.toml'
+      - 'bindings/rust/Cargo.lock'
+      - 'crates/hashed-ecdl-tensor/**'
+      - 'crates/prime-field-auxiliary-ic/**'
+      - '.github/workflows/hashed-ecdl-tensor.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hashed-ecdl-tensor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  msrv-core:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: bindings/rust
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            bindings/rust
+            crates/hashed-ecdl-tensor
+            crates/prime-field-auxiliary-ic
+            src
+            include
+            cuda
+      - name: Install the declared minimum Rust version
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.85.0
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            bindings/rust/target
+          key: ${{ runner.os }}-hashed-ecdl-msrv-${{ hashFiles('bindings/rust/Cargo.lock', 'bindings/rust/**/Cargo.toml') }}
+          restore-keys: ${{ runner.os }}-hashed-ecdl-msrv-
+      - name: Rust 1.85 core targets
+        run: cargo +1.85.0 check --locked -p hashed-ecdl-tensor -p cryptanalysis -p ca-curve-audit
+      - name: Rust 1.85 structured consumer targets
+        working-directory: crates/hashed-ecdl-tensor
+        run: cargo +1.85.0 check --locked --all-targets
+
+  native:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: bindings/rust
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            bindings/rust
+            crates/hashed-ecdl-tensor
+            crates/prime-field-auxiliary-ic
+            src
+            include
+            cuda
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt,clippy
+      - name: Pin RUSTUP_TOOLCHAIN for later steps
+        run: |
+          echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            bindings/rust/target
+          key: ${{ runner.os }}-hashed-ecdl-${{ hashFiles('bindings/rust/Cargo.lock', 'bindings/rust/**/Cargo.toml') }}
+          restore-keys: ${{ runner.os }}-hashed-ecdl-
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Strict lint for the tensor crate and binding
+        run: cargo clippy --locked -p hashed-ecdl-tensor -p cryptanalysis -p ca-curve-audit --all-targets -- -D warnings
+      - name: Exact arithmetic, recursive controls and full reduction
+        run: cargo test --locked --release -p hashed-ecdl-tensor -p cryptanalysis -p ca-curve-audit
+      - name: Suite structured consumer
+        working-directory: crates/hashed-ecdl-tensor
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked --release --lib --test structured_cli
