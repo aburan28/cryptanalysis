@@ -1013,8 +1013,10 @@ encoded the same one-direction positive and empty targets with 28
 auxiliary gates and 32 equations of maximum degree two. Exact sparse
 Macaulay reduction found no unit in either degree-two or degree-three
 row space; both arms had rank 4,496 after 6,572 degree-three rows.
-The empty degree-three certificate is absent on this toy panel, while
-the growing-parameter circuit-solving degree remains open.
+The separately frozen degree-four follow-up also found no unit in
+either arm after 75,392 rows, with rank 42,380 in each. These finite
+empty-certificate thresholds do not bound the growing-parameter
+circuit-solving degree.
 [pcc:unverified]
 
 At a regular witness, the one-direction local ideal is a linear

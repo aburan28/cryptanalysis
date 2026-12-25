@@ -1,0 +1,30 @@
+{
+  "algorithm_claimed": false,
+  "arm": "empty",
+  "degree_three_receipt_sha256": "e72c6adc03ce3462b3c6923b70a54f1dbf1598633650b11406e50c30834b4495",
+  "direction": [
+    1,
+    1
+  ],
+  "equation_max_degree": 2,
+  "equations": 32,
+  "gate_variables": 28,
+  "length": 4,
+  "macaulay": {
+    "basis_total_nnz": 133680,
+    "censored": false,
+    "degree": 4,
+    "max_basis_row_nnz": 61,
+    "max_input_row_nnz": 7,
+    "rank": 42380,
+    "rows_processed": 75392,
+    "unit_in_span": false
+  },
+  "pool_size": 9,
+  "prime": 31,
+  "protocol": "unique_thinning_gate_degree4_protocol.md",
+  "regular_grid_zeros": [],
+  "source_sha256": "d8a78e4bc8c703c841e549a061908f8fdb221f6f462634863ae71fdba07d2cd1",
+  "support_cap": 2000000,
+  "variables": 30
+}

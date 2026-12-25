@@ -1,4 +1,4 @@
-# Balanced-gate degree-three control finds no empty certificate
+# Balanced-gate degree-four control finds no empty certificate
 
 The [frozen protocol](unique_thinning_gate_degree_protocol.md) compared a
 balanced auxiliary-variable circuit for the one-direction Hasse product on
@@ -33,6 +33,34 @@ raw empty [JSON](unique_thinning_gate_degree_empty.json) SHA-256
 Both stderr files have SHA-256
 `a52442d43d674937d6d4ed79811b722925f6a6d6a1ca32fb79e6ede3b5aac20a`;
 both status files contain `0`. Each successful arm replayed stdout, stderr,
-and status byte-for-byte. The next discriminating test is a separately frozen
-degree-four cap on this same pair; a degree-four unit would be a finite signal
-only, and a censor would remain inconclusive. [pcc:unverified]
+and status byte-for-byte. These observations motivated the separately
+frozen degree-four follow-up below. [pcc:unverified]
+
+## Separately frozen degree-four follow-up
+
+The [follow-up protocol](unique_thinning_gate_degree4_protocol.md) and wrapper
+were frozen in pushed commit `2a20c41840`, with the original circuit script
+and degree-three receipts pinned by SHA-256. Both arms again verified all 930
+regular chart points, completed under the same 120-second and two-million-
+coefficient caps, and replayed stdout, stderr and status byte-for-byte.
+[pcc:unverified]
+
+| Arm | Degree-four rank / rows | Basis nonzeros | Unit at degree four | Censored |
+| --- | ---: | ---: | --- | --- |
+| Positive | `42380 / 75392` | `128552` | No | No |
+| Empty | `42380 / 75392` | `133680` | No | No |
+
+The empty target therefore has no polynomial-calculus unit certificate
+through degree four in this exact gate encoding. The equality of ranks
+through degree four on this one pair is a finite observation, not an
+indistinguishability theorem; the ideals differ because one chart is
+empty and the other contains `(6,10)`. This follow-up supplies no
+asymptotic degree bound. Its positive [JSON](unique_thinning_gate_degree4_positive.json)
+has SHA-256 `55b7fd1d5a54945d37d6c2e65f7ffbea6f6cbc9d57bb0ec5f152f4959853a0f9`;
+its empty [JSON](unique_thinning_gate_degree4_empty.json) has SHA-256
+`7a3312a01b55ddd352866c3f21778ef131a4a3b8d10f03bb9123e0d57f24ef40`.
+Both stderr files have SHA-256
+`86d6e473eb4810bee848f623d1625f4ab342e786e904a4039a3946fc3b0689e5`;
+both status files contain `0`. The next step is to seek a symbolic
+certificate-degree argument or a different circuit solver rather than
+extrapolate one more finite Macaulay layer. [pcc:unverified]
