@@ -57,6 +57,11 @@ was frozen separately before query. [pcc:unverified]
 The [four-target ordinary result](runs/ecc2k130-one-split-mixed-ordinary-20261225/RESULT.md)
 records four capped timeouts and zero independently replayed relations for
 that encoding. [pcc:unverified]
+The [exact group-root first-bridge control](runs/ecc2k130-lazy-first-bridge-20261225/RESULT.md)
+replaced one S3 circuit and passed its constructed witness and altered-target
+negative after a recorded test-assertion correction. Its
+[ordinary panel](runs/ecc2k130-lazy-first-bridge-ordinary-20261225/PROTOCOL.md)
+was frozen before any query. [pcc:unverified]
 
 The `crypto` repository's `ecdlp-nist` command offers verified interval BSGS
 on both exact curves. Give a justified interval for the published target or
