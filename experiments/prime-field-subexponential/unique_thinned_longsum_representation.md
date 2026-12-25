@@ -549,6 +549,33 @@ Testing a supplied candidate by polynomial divisibility and group
 addition costs polynomial work in `K,m,log p`. Finding one remains the
 oracle problem. [pcc:unverified]
 
+The **fiber-completion reduction** has a non-hyperelliptic analogue.
+Let any smooth genus-`g` curve have a rational `P_0` and a separable
+degree-`d=O_g(1)` function `x` with its unique pole at `P_0`.
+Assume `K` available finite fibers of `x` split completely into `d`
+distinct rational points; include every point of each fiber in the
+indexed base. For a regular target divisor `D` of degree `g` disjoint
+from `P_0` and the sampled fibers, a
+normalized section `s` with divisor `D+E-(m+g)P_0` has field norm
+`Norm_(F_p(C)/F_p(x))(s)` of pole order `m+g` at infinity. Divide its
+monic zero polynomial by the known degree-`g` factor contributed by
+`D`, leaving a monic degree-`m` polynomial `U_s`. If `U_s` is squarefree
+and divides `A(X)=prod_i(X-x_i)`, each of its roots identifies exactly
+one zero of `s` among the `d` stored points in that fiber. Evaluating
+`s` there recovers the signed divisor and permits Jacobian replay.
+Conversely, a regular representation on distinct completed fibers
+gives such a section and factor. For fixed `d`, a multiplication-matrix
+norm and monic remainder form a circuit of size polynomial in
+`K,m,log p`. This is an exact **conditional inversion formulation**
+for non-hyperelliptic curves as well. It supplies neither a uniform
+split-fiber density theorem for the chosen map nor a fast factor
+solver; those costs remain in the end-to-end goal. If an oriented
+base choosing one independent uniform point per completed fiber has
+constant unique-representation supply, the exact coupling identity
+becomes `E_orientation[X | fibers,T]=d^(-m)*Y`. Hence `d^m=p^o(1)`
+is also the conditional unsigned output scale for fixed `d`, but the
+mixing premise must be proved for that fiber source. [pcc:unverified]
+
 This paired base has constant-probability representation supply under
 the preceding random-base experiment: couple each sampled `x_i` to a
 fair independent sign, recover the signed thinned base, and use the
