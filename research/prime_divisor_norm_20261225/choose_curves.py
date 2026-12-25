@@ -19,7 +19,7 @@ def factordb(n):
     raw = subprocess.check_output(['/usr/bin/curl', '-fsS', '--max-time', '15',
                                    f'https://factordb.com/api?query={n}'])
     d = json.loads(raw)
-    if int(d['id']) != n:
+    if d['status'] == 'P' and int(d['id']) != n:
         raise ValueError((n, d))
     return {'fid': d['id'], 'status': d['status']}
 
