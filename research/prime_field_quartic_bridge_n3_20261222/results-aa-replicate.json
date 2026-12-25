@@ -1,0 +1,4 @@
+{
+  "mode": "aa-q5-replicate",
+  "result": {"q":5,"seed":20261222502,"trials":300000,"fq_smooth_seen":233423,"slice_seen":5913,"matched_odd_seen":2365,"matched_even_seen":1332,"matched_odd_distinct":15,"matched_even_distinct":10,"audited_odd":120,"audited_even":120,"odd_aut_fq_gt1":0,"even_aut_fq_gt1":0,"odd_aut3_div":0,"even_aut3_div":0,"odd_inv_fq_gt0":0,"even_inv_fq_gt0":0,"odd_inv_fq3_gt0":0,"even_inv_fq3_gt0":20,"odd_v4_fq3":0,"even_v4_fq3":20,"odd_quot_match_te":0,"even_quot_match_te":20,"odd_aut_inexact":0,"even_aut_inexact":0,"odd_any_nontriv":0,"even_any_nontriv":20,"odd_nontriv_fraction":0.000000,"even_nontriv_fraction":0.166667,"gcd_all_ok":true,"witness_odd":"te=-11,aut_fq=1,inv_fq3=0,eq=X^4+4X^3Y+3X^3Z+X^2Y^2+2X^2YZ+X^2Z^2+3XY^3+4XYZ^2+4Y^4+2Y^3Z+4YZ^3","witness_odd_nontriv":"","elapsed_ms":5896}
+}
