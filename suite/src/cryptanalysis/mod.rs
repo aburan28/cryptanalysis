@@ -129,6 +129,7 @@ pub mod cheon_tail_screen;
 pub mod cheon_widening_regime;
 pub mod cipher_registry;
 pub mod cm_canonical_lift;
+pub mod cm_small_d_search;
 pub mod coleman_integration;
 pub mod coordinate_descent;
 pub mod coordinate_quotients;

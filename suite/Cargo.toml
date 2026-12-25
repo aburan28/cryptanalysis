@@ -69,6 +69,11 @@ path = "src/bin/ecc2k130_l12.rs"
 name = "s4_shared_grid"
 path = "research/s4_shared_grid_20261212/compare.rs"
 
+# CM small-D search for the mu_B splitter construction (mythos A2/G2 lead).
+[[bin]]
+name = "ca-cm-small-d"
+path = "src/bin/cm_small_d_search.rs"
+
 # Go-style benchmarks (`testing.B` auto-scaled b.N) in the Go benchmark
 # format, so `benchstat` can compare them with the C `ca_bench` numbers or
 # any other benchfmt producer.  See src/benchfmt.rs.
