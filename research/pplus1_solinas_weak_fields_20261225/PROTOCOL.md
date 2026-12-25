@@ -16,7 +16,7 @@ Determine whether sparse Solinas or pseudo-Mersenne p+1 structure gives a base-f
 
 ## Reproduction plan
 
-1. Native Rust module `cryptanalysis::pplus1_solinas` will contain sparse polynomial evaluation, explicit component-bound accounting, pinned factorization fixtures, trace-zero constructors, and PH recovery tests.
+1. Native Rust example `suite/examples/pplus1_solinas.rs` will contain sparse polynomial evaluation, explicit component-bound accounting, pinned factorization fixtures, trace-zero constructors, and PH recovery tests.
 2. Unit tests will verify the 104-, 113-, 129-, and 256-bit p+1 identities and the 512-bit generated-prime fixtures.
 3. The full 256-bit control will recover a pinned synthetic scalar on y^2=x^3+x and verify [d]G=Q.
 4. Nonzero-trace controls will check [p+1]P=[t]P and will not be described as PH-vulnerable from p+1 alone.
@@ -28,7 +28,7 @@ All reproduction inputs are public synthetic fixtures. Recovery tests use fixed 
 
 ## Acceptance criteria
 
-- `cargo test --release --lib pplus1_solinas` passes.
+- `cargo test --release --example pplus1_solinas` passes.
 - `cargo clippy --release --lib --bin ca-icx --test icx -- -D warnings` passes for the complete suite, or any access/build limitation is recorded exactly.
 - Every reported p+1 product expands to the pinned integer and every listed factor is prime.
 - Every reported recovered scalar satisfies [d]G=Q.
