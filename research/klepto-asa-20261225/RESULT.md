@@ -495,6 +495,17 @@ use it. This is a scoped algebraic obstruction to nonce-derived x-only
 escrow, not a general impossibility result for signature ASAs
 `[pcc:unverified]`.
 
+The [post-reveal verifier](verify_frozen.py) now replays the existing frozen
+nonce stream and checks that formula against every retained synthetic
+signature. On secp256k1, `k_hat` equals the sampled nonce 74 times and its
+negation 76 times; on P-256, the counts are 82 and 68. For all 300 cases,
+the verifier confirms the signature `r` and equality of the ECDH
+x-coordinate against the fixed control point `A_3=[3]G`. The original
+frozen output root remains
+`6965e6b07808975f6413765f4038ce0e4f77eac1ebc6074937a00e967d56d106`.
+This is a deterministic correctness replay after seed reveal, not an
+independent sample or an end-to-end SETUP test `[pcc:unverified]`.
+
 | Frozen arm | Valid signatures | Candidates | Rank | Reverse + 10 erasures | Wrong master |
 | --- | ---: | ---: | ---: | --- | --- |
 | secp256k1 | 150 | 588 | 256 | Recovered public key | Failed public-key check |

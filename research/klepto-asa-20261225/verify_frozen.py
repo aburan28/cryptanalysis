@@ -72,7 +72,7 @@ def main():
     reveal = json.loads((BASE / "REVEAL.json").read_text())
     seed = bytes.fromhex(reveal["seed_hex"])
     assert len(seed) == 32 and hashlib.sha256(seed).hexdigest() == manifest["secret_seed_sha256"]
-    from study import canonical_json, run
+    from study import Stream, canonical_json, hidden_bits, nonce_r, parity_pair, rows_for_r, run
 
     data = canonical_json(run(seed))
     local_output = BASE / "RESULT_FROZEN.json"
@@ -89,6 +89,7 @@ def main():
 
     checked = 0
     controls = []
+    nonce_controls = []
     for arm in report["components"]:
         name = arm["curve"]
         x, y = (int(v, 16) for v in arm["public_key_xy"])
@@ -112,6 +113,39 @@ def main():
         assert not matches_public(name, wrong_answer, public)
         controls.append(name)
 
+        # Post-reveal correctness replay: compare the sampled nonce with the
+        # nonce reconstructed by an owner who knows the recovered signing key.
+        order = ORDERS[name]
+        z = int.from_bytes(hashlib.sha256(message).digest(), "big")
+        stream = Stream(seed, f"nonce/component/{name}")
+        holder_point = ec.derive_private_key(3, CURVES[name]).public_key()
+        attempts = same_sign = negated = 0
+        for sig in arm["signatures"]:
+            while True:
+                attempts += 1
+                assert attempts <= arm["nonce_candidate_count"]
+                k = stream.scalar(order)
+                r = nonce_r(k, name)
+                if r == 0 or hidden_bits(key, r) != parity_pair(rows_for_r(r), answer):
+                    continue
+                raw_s = (pow(k, -1, order) * (z + r * answer)) % order
+                if raw_s == 0:
+                    continue
+                s = min(raw_s, order - raw_s)
+                assert (r, s) == (int(sig["r"], 16), int(sig["s"], 16))
+                k_hat = ((z + r * answer) * pow(s, -1, order)) % order
+                assert k_hat in (k, order - k)
+                assert nonce_r(k_hat, name) == r
+                owner_dh = ec.derive_private_key(k_hat, CURVES[name]).exchange(ec.ECDH(), holder_point)
+                signer_dh = ec.derive_private_key(k, CURVES[name]).exchange(ec.ECDH(), holder_point)
+                assert owner_dh == signer_dh
+                same_sign += k_hat == k
+                negated += k_hat == order - k
+                break
+        assert attempts == arm["nonce_candidate_count"]
+        nonce_controls.append({"curve": name, "same_sign": same_sign, "negated": negated,
+                               "dh_x_matches": same_sign + negated})
+
     dist = report["distribution"]
     first = [int(v, 16) for v in dist["honest_r_hex"]]
     second = [int(v, 16) for v in dist["selected_r_hex"]]
@@ -124,7 +158,8 @@ def main():
     ks = ks_2samp([v / ORDERS["secp256k1"] for v in first], [v / ORDERS["secp256k1"] for v in second], method="asymp")
     assert abs(chi_p - dist["chi_square_p"]) < 1e-14
     assert abs(ks.pvalue - dist["ks_p"]) < 1e-14
-    print(json.dumps({"synthetic_signature_library_checks": checked, "independent_low_pivot_controls": controls, "frozen_sha256": digest}, sort_keys=True))
+    print(json.dumps({"synthetic_signature_library_checks": checked, "independent_low_pivot_controls": controls,
+                      "nonce_transparency_controls": nonce_controls, "frozen_sha256": digest}, sort_keys=True))
 
 
 if __name__ == "__main__":
