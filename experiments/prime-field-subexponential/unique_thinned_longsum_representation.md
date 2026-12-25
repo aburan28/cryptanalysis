@@ -139,37 +139,64 @@ probability at least `1/4-o(1)`. The sampled and kept bases both
 have only `Theta((log p)^2)` points. This is still a supply result,
 not an inverter. [pcc:unverified]
 
-There is a separate **fresh-section relation screen**. Suppose one
-tries to bypass the fixed-base inverter by sampling a uniform
-projective section of a target-conditioned degree-`m` line bundle
-`L_T` until its full zero divisor consists of `m` distinct rational
-points. Grant, as an explicit hypothesis, that this acceptance event
-has probability `q_T>=p^-o(1)` for every target used. This may make
-one decomposition cheap, but the resulting point labels are not a
-shared factor base. For `m>=2g`, `L_T` is basepoint-free. With
-`r=h^0(L_T)`, a fixed rational point `P` is a zero of a uniform
-projective section with probability exactly
+There is a separate **fresh-section relation screen**, now with a
+uniform split count rather than a split-acceptance hypothesis.
+Let `M=#C(F_p)=p+O_g(sqrt(p))` and take the square-log schedule
+`m=(g+o(1))*log(p)/loglog(p)`, so `m=o(sqrt(p))`. For any
+nontrivial character `chi` of `J(F_p)`, the curve-character bound
+above gives `|S_chi|=|sum_(P in C(F_p)) chi([P-P_0])|
+ <= C_g*sqrt(p)`. Set
 
-`(p^(r-1)-1)/(p^r-1) < 1/p`.
+`F_chi(z)=prod_(P in C(F_p)) (1+z*chi([P-P_0]))`.
 
-Two independent sections, possibly for different targets, thus
-have a common rational zero with probability at most
-`#C(F_p)/p^2=O_g(1/p)`. Conditioning each on its independent
-acceptance event raises this bound by at most `(q_T*q_U)^(-1)`,
-so it remains `p^(-1+o(1))`. For `R=p^o(1)` independently
-accepted split divisors, a union bound over their pairs shows that
-all their rational zero labels are disjoint with probability
-`1-o(1)`. This conclusion is conditional on the stated
-split-acceptance bound; no uniform splitting theorem is claimed
-here. [pcc:unverified]
+For `|z|=rho<=1/2`, expanding `log(1+z*chi(P))` after its
+linear term gives
+`log|F_chi(z)|<=rho*|S_chi|+O(M*rho^2)`.
+Choose `rho=sqrt(m/M)`. Cauchy's coefficient bound and
+`binom(M,m)>=(M/m)^m` yield
 
-With disjoint labels, each resulting relation row has private point
-variables. Any linear combination that cancels every point variable
-must have zero coefficient on every row, so these rows alone cannot
-yield an equation among the target logarithms. This is a limit of
-independent fresh-section sampling, not of a method that forces
-reuse, supplies known point logarithms, or eliminates the points
-symbolically with additional structure. [pcc:unverified]
+`|[z^m]F_chi(z)|/binom(M,m)
+ <= exp(O_g(m+sqrt(m)))*(m/M)^(m/2)`.
+
+The right side times `N=#J(F_p)=p^(g+o(1))` tends to zero.
+Character orthogonality therefore shows, **uniformly in every
+degree-`m` target class** `T`, that the number `D_m(T)` of
+distinct rational `m`-point zero divisors in that class is
+
+`D_m(T)=(1+o(1))*binom(M,m)/N`.
+
+Every such divisor determines exactly one projective section of
+its target-conditioned line bundle. Riemann--Roch gives
+`h^0(L_T)=m-g+1`, while
+`binom(M,m)=(1+o(1))*p^m/m!`. Hence a uniform projective
+section has a completely split, reduced rational zero divisor
+with probability
+
+`q_T=(1+o(1))/m!=p^(-g+o(1))`, uniformly in `T`.
+
+Direct rejection sampling of fresh split sections thus already
+costs `p^(g-o(1))` trials in this schedule; it cannot be a
+`p^o(1)` replacement for target-conditioned long-sum inversion.
+[pcc:unverified]
+
+The accepted divisors also retain a **private-point** obstruction.
+For any fixed rational `P`, apply the same uniform count to
+`(m-1)`-subsets of `C(F_p)\{P}` in the shifted class. Its
+character sum changes by at most one, so
+
+`Pr(P in a uniform accepted divisor of class T)
+ = (1+o(1))*binom(M-1,m-1)/binom(M,m)
+ = (1+o(1))*m/M`, uniformly in `P,T`.
+
+Two independently accepted divisors, even for different target
+classes, share a point with probability at most
+`(1+o(1))*m^2/M=p^(-1+o(1))`. Among `R=p^o(1)`
+independently accepted divisors, all point labels are therefore
+disjoint with probability `1-o(1)`. Their relation rows have
+private point variables, so no linear combination of those rows
+alone eliminates to an equation among target logarithms. This
+does not constrain methods that force point reuse, provide known
+point logs, or eliminate fresh points symbolically. [pcc:unverified]
 
 There is a **Riemann--Roch threshold for a forced-reuse descent**.
 Let `L_T` be any target-conditioned line bundle of degree `d`,
@@ -2518,7 +2545,7 @@ have no **full geometric** Lean theorem. The proof map is:
 
 | Result | Lean declaration | Missing formal bridge |
 | --- | --- | --- |
-| Fresh-section disjointness and private-column screen | None | Evaluation probabilities, conditional pair bound, and relation-matrix independence |
+| Uniform fresh-section split count and private-column screen | None | Curve-character bound, Cauchy coefficient estimate, divisor/section bijection, and accepted-divisor overlap |
 | Forced-reuse descent threshold | None | Riemann--Roch nonemptiness, uniform Picard translation, and Brill--Noether point count |
 | Directional prefix count for `k<=m-g` | `CryptoLean.IncidenceBuckets.total_length_le` checks bucket capacity | Riemann--Roch dimension, evaluation rank-nullity, bucket construction, zero bound, and binomial counts |
 | Pencil completion, gonality/conjugate-pair screens, repeated-root test, and score-only sampling bound | None | Dimension-two kernel classification, common-divisor and gonality facts, hyperelliptic fiber equivalence, projective-root multiplicity, and conditional sampling |
