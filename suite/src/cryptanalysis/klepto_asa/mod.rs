@@ -2,6 +2,8 @@
 //!
 //! This is variable-time research arithmetic, not a signing implementation.
 
+pub mod secp1024_tuple;
+
 use crate::ecc::curve::CurveParams;
 use crate::ecc::curve25519::{fe_add, fe_inv, fe_mul, fe_sq, fe_sqrt, fe_sub, p};
 use crate::ecc::ecdsa::{self, EcdsaSignature};
