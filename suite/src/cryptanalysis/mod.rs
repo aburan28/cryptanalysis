@@ -331,6 +331,8 @@ pub mod preprocessing_rho_ec;
 pub mod prime_m3_pencil_ratchet;
 pub mod prime_m4_ratchet;
 pub mod prime_orbit_index_calculus;
+pub mod prime_rho_unified;
+pub mod prime_unified;
 pub mod prime_qq_prym_relations;
 pub mod prime_shifted_m2_qq;
 pub mod prime_split_graph;
