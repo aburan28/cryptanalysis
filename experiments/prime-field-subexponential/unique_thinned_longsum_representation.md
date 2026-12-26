@@ -2456,6 +2456,22 @@ completions because `r,g` are fixed, `m=o(log p)`, and
 `K=p^o(1)`. Summing over the finitely many choices of
 selected rows preserves this bound. [pcc:unverified]
 
+More explicitly, put
+`A_(q)=2^(q*m)*sum_(j=0)^H binom(K,j)` and
+`beta=1+N*delta^h=1+O_g(p^(-1))`. For `p>r!`,
+the same count and the torsion bound give the finite
+upper estimate
+
+`E_(B,T)[(X_B(T))_r]
+ <=sum_(q=1)^r binom(r,q)*M^q*A_(q)^(r-q)
+                  *(r!)^(2gq)*(beta/N)^q`.
+
+The bound deliberately overcounts tuples with several valid
+choices of row basis. For every fixed `r,g`, each `A_(q)`
+is `p^o(1)` under the stated schedule. This formula makes
+the dependence on the membership-pattern threshold and the
+finite torsion kernel explicit. [pcc:unverified]
+
 Summing the probability bound over these tuples gives the
 fixed-`r` factorial-moment estimate
 
