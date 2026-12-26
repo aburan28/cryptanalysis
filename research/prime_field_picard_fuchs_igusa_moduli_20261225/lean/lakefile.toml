@@ -1,0 +1,6 @@
+name = "picardFuchsIgusaModuli"
+version = "0.1.0"
+defaultTargets = ["PicardFuchsIgusaModuli"]
+
+[[lean_lib]]
+name = "PicardFuchsIgusaModuli"
