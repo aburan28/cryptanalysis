@@ -1,0 +1,51 @@
+{
+  "schema": "radon-xline-seeds/v1",
+  "study_id": "radon-xline-20261223-v1",
+  "master_seed_hex": "20261223a17c9e54b83d06f1ca95e720d4b6318f0a2c59e74d81b6f03e9a24c7",
+  "master_seed_role": "manifest identifier only; child streams are domain-separated SHA-256 outputs, never arithmetic offsets",
+  "prng": {
+    "crate": "rand",
+    "version": "0.8",
+    "algorithm": "StdRng ChaCha12",
+    "seed_width_bits": 64,
+    "initialization": "StdRng::seed_from_u64",
+    "permutation": "rand::seq::SliceRandom::shuffle",
+    "target_scalar": "gen_range(1..r)"
+  },
+  "child_derivation": {
+    "hash": "SHA-256",
+    "encoding": "UTF-8 exact string radon-xline-20261223-v1|{case}|{stream}",
+    "extraction": "first 8 digest bytes interpreted little-endian as u64",
+    "streams": [
+      "curve",
+      "target",
+      "null-0",
+      "null-1",
+      "null-2",
+      "null-3",
+      "planted-permutation"
+    ],
+    "pairing": "all actual/null arms share target and scalar indices; null permutations are independent",
+    "schedule_order_independence": true,
+    "duplicate_policy": "duplicate derived seeds or stream identities are a hard error"
+  },
+  "development_cases": [
+    { "id": "dev179", "curve": "fixed-public-exp7", "p": 179, "a": 51, "b": 41, "r": 191, "g": [108, 39] },
+    { "id": "dev739", "curve": "fixed-public-exp7", "p": 739, "a": 242, "b": 567, "r": 719, "g": [559, 630] },
+    { "id": "dev2749", "curve": "fixed-public-exp7", "p": 2749, "a": 1936, "b": 200, "r": 2749, "g": [1388, 830] }
+  ],
+  "held_out_cases": [
+    { "id": "hold10", "curve": "find_prime_order_curve", "bits": 10, "curve_stream": "curve" },
+    { "id": "hold12", "curve": "find_prime_order_curve", "bits": 12, "curve_stream": "curve" },
+    { "id": "hold14", "curve": "find_prime_order_curve", "bits": 14, "curve_stream": "curve" },
+    { "id": "hold16", "curve": "find_prime_order_curve", "bits": 16, "curve_stream": "curve" }
+  ],
+  "larger_fixed_cross_check": { "id": "dev10177", "curve": "fixed-public-exp7", "p": 10177, "a": 3690, "b": 7829, "r": 10321, "g": [3481, 6440] },
+  "null_replicates_per_case": 4,
+  "line_count": 3,
+  "line_sample_length": 12,
+  "sparse_non_dc_frequencies": 4,
+  "replay_case": "hold12",
+  "replay_semantics": "byte-identical canonical JSON excluding timing fields",
+  "custody": "all targets are public synthetic fixtures; d is used only by fixture generation and outcome scoring, never accepted by the coordinate-only extractor"
+}
