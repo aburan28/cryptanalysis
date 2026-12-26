@@ -12,7 +12,7 @@ def admitted(row):
  common=row.get('complete') is True and row.get('clean_process') is True and row.get('repeatable') is True and row.get('replay_repeatable') is True and row.get('timed_out') is False and type(w) is int and 0<w<=CAP and row.get('rank')==row.get('b',0)+1 and row.get('correct') is True and row.get('failed_replay')==0 and row.get('failed_partial_replay')==0 and type(iw.get('fp_inv')) is int and charged(iw)>0 and p.get('failed')==0 and p.get('partials_failed')==0 and p.get('target_replayed') is True and p.get('replayed')==p.get('relations') and p.get('extra_terms')==row.get('total_extra_terms')
  if not common:return False
  expected_mode='wide_windowed_closed_relations' if wide else ('windowed_closed_relations' if windowed else 'jacobian_closed_relations')
- if iw['fp_inv']!=0 or p.get('window_table_additions')!=(510 if wide else (28 if windowed else 0)):return False
+ if iw['fp_inv']!=0 or p.get('window_table_additions')!=(508 if wide else (28 if windowed else 0)):return False
  return p.get('mode')==expected_mode and p.get('partials_replayed')==0 and p.get('partial_candidates_not_replayed')==p.get('partials') and p.get('extra_terms_replayed')==0
 def fit(points):
  points=[(b,w) for b,w in points if b>1 and w>0]

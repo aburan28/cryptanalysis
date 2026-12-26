@@ -926,18 +926,22 @@ struct WideWindowedReplay {
 
 impl WideWindowedReplay {
     fn new(instance: &PublicInstance) -> Self {
-        fn table(curve: &CountedCurve, point: residual_walk::Pt) -> [JacobianPoint; 256] {
+        fn table(curve: &CountedCurve, point: residual_walk::Pt) -> ([JacobianPoint; 256], usize) {
             let mut table = [jacobian_from_affine(residual_walk::Pt::INFINITY); 256];
             table[1] = jacobian_from_affine(point);
+            let mut additions = 0;
             for index in 2..256 {
                 table[index] = jacobian_add(curve, table[index - 1], table[1]);
+                additions += 1;
             }
-            table
+            (table, additions)
         }
+        let (g, g_additions) = table(&instance.curve, instance.curve.g);
+        let (q, q_additions) = table(&instance.curve, instance.q);
         Self {
-            g: table(&instance.curve, instance.curve.g),
-            q: table(&instance.curve, instance.q),
-            table_additions: 510,
+            g,
+            q,
+            table_additions: g_additions + q_additions,
         }
     }
 }
@@ -1760,7 +1764,7 @@ mod multibase_tests {
         let raw = generate_instance(12, 11);
         let public = PublicInstance::from_raw(&raw);
         let tables = WideWindowedReplay::new(&public);
-        assert_eq!(tables.table_additions, 510);
+        assert_eq!(tables.table_additions, 508);
         for scalar in 0..public.curve.r {
             let expected_g = public.curve.mul_point(&public.curve.g, scalar);
             let actual_g = tables.mul(&public.curve, &tables.g, scalar);
@@ -1785,7 +1789,7 @@ mod multibase_tests {
         assert_eq!(outcome.replayed, outcome.relations);
         assert_eq!(outcome.failed, 0);
         assert!(outcome.target_replayed);
-        assert_eq!(outcome.window_table_additions, 510);
+        assert_eq!(outcome.window_table_additions, 508);
         assert_eq!(outcome.independent_work.fp_inv, 0);
         assert!(wide.complete_work > 0);
         let mut mutated = wide_document;

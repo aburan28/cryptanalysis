@@ -17,7 +17,7 @@ asymptotic, wall-time, or sub-rho claim.
   `[0]P,[1]P,...,[255]P` built once each for G and Q per replay document. Process scalar octets from
   most to least significant, applying eight Jacobian doublings followed by the table entry.
 
-Each document performs **510 table additions** (255 per base) with every operation charged. Other
+Each document performs **508 table additions** (255 per base) with every operation charged. Other
 coefficients use the reviewed binary Jacobian path. Target recovery reuses the G table. No scalar
 information beyond public relation coefficients and the recovered candidate is used.
 
@@ -74,3 +74,11 @@ Package the result in `isogeny-labs/artifacts` with a scoped verifier.
 Run full-subgroup differential controls and a 12-bit four-arm smoke. Independent review must verify
 octet decomposition, table setup accounting, infinity semantics, exact counter coverage, and
 baseline reproduction before the full 96-cell ladder. Do not infer outcomes from estimates alone.
+
+## Pre-ladder amendment 2026-12-26: actual table additions
+
+Independent review caught that assigning `[1]P` directly is not an addition. Each table therefore
+performs 254 actual `jacobian_add` calls for indices 2..255, not 255. The frozen count and
+implementation are corrected from 510 to **508 actual additions per document**. This changes only
+the reported counter; it does not change field work or the measured smoke regressions. No full-ladder
+cell has run.
