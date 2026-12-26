@@ -696,6 +696,30 @@ fn assert_relation(
     println!("{label}: relation verified over F_991^2");
 }
 
+// Degree-only profile assertion for census cases whose gcd content is
+// classified by relation type rather than by the plain template.
+fn assert_degrees_n(
+    label: &str,
+    fp: Fp,
+    n: usize,
+    max_degree: usize,
+    a: Field,
+    b: Field,
+    expected_degrees: (usize, usize, usize),
+) {
+    let replay = SemaevReplay::new(fp, n, a, b);
+    let profile = determinant_cofactor_profile(&replay, max_degree);
+    let (det_deg, cof_deg, gcd_deg) = expected_degrees;
+    assert_eq!(degree(&profile.determinant), det_deg, "{label}: det degree");
+    assert_eq!(
+        degree(&profile.cofactor),
+        cof_deg,
+        "{label}: cofactor degree"
+    );
+    assert_eq!(degree(&profile.gcd), gcd_deg, "{label}: gcd degree");
+    println!("{label}: det={det_deg} cofactor={cof_deg} gcd={gcd_deg}");
+}
+
 fn assert_profile_n(
     label: &str,
     fp: Fp,
@@ -754,7 +778,7 @@ fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
 
 fn main() {
     println!("=== diagonal gcd replay (toy split moduli only) ===");
-    println!("schema=aux-torus-diagonal-gcd-replay/v4");
+    println!("schema=aux-torus-diagonal-gcd-replay/v5");
     println!("standing=repository-native independent replay; no PCC claim");
 
     let fp191 = Fp::new(191);
@@ -1058,6 +1082,39 @@ fn main() {
         &[(210, 77, 1, 1), (357, 152, 1, 1), (933, 322, 2, -1)],
         "a=4 triangle P210+P357-2P933=O",
     );
+
+    // Endpoint-line collision census at N=16 over p=991: measured gcd
+    // degrees classified by summation-relation type.  Baseline single-line
+    // endpoint gcd is 282.
+    //   a=23, a=40: one rectangle (S4) relation              -> +6
+    //   a=13: one rectangle + two triangles                  -> +18 (additive)
+    //   a=18: one rectangle + one 2-torsion shift            -> +10
+    //   a=9, a=11: one 2-torsion shift + one LQ event        -> +7
+    //   a=28: one rectangle + partial triangle structure     -> +11 (open)
+    //   a=32: overlapping two-line case Q(1)=Q(357)=0        -> +12, det drop 4
+    let census_cases = [
+        (9_u64, (481_usize, 481_usize, 289_usize)),
+        (11, (481, 481, 289)),
+        (13, (481, 481, 300)),
+        (18, (481, 481, 292)),
+        (23, (481, 481, 288)),
+        (28, (481, 481, 293)),
+        (32, (477, 479, 294)),
+        (40, (481, 481, 288)),
+    ];
+    for (a, degrees) in census_cases {
+        let u = 1_u64;
+        let b = fp991.neg(fp991.mul(u, fp991.add(fp991.mul(u, u), a)));
+        assert_degrees_n(
+            &format!("p991 N16 endpoint census a={a}"),
+            fp991,
+            16,
+            560,
+            a,
+            b,
+            degrees,
+        );
+    }
 
     println!("replay_status=pass");
     println!("scope=toy split moduli p=191,239,991; small-modulus extra cancellations excluded");
