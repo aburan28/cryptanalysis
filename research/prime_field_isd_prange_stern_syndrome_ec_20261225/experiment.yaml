@@ -1,0 +1,209 @@
+schema: crypto.experiment/v1
+id: EXP-PISD-001
+version: 1
+title: Information-Set Decoding (Prange and Stern ISD) binary syndrome decoding vs prime-order E(F_p)
+status: draft
+owner: antigravity-wave94a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - isd
+  - prange
+  - stern
+  - syndrome-decoding
+  - lean4
+links:
+  protocol: research/prime_field_isd_prange_stern_syndrome_ec_20261225/PROTOCOL.md
+  results: research/prime_field_isd_prange_stern_syndrome_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether Prange and Stern Information-Set Decoding (ISD) or an exact
+    Hamming-weight oracle wt(k) = w can break Theta(sqrt(N)) on cold prime-order
+    E(F_p), calibrated against live binary F_2 Prange/Stern ISD linear-code
+    controls and live w = 4 low-weight E(F_p) Stern split-MITM controls
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live F_2 Prange and Stern (k + l) ISD decoders recover 48/48 exact
+        errors across 24 random [n, n/2] linear codes (n in {24,30,36,42},
+        w in {4,6}) with Stern < Prange << C(n,w) and > 500x ops speedup over
+        exhaustive C(42,6) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does live w = 4 Stern randomized-partition split-MITM on 24 prime-order
+        E(F_p) curves (14b..26b, 96 targets) recover 96/96 keys in O(m^2) ops
+        (OLS < 0.20 << 0.50), beating matched W = 16 Pollard rho by >= 25x at
+        26b and > 100x at ops30 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12b..18b, 28,000 cold keys), does
+        F_p coordinate Gaussian elimination solve 0/28 curves (0/2,800 info sets),
+        do cold keys concentrate near wt(k)/m ~ 0.500 with zero leakage
+        (AUC ~ 0.50, MI_bc < 0.005 bits), and does exact weight-oracle Stern
+        still require Omega(sqrt(N)/sqrt(log N)) RAM and Theta(sqrt(N)) total
+        ops (with C(128,64) > 2^{124.17} on secp256k1) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Do live E2E cold benchmarks confirm 112/112 W = 16 Pollard rho (O(1) RAM)
+        and 28/28 weight-oracle Stern (exponential RAM, NOT sub-rho) vs 0/28
+        coordinate-Prange solves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can F_2 Prange/Stern soundness, EC binary-syndrome split-MITM, prime-order
+        F_p-homomorphism triviality, central-binomial lower bounds
+        4^r <= (2r+1)*C(2r,r), exact Wallis Stirling cancellation, concrete
+        secp256k1 C(128,64) bounds, and AM-GM Omega(sqrt(N)) be proved in
+        zero-dep core Lean 4 v4.34.1 (>= 120 constructive theorems, 0 sorry,
+        axioms [propext, Quot.sound] only) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        48/48 exact F_2 syndrome recoveries; Stern ISD beats Prange ISD and
+        beats exhaustive C(42,6) by > 500x in ops at n = 42, w = 6 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        96/96 verified w = 4 E(F_p) Stern split-MITM recoveries with OLS slope
+        < 0.20 (strictly << 0.50), beating matched W = 16 Pollard rho by >= 25x
+        at 26b and > 100x at ops30 [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        0/28 curves (0/2,800 info sets) inverted by F_p coordinate Gauss (> 99.9%
+        x-additivity failure); 28,000 cold keys concentrate in [0.48, 0.52] with
+        |AUC - 0.5| < 0.02, MI_bc < 0.005 bits, weight-oracle table OLS >= 0.42,
+        and exact C(128,64) = 23951146041928082866135587776380551750 > 2^{124.17}
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        112/112 W = 16 Pollard rho (O(1) RAM), 28/28 cold weight-oracle Stern
+        (total-ops OLS >= 0.45, exponential RAM, NOT sub-rho), and 0/28 cold
+        coordinate-Prange solves [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        Zero-dep core Lean 4 v4.34.1 builds in < 15 s with >= 120 public
+        constructive theorems, 0 sorry, and axioms [propext, Quot.sound] only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-isd-prange-stern-syndrome-ec-20261225
+paths:
+  root: research/prime_field_isd_prange_stern_syndrome_ec_20261225
+  out: benchmarks/20261225-prime-isd-prange-stern-syndrome-ec
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_isd_prange_stern_syndrome_ec_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_isd_prange_stern_syndrome_ec_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_isd_prange_stern_syndrome_ec_20261225/native/target/release/prime_isd_ec_wall
+      - --seeds
+      - research/prime_field_isd_prange_stern_syndrome_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-isd-prange-stern-syndrome-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-isd-prange-stern-syndrome-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        48/48 F_2 Prange/Stern recoveries verify (Stern > 500x over C(42,6)) AND
+        96/96 w = 4 E(F_p) Stern split-MITM recoveries verify with OLS < 0.20
+        beating W = 16 Pollard rho by >= 25x at 26b [pcc:unverified].
+      verdict: >-
+        Positive Controls A & B confirmed: ISD linear-code inversion and
+        low-weight EC split-MITM engines are live and calibrated [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        0/28 cold curves (0/2,800 info sets) inverted by F_p coordinate Gauss,
+        28,000 cold keys show wt(k)/m in [0.48, 0.52] with |AUC - 0.5| < 0.02
+        and MI_bc < 0.005 bits, and live 28/28 weight-oracle Stern scales
+        >= 0.45 with exponential RAM vs 112/112 O(1)-RAM W = 16 Pollard rho
+        [pcc:unverified].
+      verdict: >-
+        Double ISD obstruction confirmed on cold prime-order E(F_p): no F_p
+        information-set inversion exists and central-binomial weight concentration
+        preserves the Omega(sqrt(N)) barrier even under an exact Hamming-weight
+        oracle [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Core Lean 4 v4.34.1 builds in < 15 s with >= 120 public constructive
+        theorems, 0 sorry, and axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Double ISD algebraic and combinatorial obstruction formally certified
+        in zero-dependency core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 F_2 ISD decode fails H e_rec == s or wt(e_rec) == w.
+    - Any Panel 2 w = 4 Stern split-MITM or Pollard rho solve fails [k_rec]G == Q.
+    - Any Panel 4 cold Pollard rho or weight-oracle Stern solve fails [k_rec]G == Q.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_isd_prange_stern_syndrome_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_isd_prange_stern_syndrome_ec_20261225/REPORT.md
+    - research/prime_field_isd_prange_stern_syndrome_ec_20261225/REPORT.svg
+    - research/prime_field_isd_prange_stern_syndrome_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-isd-prange-stern-syndrome-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
