@@ -47,6 +47,9 @@ rank B+1 with correct coordinate target replay or the cap. Independent replay us
 - Corrected dense totals comprise 1,900 replayed partial rows, 1,307 replayed projected
   rows, 417 independent rank increases, 890 duplicate/dependent rows, and 593 trivial rows.
 - Each dense cell ran 32 degree-preserving rewires and 32 Erdos-Renyi controls.
+- Independent review found no blocker: it reproduced every stored rank and all 24
+  admitted target scalars, freshly replayed all 36 primary replay documents, checked
+  all 144 accounting identities, and confirmed the corrected fits, ratios, and censoring.
 `[pcc:unverified]`
 
 Protocol SHA-256 `d7090cc7f634fb3eb8ffa6a1d0166988ecdf6485f4d834c3cd3fdccf703d743f`;
