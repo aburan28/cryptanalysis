@@ -1,0 +1,6 @@
+name = "csidhHiddenShiftIsogenyWall"
+version = "0.1.0"
+defaultTargets = ["CsidhHiddenShiftIsogenyWall"]
+
+[[lean_lib]]
+name = "CsidhHiddenShiftIsogenyWall"
