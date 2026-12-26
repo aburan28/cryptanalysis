@@ -1,0 +1,2 @@
+outcome=UNSAT
+decisions=4102 conflicts=4095 propagations=4098 restarts=6 learned_clauses=2047 theory_calls=8198 theory_propagations=0 theory_conflicts=4096 theory_clauses_emitted=4096

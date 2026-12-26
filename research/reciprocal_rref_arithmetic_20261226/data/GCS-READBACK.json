@@ -1,0 +1,13 @@
+{
+  "artifact_manifest_sha256": "3c1ca0af8fdf6117b79047cdae0a33b6707ed9e4787bf6137f6462b0ad20db85",
+  "created_utc": "2026-12-26T13:32:39.500897+00:00",
+  "failures": [],
+  "objects_checked": 394,
+  "raw_bytes": 188405374,
+  "raw_objects": 393,
+  "remote": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1",
+  "results_sha256": "94ed01d414b04c9a00f2bf3b65dcaa18db9c27c4b64c798a7ede8acb337bcdad",
+  "run": "ladder-v1-20261226T131218Z",
+  "schema": "reciprocal-rref-arithmetic-gcs-readback/v1",
+  "status": "PASS"
+}

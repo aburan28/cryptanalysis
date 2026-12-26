@@ -1,0 +1,93 @@
+{
+  "branch": "research/prime-m6-pencil-gcd-20261222",
+  "closed_utc": "2026-12-22T09:11:30+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_pencil_gcd_20261222/harness.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T09:09:32+00:00",
+      "wall_s": 0.505
+    }
+  ],
+  "commit": "a2e2e812a8540922974cc00e23efc89b4c265fb5",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T09:09:23+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0909Z-prime-m6-pencil-gcd",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "mean_pin_fp_largest",
+      "note": "Fp M+S+A on 32 fixed four-pin pencils; not end-to-end",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 33534.3125
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "gcd_over_direct_largest",
+      "note": "Matched fixed-input component cost ratio",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 24.35316811909949
+    }
+  ],
+  "problem": "prime-m6-pencil-gcd",
+  "raw": [
+    {
+      "bytes": 229915,
+      "path": "research/prime_m6_pencil_gcd_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2f/2fcf0975e7ffe98812328794f48cbb25c35cb8dfa65c55053116285f64229d52",
+      "sha256": "2fcf0975e7ffe98812328794f48cbb25c35cb8dfa65c55053116285f64229d52",
+      "uploaded": false
+    },
+    {
+      "bytes": 167,
+      "path": "research/prime_m6_pencil_gcd_20261222/sage_audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ba/bad71c8e4dc8767546ac6661fcfd15b187f9dacdae6994bd6f57f273358a619a",
+      "sha256": "bad71c8e4dc8767546ac6661fcfd15b187f9dacdae6994bd6f57f273358a619a",
+      "uploaded": false
+    },
+    {
+      "bytes": 3868,
+      "path": "research/prime_m6_pencil_gcd_20261222/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6c/6c2499d3ef15fce549c8badfd25c05ba57aa8386441a69db90c85672687f2cff",
+      "sha256": "6c2499d3ef15fce549c8badfd25c05ba57aa8386441a69db90c85672687f2cff",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_pencil_gcd_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_pencil_gcd_20261222/cost_gap.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-pencil-gcd",
+  "status": "censored",
+  "summary": "Exact natural pinset law; fixed-target zero hits censored; no DLP solver claim",
+  "validation": null
+}

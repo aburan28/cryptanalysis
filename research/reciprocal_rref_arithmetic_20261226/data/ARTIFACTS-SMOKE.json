@@ -1,0 +1,167 @@
+{
+  "claim_status": "[pcc:unverified]",
+  "created_utc": "2026-12-26T12:57:22.636533+00:00",
+  "files": [
+    {
+      "bytes": 24858,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/analysis/results.json",
+      "path": "analysis/results.json",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "3d022cf93cb0b5759837884507b59d749d604ee58a6acc6cddeacb38dd11f82d"
+    },
+    {
+      "bytes": 710,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/analysis/results.md",
+      "path": "analysis/results.md",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "b66fb233d966d03efa994993afa41bedc677a620c7c10c01ec7c84ec67e924af"
+    },
+    {
+      "bytes": 1005,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/analysis/results.pdf",
+      "path": "analysis/results.pdf",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "d6069307abf05fe2d4209fa04df02fb8e809bf3d76dc44ff8b9f2fbb402a0d52"
+    },
+    {
+      "bytes": 1034,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/analysis/results.svg",
+      "path": "analysis/results.svg",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "fe7a810570a7b3c0f1e0fce8ae9ed22f149947bf62a1d830833fe8abd6e0ad8e"
+    },
+    {
+      "bytes": 3678,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-d0bc.log",
+      "path": "b12-s11-d0bc.log",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "317d6767f6385ea26b9a05f79e7c596e6827a028702ee7c400dbb92d3ae51ed0"
+    },
+    {
+      "bytes": 3687,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-d0bc.repeat.log",
+      "path": "b12-s11-d0bc.repeat.log",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "a9afe810e3622a4998dc797f13d19d6fab49639eac506aeff240bc547b49fcb9"
+    },
+    {
+      "bytes": 17014,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-d0bc.repeat.replay.json",
+      "path": "b12-s11-d0bc.repeat.replay.json",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "8036f2937fcba9ba84b544fbe8eead59789329a2998277c41e25d78ec6ad1f42"
+    },
+    {
+      "bytes": 17014,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-d0bc.replay.json",
+      "path": "b12-s11-d0bc.replay.json",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "8036f2937fcba9ba84b544fbe8eead59789329a2998277c41e25d78ec6ad1f42"
+    },
+    {
+      "bytes": 3681,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-d0br.log",
+      "path": "b12-s11-d0br.log",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "7e09d78ea98bc954af515245e52146fe44205311b0fd0f1e5a828e44737f1515"
+    },
+    {
+      "bytes": 3685,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-d0br.repeat.log",
+      "path": "b12-s11-d0br.repeat.log",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "ac42d256c5d1da0fc0418e1b201a4db9c9e83b1932229838d270fc1a36ccc8b7"
+    },
+    {
+      "bytes": 17014,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-d0br.repeat.replay.json",
+      "path": "b12-s11-d0br.repeat.replay.json",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "8036f2937fcba9ba84b544fbe8eead59789329a2998277c41e25d78ec6ad1f42"
+    },
+    {
+      "bytes": 17014,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-d0br.replay.json",
+      "path": "b12-s11-d0br.replay.json",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "8036f2937fcba9ba84b544fbe8eead59789329a2998277c41e25d78ec6ad1f42"
+    },
+    {
+      "bytes": 3663,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-p8bc.log",
+      "path": "b12-s11-p8bc.log",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "c43f79bdf453c84bcc0844e1583dc77e6de4b8925f0b38b5228d77693be1a903"
+    },
+    {
+      "bytes": 3670,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-p8bc.repeat.log",
+      "path": "b12-s11-p8bc.repeat.log",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "f108a138889cc7434d36cf14cbc1f7888dd6390227cf09b6dfe6c5d4aaa3e8ed"
+    },
+    {
+      "bytes": 60462,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-p8bc.repeat.replay.json",
+      "path": "b12-s11-p8bc.repeat.replay.json",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "902c5e3221f3930f3380194989bc5f2284df056e186bea228759bc8220e08555"
+    },
+    {
+      "bytes": 60462,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-p8bc.replay.json",
+      "path": "b12-s11-p8bc.replay.json",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "902c5e3221f3930f3380194989bc5f2284df056e186bea228759bc8220e08555"
+    },
+    {
+      "bytes": 3663,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-p8br.log",
+      "path": "b12-s11-p8br.log",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "0d1c9a3b745aa8248a387a778891a8e47d474f71e2bf5bdd698e7517d2929248"
+    },
+    {
+      "bytes": 3670,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-p8br.repeat.log",
+      "path": "b12-s11-p8br.repeat.log",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "3096ecd67d189f7b47a948f9d0d6346584981bf867887ecd993d3f66972e8635"
+    },
+    {
+      "bytes": 60462,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-p8br.repeat.replay.json",
+      "path": "b12-s11-p8br.repeat.replay.json",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "902c5e3221f3930f3380194989bc5f2284df056e186bea228759bc8220e08555"
+    },
+    {
+      "bytes": 60462,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/b12-s11-p8br.replay.json",
+      "path": "b12-s11-p8br.replay.json",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "902c5e3221f3930f3380194989bc5f2284df056e186bea228759bc8220e08555"
+    },
+    {
+      "bytes": 1148,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/manifest.json",
+      "path": "manifest.json",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "a57d7c3c51dddc092b0c82f478d47f24b75273e74a72aa284529d7aa2d6b0238"
+    },
+    {
+      "bytes": 27921,
+      "location": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1/smoke-v1-20261226T125718Z/rows.jsonl",
+      "path": "rows.jsonl",
+      "run": "smoke-v1-20261226T125718Z",
+      "sha256": "91e97881f8367ef52d486e19b3583e5b5716c4f8e087da79f56a9e9f7f873f9b"
+    }
+  ],
+  "protocol": "research/reciprocal_rref_arithmetic_20261226/PROTOCOL.md",
+  "remote": "gs://clyde-frog/artifacts/reciprocal-rref-arithmetic-20261226/v1",
+  "runs": [
+    "research/reciprocal_rref_arithmetic_20261226/data/smoke-v1-20261226T125718Z"
+  ],
+  "schema": "reciprocal-rref-arithmetic-artifacts/v1",
+  "seeds": "research/reciprocal_rref_arithmetic_20261226/SEEDS.json"
+}

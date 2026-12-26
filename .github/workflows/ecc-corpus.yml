@@ -20,6 +20,7 @@ on:
     branches: [main]
     paths:
       - "challenges/ecc/**"
+      - ".github/workflows/ecc-corpus.yml"
   workflow_dispatch:
 
 permissions:
