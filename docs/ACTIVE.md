@@ -1,7 +1,7 @@
 # Active research tasks
 
 ## Active items
-- [ ] Remove zero and unit no-op scalar operations during RREF while preserving exact pivot and replay semantics (Kimi Code, started 2026-12-26, branch research/reduced-rref-arithmetic-20261226)
+- [ ] Remove zero and unit no-op scalar operations during RREF while preserving exact pivot and replay semantics (Kimi Code, started 2026-12-26, branch research/reduced-rref-arithmetic-20261226, PR #3664)
 - [x] Skip zero-valued modular multiplications during sparse-aware rank normalization and compare against the combined D0BX/P8BX incumbent (Kimi Code, started 2026-12-26, branch research/sparse-rank-normalization-20261226, PR #3655)
 - [x] Combine Montgomery-batched candidate residuals with width-8 closed replay and compare against the D0X/P8X incumbent (Kimi Code, started 2026-12-26, branch research/combined-batched-wide-20261226, PR #3647)
 - [ ] Move GitHub-hosted Linux CI jobs to the self-hosted wrx90 runners, only while the repository is private, and keep fork pull requests off wrx90 (Claude Code, started 2026-12-18, branch feat/friendly-edison-r5uy8j, PR #3049)
