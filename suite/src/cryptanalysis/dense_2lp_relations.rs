@@ -994,6 +994,36 @@ mod tests {
     }
 
     #[test]
+    fn anchored_to_unanchored_merge_emits_connecting_projection_once() {
+        let work = Work::default();
+        let mut graph = SignedLpGraph::new(&work, 101, 4);
+        for (index, (u, v)) in [(0, 1), (1, 2), (2, 0)].into_iter().enumerate() {
+            let partial = PartialRelation {
+                da: (index * 7 + 1) as u64,
+                db: (index * 11 + 2) as u64,
+                base_index: index,
+                base_coefficient: 1,
+                u,
+                su: 1,
+                v,
+                sv: 1,
+            };
+            graph.insert(&work, partial);
+        }
+        let connecting = PartialRelation {
+            da: 42,
+            db: 17,
+            base_index: 3,
+            base_coefficient: 1,
+            u: 3,
+            su: 1,
+            v: 0,
+            sv: 1,
+        };
+        assert_eq!(graph.insert(&work, connecting).len(), 1);
+    }
+
+    #[test]
     fn capped_projection_batch_stops_without_rank_credit() {
         let (public, base, pool) = fixture();
         let mut collector = Dense2lpCollector::new(public, base, pool);
