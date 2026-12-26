@@ -1,0 +1,13 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "run1.json": {"sha256": "9fb188bf6b1b18a6ca410f54a88b1d38b25cf3ed8301a7eb86dbe6b23f3b2b8d", "bytes": 9373},
+  "run1.replay.json": {"sha256": "42175e120a49dd88c5fae330ded76a055c2e73eced60f907c40957fc338e8d7c", "bytes": 708},
+  "run1.replay.stderr.log": {"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "bytes": 0},
+  "run1.stderr.log": {"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "bytes": 0},
+  "run2.json": {"sha256": "9fb188bf6b1b18a6ca410f54a88b1d38b25cf3ed8301a7eb86dbe6b23f3b2b8d", "bytes": 9373},
+  "run2.replay.json": {"sha256": "7698bc865beaee5bb87ecf47796f409cde2b82d799614a1bc3fe06cb9daeef0f", "bytes": 708},
+  "run2.replay.stderr.log": {"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "bytes": 0},
+  "run2.stderr.log": {"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "bytes": 0}
+ }
+}

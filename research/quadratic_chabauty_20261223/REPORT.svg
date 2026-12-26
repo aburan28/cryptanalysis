@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+<rect width="1600" height="1100" fill="#f5f7fb"/>
+<rect width="1600" height="14" fill="#147d92"/>
+<text x="70" y="82" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="700" fill="#132238" text-anchor="start">Rank-one global lift before quadratic Chabauty</text>
+<text x="70" y="124" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start">Exact rational relations, known-log reduction, coordinate custody, and an explicit QC blocker</text>
+<text x="1530" y="45" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#59677c" text-anchor="end">2026-12-22  |  [pcc:unverified]</text>
+<rect x="70" y="170" width="330" height="86" rx="16" fill="#e5f3ef" stroke="#62a88e" stroke-width="2"/>
+<text x="235.0" y="221" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#185b45" text-anchor="middle">target coordinates</text>
+<line x1="408" y1="213" x2="435" y2="213" stroke="#5f8f7f" stroke-width="3"/>
+<path d="M 427 205 L 437 213 L 427 221 Z" fill="#5f8f7f"/>
+<rect x="445" y="170" width="330" height="86" rx="16" fill="#e5f3ef" stroke="#62a88e" stroke-width="2"/>
+<text x="610.0" y="221" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#185b45" text-anchor="middle">rank-one global lift</text>
+<line x1="783" y1="213" x2="810" y2="213" stroke="#5f8f7f" stroke-width="3"/>
+<path d="M 802 205 L 812 213 L 802 221 Z" fill="#5f8f7f"/>
+<rect x="820" y="170" width="330" height="86" rx="16" fill="#e5f3ef" stroke="#62a88e" stroke-width="2"/>
+<text x="985.0" y="221" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#185b45" text-anchor="middle">exact global relation</text>
+<line x1="1158" y1="213" x2="1185" y2="213" stroke="#5f8f7f" stroke-width="3"/>
+<path d="M 1177 205 L 1187 213 L 1177 221 Z" fill="#5f8f7f"/>
+<rect x="1195" y="170" width="330" height="86" rx="16" fill="#e5f3ef" stroke="#62a88e" stroke-width="2"/>
+<text x="1360.0" y="221" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#185b45" text-anchor="middle">modular replay</text>
+<rect x="70" y="300" width="1460" height="205" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="346" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Construction achieved on the frozen synthetic panel</text>
+<text x="100" y="376" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">LMFDB 37.a1: y^2 = x^3 - 16x + 16, P = (0,4); good ordinary reduction at p = 11</text>
+<text x="105" y="408" font-family="DejaVu Sans, sans-serif" font-size="35" font-weight="700" fill="#147d92" text-anchor="start">1</text>
+<text x="105" y="445" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#5b687c" text-anchor="start">certified MW rank</text>
+<text x="391" y="408" font-family="DejaVu Sans, sans-serif" font-size="35" font-weight="700" fill="#147d92" text-anchor="start">17</text>
+<text x="391" y="445" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#5b687c" text-anchor="start">prime source order</text>
+<text x="677" y="408" font-family="DejaVu Sans, sans-serif" font-size="35" font-weight="700" fill="#147d92" text-anchor="start">16 / 16</text>
+<text x="677" y="445" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#5b687c" text-anchor="start">exact global lifts</text>
+<text x="963" y="408" font-family="DejaVu Sans, sans-serif" font-size="35" font-weight="700" fill="#147d92" text-anchor="start">16 / 16</text>
+<text x="963" y="445" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#5b687c" text-anchor="start">modular relations</text>
+<text x="1249" y="408" font-family="DejaVu Sans, sans-serif" font-size="35" font-weight="700" fill="#147d92" text-anchor="start">2 / 2</text>
+<text x="1249" y="445" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#5b687c" text-anchor="start">separate replays</text>
+<text x="100" y="486" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#216e4e" text-anchor="start">Generator G = (0,4) has known logarithm 1; trace -5; every global and modular certificate replays.</text>
+<rect x="70" y="545" width="710" height="235" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="591" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">What the construction costs</text>
+<text x="100" y="621" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">Bounded generic global-multiple enumeration, n = 1,...,16 per target</text>
+<text x="105" y="665" font-family="DejaVu Sans, sans-serif" font-size="44" font-weight="700" fill="#147d92" text-anchor="start">822</text>
+<text x="105" y="704" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#5b687c" text-anchor="start">diagnostic operations</text>
+<text x="105" y="748" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#8b493f" text-anchor="start">The construction coefficient is an enumerated finite logarithm.</text>
+<rect x="820" y="545" width="710" height="235" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="850" y="591" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Coordinate custody and controls</text>
+<text x="850" y="621" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">The constructor receives coordinates only; QC admission cannot read its coefficient</text>
+<text x="855" y="659" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#216e4e" text-anchor="start">PASS</text>
+<text x="855" y="699" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start">double-and-add global replay</text>
+<text x="855" y="731" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start">repeated-addition modular replay</text>
+<text x="855" y="763" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#5b687c" text-anchor="start">wrong rank / mutation / off-curve rejection</text>
+<rect x="70" y="820" width="1460" height="185" rx="22" fill="#ffffff" stroke="#d7deea" stroke-width="2"/>
+<text x="100" y="866" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#132238" text-anchor="start">Quadratic Chabauty: blocked, with zero recoveries</text>
+<text x="100" y="896" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#637087" text-anchor="start">No generic height-pairing proposal or simplified formal sigma series is substituted</text>
+<text x="105" y="928" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#8b493f" text-anchor="start">Missing genuine global 11-adic heights with finite-place local terms</text>
+<text x="105" y="966" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#8b493f" text-anchor="start">and normalized second-kind Coleman integrals with precision certificates.</text>
+<text x="105" y="997" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#5b687c" text-anchor="start">A non-enumerative certified global target constructor also remains open.</text>
+<text x="70" y="1045" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#637087" text-anchor="start">source 57b50172364d  |  binary BLAKE3 cd4eacd999777e86…  |  result SHA-256 0a47effbce3947601a42…</text>
+<text x="1530" y="1078" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#8b493f" text-anchor="end">No ECDLP, general-target, QC-recovery, or performance claim</text>
+</svg>
