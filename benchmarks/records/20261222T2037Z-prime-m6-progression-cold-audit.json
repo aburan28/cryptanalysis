@@ -1,0 +1,65 @@
+{
+  "branch": "codex/prime-m6-progression-blocks-20261222",
+  "closed_utc": "2026-12-22T20:38:12+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_progression_blocks_20261222/audit_cold.py"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T20:37:45+00:00",
+      "wall_s": 0.163
+    }
+  ],
+  "commit": "cda6d3b36e689214bc4caaee11386947a4ee61dd",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T20:37:42+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T2037Z-prime-m6-progression-cold-audit",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "cold_arm_target_prefixes_replayed",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 32.0
+    }
+  ],
+  "problem": "ecdlp:prime-m6-progression-blocks",
+  "raw": [
+    {
+      "bytes": 6026,
+      "path": "research/prime_m6_progression_blocks_20261222/cold-audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4b/4b48716da63c643154becc5106a5d86d06fd9ee8e63d0e11578d393bc59b5d6f",
+      "sha256": "4b48716da63c643154becc5106a5d86d06fd9ee8e63d0e11578d393bc59b5d6f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_progression_blocks_20261222/cold-audit-receipt.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-progression-cold-audit",
+  "status": "measured",
+  "summary": "Independent first-hit and all 4441 prior-miss prefixes verified for 32 cold arm-target solves; 32 wrong logs rejected.",
+  "validation": null
+}

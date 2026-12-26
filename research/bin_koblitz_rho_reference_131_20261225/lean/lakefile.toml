@@ -1,0 +1,6 @@
+name = "binKoblitzRhoReference"
+version = "0.1.0"
+defaultTargets = ["BinKoblitzRhoReference"]
+
+[[lean_lib]]
+name = "BinKoblitzRhoReference"

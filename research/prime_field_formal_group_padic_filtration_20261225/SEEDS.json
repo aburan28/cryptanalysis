@@ -1,0 +1,51 @@
+{
+  "study_id": "PRIME-FORMAL-GROUP-P-ADIC-FILTRATION-HENSEL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T10:22:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258602,
+  "streams": {
+    "panel1_anomalous_gen": 202612258611,
+    "panel1_kernel_pairs": 202612258612,
+    "panel1_anomalous_targets": 202612258613,
+    "panel1_anomalous_lifts": 202612258614,
+    "panel1_anomalous_rho": 202612258615,
+    "panel2_ordinary_gen": 202612258621,
+    "panel2_ordinary_targets": 202612258622,
+    "panel3_random_lifts": 202612258631,
+    "panel3_cold_targets": 202612258632,
+    "panel4_rho_seeds": 202612258641
+  },
+  "panel1_anomalous_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    16, 16, 17, 17, 18, 18, 19, 19,
+    20, 20, 21, 22, 23, 24, 25, 26
+  ],
+  "panel1_params": {
+    "cm_discriminants": [-11, -19, -43, -67, -163],
+    "kernel_pairs_per_curve": 100,
+    "random_lifts_per_curve": 10,
+    "max_precision_m": 4,
+    "rho_walk_width": 16
+  },
+  "panel2_ordinary_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "random_lifts_per_curve": 20,
+    "affine_shifts_per_curve": 20,
+    "cold_targets_per_curve": 1000,
+    "precisions_m": [2, 3, 4],
+    "higher_digit_targets_per_curve": 200
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4
+  }
+}

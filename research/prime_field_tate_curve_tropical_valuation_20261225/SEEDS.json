@@ -1,0 +1,45 @@
+{
+  "study_id": "PRIME-TATE-CURVE-TROPICAL-VALUATION-COLLAPSE-20261225",
+  "spec_id": "EXP-PTCTV-001",
+  "wave": "78D",
+  "master_seed": 202612257804,
+  "panel1_cusp": {
+    "seed": 78401001,
+    "bit_lengths": [12, 14, 16, 18, 20, 22, 24],
+    "primes_per_bit": 3,
+    "hom_pairs_per_prime": 200,
+    "dlp_targets_per_prime": 4,
+    "rho_walks": 16
+  },
+  "panel1_node": {
+    "seed": 78402002,
+    "bit_lengths": [16, 18, 20, 22, 24, 26, 28, 30],
+    "primes_per_bit": 2,
+    "hom_pairs_per_prime": 200,
+    "dlp_targets_per_prime": 3,
+    "rho_walks": 16,
+    "node_s_param": 3
+  },
+  "panel2_tate": {
+    "seed": 78403003,
+    "primes_ell": [5, 7, 11, 13],
+    "valuations_n": [2, 3, 4, 5],
+    "precision_formula": "2*n + 4",
+    "curve_eq_points_per_curve": 20,
+    "hom_pairs_per_curve": 30,
+    "dlp_targets_per_curve": 20
+  },
+  "panel3_cold_fp": {
+    "seed": 78404004,
+    "bit_lengths": [12, 14, 16, 18, 20],
+    "curves_per_bit": [8, 8, 6, 6, 4],
+    "bad_primes_cycle": [5, 7, 11, 13],
+    "bad_valuations_cycle": [2, 3, 4],
+    "crt_targets_per_curve": 320,
+    "trop_s3_triples_per_curve": 400,
+    "e2e_bit_lengths": [12, 14, 16, 18],
+    "rho_targets_per_curve": 4,
+    "s3_ic_targets_per_curve": 2,
+    "rho_walks": 16
+  }
+}

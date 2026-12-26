@@ -1,0 +1,5 @@
+name = "modular_curves_heegner_bsd_height_ec_wall"
+defaultTargets = ["ModularCurvesHeegnerBsdHeightEcWall"]
+
+[[lean_lib]]
+name = "ModularCurvesHeegnerBsdHeightEcWall"

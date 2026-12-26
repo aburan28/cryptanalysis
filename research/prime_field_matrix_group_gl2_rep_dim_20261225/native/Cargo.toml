@@ -1,0 +1,8 @@
+[package]
+name = "prime_gl2_rep_dim"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_gl2_rep_dim"
+path = "src/main.rs"

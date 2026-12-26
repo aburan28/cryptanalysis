@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-boolean-influence-noise-lmn-20261225",
+  "closed_utc": "2026-12-26T02:44:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_boolean_influence_noise_lmn_20261225/native/target/release/prime_boolean_lmn",
+        "--seeds",
+        "research/prime_field_boolean_influence_noise_lmn_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-boolean-influence-noise-lmn/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T02:40:29+00:00",
+      "wall_s": 0.772
+    }
+  ],
+  "commit": "59b73ee44e207dbba7a32e214bb9dfe676689e49",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T02:40:29+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-boolean-influence-noise-lmn"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0240Z-prime-boolean-influence-noise-lmn",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 4,
+      "name": "p1b_smart_verified",
+      "note": "Panel 1B live anomalous Smart p-adic lift exact recoveries across b in {10,12,14,16} (87040/87040)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 87040.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 30,
+      "name": "p2_ec_inf_ratio_16b",
+      "note": "Panel 2 16b prime-order E(F_p) normalized total influence I[f]/(b/2) vs 1.00003 random null (max |Z|=1.44)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.99987
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 30,
+      "name": "p2_ec_wle2_16b",
+      "note": "Panel 2 16b prime-order E(F_p) degree-<=2 Fourier weight W^{<=2} vs 0.00209 exact binomial",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0021
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 80,
+      "name": "p3_lmn_b2_acc",
+      "note": "Panel 3 live degree-2 LMN O(b^2) held-out accuracy across 16 curves x 5 predicates (max |Z|=1.47)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.499669
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 80,
+      "name": "p3_lmn_sqrt_acc",
+      "note": "Panel 3 live degree-2 LMN O(2^{b/2}) held-out accuracy across 16 curves x 5 predicates (max |Z|=1.18)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.498574
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 80,
+      "name": "p3_gl_heavy_count",
+      "note": "Panel 3 Goldreich-Levin heavy Fourier coefficients exceeding tau=4*sqrt(b/2^b) (0/2611200 in P2, 80/80 GL parity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3_rho_mean_s",
+      "note": "Panel 3 matched W=16 Pollard rho mean S=steps/sqrt(N) across 64/64 verified solves (OLS slope 0.5939 [0.4438, 0.7439])",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 2.133121
+    }
+  ],
+  "problem": "PRIME-BOOLEAN-INFLUENCE-NOISE-LMN-20261225",
+  "raw": [
+    {
+      "bytes": 51606,
+      "path": "benchmarks/20261225-prime-boolean-influence-noise-lmn/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6b/6ba87ab4f90a8992b7d284ca2f7ba2ff29e37935a56579106d2fc15c5f7a95eb",
+      "sha256": "6ba87ab4f90a8992b7d284ca2f7ba2ff29e37935a56579106d2fc15c5f7a95eb",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_boolean_influence_noise_lmn_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_boolean_influence_noise_lmn_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-boolean-influence-noise-lmn",
+  "status": "measured",
+  "summary": "Wave 64D (PRIME-BOOLEAN-INFLUENCE-NOISE-LMN-20261225): 16/16 1A + 4/4 live Smart 1B (87040/87040) controls pass (88..100% LMN, 100% GL) vs 24 prime-order E(F_p) curves / 120 FWHT spectra (0.0 Parseval err, uniform Inf_i=0.500, I/(b/2)=0.9999, distinct Stab_rho=0.0000, W^{<=2}=0.00210 at 16b, LMN 49.97%/49.86%, 0 GL heavy, 64/64 W=16 rho); 138 Lean 4 theorems (0 sorry).",
+  "validation": null
+}

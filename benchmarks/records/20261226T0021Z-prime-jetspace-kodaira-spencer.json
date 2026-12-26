@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-jetspace-kodaira-spencer-20261225",
+  "closed_utc": "2026-12-26T00:24:21+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_jetspace_kodaira_spencer_20261225/native/target/release/prime_jetspace_ks",
+        "--seeds",
+        "research/prime_field_jetspace_kodaira_spencer_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-jetspace-kodaira-spencer/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T00:21:56+00:00",
+      "wall_s": 5.186
+    }
+  ],
+  "commit": "6cafddf181d2a616dedb008204f233db74123cef",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T00:21:56+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-jetspace-kodaira-spencer"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0021Z-prime-jetspace-kodaira-spencer",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 216,
+      "name": "p1a_e1_dlp_recovery",
+      "note": "Exact O(1) E_1(R_k) formal-group DLP recovery across 24 curves (k in {2,3,4}, 10800/10800 RCB axioms)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "p1b_anomalous_ks_recovery",
+      "note": "Equal-char non-trivial KS E_eps(R_2) anomalous recovery (64/64 vs 64/64 Smart Z/p^2 Z, 0/64 trivial/isotrivial)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 17280,
+      "name": "p2a_sz_splitting_exact",
+      "note": "Schur-Zassenhaus unique N-torsion splitting across 32 ordinary curves (k in {2,3,4}, coset MI Z=+1.74)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 32768,
+      "name": "p2b_x1_pearson_z",
+      "note": "Canonical x_1([k]P) pooled Pearson Z (MI Z=-0.56; m=2 yield Z=-0.98, m=3 yield Z=+0.04)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5218
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p2b_jet_ic_fmul_ratio",
+      "note": "End-to-end Jet-IC E_eps(R_2) vs Direct-IC fmul overhead (64/64 verified, slopes 0.894 vs 0.892)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.9966
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p2b_ols_slope_rho_w16",
+      "note": "Matched W=16 cycle-free Pollard rho OLS slope (64/64 verified, 0 restarts, 124.6x cheaper in fmul than Jet-IC at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.491208
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 18,
+      "name": "p3_msolve_fb8_blowup_lagrange",
+      "note": "Live msolve 0.11.0 F4 peak Macaulay-cell blowup at |B|=8 (18/18 exact parity; Jet-Product 450.53x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 104.31
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust + live msolve 0.11.0 probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 5.182
+    }
+  ],
+  "problem": "ecdlp:prime-jetspace-kodaira-spencer",
+  "raw": [
+    {
+      "bytes": 30602,
+      "path": "benchmarks/20261225-prime-jetspace-kodaira-spencer/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a7/a7fc3d5025d8c7e05a9e7a4fd9a167d8907204f613ec280858586dca2ed68a20",
+      "sha256": "a7fc3d5025d8c7e05a9e7a4fd9a167d8907204f613ec280858586dca2ed68a20",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_jetspace_kodaira_spencer_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_jetspace_kodaira_spencer_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-jetspace-kodaira-spencer",
+  "status": "measured",
+  "summary": "Wave 59A prime-field E(F_p) jet-space/Kodaira-Spencer audit: P1A 10800/10800 axioms & 216/216 O(1) E_1(R_k) DLP; P1B anomalous Smart 64/64 & KS 64/64 vs triv/iso 0/64; P2A 17280/17280 SZ splitting (coset Z=+1.74); P2B x_1 null (Z=+0.52/-0.56), m=2/3 parity (Z=-0.98/+0.04), 64/64/64 E2E (3.00x fmul, rho slope 0.491, 124.6x cheaper at 18b); P3 live msolve 18/18 parity (104.3x/450.5x blowup at |B|=8) + 89 Lean 4 theorems",
+  "validation": null
+}

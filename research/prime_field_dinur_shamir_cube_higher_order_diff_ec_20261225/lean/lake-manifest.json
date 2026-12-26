@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "dinur_shamir_cube_higher_order_diff_ec_wall",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

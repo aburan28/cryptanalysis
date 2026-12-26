@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.8px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #475569; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.9px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 99C (EXP-PHRO-001): RFC-9380 Simplified-SWU Oblivious Sampling &amp; Prime-Field E(F_p) DLog Rigidity</text>
+<text x="24" y="44" class="subtitle">P1: 24000/24000 SWU &amp; SWU^-1 (max fiber 4, OLS 0.047) | P2: 24/24 trapdoor O(1) &amp; 240/240 Pedersen | P3A: 0/28 cold leaks (max |Z|=3.87) | P4: 112/112 rho (OLS 0.519) | 256 Lean 4 thms [pcc:unverified]</text>
+<rect x="24" y="58" width="526" height="330" class="card"/>
+<rect x="570" y="58" width="526" height="330" class="card"/>
+<rect x="24" y="404" width="526" height="330" class="card"/>
+<rect x="570" y="404" width="526" height="330" class="card"/>
+<text x="38" y="80" class="ptitle">A. Complexity Separation: O(1) Trapdoor &amp; O(log p) SWU vs O(sqrt(N)) Rho</text>
+<line x1="80" y1="344" x2="530" y2="344" class="axis"/>
+<line x1="80" y1="98" x2="80" y2="344" class="axis"/>
+<line x1="118.3" y1="98" x2="118.3" y2="344" class="grid"/>
+<text x="118.3" y="358" text-anchor="middle" class="tick">12b</text>
+<line x1="214.0" y1="98" x2="214.0" y2="344" class="grid"/>
+<text x="214.0" y="358" text-anchor="middle" class="tick">14b</text>
+<line x1="309.8" y1="98" x2="309.8" y2="344" class="grid"/>
+<text x="309.8" y="358" text-anchor="middle" class="tick">16b</text>
+<line x1="405.5" y1="98" x2="405.5" y2="344" class="grid"/>
+<text x="405.5" y="358" text-anchor="middle" class="tick">18b</text>
+<line x1="501.3" y1="98" x2="501.3" y2="344" class="grid"/>
+<text x="501.3" y="358" text-anchor="middle" class="tick">20b</text>
+<line x1="80" y1="344.0" x2="530" y2="344.0" class="grid"/>
+<text x="74" y="347.0" text-anchor="end" class="tick">2^0</text>
+<line x1="80" y1="297.1" x2="530" y2="297.1" class="grid"/>
+<text x="74" y="300.1" text-anchor="end" class="tick">2^2</text>
+<line x1="80" y1="250.3" x2="530" y2="250.3" class="grid"/>
+<text x="74" y="253.3" text-anchor="end" class="tick">2^4</text>
+<line x1="80" y1="203.4" x2="530" y2="203.4" class="grid"/>
+<text x="74" y="206.4" text-anchor="end" class="tick">2^6</text>
+<line x1="80" y1="156.6" x2="530" y2="156.6" class="grid"/>
+<text x="74" y="159.6" text-anchor="end" class="tick">2^8</text>
+<line x1="80" y1="109.7" x2="530" y2="109.7" class="grid"/>
+<text x="74" y="112.7" text-anchor="end" class="tick">2^10</text>
+<path d="M 101.0 194.2 L 190.9 175.3 L 294.4 145.9 L 383.7 122.7" fill="none" stroke="#dc2626" stroke-width="2.1"/>
+<circle cx="101.0" cy="194.2" r="3.4" fill="#dc2626"/>
+<circle cx="190.9" cy="175.3" r="3.4" fill="#dc2626"/>
+<circle cx="294.4" cy="145.9" r="3.4" fill="#dc2626"/>
+<circle cx="383.7" cy="122.7" r="3.4" fill="#dc2626"/>
+<path d="M 101.8 144.9 L 195.8 138.5 L 296.3 134.7 L 374.2 136.5 L 478.9 138.5" fill="none" stroke="#2563eb" stroke-width="2.1"/>
+<circle cx="101.8" cy="144.9" r="3.4" fill="#2563eb"/>
+<circle cx="195.8" cy="138.5" r="3.4" fill="#2563eb"/>
+<circle cx="296.3" cy="134.7" r="3.4" fill="#2563eb"/>
+<circle cx="374.2" cy="136.5" r="3.4" fill="#2563eb"/>
+<circle cx="478.9" cy="138.5" r="3.4" fill="#2563eb"/>
+<path d="M 101.8 184.9 L 195.8 179.1 L 296.3 175.5 L 374.2 177.3 L 478.9 178.4" fill="none" stroke="#0891b2" stroke-width="2.1" stroke-dasharray="4,2"/>
+<circle cx="101.8" cy="184.9" r="3.4" fill="#0891b2"/>
+<circle cx="195.8" cy="179.1" r="3.4" fill="#0891b2"/>
+<circle cx="296.3" cy="175.5" r="3.4" fill="#0891b2"/>
+<circle cx="374.2" cy="177.3" r="3.4" fill="#0891b2"/>
+<circle cx="478.9" cy="178.4" r="3.4" fill="#0891b2"/>
+<path d="M 118.3 320.6 L 214.0 320.6 L 309.8 320.6 L 405.5 320.6 L 501.3 320.6" fill="none" stroke="#059669" stroke-width="2.1" stroke-dasharray="2,2"/>
+<circle cx="118.3" cy="320.6" r="3.4" fill="#059669"/>
+<circle cx="214.0" cy="320.6" r="3.4" fill="#059669"/>
+<circle cx="309.8" cy="320.6" r="3.4" fill="#059669"/>
+<circle cx="405.5" cy="320.6" r="3.4" fill="#059669"/>
+<circle cx="501.3" cy="320.6" r="3.4" fill="#059669"/>
+<line x1="90" y1="109" x2="104" y2="109" stroke="#dc2626" stroke-width="2.2"/>
+<text x="109" y="112" class="note">Cold W=16 negation rho: 112/112 solves (OLS=0.519)</text>
+<line x1="90" y1="122" x2="104" y2="122" stroke="#2563eb" stroke-width="2.2"/>
+<text x="109" y="125" class="note">Exact SWU^-1 inverse: 24k/24k u-rec (OLS=0.047), 0/28 dlog</text>
+<line x1="90" y1="135" x2="104" y2="135" stroke="#0891b2" stroke-width="2.2"/>
+<text x="109" y="138" class="note">RFC-9380 SWU(u) map: 24k/24k on-curve (OLS=0.042)</text>
+<line x1="90" y1="148" x2="104" y2="148" stroke="#059669" stroke-width="2.2"/>
+<text x="109" y="151" class="note">Trapdoor H_trap: 24/24 O(1) control (OLS=0.00), 0/28 cold</text>
+<text x="305.0" y="376" text-anchor="middle" class="lbl">Curve order log2(N)</text>
+<text x="39" y="221.0" text-anchor="middle" class="lbl" transform="rotate(-90 39 221.0)">Mean operations (log2 scale)</text>
+<text x="584" y="80" class="ptitle">B. Cold E(F_p) SWU^-1 Preimage-vs-Scalar Independence (28 curves, 28k targets)</text>
+<line x1="686" y1="342" x2="1072" y2="342" class="axis"/>
+<line x1="686" y1="102" x2="686" y2="342" class="axis"/>
+<line x1="686.0" y1="102" x2="686.0" y2="342" class="grid"/>
+<text x="686.0" y="356" text-anchor="middle" class="tick">0</text>
+<line x1="763.2" y1="102" x2="763.2" y2="342" class="grid"/>
+<text x="763.2" y="356" text-anchor="middle" class="tick">1</text>
+<line x1="840.4" y1="102" x2="840.4" y2="342" class="grid"/>
+<text x="840.4" y="356" text-anchor="middle" class="tick">2</text>
+<line x1="917.6" y1="102" x2="917.6" y2="342" class="grid"/>
+<text x="917.6" y="356" text-anchor="middle" class="tick">3</text>
+<line x1="994.8" y1="102" x2="994.8" y2="342" class="grid"/>
+<text x="994.8" y="356" text-anchor="middle" class="tick">4</text>
+<line x1="1072.0" y1="102" x2="1072.0" y2="342" class="grid"/>
+<text x="1072.0" y="356" text-anchor="middle" class="tick">5</text>
+<line x1="1010.2" y1="102" x2="1010.2" y2="342" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+<text x="1007.2" y="113" text-anchor="end" class="note" fill="#dc2626">Gate |Z|=4.2</text>
+<text x="680" y="125.0" text-anchor="end" class="tick">Exists |SWU^-1|>0</text>
+<rect x="686" y="113.0" width="246.4" height="18" fill="#bfdbfe" rx="2"/>
+<rect x="686" y="113.0" width="107.7" height="18" fill="#2563eb" rx="2"/>
+<text x="936.4" y="125.0" class="note">max=3.19, AUC=0.500, MI=0.0010b</text>
+<text x="680" y="165.0" text-anchor="end" class="tick">Fiber |SWU^-1|</text>
+<rect x="686" y="153.0" width="260.6" height="18" fill="#bfdbfe" rx="2"/>
+<rect x="686" y="153.0" width="112.0" height="18" fill="#2563eb" rx="2"/>
+<text x="950.6" y="165.0" class="note">max=3.38, AUC=0.500, MI=0.0019b</text>
+<text x="680" y="205.0" text-anchor="end" class="tick">Minimal shift c</text>
+<rect x="686" y="193.0" width="197.0" height="18" fill="#bfdbfe" rx="2"/>
+<rect x="686" y="193.0" width="91.3" height="18" fill="#2563eb" rx="2"/>
+<text x="887.0" y="205.0" class="note">max=2.55, AUC=0.501, MI=0.0066b</text>
+<text x="680" y="245.0" text-anchor="end" class="tick">u_min mod 2</text>
+<rect x="686" y="233.0" width="298.7" height="18" fill="#bfdbfe" rx="2"/>
+<rect x="686" y="233.0" width="113.0" height="18" fill="#2563eb" rx="2"/>
+<text x="988.7" y="245.0" class="note">max=3.87, AUC=0.501, MI=0.0024b</text>
+<text x="680" y="285.0" text-anchor="end" class="tick">Legendre (u_min/p)</text>
+<rect x="686" y="273.0" width="217.4" height="18" fill="#bfdbfe" rx="2"/>
+<rect x="686" y="273.0" width="96.9" height="18" fill="#2563eb" rx="2"/>
+<text x="907.4" y="285.0" class="note">max=2.82, AUC=0.500, MI=0.0041b</text>
+<text x="680" y="325.0" text-anchor="end" class="tick">u(Q+G) - u(Q)</text>
+<rect x="686" y="313.0" width="264.3" height="18" fill="#bfdbfe" rx="2"/>
+<rect x="686" y="313.0" width="107.8" height="18" fill="#2563eb" rx="2"/>
+<text x="954.3" y="325.0" class="note">max=3.42, AUC=0.501, MI=0.0078b</text>
+<text x="879.0" y="376" text-anchor="middle" class="lbl">Max (light) &amp; Mean (dark) |Z| across 28 cold curves (0/28 leaked)</text>
+<text x="38" y="426" class="ptitle">C. Exhaustive Fiber Census (16 curves, N=5,384) vs 5/8, 1/4, 1/8 Theory</text>
+<line x1="78" y1="686" x2="530" y2="686" class="axis"/>
+<line x1="78" y1="448" x2="78" y2="686" class="axis"/>
+<line x1="78" y1="686.0" x2="530" y2="686.0" class="grid"/>
+<text x="72" y="689.0" text-anchor="end" class="tick">0.000</text>
+<line x1="78" y1="644.7" x2="530" y2="644.7" class="grid"/>
+<text x="72" y="647.7" text-anchor="end" class="tick">0.125</text>
+<line x1="78" y1="603.4" x2="530" y2="603.4" class="grid"/>
+<text x="72" y="606.4" text-anchor="end" class="tick">0.250</text>
+<line x1="78" y1="562.0" x2="530" y2="562.0" class="grid"/>
+<text x="72" y="565.0" text-anchor="end" class="tick">0.375</text>
+<line x1="78" y1="520.7" x2="530" y2="520.7" class="grid"/>
+<text x="72" y="523.7" text-anchor="end" class="tick">0.500</text>
+<line x1="78" y1="479.4" x2="530" y2="479.4" class="grid"/>
+<text x="72" y="482.4" text-anchor="end" class="tick">0.625</text>
+<rect x="89.1" y="479.0" width="25.6" height="207.0" fill="#2563eb" rx="2"/>
+<rect x="116.7" y="479.4" width="25.6" height="206.6" fill="#94a3b8" rx="2"/>
+<text x="115.7" y="700" text-anchor="middle" class="tick">0</text>
+<text x="101.9" y="476.0" text-anchor="middle" class="note">62.6%</text>
+<rect x="164.4" y="685.0" width="25.6" height="1.0" fill="#2563eb" rx="2"/>
+<rect x="192.0" y="686.0" width="25.6" height="0.0" fill="#94a3b8" rx="2"/>
+<text x="191.0" y="700" text-anchor="middle" class="tick">1 (exc)</text>
+<text x="177.2" y="682.0" text-anchor="middle" class="note">0.3%</text>
+<rect x="239.7" y="602.7" width="25.6" height="83.3" fill="#2563eb" rx="2"/>
+<rect x="267.3" y="603.4" width="25.6" height="82.6" fill="#94a3b8" rx="2"/>
+<text x="266.3" y="700" text-anchor="middle" class="tick">2</text>
+<text x="252.5" y="599.7" text-anchor="middle" class="note">25.2%</text>
+<rect x="315.1" y="686.0" width="25.6" height="0.0" fill="#2563eb" rx="2"/>
+<rect x="342.7" y="686.0" width="25.6" height="0.0" fill="#94a3b8" rx="2"/>
+<text x="341.7" y="700" text-anchor="middle" class="tick">3</text>
+<rect x="390.4" y="646.7" width="25.6" height="39.3" fill="#2563eb" rx="2"/>
+<rect x="418.0" y="644.7" width="25.6" height="41.3" fill="#94a3b8" rx="2"/>
+<text x="417.0" y="700" text-anchor="middle" class="tick">4</text>
+<text x="403.2" y="643.7" text-anchor="middle" class="note">11.9%</text>
+<rect x="465.7" y="686.0" width="25.6" height="0.0" fill="#2563eb" rx="2"/>
+<rect x="493.3" y="686.0" width="25.6" height="0.0" fill="#94a3b8" rx="2"/>
+<text x="492.3" y="700" text-anchor="middle" class="tick">>4</text>
+<rect x="256" y="456" width="10" height="10" fill="#2563eb"/>
+<text x="270" y="465" class="note">Measured (16 curves, 0 fibers &gt; 4, cov=0.3749)</text>
+<rect x="256" y="471" width="10" height="10" fill="#94a3b8"/>
+<text x="270" y="480" class="note">Theory (5/8, 1/4, 1/8; 2-call cov=100%, chi2_1N=1.049)</text>
+<text x="256" y="497" class="note">2-call TVD=0.0690 (TVD*sqrt(p)=1.22); hom rate=0.0037</text>
+<text x="304.0" y="722" text-anchor="middle" class="lbl">Fiber cardinality |SWU^-1(P)|</text>
+<text x="39" y="567.0" text-anchor="middle" class="lbl" transform="rotate(-90 39 567.0)">Fraction of E(F_p)</text>
+<text x="584" y="426" class="ptitle">D. Head-to-Head Obliviousness Scorecard &amp; Lean 4 Formal Certification</text>
+<rect x="582" y="448" width="502" height="28" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="586" y="466" class="lbl">Attack / Control Arm</text>
+<text x="764" y="466" class="lbl">Control / Preimage</text>
+<text x="886" y="466" class="lbl">Cold E(F_p) DLog</text>
+<text x="998" y="466" class="lbl">Scaling OLS</text>
+<rect x="582" y="480" width="502" height="28" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="586" y="498" class="note">P1: RFC-9380 SWU &amp; SWU^-1</text>
+<text x="764" y="498" class="note">24,000/24,000 (100%)</text>
+<text x="886" y="498" class="note" fill="#059669">0/28 (0.0%)</text>
+<text x="998" y="498" class="note">0.0473 O(log p)</text>
+<rect x="582" y="512" width="502" height="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="586" y="530" class="note">P2: Trapdoor H_trap=[cu+d]G</text>
+<text x="764" y="530" class="note">24/24 + 240/240 Ped</text>
+<text x="886" y="530" class="note" fill="#059669">0/28 (0.0%)</text>
+<text x="998" y="530" class="note">0.0000 O(1)</text>
+<rect x="582" y="544" width="502" height="28" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="586" y="562" class="note">P3A: SWU^-1 6 Invariants</text>
+<text x="764" y="562" class="note">28,000 cold targets</text>
+<text x="886" y="562" class="note" fill="#059669">0/28 leaked</text>
+<text x="998" y="562" class="note">AUC=0.5005</text>
+<rect x="582" y="576" width="502" height="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="586" y="594" class="note">P3B: Cold Alg/Ped Probes</text>
+<text x="764" y="594" class="note">7,168 cold probes</text>
+<text x="886" y="594" class="note" fill="#059669">0/28 dlog, 0/28 Ped</text>
+<text x="998" y="594" class="note">Non-hom ~1/N</text>
+<rect x="582" y="608" width="502" height="28" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="586" y="626" class="note">P4: W=16 Negation Rho</text>
+<text x="764" y="626" class="note">O(1) RAM (16 pts)</text>
+<text x="886" y="626" class="note" fill="#dc2626">112/112 (100%)</text>
+<text x="998" y="626" class="note">0.5194 O(sqrt N)</text>
+<rect x="582" y="640" width="502" height="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" rx="2"/>
+<text x="586" y="658" class="note">P5: Core Lean 4 v4.34.1</text>
+<text x="764" y="658" class="note">256 thms, 0 sorry</text>
+<text x="886" y="658" class="note">P-256 &amp; secp256k1</text>
+<text x="998" y="658" class="note">1.34 s build</text>
+<text x="586" y="696" class="note">Lean 4 axioms (256/256): [propext, Quot.sound] only (0 Classical.choice, 0 sorry, 0 native_decide).</text>
+<text x="586" y="712" class="note">Verdict: CLOSED_RIGID — SWU algebraic invertibility yields zero dlog or Pedersen shortcut [pcc:unverified].</text>
+</svg>

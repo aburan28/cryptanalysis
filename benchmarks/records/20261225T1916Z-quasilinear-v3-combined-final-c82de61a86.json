@@ -1,0 +1,162 @@
+{
+  "branch": "research/quasilinear-relations-20261224",
+  "closed_utc": null,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -e; runs=(); for bits in 16 20 24; do for seed in 11 23 37 53 71; do runs+=(\"research/quasilinear_relations_20261224/data/v3-${bits}-final2-20261225T1831Z-s${seed}\"); done; done; runs+=(\"research/quasilinear_relations_20261224/data/v3-28-20261225T1441Z\"); python3 research/quasilinear_relations_20261224/combine_runs.py --baseline \"${runs[@]}\" --semaev \"${runs[@]}\" --out research/quasilinear_relations_20261224/data/v3-final-20261225T1916Z; python3 research/quasilinear_relations_20261224/fit_results.py research/quasilinear_relations_20261224/data/v3-final-20261225T1916Z --out research/quasilinear_relations_20261224/data/v3-final-20261225T1916Z/fit.json"
+      ],
+      "cwd": ".",
+      "exit": 1,
+      "started_utc": "2026-12-25T19:16:09+00:00",
+      "wall_s": 0.17
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -e; runs=(); for bits in 16 20 24; do for seed in 11 23 37 53 71; do runs+=(\"research/quasilinear_relations_20261224/data/v3-${bits}-final2-20261225T1831Z-s${seed}\"); done; done; runs+=(\"research/quasilinear_relations_20261224/data/v3-28-20261225T1441Z\"); python3 research/quasilinear_relations_20261224/combine_runs.py --baseline \"${runs[@]}\" --semaev \"${runs[@]}\" --out research/quasilinear_relations_20261224/data/v3-final-20261225T1916Z; python3 research/quasilinear_relations_20261224/fit_results.py research/quasilinear_relations_20261224/data/v3-final-20261225T1916Z --out research/quasilinear_relations_20261224/data/v3-final-20261225T1916Z/fit.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:16:57+00:00",
+      "wall_s": 0.371
+    },
+    {
+      "argv": [
+        "python3",
+        "research/quasilinear_relations_20261224/fit_results.py",
+        "research/quasilinear_relations_20261224/data/v3-final-20261225T1916Z",
+        "--out",
+        "research/quasilinear_relations_20261224/data/v3-final-20261225T1916Z/fit.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:17:56+00:00",
+      "wall_s": 0.127
+    }
+  ],
+  "commit": "379d6c60d0354fb579504a49a080c83fd9c847c2",
+  "commit_dirty": true,
+  "created_utc": "2026-12-25T19:16:00+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1916Z-quasilinear-v3-combined-final-c82de61a86",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 200,
+      "name": "admitted_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 70.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 200,
+      "name": "cap_exceeded_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 108.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 200,
+      "name": "timeout_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 22.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 30,
+      "name": "whole_pipeline_pairs",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 30.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "pair_total_work_exponent",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.9292124061980775
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 15,
+      "name": "semaev_total_work_exponent",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.745266031433231
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 30,
+      "name": "semaev_pair_median_ratio",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8724243856518259
+    }
+  ],
+  "problem": "quasilinear-relations-corrected-v3",
+  "raw": [
+    {
+      "bytes": 112092,
+      "path": "research/quasilinear_relations_20261224/data/v3-final-20261225T1916Z.tar.gz",
+      "s3_uri": "s3://clyde-frog/artifacts/quasilinear-relations-20261224-v3/packages/v3-final-20261225T1916Z.tar.gz",
+      "sha256": "2a6912714f0cb96b877474338d5c53ed6c64912c8a09ffd0c4c74f946fb54b4f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "quasilinear-v3-combined-final-c82de61a86",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}

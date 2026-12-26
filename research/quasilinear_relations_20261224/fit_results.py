@@ -125,6 +125,23 @@ def paired_aggregate(records):
     return aggregate
 
 
+def fill_missing_cell_metadata(records):
+    metadata = {}
+    for row in records:
+        if type(row.get("b")) is int and type(row.get("r")) is int:
+            key = (row["bits"], row["seed"], row["beta"])
+            metadata[key] = {
+                "b": row["b"],
+                "r": row["r"],
+                "eligible_sub_rho": row.get("eligible_sub_rho"),
+            }
+    for row in records:
+        key = (row["bits"], row["seed"], row["beta"])
+        if key in metadata and row.get("b") is None:
+            for field, value in metadata[key].items():
+                row[field] = value
+
+
 def report_is_clean(report, binary, protocol_hashes, seed_hashes):
     manifest = {
         "binary_sha256": binary,
@@ -251,6 +268,7 @@ def main():
                 report = {**cell, "status": "timeout" if raw["runs"][0]["timed_out"] else "no_report",
                           "complete": False, "b": None, "rank": 0}
             report["arm"] = arm
+            report["pool_semantics"] = "single_large_prime_1lp" if arm in ("partial", "semaev") else "none"
             quadratics = report.get("quadratics", 0)
             pool_accepted = report.get("pool_accepted", 0)
             report["split_identity_fraction"] = (
@@ -285,6 +303,7 @@ def main():
             records.append(report)
     if len(records) != 200:
         raise SystemExit(f"expected 200 records, got {len(records)}")
+    fill_missing_cell_metadata(records)
 
     total_points = defaultdict(list)
     collection_points = defaultdict(list)

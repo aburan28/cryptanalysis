@@ -1,0 +1,205 @@
+schema: crypto.experiment/v1
+id: EXP-PECM-001
+version: 1
+title: Lenstra ECM curve randomization and zero-divisor trapdoor vs prime-order E(F_p) ECDLP wall
+status: draft
+owner: antigravity-wave104a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - lenstra-ecm
+  - curve-randomization
+  - zero-divisors
+  - homomorphism-vanishing
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/PROTOCOL.md
+  results: research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Separate and formally certify why Lenstra ECM achieves subexponential L[1/2] factoring
+    over Z/MZ and rapid smooth-order curve discovery over F_p yet collapses completely on
+    fixed prime-order E(F_p) ECDLP due to prime-field zero-divisor non-existence, fixed-curve
+    rigidity (Hom(E(F_p), E_s(F_p))={0}), and Stage-1 lcm(1..B) bijectivity [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust Stage-1 + Stage-2 Montgomery XZ Lenstra ECM engine factor
+        24/24 balanced 28..48b semiprimes M=p*q with OLS ops slope in log2(p) strictly
+        below 0.50 and beat odd trial division by orders of magnitude at 48b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 primes (12..20b), does random curve resampling rapidly find 24/24 B=29-smooth
+        curves over F_p matching Hasse smoothness density and break 24/24 via Pohlig-Hellman
+        with OLS ops30 slope < 0.15 << 0.50 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 28,000 targets), do 100.0% of
+        nonzero affine inversion denominators satisfy gcd(d,p)=1 (0 trapdoors), do 28/28
+        same-prime B=29-smooth neighbors satisfy gcd(N,#E_s)=1 (Hom={0}), and does Stage-1
+        [lcm(1..B)]Q remain a non-collapsing leak-free bijection for B in {11,19,31} [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does W=16 negation-map Pollard rho verify 112/112 cold solves (12..18b, OLS ~0.50,
+        O(1) RAM) while cold ECM Stage-1/smooth-neighbor probes achieve 0/28 solves, and can
+        >= 150 zero-sorry Core Lean 4 v4.34.1 theorems certify every obstruction plus
+        secp256k1 [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Stage-1 + Stage-2 Lenstra ECM recovers 24/24 exact balanced 28..48b semiprime factors
+        with OLS ops slope in log2(p) strictly < 0.50 (vs ~1.00 trial division) and >= 100x
+        ops speedup over trial division at 48b [pcc:unverified].
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: >-
+        Curve resampling over F_p finds 24/24 B=29-smooth curves (12..20b) matching Hasse
+        density and solves 24/24 via Pohlig-Hellman with OLS ops30 slope < 0.15 [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        100.0% of affine denominators across 28,000 cold scalar muls have gcd(d,p)=1 (0 splits),
+        and 28/28 same-prime B=29-smooth neighbors satisfy gcd(N,#E_s)=1 so Hom(E,E_s)={0} [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        All 84,000 Stage-1 evaluations (28,000 targets x B in {11,19,31}) satisfy Q_B != O
+        and exact invertibility, with 0/28 curves leaking k (AUC ~ 0.50, MI_bc ~ 0.000 bits,
+        max |Z| < 3.5) and 0/28 cold solves [pcc:unverified].
+      confidence: 0.96
+    - id: P5
+      about: [Q4]
+      text: >-
+        W=16 negation-map Pollard rho verifies 112/112 cold solves (12..18b) with OLS ops30
+        slope in [0.45, 0.55] and O(1) RAM (< 2 KiB) [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/LenstraEcmCurveRandomizationEcWall.lean builds under leanprover/lean4:v4.34.1
+        in < 15 s with >= 150 public constructive theorems, 0 sorry, and [propext, Quot.sound]
+        axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-lenstra-ecm-curve-randomization-ec-20261225
+paths:
+  root: research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225
+  out: research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Lenstra ECM and E(F_p) wall crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 150 theorems)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/native/target/release/prime_lenstra_ecm_wall
+      - --seeds
+      - research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/SEEDS.json
+      - --out
+      - research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        24/24 balanced 28..48b semiprimes factor cleanly, ECM OLS ops slope in log2(p) is
+        < 0.50 vs ~1.00 trial division, and ECM beats trial division by >= 100x at 48b [pcc:unverified].
+      verdict: >-
+        Positive control A confirmed: Lenstra ECM achieves subexponential L[1/2] factoring
+        over Z/MZ via curve randomization and non-trivial zero divisors [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        24/24 primes (12..20b) find B=29-smooth curves matching Hasse density and 24/24
+        solve via Pohlig-Hellman with OLS ops30 slope < 0.15 [pcc:unverified].
+      verdict: >-
+        Positive control B confirmed: curve randomization rapidly yields smooth curves over
+        F_p that collapse instantly under Pohlig-Hellman [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        100.0% of affine denominators across 28,000 cold scalar muls have gcd(d,p)=1, 28/28
+        same-prime smooth neighbors satisfy gcd(N,#E_s)=1 (Hom={0}), and 84,000/84,000 Stage-1
+        evaluations are non-collapsing bijections with 0/28 curves leaking k [pcc:unverified].
+      verdict: >-
+        Prime-order E(F_p) Lenstra ECM obstruction confirmed: zero-divisor absence, Hom={0}
+        fixed-curve rigidity, and Stage-1 bijectivity completely block ECM on prime-order ECDLP [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        W=16 negation Pollard rho verifies 112/112 cold solves (OLS ~0.50, O(1) RAM) and
+        Core Lean 4 v4.34.1 compiles cleanly with >= 150 theorems, 0 sorry, and standard axioms [pcc:unverified].
+      verdict: >-
+        E2E benchmark and machine-checked Lean 4 obstruction wall certified [pcc:unverified].
+  invalidation:
+    - Any Panel 1 semiprime fails exact factor recovery p*q==M.
+    - Any Panel 2 smooth curve fails exact order verification or PH recovery.
+    - Any Panel 3A/3B arithmetic or inverse bijection check fails.
+    - Any Panel 4 Pollard rho solve fails [k_rec]G==Q.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/REPORT.md
+    - research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/REPORT.svg
+    - research/prime_field_lenstra_ecm_curve_randomization_ec_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-lenstra-ecm-curve-randomization-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

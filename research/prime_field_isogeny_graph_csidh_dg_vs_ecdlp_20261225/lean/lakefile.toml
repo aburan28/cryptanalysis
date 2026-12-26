@@ -1,0 +1,6 @@
+name = "isogenyGraphCsidhDgVsEcdlp"
+version = "0.1.0"
+defaultTargets = ["IsogenyGraphCsidhDgVsEcdlp"]
+
+[[lean_lib]]
+name = "IsogenyGraphCsidhDgVsEcdlp"

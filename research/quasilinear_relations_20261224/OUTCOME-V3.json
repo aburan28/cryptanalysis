@@ -1,0 +1,118 @@
+{
+  "schema": "quasilinear-relations-outcome/v3",
+  "status": "independently_reviewed_no_scoped_blocker",
+  "claim_status": "[pcc:unverified]",
+  "source_rows": "v3-final-20261225T1916Z/rows.jsonl",
+  "source_rows_sha256": "7b760e81e27d20fe102e4d9c76a6f94cd070d16115614ad6964bc48916418c37",
+  "fit_sha256": "2462ce401f7cc9801103fdeabd126cb8bf7d80987a6aa683f68f354b8d17da72",
+  "binary_sha256": "922e017f91fb53c5b68afae99d5750ffa68b1bb51ec6aa109b51a9f18c5836cb",
+  "protocol_sha256": "ef7018005ca9ecf642ae05da0ea46e1eb57ffd187ab4f8ad65986fac143d3f2b",
+  "primary_metric": "total_charged_work",
+  "cells": 200,
+  "invocations": 400,
+  "admitted_counts": {
+    "pair": 30,
+    "multipoint": 2,
+    "partial": 0,
+    "semaev": 38
+  },
+  "cell_statuses": {
+    "complete": 70,
+    "cap_exceeded": 108,
+    "timeout": 22
+  },
+  "repeatability": {
+    "mathematical_and_replay_equal": 178,
+    "both_censored": 22,
+    "mismatches": 0,
+    "independent_replicates": 0
+  },
+  "total_work_ladder_fits": {
+    "pair": {
+      "samples": 12,
+      "distinct_b": 10,
+      "exponent": 2.9292124061980775,
+      "slope_standard_error": 0.37889731488596884,
+      "exponent_ci95": [2.085029188632139, 3.7733956237640163],
+      "bits": [16, 20, 24],
+      "censoring": "censored_16_24_complete_cell_subset"
+    },
+    "semaev": {
+      "samples": 15,
+      "distinct_b": 13,
+      "exponent": 2.745266031433231,
+      "slope_standard_error": 0.11043307609101992,
+      "exponent_ci95": [2.506730587076628, 2.9838014757898343],
+      "bits": [16, 20, 24],
+      "censoring": "censored_16_24_complete_cell_subset"
+    },
+    "multipoint": {
+      "samples": 1,
+      "fit": null,
+      "reason": "only one eligible admitted point"
+    },
+    "partial": {
+      "samples": 0,
+      "fit": null,
+      "reason": "no admitted cells"
+    }
+  },
+  "whole_pipeline_semaev_vs_pair": {
+    "all_clean_pairs": {
+      "samples": 30,
+      "wins": 20,
+      "losses": 10,
+      "ties": 0,
+      "median_ratio": 0.8724243856518259,
+      "min_ratio": 0.09323481653394286,
+      "max_ratio": 3.0148858120363204,
+      "one_sided_exact_sign_test_p": 0.04936857335269451,
+      "preregistered_aggregate_gate": "met"
+    },
+    "eligible_growing_r_pairs": {
+      "samples": 12,
+      "wins": 11,
+      "losses": 1,
+      "ties": 0,
+      "median_ratio": 0.37067686469391203,
+      "min_ratio": 0.09323481653394286,
+      "max_ratio": 2.3433808798581444,
+      "one_sided_exact_sign_test_p": 0.003173828125,
+      "preregistered_aggregate_gate": "met"
+    },
+    "interpretation": "whole-pipeline measured-scope comparison; not an isolated trace effect or an asymptotic claim"
+  },
+  "uncensored_total_work_ratio_vs_rho": {
+    "pair": {"samples": 30, "median": 594.278587636619, "min": 69.87021112652181, "max": 8843.021579277209},
+    "semaev": {"samples": 38, "median": 433.98047669364803, "min": 50.95389120049314, "max": 8705.69073010236},
+    "multipoint": {"samples": 2, "median": 2844.3368456850208, "min": 1121.8724610879951, "max": 4566.801230282046},
+    "partial": {"samples": 0, "median": null, "min": null, "max": null}
+  },
+  "isolated_trace_ablation": {
+    "samples": 50,
+    "control_pass": true,
+    "collector": "full_base_no_hub_no_pool",
+    "factored_over_generic_total_work_median": 0.16948645777886795,
+    "min": 0.09714907989552582,
+    "max": 0.5291106845809341,
+    "scope": "stage diagnostic only"
+  },
+  "fixed_p": {
+    "rule": "within each instance only; more than two distinct admitted B values required; no pooled cross-prime slopes",
+    "pair_fitted_instances": 2,
+    "semaev_fitted_instances": 5,
+    "exact_fits": "see data/v3-final-20261225T1916Z/fit.json fixed_p_within_instance_total_work_fits"
+  },
+  "pool_semantics": "single_large_prime_1lp",
+  "yield_fields": "split identity, root-base membership, full relation, full independent rank, pool cycle and pool independent rank yields are retained per row",
+  "censoring": {
+    "label": "censored_16_24_complete_cell_subset",
+    "28_bit_cells": 40,
+    "28_bit_cap_exceeded": 40,
+    "28_bit_admitted": 0
+  },
+  "decision": "No eta<1 or asymptotic splitting-wall claim. The preregistered whole-pipeline aggregate comparison gate is met at the admitted measured scope, with wide paired range and complete-cell censoring; independent re-review found no scoped blocker.",
+  "raw_prefix": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/",
+  "combined_fit_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-final-20261225T1916Z/fit.json",
+  "combined_validation_uri": "gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/v3-final-20261225T1916Z/validation.json"
+}

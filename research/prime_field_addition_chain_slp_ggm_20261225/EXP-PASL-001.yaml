@@ -1,0 +1,211 @@
+schema: crypto.experiment/v1
+id: EXP-PASL-001
+version: 1
+title: Addition-Chain and Multi-Scalar Forward Compression vs Shoup-Nechaev Generic SLP Inversion Lower Bound on Prime-Field E(F_p)
+status: draft
+owner: antigravity-wave85d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - addition-chain
+  - wnaf
+  - pippenger-msm
+  - stinson-coppersmith
+  - straight-line-program
+  - shoup-nechaev-ggm
+  - lean4
+links:
+  protocol: research/prime_field_addition_chain_slp_ggm_20261225/PROTOCOL.md
+  results: research/prime_field_addition_chain_slp_ggm_20261225/REPORT.md
+question:
+  summary: >-
+    Quantify and formally prove why forward scalar evaluation k |-> [k]G and m-point MSM
+    compress to O(log N) via short addition chains (w-NAF, Brauer, Lucas, Pippenger) and
+    planted hw(k)=4 keys break in O(b^2) via Stinson-Coppersmith split-MITM, yet inverting
+    a cold prime-order E(F_p) target Q=[k]G via any generic q-gate SLP requires Omega(sqrt(N))
+    gates [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 24 prime-order curves (12..22b) and 256b chain simulation, do Binary, w-NAF,
+        Brauer window, Montgomery-Lucas x-only chains, and Pippenger MSM achieve 100% parity
+        (2,400/2,400 scalar and 96/96 MSM checks), exact 1/(w+1) w-NAF density, and >6x..12x
+        Pippenger speedup [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 24 prime-order curves (14..24b), does Stinson-Coppersmith split-MITM recover 24/24
+        planted hw(k)=4 keys at polylog-in-N OLS slope (<0.15 << 0.50), beating matched W=16
+        <-1>-Pollard rho by 10x..500x+ at 20..24b [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold curves (12..18b, 28,000 cold keys), do cold keys concentrate at hw/b~0.50
+        and NAF/b~0.333 with zero coordinate leakage (AUC in [0.493, 0.507], MI_bc<=0.0002 bits),
+        while 14,000 live q-gate SLP trials obey the exact Shoup-Nechaev bound <= q(q-1)/(2N)
+        [pcc:unverified]?
+    - id: Q4
+      text: >-
+        On 28 cold curves (12..18b), how do forward_4naf_eval, planted_hw4_stinson_mitm,
+        pollard_rho_w16_neg (112/112 solves), cold_full_split_mitm, and short_chain_hw4_cold_probe
+        compare in OLS slopes, bootstrap 95% CIs, forward-to-inverse gap ratios, RAM, and win rates
+        [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can binary/w-NAF/Lucas/Pippenger soundness, k<=2^L addition-chain reachability, generic SLP
+        affine invariance, Shoup-Nechaev pair-counting lower bound (q^2>N), and the (2b)^2<2^b gap
+        be machine-checked in zero-dep core Lean 4 v4.34.1 with >=105 theorems and 0 sorry
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        2,400/2,400 single-scalar parity checks and 96/96 Pippenger MSM checks pass 100.0%,
+        w-NAF density matches 1/(w+1), and m=256 Pippenger speedup exceeds 6x [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Planted hw(k)=4 Stinson-Coppersmith split-MITM recovers 24/24 keys (14..24b) at polylog
+        OLS ops30 slope < 0.15 << 0.50, beating matched W=16 <-1>-rho by >10x at 20..24b
+        [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q3]
+      text: >-
+        Across 28,000 cold keys (12..18b), hw/b~0.500 and NAF/b~0.3333, all 8 coordinate AUCs lie
+        in [0.490, 0.510] with MI_bc<=0.0002 bits, and 14,000 SLP trials match birthday/Shoup-Nechaev
+        with obs/exact~1.00 and 0 systematic violations [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        On 28 cold curves (12..18b), forward_4naf_eval scales <0.10, planted_hw4_stinson_mitm scales
+        <0.18 << 0.50, pollard_rho_w16_neg (112/112, O(1) RAM) beats cold_full_split_mitm (O(sqrt N) RAM),
+        and short_chain_hw4_cold_probe recovers ~0% at 16..18b [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/AdditionChainSlpGgmWall.lean compiles under leanprover/lean4:v4.34.1 in <15 s with
+        >=105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-addition-chain-slp-ggm-20261225
+paths:
+  root: research/prime_field_addition_chain_slp_ggm_20261225
+  out: research/prime_field_addition_chain_slp_ggm_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep addition-chain/SLP/GGM probe crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_addition_chain_slp_ggm_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_addition_chain_slp_ggm_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_addition_chain_slp_ggm_20261225/native/target/release/prime_addchain_slp_ggm
+      - --seeds
+      - research/prime_field_addition_chain_slp_ggm_20261225/SEEDS.json
+      - --out
+      - research/prime_field_addition_chain_slp_ggm_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_addition_chain_slp_ggm_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        2,400/2,400 single-scalar parity checks and 96/96 Pippenger MSM checks pass 100.0%,
+        w-NAF density matches 1/(w+1), and Pippenger m=256 speedup exceeds 6x [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: forward addition-chain and multi-scalar compression achieve
+        exact O(log N) evaluation and >6x..12x Pippenger MSM acceleration [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        24/24 planted hw(k)=4 keys recover exactly via Stinson-Coppersmith split-MITM with polylog
+        OLS slope < 0.15 << 0.50, beating matched W=16 <-1>-rho by >10x at 20..24b [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: planted low-Hamming short-chain structure breaks prime-order
+        ECDLP in polylog-in-N time [pcc:unverified].
+    - id: R3
+      about: [Q3, Q4]
+      when: >-
+        28,000 cold keys show Gaussian weight concentration and zero coordinate leakage
+        (AUC~0.50, MI_bc<=0.0002 bits), 14,000 live SLP trials obey Shoup-Nechaev <= q(q-1)/(2N),
+        112/112 W=16 <-1>-rho solves dominate cold_full_split_mitm and short_chain_hw4_cold_probe,
+        and forward_4naf_eval scales <0.10 [pcc:unverified].
+      verdict: >-
+        Core GGM/SLP wall confirmed: cold prime-order E(F_p) keys have zero exploitable short-chain
+        structure or coordinate leakage, forcing Omega(sqrt(N)) generic inversion gates and an
+        exponential sqrt(N)/log(N) one-way gap [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in <15 s with >=105 public theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Forward soundness, addition-chain reachability k<=2^L, generic SLP affine invariance,
+        Shoup-Nechaev q^2>N lower bound, and (2b)^2<2^b exponential gap certified in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any Panel 1 single-scalar or Pippenger MSM parity mismatch.
+    - Any Panel 2 or Panel 4 recovery failing [k_rec]G==Q.
+    - Any Panel 3C SLP collision failing linear key recovery [k_rec]G==Q.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_addition_chain_slp_ggm_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_addition_chain_slp_ggm_20261225/REPORT.md
+    - research/prime_field_addition_chain_slp_ggm_20261225/REPORT.svg
+    - research/prime_field_addition_chain_slp_ggm_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-addition-chain-slp-ggm
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

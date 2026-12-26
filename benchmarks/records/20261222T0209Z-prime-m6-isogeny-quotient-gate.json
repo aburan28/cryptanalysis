@@ -1,0 +1,188 @@
+{
+  "branch": "research/prime-m6-isogeny-quotient-20261222",
+  "closed_utc": "2026-12-22T02:12:16+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/prime-m6-iso"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T02:09:48+00:00",
+      "wall_s": 1.074
+    }
+  ],
+  "commit": "6d4c5af45b1ce63a2bf2c2ccb95d66b9dd3bfcc1",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T02:09:43+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_isogeny_quotient_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0209Z-prime-m6-isogeny-quotient-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "largest_r_image_trial_fp",
+      "note": "Exact uniform-source mean, rounded down to integer; includes image map, lookup and full-point preimage verification but not cold setup",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3068.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "largest_r_exact_relations",
+      "note": "Exact r-subgroup support from six-distinct label census, r=8167",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 322.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "largest_r_image_false_sources",
+      "note": "Image support outside full-point support on r-subgroup",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 35.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "largest_r_image_triple_points",
+      "note": "Distinct isogeny image keys; raw masks still retained",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 77.0
+    }
+  ],
+  "problem": "kernel:prime_m6_isogeny_quotient",
+  "raw": [
+    {
+      "bytes": 900,
+      "path": "research/prime_m6_isogeny_quotient_20261222/raw.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a1/a1124425c8cb14cba2de3e4707c2895fa2a80d6c1c439c95ace284fec50d2890",
+      "sha256": "a1124425c8cb14cba2de3e4707c2895fa2a80d6c1c439c95ace284fec50d2890",
+      "uploaded": false
+    },
+    {
+      "bytes": 233,
+      "path": "research/prime_m6_isogeny_quotient_20261222/audit.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1e/1e6febdf6bf6540861ce99a8de7cb010314c864014b7c14da7c5e0a9d7154321",
+      "sha256": "1e6febdf6bf6540861ce99a8de7cb010314c864014b7c14da7c5e0a9d7154321",
+      "uploaded": false
+    },
+    {
+      "bytes": 700,
+      "path": "research/prime_m6_isogeny_quotient_20261222/PANEL.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/da/daa15901aa506b6f4e8676d96d45271a8c260b57219c53a43126dfe426d5aff3",
+      "sha256": "daa15901aa506b6f4e8676d96d45271a8c260b57219c53a43126dfe426d5aff3",
+      "uploaded": false
+    },
+    {
+      "bytes": 3942,
+      "path": "research/prime_m6_isogeny_quotient_20261222/PROTOCOL.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/be/bec0a75e1b26359f71300536b57cad9a3938ed2ce1f2d930b6883b00e2571fca",
+      "sha256": "bec0a75e1b26359f71300536b57cad9a3938ed2ce1f2d930b6883b00e2571fca",
+      "uploaded": false
+    },
+    {
+      "bytes": 456,
+      "path": "research/prime_m6_isogeny_quotient_20261222/SEEDS.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/af/af161b18769bfab969fd82efe2d9e8cdc9c331d56e41aea95bea5ea5f95d717a",
+      "sha256": "af161b18769bfab969fd82efe2d9e8cdc9c331d56e41aea95bea5ea5f95d717a",
+      "uploaded": false
+    },
+    {
+      "bytes": 8353,
+      "path": "suite/examples/prime_m6_isogeny_quotient.rs",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/55/55db84336aa004d14b8b268d3b4c59587a3bcba898931f51813d378f418dacd4",
+      "sha256": "55db84336aa004d14b8b268d3b4c59587a3bcba898931f51813d378f418dacd4",
+      "uploaded": false
+    },
+    {
+      "bytes": 3372,
+      "path": "research/prime_m6_isogeny_quotient_20261222/audit.rs",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6e/6e1d2c31038e0793ef9bf360d884c4aa4ed7f925e888dc03de5375002abf1471",
+      "sha256": "6e1d2c31038e0793ef9bf360d884c4aa4ed7f925e888dc03de5375002abf1471",
+      "uploaded": false
+    },
+    {
+      "bytes": 900,
+      "path": "research/prime_m6_isogeny_quotient_20261222/AMENDMENT.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/14/14a4376c158e7667e457627e01734ec8501561184f29a3b87a2f58e9c123fbf0",
+      "sha256": "14a4376c158e7667e457627e01734ec8501561184f29a3b87a2f58e9c123fbf0",
+      "uploaded": false
+    },
+    {
+      "bytes": 1565,
+      "path": "research/prime_m6_isogeny_quotient_20261222/NEGATIVE_RESULTS.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/09/094e9b12f8a0ac70101db62b501d0d391737e74883bd6a6d08601888efcce081",
+      "sha256": "094e9b12f8a0ac70101db62b501d0d391737e74883bd6a6d08601888efcce081",
+      "uploaded": false
+    },
+    {
+      "bytes": 6142,
+      "path": "research/prime_m6_isogeny_quotient_20261222/REPORT.md",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2f/2f32fce5f36906e0fa90bd757e422ecc04fc53293a57ff26ed038397abe58c12",
+      "sha256": "2f32fce5f36906e0fa90bd757e422ecc04fc53293a57ff26ed038397abe58c12",
+      "uploaded": false
+    },
+    {
+      "bytes": 4087,
+      "path": "research/prime_m6_isogeny_quotient_20261222/visualize.py",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3d/3da916729e1f3b76ed7d9f3626389c59c295d91b5a95aa1c976837ee14a95076",
+      "sha256": "3da916729e1f3b76ed7d9f3626389c59c295d91b5a95aa1c976837ee14a95076",
+      "uploaded": false
+    },
+    {
+      "bytes": 133441,
+      "path": "research/prime_m6_isogeny_quotient_20261222/cost_and_support.png",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/48/48aeb7e06101a340851d58ff2583fc55c6ce3d860e22723a932b0adf30bc7f25",
+      "sha256": "48aeb7e06101a340851d58ff2583fc55c6ce3d860e22723a932b0adf30bc7f25",
+      "uploaded": false
+    },
+    {
+      "bytes": 75894,
+      "path": "research/prime_m6_isogeny_quotient_20261222/cost_and_support.svg",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/74/743a3984a810b1fbfe3aa0a2d5d38dc298228b2d7a9150632f9b8a09ef2b23a9",
+      "sha256": "743a3984a810b1fbfe3aa0a2d5d38dc298228b2d7a9150632f9b8a09ef2b23a9",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_isogeny_quotient_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_isogeny_quotient_20261222/cost_and_support.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-isogeny-quotient-gate",
+  "status": "measured",
+  "summary": "Exact toy component gate: rational two-isogeny halves paired triple image keys but explicit materialization remains Omega(r^1/2); no ECDLP performance claim.",
+  "validation": "research/prime_m6_isogeny_quotient_20261222/audit.csv"
+}

@@ -1,0 +1,208 @@
+schema: crypto.experiment/v1
+id: EXP-BPPD-001
+version: 1
+title: Matched ground-truth benchmark of CDCL (cadical, kissat) vs Boolean Groebner F4 (msolve) vs exact enumeration/MITM on binary and prime-field PDP
+status: draft
+owner: antigravity-wave59b
+created: "2026-12-25"
+tags:
+  - binary-ecdlp
+  - prime-ecdlp
+  - point-decomposition
+  - cdcl-sat
+  - groebner-f4
+  - semaev-polynomials
+  - lean4
+links:
+  protocol: research/bin_prime_pdp_sat_f4_closure_20261225/PROTOCOL.md
+  results: research/bin_prime_pdp_sat_f4_closure_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve LEAD-ICP-icperf-binary-pdp-solver (H-ICPERF-c9380d) and
+    LEAD-ICB-decomposition-encoding-and-sat via a matched, ground-truth-verified
+    benchmark of live cadical 2.1.3, kissat 4.0.3, msolve 0.11.0 F4, and exact
+    enumeration/MITM across binary Weil-descended S_3/S_4 encodings (direct,
+    elementary symmetric, E-membership trace, and combined) and prime-field E(F_p)
+    S_3 bit-blasting, backed by a >= 55-theorem zero-dep Lean 4 v4.34.1
+    formalization [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live cadical 2.1.3, kissat 4.0.3, msolve 0.11.0 F4, and exact MITM pass
+        all planted linear GF(2) XOR and planted binary S_3/S_4 positive controls and
+        achieve 100.0% exact SAT/UNSAT parity across all 63 side-classified
+        (SAT_ON_CURVE, SAT_TWIST_ONLY, UNSAT_ALGEBRAIC) binary instances [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On identical seeded binary Koblitz and generic curves (n in {11, 13, 17}),
+        does any encoding (direct, sym, emem, sym_emem) or solver (cadical, kissat,
+        msolve GF(2) F4) push the scaling exponent alpha in 2^{alpha * l} below the
+        sub-rho threshold m/2 - 1, what is the exact SAT-vs-F4 structural gap
+        (H-ICPERF-c9380d >= 10x discriminator), and does exact MITM beat both CDCL
+        and F4 on every tested cell [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On prime-order E(F_p) (b in {6, 7, 8, 9, 10}, |B| ~ 2^{b/2}), do bit-blasted
+        CDCL (cadical/kissat) and native F_p msolve F4 preserve 100% SAT/UNSAT parity
+        while suffering multi-order-of-magnitude blowup over exact MITM
+        (transfers_to_prime_field_fp: false) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the sub-rho exponent threshold (alpha < m/2 - 1), E-membership <= 2^m
+        twist-factor ceiling, S_m symmetrisation <= m! ceiling, and prime-field MITM
+        Omega(|B|) lower bound be formally proved constructively in zero-dep core
+        Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        msolve solves 12/12 planted linear XOR systems at d_F4 <= 1 in O(1) ms, all
+        4 solvers recover 30/30 planted binary S_3/S_4 decompositions verified by exact
+        EC group addition, and all 4 solvers achieve 63/63 (100.0%) exact SAT/UNSAT
+        agreement on the side-classified ground-truth table [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        E-membership eliminates 100% of SAT_TWIST_ONLY instances and shrinks UNSAT
+        search by a bounded <= 2^m constant factor; S_m symmetrisation gives a bounded
+        <= m! constant factor; msolve F4 beats CDCL by >= 10x on the hardest S_4 UNSAT
+        cells (n=17, l=5), yet every solver and encoding keeps alpha >> m/2 - 1 and
+        loses to exact MITM on 100% of tested cells [pcc:unverified].
+      confidence: 0.95
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 25 prime-field E(F_p) S_3 instances achieve 100% 4-solver parity while
+        bit-blasted CDCL and native F_p msolve F4 blow up by >= 100x over exact MITM
+        at b=10, confirming transfers_to_prime_field_fp=false [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/BinPrimePdpSatF4Closure.lean compiles in < 15 s under Lean 4 v4.34.1
+        with >= 55 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-prime-pdp-sat-f4-closure-20261225
+paths:
+  root: research/bin_prime_pdp_sat_f4_closure_20261225
+  out: research/bin_prime_pdp_sat_f4_closure_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate and run release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/bin_prime_pdp_sat_f4_closure_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/bin_prime_pdp_sat_f4_closure_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Execute matched Panels 1, 2, and 3 live solver benchmarks under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/bin_prime_pdp_sat_f4_closure_20261225/native/target/release/bin_prime_pdp_sat_f4_closure
+      - --seeds
+      - research/bin_prime_pdp_sat_f4_closure_20261225/SEEDS.json
+      - --out
+      - research/bin_prime_pdp_sat_f4_closure_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/bin_prime_pdp_sat_f4_closure_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        12/12 planted linear XOR controls pass with d_F4 <= 1, 30/30 planted binary
+        S_3/S_4 decompositions pass exact EC group-law verification across all 4
+        solvers, and 63/63 side-classified binary instances achieve 100.0% 4-solver
+        SAT/UNSAT parity [pcc:unverified].
+      verdict: >-
+        Solver parity and encoding soundness certified across cadical, kissat, msolve
+        F4, and exact enumeration/MITM [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        E-membership eliminates 100% of SAT_TWIST_ONLY instances with <= 2^m UNSAT
+        reduction, S_m symmetrisation yields <= m! constant factor, every solver and
+        encoding stays strictly above alpha >= m/2 - 1, and exact MITM beats both CDCL
+        and msolve F4 across all tested cells [pcc:unverified].
+      verdict: >-
+        Close LEAD-ICP-icperf-binary-pdp-solver and LEAD-ICB-decomposition-encoding-and-sat:
+        F4 beats raw CDCL on hard S_4 cells, encodings give bounded constant factors
+        only, and no solver/encoding breaches Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        25/25 prime-field E(F_p) S_3 instances achieve 100% 4-solver parity and both
+        bit-blasted CDCL and native F_p msolve F4 lose by orders of magnitude to exact
+        MITM with transfers_to_prime_field_fp=false [pcc:unverified].
+      verdict: >-
+        Prime-field non-transfer confirmed: zero sub-rho route via bit-blasted CDCL or
+        F_p Groebner F4 [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly in < 15 s with >= 55 theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal sub-rho exponent threshold, E-membership <= 2^m ceiling, S_m <= m!
+        ceiling, and prime-field MITM lower bound certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any planted linear XOR control fails d_F4 <= 1 or unique root recovery.
+    - Any planted binary S_3/S_4 or prime-field S_3 witness fails exact EC group addition.
+    - Any uncensored ground-truth cell exhibits a SAT/UNSAT discrepancy among cadical, kissat, msolve, and exact enumeration.
+    - Any E-membership constrained run fails to reject a SAT_TWIST_ONLY instance or falsely rejects a SAT_ON_CURVE instance.
+  censoring:
+    - Any solver call exceeding per-call timeout is explicitly flagged censored and never silently dropped.
+reporting:
+  results_file: research/bin_prime_pdp_sat_f4_closure_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_prime_pdp_sat_f4_closure_20261225/REPORT.md
+    - research/bin_prime_pdp_sat_f4_closure_20261225/REPORT.svg
+    - research/bin_prime_pdp_sat_f4_closure_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-bin-prime-pdp-sat-f4-closure
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask

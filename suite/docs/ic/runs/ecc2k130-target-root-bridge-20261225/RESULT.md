@@ -1,0 +1,15 @@
+# Exact target-coupled bridge controls
+
+The [prospective protocol](PROTOCOL.md) was frozen at `8ff2be070` before code or outcomes. The separate opt-in Rust path was committed at `e54b08609` before the release build. Its target-root clauses depend on the full target coordinates and last chosen projected point; the three-leaf group-root theory and remaining S3 circuit stay active. This is a producer report [pcc:unverified].
+
+The Rust 1.88 release [test build](build.receipt.json) passed in 509.678 s wall, 1,304.484 s child user, 47.914 s child system and 5,434,096 KB peak RSS, with cached dependencies. Binary SHA-256: `4114a751f93547c5b1d1efea14d3643eeac338e76f01a33f95a613fb2250ff23`. The build receipt SHA-256 is `51fc283dfc3d0c72ace3b551c9718fc0454a3dd5f39ce3838f2ca1ed990c67d0`.
+
+The guarded [zero/one/two-root clause control](root_clauses.receipt.json) passed in 0.259 s wall and 7,480 KB peak under 120 s/4 GiB; it rejects a bitwise mixture and a rootless support. The constructed control also checks that exact `Q-P5` lies in the roots enumerated from both rational final-leaf lifts. [pcc:unverified]
+
+The fresh-process [constructed positive](constructed_positive.receipt.json) passed in 7.290 s wall, 4.050 s child user, 3.129 s child system and 808,408 KB peak. The exact five-point group sum, S6 and signed Frobenius row replay passed. Target-root activated first with two roots, five guard literals and 194 clauses; three-leaf theory followed with four roots, 16 guard literals and 516 clauses. The circuit had 214,464 variables, 608,528 CNF clauses and 11,836 XOR rows after 4,142 short XOR rows were lowered into 18,230 clauses. These are below the frozen batch-32 circuit counts of 228,178/647,955/12,599. [pcc:unverified]
+
+The separate fresh-process [altered-target negative](altered_negative.receipt.json) returned UNSAT in 8.157 s wall, 4.651 s child user, 3.397 s child system and 1,283,696 KB peak. Target-root activated first with two roots and 192 clauses; three-leaf theory followed with four roots and 516 clauses. Both constructed controls fixed all seed bits at level zero, so neither measures ordinary-target search yield. [pcc:unverified]
+
+Build plus three controls cost 525.384 s sequential wall, 1,313.221 s child user and 54.468 s child system. The twelve original receipts and streams occupy 6,806 bytes under `.resume/target-root-controls/`; the nonempty stdout streams are retained there and pinned by the committed receipts. Receipt hashes for the clause, positive and negative controls are `e1fd7dda1157d5303976c2c7c2f4679e73082542b41cb941d653b1253b9b0353`, `19194de6a4dd3123cb7f0c9b394674a085a1035fb6960844b4e1a5bb2ff604a4` and `159a69e66f47858dfc14c2394a49a8ddb4a5718fda20896dd8ec92b675529091`.
+
+The prediction about activation order and circuit size passed. This establishes no ordinary-target relation yield, independent rank, rho speedup, challenge scalar or `p^{o(1)}` oracle. The [ordinary protocol](../ecc2k130-target-root-ordinary-20261225/PROTOCOL.md) is frozen separately before any such target query. [pcc:unverified]

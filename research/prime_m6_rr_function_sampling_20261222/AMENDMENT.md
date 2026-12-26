@@ -1,0 +1,5 @@
+# 2026-12-22T06:00:12Z exceptional-target law correction
+
+The [frozen protocol](PROTOCOL.md) states `binom(N,6)/(r T)` as the exact uniform full-group function-sampling success probability. That omits targets for which `R=-Q` is infinity or one of the N base points: the specified finite evaluation chart and seven-distinct-zero argument do not apply there. The corrected, **exact law for the frozen algorithm** sets success to zero on this `N+1`-point exceptional set and uses `p_rel=M_eligible/(r T)`, where `M_eligible` is the number of six-distinct base words whose source is outside the exceptional set. For uniform Q restricted to eligible targets, the conditional law is `M_eligible/((r-N-1)T)`. The earlier formula remains a generous upper bound, never a measured rate. [pcc:unverified]
+
+The fixed coordinate-selected Q on every panel rung is eligible. This amendment changes no panel, seed, target, outcome or count rule; it adds exact exceptional-source bookkeeping before report publication. The protocol is preserved as frozen. [pcc:unverified]

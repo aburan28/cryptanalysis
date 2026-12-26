@@ -1,0 +1,6 @@
+name = "kangarooGprCheonInterval"
+version = "0.1.0"
+defaultTargets = ["KangarooGprCheonInterval"]
+
+[[lean_lib]]
+name = "KangarooGprCheonInterval"

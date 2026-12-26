@@ -1,0 +1,5 @@
+p,r,n,raw_six,orbit_support,half_support,even_support,flat_support,duplicate_words,full_target_hits,half_target_hits,even_target_hits,flat_target_hits
+4099,4073,10,210,210,100,100,210,0,1,1,0,1
+65519,65831,12,924,924,400,400,922,0,1,1,0,1
+131071,131009,16,8008,8008,3136,3136,7851,0,3,1,1,1
+524287,524497,20,38760,37424,14394,14400,36340,1336,1,1,0,3

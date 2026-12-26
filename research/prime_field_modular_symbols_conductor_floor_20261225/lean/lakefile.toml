@@ -1,0 +1,5 @@
+name = "modular_symbols_conductor_floor"
+defaultTargets = ["ModularSymbolsConductorFloor"]
+
+[[lean_lib]]
+name = "ModularSymbolsConductorFloor"

@@ -1,0 +1,6 @@
+name = "archimedeanAgmTorus"
+version = "0.1.0"
+defaultTargets = ["ArchimedeanAgmTorus"]
+
+[[lean_lib]]
+name = "ArchimedeanAgmTorus"

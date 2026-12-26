@@ -1,0 +1,8 @@
+[package]
+name = "prime_legendre_prf_lc"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_legendre_prf_lc"
+path = "src/main.rs"

@@ -1,0 +1,148 @@
+schema: crypto.experiment/v1
+id: EXP-PGRS-001
+version: 1
+title: "Sudan & Guruswami-Sudan list decoding beyond half minimum distance vs prime-field E(F_p) Johnson-radius collapse and elliptic AG-code wall [pcc:unverified]"
+status: draft
+owner: wave-90b-research
+created: "2026-12-25"
+tags:
+  - prime-field
+  - guruswami-sudan
+  - list-decoding
+  - johnson-radius
+  - ag-code
+  - ecdlp
+links:
+  protocol: research/prime_field_guruswami_sudan_list_decoding_ec_20261225/PROTOCOL.md
+  results: research/prime_field_guruswami_sudan_list_decoding_ec_20261225/REPORT.md
+question:
+  summary: "Test why exact Sudan (m=1) and Guruswami-Sudan (m=2) bivariate list decoding shatter the (n-k)/2 unique barrier on low-rate F_p Reed-Solomon codes and 65.6%-corrupted F_p^+ oracles yet fail on prime-order E(F_p) P_DLP(x) via rate-1 Johnson collapse and w-split elliptic AG-code syndromes [pcc:unverified]."
+  questions:
+    - id: Q1
+      text: "Does exact zero-dep Sudan (m=1) and Guruswami-Sudan (m=2) bivariate interpolation + Roth-Ruckenstein factorization recover 100% of beyond-unique RS instances (62.5..78.1% corruption) and 65.6%-corrupted F_p^+/quadratic oracles in polynomial time (OLS < 0.15) while Berlekamp-Welch fails 0% [pcc:unverified]?"
+    - id: Q2
+      text: "Does deg(P_DLP) >= M - 2 collapse floor(M - sqrt(M * k)) to 0 on 16/16 exhaustive E(F_p) curves (8..10b) and yield 0/280 generalizing low-degree list members on 28 cold E(F_p) curves (12..18b) [pcc:unverified]?"
+    - id: Q3
+      text: "Does Guruswami-Sudan asymptotic Johnson radius stay strictly below w-split elliptic AG-code syndrome weight w+1 (w in {2,3}) on 28/28 curves, leaving W=16 negation-map Pollard rho undefeated on all cold EC arms [pcc:unverified]?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Unique-regime RS controls (48/48) achieve 100.0% exact 1-element recovery for BW, Sudan m=1, and GS m=2 [pcc:unverified]."
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: "Beyond-unique RS controls (48/48, 62.5..78.1% corruption) achieve 100.0% GS m=2 recovery (|L| in [1,4], OLS < 0.15) while Berlekamp-Welch fails 0/48 [pcc:unverified]."
+      confidence: 0.99
+    - id: P3
+      about: [Q1]
+      text: "Noisy 65.6%-corrupted F_p^+ additive DLP (k=2) and quadratic (k=3) oracles achieve 24/24 (100.0%) GS m=2 recovery (OLS < 0.12) while BW fails 0/24 [pcc:unverified]."
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: "Rate sweep R -> 1 collapses 1 - sqrt(R) monotonically (0.684 -> 0.005), and 16/16 exhaustive prime-order E(F_p) curves (8..10b) satisfy deg(P_DLP) >= M - 2 and floor(M - sqrt(M * k)) == 0 [pcc:unverified]."
+      confidence: 0.99
+    - id: P5
+      about: [Q2]
+      text: "Live Sudan/GS probes on 28 cold E(F_p) curves (12..18b, 280 runs) yield 0/280 generalizing list members, out-of-sample AUC in [0.493, 0.507], and MI_bc <= 0.0002 bits [pcc:unverified]."
+      confidence: 0.99
+    - id: P6
+      about: [Q3]
+      text: "On 28/28 cold E(F_p) curves across w in {2, 3}, asymptotic GS Johnson radius remains strictly below w+1 (0/28 enter Johnson regime) [pcc:unverified]."
+      confidence: 0.99
+    - id: P7
+      about: [Q3]
+      text: "W=16 negation-map Pollard rho achieves 112/112 verified solves (OLS in [0.44, 0.56], O(1) RAM) and wins all cold EC arms vs 0/28 cold GS recoveries [pcc:unverified]."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-guruswami-sudan-list-decoding-ec-20261225
+  frozen:
+    - path: research/prime_field_guruswami_sudan_list_decoding_ec_20261225/PROTOCOL.md
+      sha256: a2f0c3f25ec8817ea3b3023d2441008fb70bb008ec8ef7cfd017e2dbb061393d
+    - path: research/prime_field_guruswami_sudan_list_decoding_ec_20261225/PREDICTIONS.md
+      sha256: 3288cb92df290eb4a784539ee83c9822f84f15648d17aad8b535d8abfae6b79d
+    - path: research/prime_field_guruswami_sudan_list_decoding_ec_20261225/SEEDS.json
+      sha256: 1ff2d41a893850feca927ed07cf338282db6af49a993feba4b882866254515f0
+paths:
+  root: research/prime_field_guruswami_sudan_list_decoding_ec_20261225
+  out: research/prime_field_guruswami_sudan_list_decoding_ec_20261225/data
+steps:
+  - id: build-rust
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - build
+      - --release
+      - --manifest-path
+      - research/prime_field_guruswami_sudan_list_decoding_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+    write_scope:
+      - research/prime_field_guruswami_sudan_list_decoding_ec_20261225/native/target
+  - id: run-experiment
+    scope: once
+    runs_on: controller
+    needs: [build-rust]
+    evidence: true
+    argv:
+      - research/prime_field_guruswami_sudan_list_decoding_ec_20261225/native/target/release/guruswami_sudan_ec_wall
+      - --seeds
+      - research/prime_field_guruswami_sudan_list_decoding_ec_20261225/SEEDS.json
+      - --out
+      - research/prime_field_guruswami_sudan_list_decoding_ec_20261225/data/results.json
+    timeout_s: 30
+    outputs:
+      - research/prime_field_guruswami_sudan_list_decoding_ec_20261225/data/results.json
+  - id: build-lean
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_guruswami_sudan_list_decoding_ec_20261225/lean
+    timeout_s: 60
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-cpu
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.1
+  max_attempts_per_step: 2
+outcome:
+  decision_rules:
+    - id: R-GS-CONTROLS-VERIFIED
+      about: [Q1]
+      when: "48/48 unique RS, 48/48 beyond-unique GS m=2 (0/48 BW, OLS < 0.15), and 24/24 noisy F_p^+ / quadratic controls (0/24 BW, OLS < 0.12) [pcc:unverified]"
+      verdict: "positive_controls_confirmed"
+    - id: R-EC-JOHNSON-WALL
+      about: [Q2, Q3]
+      when: "16/16 exhaustive E(F_p) curves have Johnson radius 0, 0/280 cold EC GS generalizing hits (AUC in [0.493, 0.507], MI_bc <= 0.0002), 0/28 AG w-split curves in Johnson regime, and W=16 Pollard rho wins 112/112 [pcc:unverified]"
+      verdict: "obstruction_confirmed_no_sub_rho_route"
+  invalidation:
+    - "Positive control GS m=2 recovery below 100% on beyond-unique RS or 65.6%-corrupted F_p^+ controls [pcc:unverified]."
+    - "Replay mismatch on any non-timing JSON field across independent invocations [pcc:unverified]."
+  censoring:
+    - "Any Pollard-rho step cap hit is recorded explicitly as censored and retained in results.json [pcc:unverified]."
+reporting:
+  results_file: research/prime_field_guruswami_sudan_list_decoding_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_guruswami_sudan_list_decoding_ec_20261225/REPORT.md
+    - research/prime_field_guruswami_sudan_list_decoding_ec_20261225/REPORT.svg
+    - research/prime_field_guruswami_sudan_list_decoding_ec_20261225/REPORT.pdf
+    - research/prime_field_guruswami_sudan_list_decoding_ec_20261225/data/results.json
+  visuals: true
+agent:
+  executor_model: wave-90b-agent
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never

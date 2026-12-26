@@ -1,0 +1,6 @@
+name = "hgjRepresentationQuotientEcWall"
+version = "0.1.0"
+defaultTargets = ["HgjRepresentationQuotientEcWall"]
+
+[[lean_lib]]
+name = "HgjRepresentationQuotientEcWall"

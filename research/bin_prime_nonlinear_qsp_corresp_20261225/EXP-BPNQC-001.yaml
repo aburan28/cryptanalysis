@@ -1,0 +1,192 @@
+schema: crypto.experiment/v1
+id: EXP-BPNQC-001
+version: 1
+title: Prime-degree non-linearized & correspondence-defined QSP obstruction audit on E(F_{2^n}) and E(F_p)
+status: draft
+owner: antigravity-wave58b
+created: "2026-12-25"
+tags:
+  - binary-ecdlp
+  - prime-field-ecdlp
+  - index-calculus
+  - quasi-subfield-polynomials
+  - euler-petit
+  - algebraic-correspondences
+  - msolve
+  - lean4
+links:
+  protocol: research/bin_prime_nonlinear_qsp_corresp_20261225/PROTOCOL.md
+  results: research/bin_prime_nonlinear_qsp_corresp_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve LEAD-ICB-quasi-subfield-polynomials and IDEA-20260916-a17f43 by auditing (1) composite-degree
+    true-subfield Weil descent positive controls, (2) exact Euler-Petit linearized QSP bounds across all
+    17 prime degrees n in {53..131}, (3) 5 non-linearized and correspondence-defined QSP families on
+    prime-degree E(F_{2^n}), (4) 4 algebraic-membership and correspondence factor bases on 28 prime-order
+    E(F_p) curves with live msolve 0.11.0 F4 and matched Pollard rho, and (5) a >= 55-theorem zero-dep
+    Lean 4 v4.34.1 formalization [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do composite binary true subfields X^{2^k} + X (n in {12, 14, 16}) realize beta = 0, |Roots| = 2^k,
+        100% msolve vs exhaustive parity, and >= 10x smaller Macaulay cells than random k-subspaces [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across all 17 prime degrees n in {53..131}, do all 8 Artin-primitive primes have 0 nontrivial
+        F_2-coeff linearized subspaces, do all 17 primes satisfy beta >= 3/4 in the HKPYY attack window
+        n_0 >= n/3, and does HKPYY cost exponent remain >= 0.93 (>= 2^{122} at n = 131 vs rho 2^{60.8}) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On prime-degree E(F_{2^n}) (n in {11..31}), do all 5 non-linearized and correspondence-defined
+        factor-base families obey |V| <= deg_alg, show null-consistent m=2,3 relation yield vs random bases,
+        and strictly inflate msolve 0.11.0 F4 Macaulay cells/d_F4 relative to linearized subspaces [pcc:unverified]?
+    - id: Q4
+      text: >-
+        On 28 prime-order E(F_p) curves (12..18b), do all 4 algebraic/correspondence bases exhibit exact
+        deg(P_B) == |B| (zero Frobenius compression), null-consistent m=2,3 relation yield, super-quadratic
+        msolve 0.11.0 F4 Macaulay blowup on S_3, and 100% verified matched rho (transfers_to_prime_field_fp: false) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the univariate root-degree ceiling, correspondence pushforward/pullback bounds, prime-degree
+        subfield emptiness, Euler-Petit beta >= 3/4 => HKPYY >= 0.93 > 1/2, and F_p Frobenius triviality
+        be proved constructively in zero-dep Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Composite controls n in {12, 14, 16} achieve beta = 0, |Roots| = 2^k, 100% exhaustive parity,
+        and >= 10x Macaulay cell collapse vs matched random k-subspaces in msolve 0.11.0 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 17 primes 53..131 factor x^n + 1 cleanly, 8 Artin-primitive primes have 0 nontrivial F_2-coeff
+        subspaces, all 17 satisfy beta >= 3/4 for n_0 >= n/3, and HKPYY exponent >= 0.93 (>= 2^{122} at n=131) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 5 non-linearized/correspondence families obey |V| <= deg_alg, pooled mean |Z| < 2.0 vs matched
+        random bases at m=2 and m=3, and strictly inflate msolve 0.11.0 F4 cells/d_F4 at n in {11, 13} [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        All 28 prime-order E(F_p) curves satisfy exact deg(P_B) == |B|, pooled mean |Z| < 2.0 vs random null,
+        > 10x msolve Macaulay blowup from |B|=4 to |B|=12, and 112/112 verified Pollard rho solves [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 compiles cleanly in < 15 s with >= 55 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-prime-nonlinear-qsp-corresp-20261225
+paths:
+  root: research/bin_prime_nonlinear_qsp_corresp_20261225
+  out: research/bin_prime_nonlinear_qsp_corresp_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/bin_prime_nonlinear_qsp_corresp_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/bin_prime_nonlinear_qsp_corresp_20261225/lean
+    timeout_s: 120
+  - id: run-audit
+    title: Run Panels 1, 2, and 3 with live msolve 0.11.0 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/bin_prime_nonlinear_qsp_corresp_20261225/native/target/release/bin_prime_nonlinear_qsp_corresp
+      - --seeds
+      - research/bin_prime_nonlinear_qsp_corresp_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-bin-prime-nonlinear-qsp-corresp/results.json
+    timeout_s: 25
+    evidence: true
+    outputs:
+      - benchmarks/20261225-bin-prime-nonlinear-qsp-corresp/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3]
+      when: >-
+        Panel 1 positive controls collapse cleanly, all 17 prime degrees 53..131 satisfy beta >= 3/4
+        in the HKPYY window and cost exponent >= 0.93, and all 5 non-linearized/correspondence families
+        obey |V| <= deg_alg with null relation yield and F4 Macaulay blowup [pcc:unverified].
+      verdict: >-
+        LEAD-ICB-quasi-subfield-polynomials and IDEA-20260916-a17f43 CLOSED_OBSTRUCTED on prime-degree
+        E(F_{2^n}): neither linearized QSPs nor non-linearized/correspondence factor bases escape the
+        Frobenius-injection and univariate root-degree ceilings [pcc:unverified].
+    - id: R2
+      about: [Q4]
+      when: >-
+        All 28 prime-order E(F_p) curves satisfy exact deg(P_B) == |B|, null relation yield, msolve F4
+        Macaulay blowup, and 112/112 verified matched Pollard rho solves [pcc:unverified].
+      verdict: >-
+        Prime-field E(F_p) obstruction confirmed (transfers_to_prime_field_fp: false): trivial Frobenius
+        x^p = x precludes linearized subspace compression and algebraic-membership S_3 blows up F4 [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly in < 15 s with >= 55 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal obstruction theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 composite control fails |Roots| = 2^k, beta = 0, or 100% msolve vs exhaustive parity.
+    - Any Panel 2A F_2[x] factorization fails exact product check against x^n + 1.
+    - Any Panel 2B univariate candidate violates |V| <= deg_alg or any Panel 3 base violates deg(P_B) == |B|.
+    - Any Panel 3 Pollard rho solve fails [k_rec]G == Q verification.
+    - Any Lean theorem contains sorry, axiom, or native_decide.
+  censoring:
+    - "Any msolve invocation exceeding 1500 ms is killed cleanly and recorded censored (censored=true)."
+reporting:
+  results_file: research/bin_prime_nonlinear_qsp_corresp_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_prime_nonlinear_qsp_corresp_20261225/REPORT.md
+    - research/bin_prime_nonlinear_qsp_corresp_20261225/REPORT.svg
+    - research/bin_prime_nonlinear_qsp_corresp_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-bin-prime-nonlinear-qsp-corresp
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

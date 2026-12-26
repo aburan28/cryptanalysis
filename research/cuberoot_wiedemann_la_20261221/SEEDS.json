@@ -1,0 +1,22 @@
+{
+  "schema": "cubic_fiber_wiedemann_seeds/v1",
+  "frozen_at_utc": "2026-12-22T06:14:00Z",
+  "prng": "SplitMix64 (deterministic, zero OS entropy)",
+  "wiedemann_ladder": {
+    "bit_rungs": [14, 16, 18, 20, 22, 24],
+    "curves_per_rung": 4,
+    "targets_per_curve": 8,
+    "factor_base_c_multiplier": 2.0,
+    "oversample_rows": 8,
+    "curve_stream_salt": 2026122101,
+    "target_stream_salt": 2026122102,
+    "probe_stream_salt": 2026122103,
+    "wiedemann_seed_salt": 2026122104
+  },
+  "adaptive_c_sweep": {
+    "bit_rungs": [16, 18, 20],
+    "curves_per_rung": 4,
+    "targets_per_curve": 8,
+    "c_values": [1.2, 1.5, 2.0, 2.5]
+  }
+}

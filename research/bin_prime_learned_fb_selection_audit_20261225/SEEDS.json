@@ -1,0 +1,65 @@
+{
+  "study_id": "BIN-PRIME-LEARNED-FB-SELECTION-AUDIT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T21:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256101,
+  "streams": {
+    "panel1_subspaces": 202612256111,
+    "panel1_pilot": 202612256112,
+    "panel1_aa_perm": 202612256113,
+    "panel2_curves": 202612256121,
+    "panel2_subspaces": 202612256122,
+    "panel2_pilot": 202612256123,
+    "panel2_aa_perm": 202612256124,
+    "panel2_aa_split": 202612256125,
+    "panel2_solves": 202612256126,
+    "panel2_rho": 202612256127,
+    "panel3_curves": 202612256131,
+    "panel3_bases": 202612256132,
+    "panel3_pilot": 202612256133,
+    "panel3_aa_perm": 202612256134,
+    "panel3_aa_split": 202612256135,
+    "panel3_solves": 202612256136,
+    "panel3_rho": 202612256137
+  },
+  "panel1_params": {
+    "composite_degrees": [12, 14, 16],
+    "pool_size_m": 32,
+    "train_pools_per_degree": 4,
+    "test_seeds_per_degree": 10,
+    "pilot_pairs": 32,
+    "eval_pairs": 512,
+    "aa_perm_repeats": 5,
+    "ridge_lambdas": [0.001, 0.01, 0.1, 1.0, 10.0, 100.0],
+    "gate_cv_r2_threshold": 0.05
+  },
+  "panel2_params": {
+    "prime_degrees": [13, 17, 19, 23],
+    "subspace_dims_k": [5, 6, 7],
+    "pool_size_m": 64,
+    "curves_per_degree": 4,
+    "pilot_targets": 64,
+    "m3_eval_targets": 64,
+    "e2e_targets_per_koblitz": 4,
+    "aa_perm_repeats": 5,
+    "ridge_lambdas": [0.001, 0.01, 0.1, 1.0, 10.0, 100.0],
+    "gate_cv_r2_threshold": 0.05
+  },
+  "panel3_params": {
+    "prime_bits": [
+      12, 12, 12, 12, 12, 12,
+      14, 14, 14, 14, 14, 14,
+      16, 16, 16, 16, 16, 16,
+      18, 18, 18, 18, 18, 18
+    ],
+    "pool_size_m": 64,
+    "fb_size_scale_sqrt_p": 0.5,
+    "pilot_targets": 64,
+    "rho_walk_width": 16,
+    "aa_perm_repeats": 5,
+    "e2e_arms_per_curve": 4,
+    "ridge_lambdas": [0.001, 0.01, 0.1, 1.0, 10.0, 100.0],
+    "gate_cv_r2_threshold": 0.05
+  }
+}

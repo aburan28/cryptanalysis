@@ -1,0 +1,168 @@
+{
+  "branch": "research/prime-dickman-smoothness-fpstar-vs-ec-lift-20261225",
+  "closed_utc": "2026-12-26T04:42:53+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/native/target/release/prime_dickman_lift",
+        "--seeds",
+        "research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-dickman-smoothness-fpstar-vs-ec-lift/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T04:39:24+00:00",
+      "wall_s": 2.541
+    }
+  ],
+  "commit": "8f5ce7f6354284520ab9b3578c5003ce7764c8e1",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T04:39:23+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-dickman-smoothness-fpstar-vs-ec-lift"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0439Z-prime-dickman-smoothness-fpstar-vs-ec-lift",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 2.5394
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "fpstar_ic_direct_slope",
+      "note": "Panel 1 F_p* L_p[1/2] direct IC OLS slope across 18..34b (36/36 verified)",
+      "reference": 0.487545,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.289193
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "fpstar_ic_ratrec_slope",
+      "note": "Panel 1 F_p* L_p[1/2] ratrec IC OLS slope across 18..34b (36/36 verified)",
+      "reference": 0.487545,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.26288
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "fpstar_34b_speedup_direct",
+      "note": "Panel 1 34b speedup of F_p* direct IC over matched W=16 F_p* Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 13.370769
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "fpstar_34b_speedup_ratrec",
+      "note": "Panel 1 34b speedup of F_p* ratrec IC over matched W=16 F_p* Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 24.348766
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "ec_coord_vs_fpstar_dickman_ratio",
+      "note": "Panel 2 mean ratio of x([k]G) vs F_p* Dickman rho(u) smoothness across 21 cells (16..28b, u=2,3,4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.002594
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ec_mul_hom_rate",
+      "note": "Panel 2 E(F_p) multiplicative homomorphism rate across 140,000 triples (vs 100.0% in F_p*)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ec_m2_over_rho_30b_ops",
+      "note": "Panel 3 E(F_p) m=2 table IC group-op ratio over matched W=16 E(F_p) Pollard rho at 30b",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 26.930387
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "ec_m2_ops30_slope",
+      "note": "Panel 3 E(F_p) m=2 table IC ops30 OLS slope across 14..30b (vs E(F_p) rho 0.4911)",
+      "reference": 0.491121,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.657465
+    }
+  ],
+  "problem": "ecdlp:prime-dickman-smoothness-fpstar-vs-ec-lift",
+  "raw": [
+    {
+      "bytes": 25730,
+      "path": "benchmarks/20261225-prime-dickman-smoothness-fpstar-vs-ec-lift/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d3/d39583591e1401560c936943cfc71082a98711166b33449c0863e0644d6b3f79",
+      "sha256": "d39583591e1401560c936943cfc71082a98711166b33449c0863e0644d6b3f79",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-dickman-smoothness-fpstar-vs-ec-lift",
+  "status": "measured",
+  "summary": "Wave 70C prime-field F_p* Dickman rho(u) smoothness & L_p[1/2] IC vs E(F_p) non-homomorphic lift obstruction: P1 108/108 verified F_p* solves (direct slope 0.289 13.4x & ratrec slope 0.263 24.3x faster than W=16 rho at 34b); P2 350k samples/group confirm identical Dickman ratio 1.0026 yet 100.0% vs 0.000% multiplicative homomorphism across 140,000 triples and exponential E(F_p) m=2 decay (-0.326/-0.485, 57x/139x below rho(u) at 28b); P3 106/106 4-way verified solves separate 0.207 < 0.491 < 0.657 (26.9x slower at 30b) + 106 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

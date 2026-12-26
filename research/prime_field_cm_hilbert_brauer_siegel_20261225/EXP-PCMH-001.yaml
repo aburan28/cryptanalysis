@@ -1,0 +1,203 @@
+schema: crypto.experiment/v1
+id: EXP-PCMH-001
+version: 1
+title: CM Hilbert Class Polynomials H_D(X), Brauer-Siegel h(D_0) ~ sqrt(p), and ECPP-vs-ECDLP Asymmetry on Prime-Field E(F_p)
+status: draft
+owner: antigravity-wave83a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - complex-multiplication
+  - hilbert-class-polynomial
+  - brauer-siegel
+  - ecpp
+  - glv
+  - lean4
+links:
+  protocol: research/prime_field_cm_hilbert_brauer_siegel_20261225/PROTOCOL.md
+  results: research/prime_field_cm_hilbert_brauer_siegel_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why small-|D| CM Hilbert class polynomials H_D(X) and Cornacchia's algorithm
+    (4p = t^2 + |D| v^2) enable polynomial-time Atkin-Morain ECPP and constant-factor GLV speedups,
+    yet fail to yield any sub-rho exponent advantage on cold prime-order E(F_p) ECDLP due to both
+    Brauer-Siegel class-number growth h(D_0) = Theta(sqrt(p)) and the |Aut(E)| <= 6 automorphism cap [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact Cornacchia (4p = t^2 + |D| v^2) and exact integer Hilbert class polynomials H_D(X)
+        (all 13 h=1 orders plus 7 h=2 discriminants) achieve 100/100 exact CM curve constructions and
+        20/20 independently verified live Atkin-Morain ECPP primality certificate chains (20b..44b) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 24 matched CM curves (12 j=0, 12 j=1728, 12b..18b), does mu_6/mu_4 orbit-rho yield strictly
+        a <= sqrt(6) constant-factor speedup with ~0.50 exponent on cold scalars, while 2D-GLV reaches
+        ~0.25 only on planted short-box scalars (|k_i| <= N^(1/4)) and reverts to ~0.50 on cold scalars [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 32 cold prime-order E(F_p) curves (12b..20b), do fundamental discriminants |D_0| scale as
+        Theta(p) (slope ~1.00) and exact reduced-form class numbers h(D_0) scale as Theta(sqrt(p))
+        (Brauer-Siegel slope ~0.50, H_{D_0} bit-size Omega(p)), with 0/32 small-|D| hits and ~0
+        correlation between h(D_0)/sqrt(p) and empirical Pollard rho work [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head live ECDLP benchmarks (28 cold + 24 CM curves, 12b..18b), do cold_pollard_rho_w16_neg
+        and cm_orbit_rho_w16 both scale at ~0.50 while cm_class_group_form_enum_cost scales >= 0.50 with 0 DLP
+        relations and s3_ic_m2 scales at ~0.83 losing 28/28 [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Cornacchia/Hasse identities, SL_2(Z) binary quadratic form discriminant invariance, constructive
+        Goldwasser-Kilian-Atkin-Morain ECPP soundness, and the CM-vs-Rho complexity dichotomy be proved in
+        zero-dep core Lean 4 v4.34.1 with >= 105 public theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100/100 exact CM curve constructions match #E(F_p) = p + 1 +- t and 20/20 live Atkin-Morain ECPP
+        chains (20b..44b) pass 100% independent certificate verification with <= 15 mean trials/step [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        On 24 CM curves (12 j=0, 12 j=1728), mu_6/mu_4 orbit-rho achieves ~2.1x..2.6x / ~1.8x..2.2x
+        speedup over unquotiented rho with OLS slope in [0.45, 0.56]; planted 2D-GLV short-box scales
+        in [0.22, 0.32] vs [0.46, 0.55] on cold uniform scalars [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        0/32 cold curves hit |D| <= 163; OLS slopes vs log_2(p) are in [0.85, 1.15] for log_2(|D_0|),
+        [0.38, 0.62] for log_2(h(D_0)), and [0.88, 1.25] for log_2(total_bits(H_{D_0})), with |r| < 0.40
+        between h(D_0)/sqrt(p) and Pollard rho S_rho [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        All 112 cold rho, 96 CM orbit-rho, and 28 s3_ic_m2 solves verify [k_rec]G==Q; cold rho and CM
+        orbit-rho scale in [0.45, 0.56], cm_class_group_form_enum_cost scales >= 0.50 with 0 relations,
+        and s3_ic_m2 scales in [0.76, 0.92] losing 28/28 to cold Pollard rho [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/CmHilbertBrauerSiegel.lean builds cleanly under leanprover/lean4:v4.34.1 in < 15 s with
+        >= 105 public theorems, 0 sorry, 0 custom axioms, and 0 native_decide [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-cm-hilbert-brauer-siegel-20261225
+paths:
+  root: research/prime_field_cm_hilbert_brauer_siegel_20261225
+  out: research/prime_field_cm_hilbert_brauer_siegel_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep CM/Hilbert/ECPP/Brauer-Siegel crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_cm_hilbert_brauer_siegel_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_cm_hilbert_brauer_siegel_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_cm_hilbert_brauer_siegel_20261225/native/target/release/prime_cm_hilbert_bs
+      - --seeds
+      - research/prime_field_cm_hilbert_brauer_siegel_20261225/SEEDS.json
+      - --out
+      - research/prime_field_cm_hilbert_brauer_siegel_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_cm_hilbert_brauer_siegel_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100/100 CM constructions verify exact trace and 20/20 live Atkin-Morain ECPP chains
+        (20b..44b) pass independent certificate verification [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: small-|D| Hilbert class polynomials H_D(X) and Cornacchia
+        genuinely power polynomial-time ECPP when curve choice is free [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        24/24 CM curves verify H_D(j)==0 and endomorphisms, mu_6/mu_4 orbit-rho gives constant-factor
+        speedup <= sqrt(6) with ~0.50 exponent, and 2D-GLV drops to ~0.25 only on planted short-box
+        scalars while staying ~0.50 on cold uniform scalars [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: even at h(D) = 1, CM automorphisms yield strictly constant-factor
+        compression on cold ECDLP [pcc:unverified].
+    - id: R3
+      about: [Q3, Q4]
+      when: >-
+        0/32 cold curves hit |D| <= 163, log_2(h(D_0)) OLS slope lies in [0.38, 0.62], |r| < 0.40,
+        cm_class_group_form_enum_cost scales >= 0.50 with 0 DLP relations, and s3_ic_m2 scales ~0.83
+        losing 28/28 to cold Pollard rho [pcc:unverified].
+      verdict: >-
+        Cold Brauer-Siegel obstruction and ECPP-vs-ECDLP asymmetry confirmed [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Cornacchia/Hasse, SL_2(Z) invariance, Goldwasser-Kilian ECPP soundness, and CM-vs-Rho
+        dichotomy machine-checked in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any CM construction fails exact #E(F_p) = p + 1 +- t match or any ECPP link fails independent verification.
+    - Any Panel 2 or Panel 4 ECDLP solve fails [k_rec]G == Q or any S_3 relation fails S_3(x_1, x_2, x_R) == 0.
+    - Any reduced-form class number unit test fails against exact known h(D_0) values.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_cm_hilbert_brauer_siegel_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_cm_hilbert_brauer_siegel_20261225/REPORT.md
+    - research/prime_field_cm_hilbert_brauer_siegel_20261225/REPORT.svg
+    - research/prime_field_cm_hilbert_brauer_siegel_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-cm-hilbert-brauer-siegel
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
