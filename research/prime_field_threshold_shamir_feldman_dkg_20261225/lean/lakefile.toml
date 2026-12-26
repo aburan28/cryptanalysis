@@ -1,0 +1,5 @@
+name = "threshold_shamir_feldman_dkg_ec_wall"
+defaultTargets = ["ThresholdShamirFeldmanDkgEcWall"]
+
+[[lean_lib]]
+name = "ThresholdShamirFeldmanDkgEcWall"

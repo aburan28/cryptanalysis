@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "threshold_shamir_feldman_dkg_ec_wall",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
