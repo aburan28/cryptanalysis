@@ -1,0 +1,6 @@
+name = "binPrimePdpSatF4Closure"
+version = "0.1.0"
+defaultTargets = ["BinPrimePdpSatF4Closure"]
+
+[[lean_lib]]
+name = "BinPrimePdpSatF4Closure"
