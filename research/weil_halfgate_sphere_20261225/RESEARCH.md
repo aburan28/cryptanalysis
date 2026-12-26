@@ -69,6 +69,39 @@ half-gate sphere isolation — fails at candidate-count step; sphere =
 - Restriction to a **measure-zero subclass** of targets — excluded by
   the natural-arbitrary-target rule for performance claims.
 
+## Update 2026-12-25: global-sieve rescue — also falsified (`global_sieve_toy.py`, `sieve_results.txt`)
+
+Implemented the rescue: an NFS-style segmented log-sieve over a patch of
+the sphere {u²−uv+v² ≤ r}, factor base = split primes of Z[ζ₃] up to
+B ≈ L_r[1/2, 0.9] (capped 4000), collecting (u,v) with B-smooth norm.
+
+Measured at n = 24…40 bits:
+
+- **Speed is NOT the obstruction.** The sieve runs at ~280–490 ns per
+  candidate amortized, growing only slowly with n (Python overhead
+  included; a real implementation is polylog per candidate). Smooth
+  yield is plentiful (80k–230k smooths per ~3M-candidate patch).
+- **Information IS the obstruction.** Z[ζ₃] has **class number 1**.
+  Every smooth norm factors uniquely, so each relation row is a plain
+  prime factorization of a rational integer. Kernel vectors of the
+  exponent matrix exist trivially once #rows > |FB| (measured: rank =
+  min(#rows, |FB|) at every size: 43/71/118/170/184), but each kernel
+  vector encodes an identity Π N(uᵢ+vᵢζ₃)^{eᵢ} = 1 **of rational
+  integers** — tautologically true and information-free. There is no
+  class group for relations to live in (number-field IC needs one) and
+  no homomorphism from the order's arithmetic into E(F_p)[r]
+  (function-field IC needs one). With h = 1 and no map, the relation
+  lattice has **zero DLP content at any speed**.
+
+This is the same obstruction as the uninstantiated "decomposition
+oracle" in the r^{1/3} program: the missing ingredient is not a faster
+sieve but a map from quadratic-order arithmetic to the elliptic group,
+and no such map is known for general prime-field curves.
+
+Logged to the negative-results ledger: *"global smooth-norm sieve over
+the Z[ζ₃] sphere — sieve is fast (polylog amortized) but relations are
+class-number-1 tautologies; zero DLP information; exponent irrelevant."*
+
 ## Reproduce
 
     python3 sphere_isolation_toy.py     # prints results.txt content
