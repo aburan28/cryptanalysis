@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+<style>
+  .bg { fill: #f8fafc; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+  .title { font: 700 17px 'DejaVu Sans', Arial, sans-serif; fill: #0f172a; }
+  .sub { font: 400 11.5px 'DejaVu Sans', Arial, sans-serif; fill: #475569; }
+  .ptitle { font: 700 13px 'DejaVu Sans', Arial, sans-serif; fill: #0f172a; }
+  .lbl { font: 400 10.5px 'DejaVu Sans', Arial, sans-serif; fill: #334155; }
+  .num { font: 700 10px 'DejaVu Sans', Arial, sans-serif; fill: #0f172a; }
+  .axis { stroke: #64748b; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+</style>
+<rect class="bg" x="0" y="0" width="1200" height="820"/>
+<text class="title" x="28" y="34">Wave 76A: BKK Mixed Volume, Exact Newt(S3)/Newt(S4), &amp; Sparse Toric Resultants on Prime-Field E(Fp)</text>
+<text class="sub" x="28" y="53">PRIME-TORIC-NEWTON-POLYTOPE-BKK-SEMAEV-20261225 | 72/72 Verified ECDLP Solves | 9,600 Cold BKK Checks | 110 Lean 4 Theorems (0 sorry) [pcc:unverified]</text>
+<rect class="card" x="24" y="72" width="564" height="345"/>
+<text class="ptitle" x="40" y="96">A. Positive Control A: BKK Compression &amp; Sparse Resultant Speedup</text>
+<text class="sub" x="40" y="112">Exact MV/Bezout ratio &amp; Macaulay Fp-mul speedup (56/56 = 100% roots, 0 MV violations)</text>
+<rect x="374" y="120" width="10" height="10" fill="#2563eb"/>
+<text class="lbl" x="388" y="129">Bezout/MV</text>
+<rect x="469" y="120" width="10" height="10" fill="#0d9488"/>
+<text class="lbl" x="483" y="129">Fp-mul speedup</text>
+<text class="lbl" x="181" y="152" text-anchor="end">2D bilinear_1_1</text>
+<rect x="189" y="138" width="34.0" height="12" fill="#2563eb" rx="2"/>
+<text class="num" x="228.0" y="148">2.00x (MV=2)</text>
+<rect x="189" y="152" width="23.8" height="12" fill="#0d9488" rx="2"/>
+<text class="num" x="217.8" y="162">1.40x (4x6 vs 6x10)</text>
+<text class="lbl" x="181" y="190" text-anchor="end">2D bideg_1_3</text>
+<rect x="189" y="176" width="45.3" height="12" fill="#2563eb" rx="2"/>
+<text class="num" x="239.3" y="186">2.67x (MV=6)</text>
+<rect x="189" y="190" width="55.6" height="12" fill="#0d9488" rx="2"/>
+<text class="num" x="249.6" y="200">3.27x (36x42 vs 72x78)</text>
+<text class="lbl" x="181" y="228" text-anchor="end">2D bideg_1_4</text>
+<rect x="189" y="214" width="53.1" height="12" fill="#2563eb" rx="2"/>
+<text class="num" x="247.1" y="224">3.12x (MV=8)</text>
+<rect x="189" y="228" width="76.1" height="12" fill="#0d9488" rx="2"/>
+<text class="num" x="270.1" y="238">4.48x (64x72 vs 132x136)</text>
+<text class="lbl" x="181" y="266" text-anchor="end">3D trilinear_1_1_1</text>
+<rect x="189" y="252" width="76.5" height="12" fill="#2563eb" rx="2"/>
+<text class="num" x="270.5" y="262">4.50x (MV=6)</text>
+<rect x="189" y="266" width="271.8" height="12" fill="#0d9488" rx="2"/>
+<text class="num" x="465.8" y="276">15.99x (72x63 vs 252x220)</text>
+<text class="lbl" x="181" y="304" text-anchor="end">3D corner 1_1_1</text>
+<rect x="189" y="290" width="153.0" height="12" fill="#2563eb" rx="2"/>
+<text class="num" x="347.0" y="300">9.00x (MV=3)</text>
+<rect x="189" y="304" width="72.3" height="12" fill="#0d9488" rx="2"/>
+<text class="num" x="266.3" y="314">4.25x (15x16 vs 30x56)</text>
+<text class="lbl" x="181" y="342" text-anchor="end">3D corner 2_1_1</text>
+<rect x="189" y="328" width="272.0" height="12" fill="#2563eb" rx="2"/>
+<text class="num" x="466.0" y="338">16.00x (MV=4)</text>
+<rect x="189" y="342" width="144.4" height="12" fill="#0d9488" rx="2"/>
+<text class="num" x="338.4" y="352">8.49x (19x20 vs 60x120)</text>
+<text class="lbl" x="181" y="380" text-anchor="end">3D cyclic_like_sparse</text>
+<rect x="189" y="366" width="17.0" height="12" fill="#2563eb" rx="2"/>
+<text class="num" x="211.0" y="376">1.00x (MV=6)</text>
+<rect x="189" y="380" width="103.1" height="12" fill="#0d9488" rx="2"/>
+<text class="num" x="297.1" y="390">6.07x (72x63 vs 111x84)</text>
+<rect class="card" x="612" y="72" width="564" height="345"/>
+<text class="ptitle" x="628" y="96">B. Prime-Field Factor-Base MV Scaling (|B| = 4..64) vs O(1) Fp3 Weil</text>
+<text class="sub" x="628" y="112">Exact log2(MV): prime-field S3/S4 grow as 2|B|, 2|B|^2, 4|B|^2 vs O(1) Fp3 MV=24,28</text>
+<line class="axis" x1="674" y1="360" x2="1150" y2="360"/>
+<line class="axis" x1="674" y1="134" x2="674" y2="360"/>
+<line class="grid" x1="674" y1="327.7" x2="1150" y2="327.7"/>
+<text class="lbl" x="666" y="331.7" text-anchor="end">2^4</text>
+<line class="grid" x1="674" y1="263.1" x2="1150" y2="263.1"/>
+<text class="lbl" x="666" y="267.1" text-anchor="end">2^8</text>
+<line class="grid" x1="674" y1="198.6" x2="1150" y2="198.6"/>
+<text class="lbl" x="666" y="202.6" text-anchor="end">2^12</text>
+<line class="grid" x1="674" y1="134.0" x2="1150" y2="134.0"/>
+<text class="lbl" x="666" y="138.0" text-anchor="end">2^16</text>
+<line class="grid" x1="674.0" y1="134" x2="674.0" y2="360"/>
+<text class="lbl" x="674.0" y="376" text-anchor="middle">|B|=4</text>
+<line class="grid" x1="793.0" y1="134" x2="793.0" y2="360"/>
+<text class="lbl" x="793.0" y="376" text-anchor="middle">|B|=8</text>
+<line class="grid" x1="912.0" y1="134" x2="912.0" y2="360"/>
+<text class="lbl" x="912.0" y="376" text-anchor="middle">|B|=16</text>
+<line class="grid" x1="1031.0" y1="134" x2="1031.0" y2="360"/>
+<text class="lbl" x="1031.0" y="376" text-anchor="middle">|B|=32</text>
+<line class="grid" x1="1150.0" y1="134" x2="1150.0" y2="360"/>
+<text class="lbl" x="1150.0" y="376" text-anchor="middle">|B|=64</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.4" points="674.0,295.4 793.0,263.1 862.6,244.3 912.0,230.9 981.6,212.0 1031.0,198.6 1100.6,179.7 1150.0,166.3"/>
+<circle cx="674.0" cy="295.4" r="3.2" fill="#dc2626"/>
+<circle cx="793.0" cy="263.1" r="3.2" fill="#dc2626"/>
+<circle cx="862.6" cy="244.3" r="3.2" fill="#dc2626"/>
+<circle cx="912.0" cy="230.9" r="3.2" fill="#dc2626"/>
+<circle cx="981.6" cy="212.0" r="3.2" fill="#dc2626"/>
+<circle cx="1031.0" cy="198.6" r="3.2" fill="#dc2626"/>
+<circle cx="1100.6" cy="179.7" r="3.2" fill="#dc2626"/>
+<circle cx="1150.0" cy="166.3" r="3.2" fill="#dc2626"/>
+<line x1="686" y1="147" x2="704" y2="147" stroke="#dc2626" stroke-width="2.4"/>
+<text class="lbl" x="710" y="150">S4 MV3 = 4|B|^2 (3x &lt; Bez)</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.4" points="674.0,311.6 793.0,279.3 862.6,260.4 912.0,247.0 981.6,228.1 1031.0,214.7 1100.6,195.8 1150.0,182.4"/>
+<circle cx="674.0" cy="311.6" r="3.2" fill="#ea580c"/>
+<circle cx="793.0" cy="279.3" r="3.2" fill="#ea580c"/>
+<circle cx="862.6" cy="260.4" r="3.2" fill="#ea580c"/>
+<circle cx="912.0" cy="247.0" r="3.2" fill="#ea580c"/>
+<circle cx="981.6" cy="228.1" r="3.2" fill="#ea580c"/>
+<circle cx="1031.0" cy="214.7" r="3.2" fill="#ea580c"/>
+<circle cx="1100.6" cy="195.8" r="3.2" fill="#ea580c"/>
+<circle cx="1150.0" cy="182.4" r="3.2" fill="#ea580c"/>
+<line x1="686" y1="163" x2="704" y2="163" stroke="#ea580c" stroke-width="2.4"/>
+<text class="lbl" x="710" y="166">S3 MV3 = 2|B|^2 (2x &lt; Bez)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="674.0,343.9 793.0,327.7 862.6,318.3 912.0,311.6 981.6,302.1 1031.0,295.4 1100.6,286.0 1150.0,279.3"/>
+<circle cx="674.0" cy="343.9" r="3.2" fill="#2563eb"/>
+<circle cx="793.0" cy="327.7" r="3.2" fill="#2563eb"/>
+<circle cx="862.6" cy="318.3" r="3.2" fill="#2563eb"/>
+<circle cx="912.0" cy="311.6" r="3.2" fill="#2563eb"/>
+<circle cx="981.6" cy="302.1" r="3.2" fill="#2563eb"/>
+<circle cx="1031.0" cy="295.4" r="3.2" fill="#2563eb"/>
+<circle cx="1100.6" cy="286.0" r="3.2" fill="#2563eb"/>
+<circle cx="1150.0" cy="279.3" r="3.2" fill="#2563eb"/>
+<line x1="686" y1="179" x2="704" y2="179" stroke="#2563eb" stroke-width="2.4"/>
+<text class="lbl" x="710" y="182">S3|xQ MV2 = 2|B| (2x &lt; Bez)</text>
+<polyline fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="6,3" points="674.0,318.3 793.0,318.3 862.6,318.3 912.0,318.3 981.6,318.3 1031.0,318.3 1100.6,318.3 1150.0,318.3"/>
+<circle cx="674.0" cy="318.3" r="3.2" fill="#059669"/>
+<circle cx="793.0" cy="318.3" r="3.2" fill="#059669"/>
+<circle cx="862.6" cy="318.3" r="3.2" fill="#059669"/>
+<circle cx="912.0" cy="318.3" r="3.2" fill="#059669"/>
+<circle cx="981.6" cy="318.3" r="3.2" fill="#059669"/>
+<circle cx="1031.0" cy="318.3" r="3.2" fill="#059669"/>
+<circle cx="1100.6" cy="318.3" r="3.2" fill="#059669"/>
+<circle cx="1150.0" cy="318.3" r="3.2" fill="#059669"/>
+<line x1="686" y1="195" x2="704" y2="195" stroke="#059669" stroke-width="2.4" stroke-dasharray="6,3"/>
+<text class="lbl" x="710" y="198">Fp3 Weil O(1) MV3 = 24..28</text>
+<text class="lbl" x="628" y="404">Newt(S3) V3: generic=28, j=0=27, j=1728=16 (&lt; cube 48 &lt; dense 64); Newt(S4|xQ)=384 (&lt; 1728)</text>
+<rect class="card" x="24" y="436" width="564" height="360"/>
+<text class="ptitle" x="40" y="460">C. End-to-End Live ECDLP Scaling (72/72 Verified [k_rec]G == Q)</text>
+<text class="sub" x="40" y="476">log2(exact Fp-muls) vs log2(group order): Fp3 Weil sub-rho (0.36) vs Fp S3 IC (1.16..1.51)</text>
+<line class="axis" x1="86" y1="736" x2="562" y2="736"/>
+<line class="axis" x1="86" y1="498" x2="86" y2="736"/>
+<line class="grid" x1="86" y1="706.2" x2="562" y2="706.2"/>
+<text class="lbl" x="78" y="710.2" text-anchor="end">2^10</text>
+<line class="grid" x1="86" y1="656.7" x2="562" y2="656.7"/>
+<text class="lbl" x="78" y="660.7" text-anchor="end">2^15</text>
+<line class="grid" x1="86" y1="607.1" x2="562" y2="607.1"/>
+<text class="lbl" x="78" y="611.1" text-anchor="end">2^20</text>
+<line class="grid" x1="86" y1="557.5" x2="562" y2="557.5"/>
+<text class="lbl" x="78" y="561.5" text-anchor="end">2^25</text>
+<line class="grid" x1="86" y1="507.9" x2="562" y2="507.9"/>
+<text class="lbl" x="78" y="511.9" text-anchor="end">2^30</text>
+<line class="grid" x1="86.0" y1="498" x2="86.0" y2="736"/>
+<text class="lbl" x="86.0" y="752" text-anchor="middle">10b</text>
+<line class="grid" x1="198.0" y1="498" x2="198.0" y2="736"/>
+<text class="lbl" x="198.0" y="752" text-anchor="middle">12b</text>
+<line class="grid" x1="310.0" y1="498" x2="310.0" y2="736"/>
+<text class="lbl" x="310.0" y="752" text-anchor="middle">14b</text>
+<line class="grid" x1="422.0" y1="498" x2="422.0" y2="736"/>
+<text class="lbl" x="422.0" y="752" text-anchor="middle">16b</text>
+<line class="grid" x1="534.0" y1="498" x2="534.0" y2="736"/>
+<text class="lbl" x="534.0" y="752" text-anchor="middle">18b</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.4" points="254.0,589.9 310.0,570.5 366.0,552.3 422.0,539.6 478.0,524.1 534.0,513.3"/>
+<circle cx="254.0" cy="589.9" r="3.2" fill="#dc2626"/>
+<circle cx="310.0" cy="570.5" r="3.2" fill="#dc2626"/>
+<circle cx="366.0" cy="552.3" r="3.2" fill="#dc2626"/>
+<circle cx="422.0" cy="539.6" r="3.2" fill="#dc2626"/>
+<circle cx="478.0" cy="524.1" r="3.2" fill="#dc2626"/>
+<circle cx="534.0" cy="513.3" r="3.2" fill="#dc2626"/>
+<line x1="96" y1="509" x2="112" y2="509" stroke="#dc2626" stroke-width="2.4"/>
+<text class="lbl" x="118" y="512">dense_bezout_s3_fp_ic (slope 1.51)</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.4" points="254.0,622.6 310.0,608.5 366.0,597.3 422.0,580.4 478.0,564.7 534.0,565.4"/>
+<circle cx="254.0" cy="622.6" r="3.2" fill="#ea580c"/>
+<circle cx="310.0" cy="608.5" r="3.2" fill="#ea580c"/>
+<circle cx="366.0" cy="597.3" r="3.2" fill="#ea580c"/>
+<circle cx="422.0" cy="580.4" r="3.2" fill="#ea580c"/>
+<circle cx="478.0" cy="564.7" r="3.2" fill="#ea580c"/>
+<circle cx="534.0" cy="565.4" r="3.2" fill="#ea580c"/>
+<line x1="96" y1="524" x2="112" y2="524" stroke="#ea580c" stroke-width="2.4"/>
+<text class="lbl" x="118" y="527">toric_bkk_s3_fp_ic (slope 1.16)</text>
+<polyline fill="none" stroke="#059669" stroke-width="2.4" points="106.5,633.8 149.2,642.1 214.7,643.4 240.3,634.0 286.6,627.2 342.6,634.5 358.1,629.2 401.6,613.2"/>
+<circle cx="106.5" cy="633.8" r="3.2" fill="#059669"/>
+<circle cx="149.2" cy="642.1" r="3.2" fill="#059669"/>
+<circle cx="214.7" cy="643.4" r="3.2" fill="#059669"/>
+<circle cx="240.3" cy="634.0" r="3.2" fill="#059669"/>
+<circle cx="286.6" cy="627.2" r="3.2" fill="#059669"/>
+<circle cx="342.6" cy="634.5" r="3.2" fill="#059669"/>
+<circle cx="358.1" cy="629.2" r="3.2" fill="#059669"/>
+<circle cx="401.6" cy="613.2" r="3.2" fill="#059669"/>
+<line x1="96" y1="539" x2="112" y2="539" stroke="#059669" stroke-width="2.4"/>
+<text class="lbl" x="118" y="542">toric_bkk_fp3_weil (slope 0.36 &lt; 0.5)</text>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2.4" points="254.0,720.0 310.0,719.4 366.0,702.9 422.0,706.4 478.0,681.0 534.0,693.7"/>
+<circle cx="254.0" cy="720.0" r="3.2" fill="#1d4ed8"/>
+<circle cx="310.0" cy="719.4" r="3.2" fill="#1d4ed8"/>
+<circle cx="366.0" cy="702.9" r="3.2" fill="#1d4ed8"/>
+<circle cx="422.0" cy="706.4" r="3.2" fill="#1d4ed8"/>
+<circle cx="478.0" cy="681.0" r="3.2" fill="#1d4ed8"/>
+<circle cx="534.0" cy="693.7" r="3.2" fill="#1d4ed8"/>
+<line x1="96" y1="554" x2="112" y2="554" stroke="#1d4ed8" stroke-width="2.4"/>
+<text class="lbl" x="118" y="557">cold_neg1_rho_w16 (slope 0.57)</text>
+<text class="lbl" x="40" y="780">At 18b: toric S3 IC cuts dense by 38.1x yet loses to &lt;-1&gt;-rho by 7,864.8x in Fp-muls [pcc:unverified]</text>
+<rect class="card" x="612" y="436" width="564" height="360"/>
+<text class="ptitle" x="628" y="460">D. Cold E(Fp) BKK Sharpness (9,600 Checks) &amp; Formal Obstruction</text>
+<text class="sub" x="628" y="476">20 cold curves (12..20b), |B|=12, MV=24 vs matched random sparse Newt(S3) null</text>
+<rect x="628" y="494" width="532" height="30" fill="#f8fafc" rx="4"/>
+<text class="lbl" x="636" y="512">Cold E(Fp) Alg-Closure BKK Sharpness</text>
+<text class="num" x="1152" y="512" text-anchor="end" fill="#0f172a">9582/9,600 (99.81%)</text>
+<rect x="628" y="528" width="532" height="30" fill="#ffffff" rx="4"/>
+<text class="lbl" x="636" y="546">Random Sparse Newt(S3) Null Sharpness</text>
+<text class="num" x="1152" y="546" text-anchor="end" fill="#475569">9576/9,600 (99.75%)</text>
+<rect x="628" y="562" width="532" height="30" fill="#f8fafc" rx="4"/>
+<text class="lbl" x="636" y="580">Cold Face Drops (Inf / Zero) &amp; >MV</text>
+<text class="num" x="1152" y="580" text-anchor="end" fill="#0d9488">7 inf, 11 zero, 0 >MV</text>
+<rect x="628" y="596" width="532" height="30" fill="#ffffff" rx="4"/>
+<text class="lbl" x="636" y="614">Interval Fp* Root Density (Cold vs Null)</text>
+<text class="num" x="1152" y="614" text-anchor="end" fill="#2563eb">0.4966 vs 0.5010 (Z=-2.06)</text>
+<rect x="628" y="630" width="532" height="30" fill="#f8fafc" rx="4"/>
+<text class="lbl" x="636" y="648">Fp3 Weil S3 3-Line / Fixed-Target MV3</text>
+<text class="num" x="1152" y="648" text-anchor="end" fill="#059669">28 / 24 vs 64 Bezout (O(1) across p=11..1009)</text>
+<rect x="628" y="664" width="532" height="30" fill="#ffffff" rx="4"/>
+<text class="lbl" x="636" y="682">Prime-Field S3/S4 MV Scaling Law</text>
+<text class="num" x="1152" y="682" text-anchor="end" fill="#ea580c">2|B| (2D), 2|B|^2 (S3), 4|B|^2 (S4) [all 3 j]</text>
+<rect x="628" y="698" width="532" height="30" fill="#f8fafc" rx="4"/>
+<text class="lbl" x="636" y="716">Prime-Field IC Barrier (Lean 4 Certified)</text>
+<text class="num" x="1152" y="716" text-anchor="end" fill="#dc2626">m=2: (cT)^3>=p^2 (p^{2/3}), m=3: (cT)^4>=p^3 (p^{3/4})</text>
+<rect x="628" y="732" width="532" height="30" fill="#ffffff" rx="4"/>
+<text class="lbl" x="636" y="750">Core Lean 4 v4.34.1 Formalization</text>
+<text class="num" x="1152" y="750" text-anchor="end" fill="#7c3aed">110 constructive theorems, 0 sorry, [propext, Quot.sound]</text>
+<text class="lbl" x="628" y="780">Verdict: Scoped negative on prime-field E(Fp) — O(1) toric savings preserve super-rho IC barriers [pcc:unverified]</text>
+</svg>
