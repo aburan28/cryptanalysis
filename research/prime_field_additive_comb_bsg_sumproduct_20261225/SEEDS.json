@@ -1,0 +1,43 @@
+{
+  "study_id": "PRIME-ADDITIVE-COMB-BSG-SUMPRODUCT-FACTORBASE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T06:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257602,
+  "streams": {
+    "corpus_curve_gen": 202612257611,
+    "panel1_pos_ctrl": 202612257612,
+    "panel1_bsg_noise": 202612257613,
+    "panel2_ap_stride": 202612257621,
+    "panel2_quad_shift": 202612257622,
+    "panel2_rand_null": 202612257623,
+    "panel2_fp_rand_null": 202612257624,
+    "panel3_target_k": 202612257631,
+    "panel3_rho_walk": 202612257632,
+    "panel3_ic_harvest": 202612257633,
+    "panel3_wiedemann": 202612257634
+  },
+  "bit_schedule": [12, 13, 14, 15, 16, 17, 18],
+  "panel1_params": {
+    "curves_per_bits": 2,
+    "total_curves": 14,
+    "bsg_noise_fraction": 0.25,
+    "bsg_popular_threshold_div": 3
+  },
+  "panel2_params": {
+    "curves_per_bits": 6,
+    "total_curves": 42,
+    "regimes": ["n_pow_1_3", "n_pow_0_38"],
+    "fb_families": ["fb_interval", "fb_ap", "fb_mult_subgroup", "fb_quad", "fb_rand"],
+    "rand_null_draws_per_curve": 8,
+    "bsg_popular_k_min": 4
+  },
+  "panel3_params": {
+    "curves_per_bits": 3,
+    "total_curves": 21,
+    "targets_per_curve": 1,
+    "rho_walk_width": 16,
+    "ic_core_excess_rows": 4,
+    "ic_fb_families": ["fb_interval", "fb_ap", "fb_mult_subgroup", "fb_quad", "fb_rand"]
+  }
+}
