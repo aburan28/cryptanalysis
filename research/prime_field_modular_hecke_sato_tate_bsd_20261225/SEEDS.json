@@ -1,0 +1,43 @@
+{
+  "study_id": "PRIME-MODULAR-FORM-HECKE-SATO-TATE-BSD-RANK-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T09:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258401,
+  "streams": {
+    "panel2_prime_harvest": 202612258411,
+    "panel2_rho_control": 202612258412,
+    "panel3_curve_harvest": 202612258421,
+    "panel3_cold_lifts": 202612258422,
+    "panel3_leakage_targets": 202612258423,
+    "panel4_rho_targets": 202612258431,
+    "panel4_rho_walks": 202612258432,
+    "panel4_s3_targets": 202612258433,
+    "panel4_s3_factor_base": 202612258434
+  },
+  "panel1_params": {
+    "modularity_p_max": 1000,
+    "hecke_n_max": 1000,
+    "sato_tate_p_max": 3000
+  },
+  "panel2_params": {
+    "height_sweep_k_max": 16,
+    "planted_prime_bits": [16, 20, 24],
+    "planted_37a1_k_min": 2,
+    "planted_37a1_k_max": 8
+  },
+  "panel3_and_4_subgroup_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    15, 16, 16, 16, 17, 17, 18, 18
+  ],
+  "panel3_params": {
+    "cold_lift_targets_per_curve": 100,
+    "leakage_targets_per_curve": 200,
+    "mi_bins": 8
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4,
+    "s3_targets_per_curve": 1
+  }
+}
