@@ -1,0 +1,52 @@
+{
+  "study_id": "PRIME-LWE-BKZ-KANNAN-EMBEDDING-HNP-VS-COLD-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259303,
+  "streams": {
+    "panel1_lwe_primes": 202612259311,
+    "panel1_lwe_instances": 202612259312,
+    "panel1_lwe_phase_sweep": 202612259313,
+    "panel2_ecdsa_curves": 202612259321,
+    "panel2_ecdsa_biased": 202612259322,
+    "panel2_ecdsa_unbiased": 202612259323,
+    "panel2_rho_reference": 202612259324,
+    "panel3_cold_curves_j0": 202612259331,
+    "panel3_cold_curves_j1728": 202612259332,
+    "panel3_cold_curves_generic": 202612259333,
+    "panel3a_residual_targets": 202612259334,
+    "panel3b_cold_lattice_targets": 202612259335,
+    "panel4_cold_rho_targets": 202612259341,
+    "panel4_cold_unbiased_hnp": 202612259342
+  },
+  "panel1_params": {
+    "bit_schedule": [12, 12, 12, 12, 14, 14, 14, 14, 16, 16, 16, 16, 18, 18, 18, 18, 20, 20, 20, 20, 22, 22, 22, 22],
+    "n": 4,
+    "m": 8,
+    "low_noise_exp": 0.20,
+    "phase_b_ratios": [0.10, 0.25, 0.40, 0.55, 0.70, 0.85, 1.00, 1.25, 1.60, 2.20]
+  },
+  "panel2_params": {
+    "bit_schedule": [14, 14, 14, 14, 16, 16, 16, 16, 16, 18, 18, 18, 18, 18, 20, 20, 20, 20, 20, 22, 22, 22, 22, 22],
+    "m_sigs": 6,
+    "bias_exp": 0.60,
+    "min_zero_msb_divisor": 16,
+    "rho_targets_per_curve": 2,
+    "rho_walk_width": 16
+  },
+  "panel3_params": {
+    "bit_schedule_j0": [12, 12, 14, 14, 16, 16, 18, 18],
+    "bit_schedule_j1728": [12, 12, 14, 14, 16, 16, 18, 18],
+    "bit_schedule_generic": [12, 12, 12, 14, 14, 14, 16, 16, 16, 18, 18, 18],
+    "m_coords": 6,
+    "targets_per_curve_3a": 1000,
+    "trials_per_curve_3b": 10,
+    "mi_bins": 16
+  },
+  "panel4_params": {
+    "cold_rho_targets_per_curve": 4,
+    "rho_walk_width": 16,
+    "cold_unbiased_hnp_trials_per_curve": 10
+  }
+}
