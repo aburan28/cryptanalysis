@@ -8,7 +8,7 @@
   `suite/src/cryptanalysis/sym_techniques/hash/semi_free_start.rs` (module
   docs, "Beyond 20 steps (WP9, round 3b)") `[pcc:unverified]`
 - **Next action owner:** unassigned
-- **Last updated:** 2026-11-29
+- **Last updated:** 2026-12-26
 
 ## Problem
 
@@ -79,3 +79,10 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
 
 - 2026-11-29: opened with the R3b results (25 steps reached; 27-step path
   derived, not constructed).
+- 2026-12-26: a frozen 12-trial local-path panel and a separately frozen
+  schedule-pinned `{4,12,13}` CNF run found no witness. The latter stopped
+  `Unknown` at 5,000,000 CaDiCaL conflicts (458.345 s), with no model. See
+  `research/sha2_sfs_local27_20261226/REPORT.md` and
+  `research/sha2_sfs_local27_20261226/SCHEDULE_PIN_REPORT.md`. This adds
+  bounded search evidence only; the 25-step lab baseline and open problem
+  are unchanged.
