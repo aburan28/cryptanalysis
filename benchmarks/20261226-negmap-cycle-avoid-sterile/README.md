@@ -1,44 +1,54 @@
-# Cycle-avoidance (sterile-only) — corrected redo of closed #3102
+# Cycle-avoidance: isolated bug cost vs detection scope (corrected #3102)
 
-Three arms of single-walk full-table Pollard rho on generic prime-order curves
-(`base` fold off, `neg` fold on, `avoid` fold on + sterile-collision escape),
-1024 instances per size over 16–22 bits, r=32, every recovered log verified
-`[recovered]·G == Q` with the group law. Unit `S = group operations / √N`.
+A controlled **five-arm** single-walk full-table Pollard rho study on generic
+prime-order curves, 1024 instances per size over 16–22 bits, every recovered
+log verified `[recovered]·G == Q` (all five arms). Unit `S = ops / √N`.
 
-## The fix vs #3102
+The arms separate the two changes that the first redo conflated (per a tier-2
+review):
 
-#3102's avoidance fired on any 2-/4-back canonical-point match, which also
-dodged **fruitful (solving)** collisions — 26 spurious fires that cost ops and
-faked a null. Here the trigger fires **only** when the candidate class is
-already in the table with the **same** `b`-coefficient (an imminent *sterile*
-collision); a different-`b` candidate is a solve and is always taken. The
-`negation_rho_ops_opt` unit test enforces the invariant this guarantees:
-`avoid_avoided > 0 ⟹ neg_restarts > 0` (both arms share the rng and walk
-identically until the first escape).
+| arm | avoidance rule |
+|:--|:--|
+| `base` | fold off |
+| `neg` | fold on, no avoidance |
+| `bounded_point` | #3102's buggy rule: escape any 2-/4-back point match (dodges fruitful solves) |
+| `bounded_sterile` | the fix at the **same** 2-/4-back scope: escape only a same-`b` (sterile) match |
+| `avoid` | full-table: escape any sterile collision — an **idealized oracle** |
 
-## Result
+`bounded_point` vs `bounded_sterile` is the pure bug cost (same detection
+scope, buggy vs fixed); `bounded_sterile` vs `avoid` is the detection-scope
+effect.
 
-- **Correctness:** 0 spurious fires; avoidance eliminates sterile restarts
-  entirely (`avoid_restarts = 0`, vs `neg` 55/95/201/431); all 12288 recovered
-  logs (3 arms × 4096) verify `[recovered]·G == Q`.
-- **Cost:** pooled paired `neg_ops/avoid_ops` geomean **1.0106 [1.0046,
-  1.0167]** (n=4096). The CI **excludes 1.0** — avoidance is a small but
-  statistically significant ~1% op-cost reduction. On the 650 instances where
-  the arms diverge, the geomean is **1.069** (~7% cheaper there).
+## Result (paired geomean, 95% bootstrap CI)
 
-This **reverses #3102's "no change"** (1.0046 [0.998, 1.011], CI included 1.0):
-that null was an artifact of the bug, whose spurious solve-dodging exactly
-cancelled the genuine restart saving.
+- **Invariant:** `bounded_point` has **26 spurious fires** (`avoided>0` while
+  `neg` never restarts — the dodged solves); `bounded_sterile` and `avoid`
+  have **0**. Recovery: 0 disagreements across all five arms.
+- **#3102 reproduced:** `neg/bounded_point = 1.0046 [0.9985, 1.0110]` — CI
+  includes 1.0, matching #3102's reported null exactly.
+- **The fix is significant:** `neg/bounded_sterile = 1.0102 [1.0043, 1.0161]`
+  — CI excludes 1.0. Fixing the sterility check *at #3102's own bounded scope*
+  moves the result from non-significant to a real ~1% op reduction.
+- **Pure bug cost:** `bounded_point/bounded_sterile = 1.0056 [1.0032, 1.0085]`
+  — the buggy point-only trigger is ~0.56% more expensive (the dodged solves).
+- **Detection scope adds essentially nothing:** `bounded_sterile/avoid =
+  1.0004 [0.9992, 1.0016]` — CI includes 1.0, even though the full table
+  drives restarts to 0 (`neg` 782 → `bounded_sterile` 48 → `avoid` 0).
 
-Consistent with #3099: restarts are not the dominant mechanism of the (small)
-√2 shortfall — the √2 is realised to ~98% with or without avoidance — but they
-do carry a real ~1% cost that sterile-only avoidance recovers.
+**Conclusion.** The ~1% recovery is attributable to the **correctness fix at a
+realistic bounded 2-/4-back scope**, *not* to the idealized full-table oracle
+(which is not realizable in a distinguished-point rho and contributes nothing
+measurable here). #3102's "no change" was the bug dragging a genuine ~1%
+effect below significance. This is consistent with #3099: fruitless-cycle
+restarts are a real but minor cost, not the dominant √2-shortfall mechanism.
 
-## Scope / provenance
+## Caveats
 
-Toy-tier 16–22-bit walk-kernel; group additions in the walk only (step-table
-build excluded; not wall time); generic random non-M31 curves; warm walk, not
-cold rho. Each `data/raw.jsonl` row carries `fp` (curve+target fingerprint; the
-run has distinct fp per instance), the three solvers' returned logs, and
-censored (`MAX_OPS`) cases if any (this run: 0). `render.py` needs `reportlab`
-only for `report.pdf`. `[pcc:unverified]`.
+- **Restart-cost dependence.** The saving is avoided restarts, each paying a
+  fresh `a·G + b·Q` (two scalar mults, `O(log N)`, charged). A cheaper restart
+  strategy would shrink the figure; it is specific to this harness.
+- Toy-tier 16–22-bit walk-kernel; group additions only (step-table build
+  excluded, not wall time); generic random non-M31 curves; warm walk, not cold
+  rho. Each row carries `fp` (curve+target fingerprint) and all five solvers'
+  returned logs. `render.py` needs `reportlab` only for `report.pdf`.
+  `[pcc:unverified]`.

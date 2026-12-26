@@ -32,7 +32,7 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261226T0020Z-negmap-cycle-avoid-sterile",
+  "latest_record": "20261226T0121Z-negmap-cycle-avoid-sterile",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 17,
@@ -23249,26 +23249,29 @@
     },
     {
       "better": "higher",
-      "first": 1.0689,
-      "latest": 1.0689,
+      "first": 1.0056,
+      "latest": 1.0056,
       "latest_derived": {
-        "value_over_reference": 1.0689
+        "value_over_reference": 1.0056
       },
-      "metric": "neg_over_avoid_divergent",
+      "metric": "bug_cost_bp_over_bs",
       "points": [
         {
-          "commit": "c278d49249d3",
+          "commit": "3dfa9f44d2f9",
           "date": "2026-12-26",
           "derived": {
-            "value_over_reference": 1.0689
+            "value_over_reference": 1.0056
           },
-          "n": 650,
-          "record": "20261226T0020Z-negmap-cycle-avoid-sterile",
+          "n": 4096,
+          "record": "20261226T0121Z-negmap-cycle-avoid-sterile",
           "reference": 1.0,
           "reference_kind": "baseline",
-          "spread": null,
-          "summary": "Sterile-only cycle-avoidance (corrected #3102): avoidance eliminates all sterile restarts (avoid_restarts=0) and is a small but significant op-cost reduction, pooled neg/avoid 1.0106 [1.0046,1.0167] (CI excludes 1.0), ~7% on divergent instances. 0 spurious fires (invariant avoid>0=>neg_restarts>0 holds); 12288 logs self-verified [recovered]G==Q. Reverses #3102's bug-induced null. Binary f094660e4c00d8a2bef8bf70e5a4656673be62bb910e32ed8bcc53de954a3925 rustc 1.97.0 (2d8144b78 2026-07-07). Toy tier, non-M31.",
-          "value": 1.0689
+          "spread": [
+            1.0032,
+            1.0085
+          ],
+          "summary": "Controlled 5-arm cycle-avoidance: the ~1% recovery is the correctness FIX at #3102's bounded 2/4-back scope (neg/bounded_sterile 1.0102 [1.0043,1.0161], CI excludes 1.0), NOT the idealized full-table oracle (scope bs/avoid 1.0004 [0.9992,1.0016], CI includes 1.0). neg/bounded_point 1.0046 reproduces #3102's null; pure bug cost bp/bs 1.0056. Invariant: 26 spurious fires in buggy arm, 0 in fixed; 20480 logs self-verify [recovered]G==Q. Saving is avoided restarts (each an O(logN) fresh mult). Binary 87e87f0ebb378a05a9931e554fc1ef2032b18d882b89acb14b300f3bece5145e rustc 1.97.0 (2d8144b78 2026-07-07). Toy tier.",
+          "value": 1.0056
         }
       ],
       "problem": "kernel:negmap_cycle_avoid",
@@ -23276,29 +23279,29 @@
     },
     {
       "better": "higher",
-      "first": 1.0106,
-      "latest": 1.0106,
+      "first": 1.0102,
+      "latest": 1.0102,
       "latest_derived": {
-        "value_over_reference": 1.0106
+        "value_over_reference": 1.0102
       },
-      "metric": "neg_over_avoid_pooled",
+      "metric": "neg_over_bounded_sterile",
       "points": [
         {
-          "commit": "c278d49249d3",
+          "commit": "3dfa9f44d2f9",
           "date": "2026-12-26",
           "derived": {
-            "value_over_reference": 1.0106
+            "value_over_reference": 1.0102
           },
           "n": 4096,
-          "record": "20261226T0020Z-negmap-cycle-avoid-sterile",
+          "record": "20261226T0121Z-negmap-cycle-avoid-sterile",
           "reference": 1.0,
           "reference_kind": "baseline",
           "spread": [
-            1.0046,
-            1.0167
+            1.0043,
+            1.0161
           ],
-          "summary": "Sterile-only cycle-avoidance (corrected #3102): avoidance eliminates all sterile restarts (avoid_restarts=0) and is a small but significant op-cost reduction, pooled neg/avoid 1.0106 [1.0046,1.0167] (CI excludes 1.0), ~7% on divergent instances. 0 spurious fires (invariant avoid>0=>neg_restarts>0 holds); 12288 logs self-verified [recovered]G==Q. Reverses #3102's bug-induced null. Binary f094660e4c00d8a2bef8bf70e5a4656673be62bb910e32ed8bcc53de954a3925 rustc 1.97.0 (2d8144b78 2026-07-07). Toy tier, non-M31.",
-          "value": 1.0106
+          "summary": "Controlled 5-arm cycle-avoidance: the ~1% recovery is the correctness FIX at #3102's bounded 2/4-back scope (neg/bounded_sterile 1.0102 [1.0043,1.0161], CI excludes 1.0), NOT the idealized full-table oracle (scope bs/avoid 1.0004 [0.9992,1.0016], CI includes 1.0). neg/bounded_point 1.0046 reproduces #3102's null; pure bug cost bp/bs 1.0056. Invariant: 26 spurious fires in buggy arm, 0 in fixed; 20480 logs self-verify [recovered]G==Q. Saving is avoided restarts (each an O(logN) fresh mult). Binary 87e87f0ebb378a05a9931e554fc1ef2032b18d882b89acb14b300f3bece5145e rustc 1.97.0 (2d8144b78 2026-07-07). Toy tier.",
+          "value": 1.0102
         }
       ],
       "problem": "kernel:negmap_cycle_avoid",
@@ -23376,6 +23379,36 @@
       ],
       "problem": "kernel:negmap_cycle_avoid",
       "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 1.0004,
+      "latest": 1.0004,
+      "latest_derived": {
+        "value_over_reference": 1.0004
+      },
+      "metric": "scope_bs_over_avoid",
+      "points": [
+        {
+          "commit": "3dfa9f44d2f9",
+          "date": "2026-12-26",
+          "derived": {
+            "value_over_reference": 1.0004
+          },
+          "n": 4096,
+          "record": "20261226T0121Z-negmap-cycle-avoid-sterile",
+          "reference": 1.0,
+          "reference_kind": "baseline",
+          "spread": [
+            0.9992,
+            1.0016
+          ],
+          "summary": "Controlled 5-arm cycle-avoidance: the ~1% recovery is the correctness FIX at #3102's bounded 2/4-back scope (neg/bounded_sterile 1.0102 [1.0043,1.0161], CI excludes 1.0), NOT the idealized full-table oracle (scope bs/avoid 1.0004 [0.9992,1.0016], CI includes 1.0). neg/bounded_point 1.0046 reproduces #3102's null; pure bug cost bp/bs 1.0056. Invariant: 26 spurious fires in buggy arm, 0 in fixed; 20480 logs self-verify [recovered]G==Q. Saving is avoided restarts (each an O(logN) fresh mult). Binary 87e87f0ebb378a05a9931e554fc1ef2032b18d882b89acb14b300f3bece5145e rustc 1.97.0 (2d8144b78 2026-07-07). Toy tier.",
+          "value": 1.0004
+        }
+      ],
+      "problem": "kernel:negmap_cycle_avoid",
+      "unit": "ratio"
     },
     {
       "better": "higher",

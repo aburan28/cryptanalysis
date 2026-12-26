@@ -1,10 +1,13 @@
 //! **Does sterile-collision avoidance recover the negation-map restart penalty?**
 //!
-//! Three arms of single-walk full-table Pollard rho on generic prime-order
-//! curves: `base` (fold off), `neg` (fold on), `avoid` (fold on + the
-//! sterile-collision escape of [`negation_rho_ops_opt`] — it re-steps only
-//! when the candidate class would close a same-`b` fruitless cycle, never
-//! dodging a fruitful solving collision). On #3099 the `neg` arm
+//! Five arms of single-walk full-table Pollard rho on generic prime-order
+//! curves, so the two changes #3102/#3533 conflated can be separated:
+//! `base` (fold off), `neg` (fold on, no avoidance), `bounded_point`
+//! (#3102's buggy 2-/4-back point match — dodges solves), `bounded_sterile`
+//! (the fix at the same 2-/4-back scope — isolates the bug), and `avoid`
+//! (full-table sterile, an idealized unbounded oracle). `bounded_point` vs
+//! `bounded_sterile` is the pure bug cost; `bounded_sterile` vs `avoid` is the
+//! detection-scope effect. On #3099 the `neg` arm
 //! realises ~98% of √2 and its restarts grow with size but do not track the
 //! speedup; this asks whether escaping those fruitless cycles (at the honest
 //! cost of the extra look-ahead additions, which ARE counted) reduces restarts
@@ -23,7 +26,7 @@
 use std::io::Write;
 
 use cryptanalysis_suite::cryptanalysis::residual_walk::{
-    generate_instance, mix64, negation_rho_ops_opt, Instance,
+    generate_instance, mix64, negation_rho_ops_mode, AvoidMode, Instance,
 };
 
 fn fingerprint(inst: &Instance) -> u64 {
@@ -77,7 +80,9 @@ fn verify_raw(path: &str) {
         if let Some(fp) = json_u64(line, "fp") {
             assert_eq!(fp, fingerprint(&inst), "fp mismatch bits={bits} seed={seed}");
         }
-        for key in ["base_recovered", "neg_recovered", "avoid_recovered"] {
+        for key in [
+            "base_recovered", "neg_recovered", "bp_recovered", "bs_recovered", "avoid_recovered",
+        ] {
             if let Some(d) = json_u64(line, key) {
                 assert!(
                     inst.curve.mul(&inst.curve.g, d) == inst.q,
@@ -131,10 +136,16 @@ fn main() {
         for seed in 0..n_inst {
             let inst = generate_instance(bits, 1_000 + seed);
             let sqrt_n = (inst.curve.n as f64).sqrt();
-            let base = negation_rho_ops_opt(&inst, R, seed, false, false, MAX_OPS);
-            let neg = negation_rho_ops_opt(&inst, R, seed, true, false, MAX_OPS);
-            let avoid = negation_rho_ops_opt(&inst, R, seed, true, true, MAX_OPS);
-            let (Some(base), Some(neg), Some(avoid)) = (base, neg, avoid) else {
+            // Five arms. The two bounded arms isolate the #3102 bug (buggy vs
+            // fixed, same 2-/4-back detection scope); the full-table arm adds
+            // unbounded (idealized) detection. `avoid` = the fixed full-table arm.
+            let base = negation_rho_ops_mode(&inst, R, seed, false, AvoidMode::None, MAX_OPS);
+            let neg = negation_rho_ops_mode(&inst, R, seed, true, AvoidMode::None, MAX_OPS);
+            let bp = negation_rho_ops_mode(&inst, R, seed, true, AvoidMode::BoundedPoint, MAX_OPS);
+            let bs = negation_rho_ops_mode(&inst, R, seed, true, AvoidMode::BoundedSterile, MAX_OPS);
+            let avoid = negation_rho_ops_mode(&inst, R, seed, true, AvoidMode::FullTableSterile, MAX_OPS);
+            let (Some(base), Some(neg), Some(bp), Some(bs), Some(avoid)) = (base, neg, bp, bs, avoid)
+            else {
                 censored_total += 1;
                 if let Some(w) = raw.as_mut() {
                     writeln!(
@@ -147,9 +158,11 @@ fn main() {
                 }
                 continue;
             };
-            // Independent group-law verification: [recovered]·G == Q (not just
-            // == inst.d), so each raw row is a self-contained solve certificate.
-            for (name, r) in [("base", &base), ("neg", &neg), ("avoid", &avoid)] {
+            // Independent group-law verification for every arm: [recovered]·G == Q.
+            for (name, r) in [
+                ("base", &base), ("neg", &neg), ("bounded_point", &bp),
+                ("bounded_sterile", &bs), ("avoid", &avoid),
+            ] {
                 if inst.curve.mul(&inst.curve.g, r.recovered) != inst.q {
                     eprintln!("WRONG LOG {name} bits={bits} seed={seed} — aborting");
                     std::process::exit(1);
@@ -158,10 +171,16 @@ fn main() {
             if let Some(w) = raw.as_mut() {
                 writeln!(
                     w,
-                    "{{\"bits\":{bits},\"seed\":{seed},\"n\":{},\"fp\":{},\"base_ops\":{},\"neg_ops\":{},\"avoid_ops\":{},\"neg_restarts\":{},\"avoid_restarts\":{},\"avoid_avoided\":{},\"base_recovered\":{},\"neg_recovered\":{},\"avoid_recovered\":{}}}",
-                    inst.curve.n, fingerprint(&inst), base.group_ops, neg.group_ops,
-                    avoid.group_ops, neg.restarts, avoid.restarts, avoid.avoided,
-                    base.recovered, neg.recovered, avoid.recovered
+                    "{{\"bits\":{bits},\"seed\":{seed},\"n\":{},\"fp\":{},\
+                     \"base_ops\":{},\"neg_ops\":{},\"bp_ops\":{},\"bs_ops\":{},\"avoid_ops\":{},\
+                     \"neg_restarts\":{},\"bp_restarts\":{},\"bs_restarts\":{},\"avoid_restarts\":{},\
+                     \"bp_avoided\":{},\"bs_avoided\":{},\"avoid_avoided\":{},\
+                     \"base_recovered\":{},\"neg_recovered\":{},\"bp_recovered\":{},\"bs_recovered\":{},\"avoid_recovered\":{}}}",
+                    inst.curve.n, fingerprint(&inst),
+                    base.group_ops, neg.group_ops, bp.group_ops, bs.group_ops, avoid.group_ops,
+                    neg.restarts, bp.restarts, bs.restarts, avoid.restarts,
+                    bp.avoided, bs.avoided, avoid.avoided,
+                    base.recovered, neg.recovered, bp.recovered, bs.recovered, avoid.recovered
                 )
                 .expect("write raw");
             }

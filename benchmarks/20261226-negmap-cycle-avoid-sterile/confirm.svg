@@ -1,31 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="328" font-family="sans-serif">
-<rect width="760" height="328" fill="#ffffff"/>
-<text x="20" y="26" font-size="15" font-weight="bold">Sterile-only cycle-avoidance: neg_ops / avoid_ops (bars = 95% CI)</text>
-<text x="20" y="46" font-size="12" fill="#555">pooled 1.0106 [1.0046, 1.0167]; CI excludes 1.0 → avoidance is cheaper; avoid_restarts=0, spurious fires=0</text>
-<line x1="220.0" y1="64" x2="220.0" y2="308" stroke="#c03030" stroke-width="2"/>
-<text x="224.0" y="78" font-size="11" fill="#c03030">1.0 (no change)</text>
-<text x="20" y="100" font-size="12">16-bit</text>
-<line x1="233.8" y1="96" x2="271.3" y2="96" stroke="#2f9e44" stroke-width="3"/>
-<line x1="233.8" y1="91" x2="233.8" y2="101" stroke="#2f9e44" stroke-width="2"/>
-<line x1="271.3" y1="91" x2="271.3" y2="101" stroke="#2f9e44" stroke-width="2"/>
-<circle cx="251.8" cy="96" r="4" fill="#1b6b2e"/>
-<text x="279.3" y="100" font-size="11" fill="#333">1.0106</text>
-<text x="20" y="152" font-size="12">18-bit</text>
-<line x1="209.0" y1="148" x2="260.0" y2="148" stroke="#2f9e44" stroke-width="3"/>
-<line x1="209.0" y1="143" x2="209.0" y2="153" stroke="#2f9e44" stroke-width="2"/>
-<line x1="260.0" y1="143" x2="260.0" y2="153" stroke="#2f9e44" stroke-width="2"/>
-<circle cx="234.5" cy="148" r="4" fill="#1b6b2e"/>
-<text x="268.0" y="152" font-size="11" fill="#333">1.0048</text>
-<text x="20" y="204" font-size="12">20-bit</text>
-<line x1="241.5" y1="200" x2="315.0" y2="200" stroke="#2f9e44" stroke-width="3"/>
-<line x1="241.5" y1="195" x2="241.5" y2="205" stroke="#2f9e44" stroke-width="2"/>
-<line x1="315.0" y1="195" x2="315.0" y2="205" stroke="#2f9e44" stroke-width="2"/>
-<circle cx="278.9" cy="200" r="4" fill="#1b6b2e"/>
-<text x="323.0" y="204" font-size="11" fill="#333">1.0196</text>
-<text x="20" y="256" font-size="12">22-bit</text>
-<line x1="190.9" y1="252" x2="295.0" y2="252" stroke="#2f9e44" stroke-width="3"/>
-<line x1="190.9" y1="247" x2="190.9" y2="257" stroke="#2f9e44" stroke-width="2"/>
-<line x1="295.0" y1="247" x2="295.0" y2="257" stroke="#2f9e44" stroke-width="2"/>
-<circle cx="242.7" cy="252" r="4" fill="#1b6b2e"/>
-<text x="303.0" y="256" font-size="11" fill="#333">1.0076</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" font-family="sans-serif">
+<rect width="760" height="320" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="bold">Cycle-avoidance, isolated effects (geomean ratios, 95% CI)</text>
+<text x="20" y="45" font-size="12" fill="#555">bug: bounded_point has 26 spurious fires, bounded_sterile 0; restarts neg=782 bp=48 bs=48 full=0</text>
+<line x1="350.0" y1="60" x2="350.0" y2="304" stroke="#c03030" stroke-width="2"/>
+<text x="354.0" y="72" font-size="10" fill="#c03030">1.0</text>
+<text x="20" y="90" font-size="11">bug_cost (bp/bs)</text>
+<line x1="388.6" y1="86" x2="452.0" y2="86" stroke="#2f6fe0" stroke-width="3"/>
+<line x1="388.6" y1="81" x2="388.6" y2="91" stroke="#2f6fe0" stroke-width="2"/>
+<line x1="452.0" y1="81" x2="452.0" y2="91" stroke="#2f6fe0" stroke-width="2"/>
+<circle cx="416.9" cy="86" r="4" fill="#15408a"/>
+<text x="460.0" y="90" font-size="10" fill="#333">1.0056 (excludes 1.0)</text>
+<text x="20" y="136" font-size="11">scope (bs/avoid)</text>
+<line x1="340.3" y1="132" x2="369.4" y2="132" stroke="#2f6fe0" stroke-width="3"/>
+<line x1="340.3" y1="127" x2="340.3" y2="137" stroke="#2f6fe0" stroke-width="2"/>
+<line x1="369.4" y1="127" x2="369.4" y2="137" stroke="#2f6fe0" stroke-width="2"/>
+<circle cx="354.9" cy="132" r="4" fill="#15408a"/>
+<text x="377.4" y="136" font-size="10" fill="#333">1.0004 (n.s.)</text>
+<text x="20" y="182" font-size="11">neg/bounded_point</text>
+<line x1="331.6" y1="178" x2="482.2" y2="178" stroke="#2f6fe0" stroke-width="3"/>
+<line x1="331.6" y1="173" x2="331.6" y2="183" stroke="#2f6fe0" stroke-width="2"/>
+<line x1="482.2" y1="173" x2="482.2" y2="183" stroke="#2f6fe0" stroke-width="2"/>
+<circle cx="405.3" cy="178" r="4" fill="#15408a"/>
+<text x="490.2" y="182" font-size="10" fill="#333">1.0046 (n.s.)</text>
+<text x="20" y="228" font-size="11">neg/bounded_sterile</text>
+<line x1="401.9" y1="224" x2="543.1" y2="224" stroke="#2f6fe0" stroke-width="3"/>
+<line x1="401.9" y1="219" x2="401.9" y2="229" stroke="#2f6fe0" stroke-width="2"/>
+<line x1="543.1" y1="219" x2="543.1" y2="229" stroke="#2f6fe0" stroke-width="2"/>
+<circle cx="472.6" cy="224" r="4" fill="#15408a"/>
+<text x="551.1" y="228" font-size="10" fill="#333">1.0102 (excludes 1.0)</text>
+<text x="20" y="274" font-size="11">neg/avoid(full)</text>
+<line x1="407.1" y1="270" x2="547.8" y2="270" stroke="#2f6fe0" stroke-width="3"/>
+<line x1="407.1" y1="265" x2="407.1" y2="275" stroke="#2f6fe0" stroke-width="2"/>
+<line x1="547.8" y1="265" x2="547.8" y2="275" stroke="#2f6fe0" stroke-width="2"/>
+<circle cx="477.6" cy="270" r="4" fill="#15408a"/>
+<text x="555.8" y="274" font-size="10" fill="#333">1.0106 (excludes 1.0)</text>
 </svg>
