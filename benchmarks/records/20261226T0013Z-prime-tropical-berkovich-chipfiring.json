@@ -1,0 +1,168 @@
+{
+  "branch": "research/prime-tropical-berkovich-chipfiring-20261225",
+  "closed_utc": "2026-12-26T00:16:36+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_tropical_berkovich_chipfiring_20261225/native/target/release/prime_tropical_berkovich",
+        "--seeds",
+        "research/prime_field_tropical_berkovich_chipfiring_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-tropical-berkovich-chipfiring/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T00:13:46+00:00",
+      "wall_s": 5.742
+    }
+  ],
+  "commit": "14256f403744c729dd65e4bdebfd1deff526263d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T00:13:46+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-tropical-berkovich-chipfiring"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0013Z-prime-tropical-berkovich-chipfiring",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "jac_g_dlp_verified",
+      "note": "70/70 exact Baker-Norine Jac(G) DLP recoveries (max |Jac|=47.28b, ord=42.28b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 70.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "jac_g_peak_wall_speedup",
+      "note": "Peak O(|V|^3) Bareiss-Jordan+CRT wall speedup vs Pollard rho on BananaChain(10,3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 18914.36
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "tate_hom_verified",
+      "note": "6,000/6,000 Tate curve trop(P+Q)=trop(P)+trop(Q) mod n homomorphisms (n in {5,7,11,13})",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 6000.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "good_red_collapse_curves",
+      "note": "24/24 smooth good-reduction E(F_p) curves with trivial |Jac({v_0})|=1",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "fb_graph_h1_exact",
+      "note": "288/288 synthetic factor-base graphs with exact rank(H_1)=R-|V|+c and 0 new relations",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 288.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "fb_graph_mean_abs_z",
+      "note": "Mean |Z| of Fiedler/Potential/Dhar MI vs unknown k across 288 factor-base graphs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8958
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "s3_trop_max_abs_z",
+      "note": "Max |Z| across 24,000 genuine vs 24,000 random E(F_p) S_3 triples (ell in {2,3,5,7} + Arch)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.4166
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "s4_trop_max_abs_z",
+      "note": "Max |Z| across 4,800 genuine vs 4,800 random E(F_p) S_4 quadruples (ell in {2,3,5,7} + Arch)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.6142
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 5.742
+    }
+  ],
+  "problem": "ecdlp:prime-tropical-berkovich-chipfiring",
+  "raw": [
+    {
+      "bytes": 104704,
+      "path": "benchmarks/20261225-prime-tropical-berkovich-chipfiring/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/55/557ea11454037854738741957984d2e93ef406fad08894e8501a0fc2efdea8b6",
+      "sha256": "557ea11454037854738741957984d2e93ef406fad08894e8501a0fc2efdea8b6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_tropical_berkovich_chipfiring_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_tropical_berkovich_chipfiring_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-tropical-berkovich-chipfiring",
+  "status": "measured",
+  "summary": "Wave 58A tropical/Berkovich/chip-firing audit: 70/70 Jac(G) DLP (47.28b, 18,914x wall speedup) & 6,000/6,000 Tate homomorphisms positive controls vs 24/24 good-red E(F_p) collapse, 288/288 exact H_1 with 0 new rels & |Z|=0.896, E(Q) 100% Kapranov vs E(F_p) S_3/S_4 mod-p null (max|Z|=1.614), + 78 Lean 4 theorems",
+  "validation": null
+}
