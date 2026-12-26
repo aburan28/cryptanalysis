@@ -1,0 +1,217 @@
+schema: crypto.experiment/v1
+id: EXP-PHEN-001
+version: 1
+title: Hensel-Newton p-adic lifting, E(Z/q^m Z) ring break, upward splitting, and auxiliary-prime Semaev S_3 wall on E(F_p)
+status: draft
+owner: antigravity-wave106b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - hensel-lifting
+  - newton-raphson
+  - p-adic
+  - formal-group
+  - semaev
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/PROTOCOL.md
+  results: research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Measure and formally prove why quadratic Hensel-Newton lifting shatters
+    prime-power ring ECDLP on E(Z/q^m Z) in O(m log q) yet yields zero sub-rho
+    advantage on prime-field E(F_p) (m=1 non-factorability, upward-Hensel
+    coprime formal-group kernel orthogonality, and auxiliary-prime q-reduction
+    Semaev S_3 CRT independence) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact quadratic Hensel-Newton lifting achieve 24/24 valuation
+        doubling to mod q^16 (q in [11, 97]) and solve 24/24 E(Z/q^m Z) ring
+        ECDLP instances (11..23b) in O(m log q) with OLS slope << 0.50, beating
+        matched E(Z/q^m Z) Pollard rho by > 10x..100x at 22..23b
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 prime-order E(F_p) curves (10..14b, 1,600 points), does 2-step
+        upward Hensel lifting to E(Z/p^3 Z) verify 1,600/1,600 mod p^3 curve
+        equations and 1,600/1,600 exact direct-product splitting
+        E(Z/p^3 Z) ~= E(F_p) x Z/p^2 Z [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 28,000 targets), do
+        28/28 primes have 0 non-trivial factors and gcd(N, p^k)=1 (k=1,2,3),
+        leaving upward-Hensel E_1(Z/p^2 Z) formal-group coordinates completely
+        independent of k (0/28 leaking curves, mean AUC ~ 0.50, MI_bc ~ 0.000
+        bits, max |Z| < 3.5, 0/28 cold solves) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 28 cold E(F_p) curves (12..18b, 28,000 S_3 == 0 mod q trials for
+        q in {5, 7, 11, 13}), does auxiliary-prime Semaev prefiltering hit
+        S_3 == 0 mod p only at pure random chance ~ 1/p (obs/exp ~ 1.0, 0/28
+        boosted curves, 0/28 cold solves) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Does W=16 negation Pollard rho verify 112/112 cold solves (OLS ~ 0.50)
+        while >= 150 public constructive Core Lean 4 v4.34.1 theorems (0 sorry,
+        standard axioms only) formally prove quadratic Hensel lifting, prime
+        non-factorability, Hom(Z/NZ, Z/p^k Z) = {0}, and secp256k1
+        certification [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        24/24 quadratic Hensel valuation doubling to q^16 and 24/24 E(Z/q^m Z)
+        exact ring-ECDLP solves with OLS slope < 0.25 and > 20x speedup over
+        matched ring Pollard rho at 22..23b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        1,600/1,600 upward Hensel lifts to E(Z/p^3 Z) verify exact mod p^3
+        curve equation, exact order-N Teichmuller lift [p^2]P_lift, exact
+        E_1(Z/p^3 Z) kernel projection [N]P_lift, and exact idempotent split
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        28/28 cold primes have 0 non-trivial factors and gcd(N, p^k)=1;
+        upward-Hensel kernel projection yields 0/28 leaking curves, mean AUC in
+        [0.485, 0.515], mean MI_bc <= 0.015 bits, max |Z| < 3.5, and 0/28 cold
+        solves [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        28,000/28,000 auxiliary-q S_3 trials satisfy mod q congruence, 112/112
+        satisfy gcd(p, q)=1, mod p hits match random 1/p expectation (obs/exp
+        in [0.0, 3.0], 0/28 boosted curves), and 0/28 cold solves
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        W=16 negation Pollard rho verifies 112/112 cold solves (OLS in
+        [0.42, 0.58], S_rho in [0.8, 2.2]) in < 3 s native wall time; Core Lean
+        4 v4.34.1 builds in < 15 s with >= 150 public theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hensel-newton-padic-lifting-ec-20261225
+paths:
+  root: research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225
+  out: research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Hensel-Newton engine and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization (>= 150 theorems)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/native/target/release/prime_hensel_newton_ec_wall
+      - --seeds
+      - research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-hensel-newton-padic-lifting-ec-wall/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-hensel-newton-padic-lifting-ec-wall/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        24/24 quadratic Hensel lifts, 24/24 O(m log q) E(Z/q^m Z) ring-ECDLP
+        breaks (OLS << 0.50, > 10x..100x faster than matched ring rho at
+        22..23b), and 1,600/1,600 E(Z/p^3 Z) upward direct-product splits hold
+        [pcc:unverified].
+      verdict: >-
+        Positive controls calibrated: Hensel-Newton lifting shatters
+        prime-power local-ring ECDLP and constructs exact upward Teichmuller /
+        formal-group decompositions [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4, Q5]
+      when: >-
+        28/28 cold prime curves have 0 non-trivial factors and gcd(N, p^k)=1,
+        upward-Hensel kernel projection leaks 0/28 curves (AUC ~ 0.50, MI_bc ~
+        0.000), auxiliary-q S_3 prefiltering gives 0/28 boost (obs/exp ~ 1.0),
+        and W=16 negation Pollard rho verifies 112/112 solves (OLS ~ 0.50)
+        [pcc:unverified].
+      verdict: >-
+        Prime-field E(F_p) Hensel-Newton p-adic lifting & auxiliary-prime
+        Semaev orthogonality wall confirmed empirically with zero sub-rho
+        advantage [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Core Lean 4 v4.34.1 builds cleanly in < 15 s with >= 150 public
+        theorems, 0 sorry, standard axioms [propext, Quot.sound] only
+        [pcc:unverified].
+      verdict: >-
+        Constructive quadratic Hensel lifting, prime non-factorability,
+        inductive Hom(Z/NZ, Z/p^k Z) = {0}, and secp256k1 barrier formally
+        certified in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any quadratic Hensel lifting valuation failure (< 24/24) or ring-ECDLP verification failure (< 24/24).
+    - Any upward E(Z/p^3 Z) curve-equation or direct-product projection failure (< 1,600/1,600).
+    - Any Pollard rho solve failing [k_rec]G == Q (< 112/112).
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/REPORT.md
+    - research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/REPORT.svg
+    - research/prime_field_hensel_newton_padic_lifting_ec_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-hensel-newton-padic-lifting-ec-wall
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask

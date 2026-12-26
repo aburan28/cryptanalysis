@@ -1,0 +1,58 @@
+{
+  "study_id": "PRIME-HENSEL-NEWTON-P-ADIC-MULTIVARIATE-LIFTING-SEMAEV-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T21:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612251062,
+  "streams": {
+    "panel1a_hensel_poly": 20261225106201,
+    "panel1b_ring_curve_gen": 20261225106202,
+    "panel1b_ring_targets": 20261225106203,
+    "panel1b_ring_rho_walks": 20261225106204,
+    "panel2_upward_curve_gen": 20261225106211,
+    "panel2_upward_points": 20261225106212,
+    "panel3_cold_curve_gen": 20261225106221,
+    "panel3a_cold_targets": 20261225106222,
+    "panel3b_semaev_aux_q": 20261225106223,
+    "panel3b_semaev_null": 20261225106224,
+    "panel4_rho_targets": 20261225106231,
+    "panel4_rho_walks": 20261225106232
+  },
+  "panel1a_quadratic_hensel": {
+    "primes": [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 53, 97],
+    "polynomials_per_prime": 2,
+    "newton_steps": 4,
+    "max_modulus_power": 16
+  },
+  "panel1b_ring_ecdlp": {
+    "instances": [
+      [11, 3, 0], [11, 4, 0], [11, 5, 0], [11, 5, 1],
+      [13, 3, 0], [13, 4, 0], [13, 5, 0], [13, 5, 1],
+      [17, 3, 0], [17, 4, 0], [17, 5, 0], [17, 5, 1],
+      [19, 3, 0], [19, 4, 0], [19, 5, 0], [19, 5, 1],
+      [23, 3, 0], [23, 4, 0], [23, 4, 1], [23, 5, 0], [23, 5, 1],
+      [29, 3, 0], [29, 4, 0], [29, 4, 1]
+    ],
+    "ring_rho_walk_width": 16
+  },
+  "panel2_upward_lifting": {
+    "bit_counts": [
+      [10, 4],
+      [11, 3],
+      [12, 3],
+      [13, 3],
+      [14, 3]
+    ],
+    "points_per_curve": 100,
+    "lift_exponent": 3
+  },
+  "panel3_and_4_cold_fp": {
+    "bit_lengths": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bit": 4,
+    "panel3a_targets_per_curve": 1000,
+    "panel3b_aux_primes": [5, 7, 11, 13],
+    "panel3b_trials_per_prime_per_curve": 250,
+    "panel4_rho_targets_per_curve": 4,
+    "panel4_rho_walk_width": 16
+  }
+}
