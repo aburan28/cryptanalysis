@@ -196,26 +196,27 @@ pub struct Calibration {
     pub pinned_units: Vec<String>,
 }
 
-/// The unit's conversion ratios, pinned in the repository.
-///
-/// Through Round 3 every factor above was measured on the host at the
-/// start of each run, and the *ratios* to `ns_per_add` then drifted by a
-/// median of `1.08` and up to `3.70` between runs on one machine.  That
-/// repriced rows which had done identical native work by up to eight per
-/// cent and put a floor under every cross-run comparison: 111 of 166
-/// rows in the Round-3 comparison moved without an operation changing.
-///
-/// `AGENTS.md` §6 says operation counts are the metric "because they
-/// survive hardware".  A conversion re-measured per run does not, so the
-/// ratios now come from `docs/ic/calibration.json`, compiled in here.
-/// The measured factors are still taken and still reported — they are
-/// the wall-clock practicality note, and they say whether the host has
-/// changed — but they no longer price anything.
-///
-/// Increment 63: the table is generated into `OUT_DIR` by the build
-/// script as a compile-time const lookup; the runtime pays a linear scan
-/// instead of the one parse per process the embedded document cost
-/// (~200K instructions, ~6% of the degree-13 run).
+// The unit's conversion ratios, pinned in the repository.  Through
+// Round 3 every factor above was measured on the host at the start of
+// each run, and the *ratios* to `ns_per_add` then drifted by a median of
+// `1.08` and up to `3.70` between runs on one machine.  That repriced
+// rows which had done identical native work by up to eight per cent and
+// put a floor under every cross-run comparison: 111 of 166 rows in the
+// Round-3 comparison moved without an operation changing.
+//
+// `AGENTS.md` §6 says operation counts are the metric "because they
+// survive hardware".  A conversion re-measured per run does not, so the
+// ratios now come from `docs/ic/calibration.json`, compiled in here.
+// The measured factors are still taken and still reported — they are
+// the wall-clock practicality note, and they say whether the host has
+// changed — but they no longer price anything.
+//
+// Increment 63: the table is generated into `OUT_DIR` by the build
+// script as a compile-time const lookup; the runtime pays a linear scan
+// instead of the one parse per process the embedded document cost
+// (~200K instructions, ~6% of the degree-13 run).  This is a plain
+// comment block because rustdoc does not document macro invocations —
+// a `///` block here drew `unused_doc_comments`.
 include!(concat!(env!("OUT_DIR"), "/pinned_ratios.rs"));
 
 /// Ratios for one instance, and which units had none.
@@ -8276,7 +8277,14 @@ fn calibrate_binary(inst: &BinaryInstance, regime: &str, calib: &mut Calibration
     // so all eight are visited; 64 distinct points bought no measurable
     // rate stability (both sets are L1-resident) and cost 56 extra
     // scalar multiplications per run.
-    let pts: Vec<FastPoint> = (0..8)
+    // Increment 66: four points — the same reasoning one step further:
+    // 7 is coprime with 4, the window still visits every point, the set
+    // stays L1-resident, and the four fewer ladder multiplications are
+    // 49K instructions on the degree-23 run and 29K on the degree-13
+    // run.  The seeding costs sit in this ledger alone, never the run's
+    // (increment 62 made that s-neutral), so nothing downstream can
+    // observe the difference.
+    let pts: Vec<FastPoint> = (0..4)
         .map(|_| g.mul(&mut ops, inst.generator, rng.gen_range(1..inst.r)))
         .collect();
     // Increment 58: a unit the repository's pinned-ratios table already
