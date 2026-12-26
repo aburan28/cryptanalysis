@@ -1,0 +1,89 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3741 >>
+stream
+BT
+/F2 13 Tf
+1 0 0 1 38 755.0 Tm (Wave 98A: Gross-Zagier Singular Moduli, Eichler-Deuring Mass & E\(F_p\) Wall [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 735.0 Tm (Study: PRIME-GROSS-ZAGIER-SINGULAR-MODULI-EICHLER-DEURING-EC-20261225 \(EXP-PGZM-001\) | Zero PCC-* IDs) Tj
+/F2 10 Tf
+1 0 0 1 38 719.5 Tm (1. Panel 1: Exact Gross-Zagier Prime Factorizations Across All 36 h=1 Heegner Pairs [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 702.5 Tm (Bound & exact reconstruction: 36/36 \(100.0%\) satisfy max_prime <= |D1*D2|/4; max_prime_overall = 433 \(<= 2730\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 687.0 Tm (Highlight: |j\(-163\) - j\(-67\)| = 262,537,265,442,816,000 = 2^15*3^7*5^3*7^2*13*139*331 \(max_p = 331 <= 2730\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 671.5 Tm (Coprime odd primes p>=5: 106/106 \(100.0%\) satisfy \(D1/p\)!=+1 & \(D2/p\)!=+1, and 106/106 \(100.0%\) reduce to ss \(#E=p+1\).) Tj
+/F2 10 Tf
+1 0 0 1 38 656.0 Tm (2. Panel 2: Eichler-Deuring Mass Formula & Live k=2 Supersingular MOV Break [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 639.0 Tm (Panel 2A: 16/16 primes p in [101, 1009] \(all 4 mod-12 classes\) verify 12*s_gen + 6*s_1728 + 4*s_0 == p - 1 \(sum 1/|Aut|=\(p-1\)/24\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 623.5 Tm (Panel 2A parity: 16/16 exact F_p point-count & Delfs-Galbraith completeness parity via H_p\(lambda\) factorization.) Tj
+/F1 8.5 Tf
+1 0 0 1 38 608.0 Tm (Panel 2B: 16/16 live Miller Tate + Z[i] quadratic-line-sieve T_2\(F_p\) IC solves verified [k]G==Q across 12b..20b.) Tj
+/F1 8.5 Tf
+1 0 0 1 38 592.5 Tm (Panel 2B OLS scaling: MOV ops slope = 0.2756 [0.1869, 0.3643] \(< 0.32 << 0.50; trials=0.2114\)) Tj
+/F1 8.5 Tf
+1 0 0 1 38 577.0 Tm (vs matched W=16 Pollard rho slope = 0.5676 [0.4495, 0.6856]; MOV beats rho 1.76x at 18b and 2.25x at 20b.) Tj
+/F2 10 Tf
+1 0 0 1 38 561.5 Tm (3. Panel 3: Cold Prime-Order E\(F_p\) Zero-Supersingular & j-Proximity Wall \(28 Curves\) [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 544.5 Tm (Panel 3A overlap: 0/28 supersingular, 0/28 anomalous, 0/28 h=1 Heegner, 0/28 h=2 Hilbert \(18 polys\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 529.0 Tm (Panel 3B F_p ss completeness: 28/28 \(100.0%\) exact via connected Phi_2 F_{p^2} BFS; 112/112 verified rho solves \(576 B RAM\).) Tj
+/F1 8.5 Tf
+1 0 0 1 38 513.5 Tm (Hardness correlation: r_heeg=+0.1977 \(Welch Z=+0.959\), r_ss=+0.2950 \(Welch Z=-0.648\); both |Z| < 2.0.) Tj
+/F1 8.5 Tf
+1 0 0 1 38 498.0 Tm (Scalar leakage \(28000 targets\): 0/28 leaked; mean AUCs=\(0.5015, 0.5007, 0.5020\), max MI_bc=0.009008 bits, max|Z|=2.737.) Tj
+/F2 10 Tf
+1 0 0 1 38 482.5 Tm (4. Panel 4: End-to-End Live Benchmark Summary [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 465.5 Tm (  gross_zagier_ss_k2_mov_subrho: 16/16 verified, OLS=0.2756, wall=3.69 ms) Tj
+/F1 8.5 Tf
+1 0 0 1 38 450.0 Tm (  cold_ec_pollard_rho_w16_neg:   112/112 verified, OLS=0.4503, RAM=576 B) Tj
+/F1 8.5 Tf
+1 0 0 1 38 434.5 Tm (  cold_ec_heegner_j_collision:   0/28 cold hits; cold_ec_j_proximity_predictor: 0/28 cold solves.) Tj
+/F2 10 Tf
+1 0 0 1 38 419.0 Tm (5. Panel 5: Zero-Dep Core Lean 4 Formalization \(140 Theorems, 0 sorry\) & Verdict [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 38 402.0 Tm (GrossZagierSingularModuliEcWall.lean \(leanprover/lean4:v4.34.1\): 140 public constructive theorems, 0 sorry, [propext, Quot.sound] only.) Tj
+/F1 8.5 Tf
+1 0 0 1 38 386.5 Tm (Covers: 9 Heegner cubes, 36 exact factorizations, 36 GZ bounds, unconditional prime-order zero-ss theorem, Weierstrass j-scaling & twist) Tj
+/F1 8.5 Tf
+1 0 0 1 38 371.0 Tm (invariance, 16 Eichler-Deuring mass identities, Omega\(sqrt\(N\)\) AM-GM wall, and secp256k1 \(j=0, p=1 mod 3 => ordinary\) + NIST P-256.) Tj
+/F1 8.5 Tf
+1 0 0 1 38 355.5 Tm (Verdict: falsifier_triggered=False, transfers_to_prime_field_fp=False, total_wall=1999.2 ms.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4189
+%%EOF

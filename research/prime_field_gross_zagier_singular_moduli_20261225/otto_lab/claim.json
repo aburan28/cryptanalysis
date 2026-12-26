@@ -1,0 +1,7 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "6a5594d9510b1281152df26bccaab1a7d7e8516021b9eff905b8c01daf307619",
+  "lean_file": "GrossZagierSingularModuliEcWall.lean",
+  "lean_sha256": "fbb3bf0c150be92b09a9cd95093d78d927120700ec308e1090bb9c54ef46d161",
+  "lean_theorems": 140
+}
