@@ -27,9 +27,13 @@ reproduces the smoke analysis byte-for-byte; the recorded smoke result is unchan
 ## Outer-task timeout and guarded resume
 
 The first full-panel outer task timed out after five minutes with 90 complete cells and 180 complete
-invocations. No per-cell timeout or mathematical failure occurred. Six cells remained unstarted. A guarded
-`--resume` mode now verifies the identical binary, protocol, seeds, and repeat policy; skips only rows with
-two clean reports; refuses incomplete cells; retains the original manifest and git head; and records the
-resume git head and count. A copied-smoke control skipped all four complete cells with byte-identical rows.
-The original 90 cells are retained and only the six missing cells will run. This is orchestration recovery,
-not a change to arithmetic, admission, inputs, or outcomes.
+invocations. No per-cell timeout or mathematical failure occurred. One additional D0BR cell completed its
+first invocation but had no repeat or row; five other cells were unstarted. The partial log and replay are
+preserved as `b26-s23-d0br.interrupted.{log,replay.json}` with hashes in `INTERRUPTION.json`. A guarded
+`--resume` mode verifies the identical binary, protocol, seeds, and repeat policy; skips only rows with two
+clean reports; refuses incomplete rows and every pending-cell filename collision before manifest mutation;
+retains the original manifest and git head; and records the resume git head and count. A copied-smoke control
+skipped all four complete cells with byte-identical rows. A collision control preserved the pending artifact
+and manifest and rejected resume before checkpoint or cell execution. The original 90 cells are retained and
+all six missing rows will run with two fresh invocations each. This is orchestration recovery, not a change
+to arithmetic, admission, inputs, or outcomes.

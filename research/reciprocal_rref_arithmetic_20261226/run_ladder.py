@@ -33,6 +33,13 @@ def main():
     if len(runs)!=2 or any(r['report'] is None or r['exit_code']!=0 or r['timed_out'] for r in runs):raise SystemExit(f'incomplete cell requires a fresh output path: {key}')
     completed.add(key)
  elif a.out.exists() and any(a.out.iterdir()):raise SystemExit('output directory must be empty; every rerun gets a new path')
+ if a.resume:
+  for bits in a.bits:
+   for seed in a.seed or SEEDS:
+    for arm in a.arms:
+     if (bits,seed,arm) in completed:continue
+     tag=f'b{bits}-s{seed}-{arm}';collisions=[a.out/f'{tag}{suffix}' for suffix in ('.log','.replay.json','.repeat.log','.repeat.replay.json') if (a.out/f'{tag}{suffix}').exists()]
+     if collisions:raise SystemExit(f'pending-cell artifacts must be preserved before resume: {collisions}')
  subprocess.run(['scripts/checkpoint.sh','gate'],cwd=ROOT,check=True);a.out.mkdir(parents=True,exist_ok=True);rows_path=a.out/'rows.jsonl'
  if previous:
   manifest=previous;manifest['resume_count']=previous.get('resume_count',0)+1;manifest['last_resume_git_head']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();manifest['resumed_from_incomplete']=True
