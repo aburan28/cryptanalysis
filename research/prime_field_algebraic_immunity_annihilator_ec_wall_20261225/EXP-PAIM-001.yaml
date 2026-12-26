@@ -1,0 +1,188 @@
+schema: crypto.experiment/v1
+id: EXP-PAIM-001
+version: 1
+title: Courtois-Meier algebraic immunity and low-degree GF(2) annihilator wall on prime-order E(F_p)
+status: draft
+owner: antigravity-wave105a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - algebraic-immunity
+  - courtois-meier
+  - gf2-annihilator
+  - boolean-functions
+  - lean4
+links:
+  protocol: research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225/PROTOCOL.md
+  results: research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Test and formally prove whether cold prime-order E(F_p) bit predicates
+    f_inv(x(Q), y(Q)&1) = LSB(dlog_G(Q)) and f_fwd(k) = LSB(x([k]G)) admit any
+    low-degree GF(2) annihilator (d = 1, 2, 3 < floor(n/2)) exploitable by
+    Courtois-Meier algebraic attacks, or saturate optimal cryptographic algebraic
+    immunity AI(f_E) >= floor(n/2) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do Panel 1 (24 high-degree low-AI Boolean functions for n in {8, 10, 12}) and
+        Panel 2 (24 primes 8..12b linear parity AI=1 and planted quadratic AI=2 maps)
+        recover 100% exact minimal-degree GF(2) annihilators verified on 100% of inputs
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do 16/16 cold prime-order E(F_p) curves (p in [101, 509], n in {7, 8, 9})
+        saturate optimal algebraic immunity AI >= floor(n/2) with dim ker == 0 at every
+        d < floor(n/2) for both f_inv and f_fwd (Panel 3A), and do 28/28 cold E(F_p)
+        curves (12..18b, 28,000 targets) exhibit dim ker == 0 at d in {1, 2} with zero
+        held-out degree-<=2 algebraic-linearization leakage (Panel 3B) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does live W=16 negation Pollard rho (112/112 verified solves on 28 curves
+        12..18b, OLS ~0.50) defeat Courtois-Meier algebraic attack at optimal AI=floor(n/2)
+        (monomial OLS ~0.90..1.00, linear algebra OLS >= 1.80..2.70) on 28/28 curves
+        (Panel 4), and can >= 150 constructive Core Lean 4 v4.34.1 theorems certify
+        annihilator algebra, Courtois-Meier counting, central-binomial lower bounds,
+        and secp256k1 C(256,128)^2 > 2^502 with 0 sorry (Panel 5) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 recovers 24/24 (100.0%) exact minimal-degree annihilators (12/12 AI=1
+        for deg n-1 monomial products, 12/12 AI=2 for deg >= n-2 planted functions,
+        flat OLS 0.0000 vs n), and Panel 2 recovers 24/24 linear AI=1 and 24/24
+        quadratic AI=2 exact annihilators on 8..12b primes [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 3A confirms dim ker == 0 at every d < floor(n/2) for both f and 1+f
+        across both f_inv and f_fwd on 16/16 cold E(F_p) curves (0/16 low-AI curves),
+        and Panel 3B confirms dim ker == 0 at d in {1, 2} across 28/28 cold 12..18b
+        curves for LSB(k) and MSB(k) with 0/28 leaking curves (mean AUC ~0.50,
+        MI_bc ~0.000 bits, max |Z| < 3.5, 0/28 solves) [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 4 verifies 112/112 W=16 negation Pollard rho cold solves (OLS ~0.50)
+        beating Courtois-Meier algebraic attack (sparse OLS >= 1.80, dense OLS >= 2.70)
+        on 28/28 curves; Panel 5 builds >= 150 zero-sorry Core Lean 4 v4.34.1 theorems
+        in < 15s with standard axioms only certifying secp256k1 C(256,128) > 2^251 and
+        C(256,128)^2 > 2^502 (+374 bits worse than Pollard rho) [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-algebraic-immunity-annihilator-ec-20261225
+paths:
+  root: research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225
+  out: research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225/native/target/release/prime_algebraic_immunity_ec
+      - --seeds
+      - research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-algebraic-immunity-annihilator-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-algebraic-immunity-annihilator-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1 recovers 24/24 exact minimal-degree annihilators (12 AI=1, 12 AI=2)
+        with 100% input verification and Panel 2 recovers 24/24 linear AI=1 and
+        24/24 quadratic AI=2 exact annihilators [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact GF(2) annihilator solver breaks high-degree
+        low-AI Boolean functions and low-AI F_p maps [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        16/16 cold E(F_p) curves in Panel 3A have dim ker == 0 at all d < floor(n/2)
+        for both f_inv and f_fwd (0/16 low-AI), and 28/28 cold 12..18b curves in Panel 3B
+        have dim ker == 0 at d in {1, 2} with 0/28 leaking curves (max |Z| < 3.5,
+        0/28 cold solves) [pcc:unverified].
+      verdict: >-
+        Algebraic immunity wall confirmed: cold prime-order E(F_p) bit predicates
+        saturate optimal cryptographic AI >= floor(n/2) with zero low-degree
+        annihilators or linearization leakage [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        W=16 negation Pollard rho solves 112/112 cold targets beating Courtois-Meier
+        algebraic attack on 28/28 curves, and Core Lean 4 builds >= 150 zero-sorry
+        theorems in < 15s with standard axioms only [pcc:unverified].
+      verdict: >-
+        Closed obstruction formally certified: Courtois-Meier algebraic attack requires
+        Omega(4^n / n^2) work (> 2^502 on secp256k1, +374 bits worse than Pollard rho)
+        [pcc:unverified].
+  invalidation:
+    - Any positive control in Panel 1 or Panel 2 fails exact minimal-degree annihilator recovery.
+    - Any recovered annihilator fails f(x) * g(x) == 0 on any input.
+    - Any Pollard rho solve fails [k_rec]G == Q verification.
+    - Lean 4 build uses sorry, custom axioms, or native_decide.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225/REPORT.md
+    - research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225/REPORT.svg
+    - research/prime_field_algebraic_immunity_annihilator_ec_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-algebraic-immunity-annihilator-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
