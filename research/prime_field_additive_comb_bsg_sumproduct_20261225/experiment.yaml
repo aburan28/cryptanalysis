@@ -1,0 +1,225 @@
+schema: crypto.experiment/v1
+id: EXP-PACBS-001
+version: 1
+title: Additive combinatorics on prime-field E(F_p) — doubling, additive energy, BSG density, and elliptic sum-product expansion
+status: draft
+owner: antigravity-wave76b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - additive-combinatorics
+  - plunnecke-ruzsa
+  - additive-energy
+  - balog-szemeredi-gowers
+  - sum-product
+  - index-calculus
+  - lean4
+links:
+  protocol: research/prime_field_additive_comb_bsg_sumproduct_20261225/PROTOCOL.md
+  results: research/prime_field_additive_comb_bsg_sumproduct_20261225/REPORT.md
+question:
+  summary: >-
+    Audit whether additive-combinatorial structure in (F_p, +, *) leaks via the
+    x-coordinate map into prime-order E(F_p) factor bases (or whether E(F_p)
+    arithmetic progressions retain additive/multiplicative structure in F_p),
+    measuring exact Plunnecke-Ruzsa doubling, exact 4-tuple additive energy,
+    BSG popular-sum density, 3-fold sumset coverage, and live m=2 Semaev S_3
+    index-calculus vs matched cold <-1>-rho (W=16) ECDLP solves [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do structured positive controls (E(F_p) AP B_AP, F_p interval I, F_p*
+        subgroup H, and noisy BSG progression B_noisy_ap) across 12..18b satisfy
+        exact closed-form doubling and energy laws plus >95% BSG core recovery
+        and 100% verified O(1)/O(sqrt(N)) ECDLP collapse [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 42 prime-order E(F_p) curves (12..18b) and two size regimes
+        (N^{1/3}, N^{0.38}), do any of 4 F_p-structured coordinate factor-base
+        families (fb_interval, fb_ap, fb_mult_subgroup, fb_quad) yield
+        super-random additive energy, reduced doubling, elevated BSG peak
+        multiplicity, or altered 3-fold coverage relative to E_rand and
+        matched fb_rand [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does projecting exact low-doubling E(F_p) progression B_AP to
+        X = x(B_AP) subset F_p undergo full Bourgain-Katz-Tao-style random
+        expansion simultaneously in both (F_p, +) and (F_p*, *) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In live cold 12..18b ECDLP solves (100% [k_rec]G == Q checked), do all
+        4 coordinate-only m=2 Semaev S_3 index-calculus families (2-core +
+        sparse Wiedemann mod N) match fb_rand at Omega(p^{2/3}) and lose
+        strictly to matched cold <-1>-rho (W=16) on 100% of curves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can constructive Cauchy-Schwarz |A|^4 <= |A+A|*E(A), E(A) <= |A|^3,
+        Sidon E(A) >= 2|A|^2-|A|, |A+A| <= |A|(|A|+1)/2, inductive interval
+        doubling & energy (2K^3+K)/3, subgroup saturation, and the Omega(N^{2/3})
+        vs sqrt(N) index-calculus barrier be proved in zero-dep Lean 4 v4.34.1
+        (>= 80 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 14 control curves achieve 100% exact closed-form doubling/energy
+        identities (|B_AP+B_AP|=2K-1, E(B_AP)=(2K^3+K)/3, |H*H|=|H|, E_*(H)=|H|^3),
+        >95% noisy-AP BSG core purity, and 100% verified collapse [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 4 coordinate-only families across 42 prime-order curves match E_rand
+        and fb_rand with pooled E(B)/E_rand in [0.97, 1.03], doubling ratio in
+        [0.98, 1.02], 3-fold ratio in [0.98, 1.02], and aggregated |Z| < 2.5 [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        Coordinate projections X = x(B_AP) across 42 curves match random F_p
+        subsets in both addition and multiplication (E_+/E_{+,rand}, E_*/E_{*,rand}
+        in [0.97, 1.03], sumset/prodset ratios in [0.98, 1.02], |Z| < 2.5) [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        Across 21 curves (126/126 verified solves), all 4 coordinate-only m=2
+        S_3 IC families match fb_rand (yield ratio [0.90, 1.10], OLS group_ops
+        slope in [0.58, 0.78]) and lose strictly to <-1>-rho W=16 (slope in
+        [0.42, 0.58]) on 21/21 curves [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q5]
+      text: >-
+        Zero-dep core Lean 4 v4.34.1 formalization builds in < 15 s with >= 80
+        constructive theorems, 0 sorry, 0 axiom, 0 native_decide [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-additive-comb-bsg-sumproduct-20261225
+paths:
+  root: research/prime_field_additive_comb_bsg_sumproduct_20261225
+  out: research/prime_field_additive_comb_bsg_sumproduct_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_additive_comb_bsg_sumproduct_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_additive_comb_bsg_sumproduct_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_additive_comb_bsg_sumproduct_20261225/native/target/release/prime_additive_comb_bsg
+      - --seeds
+      - research/prime_field_additive_comb_bsg_sumproduct_20261225/SEEDS.json
+      - --out
+      - research/prime_field_additive_comb_bsg_sumproduct_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_additive_comb_bsg_sumproduct_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 14 control curves hit exact closed-form doubling/energy laws, >95%
+        noisy-AP BSG core purity, and 100% verified collapse [pcc:unverified].
+      verdict: >-
+        Positive-control instrumentation calibrated to detect true group or
+        field additive-combinatorial structure [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 4 F_p-structured coordinate factor-base families satisfy pooled
+        E(B)/E_rand in [0.97, 1.03], sumset/3-fold ratios in [0.98, 1.02], and
+        aggregated |Z| < 2.5 across 42 prime-order curves [pcc:unverified].
+      verdict: >-
+        Negative Direction-1 result: zero Plunnecke-Ruzsa, Freiman, or BSG
+        structure transfers from F_p into E(F_p) via coordinate factor bases [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Coordinate projections X = x(B_AP) across 42 curves match random F_p
+        subsets in both addition and multiplication (ratios in [0.97, 1.03],
+        |Z| < 2.5) [pcc:unverified].
+      verdict: >-
+        Bidirectional elliptic sum-product decoupling confirmed: E(F_p)
+        progressions expand fully in both (F_p, +) and (F_p*, *) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        All 126 live solves verify [k_rec]G == Q, all 4 coordinate-only IC
+        families match fb_rand at OLS slope in [0.58, 0.78], and <-1>-rho W=16
+        wins on 21/21 curves with slope in [0.42, 0.58] [pcc:unverified].
+      verdict: >-
+        End-to-end negative ECDLP result: coordinate-structured factor bases
+        provide zero asymptotic or constant-factor gain over random m=2 IC
+        and remain strictly dominated by <-1>-rho [pcc:unverified].
+    - id: R5
+      about: [Q5]
+      when: >-
+        Core Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 theorems,
+        0 sorry, 0 axiom, 0 native_decide [pcc:unverified].
+      verdict: >-
+        Formal additive-energy, interval-doubling, and Omega(N^{2/3}) index-calculus
+        barrier theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any positive control fails exact closed-form doubling/energy identity or <95% BSG core purity.
+    - Any Panel 2 direct EC sumset count disagrees with discrete-log cross-check.
+    - Any harvested m=2 relation fails S_3(x_1, x_2, x_R) == 0 mod p or any solver fails [k_rec]G == Q.
+    - Lean 4 build fails, uses sorry/axiom/native_decide, or proves < 80 theorems.
+  censoring:
+    - No censoring expected on 12..18b; any solver hitting safety iteration cap is recorded explicitly and never silently dropped.
+reporting:
+  results_file: research/prime_field_additive_comb_bsg_sumproduct_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_additive_comb_bsg_sumproduct_20261225/REPORT.md
+    - research/prime_field_additive_comb_bsg_sumproduct_20261225/REPORT.svg
+    - research/prime_field_additive_comb_bsg_sumproduct_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-additive-comb-bsg-sumproduct
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask
