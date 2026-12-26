@@ -1,0 +1,13 @@
+{
+  "prng": "SplitMix64, 64-bit wrapping arithmetic",
+  "draws_per_rung": 4096,
+  "derivation": "little-endian first eight bytes of SHA-256('prime-m6-rr-function-sampling-20261222|rung|'+decimal-p)",
+  "rung_seeds": {
+    "4099": 13617393071271760207,
+    "65519": 4439787794057614698,
+    "131071": 14239759232334803832,
+    "524287": 1726476628292138258
+  },
+  "nonzero_vector_rule": "redraw if all six coefficients reduce to zero modulo p",
+  "planting": "none"
+}
