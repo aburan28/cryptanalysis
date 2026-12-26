@@ -1,0 +1,188 @@
+{
+  "branch": "research/prime-minrank-kipnis-shamir-support-minors-20261225",
+  "closed_utc": "2026-12-26T12:26:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_minrank_kipnis_shamir_support_minors_20261225/native/target/release/prime_minrank_ks_sm",
+        "--seeds",
+        "research/prime_field_minrank_kipnis_shamir_support_minors_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-minrank-kipnis-shamir-support-minors/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T12:24:56+00:00",
+      "wall_s": 0.107
+    }
+  ],
+  "commit": "cebb3676c223c2267ac070dd490fb1ff326fc7ea",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T12:24:56+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-minrank-kipnis-shamir-support-minors"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1224Z-prime-minrank-kipnis-shamir-support-minors",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_sm_r1_ops30_slope",
+      "note": "Panel 1 SM r=1 (50x25) 24/24 exact O(1) ops30 slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        4.5e-05,
+        0.000448
+      ],
+      "unit": "ratio",
+      "value": 0.000246
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_sm_r2_ops30_slope",
+      "note": "Panel 1 SM r=2 (120x75) 24/24 exact O(1) ops30 slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        5.5e-05,
+        0.000188
+      ],
+      "unit": "ratio",
+      "value": 0.000121
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_add_dlp_ops30_slope",
+      "note": "Panel 2 F_p^+ additive-DLP rank-1 (9x6) 24/24 exact O(1) ops30 slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0,
+        0.0
+      ],
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_hfe_sym_r2_ops30_slope",
+      "note": "Panel 2 HFE symmetric rank-2 (120x75) 24/24 exact O(1) ops30 slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        8.4e-05,
+        0.000347
+      ],
+      "unit": "ratio",
+      "value": 0.000215
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3a_s3_auc_lsb",
+      "note": "Panel 3A Semaev S_3 4x4 det->lsb(k) AUC across 28,000 cold targets (MI_bc=0.0000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.501074
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 84,
+      "name": "p3b_hankel_full_rank_rate",
+      "note": "Panel 3B Cold EC Hankel H_m(k) full-rank rate (84/84, 0 MinRank defects, 0/28 EC SM kernels)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 6,
+      "name": "p3c_blowup_log2_cols_slope",
+      "note": "Panel 3C SM cols(n, n/2, n) log2 slope vs n (R^2=0.999939, 140..3879876)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.041613,
+        1.064437
+      ],
+      "unit": "ratio",
+      "value": 1.053025
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_w16_neg_ops30_slope",
+      "note": "Panel 4 W=16 negated Pollard rho 112/112 verified solves (608 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.459386,
+        0.641448
+      ],
+      "unit": "ratio",
+      "value": 0.550417
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.107
+    }
+  ],
+  "problem": "ecdlp:prime-minrank-kipnis-shamir-support-minors",
+  "raw": [
+    {
+      "bytes": 39358,
+      "path": "benchmarks/20261225-prime-minrank-kipnis-shamir-support-minors/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/eb/eb99405ad545fbe5488d4c2b38174c1974589aaf3460a2dee339e9142acefca4",
+      "sha256": "eb99405ad545fbe5488d4c2b38174c1974589aaf3460a2dee339e9142acefca4",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_minrank_kipnis_shamir_support_minors_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_minrank_kipnis_shamir_support_minors_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-minrank-kipnis-shamir-support-minors",
+  "status": "measured",
+  "summary": "Wave 92C MinRank/KS/SM obstruction: P1/P2 96/96 O(1) controls (slopes 0.0000..0.0002, 100% KS); P3 28 cold curves (28,000/28,000 S_3 full rank, AUC 0.5011/0.5021, MI_bc 0.0000; 84/84 full-rank Hankel, 0/28 EC SM kernels; SM cols blowup 1.0530n); P4 112/112 W=16 rho (slope 0.5504, 608 B) vs 0/28 cold probes; P5 175 Lean 4 theorems (0 sorry, [propext, Quot.sound] only)",
+  "validation": null
+}
