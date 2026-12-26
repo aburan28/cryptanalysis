@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #1e293b; }
+  .title { font-size: 18px; font-weight: 700; }
+  .sub { font-size: 12px; fill: #475569; }
+  .ptitle { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+  .lbl { font-size: 10.5px; fill: #334155; }
+  .sm { font-size: 9.5px; fill: #475569; }
+  .val { font-size: 10px; font-weight: 700; fill: #0f172a; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .axis { stroke: #64748b; stroke-width: 1.2; }
+</style>
+<rect x="0" y="0" width="1200" height="800" fill="#ffffff"/>
+<text x="30" y="32" class="title">Wave 77C: 2-Descent Kummer Homomorphisms, Char-0 Quartics &amp; Algebraic Point-Halving Audit</text>
+<text x="30" y="51" class="sub">PRIME-TWO-DESCENT-KUMMER-HALVING-TREE-20261225 | 18 Even-Order Controls, 12 Char-0 E(Q), 36 Prime-Order E(F_p), 336 Verified Solves, 90 Lean 4 Theorems [pcc:unverified]</text>
+<rect x="28" y="70" width="560" height="335" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="42" y="94" class="ptitle">A. Even-Order 2^e | #E Kummer PH Speedup vs Theory 2^(e/2)</text>
+<rect x="612" y="70" width="560" height="335" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="626" y="94" class="ptitle">B. Char-0 C_d Height Compression on E(Q) vs Mod-p Collapse</text>
+<rect x="28" y="428" width="560" height="335" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="42" y="452" class="ptitle">C. Odd-Prime Halving Chain Leakage (18k Targets) vs Kummer Control</text>
+<rect x="612" y="428" width="560" height="335" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="626" y="452" class="ptitle">D. Live E2E ECDLP Scaling (12..18b): fmul_eq &amp; Group Ops</text>
+<line x1="88" y1="345.0" x2="558" y2="345.0" class="grid"/>
+<text x="80" y="349.0" text-anchor="end" class="sm">0x</text>
+<line x1="88" y1="300.0" x2="558" y2="300.0" class="grid"/>
+<text x="80" y="304.0" text-anchor="end" class="sm">2x</text>
+<line x1="88" y1="255.0" x2="558" y2="255.0" class="grid"/>
+<text x="80" y="259.0" text-anchor="end" class="sm">4x</text>
+<line x1="88" y1="210.0" x2="558" y2="210.0" class="grid"/>
+<text x="80" y="214.0" text-anchor="end" class="sm">6x</text>
+<line x1="88" y1="165.0" x2="558" y2="165.0" class="grid"/>
+<text x="80" y="169.0" text-anchor="end" class="sm">8x</text>
+<line x1="88" y1="120.0" x2="558" y2="120.0" class="grid"/>
+<text x="80" y="124.0" text-anchor="end" class="sm">10x</text>
+<line x1="88" y1="120" x2="88" y2="345" class="axis"/>
+<line x1="88" y1="345" x2="558" y2="345" class="axis"/>
+<rect x="107.2" y="313.7" width="40" height="31.3" rx="3" fill="#2563eb" opacity="0.88"/>
+<text x="127.2" y="308.7" text-anchor="middle" class="val">1.39x</text>
+<text x="127.2" y="361.0" text-anchor="middle" class="lbl">e=1</text>
+<rect x="185.5" y="266.1" width="40" height="78.9" rx="3" fill="#2563eb" opacity="0.88"/>
+<text x="205.5" y="261.1" text-anchor="middle" class="val">3.51x</text>
+<text x="205.5" y="361.0" text-anchor="middle" class="lbl">e=2</text>
+<rect x="263.8" y="286.5" width="40" height="58.5" rx="3" fill="#2563eb" opacity="0.88"/>
+<text x="283.8" y="281.5" text-anchor="middle" class="val">2.60x</text>
+<text x="283.8" y="361.0" text-anchor="middle" class="lbl">e=3</text>
+<rect x="342.2" y="268.2" width="40" height="76.8" rx="3" fill="#2563eb" opacity="0.88"/>
+<text x="362.2" y="263.2" text-anchor="middle" class="val">3.42x</text>
+<text x="362.2" y="361.0" text-anchor="middle" class="lbl">e=4</text>
+<rect x="420.5" y="233.8" width="40" height="111.2" rx="3" fill="#2563eb" opacity="0.88"/>
+<text x="440.5" y="228.8" text-anchor="middle" class="val">4.94x</text>
+<text x="440.5" y="361.0" text-anchor="middle" class="lbl">e=5</text>
+<rect x="498.8" y="152.9" width="40" height="192.1" rx="3" fill="#2563eb" opacity="0.88"/>
+<text x="518.8" y="147.9" text-anchor="middle" class="val">8.54x</text>
+<text x="518.8" y="361.0" text-anchor="middle" class="lbl">e=6</text>
+<polyline points="127.2,313.2 205.5,300.0 283.8,281.4 362.2,255.0 440.5,217.7 518.8,165.0" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,4"/>
+<circle cx="127.2" cy="313.2" r="4" fill="#dc2626"/>
+<circle cx="205.5" cy="300.0" r="4" fill="#dc2626"/>
+<circle cx="283.8" cy="281.4" r="4" fill="#dc2626"/>
+<circle cx="362.2" cy="255.0" r="4" fill="#dc2626"/>
+<circle cx="440.5" cy="217.7" r="4" fill="#dc2626"/>
+<circle cx="518.8" cy="165.0" r="4" fill="#dc2626"/>
+<rect x="102" y="128" width="12" height="10" fill="#2563eb" opacity="0.88"/>
+<text x="119" y="137" class="sm">Measured 2^e-Sylow PH Speedup (72/72 verified)</text>
+<line x1="102" y1="150" x2="114" y2="150" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,2"/>
+<text x="119" y="154" class="sm">Theory 2^(e/2) (hom 3600/3600, LSB 9000/9000)</text>
+<text x="323" y="388" text-anchor="middle" class="sm">2-Sylow Exponent e (12..20b cyclic E(F_p), 0/2 halves vs 1 unique on prime-order)</text>
+<line x1="678" y1="345.0" x2="1146" y2="345.0" class="grid"/>
+<text x="670" y="349.0" text-anchor="end" class="sm">0.0x</text>
+<line x1="678" y1="295.0" x2="1146" y2="295.0" class="grid"/>
+<text x="670" y="299.0" text-anchor="end" class="sm">1.0x</text>
+<line x1="678" y1="245.0" x2="1146" y2="245.0" class="grid"/>
+<text x="670" y="249.0" text-anchor="end" class="sm">2.0x</text>
+<line x1="678" y1="195.0" x2="1146" y2="195.0" class="grid"/>
+<text x="670" y="199.0" text-anchor="end" class="sm">3.0x</text>
+<line x1="678" y1="145.0" x2="1146" y2="145.0" class="grid"/>
+<text x="670" y="149.0" text-anchor="end" class="sm">4.0x</text>
+<line x1="678" y1="295.0" x2="1146" y2="295.0" stroke="#94a3b8" stroke-dasharray="4,3"/>
+<line x1="678" y1="120" x2="678" y2="345" class="axis"/>
+<line x1="678" y1="345" x2="1146" y2="345" class="axis"/>
+<rect x="704.5" y="214.2" width="64" height="130.8" rx="4" fill="#059669" opacity="0.88"/>
+<text x="736.5" y="208.2" text-anchor="middle" class="val">2.62x</text>
+<text x="736.5" y="361.0" text-anchor="middle" class="sm">h(x(pi_d)) / h(u)</text>
+<text x="736.5" y="374.0" text-anchor="middle" class="sm">Char-0 deg-2</text>
+<rect x="821.5" y="191.3" width="64" height="153.7" rx="4" fill="#0d9488" opacity="0.88"/>
+<text x="853.5" y="185.3" text-anchor="middle" class="val">3.07x</text>
+<text x="853.5" y="361.0" text-anchor="middle" class="sm">h(X(phi(P))) / h(u)</text>
+<text x="853.5" y="374.0" text-anchor="middle" class="sm">Char-0 deg-4</text>
+<rect x="938.5" y="155.2" width="64" height="189.8" rx="4" fill="#0284c7" opacity="0.88"/>
+<text x="970.5" y="149.2" text-anchor="middle" class="val">3.80x</text>
+<text x="970.5" y="361.0" text-anchor="middle" class="sm">h(x([2]P)) / h(x(P))</text>
+<text x="970.5" y="374.0" text-anchor="middle" class="sm">Char-0 [2]</text>
+<rect x="1055.5" y="295.7" width="64" height="49.3" rx="4" fill="#ef4444" opacity="0.88"/>
+<text x="1087.5" y="289.7" text-anchor="middle" class="val">0.99x</text>
+<text x="1087.5" y="361.0" text-anchor="middle" class="sm">Mod-p Bit Ratio</text>
+<text x="1087.5" y="374.0" text-anchor="middle" class="sm">F_p Collapse</text>
+<text x="912" y="388" text-anchor="middle" class="sm">12/12 Exact BigInt Char-0 E(Q) C_d Coverings vs 16..20b Prime Reduction</text>
+<line x1="175.0" y1="476" x2="175.0" y2="701" class="grid"/>
+<text x="175.0" y="716.0" text-anchor="middle" class="sm">0.00b</text>
+<line x1="256.2" y1="476" x2="256.2" y2="701" class="grid"/>
+<text x="256.2" y="716.0" text-anchor="middle" class="sm">0.25b</text>
+<line x1="337.5" y1="476" x2="337.5" y2="701" class="grid"/>
+<text x="337.5" y="716.0" text-anchor="middle" class="sm">0.50b</text>
+<line x1="418.8" y1="476" x2="418.8" y2="701" class="grid"/>
+<text x="418.8" y="716.0" text-anchor="middle" class="sm">0.75b</text>
+<line x1="500.0" y1="476" x2="500.0" y2="701" class="grid"/>
+<text x="500.0" y="716.0" text-anchor="middle" class="sm">1.00b</text>
+<line x1="175" y1="476" x2="175" y2="701" class="axis"/>
+<line x1="175" y1="701" x2="500" y2="701" class="axis"/>
+<text x="167" y="495.0" text-anchor="end" class="sm">Even 2^e | #E delta(Q)</text>
+<rect x="175" y="482.0" width="325.0" height="20.1" rx="2" fill="#dc2626" opacity="0.88"/>
+<text x="385.0" y="495.0" style="font-size:9.5px;font-weight:700;fill:#ffffff">MI=1.0000b | AUC=1.0000</text>
+<text x="167" y="527.1" text-anchor="end" class="sm">Prime x(Q_1) mod 2</text>
+<rect x="175" y="514.1" width="2.0" height="20.1" rx="2" fill="#2563eb" opacity="0.88"/>
+<text x="183.0" y="527.1" style="font-size:9.5px;font-weight:700;fill:#0f172a">MI=0.0000b | AUC=0.5015</text>
+<text x="167" y="559.3" text-anchor="end" class="sm">Prime (x(Q_1) | p)</text>
+<rect x="175" y="546.3" width="2.0" height="20.1" rx="2" fill="#2563eb" opacity="0.88"/>
+<text x="183.0" y="559.3" style="font-size:9.5px;font-weight:700;fill:#0f172a">MI=0.0000b | AUC=0.4944</text>
+<text x="167" y="591.4" text-anchor="end" class="sm">Prime y(Q_1) &lt; p/2</text>
+<rect x="175" y="578.4" width="2.0" height="20.1" rx="2" fill="#2563eb" opacity="0.88"/>
+<text x="183.0" y="591.4" style="font-size:9.5px;font-weight:700;fill:#0f172a">MI=0.0000b | AUC=0.5031</text>
+<text x="167" y="623.6" text-anchor="end" class="sm">Prime Rem Cubic Roots</text>
+<rect x="175" y="610.6" width="2.0" height="20.1" rx="2" fill="#2563eb" opacity="0.88"/>
+<text x="183.0" y="623.6" style="font-size:9.5px;font-weight:700;fill:#0f172a">MI=0.0000b | AUC=0.5000</text>
+<text x="167" y="655.7" text-anchor="end" class="sm">Prime (Disc(H_Q) | p)</text>
+<rect x="175" y="642.7" width="2.0" height="20.1" rx="2" fill="#2563eb" opacity="0.88"/>
+<text x="183.0" y="655.7" style="font-size:9.5px;font-weight:700;fill:#0f172a">MI=0.0000b | AUC=0.5000</text>
+<text x="167" y="687.9" text-anchor="end" class="sm">Prime Chain Parity (8b)</text>
+<rect x="175" y="674.9" width="2.0" height="20.1" rx="2" fill="#2563eb" opacity="0.88"/>
+<text x="183.0" y="687.9" style="font-size:9.5px;font-weight:700;fill:#0f172a">MI=0.0001b | AUC=0.4963</text>
+<text x="310" y="746" text-anchor="middle" class="sm">LSB(k) Mutual Information (bits) | 36 Prime Curves, 288k Verified Halvings, Per-Step max|Z|=1.92</text>
+<line x1="678" y1="682.2" x2="1146" y2="682.2" class="grid"/>
+<text x="670" y="686.2" text-anchor="end" class="sm">2^10</text>
+<line x1="678" y1="644.8" x2="1146" y2="644.8" class="grid"/>
+<text x="670" y="648.8" text-anchor="end" class="sm">2^12</text>
+<line x1="678" y1="607.2" x2="1146" y2="607.2" class="grid"/>
+<text x="670" y="611.2" text-anchor="end" class="sm">2^14</text>
+<line x1="678" y1="569.8" x2="1146" y2="569.8" class="grid"/>
+<text x="670" y="573.8" text-anchor="end" class="sm">2^16</text>
+<line x1="678" y1="532.2" x2="1146" y2="532.2" class="grid"/>
+<text x="670" y="536.2" text-anchor="end" class="sm">2^18</text>
+<line x1="678" y1="494.8" x2="1146" y2="494.8" class="grid"/>
+<text x="670" y="498.8" text-anchor="end" class="sm">2^20</text>
+<line x1="678" y1="476" x2="678" y2="701" class="axis"/>
+<line x1="678" y1="701" x2="1146" y2="701" class="axis"/>
+<line x1="713.0" y1="476" x2="713.0" y2="701" class="grid"/>
+<text x="713.0" y="717.0" text-anchor="middle" class="lbl">12b</text>
+<line x1="845.7" y1="476" x2="845.7" y2="701" class="grid"/>
+<text x="845.7" y="717.0" text-anchor="middle" class="lbl">14b</text>
+<line x1="978.3" y1="476" x2="978.3" y2="701" class="grid"/>
+<text x="978.3" y="717.0" text-anchor="middle" class="lbl">16b</text>
+<line x1="1111.0" y1="476" x2="1111.0" y2="701" class="grid"/>
+<text x="1111.0" y="717.0" text-anchor="middle" class="lbl">18b</text>
+<polyline points="713.0,663.1 845.7,650.6 978.3,633.5 1111.0,606.0" fill="none" stroke="#059669" stroke-width="2.4"/>
+<circle cx="713.0" cy="663.1" r="4.2" fill="#059669"/>
+<circle cx="845.7" cy="650.6" r="4.2" fill="#059669"/>
+<circle cx="978.3" cy="633.5" r="4.2" fill="#059669"/>
+<circle cx="1111.0" cy="606.0" r="4.2" fill="#059669"/>
+<line x1="690" y1="490" x2="706" y2="490" stroke="#059669" stroke-width="2.5"/>
+<text x="712" y="493" class="sm">neg_rho_w16 (a_gops=0.48, O(1) RAM)</text>
+<polyline points="713.0,599.4 845.7,565.0 978.3,539.8 1111.0,523.9" fill="none" stroke="#ea580c" stroke-width="2.4"/>
+<circle cx="713.0" cy="599.4" r="4.2" fill="#ea580c"/>
+<circle cx="845.7" cy="565.0" r="4.2" fill="#ea580c"/>
+<circle cx="978.3" cy="539.8" r="4.2" fill="#ea580c"/>
+<circle cx="1111.0" cy="523.9" r="4.2" fill="#ea580c"/>
+<line x1="690" y1="506" x2="706" y2="506" stroke="#ea580c" stroke-width="2.5"/>
+<text x="712" y="509" class="sm">halving_step_rho (a_gops=0.50, 22.8x fmul_eq)</text>
+<polyline points="713.0,579.1 845.7,559.3 978.3,535.1 1111.0,508.3" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+<circle cx="713.0" cy="579.1" r="4.2" fill="#7c3aed"/>
+<circle cx="845.7" cy="559.3" r="4.2" fill="#7c3aed"/>
+<circle cx="978.3" cy="535.1" r="4.2" fill="#7c3aed"/>
+<circle cx="1111.0" cy="508.3" r="4.2" fill="#7c3aed"/>
+<line x1="690" y1="522" x2="706" y2="522" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="712" y="525" class="sm">halving_chain_bsgs (a_gops=0.54, 35.2x, O(sqrt N) RAM)</text>
+<text x="912" y="746" text-anchor="middle" class="sm">Mean Equivalent Field Multiplications (fmul + 10*finv) | 192/192 Prime + 144/144 Even Verified</text>
+</svg>
