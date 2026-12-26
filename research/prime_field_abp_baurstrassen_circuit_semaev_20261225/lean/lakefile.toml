@@ -1,0 +1,6 @@
+name = "abpBaurStrassenCircuitSemaev"
+version = "0.1.0"
+defaultTargets = ["AbpBaurStrassenCircuitSemaev"]
+
+[[lean_lib]]
+name = "AbpBaurStrassenCircuitSemaev"
