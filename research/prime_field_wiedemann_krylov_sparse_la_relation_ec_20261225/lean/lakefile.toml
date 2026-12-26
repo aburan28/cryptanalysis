@@ -1,0 +1,6 @@
+name = "wiedemannKrylovSparseLaRelationBottleneckEcWall"
+version = "0.1.0"
+defaultTargets = ["WiedemannKrylovSparseLaRelationBottleneckEcWall"]
+
+[[lean_lib]]
+name = "WiedemannKrylovSparseLaRelationBottleneckEcWall"

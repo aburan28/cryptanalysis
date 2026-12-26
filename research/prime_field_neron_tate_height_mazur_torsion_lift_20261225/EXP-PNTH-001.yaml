@@ -1,0 +1,216 @@
+schema: crypto.experiment/v1
+id: EXP-PNTH-001
+version: 1
+title: Neron-Tate Canonical Height, Mazur Torsion Rigidity, and LLL-Minimized Xedni Lifting Obstruction on Prime-Order E(F_p)
+status: draft
+owner: antigravity-wave72a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - neron-tate-height
+  - mazur-torsion
+  - lutz-nagell
+  - xedni-calculus
+  - lll-lifting
+  - silverman-suzuki
+  - lean4
+links:
+  protocol: research/prime_field_neron_tate_height_mazur_torsion_lift_20261225/PROTOCOL.md
+  results: research/prime_field_neron_tate_height_mazur_torsion_lift_20261225/REPORT.md
+question:
+  summary: >-
+    Quantify why characteristic-0 rational lifting attacks (Xedni calculus / Mordell-Weil
+    E(Q) lifting) fail to produce a sub-rho algorithm for prime-order E(F_p) ECDLP even
+    after LLL coefficient minimization, via exact BigInt/BigRat E(Q) controls, quadratic
+    height blowup and Mazur N>16 non-torsion rigidity, and Silverman-Suzuki multi-prime
+    rank independence [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep BigInt/BigRat E(Q) engine verify 100% Lutz-Nagell integrality
+        and zero canonical height on rational torsion curves of orders 3..8, and verify
+        R^2 >= 0.995 quadratic Neron-Tate height scaling plus 60/60 live O(1) height-ratio
+        DLP recovery for k=1..12 on Cremona curves 37a1, 43a1, 53a1, 61a1, 389a1 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 cold prime-order E(F_p) curves (12..24b, N > 16), do both naive
+        minimal-representative lifts (k=1..8) and 3D-LLL-minimized 4-point Xedni lifts
+        (k=1..6) verify 100% E_tilde(Q) membership and mod-p reduction while suffering
+        strict quadratic Theta(k^2 log_2 p) bit-length explosion [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Using 6 good auxiliary primes (q_j >= 101) to test all 1,200 nontrivial integer
+        relations |c_i| <= 3, do 8/8 planted dependent 4-tuples on 37a1/389a1 verify 100%
+        while 0/48 cold LLL-minimized Xedni lifts (12..20b) yield a genuine E_tilde(Q)
+        relation, paired with 64/64 verified W=16 Pollard rho solves (12..22b) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Parallelogram-to-Quadraticity Theorem, Torsion Height-Vanishing, Mazur
+        N>16 Non-Torsion Rigidity, Multi-Prime Auxiliary Obstruction, and k=sqrt(N)
+        exponential bit-length explosion be proved in zero-dep core Lean 4 v4.34.1 with
+        >= 65 constructive theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 6 torsion curves (m=3..8, 27 non-identity points) verify 100% [m]T=O,
+        Lutz-Nagell integrality/divisibility, bounded naive height, and hat{h}(T)=0 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        All 5 Cremona curves (37a1, 43a1, 53a1, 61a1, 389a1) achieve R^2 >= 0.995 vs k^2
+        and 60/60 (100%) exact O(1) height-ratio recovery k_est = round(sqrt(hat{h}(Q)/hat{h}(P)))
+        for k=1..12 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        All 16 cold prime-order E(F_p) naive lifts (12..24b) verify 128/128 mod-p reductions
+        and R^2 >= 0.99 quadratic bit-length scaling with hat{h}_2(G_tilde)/log_2 p >= 0.40
+        and > 10^10 extrapolated bits at k=2^16 [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        All 16 cold 3D-LLL-minimized 4-point Xedni lifts verify 64/64 exact E_tilde(Q)
+        membership and 112/112 mod-p reductions while still exhibiting R^2 >= 0.985
+        quadratic k^2 * Omega(log p) bit-length blowup (> 4,000 bits at k=6, 24b) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        Multi-prime rank certification recovers 8/8 (100%) planted relations on 37a1/389a1
+        and finds 0/48 (0.0%) genuine E_tilde(Q) relations across 57,600 cold Xedni
+        candidates, while 64/64 W=16 Pollard rho solves verify [k_rec]G==Q with OLS slope
+        in [0.45, 0.56] and < 2 KiB RAM [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/NeronTateHeightMazurTorsionLift.lean compiles under leanprover/lean4:v4.34.1
+        in < 15 s with >= 65 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-neron-tate-height-mazur-torsion-lift-20261225
+paths:
+  root: research/prime_field_neron_tate_height_mazur_torsion_lift_20261225
+  out: research/prime_field_neron_tate_height_mazur_torsion_lift_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust BigInt/BigRat/E(Q)/LLL/Xedni/rho crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_neron_tate_height_mazur_torsion_lift_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_neron_tate_height_mazur_torsion_lift_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_neron_tate_height_mazur_torsion_lift_20261225/native/target/release/prime_neron_tate_lift
+      - --seeds
+      - research/prime_field_neron_tate_height_mazur_torsion_lift_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-neron-tate-height-mazur-torsion-lift/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-neron-tate-height-mazur-torsion-lift/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        6/6 torsion curves (27/27 non-identity points) pass exact Lutz-Nagell & zero height,
+        and 5/5 Cremona curves achieve R^2 >= 0.995 and 60/60 exact O(1) height-ratio recovery [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact BigInt/BigRat E(Q) engine accurately separates
+        zero-height torsion from quadratic-height infinite-order points and solves small-k
+        E(Q) DLP in O(1) via canonical height ratio [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        16/16 cold naive lifts (128/128 mod-p reductions) and 16/16 LLL-minimized Xedni
+        lifts (64/64 membership, 112/112 mod-p reductions) both exhibit R^2 >= 0.985
+        quadratic Theta(k^2 log_2 p) bit-length explosion [pcc:unverified].
+      verdict: >-
+        Height-explosion obstruction confirmed: Mazur N>16 rigidity forces every prime-order
+        lift to infinite order with Omega(log p) canonical height, and LLL coefficient
+        minimization cannot prevent quadratic bit-length blowup [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        8/8 planted dependent 4-tuples pass all 6 auxiliary primes and exact BigRat [0]
+        check, 0/48 cold LLL-minimized Xedni lifts produce a genuine relation across
+        57,600 candidates, and 64/64 W=16 Pollard rho solves verify with alpha_rho ~ 0.50 [pcc:unverified].
+      verdict: >-
+        Silverman-Suzuki generic Mordell-Weil independence confirmed: LLL-minimized Xedni
+        lifts yield 0% usable relations while W=16 Pollard rho solves 100% in O(sqrt(N))
+        with O(1) memory [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Parallelogram-to-Quadraticity, Torsion Vanishing, Mazur N>16 Rigidity, Multi-Prime
+        Obstruction, and k=sqrt(N) Exponential Bit-Length Explosion certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1A torsion point fails [m]T=O, integrality, or Lutz-Nagell divisibility.
+    - Any Panel 1B Cremona curve has R^2 < 0.995 or fails 12/12 exact height-ratio recovery.
+    - Any Panel 2A/2B lifted point fails exact E_tilde(Q) membership or mod-p reduction.
+    - Any Panel 3 positive control fails detection or any Pollard rho solve fails [k_rec]G==Q.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_neron_tate_height_mazur_torsion_lift_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_neron_tate_height_mazur_torsion_lift_20261225/REPORT.md
+    - research/prime_field_neron_tate_height_mazur_torsion_lift_20261225/REPORT.svg
+    - research/prime_field_neron_tate_height_mazur_torsion_lift_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-neron-tate-height-mazur-torsion-lift
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

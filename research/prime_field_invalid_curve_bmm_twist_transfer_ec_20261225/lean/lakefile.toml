@@ -1,0 +1,6 @@
+name = "invalidCurveBmmTwistTransferEcWall"
+version = "0.1.0"
+defaultTargets = ["InvalidCurveBmmTwistTransferEcWall"]
+
+[[lean_lib]]
+name = "InvalidCurveBmmTwistTransferEcWall"

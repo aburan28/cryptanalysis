@@ -1,0 +1,6 @@
+name = "maurerWolfCdhAuxCurveReductionEcWall"
+version = "0.1.0"
+defaultTargets = ["MaurerWolfCdhAuxCurveReductionEcWall"]
+
+[[lean_lib]]
+name = "MaurerWolfCdhAuxCurveReductionEcWall"

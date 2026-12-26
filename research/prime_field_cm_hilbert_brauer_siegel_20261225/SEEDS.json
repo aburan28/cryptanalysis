@@ -1,0 +1,41 @@
+{
+  "study_id": "PRIME-CM-HILBERT-CLASS-POLY-BRAUER-SIEGEL-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T09:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258301,
+  "streams": {
+    "panel1_cm_primes": 202612258311,
+    "panel1_ecpp_primes": 202612258312,
+    "panel2_cm_j0_curves": 202612258321,
+    "panel2_cm_j1728_curves": 202612258322,
+    "panel2_cm_targets": 202612258323,
+    "panel2_glv_short_scalars": 202612258324,
+    "panel3_cold_curves": 202612258331,
+    "panel4_cold_targets": 202612258341,
+    "panel4_rho_walks": 202612258342,
+    "panel4_s3_ic_walks": 202612258343,
+    "bootstrap_ci": 202612258351
+  },
+  "panel1_h1_discriminants": [-3, -4, -7, -8, -11, -12, -16, -19, -27, -28, -43, -67, -163],
+  "panel1_h2_discriminants": [-15, -20, -24, -35, -40, -51, -52],
+  "panel1_primes_per_discriminant": 5,
+  "panel1_cm_prime_bits": [15, 16, 17, 18, 19],
+  "panel1_ecpp_prime_bits": [
+    20, 22, 24, 26, 28, 30, 32, 34, 36, 38,
+    40, 41, 41, 42, 42, 43, 43, 44, 44, 44
+  ],
+  "panel1_ecpp_base_prime_limit": 10000,
+  "panel2_j0_curve_bits": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 18],
+  "panel2_j1728_curve_bits": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 18],
+  "panel2_rho_seeds_per_curve": 4,
+  "panel3_cold_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14,
+    15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17,
+    18, 18, 18, 18, 19, 19, 20, 20
+  ],
+  "panel4_cold_bench_count": 28,
+  "panel4_rho_walk_width": 16,
+  "panel4_rho_seeds_per_curve": 4,
+  "bootstrap_resamples": 2000
+}

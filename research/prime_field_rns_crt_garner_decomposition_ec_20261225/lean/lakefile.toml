@@ -1,0 +1,7 @@
+name = "rnsCrtGarnerDecompositionEcWall"
+version = "0.1.0"
+defaultTargets = ["RnsCrtGarnerDecompositionEcWall"]
+moreLeanArgs = ["-j", "4"]
+
+[[lean_lib]]
+name = "RnsCrtGarnerDecompositionEcWall"

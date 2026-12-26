@@ -1,0 +1,84 @@
+{
+  "schema": "ecc2k130.dual_event_costs/v1",
+  "stage_wall_s": {
+    "build": 573.3879706059961,
+    "control": 2.6895541319972835,
+    "ordinary-build": 351.21472687298956,
+    "panel": 0.07562845600477885
+  },
+  "ordinary_branch_wall_s": 480.268833323993,
+  "ordinary_branch_child_user_s": 474.870371,
+  "ordinary_branch_child_sys_s": 4.200941,
+  "ordinary_branch_peak_rss_kb": 265760,
+  "ordinary_setup_logged_s": 8.249442,
+  "ordinary_attempts": 8,
+  "timeouts": 8,
+  "last_telemetry_decisions_conflicts": {
+    "blind-0-branch-0": {
+      "decisions": 129323,
+      "conflicts": 4866
+    },
+    "blind-0-branch-1": {
+      "decisions": 123980,
+      "conflicts": 3967
+    },
+    "blind-0-branch-2": {
+      "decisions": 124966,
+      "conflicts": 3636
+    },
+    "blind-0-branch-3": {
+      "decisions": 125363,
+      "conflicts": 3834
+    },
+    "blind-1-branch-0": {
+      "decisions": 129539,
+      "conflicts": 4688
+    },
+    "blind-1-branch-1": {
+      "decisions": 127011,
+      "conflicts": 4689
+    },
+    "blind-1-branch-2": {
+      "decisions": 123320,
+      "conflicts": 3926
+    },
+    "blind-1-branch-3": {
+      "decisions": 127445,
+      "conflicts": 4356
+    }
+  },
+  "logged_first_activation_lower_bound_per_branch": {
+    "blind-0-branch-0": 8,
+    "blind-0-branch-1": 8,
+    "blind-0-branch-2": 8,
+    "blind-0-branch-3": 8,
+    "blind-1-branch-0": 8,
+    "blind-1-branch-1": 8,
+    "blind-1-branch-2": 8,
+    "blind-1-branch-3": 8
+  },
+  "logged_target_activation_lower_bound_per_branch": {
+    "blind-0-branch-0": 1,
+    "blind-0-branch-1": 1,
+    "blind-0-branch-2": 1,
+    "blind-0-branch-3": 1,
+    "blind-1-branch-0": 1,
+    "blind-1-branch-1": 1,
+    "blind-1-branch-2": 1,
+    "blind-1-branch-3": 1
+  },
+  "verified_ordinary_relations": 0,
+  "independent_new_rank": 0,
+  "factor_base_prior": {
+    "signed_frobenius_columns": 1181807,
+    "signed_original_points": 309633434,
+    "shard_wall_s": 546.91,
+    "merge_wall_s": 2.461,
+    "audit_wall_s_approx": 0.958,
+    "outputs_bytes": 133704268
+  },
+  "isolated_build_dir_bytes_before_final_qa": 486923242,
+  "tracked_run_dir_bytes_before_report": 133117,
+  "local_raw_bytes_before_report": 129313,
+  "summed_candidate_process_wall_s_through_queries": 1407.6367133909807
+}

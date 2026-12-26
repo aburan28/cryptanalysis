@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-cayley-cheeger-astar-metric-ec-20261225",
+  "closed_utc": "2026-12-26T13:43:29+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_cayley_cheeger_astar_metric_ec_20261225/native/target/release/prime_cayley_cheeger_astar_ec",
+        "--seeds",
+        "research/prime_field_cayley_cheeger_astar_metric_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-cayley-cheeger-astar-metric-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T13:40:24+00:00",
+      "wall_s": 1.139
+    }
+  ],
+  "commit": "59654979fe9057a09c9f09367517aa612b5a7df0",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T13:40:24+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-cayley-cheeger-astar-metric-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1340Z-prime-cayley-cheeger-astar-metric-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "p1_torus_astar_speedup_65536",
+      "note": "Panel 1: 64/64 exact 2D torus Manhattan A* vs BFS at N=65,536 (OLS 0.477 vs 0.987, Phi=1/m OLS -0.500)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 262.0761
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p2_cayley_mitm_ols_slope",
+      "note": "Panel 2: 64/64 verified split-basis Cayley MITM OLS slope (diam<=6 at 14b, shared-ball 0.809, unidir 1.097)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.542694
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p3a_cayley_min_phi_sweep",
+      "note": "Panel 3A: 16/16 8b..11b Cayley S_pow2 min Fiedler sweep conductance (h>=4.00, S_rand min 0.198)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.18814
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3b_cold_max_abs_r",
+      "note": "Panel 3B: 28,000 cold 12b..18b pairs max |r| across 4 heuristics (AUC in [0.4945,0.5039], MI<=0.00062b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.002781
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28,
+      "name": "p3c_cold_astar_alt_subrho",
+      "note": "Panel 3C: 0/28 cold A* coord and 0/28 cold ALT-16 sub-rho curve solves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_w16_ols_slope",
+      "note": "Panel 4: 112/112 verified W=16 negation Pollard rho solves OLS slope at O(1) 720 B RAM",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.510839
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_ram_bytes",
+      "note": "Panel 4: constant O(1) RAM footprint of W=16 negation Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 720.0
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 33784,
+      "path": "benchmarks/20261225-prime-cayley-cheeger-astar-metric-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fd/fdcf8ec2eb5a2dd896581c2033fd334fc3cee6ed4849175b93311a988f2ed7e3",
+      "sha256": "fdcf8ec2eb5a2dd896581c2033fd334fc3cee6ed4849175b93311a988f2ed7e3",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_cayley_cheeger_astar_metric_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_cayley_cheeger_astar_metric_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-cayley-cheeger-astar-metric-ec",
+  "status": "measured",
+  "summary": "Wave 97A: 2D torus A* 262.1x & Phi=1/m vs Cayley high-Phi (16/16), maximal metric distortion (max|r|=0.0028, 28k pairs), 0/28 cold A*/ALT sub-rho solves, 112/112 W=16 Pollard rho (OLS 0.511, 720 B RAM), 143 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}

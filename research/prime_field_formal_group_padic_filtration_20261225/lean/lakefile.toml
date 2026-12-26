@@ -1,0 +1,6 @@
+name = "formalGroupPadicFiltrationWall"
+version = "0.1.0"
+defaultTargets = ["FormalGroupPadicFiltrationWall"]
+
+[[lean_lib]]
+name = "FormalGroupPadicFiltrationWall"

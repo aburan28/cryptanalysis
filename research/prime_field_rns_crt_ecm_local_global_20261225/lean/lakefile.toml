@@ -1,0 +1,6 @@
+name = "rnsCrtEcmLocalGlobalWall"
+version = "0.1.0"
+defaultTargets = ["RnsCrtEcmLocalGlobalWall"]
+
+[[lean_lib]]
+name = "RnsCrtEcmLocalGlobalWall"

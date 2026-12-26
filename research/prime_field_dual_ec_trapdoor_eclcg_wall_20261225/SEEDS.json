@@ -1,0 +1,53 @@
+{
+  "study_id": "PRIME-DUAL-EC-DRBG-TRAPDOOR-ECLCG-VS-COLD-ECDLP-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T11:32:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259003,
+  "streams": {
+    "panel1_curve_gen": 202612259011,
+    "panel1_dual_ec_keys": 202612259012,
+    "panel1_cold_rho_rng": 202612259013,
+    "cold_corpus_curve_gen": 202612259021,
+    "panel2_eclcg_seeds": 202612259022,
+    "panel3a_dual_ec_pairs": 202612259031,
+    "panel3a_cold_probe": 202612259032,
+    "panel3b_eclcg_prefixes": 202612259033,
+    "panel4_target_seeds": 202612259041,
+    "panel4_cold_rho_rng": 202612259042,
+    "panel4_seeded_rho_rng": 202612259043
+  },
+  "panel1_params": {
+    "bit_schedule": [12, 14, 16, 18, 20, 22],
+    "curves_per_bits": 4,
+    "total_curves": 24,
+    "trunc_top_bits": 4,
+    "future_outputs_per_curve": 10,
+    "total_future_outputs": 240,
+    "rho_walk_width": 16
+  },
+  "panel2_params": {
+    "bit_schedule": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bits": 4,
+    "total_curves": 28,
+    "trunc_lsb_bits": 3,
+    "future_outputs_per_curve": 10,
+    "total_future_outputs": 280
+  },
+  "panel3_params": {
+    "cold_curves": 28,
+    "dual_ec_pairs_per_curve": 1000,
+    "total_dual_ec_pairs": 28000,
+    "eclcg_seeds_per_curve": 1000,
+    "total_eclcg_seeds": 28000,
+    "eclcg_prefix_len": 16,
+    "mi_bins": 8
+  },
+  "panel4_params": {
+    "cold_curves": 28,
+    "seeds_per_curve": 4,
+    "total_rho_targets": 112,
+    "rho_walk_width": 16,
+    "eclcg_prefix_len": 16
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "branch": "research/prime-time-space-tradeoff-beame-bsgs-rho-ec-20261225",
+  "closed_utc": "2026-12-26T17:17:42+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/native/target/release/prime_time_space_ec",
+        "--seeds",
+        "research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-time-space-tradeoff-beame-bsgs-rho-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T17:15:21+00:00",
+      "wall_s": 0.81
+    }
+  ],
+  "commit": "b0ced44ad57ebc5e4637343199bbe3783f5b2f23",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T17:15:21+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-time-space-tradeoff-beame-bsgs-rho-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1715Z-prime-time-space-tradeoff-beame-bsgs-rho-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1a_bsgs_n12_slope",
+      "note": "Panel 1A BSGS S=N^(1/2) OLS work slope (24/24 unique AM-GM global min, T*S/N=0.4896)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4998,
+        0.5284
+      ],
+      "unit": "ratio",
+      "value": 0.5141
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 512,
+      "name": "p1b_dp_online_speedup",
+      "note": "Panel 1B K=32 multi-target DP online speedup N^(1/3) vs N^(1/4) (min CGK=1.902)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.4975
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_smooth_ph_slope",
+      "note": "Panel 2 smooth-order (q_max<=37) Pohlig-Hellman tiny-BSGS (S<=7) OLS slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1486,
+        0.1977
+      ],
+      "unit": "ratio",
+      "value": 0.1731
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3a_rho_w16_slope",
+      "note": "Panel 3A O(1)-RAM W=16 negation Pollard rho (720 B RAM) OLS work slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4625,
+        0.5712
+      ],
+      "unit": "ratio",
+      "value": 0.5168
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3a_bsgs_n12_slope",
+      "note": "Panel 3A S=N^(1/2) BSGS OLS work slope (11,476 B RAM at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4874,
+        0.5369
+      ],
+      "unit": "ratio",
+      "value": 0.5121
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3a_dp_n13_k1_slope",
+      "note": "Panel 3A S=N^(1/3) single-target DP precomp OLS work slope (loses to rho 28/28)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.609,
+        0.7236
+      ],
+      "unit": "ratio",
+      "value": 0.6663
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3b_sketch_max_abs_z",
+      "note": "Panel 3B compact bit-advice sketch max |Z| across 28 cold curves (28,000 targets, 0/28 leaks)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.6563
+    }
+  ],
+  "problem": "ecdlp",
+  "raw": [
+    {
+      "bytes": 47536,
+      "path": "benchmarks/20261225-prime-time-space-tradeoff-beame-bsgs-rho-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9e/9eba766d1af70abd30a84d5f4732426fb2472d9ac9d263f3f29c383f3ec44371",
+      "sha256": "9eba766d1af70abd30a84d5f4732426fb2472d9ac9d263f3f29c383f3ec44371",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_time_space_tradeoff_beame_bsgs_rho_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-time-space-tradeoff-beame-bsgs-rho-ec",
+  "status": "measured",
+  "summary": "Wave 106D: 120/120 BSGS U-curve (24/24 min @sqrt(N)), 1,024/1,024 K=32 DP, 24/24 smooth PH (OLS 0.1731), 672/672 cold 6-regime wall (0/28 sub-rho, rho 0.5168 @720B beats DP 28/28), 28k sketch 0/28 leaks, 215 core Lean 4 thms",
+  "validation": null
+}

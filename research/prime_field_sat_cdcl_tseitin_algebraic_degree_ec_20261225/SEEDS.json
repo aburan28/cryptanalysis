@@ -1,0 +1,62 @@
+{
+  "study_id": "PRIME-SAT-CDCL-TSEITIN-ALGEBRAIC-DEGREE-EC-SCALARMUL-20261225",
+  "experiment_id": "EXP-PSAT-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T13:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259804,
+  "streams": {
+    "panel1_xorsat": 202612259811,
+    "panel1_tiny_ec": 202612259812,
+    "panel2_leaky_ec": 202612259821,
+    "panel3a_cold_cdcl": 202612259831,
+    "panel3b_cold_anf": 202612259832,
+    "panel3b_lin_control": 202612259833,
+    "panel4_rho_targets": 202612259841,
+    "panel4_rho_walks": 202612259842
+  },
+  "panel1_xorsat_dims": [16, 24, 32, 48],
+  "panel1_xorsat_seeds_per_dim": 12,
+  "panel1_tiny_ec_bits": [4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7],
+  "panel2_leaky_ec_bits": [
+    8, 8, 8, 8, 8,
+    9, 9, 9, 9, 9,
+    10, 10, 10, 10, 10,
+    11, 11, 11, 11, 11,
+    12, 12, 12, 12
+  ],
+  "panel2_unknown_bits": [2, 3, 4],
+  "panel3a_exact_bits": [
+    4, 4, 4,
+    5, 5, 5,
+    6, 6, 6,
+    7, 7, 7,
+    8, 8, 8,
+    9, 9, 9,
+    10, 10, 10
+  ],
+  "panel3a_capped_bits": [11, 11, 11, 12, 12, 12],
+  "panel3a_capped_conflict_budget": 300,
+  "panel3b_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3b_targets_per_curve": 1000,
+  "panel3b_bonferroni_alpha": 0.01,
+  "panel4_rho_walk_width": 16,
+  "panel4_rho_targets_per_curve": 4,
+  "panel4_cdcl_budgets_by_bit": {
+    "12": 128,
+    "13": 128,
+    "14": 64,
+    "15": 64,
+    "16": 32,
+    "17": 32,
+    "18": 32
+  }
+}

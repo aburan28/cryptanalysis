@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-ben-or-tiwari-sparse-interp-20261225",
+  "closed_utc": "2026-12-26T11:42:55+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_ben_or_tiwari_sparse_interp_20261225/native/target/release/prime_pnps_wall",
+        "--seeds",
+        "research/prime_field_ben_or_tiwari_sparse_interp_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-ben-or-tiwari-sparse-interp/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T11:40:17+00:00",
+      "wall_s": 1.796
+    }
+  ],
+  "commit": "c3bf9ae8e0893f1715a9714a6732d0a9b8a30c5f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T11:40:17+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-ben-or-tiwari-sparse-interp"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1140Z-prime-ben-or-tiwari-sparse-interp",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "p1_bot_mean_ols_slope",
+      "note": "Panel 1 mean fixed-t Ben-Or-Tiwari OLS fmul slope across 96 sparse polys (12..20b, 96/96 exact)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.146959
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "p1_bot_max_query_speedup",
+      "note": "Panel 1 max query speedup (p-1)/(2t) over dense O(p) interpolation at 20b t=4 (min 85.3x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 125352.5
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 96,
+      "name": "p2_hankel_exact_ranks",
+      "note": "Panel 2 exact m=20 Hankel ranks across 24 primes x 4 regimes (t=1,4,8,dense=20) + 24/24 F_p^+ 2-query solves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 96.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3a_shifted_mean_density",
+      "note": "Panel 3A mean monomial density ||P_DLP||_0/M across 64 shifted (x-c) bases on 16 curves (min 0.9918, OLS 1.0027)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.998562
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14000,
+      "name": "p3b_max_mi_bc_bits",
+      "note": "Panel 3B max Miller-Madow MI_bc (bits) across 14,000 held-out cold targets (84/84 full Hankel, 0/28 cold rec)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000152
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_pollard_rho_w16_s",
+      "note": "Panel 4 W=16 negation Pollard rho mean S = steps/sqrt(N) across 28 curves x 4 seeds (112/112 verified, wins 28/28)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.346856
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p4_dense_prony_18b_ratio",
+      "note": "Panel 4 cold_ec_dense_prony_floor / cold_ec_pollard_rho_w16_neg fmul ratio at 18b (OLS 2.0001 vs 0.4470)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1402397.43
+    }
+  ],
+  "problem": "ecdlp:prime-ben-or-tiwari-sparse-interp",
+  "raw": [
+    {
+      "bytes": 10120,
+      "path": "benchmarks/20261225-prime-ben-or-tiwari-sparse-interp/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fa/fa65c71065e5bb1b2c4cdc71c8ad6b515d4b175bb4426a85f75f71a448a4a4d4",
+      "sha256": "fa65c71065e5bb1b2c4cdc71c8ad6b515d4b175bb4426a85f75f71a448a4a4d4",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_ben_or_tiwari_sparse_interp_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_ben_or_tiwari_sparse_interp_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-ben-or-tiwari-sparse-interp",
+  "status": "measured",
+  "summary": "Wave 90A (PRIME-BEN-OR-TIWARI-PRONY-SPARSE-INTERP-EC-WALL-20261225): 96/96 exact Ben-Or-Tiwari sparse recoveries (OLS 0.1470, 85.3x..125,352.5x query speedup), 96/96 exact m=20 Hankel ranks & 24/24 F_p^+ 2-query solves, 16/16 std & 64/64 shifted P_DLP maximal density (mean 99.86%, OLS 1.0027), 84/84 F_p & F_N full Hankel rank & 0/28 cold recoveries (max AUC dev 0.00676, max MI_bc 0.000152b), 112/112 rho solves winning 28/28 (S=1.3469, 1.40M x faster than dense Prony floor at 18b), 133 Lean 4 theorems (0 sorry) [pcc:unverified].",
+  "validation": null
+}

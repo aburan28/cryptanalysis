@@ -1,0 +1,6 @@
+name = "cyclotomic_bk_torsion_field_ec_wall"
+version = "0.1.0"
+defaultTargets = ["CyclotomicBkTorsionFieldEcWall"]
+
+[[lean_lib]]
+name = "CyclotomicBkTorsionFieldEcWall"

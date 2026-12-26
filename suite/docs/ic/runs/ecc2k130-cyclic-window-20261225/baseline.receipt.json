@@ -1,0 +1,22 @@
+{
+  "stage": "baseline",
+  "command": [
+    "timeout",
+    "35s",
+    "/workspace/scratch/cryptanalysis/.resume/cyclic-window-cold-target/release/examples/ecc2k130_cyclic_window_control",
+    "baseline",
+    "/workspace/scratch/cryptanalysis/.resume/cyclic-window-control/baseline.json"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 35,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 7.5934502400050405,
+  "child_user_s": 4.097646999999999,
+  "child_sys_s": 3.462854,
+  "peak_child_rss_kb": 1040652,
+  "stdout_sha256": "2d98ea0709fe68aa0d2e2d17914464c5a7eb9e42078761bfcc7c7fcf45048118",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "binary_sha256": "5313b7c6c0490286a8774fb87714607fa6b2aa5db513bd81711ed80d49e6dc4e",
+  "result_sha256": "0a830c1f4453b627d4a8e85e4089b2f9170439e7ec3cf4008d4211cd9da91638",
+  "result_bytes": 390
+}

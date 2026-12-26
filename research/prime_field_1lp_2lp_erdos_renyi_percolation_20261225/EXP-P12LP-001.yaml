@@ -1,0 +1,201 @@
+schema: crypto.experiment/v1
+id: EXP-P12LP-001
+version: 1
+title: Prime-field E(F_p) 1LP birthday-degeneration and 2LP Erdos-Renyi percolation collapse vs F_p* L[1/2] controls
+status: draft
+owner: antigravity-wave79d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - index-calculus
+  - large-prime-variation
+  - erdos-renyi-percolation
+  - birthday-degeneration
+  - lean4
+links:
+  protocol: research/prime_field_1lp_2lp_erdos_renyi_percolation_20261225/PROTOCOL.md
+  results: research/prime_field_1lp_2lp_erdos_renyi_percolation_20261225/REPORT.md
+question:
+  summary: >-
+    Audit whether single-large-prime (1LP) collision merging or double-large-prime
+    (2LP) Erdos-Renyi giant-component percolation (|E| = |V|/2) yields any sub-sqrt(p)
+    or sub-rho speedup on cold prime-order E(F_p) curves (12b..18b), contrasted against
+    live G(V, E) percolation and live F_p* 0LP/1LP/2LP index-calculus positive controls
+    (16b..28b) plus a zero-dep core Lean 4 formalization [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do random G(V, E) graphs exhibit sharp giant-component and cycle-birth percolation
+        at |E|/|V| = 0.50, and do live F_p* 1LP and 2LP index calculus (16b..28b, 2-core
+        pruning + sparse Wiedemann mod ell) achieve >= 1.5x..5x trial speedups over 0LP
+        and sub-rho scaling alpha < 0.35 << 0.50 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 32 prime-order E(F_p) curves (12b..18b), does 1LP merging (Q - P_1 = L in B_L)
+        obey W_1LP ~ N * sqrt(2|B|/|B_L|) >= sqrt(2|B|N), beating 0LP m=2 at |B_L| = N
+        yet still losing strictly to <-1>-rho for all |B| >= 2 and degenerating to
+        O(sqrt(N))-RAM birthday/BSGS at |B| = 1 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 32 prime-order E(F_p) curves (12b..18b), does 2LP large-prime graph construction
+        (L_1 + L_2 = Q) obey the exact |B_L| cancellation law probes(|E|=V/2)/N ~ 0.50
+        independent of V, yielding Omega(N) percolation cost with zero shortcut [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Euler cycle-rank identity, 2-core invariance, 1LP birthday-degeneration
+        theorem, 2LP giant-component cancellation theorem, and F_p*-vs-E(F_p) separation
+        be proved constructively in zero-dep core Lean 4 v4.34.1 with >= 80 theorems and
+        0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        320/320 random G(V, E) graphs satisfy beta_1 == |E| - |V| + CC(G), with V=2048
+        LCC/V jumping from < 0.05 at r=0.25 to > 0.85 at r=1.25 and beta_1/V from < 0.01
+        to > 0.25 across the r=0.50 percolation threshold [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        42/42 live F_p* IC solves (0LP/1LP/2LP) and 14/14 F_p* rho solves verify
+        g_sub^{k_rec} == h mod p; 1LP achieves >= 1.5x and 2LP >= 2.0x trial speedup over
+        0LP at 24b..28b with 2LP OLS slope alpha < 0.35 << 0.50 [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q2]
+      text: >-
+        100% of 1LP merged relations across 192 (curve, |B_L|) cells verify exact group
+        equality; probes follow sqrt(2|B|N^2/|B_L|) monotonically downward to |B_L| = N
+        while remaining strictly slower than <-1>-rho on 32/32 curves for |B| >= 2 [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Across 128 (curve, V) percolation cells, 100% of 2LP edges verify L_1 + L_2 == Q_t
+        and mean probes(|E|=ceil(V/2))/N stays in [0.45, 0.56] across all 4 V tiers
+        independent of V [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q2, Q3]
+      text: >-
+        100% of end-to-end ECDLP solves verify [k_rec]G == Q across 32 curves; OLS ops
+        slopes follow rho ~ 0.50 (O(1) RAM) and 1lp_b1 ~ 0.50 (O(sqrt(N)) RAM) <
+        1lp_opt ~ 0.625 < 0lp_s3 ~ 0.667 < 2lp_perc ~ 1.00 [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q4]
+      text: >-
+        Core Lean 4 v4.34.1 formalization builds in < 15 s with zero external deps,
+        >= 80 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-1lp-2lp-erdos-renyi-percolation-20261225
+paths:
+  root: research/prime_field_1lp_2lp_erdos_renyi_percolation_20261225
+  out: benchmarks/20261225-prime-1lp-2lp-erdos-renyi-percolation
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_1lp_2lp_erdos_renyi_percolation_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_1lp_2lp_erdos_renyi_percolation_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1A, 1B, and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_1lp_2lp_erdos_renyi_percolation_20261225/native/target/release/prime_1lp_2lp_percolation
+      - --seeds
+      - research/prime_field_1lp_2lp_erdos_renyi_percolation_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-1lp-2lp-erdos-renyi-percolation/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-1lp-2lp-erdos-renyi-percolation/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        320/320 G(V, E) graphs match beta_1 == E - V + CC with sharp r=0.50 transition,
+        42/42 F_p* IC + 14/14 F_p* rho solves verify, 2LP beats 0LP by >= 2.0x at 24b..28b,
+        and alpha_2lp < 0.35 << alpha_rho [pcc:unverified].
+      verdict: >-
+        Positive controls calibrated: Erdos-Renyi giant-component percolation and F_p*
+        1LP/2LP sub-rho L[1/2] speedups confirmed live [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        100% of E(F_p) relations and solves verify, 1LP obeys W >= sqrt(2|B|N) losing to
+        <-1>-rho for |B| >= 2 and collapsing to O(sqrt(N))-RAM birthday at |B|=1, and 2LP
+        obeys probes(|E|=V/2)/N ~ 0.50 independent of V with Omega(N) scaling [pcc:unverified].
+      verdict: >-
+        Closed obstruction on prime-order E(F_p): 1LP degenerates to birthday collision and
+        2LP percolation suffers exact |B_L| cancellation at Theta(N) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal graph-rank, 1LP birthday-degeneration, and 2LP cancellation theorems
+        machine-checked in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any G(V, E) graph fails Euler cycle-rank parity.
+    - Any F_p* or E(F_p) solve fails discrete-log verification.
+    - Any E(F_p) merged 1LP/2LP relation fails group-law verification or 0LP relation fails S_3 == 0.
+    - Lean 4 contains any sorry, axiom, or native_decide.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_1lp_2lp_erdos_renyi_percolation_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_1lp_2lp_erdos_renyi_percolation_20261225/REPORT.md
+    - research/prime_field_1lp_2lp_erdos_renyi_percolation_20261225/REPORT.svg
+    - research/prime_field_1lp_2lp_erdos_renyi_percolation_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-1lp-2lp-erdos-renyi-percolation
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

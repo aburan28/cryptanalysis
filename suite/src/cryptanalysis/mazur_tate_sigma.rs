@@ -50,6 +50,12 @@
 //!         d² · H/2 - d · (L_P + H/2) + L_Q = 0
 //! ```
 //!
+//! This equation additionally requires `Q̂ = [d]P̂` exactly in the p-adic
+//! Lie group. Arbitrary Hensel lifts of `Q=[d]P mod p` differ by a free
+//! formal discrepancy, so the displayed scalar equation does not follow
+//! from finite-field equality alone. A full sigma implementation must
+//! supply that missing relation or another gauge-breaking constraint.
+//!
 //! Solve quadratic for `d` mod `p`.  Two roots; need a second
 //! constraint to pick the correct one (e.g., reduction mod a small
 //! prime or trial verification).

@@ -1,0 +1,200 @@
+schema: crypto.experiment/v1
+id: EXP-PDSF-001
+version: 1
+title: Prime-field F_p* Dickman rho(u) smoothness and subexponential L_p[1/2] index calculus vs E(F_p) non-homomorphic lift obstruction
+status: draft
+owner: antigravity-wave70c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - dickman-smoothness
+  - index-calculus
+  - multiplicative-lift
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/PROTOCOL.md
+  results: research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/REPORT.md
+question:
+  summary: >-
+    Pinpoint and empirically plus formally prove why subexponential L_p[1/2]
+    index calculus shatters O(sqrt(N)) Pollard rho in prime-order subgroups
+    G_q of F_p* already at 30..34b safe primes, while prime-field E(F_p)
+    index calculus stalls at Omega(N^{2/3}): Z -> F_p* is a small-height
+    multiplicative monoid homomorphism obeying constant Dickman rho(u)
+    smoothness, whereas Z-factoring x([k]G) has identical Dickman rho(u)
+    density yet zero group-homomorphic consistency, forcing true E(F_p)
+    group smoothness to decay exponentially in log_2(p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does a zero-dep live F_p* L_p[1/2] index-calculus solver over 18..34b
+        safe primes p = 2q + 1 bend downward (OLS slope ~ 0.25..0.34 << 0.50)
+        and decisively beat matched W=16 F_p* Pollard rho by >= 5x..30x at
+        30..34b with 100.0% exact g^{k_rec} == h mod p verification [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16..28b matched safe primes and prime-order curves E(F_p) at
+        u in {2, 3, 4}, do F_p* Z-smoothness and E(F_p) coordinate factoring
+        x([k]G) hit identical constant Dickman rho(u) density while differing
+        sharply in homomorphic consistency (100.0% vs ~0.00% over 140,000
+        triples), and does true E(F_p) m=2 group smoothness decay exponentially
+        in log_2(p) far below rho(u) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On a unified 14..34b 4-way live verified benchmark (F_p* L_p[1/2] IC,
+        F_p* W=16 rho, E(F_p) W=16 rho, E(F_p) m=2 table IC), do the four arms
+        cleanly separate into the exact L_p[1/2] < O(N^{1/2}) < Omega(N^{2/3})
+        complexity hierarchy [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Z -> F_p* multiplicative relation lifting, safe-prime sign
+        cancellation, individual-log descent exactness, explicit short-Weierstrass
+        x(P+Q) non-multiplicativity counterexamples, Dickman constant vs
+        polynomial E(F_p) group-smoothness asymptotic separation, and the
+        L_p[1/2] < O(p^{1/2}) < Omega(p^{2/3}) hierarchy be certified in
+        zero-dep core Lean 4 v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 36/36 (100.0%) F_p* targets across 18..34b verify g^{k_rec} == h mod p;
+        F_p* L_p[1/2] IC bends downward (OLS slope <= 0.36) and beats matched
+        W=16 F_p* Pollard rho by >= 5x (direct) and >= 10x (ratrec) at 30..34b [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        F_p* Z-smoothness and x([k]G) coordinate factoring both converge to constant
+        Dickman rho(2)=0.3069, rho(3)=0.0486, rho(4)=0.00491 (ratio in [0.92, 1.08],
+        |OLS slope| <= 0.03), while homomorphic consistency separates 100.0% vs
+        <= 0.01% across 140,000 triples and true E(F_p) m=2 group smoothness decays
+        exponentially (existential slopes -1/3, -1/2 at u=3,4; random-pair slopes
+        -(2 - 2/u) at u=2,3,4) [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Unified 14..34b 4-way benchmark verifies 100.0% of solves across all four
+        arms with clean slope separation: F_p* IC <= 0.36 < F_p* rho & E(F_p) rho
+        ~ 0.50 < E(F_p) m=2 IC ~ 0.67 (>= 25x slower than E(F_p) rho at 30b) [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        Zero-dep core Lean 4 formalization compiles cleanly under v4.34.1 in < 15 s
+        with >= 65 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-dickman-smoothness-fpstar-vs-ec-lift-20261225
+paths:
+  root: research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225
+  out: research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/native/target/release/prime_dickman_lift
+      - --seeds
+      - research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/SEEDS.json
+      - --out
+      - research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100.0% of F_p* solves verify g^{k_rec} == h mod p, F_p* L_p[1/2] IC slope
+        is <= 0.36, and IC beats matched W=16 F_p* Pollard rho by >= 5x at 30..34b [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: zero-dep subexponential L_p[1/2] index calculus
+        decisively shatters Pollard rho in F_p* already at 30..34b [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        x([k]G) matches Dickman rho(u) at ~1.00x yet exhibits <= 0.01% homomorphic
+        consistency vs 100.0% in F_p*, true E(F_p) m=2 group smoothness decays
+        exponentially far below rho(u), and E(F_p) m=2 IC diverges as ~N^{2/3}
+        strictly above E(F_p) Pollard rho [pcc:unverified].
+      verdict: >-
+        Exact missing structural axiom isolated: prime-field E(F_p) lacks a
+        small-height group-homomorphic lift from Z, eliminating Dickman rho(u)
+        relation harvesting and locking prime-field E(F_p) IC above Omega(N^{2/3}) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal multiplicative-lift, non-multiplicativity obstruction, Dickman vs
+        polynomial separation, and L_p[1/2] < O(p^{1/2}) < Omega(p^{2/3}) hierarchy
+        certified [pcc:unverified].
+  invalidation:
+    - Any reported F_p* solve fails g^{k_rec} == h mod p verification.
+    - Any reported E(F_p) solve fails [k_rec]G == Q verification.
+    - F_p* L_p[1/2] IC fails to beat matched F_p* Pollard rho at 30..34b.
+    - F_p* multiplicative homomorphism check fails 100.0% exactness.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/REPORT.md
+    - research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/REPORT.svg
+    - research/prime_field_dickman_smoothness_fpstar_vs_ec_lift_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-dickman-smoothness-fpstar-vs-ec-lift
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

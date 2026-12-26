@@ -1,0 +1,282 @@
+{
+  "branch": "codex/prime-m6-gram-detector-20261222",
+  "closed_utc": "2026-12-22T12:21:49.421200+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_gram_detector_20261222/harness.py",
+        "--output",
+        "research/prime_m6_gram_detector_20261222/candidate-repeat.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T12:17:49.809126+00:00",
+      "wall_s": 3.7433944160002284
+    }
+  ],
+  "commit": "481a33a9fe866a254084cebea349b7a514349749",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T12:15:20.749610+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1215Z-prime-m6-gram-detector",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "natural_true_relations_r4073",
+      "note": "Exact full-point truth in 256 coordinate-only out-of-base natural source probes; all were false negatives.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 23.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "useful_gram_detections_r4073",
+      "note": "Detected verified six-summand relations on the same frozen sources; zero is not an asymptotic probability.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "candidate_fp_ops_per_probe_r4073",
+      "note": "Mean charged M+S+A+I plus selection/root tests per failed probe; excludes independent truth census.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1555.44140625
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_ops_r4073",
+      "note": "Same coordinate-only held-out Q recovered and verified from cold start; setup, walk, restarts and verification included.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 26394.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "natural_true_relations_r65831",
+      "note": "Exact full-point truth in 256 coordinate-only out-of-base natural source probes; all were false negatives.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 40.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "useful_gram_detections_r65831",
+      "note": "Detected verified six-summand relations on the same frozen sources; zero is not an asymptotic probability.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "candidate_fp_ops_per_probe_r65831",
+      "note": "Mean charged M+S+A+I plus selection/root tests per failed probe; excludes independent truth census.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2915.98828125
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_ops_r65831",
+      "note": "Same coordinate-only held-out Q recovered and verified from cold start; setup, walk, restarts and verification included.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 116913.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "natural_true_relations_r131009",
+      "note": "Exact full-point truth in 256 coordinate-only out-of-base natural source probes; all were false negatives.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 31.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "useful_gram_detections_r131009",
+      "note": "Detected verified six-summand relations on the same frozen sources; zero is not an asymptotic probability.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "candidate_fp_ops_per_probe_r131009",
+      "note": "Mean charged M+S+A+I plus selection/root tests per failed probe; excludes independent truth census.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3286.515625
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_ops_r131009",
+      "note": "Same coordinate-only held-out Q recovered and verified from cold start; setup, walk, restarts and verification included.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 546145.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "natural_true_relations_r524497",
+      "note": "Exact full-point truth in 256 coordinate-only out-of-base natural source probes; all were false negatives.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 64.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 256,
+      "name": "useful_gram_detections_r524497",
+      "note": "Detected verified six-summand relations on the same frozen sources; zero is not an asymptotic probability.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "candidate_fp_ops_per_probe_r524497",
+      "note": "Mean charged M+S+A+I plus selection/root tests per failed probe; excludes independent truth census.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4055.4765625
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "rho_cold_fp_ops_r524497",
+      "note": "Same coordinate-only held-out Q recovered and verified from cold start; setup, walk, restarts and verification included.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 6990283.0
+    }
+  ],
+  "problem": "classical:ordinary-prime-ECDLP-single-target-six-summand-gram-screen",
+  "raw": [
+    {
+      "bytes": 38099,
+      "path": "research/prime_m6_gram_detector_20261222/candidate.json.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e9/e93ed78f802fd9dcac79016e16405d700a795713e5e173ec94db4098bc54b20f",
+      "sha256": "e93ed78f802fd9dcac79016e16405d700a795713e5e173ec94db4098bc54b20f",
+      "uploaded": false
+    },
+    {
+      "bytes": 431,
+      "path": "research/prime_m6_gram_detector_20261222/candidate-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a4/a4a7b12ca9ec08691295f81fd655d3af26fd478ebbaaca26e1b96422efd505db",
+      "sha256": "a4a7b12ca9ec08691295f81fd655d3af26fd478ebbaaca26e1b96422efd505db",
+      "uploaded": false
+    },
+    {
+      "bytes": 38102,
+      "path": "research/prime_m6_gram_detector_20261222/candidate-repeat.json.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/34/343b8360753489d4d59d1b072fc98b42aaf8805883c3f479ffc7b29da701395f",
+      "sha256": "343b8360753489d4d59d1b072fc98b42aaf8805883c3f479ffc7b29da701395f",
+      "uploaded": false
+    },
+    {
+      "bytes": 674,
+      "path": "research/prime_m6_gram_detector_20261222/repeat-command.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d0/d015c5c06cd89fd27dd1afdcd3510ba99a1fd43c7b6ad10cea9c539d61cf92dd",
+      "sha256": "d015c5c06cd89fd27dd1afdcd3510ba99a1fd43c7b6ad10cea9c539d61cf92dd",
+      "uploaded": false
+    },
+    {
+      "bytes": 5522,
+      "path": "research/prime_m6_gram_detector_20261222/rho.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f0/f0d2327362bec48fe0b44cbb229926fb48e221323b8569f893662fca6e5b9e66",
+      "sha256": "f0d2327362bec48fe0b44cbb229926fb48e221323b8569f893662fca6e5b9e66",
+      "uploaded": false
+    },
+    {
+      "bytes": 1501,
+      "path": "research/prime_m6_gram_detector_20261222/audit.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1e/1e852aa1fdeab26f407e2699dd5b6a8c8e7a3f75374b92541e877b7dac951f8d",
+      "sha256": "1e852aa1fdeab26f407e2699dd5b6a8c8e7a3f75374b92541e877b7dac951f8d",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_gram_detector_20261222/REPORT.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-gram-detector",
+  "status": "measured",
+  "summary": "Scoped negative: a true six-sum zero minor does not imply zero Gram determinant. All 158 natural true relations missed in four frozen toy panels; independent audit and four cold same-target rho logs passed. No ECDLP speed or security claim. [pcc:unverified]",
+  "validation": "research/prime_m6_gram_detector_20261222/audit.json"
+}

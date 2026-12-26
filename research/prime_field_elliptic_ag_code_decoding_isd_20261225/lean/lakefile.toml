@@ -1,0 +1,6 @@
+name = "elliptic_ag_code_decoding_isd"
+version = "0.1.0"
+defaultTargets = ["EllipticAgCodeDecodingIsd"]
+
+[[lean_lib]]
+name = "EllipticAgCodeDecodingIsd"

@@ -1,0 +1,206 @@
+schema: crypto.experiment/v1
+id: EXP-PTZV-001
+version: 1
+title: Frey-Lange trace-zero varieties G_3(E) and G_5(E) Frobenius eigenspace orthogonality vs prime-order E(F_p) ECDLP
+status: draft
+owner: antigravity-wave73b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - trace-zero-variety
+  - frey-lange
+  - weil-restriction
+  - semaev-s3
+  - frobenius-orthogonality
+  - lean4
+links:
+  protocol: research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225/PROTOCOL.md
+  results: research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225/REPORT.md
+question:
+  summary: >-
+    Determine empirically and formally whether base-changing a prime-order E(F_p) DLP into
+    E(F_{p^3}) or E(F_{p^5}) can transfer any discrete-logarithm signal onto the Frey-Lange
+    trace-zero variety G_3(E) or G_5(E) or exploit trace-zero Weil-restriction relations to
+    beat O(p^(1/2)) on E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact zero-dep F_{p^3} and F_{p^5} implementations satisfy 100.0% of the exact
+        Frobenius order factorizations, trace-zero projections onto G_3(E) and G_5(E),
+        Diem-Scholten G_3(E) S_3 Weil-restriction relations, and the G_5(E) O(p^(3/2)) vs
+        O(p^2) exponent gap across 12 prime-order curves (10..18b) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 cold prime-order E(F_p) curves (12..20b, N > 5 prime), do E(F_p) and G_n(E)
+        (n in {3, 5}) exhibit 100.0% trace-projection annihilation, 24/24 universal cyclotomic
+        congruence and coprimality gcd(N, #G_n(E)) == 1 (Hom(E(F_p), G_n(E)) = {0}), and zero
+        cross-rank transfer under mixed base-change relations [pcc:unverified]?
+    - id: Q3
+      text: >-
+        In live verified W=16 Pollard rho benchmarks, does base-changed E(F_p) in E(F_{p^3})
+        preserve exact 1.000x group-op parity while paying >= 5x F_p-mul overhead, and does
+        live G_3(E) Pollard rho scale as O(p) (slope ~1.00 in log2 p) vs O(p^(1/2)) on E(F_p)
+        [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the exact #E(F_{p^3}) and #E(F_{p^5}) order factorizations, Universal Cyclotomic
+        Congruence Theorems, coprime and Frobenius-equivariant Hom-vanishing, trace-projection
+        annihilation, and direct-sum relation decoupling be certified in zero-dep core Lean 4
+        v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 12 curves (10..18b) verify exact #E(F_{p^n}) == #E(F_p) * #G_n(E), 3000/3000 F_{p^3}
+        and 1200/1200 F_{p^5} trace projections into G_n(E), 100.0% G_3 Diem-Scholten factor
+        base membership with >= 100 verified non-trivial S_3 relations, and G_5 GTTD exponent
+        1.50 < 2.00 G_5 rho [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Across 24 cold prime-order curves (12..20b), 4800/4800 F_{p^3} and 2400/2400 F_{p^5}
+        base-curve points annihilate identically under pi_{G_n}, 24/24 satisfy the universal
+        cyclotomic congruences and gcd(N, #G_n(E)) == 1, and 2400/2400 mixed relations decouple
+        orthogonally with 0 cross-rank transfer [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Matched W=16 Pollard rho (64/64 native + 64/64 base-changed solves on 16 curves 12..20b)
+        shows exact 1.000x group-op parity (OLS slope in [0.44, 0.56]) with >= 5x F_p-mul
+        overhead in F_{p^3}, while live G_3(E) Pollard rho (40/40 solves on 10 curves 8..12b)
+        scales at OLS slope [0.82, 1.18] in log2 p [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/TraceZeroVarietyG3G5Orthogonality.lean compiles cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 65 constructive theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-trace-zero-variety-g3-g5-orthogonality-20261225
+paths:
+  root: research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225
+  out: research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep F_{p^3}/F_{p^5} trace-zero probe crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225/native/target/release/prime_trace_zero_orthogonality
+      - --seeds
+      - research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-trace-zero-variety-g3-g5-orthogonality/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-trace-zero-variety-g3-g5-orthogonality/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        12/12 order identities, 3000/3000 F_{p^3} and 1200/1200 F_{p^5} trace projections,
+        100.0% G_3 Diem-Scholten factor-base membership with >= 100 verified S_3 relations,
+        and G_5 GTTD exponent 1.50 < 2.00 G_5 rho hold [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: G_3(E) and G_5(E) trace-zero varieties are genuinely
+        constructed with verified Diem-Scholten S_3 Weil-restriction relations and sub-rho
+        G_5(E) Weil-restriction exponent O(p^(3/2)) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        4800/4800 F_{p^3} and 2400/2400 F_{p^5} base-curve points annihilate under pi_{G_n},
+        24/24 curves satisfy exact cyclotomic congruences and gcd(N, #G_n(E)) == 1, and
+        2400/2400 mixed relations decouple orthogonally with 0 cross-rank transfer
+        [pcc:unverified].
+      verdict: >-
+        Exact Frobenius eigenspace orthogonality confirmed: E(F_p) and G_n(E) are 100%
+        orthogonal with trivial intersection, zero Hom(E(F_p), G_n(E)), and zero relation
+        transfer into E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        128/128 matched E(F_p) vs E(F_{p^3}) solves verify exact 1.000x group-op parity with
+        >= 5x F_p-mul overhead, and 40/40 G_3(E) solves verify slope in [0.82, 1.18] in log2 p
+        [pcc:unverified].
+      verdict: >-
+        Live benchmark confirms base-change incurs strict extension-field multiplication
+        overhead with zero asymptotic speedup while G_3(E) scales as O(p) vs O(p^(1/2)) on
+        E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Trace-zero order identities, Universal Cyclotomic Congruences, coprime and
+        Frobenius-equivariant Hom-vanishing, and orthogonal relation decoupling certified in
+        core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any algebraic order mismatch or F_{p^3}/F_{p^5} arithmetic or Frobenius parity discrepancy.
+    - Any trace-projection failure Tr_n([n]P - Tr_n(P)) != O or base-curve non-annihilation.
+    - Any Panel 3 Pollard rho solve failing [k_rec]G == Q or Tr_3 == O on G_3(E).
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225/REPORT.md
+    - research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225/REPORT.svg
+    - research/prime_field_trace_zero_variety_g3_g5_orthogonality_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-trace-zero-variety-g3-g5-orthogonality
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

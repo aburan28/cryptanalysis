@@ -1,0 +1,78 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Length 3075 >> stream
+BT
+/F1 9 Tf
+36 756 Td
+13 TL
+/F2 9.5 Tf
+(Wave 80C \(EXP-PSLA-001\): Index-Calculus Sparse LA & Zero-LA Harvest Floor [pcc:unverified]) Tj T*
+/F1 8.5 Tf
+(Study: PRIME-SPARSE-LA-SGE-WIEDEMANN-LANCZOS-FLOOR-20261225 | Verdict: CLOSED_OBSTRUCTED_HARVEST_FLOOR) Tj T*
+/F1 8.5 Tf
+(Benchrec: 20261226T0832Z-prime-sparse-la-sge-wiedemann-lanczos | wall=13.832s | commit_dirty=false | 127 Lean4 thms \(0 sorry\)) Tj T*
+/F1 8.5 Tf
+() Tj T*
+/F2 9.5 Tf
+(1. Panel 1 - Exact 5-Solver Z/NZ Linear Algebra Suite \(d in {64,128,256,512}, w=4, 60/60 verified, 12/12 5-way parity\) [pcc:unverified]) Tj T*
+/F1 8.5 Tf
+(   Dense Gauss O\(d^3\): OLS slope=2.9972 \(R^2=1.0000\); d=512: 44.75M muls, 56.4ms, 2.11 MiB) Tj T*
+/F1 8.5 Tf
+(   SGE + Sparse Core:  OLS slope=1.9942; d=512: 2.43M muls \(18.4x win\), 8.8ms, 21.8 KiB) Tj T*
+/F1 8.5 Tf
+(   Scalar Wiedemann:   OLS slope=2.0028; d=512: 3.93M muls \(11.39x win\), depth=1024, 1534 mv) Tj T*
+/F1 8.5 Tf
+(   Block Wied \(b=4\):   OLS slope=1.8751; d=512: 7.12M muls \(6.29x win\), depth=268 \(3.82x shallower\)) Tj T*
+/F1 8.5 Tf
+(   Lanczos mod N:      OLS slope=2.0009; d=512: 3.93M muls \(11.38x win\), 512 mv \(3.00x fewer\), 28.7 KiB RAM) Tj T*
+/F1 8.5 Tf
+() Tj T*
+/F2 9.5 Tf
+(2. Panel 2 - Structural Matrix Contrast: F_p^* Power-Law vs Cold E\(F_p\) Uniform Weight-2 / Weight-3 [pcc:unverified]) Tj T*
+/F1 8.5 Tf
+(   F_p^* L[1/2] \(20..28b, 10 safe primes, 50/50 DLP verified\): top_col=61.3%, CV=1.960, SGE dim=7.58x \(min 5.78x\), LA ops=441.0x) Tj T*
+/F1 8.5 Tf
+(   E\(F_p\) m=2 \(w=2, 24 curves\): top_col=4.98%, CV=0.637 \(uniform\), SGE core_rows=0 \(O\(|B|\) forest+cycle, 45894x LA cut\)) Tj T*
+/F1 8.5 Tf
+(   E\(F_p\) m=3 \(w=3, 24 curves\): top_col=24.61%, CV=0.730 \(uniform\), 2-core=73.9% \(3-XORSAT c_3=0.818 stall, 87.6x SGE LA cut\)) Tj T*
+/F1 8.5 Tf
+() Tj T*
+/F2 9.5 Tf
+(3. Panel 3 - Cold Prime-Field E\(F_p\) Zero-LA Harvest Floor \(24 curves 12b..18b, 288/288 verified [k_rec]G==Q\) [pcc:unverified]) Tj T*
+/F1 8.5 Tf
+(   Pollard Rho W=16 \(<-1>\): OLS=0.5460 \(A/A 0.5973\), 608 B O\(1\) RAM, 18b med=818.5 ops) Tj T*
+/F1 8.5 Tf
+(   EC-IC m=2 \(LA=0!\):       OLS=0.9527 \(R^2=0.9974\), loses 24/24 curves, 18b med=98763.5 \(120.7x rho\)) Tj T*
+/F1 8.5 Tf
+(   EC-IC m=3 \(LA=0!\):       OLS=0.6516 \(R^2=0.9990\), loses 24/24 curves, 18b med=11530.5 \(14.1x rho\)) Tj T*
+/F1 8.5 Tf
+(   EC-IC m=2 Free-S3+LA=0:  OLS=0.4949 \(R^2=0.9998\), loses 4/4 rung medians \(2.29x/2.42x/2.60x/1.48x rho\)) Tj T*
+/F1 8.5 Tf
+() Tj T*
+/F2 9.5 Tf
+(4. Panel 4 - Zero-Dep Core Lean 4 v4.34.1 Formalization \(127 constructive 0-sorry theorems, 3.14s build\) [pcc:unverified]) Tj T*
+/F1 8.5 Tf
+(   Proved: Wiedemann/Krylov soundness + zero-root deflation; Block Wiedemann b=4 depth \(2d+3\)/4; Lanczos 3-term M-orthogonality;) Tj T*
+/F1 8.5 Tf
+(   SGE row/leaf/doubleton kernel preservation; Integer AM-GM \(B^2+2p\)^2>=8pB^2 \(C^2>=8p > 1.253^2*p\); m=3 4C^3>=27p^2;) Tj T*
+/F1 8.5 Tf
+(   Universal a-table MITM Zero-LA floor: C^\(2a-1\) >= p^a \(strict super-sqrt gap 2a > 2a-1 for ALL a>=1\). transfers_to_prime_field_fp=false.) Tj T*
+ET
+endstream endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+3523
+%%EOF

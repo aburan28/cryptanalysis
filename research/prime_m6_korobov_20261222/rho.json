@@ -1,0 +1,254 @@
+{
+  "candidate_sha256": "aa40e7d8af84ee686817005be9e1e8a18d86af75afbd4bb6c4ddbc10e936b322",
+  "rows": [
+    {
+      "G": [
+        2,
+        1636
+      ],
+      "Q": [
+        4097,
+        1434
+      ],
+      "branch_counts": {
+        "doubling": 1029,
+        "identity": 103,
+        "inverse": 0,
+        "ordinary": 601
+      },
+      "censored": false,
+      "collision": {
+        "a_new": 2914,
+        "a_old": 724,
+        "b_new": 1048,
+        "b_old": 3694,
+        "denominator_mod_r": 2646
+      },
+      "failed_collisions": 2,
+      "max_seen": 42,
+      "p": 4099,
+      "phase_counts": {
+        "setup": {
+          "A": 9277,
+          "I": 1546,
+          "M": 8220,
+          "S": 21116,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "verify": {
+          "A": 96,
+          "I": 16,
+          "M": 86,
+          "S": 219,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "walk": {
+          "A": 451,
+          "I": 68,
+          "M": 272,
+          "S": 884,
+          "legendre": 0,
+          "sqrt": 0
+        }
+      },
+      "process_peak_rss_bytes": 21872640,
+      "r": 4073,
+      "restarts": 3,
+      "scalar": 2984,
+      "seed_sha256": "fa279b72e42262b8cd16958f18ce2ed956ea79af46a52f54a370553fee810456",
+      "steps": 68,
+      "total_fp_ops": 40621,
+      "verified": true,
+      "wall_s": 0.0037295419970178045
+    },
+    {
+      "G": [
+        0,
+        23000
+      ],
+      "Q": [
+        65516,
+        53336
+      ],
+      "branch_counts": {
+        "doubling": 44183,
+        "identity": 3163,
+        "inverse": 0,
+        "ordinary": 26582
+      },
+      "censored": false,
+      "collision": {
+        "a_new": 18162,
+        "a_old": 51417,
+        "b_new": 24349,
+        "b_old": 7803,
+        "denominator_mod_r": 49285
+      },
+      "failed_collisions": 92,
+      "max_seen": 180,
+      "p": 65519,
+      "phase_counts": {
+        "setup": {
+          "A": 407087,
+          "I": 67840,
+          "M": 1173782,
+          "S": 1129611,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "verify": {
+          "A": 102,
+          "I": 17,
+          "M": 296,
+          "S": 284,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "walk": {
+          "A": 18967,
+          "I": 2908,
+          "M": 46528,
+          "S": 46528,
+          "legendre": 0,
+          "sqrt": 0
+        }
+      },
+      "process_peak_rss_bytes": 21905408,
+      "r": 65831,
+      "restarts": 93,
+      "scalar": 6531,
+      "seed_sha256": "c86f40fdbba7401ce5f27b0ef07d248d67f4c2fa08569863195a9f8032cd5a0e",
+      "steps": 2908,
+      "total_fp_ops": 2823185,
+      "verified": true,
+      "wall_s": 0.2399755419974099
+    },
+    {
+      "G": [
+        1,
+        58832
+      ],
+      "Q": [
+        131070,
+        41498
+      ],
+      "branch_counts": {
+        "doubling": 42841,
+        "identity": 2857,
+        "inverse": 0,
+        "ordinary": 25566
+      },
+      "censored": false,
+      "collision": {
+        "a_new": 65799,
+        "a_old": 130185,
+        "b_new": 26526,
+        "b_old": 65751,
+        "denominator_mod_r": 39225
+      },
+      "failed_collisions": 83,
+      "max_seen": 161,
+      "p": 131071,
+      "phase_counts": {
+        "setup": {
+          "A": 394786,
+          "I": 65791,
+          "M": 1269894,
+          "S": 1161275,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "verify": {
+          "A": 126,
+          "I": 21,
+          "M": 404,
+          "S": 370,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "walk": {
+          "A": 16883,
+          "I": 2595,
+          "M": 46710,
+          "S": 44115,
+          "legendre": 0,
+          "sqrt": 0
+        }
+      },
+      "process_peak_rss_bytes": 21905408,
+      "r": 131009,
+      "restarts": 84,
+      "scalar": 11451,
+      "seed_sha256": "ca494bb9a31d2db377e0fa2869d356a5fd81c12d349a47f76695cafc33b27e38",
+      "steps": 2595,
+      "total_fp_ops": 2934563,
+      "verified": true,
+      "wall_s": 0.24409583400120027
+    },
+    {
+      "G": [
+        0,
+        415214
+      ],
+      "Q": [
+        524286,
+        479292
+      ],
+      "branch_counts": {
+        "doubling": 3994,
+        "identity": 239,
+        "inverse": 0,
+        "ordinary": 2278
+      },
+      "censored": false,
+      "collision": {
+        "a_new": 503375,
+        "a_old": 502522,
+        "b_new": 31321,
+        "b_old": 13111,
+        "denominator_mod_r": 506287
+      },
+      "failed_collisions": 6,
+      "max_seen": 77,
+      "p": 524287,
+      "phase_counts": {
+        "setup": {
+          "A": 36334,
+          "I": 6055,
+          "M": 129054,
+          "S": 119022,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "verify": {
+          "A": 156,
+          "I": 26,
+          "M": 554,
+          "S": 511,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "walk": {
+          "A": 1247,
+          "I": 191,
+          "M": 3820,
+          "S": 3629,
+          "legendre": 0,
+          "sqrt": 0
+        }
+      },
+      "process_peak_rss_bytes": 21905408,
+      "r": 524497,
+      "restarts": 7,
+      "scalar": 233849,
+      "seed_sha256": "3a4a7ba7cb6d73f4ba81d6d0c99b983abb50bace5fe964ea7b8f63bf75f74c79",
+      "steps": 191,
+      "total_fp_ops": 294327,
+      "verified": true,
+      "wall_s": 0.023432166999555193
+    }
+  ],
+  "schema": "prime-m6-korobov-rho/1"
+}

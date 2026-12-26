@@ -1,0 +1,6 @@
+name = "quantumPeriodFindingClassicalSimEcWall"
+version = "0.1.0"
+defaultTargets = ["QuantumPeriodFindingClassicalSimEcWall"]
+
+[[lean_lib]]
+name = "QuantumPeriodFindingClassicalSimEcWall"

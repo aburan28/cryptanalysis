@@ -1,0 +1,61 @@
+{
+  "study_id": "PRIME-CJLOSS-KNAPSACK-LATTICE-DENSITY-VS-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T08:25:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258004,
+  "streams": {
+    "panel1_z_knapsack": 202612258011,
+    "panel1_mod_knapsack": 202612258012,
+    "panel1_mitm_compare": 202612258013,
+    "panel2_curve_gen": 202612258021,
+    "panel2_planted_keys": 202612258022,
+    "panel2_rho_walks": 202612258023,
+    "panel3_curve_gen": 202612258031,
+    "panel3_wall1_planted": 202612258032,
+    "panel3_wall1_residuals": 202612258033,
+    "panel3_wall2_cold_targets": 202612258034,
+    "panel3_wall2_planted_targets": 202612258035,
+    "panel3_wall2_rho_walks": 202612258036
+  },
+  "panel1_params": {
+    "dims": [12, 16, 20, 24],
+    "z_densities": [0.35, 0.50, 0.65, 0.75, 0.85, 0.94, 1.05, 1.25],
+    "z_instances_per_cell": 10,
+    "mod_densities": [0.35, 0.50, 0.65, 0.85, 1.05, 1.25],
+    "mod_instances_per_cell": 4,
+    "mitm_compare_dims": [12, 16, 20, 24, 28],
+    "mitm_compare_density": 0.50,
+    "mitm_compare_instances_per_dim": 4,
+    "lll_delta": 0.99
+  },
+  "panel2_planted_pairs": [
+    [18, 8], [18, 8], [18, 10], [18, 10],
+    [20, 8], [20, 10], [20, 10], [20, 12],
+    [22, 10], [22, 10], [22, 12], [22, 14],
+    [24, 10], [24, 12], [24, 12], [24, 14]
+  ],
+  "panel2_params": {
+    "rho_walk_width": 16
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18,
+    19, 19, 19, 19,
+    20, 20, 20, 20
+  ],
+  "panel3_params": {
+    "wall1_min_bits": 16,
+    "wall1_densities": [0.35, 0.50, 0.65],
+    "wall1_instances_per_curve_density": 4,
+    "wall1_residual_samples_per_curve": 80,
+    "wall1_residual_bins": 10,
+    "wall2_max_bits": 18,
+    "wall2_rho_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}

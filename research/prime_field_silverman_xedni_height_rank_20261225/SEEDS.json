@@ -1,0 +1,40 @@
+{
+  "study_id": "PRIME-SILVERMAN-XEDNI-CALCULUS-HEIGHT-RANK-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T11:25:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258904,
+  "streams": {
+    "cold_curve_gen": 202612258911,
+    "cold_target_q": 202612258912,
+    "planted_37a1_primes": 202612258921,
+    "planted_37a1_targets": 202612258922,
+    "cold_xedni_r4_points": 202612258931,
+    "cold_xedni_r5_lll_points": 202612258932,
+    "cold_xedni_mestre_pool": 202612258933,
+    "cold_pollard_rho_targets": 202612258941,
+    "cold_pollard_rho_walks": 202612258942
+  },
+  "curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "params": {
+    "lifts_per_cold_curve": 10,
+    "lll_r5_lifts_per_curve": 1,
+    "mestre_filter_pool_per_curve": 20,
+    "mestre_calibration_bounds": [100, 250, 500],
+    "mestre_cold_bound": 200,
+    "good_aux_primes_count": 8,
+    "good_aux_prime_min": 101,
+    "relation_box_bound": 3,
+    "filtered_relation_box_bound": 4,
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4
+  }
+}

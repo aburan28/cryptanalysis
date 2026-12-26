@@ -1,0 +1,215 @@
+schema: crypto.experiment/v1
+id: EXP-PIGC-001
+version: 1
+title: Supersingular isogeny graphs, CSIDH, and Delfs-Galbraith O(p^(1/4)) vs ordinary prime-order E(F_p) ECDLP
+status: draft
+owner: antigravity-wave71b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - supersingular-isogeny-graph
+  - ramanujan-graph
+  - delfs-galbraith
+  - csidh
+  - class-group-action
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/PROTOCOL.md
+  results: research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/REPORT.md
+question:
+  summary: >-
+    Measure head-to-head over identical prime fields F_p why F_p-rational supersingular
+    isogeny path-finding (Delfs-Galbraith) and CSIDH class-group vectorization achieve
+    O(p^(1/4)) while full G_2(F_{p^2}) path-finding and ordinary prime-order E(F_p) ECDLP
+    both stay at O(p^(1/2)), and certify the exact cardinality and non-action separation
+    in zero-dep Rust and core Lean 4 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 18 primes p == 3 mod 4 (10..15b), does exact G_2(F_{p^2}) construction via
+        Phi_2(X,Y)=0 verify 100% Eichler-Deuring vertex counts, 100% Lanczos Ramanujan
+        bound |lambda_2| <= 2 sqrt(2), |V(F_p)| = Theta(sqrt(p)), and live Delfs-Galbraith
+        F_p-spine MITM scaling as O(p^(1/4)) vs O(p^(1/2)) for full G_2 MITM [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 14 exact CSIDH primes p = 4*prod(ell_i)-1 (12..18b), does Montgomery x-only
+        Velu evaluation verify 100% Abelian commutativity and O(p^(1/4)) MITM vectorization,
+        while matched ordinary prime-order E(F_p) curves have |E(F_p)| = Theta(p) and
+        every closed F_p-isogeny cycle collapses to scalar [lambda] with 0 new mod N rank
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 16 matched primes (10..20b), do all three live verified solvers (CSIDH/DG MITM,
+        full G_2 MITM, and ordinary W=16 Pollard rho) demonstrate an exact p^(1/4) separation
+        that collapses to O(1) upon normalizing by sqrt(|StateSpace|) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Eichler-Deuring p/12 bounds, Abelian free-transitive MITM O(sqrt(|X|)) cardinality
+        laws, Ramanujan |lambda_2|^2 <= 8 bound, closed-cycle endomorphism rank invariance,
+        and the p^(1/4) vs p^(1/2) cardinality separation be proved in zero-dep core Lean 4
+        v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Complete G_2(F_{p^2}) verifies 18/18 exact Eichler-Deuring counts, 18/18 Lanczos
+        Ramanujan |lambda_2| <= 2 sqrt(2), and |V(F_p)| OLS slope in [0.40, 0.60]
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Live Delfs-Galbraith F_p-spine MITM verifies 288/288 paths with OLS slope in
+        [0.18, 0.34] vs [0.42, 0.58] for 288/288 full G_2(F_{p^2}) Phi_2-MITM paths
+        [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q2]
+      text: >-
+        Live CSIDH Montgomery Velu verifies 448/448 Abelian commutativity pairs and
+        224/224 MITM vectorizations with OLS steps slope in [0.19, 0.32] and flat
+        steps/sqrt(h(-4p)) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        Matched ordinary prime-order E(F_p) curves have |E(F_p)| OLS slope in [0.97, 1.03]
+        and 100% scalar collapse psi(R) == [lambda]R with 0 new mod N rank across 14 closed
+        Kohel-Velu F_p-isogeny cycles [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Across 16 matched primes (10..20b, 384/384 verified solves), CSIDH/DG MITM scales in
+        [0.19, 0.32], full G_2 MITM and ordinary W=16 Pollard rho (< 2 KiB RAM) both scale
+        in [0.43, 0.57], and pairwise ratios grow in [0.17, 0.33] [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/IsogenyGraphCsidhDgVsEcdlp.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 65 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-isogeny-graph-csidh-dg-vs-ecdlp-20261225
+paths:
+  root: research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225
+  out: research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep isogeny/CSIDH/ECDLP probe crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/native/target/release/prime_isogeny_csidh_dg_ecdlp
+      - --seeds
+      - research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/SEEDS.json
+      - --out
+      - research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        18/18 Eichler-Deuring counts exact, 18/18 Lanczos |lambda_2| <= 2 sqrt(2), |V(F_p)|
+        slope in [0.40, 0.60], and 288/288 Delfs-Galbraith F_p-spine paths scale in
+        [0.18, 0.34] vs [0.42, 0.58] for 288/288 full G_2 MITM paths [pcc:unverified].
+      verdict: >-
+        Positive Control 1A confirmed: Ramanujan G_2(F_{p^2}) satisfies exact Eichler-Deuring
+        and Deligne bounds, and F_p-spine MITM genuinely achieves O(p^(1/4)) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        448/448 CSIDH commutativity pairs exact, 224/224 MITM vectorizations scale in
+        [0.19, 0.32], matched ordinary |E(F_p)| scales in [0.97, 1.03], and 14/14 closed
+        Kohel-Velu cycles verify 100% scalar collapse with 0 new mod N rank [pcc:unverified].
+      verdict: >-
+        Positive Control 1B and Non-Action Audit confirmed: CSIDH class-group vectorization
+        achieves O(p^(1/4)) on Theta(sqrt(p)) curves while closed isogeny cycles on ordinary
+        E(F_p) yield strictly scalar endomorphisms with zero rank gain [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        384/384 Panel 3 solves verify, CSIDH/DG MITM scales in [0.19, 0.32], full G_2 MITM
+        and ordinary W=16 Pollard rho scale in [0.43, 0.57], and sqrt(|X|)-normalized costs
+        collapse flat [pcc:unverified].
+      verdict: >-
+        Cardinality separation confirmed: the p^(1/4) advantage over F_p is entirely driven
+        by state-space cardinality (h(-4p) ~ sqrt(p) vs |V(G_2)| ~ p/12 and |E(F_p)| ~ p),
+        with zero sub-sqrt(p) transfer to ordinary prime-order E(F_p) ECDLP [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Eichler-Deuring, Abelian MITM cardinality, Ramanujan mixing, closed-cycle rank
+        invariance, and p^(1/4) vs p^(1/2) separation certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Eichler-Deuring vertex-count mismatch or Ramanujan bound violation |lambda_2| > 2 sqrt(2).
+    - Any Phi_2 edge, CSIDH commutativity/vectorization, or ordinary Kohel-Velu scalar check fails.
+    - Any Panel 3 solve fails exact verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/REPORT.md
+    - research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/REPORT.svg
+    - research/prime_field_isogeny_graph_csidh_dg_vs_ecdlp_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-isogeny-graph-csidh-dg-vs-ecdlp
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

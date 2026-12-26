@@ -1,0 +1,55 @@
+{
+  "study_id": "PRIME-INTERPOLATION-DEGREE-LANGE-WINTERHOF-PADE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T06:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257603,
+  "streams": {
+    "panel1_additive_control": 202612257611,
+    "panel1_rational_control": 202612257612,
+    "panel1_sparse_control": 202612257613,
+    "panel2_fpstar_primes": 202612257621,
+    "panel2_small_curves": 202612257622,
+    "panel3_cold_curves": 202612257631,
+    "panel3_subset_sampling": 202612257632,
+    "panel3_random_null": 202612257633,
+    "panel4_targets": 202612257641,
+    "panel4_rho_walks": 202612257642,
+    "panel4_planted_rational": 202612257643
+  },
+  "panel1_control_bits": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 18, 18],
+  "panel1_params": {
+    "additive_samples": 32,
+    "rational_max_deg": 4,
+    "rational_samples": 12,
+    "rational_holdout_points": 64,
+    "sparse_terms": 4,
+    "sparse_samples": 128,
+    "sparse_holdout_points": 32
+  },
+  "panel2_fpstar_primes": [101, 131, 157, 199, 241, 283, 331, 379, 419, 461, 499, 521],
+  "panel2_small_curve_bits": [7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11],
+  "panel3_curve_bits": [
+    12, 12, 12, 12, 12,
+    13, 13, 13, 13, 13,
+    14, 14, 14, 14, 14,
+    15, 15, 15, 15, 15,
+    16, 16, 16, 16, 16,
+    17, 17, 17, 17, 17,
+    18, 18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "lagrange_subset_sizes": [32, 64, 128, 256, 512],
+    "pade_subset_sizes": [32, 64, 128, 256],
+    "ai_subset_sizes": [64, 128, 256]
+  },
+  "panel4_curve_indices": [0, 1, 2, 5, 6, 7, 10, 11, 12, 15, 16, 17, 20, 21, 22, 25, 26, 27, 30, 31, 32],
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "interp_probe_sizes": [16, 32, 64, 128, 256],
+    "planted_rational_deg_p": 4,
+    "planted_rational_deg_q": 4,
+    "planted_rational_samples": 10
+  }
+}

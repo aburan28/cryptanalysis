@@ -1,0 +1,124 @@
+{
+  "candidate_sha256": "5e4b38044d0d18427e5949269563a6d13a47a32a0965595606d8a3ed5712965b",
+  "no_wrap_total_useful": 0,
+  "rho_reference_sha256": "f0d2327362bec48fe0b44cbb229926fb48e221323b8569f893662fca6e5b9e66",
+  "rows": [
+    {
+      "candidate_source_fp_ops_corrected": 95390,
+      "candidate_source_fp_ops_raw": 95134,
+      "candidate_source_mean_corrected": 372.6171875,
+      "checks": {
+        "nowrap": {
+          "base": 0,
+          "direct_law_integer_det_controls": [],
+          "eligible": 0,
+          "natural_true": 0,
+          "support": 0,
+          "useful": 0
+        },
+        "relaxed": {
+          "base": 6,
+          "direct_law_integer_det_controls": [],
+          "eligible": 3,
+          "natural_true": 0,
+          "support": 1,
+          "useful": 0
+        }
+      },
+      "r": 4073,
+      "rho_cold_fp_ops": 26394,
+      "rho_scalar": 2984
+    },
+    {
+      "candidate_source_fp_ops_corrected": 213107,
+      "candidate_source_fp_ops_raw": 212851,
+      "candidate_source_mean_corrected": 832.44921875,
+      "checks": {
+        "nowrap": {
+          "base": 0,
+          "direct_law_integer_det_controls": [],
+          "eligible": 0,
+          "natural_true": 0,
+          "support": 0,
+          "useful": 0
+        },
+        "relaxed": {
+          "base": 14,
+          "direct_law_integer_det_controls": [
+            {
+              "integer_det_bits": 102,
+              "integer_det_zero": false,
+              "target_in_window": false
+            }
+          ],
+          "eligible": 0,
+          "natural_true": 4,
+          "support": 1093,
+          "useful": 0
+        }
+      },
+      "r": 65831,
+      "rho_cold_fp_ops": 116913,
+      "rho_scalar": 6531
+    },
+    {
+      "candidate_source_fp_ops_corrected": 246711,
+      "candidate_source_fp_ops_raw": 246455,
+      "candidate_source_mean_corrected": 963.71484375,
+      "checks": {
+        "nowrap": {
+          "base": 0,
+          "direct_law_integer_det_controls": [],
+          "eligible": 0,
+          "natural_true": 0,
+          "support": 0,
+          "useful": 0
+        },
+        "relaxed": {
+          "base": 6,
+          "direct_law_integer_det_controls": [],
+          "eligible": 0,
+          "natural_true": 0,
+          "support": 1,
+          "useful": 0
+        }
+      },
+      "r": 131009,
+      "rho_cold_fp_ops": 546145,
+      "rho_scalar": 11451
+    },
+    {
+      "candidate_source_fp_ops_corrected": 309706,
+      "candidate_source_fp_ops_raw": 309450,
+      "candidate_source_mean_corrected": 1209.7890625,
+      "checks": {
+        "nowrap": {
+          "base": 0,
+          "direct_law_integer_det_controls": [],
+          "eligible": 0,
+          "natural_true": 0,
+          "support": 0,
+          "useful": 0
+        },
+        "relaxed": {
+          "base": 8,
+          "direct_law_integer_det_controls": [
+            {
+              "integer_det_bits": 141,
+              "integer_det_zero": false,
+              "target_in_window": false
+            }
+          ],
+          "eligible": 0,
+          "natural_true": 0,
+          "support": 25,
+          "useful": 0
+        }
+      },
+      "r": 524497,
+      "rho_cold_fp_ops": 6990283,
+      "rho_scalar": 233849
+    }
+  ],
+  "schema": "prime-m6-height-audit/1"
+}

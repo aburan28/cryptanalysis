@@ -1,0 +1,6 @@
+name = "pollardKangarooIntervalWall"
+version = "0.1.0"
+defaultTargets = ["PollardKangarooIntervalWall"]
+
+[[lean_lib]]
+name = "PollardKangarooIntervalWall"

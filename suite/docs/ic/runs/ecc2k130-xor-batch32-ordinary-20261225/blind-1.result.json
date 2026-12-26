@@ -1,0 +1,29 @@
+{
+  "added_clauses": 18846,
+  "clauses": 647955,
+  "conversion_s": 0.094343327,
+  "encoding": "lazy_three_leaf_karatsuba128_mixed_xor4_batch32",
+  "id": "blind-1",
+  "lowered_xors": 4287,
+  "schema": "ecc2k130.two_arm_query/v1",
+  "setup_s": 3.6287459010000003,
+  "solver_stats": {
+    "conflicts": 100,
+    "decisions": 3456,
+    "ns_propagate_clauses": 181749971,
+    "ns_propagate_xors": 15868514132,
+    "xor_passes": 151,
+    "xor_row_ops": 597008,
+    "xor_row_scans": 382310
+  },
+  "status": "unknown_or_rejected",
+  "theory": {
+    "activations": 1,
+    "blocked_pairs": 0,
+    "group_ns": 442319,
+    "guarded_clauses": 516
+  },
+  "total_s": 19.815740871,
+  "vars": 228178,
+  "xors": 12599
+}

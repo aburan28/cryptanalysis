@@ -1,0 +1,203 @@
+schema: crypto.experiment/v1
+id: EXP-PKOB-001
+version: 1
+title: Koblitz subfield Frobenius tau-orbit rho speedup vs prime-field E(F_p) m=1 triviality wall
+status: draft
+owner: antigravity-wave105c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - koblitz-curves
+  - frobenius-endomorphism
+  - tau-orbit-rho
+  - wiener-zuccherato
+  - tnaf
+  - base-change
+  - lean4
+links:
+  protocol: research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/PROTOCOL.md
+  results: research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Separate rigorously why Koblitz subfield curves E_a(F_{2^m}) gain a real sqrt(2*m)
+    Frobenius-orbit speedup on Pollard rho and doubling-free TNAF scalar multiplication,
+    yet remain strictly logarithmic (sqrt(2*m) << N^eps) and collapse identically to
+    |Orb_pi(P)| = 1 (1.000x = 0.000 bits) on prime-field E(F_p) even after base-changing
+    to E(F_{p^3}) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 4 binary Koblitz curves E_a(F_{2^m}) (m in {11, 13, 17, 19}, 64 targets), does
+        exact <-1, tau> quotient Pollard rho verify 100.0% Frobenius eigenvalue and 2*m
+        orbit size, achieve 64/64 exact solves, and yield ~sqrt(m) speedup over negation
+        rho and ~sqrt(2*m) over plain rho while remaining at OLS ~0.50 in log2(N) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 640 Koblitz targets (160/curve), does exact doubling-free Solinas TNAF
+        scalar multiplication agree 640/640 (100.0%) with binary double-and-add while
+        executing 0 EC point doublings [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold generic prime-order E(F_p) curves (12..18b, 28,000 points), do
+        28,000/28,000 satisfy pi(P)=P (|Orb_pi|=1, |Aut(E)|=2), and after base-changing
+        16 curves to E(F_{p^3}), do 1,600/1,600 F_p-rational points remain fixed (|Orb_pi|=1)
+        while 1,600/1,600 extension points in E(F_{p^3})\E(F_p) have |Orb_pi|=3 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across the 28 cold prime-order E(F_p) curves (112 cold targets), do plain rho,
+        <-1> negation rho, and <-1, pi> Frobenius-negation rho verify 112/112 exact solves
+        at OLS ~0.50 with ~sqrt(2) negation speedup and exact 1.000x (|Welch Z| < 1.0,
+        0.000 bits) from adding pi over negation alone [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can prime-field Frobenius triviality (including base-change invariance), Koblitz
+        tau^2 - mu*tau + 2 = 0 and <= sqrt(2*m) logarithmic speedup bounds, and NIST K-283,
+        NIST P-256, and secp256k1 certifications be proved in zero-dep core Lean 4 v4.34.1
+        with >= 150 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Koblitz <-1, tau> rho verifies 400/400 exact 2*m orbits and 64/64 exact solves,
+        delivering [2.5x, 5.2x] (~sqrt(m)) over negation rho and [3.5x, 7.5x] (~sqrt(2*m))
+        over plain rho while keeping OLS steps slope in [0.42, 0.58] [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        Exact Solinas TNAF scalar multiplication agrees 640/640 (100.0%) with binary
+        double-and-add on E_a(F_{2^m}) with strictly 0 EC point doublings [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        28,000/28,000 cold E(F_p) points satisfy pi(P)=P (|Orb_pi|=1, 28/28 |Aut|=2);
+        on 16 lifted E(F_{p^3}) curves, 1,600/1,600 extension points have |Orb_pi|=3 while
+        1,600/1,600 base-changed F_p-rational points still have |Orb_pi|=1 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        On 112 cold E(F_p) targets, all 3 rho engines verify 112/112 solves with OLS slopes
+        in [0.45, 0.55], negation gives [1.20x, 1.65x] (~sqrt(2)), and adding pi gives
+        1.000x (|Welch Z| < 1.0, 0.000 bits) over negation alone [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/KoblitzSubfieldFrobeniusTauOrbitEcWall.lean builds cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 150 theorems, 0 sorry, and standard
+        axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-koblitz-subfield-frobenius-tau-orbit-ec-20261225
+paths:
+  root: research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225
+  out: research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Koblitz/prime-field Frobenius crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/native/target/release/prime_koblitz_tau_orbit
+      - --seeds
+      - research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/SEEDS.json
+      - --out
+      - research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        400/400 Koblitz orbits verify |Orb|=2*m and [lambda_tau]P==tau(P), 64/64 solves
+        confirm ~sqrt(m) and ~sqrt(2*m) speedup at OLS ~0.50, and 640/640 TNAF scalar
+        multiplications match binary double-and-add with 0 point doublings [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: Frobenius tau-orbit quotient rho and doubling-free
+        TNAF genuinely work on binary Koblitz E_a(F_{2^m}) with logarithmic sqrt(2*m) gain [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        28,000/28,000 cold E(F_p) points satisfy pi(P)=P, 1,600/1,600 base-changed F_p
+        points in E(F_{p^3}) retain |Orb_pi|=1 vs 1,600/1,600 extension points with
+        |Orb_pi|=3, and 112/112 cold E(F_p) rho solves yield ~sqrt(2) negation gain and
+        exact 1.000x (|Welch Z|<1.0, 0.000 bits) from pi over negation [pcc:unverified].
+      verdict: >-
+        Prime-field Frobenius triviality wall confirmed: |Orb_pi(P)|=1 identically on
+        E(F_p) even after base-changing to E(F_{p^3}), yielding 0.000 bits from Frobenius [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 150 theorems, 0 sorry, and
+        standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Prime-field Frobenius triviality, Koblitz sqrt(2*m) logarithmic ceiling, and NIST
+        K-283 / P-256 / secp256k1 bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Koblitz Frobenius eigenvalue, 2*m orbit size, or TNAF vs binary mismatch.
+    - Any cold E(F_p) point or base-changed E(F_p) point in E(F_{p^3}) with pi(P) != P.
+    - Any ECDLP solve failing [k_rec]G == Q across Panels 1 or 3B.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/REPORT.md
+    - research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/REPORT.svg
+    - research/prime_field_koblitz_subfield_frobenius_tau_orbit_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-koblitz-subfield-frobenius-tau-orbit-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
