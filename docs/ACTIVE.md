@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Test residual-nearest-base partial-sum beams for six-point decomposition on ordinary prime-field toys: frozen width-one and width-N Rust cost/yield screen, independent full-point replay, exact width-N cold floor, negative ledger, and PR; no attack claim without cold held-out logs and matched rho (Codex, started 2026-12-22, branch research/prime-m6-partial-beam-20261222, Conductor T-656, draft PR #3305; core study complete, benchmark index awaiting T-6669 reservation)
 - [x] Test squared-Cauchy elliptic addition kernel as a target-aware first-pin selector for six-summand relations (Codex, started and completed 2026-12-22, branch research/prime-m6-cauchy-selector-20261222, PR #3302). RESULT: Rust coordinate-only screen and separate Rust replay support a scoped `Omega(r^(2/3))` cold relation floor for this first-pin score followed by explicit five-sum `2+3` completion at the frozen density; selector enrichment is inconclusive, and an implicit five-sum oracle or multirow generator remains open. [pcc:unverified]
 - [x] Test root-free quotient-Horner gcd for the joint two-root condition in target-conditioned six-summand pencils (Codex, started and completed 2026-12-22, branch research/prime-m6-pencil-gcd-20261222, PR #3300). RESULT: exact natural pinset density gives an Omega(r^(5/6)) cold N-relation floor at N=Theta(r^(1/6)); fraction-free quotient-Horner/gcd and independent Sage replay support a scoped negative, while adaptive nonuniform pinset selection and the explicit oracle remain open. [pcc:unverified]
 - [x] Test resultant-guided factor-base parameter selection on target-conditioned six-summand section pencils, including rejected candidates and cold relation cost (Codex, started and completed 2026-12-22, branch research/prime-m6-pencil-resultant-20261222, PR #3298). RESULT: the factorized resultant avoids a p-parameter scan but enumerates fifth-point incidences; exact natural p_rel=(N-5)/r gives Omega(r) cold N-relation work at N=Theta(r^(1/6)). Paired toy operation counts and independent Sage replay support a scoped negative; the explicit oracle remains open. [pcc:unverified]
@@ -1311,6 +1312,8 @@
 - [x] Run every CI job on the self-hosted wrx90/macOS/GKE runners only; no GitHub-hosted runner (pi, started 2026-12-25, branch pi/self-hosted-runners-only-20261225, PR #3489)
 
 - [x] Rule out the P-224 contact symmetry route and certify a conditional rank criterion (Codex, started 2026-12-13, branch codex/p224-actual-polynomial-20261213) PR #2768
+
+- PR #3305: `benchmarks/README.md` is reserved by Conductor T-6669 (verifying in project `conductor`); the new benchmark copy and study reports are committed. Add the index row and mark the PR ready when the reservation clears. The broader cube-root ECDLP goal remains open. [pcc:unverified]
 
 - PR #3447 has a local second-moment proof draft and passing focused checks, but GitHub did not start its parity job because an Actions budget prevents further use. Keep it draft pending required CI and independent review; no inversion-cost theorem is claimed. [pcc:unverified]
 ## Blocked / questions

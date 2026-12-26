@@ -172,5 +172,9 @@ experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source
 research/prime_m6_row_root_reporter_20261222/REPORT.pdf binary
 
 experiments/chained-transfer-lp-presentation-01/evidence/portable-runtime-source-primary-review-03/installed-sparse-checkout-help.txt -whitespace
-research/prime_m6_cauchy_selector_20261222/REPORT.pdf binary
-research/prime_m6_cauchy_selector_20261222/reports/*/RUN.pdf binary
+research/prime_m6_partial_beam_20261222/*.pdf binary
+research/prime_m6_partial_beam_20261222/reports/*/*.pdf binary
+benchmarks/20261222-prime-m6-partial-beam/*.pdf binary
+research/prime_m6_partial_beam_20261222/*.svg -whitespace
+research/prime_m6_partial_beam_20261222/reports/*/*.svg -whitespace
+benchmarks/20261222-prime-m6-partial-beam/*.svg -whitespace
