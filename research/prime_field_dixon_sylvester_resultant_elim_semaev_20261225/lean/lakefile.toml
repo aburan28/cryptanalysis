@@ -1,0 +1,6 @@
+name = "dixonSylvesterResultantSemaevEcWall"
+version = "0.1.0"
+defaultTargets = ["DixonSylvesterResultantSemaevEcWall"]
+
+[[lean_lib]]
+name = "DixonSylvesterResultantSemaevEcWall"
