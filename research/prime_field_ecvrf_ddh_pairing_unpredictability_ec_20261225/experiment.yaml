@@ -1,0 +1,216 @@
+schema: crypto.experiment/v1
+id: EXP-PVRF-001
+version: 1
+title: Prime-field ECVRF (RFC 9381) DDH pseudorandomness, Chaum-Pedersen HVZK transcript wall, supersingular k=2 pairing collapse, and nonce-reuse extraction
+status: draft
+owner: antigravity-wave107c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - ecvrf
+  - rfc9381
+  - chaum-pedersen-dleq
+  - hvzk
+  - ddh
+  - tate-pairing
+  - nonce-reuse
+  - lean4
+links:
+  protocol: research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/PROTOCOL.md
+  results: research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether RFC-9381-style ECVRF outputs (H(m_i), Gamma_i = [sk]H(m_i)) or their
+    Chaum-Pedersen DLEQ proof transcripts (U, V, c, s) leak any DDH/pseudorandomness or
+    scalar-bit information on cold prime-order E(F_p), contrasted sharply against supersingular
+    k=2 pairing curves (O(log p) modified Tate pairing DDH collapse) and nonce-reuse DLEQ
+    transcripts (O(1) secret-key extraction) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep RFC-9381-style ECVRF achieve 240/240 completeness, 240/240 uniqueness,
+        and 240/240 tampered-Gamma rejection on 24 prime-order curves (12..18b), while exact
+        modified Tate pairings on 16 supersingular k=2 curves break ECVRF DDH unpredictability
+        on 16/16 curves (160/160 real pass, 160/160 random rejected, ROC-AUC=1.0000,
+        MI_bc=1.0000 bits, O(log p) ops) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order curves (10 nonce-reuse pairs/curve = 240 pairs), does Chaum-Pedersen
+        DLEQ nonce reuse recover exact sk ([sk_rec]G == pk) on 240/240 (100.0%) pairs in O(1)
+        via sk_rec = (s_1 - s_2)*(c_1 - c_2)^{-1} mod N [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, all satisfying gcd(N, p^d - 1) = 1
+        for d <= 12), do 28,000 DDH/VRF tuples (500 real + 500 random per curve) and 14,000
+        fresh-key tuples show 0/28 distinguishable curves (mean ROC-AUC ~ 0.50, MI_bc ~ 0,
+        max |Z| < 3.5) across coordinate, Legendre, raw Miller-line, and pairwise-difference
+        features [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (28,000 DLEQ transcripts: 14,000 honest +
+        14,000 HVZK-simulated created without sk), do 14,000/14,000 HVZK-simulated proofs pass
+        the exact ECVRF verifier while showing 0/28 distinguishable curves on (c, s, x(U), x(V))
+        and LSB(sk) (mean ROC-AUC ~ 0.50, MI_bc ~ 0, max |Z| < 3.5, 0/28 key-recovery solves) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Across all 28 cold curves (112 targets), does live W=16 negation Pollard rho verify
+        112/112 solves in O(1) RAM (< 1 KiB, OLS ~ 0.50) vs 0/28 cold VRF/DLEQ solves, and
+        can Chaum-Pedersen soundness, VRF uniqueness, exact HVZK bijection (TVD == 0), bilinear
+        pairing DDH collapse, and secp256k1 coprimality be certified in core Lean 4 v4.34.1
+        with >= 165 public constructive theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        240/240 completeness, uniqueness, and tampered-Gamma rejection on 24 prime-order curves;
+        16/16 supersingular k=2 curves broken by modified Tate pairing with 160/160 real pass,
+        160/160 random rejected, ROC-AUC=1.0000, MI_bc=1.0000 bits, O(log p) ops [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        240/240 (100.0%) exact O(1) secret-key recoveries [sk_rec]G == pk across 24 curves
+        under Chaum-Pedersen DLEQ nonce reuse [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        28/28 cold curves satisfy gcd(N, p^d - 1) = 1 for all d <= 12; 0/28 curves
+        distinguishable across 28,000 DDH tuples and 14,000 fresh-key LSB(sk) tuples
+        (mean ROC-AUC ~ 0.50, MI_bc ~ 0, max |Z| < 3.5) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        14,000/14,000 (100.0%) HVZK-simulated proofs pass exact ECVRF verification; 0/28
+        curves distinguishable on (c, s, x(U), x(V)) or LSB(sk) (mean ROC-AUC ~ 0.50,
+        MI_bc ~ 0, max |Z| < 3.5, 0/28 transcript key-recovery solves) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        112/112 verified W=16 negation Pollard rho solves (O(1) RAM < 1 KiB, OLS ~ 0.50) vs
+        0/28 cold VRF/DLEQ solves; >= 165 zero-sorry core Lean 4 theorems compiling in < 15 s
+        with [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-ecvrf-ddh-pairing-unpredictability-ec-20261225
+paths:
+  root: research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225
+  out: research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust ECVRF/pairing/HVZK/rho crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/lean
+    timeout_s: 15
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/native/target/release/prime_ecvrf_ddh_wall
+      - --seeds
+      - research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-ecvrf-ddh-pairing-unpredictability-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-ecvrf-ddh-pairing-unpredictability-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        240/240 ECVRF completeness, uniqueness, and tampered-Gamma rejection verified, and
+        16/16 supersingular k=2 curves broken by modified Tate pairing with 160/160 real pass,
+        160/160 random rejected, ROC-AUC=1.0000, MI_bc=1.0000 bits in O(log p) ops [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: RFC-9381 ECVRF is sound and complete, and small
+        embedding-degree pairings shatter ECVRF DDH unpredictability in polylog time [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        240/240 (100.0%) nonce-reuse Chaum-Pedersen DLEQ pairs recover exact sk with
+        [sk_rec]G == pk in O(1) modular operations [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: Chaum-Pedersen DLEQ nonce reuse collapses secret keys
+        in O(1) algebraic time [pcc:unverified].
+    - id: R3
+      about: [Q3, Q4]
+      when: >-
+        28/28 cold curves satisfy gcd(N, p^d - 1) = 1 for all d <= 12; 14,000/14,000 HVZK
+        simulated proofs pass exact verification; 0/28 curves distinguishable in Panel 3A
+        (DDH/LSB) and 0/28 distinguishable in Panel 3B (HVZK/LSB) with mean ROC-AUC ~ 0.50,
+        MI_bc ~ 0, max |Z| < 3.5, and 0/28 cold solves [pcc:unverified].
+      verdict: >-
+        Cold prime-order E(F_p) ECVRF DDH and HVZK zero-knowledge walls confirmed: zero
+        unpredictability or scalar-bit leakage without small-k pairings or nonce reuse [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        112/112 W=16 negation Pollard rho solves verified (O(1) RAM < 1 KiB, OLS ~ 0.50) vs
+        0/28 cold VRF/DLEQ solves, and >= 165 zero-sorry core Lean 4 theorems compile in < 15 s
+        with [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Generic O(sqrt(N)) Pollard rho dominance and exact HVZK/soundness/pairing/secp256k1
+        obstruction formally certified [pcc:unverified].
+  invalidation:
+    - Any ECVRF completeness, uniqueness, or tamper-rejection failure in Panel 1A.
+    - Any modified Tate pairing bilinearity or DDH distinguishing failure on k=2 curves.
+    - Any nonce-reuse extraction failure in Panel 2 or HVZK verification failure in Panel 3B.
+    - Any failed [sk_rec]G == pk check in Panel 4 or any sorry/custom axiom/native_decide in Lean 4.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/REPORT.md
+    - research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/REPORT.svg
+    - research/prime_field_ecvrf_ddh_pairing_unpredictability_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-ecvrf-ddh-pairing-unpredictability-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

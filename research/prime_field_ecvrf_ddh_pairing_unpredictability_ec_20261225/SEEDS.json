@@ -1,0 +1,47 @@
+{
+  "study_id": "PRIME-ELLIPTIC-CURVE-VERIFIABLE-RANDOM-FUNCTION-VRF-DDH-PAIRING-WALL-20261225",
+  "experiment_id": "EXP-PVRF-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T16:56:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612251073,
+  "streams": {
+    "panel1a_ecvrf_curves": 20261225107311,
+    "panel1a_ecvrf_messages": 20261225107312,
+    "panel1b_k2_pairing_curves": 20261225107313,
+    "panel1b_k2_pairing_tuples": 20261225107314,
+    "panel2_nonce_reuse_curves": 20261225107321,
+    "panel2_nonce_reuse_pairs": 20261225107322,
+    "panel3_cold_curves": 20261225107331,
+    "panel3a_ddh_tuples": 20261225107332,
+    "panel3a_lsb_keys": 20261225107333,
+    "panel3b_hvzk_transcripts": 20261225107334,
+    "panel3b_lsb_transcripts": 20261225107335,
+    "panel4_rho_targets": 20261225107341,
+    "panel4_rho_walks": 20261225107342
+  },
+  "panel1_params": {
+    "ecvrf_curve_bits": [12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18],
+    "ecvrf_messages_per_curve": 10,
+    "k2_curve_bits": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 17, 18, 18, 18],
+    "k2_pairs_per_curve": 10
+  },
+  "panel2_params": {
+    "nonce_reuse_curve_bits": [12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18],
+    "pairs_per_curve": 10
+  },
+  "panel3_params": {
+    "cold_curve_bits": [12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18],
+    "max_small_embedding_degree_check": 12,
+    "ddh_real_per_curve": 500,
+    "ddh_random_per_curve": 500,
+    "lsb_fresh_keys_per_curve": 500,
+    "hvzk_real_per_curve": 500,
+    "hvzk_sim_per_curve": 500,
+    "mi_bins": 8
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}
