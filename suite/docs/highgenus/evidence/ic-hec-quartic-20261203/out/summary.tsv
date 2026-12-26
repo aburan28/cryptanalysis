@@ -1,0 +1,12 @@
+fp31-auto-rho	0	1.23	run --model plane-quartic --field 31 --n-bits 8,20 --rho
+fp13-walk	0	0.28	run --model plane-quartic --field 13 --relations walk --n-bits 8,20
+fp47-auto-rho	0	3.32	run --model plane-quartic --field 47 --n-bits 12,20 --rho
+fp103-lattice	0	1.05	run --model plane-quartic --seed 5
+fp307-lattice	0	4.33	run --model plane-quartic --field 307 --lattice-fb-cap 800
+f2e5-auto-rho	0	2.59	run --model plane-quartic --field 2^5 --n-bits 8,20 --rho
+f3e3-walk	0	3.59	run --model plane-quartic --field 3^3 --n-bits 8,20
+klein-f23-full	0	0.30	run --model plane-quartic --field 23 --quartic 0,1,0,0,0,0,0,0,0,1,0,1,0,0,0 --subgroup full --rho
+subfield-2e61-rho	0	1.03	rho --model plane-quartic --source subfield --field 2^61 --n-bits 16,24
+subfield-5e29-rho	0	10.76	rho --model plane-quartic --source subfield --field 5^29 --n-bits 16,24
+subfield-7e31-rho	0	14.93	rho --model plane-quartic --source subfield --field 7^31 --n-bits 16,24
+subfield-3e8-refuse	2	0.13	instance --model plane-quartic --source subfield --field 3^8

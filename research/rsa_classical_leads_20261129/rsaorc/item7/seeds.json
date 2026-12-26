@@ -1,0 +1,587 @@
+{
+ "policy": "isogeny-labs/experiment-seeds/v1",
+ "label": "local development check, not a benchmark record, [pcc:unverified]",
+ "item": "item 7, RSAORC load-matched timing rerun",
+ "frozen_before_any_run": true,
+ "prng": "Python random.Random (Mersenne Twister MT19937), seeded with the stream seed",
+ "base_seed": 20261207,
+ "base_seed_note": "fresh: the earlier runs used 20261129 and 20261203",
+ "derivation": "seed = int.from_bytes(sha256(b'isogeny-labs/experiment-seeds/v1|<base>|<stream>')[:8], 'big')",
+ "stream_naming": {
+  "rsaorc/item7/key/0": "throwaway 2048-bit RSA key shared by every server of every run",
+  "rsaorc/item7/schedule/<block>": "block randomisation: order of the three pairs in a block and which member of each pair runs first (shuffles drawn from this stream, results frozen in panel.runs)",
+  "rsaorc/item7/ct/<pair>/<class>/0": "ciphertext class stream, shared by both runs of a pair (paired public workload: byte-identical ciphertexts in the same round order)",
+  "rsaorc/item7/<arm>/<pair>/<member>": "visiting order of the 7 cells inside each round for that run (member 0 = first-listed D of the pair, member 1 = second)"
+ },
+ "key_note": "key material is seeded and reproducible by design; throwaway, not secret; loopback only",
+ "streams": {
+  "rsaorc/item7/key/0": 7248377116104600078,
+  "rsaorc/item7/schedule/0": 18169373711503599430,
+  "rsaorc/item7/schedule/1": 3498263830579185040,
+  "rsaorc/item7/schedule/2": 17394877259923975354,
+  "rsaorc/item7/schedule/3": 8645004606519197789,
+  "rsaorc/item7/ct/b0_D0vD3/valid/0": 4998486494543806879,
+  "rsaorc/item7/ct/b0_D0vD3/bad_header/0": 11191648724878496930,
+  "rsaorc/item7/ct/b0_D0vD3/zero_early/0": 7000936052075809005,
+  "rsaorc/item7/ct/b0_D0vD3/no_zero/0": 4915942180164869141,
+  "rsaorc/item7/ct/b0_D0vD3/short_pad/0": 11481800178408780685,
+  "rsaorc/item7/ct/b0_D0vD3/other_len/0": 1180120497162208520,
+  "rsaorc/item7/ct/b0_D0vD3/empty_msg/0": 3098987232717839013,
+  "rsaorc/item7/planted3/b0_D0vD3/1": 11837372811124528944,
+  "rsaorc/item7/planted0/b0_D0vD3/0": 12465551773823542027,
+  "rsaorc/item7/ct/b0_D0vD1/valid/0": 1497397138156415870,
+  "rsaorc/item7/ct/b0_D0vD1/bad_header/0": 14585060334509357017,
+  "rsaorc/item7/ct/b0_D0vD1/zero_early/0": 2601883708430904988,
+  "rsaorc/item7/ct/b0_D0vD1/no_zero/0": 14663023407719593074,
+  "rsaorc/item7/ct/b0_D0vD1/short_pad/0": 13196736705364374167,
+  "rsaorc/item7/ct/b0_D0vD1/other_len/0": 12679471357840781025,
+  "rsaorc/item7/ct/b0_D0vD1/empty_msg/0": 17930654534131457887,
+  "rsaorc/item7/planted1/b0_D0vD1/1": 12417209452933633122,
+  "rsaorc/item7/planted0/b0_D0vD1/0": 5565633694594568109,
+  "rsaorc/item7/ct/b0_D0vD0/valid/0": 7107262003834853630,
+  "rsaorc/item7/ct/b0_D0vD0/bad_header/0": 17890492316172080779,
+  "rsaorc/item7/ct/b0_D0vD0/zero_early/0": 1811541362260427996,
+  "rsaorc/item7/ct/b0_D0vD0/no_zero/0": 13528792723567264721,
+  "rsaorc/item7/ct/b0_D0vD0/short_pad/0": 18198319766209152888,
+  "rsaorc/item7/ct/b0_D0vD0/other_len/0": 4268394259947846570,
+  "rsaorc/item7/ct/b0_D0vD0/empty_msg/0": 18075926729409161501,
+  "rsaorc/item7/planted0/b0_D0vD0/0": 10369984141379516698,
+  "rsaorc/item7/planted0/b0_D0vD0/1": 17440943746470813494,
+  "rsaorc/item7/ct/b1_D0vD1/valid/0": 3166595785129989756,
+  "rsaorc/item7/ct/b1_D0vD1/bad_header/0": 2756101796338815701,
+  "rsaorc/item7/ct/b1_D0vD1/zero_early/0": 11254757444286860598,
+  "rsaorc/item7/ct/b1_D0vD1/no_zero/0": 13275676041400919863,
+  "rsaorc/item7/ct/b1_D0vD1/short_pad/0": 13874261856794721946,
+  "rsaorc/item7/ct/b1_D0vD1/other_len/0": 6274445774187711537,
+  "rsaorc/item7/ct/b1_D0vD1/empty_msg/0": 18027498629561724993,
+  "rsaorc/item7/planted1/b1_D0vD1/1": 12053944661535323422,
+  "rsaorc/item7/planted0/b1_D0vD1/0": 9906126650126911057,
+  "rsaorc/item7/ct/b1_D0vD0/valid/0": 16018009444908761748,
+  "rsaorc/item7/ct/b1_D0vD0/bad_header/0": 7356067158219834847,
+  "rsaorc/item7/ct/b1_D0vD0/zero_early/0": 7714611350055358512,
+  "rsaorc/item7/ct/b1_D0vD0/no_zero/0": 16111285278360546524,
+  "rsaorc/item7/ct/b1_D0vD0/short_pad/0": 15909145508062432299,
+  "rsaorc/item7/ct/b1_D0vD0/other_len/0": 1913024155866301852,
+  "rsaorc/item7/ct/b1_D0vD0/empty_msg/0": 14235856836513409304,
+  "rsaorc/item7/planted0/b1_D0vD0/1": 5051132694825845626,
+  "rsaorc/item7/planted0/b1_D0vD0/0": 10893719895473216210,
+  "rsaorc/item7/ct/b1_D0vD3/valid/0": 17267665668351651184,
+  "rsaorc/item7/ct/b1_D0vD3/bad_header/0": 3955944658290026548,
+  "rsaorc/item7/ct/b1_D0vD3/zero_early/0": 15760107931740129927,
+  "rsaorc/item7/ct/b1_D0vD3/no_zero/0": 15187164789896932472,
+  "rsaorc/item7/ct/b1_D0vD3/short_pad/0": 477369972286798957,
+  "rsaorc/item7/ct/b1_D0vD3/other_len/0": 16367740706941414398,
+  "rsaorc/item7/ct/b1_D0vD3/empty_msg/0": 14391336161348248092,
+  "rsaorc/item7/planted0/b1_D0vD3/0": 5501607907142771810,
+  "rsaorc/item7/planted3/b1_D0vD3/1": 12704884258168509413,
+  "rsaorc/item7/ct/b2_D0vD3/valid/0": 16261102240202419362,
+  "rsaorc/item7/ct/b2_D0vD3/bad_header/0": 2448222691200870048,
+  "rsaorc/item7/ct/b2_D0vD3/zero_early/0": 7079846869345862816,
+  "rsaorc/item7/ct/b2_D0vD3/no_zero/0": 7026129434087117872,
+  "rsaorc/item7/ct/b2_D0vD3/short_pad/0": 5787771413108952636,
+  "rsaorc/item7/ct/b2_D0vD3/other_len/0": 17688383421912767045,
+  "rsaorc/item7/ct/b2_D0vD3/empty_msg/0": 15882268099266772,
+  "rsaorc/item7/planted3/b2_D0vD3/1": 6266146011299929390,
+  "rsaorc/item7/planted0/b2_D0vD3/0": 17197295047972078341,
+  "rsaorc/item7/ct/b2_D0vD0/valid/0": 15547839598882446846,
+  "rsaorc/item7/ct/b2_D0vD0/bad_header/0": 965733825914746926,
+  "rsaorc/item7/ct/b2_D0vD0/zero_early/0": 12278176097977293245,
+  "rsaorc/item7/ct/b2_D0vD0/no_zero/0": 13277736982983649869,
+  "rsaorc/item7/ct/b2_D0vD0/short_pad/0": 9589999343813603367,
+  "rsaorc/item7/ct/b2_D0vD0/other_len/0": 6372242825647709099,
+  "rsaorc/item7/ct/b2_D0vD0/empty_msg/0": 804987110751418101,
+  "rsaorc/item7/planted0/b2_D0vD0/0": 14300015579108967759,
+  "rsaorc/item7/planted0/b2_D0vD0/1": 2773934239120826316,
+  "rsaorc/item7/ct/b2_D0vD1/valid/0": 3225260497544396792,
+  "rsaorc/item7/ct/b2_D0vD1/bad_header/0": 14015038389121112254,
+  "rsaorc/item7/ct/b2_D0vD1/zero_early/0": 15995188408129095449,
+  "rsaorc/item7/ct/b2_D0vD1/no_zero/0": 14771937668501091282,
+  "rsaorc/item7/ct/b2_D0vD1/short_pad/0": 8331418794731706180,
+  "rsaorc/item7/ct/b2_D0vD1/other_len/0": 7238165914667893503,
+  "rsaorc/item7/ct/b2_D0vD1/empty_msg/0": 5622506512029056201,
+  "rsaorc/item7/planted1/b2_D0vD1/1": 18267757154700366046,
+  "rsaorc/item7/planted0/b2_D0vD1/0": 6886370121011976255,
+  "rsaorc/item7/ct/b3_D0vD3/valid/0": 3666861906882904874,
+  "rsaorc/item7/ct/b3_D0vD3/bad_header/0": 13678110437636500712,
+  "rsaorc/item7/ct/b3_D0vD3/zero_early/0": 5211983700777355103,
+  "rsaorc/item7/ct/b3_D0vD3/no_zero/0": 6530408343271008400,
+  "rsaorc/item7/ct/b3_D0vD3/short_pad/0": 4642285559997319617,
+  "rsaorc/item7/ct/b3_D0vD3/other_len/0": 11898807918554147218,
+  "rsaorc/item7/ct/b3_D0vD3/empty_msg/0": 11706715270417467998,
+  "rsaorc/item7/planted0/b3_D0vD3/0": 10916134996092401900,
+  "rsaorc/item7/planted3/b3_D0vD3/1": 848152393718595732,
+  "rsaorc/item7/ct/b3_D0vD0/valid/0": 234160459144261902,
+  "rsaorc/item7/ct/b3_D0vD0/bad_header/0": 9362418040688592852,
+  "rsaorc/item7/ct/b3_D0vD0/zero_early/0": 16230746661188696798,
+  "rsaorc/item7/ct/b3_D0vD0/no_zero/0": 15195572261669056077,
+  "rsaorc/item7/ct/b3_D0vD0/short_pad/0": 14396257317474012058,
+  "rsaorc/item7/ct/b3_D0vD0/other_len/0": 3875844134811343275,
+  "rsaorc/item7/ct/b3_D0vD0/empty_msg/0": 8642450510338288596,
+  "rsaorc/item7/planted0/b3_D0vD0/0": 959763911836645503,
+  "rsaorc/item7/planted0/b3_D0vD0/1": 11612957350708441684,
+  "rsaorc/item7/ct/b3_D0vD1/valid/0": 7104113270502373668,
+  "rsaorc/item7/ct/b3_D0vD1/bad_header/0": 14958554382992095873,
+  "rsaorc/item7/ct/b3_D0vD1/zero_early/0": 14478778824454403422,
+  "rsaorc/item7/ct/b3_D0vD1/no_zero/0": 11351411837313724211,
+  "rsaorc/item7/ct/b3_D0vD1/short_pad/0": 2359957956462751398,
+  "rsaorc/item7/ct/b3_D0vD1/other_len/0": 8432055051474716978,
+  "rsaorc/item7/ct/b3_D0vD1/empty_msg/0": 15409531407998056089,
+  "rsaorc/item7/planted0/b3_D0vD1/0": 4906063588387593163,
+  "rsaorc/item7/planted1/b3_D0vD1/1": 13287173516754267963
+ },
+ "panel": {
+  "classes": [
+   "valid",
+   "bad_header",
+   "zero_early",
+   "no_zero",
+   "short_pad",
+   "other_len",
+   "empty_msg"
+  ],
+  "class_doc": {
+   "valid": "00 02 PS(nonzero, 190 B) 00 msg(32 B): conformant",
+   "bad_header": "first byte nonzero (below N's top byte), second byte != 02",
+   "zero_early": "00 02 00 msg: zero separator immediately after the header (empty PS)",
+   "no_zero": "00 02 then 254 nonzero bytes: no separator",
+   "short_pad": "00 02 PS(7 nonzero) 00 msg: padding string one byte too short",
+   "other_len": "conformant block with a 100-byte message instead of 32",
+   "empty_msg": "conformant block with a zero-length message (separator is the last byte)"
+  },
+  "n_per_class": 10000,
+  "smoke": false,
+  "blocks": 4,
+  "D_ladder_us": [
+   0,
+   1,
+   3
+  ],
+  "pair_types": [
+   {
+    "type": "D0vD0",
+    "members_D_us": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "D0vD1",
+    "members_D_us": [
+     0,
+     1
+    ]
+   },
+   {
+    "type": "D0vD3",
+    "members_D_us": [
+     0,
+     3
+    ]
+   }
+  ],
+  "delayed_classes": [
+   "bad_header",
+   "zero_early",
+   "no_zero",
+   "short_pad"
+  ],
+  "not_delayed_classes": [
+   "valid",
+   "other_len",
+   "empty_msg"
+  ],
+  "design": "4 blocks x 3 pairs x 2 runs = 24 runs of n = 1e4 per class (7 classes); a pair = two runs with byte-identical ciphertexts; pair types D0vD0 (A/A-style null), D0vD1, D0vD3; per block the pair order and the member order inside each pair are randomised from the schedule stream; D = 0 appears in 16 runs, D = 1 and D = 3 in 4 runs each",
+  "pairs": [
+   {
+    "pair": "b0_D0vD3",
+    "block": 0,
+    "type": "D0vD3",
+    "members_D_us": [
+     0,
+     3
+    ]
+   },
+   {
+    "pair": "b0_D0vD1",
+    "block": 0,
+    "type": "D0vD1",
+    "members_D_us": [
+     0,
+     1
+    ]
+   },
+   {
+    "pair": "b0_D0vD0",
+    "block": 0,
+    "type": "D0vD0",
+    "members_D_us": [
+     0,
+     0
+    ]
+   },
+   {
+    "pair": "b1_D0vD1",
+    "block": 1,
+    "type": "D0vD1",
+    "members_D_us": [
+     0,
+     1
+    ]
+   },
+   {
+    "pair": "b1_D0vD0",
+    "block": 1,
+    "type": "D0vD0",
+    "members_D_us": [
+     0,
+     0
+    ]
+   },
+   {
+    "pair": "b1_D0vD3",
+    "block": 1,
+    "type": "D0vD3",
+    "members_D_us": [
+     0,
+     3
+    ]
+   },
+   {
+    "pair": "b2_D0vD3",
+    "block": 2,
+    "type": "D0vD3",
+    "members_D_us": [
+     0,
+     3
+    ]
+   },
+   {
+    "pair": "b2_D0vD0",
+    "block": 2,
+    "type": "D0vD0",
+    "members_D_us": [
+     0,
+     0
+    ]
+   },
+   {
+    "pair": "b2_D0vD1",
+    "block": 2,
+    "type": "D0vD1",
+    "members_D_us": [
+     0,
+     1
+    ]
+   },
+   {
+    "pair": "b3_D0vD3",
+    "block": 3,
+    "type": "D0vD3",
+    "members_D_us": [
+     0,
+     3
+    ]
+   },
+   {
+    "pair": "b3_D0vD0",
+    "block": 3,
+    "type": "D0vD0",
+    "members_D_us": [
+     0,
+     0
+    ]
+   },
+   {
+    "pair": "b3_D0vD1",
+    "block": 3,
+    "type": "D0vD1",
+    "members_D_us": [
+     0,
+     1
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "seq": 0,
+    "block": 0,
+    "pair": "b0_D0vD3",
+    "pair_type": "D0vD3",
+    "member": 1,
+    "exec_pos_in_pair": 0,
+    "arm": "planted3",
+    "D_us": 3,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 1,
+    "block": 0,
+    "pair": "b0_D0vD3",
+    "pair_type": "D0vD3",
+    "member": 0,
+    "exec_pos_in_pair": 1,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 2,
+    "block": 0,
+    "pair": "b0_D0vD1",
+    "pair_type": "D0vD1",
+    "member": 1,
+    "exec_pos_in_pair": 0,
+    "arm": "planted1",
+    "D_us": 1,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 3,
+    "block": 0,
+    "pair": "b0_D0vD1",
+    "pair_type": "D0vD1",
+    "member": 0,
+    "exec_pos_in_pair": 1,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 4,
+    "block": 0,
+    "pair": "b0_D0vD0",
+    "pair_type": "D0vD0",
+    "member": 0,
+    "exec_pos_in_pair": 0,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 5,
+    "block": 0,
+    "pair": "b0_D0vD0",
+    "pair_type": "D0vD0",
+    "member": 1,
+    "exec_pos_in_pair": 1,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 6,
+    "block": 1,
+    "pair": "b1_D0vD1",
+    "pair_type": "D0vD1",
+    "member": 1,
+    "exec_pos_in_pair": 0,
+    "arm": "planted1",
+    "D_us": 1,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 7,
+    "block": 1,
+    "pair": "b1_D0vD1",
+    "pair_type": "D0vD1",
+    "member": 0,
+    "exec_pos_in_pair": 1,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 8,
+    "block": 1,
+    "pair": "b1_D0vD0",
+    "pair_type": "D0vD0",
+    "member": 1,
+    "exec_pos_in_pair": 0,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 9,
+    "block": 1,
+    "pair": "b1_D0vD0",
+    "pair_type": "D0vD0",
+    "member": 0,
+    "exec_pos_in_pair": 1,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 10,
+    "block": 1,
+    "pair": "b1_D0vD3",
+    "pair_type": "D0vD3",
+    "member": 0,
+    "exec_pos_in_pair": 0,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 11,
+    "block": 1,
+    "pair": "b1_D0vD3",
+    "pair_type": "D0vD3",
+    "member": 1,
+    "exec_pos_in_pair": 1,
+    "arm": "planted3",
+    "D_us": 3,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 12,
+    "block": 2,
+    "pair": "b2_D0vD3",
+    "pair_type": "D0vD3",
+    "member": 1,
+    "exec_pos_in_pair": 0,
+    "arm": "planted3",
+    "D_us": 3,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 13,
+    "block": 2,
+    "pair": "b2_D0vD3",
+    "pair_type": "D0vD3",
+    "member": 0,
+    "exec_pos_in_pair": 1,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 14,
+    "block": 2,
+    "pair": "b2_D0vD0",
+    "pair_type": "D0vD0",
+    "member": 0,
+    "exec_pos_in_pair": 0,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 15,
+    "block": 2,
+    "pair": "b2_D0vD0",
+    "pair_type": "D0vD0",
+    "member": 1,
+    "exec_pos_in_pair": 1,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 16,
+    "block": 2,
+    "pair": "b2_D0vD1",
+    "pair_type": "D0vD1",
+    "member": 1,
+    "exec_pos_in_pair": 0,
+    "arm": "planted1",
+    "D_us": 1,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 17,
+    "block": 2,
+    "pair": "b2_D0vD1",
+    "pair_type": "D0vD1",
+    "member": 0,
+    "exec_pos_in_pair": 1,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 18,
+    "block": 3,
+    "pair": "b3_D0vD3",
+    "pair_type": "D0vD3",
+    "member": 0,
+    "exec_pos_in_pair": 0,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 19,
+    "block": 3,
+    "pair": "b3_D0vD3",
+    "pair_type": "D0vD3",
+    "member": 1,
+    "exec_pos_in_pair": 1,
+    "arm": "planted3",
+    "D_us": 3,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 20,
+    "block": 3,
+    "pair": "b3_D0vD0",
+    "pair_type": "D0vD0",
+    "member": 0,
+    "exec_pos_in_pair": 0,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 21,
+    "block": 3,
+    "pair": "b3_D0vD0",
+    "pair_type": "D0vD0",
+    "member": 1,
+    "exec_pos_in_pair": 1,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 22,
+    "block": 3,
+    "pair": "b3_D0vD1",
+    "pair_type": "D0vD1",
+    "member": 0,
+    "exec_pos_in_pair": 0,
+    "arm": "planted0",
+    "D_us": 0,
+    "n_per_class": 10000
+   },
+   {
+    "seq": 23,
+    "block": 3,
+    "pair": "b3_D0vD1",
+    "pair_type": "D0vD1",
+    "member": 1,
+    "exec_pos_in_pair": 1,
+    "arm": "planted1",
+    "D_us": 1,
+    "n_per_class": 10000
+   }
+  ],
+  "primary_test": "PRIMARY (one test per run): pooled Mann-Whitney U of all samples of the 4 bad-padding classes (bad_header, zero_early, no_zero, short_pad) against all samples of the 3 other classes (valid, other_len, empty_msg), two-sided, alpha = 0.001, no multiplicity correction inside a run. A run is 'primary-flagged' iff p < 0.001. A D value is 'primary-flagged' iff ALL of its runs (4 at D = 1, 4 at D = 3) are primary-flagged AND the D = 0 control passes. D = 0 control passes iff 0 of the 16 D = 0 runs is primary-flagged. If the control fails, no resolution is claimed. Instrument resolution at n = 1e4 = the smallest D in {1, 3} us that is primary-flagged (an upper bound when D = 1 is flagged, since no D in (0, 1) is run).",
+  "secondary_test": "SECONDARY: the 21-pair Bonferroni rule of the earlier runs, unchanged: a run is 'secondary-flagged' iff any of its 21 within-server class-pair Mann-Whitney tests has Bonferroni-adjusted p < 0.001 (the detector verdict 'distinguishable'). A D value is secondary-flagged iff all of its runs are, with the same D = 0 control rule (0 of 16 secondary-flagged).",
+  "alpha": 0.001,
+  "warmup_rounds": 300,
+  "client_cpu": 0,
+  "server_cpu": 2,
+  "server_timing": "server.py --handler-timing: per request perf_counter_ns handler time (request fully received to just before the response is sent: decrypt + validity + spin) and spin time, fetched with op 'T' after the run, aligned by arrival order, stored in the raw file (RSAORC2)",
+  "realised_D": "server-side realised D = median(handler_ns | delayed classes) - median(handler_ns | other classes), minus the same quantity of the pair's D = 0 member (paired); also reported minus the mean over all 16 D = 0 runs. Client-side realised D likewise from the pooled median difference.",
+  "load_record": "per run: /proc/loadavg before and after, per-CPU busy fraction from /proc/stat over the run, client wall and CPU, server CPU",
+  "load_precondition": "1-minute load average <= 1.0 before the first run; if above, wait up to 10 minutes and record"
+ },
+ "source_sha256": {
+  "server.py": "3cfce5b8c5e11e29a3e4864e12e2088860b75586e62a1ebde7c6cd2d1a08244d",
+  "detector.py": "f68f88d22adeb52b1b771a62bb71dc4d0621376571c73007d58330bb4b09e902",
+  "rsaorc_stats.py": "bb34e1a9f2c11cf857465b8c4ab390d03d12b47254b3483dc2f51602713f98be",
+  "run_panel.py": "4fe2141348a79e5c7522f5053e9e15e69b52cea739a343f92e64b80fcec83c86"
+ }
+}

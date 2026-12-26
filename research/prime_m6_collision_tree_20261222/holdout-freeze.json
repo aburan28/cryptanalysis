@@ -1,0 +1,12 @@
+{
+  "audit_ran": false,
+  "files": {
+    "candidate-64007.json": "75efa269523efbf3a2f5d7fbb4cc33fd5b2dfd48adcd94ef2154498ee13ab321",
+    "development-freeze.json": "a3de97f6a316434a4971f3d1305c1c71057b8d4382ee71e1b9db54578a276339",
+    "selection.json": "8b5a99357e6ef8d38f4767a0d7d3d6c4553e215e1b41f5aa6a1f85befba43817",
+    "source-freeze.json": "5cdaa2d3d18244981e19c7d6af0cfbbf5100145b2915e6683e4d6ab32bcbea57"
+  },
+  "frozen_utc": "2026-12-22T16:08:21.902527+00:00",
+  "schema": "m6-collision-holdout-freeze/v1",
+  "source_commit": "7fe0ab4cdde358cddab176aa3cc208497d0cc8cd"
+}

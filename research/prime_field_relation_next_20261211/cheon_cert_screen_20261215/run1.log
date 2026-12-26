@@ -1,0 +1,4 @@
+Command: exp compute -- ./suite/target/release/cheon-cert-screen-replay --input research/prime_field_relation_next_20261211/cheon_cert_screen_20261215/input.json --output results.json
+Date (UTC): 2026-12-15 ~13:13 (launched ~12:52 local)
+Wall: ~21 min (complete panel: 8 primes x arms A/B/C + targets on arms A/B; frozen budget 120 min per arm run)
+Exit: 0 (all hard controls passed)

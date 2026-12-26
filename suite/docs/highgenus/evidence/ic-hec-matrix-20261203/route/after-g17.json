@@ -1,0 +1,550 @@
+{
+  "curve_draws": 7,
+  "discarded_draws": [
+    {
+      "reason": "subgroup too small: N = 421 has 9 bits, below 16",
+      "seconds": 0.206178786,
+      "seed": 1
+    },
+    {
+      "reason": "subgroup too small: N = 421 has 9 bits, below 16",
+      "seconds": 0.203314413,
+      "seed": 2
+    },
+    {
+      "reason": "subgroup too small: N = 421 has 9 bits, below 16",
+      "seconds": 0.201128962,
+      "seed": 3
+    },
+    {
+      "reason": "subgroup too small: N = 421 has 9 bits, below 16",
+      "seconds": 0.200801721,
+      "seed": 4
+    },
+    {
+      "reason": "subgroup too small: N = 421 has 9 bits, below 16",
+      "seconds": 0.202231825,
+      "seed": 5
+    },
+    {
+      "reason": "subgroup too small: N = 421 has 9 bits, below 16",
+      "seconds": 0.201549283,
+      "seed": 6
+    }
+  ],
+  "factor_base": {
+    "bound": 5,
+    "by_degree": [
+      0,
+      3,
+      2,
+      8,
+      25,
+      48
+    ],
+    "group_ops": 0,
+    "limit": 0,
+    "reused_from": null,
+    "seconds": 3.49e-7,
+    "size": 86,
+    "size_before_limit": 86
+  },
+  "field_ops": {
+    "c_j": {
+      "add_inv": 30.34375,
+      "add_mul": 9077.046875,
+      "double_inv": 34.109375,
+      "double_mul": 9981.265625,
+      "sample": 64,
+      "sample_classes": "two random classes and the chain x_{i+2} = x_{i+1} + x_i",
+      "seconds": 0.005706493,
+      "seconds_per_add": 0.000025814609375
+    },
+    "counted": "products and inversions in F_q on the calling thread (fp::FieldOps): factor base (built and ordered), relations with the descent and the check of the solution, replay; linear algebra is in Z/N and counted as linear_algebra.stats.mulmods",
+    "factor_base": {
+      "inv": 335393,
+      "mul": 13224083
+    },
+    "index_calculus": {
+      "inv": 669292,
+      "mul": 42372260
+    },
+    "index_calculus_in_additions": 4668.066672289824,
+    "not_counted": "inversions are not converted to products; point counting and BSGS orders are outside the phases; the relation-lattice minors are integer work, counted as multiplications modulo their CRT primes (group.order_phase.mulmods, index_calculus.order_phase_mulmods), not here",
+    "relations": {
+      "inv": 333899,
+      "mul": 29148177
+    },
+    "replay": {
+      "inv": 17434,
+      "mul": 3829674
+    },
+    "rho": null,
+    "rho_in_additions": null
+  },
+  "group": {
+    "n": "421",
+    "n_bits": 9,
+    "order": "596001280",
+    "order_bits": 30,
+    "order_phase": {
+      "annihilation_by_negation": 40,
+      "annihilation_check_field_ops": {
+        "inv": 30737,
+        "mul": 8432690
+      },
+      "annihilation_checks": 44,
+      "columns": 84,
+      "crt_primes": 9,
+      "group_ops": 1653,
+      "group_ops_by_part": {
+        "annihilation_checks": 1584,
+        "plant": 69,
+        "relations": 0
+      },
+      "lattice_calls": 1,
+      "minor_bits": [
+        42,
+        44,
+        36
+      ],
+      "minors": 3,
+      "mulmods": {
+        "determinants": 984240,
+        "modulus": "primes just below 2^61",
+        "note": "multiplications modulo the CRT primes, over every lattice call: row selection (rank modulo the first prime) and each minor's determinant modulo each prime until the CRT is stable, pivot inverses included; the minors run on rayon workers, one each. Integer work outside F_q, not in group_ops or field_ops, priced on its own (AGENTS.md §5a)",
+        "rank_checks": 194585,
+        "residues": 9,
+        "total": 1178825
+      },
+      "relations": 110,
+      "seconds": 0.107202329,
+      "seconds_by_part": {
+        "annihilation_checks": 0.027860037,
+        "minors": 0.006155168,
+        "other": 0.0005628180000000085,
+        "plant": 0.001613253,
+        "relations": 0.07101105299999999
+      }
+    },
+    "order_source": "relation lattice: gcd of sampled minors, checked to annihilate every factor-base place (a multiple of the exponent of <FB>, not #Jac)"
+  },
+  "index_calculus": {
+    "group_ops": 2556,
+    "matches_planted": true,
+    "order_phase_mulmods": 1178825,
+    "recovered": "315",
+    "trials": 2900,
+    "verified": true
+  },
+  "instance": {
+    "d1": {
+      "mumford": {
+        "u": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          2,
+          2,
+          2,
+          1,
+          2,
+          1
+        ],
+        "v": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          1,
+          2,
+          0,
+          0,
+          2,
+          1,
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0,
+          1,
+          1,
+          1
+        ],
+        "v": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "planted_k": "315"
+  },
+  "large_primes": null,
+  "linear_algebra": {
+    "rounds": 1,
+    "seconds": 0.000739371,
+    "solver": "structured Gaussian elimination mod N (no core)",
+    "stats": {
+      "columns_in": 86,
+      "consistent": true,
+      "dense_columns": 0,
+      "dense_rows": 0,
+      "eliminated_columns": 86,
+      "max_row_len": 58,
+      "method": "elimination",
+      "modulus_bits": 9,
+      "mulmods": 13578,
+      "rows_in": 116,
+      "singleton_rows": 0,
+      "wiedemann_attempts": 0,
+      "wiedemann_dim": 0,
+      "wiedemann_matvecs": 0,
+      "wiedemann_nonzeros": 0,
+      "wiedemann_outcome": "not_run",
+      "wiedemann_rows": 0,
+      "x_rows": 5
+    }
+  },
+  "notes": [
+    "group order from the relation lattice: D1 is drawn inside the subgroup the factor base generates; every factor-base place was checked to be killed by h",
+    "no draw reached a 16-bit subgroup; rerun the draw with the largest one"
+  ],
+  "operation": "hec-run",
+  "pcc": "unverified",
+  "plan": {
+    "bound": 5,
+    "bound_source": "auto",
+    "candidates": [
+      {
+        "admissible": false,
+        "bound": 1,
+        "lattice": {
+          "mulmods": 121.5,
+          "products": 2949644119027.3667,
+          "trials": 216374689.79210937,
+          "walk_trial_products": 13632.108325416828
+        },
+        "line_capacity": 1.7906339759471645e-7,
+        "line_smooth_probability": 1.247835411153741e-7,
+        "places_estimate": 3.0,
+        "predicted_trials": 204353873.69254774,
+        "score": 264458020.9081079,
+        "use_lines": false,
+        "walk_smooth_probability": 1.247835411153741e-7
+      },
+      {
+        "admissible": false,
+        "bound": 2,
+        "lattice": {
+          "mulmods": 562.5,
+          "products": 266482428589.15277,
+          "trials": 18317084.502296556,
+          "walk_trial_products": 14548.216650833656
+        },
+        "line_capacity": 4.672749455551866e-6,
+        "line_smooth_probability": 1.5832213907384683e-6,
+        "places_estimate": 5.0,
+        "predicted_trials": 16738025.493477887,
+        "score": 22106930.38512969,
+        "use_lines": false,
+        "walk_smooth_probability": 1.5832213907384685e-6
+      },
+      {
+        "admissible": false,
+        "bound": 3,
+        "lattice": {
+          "mulmods": 9886.5,
+          "products": 3658785988.2676983,
+          "trials": 236340.57191516054,
+          "walk_trial_products": 15464.324976250486
+        },
+        "line_capacity": 0.006837186423653533,
+        "line_smooth_probability": 0.000156553738108419,
+        "places_estimate": 13.0,
+        "predicted_trials": 194821.2822543891,
+        "score": 274922.05760105024,
+        "use_lines": false,
+        "walk_smooth_probability": 0.00015655373810841895
+      },
+      {
+        "admissible": true,
+        "bound": 4,
+        "lattice": {
+          "mulmods": 246924.0,
+          "products": 184718773.61966404,
+          "trials": 10573.95740128223,
+          "walk_trial_products": 16380.433301667312
+        },
+        "line_capacity": 23.89430914707188,
+        "line_smooth_probability": 0.005863462244748754,
+        "places_estimate": 38.0,
+        "predicted_trials": 7333.551100889289,
+        "score": 12320.795252123327,
+        "use_lines": false,
+        "walk_smooth_probability": 0.005863462244748753
+      },
+      {
+        "admissible": true,
+        "bound": 5,
+        "lattice": {
+          "mulmods": 2862252.0,
+          "products": 47548251.69347699,
+          "trials": 3746.6887742276804,
+          "walk_trial_products": 17296.54162708414
+        },
+        "line_capacity": 1730.5382167686914,
+        "line_smooth_probability": 0.02935925736790741,
+        "places_estimate": 86.0,
+        "predicted_trials": 2282.0740715750417,
+        "score": 3147.7400376340092,
+        "use_lines": false,
+        "walk_smooth_probability": 0.02935925736790741
+      },
+      {
+        "admissible": true,
+        "bound": 6,
+        "lattice": {
+          "mulmods": 62648437.5,
+          "products": 86482967.2597925,
+          "trials": 2753.076175624815,
+          "walk_trial_products": 18212.64995250097
+        },
+        "line_capacity": 43339.154604300296,
+        "line_smooth_probability": 0.0904442827280248,
+        "places_estimate": 225.0,
+        "predicted_trials": 1509.2164577220371,
+        "score": 8452.434993604014,
+        "use_lines": false,
+        "walk_smooth_probability": 0.0904442827280248
+      },
+      {
+        "admissible": true,
+        "bound": 7,
+        "lattice": {
+          "mulmods": 1161406147.5,
+          "products": 187354854.62183276,
+          "trials": 3258.2941845070795,
+          "walk_trial_products": 19128.758277917797
+        },
+        "line_capacity": 299248.30220525636,
+        "line_smooth_probability": 0.17217598173532297,
+        "places_estimate": 537.0,
+        "predicted_trials": 1698.8432245424613,
+        "score": 71670.88463408564,
+        "use_lines": false,
+        "walk_smooth_probability": 0.17217598173532297
+      },
+      {
+        "admissible": true,
+        "bound": 8,
+        "lattice": {
+          "mulmods": 25090988339.5,
+          "products": 435256511.662021,
+          "trials": 4986.23097252456,
+          "walk_trial_products": 20044.866603334624
+        },
+        "line_capacity": 1145947.3993432976,
+        "line_smooth_probability": 0.26492956449050525,
+        "places_estimate": 1297.0,
+        "predicted_trials": 2538.410544301867,
+        "score": 1280049.2379405873,
+        "use_lines": false,
+        "walk_smooth_probability": 0.26492956449050525
+      },
+      {
+        "admissible": false,
+        "bound": 9,
+        "lattice": {
+          "mulmods": 1052239279196.0,
+          "products": 1153282366.7009697,
+          "trials": 9817.040436756593,
+          "walk_trial_products": 20960.974928751453
+        },
+        "line_capacity": 2988700.873598734,
+        "line_smooth_probability": 0.3591713839537712,
+        "places_estimate": 3502.0,
+        "predicted_trials": 4941.930452422844,
+        "score": 50302864.124161296,
+        "use_lines": false,
+        "walk_smooth_probability": 0.3591713839537713
+      },
+      {
+        "admissible": false,
+        "bound": 10,
+        "lattice": {
+          "mulmods": 48310568921628.0,
+          "products": 3053943578.2235265,
+          "trials": 20500.10978903385,
+          "walk_trial_products": 21877.083254168283
+        },
+        "line_capacity": 7079094.262516354,
+        "line_smooth_probability": 0.45882681101696166,
+        "places_estimate": 9382.0,
+        "predicted_trials": 10276.20855361414,
+        "score": 2208756291.267397,
+        "use_lines": false,
+        "walk_smooth_probability": 0.45882681101696166
+      }
+    ],
+    "lattice": {
+      "note": "the order comes from the relation lattice: each candidate's score adds its order phase (relations on every place, minors, annihilation checks) in walk trials; the places were counted up to the largest bound the cap admits, on a separate random stream, and their field operations are in the factor base's",
+      "order_bits": 26.94436251225965,
+      "places_by_degree": [
+        0,
+        3,
+        2,
+        8,
+        25,
+        48,
+        139,
+        312,
+        760
+      ]
+    },
+    "line_degree": 17,
+    "line_residual_degree": 17,
+    "places_by_degree": null,
+    "predicted": {
+      "bound": 5,
+      "c_j": 9077.046875,
+      "group_ops": 6000.600156268428,
+      "model": "group operations (walk steps, and with the order from the relation lattice 1.5*(g*log2 q + 8) additions per place to check h) at the measured time per addition, plus the smoothness tests (2g^2(B*log2 q + 2) products per trial) and the order phase's multiplications mod the CRT primes at the measured time per product (time per addition / c_J); one thread; the linear algebra mod N is left out",
+      "order_phase_checks": 2253.9113820407474,
+      "order_phase_mulmods": 2862252.0,
+      "predicted": "0.2 s",
+      "predicted_seconds": 0.22252169001553285,
+      "relation_trials": 3746.6887742276804,
+      "relations": "walk",
+      "seconds_per_add": 0.000025625,
+      "smoothness_test_products": 21493036.117085945
+    },
+    "relation_source": "walk",
+    "relation_source_requested": "auto",
+    "trial_budget": 20000000,
+    "walk_degree": 17
+  },
+  "relations": {
+    "anchored": 6,
+    "group_ops": 2556,
+    "homogeneous": 110,
+    "line_smooth_rate": 0.023988542785535267,
+    "line_smooth_rate_predicted": 0.02935925736790741,
+    "line_smooth_rate_predicted_from_places": 0.02935925736790741,
+    "lines": {
+      "degenerate": 0,
+      "degree": 17,
+      "duplicates": 1,
+      "exhausted": false,
+      "outside_factor_base": 0,
+      "residual_degree": 17,
+      "smooth": 67,
+      "stalled": false,
+      "trials": 2793
+    },
+    "other_primes": 0,
+    "replay_failures": 0,
+    "replay_group_ops": 1022,
+    "replayed_in_group": 22,
+    "reused": null,
+    "seconds": 0.131331726,
+    "source": "walk",
+    "total": 116,
+    "vertical": 44,
+    "walk": {
+      "duplicates": 0,
+      "exhausted": false,
+      "setup_group_ops": 751,
+      "smooth": 6,
+      "smooth_rate": 0.056074766355140186,
+      "trials": 107,
+      "walk_group_ops": 139,
+      "walks": 1
+    },
+    "walk_smooth_rate_predicted": 0.02935925736790741,
+    "walk_smooth_rate_predicted_from_places": 0.02935925736790741
+  },
+  "rho": null,
+  "run_seed": 1,
+  "schema": "ic.hec.run/v1",
+  "schema_version": 1,
+  "seconds_prepare": 0.000040996,
+  "seconds_total": 0.248115586,
+  "seconds_with_draws": 1.4634163629999999,
+  "seed": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^35 = (x^2 + 2*x + 2) over F_3 [the hyperelliptic curve X^2 = Y^35 + 2 with X = x + 1, Y = y: run on the hyperelliptic engine, targets as (u(Y), v(Y))]",
+    "deg_f": 2,
+    "engine": "hyperelliptic: y^m = x^2 + b x + c is X^2 = Y^m - c' (X = x + b/2, Y = y), targets as (u(Y), v(Y))",
+    "equation": "y^m = f(x), deg f = n, gcd(m, n) = 1, g = (m-1)(n-1)/2",
+    "ext_degree": 1,
+    "field": "F_3",
+    "genus": 17,
+    "h": null,
+    "line_degree": 17,
+    "line_residual_degree": 17,
+    "lines_beat_walk": false,
+    "m": 35,
+    "model": "superelliptic",
+    "modulus": null,
+    "p": 3,
+    "plane_quartic": false,
+    "q": "3",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "0669198c278b1aad028238c924a072e3b94d6061ec7c80cc303dc25e79d59c49",
+    "git_commit": "d06c520e09ec230c2c3ee5ff569014ab87c3aaf9",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete"
+}

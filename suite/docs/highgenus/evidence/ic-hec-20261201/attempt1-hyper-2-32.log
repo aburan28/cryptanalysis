@@ -1,0 +1,37 @@
+  hyperelliptic  g=2   p=641 N=19 bits  B=1 |FB|=600 walk  trials=682 verified=true (0.18s)
+  hyperelliptic  g=3   p=281 N=17 bits  B=1 |FB|=294 walk  trials=879 verified=true (0.16s)
+  hyperelliptic  g=4   p=127 N=19 bits  B=1 |FB|=110 walk  trials=2610 verified=true (0.11s)
+  hyperelliptic  g=5   p=23 N=18 bits  B=1 |FB|=2 walk  trials=20000000 verified=true (139.86s)
+  hyperelliptic  g=6   p=53 N=18 bits  B=1 |FB|=104 walk  trials=2646 verified=true (0.06s)
+  hyperelliptic  g=7   p=31 N=20 bits  B=2 |FB|=392 walk  trials=7925 verified=true (0.18s)
+  hyperelliptic  g=8   p=103 N=34 bits  B=2 |FB|=5508 walk  trials=218496 verified=true (4.89s)
+  hyperelliptic  g=9   failed: no prime subgroup of at least 8 bits and below 2^62 in a class of order dividing 52240320
+  hyperelliptic  g=10  p=5 N=20 bits  B=3 |FB|=58 walk  trials=1435 verified=true (211.89s)
+  hyperelliptic  g=11  p=5 N=12 bits  B=3 |FB|=52 walk  trials=3544 verified=true (0.12s)
+  hyperelliptic  g=12  p=5 N=26 bits  B=4 |FB|=192 walk  trials=3224 verified=true (0.28s)
+  hyperelliptic  g=13  p=5 N=11 bits  B=4 |FB|=181 walk  trials=10429 verified=true (0.78s)
+  hyperelliptic  g=14  p=3 N=17 bits  B=5 |FB|=84 walk  trials=757 verified=true (101.82s)
+  hyperelliptic  g=15  p=3 N=19 bits  B=5 |FB|=77 walk  trials=1514 verified=true (118.38s)
+  hyperelliptic  g=16  p=3 N=14 bits  B=5 |FB|=82 walk  trials=3617 verified=true (0.18s)
+  hyperelliptic  g=17  p=3 N=18 bits  B=5 |FB|=84 walk  trials=2400 verified=true (0.15s)
+  hyperelliptic  g=18  p=3 N=14 bits  B=5 |FB|=95 walk  trials=3884 verified=true (0.18s)
+  hyperelliptic  g=19  p=3 N=17 bits  B=6 |FB|=229 walk  trials=2602 verified=true (0.60s)
+  hyperelliptic  g=20  p=3 N=14 bits  B=6 |FB|=209 walk  trials=5125 verified=true (0.54s)
+  hyperelliptic  g=21  p=3 N=13 bits  B=6 |FB|=223 walk  trials=7296 verified=true (0.65s)
+  hyperelliptic  g=22  p=3 N=27 bits  B=6 |FB|=191 walk  trials=21121 verified=true (1.23s)
+  hyperelliptic  g=23  p=3 N=26 bits  B=6 |FB|=216 walk  trials=11645 verified=true (0.99s)
+  hyperelliptic  g=24  p=3 N=16 bits  B=6 |FB|=181 walk  trials=28909 verified=true (1.48s)
+  hyperelliptic  g=25  p=3 N=25 bits  B=6 |FB|=202 walk  trials=37290 verified=true (2.16s)
+  hyperelliptic  g=26  p=3 N=23 bits  B=7 |FB|=491 walk  trials=20053 verified=true (8.06s)
+  hyperelliptic  g=27  p=3 N=15 bits  B=7 |FB|=492 walk  trials=22378 verified=true (4.56s)
+  hyperelliptic  g=28  p=3 N=25 bits  B=7 |FB|=499 walk  trials=88428 verified=true (7.52s)
+  hyperelliptic  g=29  p=3 N=18 bits  B=7 |FB|=500 walk  trials=83374 verified=true (8.47s)
+  hyperelliptic  g=30  p=3 N=43 bits  B=7 |FB|=505 walk  trials=124272 verified=true (10.27s)
+  hyperelliptic  g=31  p=3 N=21 bits  B=7 |FB|=530 walk  trials=120591 verified=true (11.03s)
+  hyperelliptic  g=32  p=3 N=42 bits  B=7 |FB|=535 walk  trials=406602 verified=true (27.93s)
+Sweep: 31 cell(s) run, 30 verified, 0 skipped, 1 failed in 664.8s; all verified: false
+Report saved: hec-2-32.json
+
+real	11m5.020s
+user	10m59.057s
+sys	0m0.805s

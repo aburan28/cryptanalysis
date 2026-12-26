@@ -1,0 +1,3 @@
+'GridDisplacement.schur' depends on axioms: [propext, Quot.sound]
+'GridDisplacement.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridDisplacement.recycle' depends on axioms: [propext, Classical.choice, Quot.sound]

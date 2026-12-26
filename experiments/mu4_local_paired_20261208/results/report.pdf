@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 694 >>
+stream
+BT /F1 11 Tf 48 760 Td 15 TL
+(Local paired binary mu4 diagnostic) Tj T*
+(GF\(2^9\), public known target, same seed, two summands) Tj T*
+(One warmup and five measured rounds; native A/A control) Tj T*
+(Whole-process median ms: native A 84.866, native B 81.082, mu4 82.182) Tj T*
+(Relation-collection median ms: native A 0.187, native B 0.190, mu4 0.876) Tj T*
+(Relation medians: mu4 / native A 4.67; mu4 / native B 4.61) Tj T*
+(All 18 processes checked the expected public result.) Tj T*
+(One toy target, debug executable, shared host, no isolation.) Tj T*
+(Do not extrapolate to NIST curves or claim a general speedup.) Tj T*
+(Raw outputs are in this PR; S3 archival was unavailable.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000985 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1055
+%%EOF

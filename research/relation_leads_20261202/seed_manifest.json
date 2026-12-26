@@ -1,0 +1,64 @@
+{
+ "derivation": "stream_seed = int.from_bytes(sha256(f'{master}|REL-LEADS-20261202|{replicate}|{instance}|{phase}|{stream}'.encode()).digest()[:8], 'big'); PRNG = Python random.Random(stream_seed) (Mersenne Twister, CPython 3.13); master written as the exact hex string above",
+ "l1": {
+  "replicates": "registry planted = 3, random = 3 per (kind, t)",
+  "seed_source": "lead-testing registry phases.<n>.pkm.seed (phase 1: 1347112276; phase 2: 20261103; phase 3: 20261105)",
+  "streams": "towers, curves and planted/random targets come from the pilot's cell stream; rr/sym/raw system construction draws nothing, so the stream is shared across arms (paired)"
+ },
+ "l2": {
+  "instances": [
+   "b10",
+   "b12",
+   "b14",
+   "b16",
+   "b18",
+   "b20"
+  ],
+  "lifts_per_instance": 2000,
+  "phase": "harvest",
+  "replicate": 1,
+  "sharing": "single arm; inputs fixed per instance",
+  "streams": {
+   "curve": "(A, B) draws until #E prime",
+   "lifts": "2000 lift specifications (x_a, x_b, sign/representative bits) drawn before evaluation",
+   "prime-offset": "c in [1, 2^(b-2)) for p = nextprime(2^b + c)"
+  }
+ },
+ "l3": {
+  "arms": {
+   "r": [
+    0,
+    1,
+    3,
+    7,
+    15,
+    31
+   ]
+  },
+  "instances": [
+   "q20",
+   "q22",
+   "q24",
+   "q26"
+  ],
+  "phase": "walk",
+  "replicate": 1,
+  "streams": {
+   "curve": "(A, B) draws until #E prime",
+   "prime-offset": "p = nextprime(2^b + c) until #E prime",
+   "steps": "32 step specifications: factor-base points (smallest abscissae on the curve, fixed order) and known combinations (c, d)",
+   "targets": "24 target scalars k per instance, shared by every r arm (paired)",
+   "walks": "start scalars (a, b) per walker restart, keyed by (instance, r, target index, restart index): independent per arm"
+  },
+  "targets_per_instance": 24,
+  "walkers": 16
+ },
+ "master_seed": "0x52454c4c45414453",
+ "prng": {
+  "python": "random.Random (MT19937), CPython 3.13",
+  "rust_pilot": "rand StdRng::seed_from_u64, pilot cell schedule seed ^ kind<<40 ^ m<<32 ^ t<<16 ^ g (existing frozen schedule)"
+ },
+ "replay": "one representative case per arm rerun from this manifest; exact equality of outputs (relations, recovered logs, counted operations); bitwise for L2/L3 JSON outputs, semantic for L1 rows (max_cols, solving degree, planted_ok)",
+ "schema": "isogeny-labs/experiment-seeds/v1",
+ "study_id": "REL-LEADS-20261202"
+}

@@ -1,0 +1,1714 @@
+{
+  "schema_version": "igusa-cm-experiments/v1",
+  "study_id": "igusa-cm-ecdlp-20261208",
+  "status": "preregistered-unrun",
+  "source_catalog": {
+    "path": "research/igusa_cm_ecdlp_leads_20261207/reports/Igusa CM ECDLP experiments.md",
+    "sha256": "81567b69e3c73c2ac7c55ed66c861a5ccc14473c9eee20c8aa75058d2e154850"
+  },
+  "seed_protocol": {
+    "policy": "docs/experiment-seeds.md",
+    "master_seed_hex": "7f14868bd57d1c6a94b2934e7bb24df6f0a3cb60c2e7288c4f9d69a235bd1e04",
+    "derivation": "SHA-256(UTF-8(study_id|replicate|fixture_id|phase|logical_stream) || master_seed_bytes), first 16 bytes big-endian",
+    "replicates": [
+      "r0",
+      "r1",
+      "r2"
+    ],
+    "shared_inputs_exclude_arm": true,
+    "target_scalar_custody": "evaluator-only; solver receives coordinates and subgroup order"
+  },
+  "fixtures": {
+    "D29_P5_CM": {
+      "field_polynomial": "t^4+58*t^2+725",
+      "reduction_prime": 5,
+      "real_discriminant": 29,
+      "source": "Grundman et al. Table 1, Dtilde=29 row; exact integral basis and CM type must be transcribed from source before execution"
+    },
+    "D29_P5_TARGET": {
+      "parent": "D29_P5_CM",
+      "target_curve": "y^2=x^3+2*x+1 over F_5",
+      "subgroup_order": 7,
+      "generator": [
+        0,
+        1
+      ],
+      "target_points": "all six nonidentity multiples, coordinate-only solver input"
+    },
+    "ZETA5_P5": {
+      "field_polynomial": "t^4+t^3+t^2+t+1",
+      "reduction_prime": 5,
+      "expected_support": "zero in all three paper Table 1 columns"
+    },
+    "EVEN_DISC_K5": {
+      "field_polynomial": "t^4+10*t^2+20",
+      "source": "K=Q(sqrt(-5+sqrt(5))); validate integral model"
+    },
+    "CHAR2_K2": {
+      "field_polynomial": "t^4+4*t^2+2",
+      "reduction_prime": 2,
+      "source": "K=Q(sqrt(-2+sqrt(2)))"
+    },
+    "EVEN_DISC_K10": {
+      "field_polynomial": "t^4+20*t^2+50",
+      "real_discriminant": 8,
+      "source": "K=Q(sqrt(-10+5sqrt(2)))"
+    },
+    "ANOMALY_23": {
+      "field_polynomial": "t^4+26*t^2+52",
+      "reduction_prime": 23,
+      "source": "K=Q(sqrt(-13+3sqrt(13)))"
+    },
+    "MULTIPLICITY_3": {
+      "field_polynomial": "t^4+122*t^2+1525",
+      "reduction_prime": 3,
+      "source": "K=Q(sqrt(-61+6sqrt(61)))"
+    },
+    "PAPER_13": {
+      "source": "All 13 Table 1 CM fields in paper order; defining polynomials derived from the printed radicals. Verify integral orders and invariant conventions before running.",
+      "field_polynomials": [
+        "t^4+t^3+t^2+t+1",
+        "t^4+4*t^2+2",
+        "t^4+26*t^2+117",
+        "t^4+10*t^2+20",
+        "t^4+130*t^2+845",
+        "t^4+58*t^2+725",
+        "t^4+170*t^2+1445",
+        "t^4+74*t^2+37",
+        "t^4+20*t^2+50",
+        "t^4+130*t^2+2925",
+        "t^4+26*t^2+52",
+        "t^4+106*t^2+2597",
+        "t^4+122*t^2+1525"
+      ]
+    },
+    "CERTIFIED_SPLIT_MAP": {
+      "source": "Requires a separately certified explicit elliptic-to-Jacobian map; no generic map is assumed"
+    },
+    "GLUE2_PUBLIC": {
+      "source": "Fix E, F, anti-isometry and exact subgroup before execution; E target may use D29_P5_TARGET only if compatibility is proved"
+    },
+    "GLUE3_PUBLIC": {
+      "source": "Fix 3-torsion Galois modules and anti-isometry before execution"
+    },
+    "ISOGENY_COVER_PANEL": {
+      "source": "Predeclare target curves, degree cap, neighbor budget and complete failed routes"
+    },
+    "PRYM_NEG_CONTROL": {
+      "source": "Use existing atlas bielliptic odd-order negative family and independently defined positive cover"
+    },
+    "HYPOTHESIS_TRIO": {
+      "source": "D=29 proven-regime, composite Dtilde, and D=8 out-of-domain arms"
+    },
+    "EXTENSION_PRIME_PAIR": {
+      "source": "Published Joux-Vitse composite-extension fixture paired with a separate prime-field fixture; do not pool claims"
+    },
+    "SINGLE_TARGET_PANEL": {
+      "source": "Frozen public same-target instances, matched rho, complete cold setup and censored cells"
+    },
+    "WIDE_WEIERSTRASS": {
+      "source": "P-256, brainpoolP512r1, P-521 constants from quantum_coordinate.rs"
+    },
+    "ED25519": {
+      "source": "edwards25519 basepoint and scales 1, 7, 19 from quantum_coordinate.rs"
+    },
+    "F5_PROJECTIVE": {
+      "source": "D29_P5_TARGET curve E(F5), all nonidentity points and nonzero projective scales"
+    },
+    "WIDTH_PANEL": {
+      "source": "256, 512, 521, 607, 2048-bit values from quantum_coordinate.rs"
+    },
+    "RESOURCE_PANEL": {
+      "field_bits": [
+        256,
+        512,
+        521
+      ],
+      "source": "Huang et al. Tables 1-3; affine and projective estimates require a separately costed canonical encoding and reversible cleanup"
+    }
+  },
+  "experiments": [
+    {
+      "id": "ICM-01",
+      "proposal_number": 1,
+      "title": "Same-field arbitrary-point map gate — highest priority",
+      "phase": "geometry",
+      "fixture_id": "D29_P5_TARGET",
+      "requires": [],
+      "backend": "sage+curve_maps",
+      "implementation_status": "backend_required",
+      "source_input": "the paper's positive row $K=\\mathbb Q(\\sqrt{-29+2\\sqrt{29}})$, $p=5$, plus a fixed public $E/\\mathbb F_5$, prime-order subgroup $G=\\langle P\\rangle$, and independent $Q=sP$.",
+      "procedure": "try to construct an actual homomorphism from *that* (E) to the reduced CM product or its Jacobian, and an explicit return or log-recovery map; evaluate on (P,Q,P+Q).",
+      "observe": "equations, definition field, degree, image order, kernel, and commuting identities.",
+      "falsifier": "only a product reduction or quaternion embedding is available, or (P) dies in the kernel.",
+      "claim_boundary": "even a positive result is specific to this target; charge map discovery and evaluation before discussing DLP cost. This is a proposed bridge, absent from the 2010 paper.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "map_certificate.json",
+        "point_census.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "instance",
+        "map_search"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-02",
+      "proposal_number": 2,
+      "title": "Proven-regime three-way replay — second priority",
+      "phase": "arithmetic",
+      "fixture_id": "D29_P5_CM",
+      "requires": [],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "the same $K,p=5$ row, with the paper's exact CM type, integral order, and invariant normalization.",
+      "procedure": "independently calculate Igusa denominator valuation, Bruinier–Yang local intersection, and Rosati-compatible embedding orbits.",
+      "observe": "three raw ledgers and the reported $5^2$ support.",
+      "falsifier": "a residual disagreement after stack weights, type normalization, and multiplicity are stated exactly.",
+      "claim_boundary": "a replay validates the arithmetic filter, not target-point transport.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-03",
+      "proposal_number": 3,
+      "title": "Target-relation rank gate — third priority",
+      "phase": "arithmetic",
+      "fixture_id": "CERTIFIED_SPLIT_MAP",
+      "requires": [
+        "ICM-01",
+        "ICM-22",
+        "ICM-26"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "any certified split-Jacobian cover from item 1 or a known explicit (2)-gluing control, with frozen (P,Q,r) and factor base.",
+      "procedure": "collect candidate Jacobian relations and project each into both elliptic factors, then eliminate known factor-base logs and rank the remaining equations over $\\mathbb Z/r\\mathbb Z$.",
+      "observe": "independent equations containing the unknown (s), unresolved second-factor logs, and independently checked recovery of (s) on the original (E).",
+      "falsifier": "many ambient relations but zero target-subgroup rank or unresolved other-factor variables.",
+      "claim_boundary": "count collection, filtering, elimination, and linear algebra; a split Jacobian is not itself a logarithm relation.",
+      "source_links": [
+        "https://arxiv.org/abs/math/0312285",
+        "https://arxiv.org/abs/math/0606607"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-04",
+      "proposal_number": 4,
+      "title": "Zero-support control",
+      "phase": "arithmetic",
+      "fixture_id": "ZETA5_P5",
+      "requires": [],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "$K=\\mathbb Q(\\zeta_5)$, $p=5$, Table 1.",
+      "procedure": "run all three calculations in item 2.",
+      "observe": "zero local support in denominator, intersection, and embedding columns.",
+      "falsifier": "nonzero support after exact convention alignment.",
+      "claim_boundary": "useful specificity control; no DLP map follows.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-05",
+      "proposal_number": 5,
+      "title": "Individual Hirzebruch–Zagier terms",
+      "phase": "arithmetic",
+      "fixture_id": "D29_P5_CM",
+      "requires": [
+        "ICM-02"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "$D=29$, $K=\\mathbb Q(\\sqrt{-29+2\\sqrt{29}})$, $p=5$.",
+      "procedure": "enumerate $x=1,3,5$, giving $m=(D-x^2)/4=7,5,1$, and compute each (T_m) contribution separately.",
+      "observe": "weighted term ledger and sum.",
+      "falsifier": "omitted term, parity error, or sum unequal to the independently computed (G_1) intersection.",
+      "claim_boundary": "an intersection count is a moduli invariant, not point evaluation.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-06",
+      "proposal_number": 6,
+      "title": "Exact quaternion identities",
+      "phase": "arithmetic",
+      "fixture_id": "D29_P5_CM",
+      "requires": [
+        "ICM-02"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "the item 2 (K,p) fixture with an independently derived $\\mathcal O_F$-basis.",
+      "procedure": "enumerate the two matrices $\\Lambda_1,\\Lambda_2$ and check commutation, the quadratic equation, and both Rosati trace and norm equations with exact rationals.",
+      "observe": "raw solutions and failure counts per equation.",
+      "falsifier": "any retained pair violates an identity or lattice membership.",
+      "claim_boundary": "this certifies an order embedding, not a curve map.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-07",
+      "proposal_number": 7,
+      "title": "Quaternion presentation invariance",
+      "phase": "arithmetic",
+      "fixture_id": "D29_P5_CM",
+      "requires": [
+        "ICM-06"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "item 6 with two presentations of $B_{5,\\infty}$ and two maximal-order bases.",
+      "procedure": "transport each embedding orbit between presentations.",
+      "observe": "explicit bijection and equal weighted counts.",
+      "falsifier": "a count depends on coordinate presentation.",
+      "claim_boundary": "measure conversion and order enumeration as setup.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-08",
+      "proposal_number": 8,
+      "title": "Ideal representative invariance",
+      "phase": "arithmetic",
+      "fixture_id": "D29_P5_CM",
+      "requires": [
+        "ICM-06"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "item 6 with two integral representatives of each left ideal class (I).",
+      "procedure": "rebuild $\\mathcal R(E,E',\\varphi)$ and its embedding orbits for each representative.",
+      "observe": "orbit correspondence.",
+      "falsifier": "counts vary with the chosen isogeny or ideal representative.",
+      "claim_boundary": "removes a computational artifact only.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-09",
+      "proposal_number": 9,
+      "title": "Polarized automorphism quotient",
+      "phase": "arithmetic",
+      "fixture_id": "D29_P5_CM",
+      "requires": [
+        "ICM-06"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "item 6 raw embeddings, including $E\\simeq E'$ cases.",
+      "procedure": "enumerate polarization-preserving units and $\\operatorname{Aut}(\\mathcal O_K)$, compute stabilizers, and compare orbit-stabilizer counts with Appendix A deletion.",
+      "observe": "orbit sizes and a disjoint covering of raw pairs.",
+      "falsifier": "overlap or missing classes.",
+      "claim_boundary": "raw orbit count is distinct from local intersection multiplicity.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-10",
+      "proposal_number": 10,
+      "title": "Rosati ablation",
+      "phase": "arithmetic",
+      "fixture_id": "D29_P5_CM",
+      "requires": [
+        "ICM-06"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "item 6.",
+      "procedure": "compare searches with all Rosati conditions and with them omitted.",
+      "observe": "extra unpolarized matrix pairs and whether they yield a product-polarized surface.",
+      "falsifier": "a purported valid decomposition appears only in the ablated run.",
+      "claim_boundary": "an unpolarized ring embedding cannot certify the required Jacobian reduction.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-11",
+      "proposal_number": 11,
+      "title": "CM-type factor of two",
+      "phase": "arithmetic",
+      "fixture_id": "D29_P5_CM",
+      "requires": [
+        "ICM-02"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "the cyclic $D=29,p=5$ row with both CM-type labels.",
+      "procedure": "compute type-resolved intersections before and after the cyclic identification used in Remark 7.1.",
+      "observe": "the normalized total.",
+      "falsifier": "an unexplained factor two remains.",
+      "claim_boundary": "a normalization correction is not a new relation.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-12",
+      "proposal_number": 12,
+      "title": "Relative-discriminant convention",
+      "phase": "arithmetic",
+      "fixture_id": "EVEN_DISC_K5",
+      "requires": [
+        "ICM-02"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "$K=\\mathbb Q(\\sqrt{-5+\\sqrt5})$, whose Table 1 $\\widetilde D=2^6\\cdot5$.",
+      "procedure": "independently compute $N_{F/\\mathbb Q}(\\operatorname{Disc}_{K/F})$ and $\\Delta\\Delta'$, then rerun the formula under each convention.",
+      "observe": "changed prime terms and comparison with embeddings.",
+      "falsifier": "a reported new prime comes solely from silently swapping conventions.",
+      "claim_boundary": "outside Yang's hypotheses, numerical agreement is evidence, not a theorem.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-13",
+      "proposal_number": 13,
+      "title": "Reflex split-prime zero check",
+      "phase": "arithmetic",
+      "fixture_id": "D29_P5_CM",
+      "requires": [
+        "ICM-05"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "$D=29$, $m\\in\\{1,5,7\\}$, all rational primes at most 101 with factored ideals in the reflex field.",
+      "procedure": "evaluate each Bruinier–Yang $B_t(\\mathfrak p)$ term by split type.",
+      "observe": "zero terms for split $\\mathfrak p$ and the positive $p=5$ aggregate.",
+      "falsifier": "a nonzero term attached to a independently checked split ideal.",
+      "claim_boundary": "a prime sieve still requires downstream map and setup costs.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-14",
+      "proposal_number": 14,
+      "title": "Characteristic-2 cancellation",
+      "phase": "arithmetic",
+      "fixture_id": "CHAR2_K2",
+      "requires": [],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "$K=\\mathbb Q(\\sqrt{-2+\\sqrt2})$, $p=2$, with the paper's invariant normalization.",
+      "procedure": "retain numerator valuations, $\\chi_{10}$ valuation, and simplified Igusa valuations separately.",
+      "observe": "nontrivial embedding contribution alongside cancelled denominator support.",
+      "falsifier": "a denominator-only classifier declares this known bad-reduction case absent.",
+      "claim_boundary": "characterize false negatives; no point map is implied.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-15",
+      "proposal_number": 15,
+      "title": "Even-discriminant congruence holdout",
+      "phase": "arithmetic",
+      "fixture_id": "EVEN_DISC_K10",
+      "requires": [
+        "ICM-12"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "$\\mathbb Q(\\sqrt{-10+5\\sqrt2})$, $D=8$, $\\widetilde D=2^5 5^2$, and the second even-discriminant row $\\mathbb Q(\\sqrt{-2+\\sqrt2})$.",
+      "procedure": "freeze the proposed $8m+n\\equiv0\\pmod{16}$ filter on the first row, then test the other unchanged.",
+      "observe": "odd-prime support, removed-pair ledger, 2-adic residual.",
+      "falsifier": "it deletes a independently checked embedding prime or fails on holdout.",
+      "claim_boundary": "this is a proposed correction outside the original formula's domain.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-16",
+      "proposal_number": 16,
+      "title": "The 23-adic anomaly",
+      "phase": "arithmetic",
+      "fixture_id": "ANOMALY_23",
+      "requires": [
+        "ICM-06"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "$K=\\mathbb Q(\\sqrt{-13+3\\sqrt{13}})$, $p=23$, Table 1 row 11.",
+      "procedure": "recompute reflex ideals, intersection terms, denominator valuation, embedding orbits, and local deformation lengths independently.",
+      "observe": "first stage at which exponents diverge.",
+      "falsifier": "any proposed universal equality predicts an equality the exact replay disproves.",
+      "claim_boundary": "the source leaves this discrepancy unexplained; do not interpret it as a DLP relation.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-17",
+      "proposal_number": 17,
+      "title": "Geometric count versus multiplicity",
+      "phase": "arithmetic",
+      "fixture_id": "MULTIPLICITY_3",
+      "requires": [
+        "ICM-06",
+        "ICM-09"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "$K=\\mathbb Q(\\sqrt{-61+6\\sqrt{61}})$, $p=3$.",
+      "procedure": "calculate unweighted embedding orbits and admissible local lengths, then compare with the reported $3^2$ versus $3^4$ entries.",
+      "observe": "a positive integral multiplicity ledger explaining the exponent difference.",
+      "falsifier": "fitted fractional or negative lengths, or failure to account for the difference.",
+      "claim_boundary": "deformation multiplicity is not multiple independent logarithm relations.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_terms.jsonl",
+        "exact_checks.json",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "local_multiplicity",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-18",
+      "proposal_number": 18,
+      "title": "Primitive CM versus square Humbert loci",
+      "phase": "geometry",
+      "fixture_id": "PAPER_13",
+      "requires": [],
+      "backend": "sage+curve_maps",
+      "implementation_status": "backend_required",
+      "source_input": "all 13 paper fields, known equations for (H_4,H_9,H_{25}), and one known split-Jacobian control.",
+      "procedure": "test exact square-Humbert membership in characteristic zero and after the listed reductions.",
+      "observe": "membership by characteristic and independent elliptic-factor maps.",
+      "falsifier": "a claimed characteristic-zero elliptic quotient of a primitive simple CM surface lacks a certified homomorphism.",
+      "claim_boundary": "distinguish real-multiplication (H_D) from elliptic-quotient $H_{n^2}$; this overlaps the atlas's Humbert factor-base lead.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1",
+        "https://arxiv.org/pdf/1004.5462",
+        "https://github.com/aburan28/cryptanalysis/blob/ecb96307e9845455dfe4d6bddcebb80641bc9a34/research/math_leads_20261206/LEADS-G2.md#L35-L55"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "map_certificate.json",
+        "point_census.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "instance",
+        "map_search"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-19",
+      "proposal_number": 19,
+      "title": "Rationality of the product decomposition",
+      "phase": "geometry",
+      "fixture_id": "D29_P5_CM",
+      "requires": [
+        "ICM-02"
+      ],
+      "backend": "sage+curve_maps",
+      "implementation_status": "backend_required",
+      "source_input": "one item 2 embedding representative over $\\overline{\\mathbb F}_5$.",
+      "procedure": "construct the factors, projections, and product isomorphism over minimal finite fields.",
+      "observe": "degrees (k) needed for $\\mathbb F_{5^k}$, plus map identities.",
+      "falsifier": "only a geometric split exists with no target-field map.",
+      "claim_boundary": "charge extension-field arithmetic; this test is separate from embedding existence.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "map_certificate.json",
+        "point_census.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "instance",
+        "map_search"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-20",
+      "proposal_number": 20,
+      "title": "Special-fiber lifting",
+      "phase": "geometry",
+      "fixture_id": "D29_P5_CM",
+      "requires": [
+        "ICM-19"
+      ],
+      "backend": "sage+curve_maps",
+      "implementation_status": "backend_required",
+      "source_input": "item 19 product idempotent, the characteristic-zero CM surface, and a known split-Jacobian lift control.",
+      "procedure": "attempt to lift the idempotent or projection while checking endomorphism equations and polarization.",
+      "observe": "exact lift or obstruction.",
+      "falsifier": "the projector exists only modulo 5.",
+      "claim_boundary": "a special reduction cannot silently transport a logarithm in another characteristic.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "map_certificate.json",
+        "point_census.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "instance",
+        "map_search"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-21",
+      "proposal_number": 21,
+      "title": "Product polarization versus smooth Jacobian",
+      "phase": "geometry",
+      "fixture_id": "D29_P5_CM",
+      "requires": [
+        "ICM-19"
+      ],
+      "backend": "sage+curve_maps",
+      "implementation_status": "backend_required",
+      "source_input": "item 19 reduction and a known smooth genus-2 curve with split Jacobian.",
+      "procedure": "compute the reduced discriminant, $\\chi_{10}$, polarization type, and curve smoothness.",
+      "observe": "product-polarized boundary versus a usable smooth Jacobian model.",
+      "falsifier": "an IC run treats a $\\chi_{10}=0$ decomposable fiber as a smooth genus-2 Jacobian without an equivalent map.",
+      "claim_boundary": "this separates the paper's degeneration from ordinary genus-2 IC.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "map_certificate.json",
+        "point_census.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "instance",
+        "map_search"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-22",
+      "proposal_number": 22,
+      "title": "Same-target (2)-torsion gluing",
+      "phase": "geometry",
+      "fixture_id": "GLUE2_PUBLIC",
+      "requires": [],
+      "backend": "sage+curve_maps",
+      "implementation_status": "backend_required",
+      "source_input": "fixed public prime-field (E,G,P,Q), compatible public elliptic (F), and a known positive (2)-gluing control.",
+      "procedure": "enumerate Galois-compatible anti-isometries, construct $C=(E\\times F)/\\Gamma$, and verify both point maps and their composition.",
+      "observe": "success frequency, map degree, kernel, and setup time.",
+      "falsifier": "only a curve equation or invariant match appears, with no map on arbitrary (Q).",
+      "claim_boundary": "overlaps the atlas's Kani gluing lead; charge every failed (F).",
+      "source_links": [
+        "https://arxiv.org/pdf/1505.07141",
+        "https://github.com/aburan28/cryptanalysis/blob/ecb96307e9845455dfe4d6bddcebb80641bc9a34/research/math_leads_20261206/LEADS-G2.md#L180-L227"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "map_certificate.json",
+        "point_census.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "instance",
+        "map_search"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-23",
+      "proposal_number": 23,
+      "title": "Same-target (3)-torsion gluing",
+      "phase": "geometry",
+      "fixture_id": "GLUE3_PUBLIC",
+      "requires": [
+        "ICM-22"
+      ],
+      "backend": "sage+curve_maps",
+      "implementation_status": "backend_required",
+      "source_input": "item 22 target and a known ((3,3))-split control.",
+      "procedure": "repeat with 3-torsion Galois modules, exact polarization, dual maps, and arithmetic timings.",
+      "observe": "target-compatible hit rate and cost against the degree-2 arm.",
+      "falsifier": "compatibility failure or map cost erases the proposed relation gain.",
+      "claim_boundary": "degree-2 results do not predict degree-3 results.",
+      "source_links": [
+        "https://arxiv.org/abs/1209.3187"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "map_certificate.json",
+        "point_census.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "instance",
+        "map_search"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-24",
+      "proposal_number": 24,
+      "title": "Isogenous component route",
+      "phase": "geometry",
+      "fixture_id": "ISOGENY_COVER_PANEL",
+      "requires": [
+        "ICM-22",
+        "ICM-23"
+      ],
+      "backend": "sage+curve_maps",
+      "implementation_status": "backend_required",
+      "source_input": "item 22 target plus a predeclared bounded-degree isogeny-neighbor set.",
+      "procedure": "require one split-Jacobian elliptic factor to equal the target or be reached through an explicit isogeny; compute dual, kernel, and point images.",
+      "observe": "route length and (r)-subgroup retention.",
+      "falsifier": "matching CM data but no explicit component route.",
+      "claim_boundary": "this refines existing atlas modular-walk leads; charge the search and edge evaluation.",
+      "source_links": [
+        "https://arxiv.org/abs/math/0312285",
+        "https://github.com/aburan28/cryptanalysis/blob/ecb96307e9845455dfe4d6bddcebb80641bc9a34/research/math_leads_20261206/LEADS-G2.md#L77-L116"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "map_certificate.json",
+        "point_census.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "instance",
+        "map_search"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-25",
+      "proposal_number": 25,
+      "title": "Cover-search frequency",
+      "phase": "geometry",
+      "fixture_id": "ISOGENY_COVER_PANEL",
+      "requires": [
+        "ICM-22",
+        "ICM-23",
+        "ICM-24"
+      ],
+      "backend": "sage+curve_maps",
+      "implementation_status": "backend_required",
+      "source_input": "fixed public target isogeny class, degree bound $\\ell\\le 5$, and equal-size random and known-weak controls.",
+      "procedure": "enumerate a frozen number of isogeny vertices and test each for a certified low-genus cover.",
+      "observe": "cover hits per visited vertex, full setup time, and failures.",
+      "falsifier": "the route frequency or search cost destroys the predicted advantage.",
+      "claim_boundary": "a selected successful route alone cannot estimate single-target cost.",
+      "source_links": [
+        "https://www-fourier.univ-grenoble-alpes.fr/~viva/research/articles/CoverDecomp.pdf",
+        "https://github.com/aburan28/cryptanalysis/blob/ecb96307e9845455dfe4d6bddcebb80641bc9a34/research/math_leads_20261206/LEADS-G2.md#L77-L116"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "map_certificate.json",
+        "point_census.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "instance",
+        "map_search"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-26",
+      "proposal_number": 26,
+      "title": "Kernel-order certification",
+      "phase": "geometry",
+      "fixture_id": "CERTIFIED_SPLIT_MAP",
+      "requires": [
+        "ICM-22",
+        "ICM-23",
+        "ICM-24"
+      ],
+      "backend": "sage+curve_maps",
+      "implementation_status": "backend_required",
+      "source_input": "each successful map from items 22–25, with exact target subgroup order (r).",
+      "procedure": "calculate the kernel or establish $\\phi(P)$ has order (r), check dual composition, and test public random $Q=sP$ plus deliberate kernel controls.",
+      "observe": "image order and scalar preservation.",
+      "falsifier": "nontrivial $G\\cap\\ker\\phi$ or failure of dual identity.",
+      "claim_boundary": "this is a mandatory gate before any relation collection.",
+      "source_links": [
+        "https://www-fourier.univ-grenoble-alpes.fr/~viva/research/articles/CoverDecomp.pdf"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "map_certificate.json",
+        "point_census.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "instance",
+        "map_search"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-27",
+      "proposal_number": 27,
+      "title": "Bielliptic and Prym negative control",
+      "phase": "geometry",
+      "fixture_id": "PRYM_NEG_CONTROL",
+      "requires": [
+        "ICM-18"
+      ],
+      "backend": "sage+curve_maps",
+      "implementation_status": "backend_required",
+      "source_input": "the atlas's bielliptic odd-order family and a known positive elliptic-subcover curve.",
+      "procedure": "compute both quotient maps, induced Jacobian factors, rational 2-torsion, and target-subgroup images.",
+      "observe": "whether the frozen odd-order target can be either factor.",
+      "falsifier": "the proposed family structurally excludes the target despite a valid cover.",
+      "claim_boundary": "revisit a family only with changed equations and proof, not a renamed atlas idea.",
+      "source_links": [
+        "https://github.com/aburan28/cryptanalysis/blob/ecb96307e9845455dfe4d6bddcebb80641bc9a34/research/math_leads_20261206/LEADS-G2.md#L119-L140"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "map_certificate.json",
+        "point_census.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "instance",
+        "map_search"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "source_regime",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-28",
+      "proposal_number": 28,
+      "title": "Embedded-subgroup smoothness",
+      "phase": "relations",
+      "fixture_id": "CERTIFIED_SPLIT_MAP",
+      "requires": [
+        "ICM-22",
+        "ICM-26"
+      ],
+      "backend": "suite+sage+linear_algebra",
+      "implementation_status": "backend_required",
+      "source_input": "a certified cover from item 22 and a fixed factor base on its Jacobian.",
+      "procedure": "sample (aP+bQ) through the map and equal-count uniform Jacobian points; exhaustively test decompositions for small public (q).",
+      "observe": "success probability stratified by source subgroup and fixed base size.",
+      "falsifier": "apparent yield gain vanishes under equal cardinality or requires uncharged target-derived preprocessing.",
+      "claim_boundary": "a full-Jacobian smoothness estimate need not apply to an embedded elliptic factor.",
+      "source_links": [
+        "https://arxiv.org/abs/math/0606607",
+        "https://arxiv.org/abs/math/0312285"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_relations.jsonl",
+        "rank.json",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "target",
+        "factor_base",
+        "relation_search",
+        "solver"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "target_rank",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-29",
+      "proposal_number": 29,
+      "title": "Fixed-base direct elliptic comparator",
+      "phase": "relations",
+      "fixture_id": "CERTIFIED_SPLIT_MAP",
+      "requires": [
+        "ICM-28"
+      ],
+      "backend": "suite+sage+linear_algebra",
+      "implementation_status": "backend_required",
+      "source_input": "item 28 target, matched factor-base cardinality, and matched solver budget.",
+      "procedure": "run direct signed-sum or Semaev-style relation production alongside the cover producer.",
+      "observe": "independent target equations per CPU second, not raw hits alone.",
+      "falsifier": "direct elliptic production matches or exceeds the cover after setup.",
+      "claim_boundary": "compare identical single-target input and charge both pipelines.",
+      "source_links": [
+        "https://arxiv.org/abs/math/0606607",
+        "https://github.com/aburan28/cryptanalysis/blob/ecb96307e9845455dfe4d6bddcebb80641bc9a34/research/math_leads_20261206/LEADS-G2.md#L35-L55"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_relations.jsonl",
+        "rank.json",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "target",
+        "factor_base",
+        "relation_search",
+        "solver"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "target_rank",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-30",
+      "proposal_number": 30,
+      "title": "Component-projection leakage",
+      "phase": "relations",
+      "fixture_id": "CERTIFIED_SPLIT_MAP",
+      "requires": [
+        "ICM-28"
+      ],
+      "backend": "suite+sage+linear_algebra",
+      "implementation_status": "backend_required",
+      "source_input": "item 28 raw relations in $J\\sim E\\times F$.",
+      "procedure": "project all terms separately to (E) and (F), test whether the (F)-coordinates vanish or can be eliminated with known logs.",
+      "observe": "rank of the remaining (E)-equations and number of unresolved (F) unknowns.",
+      "falsifier": "full-Jacobian rank rises while target rank remains zero.",
+      "claim_boundary": "this extends item 3 with a precise reason for failure.",
+      "source_links": [
+        "https://arxiv.org/abs/math/0312285"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_relations.jsonl",
+        "rank.json",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "target",
+        "factor_base",
+        "relation_search",
+        "solver"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "target_rank",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-31",
+      "proposal_number": 31,
+      "title": "Independent relation versus repeated multiplicity",
+      "phase": "relations",
+      "fixture_id": "MULTIPLICITY_3",
+      "requires": [
+        "ICM-17",
+        "ICM-30"
+      ],
+      "backend": "suite+sage+linear_algebra",
+      "implementation_status": "backend_required",
+      "source_input": "the $p=3$ multiplicity fixture from item 17 and any mapped-point relation candidate.",
+      "procedure": "label geometric embeddings, deformation lengths, and actual group equations separately; check duplicate rows after projection.",
+      "observe": "rank increase per distinct group equation.",
+      "falsifier": "a multiplicity exponent or repeated orbit is counted as independent relation rank.",
+      "claim_boundary": "arithmetic intersection weights cannot substitute for linear independence.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_relations.jsonl",
+        "rank.json",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "target",
+        "factor_base",
+        "relation_search",
+        "solver"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "target_rank",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-32",
+      "proposal_number": 32,
+      "title": "Large-prime cycle accounting",
+      "phase": "relations",
+      "fixture_id": "CERTIFIED_SPLIT_MAP",
+      "requires": [
+        "ICM-28",
+        "ICM-30"
+      ],
+      "backend": "suite+sage+linear_algebra",
+      "implementation_status": "backend_required",
+      "source_input": "item 28 fixed base and predeclared one- or two-large-prime rule.",
+      "procedure": "collect raw relations, build the graph, extract cycles, and solve the resulting sparse matrix.",
+      "observe": "usable independent cycles, graph memory, and linear-algebra time.",
+      "falsifier": "producer yield rises but the final target rank or total cost does not lower.",
+      "claim_boundary": "use identical policies in the direct elliptic comparator.",
+      "source_links": [
+        "https://arxiv.org/abs/math/0606607"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_relations.jsonl",
+        "rank.json",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "target",
+        "factor_base",
+        "relation_search",
+        "solver"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "target_rank",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-33",
+      "proposal_number": 33,
+      "title": "Target extraction and verification",
+      "phase": "relations",
+      "fixture_id": "CERTIFIED_SPLIT_MAP",
+      "requires": [
+        "ICM-30",
+        "ICM-32"
+      ],
+      "backend": "suite+sage+linear_algebra",
+      "implementation_status": "backend_required",
+      "source_input": "item 30 matrix and independent public $Q=sP$ values withheld from relation tuning.",
+      "procedure": "solve for (s), map back if necessary, and verify ([s]P=Q) on the original curve.",
+      "observe": "completed, failed, and censored targets with wall and CPU time.",
+      "falsifier": "only ambient factor-base logs are obtained or returned scalars fail the original equation.",
+      "claim_boundary": "a relation producer is not an end-to-end DLP method.",
+      "source_links": [
+        "https://www-fourier.univ-grenoble-alpes.fr/~viva/research/articles/CoverDecomp.pdf"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_relations.jsonl",
+        "rank.json",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "target",
+        "factor_base",
+        "relation_search",
+        "solver"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "target_rank",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-34",
+      "proposal_number": 34,
+      "title": "Full-Jacobian versus elliptic-factor scaling",
+      "phase": "relations",
+      "fixture_id": "CERTIFIED_SPLIT_MAP",
+      "requires": [
+        "ICM-28",
+        "ICM-32"
+      ],
+      "backend": "suite+sage+linear_algebra",
+      "implementation_status": "backend_required",
+      "source_input": "growing public prime-field pairs of a certified split Jacobian and its elliptic factor.",
+      "procedure": "measure item 28 yields and item 32 matrix costs across sizes, then compare with Diem's stated full-Jacobian assumptions.",
+      "observe": "separate empirical exponents for uniform Jacobian points and embedded elliptic points.",
+      "falsifier": "projecting the full-Jacobian $\\widetilde O(q)$ genus-2 model onto the elliptic factor without evidence.",
+      "claim_boundary": "this is a model check, not a universal lower bound.",
+      "source_links": [
+        "https://arxiv.org/abs/math/0606607"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "raw_relations.jsonl",
+        "rank.json",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "target",
+        "factor_base",
+        "relation_search",
+        "solver"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "target_rank",
+        "independent_replay"
+      ]
+    },
+    {
+      "id": "ICM-35",
+      "proposal_number": 35,
+      "title": "Blinded three-signal classifier",
+      "phase": "cost",
+      "fixture_id": "PAPER_13",
+      "requires": [
+        "ICM-02",
+        "ICM-04",
+        "ICM-06",
+        "ICM-14",
+        "ICM-16"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "the paper's 13 fields and a predeclared bounded prime list, reserving some field-prime pairs as holdout.",
+      "procedure": "independently compute denominator support, quaternion embeddings, and product reductions, then freeze a rule before opening the holdout.",
+      "observe": "false positives, false negatives, and construction cost for each signal and their combinations.",
+      "falsifier": "a denominator-only hit lacks the promised embedding or map, or the rule collapses on holdout.",
+      "claim_boundary": "classifier quality is preprocessing quality, not logarithm speed.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "paired_trials.jsonl",
+        "cost.json",
+        "decision.json"
+      ],
+      "seed_streams": [
+        "target",
+        "factor_base",
+        "relation_search",
+        "rho",
+        "schedule"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "target_rank",
+        "cold_cost"
+      ]
+    },
+    {
+      "id": "ICM-36",
+      "proposal_number": 36,
+      "title": "Hypothesis-tagged formula audit",
+      "phase": "cost",
+      "fixture_id": "HYPOTHESIS_TRIO",
+      "requires": [
+        "ICM-02",
+        "ICM-12",
+        "ICM-15"
+      ],
+      "backend": "sage+exact_quaternion",
+      "implementation_status": "backend_required",
+      "source_input": "one Yang-proven row $(D=29)$, one composite-$\\widetilde D$ row, and one even-(D) row.",
+      "procedure": "record every theorem hypothesis, discriminant convention, stack weight, and local multiplicity before evaluating the formula.",
+      "observe": "which numerical agreements are proven-regime and which are exploratory.",
+      "falsifier": "a discrepancy outside the hypotheses is presented as refuting the theorem, or a match as proving its extension.",
+      "claim_boundary": "retain claim scope in every output record.",
+      "source_links": [
+        "https://arxiv.org/html/1006.0208v1",
+        "https://arxiv.org/abs/1008.1854"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "paired_trials.jsonl",
+        "cost.json",
+        "decision.json"
+      ],
+      "seed_streams": [
+        "target",
+        "factor_base",
+        "relation_search",
+        "rho",
+        "schedule"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "target_rank",
+        "cold_cost"
+      ]
+    },
+    {
+      "id": "ICM-37",
+      "proposal_number": 37,
+      "title": "Extension-field positive control and prime-field contrast",
+      "phase": "cost",
+      "fixture_id": "EXTENSION_PRIME_PAIR",
+      "requires": [
+        "ICM-26",
+        "ICM-33"
+      ],
+      "backend": "suite+sage+linear_algebra",
+      "implementation_status": "backend_required",
+      "source_input": "a bounded public Joux–Vitse composite-extension fixture and a prime-field cover fixture with comparable instrumentation.",
+      "procedure": "certify each map, kernel, relation producer, and extraction, then measure identical cost components.",
+      "observe": "where any gain arises: field tower, cover search, relation yield, or algebraic solver.",
+      "falsifier": "an extension-field gain is attributed to quartic CM or generic prime-field targets.",
+      "claim_boundary": "the two regimes remain separate cost claims.",
+      "source_links": [
+        "https://www-fourier.univ-grenoble-alpes.fr/~viva/research/articles/CoverDecomp.pdf"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "paired_trials.jsonl",
+        "cost.json",
+        "decision.json"
+      ],
+      "seed_streams": [
+        "target",
+        "factor_base",
+        "relation_search",
+        "rho",
+        "schedule"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "target_rank",
+        "cold_cost"
+      ]
+    },
+    {
+      "id": "ICM-38",
+      "proposal_number": 38,
+      "title": "Cold single-target crossover",
+      "phase": "cost",
+      "fixture_id": "SINGLE_TARGET_PANEL",
+      "requires": [
+        "ICM-25",
+        "ICM-26",
+        "ICM-29",
+        "ICM-32",
+        "ICM-33",
+        "ICM-34"
+      ],
+      "backend": "suite+sage+linear_algebra",
+      "implementation_status": "backend_required",
+      "source_input": "predeclared growing public prime-field (E,G,P,Q) instances, matched rho seeds and resource limits, with completed and censored cells retained.",
+      "procedure": "run every stage of the best map-and-relation candidate from zero state: CM/class-polynomial and order setup, failed searches, cover or isogeny construction, extension arithmetic, relations, graph, linear algebra, individual log, and verification.",
+      "observe": "paired wall and CPU distributions, memory, success fraction, and total cost per recovered target.",
+      "falsifier": "no measured cold crossover against matched same-target rho, or a reported gain relies on amortized setup or discarded failures.",
+      "claim_boundary": "reuse across many targets can be a separate secondary result; it cannot replace this single-target comparison.",
+      "source_links": [
+        "https://www-fourier.univ-grenoble-alpes.fr/~viva/research/articles/CoverDecomp.pdf",
+        "https://arxiv.org/html/1006.0208v1"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "paired_trials.jsonl",
+        "cost.json",
+        "decision.json"
+      ],
+      "seed_streams": [
+        "target",
+        "factor_base",
+        "relation_search",
+        "rho",
+        "schedule"
+      ],
+      "stop_before_claim": [
+        "fixture_identity",
+        "exact_equations",
+        "point_map",
+        "target_rank",
+        "cold_cost"
+      ]
+    },
+    {
+      "id": "ICM-39",
+      "proposal_number": 39,
+      "title": "Weierstrass mixed-add parity at 256, 512, and 521 bits",
+      "phase": "coordinate",
+      "fixture_id": "WIDE_WEIERSTRASS",
+      "requires": [],
+      "backend": "suite/rust",
+      "implementation_status": "existing_test",
+      "source_input": "WIDE_WEIERSTRASS",
+      "procedure": "For each published curve, add generator to itself in affine and scaled projective form; compare affine coordinates, identity and inverse cases.",
+      "observe": "Exact affine points, projective representatives, arithmetic operation and scratch-register ledger.",
+      "falsifier": "An affine mismatch, rejected valid generator, or an arithmetic overflow.",
+      "claim_boundary": "Classical arithmetic parity or a small-field normalization check does not establish a reversible prime-field Shor circuit or an ECDLP resource advantage.",
+      "source_links": [
+        "https://arxiv.org/abs/2502.12441",
+        "https://github.com/isogeny-labs/cryptanalysis/blob/main/suite/src/cryptanalysis/quantum_coordinate.rs"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "coordinates.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "all_valid_points",
+        "representation_uniqueness",
+        "reversibility",
+        "resource_accounting"
+      ],
+      "existing_test_commands": [
+        "cargo test --manifest-path suite/Cargo.toml --lib quantum_coordinate::tests::published_weierstrass_curves_at_256_512_521_bits"
+      ]
+    },
+    {
+      "id": "ICM-40",
+      "proposal_number": 40,
+      "title": "Edwards mixed-add parity and representative scaling",
+      "phase": "coordinate",
+      "fixture_id": "ED25519",
+      "requires": [],
+      "backend": "suite/rust",
+      "implementation_status": "existing_test",
+      "source_input": "ED25519",
+      "procedure": "Evaluate the existing mixed-add implementation on three nonzero extended-coordinate scales and compare with affine group addition.",
+      "observe": "Exact affine points, projective representatives, arithmetic operation and scratch-register ledger.",
+      "falsifier": "A scale-dependent affine sum or a violated extended-coordinate invariant.",
+      "claim_boundary": "Classical arithmetic parity or a small-field normalization check does not establish a reversible prime-field Shor circuit or an ECDLP resource advantage.",
+      "source_links": [
+        "https://arxiv.org/abs/2502.12441",
+        "https://github.com/isogeny-labs/cryptanalysis/blob/main/suite/src/cryptanalysis/quantum_coordinate.rs"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "coordinates.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "all_valid_points",
+        "representation_uniqueness",
+        "reversibility",
+        "resource_accounting"
+      ],
+      "existing_test_commands": [
+        "cargo test --manifest-path suite/Cargo.toml --lib quantum_coordinate::tests::edwards25519_wide_mixed_add"
+      ]
+    },
+    {
+      "id": "ICM-41",
+      "proposal_number": 41,
+      "title": "History-independent encoding screen",
+      "phase": "coordinate",
+      "fixture_id": "F5_PROJECTIVE",
+      "requires": [
+        "ICM-39",
+        "ICM-40"
+      ],
+      "backend": "reversible-circuit model",
+      "implementation_status": "backend_required",
+      "source_input": "F5_PROJECTIVE",
+      "procedure": "Enumerate all nonzero projective scales for each point on the fixed F5 group; require an explicit reversible normalization and charge its field operations and scratch registers.",
+      "observe": "Exact affine points, projective representatives, arithmetic operation and scratch-register ledger.",
+      "falsifier": "Two equivalent points retain different encodings at the Shor interference boundary, or cleanup fails.",
+      "claim_boundary": "Classical arithmetic parity or a small-field normalization check does not establish a reversible prime-field Shor circuit or an ECDLP resource advantage.",
+      "source_links": [
+        "https://arxiv.org/abs/2502.12441",
+        "https://github.com/isogeny-labs/cryptanalysis/blob/main/suite/src/cryptanalysis/quantum_coordinate.rs"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "coordinates.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [
+        "point_sample"
+      ],
+      "stop_before_claim": [
+        "all_valid_points",
+        "representation_uniqueness",
+        "reversibility",
+        "resource_accounting"
+      ]
+    },
+    {
+      "id": "ICM-42",
+      "proposal_number": 42,
+      "title": "Width and invalid-value boundary",
+      "phase": "coordinate",
+      "fixture_id": "WIDTH_PANEL",
+      "requires": [],
+      "backend": "suite/rust",
+      "implementation_status": "existing_test",
+      "source_input": "WIDTH_PANEL",
+      "procedure": "Round-trip 256-bit, 512-bit, P-521, 607-bit and 2048-bit values, check modular range rejection, and compare mixed-add with independent affine arithmetic where a curve is defined.",
+      "observe": "Exact affine points, projective representatives, arithmetic operation and scratch-register ledger.",
+      "falsifier": "Truncation, accepted noncanonical coordinate, or an arithmetic mismatch.",
+      "claim_boundary": "Classical arithmetic parity or a small-field normalization check does not establish a reversible prime-field Shor circuit or an ECDLP resource advantage.",
+      "source_links": [
+        "https://arxiv.org/abs/2502.12441",
+        "https://github.com/isogeny-labs/cryptanalysis/blob/main/suite/src/cryptanalysis/quantum_coordinate.rs"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "coordinates.jsonl",
+        "cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "all_valid_points",
+        "representation_uniqueness",
+        "reversibility",
+        "resource_accounting"
+      ],
+      "existing_test_commands": [
+        "cargo test --manifest-path suite/Cargo.toml --lib quantum_coordinate::tests::width_and_modulus_guards",
+        "cargo test --manifest-path suite/Cargo.toml --lib quantum_coordinate::tests::coordinates_beyond_521_bits"
+      ]
+    },
+    {
+      "id": "ICM-43",
+      "proposal_number": 43,
+      "title": "Reversible resource accounting across coordinate forms",
+      "phase": "coordinate",
+      "fixture_id": "RESOURCE_PANEL",
+      "requires": [
+        "ICM-39",
+        "ICM-40",
+        "ICM-41"
+      ],
+      "backend": "reversible-circuit resource estimator",
+      "implementation_status": "backend_required",
+      "source_input": "Weierstrass affine, Weierstrass projective, and extended Edwards projective at 256, 512, and 521 field bits",
+      "procedure": "Construct or audit the in-place reversible mixed-add circuit, including multiplication, additions, Bennett uncomputation, SWAPs, unique-representation conversion, lookup and all scratch qubits; compare with the cited affine baseline on identical field-arithmetic assumptions.",
+      "observe": "Gate count, depth, qubit peak, representation-conversion cost, and source formula deltas for each bit width.",
+      "falsifier": "A claimed projective advantage disappears after canonical encoding, cleanup, or lookup costs, or the counted circuit does not implement the same group map.",
+      "claim_boundary": "Paper tables are conditional estimates, not measured quantum circuits or a cryptanalytic speed comparison.",
+      "source_links": [
+        "https://arxiv.org/abs/2502.12441"
+      ],
+      "required_raw_artifacts": [
+        "input_identity.json",
+        "circuit_inventory.json",
+        "resource_counts.json",
+        "representation_cost.json"
+      ],
+      "seed_streams": [],
+      "stop_before_claim": [
+        "same_arithmetic_model",
+        "reversible_map",
+        "scratch_cleanup",
+        "history_independence",
+        "total_resource_accounting"
+      ]
+    }
+  ]
+}

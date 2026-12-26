@@ -1,0 +1,3 @@
+{"file": "rsa155_lll_compress.reduced.txt", "sha256": "c851651738be4796b6ed5f3f8147d5373744857452d9e4825446b5fc8ffb25de", "dim": 41, "max_bits": 5114, "fpylll_is_reduced_delta_0_99": true, "check_wall_s": 0.003915778000191494}
+{"file": "rsa155_fplll.reduced.txt", "sha256": "7281f56f2dd97157b59ad919a83f69d86318857f36fcf90d247d859cd52740e9", "dim": 41, "max_bits": 5114, "fpylll_is_reduced_delta_0_99": true, "check_wall_s": 0.004165337999438634}
+{"file": "rsa155_lll_reduce_hp.reduced.txt", "sha256": "b4d3364b92c0a8630072457cc46bee459844c3426416362d76ada81a4cee4c5c", "dim": 41, "max_bits": 120603, "fpylll_is_reduced_delta_0_99": true, "check_wall_s": 0.04555726800026605}

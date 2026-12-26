@@ -1,0 +1,252 @@
+{
+  "branch": "claude/upbeat-darwin-pckteq",
+  "closed_utc": "2026-12-08T06:01:14+00:00",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "NBS=40 48 52",
+        "SEEDS=236871456",
+        "REPLAY_SEEDS=",
+        "CELL_TIMEOUT=900",
+        "bash",
+        "suite/docs/highgenus/evidence/hec-profile-20261208/profile_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/profile/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-08T04:56:39+00:00",
+      "wall_s": 416.25
+    },
+    {
+      "argv": [
+        "bash",
+        "suite/docs/highgenus/evidence/hec-profile-20261208/profile_ab.sh",
+        "/tmp/claude-0/-home-user/512e028d-2d03-5058-99d8-48a3fc47895e/scratchpad/profile/measured"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-08T05:04:09+00:00",
+      "wall_s": 3129.922
+    }
+  ],
+  "commit": "6434c7cbcdda46a8cc2ab53f6f05ab4efa5e99fa",
+  "commit_dirty": true,
+  "created_utc": "2026-12-08T04:56:19+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39"
+  },
+  "id": "20261208T0456Z-hec-profile-fastplaces",
+  "metrics": [
+    {
+      "baseline": 48554951.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f14_total_nb40",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (total field products); counted field products, factor base included",
+      "reference": 175034385.25375,
+      "reference_kind": "matched_rho",
+      "spread": [
+        36429049.0,
+        41734484.0
+      ],
+      "unit": "fmul",
+      "value": 38648331.0
+    },
+    {
+      "baseline": 141998765.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f14_total_nb44",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (total field products); counted field products, factor base included",
+      "reference": 688781898.8457792,
+      "reference_kind": "matched_rho",
+      "spread": [
+        99914653.0,
+        110871694.0
+      ],
+      "unit": "fmul",
+      "value": 109660422.0
+    },
+    {
+      "baseline": 374116561.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f14_total_nb48",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (total field products); counted field products, factor base included",
+      "reference": 2645894684.898021,
+      "reference_kind": "matched_rho",
+      "spread": [
+        297376667.0,
+        323160522.0
+      ],
+      "unit": "fmul",
+      "value": 303753713.0
+    },
+    {
+      "baseline": 1058846328.0,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f14_total_nb52",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (total field products); counted field products, factor base included",
+      "reference": 10576795142.514381,
+      "reference_kind": "matched_rho",
+      "spread": [
+        883137165.0,
+        948075867.0
+      ],
+      "unit": "fmul",
+      "value": 885164723.0
+    },
+    {
+      "baseline": 1.389531536,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f14_e2e_nb40",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (predicted_seconds, a 64-addition timing); end-to-end seconds_total, includes the factor-base enumeration and the plan's count of places that the registered wall excludes",
+      "reference": 3.4044170577113446,
+      "reference_kind": "matched_rho",
+      "spread": [
+        0.477445004,
+        0.548437391
+      ],
+      "unit": "wall_s",
+      "value": 0.500377404
+    },
+    {
+      "baseline": 3.940041576,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f14_e2e_nb44",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (predicted_seconds, a 64-addition timing); end-to-end seconds_total, includes the factor-base enumeration and the plan's count of places that the registered wall excludes",
+      "reference": 13.52635927153737,
+      "reference_kind": "matched_rho",
+      "spread": [
+        1.337507985,
+        1.399687311
+      ],
+      "unit": "wall_s",
+      "value": 1.370297301
+    },
+    {
+      "baseline": 10.454949926,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f14_e2e_nb48",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (predicted_seconds, a 64-addition timing); end-to-end seconds_total, includes the factor-base enumeration and the plan's count of places that the registered wall excludes",
+      "reference": 49.157175598151454,
+      "reference_kind": "matched_rho",
+      "spread": [
+        3.849521745,
+        4.023492037
+      ],
+      "unit": "wall_s",
+      "value": 3.985237247
+    },
+    {
+      "baseline": 27.782012002,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f14_e2e_nb52",
+      "note": "order-14 fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (predicted_seconds, a 64-addition timing); end-to-end seconds_total, includes the factor-base enumeration and the plan's count of places that the registered wall excludes",
+      "reference": 230.92881269392427,
+      "reference_kind": "matched_rho",
+      "spread": [
+        12.376492765,
+        13.360483075
+      ],
+      "unit": "wall_s",
+      "value": 12.953448505
+    },
+    {
+      "baseline": 3.979620204,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f2_e2e_nb40",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (predicted_seconds, a 64-addition timing); end-to-end seconds_total, includes the factor-base enumeration and the plan's count of places that the registered wall excludes",
+      "reference": 3.4044170577113446,
+      "reference_kind": "matched_rho",
+      "spread": [
+        2.895615302,
+        3.393911102
+      ],
+      "unit": "wall_s",
+      "value": 3.019640219
+    },
+    {
+      "baseline": 16.810932791,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f2_e2e_nb44",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (predicted_seconds, a 64-addition timing); end-to-end seconds_total, includes the factor-base enumeration and the plan's count of places that the registered wall excludes",
+      "reference": 13.52635927153737,
+      "reference_kind": "matched_rho",
+      "spread": [
+        12.767735183,
+        15.384747284
+      ],
+      "unit": "wall_s",
+      "value": 14.239556738
+    },
+    {
+      "baseline": 40.443835489,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f2_e2e_nb48",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (predicted_seconds, a 64-addition timing); end-to-end seconds_total, includes the factor-base enumeration and the plan's count of places that the registered wall excludes",
+      "reference": 49.157175598151454,
+      "reference_kind": "matched_rho",
+      "spread": [
+        34.48709388,
+        35.893424985
+      ],
+      "unit": "wall_s",
+      "value": 34.537951523
+    },
+    {
+      "baseline": 135.924737296,
+      "better": "lower",
+      "n": 3,
+      "name": "fastplaces_f2_e2e_nb52",
+      "note": "plus-minus fold, fixed alpha 0.75, 2 large primes, comb window 8, --fast-places on, median of 3 seeds; baseline = the same arm with the flag off (comb-on engine); reference = rhopa model (predicted_seconds, a 64-addition timing); end-to-end seconds_total, includes the factor-base enumeration and the plan's count of places that the registered wall excludes",
+      "reference": 230.92881269392427,
+      "reference_kind": "matched_rho",
+      "spread": [
+        123.241710743,
+        128.92605364
+      ],
+      "unit": "wall_s",
+      "value": 125.099476689
+    }
+  ],
+  "problem": "hec-g3-factor-base-fast-places-ab",
+  "raw": [
+    {
+      "bytes": 53257,
+      "path": "suite/docs/highgenus/evidence/hec-profile-20261208/profile-runs.tar.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7f/7f508341f7d2988f2ed0d56c9bb5bd51c90aa5637d664ebeb33a22946d36312d",
+      "sha256": "7f508341f7d2988f2ed0d56c9bb5bd51c90aa5637d664ebeb33a22946d36312d",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "suite/docs/highgenus/evidence/hec-profile-20261208/report.pdf",
+    "png": [],
+    "svg": [
+      "suite/docs/highgenus/evidence/hec-profile-20261208/profile-chart.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "hec-profile-fastplaces",
+  "status": "measured",
+  "summary": "Fast degree-1 factor-base enumeration (--fast-places) in genus-3 relation collection on y^2 = c(x^7 + a) (study hec-profile-20261208, comb window 8 in every arm, single thread, 3 seeds, nb 40-52): identity gate E0 holds in all 30 pairs (same places, random stream, relations, matrix, logarithm and group operations); the end-to-end cost falls with the flag for the order-14 fold (ratio of medians 0.360, 0.348, 0.381, 0.466 at nb 40..52), the plus-minus fold (0.759-0.920) and the walk at nb 40 (0.855), robustly; the registered wall is unchanged because it excludes the stage; the order-14 arm stays below both matched rho models in total and in end-to-end seconds at every size (total/rhopa 0.084 at nb 52, was 0.100), the plus-minus fold stays above rhopa in total; constant factor on an O(p) stage, not an exponent. All seven registered predictions hold. [pcc:unverified]",
+  "validation": null
+}

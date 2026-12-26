@@ -1,0 +1,133 @@
+{
+  "schema": "m31-paired-filter-summary/v1",
+  "arms": 45,
+  "valid_pairs": 15,
+  "pairs": [
+    {
+      "target": 3,
+      "seed_index": 1,
+      "wall_ratio": 1.1190295076467185,
+      "cpu_ratio": 1.1207449970279373,
+      "paired_rho_wall": 2.31998770356907,
+      "paired_rho_cpu": 11.633906119027662
+    },
+    {
+      "target": 1,
+      "seed_index": 1,
+      "wall_ratio": 1.1246967908331376,
+      "cpu_ratio": 1.125866151098289,
+      "paired_rho_wall": 15.636814122174277,
+      "paired_rho_cpu": 18.20200701079112
+    },
+    {
+      "target": 1,
+      "seed_index": 0,
+      "wall_ratio": 1.1159094284992679,
+      "cpu_ratio": 1.118328507966549,
+      "paired_rho_wall": 23.173906189036316,
+      "paired_rho_cpu": 28.563874289391826
+    },
+    {
+      "target": 0,
+      "seed_index": 1,
+      "wall_ratio": 1.1131377434046998,
+      "cpu_ratio": 1.1129379766201626,
+      "paired_rho_wall": 22.893792881886068,
+      "paired_rho_cpu": 29.16557131327107
+    },
+    {
+      "target": 0,
+      "seed_index": 0,
+      "wall_ratio": 1.1094731815555385,
+      "cpu_ratio": 1.1128247340962703,
+      "paired_rho_wall": 24.167228575333727,
+      "paired_rho_cpu": 30.294042946201802
+    },
+    {
+      "target": 2,
+      "seed_index": 2,
+      "wall_ratio": 1.1235693609565314,
+      "cpu_ratio": 1.1268169452001555,
+      "paired_rho_wall": 25.57166142453101,
+      "paired_rho_cpu": 34.31174988887243
+    },
+    {
+      "target": 4,
+      "seed_index": 2,
+      "wall_ratio": 1.1085963342068663,
+      "cpu_ratio": 1.1115389798393518,
+      "paired_rho_wall": 16.174603023278593,
+      "paired_rho_cpu": 18.76498084291188
+    },
+    {
+      "target": 2,
+      "seed_index": 0,
+      "wall_ratio": 1.1148119128465879,
+      "cpu_ratio": 1.1161001194636275,
+      "paired_rho_wall": 30.246068212895146,
+      "paired_rho_cpu": 37.869360106447324
+    },
+    {
+      "target": 1,
+      "seed_index": 2,
+      "wall_ratio": 1.1057456495377858,
+      "cpu_ratio": 1.1055423443671841,
+      "paired_rho_wall": 12.342286724068165,
+      "paired_rho_cpu": 13.559591836734693
+    },
+    {
+      "target": 2,
+      "seed_index": 1,
+      "wall_ratio": 1.11757219021539,
+      "cpu_ratio": 1.1172322524303966,
+      "paired_rho_wall": 32.17398835070509,
+      "paired_rho_cpu": 43.04305348567644
+    },
+    {
+      "target": 4,
+      "seed_index": 0,
+      "wall_ratio": 1.1246643401969976,
+      "cpu_ratio": 1.1251829933032238,
+      "paired_rho_wall": 31.98408144377603,
+      "paired_rho_cpu": 44.214150456188676
+    },
+    {
+      "target": 3,
+      "seed_index": 2,
+      "wall_ratio": 1.1148005990227008,
+      "cpu_ratio": 1.115267243753396,
+      "paired_rho_wall": 14.611648497911895,
+      "paired_rho_cpu": 16.526600651946612
+    },
+    {
+      "target": 4,
+      "seed_index": 1,
+      "wall_ratio": 1.1149428463131066,
+      "cpu_ratio": 1.1171346632863488,
+      "paired_rho_wall": 27.044310636678368,
+      "paired_rho_cpu": 35.09090909090909
+    },
+    {
+      "target": 3,
+      "seed_index": 0,
+      "wall_ratio": 1.1241128823847748,
+      "cpu_ratio": 1.1253612590967652,
+      "paired_rho_wall": 21.169706677084232,
+      "paired_rho_cpu": 27.01058076651775
+    },
+    {
+      "target": 0,
+      "seed_index": 2,
+      "wall_ratio": 1.111630799135305,
+      "cpu_ratio": 1.1144757732735342,
+      "paired_rho_wall": 38.7425795211646,
+      "paired_rho_cpu": 61.32835820895522
+    }
+  ],
+  "wall_ratio_median": 1.1149428463131066,
+  "cpu_ratio_median": 1.1171346632863488,
+  "wall_wins": 15,
+  "cpu_wins": 15,
+  "paired_rho_wall_median": 23.173906189036316,
+  "paired_rho_cpu_median": 29.16557131327107
+}

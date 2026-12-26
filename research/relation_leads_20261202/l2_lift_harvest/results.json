@@ -1,0 +1,619 @@
+{
+ "schema": "rel-leads-l2/v1",
+ "study": "REL-LEADS-20261202",
+ "master_seed": "0x52454c4c45414453",
+ "instances": [
+  {
+   "instance": "b10",
+   "p": 1117,
+   "a": 1032,
+   "b": 443,
+   "q": 1093,
+   "B_fb": 34,
+   "fb_columns": 20,
+   "line_triples_mod_p": 7,
+   "line_relation_rank_mod_q": 7,
+   "lifts": 2000,
+   "harvest_size_hist": {
+    "2": 1907,
+    "3": 69,
+    "4": 24
+   },
+   "lifts_with_extra_points": 93,
+   "lifts_rank_deficient": 36,
+   "relations": {
+    "collinear": 36,
+    "other": 108
+   },
+   "relations_verified_mod_p": 144,
+   "relations_failed_mod_p": 0,
+   "examples": [
+    {
+     "A~": "-5670",
+     "B~": "199269",
+     "points": [
+      [
+       "1",
+       "440"
+      ],
+      [
+       "18",
+       "321"
+      ],
+      [
+       "30",
+       "237"
+      ]
+     ],
+     "n": [
+      1,
+      1,
+      1
+     ],
+     "kind": "collinear"
+    },
+    {
+     "A~": "-5670",
+     "B~": "199269",
+     "points": [
+      [
+       "1",
+       "440"
+      ],
+      [
+       "18",
+       "321"
+      ],
+      [
+       "30",
+       "237"
+      ]
+     ],
+     "n": [
+      2,
+      2,
+      2
+     ],
+     "kind": "other"
+    },
+    {
+     "A~": "-5670",
+     "B~": "199269",
+     "points": [
+      [
+       "1",
+       "440"
+      ],
+      [
+       "18",
+       "321"
+      ],
+      [
+       "30",
+       "237"
+      ]
+     ],
+     "n": [
+      3,
+      3,
+      3
+     ],
+     "kind": "other"
+    },
+    {
+     "A~": "-5670",
+     "B~": "199269",
+     "points": [
+      [
+       "1",
+       "440"
+      ],
+      [
+       "18",
+       "321"
+      ],
+      [
+       "30",
+       "237"
+      ]
+     ],
+     "n": [
+      4,
+      4,
+      4
+     ],
+     "kind": "other"
+    },
+    {
+     "A~": "1032",
+     "B~": "-1791",
+     "points": [
+      [
+       "4",
+       "49"
+      ],
+      [
+       "7",
+       "76"
+      ],
+      [
+       "12",
+       "111"
+      ],
+      [
+       "30",
+       "237"
+      ]
+     ],
+     "n": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "kind": "collinear"
+    }
+   ],
+   "positive_control": {
+    "lifts": 20,
+    "found": 20,
+    "missed": 0
+   },
+   "independent_relations": 36,
+   "independent_collinear": 36,
+   "independent_not_collinear": 0,
+   "relation_rank_mod_q": 2,
+   "distinct_relations_mod_q": 2,
+   "seconds": 0.4
+  },
+  {
+   "instance": "b12",
+   "p": 4177,
+   "a": 3783,
+   "b": 3702,
+   "q": 4259,
+   "B_fb": 65,
+   "fb_columns": 34,
+   "line_triples_mod_p": 7,
+   "line_relation_rank_mod_q": 7,
+   "lifts": 2000,
+   "harvest_size_hist": {
+    "2": 1934,
+    "3": 61,
+    "4": 5
+   },
+   "lifts_with_extra_points": 66,
+   "lifts_rank_deficient": 11,
+   "relations": {
+    "collinear": 11,
+    "other": 33
+   },
+   "relations_verified_mod_p": 44,
+   "relations_failed_mod_p": 0,
+   "examples": [
+    {
+     "A~": "33022",
+     "B~": "1616024",
+     "points": [
+      [
+       "22",
+       "1534"
+      ],
+      [
+       "44",
+       "1776"
+      ],
+      [
+       "55",
+       "1897"
+      ]
+     ],
+     "n": [
+      1,
+      1,
+      1
+     ],
+     "kind": "collinear"
+    },
+    {
+     "A~": "33022",
+     "B~": "1616024",
+     "points": [
+      [
+       "22",
+       "1534"
+      ],
+      [
+       "44",
+       "1776"
+      ],
+      [
+       "55",
+       "1897"
+      ]
+     ],
+     "n": [
+      2,
+      2,
+      2
+     ],
+     "kind": "other"
+    },
+    {
+     "A~": "33022",
+     "B~": "1616024",
+     "points": [
+      [
+       "22",
+       "1534"
+      ],
+      [
+       "44",
+       "1776"
+      ],
+      [
+       "55",
+       "1897"
+      ]
+     ],
+     "n": [
+      3,
+      3,
+      3
+     ],
+     "kind": "other"
+    },
+    {
+     "A~": "33022",
+     "B~": "1616024",
+     "points": [
+      [
+       "22",
+       "1534"
+      ],
+      [
+       "44",
+       "1776"
+      ],
+      [
+       "55",
+       "1897"
+      ]
+     ],
+     "n": [
+      4,
+      4,
+      4
+     ],
+     "kind": "other"
+    },
+    {
+     "A~": "-58872",
+     "B~": "8269985",
+     "points": [
+      [
+       "22",
+       "2643"
+      ],
+      [
+       "44",
+       "2401"
+      ],
+      [
+       "55",
+       "2280"
+      ]
+     ],
+     "n": [
+      1,
+      1,
+      1
+     ],
+     "kind": "collinear"
+    }
+   ],
+   "positive_control": {
+    "lifts": 20,
+    "found": 20,
+    "missed": 0
+   },
+   "independent_relations": 11,
+   "independent_collinear": 11,
+   "independent_not_collinear": 0,
+   "relation_rank_mod_q": 2,
+   "distinct_relations_mod_q": 2,
+   "seconds": 0.3
+  },
+  {
+   "instance": "b14",
+   "p": 18119,
+   "a": 3228,
+   "b": 1631,
+   "q": 18229,
+   "B_fb": 135,
+   "fb_columns": 74,
+   "line_triples_mod_p": 21,
+   "line_relation_rank_mod_q": 21,
+   "lifts": 2000,
+   "harvest_size_hist": {
+    "2": 1983,
+    "4": 2,
+    "3": 15
+   },
+   "lifts_with_extra_points": 17,
+   "lifts_rank_deficient": 5,
+   "relations": {
+    "collinear": 5,
+    "other": 15
+   },
+   "relations_verified_mod_p": 20,
+   "relations_failed_mod_p": 0,
+   "examples": [
+    {
+     "A~": "293132",
+     "B~": "71716633",
+     "points": [
+      [
+       "24",
+       "8875"
+      ],
+      [
+       "54",
+       "9365"
+      ],
+      [
+       "98",
+       "10069"
+      ],
+      [
+       "104",
+       "10165"
+      ]
+     ],
+     "n": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "kind": "collinear"
+    },
+    {
+     "A~": "293132",
+     "B~": "71716633",
+     "points": [
+      [
+       "24",
+       "8875"
+      ],
+      [
+       "54",
+       "9365"
+      ],
+      [
+       "98",
+       "10069"
+      ],
+      [
+       "104",
+       "10165"
+      ]
+     ],
+     "n": [
+      0,
+      2,
+      2,
+      2
+     ],
+     "kind": "other"
+    },
+    {
+     "A~": "293132",
+     "B~": "71716633",
+     "points": [
+      [
+       "24",
+       "8875"
+      ],
+      [
+       "54",
+       "9365"
+      ],
+      [
+       "98",
+       "10069"
+      ],
+      [
+       "104",
+       "10165"
+      ]
+     ],
+     "n": [
+      0,
+      3,
+      3,
+      3
+     ],
+     "kind": "other"
+    },
+    {
+     "A~": "293132",
+     "B~": "71716633",
+     "points": [
+      [
+       "24",
+       "8875"
+      ],
+      [
+       "54",
+       "9365"
+      ],
+      [
+       "98",
+       "10069"
+      ],
+      [
+       "104",
+       "10165"
+      ]
+     ],
+     "n": [
+      0,
+      4,
+      4,
+      4
+     ],
+     "kind": "other"
+    },
+    {
+     "A~": "293132",
+     "B~": "71716633",
+     "points": [
+      [
+       "24",
+       "8875"
+      ],
+      [
+       "54",
+       "9365"
+      ],
+      [
+       "98",
+       "10069"
+      ],
+      [
+       "104",
+       "10165"
+      ]
+     ],
+     "n": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "kind": "collinear"
+    }
+   ],
+   "positive_control": {
+    "lifts": 20,
+    "found": 20,
+    "missed": 0
+   },
+   "independent_relations": 5,
+   "independent_collinear": 5,
+   "independent_not_collinear": 0,
+   "relation_rank_mod_q": 2,
+   "distinct_relations_mod_q": 2,
+   "seconds": 0.3
+  },
+  {
+   "instance": "b16",
+   "p": 68171,
+   "a": 65853,
+   "b": 54389,
+   "q": 67733,
+   "B_fb": 262,
+   "fb_columns": 122,
+   "line_triples_mod_p": 16,
+   "line_relation_rank_mod_q": 16,
+   "lifts": 2000,
+   "harvest_size_hist": {
+    "2": 1998,
+    "3": 2
+   },
+   "lifts_with_extra_points": 2,
+   "lifts_rank_deficient": 0,
+   "relations": {
+    "collinear": 0,
+    "other": 0
+   },
+   "relations_verified_mod_p": 0,
+   "relations_failed_mod_p": 0,
+   "examples": [],
+   "positive_control": {
+    "lifts": 20,
+    "found": 20,
+    "missed": 0
+   },
+   "relation_rank_mod_q": 0,
+   "distinct_relations_mod_q": 0,
+   "independent_relations": 0,
+   "independent_collinear": 0,
+   "independent_not_collinear": 0,
+   "seconds": 0.3
+  },
+  {
+   "instance": "b18",
+   "p": 318523,
+   "a": 209096,
+   "b": 6322,
+   "q": 317693,
+   "B_fb": 565,
+   "fb_columns": 288,
+   "line_triples_mod_p": 39,
+   "line_relation_rank_mod_q": 39,
+   "lifts": 2000,
+   "harvest_size_hist": {
+    "2": 1996,
+    "3": 4
+   },
+   "lifts_with_extra_points": 4,
+   "lifts_rank_deficient": 0,
+   "relations": {
+    "collinear": 0,
+    "other": 0
+   },
+   "relations_verified_mod_p": 0,
+   "relations_failed_mod_p": 0,
+   "examples": [],
+   "positive_control": {
+    "lifts": 20,
+    "found": 20,
+    "missed": 0
+   },
+   "relation_rank_mod_q": 0,
+   "distinct_relations_mod_q": 0,
+   "independent_relations": 0,
+   "independent_collinear": 0,
+   "independent_not_collinear": 0,
+   "seconds": 0.4
+  },
+  {
+   "instance": "b20",
+   "p": 1102537,
+   "a": 773078,
+   "b": 936615,
+   "q": 1101103,
+   "B_fb": 1051,
+   "fb_columns": 538,
+   "line_triples_mod_p": 114,
+   "line_relation_rank_mod_q": 114,
+   "lifts": 2000,
+   "harvest_size_hist": {
+    "2": 1998,
+    "3": 2
+   },
+   "lifts_with_extra_points": 2,
+   "lifts_rank_deficient": 0,
+   "relations": {
+    "collinear": 0,
+    "other": 0
+   },
+   "relations_verified_mod_p": 0,
+   "relations_failed_mod_p": 0,
+   "examples": [],
+   "positive_control": {
+    "lifts": 20,
+    "found": 20,
+    "missed": 0
+   },
+   "relation_rank_mod_q": 0,
+   "distinct_relations_mod_q": 0,
+   "independent_relations": 0,
+   "independent_collinear": 0,
+   "independent_not_collinear": 0,
+   "seconds": 0.7
+  }
+ ]
+}

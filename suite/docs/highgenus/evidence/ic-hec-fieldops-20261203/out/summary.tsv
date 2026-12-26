@@ -1,0 +1,23 @@
+hec-g2-rho	0	0.45	run --genus 2 --n-bits 20,28 --rho
+hec-g3-rho	0	0.77	run --genus 3 --n-bits 30,40 --rho
+hec-g3-lines-rho	0	1.22	run --genus 3 --n-bits 30,40 --relations lines --rho
+hec-g5-rho	0	0.48	run --genus 5 --n-bits 20,28 --rho
+hec-g8-rho	0	30.45	run --genus 8 --n-bits 20,28 --rho
+picard-rho	0	1.77	run --model picard --n-bits 20,28 --rho
+quartic-y4-rho	0	3.03	run --model quartic-y4 --n-bits 20,28 --rho
+c34-f101-rho	0	1.14	run --model c34 --p 101 --n-bits 12,24 --rho
+pq-f31-lines-rho	0	1.08	run --model plane-quartic --field 31 --n-bits 8,20 --rho --relations lines
+pq-f103-rho	0	1.70	run --model plane-quartic --seed 5 --rho
+hec-f2e7-g2-rho	0	0.30	run --field 2^7 --genus 2 --n-bits 8,20 --rho
+hec-f3e5-g2-rho	0	0.55	run --field 3^5 --genus 2 --n-bits 8,20 --rho
+pq-sub-2e61-rho	0	2.18	rho --model plane-quartic --source subfield --field 2^61 --n-bits 16,24
+three-point-g3-rho	0	2.85	rho --model three-point --genus 3 --n-bits 12,20
+sweep-hec-g2-6-rho	0	0.85	sweep --models hyperelliptic --genera 2..6 --n-bits 16,24 --rho
+target-picard-instance	0	1.12	instance --n-bits 8,20 --model picard --p 103 --f 5,2,0,0,1
+target-picard-run	0	1.62	run --n-bits 8,20 --model picard --p 103 --f 5,2,0,0,1 --d1 85,56,44,1:48,56,50 --d2 58,31,42,1:36,77,40
+target-trigonal-g4-instance	0	0.76	instance --n-bits 8,20 --model trigonal --genus 4 --p 61 --seed 3
+target-trigonal-g4-run	0	2.27	run --n-bits 8,20 --model trigonal --genus 4 --p 61 --seed 3 --d1 16,49,32,17,1:48,19,44,10 --d2 14,7,59,40,1:48,15,51,59
+target-c34-f31-instance	0	2.08	instance --n-bits 8,20 --model c34 --p 31 --c34 1,2:3,0,1:5,1,0,2,1
+target-c34-f31-run	0	2.45	run --n-bits 8,20 --model c34 --p 31 --c34 1,2:3,0,1:5,1,0,2,1 --d1 28,13,20,1:30,30,9 --d2 5,15,16,1:28,4,20
+target-superelliptic-m3n5-instance	0	27.01	instance --n-bits 8,20 --model superelliptic --m 3 --deg-f 5 --p 1009
+target-superelliptic-m3n5-run	0	28.80	run --n-bits 8,20 --model superelliptic --m 3 --deg-f 5 --p 1009 --d1 253,892,552,628,1:226,131,932,37 --d2 898,79,954,442,1:549,747,573,909

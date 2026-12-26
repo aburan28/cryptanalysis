@@ -1,0 +1,28 @@
+{
+ "log2_det_exact_triangular": 206463.80841188342,
+ "dim": 41,
+ "compress": {
+  "log2_norm_b1": 5034.944479617017,
+  "log2_norm_rows_min": 5034.825425684956,
+  "log2_norm_rows_max": 5101.268135775121,
+  "sum_log2_row_norms": 206507.7280225905,
+  "min_possible_log2_det_if_delta0_99_reduced_from_b1": 206254.61850639794,
+  "delta_reduced_possible_by_volume": true
+ },
+ "fplll": {
+  "log2_norm_b1": 5035.130545219911,
+  "log2_norm_rows_min": 5034.821436254344,
+  "log2_norm_rows_max": 5101.268135775121,
+  "sum_log2_row_norms": 206511.6303659039,
+  "min_possible_log2_det_if_delta0_99_reduced_from_b1": 206262.2471961166,
+  "delta_reduced_possible_by_volume": true
+ },
+ "hp": {
+  "log2_norm_b1": 6751.521429618164,
+  "log2_norm_rows_min": 6751.521429618164,
+  "log2_norm_rows_max": 121214.28482704164,
+  "sum_log2_row_norms": 4427651.230181577,
+  "min_possible_log2_det_if_delta0_99_reduced_from_b1": 276634.27345644496,
+  "delta_reduced_possible_by_volume": false
+ }
+}

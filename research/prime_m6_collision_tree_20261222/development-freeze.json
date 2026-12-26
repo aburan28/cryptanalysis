@@ -1,0 +1,15 @@
+{
+  "schema": "m6-collision-candidate-freeze/v1",
+  "utc": "2026-12-22T15:57:48Z",
+  "candidate_source_commit": "7673460bf6dc",
+  "source_freeze_sha256": "5cdaa2d3d18244981e19c7d6af0cfbbf5100145b2915e6683e4d6ab32bcbea57",
+  "selection_sha256": "8b5a99357e6ef8d38f4767a0d7d3d6c4553e215e1b41f5aa6a1f85befba43817",
+  "candidate_sha256": {
+    "candidate-1019.json": "23e912841775cb7e38407bcc6fe8c746fcf80dc9d1c1b20dbdbf37be8ac4d357",
+    "candidate-4007.json": "ddaca924f08d7923c16f34722415b7650fa9719c0fc44eba55f118c7cd013325",
+    "candidate-16067.json": "964bee4623208cedf0924989786be511c63b4353446265fe008405c32aca5d25"
+  },
+  "candidate_sources_per_curve": 8,
+  "target_scalar_recovered": false,
+  "holdout_candidate_run": false
+}

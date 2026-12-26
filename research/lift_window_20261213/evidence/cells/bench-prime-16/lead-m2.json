@@ -1,0 +1,1042 @@
+{
+  "all_verified": true,
+  "calibration": {
+    "ns_per_add": 75.052965,
+    "ns_per_as_solve": null,
+    "ns_per_canon": null,
+    "ns_per_double": 86.58192600661499,
+    "ns_per_fp_mul": 4.836090087890625,
+    "ns_per_frobenius": null,
+    "ns_per_inversion": 43.56591796875,
+    "ns_per_legendre": 65.40838623046875,
+    "ns_per_lookup": 1.1672987646450002,
+    "ns_per_row_op": 1.592098546545,
+    "ns_per_s4_pair": null,
+    "ns_per_sqrt": 449.96856689453125,
+    "ns_per_word_xor": 0.21570222140999998,
+    "pinned_units": [
+      "ns_per_double",
+      "ns_per_lookup",
+      "ns_per_row_op",
+      "ns_per_sqrt",
+      "ns_per_word_xor",
+      "ns_per_legendre",
+      "ns_per_inversion"
+    ]
+  },
+  "calibration_pins": {
+    "measured": [],
+    "pinned": [
+      "ns_per_double",
+      "ns_per_lookup",
+      "ns_per_row_op",
+      "ns_per_sqrt",
+      "ns_per_word_xor",
+      "ns_per_legendre",
+      "ns_per_inversion"
+    ]
+  },
+  "configurations_planned": [
+    {
+      "factor_base": "prime-abscissa:size=40",
+      "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=2",
+      "targets": "walk"
+    }
+  ],
+  "configurations_run": 6,
+  "configurations_skipped": [],
+  "elapsed_seconds": 1.9772142499999998,
+  "instance": "bench-16bit",
+  "markdown": "| instance | configuration | base | cols | pts/col | hit rate | trials | rows | rank | D_solve | D_sr | S | vs rho | correct |\n|:--|:--|--:|--:|--:|--:|--:|--:|--:|--:|:--|--:|--:|:--|\n| bench-16bit | prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk | 80 | 40 | 2.0 | 0.001 | 4558 | 5 | 5 | — | — | 2065.087 | — | yes |\n| bench-16bit | prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk | 80 | 40 | 2.0 | 0.000 | 18269 | 8 | 8 | — | — | 7345.907 | — | yes |\n| bench-16bit | prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk | 80 | 40 | 2.0 | 0.001 | 16413 | 9 | 9 | — | — | 6644.756 | — | yes |\n| bench-16bit | prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk | 80 | 40 | 2.0 | 0.001 | 14127 | 8 | 8 | — | — | 5772.712 | — | yes |\n| bench-16bit | prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk | 80 | 40 | 2.0 | 0.000 | 28778 | 9 | 9 | — | — | 10726.452 | — | yes |\n| bench-16bit | prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk | 80 | 40 | 2.0 | 0.000 | 24180 | 7 | 7 | — | — | 9413.374 | — | yes |\n",
+  "operation": "bench",
+  "regime": "prime",
+  "rho_reference": null,
+  "rho_reference_candidates": [],
+  "rho_reference_plain": null,
+  "rho_reference_rule": "negation map (A = 2): the only eligible automorphism of this curve",
+  "rows": [
+    {
+      "collector_wall_seconds": 0.10061422,
+      "decomposition": {
+        "cost": {
+          "gae": 526188.3806779999,
+          "group_ops": {
+            "adds": 519721,
+            "doubles": 913,
+            "scalar_mults": 66
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 0,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_aux_adds": 162106,
+            "lift_candidates": 226,
+            "lift_cells": 162101,
+            "lift_degenerate": 0,
+            "lift_exact_certified": 5,
+            "lift_exact_certified_naive": 0,
+            "lift_exact_checks": 5,
+            "lift_exact_ns": 290483,
+            "lift_exact_rejected": 0,
+            "lift_failures": 0,
+            "lift_modp_checks": 176284,
+            "lift_modp_relations": 226,
+            "lift_pairs": 176284,
+            "lift_reduction_mismatch": 0,
+            "lift_sieve_survivors": 5,
+            "lift_targets": 4411,
+            "lookups": 352568,
+            "relations": 5,
+            "repeated_targets_skipped": 147,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 4558,
+            "trials": 4558,
+            "unliftable_systems": 0,
+            "walk_jumps": 32,
+            "walk_pool_offsets": 16,
+            "walk_pool_ops": 697,
+            "walk_pool_restarts": 147,
+            "walk_restarts": 148,
+            "walk_steps": 4410
+          },
+          "wall_ns": 100566633
+        },
+        "description": "point lifting: R = c1 P1 + c2 P2 certified in E^(Q) on the lift curve through the three lifted points, |c1| + |c2| = 2, lift window shift=1, first sieve=p",
+        "hit_rate": 0.0010969723562966214,
+        "name": "lift-bounded",
+        "relations_found": 5,
+        "setup": {
+          "gae": 0.0,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 10062
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 4558
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 40,
+        "columns": 40,
+        "cost": {
+          "gae": 299.0756319814031,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "abscissae_scanned": 68,
+            "legendre_symbols": 68,
+            "sqrt_solves": 40
+          },
+          "wall_ns": 70119
+        },
+        "description": "the 40 smallest abscissae carrying a point, one column each",
+        "name": "prime-abscissa",
+        "points_per_column": 2.0,
+        "signed_points": 80
+      },
+      "group_order": 65003,
+      "instance": "bench-16bit",
+      "label": "prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 0.63639,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 41,
+            "pinned_by_repeated_row": 0,
+            "rank": 5,
+            "repeated_column_rows": 0,
+            "row_ops": 30,
+            "rows": 5,
+            "single_column_rows": 0,
+            "two_column_rows": 5
+          },
+          "wall_ns": 7757
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 5,
+        "rows": 5,
+        "work": 30,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 15.988218682078955,
+      "r": 65003,
+      "recovered": 9783,
+      "rho_s": null,
+      "s": 2065.086989882191,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "prime-abscissa",
+        "factor_base_params": {
+          "size": "40"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "lift-bounded",
+        "oracle_params": {
+          "m": "2",
+          "mode": "lift",
+          "shift": "1",
+          "sieve": "p"
+        },
+        "seed": 123145648762,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 526508.0926999813,
+      "verified": true,
+      "verify": {
+        "gae": 20.0,
+        "group_ops": {
+          "adds": 7,
+          "doubles": 13,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 1664
+      },
+      "wall_seconds": 0.100731572
+    },
+    {
+      "collector_wall_seconds": 0.345928136,
+      "decomposition": {
+        "cost": {
+          "gae": 1872566.9328430002,
+          "group_ops": {
+            "adds": 1851379,
+            "doubles": 939,
+            "scalar_mults": 66
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 1,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_aux_adds": 548969,
+            "lift_candidates": 759,
+            "lift_cells": 548961,
+            "lift_degenerate": 0,
+            "lift_exact_certified": 8,
+            "lift_exact_certified_naive": 1,
+            "lift_exact_checks": 8,
+            "lift_exact_ns": 426968,
+            "lift_exact_rejected": 0,
+            "lift_failures": 0,
+            "lift_modp_checks": 641831,
+            "lift_modp_relations": 759,
+            "lift_pairs": 641831,
+            "lift_reduction_mismatch": 0,
+            "lift_sieve_survivors": 8,
+            "lift_targets": 16052,
+            "lookups": 1283662,
+            "relations": 8,
+            "repeated_targets_skipped": 2217,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 18269,
+            "trials": 18269,
+            "unliftable_systems": 0,
+            "walk_jumps": 32,
+            "walk_pool_offsets": 16,
+            "walk_pool_ops": 689,
+            "walk_pool_restarts": 2218,
+            "walk_restarts": 2219,
+            "walk_steps": 16051
+          },
+          "wall_ns": 345878422
+        },
+        "description": "point lifting: R = c1 P1 + c2 P2 certified in E^(Q) on the lift curve through the three lifted points, |c1| + |c2| = 2, lift window shift=1, first sieve=p",
+        "hit_rate": 0.00043790026821391426,
+        "name": "lift-bounded",
+        "relations_found": 8,
+        "setup": {
+          "gae": 0.0,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 3548
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 18269
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 40,
+        "columns": 40,
+        "cost": {
+          "gae": 299.0756319814031,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "abscissae_scanned": 68,
+            "legendre_symbols": 68,
+            "sqrt_solves": 40
+          },
+          "wall_ns": 46033
+        },
+        "description": "the 40 smallest abscissae carrying a point, one column each",
+        "name": "prime-abscissa",
+        "points_per_column": 2.0,
+        "signed_points": 80
+      },
+      "group_order": 65003,
+      "instance": "bench-16bit",
+      "label": "prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 1.4424839999999999,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 41,
+            "pinned_by_repeated_row": 0,
+            "rank": 8,
+            "repeated_column_rows": 0,
+            "row_ops": 68,
+            "rows": 8,
+            "single_column_rows": 0,
+            "two_column_rows": 8
+          },
+          "wall_ns": 10922
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 8,
+        "rows": 8,
+        "work": 68,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 15.988218682078955,
+      "r": 65003,
+      "recovered": 50286,
+      "rho_s": null,
+      "s": 7345.907294281425,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "prime-abscissa",
+        "factor_base_params": {
+          "size": "40"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "lift-bounded",
+        "oracle_params": {
+          "m": "2",
+          "mode": "lift",
+          "shift": "1",
+          "sieve": "p"
+        },
+        "seed": 123145689265,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 1872889.4509589816,
+      "verified": true,
+      "verify": {
+        "gae": 22.0,
+        "group_ops": {
+          "adds": 7,
+          "doubles": 15,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 2203
+      },
+      "wall_seconds": 0.346001963
+    },
+    {
+      "collector_wall_seconds": 0.309539915,
+      "decomposition": {
+        "cost": {
+          "gae": 1693803.6972589998,
+          "group_ops": {
+            "adds": 1674524,
+            "doubles": 924,
+            "scalar_mults": 66
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 3,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_aux_adds": 493820,
+            "lift_candidates": 684,
+            "lift_cells": 493811,
+            "lift_degenerate": 0,
+            "lift_exact_certified": 9,
+            "lift_exact_certified_naive": 0,
+            "lift_exact_checks": 9,
+            "lift_exact_ns": 471233,
+            "lift_exact_rejected": 0,
+            "lift_failures": 0,
+            "lift_modp_checks": 581895,
+            "lift_modp_relations": 684,
+            "lift_pairs": 581895,
+            "lift_reduction_mismatch": 0,
+            "lift_sieve_survivors": 9,
+            "lift_targets": 14555,
+            "lookups": 1163790,
+            "relations": 9,
+            "repeated_targets_skipped": 1858,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 16413,
+            "trials": 16413,
+            "unliftable_systems": 0,
+            "walk_jumps": 32,
+            "walk_pool_offsets": 16,
+            "walk_pool_ops": 688,
+            "walk_pool_restarts": 1861,
+            "walk_restarts": 1862,
+            "walk_steps": 14554
+          },
+          "wall_ns": 309480171
+        },
+        "description": "point lifting: R = c1 P1 + c2 P2 certified in E^(Q) on the lift curve through the three lifted points, |c1| + |c2| = 2, lift window shift=1, first sieve=p",
+        "hit_rate": 0.0005483458234326449,
+        "name": "lift-bounded",
+        "relations_found": 9,
+        "setup": {
+          "gae": 0.0,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 3818
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 16413
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 40,
+        "columns": 40,
+        "cost": {
+          "gae": 299.0756319814031,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "abscissae_scanned": 68,
+            "legendre_symbols": 68,
+            "sqrt_solves": 40
+          },
+          "wall_ns": 45728
+        },
+        "description": "the 40 smallest abscissae carrying a point, one column each",
+        "name": "prime-abscissa",
+        "points_per_column": 2.0,
+        "signed_points": 80
+      },
+      "group_order": 65003,
+      "instance": "bench-16bit",
+      "label": "prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 1.230354,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 41,
+            "pinned_by_repeated_row": 0,
+            "rank": 9,
+            "repeated_column_rows": 0,
+            "row_ops": 58,
+            "rows": 9,
+            "single_column_rows": 0,
+            "two_column_rows": 9
+          },
+          "wall_ns": 12764
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 9,
+        "rows": 9,
+        "work": 58,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 15.988218682078955,
+      "r": 65003,
+      "recovered": 25787,
+      "rho_s": null,
+      "s": 6644.755545126781,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "prime-abscissa",
+        "factor_base_params": {
+          "size": "40"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "lift-bounded",
+        "oracle_params": {
+          "m": "2",
+          "mode": "lift",
+          "shift": "1",
+          "sieve": "p"
+        },
+        "seed": 123145729768,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 1694126.0032449814,
+      "verified": true,
+      "verify": {
+        "gae": 22.0,
+        "group_ops": {
+          "adds": 8,
+          "doubles": 14,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 2312
+      },
+      "wall_seconds": 0.309618361
+    },
+    {
+      "collector_wall_seconds": 0.26414114,
+      "decomposition": {
+        "cost": {
+          "gae": 1471480.2449710001,
+          "group_ops": {
+            "adds": 1454476,
+            "doubles": 927,
+            "scalar_mults": 66
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 0,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_aux_adds": 420247,
+            "lift_candidates": 582,
+            "lift_cells": 420239,
+            "lift_degenerate": 0,
+            "lift_exact_certified": 8,
+            "lift_exact_certified_naive": 0,
+            "lift_exact_checks": 8,
+            "lift_exact_ns": 396455,
+            "lift_exact_rejected": 0,
+            "lift_failures": 0,
+            "lift_modp_checks": 509790,
+            "lift_modp_relations": 582,
+            "lift_pairs": 509790,
+            "lift_reduction_mismatch": 0,
+            "lift_sieve_survivors": 8,
+            "lift_targets": 12751,
+            "lookups": 1019580,
+            "relations": 8,
+            "repeated_targets_skipped": 1376,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 14127,
+            "trials": 14127,
+            "unliftable_systems": 0,
+            "walk_jumps": 32,
+            "walk_pool_offsets": 16,
+            "walk_pool_ops": 677,
+            "walk_pool_restarts": 1376,
+            "walk_restarts": 1377,
+            "walk_steps": 12750
+          },
+          "wall_ns": 264117209
+        },
+        "description": "point lifting: R = c1 P1 + c2 P2 certified in E^(Q) on the lift curve through the three lifted points, |c1| + |c2| = 2, lift window shift=1, first sieve=p",
+        "hit_rate": 0.0005662914985488781,
+        "name": "lift-bounded",
+        "relations_found": 8,
+        "setup": {
+          "gae": 0.0,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 4558
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 14127
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 40,
+        "columns": 40,
+        "cost": {
+          "gae": 299.0756319814031,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "abscissae_scanned": 68,
+            "legendre_symbols": 68,
+            "sqrt_solves": 40
+          },
+          "wall_ns": 44742
+        },
+        "description": "the 40 smallest abscissae carrying a point, one column each",
+        "name": "prime-abscissa",
+        "points_per_column": 2.0,
+        "signed_points": 80
+      },
+      "group_order": 65003,
+      "instance": "bench-16bit",
+      "label": "prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 1.27278,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 41,
+            "pinned_by_repeated_row": 0,
+            "rank": 8,
+            "repeated_column_rows": 0,
+            "row_ops": 60,
+            "rows": 8,
+            "single_column_rows": 0,
+            "two_column_rows": 8
+          },
+          "wall_ns": 11322
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 8,
+        "rows": 8,
+        "work": 60,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 15.988218682078955,
+      "r": 65003,
+      "recovered": 1288,
+      "rho_s": null,
+      "s": 5772.712287885168,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "prime-abscissa",
+        "factor_base_params": {
+          "size": "40"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "lift-bounded",
+        "oracle_params": {
+          "m": "2",
+          "mode": "lift",
+          "shift": "1",
+          "sieve": "p"
+        },
+        "seed": 123145770271,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 1471792.5933829816,
+      "verified": true,
+      "verify": {
+        "gae": 12.0,
+        "group_ops": {
+          "adds": 2,
+          "doubles": 10,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 1468
+      },
+      "wall_seconds": 0.264215053
+    },
+    {
+      "collector_wall_seconds": 0.504352351,
+      "decomposition": {
+        "cost": {
+          "gae": 2734457.908542,
+          "group_ops": {
+            "adds": 2703942,
+            "doubles": 909,
+            "scalar_mults": 66
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 0,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_aux_adds": 799827,
+            "lift_candidates": 1104,
+            "lift_cells": 799818,
+            "lift_degenerate": 0,
+            "lift_exact_certified": 9,
+            "lift_exact_certified_naive": 0,
+            "lift_exact_checks": 9,
+            "lift_exact_ns": 483042,
+            "lift_exact_rejected": 0,
+            "lift_failures": 0,
+            "lift_modp_checks": 937418,
+            "lift_modp_relations": 1104,
+            "lift_pairs": 937418,
+            "lift_reduction_mismatch": 0,
+            "lift_sieve_survivors": 9,
+            "lift_targets": 23443,
+            "lookups": 1874836,
+            "relations": 9,
+            "repeated_targets_skipped": 5335,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 28778,
+            "trials": 28778,
+            "unliftable_systems": 0,
+            "walk_jumps": 32,
+            "walk_pool_offsets": 16,
+            "walk_pool_ops": 678,
+            "walk_pool_restarts": 5335,
+            "walk_restarts": 5336,
+            "walk_steps": 23442
+          },
+          "wall_ns": 504276139
+        },
+        "description": "point lifting: R = c1 P1 + c2 P2 certified in E^(Q) on the lift curve through the three lifted points, |c1| + |c2| = 2, lift window shift=1, first sieve=p",
+        "hit_rate": 0.0003127388977691292,
+        "name": "lift-bounded",
+        "relations_found": 9,
+        "setup": {
+          "gae": 0.0,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 3787
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 28778
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 40,
+        "columns": 40,
+        "cost": {
+          "gae": 299.0756319814031,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "abscissae_scanned": 68,
+            "legendre_symbols": 68,
+            "sqrt_solves": 40
+          },
+          "wall_ns": 45831
+        },
+        "description": "the 40 smallest abscissae carrying a point, one column each",
+        "name": "prime-abscissa",
+        "points_per_column": 2.0,
+        "signed_points": 80
+      },
+      "group_order": 65003,
+      "instance": "bench-16bit",
+      "label": "prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 1.48491,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 41,
+            "pinned_by_repeated_row": 0,
+            "rank": 9,
+            "repeated_column_rows": 0,
+            "row_ops": 70,
+            "rows": 9,
+            "single_column_rows": 0,
+            "two_column_rows": 9
+          },
+          "wall_ns": 15027
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 9,
+        "rows": 9,
+        "work": 70,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 15.988218682078955,
+      "r": 65003,
+      "recovered": 41791,
+      "rho_s": null,
+      "s": 10726.45183496042,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "prime-abscissa",
+        "factor_base_params": {
+          "size": "40"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "lift-bounded",
+        "oracle_params": {
+          "m": "2",
+          "mode": "lift",
+          "shift": "1",
+          "sieve": "p"
+        },
+        "seed": 123145810774,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 2734782.4690839816,
+      "verified": true,
+      "verify": {
+        "gae": 24.0,
+        "group_ops": {
+          "adds": 9,
+          "doubles": 15,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 2460
+      },
+      "wall_seconds": 0.504429336
+    },
+    {
+      "collector_wall_seconds": 0.452000087,
+      "decomposition": {
+        "cost": {
+          "gae": 2399685.1538899997,
+          "group_ops": {
+            "adds": 2373200,
+            "doubles": 914,
+            "scalar_mults": 66
+          },
+          "native": {
+            "canonicalisations": 0,
+            "direct_relations_skipped": 2,
+            "frobfold_mismatches": 0,
+            "inversions": 0,
+            "lift_aux_adds": 728564,
+            "lift_candidates": 1004,
+            "lift_cells": 728557,
+            "lift_degenerate": 0,
+            "lift_exact_certified": 7,
+            "lift_exact_certified_naive": 1,
+            "lift_exact_checks": 7,
+            "lift_exact_ns": 349426,
+            "lift_exact_rejected": 0,
+            "lift_failures": 0,
+            "lift_modp_checks": 809975,
+            "lift_modp_relations": 1004,
+            "lift_pairs": 809975,
+            "lift_reduction_mismatch": 0,
+            "lift_sieve_survivors": 7,
+            "lift_targets": 20255,
+            "lookups": 1619950,
+            "relations": 7,
+            "repeated_targets_skipped": 3925,
+            "s4_hits": 0,
+            "s4_pairs": 0,
+            "sqrt_solves": 0,
+            "target_guard_probes": 24180,
+            "trials": 24180,
+            "unliftable_systems": 0,
+            "walk_jumps": 32,
+            "walk_pool_offsets": 16,
+            "walk_pool_ops": 692,
+            "walk_pool_restarts": 3927,
+            "walk_restarts": 3928,
+            "walk_steps": 20254
+          },
+          "wall_ns": 451938989
+        },
+        "description": "point lifting: R = c1 P1 + c2 P2 certified in E^(Q) on the lift curve through the three lifted points, |c1| + |c2| = 2, lift window shift=1, first sieve=p",
+        "hit_rate": 0.00028949545078577337,
+        "name": "lift-bounded",
+        "relations_found": 7,
+        "setup": {
+          "gae": 0.0,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {},
+          "wall_ns": 3792
+        },
+        "solver": null,
+        "summands": 2,
+        "system": null,
+        "targets_tried": 24180
+      },
+      "exhausted": false,
+      "factor_base": {
+        "abscissae": 40,
+        "columns": 40,
+        "cost": {
+          "gae": 299.0756319814031,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "abscissae_scanned": 68,
+            "legendre_symbols": 68,
+            "sqrt_solves": 40
+          },
+          "wall_ns": 44548
+        },
+        "description": "the 40 smallest abscissae carrying a point, one column each",
+        "name": "prime-abscissa",
+        "points_per_column": 2.0,
+        "signed_points": 80
+      },
+      "group_order": 65003,
+      "instance": "bench-16bit",
+      "label": "prime-abscissa[size=40] + lift-bounded[m=2,mode=lift,shift=1,sieve=p] + — + walk",
+      "linear_algebra": {
+        "cost": {
+          "gae": 0.9757979999999999,
+          "group_ops": {
+            "adds": 0,
+            "doubles": 0,
+            "scalar_mults": 0
+          },
+          "native": {
+            "columns": 41,
+            "pinned_by_repeated_row": 0,
+            "rank": 7,
+            "repeated_column_rows": 0,
+            "row_ops": 46,
+            "rows": 7,
+            "single_column_rows": 0,
+            "two_column_rows": 7
+          },
+          "wall_ns": 17233
+        },
+        "dependent": 0,
+        "name": "incremental-gauss",
+        "rank": 7,
+        "rows": 7,
+        "work": 46,
+        "work_unit": "row_ops"
+      },
+      "log2_r": 15.988218682078955,
+      "r": 65003,
+      "recovered": 17292,
+      "rho_s": null,
+      "s": 9413.373752059359,
+      "s_over_rho": null,
+      "spec": {
+        "factor_base": "prime-abscissa",
+        "factor_base_params": {
+          "size": "40"
+        },
+        "linalg": "incremental-gauss",
+        "max_trials": 2000000,
+        "oracle": "lift-bounded",
+        "oracle_params": {
+          "m": "2",
+          "mode": "lift",
+          "shift": "1",
+          "sieve": "p"
+        },
+        "seed": 123145851277,
+        "solver": null,
+        "solver_budget_seconds": 120,
+        "solver_params": {},
+        "targets": "Walk"
+      },
+      "total_gae": 2400004.205319981,
+      "verified": true,
+      "verify": {
+        "gae": 19.0,
+        "group_ops": {
+          "adds": 5,
+          "doubles": 14,
+          "scalar_mults": 1
+        },
+        "native": {},
+        "wall_ns": 2592
+      },
+      "wall_seconds": 0.45207648
+    }
+  ],
+  "schema_version": 1,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "8f6ff8f0c1779a749397eb0b1d82f63a6ad32fb915a51eaf5532d8cf050e55d0",
+    "git_commit": "dbfde14ad27af2fdd9ebfd38a25a05b3c04646ce",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "what_this_is": "Index-calculus configurations -- each a choice of factor base, target source, decomposition oracle, polynomial solver and relation matrix -- run end to end against a planted logarithm, with every stage's cost in group-addition equivalents and the total divided by sqrt(r).",
+  "what_this_is_not": [
+    "not a speed claim: a configuration on a toy instance is a measurement, and a comparison needs the matched reference rows AGENTS.md section 1 asks for",
+    "not a wall-clock benchmark: operation counts are the metric, wall time rides along",
+    "not a claim about any deployed curve"
+  ]
+}

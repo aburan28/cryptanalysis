@@ -1,0 +1,5 @@
+3171 divides p-1? True  (p-1)/3171 = 677226
+x in S density (uniform x): 0 / 200000 = 0.0
+expected: 1.47661194274044e-6
+x(P)x(Q) in S: 0 / 200000 = 0.0
+elapsed 7.047013759613037

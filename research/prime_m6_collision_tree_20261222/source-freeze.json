@@ -1,0 +1,16 @@
+{
+  "schema": "m6-collision-source-freeze/v1",
+  "utc": "2026-12-22T15:52:31Z",
+  "source_commit": "7fe0ab4cdde358cddab176aa3cc208497d0cc8cd",
+  "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (Homebrew)",
+  "host": "Darwin 27.2.0 arm64",
+  "sha256": {
+    "suite/src/cryptanalysis/m6_collision_tree.rs": "ec013d4a07627d6cc654e0df9ca9f2db178f20b8af8c72186b0492683d7644e7",
+    "suite/examples/m6_collision_tree.rs": "e9a3b5db0dee50f7dc4450a27cea10b37c4aed0cc4df81376bb6cb2785b3458a",
+    "research/prime_m6_collision_tree_20261222/PROTOCOL.md": "d8d0b6141ad59e64f73468d53533964a5a42af82df4d7d267a4e989ebc0c54ec",
+    "suite/Cargo.lock": "36775cf42cee7870464edadb1353c7134b274960ba1e664f71899e5af2928845",
+    "release_example_binary": "6c57d76a324ff35f4df06bc23dc0d2d44d6e1e83c4e3ea76bc32e5d61a3f6c49"
+  },
+  "candidate_results_present": false,
+  "target_scalar_recovered": false
+}

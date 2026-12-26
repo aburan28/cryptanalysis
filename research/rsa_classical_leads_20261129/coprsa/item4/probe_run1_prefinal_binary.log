@@ -1,0 +1,11 @@
+Sun Nov 29 09:43:13 UTC 2026
+2.38 2.63 2.33 1/147 13559
+test cryptanalysis::lattice::postcondition_probe::item4_postcondition_probe ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3699 filtered out; finished in 11.30s
+
+real	0m11.302s
+user	0m11.224s
+sys	0m0.026s
+exit 0
+2.17 2.57 2.31 1/146 13563
+Sun Nov 29 09:43:25 UTC 2026

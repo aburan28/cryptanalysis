@@ -1,0 +1,6 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "drift.jsonl": {"sha256": "a4c52a94c7103aeb48f6e07c4576c4f201c26c1c77fc6e17e99890006d9abd90", "bytes": 1960552}
+ }
+}

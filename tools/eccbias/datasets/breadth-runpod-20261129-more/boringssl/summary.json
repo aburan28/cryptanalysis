@@ -1,0 +1,1097 @@
+{
+ "aa_pairs": {
+  "control_mod3": {
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl Ed25519": {
+    "distance": 0.009,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224": {
+    "distance": 0.015,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256": {
+    "distance": 0.011,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384": {
+    "distance": 0.0133,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521": {
+    "distance": 0.0154,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl X25519": {
+    "distance": 0.0136,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.0074,
+    "expected_aa": 0.0122,
+    "same_group": true
+   }
+  },
+  "encoding_v1": {
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   }
+  },
+  "nonce_v1": {
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224": {
+    "distance": 0.0218,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256": {
+    "distance": 0.023,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384": {
+    "distance": 0.0197,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521": {
+    "distance": 0.0225,
+    "expected_aa": 0.0225,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.0163,
+    "expected_aa": 0.0191,
+    "same_group": true
+   }
+  },
+  "scalar_v1": {
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl Ed25519": {
+    "distance": 0.0338,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224": {
+    "distance": 0.042,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256": {
+    "distance": 0.0392,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384": {
+    "distance": 0.0448,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521": {
+    "distance": 0.0408,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl X25519": {
+    "distance": 0.0064,
+    "expected_aa": 0.0094,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.0414,
+    "expected_aa": 0.0368,
+    "same_group": true
+   }
+  },
+  "weight_v1": {
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl Ed25519": {
+    "distance": 0.0143,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224": {
+    "distance": 0.0143,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256": {
+    "distance": 0.0183,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384": {
+    "distance": 0.0126,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521": {
+    "distance": 0.0123,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl X25519": {
+    "distance": 0.0065,
+    "expected_aa": 0.0142,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.011,
+    "expected_aa": 0.0143,
+    "same_group": true
+   }
+  }
+ },
+ "evaluation": {
+  "encoding_v1": {
+   "complex-a0.0": {
+    "1": {
+     "n": 35000,
+     "per_group": {
+      "1": {
+       "correct": 10000,
+       "n": 10000
+      },
+      "2": {
+       "correct": 20000,
+       "n": 20000
+      },
+      "3": {
+       "correct": 5000,
+       "n": 5000
+      }
+     },
+     "top": {
+      "1": 35000,
+      "2": 35000,
+      "3": 35000
+     }
+    },
+    "10": {
+     "n": 3500,
+     "per_group": {
+      "1": {
+       "correct": 1000,
+       "n": 1000
+      },
+      "2": {
+       "correct": 2000,
+       "n": 2000
+      },
+      "3": {
+       "correct": 500,
+       "n": 500
+      }
+     },
+     "top": {
+      "1": 3500,
+      "2": 3500,
+      "3": 3500
+     }
+    },
+    "100": {
+     "n": 350,
+     "per_group": {
+      "1": {
+       "correct": 100,
+       "n": 100
+      },
+      "2": {
+       "correct": 200,
+       "n": 200
+      },
+      "3": {
+       "correct": 50,
+       "n": 50
+      }
+     },
+     "top": {
+      "1": 350,
+      "2": 350,
+      "3": 350
+     }
+    }
+   },
+   "complex-a0.5": {
+    "1": {
+     "n": 35000,
+     "per_group": {
+      "1": {
+       "correct": 10000,
+       "n": 10000
+      },
+      "2": {
+       "correct": 20000,
+       "n": 20000
+      },
+      "3": {
+       "correct": 0,
+       "n": 5000
+      }
+     },
+     "top": {
+      "1": 30000,
+      "2": 30000,
+      "3": 30000
+     }
+    },
+    "10": {
+     "n": 3500,
+     "per_group": {
+      "1": {
+       "correct": 1000,
+       "n": 1000
+      },
+      "2": {
+       "correct": 2000,
+       "n": 2000
+      },
+      "3": {
+       "correct": 0,
+       "n": 500
+      }
+     },
+     "top": {
+      "1": 3000,
+      "2": 3000,
+      "3": 3000
+     }
+    },
+    "100": {
+     "n": 350,
+     "per_group": {
+      "1": {
+       "correct": 100,
+       "n": 100
+      },
+      "2": {
+       "correct": 200,
+       "n": 200
+      },
+      "3": {
+       "correct": 0,
+       "n": 50
+      }
+     },
+     "top": {
+      "1": 300,
+      "2": 300,
+      "3": 300
+     }
+    }
+   },
+   "naive-a0.5": {
+    "1": {
+     "n": 35000,
+     "per_group": {
+      "1": {
+       "correct": 10000,
+       "n": 10000
+      },
+      "2": {
+       "correct": 20000,
+       "n": 20000
+      },
+      "3": {
+       "correct": 5000,
+       "n": 5000
+      }
+     },
+     "top": {
+      "1": 35000,
+      "2": 35000,
+      "3": 35000
+     }
+    },
+    "10": {
+     "n": 3500,
+     "per_group": {
+      "1": {
+       "correct": 1000,
+       "n": 1000
+      },
+      "2": {
+       "correct": 2000,
+       "n": 2000
+      },
+      "3": {
+       "correct": 500,
+       "n": 500
+      }
+     },
+     "top": {
+      "1": 3500,
+      "2": 3500,
+      "3": 3500
+     }
+    },
+    "100": {
+     "n": 350,
+     "per_group": {
+      "1": {
+       "correct": 100,
+       "n": 100
+      },
+      "2": {
+       "correct": 200,
+       "n": 200
+      },
+      "3": {
+       "correct": 50,
+       "n": 50
+      }
+     },
+     "top": {
+      "1": 350,
+      "2": 350,
+      "3": 350
+     }
+    }
+   }
+  },
+  "nonce_v1": {
+   "complex-a0.0": {
+    "1": {
+     "n": 75000,
+     "per_group": {
+      "1": {
+       "correct": 22624,
+       "n": 45000
+      },
+      "2": {
+       "correct": 12109,
+       "n": 15000
+      },
+      "3": {
+       "correct": 14013,
+       "n": 15000
+      }
+     },
+     "top": {
+      "1": 48746,
+      "2": 70688,
+      "3": 74814
+     }
+    },
+    "10": {
+     "n": 7500,
+     "per_group": {
+      "1": {
+       "correct": 4497,
+       "n": 4500
+      },
+      "2": {
+       "correct": 1483,
+       "n": 1500
+      },
+      "3": {
+       "correct": 1500,
+       "n": 1500
+      }
+     },
+     "top": {
+      "1": 7480,
+      "2": 7500,
+      "3": 7500
+     }
+    },
+    "100": {
+     "n": 750,
+     "per_group": {
+      "1": {
+       "correct": 450,
+       "n": 450
+      },
+      "2": {
+       "correct": 133,
+       "n": 150
+      },
+      "3": {
+       "correct": 150,
+       "n": 150
+      }
+     },
+     "top": {
+      "1": 733,
+      "2": 750,
+      "3": 750
+     }
+    }
+   },
+   "complex-a0.5": {
+    "1": {
+     "n": 75000,
+     "per_group": {
+      "1": {
+       "correct": 22624,
+       "n": 45000
+      },
+      "2": {
+       "correct": 12126,
+       "n": 15000
+      },
+      "3": {
+       "correct": 14013,
+       "n": 15000
+      }
+     },
+     "top": {
+      "1": 48763,
+      "2": 70688,
+      "3": 74814
+     }
+    },
+    "10": {
+     "n": 7500,
+     "per_group": {
+      "1": {
+       "correct": 4497,
+       "n": 4500
+      },
+      "2": {
+       "correct": 1500,
+       "n": 1500
+      },
+      "3": {
+       "correct": 1500,
+       "n": 1500
+      }
+     },
+     "top": {
+      "1": 7497,
+      "2": 7500,
+      "3": 7500
+     }
+    },
+    "100": {
+     "n": 750,
+     "per_group": {
+      "1": {
+       "correct": 450,
+       "n": 450
+      },
+      "2": {
+       "correct": 150,
+       "n": 150
+      },
+      "3": {
+       "correct": 150,
+       "n": 150
+      }
+     },
+     "top": {
+      "1": 750,
+      "2": 750,
+      "3": 750
+     }
+    }
+   },
+   "naive-a0.5": {
+    "1": {
+     "n": 75000,
+     "per_group": {
+      "1": {
+       "correct": 22624,
+       "n": 45000
+      },
+      "2": {
+       "correct": 11897,
+       "n": 15000
+      },
+      "3": {
+       "correct": 14013,
+       "n": 15000
+      }
+     },
+     "top": {
+      "1": 48534,
+      "2": 63077,
+      "3": 74330
+     }
+    },
+    "10": {
+     "n": 7500,
+     "per_group": {
+      "1": {
+       "correct": 4497,
+       "n": 4500
+      },
+      "2": {
+       "correct": 1500,
+       "n": 1500
+      },
+      "3": {
+       "correct": 1500,
+       "n": 1500
+      }
+     },
+     "top": {
+      "1": 7497,
+      "2": 7500,
+      "3": 7500
+     }
+    },
+    "100": {
+     "n": 750,
+     "per_group": {
+      "1": {
+       "correct": 450,
+       "n": 450
+      },
+      "2": {
+       "correct": 150,
+       "n": 150
+      },
+      "3": {
+       "correct": 150,
+       "n": 150
+      }
+     },
+     "top": {
+      "1": 750,
+      "2": 750,
+      "3": 750
+     }
+    }
+   }
+  },
+  "scalar_v1": {
+   "complex-a0.0": {
+    "1": {
+     "n": 35000,
+     "per_group": {
+      "1": {
+       "correct": 4500,
+       "n": 5000
+      },
+      "2": {
+       "correct": 10977,
+       "n": 25000
+      },
+      "3": {
+       "correct": 5000,
+       "n": 5000
+      }
+     },
+     "top": {
+      "1": 20477,
+      "2": 34005,
+      "3": 35000
+     }
+    },
+    "10": {
+     "n": 3500,
+     "per_group": {
+      "1": {
+       "correct": 500,
+       "n": 500
+      },
+      "2": {
+       "correct": 2498,
+       "n": 2500
+      },
+      "3": {
+       "correct": 500,
+       "n": 500
+      }
+     },
+     "top": {
+      "1": 3498,
+      "2": 3500,
+      "3": 3500
+     }
+    },
+    "100": {
+     "n": 350,
+     "per_group": {
+      "1": {
+       "correct": 50,
+       "n": 50
+      },
+      "2": {
+       "correct": 250,
+       "n": 250
+      },
+      "3": {
+       "correct": 50,
+       "n": 50
+      }
+     },
+     "top": {
+      "1": 350,
+      "2": 350,
+      "3": 350
+     }
+    }
+   },
+   "complex-a0.5": {
+    "1": {
+     "n": 35000,
+     "per_group": {
+      "1": {
+       "correct": 4500,
+       "n": 5000
+      },
+      "2": {
+       "correct": 10977,
+       "n": 25000
+      },
+      "3": {
+       "correct": 5000,
+       "n": 5000
+      }
+     },
+     "top": {
+      "1": 20477,
+      "2": 34404,
+      "3": 35000
+     }
+    },
+    "10": {
+     "n": 3500,
+     "per_group": {
+      "1": {
+       "correct": 500,
+       "n": 500
+      },
+      "2": {
+       "correct": 2498,
+       "n": 2500
+      },
+      "3": {
+       "correct": 500,
+       "n": 500
+      }
+     },
+     "top": {
+      "1": 3498,
+      "2": 3500,
+      "3": 3500
+     }
+    },
+    "100": {
+     "n": 350,
+     "per_group": {
+      "1": {
+       "correct": 50,
+       "n": 50
+      },
+      "2": {
+       "correct": 250,
+       "n": 250
+      },
+      "3": {
+       "correct": 50,
+       "n": 50
+      }
+     },
+     "top": {
+      "1": 350,
+      "2": 350,
+      "3": 350
+     }
+    }
+   },
+   "naive-a0.5": {
+    "1": {
+     "n": 35000,
+     "per_group": {
+      "1": {
+       "correct": 4500,
+       "n": 5000
+      },
+      "2": {
+       "correct": 10977,
+       "n": 25000
+      },
+      "3": {
+       "correct": 5000,
+       "n": 5000
+      }
+     },
+     "top": {
+      "1": 20477,
+      "2": 34645,
+      "3": 35000
+     }
+    },
+    "10": {
+     "n": 3500,
+     "per_group": {
+      "1": {
+       "correct": 500,
+       "n": 500
+      },
+      "2": {
+       "correct": 2498,
+       "n": 2500
+      },
+      "3": {
+       "correct": 500,
+       "n": 500
+      }
+     },
+     "top": {
+      "1": 3498,
+      "2": 3500,
+      "3": 3500
+     }
+    },
+    "100": {
+     "n": 350,
+     "per_group": {
+      "1": {
+       "correct": 50,
+       "n": 50
+      },
+      "2": {
+       "correct": 250,
+       "n": 250
+      },
+      "3": {
+       "correct": 50,
+       "n": 50
+      }
+     },
+     "top": {
+      "1": 350,
+      "2": 350,
+      "3": 350
+     }
+    }
+   }
+  }
+ },
+ "groups": {
+  "control_mod3": {
+   "1": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl Ed25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl X25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl Ed25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-224",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-256",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-384",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-521",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl X25519",
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256"
+   ]
+  },
+  "encoding_v1": {
+   "1": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl Ed25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl X25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl Ed25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl X25519"
+   ],
+   "2": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-224",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-256",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-384",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-521"
+   ],
+   "3": [
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256"
+   ],
+   "4": [
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256"
+   ]
+  },
+  "nonce_v1": {
+   "1": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-224",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-256",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-384"
+   ],
+   "2": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-521"
+   ],
+   "3": [
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256"
+   ],
+   "4": [
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256"
+   ]
+  },
+  "scalar_v1": {
+   "1": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl Ed25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl Ed25519"
+   ],
+   "2": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-224",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-256",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-384",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-521",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256"
+   ],
+   "3": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl X25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl X25519"
+   ],
+   "4": [
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256"
+   ],
+   "5": [
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256"
+   ],
+   "6": [
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256"
+   ]
+  },
+  "weight_v1": {
+   "1": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl Ed25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl Ed25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256"
+   ],
+   "2": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-224"
+   ],
+   "3": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-384"
+   ],
+   "4": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-521"
+   ],
+   "5": [
+    "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl X25519",
+    "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl X25519"
+   ],
+   "6": [
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256"
+   ],
+   "7": [
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256"
+   ],
+   "8": [
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256"
+   ]
+  }
+ },
+ "sources": {
+  "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-224": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl P-521": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library BoringSSL 0.20251002.0 (API 36) run1 boringssl X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-224": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl P-521": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library BoringSSL 0.20251002.0 (API 36) run2 boringssl X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic short+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  }
+ },
+ "thresholds": {
+  "control_mod3": {
+   "cut": 0.05,
+   "smallest_records": 100000
+  },
+  "encoding_v1": {
+   "cut": 0.05,
+   "smallest_records": 100000
+  },
+  "nonce_v1": {
+   "cut": 0.06928102496930943,
+   "smallest_records": 300000
+  },
+  "scalar_v1": {
+   "cut": 0.11556395540027868,
+   "smallest_records": 100000
+  },
+  "weight_v1": {
+   "cut": 0.05,
+   "smallest_records": 100000
+  }
+ }
+}

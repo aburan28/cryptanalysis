@@ -1,0 +1,516 @@
+{
+  "bridge_sha256": "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84",
+  "curve": "P-224",
+  "equations_per_image": 11,
+  "field": {
+    "cubic_modulus_low_to_high": [
+      {
+        "a": [
+          "0xb4050a850c04b3abf54132565044b0b7d7bfd8ba270b39432355ffb4"
+        ],
+        "b": [
+          "0x0"
+        ]
+      },
+      {
+        "a": [
+          "0xfffffffffffffffffffffffffffffffefffffffffffffffffffffffe"
+        ],
+        "b": [
+          "0x0"
+        ]
+      },
+      {
+        "a": [
+          "0x0"
+        ],
+        "b": [
+          "0x0"
+        ]
+      },
+      {
+        "a": [
+          "0x1"
+        ],
+        "b": [
+          "0x0"
+        ]
+      }
+    ],
+    "element_encoding": "three low-to-high quadratic coefficients, each encoded as {a,b}",
+    "format": "fp-quadratic-cubic-tower-v1",
+    "prime": "0xffffffffffffffffffffffffffffffff000000000000000000000001",
+    "quadratic_radicand_fp": [
+      "0xdce4cb7c96b55e9337419f69e55fd6e13962dad3612dff8d56d6894b"
+    ],
+    "quadratic_relation": "u^2=radicand"
+  },
+  "format": "nist-p224-tian-signed-lift-system-v1",
+  "heldout_triples": 16,
+  "input_sha256": {
+    "p224_descended_quartic.json": "9443194d25b7090998946b1486276ba245b88c254668e1a04cb701d7dcad1365",
+    "p224_finite_field_theta.json": "6efda6ea41ce8e544a0c59a88b1f802889b96f131852cb07675d054f94256805",
+    "p224_generic_quartic_points.json": "56e425a455e5ef3e669fa43e78759ac65da6dd78cbd41574eccba8e99346f2bf",
+    "p224_jacobian_prerequisites.json": "23eb32da9768c8b34ca936f4b9e7544762a1056824d8cc4b0b6214c3de3616f6",
+    "p224_marking_descent_verification.json": "36b377107a9adf5be4d00d6e72f27832824a593e26a0de8b46c783aa41f02ca7",
+    "symmetric_lift_space.json": "bb356afc5fc90c8f7ee5ea98eacfb4d6a35dd62321b07f80e26675bd69f6bc5e"
+  },
+  "perturbed_image_rejections": 16,
+  "positive_equation_and_value_checks": 304,
+  "saturation_checks": 3,
+  "scope": "qualified eleven-polynomial system and known destination roots; source-image signed root remains open",
+  "shared_polynomial_sha256": "aeb5ead16f8490c87f1368eeee3c7fd0a0ba11ad543e9b0f466419d1ed46603c",
+  "shared_term_counts": [
+    21,
+    93,
+    144,
+    502,
+    500,
+    766,
+    766,
+    905,
+    6,
+    15,
+    15,
+    15
+  ],
+  "source_fixture": {
+    "kummer": [
+      [
+        {
+          "a": [
+            "0x6e8849009076d318f1189719ecf452664b3f5f8f59f243f227ce9a57"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x85318c6f9b5354940d65562e626972f185a055d3b080d1d9ff9d415d"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x8375a22925838e9b8da1835d7f8930fd9808d492ab1d4db828f4b23c"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0x527eda67ef331aea930934a8ce61d02655ae850771090056c9171176"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x4fe412bebf95b5b393c089eeee0142076ab7bae0a461e377787478b4"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xd26c6d5fe5aa0dceb73fe0f0a4031782ccdcd24caf5e2e2731ab7e8d"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0x27286ff057451e94961c1c3dcd7bd3a12381d9a45c7942eb45498743"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xefe478fb5ce63ad0112282677f67e3713d85ba608bb87ab24837fa55"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xf051275257f20c7da3d2727df2681b3c8bfaacc4a1ab987a7f8f843f"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0x95286c2826b7fea0f62276d41ed9ef17df8ff05377819a5d93e19792"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x60ed942b364857203e27ab4d258d90a5c7c5c221d114dc26bb6bf718"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xfc34ba2767b2751bf4eed85948a35c4e245b10ada2055aba0fb0750"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0xbe70876d39beb0d6ed581be91a16dd7fb7a671939af598aa4cf57ba"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xbf06efd8f11dad57d1989614b499be4bc849fb00b19f5631b475eb0c"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xbac8d0c69eed1f736a710140f06cda1d8cbc21db978b78219e615408"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0x5f75f5ff44bcb89b15e8acc9e46c9ccf32526ca4e49794098313e12b"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xc2665ddb8b6f40d183620ae63515cb2efd2a1f5771e473618248577"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x8d06f1aea6d1de36726f6a80b0d07394f61710e45d7a3d88b73e03f1"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0xcb67b17633ac168ed608278010666e048d2a6264f65596ff5ba5f6cf"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x6fa1876c42690f3667b1defd6422f49a4f3e84426a44b9fef41ca0ac"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x7267124d252c72e3e58fec32683473ba9115226e012066cdddd3ee00"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0x8c2b6d7d3233bcba2ec6287f3de7ad2bcec81d5e4e37811e548ee51"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xfab672353cca40d19847dc91a4ee24563600d6fbc4d0fb2e366cc5e5"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x2e807f8eb0cac5aff1f1b4e4e89e619890b82a6e7b46c05cedc96cf2"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ]
+    ],
+    "name": "finite-field-theta generic source product",
+    "normalized_good_image": [
+      [
+        {
+          "a": [
+            "0x1"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x0"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x0"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0x63e1781aea6f23f0d53bd6109e4936366147d9f2b36b279c92e30097"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x4fa0ab5d56406b59f05aafa3168c88b73789665f4298cd39d10e80ee"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x1ced0098ba2e2488508115b048d32d150b0cc919ec71a9a26a34fc42"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0x6890a5215890ce0999d4da24d5d594a21cb745a5aa29e1b669d96a4a"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x910b9603e3470ca75b8d8aef37e2945a16550dde5c2d21cb7895fda1"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x6df33c6aca4bdc24c1f64e5886c225869880e8d90fe1d26ac4eb70b6"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0x72339158694a7e9d43c1c3e3a8ca72775204634705f16a264168c696"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xc7e51e28b001571d6382c9aeb3ab3ea371e86a1287f7bdb8084bfa56"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x4d900868da769db72779c8bc140de870dfe2f81cfe25d5967f1d2c4b"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0x29540b18b9a6864e915a04d0d32062b7eddc9640bf35e2fa0b81ba2b"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x344ca1d2c8c1b1f06b3c9aa20b57ceb0d7688ce374c55ec11ac20284"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x9353ea3793392e094c9fb880669531896de3dbfdb963e6b5978c856a"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0xa24a306c24ba3ea2e7cb735a84c18ded2e4f4035235c05c2e7e5bb19"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x1060a848031689e47671800c82e64f1cf14eb9d54d850af5bd3b0671"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x13dcfb4c95580531849938578fbb0f9ecf0000df3b5c97287a1287bf"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0x908674fca68089680a406a9bd0268e24604e56f1629c228409c6be7a"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xafd08ddca703fa774070b47861718ac633e5828df714c092fb0a10ed"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xf915f8271209bef2f4fda900167741336e1657129aaf7b08b77b88f6"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ],
+      [
+        {
+          "a": [
+            "0x678d94260a6ef19d80fd6f1dd6d2485ac8baa8a31674348ad5613c1b"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0x7bd6fa4585c1b6ee3360086447aa0165136f8ca6dbb0f94b2b33d094"
+          ],
+          "b": [
+            "0x0"
+          ]
+        },
+        {
+          "a": [
+            "0xcb87e412991ee7fd1bdb2bf6968f8e6e967cb0320d0a1fa5980139c3"
+          ],
+          "b": [
+            "0x0"
+          ]
+        }
+      ]
+    ],
+    "orientation": "D-minus-canonical-origin",
+    "pivot": 0,
+    "reference_divisor_sha256": "ea1b20551d6781af5ec552744a97ad8d6e0711b5a487268900eec1ba95a4cbf3",
+    "roots_computed": false,
+    "signed_divisor_constructed": false,
+    "system_sha256": "72f74e6907f0b7bc7a7d55b9b1686064e78225093087690d4a8128f5ffa96832"
+  },
+  "standing": "producer-unverified",
+  "variables": [
+    "x1",
+    "y1",
+    "x2",
+    "y2",
+    "x3",
+    "y3",
+    "t"
+  ]
+}

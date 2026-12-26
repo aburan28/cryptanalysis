@@ -1,0 +1,22 @@
+g2-f101-bsgs	0	0.11	run --source random --genus 2 --p 101 --n-bits 8,20 --order-from bsgs
+g2-f101-count	0	0.12	run --source random --genus 2 --p 101 --n-bits 8,20 --order-from count
+g3-f101-bsgs	0	0.13	run --source random --genus 3 --p 101 --n-bits 8,20 --order-from bsgs
+g3-f101-count	0	1.37	run --source random --genus 3 --p 101 --n-bits 8,20 --order-from count
+g5-f101-bsgs	0	1.74	run --source random --genus 5 --p 101 --n-bits 8,20 --order-from bsgs
+g5-f101-lattice	0	0.29	run --source random --genus 5 --p 101 --n-bits 8,20 --order-from lattice
+pq-f103-auto	0	1.97	run --model plane-quartic --seed 5 --rho
+pq-f103-q5-bsgs	0	0.62	run --model plane-quartic --field 103 --quartic 9,78,59,29,73,97,20,49,7,64,96,15,8,43,27 --order-from bsgs
+pq-f103-q5-lattice	0	0.76	run --model plane-quartic --field 103 --quartic 9,78,59,29,73,97,20,49,7,64,96,15,8,43,27 --order-from lattice
+pq-f307-auto	0	3.03	run --model plane-quartic --field 307 --n-bits 12,24
+klein-f23-bsgs	0	0.16	run --model plane-quartic --field 23 --quartic 0,1,0,0,0,0,0,0,0,1,0,1,0,0,0 --subgroup full --order-from bsgs
+g2-p1e6-rho	0	0.38	rho --source random --genus 2 --p 1000003 --n-bits 8,30
+g2-p1e7-instance	0	2.62	instance --source random --genus 2 --p 10000019 --n-bits 8,30
+g2-p1e8-instance	0	0.10	instance --source random --genus 2 --p 100000007 --n-bits 8,30
+c34-f307-rho	0	0.71	rho --model c34 --source random --p 307 --n-bits 8,30
+pq-f10007-instance	0	9.58	instance --model plane-quartic --field 10007 --n-bits 8,20
+pq-f30011-instance	0	26.85	instance --model plane-quartic --field 30011 --n-bits 8,20
+g3-p100003-instance	0	3.00	instance --source random --genus 3 --p 100003 --n-bits 8,30
+g4-p1009-instance	0	1.21	instance --source random --genus 4 --p 1009 --n-bits 8,40
+g4-p3001-instance	0	0.10	instance --source random --genus 4 --p 3001 --n-bits 8,40
+g3-wiedemann	0	4.77	run --genus 3 --n-bits 40,48 --relations walk --fb-cap 20000
+g3-dense	0	2.72	run --genus 3 --n-bits 36,44 --relations walk

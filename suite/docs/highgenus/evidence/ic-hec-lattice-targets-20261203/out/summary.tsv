@@ -1,0 +1,17 @@
+g2-f211-planted	0	0.18	run --p 211 --f 1,1,2,3,0,1 --order-from lattice
+g2-f211-supplied	0	0.15	run --p 211 --f 1,1,2,3,0,1 --order-from lattice --seed 1 --run-seed 7 --d1 35,201,1:19,156 --d2 134,35,1:11,12
+g32-f3-auto-planted	0	36.34	run --genus 32
+g32-f3-auto-supplied	0	36.59	run --genus 32 --seed 1 --run-seed 7 --d1 2,0,0,1,1,1,1,2,1,2,0,1,0,2,1,1,1,0,0,1,2,0,0,0,2,0,1,1,2,1,0,1,1:2,0,0,1,2,1,1,0,1,2,1,1,2,0,2,1,2,2,2,0,0,0,2,2,0,2,2,1,0,1,0,1 --d2 2,2,2,1,2,0,0,1,2,2,1,0,1,1,0,2,0,0,1,2,1,0,2,2,0,1,0,0,0,2,1,2,1:1,0,0,1,1,1,1,2,0,2,0,1,1,0,1,1,0,0,0,0,2,1,1,0,0,0,2,0,1,1,2,2
+trigonal-g4-planted	0	9.29	run --model trigonal --genus 4 --source random --order-from lattice
+trigonal-g4-supplied	0	2.04	run --model trigonal --genus 4 --source random --order-from lattice --seed 1 --run-seed 7 --d1 19,18,20,1,1:27,14,1,8 --d2 6,1,9,28,1:6,16,8,10
+picard-planted	0	1.57	run --model picard --source random --order-from lattice
+picard-supplied	0	1.51	run --model picard --source random --order-from lattice --seed 1 --run-seed 7 --d1 13,40,77,1:51,87,27 --d2 27,88,47,1:67,15,67
+c34-planted	0	3.64	run --model c34 --source random --order-from lattice
+c34-supplied	0	0.76	run --model c34 --source random --order-from lattice --seed 5 --run-seed 7 --d1 24,65,50,1:60,62,23 --d2 5,53,52,1:57,91,77
+pq-f103-planted	0	0.72	run --model plane-quartic --field 103 --quartic 9,78,59,29,73,97,20,49,7,64,96,15,8,43,27 --order-from lattice
+pq-f103-supplied	0	0.80	run --model plane-quartic --field 103 --quartic 9,78,59,29,73,97,20,49,7,64,96,15,8,43,27 --order-from lattice --seed 9 --base-point 62:0 --d1 0,26,102,15,1:28,97,36,92 --d2 72,91,95,1:93,92,88
+g2-f211-held-instance	0	0.12	instance --p 211 --f 1,1,2,3,0,1 --order-from lattice --d1 35,201,1:19,156 --d2 134,35,1:11,12
+g2-f211-rho-supplied	0	0.15	rho --p 211 --f 1,1,2,3,0,1 --order-from lattice --run-seed 7 --d1 35,201,1:19,156 --d2 134,35,1:11,12
+g2-f211-full-planted	0	0.14	instance --p 211 --f 1,1,2,3,0,1 --subgroup full
+g2-f211-full-supplied	0	0.16	run --p 211 --f 1,1,2,3,0,1 --order-from lattice --d1 202,132,1:186,180 --d2 39,37,1:186,167
+pq-f103-other-base-control	0	0.62	run --model plane-quartic --field 103 --quartic 9,78,59,29,73,97,20,49,7,64,96,15,8,43,27 --order-from lattice --seed 9 --base-point 0:28 --d1 0,26,102,15,1:28,97,36,92 --d2 72,91,95,1:93,92,88

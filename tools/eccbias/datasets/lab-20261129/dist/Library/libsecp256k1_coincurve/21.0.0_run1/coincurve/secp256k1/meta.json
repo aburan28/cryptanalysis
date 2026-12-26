@@ -1,0 +1,12 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "source": {
+    "category": "Library",
+    "curve": "secp256k1",
+    "generator": "coincurve",
+    "name": "libsecp256k1 (coincurve)",
+    "version": "21.0.0 run1"
+  }
+}

@@ -1,0 +1,2490 @@
+{
+ "schema": "point-lifting-note.summary/v1",
+ "runs": {
+  "lift": "docs/notes/point-lifting-relation-finding-20261212/runs/LIFT-01-bounded-point-lifting/20261213T003254Z-phase1",
+  "modp": "docs/notes/point-lifting-relation-finding-20261212/runs/LIFT-01c-bounded-modp-control/20261213T003254Z-phase1"
+ },
+ "cryptanalysis_commit": "e0d6d0e4d5943151bcca251ee71535048b0e7147",
+ "registry_sha256": "e840213ad5cfcc8c9d676204ee68ff3b9050f34bc91f73940a8327131d38bee2",
+ "host": {
+  "node": "vm",
+  "machine": "x86_64",
+  "cpus": 4,
+  "mem_available_gib": 14.782329559326172,
+  "python": "3.13.18"
+ },
+ "verdicts": {
+  "lift": "FAIL",
+  "modp": "FAIL"
+ },
+ "cells": {
+  "bench-prime-16": {
+   "instance": "bench-16bit",
+   "r": 65003,
+   "log2_r": 15.988218682078955,
+   "rho_reference": {
+    "method": "negation-map r-adding walk: look-ahead, short-cycle escape by doubling, distinguished points, stride starts",
+    "automorphisms": 2,
+    "runs": 8,
+    "mean_s": 1.8630602906098042,
+    "min_s": 1.3923924277189061,
+    "max_s": 3.337819594334617,
+    "all_verified": true
+   },
+   "baseline_s": {
+    "123145648762": 19.088937953111177,
+    "123145689265": 19.890304932311462,
+    "123145729768": 17.795610359692372,
+    "123145770271": 17.97322204725628,
+    "123145810774": 18.857011719748776,
+    "123145851277": 19.464820411578348
+   },
+   "baseline_s_over_rho": 10.11506963333333,
+   "baseline_adds_per_repeat": [
+    775,
+    980,
+    524,
+    540,
+    737,
+    905
+   ],
+   "baseline_targets_per_repeat": [
+    464,
+    696,
+    266,
+    242,
+    436,
+    622
+   ],
+   "baseline_relations_per_repeat": [
+    28,
+    26,
+    13,
+    11,
+    25,
+    27
+   ],
+   "by_m": {
+    "2": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_distinct_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_modp_relations_per_repeat": [
+      3120,
+      3120,
+      3120,
+      3120,
+      3120,
+      3120
+     ],
+     "lift_exact_checks_per_repeat": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "lift_exact_certified_per_repeat": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      233738,
+      118769,
+      110049,
+      120040,
+      96357,
+      115238
+     ],
+     "lift_probes_per_repeat": [
+      2599935,
+      2599935,
+      2599935,
+      2599935,
+      2599935,
+      2599935
+     ],
+     "lift_adds_per_repeat": [
+      7203505,
+      7203487,
+      7203511,
+      7203534,
+      7203509,
+      7203516
+     ],
+     "lift_relations_found_per_repeat": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "lift_s_per_repeat": [
+      28697.667413201532,
+      28697.698791059058,
+      28697.734091148774,
+      28697.836069185734,
+      28697.667413201532,
+      28697.71447998782
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.12477471012631668,
+     "modp_speedup_ci": [
+      0.08926721342593068,
+      0.1769927866307875
+     ],
+     "modp_lead_s": {
+      "123145648762": 221.49878792544473,
+      "123145689265": 277.24069237705015,
+      "123145729768": 87.44942060421913,
+      "123145770271": 79.31940783126967,
+      "123145810774": 139.35924581910615,
+      "123145851277": 198.98730683270347
+     },
+     "modp_lead_s_over_rho": 89.80339735017543,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.000641025641025641,
+       0.000641025641025641,
+       0.000641025641025641,
+       0.000641025641025641,
+       0.000641025641025641,
+       0.000641025641025641
+      ],
+      "census_identical_across_repeats": true,
+      "lift_s_over_baseline_s_geomean_at_budget": 1524.0521862069786,
+      "modp_cost_over_baseline_geomean": 8.014444585666775,
+      "modp_cost_over_baseline_ci": [
+       5.649947769261532,
+       11.202321228832222
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "3": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_distinct_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_modp_relations_per_repeat": [
+      6240,
+      6240,
+      6240,
+      6240,
+      6240,
+      6240
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      2600000,
+      2600000,
+      2600000,
+      2600000,
+      2600000,
+      2600000
+     ],
+     "lift_adds_per_repeat": [
+      7206749,
+      7206731,
+      7206755,
+      7206778,
+      7206753,
+      7206760
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      28735.02968448061,
+      28735.061062338136,
+      28735.096362427852,
+      28735.198340464813,
+      28735.02968448061,
+      28735.076751266897
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.20572144006107157,
+     "modp_speedup_ci": [
+      0.18133698484484445,
+      0.23801606069525374
+     ],
+     "modp_lead_s": {
+      "123145648762": 110.29884927093653,
+      "123145689265": 114.71373465190611,
+      "123145729768": 94.99290080640218,
+      "123145770271": 64.40567427852328,
+      "123145810774": 82.25813896663578,
+      "123145851277": 92.34798242534148
+     },
+     "modp_lead_s_over_rho": 50.00887368105262,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": true,
+      "lift_s_over_baseline_s_geomean_at_budget": 1526.0363874536602,
+      "modp_cost_over_baseline_geomean": 4.86094205690537,
+      "modp_cost_over_baseline_ci": [
+       4.201397153952397,
+       5.514594834890522
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "4": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_distinct_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_modp_relations_per_repeat": [
+      9360,
+      9360,
+      9360,
+      9360,
+      9360,
+      9360
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      5200000,
+      5200000,
+      5200000,
+      5200000,
+      5200000,
+      5200000
+     ],
+     "lift_adds_per_repeat": [
+      12416109,
+      12416091,
+      12416115,
+      12416138,
+      12416113,
+      12416120
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      49509.19366964978,
+      49509.22504750731,
+      49509.260347597025,
+      49509.362325633985,
+      49509.19366964978,
+      49509.24073643607
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.17305124799755797,
+     "modp_speedup_ci": [
+      0.14051816980371779,
+      0.20747095037239402
+     ],
+     "modp_lead_s": {
+      "123145648762": 92.55987626570176,
+      "123145689265": 92.19550451932292,
+      "123145729768": 105.18152075258624,
+      "123145770271": 81.10581046273937,
+      "123145810774": 130.93554808994276,
+      "123145851277": 174.1227022502562
+     },
+     "modp_lead_s_over_rho": 60.48300975087719,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": true,
+      "lift_s_over_baseline_s_geomean_at_budget": 2629.2916411347987,
+      "modp_cost_over_baseline_geomean": 5.778635008827625,
+      "modp_cost_over_baseline_ci": [
+       4.819951893048539,
+       7.116517396980375
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "5": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_distinct_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_modp_relations_per_repeat": [
+      12480,
+      12480,
+      12480,
+      12480,
+      12480,
+      12480
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      5200000,
+      5200000,
+      5200000,
+      5200000,
+      5200000,
+      5200000
+     ],
+     "lift_adds_per_repeat": [
+      12431709,
+      12431691,
+      12431715,
+      12431738,
+      12431713,
+      12431720
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      49595.01210998356,
+      49595.04348784108,
+      49595.0787879308,
+      49595.18076596776,
+      49595.01210998356,
+      49595.05917676984
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.22665232547874078,
+     "modp_speedup_ci": [
+      0.1929576430661479,
+      0.2555737668823392
+     ],
+     "modp_lead_s": {
+      "123145648762": 121.1183313189304,
+      "123145689265": 73.77767627711269,
+      "123145729768": 68.32403024487358,
+      "123145770271": 77.04697125884437,
+      "123145810774": 87.00124072231581,
+      "123145851277": 80.34056597121273
+     },
+     "modp_lead_s_over_rho": 45.409947131228066,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": true,
+      "lift_s_over_baseline_s_geomean_at_budget": 2633.849208179544,
+      "modp_cost_over_baseline_geomean": 4.41204385566208,
+      "modp_cost_over_baseline_ci": [
+       3.91276464794753,
+       5.182484529297393
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "6": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_distinct_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_modp_relations_per_repeat": [
+      15600,
+      15600,
+      15600,
+      15600,
+      15600,
+      15600
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      7800000,
+      7800000,
+      7800000,
+      7800000,
+      7800000,
+      7800000
+     ],
+     "lift_adds_per_repeat": [
+      17653549,
+      17653531,
+      17653555,
+      17653578,
+      17653553,
+      17653560
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      70418.1255528934,
+      70418.15693075093,
+      70418.19223084065,
+      70418.2942088776,
+      70418.1255528934,
+      70418.1726196797
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.1560247194483817,
+     "modp_speedup_ci": [
+      0.13276349854893468,
+      0.17582158241051557
+     ],
+     "modp_lead_s": {
+      "123145648762": 108.76537815591516,
+      "123145689265": 121.52349722568948,
+      "123145729768": 166.11451512306562,
+      "123145770271": 97.45295107617864,
+      "123145810774": 109.46241370000782,
+      "123145851277": 131.91868515826462
+     },
+     "modp_lead_s_over_rho": 65.77327315929824,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": true,
+      "lift_s_over_baseline_s_geomean_at_budget": 3739.7040247812433,
+      "modp_cost_over_baseline_geomean": 6.409240814759703,
+      "modp_cost_over_baseline_ci": [
+       5.687583892091007,
+       7.532190782328733
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "7": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_distinct_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_modp_relations_per_repeat": [
+      18720,
+      18720,
+      18720,
+      18720,
+      18720,
+      18720
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      7800000,
+      7800000,
+      7800000,
+      7800000,
+      7800000,
+      7800000
+     ],
+     "lift_adds_per_repeat": [
+      17681629,
+      17681611,
+      17681635,
+      17681658,
+      17681633,
+      17681640
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      70552.89345096784,
+      70552.92482882536,
+      70552.96012891507,
+      70553.06210695203,
+      70552.89345096784,
+      70552.94051775412
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.18502040859704144,
+     "modp_speedup_ci": [
+      0.1597651374392981,
+      0.21537338826912464
+     ],
+     "modp_lead_s": {
+      "123145648762": 137.8378886594063,
+      "123145689265": 118.4255223259313,
+      "123145729768": 99.96702063788094,
+      "123145770271": 103.62561681885082,
+      "123145810774": 84.95960684807518,
+      "123145851277": 77.34232097905607
+     },
+     "modp_lead_s_over_rho": 55.65734859333333,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": true,
+      "lift_s_over_baseline_s_geomean_at_budget": 3746.8611547473006,
+      "modp_cost_over_baseline_geomean": 5.404809164473926,
+      "modp_cost_over_baseline_ci": [
+       4.643099168549216,
+       6.259187805474424
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "8": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_distinct_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_modp_relations_per_repeat": [
+      21840,
+      21840,
+      21840,
+      21840,
+      21840,
+      21840
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      10400000,
+      10400000,
+      10400000,
+      10400000,
+      10400000,
+      10400000
+     ],
+     "lift_adds_per_repeat": [
+      22915949,
+      22915931,
+      22915955,
+      22915978,
+      22915953,
+      22915960
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      91424.95635161831,
+      91424.98772947583,
+      91425.02302956555,
+      91425.1250076025,
+      91424.95635161831,
+      91425.0034184046
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.15223447300849371,
+     "modp_speedup_ci": [
+      0.12886667846563876,
+      0.17895599544723592
+     ],
+     "modp_lead_s": {
+      "123145648762": 95.73273084537013,
+      "123145689265": 102.41004189727737,
+      "123145729768": 120.82420855531484,
+      "123145770271": 172.08512149309453,
+      "123145810774": 126.8220342636452,
+      "123145851277": 138.51993216910714
+     },
+     "modp_lead_s_over_rho": 67.6659144308772,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": true,
+      "lift_s_over_baseline_s_geomean_at_budget": 4855.315534270084,
+      "modp_cost_over_baseline_geomean": 6.568814410020038,
+      "modp_cost_over_baseline_ci": [
+       5.587965899107548,
+       7.7599579030559225
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "9": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_distinct_targets_per_repeat": [
+      65002,
+      65002,
+      65002,
+      65002,
+      65002,
+      65002
+     ],
+     "lift_modp_relations_per_repeat": [
+      24960,
+      24960,
+      24960,
+      24960,
+      24960,
+      24960
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      10400000,
+      10400000,
+      10400000,
+      10400000,
+      10400000,
+      10400000
+     ],
+     "lift_adds_per_repeat": [
+      22956509,
+      22956491,
+      22956515,
+      22956538,
+      22956513,
+      22956520
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      91608.6737074334,
+      91608.70508529092,
+      91608.74038538063,
+      91608.84236341759,
+      91608.6737074334,
+      91608.72077421968
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.18545602505118236,
+     "modp_speedup_ci": [
+      0.14740019713822494,
+      0.23008472965228183
+     ],
+     "modp_lead_s": {
+      "123145648762": 108.25592068353868,
+      "123145689265": 98.00014739988126,
+      "123145729768": 64.50121168860271,
+      "123145770271": 156.32053307506095,
+      "123145810774": 83.11532520894775,
+      "123145851277": 123.22426285928654
+     },
+     "modp_lead_s_over_rho": 56.664600362807015,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": true,
+      "lift_s_over_baseline_s_geomean_at_budget": 4865.072227157453,
+      "modp_cost_over_baseline_geomean": 5.392113843289906,
+      "modp_cost_over_baseline_ci": [
+       4.346224982037102,
+       6.784251442094391
+      ],
+      "pair_sign_census_expected": null
+     }
+    }
+   },
+   "abscissae": 40
+  },
+  "bench-prime-18": {
+   "instance": "bench-18bit",
+   "r": 261673,
+   "log2_r": 17.997405546030816,
+   "rho_reference": {
+    "method": "negation-map r-adding walk: look-ahead, short-cycle escape by doubling, distinguished points, stride starts",
+    "automorphisms": 2,
+    "runs": 8,
+    "mean_s": 1.6315933722979126,
+    "min_s": 0.6587952271551852,
+    "max_s": 3.559840085013627,
+    "all_verified": true
+   },
+   "baseline_s": {
+    "123145648762": 20.395128116767626,
+    "123145689265": 18.878237790642075,
+    "123145729768": 19.79485557956033,
+    "123145770271": 20.85121902168142,
+    "123145810774": 20.915255020314337,
+    "123145851277": 19.84795154254607
+   },
+   "baseline_s_over_rho": 12.32768829134841,
+   "baseline_adds_per_repeat": [
+    1624,
+    947,
+    1410,
+    1864,
+    1782,
+    1371
+   ],
+   "baseline_targets_per_repeat": [
+    1268,
+    644,
+    1112,
+    1480,
+    1366,
+    1022
+   ],
+   "baseline_relations_per_repeat": [
+    34,
+    19,
+    35,
+    49,
+    45,
+    33
+   ],
+   "by_m": {
+    "2": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_distinct_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_modp_relations_per_repeat": [
+      7801,
+      7804,
+      7807,
+      7803,
+      7808,
+      7804
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      16469712,
+      16468515,
+      16468893,
+      16469271,
+      16469964,
+      16471917
+     ],
+     "lift_adds_per_repeat": [
+      34947774,
+      34945386,
+      34946123,
+      34946940,
+      34948289,
+      34952224
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      69286.23107126052,
+      69281.54164247577,
+      69282.9719964577,
+      69284.58415446372,
+      69287.23807402258,
+      69295.06384913033
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.07297385287806166,
+     "modp_speedup_ci": [
+      0.06221393608941052,
+      0.09030927076161469
+     ],
+     "modp_lead_s": {
+      "123145648762": 314.88720565873194,
+      "123145689265": 160.64484884813538,
+      "123145729768": 275.538959840544,
+      "123145770271": 365.949351818553,
+      "123145810774": 337.5833113959014,
+      "123145851277": 253.7114616603409
+     },
+     "modp_lead_s_over_rho": 174.50376711776744,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": false,
+      "lift_s_over_baseline_s_geomean_at_budget": 3446.847771995971,
+      "modp_cost_over_baseline_geomean": 13.703538467003884,
+      "modp_cost_over_baseline_ci": [
+       11.073060291225858,
+       16.073569088489336
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "3": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_distinct_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_modp_relations_per_repeat": [
+      15602,
+      15613,
+      15612,
+      15608,
+      15611,
+      15616
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      16469712,
+      16468515,
+      16468893,
+      16469271,
+      16469964,
+      16471917
+     ],
+     "lift_adds_per_repeat": [
+      34955575,
+      34953195,
+      34953928,
+      34954745,
+      34956092,
+      34960036
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      69332.10433179591,
+      69327.45204576878,
+      69328.8726253408,
+      69330.4769638189,
+      69333.13283825974,
+      69340.98598171519
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.1388261845151503,
+     "modp_speedup_ci": [
+      0.11888678279345483,
+      0.16082709860047675
+     ],
+     "modp_lead_s": {
+      "123145648762": 152.26712055672766,
+      "123145689265": 183.6317638197285,
+      "123145729768": 165.74865978385168,
+      "123145770271": 145.2186474182981,
+      "123145810774": 125.70022262296854,
+      "123145851277": 108.9330857591211
+     },
+     "modp_lead_s_over_rho": 90.04485175118566,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": false,
+      "lift_s_over_baseline_s_geomean_at_budget": 3449.1311516685982,
+      "modp_cost_over_baseline_geomean": 7.203252062948316,
+      "modp_cost_over_baseline_ci": [
+       6.217857616670551,
+       8.411363959081362
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "4": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_distinct_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_modp_relations_per_repeat": [
+      23412,
+      23404,
+      23418,
+      23407,
+      23417,
+      23421
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      32939424,
+      32937030,
+      32937786,
+      32938542,
+      32939928,
+      32943834
+     ],
+     "lift_adds_per_repeat": [
+      67918419,
+      67913619,
+      67915133,
+      67916691,
+      67919437,
+      67927290
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      134711.14989322977,
+      134701.6615622694,
+      134704.66693149976,
+      134707.72117277957,
+      134713.1717182818,
+      134728.77244156582
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.10099066492476551,
+     "modp_speedup_ci": [
+      0.06885856436071268,
+      0.15047464045504486
+     ],
+     "modp_lead_s": {
+      "123145648762": 332.62688207593385,
+      "123145689265": 248.23197064875097,
+      "123145729768": 113.6696940643677,
+      "123145770271": 327.1189770678513,
+      "123145810774": 227.93379725939883,
+      "123145851277": 88.85644360517023
+     },
+     "modp_lead_s_over_rho": 136.7209284950327,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": false,
+      "lift_s_over_baseline_s_geomean_at_budget": 6701.6012717402955,
+      "modp_cost_over_baseline_geomean": 9.901905297335796,
+      "modp_cost_over_baseline_ci": [
+       6.645638075465318,
+       14.522521770299221
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "5": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_distinct_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_modp_relations_per_repeat": [
+      31217,
+      31213,
+      31223,
+      31218,
+      31226,
+      31231
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      32939424,
+      32937030,
+      32937786,
+      32938542,
+      32939928,
+      32943834
+     ],
+     "lift_adds_per_repeat": [
+      67957436,
+      67952643,
+      67954156,
+      67955722,
+      67958476,
+      67966331
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      134818.07216310885,
+      134808.59947120433,
+      134811.6009306707,
+      134814.68058541627,
+      134820.13504068248,
+      134835.75140302232
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.1093558853819554,
+     "modp_speedup_ci": [
+      0.09462197734681663,
+      0.12671406859631096
+     ],
+     "modp_lead_s": {
+      "123145648762": 138.09920202764172,
+      "123145689265": 231.99050807659282,
+      "123145729768": 190.63382978221125,
+      "123145770271": 198.75319138414105,
+      "123145810774": 195.7560126753141,
+      "123145851277": 162.33306438194006
+     },
+     "modp_lead_s_over_rho": 114.158938873546,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": false,
+      "lift_s_over_baseline_s_geomean_at_budget": 6706.921777347841,
+      "modp_cost_over_baseline_geomean": 9.14445524817641,
+      "modp_cost_over_baseline_ci": [
+       7.8917835334119575,
+       10.568369294743375
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "6": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_distinct_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_modp_relations_per_repeat": [
+      39033,
+      39031,
+      39023,
+      39032,
+      39030,
+      39040
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      49409136,
+      49405545,
+      49406679,
+      49407813,
+      49409892,
+      49415751
+     ],
+     "lift_adds_per_repeat": [
+      100951533,
+      100944348,
+      100946564,
+      100948931,
+      100953045,
+      100964828
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      200258.23710963773,
+      200244.0300266629,
+      200248.3738704221,
+      200253.0793673476,
+      200261.19947146453,
+      200284.61815032832
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.0939512419716694,
+     "modp_speedup_ci": [
+      0.07836167954514553,
+      0.10930393280149048
+     ],
+     "modp_lead_s": {
+      "123145648762": 212.1263033754939,
+      "123145689265": 219.20425393493497,
+      "123145729768": 190.8105080862228,
+      "123145770271": 199.84236004482256,
+      "123145810774": 171.01218752331573,
+      "123145851277": 316.35520018354924
+     },
+     "modp_lead_s_over_rho": 133.7497070225151,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": false,
+      "lift_s_over_baseline_s_geomean_at_budget": 9962.43132505104,
+      "modp_cost_over_baseline_geomean": 10.643818847030737,
+      "modp_cost_over_baseline_ci": [
+       9.148801642994165,
+       12.761339545101029
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "7": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_distinct_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_modp_relations_per_repeat": [
+      46845,
+      46824,
+      46830,
+      46825,
+      46826,
+      46827
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      49409136,
+      49405545,
+      49406679,
+      49407813,
+      49409892,
+      49415751
+     ],
+     "lift_adds_per_repeat": [
+      101021813,
+      101014544,
+      101016824,
+      101019132,
+      101023249,
+      101035004
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      200426.29440366765,
+      200411.86055438317,
+      200416.35296917282,
+      200420.91184994983,
+      200429.06323217845,
+      200452.3958962351
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.10435041558765379,
+     "modp_speedup_ci": [
+      0.09030159833958915,
+      0.12035179581902324
+     ],
+     "modp_lead_s": {
+      "123145648762": 155.36591422048238,
+      "123145689265": 203.70869547606148,
+      "123145729768": 234.38888001676594,
+      "123145770271": 250.15414039188605,
+      "123145810774": 171.90973007628088,
+      "123145851277": 160.16770934187966
+     },
+     "modp_lead_s_over_rho": 120.09682165962755,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": false,
+      "lift_s_over_baseline_s_geomean_at_budget": 9970.783510704858,
+      "modp_cost_over_baseline_geomean": 9.583095518771609,
+      "modp_cost_over_baseline_ci": [
+       8.30897447931505,
+       11.074001107260466
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "8": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_distinct_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_modp_relations_per_repeat": [
+      54645,
+      54635,
+      54632,
+      54639,
+      54633,
+      54645
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      65878848,
+      65874060,
+      65875572,
+      65877084,
+      65879856,
+      65887668
+     ],
+     "lift_adds_per_repeat": [
+      134047080,
+      134037461,
+      134040441,
+      134043569,
+      134049034,
+      134064763
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      265927.35001409985,
+      265908.2795178441,
+      265914.1592792121,
+      265920.37137051666,
+      265931.17667230417,
+      265962.40548721986
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.10916167420728835,
+     "modp_speedup_ci": [
+      0.09481886659114021,
+      0.12902027978197433
+     ],
+     "modp_lead_s": {
+      "123145648762": 187.50073557548203,
+      "123145689265": 183.61335230335018,
+      "123145729768": 194.7315524535689,
+      "123145770271": 133.17115357673686,
+      "123145810774": 181.90823380431283,
+      "123145851277": 240.06194770753714
+     },
+     "modp_lead_s_over_rho": 114.50840984174528,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": false,
+      "lift_s_over_baseline_s_geomean_at_budget": 13229.32904962805,
+      "modp_cost_over_baseline_geomean": 9.160724285898075,
+      "modp_cost_over_baseline_ci": [
+       7.750719512388717,
+       10.546424313549421
+      ],
+      "pair_sign_census_expected": null
+     }
+    },
+    "9": {
+     "lift_status": "exhausted",
+     "modp_status": "ok",
+     "lift_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_distinct_targets_per_repeat": [
+      261426,
+      261407,
+      261413,
+      261419,
+      261430,
+      261461
+     ],
+     "lift_modp_relations_per_repeat": [
+      62436,
+      62447,
+      62429,
+      62439,
+      62441,
+      62438
+     ],
+     "lift_exact_checks_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_certified_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_rejected_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_reduction_mismatch_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_exact_ns_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_probes_per_repeat": [
+      65878848,
+      65874060,
+      65875572,
+      65877084,
+      65879856,
+      65887668
+     ],
+     "lift_adds_per_repeat": [
+      134148468,
+      134138966,
+      134141858,
+      134145002,
+      134150526,
+      134166159
+     ],
+     "lift_relations_found_per_repeat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lift_s_per_repeat": [
+      266156.1415814747,
+      266137.37995657173,
+      266143.01926745626,
+      266149.2919601022,
+      266160.2106450445,
+      266191.22833270644
+     ],
+     "lift_verified_per_repeat": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "lift_exhausted_per_repeat": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "modp_speedup_geomean": 0.11760458038138688,
+     "modp_speedup_ci": [
+      0.1006550867137261,
+      0.14093971211964149
+     ],
+     "modp_lead_s": {
+      "123145648762": 149.66061241037235,
+      "123145689265": 195.62247349675843,
+      "123145729768": 204.12564990960584,
+      "123145770271": 118.77083225611815,
+      "123145810774": 190.81016716653482,
+      "123145851277": 184.10685395282914
+     },
+     "modp_lead_s_over_rho": 106.55193535579849,
+     "derived": {
+      "realization_rate_per_repeat": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "census_identical_across_repeats": false,
+      "lift_s_over_baseline_s_geomean_at_budget": 13240.717421207471,
+      "modp_cost_over_baseline_geomean": 8.503070175983288,
+      "modp_cost_over_baseline_ci": [
+       7.095232315723164,
+       9.934917674296061
+      ],
+      "pair_sign_census_expected": null
+     }
+    }
+   },
+   "abscissae": 63
+  }
+ }
+}

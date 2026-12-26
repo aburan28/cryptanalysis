@@ -1,0 +1,874 @@
+{
+  "branch": "codex/mu4-prepared-base-20261208",
+  "closed_utc": "2026-12-08T22:19:24+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "experiments/mu4_further_optimization_20261208/run.py",
+        "/tmp/mu4-word-exact-ca-ic",
+        "/tmp/mu4-prepared-ca-ic",
+        "ca54f2a3d89817d2fe73265f87a1dbb9d86b7cdea654fea899579fe408fc85f3",
+        "experiments/mu4_further_optimization_20261208/results"
+      ],
+      "cwd": "../..",
+      "exit": 0,
+      "started_utc": "2026-12-08T22:18:10+00:00",
+      "wall_s": 3.148
+    }
+  ],
+  "commit": "5550c2b3fd3f0998222d9068bd2ce43742d1f82a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-08T22:17:59+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261208T2217Z-mu4-prepared-paired",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "native_a_wall_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.0816172530176118
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "native_a_cpu_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "cpu_s",
+      "value": 0.043179999999999996
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "native_a_relation_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.000189306
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "old_native_wall_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.08465040798182599
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "old_native_cpu_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "cpu_s",
+      "value": 0.043519
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "old_native_relation_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.000180903
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "old_fast_wall_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.0835024859989062
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "old_fast_cpu_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "cpu_s",
+      "value": 0.043655
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "old_fast_relation_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.000230848
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "prepared_wall_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.08441942901117727
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "prepared_cpu_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "cpu_s",
+      "value": 0.042594
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "prepared_relation_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.000200571
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "native_b_wall_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.08182824100367725
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "native_b_cpu_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "cpu_s",
+      "value": 0.042034
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 5,
+      "name": "native_b_relation_s",
+      "note": "Unisolated shared-host debug-build fixed toy diagnostic; revisions differ.",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.000185911
+    }
+  ],
+  "problem": "ecdlp:binary-mu4-prepared",
+  "raw": [
+    {
+      "bytes": 1322,
+      "path": "results/report.pdf",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/85/85763689cfe6f4719fdde84efc4991d760d392ecdd8fbd32fae4aa8de67dbe29",
+      "sha256": "85763689cfe6f4719fdde84efc4991d760d392ecdd8fbd32fae4aa8de67dbe29",
+      "uploaded": false
+    },
+    {
+      "bytes": 314,
+      "path": "results/round-00-native-a.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6e/6ef11543056e80f0545e15eb73eea3a764e9b089b5c9729af0f7d3069d8da094",
+      "sha256": "6ef11543056e80f0545e15eb73eea3a764e9b089b5c9729af0f7d3069d8da094",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-00-native-a.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5652,
+      "path": "results/round-00-native-a.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/13/13450965374772e9157122cb00e75c132d407573ad64274f1c13720675222ccc",
+      "sha256": "13450965374772e9157122cb00e75c132d407573ad64274f1c13720675222ccc",
+      "uploaded": false
+    },
+    {
+      "bytes": 314,
+      "path": "results/round-00-native-b.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/84/8402ff170e8c5fc51dcf261913624da12c2fb10ab3a06af86b6f33472b1eb202",
+      "sha256": "8402ff170e8c5fc51dcf261913624da12c2fb10ab3a06af86b6f33472b1eb202",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-00-native-b.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5651,
+      "path": "results/round-00-native-b.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ef/ef5d91802ad3b6ced88be253e321216d6d626690752c2524a0690e314b1189d9",
+      "sha256": "ef5d91802ad3b6ced88be253e321216d6d626690752c2524a0690e314b1189d9",
+      "uploaded": false
+    },
+    {
+      "bytes": 325,
+      "path": "results/round-00-old-fast.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0e/0e8007ee524e873d298bb1b7d35847364fa2076a9015042f9b9b08bf5b0c74ff",
+      "sha256": "0e8007ee524e873d298bb1b7d35847364fa2076a9015042f9b9b08bf5b0c74ff",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-00-old-fast.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5599,
+      "path": "results/round-00-old-fast.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/cb/cb4841793d260a06b5b24877aa48aea9607c35568034dd29d47ff5c76066b023",
+      "sha256": "cb4841793d260a06b5b24877aa48aea9607c35568034dd29d47ff5c76066b023",
+      "uploaded": false
+    },
+    {
+      "bytes": 316,
+      "path": "results/round-00-old-native.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/28/28a66c5e3b04e731335037d90d61f99e7f106a03611917a7998dbe0d3702d5ea",
+      "sha256": "28a66c5e3b04e731335037d90d61f99e7f106a03611917a7998dbe0d3702d5ea",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-00-old-native.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5591,
+      "path": "results/round-00-old-native.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/75/75499104dedfe6621687616e5cee6cd99c88eafeb5277a41c21abdfa38400be1",
+      "sha256": "75499104dedfe6621687616e5cee6cd99c88eafeb5277a41c21abdfa38400be1",
+      "uploaded": false
+    },
+    {
+      "bytes": 322,
+      "path": "results/round-00-prepared.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/54/54b2896276312e249d9aadefefb7432eb957c35b0743e8bf98efed41e9c380d2",
+      "sha256": "54b2896276312e249d9aadefefb7432eb957c35b0743e8bf98efed41e9c380d2",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-00-prepared.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5661,
+      "path": "results/round-00-prepared.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9b/9b584b189b13d6e103a7eec420579b0a4e00097b14cca2fc88bf39e977394a5a",
+      "sha256": "9b584b189b13d6e103a7eec420579b0a4e00097b14cca2fc88bf39e977394a5a",
+      "uploaded": false
+    },
+    {
+      "bytes": 313,
+      "path": "results/round-01-native-a.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1e/1e309cfb84ea66861e3aa5d07ba8c0fddfab32ece49efdec081583d1df21842e",
+      "sha256": "1e309cfb84ea66861e3aa5d07ba8c0fddfab32ece49efdec081583d1df21842e",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-01-native-a.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5661,
+      "path": "results/round-01-native-a.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3c/3c1137ced46cbae8295eebb019a6bb12ab0286187450763d93cdb6411320608c",
+      "sha256": "3c1137ced46cbae8295eebb019a6bb12ab0286187450763d93cdb6411320608c",
+      "uploaded": false
+    },
+    {
+      "bytes": 314,
+      "path": "results/round-01-native-b.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c1/c1aea6b5cc5ec04b84c2761aaecd0a34a64f06e2f2b034eb291cc89527e35e7f",
+      "sha256": "c1aea6b5cc5ec04b84c2761aaecd0a34a64f06e2f2b034eb291cc89527e35e7f",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-01-native-b.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5649,
+      "path": "results/round-01-native-b.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ec/ec30b78bed71439c8b52ca712221fa77a93a6e21cbf9029f6e5e33cd9b198feb",
+      "sha256": "ec30b78bed71439c8b52ca712221fa77a93a6e21cbf9029f6e5e33cd9b198feb",
+      "uploaded": false
+    },
+    {
+      "bytes": 325,
+      "path": "results/round-01-old-fast.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/28/2879909f820febeca6bd09f54cf8df8264f2d1b36f84e91043f2b51a9b651c54",
+      "sha256": "2879909f820febeca6bd09f54cf8df8264f2d1b36f84e91043f2b51a9b651c54",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-01-old-fast.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5612,
+      "path": "results/round-01-old-fast.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/54/548fd14e3706254119af97f9713fba503e6a39434c5c147140a4b21f3ec86026",
+      "sha256": "548fd14e3706254119af97f9713fba503e6a39434c5c147140a4b21f3ec86026",
+      "uploaded": false
+    },
+    {
+      "bytes": 315,
+      "path": "results/round-01-old-native.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6a/6aee04b9797b7217dc5b39fcaf6efbc262b3e4fbb1ebee696b91fae485ca43b8",
+      "sha256": "6aee04b9797b7217dc5b39fcaf6efbc262b3e4fbb1ebee696b91fae485ca43b8",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-01-old-native.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5604,
+      "path": "results/round-01-old-native.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/93/9382923f0a2256097794ad7f749d161385ac25c81d58e4e694a39e92c97f9d59",
+      "sha256": "9382923f0a2256097794ad7f749d161385ac25c81d58e4e694a39e92c97f9d59",
+      "uploaded": false
+    },
+    {
+      "bytes": 323,
+      "path": "results/round-01-prepared.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/26/268f294a6787abc63f40dbd2cfeecd6a516bf9aab59500f166a918975e8e643a",
+      "sha256": "268f294a6787abc63f40dbd2cfeecd6a516bf9aab59500f166a918975e8e643a",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-01-prepared.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5661,
+      "path": "results/round-01-prepared.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/48/4891edf4ffa0c105cad31f1e2f661106a3652cc82da73478ff8e727eedafbe37",
+      "sha256": "4891edf4ffa0c105cad31f1e2f661106a3652cc82da73478ff8e727eedafbe37",
+      "uploaded": false
+    },
+    {
+      "bytes": 314,
+      "path": "results/round-02-native-a.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/13/136c9b73f5ae31b6fffcbd4ece90132f1d7e3660b57d351b13a0ec8808d4c8dc",
+      "sha256": "136c9b73f5ae31b6fffcbd4ece90132f1d7e3660b57d351b13a0ec8808d4c8dc",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-02-native-a.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5666,
+      "path": "results/round-02-native-a.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a4/a4760acfe9f1f4f5da3cf1344767b01f34d93d5f323db43c39c22a9d4f899a6b",
+      "sha256": "a4760acfe9f1f4f5da3cf1344767b01f34d93d5f323db43c39c22a9d4f899a6b",
+      "uploaded": false
+    },
+    {
+      "bytes": 313,
+      "path": "results/round-02-native-b.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f9/f907c917d922f666e1271ce024057b38644ee8fcc005450c271c089eee37d014",
+      "sha256": "f907c917d922f666e1271ce024057b38644ee8fcc005450c271c089eee37d014",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-02-native-b.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5651,
+      "path": "results/round-02-native-b.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c1/c146733e01ff98d307a5f5fb82deb95306ef547906f01284ba9dd2999e0dffa6",
+      "sha256": "c146733e01ff98d307a5f5fb82deb95306ef547906f01284ba9dd2999e0dffa6",
+      "uploaded": false
+    },
+    {
+      "bytes": 324,
+      "path": "results/round-02-old-fast.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/be/bea5785d83d0358d5100fef77b868777510a728d40763a55160ceb88e40ca92c",
+      "sha256": "bea5785d83d0358d5100fef77b868777510a728d40763a55160ceb88e40ca92c",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-02-old-fast.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5599,
+      "path": "results/round-02-old-fast.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/5e/5e0a6090d496268499304ae64ba695d15118b09943a6d8b3edce38656d6ae4c7",
+      "sha256": "5e0a6090d496268499304ae64ba695d15118b09943a6d8b3edce38656d6ae4c7",
+      "uploaded": false
+    },
+    {
+      "bytes": 316,
+      "path": "results/round-02-old-native.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9c/9c09a76f87d65cfa366b218af2a7f6b0f4ad2d85ab3edcbe28a5bf4483110cfa",
+      "sha256": "9c09a76f87d65cfa366b218af2a7f6b0f4ad2d85ab3edcbe28a5bf4483110cfa",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-02-old-native.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5602,
+      "path": "results/round-02-old-native.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/aa/aa0ad1cdbe43b641d653e842e7c142d2bebb579f2dbca5504f1686963776addf",
+      "sha256": "aa0ad1cdbe43b641d653e842e7c142d2bebb579f2dbca5504f1686963776addf",
+      "uploaded": false
+    },
+    {
+      "bytes": 323,
+      "path": "results/round-02-prepared.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f2/f20bbf4f25e85a6a900114866de0dc93d35d0df9b1125c55d08d40f0361a44e0",
+      "sha256": "f20bbf4f25e85a6a900114866de0dc93d35d0df9b1125c55d08d40f0361a44e0",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-02-prepared.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5660,
+      "path": "results/round-02-prepared.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/39/395912798b7b0dcc3af99e7a920224292ea0afc073ae9b27591a40876cdd76ef",
+      "sha256": "395912798b7b0dcc3af99e7a920224292ea0afc073ae9b27591a40876cdd76ef",
+      "uploaded": false
+    },
+    {
+      "bytes": 314,
+      "path": "results/round-03-native-a.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/16/1619656407e3f87d26efcda130f30e12ebb46f58d3390d6afadb6c9a19415275",
+      "sha256": "1619656407e3f87d26efcda130f30e12ebb46f58d3390d6afadb6c9a19415275",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-03-native-a.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5648,
+      "path": "results/round-03-native-a.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4f/4fc2c254a82424a06c65df726736474fd68d1d608175fb518c391283c1af46ba",
+      "sha256": "4fc2c254a82424a06c65df726736474fd68d1d608175fb518c391283c1af46ba",
+      "uploaded": false
+    },
+    {
+      "bytes": 314,
+      "path": "results/round-03-native-b.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/81/81579a36c39d1472d274d4cd68ed18462cb7e4076d0cd54aeb68a7f99b278356",
+      "sha256": "81579a36c39d1472d274d4cd68ed18462cb7e4076d0cd54aeb68a7f99b278356",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-03-native-b.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5663,
+      "path": "results/round-03-native-b.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8d/8da8a219a39c6ecbcae0ca9088b7fcecafc3fafa64a7227fc26c834591da9d68",
+      "sha256": "8da8a219a39c6ecbcae0ca9088b7fcecafc3fafa64a7227fc26c834591da9d68",
+      "uploaded": false
+    },
+    {
+      "bytes": 325,
+      "path": "results/round-03-old-fast.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/10/101628d63cff842a6fb8e43007b02e0f2270b02c2dc2f2e6ae8774533933261c",
+      "sha256": "101628d63cff842a6fb8e43007b02e0f2270b02c2dc2f2e6ae8774533933261c",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-03-old-fast.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5600,
+      "path": "results/round-03-old-fast.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7e/7eeb9ef2d438f9176316685eee75cbebfb628a77507741d9accbe595134cc8d4",
+      "sha256": "7eeb9ef2d438f9176316685eee75cbebfb628a77507741d9accbe595134cc8d4",
+      "uploaded": false
+    },
+    {
+      "bytes": 316,
+      "path": "results/round-03-old-native.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3f/3f07493f6d0a11a24c90a654a3af0fc71c9507ecd49facf153f07e8b982f2157",
+      "sha256": "3f07493f6d0a11a24c90a654a3af0fc71c9507ecd49facf153f07e8b982f2157",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-03-old-native.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5591,
+      "path": "results/round-03-old-native.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/66/66c1209babb79168b8b65cc4465cb6e7b68e8361a211d1ca180a2d3b95dd9e8e",
+      "sha256": "66c1209babb79168b8b65cc4465cb6e7b68e8361a211d1ca180a2d3b95dd9e8e",
+      "uploaded": false
+    },
+    {
+      "bytes": 323,
+      "path": "results/round-03-prepared.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c6/c6eab34a90f1b18b88dfa866f94713cb263015f6dc51c9db345e0a51c7eaf372",
+      "sha256": "c6eab34a90f1b18b88dfa866f94713cb263015f6dc51c9db345e0a51c7eaf372",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-03-prepared.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5661,
+      "path": "results/round-03-prepared.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9b/9b968256154505308bd83c98cbae8125beec54448349a5d41586f3e3a91ccd9a",
+      "sha256": "9b968256154505308bd83c98cbae8125beec54448349a5d41586f3e3a91ccd9a",
+      "uploaded": false
+    },
+    {
+      "bytes": 314,
+      "path": "results/round-04-native-a.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/43/4318ef981c2287421f0c7c8d1c6ea77413cf7d602b944c2d98126c5731cec3cd",
+      "sha256": "4318ef981c2287421f0c7c8d1c6ea77413cf7d602b944c2d98126c5731cec3cd",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-04-native-a.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5650,
+      "path": "results/round-04-native-a.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9d/9d2c8f6b8a0be03133c0a8bc3488ac848bc16d627eb67367497a471ee81d9db2",
+      "sha256": "9d2c8f6b8a0be03133c0a8bc3488ac848bc16d627eb67367497a471ee81d9db2",
+      "uploaded": false
+    },
+    {
+      "bytes": 314,
+      "path": "results/round-04-native-b.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b7/b7e14c144ec85370b3af4848ca00d7279128f103205d319f9546948cde2f913c",
+      "sha256": "b7e14c144ec85370b3af4848ca00d7279128f103205d319f9546948cde2f913c",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-04-native-b.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5653,
+      "path": "results/round-04-native-b.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/99/99abe789cba6ac0b8e03e5e01fa7be20ea4ed1eedbc87d63908e881265c41702",
+      "sha256": "99abe789cba6ac0b8e03e5e01fa7be20ea4ed1eedbc87d63908e881265c41702",
+      "uploaded": false
+    },
+    {
+      "bytes": 324,
+      "path": "results/round-04-old-fast.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a3/a3eadf593a5768715e2ae7df2e36aafcfe0491a33e19c4f08af874855c4c6581",
+      "sha256": "a3eadf593a5768715e2ae7df2e36aafcfe0491a33e19c4f08af874855c4c6581",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-04-old-fast.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5599,
+      "path": "results/round-04-old-fast.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1d/1da0862b7bf8e2e4d533c6adf769aa7d462f3ce206c087ebf70d875372bcb92b",
+      "sha256": "1da0862b7bf8e2e4d533c6adf769aa7d462f3ce206c087ebf70d875372bcb92b",
+      "uploaded": false
+    },
+    {
+      "bytes": 316,
+      "path": "results/round-04-old-native.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/dc/dcfc2f55c7081c6503e459758b868991e939f0c9c3d2991d3416d3c17ea2154a",
+      "sha256": "dcfc2f55c7081c6503e459758b868991e939f0c9c3d2991d3416d3c17ea2154a",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-04-old-native.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5593,
+      "path": "results/round-04-old-native.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c7/c7b00d94fe6264b05fab7c1ea1654b8b97bc80f4e4a63ace29db64b79dc9e576",
+      "sha256": "c7b00d94fe6264b05fab7c1ea1654b8b97bc80f4e4a63ace29db64b79dc9e576",
+      "uploaded": false
+    },
+    {
+      "bytes": 323,
+      "path": "results/round-04-prepared.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/24/24a7558dcdd69314bc4968fed7aa2e32772d722981ac60ec6e0063bdd6bf6a16",
+      "sha256": "24a7558dcdd69314bc4968fed7aa2e32772d722981ac60ec6e0063bdd6bf6a16",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-04-prepared.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5660,
+      "path": "results/round-04-prepared.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a5/a5233fc986120410ee3e999c37483c2d247c36cc38e2c89f9acef75ead7a9c05",
+      "sha256": "a5233fc986120410ee3e999c37483c2d247c36cc38e2c89f9acef75ead7a9c05",
+      "uploaded": false
+    },
+    {
+      "bytes": 314,
+      "path": "results/round-05-native-a.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8d/8d81c66e1afda862983483b4313bf0207cf8fc519f48a6d8a1bd23d879897f60",
+      "sha256": "8d81c66e1afda862983483b4313bf0207cf8fc519f48a6d8a1bd23d879897f60",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-05-native-a.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5663,
+      "path": "results/round-05-native-a.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/76/7661684042f3942f4315183a739cf050147c41ae4858caccee1eca2ee5dcd0d6",
+      "sha256": "7661684042f3942f4315183a739cf050147c41ae4858caccee1eca2ee5dcd0d6",
+      "uploaded": false
+    },
+    {
+      "bytes": 314,
+      "path": "results/round-05-native-b.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/51/51ece800c1dda9e491acaa42f38b1985aba8d2fcf29bb610976dac21c11bd782",
+      "sha256": "51ece800c1dda9e491acaa42f38b1985aba8d2fcf29bb610976dac21c11bd782",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-05-native-b.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5651,
+      "path": "results/round-05-native-b.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e9/e9111ebfc1f40485d9e201cf69f327e50f04ade517a01051360382324f00188f",
+      "sha256": "e9111ebfc1f40485d9e201cf69f327e50f04ade517a01051360382324f00188f",
+      "uploaded": false
+    },
+    {
+      "bytes": 325,
+      "path": "results/round-05-old-fast.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/73/731403388e024ce11757e2b4ec0f2f86fc17df7770f3fc447dd5dc9099184bed",
+      "sha256": "731403388e024ce11757e2b4ec0f2f86fc17df7770f3fc447dd5dc9099184bed",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-05-old-fast.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5600,
+      "path": "results/round-05-old-fast.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c0/c05ec322fea83e570d63bcbb8197ee501fada9fea554961a685cb48813069b72",
+      "sha256": "c05ec322fea83e570d63bcbb8197ee501fada9fea554961a685cb48813069b72",
+      "uploaded": false
+    },
+    {
+      "bytes": 316,
+      "path": "results/round-05-old-native.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2d/2ddb8e186c0a4c048a5728e8c7c31cce4b19c04719ab7de0d9486195b15c2f20",
+      "sha256": "2ddb8e186c0a4c048a5728e8c7c31cce4b19c04719ab7de0d9486195b15c2f20",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-05-old-native.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5590,
+      "path": "results/round-05-old-native.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/37/379833bd82ee0973ab65201f7d18fa40558027c329b80a38d6eee546a238e722",
+      "sha256": "379833bd82ee0973ab65201f7d18fa40558027c329b80a38d6eee546a238e722",
+      "uploaded": false
+    },
+    {
+      "bytes": 323,
+      "path": "results/round-05-prepared.meta.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8d/8de18457fb8c3944d93153cab5b5f484c855cde50a79333f9729d7f6937199e9",
+      "sha256": "8de18457fb8c3944d93153cab5b5f484c855cde50a79333f9729d7f6937199e9",
+      "uploaded": false
+    },
+    {
+      "bytes": 0,
+      "path": "results/round-05-prepared.stderr.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uploaded": false
+    },
+    {
+      "bytes": 5670,
+      "path": "results/round-05-prepared.stdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1c/1c99fce2addecb9237134d5482fe344b5db785fe26d884bb09172ba05c06724f",
+      "sha256": "1c99fce2addecb9237134d5482fe344b5db785fe26d884bb09172ba05c06724f",
+      "uploaded": false
+    },
+    {
+      "bytes": 52382,
+      "path": "results/summary.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ac/aca8034bdfbf8651d69757fd40e382344815665ddfecb982c21d416a3b75d687",
+      "sha256": "aca8034bdfbf8651d69757fd40e382344815665ddfecb982c21d416a3b75d687",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "results/report.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "mu4-prepared-paired",
+  "status": "measured",
+  "summary": "Local unisolated paired toy diagnostic; raw files stored in PR, S3 unavailable; no general speed claim.",
+  "validation": null
+}

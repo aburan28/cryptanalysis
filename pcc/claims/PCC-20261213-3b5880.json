@@ -1,0 +1,23 @@
+{
+ "claim_type": "data",
+ "created_at": "2026-12-13T02:29:01Z",
+ "id": "PCC-20261213-3b5880",
+ "kind": "statement",
+ "producer": {
+  "commit": "7f7bbfb8a908acc7d10a0106e5354a60ce0065c3",
+  "model": "GPT-6",
+  "session": "T-621"
+ },
+ "proofs": [
+  {
+   "kind": "attestation",
+   "subject": {
+    "path": "suite/research/s4_grid_boundary_20261212/tests.rs",
+    "sha256": "af74a9ea334d66b42821d40986be2c67f96b8acfc5c10b7c2a8e07ca3bd12257"
+   }
+  }
+ ],
+ "schema": "pcc.claim/v1",
+ "scope": "domain: non-ecdlp, evaluator: universal_traces_for_all_leading_monomials, polynomial comparison only",
+ "statement": "The finite trace comparison visits all fifteen degree-four heads over the fields with 2, 3 and 7 elements."
+}

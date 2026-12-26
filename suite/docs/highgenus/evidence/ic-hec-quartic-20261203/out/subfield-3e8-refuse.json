@@ -1,0 +1,15 @@
+{
+  "message": "usage: plane-quartic over F_{p^n} with 4 | n: every line over F_p meets the quartic over F_{p^n}, so no working model exists",
+  "operation": "error",
+  "schema_version": 1,
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "9d09946a64c6d5eaabc3b48b6e34f6518e04742b0d54aa39b1f6a028a009f860",
+    "git_commit": "8bbdff8bb6cb8d145d7176da829d125357355c08",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "error"
+}

@@ -1,0 +1,2 @@
+  hyperelliptic  g=5   p=13 N=9 bits  B=2 |FB|=93 walk  trials=333 verified=true (1.60s)
+                       order phase: 0.01s, 1166 group ops, 891479 mulmods mod the CRT primes
