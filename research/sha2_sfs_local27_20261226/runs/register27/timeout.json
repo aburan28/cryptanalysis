@@ -1,0 +1,12 @@
+{
+  "schema": "sha2-sfs-register27-timeout/v1",
+  "status": "Timeout",
+  "source": "external timeout command exit 124",
+  "wall_cap_seconds": 600,
+  "solver_returned": false,
+  "solver_stats": null,
+  "model": null,
+  "result_file_written_by_solver": false,
+  "cnf_sha256": "1f8ed823a4f0f587b6ccd3674c52389bce3294f50dfc546a5a99c5cdb9d084e2",
+  "map_sha256": "905e59070a7fbe17f96135ce8e71e9d3e6be9d64d3b50c098be719f091e7796e"
+}

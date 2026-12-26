@@ -63,9 +63,9 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
 
 ## Next discriminating step
 
-- **Action:** run `characteristic_search` (or a small dedicated SAT on the
-  14-step local part with the `A`-side values pinned) on the
-  `{4, 12, 13}` path with free `tau` targets; if a local solution appears,
+- **Action:** retain branch refutations across ordinary restarts in
+  `characteristic_search`, or add structural constraints that reduce the
+  14-step `{4,12,13}` exact-solver search space. If a local solution appears,
   apply the `W_4` / `E_11` post-processing described in `dense_lc.rs`.
 - **Inputs and controls:** control: the same tooling must reproduce the
   25-step path of `dense_lc.rs`.
@@ -73,7 +73,8 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
 - **Outcomes and next actions:** a local solution leads straight to a 27-step
   attempt; a proof of infeasibility for the zero-`Delta E` targets narrows the
   search to non-zero targets; `Unknown` again leaves this open.
-- **Recheck trigger:** a characteristic search that handles two perturbations.
+- **Recheck trigger:** a local pair, an exhaustive exact solve, or a solver
+  improvement that can retain refutations across restarts.
 
 ## Resolution and history
 
@@ -95,3 +96,26 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   solve again stopped `Unknown` at 5,000,000 conflicts (423.798 s), without
   a model. See `research/sha2_sfs_local27_20261226/SUFFIX27_REPORT.md`.
   This reduces encoding size while leaving the register path unsolved.
+- 2026-12-26: replacing the last two local rounds with an exact E8/Ch
+  correction equation reduced the CNF to 14,376 variables and 61,027
+  clauses. Its frozen solve hit the 600-second wall cap before returning a
+  verdict or conflict count; no model was produced. See
+  `research/sha2_sfs_local27_20261226/REGISTER27_REPORT.md`.
+- 2026-12-26: a carry-aware generalized-condition search added exact modular
+  differences at A5, E9, W12 and W13. Frozen seed-1 StepOrder, seed-2 StepOrder
+  and seed-1 Default probes stopped at 120, 300 and 120 seconds without a
+  14-step pair. All three 9-step controls passed. Two retained terminal
+  primary-bit branches exhausted on separate continuations; this does not
+  refute the full `{4,12,13}` template. See
+  `research/sha2_sfs_local27_20261226/GC14_MOD_REPORT.md`,
+  `GC14_MOD_SEED2_REPORT.md`, `GC14_DEFAULT_REPORT.md`, and
+  `GC14_DEFAULT_RESUME_REPORT.md` in that directory. A solver that retains
+  branch refutations or an exact constrained bit-vector search is the next
+  discriminating method.
+- 2026-12-26: disabling phase-cross restarts in the carry-aware search still
+  stopped at 120 seconds without a pair. Full and four-round-reduced Z3
+  bit-vector encodings of the same local path both returned `unknown` on
+  120-second internal timeouts. The controls passed and no infeasibility
+  verdict or model was produced. See `GC14_NO_PHASE_RESTART_REPORT.md`,
+  `GC14_Z3_REPORT.md` and `GC14_Z3_SUFFIX_REPORT.md` in
+  `research/sha2_sfs_local27_20261226/`.

@@ -1,0 +1,27 @@
+{
+  "schema": "sha2-sfs-gc14-mod-run-manifest/v1",
+  "status": "source-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "015dad5781ebe2a40f7775ab57a9a0f888797d76",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "b25a747ed40450f9b7f9d10aa94fb6191bd2c8fc77ac593013607239450236bd",
+    "characteristic_search_source_and_copied_source": "eb7cd08ded7750bb8576bdb5eaa075d14f545ca34c5c8d009e3d2194fafd4c8b",
+    "binary": "31b967346c1de98817e37b1f40bdda9d28738d462f4c21f35fef2fcdbc6615bb",
+    "propagation_test_log": "5db6352914a9fc0de8b52b36cd2a7085f84913575ba3570ab8e684f96e312abe",
+    "propagation_test_log_gzip_n": "714cbd9e98340f6f0e54f79caffd9df4deafc41b9840aaa8008201f7b717d310",
+    "standalone_sha256": "e7a5aa1e6d6c9e05ad6f62448121fda885597115448d7dd02acb03f205c0875d"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "seed": 1,
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "run_order": ["positive_9", "target_14_mod"],
+  "max_decisions_per_run": 1000000,
+  "wall_seconds_per_run": 120,
+  "external_wall_cap_seconds": 300,
+  "workers": 1,
+  "decision_order": "StepOrder",
+  "build_command": "RUSTUP_HOME=/workspace/.rustup CARGO_HOME=/workspace/.cargo /workspace/.cargo/bin/cargo build --release --locked --example sha2_sfs_gc14_mod --manifest-path /workspace/cryptanalysis_study/suite/Cargo.toml after copying the pinned driver and modified characteristic_search.rs into the study checkout",
+  "test_command": "RUSTUP_HOME=/workspace/.rustup CARGO_HOME=/workspace/.cargo /workspace/.cargo/bin/cargo test --release --locked --lib modular_difference_ --manifest-path /workspace/cryptanalysis_study/suite/Cargo.toml -- --nocapture",
+  "run_command": "timeout 300 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14_mod > research/sha2_sfs_local27_20261226/runs/gc14_mod/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_mod/stderr.log"
+}

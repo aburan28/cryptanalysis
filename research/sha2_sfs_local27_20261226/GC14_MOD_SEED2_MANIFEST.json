@@ -1,0 +1,22 @@
+{
+  "schema": "sha2-sfs-gc14-mod-seed2-manifest/v1",
+  "status": "source-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "16df7d3fea0eb3b4c8417f2913568d4a88f7d7fe",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "e6ecaec2761ead38457cf0da6eae135255a1e1c830025a3f4836a358a07fc7e2",
+    "characteristic_search_source_and_copied_source": "eb7cd08ded7750bb8576bdb5eaa075d14f545ca34c5c8d009e3d2194fafd4c8b",
+    "binary": "3417cac1d7f24b6c1bf4a52e5ae03c7fa07d160117b40455b7c1211058691720"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "seed": 2,
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "run_order": ["positive_9", "target_14_mod_seed2"],
+  "max_decisions_per_run": 2000000,
+  "wall_seconds_per_run": 300,
+  "external_wall_cap_seconds": 660,
+  "workers": 1,
+  "decision_order": "StepOrder",
+  "run_command": "timeout 660 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14_mod_seed2 > research/sha2_sfs_local27_20261226/runs/gc14_mod_seed2/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_mod_seed2/stderr.log"
+}
