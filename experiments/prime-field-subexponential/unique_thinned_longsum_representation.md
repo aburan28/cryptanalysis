@@ -693,6 +693,34 @@ screens that standard filtering schedule only;
 coordinate-aware filters or a different merge
 invariant remain possible. [pcc:unverified]
 
+Enlarging the digit box does restore **ideal Wagner leaf-list
+cardinality**, but does not supply its filter. For a concrete
+schedule put `L=log p`, choose a power of two `t=2^a=Theta(sqrt(L))`,
+set `B=t^2`, and take `D` nearest to
+`exp(g*L/(t*(a+1)))`. Partition the `B` independent curve-point
+digits into `t` equal blocks. Each explicit leaf list has
+
+`D^(B/t)=N^(1/(a+1)+o(1))=p^o(1)`
+
+entries, so all leaf lists cost `p^o(1)` to construct. The full
+digit box has `M=D^B=N^(t/(a+1)+o(1))` tuples and mean target
+occupancy `mu=M/N->infinity`. The same character calculation as
+above, now with digit bound `D`, gives
+`E_(Q,T)[X]=mu` and `Var_(Q,T)(X)<=mu+o(mu^2)`: high-order
+characters contribute only the diagonal up to `o(mu)`, while
+the order-wise low-character sum is `o(1)` relative to `mu^2`.
+Consequently `Pr_(Q,T)(X=0)<=1/mu+o(1)`, and the expected empty
+fraction of a random base tends to zero. This is ample
+representation supply, including at the desired leaf scale.
+It is not a search procedure: independent buckets leave final
+lists of size about `N^(1/(a+1))` in an ambient group of size `N`,
+with expected final matches `N^(2/(a+1)-1)->0` under the
+uniform-list model. A useful coordinate filter must retain a
+nested additive constraint and charge every merge, carry state,
+and empty-target call. The same supply calculation has a
+genus-one generic-group control, so it does not use a
+genus-`>=2` inversion advantage. [pcc:unverified]
+
 A one-shot bounded-degree **rational digit locator**
 also has a sharp limitation. Fix the sampled base and
 suppose one target-dependent digit coordinate is a
@@ -4571,6 +4599,40 @@ filter should therefore be
 tested for energy at least `Omega(M^3)` together with a nested
 target-steering law; energy alone is not sufficient. This is an
 algebraic screen, not a runtime lower bound. [pcc:unverified]
+
+The energy gate has a useful **Fourier-bias converse** for any
+particular bucket, without a random-bucket model. Normalize
+`mu_A=1_A/M` and put `H_0=N/M`. With the unnormalized group-character
+sum convention, Parseval and the energy identity give
+
+`sum_chi |hat(mu_A)(chi)|^2=H_0`,
+`E(A)=(M^4/N)*sum_chi |hat(mu_A)(chi)|^4`.
+
+If `|A+A|<=C*M`, Cauchy--Schwarz requires
+`sum_(chi != 1)|hat(mu_A)(chi)|^4>=H_0/C-1`. Since the
+nontrivial squared Fourier mass is `H_0-1`, some nontrivial
+character obeys
+
+`|hat(mu_A)(chi)|^2 >= (H_0/C-1)/(H_0-1)`.
+
+Thus a constant-carry bucket with `H_0->infinity` must have
+constant correlation with a group character. Conversely, if
+every nontrivial coefficient is at most `epsilon` in absolute
+value, then
+
+`E(A) <= (M^4/N)*(1+epsilon^2*(H_0-1))`,
+`|A+A| >= N/(1+epsilon^2*(H_0-1))`.
+
+In particular `epsilon^2*H_0=o(1)` forces
+`|A+A|=(1-o(1))*N`, the opposite of a constant-carry
+Wagner bucket. This is a necessary condition on a proposed
+filter, not a lower bound on all coordinate-aware merges.
+For a bucket formed by an interval of a rational coordinate,
+a uniform twisted character-sum estimate strong enough to
+give `epsilon=O(H_0*p^(-1/2)*polylog(p))` would screen it
+whenever `H_0^3*polylog(p)^2=o(p)`; that uniform estimate
+has not been proved here and is a separate proof obligation.
+[pcc:unverified]
 
 The [frozen additive-energy companion](wagner_ambiguity_limit.md)
 tests the already studied eight-bucket Mumford labels on prime-order
