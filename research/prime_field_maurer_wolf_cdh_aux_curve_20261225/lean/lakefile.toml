@@ -1,0 +1,6 @@
+name = "maurerWolfCdhAuxCurve"
+version = "0.1.0"
+defaultTargets = ["MaurerWolfCdhAuxCurve"]
+
+[[lean_lib]]
+name = "MaurerWolfCdhAuxCurve"
