@@ -464,6 +464,7 @@ pub struct BaseCollector {
     pub duplicates: usize,
     pub trivial: usize,
     pub failed_replay: usize,
+    sparse_normalization: bool,
 }
 
 impl BaseCollector {
@@ -479,7 +480,14 @@ impl BaseCollector {
             duplicates: 0,
             trivial: 0,
             failed_replay: 0,
+            sparse_normalization: false,
         }
+    }
+
+    pub fn new_sparse_normalized(public: PublicInstance, base: FactorBase) -> Self {
+        let mut collector = Self::new(public, base);
+        collector.sparse_normalization = true;
+        collector
     }
 
     pub fn push(&mut self, relation: Relation) -> bool {
@@ -498,7 +506,13 @@ impl BaseCollector {
             self.base.len() + 1,
         );
         self.relations.push(relation);
-        if !self.rank.insert(&self.public.curve.work, row, rhs) {
+        let independent = if self.sparse_normalization {
+            self.rank
+                .insert_sparse_normalized(&self.public.curve.work, row, rhs)
+        } else {
+            self.rank.insert(&self.public.curve.work, row, rhs)
+        };
+        if !independent {
             self.duplicates += 1;
             return false;
         }
@@ -534,6 +548,21 @@ impl Dense2lpCollector {
         let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
         Self {
             base: BaseCollector::new(public, base),
+            pool,
+            graph,
+            partials: Vec::new(),
+            failed_partial_replay: 0,
+        }
+    }
+
+    pub fn new_sparse_normalized(
+        public: PublicInstance,
+        base: FactorBase,
+        pool: FactorBase,
+    ) -> Self {
+        let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
+        Self {
+            base: BaseCollector::new_sparse_normalized(public, base),
             pool,
             graph,
             partials: Vec::new(),

@@ -800,7 +800,15 @@ impl RankSystem {
         Some(solution)
     }
 
-    pub fn insert(&mut self, work: &Work, mut row: Vec<u64>, mut rhs: u64) -> bool {
+    pub fn insert(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
+        self.insert_impl(work, row, rhs, false)
+    }
+
+    pub fn insert_sparse_normalized(&mut self, work: &Work, row: Vec<u64>, rhs: u64) -> bool {
+        self.insert_impl(work, row, rhs, true)
+    }
+
+    fn insert_impl(&mut self, work: &Work, mut row: Vec<u64>, mut rhs: u64, sparse: bool) -> bool {
         work.sge_la();
         assert_eq!(row.len(), self.columns);
         for (column, pivot, pivot_rhs) in &self.pivots {
@@ -819,7 +827,9 @@ impl RankSystem {
         };
         let inverse = self.inv(work, row[column]).expect("prime modulus pivot");
         for value in &mut row {
-            *value = self.mul(work, inverse, *value);
+            if !sparse || *value != 0 {
+                *value = self.mul(work, inverse, *value);
+            }
         }
         rhs = self.mul(work, inverse, rhs);
         let support: Vec<(usize, u64)> = row
@@ -1460,6 +1470,51 @@ mod tests {
                 after.fp_inv - before.fp_inv
             );
         }
+    }
+
+    #[test]
+    fn sparse_normalization_preserves_rref_and_skips_only_zero_work() {
+        let work = Work::default();
+        let mut baseline = RankSystem::new(101, 6);
+        let mut sparse = RankSystem::new(101, 6);
+        let mut saved = 0u64;
+        for row_index in 0..16 {
+            let mut row = Vec::new();
+            let mut state = (row_index + 1) as u64;
+            for column in 0..6 {
+                state = state
+                    .wrapping_mul(6_364_136_226_846_795_805)
+                    .wrapping_add(column + 1);
+                row.push(if state % 5 < 2 { 0 } else { state % 101 });
+            }
+            if row_index % 3 == 0 {
+                row[row_index % 6] = 0;
+            }
+            if row_index > 0 && row_index % 5 == 0 {
+                row = baseline.pivots[0].1.clone();
+            }
+            let rhs = if row_index % 4 == 0 {
+                0
+            } else {
+                (row_index + 7) as u64
+            };
+            let before_baseline = work.snapshot();
+            let baseline_independent = baseline.insert(&work, row.clone(), rhs);
+            let after_baseline = work.snapshot();
+            let before_sparse = work.snapshot();
+            let sparse_independent = sparse.insert_sparse_normalized(&work, row, rhs);
+            let after_sparse = work.snapshot();
+            assert_eq!(baseline_independent, sparse_independent);
+            assert_eq!(baseline.pivots, sparse.pivots);
+            assert_eq!(baseline.solution(), sparse.solution());
+            let baseline_cost = after_baseline.scalar_ops - before_baseline.scalar_ops;
+            let sparse_cost = after_sparse.scalar_ops - before_sparse.scalar_ops;
+            assert!(sparse_cost <= baseline_cost);
+            saved += baseline_cost - sparse_cost;
+        }
+        assert!(saved > 0);
+        assert_eq!(baseline.rank(), 6);
+        assert_eq!(baseline.solution(), sparse.solution());
     }
 
     #[test]
