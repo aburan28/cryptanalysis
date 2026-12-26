@@ -134,6 +134,32 @@ don't exist on ordinary prime-field curves anyway."*
 All three variants of the lead are now closed. The only un-falsified
 core is the (cheap, well-known) Cornacchia split itself.
 
+## Update 2026-12-25 (3): chasing the survivor — what the split buys (`cornacchia_glv_chase.sage`, `glv_chase_results.txt`)
+
+Real j=0 curves over F_p (n = 18…26 bits, exact point counts, natural
+random targets):
+
+- **The π-annihilation identity holds exactly** (verified at every
+  size): for π = u + vζ₃ with N(π) = r, λ = −u/v mod r satisfies
+  λ²+λ+1 = 0, the endomorphism ψ(x,y) = (ζx,y) acts as ψ(P) = λP on
+  E[r], and **(u + vψ)(P) = O for all P ∈ E[r]**. The Cornacchia split
+  IS the GLV eigenvalue certificate — the "2-half gate" made rigorous.
+- **π/π̄-mixed walks buy nothing.** Since π annihilates E[r], ψ-jump
+  steps multiply the walk scalar by λ and stay inside the same
+  6-element orbit {±P, ±ψP, ±ψ²P}; the quotient size is exactly r/6
+  (measured: mixed-walk coverage shows no enlargement; theoretical
+  argument is forcing).
+- **Benchmark (vanilla rho vs 6-orbit rho, same target):** orbit-rho
+  matches the GLV prediction √(πr/12) (orbit6/theory = 0.73–1.05 at
+  n = 22, 26); vanilla matches √(πr/2). Constant factor ~√6, exponent
+  exactly 1/2. **The split's entire DLP value is this known constant
+  factor** — useful for implementations, zero for exponent claims.
+
+Final ledger entry: *"Cornacchia split r = ππ̄ = GLV eigenvalue
+certificate (verified: π annihilates E[r]); buys the known √6
+orbit-rho constant; π/π̄ mixing cannot enlarge the r/6 quotient;
+exponent 1/2. Lead closed."*
+
 ## Update 2026-12-25 (3): chasing the Cornacchia split itself (`cornacchia_glv_chase.sage`, `glv_chase_results.txt`)
 
 What does r = ππ̄ actually buy? Chased on REAL j=0 curves (Sage, exact
