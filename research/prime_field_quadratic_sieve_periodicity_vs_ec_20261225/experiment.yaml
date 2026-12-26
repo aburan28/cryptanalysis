@@ -1,0 +1,214 @@
+schema: crypto.experiment/v1
+id: EXP-PQSV-001
+version: 1
+title: Quadratic Sieve q-periodic polynomial log-sieving vs prime-field E(F_p) non-sievability and smooth-x kernel decoupling
+status: draft
+owner: antigravity-wave87a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - quadratic-sieve
+  - q-periodicity
+  - f2-kernel-decoupling
+  - pollard-rho
+  - semaev-s3
+  - lean4
+links:
+  protocol: research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/PROTOCOL.md
+  results: research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously why q-stride polynomial log-sieving on Q(x) = (x + ceil(sqrt(M)))^2 - M
+    locates all B-smooth candidates in O(L log log B) additive ops and factors balanced
+    semiprimes in L_M[1/2] time via F_2 Gaussian elimination, yet completely fails on cold
+    prime-order E(F_p) due to aperiodic q | x([k]G) and F_2 smooth-x kernel decoupling
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust Quadratic Sieve factor 24/24 balanced 24..48b semiprimes at
+        sub-sqrt(M) OLS ops slope < 0.30 vs ~0.50 odd trial division (beating trial division
+        by 50x..2,000x+ at 48b) with 100.0% exact q-stride divisibility persistence
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Over 16 (L, B) cells (L in {1024..65536}, B in {64..512}) on identical Q(x) intervals,
+        does q-stride log-sieving achieve 100.0% identical smooth-set recall with 5x..30x+
+        op reduction over per-candidate trial division [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b), does q | x([k]G) exhibit zero
+        q-stride persistence (280 pairs matching 1/q, max pooled |Z| < 2.5 vs 100% in QS),
+        zero lag-1..32 smooth-x/small-x autocorrelation (|r_d| < 0.03, AUC in [0.493, 0.507],
+        MI_bc <= 0.0002 bits), and 0/28 smooth-x F_2 kernel EC group relations despite >= 280
+        exact perfect-square integer products [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In end-to-end live benchmarks across 28 cold prime-order E(F_p) curves (12..18b), does
+        W=16 negation Pollard rho (112/112 verified, OLS ~0.50, O(1) RAM) beat unsievable m=2
+        S_3 index calculus (28/28 verified, OLS ~0.80) on 28/28 curves while the direct QS
+        smooth-x F_2 kernel probe recovers 0/28 cold targets [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Polynomial Sieve q-Periodicity, QS Congruence-of-Squares Splitting, Mod-p
+        Wrap-Around q-Periodicity Destruction, and Elliptic Smooth-x Kernel Decoupling be
+        proved in zero-dep core Lean 4 v4.34.1 with >= 105 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        qs_polynomial_sieve_control factors 24/24 balanced 24..48b semiprimes with OLS ops
+        slope < 0.30 vs [0.47, 0.53] odd trial division, beats trial division by 50x..2,000x+
+        at 48b, and verifies 100.0% q-stride divisibility persistence with 0 misses
+        [pcc:unverified].
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: >-
+        q_stride_log_sieve achieves 100.0% identical smooth-set recall across all 16 (L, B)
+        cells with 5x..30x+ operation reduction over per-candidate trial division [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Across 28 cold 12..18b prime-order E(F_p) curves and 10 primes q in {3..31},
+        P(q | x([k+q]G) | q | x([k]G)) matches 1/q (pooled max |Z| < 2.5, > 100 sigma below
+        QS), and lag-1..32 smooth-x/small-x indicators satisfy |r_d| < 0.03, AUC in
+        [0.493, 0.507], and MI_bc <= 0.0002 bits [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Harvesting |B| + 10 exact B-smooth x([k_i]G) points per curve across 28 curves yields
+        >= 280 independent F_2 kernel vectors with 100.0% exact integer-square products yet
+        0/28 curves produce elliptic-curve group relations [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        cold_ec_pollard_rho_w16_neg (112/112 verified, OLS ~0.50, O(1) RAM) beats
+        ec_s3_unsievable_harvest_ic (28/28 verified, OLS ~0.80) on 28/28 curves while
+        ec_qs_smooth_x_f2_probe gets 0/28 cold recoveries [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/QuadraticSievePeriodicityVsEc.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-quadratic-sieve-periodicity-vs-ec-20261225
+paths:
+  root: research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225
+  out: research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust QS periodicity vs E(F_p) crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 105 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/native/target/release/prime_qs_periodicity_vs_ec
+      - --seeds
+      - research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/SEEDS.json
+      - --out
+      - research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        24/24 semiprimes factor cleanly with QS OLS ops slope < 0.30 vs ~0.50 trial division,
+        100.0% exact q-stride persistence, and 100.0% smooth-set recall across all 16 Panel 2
+        cells with 5x..30x+ op reduction [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact q-stride polynomial periodicity genuinely powers
+        O(L log log B) log-sieving and L_M[1/2] F_2 congruence-of-squares factoring
+        [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        All 28 cold prime-order E(F_p) curves exhibit uniform 1/q stride persistence (> 100
+        sigma below QS), zero lag-1..32 autocorrelation/AUC/MI, 0/28 smooth-x F_2 kernel
+        group relations despite >= 280 exact integer squares, and W=16 negation Pollard rho
+        (112/112 verified, OLS ~0.50) beats unsievable m=2 S_3 IC (28/28 verified, OLS ~0.80)
+        on 28/28 curves while ec_qs_smooth_x_f2_probe recovers 0/28 [pcc:unverified].
+      verdict: >-
+        Double obstruction confirmed: prime-order E(F_p) destroys both q-periodic polynomial
+        sieving (via mod-p wrap-around) and F_2 smooth-x kernel relation transfer [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Polynomial q-periodicity, QS congruence-of-squares splitting, mod-p wrap-around
+        periodicity destruction, and elliptic smooth-x kernel decoupling certified in core
+        Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 semiprime fails exact factor recovery p_1 * p_2 == M or has any q-stride miss.
+    - Any Panel 2 cell has smooth-set recall < 100.0%.
+    - Any Panel 3 smooth-x factorization or perfect-square F_2 kernel check fails.
+    - Any Panel 4 ECDLP recovery fails [k_rec]G == Q or S_3(x_1, x_2, x_R) == 0 verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/REPORT.md
+    - research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/REPORT.svg
+    - research/prime_field_quadratic_sieve_periodicity_vs_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-quadratic-sieve-periodicity-vs-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
