@@ -50,6 +50,8 @@ enum DenseArm {
     P8bc,
     D0br,
     P8br,
+    D0bt,
+    P8bt,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -511,27 +513,61 @@ fn dense_arm(
     signed_arithmetic: bool,
     cancelling_arithmetic: bool,
     reciprocal_normalization: bool,
+    batched_pair_table: bool,
 ) -> (Dense2lpCollector, usize, MultiBaseStats) {
     let base = FactorBase::build(&public.curve, b).expect("frozen factor base");
     let pool = build_disjoint_pool(&public.curve, &base, pool_size).expect("frozen pool");
     let mut table: HashMap<residual_walk::Pt, Vec<PairTerm>> = HashMap::new();
-    for u in 0..pool.len() {
-        for v in u + 1..pool.len() {
-            for sv in [1, -1] {
-                let right = public.curve.mul_signed(&pool.points[v], sv);
-                let sum = public.curve.add_point(&pool.points[u], &right);
-                if sum.inf {
-                    continue;
+    if batched_pair_table {
+        let mut positive_pairs = Vec::with_capacity(pool.len() * (pool.len() - 1) / 2);
+        let mut negative_pairs = Vec::with_capacity(pool.len() * (pool.len() - 1) / 2);
+        for u in 0..pool.len() {
+            for v in u + 1..pool.len() {
+                positive_pairs.push((pool.points[u], pool.points[v]));
+                negative_pairs.push((pool.points[u], public.curve.neg(&pool.points[v])));
+            }
+        }
+        let positive_sums = public.curve.add_points_batch(&positive_pairs);
+        let negative_sums = public.curve.add_points_batch(&negative_pairs);
+        let mut index = 0;
+        for u in 0..pool.len() {
+            for v in u + 1..pool.len() {
+                for (sv, sum) in [(1, positive_sums[index]), (-1, negative_sums[index])] {
+                    if sum.inf {
+                        continue;
+                    }
+                    let (key, sign) = canonical(&public.curve, sum);
+                    public.curve.work.hash();
+                    public.curve.work.probe();
+                    table.entry(key).or_default().push(PairTerm {
+                        u,
+                        v,
+                        su: sign,
+                        sv: sign * sv,
+                    });
                 }
-                let (key, sign) = canonical(&public.curve, sum);
-                public.curve.work.hash();
-                public.curve.work.probe();
-                table.entry(key).or_default().push(PairTerm {
-                    u,
-                    v,
-                    su: sign,
-                    sv: sign * sv,
-                });
+                index += 1;
+            }
+        }
+    } else {
+        for u in 0..pool.len() {
+            for v in u + 1..pool.len() {
+                for sv in [1, -1] {
+                    let right = public.curve.mul_signed(&pool.points[v], sv);
+                    let sum = public.curve.add_point(&pool.points[u], &right);
+                    if sum.inf {
+                        continue;
+                    }
+                    let (key, sign) = canonical(&public.curve, sum);
+                    public.curve.work.hash();
+                    public.curve.work.probe();
+                    table.entry(key).or_default().push(PairTerm {
+                        u,
+                        v,
+                        su: sign,
+                        sv: sign * sv,
+                    });
+                }
             }
         }
     }
@@ -1278,7 +1314,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         | DenseArm::D0bc
         | DenseArm::P8bc
         | DenseArm::D0br
-        | DenseArm::P8br => {
+        | DenseArm::P8br
+        | DenseArm::D0bt
+        | DenseArm::P8bt => {
             base_period = match arm {
                 DenseArm::M2 | DenseArm::B4 | DenseArm::B8 => 2,
                 DenseArm::M4 => 4,
@@ -1298,7 +1336,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 | DenseArm::P8be
                 | DenseArm::P8bn
                 | DenseArm::P8bc
-                | DenseArm::P8br => 8,
+                | DenseArm::P8br
+                | DenseArm::P8bt => 8,
                 DenseArm::M2 | DenseArm::M4 | DenseArm::Dense2lp => usize::MAX,
                 _ => 0,
             };
@@ -1323,7 +1362,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                     | DenseArm::P8be
                     | DenseArm::P8bn
                     | DenseArm::P8bc
-                    | DenseArm::P8br => 8,
+                    | DenseArm::P8br
+                    | DenseArm::P8bt => 8,
                     _ => 0,
                 },
                 matches!(
@@ -1342,12 +1382,18 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                         | DenseArm::P8bc
                         | DenseArm::D0br
                         | DenseArm::P8br
+                        | DenseArm::D0bt
+                        | DenseArm::P8bt
                 ),
                 matches!(arm, DenseArm::D0bs | DenseArm::P8bs),
                 matches!(arm, DenseArm::D0be | DenseArm::P8be),
                 matches!(arm, DenseArm::D0bn | DenseArm::P8bn),
                 matches!(arm, DenseArm::D0bc | DenseArm::P8bc),
-                matches!(arm, DenseArm::D0br | DenseArm::P8br),
+                matches!(
+                    arm,
+                    DenseArm::D0br | DenseArm::P8br | DenseArm::D0bt | DenseArm::P8bt
+                ),
+                matches!(arm, DenseArm::D0bt | DenseArm::P8bt),
             );
             multi_stats = stats;
             let (graph_summary, nulls, null_work) = null_analysis(&dense, bits, seed);
@@ -1397,6 +1443,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
             | DenseArm::P8bc
             | DenseArm::D0br
             | DenseArm::P8br
+            | DenseArm::D0bt
+            | DenseArm::P8bt
     );
     let replay_outcome = replay.verify_with_mode(match arm {
         DenseArm::D0x
@@ -1412,7 +1460,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         | DenseArm::D0bc
         | DenseArm::P8bc
         | DenseArm::D0br
-        | DenseArm::P8br => ReplayMode::WideWindowedClosedRelations,
+        | DenseArm::P8br
+        | DenseArm::D0bt
+        | DenseArm::P8bt => ReplayMode::WideWindowedClosedRelations,
         DenseArm::D0w | DenseArm::P8w => ReplayMode::WindowedClosedRelations,
         DenseArm::D0j | DenseArm::P8j => ReplayMode::JacobianClosedRelations,
         DenseArm::D0c | DenseArm::P8c => ReplayMode::ClosedRelations,
@@ -1442,7 +1492,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
     let report = Report {
-        schema: if matches!(arm, DenseArm::D0br | DenseArm::P8br) {
+        schema: if matches!(arm, DenseArm::D0bt | DenseArm::P8bt) {
+            "batched-pair-table-row/v1"
+        } else if matches!(arm, DenseArm::D0br | DenseArm::P8br) {
             "reciprocal-rref-arithmetic-row/v1"
         } else if matches!(arm, DenseArm::D0bc | DenseArm::P8bc) {
             "cancelling-rref-arithmetic-row/v1"
@@ -1553,6 +1605,8 @@ fn parse_arm(value: &str) -> DenseArm {
         "p8bc" => DenseArm::P8bc,
         "d0br" => DenseArm::D0br,
         "p8br" => DenseArm::P8br,
+        "d0bt" => DenseArm::D0bt,
+        "p8bt" => DenseArm::P8bt,
         _ => panic!("unknown arm"),
     }
 }
@@ -2017,6 +2071,35 @@ mod multibase_tests {
             scalar_saving
         );
         let outcome = reciprocal_document.verify_with_mode(ReplayMode::WideWindowedClosedRelations);
+        assert_eq!(outcome.replayed, outcome.relations);
+        assert_eq!(outcome.partials_replayed, 0);
+        assert_eq!(outcome.partial_candidates_not_replayed, outcome.partials);
+        assert!(outcome.target_replayed);
+        assert_eq!(outcome.window_table_additions, 508);
+        assert_eq!(outcome.independent_work.fp_inv, 0);
+    }
+
+    #[test]
+    fn batched_pair_table_cell_preserves_documents_and_replay() {
+        let (baseline, baseline_document) = run_cell(12, 11, DenseArm::D0br);
+        let (batched, batched_document) = run_cell(12, 11, DenseArm::D0bt);
+        assert!(baseline.complete, "baseline not admitted: {baseline:?}");
+        assert!(batched.complete, "batched not admitted: {batched:?}");
+        assert_eq!(
+            serde_json::to_vec(&baseline_document).unwrap(),
+            serde_json::to_vec(&batched_document).unwrap()
+        );
+        assert_eq!(
+            baseline.independent_replay_work,
+            batched.independent_replay_work
+        );
+        assert_eq!(baseline.rank, batched.rank);
+        assert_eq!(baseline.recovered, batched.recovered);
+        assert_eq!(baseline.pair_table_entries, batched.pair_table_entries);
+        assert!(batched.producer_work.fp_inv < baseline.producer_work.fp_inv);
+        assert!(batched.producer_work.fp_mul > baseline.producer_work.fp_mul);
+        assert!(batched.complete_work < baseline.complete_work);
+        let outcome = batched_document.verify_with_mode(ReplayMode::WideWindowedClosedRelations);
         assert_eq!(outcome.replayed, outcome.relations);
         assert_eq!(outcome.partials_replayed, 0);
         assert_eq!(outcome.partial_candidates_not_replayed, outcome.partials);

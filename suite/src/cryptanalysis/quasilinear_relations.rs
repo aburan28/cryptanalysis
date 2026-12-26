@@ -490,6 +490,33 @@ impl CountedCurve {
         output.into_iter().map(|(_, point)| point).collect()
     }
 
+    pub fn add_points_batch(&self, pairs: &[(Pt, Pt)]) -> Vec<Pt> {
+        let mut output = Vec::with_capacity(pairs.len());
+        let mut denominators = Vec::new();
+        let mut batched_indices = Vec::new();
+        for (index, (u, v)) in pairs.iter().enumerate() {
+            if u.inf || v.inf || u.x == v.x {
+                output.push((index, self.add_point(u, v)));
+                continue;
+            }
+            self.work.filter();
+            let dx = self.sub_f(v.x, u.x);
+            let dy = self.sub_f(v.y, u.y);
+            denominators.push(dx);
+            batched_indices.push((index, u, v, dy));
+        }
+        let inverses =
+            batch_invert(self, &denominators).expect("distinct abscissas are invertible");
+        for ((index, u, v, dy), inverse) in batched_indices.into_iter().zip(inverses) {
+            let lambda = self.mul_f(dy, inverse);
+            let x = self.sub_f(self.sub_f(self.sqr_f(lambda), u.x), v.x);
+            let y = self.sub_f(self.mul_f(lambda, self.sub_f(u.x, x)), u.y);
+            output.push((index, Pt::affine(x, y)));
+        }
+        output.sort_unstable_by_key(|(index, _)| *index);
+        output.into_iter().map(|(_, point)| point).collect()
+    }
+
     pub fn mul_point(&self, point: &Pt, scalar: u64) -> Pt {
         let mut acc = Pt::INFINITY;
         if scalar == 0 || point.inf {
@@ -1533,6 +1560,33 @@ mod tests {
             assert_eq!(mul_raw(value, inverse, curve.p), 1);
             assert_eq!(inverse, curve.inv_f(value).unwrap());
         }
+    }
+
+    #[test]
+    fn batched_additions_match_individual_and_share_one_inverse() {
+        let raw = generate_instance(12, 11);
+        let curve = CountedCurve::from_raw(&raw.curve);
+        let points: Vec<_> = (0..=24)
+            .map(|scalar| curve.mul_point(&curve.g, scalar))
+            .collect();
+        let mut pairs = Vec::new();
+        for (index, point) in points.iter().enumerate() {
+            pairs.push((*point, *point));
+            pairs.push((Pt::INFINITY, *point));
+            for other in &points[index + 1..] {
+                pairs.push((*point, *other));
+            }
+        }
+        let before = curve.work.snapshot();
+        let expected: Vec<_> = pairs.iter().map(|(u, v)| curve.add_point(u, v)).collect();
+        let sequential = curve.work.snapshot();
+        let actual = curve.add_points_batch(&pairs);
+        let after = curve.work.snapshot();
+        assert_eq!(actual, expected);
+        assert!(after.fp_inv - sequential.fp_inv < sequential.fp_inv - before.fp_inv);
+        let empty_before = curve.work.snapshot();
+        assert!(curve.add_points_batch(&[]).is_empty());
+        assert_eq!(curve.work.snapshot().fp_inv, empty_before.fp_inv);
     }
 
     #[test]
