@@ -258,12 +258,12 @@ both the query and sparse seed-log linear algebra. The next obligation is a
 compressed large logged set and log functional, not another explicit small
 seed. [pcc:unverified]
 
-For a fixed explicit seed and a uniform target in an order-`r` subgroup, the
-one-step success probability is rigorously at most `B^4/r`, or more tightly
-`e_4((m_x)_x)/r` for four distinct abscissae. This statement does not use
-independence of curve relations. The finite closure panels instead condition
-on degree-one targets, so their first bridges are not subject to this
-uniform-subgroup bound. [pcc:unverified]
+The [known-log progression note](known_log_progression_limit.md) checks a
+compact large-set candidate. A rank-`d` scalar grid with `M` parameter
+tuples has at most `k^d M` distinct `k`-fold sums, although it has `M^k`
+formal words. At arity four, an interval of known multiples reaches at most
+`4M-3` group targets. Subexponential grid size therefore has subexponential
+fourfold coverage, even if its logs are supplied for free. [pcc:unverified]
 
 | Fixture | Scope |
 | --- | --- |
@@ -900,29 +900,4 @@ meet-in-the-middle, and Macaulay methods retain positive exponents.
 python3 "$fixture_dir/known_log_divisor_atom_tradeoff.py" |
   diff -u "$fixture_dir/known_log_divisor_atom_tradeoff.json" -
 python3 -m py_compile "$fixture_dir/known_log_divisor_atom_tradeoff.py"
-```
-
-The [compact root-factor selector note](compact_root_factor_selector_limit.md)
-encodes a long-sum divisor by a monic factor of the split-root polynomial.
-The exact genus-two controls over `p=31,53,61` retain substantial target
-coverage at degree four, but the full factor coordinate algebra has
-dimension `binom(s,m)=p^(g+o(1))` at long-sum occupancy. A targeted solver
-that avoids this full algebra remains open. [pcc:unverified]
-
-```sh
-python3 "$fixture_dir/compact_root_factor_selector.py" |
-  cmp - <(gzip -dc "$fixture_dir/compact_root_factor_selector.json.gz")
-```
-
-The [target-conditioned factor note](target_factor_elimination_limit.md)
-tests one normalized degree-four target from the `p=31` compact-factor
-census. Four remainder equations of maximum total degree 12 reduce to a
-linear-plus-quadratic Groebner basis with exactly two signed solutions,
-both verified against the parent exhaustive census. This is finite
-solution-count pruning; symbolic solve cost and a family-uniform degree
-bound remain open. [pcc:unverified]
-
-```sh
-python3 "$fixture_dir/target_factor_elimination.py" |
-  diff -u "$fixture_dir/target_factor_elimination.json" -
 ```

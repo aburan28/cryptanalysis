@@ -1,0 +1,60 @@
+{
+  "study_id": "PRIME-ELLIPTIC-NETS-EDS-SOMOS-RECURRENCE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T06:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257604,
+  "streams": {
+    "cold_curve_gen": 202612257611,
+    "eds_random_indices": 202612257612,
+    "ward_random_pairs": 202612257613,
+    "k2_supersingular_gen": 202612257621,
+    "k2_bilinearity_pairs": 202612257622,
+    "k2_mov_targets": 202612257623,
+    "bm_lfsr_control": 202612257631,
+    "net2d_leakage_targets": 202612257632,
+    "e2e_ecdlp_targets": 202612257641,
+    "e2e_rho_walks": 202612257642
+  },
+  "cold_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18,
+    20, 20, 20, 20
+  ],
+  "k2_supersingular_bits": [
+    10, 10, 11, 11, 12, 12, 13, 13,
+    14, 14, 15, 15, 16, 16, 17, 18
+  ],
+  "panel1_params": {
+    "eds_prefix_len": 256,
+    "eds_large_samples_per_curve": 64,
+    "ward_pairs_per_curve": 128,
+    "full_rank_apparition_max_bits": 16,
+    "quasi_period_checks_per_curve": 256,
+    "char0_eds_terms": 36
+  },
+  "panel2_params": {
+    "bilinearity_pairs_per_curve": 8,
+    "net2d_identity_checks_per_curve": 64,
+    "mov_targets_per_curve": 2
+  },
+  "panel3_params": {
+    "bm_lengths": [64, 128, 256, 512],
+    "hankel_sizes": [16, 32, 64],
+    "lfsr_control_order": 8,
+    "net2d_zero_grid_bound": 16,
+    "net2d_zero_grid_large_bound": 32,
+    "net2d_planted_zeros_per_curve": 16,
+    "leakage_targets_per_curve": 64
+  },
+  "panel4_params": {
+    "e2e_max_bits": 18,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

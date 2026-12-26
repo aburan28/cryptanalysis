@@ -175,7 +175,7 @@ fn fp_sqrt(n: u64, p: u64) -> Option<u64> {
     }
     let mut q = p - 1;
     let mut s = 0u32;
-    while q.is_multiple_of(2) {
+    while q % 2 == 0 {
         q /= 2;
         s += 1;
     }
@@ -183,12 +183,7 @@ fn fp_sqrt(n: u64, p: u64) -> Option<u64> {
     while fp_pow(z, (p - 1) / 2, p) != p - 1 {
         z += 1;
     }
-    let (mut m, mut c, mut t, mut r) = (
-        s,
-        fp_pow(z, q, p),
-        fp_pow(n, q, p),
-        fp_pow(n, q.div_ceil(2), p),
-    );
+    let (mut m, mut c, mut t, mut r) = (s, fp_pow(z, q, p), fp_pow(n, q, p), fp_pow(n, q.div_ceil(2), p));
     loop {
         if t == 1 {
             return Some(r);
@@ -248,10 +243,7 @@ impl Fp2Field {
     pub fn mul(&self, a: F2, b: F2) -> F2 {
         let p = self.p;
         let t = a.1 * b.1 % p;
-        (
-            (a.0 * b.0 + self.delta * t) % p,
-            (a.0 * b.1 + a.1 * b.0) % p,
-        )
+        ((a.0 * b.0 + self.delta * t) % p, (a.0 * b.1 + a.1 * b.0) % p)
     }
     #[inline]
     pub fn sqr(&self, a: F2) -> F2 {
@@ -421,11 +413,7 @@ impl Fp2Curve {
         loop {
             let x = self.field.random(rng);
             if let Some(y) = self.field.sqrt(self.rhs(x)) {
-                let y = if rng.gen::<bool>() {
-                    y
-                } else {
-                    self.field.neg(y)
-                };
+                let y = if rng.gen::<bool>() { y } else { self.field.neg(y) };
                 return Fp2Point::affine(x, y);
             }
         }
@@ -589,7 +577,7 @@ pub fn find_fp2_curve(bits: u32, seed: u64, max_cofactor: u64) -> Option<Fp2Inst
             }
             let n = cands[0];
             let Some(h) = (1..=max_cofactor.max(1))
-                .find(|&h| n.is_multiple_of(h) && is_prime_u64(n / h) && n / h > max_cofactor)
+                .find(|&h| n % h == 0 && is_prime_u64(n / h) && n / h > max_cofactor)
             else {
                 continue;
             };
@@ -665,8 +653,7 @@ pub fn fp2_subfield_factor_base(inst: &Fp2Instance, size: Option<usize>) -> Fact
     for (i, pt) in fb.points.iter().enumerate() {
         fb.point_index.insert(curve.key(pt), i);
     }
-    fb.abscissa_list = fb.x_index.keys().copied().collect();
-    fb.abscissa_list.sort_unstable();
+    fb.abscissa_list = fb.x_index.sorted_keys();
     fb.cost.wall_ns = start.elapsed().as_nanos() as u64;
     fb.cost.count("abscissae_scanned", scanned);
     fb.cost.count("legendre_symbols", scanned);
@@ -686,18 +673,13 @@ impl FactorBaseBuilder<Fp2Curve> for Fp2SubfieldBase<'_> {
 
     fn describe(&self, params: &Params) -> String {
         match params.get("size") {
-            Some(s) => {
-                format!("the {s} smallest abscissae in F_p carrying a point, one column each")
-            }
+            Some(s) => format!("the {s} smallest abscissae in F_p carrying a point, one column each"),
             None => "every abscissa in F_p carrying a point (about p/2), one column each".into(),
         }
     }
 
     fn parameters(&self) -> &[(&str, &str)] {
-        &[(
-            "size",
-            "abscissae in the base, smallest x0 first; default all (about p/2)",
-        )]
+        &[("size", "abscissae in the base, smallest x0 first; default all (about p/2)")]
     }
 
     fn build(
@@ -780,11 +762,7 @@ fn poly_divrem(w: &mut FpWork, a: &Poly, m: &Poly) -> (Poly, Poly) {
     let lead_inv = if m[dm] == 1 { 1 } else { w.inv(m[dm]) };
     let mut q = vec![0u64; r.len() - dm];
     for k in (dm..r.len()).rev() {
-        let c = if lead_inv == 1 {
-            r[k]
-        } else {
-            w.mul(r[k], lead_inv)
-        };
+        let c = if lead_inv == 1 { r[k] } else { w.mul(r[k], lead_inv) };
         q[k - dm] = c;
         if c == 0 {
             continue;
@@ -854,7 +832,7 @@ fn split_roots(w: &mut FpWork, f: &Poly, out: &mut Vec<u64>) {
             let bb = w.mul(b, b);
             let disc = w.sub(bb, w.small(4, c));
             if let Some(s) = w.sqrt(disc) {
-                let half = p.div_ceil(2);
+                let half = (p + 1) / 2;
                 let r1 = w.mul(w.sub(s, b), half);
                 let r2 = w.mul(w.sub(w.neg(s), b), half);
                 out.push(r1);
@@ -1060,9 +1038,7 @@ impl DecompositionOracle<Fp2Curve> for Fp2WeilOracle<'_> {
         _ops: &mut GroupOps,
     ) -> Result<(), String> {
         if fb.x_index.keys().any(|&x| x >= self.instance.p()) {
-            return Err(
-                "fp2-weil needs a factor base of F_p-rational abscissae; use fp2-subfield".into(),
-            );
+            return Err("fp2-weil needs a factor base of F_p-rational abscissae; use fp2-subfield".into());
         }
         Ok(())
     }
@@ -1074,10 +1050,7 @@ impl DecompositionOracle<Fp2Curve> for Fp2WeilOracle<'_> {
             ("fp2_weil_degenerate".into(), self.degenerate),
             ("fp2_weil_roots".into(), self.roots_found),
             ("fp2_weil_candidates".into(), self.candidates),
-            (
-                "fp2_weil_disc_nonresidue".into(),
-                self.discriminant_nonresidues,
-            ),
+            ("fp2_weil_disc_nonresidue".into(), self.discriminant_nonresidues),
             ("fp2_weil_not_in_base".into(), self.pairs_not_in_base),
         ])
     }
@@ -1113,7 +1086,7 @@ impl DecompositionOracle<Fp2Curve> for Fp2WeilOracle<'_> {
                 let x2 = w.mul(w.sub(e1, s), half);
                 self.candidates += 1;
                 counters.lookups += 2;
-                if !fb.x_index.contains_key(&x1) || !fb.x_index.contains_key(&x2) {
+                if !fb.x_index.contains_key(x1) || !fb.x_index.contains_key(x2) {
                     self.pairs_not_in_base += 1;
                     counters.unliftable_systems += 1;
                     continue;
@@ -1262,9 +1235,7 @@ mod tests {
                 .decompose(&ctx, &fb, &mut ops, &mut ctr, r)
                 .unwrap_or_else(|| panic!("P{i} + P{j} not decomposed"));
             assert_eq!(idx.len(), 2);
-            let s = inst
-                .curve
-                .add(&mut ops, fb.points[idx[0]], fb.points[idx[1]]);
+            let s = inst.curve.add(&mut ops, fb.points[idx[0]], fb.points[idx[1]]);
             assert_eq!(s, r);
         }
         assert!(ctr.sqrt_solves > 0);

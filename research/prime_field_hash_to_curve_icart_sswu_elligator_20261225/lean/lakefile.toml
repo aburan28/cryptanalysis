@@ -1,0 +1,6 @@
+name = "hashToCurveIcartSswuElligator"
+version = "0.1.0"
+defaultTargets = ["HashToCurveIcartSswuElligator"]
+
+[[lean_lib]]
+name = "HashToCurveIcartSswuElligator"

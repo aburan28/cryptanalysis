@@ -1,0 +1,533 @@
+{
+  "asymptotic_claimed": false,
+  "bucket_count": 8,
+  "fixtures": [
+    {
+      "character_zero_inputs": [
+        0,
+        9,
+        6
+      ],
+      "families": {
+        "balanced_hash": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 6.173913043478261,
+              "energy": 2487,
+              "normalized_energy": 0.20440535875729432,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 142
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 6.434782608695652,
+              "energy": 2311,
+              "normalized_energy": 0.18994000164379057,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 148
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 6.739130434782608,
+              "energy": 2239,
+              "normalized_energy": 0.1840223555519027,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 155
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 6.636363636363637,
+              "energy": 2086,
+              "normalized_energy": 0.1959053343350864,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 146
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.7272727272727275,
+              "energy": 1986,
+              "normalized_energy": 0.18651389932381668,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 148
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 6.454545454545454,
+              "energy": 2074,
+              "normalized_energy": 0.19477836213373403,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 142
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 6.5,
+              "energy": 2094,
+              "normalized_energy": 0.196656649135988,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 143
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 6.5,
+              "energy": 2010,
+              "normalized_energy": 0.18876784372652142,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 143
+            }
+          ],
+          "median_doubling_ratio": 6.5,
+          "median_normalized_energy": 0.1923591818887623,
+          "nonempty_bucket_count": 8
+        },
+        "hidden_scalar_interval": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 1.9565217391304348,
+              "energy": 8119,
+              "normalized_energy": 0.667296786389414,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 45
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 1.9545454545454546,
+              "energy": 7106,
+              "normalized_energy": 0.6673553719008265,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 43
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 1.9565217391304348,
+              "energy": 8119,
+              "normalized_energy": 0.667296786389414,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 45
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 1.9545454545454546,
+              "energy": 7106,
+              "normalized_energy": 0.6673553719008265,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 43
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 1.9545454545454546,
+              "energy": 7106,
+              "normalized_energy": 0.6673553719008265,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 43
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 1.9565217391304348,
+              "energy": 8119,
+              "normalized_energy": 0.667296786389414,
+              "ordered_pair_count": 529,
+              "size": 23,
+              "sumset_size": 45
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 1.9545454545454546,
+              "energy": 7106,
+              "normalized_energy": 0.6673553719008265,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 43
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 1.9545454545454546,
+              "energy": 7106,
+              "normalized_energy": 0.6673553719008265,
+              "ordered_pair_count": 484,
+              "size": 22,
+              "sumset_size": 43
+            }
+          ],
+          "median_doubling_ratio": 1.9545454545454546,
+          "median_normalized_energy": 0.6673553719008265,
+          "nonempty_bucket_count": 8
+        },
+        "quadratic_character": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 6.5,
+              "energy": 2644,
+              "normalized_energy": 0.19126157407407407,
+              "ordered_pair_count": 576,
+              "size": 24,
+              "sumset_size": 156
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 6.95,
+              "energy": 1420,
+              "normalized_energy": 0.1775,
+              "ordered_pair_count": 400,
+              "size": 20,
+              "sumset_size": 139
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 6.208333333333333,
+              "energy": 2784,
+              "normalized_energy": 0.2013888888888889,
+              "ordered_pair_count": 576,
+              "size": 24,
+              "sumset_size": 149
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 6.0,
+              "energy": 4267,
+              "normalized_energy": 0.2167860590357161,
+              "ordered_pair_count": 729,
+              "size": 27,
+              "sumset_size": 162
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 6.285714285714286,
+              "energy": 522,
+              "normalized_energy": 0.1902332361516035,
+              "ordered_pair_count": 196,
+              "size": 14,
+              "sumset_size": 88
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 5.176470588235294,
+              "energy": 8882,
+              "normalized_energy": 0.22598208833706493,
+              "ordered_pair_count": 1156,
+              "size": 34,
+              "sumset_size": 176
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 6.0588235294117645,
+              "energy": 993,
+              "normalized_energy": 0.2021168328923265,
+              "ordered_pair_count": 289,
+              "size": 17,
+              "sumset_size": 103
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 6.526315789473684,
+              "energy": 1291,
+              "normalized_energy": 0.18821985712202946,
+              "ordered_pair_count": 361,
+              "size": 19,
+              "sumset_size": 124
+            }
+          ],
+          "median_doubling_ratio": 6.247023809523809,
+          "median_normalized_energy": 0.19632523148148148,
+          "nonempty_bucket_count": 8
+        }
+      },
+      "field_prime": 31,
+      "generator": {
+        "u": [
+          22,
+          13,
+          1
+        ],
+        "v": [
+          2,
+          27
+        ]
+      },
+      "jacobian_order": 1253,
+      "subgroup_order": 179
+    },
+    {
+      "character_zero_inputs": [
+        44,
+        58,
+        60
+      ],
+      "families": {
+        "balanced_hash": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5094988,
+              "normalized_energy": 0.12963026663952779,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5087620,
+              "normalized_energy": 0.12944280480358233,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5090328,
+              "normalized_energy": 0.12951170364339507,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5089356,
+              "normalized_energy": 0.12948697333604722,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5087864,
+              "normalized_energy": 0.12944901282312232,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5089700,
+              "normalized_energy": 0.12949572562589048,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 7.997058823529412,
+              "energy": 5102544,
+              "normalized_energy": 0.1298225117036434,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 8.020648967551622,
+              "energy": 5033719,
+              "normalized_energy": 0.1292081396226044,
+              "ordered_pair_count": 114921,
+              "size": 339,
+              "sumset_size": 2719
+            }
+          ],
+          "median_doubling_ratio": 7.997058823529412,
+          "median_normalized_energy": 0.12949134948096885,
+          "nonempty_bucket_count": 8
+        },
+        "hidden_scalar_interval": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 1.9970588235294118,
+              "energy": 26202780,
+              "normalized_energy": 0.6666695501730103,
+              "ordered_pair_count": 115600,
+              "size": 340,
+              "sumset_size": 679
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 1.9970501474926254,
+              "energy": 25972259,
+              "normalized_energy": 0.6666695672099384,
+              "ordered_pair_count": 114921,
+              "size": 339,
+              "sumset_size": 677
+            }
+          ],
+          "median_doubling_ratio": 1.9970588235294118,
+          "median_normalized_energy": 0.6666695501730103,
+          "nonempty_bucket_count": 8
+        },
+        "quadratic_character": {
+          "buckets": [
+            {
+              "bucket": 0,
+              "doubling_ratio": 7.408719346049046,
+              "energy": 6866519,
+              "normalized_energy": 0.13891157433363038,
+              "ordered_pair_count": 134689,
+              "size": 367,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 1,
+              "doubling_ratio": 7.46978021978022,
+              "energy": 6665348,
+              "normalized_energy": 0.1382033842862849,
+              "ordered_pair_count": 132496,
+              "size": 364,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 2,
+              "doubling_ratio": 8.044378698224852,
+              "energy": 4970886,
+              "normalized_energy": 0.12873116586962524,
+              "ordered_pair_count": 114244,
+              "size": 338,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 3,
+              "doubling_ratio": 8.289634146341463,
+              "energy": 4424320,
+              "normalized_energy": 0.1253790571814106,
+              "ordered_pair_count": 107584,
+              "size": 328,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 4,
+              "doubling_ratio": 7.927113702623907,
+              "energy": 5273059,
+              "normalized_energy": 0.13067131768419116,
+              "ordered_pair_count": 117649,
+              "size": 343,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 5,
+              "doubling_ratio": 8.973597359735974,
+              "energy": 3248083,
+              "normalized_energy": 0.11676138368338027,
+              "ordered_pair_count": 91809,
+              "size": 303,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 6,
+              "doubling_ratio": 7.90406976744186,
+              "energy": 5332652,
+              "normalized_energy": 0.13099898043568492,
+              "ordered_pair_count": 118336,
+              "size": 344,
+              "sumset_size": 2719
+            },
+            {
+              "bucket": 7,
+              "doubling_ratio": 8.189759036144578,
+              "energy": 4640908,
+              "normalized_energy": 0.12682028010430457,
+              "ordered_pair_count": 110224,
+              "size": 332,
+              "sumset_size": 2719
+            }
+          ],
+          "median_doubling_ratio": 7.98574620042438,
+          "median_normalized_energy": 0.1297012417769082,
+          "nonempty_bucket_count": 8
+        }
+      },
+      "field_prime": 53,
+      "generator": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          2
+        ]
+      },
+      "jacobian_order": 2719,
+      "subgroup_order": 2719
+    }
+  ],
+  "protocol": "wagner_character_energy_protocol.md",
+  "schema": "prime-field-wagner-character-energy/v1",
+  "source_sha256": {
+    "toy_jacobian.py": "bcda4b8d773c537250df131b46e2b1117c5c1a95d19c425a3685cd2bd2062a9e",
+    "wagner_bucket_energy.json": "f91d2f8f5bc30295e800b43ece554944aea18e7fc05751c357ed4e09d266a5cd",
+    "wagner_bucket_energy.py": "db4a9564ec46fcd89bde62df4c073559b2ffda03fa682a5a8e37cb44fd378a98",
+    "wagner_differential_crossfield.py": "0c4932895acd9cc966a8bc3dab024b7110bf651f346cac5850ea3ba1461d054a",
+    "wagner_partition_control.py": "5ceda2fbcc78636f88a23f9590985ea2fa6ef55939e826ebfaabe531ca074a1c"
+  }
+}

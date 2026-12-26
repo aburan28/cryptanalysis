@@ -348,7 +348,7 @@ pub fn price_cell(n: u32, m: u32, cfg: &OraclePricingConfig) -> Option<OracleCel
     let (inst, frob, description, fb, table) = cell_base(n, m, cfg)?;
     let kc = inst.koblitz.as_ref()?;
     let g = BinaryGroup(&inst.fast);
-    let mut calib = calibrate_binary_instance(&inst);
+    let mut calib = calibrate_binary_instance(&inst, "koblitz");
     calib.ns_per_lookup = table.calibrate_lookup(200_000);
     let basis = fb.subspace_basis.clone()?;
     let s4 = (m == 3).then(|| SubspaceOracle::new(&basis, 1, &inst.gf));

@@ -1,0 +1,196 @@
+schema: crypto.experiment/v1
+id: EXP-PSHG-001
+version: 1
+title: Prime-field E(F_p) same-field higher-genus (g=2,3) covers and Prym embeddings vs Cantor-Mumford index calculus
+status: draft
+owner: antigravity-wave66c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - hyperelliptic-jacobian
+  - cantor-mumford
+  - index-calculus
+  - prym-variety
+  - bielliptic-cover
+  - frey-kani-kuhn
+  - lean4
+links:
+  protocol: research/prime_field_samefield_highergenus_prym_cantor_20261225/PROTOCOL.md
+  results: research/prime_field_samefield_highergenus_prym_cantor_20261225/REPORT.md
+question:
+  summary: >-
+    Test directly whether any same-field (F_p, n=1) higher-genus (g=2,3) or Prym cover
+    pi: C_g -> E transfers a prime-order E(F_p) DLP into Jac(C_g)(F_p) with better-than-sqrt(p)
+    Cantor-Mumford smoothness or runtime, contrasted against a live g=3 Jac(C_3) positive control
+    and a constructive Lean 4 proof of the 2 - 2/g >= 1 > 1/2 dimension-blowup paradox [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does live zero-dep Rust g=3 GTTD 2LP Cantor-Mumford index calculus with sparse Wiedemann LA
+        verify 4,200/4,200 Jacobian axioms and 42/42 DLP solves across 14 prime-order Jac(C_3)(F_p)
+        curves (p in 5..9b, |Jac| in 15..25b) with OLS Cantor-op exponent < 0.50 in |Jac| (matching 4/9)
+        and overtake Jac(C_3) Pollard rho [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 prime-order E(F_p) curves (10..16b) with explicit F_p-rational bielliptic g=3 covers
+        pi_2: C_3 -> E, does pi_2^* verify 4,096/4,096 exact homomorphism parity, yield 0 non-tautological
+        pure relations and exact (|B|/p)^3/6 Prym-randomized smoothness (65,536 trials, |Z|<2.0), and
+        diverge at Omega(p^(4/3)) vs O(p^(1/2)) direct E(F_p) Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 16 prime-order E(F_p) curves (10..16b) with explicit F_p-rational (3,3)-split g=2 Kuhn covers
+        pi_3: C_2 -> E, does pi_3^* verify 4,096/4,096 exact homomorphism parity, exact (|B|/p)^2/2
+        smoothness (65,536 trials, |Z|<2.0), and Omega(p^1) GTTD IC scaling losing strictly to direct
+        E(F_p) Pollard rho across 48/48 verified solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Same-Field Higher-Genus Paradox (2 - 2/g < g/2 iff (g-2)^2 > 0 for g>=3, yet
+        2 - 2/g >= 1 > 1/2 for all g>=2), pullback homomorphism preservation, and n=1 vs n>=2 Weil
+        descent dichotomy be proved in zero-dep core Lean 4 v4.34.1 (>=55 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 4,200/4,200 Jacobian axioms and 42/42 matched IC and Pollard rho solves,
+        with GTTD IC Cantor-op OLS slope in [0.38, 0.47] (< 0.50) in |Jac| vs [0.46, 0.54] for
+        Jac(C_3) Pollard rho, overtaking rho on p >= 179 [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 4,096/4,096 bielliptic pullback homomorphisms, 0 pure non-tautological
+        relations, pooled |Z| < 2.0 against (|B|/p)^3/6 on 65,536 Prym-randomized trials, and
+        g=3 IC slope in [1.20, 1.45] in p losing strictly to direct E(F_p) Pollard rho (slope
+        [0.45, 0.56]) on 16/16 curves [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3 verifies 4,096/4,096 Kuhn deg-3 pullback homomorphisms, pooled |Z| < 2.0 against
+        (|B|/p)^2/2 on 65,536 randomized trials, and g=2 GTTD IC slope in [0.92, 1.12] in p losing
+        strictly to direct E(F_p) Pollard rho across 48/48 verified solves [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/SameFieldHigherGenusPrym.lean compiles cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 55 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-samefield-highergenus-prym-cantor-20261225
+paths:
+  root: research/prime_field_samefield_highergenus_prym_cantor_20261225
+  out: research/prime_field_samefield_highergenus_prym_cantor_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Cantor-Mumford/Prym crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_samefield_highergenus_prym_cantor_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_samefield_highergenus_prym_cantor_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_samefield_highergenus_prym_cantor_20261225/native/target/release/prime_samefield_prym_cantor
+      - --seeds
+      - research/prime_field_samefield_highergenus_prym_cantor_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-samefield-highergenus-prym-cantor/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-samefield-highergenus-prym-cantor/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        4,200/4,200 Jacobian axioms and 42/42 IC + 42/42 rho solves verify, GTTD IC Cantor-op
+        OLS slope in |Jac| is < 0.50, and IC overtakes Jac(C_3) Pollard rho on p >= 179 [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: g=3 GTTD Cantor-Mumford IC genuinely beats Jac(C_3)(F_p)
+        Pollard rho at O(p^(4/3)) < O(p^(3/2)) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        4,096/4,096 bielliptic homomorphisms verify, pure pullbacks yield 0 non-tautological relations,
+        Prym-randomized smoothness matches (|B|/p)^3/6 (|Z| < 2.0 on 65,536 trials), and transferred
+        g=3 IC loses strictly to direct E(F_p) Pollard rho on 16/16 curves [pcc:unverified].
+      verdict: >-
+        Same-field bielliptic g=3 cover obstruction confirmed: dimension blowup destroys the
+        O(p^(1/2)) direct E(F_p) complexity, diverging at Omega(p^(4/3)) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        4,096/4,096 Kuhn deg-3 homomorphisms verify, randomized smoothness matches (|B|/p)^2/2
+        (|Z| < 2.0 on 65,536 trials), and g=2 GTTD IC scales at Omega(p^1) losing strictly to
+        direct E(F_p) Pollard rho across 48/48 verified solves [pcc:unverified].
+      verdict: >-
+        Same-field (3,3)-split g=2 Kuhn cover obstruction confirmed: O(p^1) g=2 IC strictly
+        loses by Omega(p^(1/2)) to direct E(F_p) Pollard rho [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Same-Field Higher-Genus Paradox (2 - 2/g >= 1 > 1/2 for all g >= 2) and prime-field
+        no-subfield obstruction machine-checked in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Jacobian axiom failure or pullback homomorphism discrepancy occurs.
+    - Any DLP solve fails exact [k_rec]D_1==D_2 or [k_rec]G==Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_samefield_highergenus_prym_cantor_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_samefield_highergenus_prym_cantor_20261225/REPORT.md
+    - research/prime_field_samefield_highergenus_prym_cantor_20261225/REPORT.svg
+    - research/prime_field_samefield_highergenus_prym_cantor_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-samefield-highergenus-prym-cantor
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

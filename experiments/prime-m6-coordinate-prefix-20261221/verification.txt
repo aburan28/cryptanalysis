@@ -1,0 +1,7 @@
+r=2621 prefix: D=216, probes=30720, verified=2585, transcript exact
+r=2621 random: D=213, probes=30720, verified=2505, transcript exact
+r=33547 prefix: D=1041, probes=73728, verified=2460, transcript exact
+r=33547 random: D=1102, probes=73728, verified=2511, transcript exact
+r=63647 prefix: D=2431, probes=92160, verified=3651, transcript exact
+r=63647 random: D=2497, probes=92160, verified=3714, transcript exact
+PASS: independent pair sums, target/blind inputs, all lookups and six-point witnesses

@@ -1,0 +1,26 @@
+triple p=4099 count=1140 censored=2 fp_m=9112 fp_s=29614 fp_a=13668 fp_i=2278 ring_m=4556 ring_s=2278 ring_a=13672 ring_i=2278 retained=1140
+sample p=4099 regular=Some(([0, 1, 5, 14, 16, 17], P(3075, 3870), P(3075, 508047))) censored=Some(([0, 1, 3, 5, 13, 16], P(211, 3702)))
+triple p=65519 count=2024 censored=0 fp_m=64768 fp_s=64768 fp_a=24288 fp_i=4048 ring_m=8096 ring_s=4048 ring_a=24288 ring_i=4048 retained=2024
+sample p=65519 regular=Some(([1, 8, 12, 19, 20, 22], P(1428, 26165), P(1428, 577903745))) censored=Some(([0, 2, 10, 12, 15, 16], P(17407, 62140)))
+triple p=131071 count=3276 censored=0 fp_m=117936 fp_s=111384 fp_a=39312 fp_i=6552 ring_m=13104 ring_s=6552 ring_a=39312 ring_i=6552 retained=3276
+sample p=131071 regular=Some(([0, 1, 9, 23, 24, 27], P(50387, 111117), P(50387, 12543999030))) censored=Some(([0, 2, 6, 10, 21, 22], P(126195, 119998)))
+triple p=524287 count=4060 censored=0 fp_m=162400 fp_s=154280 fp_a=48720 fp_i=8120 ring_m=16240 ring_s=8120 ring_a=48720 ring_i=8120 retained=4060
+sample p=524287 regular=Some(([5, 9, 12, 15, 23, 26], P(48706, 241463), P(48706, 115789025413))) censored=Some(([3, 5, 6, 17, 18, 20], P(323023, 143091)))
+        1.84 real         1.83 user         0.00 sys
+            81346560  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                5147  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  29  involuntary context switches
+         23632770068  instructions retired
+          7110600798  cycles elapsed
+            80609736  peak memory footprint

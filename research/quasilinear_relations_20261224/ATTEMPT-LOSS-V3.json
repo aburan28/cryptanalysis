@@ -1,0 +1,35 @@
+{
+  "schema": "quasilinear-relations-lost-attempts/v3",
+  "claim_status": "[pcc:unverified]",
+  "event_utc": "2026-12-25T18:28:20Z",
+  "event": "external worktree re-materialization removed the ignored research/quasilinear_relations_20261224/data tree while writers were active",
+  "admitted_for_analysis": false,
+  "attempts": [
+    {
+      "run": "v3-16-final-20261225T1758Z",
+      "task_id": "bash-md6hs1iy",
+      "observed_completed_rows": 5,
+      "expected_rows": 40,
+      "terminal_error": "FileNotFoundError writing cell log after data directory removal",
+      "raw_directory_recoverable": false
+    },
+    {
+      "run": "v3-20-final-20261225T1758Z",
+      "task_id": "bash-zgtp35ws",
+      "observed_completed_rows": 9,
+      "expected_rows": 40,
+      "terminal_error": "stopped after data directory removal",
+      "raw_directory_recoverable": false
+    },
+    {
+      "run": "v3-24-final-20261225T1758Z",
+      "task_id": "bash-xno9a39r",
+      "observed_completed_rows": 38,
+      "expected_rows": 80,
+      "terminal_error": "FileNotFoundError writing repeat log after data directory removal",
+      "raw_directory_recoverable": false
+    }
+  ],
+  "custody_impact": "Earlier v1/v2 history remains in Git and the established artifact store. Completed/censored early v3 runs had already been uploaded to the final GCS prefix and were verified before this event. The completed 28-bit shard was restored from its remote hash-checked copy.",
+  "successor_design": "fresh per-seed directories for 16/20/24, all cells rerun, immediate per-seed upload under the final GCS prefix"
+}

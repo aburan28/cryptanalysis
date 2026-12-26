@@ -1,0 +1,207 @@
+schema: crypto.experiment/v1
+id: EXP-PCDH-001
+version: 1
+title: Maurer-Wolf E_aux(F_N) CDH-to-DLP reduction, den Boer control, and cold prime-order E(F_p) CDH/DDH wall
+status: draft
+owner: antigravity-wave96b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - maurer-wolf
+  - auxiliary-curve
+  - cdh-to-dlp
+  - den-boer
+  - sqdh-polarization
+  - ddh-wall
+  - tate-pairing
+  - lean4
+links:
+  protocol: research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/PROTOCOL.md
+  results: research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/REPORT.md
+question:
+  summary: >-
+    Verify live Maurer-Wolf E_aux(F_N) auxiliary-curve CDH-to-DLP reduction (including
+    curves with large prime factors in N-1 and N+1) and den Boer F_N* + SQDH<->CDH
+    polarization in zero-dep Rust, and contrast against the cold prime-order E(F_p)
+    CDH/DDH non-computability wall and a >=120-theorem Lean 4 formalization [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does live black-box CDH implicit-exponent Maurer-Wolf over cyclic 29-smooth
+        E_aux(F_N) recover 20/20 prime-order E(F_p) ECDLP keys (12b..20b, large prime
+        factors in N-1 and N+1) with OLS query slope < 0.20 vs ~0.50 Pollard rho and
+        beat rho cleanly at 18b..20b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does live den Boer Pohlig-Hellman in F_N* recover 16/16 smooth-(N-1) keys
+        (12b..20b) with OLS slope < 0.15, and does SQDH<->CDH polarization verify
+        1,600/1,600 (100.0%) triples [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b, 28,000 tuples), do cold
+        coordinate-space CDH predictors (0/28 curves), cold DDH distinguishers (0/28
+        vs 16/16 k=2 Tate pairing 100.0% break), and short affine combinations (|c_i|<=8)
+        all confirm the generic-group CDH/DDH non-computability wall [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does lean/MaurerWolfCdhDlpAuxiliaryCurveWall.lean prove >= 120 public
+        constructive theorems (0 sorry, [propext, Quot.sound] only, < 15 s build)
+        certifying SQDH<->CDH polarization, the implicit-exponent ring homomorphism,
+        E_aux(F_N) commutation, affine non-representability of a*b, and secp256k1
+        2^256 generic security [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Maurer-Wolf E_aux(F_N) recovers 20/20 exact keys (12b..20b, lpf(N-1)>sqrt(N)
+        and lpf(N+1)>sqrt(N)) with OLS query slope < 0.20 vs [0.44, 0.56] matched
+        W=16 Pollard rho, beating rho at 18b..20b [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        Den Boer F_N* recovers 16/16 smooth-(N-1) keys (12b..20b) with OLS query
+        slope < 0.15, and SQDH<->CDH polarization verifies 1,600/1,600 triples
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Cold coordinate CDH predictors achieve 0/28 curve breaks (AUC in [0.485, 0.515],
+        MI_bc < 0.003 bits) and cold Maurer-Wolf probe solves 0/28 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Supersingular k=2 distortion Tate pairing breaks 16/16 curves (1,600/1,600,
+        AUC=1.0000, MI_bc>=0.98 bits) while cold DDH distinguishers break 0/28 curves
+        (AUC in [0.485, 0.515], MI_bc < 0.003 bits) [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Short affine combinations |c_i|<=8 across 28,000 cold triples match random
+        4913/N expectation (|Z|<3.0) and cold W=16 Pollard rho verifies 112/112 solves
+        at O(sqrt(N)) with < 2 KiB RAM [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/MaurerWolfCdhDlpAuxiliaryCurveWall.lean compiles under lean4:v4.34.1 in
+        < 15 s with >= 120 public constructive theorems, 0 sorry, and [propext,
+        Quot.sound] axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-maurer-wolf-cdh-dlp-aux-curve-20261225
+paths:
+  root: research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225
+  out: research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Maurer-Wolf/CDH/DDH crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>=120 theorems)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/native/target/release/prime_mw_cdh_dlp
+      - --seeds
+      - research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/SEEDS.json
+      - --out
+      - research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        20/20 Maurer-Wolf E_aux(F_N) solves verify [k_rec]G==Q with OLS slope < 0.20
+        beating matched rho at 18b..20b, 16/16 den Boer solves verify with OLS slope
+        < 0.15, and 1,600/1,600 SQDH<->CDH polarization checks pass [pcc:unverified].
+      verdict: >-
+        Positive oracle reductions confirmed: CDH collapses prime-order E(F_p) ECDLP
+        to O(poly(log N)) even when N-1 and N+1 have large prime factors [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        Cold coordinate CDH (0/28 curves, 0/28 cold Maurer-Wolf solves), cold DDH
+        (0/28 curves vs 16/16 k=2 Tate pairing 1,600/1,600 break), and short affine
+        non-representability (|c_i|<=8 matching 4913/N null) all hold alongside
+        112/112 O(sqrt(N)) Pollard rho solves [pcc:unverified].
+      verdict: >-
+        Cold prime-order E(F_p) CDH/DDH non-computability wall confirmed: without an
+        external CDH oracle or low-embedding-degree pairing, Maurer-Wolf collapses to
+        0/28 solves and generic O(sqrt(N)) Pollard rho remains unchallenged [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 120 public constructive
+        theorems, 0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      verdict: >-
+        Polarization, implicit-exponent ring homomorphism, E_aux(F_N) commutation,
+        affine non-representability of a*b, and secp256k1 2^256 generic security
+        certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 Maurer-Wolf solve or Panel 2 den Boer solve fails [k_rec]G==Q.
+    - Any SQDH<->CDH polarization triple (<1,600/1,600) or k=2 pairing tuple (<1,600/1,600) fails.
+    - Any cold W=16 Pollard rho solve fails [k_rec]G==Q (<112/112).
+    - Any sorry, custom axiom, native_decide, or <120 public theorems in Lean 4.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/REPORT.md
+    - research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/REPORT.svg
+    - research/prime_field_maurer_wolf_cdh_dlp_aux_curve_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-maurer-wolf-cdh-dlp-aux-curve
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

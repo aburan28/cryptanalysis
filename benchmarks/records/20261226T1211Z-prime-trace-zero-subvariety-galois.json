@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-trace-zero-subvariety-galois-20261225",
+  "closed_utc": "2026-12-26T12:14:30+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_trace_zero_subvariety_galois_20261225/native/target/release/prime_trace_zero",
+        "--seeds",
+        "research/prime_field_trace_zero_subvariety_galois_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-trace-zero-subvariety-galois/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T12:11:34+00:00",
+      "wall_s": 0.423
+    }
+  ],
+  "commit": "c551d9af0d49f9d9a502cc783c47b4612105a966",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T12:11:34+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-trace-zero-subvariety-galois"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1211Z-prime-trace-zero-subvariety-galois",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 96,
+      "name": "panel1_t3_frob_rho_speedup",
+      "note": "T_3(E) <-1, pi> 6-fold Frobenius-quotient Pollard rho pooled speedup vs bare T_3 rho (96/96 verified; theory sqrt(6)=2.45x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.3901
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 20,
+      "name": "panel1_efp3_ic_ols_slope",
+      "note": "Live O(p^{4/3}) T_3 subspace IC + Wiedemann EC-ops OLS slope in log2 |E(F_{p^3})| vs bare rho 0.4877 (20/20 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.3186
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel2_t5_annihilation_verified",
+      "note": "Quintic T_5(E) 5-term Frobenius annihilation checks across 8 curves (400/400)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 400.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel3_cold_phi_t3_annihilated",
+      "note": "Cold prime-order E(F_p) targets (28 curves 12..18b) annihilated to O by phi_{T_3}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 28000.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "panel3_masked_mi_bc_bits",
+      "note": "Miller-Madow bias-corrected MI in bits across 28,000 masked Q'=Q+R targets (AUC=0.5021/0.4945)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000239
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "panel4_cold_rho_ols_slope",
+      "note": "Cold E(F_p) W=16 negation-map Pollard rho OLS slope (112/112 verified) vs 0/28 T_3 proj and 28/28 base-change IC losses",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5226
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust clean-tree probe wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.423
+    }
+  ],
+  "problem": "ecdlp:prime-trace-zero-subvariety-galois",
+  "raw": [
+    {
+      "bytes": 20463,
+      "path": "benchmarks/20261225-prime-trace-zero-subvariety-galois/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/81/81492b6330528e3b0c13697d2962178852ca2040ffbc6bed80745751fa07a2a8",
+      "sha256": "81492b6330528e3b0c13697d2962178852ca2040ffbc6bed80745751fa07a2a8",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_trace_zero_subvariety_galois_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_trace_zero_subvariety_galois_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-trace-zero-subvariety-galois",
+  "status": "measured",
+  "summary": "Wave 91B Frey-Lange trace-zero T_n(E) & Galois descent obstruction audit: 16/16 T_3 + 8/8 T_5 positive controls (T_3 Frob-rho 2.39x, E(Fp3) IC OLS 0.3186 vs 0.4877) vs 28/28 cold prime-order E(F_p) curves (28,000/28,000 phi_{T_3} annihilated, gcd=1, AUC=0.5021, MI_bc=0.000239b, 112/112 cold rho beats 0/28 T_3 proj & 28/28 base-change IC losses) + 143 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

@@ -1,0 +1,6 @@
+name = "plane_quartic_diem_cover"
+version = "0.1.0"
+defaultTargets = ["PlaneQuarticDiemCover"]
+
+[[lean_lib]]
+name = "PlaneQuarticDiemCover"

@@ -1,0 +1,224 @@
+schema: crypto.experiment/v1
+id: EXP-PPBC-001
+version: 1
+title: Prime-field pairing curves (k=2..6, BN & BLS12 k=12), Miller-loop MOV transfer, exact exTNFS vs Pollard rho cliff, and generic E(F_p) immunity
+status: draft
+owner: antigravity-wave74a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - miller-pairing
+  - mov-reduction
+  - barreto-naehrig
+  - bls12
+  - extnfs-cliff
+  - embedding-degree
+  - lean4
+links:
+  protocol: research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/PROTOCOL.md
+  results: research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/REPORT.md
+question:
+  summary: >-
+    Explicit pairing-friendly prime-field elliptic curves (k = 2 supersingular,
+    k = 3, 4, 6 MNT curves, and k = 12 Barreto-Naehrig BN and BLS12 curves)
+    admit an explicit polynomial-time Miller-loop reduced Tate pairing
+    e_r: E(F_p)[r] x E(F_{p^k})[r] -> mu_r \subset F_{p^k}^*, transferring
+    prime-field ECDLP into F_{p^k}^* where L_{p^k}[1/3] (exTNFS / SexTNFS)
+    beats O(sqrt(r)) Pollard rho whenever k lies below the exact critical
+    embedding-degree cliff k_crit(log_2 p). Verify live zero-dep Miller-loop
+    pairings and MOV DLP transfers across k in {2, 3, 4, 6}, certify exact
+    BN(u) and BLS12(u) k = 12 algebraic families across 20..60b, pinpoint
+    k_crit(log_2 p), and prove empirically and formally why cold generic
+    prime-order E(F_p) curves (k = ord_N(p) = Theta(N)) sit astronomically
+    beyond k_crit [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do zero-dep tower fields (F_{p^2}, F_{p^3}, F_{p^4}, F_{p^6}) and live
+        Miller-loop Tate pairings across 16 curves (k in {2, 3, 4, 6}, 10..20b)
+        verify 100.0% exact bilinearity (3,200/3,200 pairs), 100.0%
+        non-degeneracy, and 100.0% (64/64) live MOV DLP recovery [k_rec]G == Q
+        including live Z[i] Gaussian-integer F_{p^2}^* index calculus for k = 2
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do concrete prime-field BN(u) (12 curves) and BLS12(u) (12 curves)
+        across 20..60b verify 100.0% exact k == 12 (r | Phi_{12}(p) and
+        r \nmid (p^d - 1) for all proper divisors d in {1, 2, 3, 4, 6}), and
+        what is the exact Kim-Barbulescu exTNFS / SexTNFS vs Pollard rho cliff
+        k_crit(log_2 p) across log_2 p in {64, 128, 192, 256, 384, 512}
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 256 random cold prime-order E(F_p) curves (14..24b), do 0/256
+        (0.0%) hit k <= 12 (and 0 at >= 18b hit k <= 24) with median
+        k / (N - 1) ~ 0.500 and OLS log_2(k) slope ~ 1.00, while 64/64 cold
+        W = 16 Pollard rho solves verify [k_rec]G == Q at alpha_rho ~ 0.50 in
+        O(1) RAM [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the exact BN(u) and BLS12(u) k = 12 divisibility and CM D = -3
+        identities, supersingular k = 2 and MNT k = 3, 4, 6 cyclotomic
+        identities, MOV bilinearity DLP transfer equivalence, and cyclotomic
+        coprime non-transfer lower bound be formalized in zero-dep core Lean 4
+        v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        16/16 curves verify exact ord_r(p) == k and non-degenerate Tate pairing,
+        3,200/3,200 (100.0%) (a, b) pairs verify exact bilinearity, and 64/64
+        (100.0%) live MOV DLP transfers recover [k_rec]P == Q_tgt (including
+        16/16 live Z[i] index-calculus solves for k = 2) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        24/24 (100.0%) concrete BN(u) and BLS12(u) curves across 20..60b verify
+        exact k == 12 (0/120 proper-divisor hits); exact exTNFS crosses 128b
+        Pollard rho at k_crit(256) in [12.0, 13.0] (~12.45) and SexTNFS at
+        [16.5, 18.0] (~17.20), collapsing k <= 6 and pushing BN254 below 128b
+        while BLS12-381 and k >= 24 restore Pollard-rho dominance
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        0/256 (0.0%) cold prime-order E(F_p) curves hit k <= 12 (and 0/192 at
+        >= 18b hit k <= 24), median k / (N - 1) in [0.25, 0.75] (~0.50), OLS
+        log_2(k) slope in [0.90, 1.10] (~1.00), and 64/64 cold W = 16 Pollard
+        rho solves verify [k_rec]G == Q with alpha_rho in [0.43, 0.57]
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Zero-dep core Lean 4 formalization compiles cleanly under v4.34.1 in
+        < 15 s with >= 65 constructive theorems, 0 sorry, and standard axioms
+        only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-pairing-bn-bls12-extnfs-cliff-20261225
+paths:
+  root: research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225
+  out: research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/native/target/release/prime_pairing_bn_bls12_extnfs_cliff
+      - --seeds
+      - research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/SEEDS.json
+      - --out
+      - research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        16/16 curves certify exact k and non-degenerate Tate pairing,
+        3,200/3,200 (100.0%) pairs verify exact bilinearity, and 64/64 (100.0%)
+        live MOV DLP transfers recover [k_rec]P == Q_tgt (including 16/16 live
+        Z[i] index-calculus solves for k = 2) [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: live Miller-loop Tate pairings and MOV DLP
+        transfer operate at 100.0% algebraic accuracy across k in {2, 3, 4, 6}
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        24/24 concrete BN(u) and BLS12(u) curves (20..60b) certify exact
+        k == 12 (0/120 proper-divisor hits) and exact cliff evaluation places
+        k_crit(256) in [12.0, 13.0] for exTNFS and [16.5, 18.0] for SexTNFS
+        [pcc:unverified].
+      verdict: >-
+        Exact k = 12 algebraic family verification and Kim-Barbulescu exTNFS vs
+        Pollard rho critical cliff established [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        0/256 cold prime-order E(F_p) curves hit k <= 12 (0/192 at >= 18b hit
+        k <= 24), median k / (N - 1) in [0.25, 0.75], OLS log_2(k) slope in
+        [0.90, 1.10], and 64/64 cold W = 16 Pollard rho solves verify
+        [k_rec]G == Q with alpha_rho in [0.43, 0.57] [pcc:unverified].
+      verdict: >-
+        Generic prime-order E(F_p) sits astronomically beyond k_crit
+        (k = Theta(N)), confirming 100.0% immunity to MOV/Frey-Ruck/exTNFS and
+        locking cold ECDLP at O(sqrt(N)) Pollard rho [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal BN/BLS12 k = 12, MNT/supersingular k = 2..6, MOV transfer, and
+        embedding-degree non-transfer obstructions certified [pcc:unverified].
+  invalidation:
+    - Any Miller-loop bilinearity check fails or produces a degenerate pairing.
+    - Any MOV DLP transfer or Pollard rho recovery fails exact curve verification.
+    - Any BN(u) or BLS12(u) curve fails exact k == 12 verification.
+    - Any cold prime-order E(F_p) fails prime-order verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/REPORT.md
+    - research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/REPORT.svg
+    - research/prime_field_pairing_bn_bls12_extnfs_cliff_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-pairing-bn-bls12-extnfs-cliff
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

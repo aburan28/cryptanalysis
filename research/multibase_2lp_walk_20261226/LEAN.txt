@@ -1,0 +1,6 @@
+Command: cd /home/adamburan/work/wt-grafted-2lp-relations-20261226/suite/research/s4_symbolic_20261213 && lake env lean /home/adamburan/work/wt-multibase-2lp-walk-20261226/research/multibase_2lp_walk_20261226/MultiBaseWalk.lean
+Toolchain: Lean 4.35.0-rc4; pinned mathlib revision 021c46bdd042f67b538b9f9871d556a93713a9a9.
+Dependency cache: the same pinned Mathlib.Tactic.Abel build completed successfully in 629 jobs in grafted_2lp_relations_20261226; no dependency revision changed.
+'multibase_hit_coefficients' depends on axioms: [propext]
+No sorry, admit, custom axioms, or native-evaluation bypasses are present.
+`lean4checker` is not installed on this host.

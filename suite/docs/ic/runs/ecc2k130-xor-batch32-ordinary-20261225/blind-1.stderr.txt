@@ -1,0 +1,21 @@
+id=blind-1 setup_s=3.628746 vars=228178 clauses=647955 xors=12599
+id=blind-1 lowered_xors=4287 added_clauses=18846 conversion_s=0.094343
+sat_telemetry elapsed_s=0.004 phase=cnf phase_s=0.000 progress=0/20 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
+sat_telemetry elapsed_s=1.004 phase=xor-pivot phase_s=0.155 progress=2565789/158734801 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=15536 xor_row_scans=0 cnf_ns=5989 xor_ns=0
+sat_telemetry elapsed_s=2.004 phase=xor-pivot phase_s=1.155 progress=25596761/158734801 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=82230 xor_row_scans=0 cnf_ns=5989 xor_ns=0
+sat_telemetry elapsed_s=3.004 phase=xor-pivot phase_s=2.155 progress=69491677/158734801 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=140612 xor_row_scans=0 cnf_ns=5989 xor_ns=0
+sat_telemetry elapsed_s=4.005 phase=xor-pivot phase_s=3.157 progress=95055048/158734801 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=214773 xor_row_scans=0 cnf_ns=5989 xor_ns=0
+sat_telemetry elapsed_s=5.005 phase=xor-pivot phase_s=4.157 progress=130025776/158734801 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=271943 xor_row_scans=0 cnf_ns=5989 xor_ns=0
+lazy_three_leaf activation=1 roots=4 guard=16 clauses=516
+sat_telemetry elapsed_s=6.007 phase=xor-pivot phase_s=0.441 progress=1452981/158734801 decisions=32 conflicts=0 clause_visits=7184 xor_passes=2 xor_row_ops=336681 xor_row_scans=12599 cnf_ns=1210050 xor_ns=5553844696
+sat_telemetry elapsed_s=7.007 phase=xor-pivot phase_s=1.441 progress=53108881/158734801 decisions=32 conflicts=0 clause_visits=7184 xor_passes=2 xor_row_ops=442636 xor_row_scans=12599 cnf_ns=1210050 xor_ns=5553844696
+sat_telemetry elapsed_s=8.008 phase=xor-pivot phase_s=2.442 progress=104961958/158734801 decisions=32 conflicts=0 clause_visits=7184 xor_passes=2 xor_row_ops=556859 xor_row_scans=12599 cnf_ns=1210050 xor_ns=5553844696
+sat_telemetry elapsed_s=9.008 phase=xor-scan phase_s=0.012 progress=10240/12599 decisions=96 conflicts=0 clause_visits=163161 xor_passes=8 xor_row_ops=570015 xor_row_scans=68742 cnf_ns=36914982 xor_ns=8915013781
+sat_telemetry elapsed_s=10.009 phase=xor-scan phase_s=0.016 progress=10496/12599 decisions=320 conflicts=0 clause_visits=178841 xor_passes=21 xor_row_ops=581394 xor_row_scans=160802 cnf_ns=40979443 xor_ns=9834393333
+sat_telemetry elapsed_s=11.010 phase=xor-pivot phase_s=0.016 progress=4608/12599 decisions=320 conflicts=0 clause_visits=186761 xor_passes=37 xor_row_ops=585271 xor_row_scans=265843 cnf_ns=44059484 xor_ns=10938481977
+sat_telemetry elapsed_s=12.010 phase=xor-pivot phase_s=0.044 progress=135077975/158734801 decisions=320 conflicts=0 clause_visits=193691 xor_passes=51 xor_row_ops=589843 xor_row_scans=361778 cnf_ns=46724484 xor_ns=11907257207
+sat_telemetry elapsed_s=13.010 phase=xor-pivot phase_s=0.025 progress=7680/12599 decisions=768 conflicts=15 clause_visits=254332 xor_passes=67 xor_row_ops=597008 xor_row_scans=382310 cnf_ns=107877483 xor_ns=12837084919
+sat_telemetry elapsed_s=14.011 phase=xor-pivot phase_s=0.032 progress=7680/12599 decisions=1536 conflicts=39 clause_visits=333292 xor_passes=91 xor_row_ops=597008 xor_row_scans=382310 cnf_ns=132077008 xor_ns=13779687573
+sat_telemetry elapsed_s=15.013 phase=xor-pivot phase_s=0.027 progress=6656/12599 decisions=2432 conflicts=67 clause_visits=425412 xor_passes=119 xor_row_ops=597008 xor_row_scans=382310 cnf_ns=154669639 xor_ns=14731388027
+sat_telemetry elapsed_s=16.015 phase=xor-pivot phase_s=0.036 progress=8704/12599 decisions=3328 conflicts=95 clause_visits=517532 xor_passes=147 xor_row_ops=597008 xor_row_scans=382310 cnf_ns=177004124 xor_ns=15671731955
+id=blind-1 solver_stats=SolverStats { decisions: 3456, conflicts: 100, restarts: 0, propagations: 458108, xor_passes: 151, xor_propagations: 5756, xor_conflicts: 98, xor_repivots: 820004, learnt_clauses: 99, xor_row_ops: 597008, xor_row_scans: 382310, xor_reason_lits: 581630, clause_visits: 530692, clause_lit_visits: 219672, analyze_lit_visits: 65806, learnt_lits_raw: 65776, learnt_lits_kept: 65776, ns_propagate_clauses: 181749971, ns_propagate_xors: 15868514132, ns_analyze: 101289762, ns_minimize: 96128587, ns_reduce_db: 0, conflict_level_sum: 37725, max_level: 378 }

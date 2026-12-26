@@ -1,0 +1,211 @@
+schema: crypto.experiment/v1
+id: EXP-PMWC-001
+version: 1
+title: Maurer-Wolf CDH => DLP via smooth E_aux(F_N), bilinear k=2 DDH controls, and coordinate-only CDH obstruction on cold prime-order E(F_p)
+status: draft
+owner: antigravity-wave78c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - maurer-wolf
+  - cdh-dlp-equivalence
+  - auxiliary-curve
+  - bilinear-ddh-control
+  - shoup-ggm
+  - lean4
+links:
+  protocol: research/prime_field_maurer_wolf_cdh_aux_curve_20261225/PROTOCOL.md
+  results: research/prime_field_maurer_wolf_cdh_aux_curve_20261225/REPORT.md
+question:
+  summary: >-
+    Audit Maurer-Wolf CDH => DLP equivalence via exact implicit-representation arithmetic
+    on smooth-order auxiliary curves E_aux(F_N) inside the exponent of prime-order E(F_p),
+    contrasted against k=2 supersingular bilinear DDH controls, cold E(F_p) DDH/CDH
+    coordinate non-approximability, and live end-to-end solver comparisons [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact implicit-representation Maurer-Wolf arithmetic on cyclic smooth-order
+        auxiliary curves E_aux(F_N) (Euler embedding + Tonelli-Shanks sqrt + implicit
+        Weierstrass arithmetic + Pohlig-Hellman) recover 100% of secrets across 24+ cold
+        curves (12..22b + 24..26b) with sub-sqrt(N) scaling alpha_maurer < 0.25 << 0.50
+        and large speedup over W=16 <-1>-rho [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does a live k=2 supersingular Miller-loop Tate pairing decide DDH with 100.0%
+        accuracy (AUC=1.000000) in O(log N) ops across 12..18b, while 6 coordinate-only
+        DDH discriminators on 24 cold prime-order E(F_p) curves (19,200 balanced tuples)
+        stay indistinguishable from random (AUC in [0.49, 0.51], MI_bc ~ 0, max |Z| < 2.5)
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do degree-<=3 bivariate polynomials R(x_A, x_B) fail to approximate x([ab]G) or
+        LSB(x([ab]G)) on 24 cold prime-order curves (12..18b, 12,000 holdout pairs) while
+        succeeding 100% on additive (F_p, +), and does emulating CDH via live W=16 <-1>-rho
+        in Maurer-Wolf degrade strictly worse than direct <-1>-rho across 12..20b
+        (alpha_emul > 0.55) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can implicit field/curve homomorphism laws (Fermat inversion, Euler test,
+        Tonelli-Shanks invariant, Weierstrass chord/tangent), smooth-order Pohlig-Hellman
+        complexity, CDH <=> DLP equivalence, bilinear DDH soundness/completeness, and the
+        Shoup GGM quadratic-polynomial Omega(sqrt(N)) CDH lower bound be proved
+        constructively in zero-dep core Lean 4 v4.34.1 with >= 80 theorems and 0 sorry
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 100% (160/160 across 32 curves 12..26b; 120/120 on 24 core curves
+        12..22b) exact [k_rec]G == Q recovery with alpha_maurer_cdh < 0.25 << 0.50 vs
+        W=16 <-1>-rho alpha_rho in [0.45, 0.56], beating rho in E_aux ops by >= 10x..50x
+        at 20..22b and in raw CDH calls by >= 8x..20x at 24..26b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 confirms 100.0% (2,400/2,400, AUC=1.000000) bilinear DDH distinction on 12
+        supersingular k=2 curves (12..18b) vs cold E(F_p) indistinguishability across 24
+        curves (19,200 tuples, 6 discriminators: AUC in [0.49, 0.51], MI_bc <= 0.0005,
+        max |Z| < 2.5) [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A confirms 100.0% (12,000/12,000) exact degree-<=3 polynomial CDH recovery on
+        additive (F_p,+) vs ~1/p exact match and ~50.0% LSB (AUC in [0.49, 0.51], |Z|<2.5)
+        on 24 cold E(F_p) curves; Panel 3B verifies 300/300 live solves (12..20b) with
+        maurer_wolf_with_rho_emulated_cdh scaling at alpha_emul > 0.55 and losing on 100/100
+        targets to direct rho_neg_w16 by > 100x [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/MaurerWolfCdhAuxCurve.lean builds cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 80 constructive theorems, 0 sorry, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-maurer-wolf-cdh-aux-curve-20261225
+paths:
+  root: research/prime_field_maurer_wolf_cdh_aux_curve_20261225
+  out: research/prime_field_maurer_wolf_cdh_aux_curve_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Maurer-Wolf CDH/aux-curve audit crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_maurer_wolf_cdh_aux_curve_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_maurer_wolf_cdh_aux_curve_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_maurer_wolf_cdh_aux_curve_20261225/native/target/release/prime_maurer_wolf_audit
+      - --seeds
+      - research/prime_field_maurer_wolf_cdh_aux_curve_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-maurer-wolf-cdh-aux-curve/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-maurer-wolf-cdh-aux-curve/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1 verifies 160/160 (120/120 core 12..22b) exact Maurer-Wolf [k_rec]G==Q
+        recoveries with alpha_maurer_cdh < 0.25 << 0.50 vs W=16 <-1>-rho alpha_rho in
+        [0.45, 0.56] and >5x speedup in E_aux ops at 20..22b and raw CDH calls at 24..26b
+        [pcc:unverified].
+      verdict: >-
+        Live Positive Control A confirmed: smooth-order E_aux(F_N) implicit arithmetic
+        converts a CDH oracle into a sub-sqrt(N) DLP solver [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2A achieves 2,400/2,400 (AUC=1.000000) bilinear DDH accuracy on k=2
+        supersingular curves while Panel 2B (24 cold curves, 19,200 tuples, 6
+        discriminators) yields AUC in [0.49, 0.51], MI_bc <= 0.0005, and max |Z| < 2.5
+        [pcc:unverified].
+      verdict: >-
+        Live Positive Control B vs Cold DDH Audit confirmed: bilinear pairings break DDH
+        completely while cold prime-order E(F_p) coordinates leak zero DDH signal
+        [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Panel 3A confirms 12,000/12,000 exact additive CDH polynomial recovery vs <=10
+        exact cold holdout matches and LSB AUC in [0.49, 0.51] (|Z| < 2.5), and Panel 3B
+        verifies 300/300 live solves with emulated-CDH Maurer-Wolf scaling at alpha > 0.55
+        and losing on 100/100 targets to direct <-1>-rho [pcc:unverified].
+      verdict: >-
+        Coordinate-only CDH obstruction and CDH <=> DLP equivalence barrier confirmed on
+        cold prime-order E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Constructive Maurer-Wolf implicit algebra, CDH <=> DLP equivalence, bilinear DDH,
+        and Shoup GGM quadratic-polynomial CDH lower bound certified in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any Maurer-Wolf, Pollard rho, or emulated-CDH solve fails [k_rec]G == Q.
+    - Any k=2 Tate pairing bilinearity or DDH check fails.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_maurer_wolf_cdh_aux_curve_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_maurer_wolf_cdh_aux_curve_20261225/REPORT.md
+    - research/prime_field_maurer_wolf_cdh_aux_curve_20261225/REPORT.svg
+    - research/prime_field_maurer_wolf_cdh_aux_curve_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-maurer-wolf-cdh-aux-curve
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

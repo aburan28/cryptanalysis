@@ -1,0 +1,77 @@
+# Protocol: Gaudry–Hess–Smart (`GHS`) Cover Genus Lower Bounds, Ambient vs Subgroup Gaudry–Thériault Exponent `2 - 2/g`, and Prime-Field `n = 1` Impossibility Collapse (`PRIME-ELLIPTIC-WEIL-DESCENT-GHS-GENUS-BOUND-20261225`)
+
+- **Study ID:** `PRIME-ELLIPTIC-WEIL-DESCENT-GHS-GENUS-BOUND-20261225`
+- **Expspec ID:** `EXP-PGHS-001`
+- **Wave:** Wave 82D
+- **Branch:** `research/prime-weil-descent-ghs-genus-bound-20261225`
+- **Base Commit:** `0f676a3436`
+- **Status:** Pre-registered before implementation or measurement.
+- **Seed Manifest:** `SEEDS.json` (immutable after Commit 1; PRNG `splitmix64-v1`).
+- **Evidence Hygiene:** Every empirical count, ratio, exponent, or finding in prose is tagged `[pcc:unverified]`. Zero `PCC-*` claims are minted.
+- **Implementation Policy:** Zero-dependency `#![forbid(unsafe_code)]` Rust crate (`native/`) and zero-dependency core Lean 4 (`lean/`, `leanprover/lean4:v4.34.1`, `>= 105` public theorems, `0 sorry`), public synthetic curves and covers only.
+
+## 1. Core Scientific Questions
+
+Why does Gaudry–Hess–Smart (`GHS`) Weil descent combined with Gaudry–Thériault index calculus achieve genuine sub-rho complexity ($< O(q^{n/2})$) on composite-extension elliptic curves $E(\mathbb{F}_{q^n})$ (whenever $2 - 2/g < n/2$, satisfiable iff $n \ge 3$ with small cover genus $g$), AND why does Gaudry–Thériault index calculus beat ambient $\mathrm{Jac}(C_g)(\mathbb{F}_q)$ Pollard $\rho$ ($q^{2 - 2/g} < q^{g/2}$ iff $g \ge 3$), YET **strictly fail** for ANY prime-field elliptic curve $E(\mathbb{F}_p)$ ($n = 1$) embedded via a degree-$2$ bielliptic / Kummer cover $C \to E$ into $\mathrm{Jac}(C)(\mathbb{F}_p)$ of ANY genus $g \ge 2$ ($2 - 2/g \ge 1 > 1/2 = n/2$)?
+
+We organize the investigation into five pre-registered experimental and formal panels:
+
+- **Q1 (Panel 1 — Positive Control A: Exact `GHS` Genus Law & Riemann–Hurwitz):** Do exact $\mathbb{F}_2[x]$ Frobenius-orbit minimal-polynomial degrees $m(\alpha) = \dim_{\mathbb{F}_2}(\mathrm{span}\{\sigma^i(\alpha)\})$ across composite degrees $n \in \{12, 15, 16, 20, 24, 30, 32\}$ versus prime degrees $n \in \{11, 13, 17, 19, 23, 29, 31, 61, 89, 127, 163\}$ (and $n = 1$) reproduce the Menezes–Qu / Jacobson–Menezes–Stein dichotomy (tractable $g$ for composite $n$ via small subfield degree $d \mid n$ vs exponential $g \ge 2^{\mathrm{ord}_n(2) - 1} - 1$ for prime $n$, including exact Mersenne-exponent behavior at $n \in \{31, 127\}$ and trivial $\mathrm{Res}_{\mathbb{F}_p/\mathbb{F}_p}(E) = E, g = 1$ at $n = 1$), alongside `100%` exact Riemann–Hurwitz genus and Hasse–Weil verification across `120` explicit covers ($g \in \{1, \dots, 6\}$) `[pcc:unverified]`?
+- **Q2 (Panel 2 — Positive Control B: Live Cantor–Mumford `Jac(C_2)` / `Jac(C_3)` Sub-Rho Controls):** Does our zero-dependency exact Cantor–Mumford Jacobian engine pass `100%` of `1,200+` group-law checks and achieve live sub-rho (`OLS < 0.45 < 0.50`, `100%` verified `[k_rec]D_G == D_Q`) on BOTH:
+  - **B1 (Ambient `Jac(C_3)(F_q)`):** Full prime-order genus-`3` Jacobians (`q in {11, 13, 17, 19, 23, 29, 31, 37, 41, 47, 53}`, `#J` `10b..17b`) running live Gaudry–Thériault `1LP` + exact sparse Wiedemann index calculus ($O(q^{4/3}) = O(N^{4/9})$) versus matched ambient `Jac(C_3)` Pollard $\rho$ ($O(q^{3/2}) = O(N^{1/2})$), AND
+  - **B2 (Composite `E_1(F_{q^3}) -> Jac(C_3)(F_q)` Algebraic Weil Descent):** Explicit $A_4 / V_4$ Hilbert-90 Galois-twisted cubic-extension Weil descent $\Phi: E_1(\mathbb{F}_{q^3}) \to \mathrm{Jac}(C_3)(\mathbb{F}_q)$ on genuine non-subfield curves ($j(E_1) \in \mathbb{F}_{q^3} \setminus \mathbb{F}_q$, `#E_1(F_{q^3}) == #Jac(C_3)(F_q)`, `q in {13, 17, 29, 37, 41, 53, 61, 73, 89}`), beating matched `E_1(F_{q^3})` Pollard $\rho$ live with `100%` verified `[k_rec]G == Q` and sub-rho scaling (`OLS < 0.45 < 0.50`) `[pcc:unverified]`?
+- **Q3 (Panel 3 — Core Prime-Field `E_1(F_p)` Bielliptic Pullback & Two-Horned `n = 1` Inversion):** Across `28` cold prime-order prime-field curves $E_1(\mathbb{F}_p): Y^2 = X^3 + A X + B$ (`12b..18b`, `4` curves per bit-length) embedded via the exact degree-`2` bielliptic double cover $C_2: y^2 = x^6 + A x^2 + B$, $\pi(x, y) = (x^2, y)$ into $\mathrm{Jac}(C_2)(\mathbb{F}_p)$:
+  1. Does $\pi^*(X_P, Y_P) = (x^2 - X_P, Y_P)$ verify `100%` exact homomorphism $\pi^*(P + Q) = \pi^*(P) + \pi^*(Q)$ (`>= 2,800` random additions, `0` failures)?
+  2. Does pure-subgroup splitting on $\pi^*(E_1(\mathbb{F}_p))$ collapse to symmetric pairs $\{(r, Y), (-r, Y)\}$ with `0%` cross-column mixing (**Horn 1**), while generic $\mathrm{Jac}(C_2)(\mathbb{F}_p)$ splitting across factor-base sweeps $|B|$ matches the exact density $(|B|/p)^2 / 2$ (**Horn 2**), forcing $\Omega(p^{4/3})$ without large primes and $\Omega(p^1)$ even under optimal Gaudry–Thériault `2LP` / `la_ops = 0` (`2 - 2/g >= 1.00 > 0.50` for all $g \ge 2$, monotonically increasing with $g$) `[pcc:unverified]`?
+- **Q4 (Panel 4 — End-to-End Live ECDLP Benchmarks on `28` Cold Prime-Order `E_1(F_p)` Curves `12b..18b`):** Comparing four live verified `[k_rec]G == Q` solvers on identical seeded prime-field instances (`12b..18b`)—(1) `pollard_rho_w16_neg` on $E_1(\mathbb{F}_p)$ (`4` seeds/curve = `112` solves), (2) `jac_c2_pullback_rho` on $\pi^*(E_1(\mathbb{F}_p)) \subset \mathrm{Jac}(C_2)(\mathbb{F}_p)$, (3) `jac_c2_gaudry_ic` (optimal GTTD `2LP` signed-cycle Gaudry–Thériault index calculus on $\mathrm{Jac}(C_2)(\mathbb{F}_p)$), and (4) `jac_c2_gaudry_ideal_la0` (idealized `la_ops = 0` harvest lower bound)—does `pollard_rho_w16_neg` (`OLS ~ 0.50`) beat `jac_c2_gaudry_ic` (`OLS ~ 1.00`) and `jac_c2_gaudry_ideal_la0` (`OLS ~ 1.00` / `1.50`) on **`28/28`** curves in `ops30`, `fmul`, and wall time `[pcc:unverified]`?
+- **Q5 (Panel 5 — Core Lean 4 Formalization):** Can we machine-check exact Riemann–Hurwitz genus lower bounds, `GHS` Artin–Schreier exponential genus monotonicity, exact bielliptic cover map algebra ($\pi(x, y) = (x^2, y)$, $\pi(-x, y) = \pi(x, y)$), the exact ambient-vs-subgroup Gaudry–Thériault exponent dichotomy ($2 - 2/g < g/2 \iff g \ge 3$; $2 - 2/g < n/2$ satisfiable iff $n \ge 3$ and unsatisfiable for ALL $g \ge 2$ when $n \in \{1, 2\}$), and the $m = g$ harvest + $O(B^2)$ AM-GM floor strictly dominating $p$ in zero-dependency core Lean 4 (`v4.34.1`, `>= 105` public theorems, `0 sorry`, `< 15 s` build) `[pcc:unverified]`?
+
+## 2. Panel Specifications & Exact Algorithms
+
+### 2.1 Panel 1 — Exact `GHS` Genus Law & Riemann–Hurwitz (`F_{2^n}` + `120` Covers)
+- **Exact `F_2[x]` Frobenius-Orbit Engine:** Represent elements of $\mathbb{F}_{2^n}$ (`n <= 163`) in exact bit-packed `[u64; 3]` arithmetic modulo verified irreducible polynomials $P_n(x) \in \mathbb{F}_2[x]$ (each $P_n$ checked via exact Rabin irreducibility: $x^{2^n} \equiv x \pmod{P_n}$ and $\gcd(x^{2^{n/r}} - x, P_n) = 1$ for all prime $r \mid n$).
+- **Composite vs Prime Degrees:**
+  - Composite: `n in {12, 15, 16, 20, 24, 30, 32}` (sampling `64` nonzero $\alpha \in \mathbb{F}_{2^n}^*$ per $n$, measuring exact $\mathbb{F}_2$-orbit dimension $m(\alpha)$, subfield-relative minimal degree $d_{\min} \mid n$, and tractable GHS genus $g_{\text{sub}} \in \{2^{d-1} - 1, 2^{d-1}\}$).
+  - Prime: `n in {11, 13, 17, 19, 23, 29, 31, 61, 89, 127, 163}` (sampling `64` elements $\alpha \in \mathbb{F}_{2^n} \setminus \mathbb{F}_2$ per $n$, verifying $m(\alpha) \ge \mathrm{ord}_n(2)$ on `100%` of samples and computing exact minimum nontrivial GHS genus $g_{\min}(n) = 2^{\mathrm{ord}_n(2)-1} - 1$).
+  - Prime-field base case: $n = 1$ ($\mathrm{Gal}(\mathbb{F}_p/\mathbb{F}_p) = \{1\}$, $m = 1$, $g = 1$).
+- **Exact Riemann–Hurwitz & Hasse–Weil Audit (`120` covers):** `20` covers per genus $g \in \{1, 2, 3, 4, 5, 6\}$, spanning hyperelliptic $C_g \to \mathbb{P}^1$ ($d = 2, g_0 = 0$), bielliptic/Kummer $C_g \to E$ ($d = 2, g_0 = 1, R = 2g - 2$), and higher Kummer $y^3 = h(x) \to \mathbb{P}^1$ ($d = 3, g_0 = 0$). Verify $\gcd(f, f') = 1$, exact $2g - 2 = d(2g_0 - 2) + \sum (e_P - 1)$, and live finite-field Hasse–Weil bound $|\#C(\mathbb{F}_p) - (p + 1)| \le 2 g \sqrt{p}$ over concrete primes $p \in \{101, 103, 107, 109, 113\}$.
+
+### 2.2 Panel 2 — Exact Cantor–Mumford Arithmetic & Live Sub-Rho Positive Controls (B1 & B2)
+- **Exact Zero-Dep Cantor–Mumford Engine:**
+  - Odd-degree imaginary hyperelliptic `y^2 = f(x)` (`deg f = 5` for $g = 2$, `deg f = 7` for $g = 3$).
+  - Even-degree balanced hyperelliptic `y^2 = f(x)` (`deg f = 6` for $g = 2$, `deg f = 8` for $g = 3$) via Galbraith–Harrison–Mireles Morales (`GHMM`) balanced base divisor $D_\infty = \infty_+ + \infty_-$ (`(u, v, n_inf)` with $\deg u \le g$, $0 \le n_\infty \le g - \deg u$).
+  - Group-law verification: `>= 1,200` random divisor pairs/triples across $g = 2$ (odd & even) and $g = 3$ (odd & even), verifying `100%` identity, inverse, commutativity, associativity, and $u \mid (v^2 - f)$.
+- **Positive Control B1 (Ambient `Jac(C_3)(F_q)` Sub-Rho):**
+  - `11` primes `q in {11, 13, 17, 19, 23, 29, 31, 37, 41, 47, 53}` (`#J` `10b..17b`). For each $q$, deterministically find a smooth monic degree-`7` curve $C_3: y^2 = f_7(x)$ over $\mathbb{F}_q$ whose exact Jacobian order $N = \#\mathrm{Jac}(C_3)(\mathbb{F}_q)$ (computed from exact $\#C_3(\mathbb{F}_{q^r}), r = 1, 2, 3$ via Newton identities and verified by $[N]D = 0$) is strictly prime.
+  - Compare live **Gaudry–Thériault `1LP` + exact sparse Wiedemann index calculus** (`|\mathcal{B}| = \lceil 1.15 q^{2/3} \rceil`, single large-prime merging, exact Wiedemann over $\mathbb{F}_N$ with Berlekamp–Massey + `A * v == 0 mod N` check, `O(q^{4/3}) = O(N^{4/9})`) versus matched **ambient `Jac(C_3)` $W = 16$ Pollard $\rho$** (`4` seeds/curve, `O(q^{3/2}) = O(N^{1/2})`), counting all $\mathbb{F}_q$ and $\mathbb{F}_N$ operations honestly (`ops30 = fmul + 30 * finv`).
+- **Positive Control B2 (Composite `E_1(F_{q^3}) -> Jac(C_3)(F_q)` Algebraic Weil Descent):**
+  - `9` primes `q in {13, 17, 29, 37, 41, 53, 61, 73, 89}` ($q \equiv 1 \pmod 4$, so $i = \sqrt{-1} \in \mathbb{F}_q$).
+  - Using exact Hilbert-90 descent of the $A_4$-twisted $V_4$-invariant binary octic family $F_v(X, Z) = c_0(X^8 + Z^8) + c_2(X^6 Z^2 + X^2 Z^6) + c_4 X^4 Z^4$ over $\mathbb{F}_{q^3}$ (`v^{(q)} = K(v)`), produce a degree-`8` curve $C_3 / \mathbb{F}_q: y^2 = H(u)$ with ALL coefficients in $\mathbb{F}_q$ (requiring an $\mathbb{F}_q$-rational root $u_0$ so $u = u_0 + 1/z$ gives a monic degree-`7` imaginary curve $C_3' / \mathbb{F}_q$), an explicit non-subfield elliptic quotient $E_1 / \mathbb{F}_{q^3}$ ($j(E_1) \in \mathbb{F}_{q^3} \setminus \mathbb{F}_q$, exact `#E_1(F_{q^3}) == #Jac(C_3')(F_q)` verified, large prime subgroup order $N \approx q^3 / 4$ or $q^3 / 2$), and the explicit algebraic Galois-trace pullback homomorphism $\Phi: E_1(\mathbb{F}_{q^3}) \to \mathrm{Jac}(C_3')(\mathbb{F}_q)$.
+  - Note on exact dimension bound: Because $\dim \mathrm{Res}_{\mathbb{F}_{q^3}/\mathbb{F}_q}(E_1) = 3$ for non-subfield $E_1 / \mathbb{F}_{q^3}$, the minimum possible cover genus is $g = 3$ (not $g = 2$, which only bounds dimension-`2` trace-zero subgroups), giving $2 - 2/3 = 4/3 < 3/2 = n/2 \implies O(q^{4/3}) = O(N^{4/9})$ genuinely beating `E_1(F_{q^3})` Pollard $\rho$ ($O(q^{3/2}) = O(N^{1/2})$). Verify `100%` homomorphism $\Phi(P + Q) = \Phi(P) + \Phi(Q)$ and `100%` `[k_rec]G == Q` on $E_1(\mathbb{F}_{q^3})$.
+
+### 2.3 Panel 3 — Cold Prime-Field `E_1(F_p)` Bielliptic Pullback & `n = 1` Inversion Audit (`28` Curves `12b..18b`)
+- Deterministically sample `28` prime-order short Weierstrass curves $E_1 / \mathbb{F}_p: Y^2 = X^3 + A X + B$ across `b in {12, 13, 14, 15, 16, 17, 18}` (`4` curves/rung), with $B \ne 0$, $4 A^3 + 27 B^2 \ne 0$, $j(E_1) \notin \{0, 1728\}$, prime $N = \#E_1(\mathbb{F}_p)$, and complementary quotient $E_2: Y^2 = B X^3 + A X^2 + 1$ satisfying $\gcd(N, \#E_2(\mathbb{F}_p)) = 1$.
+- Construct the smooth genus-`2` bielliptic double cover $C_2: y^2 = x^6 + A x^2 + B$ and balanced pullback $\pi^*(X_P, Y_P) = (x^2 - X_P, Y_P, 0) \in \mathrm{Jac}(C_2)(\mathbb{F}_p)$.
+- Verify `100` random additions $\pi^*(P + Q) = \pi^*(P) + \pi^*(Q)$ per curve (`2,800` total, `0` failures).
+- Measure exact smooth-divisor splitting probabilities on:
+  - Pure subgroup $\pi^*(E_1(\mathbb{F}_p))$ (`1,000` samples/curve): confirm `100%` symmetric-pair degeneracy ($r_2 = -r_1$, `0` cross-column pairs).
+  - Generic $\mathrm{Jac}(C_2)(\mathbb{F}_p)$ (`[a]\pi^*(G) + [b]\pi^*(Q) + [c]D_2`, `4,000` samples/curve) across factor-base size sweeps $|B| \in \{\lceil p^{1/3} \rceil, \lceil p^{1/2} \rceil, \lceil p^{2/3} \rceil, \lfloor 0.5 p \rfloor\}$: compare empirical splitting rate against exact theory $(|B|/p)^2 / 2$ and verify the harvest + $O(|B|^2)$ LA floor $\Omega(p^{4/3})$ (plain IC) and $\Omega(p^1)$ (GTTD `2LP` / `la_ops = 0`).
+- Tabulate the exact theoretical & empirical `2 - 2/g` curve for $g \in \{2, 3, 4, 5, 6\}$ (`1.00, 1.333, 1.50, 1.60, 1.667`) vs $n/2 = 0.50$.
+
+### 2.4 Panel 4 — End-to-End Live ECDLP Benchmarks (`28` Curves `12b..18b`)
+On identical seeded `(E_1, G, Q)` targets across all `28` curves (`100%` verified `[k_rec]G == Q`):
+1. `pollard_rho_w16_neg` on $E_1(\mathbb{F}_p)$ (`4` seeds/curve = `112` verified solves, Teske $W = 16$ with negation map, `O(p^{1/2})`).
+2. `jac_c2_pullback_rho` on $\pi^*(E_1(\mathbb{F}_p)) \subset \mathrm{Jac}(C_2)(\mathbb{F}_p)$ (`28` verified solves via balanced Cantor–Mumford arithmetic, `O(p^{1/2})` with strictly higher constant factor).
+3. `jac_c2_gaudry_ic` (live GTTD `2LP` full-graph signed-cycle Gaudry–Thériault index calculus on $\mathrm{Jac}(C_2)(\mathbb{F}_p)$ with $E_2$-randomizer $D_2$, exact quadratic root-splitting over $\mathbb{F}_p$, and exact signed Union-Find $\mathbb{F}_N$ elimination, `28` verified solves, `O(p^1)`).
+4. `jac_c2_gaudry_ideal_la0` (exact idealized `la_ops = 0` harvest lower bound computed from each curve's measured `2LP` divisor-splitting work and plain-IC $|B| = \lceil p^{1/2} \rceil$ harvest work, confirming `Omega(p^1)` and `Omega(p^{3/2})` >> `p^{1/2}` even at zero linear-algebra cost).
+Compute OLS log-log exponents with `1,000`-resample bootstrap `95%` CIs on `ops30`, `fmul`, and `wall_ms`.
+
+### 2.5 Panel 5 — Zero-Dependency Core Lean 4 Formalization (`lean/WeilDescentGhsGenusBound.lean`)
+- Toolchain: `leanprover/lean4:v4.34.1`, zero external deps, `< 15 s` build, `>= 105` public theorems, `0 sorry`, standard axioms only (`#print axioms` checked).
+- Formalizes: exact Riemann–Hurwitz genus identity & $g \ge 1$ lower bound; `GHS` Artin–Schreier genus $g = 2^{m-1}$ & exponential monotonicity ($m \ge 2 \implies 2^{m-1} \ge m$); bielliptic double cover $\pi(x, y) = (x^2, y)$ landing on $E_1$ and $\pi(-x, y) = \pi(x, y)$; exact `n = 1` Gaudry–Thériault exponent dichotomy ($2 - 2/g \ge 1 > 1/2$, strict monotonicity in $g \ge 2$); exact ambient vs subgroup inversion ($2 - 2/g < g/2 \iff g \ge 3$; $2 - 2/g < n/2$ satisfiable iff $n \ge 3$ and unsatisfiable for ALL $g \ge 2$ when $n \in \{1, 2\}$); and exact $m = g$ harvest + $O(B^2)$ LA AM-GM floor strictly dominating $p$ for all $g \ge 2, B \ge 1$.
+
+## 3. Invalidating & Censoring Conditions
+- Any Rabin irreducibility failure or $m(\alpha) < \mathrm{ord}_n(2)$ violation on prime $n$ invalidates Panel 1.
+- Any Cantor–Mumford group-law check failure, homomorphism failure, or `[k_rec]D_G != D_Q` / `[k_rec]G != Q` invalidates Panels 2–4.
+- Any `sorry`, custom axiom, `native_decide`, or build failure invalidates Panel 5.
+- Any step exceeding wall timeout is recorded censored and never silently dropped.

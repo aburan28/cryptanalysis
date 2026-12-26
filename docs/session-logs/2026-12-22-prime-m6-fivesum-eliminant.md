@@ -1,0 +1,3 @@
+# Prime m6 five-sum eliminant screen — 2026-12-22 UTC
+
+Tasks T-14095/T-14096, PR #3275. The exact natural one-pin relation law gives favorable query yield, but a materialized dense five-sum x-eliminant requires D_x field words: 2,035–108,390 on four ordinary prime-field toy curves, each above sqrt(r). An independent random-base collision argument gives `Theta(r^(5/6))` output size at `N=Theta(r^(1/6))`; structured/implicit circuits remain open. See the [report](../../research/prime_m6_fivesum_eliminant_20261222/REPORT.md) and [negative ledger](../../research/prime_m6_fivesum_eliminant_20261222/NEGATIVE_RESULTS.md). No cold target log or attack-performance claim. [pcc:unverified]

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--example",
+    "ecc2k130_two_arm_ordinary",
+    "--target-dir",
+    "/workspace/scratch/cryptanalysis/.resume/three-leaf-telemetry-cold-target"
+  ],
+  "returncode": 0,
+  "wall_s": 443.531926413998,
+  "child_user_s": 1136.910526,
+  "child_sys_s": 49.746177,
+  "peak_child_rss_kb": 4022880,
+  "binary_sha256": "d60c63f7b3ae2960a040dd52c60a49695ee123f30cebdb84b31ac216d9576e2d",
+  "binary_bytes": 1412952,
+  "target_dir_bytes": 427640656,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "f2dae2834c1589fe49ef888db2fe766e2a231f9397e87bc12cca7a04a750bb8b"
+}

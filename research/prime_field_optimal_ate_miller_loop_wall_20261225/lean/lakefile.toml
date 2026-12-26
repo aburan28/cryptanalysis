@@ -1,0 +1,6 @@
+name = "optimalAteMillerLoopEcWall"
+version = "0.1.0"
+defaultTargets = ["OptimalAteMillerLoopEcWall"]
+
+[[lean_lib]]
+name = "OptimalAteMillerLoopEcWall"

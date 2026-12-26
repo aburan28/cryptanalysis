@@ -1,0 +1,120 @@
+{
+  "branch": "codex/prime-m6-group-algebra-20261221",
+  "closed_utc": "2026-12-21T22:02:16+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "python3 experiments/prime-m6-group-algebra-20261221/run.py > benchmarks/20261221-prime-m6-group-algebra/raw.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T21:58:03+00:00",
+      "wall_s": 8.349
+    }
+  ],
+  "commit": "75d99487fda0588ac4ce5875b8fb3dd99d92e599",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T21:57:59+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261221-prime-m6-group-algebra"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2157Z-prime-m6-group-algebra",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "r999377_cold_index_group_calls",
+      "note": "One explicit cyclic table build; stores r labels and returns log_G Q",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 999377.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 999377,
+      "name": "r999377_fft_support",
+      "note": "Exact integer support independently replayed; uniform-Q any-hit probability support/r",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 632513.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 64,
+      "name": "r999377_direct_relation_count",
+      "note": "Natural coordinate-only diagnostic targets; complete full-point 3+3 witness count",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 71.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "r999377_fft_wall",
+      "note": "Measured local NumPy FFT timing for one length-r convolution; no speed claim follows",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.3717712499992558
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "peak_rss_bytes",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 476233728.0
+    }
+  ],
+  "problem": "ic:prime-m6-group-algebra",
+  "raw": [
+    {
+      "bytes": 361684,
+      "path": "benchmarks/20261221-prime-m6-group-algebra/raw.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fd/fde0de3d22f0336b6c7123c411637938aab0677be838a4d27aeba6032b472287",
+      "sha256": "fde0de3d22f0336b6c7123c411637938aab0677be838a4d27aeba6032b472287",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "benchmarks/20261221-prime-m6-group-algebra/report.pdf",
+    "png": [
+      "benchmarks/20261221-prime-m6-group-algebra/cost-bound.png"
+    ],
+    "svg": [
+      "benchmarks/20261221-prime-m6-group-algebra/cost-bound.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-group-algebra",
+  "status": "measured",
+  "summary": "Scoped negative: cyclic FFT indexing materializes r logs/slots and reveals target log",
+  "validation": "benchmarks/20261221-prime-m6-group-algebra/VALIDATION.json"
+}

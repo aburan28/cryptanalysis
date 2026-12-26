@@ -1,0 +1,6 @@
+name = "veluSqrtBiquadraticResultant"
+version = "0.1.0"
+defaultTargets = ["VeluSqrtBiquadraticResultant"]
+
+[[lean_lib]]
+name = "VeluSqrtBiquadraticResultant"

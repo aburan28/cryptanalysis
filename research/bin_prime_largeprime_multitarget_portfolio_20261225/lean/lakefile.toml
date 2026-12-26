@@ -1,0 +1,6 @@
+name = "largePrimeMultiTargetPortfolio"
+version = "0.1.0"
+defaultTargets = ["LargePrimeMultiTargetPortfolio"]
+
+[[lean_lib]]
+name = "LargePrimeMultiTargetPortfolio"

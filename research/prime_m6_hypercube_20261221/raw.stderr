@@ -1,0 +1,4 @@
+rung=0 exact-support-enumeration excluded fp=55274 ga=2401 ; candidate details M=51708 S=96180 A=44472 I=7814 leg=0 sqrt=0 inverse=0 dbl=2412
+rung=1 exact-support-enumeration excluded fp=525280 ga=16807 ; candidate details M=410158 S=648896 A=238738 I=40347 leg=0 sqrt=0 inverse=1 dbl=3344
+rung=2 exact-support-enumeration excluded fp=4093674 ga=117649 ; candidate details M=378672 S=460789 A=167839 I=28574 leg=0 sqrt=0 inverse=0 dbl=3605
+rung=3 exact-support-enumeration excluded fp=29548728 ga=823543 ; candidate details M=2293880 S=4573930 A=1366186 I=228466 leg=0 sqrt=0 inverse=0 dbl=4610

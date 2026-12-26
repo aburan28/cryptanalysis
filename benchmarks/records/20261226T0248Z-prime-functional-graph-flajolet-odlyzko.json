@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-functional-graph-flajolet-odlyzko-20261225",
+  "closed_utc": "2026-12-26T02:51:14+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_functional_graph_flajolet_odlyzko_20261225/native/target/release/prime_fgraph_fo",
+        "--seeds",
+        "research/prime_field_functional_graph_flajolet_odlyzko_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-functional-graph-flajolet-odlyzko/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T02:48:33+00:00",
+      "wall_s": 3.233
+    }
+  ],
+  "commit": "f9fa2469cb65743fca774ddd6d2994aa6551389f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T02:48:32+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-functional-graph-flajolet-odlyzko"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0248Z-prime-functional-graph-flajolet-odlyzko",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 768,
+      "name": "p1_uniform_rho_fo_ratio",
+      "note": "Panel 1C uniform random mapping E[rho]/sqrt(pi N/2) across 768 complete graphs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9922
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 384,
+      "name": "p2_r2_teske_rho_ratio",
+      "note": "Panel 2 r=2 adding walk E[rho]/sqrt(pi N/2) across 384 full graphs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.7126
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 384,
+      "name": "p2_r32_rho_ratio",
+      "note": "Panel 2 r=32 adding walk E[rho]/sqrt(pi N/2) across 384 full graphs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0043
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1536,
+      "name": "p3_uniform_r32_rho_ratio",
+      "note": "Panel 3 uniform r=32 E[rho]/sqrt(pi N/2) across 1,536 full graphs (24/24 wins vs skewed & 3-set)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0378
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1536,
+      "name": "p3_classic_3set_rho_ratio",
+      "note": "Panel 3 classic Pollard 3-set E[rho]/sqrt(pi N/2) (1.254x slower than uniform r=32)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.301
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1536,
+      "name": "p3_extreme_skew_rho_ratio",
+      "note": "Panel 3 extreme skewed p0=0.80 E[rho]/sqrt(pi N/2) (1.632x slower than uniform r=32)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.6937
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1536,
+      "name": "p3_neg_quotient_rho_ratio",
+      "note": "Panel 3 <-1> negation-quotient r=32 E[rho]/sqrt(pi N/2) (1.454x speedup; state-space 1.0093x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.7139
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 3.2316
+    }
+  ],
+  "problem": "ecdlp:prime-functional-graph-flajolet-odlyzko",
+  "raw": [
+    {
+      "bytes": 23586,
+      "path": "benchmarks/20261225-prime-functional-graph-flajolet-odlyzko/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/33/33cd7b0c5772927586505b4ea972d8faee4bbe61fd5a67cb638839b146a0608c",
+      "sha256": "33cd7b0c5772927586505b4ea972d8faee4bbe61fd5a67cb638839b146a0608c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_functional_graph_flajolet_odlyzko_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_functional_graph_flajolet_odlyzko_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-functional-graph-flajolet-odlyzko",
+  "status": "measured",
+  "summary": "Wave 65C functional-graph anatomy & Flajolet-Odlyzko optimality: P1 24/24 Lattes [2]P 0-leaf bijections, 16/16 F_p* squaring exact binary trees, 768 uniform maps (rho 0.9922, leaf 0.3677); P2 2,304 r-adding graphs (r=2..64, 0 indeg>r, Teske 3.713x->1.005x, leaf matches (1-1/r)^r within 0.0003); P3 7,680 graphs (24/24 uniform r=32 wins vs classic 3-set 1.301x, heavy skew 1.177x, extreme skew 1.694x; <-1> quotient 0.7139x / state-space 1.0093x) + 320/320 verified cold ECDLP solves (12..18b); P4 104 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

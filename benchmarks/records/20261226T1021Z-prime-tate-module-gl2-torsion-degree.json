@@ -1,0 +1,171 @@
+{
+  "branch": "research/prime-tate-module-gl2-torsion-degree-20261225",
+  "closed_utc": "2026-12-26T10:23:15+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_tate_module_gl2_torsion_degree_20261225/native/target/release/prime_tate_gl2_torsion",
+        "--seeds",
+        "research/prime_field_tate_module_gl2_torsion_degree_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-tate-module-gl2-torsion-degree/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T10:21:45+00:00",
+      "wall_s": 0.755
+    }
+  ],
+  "commit": "7fd42accc910467a234e0af93ad1ba7bfe19ae67",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T10:21:45+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-tate-module-gl2-torsion-degree"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1021Z-prime-tate-module-gl2-torsion-degree",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 606,
+      "name": "p1_11a1_ell5_z_nonsplit",
+      "note": "Panel 1: Borel 11a1 ell=5 nonsplit deficit Wald Z across 606 good primes p<=4500 (0.0% nonsplit vs 41.67% GL2, sqrt(chi2)=22.11)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": -20.81
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 607,
+      "name": "p1_32a1_ell5_z_trace_zero",
+      "note": "Panel 1: CM 32a1 ell=5 trace-zero excess Wald Z across 607 good primes p<=4500 (62.93% vs 20.83% GL2; ell=7 Z=+29.15)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 25.54
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p2_k2_mov_ops_ols",
+      "note": "Panel 2: k=2 supersingular Weil-pairing MOV Z[i]-IC OLS slope across 16 curves (12b..22b, 16/16 verified, 1600/1600 pairing checks)",
+      "reference": 0.5472,
+      "reference_kind": "matched_rho",
+      "spread": [
+        0.1613,
+        0.3422
+      ],
+      "unit": "ratio",
+      "value": 0.2518
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32,
+      "name": "p3_cold_median_k_over_n",
+      "note": "Panel 3A: median k/N = ord_N(p)/N across 32 cold prime-order E(F_p) curves (12b..20b, 0/32 k<=32, log2(k) OLS=1.0713)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3200,
+      "name": "p3_self_pairing_mi_bits",
+      "note": "Panel 3B: direct F_p Miller Weil self-pairing e_N(G,[k]G)==1 on 3,200/3,200 cold pairs (0.000 bits MI)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64000,
+      "name": "p3_11a1_borel_auc_parity",
+      "note": "Panel 3C: Borel 11a1 Velu 5-isogeny x(phi_5(Q))/p parity AUC across 64,000 samples (MI_bc=0.000007 bits, 320/320 equivariance)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4988
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_cold_random_rho_s",
+      "note": "Panel 4: cold_random W=16 negation Pollard rho mean S across 28 curves x 4 seeds (112/112 verified, walk OLS=0.4635)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 0.9378
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p4_11a1_vs_37a1_rho_ratio",
+      "note": "Panel 4: borel_11a1 vs surj_37a1 normalized S ratio (64/64 each, Welch Z=-0.447; vs cold random 0.9847x, Welch Z=-0.170)",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9576
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 32,
+      "name": "p4_fpk_floor_over_sqrt_n",
+      "note": "Panel 4: median single F_{p^k} mul floor k/sqrt(N) across 32 cold curves (12b..20b, 32/32 worse than rho, single-mul OLS=1.0713)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 72.7665
+    }
+  ],
+  "problem": "ecdlp:prime-tate-module-gl2-torsion-degree",
+  "raw": [
+    {
+      "bytes": 49504,
+      "path": "benchmarks/20261225-prime-tate-module-gl2-torsion-degree/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/dd/dd11f5c29b64071e1e47071210892ea579215e5106141e294a1fecd735fd8d08",
+      "sha256": "dd11f5c29b64071e1e47071210892ea579215e5106141e294a1fecd735fd8d08",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_tate_module_gl2_torsion_degree_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_tate_module_gl2_torsion_degree_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-tate-module-gl2-torsion-degree",
+  "status": "measured",
+  "summary": "Wave 86A (EXP-PGL2-001) CLOSED_OBSTRUCTION: P1 11a1 ell=5 Borel 0% nonsplit (Z=-20.81, sqrt(chi2)=22.11) & 32a1 CM (Z=+25.54/+29.15) vs 37a1/389a1 GL2 pass; P2 16/16 k=2 Weil-MOV OLS 0.2518 vs Rho 0.5472 (1600/1600 pairing); P3 32/32 cold N^2 nmid #E, 0/32 k<=32, med k/N=0.5000, 3200/3200 e_N==1 (0.000b MI), 11a1 AUC=0.49884 MI_bc=0.000007b; P4 240/240 rho (Welch Z=-0.447/-0.170), 32/32 F_pk floor worse; 150 Lean 4.34.1 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}

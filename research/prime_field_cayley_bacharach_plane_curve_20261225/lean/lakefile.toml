@@ -1,0 +1,6 @@
+name = "cayleyBacharachPlaneCurveWall"
+version = "0.1.0"
+defaultTargets = ["CayleyBacharachPlaneCurveWall"]
+
+[[lean_lib]]
+name = "CayleyBacharachPlaneCurveWall"

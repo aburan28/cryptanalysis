@@ -1,0 +1,88 @@
+{
+  "experiment": "PRIME-MODULAR-SYMBOLS-CONDUCTOR-FLOOR-20261225",
+  "expspec_id": "EXP-PMSCF-001",
+  "prng": "splitmix64-v1",
+  "panel1": {
+    "levels": [11, 14, 15, 17, 19, 20, 21, 32, 37],
+    "expected_genera": [1, 1, 1, 1, 1, 1, 1, 1, 2],
+    "hecke_primes": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31],
+    "curves": [
+      {"label": "11a1", "level": 11, "a1": 0, "a2": -1, "a3": 1, "a4": -10, "a6": -20},
+      {"label": "14a1", "level": 14, "a1": 1, "a2": 0, "a3": 1, "a4": 4, "a6": -6},
+      {"label": "15a1", "level": 15, "a1": 1, "a2": 1, "a3": 1, "a4": -10, "a6": -10},
+      {"label": "17a1", "level": 17, "a1": 1, "a2": -1, "a3": 1, "a4": -1, "a6": -14},
+      {"label": "19a1", "level": 19, "a1": 0, "a2": 1, "a3": 1, "a4": -9, "a6": -15},
+      {"label": "20a1", "level": 20, "a1": 0, "a2": 1, "a3": 0, "a4": 4, "a6": 4},
+      {"label": "21a1", "level": 21, "a1": 1, "a2": 0, "a3": 0, "a4": -4, "a6": -1},
+      {"label": "32a1", "level": 32, "a1": 0, "a2": 0, "a3": 0, "a4": -1, "a6": 0},
+      {"label": "37a1", "level": 37, "a1": 0, "a2": 0, "a3": 1, "a4": -1, "a6": 0},
+      {"label": "37b1", "level": 37, "a1": 0, "a2": 1, "a3": 1, "a4": -23, "a6": -50}
+    ]
+  },
+  "panel2": {
+    "height_box_max": 108000000,
+    "a_abs_max": 300,
+    "b_abs_max": 2000,
+    "height_ladder": [
+      1000, 3000, 10000, 30000, 100000, 300000,
+      1000000, 3000000, 10000000, 32000000, 108000000
+    ],
+    "prime_bits": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+    "primes_per_bit": 3,
+    "target_curves_per_prime": 16
+  },
+  "panel3": {
+    "curves": [
+      {
+        "label": "37a1",
+        "conductor": 37,
+        "rank": 1,
+        "a1": 0, "a2": 0, "a3": 1, "a4": -1, "a6": 0,
+        "generators": [[0, 0]]
+      },
+      {
+        "label": "43a1",
+        "conductor": 43,
+        "rank": 1,
+        "a1": 0, "a2": 1, "a3": 1, "a4": 0, "a6": 0,
+        "generators": [[0, 0]]
+      },
+      {
+        "label": "53a1",
+        "conductor": 53,
+        "rank": 1,
+        "a1": 1, "a2": -1, "a3": 1, "a4": 0, "a6": 0,
+        "generators": [[0, 0]]
+      },
+      {
+        "label": "61a1",
+        "conductor": 61,
+        "rank": 1,
+        "a1": 1, "a2": 0, "a3": 0, "a4": -2, "a6": 1,
+        "generators": [[1, 0]]
+      },
+      {
+        "label": "389a1",
+        "conductor": 389,
+        "rank": 2,
+        "a1": 0, "a2": 1, "a3": 1, "a4": -2, "a6": 0,
+        "generators": [[-1, 1], [0, 0]]
+      }
+    ],
+    "control3a_prime_bits": [14, 15, 16, 17, 18, 20, 22],
+    "target3b_prime_bits": [14, 15, 16, 17, 18, 20],
+    "control3a_max_mult": 30,
+    "control3a_rank2_grid_max": 6,
+    "target3b_cold_targets_per_curve": 4,
+    "target3b_planted_scalars": [2, 3, 4, 5],
+    "target3b_shifts_per_target": 64,
+    "rho_batch_width": 16
+  },
+  "seeds": {
+    "panel2_prime_seed": 2026122571,
+    "panel2_target_curve_seed": 2026122572,
+    "panel3_prime_seed": 2026122573,
+    "panel3_target_scalar_seed": 2026122574,
+    "panel3_rho_walk_seed": 2026122575
+  }
+}

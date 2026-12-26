@@ -1,0 +1,27 @@
+{
+  "schema": "ecc2k130.weight4_dual_stage/v1",
+  "stage": "blind-0-branch-0",
+  "command": [
+    "timeout",
+    "60s",
+    "/workspace/scratch/cryptanalysis/suite/target-weight4-dual-cold/release/examples/ecc2k130_weight4_dual",
+    "query",
+    "/workspace/scratch/cryptanalysis/suite/docs/ic/runs/ecc2k130-weight4-dual-20261225/panel.json",
+    "blind-0",
+    "0",
+    "/workspace/scratch/cryptanalysis/.resume/weight4-dual/blind-0-branch-0.result.json"
+  ],
+  "returncode": 124,
+  "wall_cap_s": 60,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 60.025749552005436,
+  "child_user_s": 58.903420000000004,
+  "child_sys_s": 0.9603879999999999,
+  "peak_child_rss_kb": 257880,
+  "binary_sha256": "ba72acd181111060e1b309de9e1c192f3f407f1a422fbd930115f687045f80d7",
+  "panel_sha256": "cbd6940a97694260d034ac260a34562f398d80eb161baf92bc2495b18055a2d9",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "81b5b13064216e4b811c9564c5bb6f22aee4a0c5b03507c66369216b094f81e1",
+  "result_sha256": null,
+  "result_bytes": null
+}

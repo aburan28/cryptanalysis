@@ -1,0 +1,168 @@
+{
+  "branch": "research/prime-legendre-prf-linear-complexity-20261225",
+  "closed_utc": "2026-12-26T10:50:20+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_legendre_prf_linear_complexity_20261225/native/target/release/prime_legendre_prf_lc",
+        "--seeds",
+        "research/prime_field_legendre_prf_linear_complexity_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-legendre-prf-linear-complexity/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T10:47:53+00:00",
+      "wall_s": 0.788
+    }
+  ],
+  "commit": "49507f0d48bc76d60677cb5d321c971f13efc85a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T10:47:53+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-legendre-prf-linear-complexity"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1047Z-prime-legendre-prf-linear-complexity",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_tmd_online_ops_slope",
+      "note": "Panel 1 shifted Legendre PRF TMD online ops OLS slope across 24 odd primes 12..20b (< 0.38)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1767,
+        0.4402
+      ],
+      "unit": "ratio",
+      "value": 0.3084
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_naive_ops_slope",
+      "note": "Panel 1 naive O(p) Legendre scan OLS slope across 24 primes",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.8904,
+        1.0342
+      ],
+      "unit": "ratio",
+      "value": 0.9623
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2,
+      "name": "p1_20b_tmd_speedup",
+      "note": "Panel 1 mean 20b TMD online ops speedup over naive O(p) scan (max 211.9x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 181.0056
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p2_ec_lc_slope",
+      "note": "Panel 2 full-period prime-order E(F_p) Legendre LC OLS slope vs N (LC/N mean 0.4984)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.9993,
+        1.0095
+      ],
+      "unit": "ratio",
+      "value": 1.0044
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3_w24_max_mi_bc",
+      "note": "Panel 3 max Miller-Madow MI_bc (bits) across 28,000 cold W_24(Q) windows (AUC in [0.4993, 0.5020])",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 7.2e-05
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_w16_fmul_slope",
+      "note": "Panel 4 pollard_rho_w16_neg fmul OLS slope across 112/112 verified solves (800 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4709,
+        0.6271
+      ],
+      "unit": "ratio",
+      "value": 0.549
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_win_bsgs_fmul_overhead",
+      "note": "Panel 4 mean ec_legendre_window_bsgs fmul overhead vs pollard_rho_w16_neg (35.7x at 18b, 28/28 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 31.8445
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.788
+    }
+  ],
+  "problem": "ecdlp:prime-legendre-prf-linear-complexity",
+  "raw": [
+    {
+      "bytes": 36467,
+      "path": "benchmarks/20261225-prime-legendre-prf-linear-complexity/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6a/6aca58438c812cb1b255156f353dc6696c65592042f718454e7a17a6d1cbbc3e",
+      "sha256": "6aca58438c812cb1b255156f353dc6696c65592042f718454e7a17a6d1cbbc3e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_legendre_prf_linear_complexity_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_legendre_prf_linear_complexity_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-legendre-prf-linear-complexity",
+  "status": "measured",
+  "summary": "Wave 86D shifted Legendre PRF equivariance & LFSR collapse vs prime-order E(F_p) Legendre linear complexity: P1 2400/2400 eq & 24/24 PRF TMD recovery (OLS 0.3084 < 0.38, 181.0x at 20b); P2 16/16 LFSR (AUC=1.0) vs 16/16 EC (LC/N 0.4984, OLS 1.0044, 0 collapses); P3 0/14000 neg1, 49.89% rand-c (Z=-0.38, MI=0), 28k W_24 AUC [0.4993,0.5020] MI<=0.000072b; P4 112/112 rho (800 B, OLS 0.5490) beats 28/28 win-BSGS (31.8x fmul) & 0/28 probe; P5 146 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

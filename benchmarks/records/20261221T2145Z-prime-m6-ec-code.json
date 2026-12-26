@@ -1,0 +1,96 @@
+{
+  "branch": "codex/prime-m6-ec-code-20261221",
+  "closed_utc": "2026-12-21T21:47:54+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "python3 experiments/prime-m6-ec-code-interpolation-20261221/run.py > benchmarks/20261221-prime-m6-ec-code/raw.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T21:45:41+00:00",
+      "wall_s": 8.951
+    }
+  ],
+  "commit": "4b238eb6607f7e6cd0b6c51cc5bd36efc7705df9",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T21:45:38+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261221-prime-m6-ec-code"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2145Z-prime-m6-ec-code",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 64,
+      "name": "r999377_direct_natural_relations",
+      "note": "Complete full-point 3+3 relations for coordinate-only natural diagnostic targets; no known-log rows",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 54.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 16384,
+      "name": "r999377_sample_hits",
+      "note": "Censored observed zero; no equivalence or mathematical zero-probability claim",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "peak_rss_bytes",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 22691840.0
+    }
+  ],
+  "problem": "ic:prime-m6-ec-code",
+  "raw": [
+    {
+      "bytes": 418070,
+      "path": "benchmarks/20261221-prime-m6-ec-code/raw.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/59/595f01c121f5cb595bb12388f4e531e065088719ed9f1ae739b69e345345eb05",
+      "sha256": "595f01c121f5cb595bb12388f4e531e065088719ed9f1ae739b69e345345eb05",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "benchmarks/20261221-prime-m6-ec-code/report.pdf",
+    "png": [
+      "benchmarks/20261221-prime-m6-ec-code/cost-bound.png"
+    ],
+    "svg": [
+      "benchmarks/20261221-prime-m6-ec-code/cost-bound.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-ec-code",
+  "status": "measured",
+  "summary": "Scoped negative: no pole-degree root-forcing window; natural component correctness and cost only",
+  "validation": "benchmarks/20261221-prime-m6-ec-code/VALIDATION.json"
+}

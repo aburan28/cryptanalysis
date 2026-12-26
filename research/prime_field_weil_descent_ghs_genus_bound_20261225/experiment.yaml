@@ -1,0 +1,209 @@
+schema: crypto.experiment/v1
+id: EXP-PGHS-001
+version: 1
+title: GHS Artin-Schreier and Kummer cover genus lower bounds, ambient vs subgroup Gaudry-Theriault 2 - 2/g exponent, and prime-field n = 1 impossibility collapse
+status: draft
+owner: antigravity-wave82d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - weil-descent
+  - ghs-genus-bound
+  - gaudry-theriault
+  - hyperelliptic-jacobian
+  - bielliptic-cover
+  - lean4
+links:
+  protocol: research/prime_field_weil_descent_ghs_genus_bound_20261225/PROTOCOL.md
+  results: research/prime_field_weil_descent_ghs_genus_bound_20261225/REPORT.md
+question:
+  summary: >-
+    Prove and empirically verify why GHS Weil descent plus Gaudry-Theriault index calculus
+    beats Pollard rho on composite-extension E(F_(q^n)) (n >= 3) and ambient Jac(C_g)(F_q)
+    (g >= 3), yet strictly fails for every prime-field E(F_p) (n = 1) embedded into
+    Jac(C_g)(F_p) for every genus g >= 2 (2 - 2/g >= 1 > 1/2 = n/2) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact F_2[x] Frobenius-orbit minimal-polynomial degrees across composite
+        n in {12,15,16,20,24,30,32} vs prime n in {11,13,17,19,23,29,31,61,89,127,163}
+        and 120 explicit Riemann-Hurwitz covers verify the GHS genus dichotomy and n=1
+        trivial-descent collapse [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does our zero-dep Cantor-Mumford Jacobian engine achieve live sub-rho
+        (OLS < 0.45 < 0.50, 100% verified) on ambient Jac(C_3)(F_q) (B1, 11 primes)
+        and explicit algebraic Weil descent E_1(F_(q^3)) -> Jac(C_3)(F_q) (B2, 9 primes)
+        vs matched Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order E_1(F_p) curves (12b..18b) embedded via exact bielliptic
+        double cover C_2 -> E_1 into Jac(C_2)(F_p), do 2,800/2,800 homomorphism checks,
+        pure-subgroup degeneracy, generic splitting density (|B|/p)^2/2, and live E2E
+        Gaudry-Theriault 2LP IC benchmarks confirm Omega(p^1) scaling losing 28/28 to
+        E_1(F_p) Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Riemann-Hurwitz genus bounds, GHS exponential genus growth, bielliptic cover
+        algebra, the exact ambient-vs-subgroup 2 - 2/g dichotomy, and the m=g AM-GM floor
+        be certified in zero-dep core Lean 4 v4.34.1 with >= 105 public theorems and
+        0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        18/18 F_(2^n) polynomials pass Rabin irreducibility, 100% of prime-n samples
+        satisfy m(alpha) >= ord_n(2), composite n yields subfield g <= 16, n=1 collapses
+        to g=1, and 120/120 covers satisfy exact Riemann-Hurwitz and Hasse-Weil [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        >= 1,200 Cantor-Mumford group-law checks pass 100%, and both B1 (Jac(C_3)(F_q),
+        11 primes) and B2 (E_1(F_(q^3)) -> Jac(C_3')(F_q), 9 primes) achieve 100% verified
+        recovery with Gaudry-Theriault OLS ops30 slope < 0.45 beating matched rho on top
+        rungs [pcc:unverified].
+      confidence: 0.95
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 28 prime-order curves (12b..18b) verify 2,800/2,800 exact pi* homomorphisms,
+        100% pure-subgroup symmetric-pair degeneracy, and generic splitting density matching
+        (|B|/p)^2/2 within [0.90, 1.10] [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Across 28 cold prime-order curves (12b..18b), pollard_rho_w16_neg (112/112, slope
+        ~0.50) beats jac_c2_pullback_rho (28/28, slope ~0.50), jac_c2_gaudry_ic (28/28,
+        slope >= 0.90), and jac_c2_gaudry_ideal_la0 (slope >= 0.90) on 28/28 curves
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/WeilDescentGhsGenusBound.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 105 public theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-weil-descent-ghs-genus-bound-20261225
+paths:
+  root: research/prime_field_weil_descent_ghs_genus_bound_20261225
+  out: research/prime_field_weil_descent_ghs_genus_bound_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep GHS/Cantor-Mumford/Gaudry-IC crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_weil_descent_ghs_genus_bound_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_weil_descent_ghs_genus_bound_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_weil_descent_ghs_genus_bound_20261225/native/target/release/prime_ghs_genus_bound
+      - --seeds
+      - research/prime_field_weil_descent_ghs_genus_bound_20261225/SEEDS.json
+      - --out
+      - research/prime_field_weil_descent_ghs_genus_bound_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_weil_descent_ghs_genus_bound_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        18/18 F_(2^n) polynomials pass Rabin irreducibility, 100% of prime-n orbits obey
+        m(alpha) >= ord_n(2), composite n yields tractable subfield genus, and 120/120
+        covers verify exact Riemann-Hurwitz and Hasse-Weil [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: GHS genus dichotomy separates composite extensions
+        from prime extensions and n = 1 trivial descent [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        >= 1,200 Cantor-Mumford checks pass 100%, B1 (11/11 IC + 44/44 rho) and B2
+        (9/9 IC + 36/36 rho) verify 100% exact recovery with Gaudry-Theriault OLS ops30
+        slope < 0.45 beating matched Pollard rho on top rungs [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: Gaudry-Theriault index calculus genuinely beats
+        Pollard rho on ambient g = 3 Jacobians and composite E(F_(q^3)) Weil descents
+        [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        All 28 prime-order curves (12b..18b) verify 2,800/2,800 pi* homomorphisms,
+        112/112 rho + 28/28 pullback-rho + 28/28 Gaudry-IC solves, with jac_c2_gaudry_ic
+        and jac_c2_gaudry_ideal_la0 scaling >= 0.90 and losing to pollard_rho_w16_neg on
+        28/28 curves [pcc:unverified].
+      verdict: >-
+        Prime-field n = 1 impossibility collapse confirmed: embedding E(F_p) into
+        Jac(C_g)(F_p) cannot break O(p^(1/2)) for any genus g >= 2 [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds in < 15 s with >= 105 public theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        GHS genus bounds, bielliptic cover algebra, ambient-vs-subgroup 2 - 2/g dichotomy,
+        and m = g AM-GM floor certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Rabin irreducibility failure or prime-n orbit violating m(alpha) >= ord_n(2).
+    - Any Cantor-Mumford group-law failure or homomorphism discrepancy.
+    - Any ECDLP or Jac(C_g) solve failing exact scalar verification.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_weil_descent_ghs_genus_bound_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_weil_descent_ghs_genus_bound_20261225/REPORT.md
+    - research/prime_field_weil_descent_ghs_genus_bound_20261225/REPORT.svg
+    - research/prime_field_weil_descent_ghs_genus_bound_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-weil-descent-ghs-genus-bound
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

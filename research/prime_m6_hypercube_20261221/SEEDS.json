@@ -1,0 +1,14 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study": "prime-m6-hypercube-20261221",
+  "master_hex": "c8b7ab6745eb9f062551c53fa2ad8cdf4f0e9e174eb2c9fc735268fa51b3acde",
+  "derivation": "HMAC-SHA256(master, UTF8('prime-m6-hypercube-20261221/v1|rung=<index>|phase=<phase>|case=<index>')); HMAC-SHA256(child, uint64_be(counter)); rejection of values >= floor(2^256/n)*n, then mod n",
+  "replicates": [0],
+  "rungs": [0, 1, 2, 3],
+  "phases": ["atomic", "source"],
+  "atomic_cases_per_rung": [4, 5, 6, 7],
+  "coordinate_targets_per_rung": 4,
+  "source_cases_per_target": 32,
+  "prng": "Python stdlib hmac/sha256, deterministic counter stream",
+  "source_pairing": "one shared public (E,G,Q,a,b) stream; no timing A/B or rho claim"
+}

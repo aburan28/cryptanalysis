@@ -2741,7 +2741,7 @@ pub fn subspace_gate_bench(a: u8, n: u32, l: usize, opts: &GateOptions) -> Optio
         }
     }
 
-    let ns_per_word_xor = calibrate_word_xor();
+    let ns_per_word_xor = calibrate_word_xor(200);
     let ns_per_word_xor_in_rref = measure_ns_per_word_xor_in_rref(1024, 8, opts.seed);
     Some(GateBench {
         a,

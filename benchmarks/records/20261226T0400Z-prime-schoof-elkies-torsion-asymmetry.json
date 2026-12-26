@@ -1,0 +1,174 @@
+{
+  "branch": "research/prime-schoof-elkies-torsion-asymmetry-20261225",
+  "closed_utc": "2026-12-26T04:03:06+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_schoof_elkies_torsion_asymmetry_20261225/native/target/release/prime_schoof_elkies_asym",
+        "--seeds",
+        "research/prime_field_schoof_elkies_torsion_asymmetry_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-schoof-elkies-torsion-asymmetry/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T04:00:41+00:00",
+      "wall_s": 3.654
+    }
+  ],
+  "commit": "021361f0af9c5a0b6e9980c3c133b4ed90960689",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T04:00:41+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-schoof-elkies-torsion-asymmetry"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0400Z-prime-schoof-elkies-torsion-asymmetry",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 24,
+      "name": "p1a_schoof_verified",
+      "note": "Panel 1A exact Schoof #E(F_p) recoveries across 24 prime-order 12..20b curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 120,
+      "name": "p1a_elkies_atkin_matched",
+      "note": "Panel 1A exact Elkies-Atkin splitting matches across 24x5 (curve, odd ell) pairs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 120.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 160,
+      "name": "p1b_composite_ph_verified",
+      "note": "Panel 1B composite 15015|#E Pohlig-Hellman & ell-division root detector matches",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 160.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 1968,
+      "name": "p2a_prime_unique_roots",
+      "note": "Panel 2A prime-order ell-division equations with exact 1 F_p-root matching x([ell^-1 mod N]Q)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1968.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24576,
+      "name": "p2b_mean_mi_bits",
+      "note": "Panel 2B mean mutual information (bits) across 6 torsion/Elkies observables and 6 primes (24,576 pts)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.00016
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 36,
+      "name": "p2b_max_abs_z",
+      "note": "Panel 2B max |Z_prop| across all 36 (observable, ell) cells (< 2.0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.899
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p3_schoof_ops30_slope",
+      "note": "Panel 3 live Schoof ops30 OLS slope vs log2(N) (polylog; wall_ms slope 0.0786)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0328,
+        0.2254
+      ],
+      "unit": "ratio",
+      "value": 0.1291
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3_rho_ops30_slope",
+      "note": "Panel 3 cold W=16 Pollard rho ops30 OLS slope across 64/64 verified solves (wall_ms slope 0.5215, 768 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3765,
+        0.5417
+      ],
+      "unit": "ratio",
+      "value": 0.4591
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 3.654
+    }
+  ],
+  "problem": "ecdlp:prime-schoof-elkies-torsion-asymmetry",
+  "raw": [
+    {
+      "bytes": 30916,
+      "path": "benchmarks/20261225-prime-schoof-elkies-torsion-asymmetry/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/04/04a7cbfd5f8c03239667dfc9852698870bd835147d7d6af7a4cccb104c72b556",
+      "sha256": "04a7cbfd5f8c03239667dfc9852698870bd835147d7d6af7a4cccb104c72b556",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_schoof_elkies_torsion_asymmetry_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_schoof_elkies_torsion_asymmetry_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-schoof-elkies-torsion-asymmetry",
+  "status": "measured",
+  "summary": "Wave 68D Schoof-Elkies ell-torsion asymmetry: P1A 24/24 Schoof #E(F_p) & 120/120 Elkies-Atkin exact; P1B 160/160 composite PH & 160/160 ell-division root detector exact; P2A 1968/1968 prime-order rigid unique root=1 (= x([ell^-1 mod N]Q)); P2B 24,576 pts across 6 observables mean_MI=0.000160 bits, max|Z|=1.899, max|AUC-0.5|=0.0086; P3 polylog Schoof slope 0.1291 (wall 0.0786) vs cold W=16 Pollard rho 64/64 slope 0.4591 (wall 0.5215, 5.39 sigma); Lean 4 125 theorems (0 sorry)",
+  "validation": null
+}

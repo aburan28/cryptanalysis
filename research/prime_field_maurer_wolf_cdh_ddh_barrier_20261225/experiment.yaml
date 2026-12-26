@@ -1,0 +1,193 @@
+schema: crypto.experiment/v1
+id: EXP-PMWC-001
+version: 1
+title: Prime-field E(F_p) Maurer-Wolf auxiliary-curve CDH=>DLP polynomial reduction vs cold coordinate DDH/CDH indistinguishability barrier
+status: draft
+owner: antigravity-wave65b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - maurer-wolf
+  - cdh-to-dlp
+  - ddh-barrier
+  - tate-pairing
+  - two-descent
+  - generic-group-model
+  - lean4
+links:
+  protocol: research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/PROTOCOL.md
+  results: research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/REPORT.md
+question:
+  summary: >-
+    Verify live end-to-end Maurer-Wolf CDH=>DLP polynomial-time reduction via smooth auxiliary
+    curves E_aux(F_N) and weak-curve DDH distinguishing (k=2 Tate pairing, 2|#E 2-descent),
+    and audit whether any of 8 cold coordinate/algebraic/statistical distinguishers achieves
+    non-negligible DDH or approximate-CDH advantage on prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 16 prime-order E(F_p) curves (14..24b, 64 cold targets), does a live Maurer-Wolf
+        solver with opaque CDH oracle and B-smooth auxiliary curves E_aux(F_N) recover 64/64
+        exact discrete logs with polylogarithmic CDH-query scaling vs O(N^0.50) W=16 Pollard
+        rho [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do live weak-curve DDH distinguishers achieve 100.0% advantage (AUC=1.000) via k=2
+        Tate pairing on 12 supersingular curves and ~50.0% advantage (AUC~0.750) via 2-descent
+        parity on 12 even-order 2|#E curves [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 32 prime-order E(F_p) curves (12..20b, 32768 real DDH vs 32768 random triples),
+        do all 8 cold coordinate/algebraic/statistical distinguishers stay at chance
+        (AUC in [0.49, 0.51], max |pooled Z| < 2.0) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Maurer-Wolf implicit field homomorphism & Fermat inversion, Pohlig-Hellman CRT
+        soundness, and Schwartz-Zippel generic-group O(q^2/N) DDH/CDH query lower bound be
+        proved in zero-dep core Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Live Maurer-Wolf recovers 64/64 exact [k_rec]G==Q discrete logs on 16 prime-order
+        14..24b curves with CDH-query OLS slope < 0.25 vs [0.44, 0.56] for matched W=16
+        Pollard rho (64/64 verified) [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        k=2 Tate pairing achieves AUC=1.000 (100% advantage) on 12/12 supersingular curves
+        and 2-descent parity achieves AUC in [0.735, 0.765] (~50% advantage) on 12/12
+        even-order 2|#E curves [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        0/8 cold coordinate/algebraic/statistical distinguishers exceed chance across 65536
+        triples on 32 prime-order E(F_p) curves: all 8 have AUC in [0.49, 0.51] and
+        max |pooled Z| < 2.0 [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/MaurerWolfCdhDdhBarrier.lean compiles under leanprover/lean4:v4.34.1 in < 15 s
+        with >= 55 constructive proved theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-maurer-wolf-cdh-ddh-barrier-20261225
+paths:
+  root: research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225
+  out: research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Maurer-Wolf CDH/DDH crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/native/target/release/prime_mw_cdh_ddh
+      - --seeds
+      - research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/SEEDS.json
+      - --out
+      - research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        64/64 Maurer-Wolf solves and 64/64 Pollard rho solves verify [k_rec]G==Q, all 16
+        auxiliary curves E_aux(F_N) are B-smooth, and CDH-query OLS slope < 0.25 vs
+        [0.44, 0.56] for Pollard rho [pcc:unverified].
+      verdict: >-
+        Positive control 1A confirmed: an exact CDH oracle collapses prime-order E(F_p) ECDLP
+        to polylogarithmic/polynomial time via smooth auxiliary curves E_aux(F_N) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        k=2 Tate pairing hits AUC=1.000 (100% advantage) on 12/12 supersingular curves and
+        2-descent parity hits AUC in [0.735, 0.765] (~50% advantage) on 12/12 even-order
+        2|#E curves [pcc:unverified].
+      verdict: >-
+        Positive control 1B confirmed: weak-curve algebraic structure produces immediate
+        non-negligible DDH distinguishing advantage [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        All 8 cold coordinate/algebraic/statistical distinguishers on 32 prime-order E(F_p)
+        curves (65536 triples) have AUC in [0.49, 0.51] and max |pooled Z| < 2.0 [pcc:unverified].
+      verdict: >-
+        Cold coordinate DDH/CDH indistinguishability barrier confirmed: zero statistical
+        leakage on prime-order E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        lean/MaurerWolfCdhDdhBarrier.lean compiles under Lean 4 v4.34.1 in < 15 s with
+        >= 55 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Machine-checked formalization confirms Maurer-Wolf implicit field isomorphism,
+        Pohlig-Hellman CRT soundness, and generic-group O(q^2/N) DDH/CDH barrier [pcc:unverified].
+  invalidation:
+    - Any Panel 1 Maurer-Wolf or Pollard rho solve fails exact [k_rec]G==Q verification or uses a non-B-smooth auxiliary curve.
+    - Any Panel 2 Tate pairing fails bilinearity/non-degeneracy or any 2-descent map fails homomorphism parity.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/REPORT.md
+    - research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/REPORT.svg
+    - research/prime_field_maurer_wolf_cdh_ddh_barrier_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-maurer-wolf-cdh-ddh-barrier
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
