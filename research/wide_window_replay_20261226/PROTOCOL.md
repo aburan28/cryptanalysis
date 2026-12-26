@@ -17,7 +17,7 @@ asymptotic, wall-time, or sub-rho claim.
   `[0]P,[1]P,...,[255]P` built once each for G and Q per replay document. Process scalar octets from
   most to least significant, applying eight Jacobian doublings followed by the table entry.
 
-Each document performs **508 table additions** (255 per base) with every operation charged. Other
+Each document performs **508 table additions** (254 per base) with every operation charged. Other
 coefficients use the reviewed binary Jacobian path. Target recovery reuses the G table. No scalar
 information beyond public relation coefficients and the recovered candidate is used.
 
