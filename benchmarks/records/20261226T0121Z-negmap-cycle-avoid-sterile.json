@@ -1,0 +1,114 @@
+{
+  "branch": "research/negmap-cycle-avoid-sterile-20261225",
+  "closed_utc": "2026-12-26T01:22:56+00:00",
+  "commands": [
+    {
+      "argv": [
+        "./suite/target/release/examples/negmap_cycle_avoid",
+        "16",
+        "18",
+        "20",
+        "22"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T01:21:59+00:00",
+      "wall_s": 7.699
+    },
+    {
+      "argv": [
+        "./suite/target/release/examples/negmap_cycle_avoid"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T01:22:07+00:00",
+      "wall_s": 2.025
+    }
+  ],
+  "commit": "3dfa9f44d2f93d371b77ef65612eabb3f39a70df",
+  "commit_dirty": true,
+  "created_utc": "2026-12-26T01:21:59+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261226-negmap-cycle-avoid-sterile"
+  ],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+  },
+  "id": "20261226T0121Z-negmap-cycle-avoid-sterile",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4096,
+      "name": "neg_over_bounded_sterile",
+      "note": "the FIX at #3102's bounded 2/4-back scope; CI excludes 1.0 (significant); neg/bounded_point=1.0046 reproduces #3102 null; binary 87e87f0ebb378a05a9931e554fc1ef2032b18d882b89acb14b300f3bece5145e rustc 1.97.0 (2d8144b78 2026-07-07)",
+      "reference": 1.0,
+      "reference_kind": "baseline",
+      "spread": [
+        1.0043,
+        1.0161
+      ],
+      "unit": "ratio",
+      "value": 1.0102
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4096,
+      "name": "bug_cost_bp_over_bs",
+      "note": "pure bug cost: buggy point-match vs fixed sterile, same scope; CI excludes 1.0",
+      "reference": 1.0,
+      "reference_kind": "baseline",
+      "spread": [
+        1.0032,
+        1.0085
+      ],
+      "unit": "ratio",
+      "value": 1.0056
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 4096,
+      "name": "scope_bs_over_avoid",
+      "note": "detection-scope effect: bounded-sterile vs idealized full-table; CI INCLUDES 1.0 (full-table adds nothing)",
+      "reference": 1.0,
+      "reference_kind": "baseline",
+      "spread": [
+        0.9992,
+        1.0016
+      ],
+      "unit": "ratio",
+      "value": 1.0004
+    }
+  ],
+  "problem": "kernel:negmap_cycle_avoid",
+  "raw": [
+    {
+      "bytes": 1482309,
+      "path": "benchmarks/20261226-negmap-cycle-avoid-sterile/data/raw.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/27/27283ba2882f6cf7ca75c540e4c8b921e0cc9bb34157ec7284c13bb7e3aa0d5c",
+      "sha256": "27283ba2882f6cf7ca75c540e4c8b921e0cc9bb34157ec7284c13bb7e3aa0d5c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "benchmarks/20261226-negmap-cycle-avoid-sterile/report.pdf",
+    "png": [],
+    "svg": [
+      "benchmarks/20261226-negmap-cycle-avoid-sterile/confirm.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "negmap-cycle-avoid-sterile",
+  "status": "measured",
+  "summary": "Controlled 5-arm cycle-avoidance: the ~1% recovery is the correctness FIX at #3102's bounded 2/4-back scope (neg/bounded_sterile 1.0102 [1.0043,1.0161], CI excludes 1.0), NOT the idealized full-table oracle (scope bs/avoid 1.0004 [0.9992,1.0016], CI includes 1.0). neg/bounded_point 1.0046 reproduces #3102's null; pure bug cost bp/bs 1.0056. Invariant: 26 spurious fires in buggy arm, 0 in fixed; 20480 logs self-verify [recovered]G==Q. Saving is avoided restarts (each an O(logN) fresh mult). Binary 87e87f0ebb378a05a9931e554fc1ef2032b18d882b89acb14b300f3bece5145e rustc 1.97.0 (2d8144b78 2026-07-07). Toy tier.",
+  "validation": null
+}
