@@ -1,0 +1,18 @@
+{
+  "schema": "sha2-sfs-gc14-phase3-z3-core/v1",
+  "status": "source-and-inputs-frozen-before-search",
+  "protocol_and_source_commit": "d40e8553a4f5d7ff3d5a448a89551966868f83d8",
+  "hashes_sha256": {
+    "driver": "0d54e8ff28dbf37eaff5808d537be14e19740da910df4f2bc925d81a55be81b4",
+    "phase3_input": "46a320f7b21937ba06f9801d17ae37eec2a20d0cebb132ba20ba4e5e0028e88d",
+    "positive_control_input": "671dd0af1e7cb470add82be57b19d57e8c38d0d828f0681eb0cca23e7c9efd86",
+    "sha256_reduced": "e7a5aa1e6d6c9e05ad6f62448121fda885597115448d7dd02acb03f205c0875d"
+  },
+  "python": "/workspace/sha2venv/bin/python",
+  "z3": "4.15.4",
+  "random_seed": 1,
+  "z3_timeout_ms": 30000,
+  "external_wall_cap_seconds": 45,
+  "workers": 1,
+  "run_command": "timeout 45 /workspace/sha2venv/bin/python -B research/sha2_sfs_local27_20261226/phase3_z3_core.py research/sha2_sfs_local27_20261226/runs/gc14_delta1_trace/phase3_start.txt > research/sha2_sfs_local27_20261226/runs/gc14_phase3_z3/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_phase3_z3/stderr.log"
+}
