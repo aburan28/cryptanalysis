@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-algebraic-torus-t2-t6-xtr-rationality-20261225",
+  "closed_utc": "2026-12-26T05:36:27+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/native/target/release/prime_torus_rationality",
+        "--seeds",
+        "research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-algebraic-torus-t2-t6-xtr-rationality/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T05:33:39+00:00",
+      "wall_s": 8.579
+    }
+  ],
+  "commit": "365cf9743849c89ce72e7a49975c51cf03a1631a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T05:33:39+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-algebraic-torus-t2-t6-xtr-rationality"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0533Z-prime-algebraic-torus-t2-t6-xtr-rationality",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1A+1B+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 8.577487
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "t2_zi_ic_ops30_slope",
+      "note": "Panel 1B T_2(F_p) Z[i] IC ops30 OLS slope across 16..30b (32/32 verified)",
+      "reference": 0.493551,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.29797
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "t2_zi_ic_gops_slope",
+      "note": "Panel 1B T_2(F_p) Z[i] IC group_ops OLS slope across 16..30b (32/32 verified)",
+      "reference": 0.493551,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.169941
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "t2_28b_speedup_gops",
+      "note": "Panel 1B 28b group_ops speedup of T_2 Z[i] IC over matched W=16 T_2 Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 7.887373
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "t2_30b_speedup_gops",
+      "note": "Panel 1B 30b group_ops speedup of T_2 Z[i] IC over matched W=16 T_2 Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 8.655002
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "t2_28b_speedup_ops30",
+      "note": "Panel 1B 28b ops30 speedup of T_2 Z[i] IC over matched W=16 T_2 Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.994973
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "cyclotomic_cold_coprime_count",
+      "note": "Panel 2 cold prime-order E(F_p) curves coprime to Phi_1,2,3,4,6,12 (64/64 = 100%, 0/384 hits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 64.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p3_t2_ic_vs_ec_rho_28b_ops30",
+      "note": "Panel 3 28b ops30 speedup of T_2(F_p) Z[i] IC over matched cold E(F_p) W=16 Pollard rho",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 8.738136
+    }
+  ],
+  "problem": "ecdlp:prime-algebraic-torus-t2-t6-xtr-rationality",
+  "raw": [
+    {
+      "bytes": 27832,
+      "path": "benchmarks/20261225-prime-algebraic-torus-t2-t6-xtr-rationality/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ce/ce4a1bcbee4fddf2436e3e752427420a3078af1687eee9212ecae07390aabf61",
+      "sha256": "ce4a1bcbee4fddf2436e3e752427420a3078af1687eee9212ecae07390aabf61",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-algebraic-torus-t2-t6-xtr-rationality",
+  "status": "measured",
+  "summary": "Wave 72D algebraic torus T_2/T_6 (XTR) rationality & Z[i] IC vs E(F_p): P1A 14k/14k Cayley (2x) & 14k/14k XTR (3x); P1B 64/64 T_2 solves (IC ops30 slope 0.298, gops 0.170 vs rho 0.494, 7.89x/8.66x gops at 28/30b); P2 140k triples (100% vs 0.000% Cayley law, 100% vs 0% relation lift) & 64/64 cold E(F_p) coprime to Phi_1..12 (min k_emb=2890, 7/7 SS k=2 controls); P3 84/84 solves (0.323 < 0.513, 0.534, 8.74x over E(F_p) rho at 28b) + 90 Lean 4 theorems (0 sorry)",
+  "validation": null
+}
