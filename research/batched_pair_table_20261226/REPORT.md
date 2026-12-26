@@ -1,6 +1,6 @@
 # Batched dense pair-table inversion
 
-Status: full panel, analysis, and remote readback complete; independent full-panel audit is in progress.
+Status: full panel, analysis, remote readback, and independent full-panel audit complete.
 All empirical results are `[pcc:unverified]`. Implementation commit:
 `ac920382f589a8bc78f6e136b2002068815aacf0`; draft PR #3721.
 
@@ -48,6 +48,11 @@ seven analysis tests pass. The end-to-end control requires byte-identical docume
 inversions, more charged batch multiplications, correct target recovery, 508 table additions, and zero
 replay inversions. Independent agent-48 reviewed the arithmetic, charged inversion accounting, insertion
 order, arm wiring, and completed differentials before clearing the full ladder.
+
+The independent full-panel audit found no numerical blocker. It freshly replayed every primary document
+with zero mismatches: 47,578 relations, 67,234 accounted partial candidates, 258,358 extra terms, 96
+targets, and 48,768 table additions, with zero inversions. It reproduced all paired statistics, admission,
+the sole transition, and the ordering-control evidence. The report's admission total is 24+22+24+23 = 93.
 
 The Clippy command reaches the library and fails on 42 existing warnings outside this change, including
 `--no-deps`. No Clippy pass is claimed. The release example builds successfully with the installed stable
