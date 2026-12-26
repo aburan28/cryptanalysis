@@ -298,67 +298,6 @@ pub fn adjacent_frobenius_sum_x(
     Ok(x.add(&inverse))
 }
 
-/// Visit all positive compositions of `total` into `parts` entries, stopping
-/// when `visit` returns false. The gap tuple describes positions on the
-/// 131-cycle of normal-coordinate Frobenius rather than field elements.
-fn visit_positive_gaps<F: FnMut(&[u32]) -> bool>(
-    total: u32,
-    parts: usize,
-    depth: usize,
-    gaps: &mut [u32; 5],
-    visit: &mut F,
-) -> bool {
-    if depth + 1 == parts {
-        gaps[depth] = total;
-        return visit(&gaps[..parts]);
-    }
-    for gap in 1..=total - (parts - depth - 1) as u32 {
-        gaps[depth] = gap;
-        if !visit_positive_gaps(total - gap, parts, depth + 1, gaps, visit) {
-            return false;
-        }
-    }
-    true
-}
-
-fn canonical_gap_rotation(gaps: &[u32]) -> bool {
-    (1..gaps.len()).all(|shift| {
-        (0..gaps.len())
-            .map(|i| gaps[(i + shift) % gaps.len()])
-            .cmp(gaps.iter().copied())
-            != std::cmp::Ordering::Less
-    })
-}
-
-/// The 131 normal-coordinate bit positions in Frobenius order.
-pub fn normal_frobenius_cycle() -> Result<[usize; DEGREE as usize], String> {
-    let onb = Onb::new(DEGREE);
-    let mut permutation = [0usize; DEGREE as usize];
-    for (bit, slot) in permutation.iter_mut().enumerate() {
-        let basis = BigUint::one() << bit;
-        let image = onb.to_coords(&onb.frobenius(&onb.encode_coords(&basis)));
-        if image.count_ones() != 1 {
-            return Err("normal-coordinate Frobenius is not a permutation".into());
-        }
-        *slot = image.bits() as usize - 1;
-    }
-    let mut cycle = [0usize; DEGREE as usize];
-    let mut seen = [false; DEGREE as usize];
-    let mut bit = 0usize;
-    for slot in &mut cycle {
-        if seen[bit] {
-            return Err("normal-coordinate Frobenius cycle closed early".into());
-        }
-        seen[bit] = true;
-        *slot = bit;
-        bit = permutation[bit];
-    }
-    if bit != 0 {
-        return Err("normal-coordinate Frobenius cycle did not close".into());
-    }
-    Ok(cycle)
-}
-
 /// Construct and cross-check every public mathematical input needed by the
 /// native relation pipeline.
 pub fn validated_profile() -> Result<(KoblitzCurve, BinaryPoint, FrobeniusFactorBase), String> {
