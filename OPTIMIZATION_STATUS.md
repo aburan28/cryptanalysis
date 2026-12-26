@@ -1149,6 +1149,40 @@ vectorises eight lanes at a time; algorithm, answer, S and verified
 replay unchanged). Ratchet: the in-memory IC pipeline is ~97.6% fewer
 instructions per run than increment 2 at the profiled size.
 
+## Increment 22 (2026-12-20): the SIMD kernel's batch-inversion scratch is reused, not allocated per call (PR #3127, stacked on increment 21 / PR #3126)
+
+**Question:** `Simd512::kernel` allocated a fresh `Vec::with_capacity(8)`
+per call for the batched inversion's prefix products — ~10.6K allocations
+per run.
+
+**Change:** the scratch is now a `BatchScratch` field (`tmp`, AVX-512-
+gated) passed into the kernel; `batch_inv` clears and resizes it itself,
+so the capacity persists across blocks. The simd256 fallback keeps its
+local allocation (cold path).
+
+**Measured (degree 23, same toolchain, 5 runs):**
+
+| arm | instructions | S | verified |
+|---|---|---|---|
+| increment 21 | 182.8M – 183.8M (median 183.0M) | 1.119e3 | true |
+| **increment 22** | **182.1M – 182.8M (median 182.2M)** | 1.119e3 (bit-identical) | true |
+| **reduction** | **~0.4%** | unchanged | |
+
+Degree 13: 25.7M. Cumulative from increment 2: ~7.68B → ~182.2M ≈
+**97.6%**.
+
+**Correctness:** 242 tests pass (including the AVX-512 kernel
+equivalence tests); the `KIC_SCAN_SIMD=0` scalar control still recovers
+the log; clippy-neutral (42 pre-existing `-D warnings`, 0 added).
+
+**Files changed:**
+- `suite/src/cryptanalysis/koblitz_fast.rs` — `BatchScratch.tmp` field;
+  the simd512 kernel takes the scratch instead of allocating.
+
+**Class:** engineering (instructions fell ~0.4%; the kernel's per-call
+allocation is gone; algorithm, answer, S and verified replay unchanged).
+Ratchet: the in-memory IC pipeline is ~97.6% fewer instructions per run
+than increment 2 at the profiled size.
 ## Increment 17 (2026-12-20): boundary-suite linalg wiring (PR #3121, stacked on increment 15 / PR #3116)
 
 **Question:** can the boundary ledger select the relation-matrix solver per run, and
