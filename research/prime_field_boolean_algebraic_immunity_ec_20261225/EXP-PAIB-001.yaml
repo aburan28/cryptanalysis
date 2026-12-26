@@ -1,0 +1,197 @@
+schema: crypto.experiment/v1
+id: EXP-PAIB-001
+version: 1
+title: Boolean Algebraic Immunity, Courtois-Meier F_2-Annihilator Attacks, Reed-Muller ANF, and Walsh Nonlinearity vs Prime-Order E(F_p) Discrete-Log Bit Functions
+status: draft
+owner: antigravity-wave89a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - algebraic-immunity
+  - courtois-meier
+  - reed-muller-anf
+  - walsh-nonlinearity
+  - kummer-2-descent
+  - lean4
+links:
+  protocol: research/prime_field_boolean_algebraic_immunity_ec_20261225/PROTOCOL.md
+  results: research/prime_field_boolean_algebraic_immunity_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Audit exact F_2 Boolean algebraic immunity AI(f), Courtois-Meier low-degree
+    annihilator attacks (f * g = 0), Reed-Muller ANF degree, and Walsh-Hadamard
+    nonlinearity NL(f) on prime-order E(F_p) discrete-log bit functions (LSB, MSB)
+    against planted low-AI Boolean controls, even-order Kummer 2-descent controls,
+    and matched W=16 Pollard rho, certified with >= 105 zero-dep Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep bit-packed F_2 Mobius/FWHT/Gaussian-elimination annihilator
+        solver achieve 100.0% exact AI(f) detection and full-domain annihilator witness
+        verification across 24 planted affine (AI=1), quadratic-annihilated (AI=2), and
+        majority/random high-AI Boolean functions for n in {8, 9, 10} [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does the Kummer 2-descent quadratic character ((x(Q)-r)/p) == (-1)^k achieve
+        100.0% exact LSB(k) recovery (AUC=1.0000, MI_bc=1.0000 bits) across 16 even-order
+        2 | #E(F_p) curves (9b..12b, 16,000 points) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 16 exhaustive prime-order E(F_p) curves (7b..10b, N in [101, 1031]) and 28
+        cold 12b..18b prime-order curves (14,000 held-out targets), do f_LSB and f_MSB
+        saturate maximal algebraic immunity, maximal deg_ANF >= n-1, random-function
+        Walsh nonlinearity (|Z| < 2.0), and 0/28 bounded-degree annihilator generalization
+        (AUC in [0.493, 0.507], MI_bc <= 0.0002 bits) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In end-to-end 12b..18b benchmarks, does matched W=16 negation-map Pollard rho
+        (112/112 verified, OLS ~ 0.50, O(1) RAM) strictly dominate both cold degree-2
+        annihilator probes (0/28) and the Courtois-Meier F_2 linear-algebra floor
+        C(n, floor(n/2))^2 (OLS ~ 2.0) on 28/28 curves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the F_2 annihilator support-partition theorem, binomial sum and Courtois-Meier
+        AI(f) <= ceil(n/2) upper bound, central binomial exponential lower bound
+        4^m <= (2m+1) * C(2m, m), and odd-order x-coordinate LSB ambiguity theorem be
+        formalized in zero-dep Lean 4 v4.34.1 with >= 105 public theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 24/24 planted Boolean functions across n in {8, 9, 10} achieve exact AI(f)
+        recovery (8 affine AI=1 NL=0, 8 quadratic-annihilated AI=2 with 100% verified
+        annihilators, 8 majority/random AI in {floor(n/2), ceil(n/2)}) with 0 Mobius
+        and 0 Parseval errors [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 16/16 even-order curves (16,000/16,000 points) achieve exact 100.0% Kummer
+        LSB(k) recovery with AUC=1.0000 and MI_bc=1.0000 bits [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        16/16 exhaustive 7b..10b curves saturate maximal AI (0 degree-1/2 annihilators
+        on n >= 8), deg_ANF >= n-1, and matched random Walsh nonlinearity (|Z| < 2.0);
+        28/28 cold 12b..18b curves yield 0/28 generalizing d<=2/d<=3 annihilators,
+        AUC in [0.493, 0.507], and MI_bc <= 0.0002 bits vs 100.0% on planted AI=2 controls [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        W=16 negation-map Pollard rho verifies 112/112 solves with OLS slope in
+        [0.42, 0.58] and O(1) RAM, dominating Courtois-Meier LA floor (OLS in [1.75, 2.05])
+        on 28/28 curves while cold deg-2 probe yields 0/28 recoveries [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/BooleanAlgebraicImmunityEcWall.lean compiles under Lean 4 v4.34.1 in < 15 s
+        with >= 105 public theorems, 0 sorry, 0 axiom, and 0 native_decide [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-boolean-algebraic-immunity-ec-20261225
+paths:
+  root: research/prime_field_boolean_algebraic_immunity_ec_20261225
+  out: benchmarks/20261225-prime-boolean-algebraic-immunity-ec
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_boolean_algebraic_immunity_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_boolean_algebraic_immunity_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_boolean_algebraic_immunity_ec_20261225/native/target/release/prime_boolean_ai_ec
+      - --seeds
+      - research/prime_field_boolean_algebraic_immunity_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-boolean-algebraic-immunity-ec/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-boolean-algebraic-immunity-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3, Q4]
+      when: >-
+        Positive controls verify 24/24 planted AI(f) and 16,000/16,000 Kummer LSB(k),
+        while 16/16 exhaustive 7b..10b and 28/28 cold 12b..18b prime-order curves
+        saturate maximal AI, deg_ANF >= n-1, random Walsh NL, 0/28 cold annihilator
+        generalization, and 112/112 W=16 Pollard rho dominates Courtois-Meier LA on 28/28 curves [pcc:unverified].
+      verdict: >-
+        Decisive negative obstruction: prime-order E(F_p) discrete-log bit maps saturate
+        maximal Boolean algebraic immunity and ANF degree, forcing Courtois-Meier F_2
+        annihilator linear algebra to Omega(N^2 / log N), exponentially worse than
+        O(sqrt(N)) Pollard rho [pcc:unverified].
+    - id: R2
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public theorems, 0 sorry,
+        and standard core axioms only [pcc:unverified].
+      verdict: >-
+        Support partition, Courtois-Meier AI <= ceil(n/2) bound, central binomial
+        exponential LA floor, and odd-order x-coordinate LSB ambiguity formally certified [pcc:unverified].
+  invalidation:
+    - Any F_2 Mobius involution or i128 Parseval mismatch.
+    - Panel 1 planted control fails 24/24 exact AI(f) detection or annihilator witness verification.
+    - Panel 2 even-order Kummer control fails 16,000/16,000 exact LSB(k) recovery.
+    - Any Pollard rho solve fails exact [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding timeout is recorded censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_boolean_algebraic_immunity_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_boolean_algebraic_immunity_ec_20261225/REPORT.md
+    - research/prime_field_boolean_algebraic_immunity_ec_20261225/REPORT.svg
+    - research/prime_field_boolean_algebraic_immunity_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-boolean-algebraic-immunity-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
