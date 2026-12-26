@@ -1,0 +1,187 @@
+schema: crypto.experiment/v1
+id: EXP-PMRC-001
+version: 1
+title: Prime-field toy-to-medium-tier 20..44b matched rho calibration and r-adding spectral gap audit
+status: draft
+owner: antigravity-wave55c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - pollard-rho
+  - negation-map
+  - bsgs
+  - finite-size-scaling
+  - spectral-gap
+  - lean4
+links:
+  protocol: research/prime_field_medium_rho_calibration_20261225/PROTOCOL.md
+  results: research/prime_field_medium_rho_calibration_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve LEAD-RHO-matched-rho-calibration (H-ECDLP-ff38dc, KR-RHO-cd0049) by sealing
+    replay-verified 20..44b prime-order bounds for rho.plain, rho.negation (escape_full),
+    and bsgs.negation, fitting R(N) = 1 + c/N^beta, and auditing exact r-adding Cayley
+    spectral gaps on 12..14b curves [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does medium-tier (32..44b) prime-order rho.negation converge within <= 1.10x of
+        sqrt(pi*N/4) or persist at 1.3..1.5x [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does R(N) = 1 + c/N^beta explain the toy-to-medium excess ratio and recover
+        alpha ~ 0.50 and Rayleigh CV ~ 0.5227 on the medium tier [pcc:unverified]?
+    - id: Q3
+      text: >-
+        How do exact Cayley spectral gap 1 - |lambda_2| and mixing time t_mix(1/4) govern
+        the Teske r-adding collision factor c(r) for r in {4, 8, 16, 20, 32, 64} [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the finite-size bias law, local slope depression, negation floor ratio,
+        Cayley doubly-stochastic stationarity, and bsgs.negation bounds be certified in
+        zero-dep Lean 4 v4.34.1 with >= 35 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Medium-tier (32..44b) rho.negation lands within <= 1.10x of sqrt(pi*N/4) on both
+        pure walk ops and total charged ops [pcc:unverified].
+      confidence: 0.92
+    - id: P2
+      about: [Q2]
+      text: >-
+        Toy-tier (20..28b) rho.negation shows >= 1.25x excess and alpha_toy < 0.45,
+        R(N) = 1 + c/N^beta fits with beta in [0.35, 0.55] and R^2 >= 0.90, and
+        alpha_medium recovers [0.47, 0.53] [pcc:unverified].
+      confidence: 0.90
+    - id: P3
+      about: [Q1, Q2]
+      text: >-
+        Medium-tier rho.plain/rho.negation ratio lies in [1.30, 1.52], pooled CV lies in
+        [0.42, 0.62], and bsgs.negation lands in [1.00, 1.12]*sqrt(N) [pcc:unverified].
+      confidence: 0.92
+    - id: P4
+      about: [Q1]
+      text: >-
+        All 888/888 solves verify [k_rec]G == Q, all 592/592 rho solves pass independent
+        DP-trail replay certificates, and 48/48 A/A replays are bit-identical [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Exact Fourier and sparse power-iteration |lambda_2| agree to < 1e-8 across 30
+        (curve, r) cells, spectral gap grows with r, degraded control collapses below 1e-3,
+        and Teske c(r) drops from ~1.22..1.38x at r=4 to <= 1.06x at r=32 [pcc:unverified].
+      confidence: 0.94
+    - id: P6
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 builds cleanly in < 5 s with >= 35 theorems and 0 sorry [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-medium-rho-calibration-20261225
+paths:
+  root: research/prime_field_medium_rho_calibration_20261225
+  out: research/prime_field_medium_rho_calibration_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_medium_rho_calibration_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_medium_rho_calibration_20261225/lean
+    timeout_s: 120
+  - id: run-calibration
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_medium_rho_calibration_20261225/native/target/release/prime_medium_rho_cal
+      - --seeds
+      - research/prime_field_medium_rho_calibration_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-medium-rho-calibration/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-medium-rho-calibration/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Medium-tier (32..44b) rho.negation total_ops/floor_neg <= 1.10 with 100% replay
+        verification and R(N) = 1 + c/N^beta fits toy-to-medium convergence [pcc:unverified].
+      verdict: >-
+        Finite-size setup/DP bias confirmed: toy 1.453x excess disappears at medium prime
+        tiers and LEAD-RHO-matched-rho-calibration resolves cleanly [pcc:unverified].
+    - id: R2
+      about: [Q1]
+      when: >-
+        Medium-tier (32..44b) rho.negation total_ops/floor_neg >= 1.30 despite clean
+        escape_full and replay verification [pcc:unverified].
+      verdict: >-
+        Persistent walk shortfall detected: reopen LEAD-RHO-negation-map-fruitless-cycles [pcc:unverified].
+    - id: R3
+      about: [Q3, Q4]
+      when: >-
+        Panel 2 spectral-gap cross-check < 1e-8 across 30 cells, Teske c(32) <= 1.06x,
+        and Lean 4 builds with >= 35 theorems and 0 sorry [pcc:unverified].
+      verdict: >-
+        Spectral-gap audit and formal algebraic proofs certified [pcc:unverified].
+  invalidation:
+    - Any curve fails startup primality, Hasse, ordinary j-invariant, or [N]G == O checks.
+    - Any solve fails [k_rec]G == Q or independent DP-trail replay verification.
+    - Any A/A replay run fails bit-exact parity.
+    - Panel 2 Fourier vs sparse power-iteration |lambda_2| error exceeds 1e-7.
+  censoring:
+    - Any step exceeding wall timeout or loop cap is recorded censored and not dropped.
+reporting:
+  results_file: research/prime_field_medium_rho_calibration_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_medium_rho_calibration_20261225/REPORT.md
+    - research/prime_field_medium_rho_calibration_20261225/REPORT.svg
+    - research/prime_field_medium_rho_calibration_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-medium-rho-calibration
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

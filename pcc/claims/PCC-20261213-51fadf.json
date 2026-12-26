@@ -1,0 +1,30 @@
+{
+ "claim_type": "data",
+ "created_at": "2026-12-13T01:10:24Z",
+ "id": "PCC-20261213-51fadf",
+ "kind": "statement",
+ "producer": {
+  "commit": "972f44e0797cfbaa0ffa3053303deace19f305b6",
+  "model": "GPT-6",
+  "session": "T-604"
+ },
+ "proofs": [
+  {
+   "kind": "attestation",
+   "subject": {
+    "path": "suite/research/s4_shared_grid_20261212/verify_grid.rs",
+    "sha256": "d63e8d48048a5e39a3eca2153e871315f03f2b23ba9969163d9136f4207cf9ad"
+   }
+  },
+  {
+   "kind": "attestation",
+   "subject": {
+    "path": "suite/research/s4_shared_grid_20261212/grid.tsv",
+    "sha256": "35f9465a71249f39c622e4610c95562fb6b53e8f48651262ae89c48e0b4d3e42"
+   }
+  }
+ ],
+ "schema": "pcc.claim/v1",
+ "scope": "domain: non-ecdlp, evaluator: check_coefficient_grid, finite coefficient interpolation only, exhaustive fixed fixtures",
+ "statement": "Over the 17 fixed finite-field domains and arities in grid.tsv, the Hasse products accept exactly the monic polynomials that split with all roots in the prescribed set, including repetitions."
+}

@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-fiber-product-shared-x-20261225",
+  "closed_utc": "2026-12-25T19:06:00+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_fiber_product_shared_x_20261225/native/target/release/prime_fiber_product",
+        "--seeds",
+        "research/prime_field_fiber_product_shared_x_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-fiber-product-shared-x/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T19:03:18+00:00",
+      "wall_s": 1.116
+    }
+  ],
+  "commit": "d436bdc3a1baed03fae883d2b8f23fbf371b1760",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T19:03:18+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-fiber-product-shared-x"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1903Z-prime-fiber-product-shared-x",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "kani_rosen_exact_pairs",
+      "note": "32/32 exact projective Kani-Rosen V4 pairs (16 anomalous + 16 supersingular k=2, 12..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 32.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "mean_shared_x_density",
+      "note": "Mean |X_shared|/p across 32 pairs (theory 0.2500)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.249203
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "mean_abs_mi_z",
+      "note": "Mean |Z| of discrete-log MI across 30,851 shared-x points (m in {2,3,4,8})",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9179
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "aux_transfer_over_vieta_8n",
+      "note": "68/59.37 E_aux 3-relation hits vs exact Vieta depressed-cubic 8/N null (Vieta-QR ctrl = 60)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.1454
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "jac_h_4div_transfer_hits",
+      "note": "Exact 0/32,000 Jac(H) 4-divisor transfer hits (unconditional F_p[x]/(f1)=F_p^3 obstruction)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "pos_ctrl_min_z8",
+      "note": "Min Z_8 of isomorphic positive controls (100.0% relation transfer on 32/32 curves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 302.5
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "shared_x_e2e_tpr_penalty",
+      "note": "Mean F_C/F_E trials-per-relation penalty across 32 pairs (theory 4.0x for m=2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.631
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 1.116
+    }
+  ],
+  "problem": "ecdlp:prime-fiber-product-shared-x",
+  "raw": [
+    {
+      "bytes": 57539,
+      "path": "benchmarks/20261225-prime-fiber-product-shared-x/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b1/b14fdd3dbfd8f4c321442d171a6009b54598b5df7f24d370e2084f806c02da75",
+      "sha256": "b14fdd3dbfd8f4c321442d171a6009b54598b5df7f24d370e2084f806c02da75",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_fiber_product_shared_x_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_fiber_product_shared_x_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-fiber-product-shared-x",
+  "status": "measured",
+  "summary": "Wave 51B prime-field fiber products C = E x_{P^1} E_aux (32/32 Kani-Rosen V4 pairs 12..18b, 30,851 SSA/MOV verified, zero MI leakage vs 302+ sigma isomorphic pos controls, 68 vs 59.37 Vieta 8/N E_aux rels & 60 Vieta-QR ctrl, exact 0/32,000 Jac(H) 4-divisor transfers proved via F_p^3, 4.63x F_C trials/rel penalty vs F_E, 128/128 verified W=16 Pollard rho) + 70 Lean 4 theorems",
+  "validation": null
+}

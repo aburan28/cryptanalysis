@@ -1,0 +1,3 @@
+[ic-fast] 60s workers 4 trials 27986944 (466083/s) smooth 994 relations 994/3896 trials/relation 28156 eta 175s
+[ic-fast] 120s workers 4 trials 56244224 (468510/s) smooth 2007 relations 2007/3896 trials/relation 28024 eta 113s
+[ic-fast] 180s workers 4 trials 84670464 (470256/s) smooth 2957 relations 2957/3896 trials/relation 28634 eta 57s

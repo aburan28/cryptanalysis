@@ -1,0 +1,6 @@
+name = "classGroupIdealTransfer"
+version = "0.1.0"
+defaultTargets = ["ClassGroupIdealTransfer"]
+
+[[lean_lib]]
+name = "ClassGroupIdealTransfer"

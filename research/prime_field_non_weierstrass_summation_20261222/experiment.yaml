@@ -1,0 +1,218 @@
+schema: crypto.experiment/v1
+id: EXP-NON-WEIERSTRASS-SUMMATION-001
+experiment_tag: NON-WEIERSTRASS-SUMMATION-MODELS-20261222
+version: 1
+title: "Non-Weierstrass 3-point summation polynomials (Edwards y, Montgomery x, Jacobi quartic, Hesse cubic), small-root LLL reach, and cold blind ECDLP vs Pollard rho"
+status: completed
+owner: antigravity
+created: "2026-12-22"
+tags:
+  - prime-field-ecdlp
+  - non-weierstrass-models
+  - twisted-edwards-summation
+  - montgomery-summation
+  - jacobi-quartic
+  - hesse-cubic
+  - howgrave-graham-lll
+  - curve-presentation-invariance
+links:
+  atlas_leads:
+    - LEAD-EXO-lattice-query-lower-bound
+    - LEAD-ICE-curve-presentation-invariance
+  protocol: research/prime_field_non_weierstrass_summation_20261222/PROTOCOL.md
+  predictions: research/prime_field_non_weierstrass_summation_20261222/PREDICTIONS.md
+  seeds: research/prime_field_non_weierstrass_summation_20261222/SEEDS.json
+  results: research/prime_field_non_weierstrass_summation_20261222/REPORT.md
+  prior_evidence:
+    - crypto-autoresearcher:experiments/semaev-alternatives-20261105/results/SA-19/REPORT.md
+    - crypto-autoresearcher:experiments/semaev-alternatives-20261105/results/SA-13/REPORT.md
+question:
+  summary: >-
+    Closing the open non-Weierstrass coordinate presentation questions in LEAD-EXO-lattice-query-lower-bound
+    (SA-19 Twisted Edwards-y certificate budget 8 vs Weierstrass-x budget 9) and LEAD-ICE-curve-presentation-invariance:
+    across alternative birational elliptic-curve models over F_p (Short Weierstrass x, Montgomery x,
+    Twisted Edwards y, Jacobi Quartic u and v, and Hesse Cubic u = X/Z), what are the exact 3-point
+    coordinate summation polynomials S_3^M, multidegrees, total degrees, monomial counts, 2D/3D Newton
+    polytope volumes, and SA-19 certificate budgets; does Twisted Edwards y beat Weierstrass/Montgomery x
+    in 2-variable form-lattice small-root reach (1/8 = 0.1250 vs 1/9 = 0.1111) while every degree-2 or
+    higher projection remains strictly capped below beta = 1/2; and on birationally isomorphic 4 | #E(F_p)
+    prime-subgroup curves across 16, 18, 20, 22 bits (Stream A + Stream A'), can edwards_m5_ic,
+    montgomery_m5_ic, weierstrass_m5_ic, or edwards_coppersmith_s3 beat cyclefree_pollard_rho in cold
+    ops30 and wall ns/solve?
+  questions:
+    - id: Q1
+      text: "Can any non-Weierstrass rational coordinate model achieve 3-point coordinate summation multidegree < (2, 2, 2) or univariate/bivariate LLL small-root recovery reach beta* >= 1/2, and does Twisted Edwards y verify exact 9-monomial S_3^{Ed} with certificate budget w = 8 (reach ~1/8 = 0.1250) vs Weierstrass/Montgomery w = 9 (~1/9 = 0.1111), Jacobi quartic u w = 18, Jacobi quartic v w = 110, and Hesse cubic w = 126?"
+    - id: Q2
+      text: "Do the exact birational maps E_Ed <-> E_Mont <-> E_W on complete ordinary 4 | #E(F_p) curves across 16, 18, 20, 22 bits verify 100% point bijection, homomorphism preservation, and [x]G == Q subgroup discrete-log agreement?"
+    - id: Q3
+      text: "Across 16, 18, 20, 22 bits on Stream A and Stream A', do edwards_m5_ic, montgomery_m5_ic, weierstrass_m5_ic, or edwards_coppersmith_s3 beat cyclefree_pollard_rho in cold ops30 and cold wall ns/solve at 20-22 bits with 100% [x]G == Q, or do the three native m=5 IC presentations agree within a bounded constant factor while losing to Pollard rho?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Exact multidegree/total-degree/monomial/3!Vol_3/budget census confirms Weierstrass x (2,2,2)/4/13(10 at b=0)/28(16)/w=9, Montgomery x (2,2,2)/4/11/16/w=9, Twisted Edwards y (2,2,2)/6/9/48/w=8, Jacobi quartic u (4,4,4)/12/11/128/w=18, Jacobi quartic v (8,8,8)/24/141/2304/w=110, Hesse cubic u (9,9,9)/18/88/2916/w=126; no coordinate achieves multidegree < (2,2,2)."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "100% round-trip birational bijection, group homomorphism preservation, and [x]G == Q agreement across E_Ed <-> E_Mont <-> E_W on all 16..22-bit instances."
+      confidence: 0.99
+    - id: P3
+      about: [Q1]
+      text: "Bivariate 4D SA-19 form-lattice reach beta* on p62 lands in [0.120, 0.130] for Twisted Edwards y (~1/8) vs [0.108, 0.118] for Weierstrass/Montgomery x (~1/9), while univariate Howgrave-Graham shift lattices collapse below 40% recovery (0% HG norm pass) at beta = 0.50 across all models."
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: "Falsifier REFUTED: edwards_m5_ic, montgomery_m5_ic, and weierstrass_m5_ic stay within <= 2.5x of one another in cold ops30, edwards_coppersmith_s3 pays large LLL overhead, and every algebraic/lattice arm loses to cyclefree_pollard_rho by > 10x in cold ops30 and cold wall ns/solve at 20 and 22 bits."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-non-weierstrass-sum-20261222
+  frozen:
+    - path: research/prime_field_non_weierstrass_summation_20261222/PROTOCOL.md
+      sha256: 6d92e406e61d789d0b242481320120eb1686f741f20f215a0828533f07e54b4d
+    - path: research/prime_field_non_weierstrass_summation_20261222/PREDICTIONS.md
+      sha256: fccff6df8901efe8b4178488936cde17e82840a29269d9b2576071c2cf69572f
+    - path: research/prime_field_non_weierstrass_summation_20261222/SEEDS.json
+      sha256: 67976dd64d51a566d3fef62c87cc4d476d93625648d92e6307b319db85c582e6
+paths:
+  root: research/prime_field_non_weierstrass_summation_20261222
+  out: research/prime_field_non_weierstrass_summation_20261222/results
+matrix:
+  axes:
+    bits: [16, 18, 20, 22]
+    model_census: [weierstrass_x, weierstrass_x_b0, montgomery_x, twisted_edwards_y, jacobi_quartic_u, jacobi_quartic_v, hesse_cubic_u]
+    solver_arm: [edwards_m5_ic, montgomery_m5_ic, weierstrass_m5_ic, edwards_coppersmith_s3, cyclefree_pollard_rho]
+    stream: [A, A_prime]
+  id_template: "b{{bits}}-{{solver_arm}}-{{stream}}"
+steps:
+  - id: rust_tests_and_clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/prime_field_non_weierstrass_summation_20261222/native/Cargo.toml]
+    timeout_s: 60
+  - id: lean_proofs
+    scope: once
+    runs_on: host
+    argv: [lake, --dir, research/prime_field_non_weierstrass_summation_20261222/lean, build]
+    timeout_s: 60
+  - id: measure_all
+    scope: once
+    runs_on: host
+    needs: [rust_tests_and_clippy, lean_proofs]
+    argv:
+      - research/prime_field_non_weierstrass_summation_20261222/native/target/release/non_weierstrass_summation
+      - --out
+      - research/prime_field_non_weierstrass_summation_20261222/results/measurements.json
+    timeout_s: 90
+    outputs:
+      - research/prime_field_non_weierstrass_summation_20261222/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.025
+metrics:
+  - id: exact-dlp-recovery-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of blind ECDLP solves satisfying [x]G == Q across E_Ed, E_Mont, and E_W (required 1.0 across all 320 solves)."
+    primary: true
+  - id: birational-agreement-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of round-trip, homomorphism, and DLP checks agreeing identically across E_Ed <-> E_Mont <-> E_W (required 1.0)."
+    primary: true
+  - id: edwards-form-lattice-beta-star
+    kind: derived
+    unit: exponent
+    description: "Empirical 50%-crossing small-root recovery threshold beta* for Twisted Edwards y 4D form lattice (theory 1/8 = 0.1250)."
+    primary: true
+  - id: weierstrass-form-lattice-beta-star
+    kind: derived
+    unit: exponent
+    description: "Empirical 50%-crossing small-root recovery threshold beta* for Weierstrass x 4D form lattice (theory 1/9 = 0.1111)."
+    primary: true
+  - id: median-cold-ops30
+    kind: counted
+    unit: fmul
+    description: "Median complete cold charged operations (fp_mul + fp_sqr + fr_mul + 30*(fp_inv + fr_inv) + table_ops + lll_ops) per blind solve."
+    primary: true
+  - id: median-cold-wall-ns
+    kind: timing
+    unit: ns
+    description: "Median cold wall-clock nanoseconds per blind solve."
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-NON-WEIERSTRASS-SUB-RHO
+      about: [Q1, Q3]
+      when: "Any non-Weierstrass coordinate model achieves 3-point summation multidegree < (2, 2, 2), OR achieves univariate/bivariate small-root reach beta* >= 0.50, OR beats cyclefree_pollard_rho in cold median_ops30 AND median_wall_ns at 20-22 bits with exact_dlp_recovery_rate == 1.0"
+      verdict: "falsifier-triggered (non-Weierstrass presentation breaks degree-2 small-root ceiling or beats Pollard rho)"
+    - id: OBSTRUCTION-CONFIRMED-LEADS-CLOSED
+      about: [Q1, Q2, Q3]
+      when: "exact_dlp_recovery_rate == 1.0 across all 320 blind solves, birational_agreement_rate == 1.0 across E_Ed <-> E_Mont <-> E_W, Edwards y confirms budget 8 (beta* ~ 1/8) vs Weierstrass/Montgomery budget 9 (beta* ~ 1/9) while all models verify multidegree >= (2,2,2) and reach < 1/2, and no model triggers FALSIFIER-NON-WEIERSTRASS-SUB-RHO"
+      verdict: "obstruction-confirmed (Twisted Edwards y achieves minimum degree-2 certificate budget 8 -> reach 1/8 vs Weierstrass/Montgomery 9 -> 1/9, Jacobi/Hesse inflate to w=18..126, all degree-2 projections force multidegree >= (2,2,2) and reach <= 1/2, and presentation transport changes cold IC cost only by a bounded constant factor far above Pollard rho)"
+  invalidation:
+    - "Any blind solve failing [x]G == Q verification across E_Ed, E_Mont, or E_W."
+    - "Any non-zero S_3 evaluation on a valid zero-sum triple P_1 + P_2 + P_3 = O."
+    - "Any non-zero sorry or non-standard axiom in lean/NonWeierstrassSummation.lean."
+  censoring:
+    - "Full measurement binary runtime must remain strictly below 90 s."
+reporting:
+  results_file: research/prime_field_non_weierstrass_summation_20261222/REPORT.md
+  required_artifacts:
+    - research/prime_field_non_weierstrass_summation_20261222/results/measurements.json
+    - research/prime_field_non_weierstrass_summation_20261222/REPORT.md
+    - research/prime_field_non_weierstrass_summation_20261222/REPORT.svg
+    - research/prime_field_non_weierstrass_summation_20261222/REPORT.pdf
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+results:
+  status: completed
+  verdict: OBSTRUCTION-CONFIRMED-LEADS-CLOSED
+  raw_verdict: REFUTED
+  falsifier_triggered: false
+  commit_1_freeze_sha: c045c80d5713e9a237c98a53b06cdbc1255763f9
+  commit_2_implement_sha: 2077a8bfada5a83d186f5896261d9cec68d38e99
+  measurements_file: research/prime_field_non_weierstrass_summation_20261222/results/measurements.json
+  measurements_sha256: 1315e07461fae309b8d5350032ce121af982bbcd31cb42558a4a849b16658a4d
+  benchrec_record: benchmarks/records/20261223T0111Z-prime-non-weierstrass-sum-r1.json
+  otto_ledger: research/prime_field_non_weierstrass_summation_20261222/otto_lab/ledger.jsonl
+  otto_entries: 4
+  otto_verdict: accept
+  lean_theorems: 29
+  lean_sorry_count: 0
+  summary_metrics:
+    total_blind_solves: 320
+    verified_blind_solves: 320
+    birational_checks_passed: 648
+    sa19_edwards_y_budget: 8
+    sa19_weierstrass_x_budget: 9
+    sa19_montgomery_x_budget: 9
+    sa19_jacobi_quartic_u_budget: 18
+    sa19_jacobi_quartic_v_budget: 110
+    sa19_hesse_cubic_u_budget: 126
+    edwards_p62_beta_star: 0.129286
+    montgomery_p62_beta_star: 0.122857
+    weierstrass_p62_beta_star: 0.120714
+    p22_stream_a_edwards_m5_ic_median_ops30: 1876759
+    p22_stream_a_montgomery_m5_ic_median_ops30: 1711831
+    p22_stream_a_weierstrass_m5_ic_median_ops30: 1411991
+    p22_stream_a_edwards_coppersmith_s3_median_ops30: 134095877
+    p22_stream_a_cyclefree_pollard_rho_median_ops30: 23989

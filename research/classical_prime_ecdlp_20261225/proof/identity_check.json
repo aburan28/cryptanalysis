@@ -1,0 +1,326 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "detail": [
+        [
+          5,
+          true
+        ],
+        [
+          6,
+          true
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          8,
+          true
+        ],
+        [
+          9,
+          true
+        ],
+        [
+          10,
+          true
+        ],
+        [
+          11,
+          true
+        ],
+        [
+          12,
+          true
+        ],
+        [
+          13,
+          true
+        ],
+        [
+          14,
+          true
+        ],
+        [
+          15,
+          true
+        ],
+        [
+          16,
+          true
+        ],
+        [
+          17,
+          true
+        ],
+        [
+          18,
+          true
+        ]
+      ],
+      "name": "division_polynomial_recurrences_n5_to_18_symbolic",
+      "pass": true
+    },
+    {
+      "detail": [
+        {
+          "d": 1,
+          "deg_expected": 0,
+          "deg_got": 0,
+          "same_as_sage": true
+        },
+        {
+          "d": 2,
+          "deg_expected": 0,
+          "deg_got": 0,
+          "same_as_sage": true
+        },
+        {
+          "d": 3,
+          "deg_expected": 4,
+          "deg_got": 4,
+          "same_as_sage": true
+        },
+        {
+          "d": 4,
+          "deg_expected": 6,
+          "deg_got": 6,
+          "same_as_sage": true
+        },
+        {
+          "d": 5,
+          "deg_expected": 12,
+          "deg_got": 12,
+          "same_as_sage": true
+        },
+        {
+          "d": 6,
+          "deg_expected": 16,
+          "deg_got": 16,
+          "same_as_sage": true
+        },
+        {
+          "d": 7,
+          "deg_expected": 24,
+          "deg_got": 24,
+          "same_as_sage": true
+        },
+        {
+          "d": 8,
+          "deg_expected": 30,
+          "deg_got": 30,
+          "same_as_sage": true
+        },
+        {
+          "d": 9,
+          "deg_expected": 40,
+          "deg_got": 40,
+          "same_as_sage": true
+        },
+        {
+          "d": 10,
+          "deg_expected": 48,
+          "deg_got": 48,
+          "same_as_sage": true
+        },
+        {
+          "d": 11,
+          "deg_expected": 60,
+          "deg_got": 60,
+          "same_as_sage": true
+        },
+        {
+          "d": 12,
+          "deg_expected": 70,
+          "deg_got": 70,
+          "same_as_sage": true
+        }
+      ],
+      "name": "division_polynomial_degree_formula_and_sage_equality_d1_to_12",
+      "pass": true
+    },
+    {
+      "detail": [
+        {
+          "d": 2,
+          "kummer_rhs": 673,
+          "pass": true,
+          "x_dP": 673
+        },
+        {
+          "d": 3,
+          "kummer_rhs": 120,
+          "pass": true,
+          "x_dP": 120
+        },
+        {
+          "d": 4,
+          "kummer_rhs": 463,
+          "pass": true,
+          "x_dP": 463
+        },
+        {
+          "d": 5,
+          "kummer_rhs": 591,
+          "pass": true,
+          "x_dP": 591
+        },
+        {
+          "d": 6,
+          "kummer_rhs": 95,
+          "pass": true,
+          "x_dP": 95
+        },
+        {
+          "d": 7,
+          "kummer_rhs": 411,
+          "pass": true,
+          "x_dP": 411
+        },
+        {
+          "d": 8,
+          "kummer_rhs": 20,
+          "pass": true,
+          "x_dP": 20
+        },
+        {
+          "d": 9,
+          "kummer_rhs": 124,
+          "pass": true,
+          "x_dP": 124
+        },
+        {
+          "d": 10,
+          "kummer_rhs": 899,
+          "pass": true,
+          "x_dP": 899
+        },
+        {
+          "d": 11,
+          "kummer_rhs": 434,
+          "pass": true,
+          "x_dP": 434
+        },
+        {
+          "d": 12,
+          "kummer_rhs": 9,
+          "pass": true,
+          "x_dP": 9
+        }
+      ],
+      "name": "kummer_x_dP_equals_x_minus_psi_dm1_psi_dp1_over_psi_d2",
+      "pass": true
+    },
+    {
+      "detail": {
+        "all_pass": true,
+        "pairs_checked": 36
+      },
+      "name": "ward_elliptic_net_recurrence_m1_to_8",
+      "pass": true
+    },
+    {
+      "detail": [
+        {
+          "bits": 16,
+          "cardinality_equals_r": true,
+          "frobenius_identity": true,
+          "ord_ge_2_to_bits_half_plus_3": true,
+          "ord_r_p": 65172,
+          "ord_r_p_ok": true,
+          "p_prime": true,
+          "pass": true,
+          "rG_is_O": true,
+          "r_prime": true,
+          "targets_on_curve": true
+        },
+        {
+          "bits": 20,
+          "cardinality_equals_r": true,
+          "frobenius_identity": true,
+          "ord_ge_2_to_bits_half_plus_3": true,
+          "ord_r_p": 1049940,
+          "ord_r_p_ok": true,
+          "p_prime": true,
+          "pass": true,
+          "rG_is_O": true,
+          "r_prime": true,
+          "targets_on_curve": true
+        },
+        {
+          "bits": 24,
+          "cardinality_equals_r": true,
+          "frobenius_identity": true,
+          "ord_ge_2_to_bits_half_plus_3": true,
+          "ord_r_p": 8388690,
+          "ord_r_p_ok": true,
+          "p_prime": true,
+          "pass": true,
+          "rG_is_O": true,
+          "r_prime": true,
+          "targets_on_curve": true
+        },
+        {
+          "bits": 28,
+          "cardinality_equals_r": true,
+          "frobenius_identity": true,
+          "ord_ge_2_to_bits_half_plus_3": true,
+          "ord_r_p": 268419586,
+          "ord_r_p_ok": true,
+          "p_prime": true,
+          "pass": true,
+          "rG_is_O": true,
+          "r_prime": true,
+          "targets_on_curve": true
+        },
+        {
+          "bits": 32,
+          "cardinality_equals_r": true,
+          "frobenius_identity": true,
+          "ord_ge_2_to_bits_half_plus_3": true,
+          "ord_r_p": 2147482839,
+          "ord_r_p_ok": true,
+          "p_prime": true,
+          "pass": true,
+          "rG_is_O": true,
+          "r_prime": true,
+          "targets_on_curve": true
+        }
+      ],
+      "name": "frozen_curves_cardinality_ord_and_frobenius",
+      "pass": true
+    },
+    {
+      "detail": {
+        "alternative_lift_shifts_w_by_r_vD_mod_p": true,
+        "anomalous_r_equals_p_excluded": {
+          "curve_a_b": [
+            1,
+            32
+          ],
+          "ok": true,
+          "order": 101,
+          "p": 101,
+          "r_mod_p": 0
+        },
+        "conclusion": "r is a unit mod p for ordinary r != p; the unknown E_1 lift-defect digit v absorbs the mod-p formal-log digit, and changing the lift changes the observable w. Only anomalous r=p removes the v term.",
+        "d": 37,
+        "r_mod_p": 6,
+        "toy_p": 101,
+        "toy_r": 107,
+        "u_mod_p": 32,
+        "v_mod_p": 6,
+        "w_eq_d_u_plus_r_v_mod_p": true,
+        "w_mod_p": 8
+      },
+      "name": "padic_lift_relation_and_arbitrary_lift_absorption",
+      "pass": true
+    }
+  ],
+  "elapsed_seconds": 0.17345809936523438,
+  "sagemath_version": "SageMath version 10.9, Release Date: 2026-05-04",
+  "schema": "classical-prime-ecdlp-identity-check/v1",
+  "timestamp_utc": "2026-12-25T14:02:01Z"
+}

@@ -1,0 +1,40 @@
+name: Complete cold-cost software checks
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'experiments/transfer-cold-cost-20261115/**'
+      - 'experiments/chained-transfer-public-target/ct130-prime31/cold_cost_audit.py'
+      - 'experiments/chained-transfer-public-target/ct130-prime31/test_cold_cost_audit.py'
+permissions:
+  contents: read
+# A newer push to the same pull request cancels this workflow's run for the
+# older commit. Every other event (push, schedule, dispatch) gets a group of
+# its own and is never cancelled, so a run that records results is never lost.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  software:
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            experiments/transfer-cold-cost-20261115
+            experiments/chained-transfer-public-target/ct130-prime31
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest
+      - name: Synthetic software checks, no curve or timing study
+        run: |
+          python -m pytest -q experiments/chained-transfer-public-target/ct130-prime31/test_cold_cost_audit.py experiments/transfer-cold-cost-20261115/test_instrument_toy.py
+      - name: Generate guarded native sources and compile without executing
+        run: |
+          python experiments/transfer-cold-cost-20261115/instrument_toy.py "$RUNNER_TEMP/cold-phase"
+          for width in 4 16; do
+            g++ -std=c++17 -O3 -DNDEBUG -I experiments/chained-transfer-public-target/ct130-prime31 -c "$RUNNER_TEMP/cold-phase/cold_phase_width${width}.cpp" -o "$RUNNER_TEMP/cold-phase/width${width}.o"
+          done

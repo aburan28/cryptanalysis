@@ -1,0 +1,3 @@
+{"file": "syn_lll_compress.reduced.txt", "sha256": "23f5463bebe162ebd981724550bb7619f194d94e20eb1fa13e33526569021a35", "dim": 41, "max_bits": 5101, "fpylll_is_reduced_delta_0_99": true, "check_wall_s": 0.004403746999741998}
+{"file": "syn_fplll.reduced.txt", "sha256": "18cd6826c9950e374a5a6fe48f3477044e702f4749256282a89656599645c94e", "dim": 41, "max_bits": 5101, "fpylll_is_reduced_delta_0_99": true, "check_wall_s": 0.004310037999857741}
+{"file": "syn_lll_reduce_hp.reduced.txt", "sha256": "8af96131c79d5feefe79ee519becc61a6d82ebfc2975307a509d16b9d3836bd0", "dim": 41, "max_bits": 121215, "fpylll_is_reduced_delta_0_99": true, "check_wall_s": 0.04959191499983717}

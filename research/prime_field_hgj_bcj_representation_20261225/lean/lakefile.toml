@@ -1,0 +1,6 @@
+name = "hgjBcjRepresentationObstruction"
+version = "0.1.0"
+defaultTargets = ["HgjBcjRepresentationObstruction"]
+
+[[lean_lib]]
+name = "HgjBcjRepresentationObstruction"

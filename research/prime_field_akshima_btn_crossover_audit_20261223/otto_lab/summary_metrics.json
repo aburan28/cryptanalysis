@@ -1,0 +1,54 @@
+{
+  "cells": {
+    "btn_ec_add_circuit|A": {
+      "log2_cost_18b_milli": 96200,
+      "tw_slope_milli": 6550,
+      "verified_instances": 15
+    },
+    "btn_ec_add_circuit|A_prime": {
+      "log2_cost_18b_milli": 92933,
+      "tw_slope_milli": 5883,
+      "verified_instances": 15
+    },
+    "btn_planted_chain_posctrl|A": {
+      "log2_cost_18b_milli": 7714,
+      "verified_instances": 15
+    },
+    "btn_planted_chain_posctrl|A_prime": {
+      "log2_cost_18b_milli": 7714,
+      "verified_instances": 15
+    },
+    "curve25519_dense_la|A": {
+      "cost_bits_milli": 414955
+    },
+    "curve25519_dense_la|A_prime": {
+      "cost_bits_milli": 414955
+    },
+    "curve25519_rho_floor|A": {
+      "cost_bits_milli": 126000
+    },
+    "curve25519_rho_floor|A_prime": {
+      "cost_bits_milli": 126000
+    },
+    "cyclefree_pollard_rho|A": {
+      "log2_cost_18b_milli": 9605,
+      "median_ops_18b": 779,
+      "verified_instances": 15
+    },
+    "cyclefree_pollard_rho|A_prime": {
+      "log2_cost_18b_milli": 8778,
+      "median_ops_18b": 439,
+      "verified_instances": 15
+    },
+    "hashed_fb_sumset_m2|A": {
+      "log2_cost_18b_milli": 18791,
+      "verified_instances": 15
+    },
+    "hashed_fb_sumset_m2|A_prime": {
+      "log2_cost_18b_milli": 18728,
+      "verified_instances": 15
+    }
+  },
+  "experiment_id": "AKSHIMA-BTN-CROSSOVER-AUDIT-20261223",
+  "measurements_source": "results/measurements.json"
+}

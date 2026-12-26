@@ -1,0 +1,21 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "TORSOR-DECK-20261220",
+  "root_seed": 2026122007,
+  "primes_primary": [100003, 131071],
+  "curves_per_primary_prime": 3,
+  "primes_auxiliary_mod210": [100171],
+  "curves_per_auxiliary_prime": 2,
+  "k_values": [2, 3, 5, 7],
+  "selectors": ["chi_k_x", "chi_k_y", "chi_k_psi_k", "chi_k_x_minus_c"],
+  "hom_pairs": 10000,
+  "mi_points": 4096,
+  "perm_null_trials": 200,
+  "shift_c_seed": 2026122077,
+  "planted_controls": [
+    {"k": 2, "p": 100003, "map": "chi_2(x - x_T)"},
+    {"k": 3, "p": 100003, "map": "chi_3(L_T(x, y))"},
+    {"k": 5, "p": 131071, "map": "chi_5(f_{5,T}(P))"}
+  ],
+  "curve_selection_rule": "Deterministic scan over b >= 1 on y^2 = x^3 + 3x + b (mod p) selecting the first ordinary (j != 0, 1728, r != p) curves with prime order r and gcd(r, 210) = 1; planted controls scan deterministically for the first ordinary curve with rational k-torsion point T and non-degenerate k-Tate descent map."
+}

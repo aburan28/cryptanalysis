@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16.5px; font-weight: 700; }
+  .subtitle { font-size: 9.8px; fill: #4a5568; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .note { font-size: 9px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 53A: High-Rank Mestre Elliptic-Surface Specializations &amp; Elliptic-MPQS Parametric Sieve Audit</text>
+<text x="24" y="44" class="subtitle">PRIME-ELLIPTIC-SURFACE-MPQS-20261225 | P1: 32 Mestre curves (12..18b, svp4/null=0.9819, Z=+0.39) | P2A: 20/20 MPQS factored (73.9x enrich) | P2B: 32 E(F_p) curves, 384/384 E2E solves | 59 Lean 4 theorems (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="58" width="530" height="328" class="card"/>
+<rect x="570" y="58" width="530" height="328" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="36" y="80" class="ptitle">A. Mestre Surface Kernel Blindness (4D SVP vs Null &amp; 8D Control)</text>
+<line x1="76" y1="342.0" x2="528" y2="342.0" class="grid"/>
+<text x="69" y="345.0" text-anchor="end" class="tick">0</text>
+<line x1="76" y1="301.0" x2="528" y2="301.0" class="grid"/>
+<text x="69" y="304.0" text-anchor="end" class="tick">3</text>
+<line x1="76" y1="260.0" x2="528" y2="260.0" class="grid"/>
+<text x="69" y="263.0" text-anchor="end" class="tick">6</text>
+<line x1="76" y1="219.0" x2="528" y2="219.0" class="grid"/>
+<text x="69" y="222.0" text-anchor="end" class="tick">9</text>
+<line x1="76" y1="178.0" x2="528" y2="178.0" class="grid"/>
+<text x="69" y="181.0" text-anchor="end" class="tick">12</text>
+<line x1="76" y1="137.0" x2="528" y2="137.0" class="grid"/>
+<text x="69" y="140.0" text-anchor="end" class="tick">15</text>
+<line x1="76" y1="96.0" x2="528" y2="96.0" class="grid"/>
+<text x="69" y="99.0" text-anchor="end" class="tick">18</text>
+<text x="96.5" y="356" text-anchor="middle" class="tick">12b</text>
+<text x="165.0" y="356" text-anchor="middle" class="tick">13b</text>
+<text x="233.5" y="356" text-anchor="middle" class="tick">14b</text>
+<text x="302.0" y="356" text-anchor="middle" class="tick">15b</text>
+<text x="370.5" y="356" text-anchor="middle" class="tick">16b</text>
+<text x="439.0" y="356" text-anchor="middle" class="tick">17b</text>
+<text x="507.5" y="356" text-anchor="middle" class="tick">18b</text>
+<line x1="76" y1="96" x2="76" y2="342" class="axis"/>
+<line x1="76" y1="342" x2="528" y2="342" class="axis"/>
+<line x1="76" y1="303.3" x2="528" y2="303.3" stroke="#059669" stroke-width="1.2" stroke-dasharray="5,3"/>
+<circle cx="106.8" cy="311.4" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="96.5" cy="280.9" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="88.3" cy="267.1" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="100.7" cy="276.5" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="106.8" cy="282.4" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="167.1" cy="245.4" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="163.0" cy="252.4" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="165.0" cy="250.3" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="171.2" cy="254.5" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="175.3" cy="260.0" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="231.5" cy="223.6" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="229.4" cy="206.7" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="231.5" cy="284.0" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="227.4" cy="235.3" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="235.6" cy="249.3" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="312.3" cy="227.7" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="302.0" cy="186.8" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="308.2" cy="209.5" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="304.1" cy="245.4" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="295.8" cy="234.4" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="380.8" cy="163.8" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="366.4" cy="181.5" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="366.4" cy="156.1" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="368.4" cy="191.0" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="443.1" cy="117.4" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="434.9" cy="245.4" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="443.1" cy="166.4" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="432.8" cy="98.7" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="499.2" cy="230.1" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="513.6" cy="98.7" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="517.7" cy="174.6" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<circle cx="515.7" cy="98.7" r="3.0" fill="#2563eb" fill-opacity="0.45"/>
+<polyline fill="none" stroke="#64748b" stroke-width="2.0" stroke-dasharray="4,3" points="96.5,272.7 165.0,258.6 233.5,238.6 302.0,218.7 370.5,198.2 439.0,172.0 507.5,139.8"/>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="96.5,283.7 165.0,252.5 233.5,239.8 302.0,220.7 370.5,173.1 439.0,153.8 507.5,143.3"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.0" points="96.5,309.3 165.0,308.4 233.5,303.8 302.0,303.3 370.5,304.0 439.0,304.0 507.5,303.3"/>
+<circle cx="96.5" cy="283.7" r="3.4" fill="#1d4ed8"/>
+<circle cx="165.0" cy="252.5" r="3.4" fill="#1d4ed8"/>
+<circle cx="233.5" cy="239.8" r="3.4" fill="#1d4ed8"/>
+<circle cx="302.0" cy="220.7" r="3.4" fill="#1d4ed8"/>
+<circle cx="370.5" cy="173.1" r="3.4" fill="#1d4ed8"/>
+<circle cx="439.0" cy="153.8" r="3.4" fill="#1d4ed8"/>
+<circle cx="507.5" cy="143.3" r="3.4" fill="#1d4ed8"/>
+<rect x="93.7" y="306.5" width="5.6" height="5.6" fill="#059669"/>
+<rect x="162.2" y="305.6" width="5.6" height="5.6" fill="#059669"/>
+<rect x="230.7" y="301.0" width="5.6" height="5.6" fill="#059669"/>
+<rect x="299.2" y="300.5" width="5.6" height="5.6" fill="#059669"/>
+<rect x="367.7" y="301.2" width="5.6" height="5.6" fill="#059669"/>
+<rect x="436.2" y="301.2" width="5.6" height="5.6" fill="#059669"/>
+<rect x="504.7" y="300.5" width="5.6" height="5.6" fill="#059669"/>
+<rect x="84" y="102" width="265" height="56" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="92" y1="114" x2="108" y2="114" stroke="#1d4ed8" stroke-width="2.2"/>
+<text x="114" y="117" class="note">4D Mestre SVP (ratio=0.982, beta=0.272)</text>
+<line x1="92" y1="130" x2="108" y2="130" stroke="#64748b" stroke-width="2.0" stroke-dasharray="4,3"/>
+<text x="114" y="133" class="note">Random 4-pt null (~0.70 * N^(1/4), Z=+0.39)</text>
+<line x1="92" y1="146" x2="108" y2="146" stroke="#059669" stroke-width="2.0"/>
+<text x="114" y="149" class="note">8D Symbolic Control (sum=O, norm &lt;= sqrt(8), 32/32)</text>
+<text x="302.0" y="374" text-anchor="middle" class="lbl">Prime bit-length b (32 Mestre specializations)</text>
+<text x="36" y="219.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 219.0)">Shortest kernel norm ||v||_2</text>
+<text x="586" y="80" class="ptitle">B. Integer MPQS L(1/2) Positive Control: Smoothness Enrichment</text>
+<line x1="628" y1="332.0" x2="1076" y2="332.0" class="grid"/>
+<text x="621" y="335.0" text-anchor="end" class="tick">1x</text>
+<line x1="628" y1="286.5" x2="1076" y2="286.5" class="grid"/>
+<text x="621" y="289.5" text-anchor="end" class="tick">3x</text>
+<line x1="628" y1="236.7" x2="1076" y2="236.7" class="grid"/>
+<text x="621" y="239.7" text-anchor="end" class="tick">10x</text>
+<line x1="628" y1="191.3" x2="1076" y2="191.3" class="grid"/>
+<text x="621" y="194.3" text-anchor="end" class="tick">30x</text>
+<line x1="628" y1="141.5" x2="1076" y2="141.5" class="grid"/>
+<text x="621" y="144.5" text-anchor="end" class="tick">100x</text>
+<line x1="628" y1="96.0" x2="1076" y2="96.0" class="grid"/>
+<text x="621" y="99.0" text-anchor="end" class="tick">300x</text>
+<line x1="628" y1="96" x2="628" y2="332" class="axis"/>
+<line x1="628" y1="332" x2="1076" y2="332" class="axis"/>
+<rect x="649.5" y="219.8" width="46.6" height="112.2" fill="#0d9488" fill-opacity="0.85" rx="3"/>
+<text x="672.8" y="214.8" text-anchor="middle" class="note" style="fill:#0f766e;font-weight:700">15.1x</text>
+<text x="672.8" y="346" text-anchor="middle" class="tick">24b (4/4)</text>
+<text x="672.8" y="358" text-anchor="middle" class="tick" style="font-size:8.2px">|Q|/N=0.0085</text>
+<rect x="739.1" y="194.0" width="46.6" height="138.0" fill="#0d9488" fill-opacity="0.85" rx="3"/>
+<text x="762.4" y="189.0" text-anchor="middle" class="note" style="fill:#0f766e;font-weight:700">28.1x</text>
+<text x="762.4" y="346" text-anchor="middle" class="tick">28b (4/4)</text>
+<text x="762.4" y="358" text-anchor="middle" class="tick" style="font-size:8.2px">|Q|/N=0.0030</text>
+<rect x="828.7" y="184.9" width="46.6" height="147.1" fill="#0d9488" fill-opacity="0.85" rx="3"/>
+<text x="852.0" y="179.9" text-anchor="middle" class="note" style="fill:#0f766e;font-weight:700">35.0x</text>
+<text x="852.0" y="346" text-anchor="middle" class="tick">32b (4/4)</text>
+<text x="852.0" y="358" text-anchor="middle" class="tick" style="font-size:8.2px">|Q|/N=0.0012</text>
+<rect x="918.3" y="128.0" width="46.6" height="204.0" fill="#0d9488" fill-opacity="0.85" rx="3"/>
+<text x="941.6" y="123.0" text-anchor="middle" class="note" style="fill:#0f766e;font-weight:700">138.5x</text>
+<text x="941.6" y="346" text-anchor="middle" class="tick">36b (4/4)</text>
+<text x="941.6" y="358" text-anchor="middle" class="tick" style="font-size:8.2px">|Q|/N=0.0003</text>
+<rect x="1007.9" y="171.5" width="46.6" height="160.5" fill="#0d9488" fill-opacity="0.85" rx="3"/>
+<text x="1031.2" y="166.5" text-anchor="middle" class="note" style="fill:#0f766e;font-weight:700">48.3x</text>
+<text x="1031.2" y="346" text-anchor="middle" class="tick">40b (4/4)</text>
+<text x="1031.2" y="358" text-anchor="middle" class="tick" style="font-size:8.2px">|Q|/N=0.0001</text>
+<rect x="636" y="102" width="256" height="44" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<text x="644" y="117" class="note" style="font-weight:700;fill:#0f766e">20/20 verified factorizations (24..40b)</text>
+<text x="644" y="132" class="note">0/64805 periodicity mismatches; mean 32..40b = 73.9x</text>
+<text x="852.0" y="376" text-anchor="middle" class="lbl">Semiprime bit-length (factored / total)</text>
+<text x="586" y="214.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 214.0)">B-smoothness enrichment (log scale)</text>
+<text x="36" y="426" class="ptitle">C. l-Periodicity DFT Contrast: Integer MPQS vs E(F_p) Sieves</text>
+<line x1="76" y1="692.0" x2="528" y2="692.0" class="grid"/>
+<text x="69" y="695.0" text-anchor="end" class="tick">0</text>
+<line x1="76" y1="650.3" x2="528" y2="650.3" class="grid"/>
+<text x="69" y="653.3" text-anchor="end" class="tick">4</text>
+<line x1="76" y1="608.7" x2="528" y2="608.7" class="grid"/>
+<text x="69" y="611.7" text-anchor="end" class="tick">8</text>
+<line x1="76" y1="567.0" x2="528" y2="567.0" class="grid"/>
+<text x="69" y="570.0" text-anchor="end" class="tick">12</text>
+<line x1="76" y1="525.3" x2="528" y2="525.3" class="grid"/>
+<text x="69" y="528.3" text-anchor="end" class="tick">16</text>
+<line x1="76" y1="483.7" x2="528" y2="483.7" class="grid"/>
+<text x="69" y="486.7" text-anchor="end" class="tick">20</text>
+<line x1="76" y1="442.0" x2="528" y2="442.0" class="grid"/>
+<text x="69" y="445.0" text-anchor="end" class="tick">24</text>
+<line x1="76" y1="442" x2="76" y2="692" class="axis"/>
+<line x1="76" y1="692" x2="528" y2="692" class="axis"/>
+<line x1="76" y1="659.7" x2="528" y2="659.7" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4,3"/>
+<text x="524" y="641.7" text-anchor="end" class="tick">white-noise 1280-test max (~3.1)</text>
+<rect x="98.6" y="496.9" width="45.2" height="195.1" fill="#0d9488" fill-opacity="0.85" rx="3"/>
+<text x="121.2" y="491.9" text-anchor="middle" class="note" style="fill:#0d9488;font-weight:700">18.73</text>
+<text x="121.2" y="706" text-anchor="middle" class="tick">MPQS Q(t)</text>
+<text x="121.2" y="718" text-anchor="middle" class="tick" style="font-size:8.2px">min DFT (pos ctrl)</text>
+<rect x="189.0" y="664.6" width="45.2" height="27.4" fill="#dc2626" fill-opacity="0.85" rx="3"/>
+<text x="211.6" y="678.6" text-anchor="middle" class="note" style="fill:#ffffff;font-weight:700">2.63</text>
+<text x="211.6" y="706" text-anchor="middle" class="tick">poly_deg1</text>
+<text x="211.6" y="718" text-anchor="middle" class="tick" style="font-size:8.2px">r2=1.005</text>
+<rect x="279.4" y="660.0" width="45.2" height="32.0" fill="#dc2626" fill-opacity="0.85" rx="3"/>
+<text x="302.0" y="674.0" text-anchor="middle" class="note" style="fill:#ffffff;font-weight:700">3.07</text>
+<text x="302.0" y="706" text-anchor="middle" class="tick">poly_deg2</text>
+<text x="302.0" y="718" text-anchor="middle" class="tick" style="font-size:8.2px">r2=1.015</text>
+<rect x="369.8" y="664.6" width="45.2" height="27.4" fill="#dc2626" fill-opacity="0.85" rx="3"/>
+<text x="392.4" y="678.6" text-anchor="middle" class="note" style="fill:#ffffff;font-weight:700">2.63</text>
+<text x="392.4" y="706" text-anchor="middle" class="tick">poly_deg3</text>
+<text x="392.4" y="718" text-anchor="middle" class="tick" style="font-size:8.2px">r2=1.000</text>
+<rect x="460.2" y="665.1" width="45.2" height="26.9" fill="#dc2626" fill-opacity="0.85" rx="3"/>
+<text x="482.8" y="679.1" text-anchor="middle" class="note" style="fill:#ffffff;font-weight:700">2.58</text>
+<text x="482.8" y="706" text-anchor="middle" class="tick">cut_deg2</text>
+<text x="482.8" y="718" text-anchor="middle" class="tick" style="font-size:8.2px">r2=1.008</text>
+<rect x="221" y="450" width="295" height="44" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<text x="229" y="465" class="note" style="font-weight:700">E(F_p) max pooled |Z_ell| = 1.95 (vs MPQS &gt;= 415 sigma)</text>
+<text x="229" y="480" class="note">All 4 families: 2pt &amp; 3pt yield within 1.5% of null (|Z| &lt;= 1.40)</text>
+<text x="302.0" y="732" text-anchor="middle" class="lbl">Sieve family (ell in {3, 5, 7, 11, 13})</text>
+<text x="36" y="567.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 567.0)">Normalized DFT amplitude D_ell</text>
+<text x="586" y="426" class="ptitle">D. Matched E2E ECDLP Scaling S = ops / sqrt(N) (12..18b)</text>
+<line x1="626" y1="696.0" x2="1078" y2="696.0" class="grid"/>
+<text x="619" y="699.0" text-anchor="end" class="tick">0</text>
+<line x1="626" y1="636.2" x2="1078" y2="636.2" class="grid"/>
+<text x="619" y="639.2" text-anchor="end" class="tick">2</text>
+<line x1="626" y1="576.5" x2="1078" y2="576.5" class="grid"/>
+<text x="619" y="579.5" text-anchor="end" class="tick">4</text>
+<line x1="626" y1="516.7" x2="1078" y2="516.7" class="grid"/>
+<text x="619" y="519.7" text-anchor="end" class="tick">6</text>
+<line x1="626" y1="456.9" x2="1078" y2="456.9" class="grid"/>
+<text x="619" y="459.9" text-anchor="end" class="tick">8</text>
+<text x="646.5" y="710" text-anchor="middle" class="tick">12b</text>
+<text x="715.0" y="710" text-anchor="middle" class="tick">13b</text>
+<text x="783.5" y="710" text-anchor="middle" class="tick">14b</text>
+<text x="852.0" y="710" text-anchor="middle" class="tick">15b</text>
+<text x="920.5" y="710" text-anchor="middle" class="tick">16b</text>
+<text x="989.0" y="710" text-anchor="middle" class="tick">17b</text>
+<text x="1057.5" y="710" text-anchor="middle" class="tick">18b</text>
+<line x1="626" y1="442" x2="626" y2="696" class="axis"/>
+<line x1="626" y1="696" x2="1078" y2="696" class="axis"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="646.5,547.5 715.0,549.7 783.5,527.0 852.0,507.7 920.5,509.2 989.0,500.2 1057.5,476.4"/>
+<circle cx="646.5" cy="547.5" r="3.2" fill="#dc2626"/>
+<circle cx="715.0" cy="549.7" r="3.2" fill="#dc2626"/>
+<circle cx="783.5" cy="527.0" r="3.2" fill="#dc2626"/>
+<circle cx="852.0" cy="507.7" r="3.2" fill="#dc2626"/>
+<circle cx="920.5" cy="509.2" r="3.2" fill="#dc2626"/>
+<circle cx="989.0" cy="500.2" r="3.2" fill="#dc2626"/>
+<circle cx="1057.5" cy="476.4" r="3.2" fill="#dc2626"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.2" points="646.5,594.3 715.0,601.2 783.5,598.6 852.0,611.3 920.5,612.1 989.0,599.0 1057.5,617.9"/>
+<circle cx="646.5" cy="594.3" r="3.2" fill="#d97706"/>
+<circle cx="715.0" cy="601.2" r="3.2" fill="#d97706"/>
+<circle cx="783.5" cy="598.6" r="3.2" fill="#d97706"/>
+<circle cx="852.0" cy="611.3" r="3.2" fill="#d97706"/>
+<circle cx="920.5" cy="612.1" r="3.2" fill="#d97706"/>
+<circle cx="989.0" cy="599.0" r="3.2" fill="#d97706"/>
+<circle cx="1057.5" cy="617.9" r="3.2" fill="#d97706"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.2" points="646.5,605.6 715.0,619.2 783.5,625.7 852.0,631.9 920.5,640.4 989.0,623.3 1057.5,639.2"/>
+<circle cx="646.5" cy="605.6" r="3.2" fill="#059669"/>
+<circle cx="715.0" cy="619.2" r="3.2" fill="#059669"/>
+<circle cx="783.5" cy="625.7" r="3.2" fill="#059669"/>
+<circle cx="852.0" cy="631.9" r="3.2" fill="#059669"/>
+<circle cx="920.5" cy="640.4" r="3.2" fill="#059669"/>
+<circle cx="989.0" cy="623.3" r="3.2" fill="#059669"/>
+<circle cx="1057.5" cy="639.2" r="3.2" fill="#059669"/>
+<text x="1053.5" y="469.4" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">7.35 (3.9x rho)</text>
+<text x="1053.5" y="610.9" text-anchor="end" class="note" style="fill:#b45309;font-weight:700">2.61</text>
+<text x="1053.5" y="652.2" text-anchor="end" class="note" style="fill:#047857;font-weight:700">1.90</text>
+<rect x="634" y="448" width="318" height="58" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="642" y1="461" x2="658" y2="461" stroke="#dc2626" stroke-width="2.2"/>
+<text x="664" y="464" class="note">3-pt IC sieve (beta=0.597, ops30=544829)</text>
+<line x1="642" y1="477" x2="658" y2="477" stroke="#d97706" stroke-width="2.2"/>
+<text x="664" y="480" class="note">2-pt MITM sieve (beta=0.449, ops30=56845)</text>
+<line x1="642" y1="493" x2="658" y2="493" stroke="#059669" stroke-width="2.2"/>
+<text x="664" y="496" class="note">W=16 Pollard rho (128/128, beta=0.397, ops30=21752)</text>
+<text x="852.0" y="728" text-anchor="middle" class="lbl">Prime bit-length b (128 matched solves per method)</text>
+<text x="586" y="569.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 569.0)">Cost S = ops / sqrt(N)</text>
+</svg>

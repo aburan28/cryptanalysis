@@ -1,0 +1,144 @@
+{
+  "branch": "research/bin-koblitz-volcano-floor-20261225",
+  "closed_utc": "2026-12-25T20:26:45+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/bin_koblitz_volcano_floor_20261225/native/Cargo.toml",
+        "--",
+        "--out",
+        "research/bin_koblitz_volcano_floor_20261225/results/measurements.json",
+        "--maps-out",
+        "research/bin_koblitz_volcano_floor_20261225/results/koblitz_floor_maps.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T20:22:07+00:00",
+      "wall_s": 35.383
+    }
+  ],
+  "commit": "4a23f3c7f854a1ac5552f20005a0fad495e89d32",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T20:22:07+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/bin_koblitz_volcano_floor_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2022Z-bin-koblitz-volcano-floor-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4,
+      "name": "panel1_max_aa_abs_dev",
+      "note": "Max |A1/A2 - 1| across all 4 curves m in {29,37,41,51} (0.36%/0.60%/0.71%/0.04%, all <= 1.5% & 99% CI inside +-0.15b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.007144
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 10,
+      "name": "panel1_max_level_neg_rho_dev",
+      "note": "Max |level/crater - 1| on m in {29,37,51}; 10/10 TOST +-3% pass across m in {29,37,41,51}; 211,464/211,464 exact",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.011541
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 128,
+      "name": "panel1_m51_tau_speedup",
+      "note": "Crater L=0 tau-quotient speedup vs negation-rho at m=51 (sqrt(51)=7.14x; 5.90x/6.36x/5.62x/7.53x across m=29..51)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 7.5285
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 7616,
+      "name": "panel2_map_verify_rate",
+      "note": "7,616/7,616 (100%) order/homomorphism/two-sided-dual/planted-recovery checks across 7 persisted pairs incl K-163 ell=45641 & K-283 ell=1697",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4096,
+      "name": "panel2_k163_floor_vs_crater_tau_cost_ratio",
+      "note": "K-163 floor negation-rho vs crater tau-rho wall cost ratio (+3.56 bits penalty; d_min(45641)=3,645,426,542; ascend+tau dominates)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 11.8333
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4096,
+      "name": "panel2_k283_floor_vs_crater_tau_cost_ratio",
+      "note": "K-283 floor negation-rho vs crater tau-rho wall cost ratio (+3.88 bits penalty; d_min(1697)=5,039,666; ascend+tau dominates)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 14.7442
+    }
+  ],
+  "problem": "binary-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 15328,
+      "path": "research/bin_koblitz_volcano_floor_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3f/3fe49b07dec0987679a85c22b161980b32ac934adc96f09d60a37ec71e75ae2d",
+      "sha256": "3fe49b07dec0987679a85c22b161980b32ac934adc96f09d60a37ec71e75ae2d",
+      "uploaded": false
+    },
+    {
+      "bytes": 163685,
+      "path": "research/bin_koblitz_volcano_floor_20261225/results/koblitz_floor_maps.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/cd/cdf7cba4637a9784daa32891a5b9911abaaa928591cbbcca9d815d4dd0c9a41b",
+      "sha256": "cdf7cba4637a9784daa32891a5b9911abaaa928591cbbcca9d815d4dd0c9a41b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_koblitz_volcano_floor_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_koblitz_volcano_floor_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-koblitz-volcano-floor-20261225",
+  "status": "measured",
+  "summary": "EXP-BIN-KOBLITZ-VOLCANO-FLOOR-001 (CLOSED_OBSTRUCTED_VOLCANO_FLOOR, transfers_to_prime_field_fp=false): Panel 1 4/4 A/A<=0.71%, 211,464/211,464 verified solves/samples, 10/10 TOST +-3% pass (m=29..51), crater tau speedups 5.90x..7.53x; Panel 2 8/8 BigInt conductors & 7,616/7,616 (100%) verified across 7 persisted forward+dual Velu maps incl K-163 ell=45,641 (11.83x cost, d_min=3,645,426,542) & K-283 ell=1,697 (14.74x cost, d_min=5,039,666); 65 zero-sorry Lean 4 theorems; Otto audit --reverify exit 0; 35.383s clean-tree [pcc:unverified]",
+  "validation": null
+}
