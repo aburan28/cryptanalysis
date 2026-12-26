@@ -1,0 +1,6 @@
+name = "spectralGraphRamanujanVertexTransitiveEcWall"
+version = "0.1.0"
+defaultTargets = ["SpectralGraphRamanujanVertexTransitiveEcWall"]
+
+[[lean_lib]]
+name = "SpectralGraphRamanujanVertexTransitiveEcWall"

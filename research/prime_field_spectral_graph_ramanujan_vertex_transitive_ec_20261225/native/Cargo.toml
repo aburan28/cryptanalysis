@@ -1,0 +1,6 @@
+[package]
+name = "prime_spectral_graph_ramanujan_ec"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
