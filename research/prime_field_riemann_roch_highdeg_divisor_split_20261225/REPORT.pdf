@@ -1,0 +1,97 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 4420 >>
+stream
+BT
+/F2 12.5 Tf
+1 0 0 1 36 758.0 Tm (EXP-PRRH-001 \(Wave 69B\): High-Degree Riemann-Roch L\(d*O\) Divisor-Splitting Audit [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 739.9 Tm (Branch: research/prime-riemann-roch-highdeg-divisor-split-20261225 | Wall: 7.05 s | Lean 4: 111 thms \(0 sorry\)) Tj
+/F1 8.5 Tf
+1 0 0 1 36 725.8 Tm (Verdict: CLOSED_OBSTRUCTED | falsifier_triggered=false | Zero PCC-* IDs minted.) Tj
+/F2 10 Tf
+1 0 0 1 36 711.7 Tm (1. Panel 1: Exact L\(d*O\) Conservation & Planted Subgroup Controls [pcc:unverified]) Tj
+/F1 8.5 Tf
+1 0 0 1 36 696.1 Tm (  Abel-Jacobi conservation \(d in {3,4,5,6,8,12}, r in {1..4}\): 7220/7220 \(100.0%\), osculating jets: 3600/3600 \(100.0%\).) Tj
+/F1 8.5 Tf
+1 0 0 1 36 682.0 Tm (  Elliptic subgroup control \(4 curves 12..15b\): 9600/9600 \(100.0%\), enrichment >= 19.0x, min Z = +207.8 sigma.) Tj
+/F1 8.5 Tf
+1 0 0 1 36 667.9 Tm (  Genus-0 conic subgroup control \(4 curves 12..15b\): 9600/9600 \(100.0%\), enrichment >= 18.0x, min Z = +202.0 sigma.) Tj
+/F2 10 Tf
+1 0 0 1 36 653.8 Tm (2. Panel 2: Cold Prime-Order E\(F_p\) Splitting & Rank Audit \(16 curves, 10..16b\) [pcc:unverified]) Tj
+/F1 8.3 Tf
+1 0 0 1 36 638.2 Tm (  r=1, d= 3: hits=1464/16000 obs=0.09150 null=0.10002 ratio=0.9149 Z=-3.59 ops30/solve=156.9) Tj
+/F1 8.3 Tf
+1 0 0 1 36 624.3 Tm (  r=1, d= 4: hits=1603/16000 obs=0.10019 null=0.10002 ratio=1.0017 Z=+0.07 ops30/solve=250.8) Tj
+/F1 8.3 Tf
+1 0 0 1 36 610.4 Tm (  r=1, d= 5: hits=1571/16000 obs=0.09819 null=0.10002 ratio=0.9817 Z=-0.77 ops30/solve=363.8) Tj
+/F1 8.3 Tf
+1 0 0 1 36 596.5 Tm (  r=1, d= 6: hits=1563/16000 obs=0.09769 null=0.10002 ratio=0.9767 Z=-0.98 ops30/solve=460.7) Tj
+/F1 8.3 Tf
+1 0 0 1 36 582.6 Tm (  r=1, d= 8: hits=1560/16000 obs=0.09750 null=0.10002 ratio=0.9748 Z=-1.06 ops30/solve=756.2) Tj
+/F1 8.3 Tf
+1 0 0 1 36 568.7 Tm (  r=1, d=12: hits=1593/16000 obs=0.09956 null=0.10002 ratio=0.9955 Z=-0.19 ops30/solve=1700.8) Tj
+/F1 8.3 Tf
+1 0 0 1 36 554.8 Tm (  r in {2,3,4} across 30 cells \(random_pencil, osculating_jet, special_coeff_zero a1=0\): max |Z| = 2.403 \(0 cells enriched\).) Tj
+/F1 8.3 Tf
+1 0 0 1 36 540.9 Tm (  Top-pole vanishing control \(d=6,r=2 -> d<=5,r=1\): 6400/6400 dropped, ratio_vs_r1=1.0608, Z=+1.62.) Tj
+/F1 8.3 Tf
+1 0 0 1 36 527.0 Tm (  Telescopic decomposition & mod-N rank audit \(8 curves\): 4899/4899 \(100.0%\) telescopic, total_extra_rank = 0.) Tj
+/F2 10 Tf
+1 0 0 1 36 513.1 Tm (3. Panel 3: Live End-to-End ECDLP Solvers vs Cold W=16 Pollard Rho \(24 curves, 10..15b\) [pcc:unverified]) Tj
+/F1 8.3 Tf
+1 0 0 1 36 497.5 Tm (  Verified solves [k_rec]G==Q: 168/168 \(100.0%\). Strict d=3<d=4<d=6<d=8 at 6/6 rungs \(ops & wall\).) Tj
+/F1 8.2 Tf
+1 0 0 1 36 483.6 Tm (  10b: rho=5200 \(AA 1.20x\) | d3=172487 \(33x\) | d4=240439 \(46x\) | d6=379198 \(73x\) | d8=544283 \(105x\) | d6r2=563414 \(108x\)) Tj
+/F1 8.2 Tf
+1 0 0 1 36 469.8 Tm (  11b: rho=11746 \(AA 0.84x\) | d3=350387 \(30x\) | d4=460179 \(39x\) | d6=712061 \(61x\) | d8=1129003 \(96x\) | d6r2=1761196 \(150x\)) Tj
+/F1 8.2 Tf
+1 0 0 1 36 456.0 Tm (  12b: rho=11664 \(AA 0.93x\) | d3=656608 \(56x\) | d4=889963 \(76x\) | d6=1496997 \(128x\) | d8=2222852 \(191x\) | d6r2=3637850 \(312x\)) Tj
+/F1 8.2 Tf
+1 0 0 1 36 442.2 Tm (  13b: rho=15714 \(AA 0.91x\) | d3=1329690 \(85x\) | d4=1567054 \(100x\) | d6=2615929 \(166x\) | d8=3851554 \(245x\) | d6r2=8403043 \(535x\)) Tj
+/F1 8.2 Tf
+1 0 0 1 36 428.4 Tm (  14b: rho=14648 \(AA 0.99x\) | d3=2020117 \(138x\) | d4=2633708 \(180x\) | d6=4300714 \(294x\) | d8=6333325 \(432x\) | d6r2=19712270 \(1346x\)) Tj
+/F1 8.2 Tf
+1 0 0 1 36 414.6 Tm (  15b: rho=16852 \(AA 1.02x\) | d3=5174170 \(307x\) | d4=6067226 \(360x\) | d6=10146612 \(602x\) | d8=14775295 \(877x\) | d6r2=65871964 \(3909x\)) Tj
+/F1 8.2 Tf
+1 0 0 1 36 400.8 Tm (  OLS slopes: rho=0.320 | d3=0.977 | d4=0.942 | d6=0.957 | d8=0.952 | d6r2=1.356 \(theory 4/3=1.333\).) Tj
+/F2 10 Tf
+1 0 0 1 36 387.0 Tm (4. Formal Lean 4 Certification \(leanprover/lean4:v4.34.1, zero dependencies\) [pcc:unverified]) Tj
+/F1 8.3 Tf
+1 0 0 1 36 371.4 Tm (  111 constructive proved theorems \(0 sorry, axioms [propext, Quot.sound]\): dim L\(d*O\)=d, Weierstrass gap 1, telescopic) Tj
+/F1 8.3 Tf
+1 0 0 1 36 357.5 Tm (  Abel-Jacobi decomposition into d-2 3-term relations, mod-N lattice invariance, r>=2 smoothness degradation, exact) Tj
+/F1 8.3 Tf
+1 0 0 1 36 343.6 Tm (  AM-GM Omega\(N^{2/3}\) & Omega\(N^{4/3}\) cost floors, and strict monotone cost penalty in d \(d>=3\).) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4868
+%%EOF
