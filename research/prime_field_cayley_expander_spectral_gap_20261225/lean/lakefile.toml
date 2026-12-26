@@ -1,0 +1,5 @@
+name = "cayley_expander_spectral_gap"
+defaultTargets = ["CayleyExpanderSpectralGap"]
+
+[[lean_lib]]
+name = "CayleyExpanderSpectralGap"

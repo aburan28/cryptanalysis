@@ -1,0 +1,67 @@
+{
+  "study_id": "PRIME-CAYLEY-EXPANDER-SPECTRAL-GAP-20261225",
+  "spec_id": "EXP-PCES-001",
+  "wave": "69A",
+  "created": "2026-12-25",
+  "prng": "splitmix64",
+  "master_seed": 202612250069,
+  "panel1_positive_controls": {
+    "description": "Positive controls: (1A) scrambled Z/NZ 2-generator cycle graphs {+1,-1} with exact Fiedler pair (v_2,v_3) cyclic discrete-log ordering recovery; (1B) planted 2-coset and 3-coset composite-order E(F_p) subgroup graphs with weak inter-coset edges.",
+    "seed": 202612256901,
+    "cycle_controls": [
+      { "label": "cyc-9b",  "bits": 9,  "n": 509 },
+      { "label": "cyc-10b", "bits": 10, "n": 1009 },
+      { "label": "cyc-11b", "bits": 11, "n": 2003 }
+    ],
+    "coset_controls": [
+      { "label": "coset2-a", "p": 521, "a": 1, "b": 43, "n": 566, "cosets": 2, "q": 283, "gx": 1, "gy": 76,  "d_in": 16, "d_out": 1 },
+      { "label": "coset2-b", "p": 523, "a": 1, "b": 4,  "n": 562, "cosets": 2, "q": 281, "gx": 1, "gy": 23,  "d_in": 16, "d_out": 1 },
+      { "label": "coset3-a", "p": 607, "a": 1, "b": 14, "n": 633, "cosets": 3, "q": 211, "gx": 1, "gy": 4,   "d_in": 16, "d_out": 1 },
+      { "label": "coset3-b", "p": 613, "a": 1, "b": 5,  "n": 579, "cosets": 3, "q": 193, "gx": 1, "gy": 213, "d_in": 16, "d_out": 1 }
+    ]
+  },
+  "panel2_spectral_gap_and_coordinate_graphs": {
+    "description": "16 cold prime-order E(F_p) curves (9..12b): (2A) exact Abelian r-adding Cayley spectrum and lazy TV mixing time t_mix(1/4) for r in {2,4,8,16,32}; (2B) coordinate-induced S3-relation graph G_S3(B) and x-window proximity graph G_x(delta) via zero-dep Lanczos vs matched random Abelian sum-graph and Erdos-Renyi G(N,p) nulls; (2C) Fiedler scalar-leakage audit.",
+    "seed": 202612256902,
+    "cayley_r_values": [2, 4, 8, 16, 32],
+    "s3_factor_base_x_count": 16,
+    "x_window_target_degree": 16,
+    "null_replicates": 16,
+    "lanczos_steps": 100,
+    "curves": [
+      { "label": "ec-9b-1",  "bits": 9,  "p": 263,  "a": 1, "b": 25, "n_prime": 269,  "gx": 1, "gy": 69  },
+      { "label": "ec-9b-2",  "bits": 9,  "p": 269,  "a": 1, "b": 12, "n_prime": 283,  "gx": 1, "gy": 52  },
+      { "label": "ec-9b-3",  "bits": 9,  "p": 271,  "a": 1, "b": 19, "n_prime": 281,  "gx": 3, "gy": 7   },
+      { "label": "ec-9b-4",  "bits": 9,  "p": 277,  "a": 1, "b": 29, "n_prime": 283,  "gx": 2, "gy": 53  },
+      { "label": "ec-10b-1", "bits": 10, "p": 521,  "a": 1, "b": 12, "n_prime": 541,  "gx": 2, "gy": 148 },
+      { "label": "ec-10b-2", "bits": 10, "p": 541,  "a": 1, "b": 7,  "n_prime": 577,  "gx": 1, "gy": 3   },
+      { "label": "ec-10b-3", "bits": 10, "p": 547,  "a": 1, "b": 8,  "n_prime": 521,  "gx": 1, "gy": 253 },
+      { "label": "ec-10b-4", "bits": 10, "p": 557,  "a": 1, "b": 5,  "n_prime": 569,  "gx": 1, "gy": 243 },
+      { "label": "ec-11b-1", "bits": 11, "p": 1031, "a": 1, "b": 17, "n_prime": 1061, "gx": 2, "gy": 462 },
+      { "label": "ec-11b-2", "bits": 11, "p": 1033, "a": 1, "b": 1,  "n_prime": 1061, "gx": 1, "gy": 383 },
+      { "label": "ec-11b-3", "bits": 11, "p": 1039, "a": 1, "b": 32, "n_prime": 1069, "gx": 1, "gy": 228 },
+      { "label": "ec-11b-4", "bits": 11, "p": 1049, "a": 1, "b": 21, "n_prime": 1069, "gx": 3, "gy": 437 },
+      { "label": "ec-12b-1", "bits": 12, "p": 2053, "a": 1, "b": 3,  "n_prime": 2131, "gx": 2, "gy": 157 },
+      { "label": "ec-12b-2", "bits": 12, "p": 2063, "a": 1, "b": 5,  "n_prime": 2129, "gx": 1, "gy": 198 },
+      { "label": "ec-12b-3", "bits": 12, "p": 2081, "a": 1, "b": 1,  "n_prime": 2053, "gx": 3, "gy": 586 },
+      { "label": "ec-12b-4", "bits": 12, "p": 2083, "a": 1, "b": 16, "n_prime": 2143, "gx": 3, "gy": 112 }
+    ]
+  },
+  "panel3_eml_and_pollard_rho": {
+    "description": "Expander Mixing Lemma verification across x-intervals, scalar-intervals, and random vertex subsets on E(F_p) S3-relation and Cayley graphs, paired with live verified 12..18b r-adding Pollard rho solves (r in {2,4,8,16,32}).",
+    "seed": 202612256903,
+    "eml_pairs_per_curve_family": 128,
+    "rho_r_values": [2, 4, 8, 16, 32],
+    "rho_trials_per_curve_r": 48,
+    "curves": [
+      { "label": "rho-12b-1", "bits": 12, "p": 2053,   "a": 1, "b": 3,  "n_prime": 2131,   "gx": 2, "gy": 157   },
+      { "label": "rho-12b-2", "bits": 12, "p": 2063,   "a": 1, "b": 5,  "n_prime": 2129,   "gx": 1, "gy": 198   },
+      { "label": "rho-14b-1", "bits": 14, "p": 10007,  "a": 1, "b": 28, "n_prime": 9851,   "gx": 2, "gy": 4582  },
+      { "label": "rho-14b-2", "bits": 14, "p": 10009,  "a": 1, "b": 8,  "n_prime": 10099,  "gx": 1, "gy": 843   },
+      { "label": "rho-16b-1", "bits": 16, "p": 40009,  "a": 1, "b": 12, "n_prime": 39901,  "gx": 1, "gy": 3317  },
+      { "label": "rho-16b-2", "bits": 16, "p": 40013,  "a": 1, "b": 12, "n_prime": 40289,  "gx": 2, "gy": 490   },
+      { "label": "rho-18b-1", "bits": 18, "p": 160009, "a": 1, "b": 4,  "n_prime": 159799, "gx": 1, "gy": 55983 },
+      { "label": "rho-18b-2", "bits": 18, "p": 160073, "a": 1, "b": 21, "n_prime": 159571, "gx": 1, "gy": 55545 }
+    ]
+  }
+}
