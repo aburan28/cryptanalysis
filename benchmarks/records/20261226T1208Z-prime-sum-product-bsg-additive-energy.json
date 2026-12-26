@@ -1,0 +1,165 @@
+{
+  "branch": "research/prime-sum-product-bsg-additive-energy-20261225",
+  "closed_utc": "2026-12-26T12:10:41+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_sum_product_bsg_additive_energy_20261225/native/target/release/prime_sum_product_bsg_ec",
+        "--seeds",
+        "research/prime_field_sum_product_bsg_additive_energy_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-sum-product-bsg-additive-energy/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T12:08:04+00:00",
+      "wall_s": 0.529
+    }
+  ],
+  "commit": "7d5054e017bf8fbf8d87ea0e3778fac9f738c22d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T12:08:04+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-sum-product-bsg-additive-energy"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1208Z-prime-sum-product-bsg-additive-energy",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 60,
+      "name": "p1_exact_ap_gp_ec_rate",
+      "note": "Panel 1 exact 2M-1 doubling & (2M^3+M)/3 energy on F_p^+ AP, F_p^* GP, EC AP (60/60)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "p2_planted_bsg_e_over_2m2",
+      "note": "Panel 2 50%-planted AP mean E_E/(2M^2) across 24 curves 12..18b (5.86x E/E_rand at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 6.7219
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_planted_bsg_online_slope",
+      "note": "Panel 2 planted BSG online strided-core OLS ops30 slope (24/24 verified; total slope 0.0013)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0518,
+        0.1134
+      ],
+      "unit": "ratio",
+      "value": 0.0826
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 336,
+      "name": "p3_cold_mean_energy_ratio",
+      "note": "Panel 3 cold coordinate bases E_E(B)/E_rand across 28 curves x 4 bases x 3 sizes (0/336 pop hits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.959,
+        1.0257
+      ],
+      "unit": "ratio",
+      "value": 0.9953
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 336,
+      "name": "p3_cold_min_cauchy_schwarz",
+      "note": "Panel 3 minimum Cauchy-Schwarz product |B+B|*E_E/|B|^4 across 336 cold factor bases (336/336 >= 1.0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0112
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_cold_rho_ops30_slope",
+      "note": "Panel 4 cold W=16 negation-map Pollard rho OLS ops30 slope (112/112 verified, 608 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4212,
+        0.6257
+      ],
+      "unit": "ratio",
+      "value": 0.5235
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 56,
+      "name": "p4_cold_bsg_solve_rate",
+      "note": "Panel 4 cold small_x (0/28) and smooth_13 (0/28) BSG probe solve rate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.529
+    }
+  ],
+  "problem": "ecdlp:prime-sum-product-bsg-additive-energy",
+  "raw": [
+    {
+      "bytes": 145739,
+      "path": "benchmarks/20261225-prime-sum-product-bsg-additive-energy/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6b/6bff1b1dd473c548540de284885ac5d838888e96c0477262fd35f95e31e4763b",
+      "sha256": "6bff1b1dd473c548540de284885ac5d838888e96c0477262fd35f95e31e4763b",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_sum_product_bsg_additive_energy_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_sum_product_bsg_additive_energy_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-sum-product-bsg-additive-energy",
+  "status": "measured",
+  "summary": "Wave 92A sum-product/additive-energy/BSG wall: P1 60/60 exact AP/GP/EC-AP & X(A_AP) dissociation; P2 24/24 planted BSG core & solves (E/(2M^2)=6.72x, 18b E/E_rand=5.86x, OLS_on=0.0826, OLS_tot=0.0013); P3 336/336 cold CS >= 1.0112, mean E/E_rand=0.9953, 0/336 pop hits (18b max r <= 6); P4 112/112 W=16 rho (OLS=0.5235, 608 B) vs 0/28 small_x & 0/28 smooth_13 cold BSG; P5 172 Lean 4 theorems (0 sorry)",
+  "validation": null
+}
