@@ -1,0 +1,204 @@
+{
+  "branch": "research/prime-schnorr-zk-forking-ros-ec-20261225",
+  "closed_utc": "2026-12-26T15:01:45+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/wave101d_target/release/prime_schnorr_zk_wall",
+        "--seeds",
+        "research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-schnorr-zk-forking-ros-ec-wall/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:59:05+00:00",
+      "wall_s": 0.487
+    }
+  ],
+  "commit": "ce1bb18c653eb75f6d251a1258fae507d8c45cf9",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:59:05+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-schnorr-zk-forking-ros-ec-wall"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1459Z-prime-schnorr-zk-forking-ros-ec-wall",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p1_ps_reuse_ok",
+      "note": "Panel 1 O(1) Pointcheval-Stern nonce-reuse extractions out of 2,400 across 24 curves (12..22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2400.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p1_ros_forgeries_ok",
+      "note": "Panel 1 live concurrent ROS forgeries with fresh c* out of 24 curves (12..22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_ros_ops_ols",
+      "note": "Panel 1 live ROS solver O(log2 N) ops OLS slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.083637
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p2_biased_hnp_ok",
+      "note": "Panel 2 biased-nonce (t=4, d=12) Kannan-LLL HNP recoveries out of 24 curves (14..22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p2_hnp_speedup_ops_22b",
+      "note": "Panel 2 biased HNP ops speedup over matched W=16 negation Pollard rho at 22b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 18.9013
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p2_hnp_speedup_wall_22b",
+      "note": "Panel 2 biased HNP wall-time speedup over matched W=16 negation Pollard rho at 22b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 17.1387
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3a_hvzk_curves_distinguished",
+      "note": "Panel 3A cold curves distinguished (real vs k-free HVZK sim, |Z|>3.5) out of 28 (28k real + 28k sim)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3a_leak_mi_bc_bits",
+      "note": "Panel 3A pooled mean Miller-Madow MI_bc(transcript; k) in bits across 28,000 cold real transcripts",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000858
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3b_cold_recoveries",
+      "note": "Panel 3B cold recoveries across unbiased LLL, passive non-repeating algebra, and HVZK-ROS out of 28 curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p4_rho_verified_solves",
+      "note": "Panel 4 W=16 negation Pollard rho verified cold solves out of 112 (O(1) 720 B walk RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 112.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p4_rho_ops_ols",
+      "note": "Panel 4 W=16 negation Pollard rho EC-op OLS slope (theory 0.50)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.501442
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p5_lean_theorems",
+      "note": "Panel 5 zero-dep Core Lean 4 v4.34.1 constructive theorems (0 sorry, [propext, Quot.sound] only)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 243.0
+    }
+  ],
+  "problem": "prime_field_ecdlp",
+  "raw": [
+    {
+      "bytes": 42448,
+      "path": "benchmarks/20261225-prime-schnorr-zk-forking-ros-ec-wall/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/70/707fa41997685040fc9436689487846c9ee88f7107a2c925e5562a1a13fdcf9e",
+      "sha256": "707fa41997685040fc9436689487846c9ee88f7107a2c925e5562a1a13fdcf9e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_schnorr_zk_forking_ros_ec_wall_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-schnorr-zk-forking-ros-ec-wall",
+  "status": "measured",
+  "summary": "Wave 101D (EXP-PSCH-001): P1 2400/2400 PS reuse & affine (OLS 0.000), 24/24 ROS (OLS 0.0836); P2 24/24 biased HNP (18.9x ops / 17.1x wall at 22b); P3A 28k/28k real & sim, 0/28 dist (max|Z| 2.58), 0/28 leak (MI 0.0009 b); P3B 0/28 cold breaks; P4 112/112 W=16 rho (OLS 0.5014); P5 243 Lean 4 thms (0 sorry) [pcc:unverified]",
+  "validation": null
+}

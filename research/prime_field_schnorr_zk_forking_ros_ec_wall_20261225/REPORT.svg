@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.6px; font-weight: 700; }
+  .subtitle { font-size: 9.5px; fill: #475569; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.9px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+  .th { font-size: 9.2px; font-weight: 700; fill: #0f172a; }
+  .td { font-size: 9.0px; fill: #1e293b; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 101D (EXP-PSCH-001): Schnorr / BIP-340 ZK Forking, Concurrent ROS, HNP LLL &amp; Perfect-HVZK Wall</text>
+<text x="24" y="44" class="subtitle">P1: 2400/2400 PS reuse &amp; 2400/2400 affine (OLS 0.000), 24/24 ROS (OLS 0.084) | P2: 24/24 biased HNP (18.9x ops at 22b) | P3A: 0/28 dist, 0/28 leak | P4: 112/112 rho (OLS 0.501) | 243 Lean 4 thms [pcc:unverified]</text>
+<rect x="24" y="58" width="526" height="330" class="card"/>
+<rect x="570" y="58" width="526" height="330" class="card"/>
+<rect x="24" y="404" width="526" height="330" class="card"/>
+<rect x="570" y="404" width="526" height="330" class="card"/>
+<text x="38" y="80" class="ptitle">A. Complexity Separation: O(1) PS, O(b) ROS/HNP vs O(sqrt(N)) Rho</text>
+<line x1="80" y1="344" x2="530" y2="344" class="axis"/>
+<line x1="80" y1="98" x2="80" y2="344" class="axis"/>
+<line x1="111.0" y1="98" x2="111.0" y2="344" class="grid"/>
+<text x="111.0" y="358" text-anchor="middle" class="tick">12b</text>
+<line x1="188.6" y1="98" x2="188.6" y2="344" class="grid"/>
+<text x="188.6" y="358" text-anchor="middle" class="tick">14b</text>
+<line x1="266.2" y1="98" x2="266.2" y2="344" class="grid"/>
+<text x="266.2" y="358" text-anchor="middle" class="tick">16b</text>
+<line x1="343.8" y1="98" x2="343.8" y2="344" class="grid"/>
+<text x="343.8" y="358" text-anchor="middle" class="tick">18b</text>
+<line x1="421.4" y1="98" x2="421.4" y2="344" class="grid"/>
+<text x="421.4" y="358" text-anchor="middle" class="tick">20b</text>
+<line x1="499.0" y1="98" x2="499.0" y2="344" class="grid"/>
+<text x="499.0" y="358" text-anchor="middle" class="tick">22b</text>
+<line x1="80" y1="323.2" x2="530" y2="323.2" class="grid"/>
+<text x="74" y="326.2" text-anchor="end" class="tick">2^2</text>
+<line x1="80" y1="281.5" x2="530" y2="281.5" class="grid"/>
+<text x="74" y="284.5" text-anchor="end" class="tick">2^4</text>
+<line x1="80" y1="239.8" x2="530" y2="239.8" class="grid"/>
+<text x="74" y="242.8" text-anchor="end" class="tick">2^6</text>
+<line x1="80" y1="198.1" x2="530" y2="198.1" class="grid"/>
+<text x="74" y="201.1" text-anchor="end" class="tick">2^8</text>
+<line x1="80" y1="156.4" x2="530" y2="156.4" class="grid"/>
+<text x="74" y="159.4" text-anchor="end" class="tick">2^10</text>
+<line x1="80" y1="114.7" x2="530" y2="114.7" class="grid"/>
+<text x="74" y="117.7" text-anchor="end" class="tick">2^12</text>
+<path d="M 174.9 207.7 L 247.6 192.9 L 326.9 164.3 L 411.2 149.1 L 478.7 114.6" fill="none" stroke="#dc2626" stroke-width="2.1"/>
+<circle cx="174.9" cy="207.7" r="3.2" fill="#dc2626"/>
+<circle cx="247.6" cy="192.9" r="3.2" fill="#dc2626"/>
+<circle cx="326.9" cy="164.3" r="3.2" fill="#dc2626"/>
+<circle cx="411.2" cy="149.1" r="3.2" fill="#dc2626"/>
+<circle cx="478.7" cy="114.6" r="3.2" fill="#dc2626"/>
+<path d="M 100.4 231.5 L 168.1 212.9 L 245.0 192.2 L 331.5 165.2" fill="none" stroke="#f97316" stroke-width="2.1" stroke-dasharray="4,2"/>
+<circle cx="100.4" cy="231.5" r="3.2" fill="#f97316"/>
+<circle cx="168.1" cy="212.9" r="3.2" fill="#f97316"/>
+<circle cx="245.0" cy="192.2" r="3.2" fill="#f97316"/>
+<circle cx="331.5" cy="165.2" r="3.2" fill="#f97316"/>
+<path d="M 174.9 216.0 L 247.6 211.5 L 326.9 208.1 L 411.2 205.9 L 478.7 203.0" fill="none" stroke="#2563eb" stroke-width="2.1"/>
+<circle cx="174.9" cy="216.0" r="3.2" fill="#2563eb"/>
+<circle cx="247.6" cy="211.5" r="3.2" fill="#2563eb"/>
+<circle cx="326.9" cy="208.1" r="3.2" fill="#2563eb"/>
+<circle cx="411.2" cy="205.9" r="3.2" fill="#2563eb"/>
+<circle cx="478.7" cy="203.0" r="3.2" fill="#2563eb"/>
+<path d="M 94.5 256.2 L 173.4 251.7 L 254.3 247.8 L 325.7 244.3 L 414.0 241.2 L 484.9 238.4" fill="none" stroke="#059669" stroke-width="2.1"/>
+<circle cx="94.5" cy="256.2" r="3.2" fill="#059669"/>
+<circle cx="173.4" cy="251.7" r="3.2" fill="#059669"/>
+<circle cx="254.3" cy="247.8" r="3.2" fill="#059669"/>
+<circle cx="325.7" cy="244.3" r="3.2" fill="#059669"/>
+<circle cx="414.0" cy="241.2" r="3.2" fill="#059669"/>
+<circle cx="484.9" cy="238.4" r="3.2" fill="#059669"/>
+<path d="M 94.5 323.2 L 173.4 323.2 L 254.3 323.2 L 325.7 323.2 L 414.0 323.2 L 484.9 323.2" fill="none" stroke="#7c3aed" stroke-width="2.1"/>
+<circle cx="94.5" cy="323.2" r="3.2" fill="#7c3aed"/>
+<circle cx="173.4" cy="323.2" r="3.2" fill="#7c3aed"/>
+<circle cx="254.3" cy="323.2" r="3.2" fill="#7c3aed"/>
+<circle cx="325.7" cy="323.2" r="3.2" fill="#7c3aed"/>
+<circle cx="414.0" cy="323.2" r="3.2" fill="#7c3aed"/>
+<circle cx="484.9" cy="323.2" r="3.2" fill="#7c3aed"/>
+<line x1="88" y1="108" x2="104" y2="108" stroke="#dc2626" stroke-width="2.2"/>
+<text x="110" y="111" class="note">W=16 Rho (P2 14..22b, OLS 0.528)</text>
+<line x1="88" y1="122" x2="104" y2="122" stroke="#f97316" stroke-width="2.2"/>
+<text x="110" y="125" class="note">W=16 Rho (P4 cold 12..18b, OLS 0.501)</text>
+<line x1="88" y1="136" x2="104" y2="136" stroke="#2563eb" stroke-width="2.2"/>
+<text x="110" y="139" class="note">Biased HNP LLL swaps (OLS 0.073)</text>
+<line x1="88" y1="150" x2="104" y2="150" stroke="#059669" stroke-width="2.2"/>
+<text x="110" y="153" class="note">Active ROS forgery ops (OLS 0.084)</text>
+<line x1="88" y1="164" x2="104" y2="164" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="110" y="167" class="note">Pointcheval-Stern reuse (OLS 0.000)</text>
+<text x="305.0" y="376" text-anchor="middle" class="lbl">Curve Group Order Bit Width log2(N)</text>
+<text x="40" y="221.0" text-anchor="middle" class="lbl" transform="rotate(-90 40 221.0)">Work Units (log2 ops / swaps)</text>
+<text x="584" y="80" class="ptitle">B. Panel 2: Biased-Nonce HNP (t=4, d=12) Speedup vs W=16 Rho</text>
+<line x1="626" y1="344" x2="1076" y2="344" class="axis"/>
+<line x1="626" y1="98" x2="626" y2="344" class="axis"/>
+<line x1="626" y1="344.0" x2="1076" y2="344.0" class="grid"/>
+<text x="620" y="347.0" text-anchor="end" class="tick">0x</text>
+<line x1="626" y1="288.1" x2="1076" y2="288.1" class="grid"/>
+<text x="620" y="291.1" text-anchor="end" class="tick">5x</text>
+<line x1="626" y1="232.2" x2="1076" y2="232.2" class="grid"/>
+<text x="620" y="235.2" text-anchor="end" class="tick">10x</text>
+<line x1="626" y1="176.3" x2="1076" y2="176.3" class="grid"/>
+<text x="620" y="179.3" text-anchor="end" class="tick">15x</text>
+<line x1="626" y1="120.4" x2="1076" y2="120.4" class="grid"/>
+<text x="620" y="123.4" text-anchor="end" class="tick">20x</text>
+<line x1="626" y1="232.2" x2="1076" y2="232.2" stroke="#64748b" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="632" y="228.2" class="note">10x speedup threshold</text>
+<rect x="642.0" y="329.1" width="27.0" height="14.9" fill="#2563eb" rx="2"/>
+<rect x="673.0" y="317.2" width="27.0" height="26.8" fill="#059669" rx="2"/>
+<text x="655.5" y="325.1" text-anchor="middle" class="tick">1.3x</text>
+<text x="686.5" y="313.2" text-anchor="middle" class="tick">2.4x</text>
+<text x="671.0" y="358" text-anchor="middle" class="tick">14b</text>
+<rect x="732.0" y="323.3" width="27.0" height="20.7" fill="#2563eb" rx="2"/>
+<rect x="763.0" y="309.8" width="27.0" height="34.2" fill="#059669" rx="2"/>
+<text x="745.5" y="319.3" text-anchor="middle" class="tick">1.9x</text>
+<text x="776.5" y="305.8" text-anchor="middle" class="tick">3.1x</text>
+<text x="761.0" y="358" text-anchor="middle" class="tick">16b</text>
+<rect x="822.0" y="295.1" width="27.0" height="48.9" fill="#2563eb" rx="2"/>
+<rect x="853.0" y="281.0" width="27.0" height="63.0" fill="#059669" rx="2"/>
+<text x="835.5" y="291.1" text-anchor="middle" class="tick">4.4x</text>
+<text x="866.5" y="277.0" text-anchor="middle" class="tick">5.6x</text>
+<text x="851.0" y="358" text-anchor="middle" class="tick">18b</text>
+<rect x="912.0" y="269.9" width="27.0" height="74.1" fill="#2563eb" rx="2"/>
+<rect x="943.0" y="262.3" width="27.0" height="81.7" fill="#059669" rx="2"/>
+<text x="925.5" y="265.9" text-anchor="middle" class="tick">6.6x</text>
+<text x="956.5" y="258.3" text-anchor="middle" class="tick">7.3x</text>
+<text x="941.0" y="358" text-anchor="middle" class="tick">20b</text>
+<rect x="1002.0" y="132.6" width="27.0" height="211.4" fill="#2563eb" rx="2"/>
+<rect x="1033.0" y="152.4" width="27.0" height="191.6" fill="#059669" rx="2"/>
+<text x="1015.5" y="128.6" text-anchor="middle" class="tick">18.9x</text>
+<text x="1046.5" y="148.4" text-anchor="middle" class="tick">17.1x</text>
+<text x="1031.0" y="358" text-anchor="middle" class="tick">22b</text>
+<rect x="636" y="106" width="10" height="10" fill="#2563eb"/>
+<text x="651" y="115" class="note">Ops speedup (Rho EC ops / LLL swaps)</text>
+<rect x="636" y="122" width="10" height="10" fill="#059669"/>
+<text x="651" y="131" class="note">Wall-time speedup (Rho us / LLL us)</text>
+<text x="636" y="147" class="note">Biased t=4: 24/24 recovered | Cold unbiased: 0/28 recovered</text>
+<text x="851.0" y="376" text-anchor="middle" class="lbl">Curve Bit Width (Panel 2: 24 Curves, 14..22b)</text>
+<text x="586" y="221.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 221.0)">HNP Speedup Over W=16 Rho</text>
+<text x="38" y="426" class="ptitle">C. Panel 3A: Cold Perfect-HVZK Indistinguishability &amp; Zero-Leakage |Z|</text>
+<line x1="80" y1="690" x2="530" y2="690" class="axis"/>
+<line x1="80" y1="444" x2="80" y2="690" class="axis"/>
+<line x1="80" y1="690.0" x2="530" y2="690.0" class="grid"/>
+<text x="74" y="693.0" text-anchor="end" class="tick">0.0</text>
+<line x1="80" y1="636.5" x2="530" y2="636.5" class="grid"/>
+<text x="74" y="639.5" text-anchor="end" class="tick">1.0</text>
+<line x1="80" y1="583.0" x2="530" y2="583.0" class="grid"/>
+<text x="74" y="586.0" text-anchor="end" class="tick">2.0</text>
+<line x1="80" y1="529.6" x2="530" y2="529.6" class="grid"/>
+<text x="74" y="532.6" text-anchor="end" class="tick">3.0</text>
+<line x1="80" y1="476.1" x2="530" y2="476.1" class="grid"/>
+<text x="74" y="479.1" text-anchor="end" class="tick">4.0</text>
+<line x1="80" y1="502.8" x2="530" y2="502.8" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="5,3"/>
+<text x="526" y="498.8" text-anchor="end" class="note" fill="#dc2626">HVZK distinguish gate |Z|=3.5</text>
+<line x1="80" y1="476.1" x2="530" y2="476.1" stroke="#9333ea" stroke-width="1.1" stroke-dasharray="3,3"/>
+<text x="526" y="472.1" text-anchor="end" class="note" fill="#9333ea">Leakage gate |Z|=4.0</text>
+<circle cx="88.0" cy="603.7" r="3.4" fill="#2563eb"/>
+<rect x="85.0" y="602.0" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="104.1" cy="621.2" r="3.4" fill="#2563eb"/>
+<rect x="101.1" y="619.8" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="120.2" cy="636.1" r="3.4" fill="#2563eb"/>
+<rect x="117.2" y="597.5" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="136.2" cy="603.7" r="3.4" fill="#2563eb"/>
+<rect x="133.2" y="593.6" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="152.3" cy="616.8" r="3.4" fill="#2563eb"/>
+<rect x="149.3" y="622.8" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="168.4" cy="608.5" r="3.4" fill="#2563eb"/>
+<rect x="165.4" y="590.4" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="184.5" cy="615.8" r="3.4" fill="#2563eb"/>
+<rect x="181.5" y="601.6" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="200.5" cy="570.0" r="3.4" fill="#2563eb"/>
+<rect x="197.5" y="616.7" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="216.6" cy="660.8" r="3.4" fill="#2563eb"/>
+<rect x="213.6" y="605.7" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="232.7" cy="603.7" r="3.4" fill="#2563eb"/>
+<rect x="229.7" y="597.9" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="248.8" cy="566.8" r="3.4" fill="#2563eb"/>
+<rect x="245.8" y="582.4" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="264.8" cy="571.4" r="3.4" fill="#2563eb"/>
+<rect x="261.8" y="635.9" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="280.9" cy="618.7" r="3.4" fill="#2563eb"/>
+<rect x="277.9" y="532.1" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="297.0" cy="625.5" r="3.4" fill="#2563eb"/>
+<rect x="294.0" y="589.8" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="313.0" cy="590.9" r="3.4" fill="#2563eb"/>
+<rect x="310.0" y="629.9" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="329.1" cy="596.9" r="3.4" fill="#2563eb"/>
+<rect x="326.1" y="645.8" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="345.2" cy="582.9" r="3.4" fill="#2563eb"/>
+<rect x="342.2" y="645.1" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="361.2" cy="561.0" r="3.4" fill="#2563eb"/>
+<rect x="358.2" y="643.5" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="377.3" cy="617.6" r="3.4" fill="#2563eb"/>
+<rect x="374.3" y="607.9" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="393.4" cy="597.5" r="3.4" fill="#2563eb"/>
+<rect x="390.4" y="584.1" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="409.5" cy="601.1" r="3.4" fill="#2563eb"/>
+<rect x="406.5" y="570.2" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="425.5" cy="604.3" r="3.4" fill="#2563eb"/>
+<rect x="422.5" y="595.3" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="441.6" cy="632.5" r="3.4" fill="#2563eb"/>
+<rect x="438.6" y="641.0" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="457.7" cy="575.1" r="3.4" fill="#2563eb"/>
+<rect x="454.7" y="612.0" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="473.8" cy="622.7" r="3.4" fill="#2563eb"/>
+<rect x="470.8" y="596.8" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="489.8" cy="617.5" r="3.4" fill="#2563eb"/>
+<rect x="486.8" y="638.4" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="505.9" cy="551.8" r="3.4" fill="#2563eb"/>
+<rect x="502.9" y="616.8" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<circle cx="522.0" cy="637.6" r="3.4" fill="#2563eb"/>
+<rect x="519.0" y="620.1" width="6.0" height="6.0" fill="#059669" opacity="0.85"/>
+<text x="136.2" y="704" text-anchor="middle" class="tick">12b (0..6)</text>
+<text x="248.8" y="704" text-anchor="middle" class="tick">14b (7..13)</text>
+<text x="361.2" y="704" text-anchor="middle" class="tick">16b (14..20)</text>
+<text x="473.8" y="704" text-anchor="middle" class="tick">18b (21..27)</text>
+<circle cx="94" cy="458" r="3.5" fill="#2563eb"/>
+<text x="104" y="461" class="note">Real vs HVZK-sim max |Z| (mean AUC=0.5008, max=2.58, 0/28)</text>
+<rect x="91" y="470" width="6" height="6" fill="#059669"/>
+<text x="104" y="476" class="note">Transcript vs k max |Z| (MI_bc=0.0009 b, max=2.90, 0/28)</text>
+<text x="305.0" y="722" text-anchor="middle" class="lbl">28 Cold Prime-Order E(F_p) Curves (28,000 Real + 28,000 Sim)</text>
+<text x="40" y="567.0" text-anchor="middle" class="lbl" transform="rotate(-90 40 567.0)">Per-Curve Max |Z| Across (x(R),y(R),c,s)</text>
+<text x="584" y="426" class="ptitle">D. Head-to-Head Attack Matrix &amp; Formal Core Lean 4 Certification</text>
+<rect x="582" y="434" width="502" height="22" fill="#e2e8f0" rx="3"/>
+<text x="586" y="449" class="th">Mechanism / Solver</text>
+<text x="766" y="449" class="th">Control</text>
+<text x="852" y="449" class="th">Cold E(F_p)</text>
+<text x="942" y="449" class="th">OLS Slope</text>
+<text x="1018" y="449" class="th">Status</text>
+<rect x="582" y="462" width="502" height="26" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
+<text x="586" y="479" class="td">Pointcheval-Stern Reuse</text>
+<text x="766" y="479" class="td">2400/2400</text>
+<text x="852" y="479" class="td">0/3360</text>
+<text x="942" y="479" class="td">0.000</text>
+<text x="1018" y="479" class="th" fill="#059669">WALL</text>
+<rect x="582" y="492" width="502" height="26" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6"/>
+<text x="586" y="509" class="td">Affine-Nonce Extraction</text>
+<text x="766" y="509" class="td">2400/2400</text>
+<text x="852" y="509" class="td">0/28</text>
+<text x="942" y="509" class="td">0.000</text>
+<text x="1018" y="509" class="th" fill="#059669">WALL</text>
+<rect x="582" y="522" width="502" height="26" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
+<text x="586" y="539" class="td">Concurrent ROS Forgery</text>
+<text x="766" y="539" class="td">24/24</text>
+<text x="852" y="539" class="td">0/28 k</text>
+<text x="942" y="539" class="td">0.084</text>
+<text x="1018" y="539" class="th" fill="#059669">ORACLE</text>
+<rect x="582" y="552" width="502" height="26" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6"/>
+<text x="586" y="569" class="td">Biased-Nonce LLL HNP</text>
+<text x="766" y="569" class="td">24/24</text>
+<text x="852" y="569" class="td">0/28</text>
+<text x="942" y="569" class="td">0.073</text>
+<text x="1018" y="569" class="th" fill="#059669">WALL</text>
+<rect x="582" y="582" width="502" height="26" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
+<text x="586" y="599" class="td">HVZK Transcript Audit</text>
+<text x="766" y="599" class="td">28k/28k ok</text>
+<text x="852" y="599" class="td">0/28 dist</text>
+<text x="942" y="599" class="td">AUC 0.501</text>
+<text x="1018" y="599" class="th" fill="#059669">ZERO-LK</text>
+<rect x="582" y="612" width="502" height="26" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6"/>
+<text x="586" y="629" class="td">W=16 Negation Rho</text>
+<text x="766" y="629" class="td">48/48</text>
+<text x="852" y="629" class="td">112/112</text>
+<text x="942" y="629" class="td">0.501</text>
+<text x="1018" y="629" class="th" fill="#dc2626">O(sqrt N)</text>
+<text x="586" y="680" class="note">Panel 5 Lean 4 (v4.34.1): 243 constructive theorems, 0 sorry, 0 native_decide, [propext, Quot.sound] only.</text>
+<text x="586" y="696" class="note">Proved: exact PS/affine extraction, HVZK N^2 bijection, distinct-nonce ne_k, ROS identity, secp256k1 2^128 wall.</text>
+<text x="586" y="712" class="note">Verdict: CLOSED_ZERO_LEAKAGE — Passive Schnorr transcripts &amp; HVZK yield 0 bits / 0 sub-rho shortcut [pcc:unverified].</text>
+</svg>
