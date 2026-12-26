@@ -1,0 +1,51 @@
+{
+  "study_id": "PRIME-WAGNER-KTREE-GENERALIZED-BIRTHDAY-NONLOCALITY-EC-20261225",
+  "experiment_id": "EXP-PWAG-001",
+  "wave": "95D",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T13:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259504,
+  "streams": {
+    "panel1_xor_4tree": 202612259511,
+    "panel1_xor_8tree": 202612259512,
+    "panel1_modp_4tree": 202612259513,
+    "panel1_birthday_2list": 202612259514,
+    "panel2_ec_curve_gen": 202612259521,
+    "panel2_ec_xsum_lists": 202612259522,
+    "panel3_cold_curve_gen": 202612259531,
+    "panel3a_prefix_pairs": 202612259532,
+    "panel3b_wagner_ec_probe": 202612259533,
+    "panel3c_davenport_curves": 202612259534,
+    "panel4_pollard_rho": 202612259541
+  },
+  "panel1_params": {
+    "bits_schedule": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27],
+    "modp_subrange_max_bits": 24,
+    "replicates_per_bit": 4
+  },
+  "panel2_params": {
+    "bits_schedule": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21],
+    "target_xsums_per_curve": 16
+  },
+  "panel3_params": {
+    "cold_bits_schedule": [
+      12, 12, 12, 12,
+      13, 13, 13, 13,
+      14, 14, 14, 14,
+      15, 15, 15, 15,
+      16, 16, 16, 16,
+      17, 17, 17, 17,
+      18, 18, 18, 18
+    ],
+    "prefix_t_values": [3, 4, 5, 6],
+    "pairs_per_curve_t": 250,
+    "davenport_target_bits": [5, 5, 6, 6, 7, 7, 8, 8],
+    "davenport_f2_dims": [8, 10, 12, 14, 16, 18, 20, 24],
+    "davenport_f2_trials_per_dim": 32
+  },
+  "panel4_params": {
+    "rho_targets_per_curve": 4,
+    "rho_walk_branches": 16
+  }
+}

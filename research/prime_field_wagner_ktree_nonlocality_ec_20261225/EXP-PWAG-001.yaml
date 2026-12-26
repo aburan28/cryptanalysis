@@ -1,0 +1,191 @@
+schema: crypto.experiment/v1
+id: EXP-PWAG-001
+version: 1
+title: Prime-field E(F_p) Wagner k-Tree generalized birthday prefix non-locality obstruction audit
+status: draft
+owner: antigravity-wave95d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - wagner-ktree
+  - generalized-birthday
+  - prefix-nonlocality
+  - davenport-constant
+  - lean4
+links:
+  protocol: research/prime_field_wagner_ktree_nonlocality_ec_20261225/PROTOCOL.md
+  results: research/prime_field_wagner_ktree_nonlocality_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Determine why Wagner's k-Tree Generalized Birthday Algorithm solves k-sum in
+    O(k * N^{1/(1 + log_2 k)}) over F_2^b XOR and Z/pZ modular addition (4-tree O(N^{1/3}),
+    8-tree O(N^{1/4})) and even finds x-coordinate zero-sums of E(F_p) points in O(p^{1/3}),
+    yet fails completely to solve cold prime-order E(F_p) ECDLP below Omega(sqrt(N)),
+    and formalize the exact algebraic wall in zero-dep Lean 4 v4.34.1 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live zero-dep Wagner 4-Tree (O(N^{1/3})) and 8-Tree (O(N^{1/4})) positive controls
+        over F_2^b XOR (12..27b) and Z/pZ modular addition (12..27b / 12..24b) achieve 100%
+        exact zero-sum recovery with strictly sub-rho OLS slopes (~0.33 and ~0.25 vs ~0.50
+        for 2-list birthday) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does live Wagner 4-Tree on x-coordinates of known E(F_p) combinations [a]G+[b]Q across
+        20 prime-order curves (12..21b) find 100% exact F_p x-zero-sums in O(p^{1/3}) while
+        yielding 0.0% valid E(F_p) group zero-sums [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b) and 28,000 conditioned pairs over
+        t in {3,4,5,6}, does elliptic-curve addition collapse both low-t-bit suffix and
+        top-t-bit small-x prefix preservation to uniform 2^{-t} (vs 100% XOR and >=50% Z/pZ),
+        yielding 0/28 filtered Wagner 4-tree EC group collisions, AUC ~ 0.50, MI_bc ~ 0.000 bits,
+        and exact Davenport constant D(E(F_p)) = N [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does matched W=16 cycle-free negation Pollard rho solve 112/112 cold E(F_p) instances
+        in O(sqrt(N)) and O(1) RAM while O(N^{1/3}) Wagner 4-tree EC group probes produce 0/28
+        collisions [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can XOR suffix/prefix closure, Z/pZ centered-prefix invariance, Wagner k-tree complexity
+        laws, Davenport constant D(Z/NZ) >= N, prefix-destroyed tree collapse, and secp256k1
+        2^{256} certification be proved in zero-dep Lean 4 v4.34.1 with >= 120 theorems,
+        0 sorry, and standard axioms only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        16/16 exact zero-sums for 4-tree XOR (OLS ~ 0.33), 8-tree XOR (OLS ~ 0.25), and
+        4-tree Z/pZ (OLS ~ 0.33), beating matched 2-list birthday (OLS ~ 0.50) by > 30x..100x
+        in list size at 24..27b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        20/20 curves yield > 200 verified x-coordinate zero-sums in O(p^{1/3}) (OLS ~ 0.33)
+        with exact 0 (0.0%) valid E(F_p) group zero-sums [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Across 28,000 conditioned pairs, XOR holds 100.0% and Z/pZ holds >= 50.0%, while both
+        cold E(F_p) low-t suffix and top-t small-x prefix collapse to 2^{-t} (> 100 sigma below
+        Z/pZ and XOR); filtered 4-tree yields 0/28 EC collisions, AUC ~ 0.50, MI_bc ~ 0.000 bits,
+        and D(E(F_p)) = N on 8/8 small curves [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        Matched W=16 Pollard rho verifies 112/112 cold E(F_p) solves (OLS ~ 0.50, O(1) RAM)
+        while Wagner 4-tree EC group probe fails 0/28 [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/WagnerKTreePrefixNonlocalityEcWall.lean compiles in < 15 s under v4.34.1 with
+        >= 120 public constructive theorems, 0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-wagner-ktree-nonlocality-ec-20261225
+paths:
+  root: research/prime_field_wagner_ktree_nonlocality_ec_20261225
+  out: research/prime_field_wagner_ktree_nonlocality_ec_20261225/results
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, verify clippy = 0 warnings and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_wagner_ktree_nonlocality_ec_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Kernel-check zero-dep Core Lean 4 formalization (>= 120 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_wagner_ktree_nonlocality_ec_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run 5-panel Wagner k-Tree vs E(F_p) non-locality probe under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_wagner_ktree_nonlocality_ec_20261225/native/target/release/prime_wagner_ktree_ec
+      - --seeds
+      - research/prime_field_wagner_ktree_nonlocality_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-wagner-ktree-nonlocality-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-wagner-ktree-nonlocality-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3, Q4]
+      when: >-
+        Panel 1 (16/16 each) and Panel 2 (20/20 x-sums, 0 EC group sums) confirm sub-rho
+        O(N^{1/3}) and O(N^{1/4}) Wagner scaling, while Panel 3 confirms exact 2^{-t} prefix
+        destruction (> 100 sigma below Z/pZ and XOR), 0/28 cold EC group collisions, AUC ~ 0.50,
+        MI_bc ~ 0.000 bits, D(E(F_p)) = N, and 112/112 verified W=16 Pollard rho solves [pcc:unverified].
+      verdict: >-
+        CLOSED_OBSTRUCTED: Wagner k-Tree generalized birthday fails completely on cold prime-order
+        E(F_p) because rational-slope elliptic-curve addition destroys coordinate prefix locality
+        to exact 2^{-t}, decoupling F_p coordinate zero-sums from group relations and preserving
+        the Omega(sqrt(N)) Pollard rho floor [pcc:unverified].
+    - id: R2
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 120 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal Wagner k-Tree prefix-closure, Davenport constant, tree-collapse, and secp256k1
+        2^{256} obstruction theorems certified [pcc:unverified].
+  invalidation:
+    - Any Panel 1 or Panel 2 zero-sum fails exact modular or XOR verification.
+    - Panel 1 4-tree or 8-tree OLS slope exceeds 0.40 or 2-list birthday falls below 0.44.
+    - Any Panel 4 Pollard rho recovery fails [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_wagner_ktree_nonlocality_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_wagner_ktree_nonlocality_ec_20261225/REPORT.md
+    - research/prime_field_wagner_ktree_nonlocality_ec_20261225/REPORT.svg
+    - research/prime_field_wagner_ktree_nonlocality_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-wagner-ktree-nonlocality-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
