@@ -18,9 +18,9 @@ asymptotic, wall-time, or sub-rho claim is preregistered.
 For every unordered candidate pair `(x1,x2)`, compute the S3 coefficients and discriminant. For each
 quadratic root `x3` that is itself in the candidate pool, increment the root-link score of `x1`, `x2`, and
 `x3`. Select B highest-scoring points, breaking ties by smaller x, then restore ascending-x order. All
-coefficient evaluation, discriminants, square roots, denominator inversions, candidate lookups, scoring,
-selection, and sorting are charged. Target coordinates and factor-base points are used without discrete-log
-knowledge.
+coefficient evaluation, discriminants, square roots, denominator inversions, root-membership hash/probe
+lookups, score increments, score/x comparators, truncation, and final index construction are charged.
+Target coordinates and factor-base points are used without discrete-log knowledge.
 
 The baseline construction remains unchanged. Candidate and baseline factor bases may differ, so replay
 documents need not match. Every candidate relation, partial candidate, rank-bearing relation, and target

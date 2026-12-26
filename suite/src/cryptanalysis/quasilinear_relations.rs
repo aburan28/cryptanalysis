@@ -661,11 +661,14 @@ impl FactorBase {
                 roots.push(curve.mul_f(curve.add_f(minus_b, root), inverse));
             }
             for x in roots {
-                let Some(&root_index) = candidates.by_x.get(&x) else {
+                let Some(root_index) = candidates.lookup_x(curve, x) else {
                     continue;
                 };
+                curve.work.filter();
                 scores[left] += 1;
+                curve.work.filter();
                 scores[right] += 1;
+                curve.work.filter();
                 scores[root_index] += 1;
             }
         }
@@ -676,9 +679,21 @@ impl FactorBase {
             .zip(scores)
             .map(|(point, score)| (score, point))
             .collect();
-        selected.sort_unstable_by_key(|&(score, point)| (std::cmp::Reverse(score), point.x));
+        selected.sort_unstable_by(|(left_score, left), (right_score, right)| {
+            curve.work.filter();
+            right_score.cmp(left_score).then_with(|| {
+                curve.work.filter();
+                left.x.cmp(&right.x)
+            })
+        });
+        for _ in size..selected.len() {
+            curve.work.filter();
+        }
         selected.truncate(size);
-        selected.sort_unstable_by_key(|&(_, point)| point.x);
+        selected.sort_unstable_by(|(_, left), (_, right)| {
+            curve.work.filter();
+            left.x.cmp(&right.x)
+        });
         let mut points = Vec::with_capacity(size);
         let mut by_x = HashMap::with_capacity(size);
         for (_, point) in selected {
@@ -1675,7 +1690,12 @@ mod tests {
     fn root_linked_factor_base_is_deterministic_and_on_curve() {
         let raw = generate_instance(12, 11);
         let curve = CountedCurve::from_raw(&raw.curve);
+        let before = curve.work.snapshot();
         let selected = FactorBase::build_root_linked(&curve, 4, 8).unwrap();
+        let after = curve.work.snapshot();
+        assert!(after.hash_ops > before.hash_ops);
+        assert!(after.bucket_probes > before.bucket_probes);
+        assert!(after.filter_ops > before.filter_ops);
         let repeated = FactorBase::build_root_linked(&curve, 4, 8).unwrap();
         assert_eq!(selected.len(), 4);
         assert_eq!(selected.by_x.len(), 4);
