@@ -45,6 +45,8 @@ zero replay inversions. Independent agent-47 review cleared the arithmetic and w
 
 Full replay totals are 47,578 closed relations, 67,234 accounted partial candidates, 258,358 extra
 terms, 96 targets, and 48,768 = 96 × 508 actual width-8 table additions. No replay inversion occurs.
+Independent full-panel audit found no scoped blocker, freshly replayed every primary document with zero
+outcome mismatches, and confirmed that every total-work saving equals the scalar-operation saving exactly.
 
 ## Evidence and interpretation
 
