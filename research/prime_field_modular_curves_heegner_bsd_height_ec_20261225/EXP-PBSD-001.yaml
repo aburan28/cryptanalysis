@@ -1,0 +1,197 @@
+schema: crypto.experiment/v1
+id: EXP-PBSD-001
+version: 1
+title: Prime-field E(F_p) modular curves (X_0(M) -> E), Heegner points, BSD analytic rank, & canonical-height wall
+status: draft
+owner: antigravity-wave102c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - modular-curves
+  - heegner-points
+  - bsd-analytic-rank
+  - mestre-nagao
+  - canonical-height
+  - mordell-theorem
+  - lean4
+links:
+  protocol: research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/PROTOCOL.md
+  results: research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test and formally prove why modular curves X_0(M) -> E, Heegner-point rational lifts,
+    and BSD Mestre-Nagao analytic rank work cleanly on low-conductor curves over Q yet
+    collapse on cold prime-field E(F_p) ECDLP via cubic conductor/genus blowup Omega(p^3)
+    and quadratic canonical-height growth h_hat([k]P_0) = k^2 h_hat(P_0) across 5 panels
+    plus >= 150 zero-sorry Core Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does the exact weight-2 cusp form f_11(q) match Frobenius traces a_ell(11a1) on
+        45/45 good primes ell in [2, 199] \ {11} (and 45/45 odd primes in [3, 211] \ {11}),
+        and does EEA rational reconstruction recover 168/168 tiny-k (k in 2..8) multiples
+        on rank-1 37a1 mod p across 24 primes (12..22b) with OLS slope << 0.50 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Do exact Mestre-Nagao sums S(E, 500) across 7 Cremona curves (rank 0: 11a1, 14a1,
+        15a1; rank 1: 37a1, 43a1, 53a1; rank 2: 389a1) achieve 100.0% strict monotonic rank
+        separation (rank 2 > rank 1 > rank 0) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order 12..18b E(F_p) curves and 28,000 cold uniform targets on
+        37a1 mod p (plus 28,000 on cold curves), do minimal centered lifts suffer Omega(p^3)
+        discriminant/conductor/genus blowup (OLS ~ 3.0, 0/28 small-conductor j matches) and
+        does quadratic canonical-height growth (R^2 > 0.999 vs k^2) block cold rational
+        lifting (0/28 primes broken, AUC ~ 0.50, MI_bc ~ 0.000 bits) while W=16 negation
+        Pollard rho verifies 112/112 cold solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Mordell's theorem for secp256k1 (forall x y : Int, y^2 != x^3 + 7), exact
+        quadratic canonical-height blowup, cubic conductor/genus Omega(p^3) scaling,
+        Hasse-Weil trace bounds, and the 2^128 Pollard rho cold barrier be proved in pure
+        Core Lean 4 v4.34.1 with >= 150 constructive theorems, 0 sorry, and standard axioms
+        [propext, Quot.sound] only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1A verifies 45/45 (100.0%) exact c_ell(f_11) == a_ell(11a1) on good primes
+        <= 199 (and 45/45 odd <= 211); Panel 1B verifies 168/168 (100.0%) O(1) tiny-k
+        EEA rational-lift recovery on 37a1 mod p with OLS slope <= 0.15 << 0.50 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Mestre-Nagao sums S(E, 500) achieve 100.0% strict monotonic separation across
+        ranks 0, 1, and 2 (rank 2 > min rank 1 > max rank 0) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Cold minimal lifts exhibit log2(|Delta|) OLS slope ~ 3.00 (R^2 > 0.99), log2(rad(|Delta|))
+        OLS slope in [2.75, 3.15], 0/28 Cremona j-invariant matches; exact 37a1 multiples
+        k=1..20 match h(x) vs k^2 with R^2 > 0.999; cold uniform EEA lifting breaks 0/28
+        primes and 0/112 cold benchmark targets with AUC in [0.48, 0.52] and MI_bc <= 0.01 bits;
+        W=16 negation Pollard rho verifies 112/112 cold solves (OLS in [0.42, 0.58]) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Core Lean 4 v4.34.1 builds cleanly in < 15 s with >= 150 constructive theorems,
+        0 sorry, and [propext, Quot.sound] only, including secp256k1_no_integer_points [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-modular-curves-heegner-bsd-height-ec-20261225
+paths:
+  root: research/prime_field_modular_curves_heegner_bsd_height_ec_20261225
+  out: research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify pure Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/native/target/release/prime_modular_bsd_wall
+      - --seeds
+      - research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-modular-curves-heegner-bsd-height-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-modular-curves-heegner-bsd-height-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1A achieves 45/45 exact c_ell == a_ell on 11a1, Panel 1B achieves 168/168
+        exact tiny-k EEA rational-lift recovery on 37a1 with OLS <= 0.15, and Panel 2
+        achieves 100.0% strict monotonic Mestre-Nagao rank separation [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: Modularity Theorem, tiny-k Heegner rational lifts,
+        and BSD Mestre-Nagao rank signals operate with exact algebraic fidelity on
+        small-conductor curves over Q [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        Panel 3A confirms Omega(p^3) discriminant/conductor/genus blowup (OLS ~ 3.0,
+        0/28 small-conductor j matches), Panel 3B confirms quadratic canonical-height
+        growth (R^2 > 0.999) and 0/28 cold primes broken (AUC ~ 0.50, MI_bc <= 0.01 bits),
+        and Panel 4 verifies 112/112 W=16 negation Pollard rho solves beating X_0(M)
+        by > 10^12x at 18b [pcc:unverified].
+      verdict: >-
+        CLOSED_OBSTRUCTED: Modular curves X_0(M) -> E, Heegner rational lifting, and BSD
+        analytic-rank signals provide zero cold-ECDLP advantage over O(sqrt(N)) Pollard
+        rho on prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Core Lean 4 v4.34.1 builds cleanly in < 15 s with >= 150 constructive theorems,
+        0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal Mordell integral-point obstruction for secp256k1, quadratic canonical-height
+        wall, cubic conductor/genus blowup, and 2^128 Pollard rho barrier certified [pcc:unverified].
+  invalidation:
+    - Any mismatch in Panel 1A c_ell(f_11) == a_ell(11a1) or Hasse-Weil bound.
+    - Any missed recovery in Panel 1B 168 tiny-k instances or Panel 4 112 Pollard rho solves.
+    - Non-monotonic Mestre-Nagao rank ordering in Panel 2.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding its preregistered timeout is recorded censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/REPORT.md
+    - research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/REPORT.svg
+    - research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-modular-curves-heegner-bsd-height-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
