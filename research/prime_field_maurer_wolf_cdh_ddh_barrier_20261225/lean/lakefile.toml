@@ -1,0 +1,6 @@
+name = "maurerWolfCdhDdhBarrier"
+version = "0.1.0"
+defaultTargets = ["MaurerWolfCdhDdhBarrier"]
+
+[[lean_lib]]
+name = "MaurerWolfCdhDdhBarrier"
