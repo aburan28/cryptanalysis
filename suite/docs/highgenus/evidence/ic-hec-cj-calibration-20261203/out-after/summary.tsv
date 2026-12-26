@@ -1,0 +1,18 @@
+hec-g2-jacobi	0	0.28	run --genus 2
+hec-g3-random	0	0.66	run --genus 3 --n-bits 30,40
+hec-g6-jacobi	0	0.36	run --genus 6
+hec-g12-random	0	0.37	run --genus 12 --n-bits 16,24
+hec-g2-char2	0	2.00	run --genus 2 --field 2^7 --rho
+picard-jacobi	0	0.78	run --model picard
+quartic-y4-jacobi	0	1.28	run --model quartic-y4
+trigonal-g4	0	16.17	run --model trigonal --genus 4
+c34-f307	0	4.16	run --model c34 --field 307
+pq-f103-custom	0	0.70	run --model plane-quartic --field 103 --quartic 9,78,59,29,73,97,20,49,7,64,96,15,8,43,27
+pq-f31-random	0	11.46	run --model plane-quartic --field 31
+hec-g3-full-ph	0	0.98	run --genus 3 --n-bits 30,40 --subgroup full --rho
+pq-subfield-5e29	0	12.98	rho --model plane-quartic --source subfield --field 5^29 --n-bits 16,24
+hec-g2-ss-p128	0	1.23	rho --source supersingular --genus 2 --p-bits 128 --n-bits 20,28
+hec-g5-ss-p256	0	6.89	rho --source supersingular --genus 5 --p-bits 256 --n-bits 20,22
+picard-ss-p256	0	38.49	rho --model picard --source supersingular --p-bits 256 --n-bits 16,20
+c34-ss-p256	0	20.97	rho --model c34 --source supersingular --p-bits 256 --n-bits 16,20
+pq-ss-p256	0	10.80	rho --model plane-quartic --source supersingular --p-bits 256 --n-bits 16,20
