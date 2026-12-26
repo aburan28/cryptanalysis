@@ -24,7 +24,7 @@ use num_traits::{ToPrimitive, Zero};
 use super::stages::{DecompositionOracle, FactorBaseBuilder, InstanceCtx, Params};
 use crate::cryptanalysis::ic_boundary::{
     fast_map, CountedGroup, FactorBase, FastMap, GroupOps, OracleCounters, PrimeCurve,
-    PrimeInstance, PrimePoint,
+    PrimeInstance, PrimePoint, XIndex,
 };
 use hashed_ecdl_tensor as tensor;
 use tensor::arithmetic::RandomSource;
@@ -349,7 +349,7 @@ impl FactorBaseBuilder<PrimeCurve> for HashedAffineBase<'_> {
         fb.abscissa_list = x_index.keys().copied().collect();
         fb.abscissa_list.sort_unstable();
         fb.point_index = point_index;
-        fb.x_index = x_index;
+        fb.x_index = XIndex::Map(x_index);
         fb.cost.count("hashed_slots", spec.slots as u64);
         fb.cost.count("hashed_points", fb.points.len() as u64);
         fb.cost.count("hashed_tensor_steps", steps);

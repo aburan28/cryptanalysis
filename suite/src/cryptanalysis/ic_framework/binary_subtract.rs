@@ -203,9 +203,8 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
         // here so the per-point skip in `decompose` is a cheap unsigned compare.
         self.abscissa_bound = fb
             .x_index
-            .keys()
-            .max()
-            .map_or(u64::MAX, |&x| x.saturating_add(1));
+            .max_key()
+            .map_or(u64::MAX, |x| x.saturating_add(1));
         self.prepared = true;
         Ok(())
     }
@@ -326,7 +325,7 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
                         // bare abscissae; the lazy completion needs the
                         // point shape, which is one affine construction.
                         let x = self.sums_x[offset];
-                        if !fb.x_index.contains_key(&x) {
+                        if !fb.x_index.contains_key(x) {
                             continue;
                         }
                         let sum = crate::cryptanalysis::koblitz_fast::FastPoint::affine(x, 0);
@@ -354,7 +353,7 @@ impl DecompositionOracle<BinaryGroup<'_>> for BinarySubtractOracle {
                     let full = if self.lazy && !sum.infinity {
                         self.x_tests += 1;
                         counters.lookups += 1;
-                        if sum.x >= abscissa_bound || !fb.x_index.contains_key(&sum.x) {
+                        if sum.x >= abscissa_bound || !fb.x_index.contains_key(sum.x) {
                             continue;
                         }
                         let slope = self.slopes[offset];

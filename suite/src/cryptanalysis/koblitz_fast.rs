@@ -2652,6 +2652,103 @@ mod invert8_tests {
     }
 }
 
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
 /// Four-lane cached pair arithmetic for AVX2/PCLMUL hosts; VPCLMUL where available.
 /// Reuses the same two-fold sparse-tail reduction as the existing AVX-512
 /// kernel, without requiring AVX-512. Runtime dispatch keeps other hosts safe.
@@ -3656,10 +3753,6 @@ mod simd512 {
                     qx.as_mut_ptr().add(i) as *mut _,
                     _mm512_loadu_si512(mx.as_ptr().add(i) as *const _),
                 );
-                _mm512_storeu_si512(
-                    qy.as_mut_ptr().add(i) as *mut _,
-                    _mm512_loadu_si512(my.as_ptr().add(i) as *const _),
-                );
                 i += 8;
             }
             for j in i..n {
@@ -3693,15 +3786,20 @@ mod simd512 {
             while i + 8 <= mx.len() {
                 let m = _mm512_loadu_si512(mx.as_ptr().add(i) as *const _);
                 _mm512_storeu_si512(
-                    dens.as_mut_ptr().add(i) as *mut _,
-                    _mm512_xor_si512(m, pxv),
+                    qy.as_mut_ptr().add(i) as *mut _,
+                    _mm512_loadu_si512(my.as_ptr().add(i) as *const _),
                 );
                 i += 8;
             }
-            for j in i..mx.len() {
-                dens[j] = px ^ mx[j];
+            for j in i..n {
+                qx[j] = mx[j];
+                qy[j] = my[j];
             }
-            true
+            let pad = px ^ 1;
+            for j in n..qx.len() {
+                qx[j] = pad;
+                qy[j] = 0;
+            }
         }
 
         /// Montgomery's trick across eight lanes, then the slope and
