@@ -1,0 +1,23 @@
+{
+  "schema": "sha2-sfs-gc14-default-resume-manifest/v1",
+  "status": "source-input-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "7948bcd1f2478137e3db64cf2cd7fad3cf8d45e3",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "3845282cf2d2790dc0d5af1b23e488e8c9073ad0994c3286c33141d63102afd4",
+    "characteristic_search_source_and_copied_source": "eb7cd08ded7750bb8576bdb5eaa075d14f545ca34c5c8d009e3d2194fafd4c8b",
+    "binary": "ae16e910bbd540dd23d7d2df8ff74e6b62b3629f52c4b5f8983fe3df8896fa60",
+    "input_characteristic": "cdf5b04a7f8cab7731a44837f80d29527c3827da9e91f38738ba8d02f9a975b9"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "seed": 1,
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "run_order": ["positive_9", "target_14_default_resume"],
+  "max_decisions_per_run": 1000000,
+  "wall_seconds_per_run": 120,
+  "external_wall_cap_seconds": 300,
+  "workers": 1,
+  "decision_order": "Default",
+  "run_command": "timeout 300 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14_default_resume research/sha2_sfs_local27_20261226/runs/gc14_default/resume_start.txt > research/sha2_sfs_local27_20261226/runs/gc14_default_resume/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_default_resume/stderr.log"
+}
