@@ -1,0 +1,18 @@
+{
+  "schema":"replay-accounting-seeds/v1",
+  "study":"REPLAY-ACCOUNTING-20261226",
+  "master_seed":"0x64656e73652d326c",
+  "seed_width_bits":64,
+  "bits":[12,14,16,18,20,22,24,26],
+  "curve_seeds":[11,23,37],
+  "arms":["d0","p4","p8"],
+  "setup_base_steps":{"d0":0,"p4":4,"p8":8},
+  "base_periods":{"d0":0,"p4":0,"p8":0},
+  "streams":{"dense2lp_walk":"0x64656e7365","base_step":"0x6261736573746570","dense2lp_rewire":"0x726577697265","dense2lp_erdos_renyi":"0x6572646f73"},
+  "child_derivation":"initial SplitMix64 state = master_seed XOR stream_tag XOR curve_seed XOR (bits<<32); no arm identity enters a stream",
+  "inversion_weight":16,
+  "inversion_sensitivity":[0,32],
+  "repeatability":"raw mathematical stdout and replay-file byte equality across two clean invocations",
+  "caps":{"complete_work":100000000,"memory_gib":2,"cpu_seconds":120},
+  "accounting":"work=producer_work+independent_replay_work componentwise; admission uses total work"
+}
