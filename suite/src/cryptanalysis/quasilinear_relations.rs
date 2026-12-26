@@ -18,7 +18,7 @@ pub enum Arm {
     SemaevSlice,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct OperationCounts {
     pub fp_mul: u64,
     pub fp_sqr: u64,
@@ -70,6 +70,25 @@ impl OperationCounts {
             + self.cycle_path_ops
             + self.replay_ops
             + self.sge_la_ops
+    }
+
+    pub fn saturating_add(self, other: Self) -> Self {
+        Self {
+            fp_mul: self.fp_mul.saturating_add(other.fp_mul),
+            fp_sqr: self.fp_sqr.saturating_add(other.fp_sqr),
+            fp_add: self.fp_add.saturating_add(other.fp_add),
+            fp_inv: self.fp_inv.saturating_add(other.fp_inv),
+            scalar_ops: self.scalar_ops.saturating_add(other.scalar_ops),
+            hash_ops: self.hash_ops.saturating_add(other.hash_ops),
+            bucket_probes: self.bucket_probes.saturating_add(other.bucket_probes),
+            filter_ops: self.filter_ops.saturating_add(other.filter_ops),
+            poly_ops: self.poly_ops.saturating_add(other.poly_ops),
+            graph_ops: self.graph_ops.saturating_add(other.graph_ops),
+            dsu_ops: self.dsu_ops.saturating_add(other.dsu_ops),
+            cycle_path_ops: self.cycle_path_ops.saturating_add(other.cycle_path_ops),
+            replay_ops: self.replay_ops.saturating_add(other.replay_ops),
+            sge_la_ops: self.sge_la_ops.saturating_add(other.sge_la_ops),
+        }
     }
 
     pub fn saturating_sub(self, earlier: Self) -> Self {

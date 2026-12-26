@@ -2,12 +2,12 @@ use std::collections::HashMap;
 use std::fs;
 
 use cryptanalysis_suite::cryptanalysis::dense_2lp_relations::{
-    active_graph, erdos_renyi, rewire, splitmix64, BaseCollector, Dense2lpCollector, GraphSummary,
-    PartialRelation, SignedGraphStats,
+    active_graph, erdos_renyi, rewire, splitmix64, verify_partial_relation, BaseCollector,
+    Dense2lpCollector, GraphSummary, PartialRelation, SignedGraphStats,
 };
 use cryptanalysis_suite::cryptanalysis::quasilinear_relations::{
-    batch_invert, build_disjoint_pool, generate_instance, s3_coefficients, FactorBase,
-    OperationCounts, PublicInstance, Relation, Work,
+    batch_invert, build_disjoint_pool, generate_instance, s3_coefficients, verify_relation,
+    FactorBase, OperationCounts, PublicInstance, Relation, Work,
 };
 use cryptanalysis_suite::cryptanalysis::residual_walk;
 use serde::{Deserialize, Serialize};
@@ -72,12 +72,13 @@ struct Report {
     work_sensitivity_32: u64,
     null_analysis_work: u64,
     work: OperationCounts,
+    producer_work: OperationCounts,
+    independent_replay_work: OperationCounts,
     null_work: OperationCounts,
     graph: Option<GraphSummary>,
     signed_graph: Option<SignedGraphStats>,
     nulls: Option<NullSummary>,
     replay: ReplayOutcome,
-    independent_replay_group_ops: u64,
     base_period: usize,
     base_budget: usize,
     total_steps: usize,
@@ -684,7 +685,7 @@ struct ReplayOutcome {
     extra_terms: usize,
     extra_terms_replayed: usize,
     target_replayed: bool,
-    independent_group_ops: u64,
+    independent_work: OperationCounts,
 }
 
 fn point(point: ReplayPoint) -> residual_walk::Pt {
@@ -705,19 +706,19 @@ fn replay_point(point: residual_walk::Pt) -> ReplayPoint {
 
 impl ReplayDocument {
     fn verify(&self) -> ReplayOutcome {
-        let curve =
-            residual_walk::Curve::new(self.p, self.a, self.b, self.r, point(self.g.clone()));
-        let instance = residual_walk::Instance {
-            curve,
+        let raw = residual_walk::Instance {
+            curve: residual_walk::Curve::new(self.p, self.a, self.b, self.r, point(self.g.clone())),
             q: point(self.q.clone()),
             d: 0,
             aut: None,
         };
-        let base = residual_walk::FactorBase::build(&instance.curve, self.factor_base.len());
+        let public = PublicInstance::from_raw(&raw);
+        let base = FactorBase::build(&public.curve, self.factor_base.len()).unwrap();
         let expected: Vec<_> = self.factor_base.iter().cloned().map(point).collect();
         assert_eq!(base.points, expected);
-        let pool: Vec<_> = self.pool.iter().cloned().map(point).collect();
-        assert!(pool.iter().all(|point| instance.curve.is_on_curve(point)));
+        let pool = build_disjoint_pool(&public.curve, &base, self.pool.len()).unwrap();
+        let expected: Vec<_> = self.pool.iter().cloned().map(point).collect();
+        assert_eq!(pool.points, expected);
         let mut outcome = ReplayOutcome {
             relations: self.relations.len(),
             partials: self.partials.len(),
@@ -729,57 +730,19 @@ impl ReplayDocument {
             ..ReplayOutcome::default()
         };
         for relation in &self.relations {
-            let relation = residual_walk::Relation {
+            let relation = Relation {
                 da: relation.da,
                 db: relation.db,
                 coeffs: relation.coeffs.clone(),
-                factored: None,
             };
-            if relation.verify(&instance, &base) {
+            if verify_relation(&public, &base, &relation) {
                 outcome.replayed += 1;
             } else {
                 outcome.failed += 1;
             }
         }
         for partial in &self.partials {
-            let valid = partial.u < pool.len()
-                && partial.v < pool.len()
-                && partial.base_index < base.points.len()
-                && {
-                    let mut acc = instance.curve.combine(&instance.q, partial.da, partial.db);
-                    acc = instance.curve.sub(
-                        &acc,
-                        &instance
-                            .curve
-                            .mul_signed(&base.points[partial.base_index], partial.base_coefficient),
-                    );
-                    let mut extras_valid = true;
-                    let mut previous_index = None;
-                    for &(index, coefficient) in &partial.extra_base_coefficients {
-                        if coefficient == 0
-                            || index >= base.points.len()
-                            || previous_index.is_some_and(|previous| previous >= index)
-                        {
-                            extras_valid = false;
-                            break;
-                        }
-                        acc = instance.curve.sub(
-                            &acc,
-                            &instance.curve.mul_signed(&base.points[index], coefficient),
-                        );
-                        previous_index = Some(index);
-                    }
-                    acc = instance.curve.sub(
-                        &acc,
-                        &instance.curve.mul_signed(&pool[partial.u], partial.su),
-                    );
-                    acc = instance.curve.sub(
-                        &acc,
-                        &instance.curve.mul_signed(&pool[partial.v], partial.sv),
-                    );
-                    extras_valid && acc.inf
-                };
-            if valid {
+            if verify_partial_relation(&public, &base, &pool, partial) {
                 outcome.partials_replayed += 1;
                 outcome.extra_terms_replayed += partial.extra_base_coefficients.len();
             } else {
@@ -788,9 +751,9 @@ impl ReplayDocument {
         }
         outcome.target_replayed = self
             .recovered
-            .map(|d| instance.curve.mul(&instance.curve.g, d) == instance.q)
+            .map(|d| public.curve.mul_point(&public.curve.g, d) == public.q)
             .unwrap_or(false);
-        outcome.independent_group_ops = instance.curve.ops();
+        outcome.independent_work = public.curve.work.snapshot();
         outcome
     }
 }
@@ -951,7 +914,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
     let replay = replay_document(&collector, pool.as_ref(), &partials);
     let replay_outcome = replay.verify();
     let correct = collector.recovered.map(|d| d == instance.d);
-    let work = collector.public.curve.work.snapshot();
+    let producer_work = collector.public.curve.work.snapshot();
+    let work = producer_work.saturating_add(replay_outcome.independent_work);
     let complete = collector.complete()
         && correct == Some(true)
         && replay_outcome.failed == 0
@@ -963,11 +927,11 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
     let report = Report {
-        schema: if matches!(arm, DenseArm::P4 | DenseArm::P8) {
-            "primed-multibase-walk-row/v1"
+        schema: if matches!(arm, DenseArm::D0 | DenseArm::P4 | DenseArm::P8) {
+            "replay-accounting-row/v1"
         } else if matches!(arm, DenseArm::B4 | DenseArm::B8) {
             "budgeted-multibase-walk-row/v1"
-        } else if matches!(arm, DenseArm::D0 | DenseArm::M2 | DenseArm::M4) {
+        } else if matches!(arm, DenseArm::M2 | DenseArm::M4) {
             "multibase-2lp-walk-row/v1"
         } else {
             "dense-2lp-relations-row/v1"
@@ -998,12 +962,13 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         work_sensitivity_32: work.complete_work_with_inversion_weight(32),
         null_analysis_work: null_work.complete_work(),
         work,
+        producer_work,
+        independent_replay_work: replay_outcome.independent_work,
         null_work,
         graph,
         signed_graph: signed,
         nulls,
         replay: replay_outcome.clone(),
-        independent_replay_group_ops: replay_outcome.independent_group_ops,
         base_period,
         base_budget,
         total_steps: multi_stats.total_steps,
@@ -1215,6 +1180,20 @@ mod multibase_tests {
         assert!(outcome.target_replayed);
         assert_eq!(outcome.partials_failed, 0);
         assert_eq!(outcome.extra_terms_replayed, report.total_extra_terms);
+        assert!(report.independent_replay_work.fp_mul > 0);
+        assert!(report.independent_replay_work.fp_sqr > 0);
+        assert!(report.independent_replay_work.fp_inv > 0);
+        assert_eq!(
+            report.replay.independent_work,
+            report.independent_replay_work
+        );
+        assert_eq!(
+            report.work,
+            report
+                .producer_work
+                .saturating_add(report.independent_replay_work)
+        );
+        assert_eq!(report.work.complete_work(), report.complete_work);
     }
 
     #[test]
