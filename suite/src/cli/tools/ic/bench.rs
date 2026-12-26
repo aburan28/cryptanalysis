@@ -331,7 +331,7 @@ fn calibration_for<G: CountedGroup>(
 ) -> (Calibration, PinOutcome) {
     let mut calib = Calibration::default();
     if !points.is_empty() {
-        calibrate_group(g, points, &mut calib, true);
+        calibrate_group(g, points, &mut calib, true, 512);
     }
     calibrate_row_ops(modulus, &mut calib);
     calib.ns_per_word_xor = Some(calibrate_word_xor(16));

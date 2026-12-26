@@ -309,7 +309,7 @@ fn run_prime_analogue(
         points.push(inst.curve.mul(&mut ops, g0, k));
     }
     let mut calib = Calibration::default();
-    calibrate_group(&inst.curve, &points, &mut calib, true);
+    calibrate_group(&inst.curve, &points, &mut calib, true, 512);
     calibrate_row_ops(inst.r, &mut calib);
     calib.ns_per_word_xor = Some(calibrate_word_xor(16));
     let _ = calib.pin("prime", &inst.name);

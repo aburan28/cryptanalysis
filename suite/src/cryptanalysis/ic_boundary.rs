@@ -7433,6 +7433,7 @@ pub fn calibrate_group<G: CountedGroup>(
     points: &[G::Elt],
     calib: &mut Calibration,
     measure_double: bool,
+    add_samples: u64,
 ) {
     let mut ops = GroupOps::default();
     let n = points.len();
@@ -7451,7 +7452,12 @@ pub fn calibrate_group<G: CountedGroup>(
     // docs/ic/calibration.json: the pinned gae cancels ns_per_add
     // exactly (ratio·add/add), so the window's only remaining consumers
     // are the s_wall note and the reported measured factors.
-    let samples = 512u64;
+    // Increment 65: on a table-listed instance the cancellation is
+    // exact for every unit the path converts, so the caller shrinks
+    // the window to 64 samples - still far above timer resolution for
+    // the s_wall note - while instances outside the table, whose s
+    // divides by this measurement, keep the full window.
+    let samples = add_samples;
     let mut acc = points[0];
     let start = Instant::now();
     for i in 0..samples {
@@ -7843,7 +7849,7 @@ pub fn run_prime_instance(inst: &PrimeInstance, cfg: &BoundaryConfig) -> RegimeI
     let pts: Vec<PrimePoint> = (0..64)
         .map(|_| curve.mul(&mut ops, g, rng.gen_range(1..r)))
         .collect();
-    calibrate_group(curve, &pts, &mut calib, true);
+    calibrate_group(curve, &pts, &mut calib, true, 512);
     calibrate_row_ops(r, &mut calib);
     {
         let mut residues = Vec::new();
@@ -8284,9 +8290,13 @@ fn calibrate_binary(inst: &BinaryInstance, regime: &str, calib: &mut Calibration
     let pinned = |name: &str| table.is_some_and(|t| t.iter().any(|(n, _)| *n == name));
     // Increment 64: the doubling window follows the same rule — the
     // pinned instances never need the measurement.  The add window
-    // stays: `ns_per_add` is the ratio's base, and the cancellation
-    // (inc41) makes the measured value s-neutral but not unobservable.
-    calibrate_group(&g, &pts, calib, !pinned("ns_per_double"));
+    // stays: `ns_per_add` is the ratio's base — but on a table-listed
+    // instance the cancellation (inc41) makes its value s-exact, so
+    // increment 65 shrinks it to 64 samples there; instances outside
+    // the table keep the full window, whose measurement their s
+    // divides by.
+    let add_samples = if table.is_some() { 64 } else { 512 };
+    calibrate_group(&g, &pts, calib, !pinned("ns_per_double"), add_samples);
     // Increment 42: timer-floor window for the as_solve and Frobenius
     // loops below — both ratios are pinned for the benchmark instances
     // (inc41), so the measurements feed only s_wall and the reported
