@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.5px; font-weight: 700; }
+  .subtitle { font-size: 9.4px; fill: #475569; }
+  .ptitle { font-size: 11.8px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.9px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="26" class="title">Wave 107D: Prime-Field E(F_p) Bulletproofs IPA Recursive Folding &amp; Multi-Scalar Binding Rigidity Wall</text>
+<text x="24" y="43" class="subtitle">EXP-PBUL-001 | P1 IPA 96/96 &amp; 288/288 tamper-rej | P2 Trapdoor 240/240 forged &amp; extracted | P3A 0/28 sub-rho &amp; cold-forge, AUC=0.5004 | P3B 160/160 tight ECDLP | 232 Lean 4 theorems [pcc:unverified]</text>
+<rect x="24" y="58" width="524" height="330" class="card"/>
+<rect x="572" y="58" width="524" height="330" class="card"/>
+<rect x="24" y="408" width="524" height="330" class="card"/>
+<rect x="572" y="408" width="524" height="330" class="card"/>
+<text x="38" y="80" class="ptitle">A. Panel 1: IPA O(log n) Compression &amp; Soundness (96/96 Verified)</text>
+<line x1="80" y1="328.0" x2="524" y2="328.0" class="grid"/>
+<text x="74" y="331.0" text-anchor="end" class="tick">0</text>
+<line x1="80" y1="276.3" x2="524" y2="276.3" class="grid"/>
+<text x="74" y="279.3" text-anchor="end" class="tick">16</text>
+<line x1="80" y1="224.7" x2="524" y2="224.7" class="grid"/>
+<text x="74" y="227.7" text-anchor="end" class="tick">32</text>
+<line x1="80" y1="173.0" x2="524" y2="173.0" class="grid"/>
+<text x="74" y="176.0" text-anchor="end" class="tick">48</text>
+<line x1="80" y1="121.4" x2="524" y2="121.4" class="grid"/>
+<text x="74" y="124.4" text-anchor="end" class="tick">64</text>
+<line x1="80" y1="328" x2="524" y2="328" class="axis"/>
+<line x1="80" y1="102" x2="80" y2="328" class="axis"/>
+<rect x="105.5" y="302.2" width="26" height="25.8" fill="#94a3b8" rx="2"/>
+<text x="118.5" y="298.2" text-anchor="middle" class="tick">8</text>
+<rect x="139.5" y="315.1" width="26" height="12.9" fill="#2563eb" rx="2"/>
+<text x="152.5" y="311.1" text-anchor="middle" class="lbl">4</text>
+<text x="135.5" y="342" text-anchor="middle" class="tick">n=4</text>
+<text x="135.5" y="355" text-anchor="middle" class="note">24/24 ok</text>
+<rect x="216.5" y="276.3" width="26" height="51.7" fill="#94a3b8" rx="2"/>
+<text x="229.5" y="272.3" text-anchor="middle" class="tick">16</text>
+<rect x="250.5" y="308.6" width="26" height="19.4" fill="#2563eb" rx="2"/>
+<text x="263.5" y="304.6" text-anchor="middle" class="lbl">6</text>
+<text x="246.5" y="342" text-anchor="middle" class="tick">n=8</text>
+<text x="246.5" y="355" text-anchor="middle" class="note">24/24 ok</text>
+<rect x="327.5" y="224.7" width="26" height="103.3" fill="#94a3b8" rx="2"/>
+<text x="340.5" y="220.7" text-anchor="middle" class="tick">32</text>
+<rect x="361.5" y="302.2" width="26" height="25.8" fill="#2563eb" rx="2"/>
+<text x="374.5" y="298.2" text-anchor="middle" class="lbl">8</text>
+<text x="357.5" y="342" text-anchor="middle" class="tick">n=16</text>
+<text x="357.5" y="355" text-anchor="middle" class="note">24/24 ok</text>
+<rect x="438.5" y="121.4" width="26" height="206.6" fill="#94a3b8" rx="2"/>
+<text x="451.5" y="117.4" text-anchor="middle" class="tick">64</text>
+<rect x="472.5" y="295.7" width="26" height="32.3" fill="#2563eb" rx="2"/>
+<text x="485.5" y="291.7" text-anchor="middle" class="lbl">10</text>
+<text x="468.5" y="342" text-anchor="middle" class="tick">n=32</text>
+<text x="468.5" y="355" text-anchor="middle" class="note">24/24 ok</text>
+<rect x="88" y="108" width="250" height="44" fill="#fff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<rect x="94" y="116" width="10" height="10" fill="#94a3b8"/>
+<text x="110" y="124" class="note">Raw witness scalars 2n (uncompressed)</text>
+<rect x="94" y="133" width="10" height="10" fill="#2563eb"/>
+<text x="110" y="141" class="note">IPA proof curve points 2*log2(n) (288/288 tamper-rej)</text>
+<text x="302.0" y="376" text-anchor="middle" class="lbl">Vector dimension n across 24 curves (12b..18b)</text>
+<text x="40" y="215.0" text-anchor="middle" class="lbl" transform="rotate(-90 40 215.0)">Element count</text>
+<text x="586" y="80" class="ptitle">B. Panel 3A: Cold NUMS Transcript LSB(w_1) Audit (28,000 Probes)</text>
+<line x1="628" y1="328.0" x2="1072" y2="328.0" class="grid"/>
+<text x="622" y="331.0" text-anchor="end" class="tick">0.4</text>
+<line x1="628" y1="290.3" x2="1072" y2="290.3" class="axis"/>
+<text x="622" y="293.3" text-anchor="end" class="tick">0.5</text>
+<line x1="628" y1="252.7" x2="1072" y2="252.7" class="grid"/>
+<text x="622" y="255.7" text-anchor="end" class="tick">0.6</text>
+<line x1="628" y1="215.0" x2="1072" y2="215.0" class="grid"/>
+<text x="622" y="218.0" text-anchor="end" class="tick">0.7</text>
+<line x1="628" y1="177.3" x2="1072" y2="177.3" class="grid"/>
+<text x="622" y="180.3" text-anchor="end" class="tick">0.8</text>
+<line x1="628" y1="139.7" x2="1072" y2="139.7" class="grid"/>
+<text x="622" y="142.7" text-anchor="end" class="tick">0.9</text>
+<line x1="628" y1="102.0" x2="1072" y2="102.0" class="grid"/>
+<text x="622" y="105.0" text-anchor="end" class="tick">1.0</text>
+<line x1="628" y1="328" x2="1072" y2="328" class="axis"/>
+<line x1="628" y1="102" x2="628" y2="328" class="axis"/>
+<rect x="643.0" y="291.3" width="44" height="36.7" fill="#2563eb" rx="2"/>
+<text x="665.0" y="287.3" text-anchor="middle" class="tick">0.497</text>
+<text x="665.0" y="342" text-anchor="middle" class="tick">x_L0</text>
+<text x="665.0" y="355" text-anchor="middle" class="note">|Z|=2.16</text>
+<rect x="717.0" y="291.4" width="44" height="36.6" fill="#2563eb" rx="2"/>
+<text x="739.0" y="287.4" text-anchor="middle" class="tick">0.497</text>
+<text x="739.0" y="342" text-anchor="middle" class="tick">x_R0</text>
+<text x="739.0" y="355" text-anchor="middle" class="note">|Z|=1.98</text>
+<rect x="791.0" y="290.1" width="44" height="37.9" fill="#2563eb" rx="2"/>
+<text x="813.0" y="286.1" text-anchor="middle" class="tick">0.501</text>
+<text x="813.0" y="342" text-anchor="middle" class="tick">chal_x0</text>
+<text x="813.0" y="355" text-anchor="middle" class="note">|Z|=2.30</text>
+<rect x="865.0" y="287.0" width="44" height="41.0" fill="#2563eb" rx="2"/>
+<text x="887.0" y="283.0" text-anchor="middle" class="tick">0.509</text>
+<text x="887.0" y="342" text-anchor="middle" class="tick">a0_final</text>
+<text x="887.0" y="355" text-anchor="middle" class="note">|Z|=2.22</text>
+<rect x="939.0" y="291.1" width="44" height="36.9" fill="#2563eb" rx="2"/>
+<text x="961.0" y="287.1" text-anchor="middle" class="tick">0.498</text>
+<text x="961.0" y="342" text-anchor="middle" class="tick">x_G_final</text>
+<text x="961.0" y="355" text-anchor="middle" class="note">|Z|=2.19</text>
+<rect x="1013.0" y="102.0" width="44" height="226.0" fill="#dc2626" rx="2"/>
+<text x="1035.0" y="98.0" text-anchor="middle" class="tick">1.000</text>
+<text x="1035.0" y="342" text-anchor="middle" class="tick">trapdoor_ctrl</text>
+<text x="1035.0" y="355" text-anchor="middle" class="note">ctrl</text>
+<text x="850.0" y="376" text-anchor="middle" class="lbl">0/28 leaking curves (max MI_bc = 0.000202 b, max |Z| = 2.30 &lt; 3.5)</text>
+<text x="588" y="215.0" text-anchor="middle" class="lbl" transform="rotate(-90 588 215.0)">Pooled ROC-AUC</text>
+<text x="38" y="430" class="ptitle">C. Panel 4: E2E Scaling Across 28 Cold Curves (12b..18b)</text>
+<line x1="82" y1="655.4" x2="524" y2="655.4" class="grid"/>
+<text x="76" y="658.4" text-anchor="end" class="tick">2^6</text>
+<line x1="82" y1="610.2" x2="524" y2="610.2" class="grid"/>
+<text x="76" y="613.2" text-anchor="end" class="tick">2^7</text>
+<line x1="82" y1="565.0" x2="524" y2="565.0" class="grid"/>
+<text x="76" y="568.0" text-anchor="end" class="tick">2^8</text>
+<line x1="82" y1="519.8" x2="524" y2="519.8" class="grid"/>
+<text x="76" y="522.8" text-anchor="end" class="tick">2^9</text>
+<line x1="82" y1="474.6" x2="524" y2="474.6" class="grid"/>
+<text x="76" y="477.6" text-anchor="end" class="tick">2^10</text>
+<line x1="82.0" y1="452" x2="82.0" y2="678" class="grid"/>
+<text x="82.0" y="692" text-anchor="middle" class="tick">12b</text>
+<line x1="155.7" y1="452" x2="155.7" y2="678" class="grid"/>
+<text x="155.7" y="692" text-anchor="middle" class="tick">13b</text>
+<line x1="229.3" y1="452" x2="229.3" y2="678" class="grid"/>
+<text x="229.3" y="692" text-anchor="middle" class="tick">14b</text>
+<line x1="303.0" y1="452" x2="303.0" y2="678" class="grid"/>
+<text x="303.0" y="692" text-anchor="middle" class="tick">15b</text>
+<line x1="376.7" y1="452" x2="376.7" y2="678" class="grid"/>
+<text x="376.7" y="692" text-anchor="middle" class="tick">16b</text>
+<line x1="450.3" y1="452" x2="450.3" y2="678" class="grid"/>
+<text x="450.3" y="692" text-anchor="middle" class="tick">17b</text>
+<line x1="524.0" y1="452" x2="524.0" y2="678" class="grid"/>
+<text x="524.0" y="692" text-anchor="middle" class="tick">18b</text>
+<line x1="82" y1="678" x2="524" y2="678" class="axis"/>
+<line x1="82" y1="452" x2="82" y2="678" class="axis"/>
+<polyline fill="none" stroke="#0f172a" stroke-width="2.2" points="82.0,652.4 155.7,606.8 229.3,620.2 303.0,562.6 376.7,533.6 450.3,523.8 524.0,515.6"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,3" points="82.0,639.0 155.7,608.3 229.3,587.8 303.0,561.3 376.7,540.3 450.3,517.6 524.0,496.0"/>
+<circle cx="82.0" cy="652.4" r="3.6" fill="#0f172a"/>
+<rect x="78.8" y="635.8" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="155.7" cy="606.8" r="3.6" fill="#0f172a"/>
+<rect x="152.5" y="605.1" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="229.3" cy="620.2" r="3.6" fill="#0f172a"/>
+<rect x="226.1" y="584.6" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="303.0" cy="562.6" r="3.6" fill="#0f172a"/>
+<rect x="299.8" y="558.1" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="376.7" cy="533.6" r="3.6" fill="#0f172a"/>
+<rect x="373.5" y="537.1" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="450.3" cy="523.8" r="3.6" fill="#0f172a"/>
+<rect x="447.1" y="514.4" width="6.4" height="6.4" fill="#dc2626"/>
+<circle cx="524.0" cy="515.6" r="3.6" fill="#0f172a"/>
+<rect x="520.8" y="492.8" width="6.4" height="6.4" fill="#dc2626"/>
+<rect x="90" y="458" width="318" height="46" fill="#fff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="96" y1="471" x2="114" y2="471" stroke="#0f172a" stroke-width="2.2"/>
+<text x="120" y="474" class="note">W=16 Neg-Pollard rho (OLS 0.497, S=1.42, 720 B RAM)</text>
+<line x1="96" y1="489" x2="114" y2="489" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,2"/>
+<text x="120" y="492" class="note">MITM multi-scalar rel (OLS 0.499, S=1.60, 23.6 KiB RAM)</text>
+<text x="303.0" y="726" text-anchor="middle" class="lbl">Prime field bitwidth b (cold prime-order E(F_p))</text>
+<text x="40" y="565.0" text-anchor="middle" class="lbl" transform="rotate(-90 40 565.0)">Mean EC group ops (log2)</text>
+<text x="586" y="430" class="ptitle">D. RAM Separation (O(1) Rho vs O(sqrt(N)) MITM) &amp; Wall Scorecard</text>
+<line x1="630" y1="598.0" x2="1072" y2="598.0" class="grid"/>
+<text x="624" y="601.0" text-anchor="end" class="tick">0K</text>
+<line x1="630" y1="568.8" x2="1072" y2="568.8" class="grid"/>
+<text x="624" y="571.8" text-anchor="end" class="tick">5K</text>
+<line x1="630" y1="539.6" x2="1072" y2="539.6" class="grid"/>
+<text x="624" y="542.6" text-anchor="end" class="tick">10K</text>
+<line x1="630" y1="510.4" x2="1072" y2="510.4" class="grid"/>
+<text x="624" y="513.4" text-anchor="end" class="tick">15K</text>
+<line x1="630" y1="481.2" x2="1072" y2="481.2" class="grid"/>
+<text x="624" y="484.2" text-anchor="end" class="tick">20K</text>
+<line x1="630" y1="452.0" x2="1072" y2="452.0" class="grid"/>
+<text x="624" y="455.0" text-anchor="end" class="tick">25K</text>
+<line x1="630" y1="598" x2="1072" y2="598" class="axis"/>
+<line x1="630" y1="452" x2="630" y2="598" class="axis"/>
+<rect x="645.6" y="593.9" width="14" height="4.1" fill="#0f172a" rx="1"/>
+<rect x="663.6" y="582.6" width="14" height="15.4" fill="#dc2626" rx="1"/>
+<text x="661.6" y="611" text-anchor="middle" class="tick">12b</text>
+<rect x="708.7" y="593.9" width="14" height="4.1" fill="#0f172a" rx="1"/>
+<rect x="726.7" y="577.5" width="14" height="20.5" fill="#dc2626" rx="1"/>
+<text x="724.7" y="611" text-anchor="middle" class="tick">13b</text>
+<rect x="771.9" y="593.9" width="14" height="4.1" fill="#0f172a" rx="1"/>
+<rect x="789.9" y="565.2" width="14" height="32.8" fill="#dc2626" rx="1"/>
+<text x="787.9" y="611" text-anchor="middle" class="tick">14b</text>
+<rect x="835.0" y="593.9" width="14" height="4.1" fill="#0f172a" rx="1"/>
+<rect x="853.0" y="551.8" width="14" height="46.2" fill="#dc2626" rx="1"/>
+<text x="851.0" y="611" text-anchor="middle" class="tick">15b</text>
+<rect x="898.1" y="593.9" width="14" height="4.1" fill="#0f172a" rx="1"/>
+<rect x="916.1" y="535.3" width="14" height="62.7" fill="#dc2626" rx="1"/>
+<text x="914.1" y="611" text-anchor="middle" class="tick">16b</text>
+<rect x="961.3" y="593.9" width="14" height="4.1" fill="#0f172a" rx="1"/>
+<rect x="979.3" y="506.2" width="14" height="91.8" fill="#dc2626" rx="1"/>
+<text x="977.3" y="611" text-anchor="middle" class="tick">17b</text>
+<rect x="1024.4" y="593.9" width="14" height="4.1" fill="#0f172a" rx="1"/>
+<rect x="1042.4" y="470.7" width="14" height="127.3" fill="#dc2626" rx="1"/>
+<text x="1040.4" y="611" text-anchor="middle" class="tick">18b</text>
+<text x="588" y="525.0" text-anchor="middle" class="lbl" transform="rotate(-90 588 525.0)">RAM (KiB)</text>
+<rect x="588" y="624" width="492" height="96" fill="#f1f5f9" stroke="#cbd5e1" rx="5"/>
+<text x="596" y="640" class="note">P1 IPA Control: 96/96 honest &amp; 2*log2(n) compression | 96/96 a0, 96/96 L_j, 96/96 c tamper-rej</text>
+<text x="596" y="658" class="note">P2 Trapdoor Control: 240/240 collisions &amp; false-c IPA forgeries | 240/240 Bootle-Groth extractions</text>
+<text x="596" y="676" class="note">P3A/B Wall: 0/28 sub-rho rels, 0/28 cold forgeries, 0/28 leaks | 160/160 tight DL-Rel &lt;=&gt; ECDLP</text>
+<text x="596" y="694" class="note">P4 E2E: Rho 112/112 (720 B, OLS 0.497) beats Cold IPA (0/28) &amp; MITM (23.6 KiB, OLS 0.499)</text>
+<text x="596" y="712" class="note">P5 Lean 4 v4.34.1: BulletproofsIpaFoldingBindingEcWall.lean = 232 theorems, 0 sorry, [propext, Quot.sound]</text>
+</svg>
