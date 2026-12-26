@@ -1,0 +1,134 @@
+{
+  "branch": "research/prime-modular-curves-heegner-bsd-height-ec-20261225",
+  "closed_utc": "2026-12-26T15:53:40+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/native/target/release/prime_modular_bsd_wall",
+        "--seeds",
+        "research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-modular-curves-heegner-bsd-height-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T15:36:02+00:00",
+      "wall_s": 0.141
+    }
+  ],
+  "commit": "4fd23bf289d34883002b186d3b31be49d7d3fd14",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T15:36:02+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-modular-curves-heegner-bsd-height-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1536Z-prime-modular-curves-heegner-bsd-height-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 45,
+      "name": "panel1a_f11_modularity_exact",
+      "note": "Exact c_ell(f_11)==a_ell(11a1) on 45/45 good primes<=199 (45/45 odd<=211, 200/200 Hecke, 0 Hasse-Weil err)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 45.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 168,
+      "name": "panel1b_37a1_tiny_k_recovered",
+      "note": "Exact O(1) EEA rational-lift recovery on 37a1 (168/168, 12..22b, OLS=-0.0041, 228.6x vs rho at 22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 168.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "panel3a_mean_log2_disc_over_log2_p",
+      "note": "Minimal centered lift cubic blowup across 28 cold curves (median 3.0445, rad 2.4821, 0/28 Cremona j-matches)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.95004
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "panel3b_cold_primes_broken",
+      "note": "Cold uniform 37a1 targets (28k): 0/28 primes broken, 0 non-tiny lifts, AUC_lsb=0.4985, MI_lsb=0.000065b; 0/28k cold random dlog solves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 112,
+      "name": "panel4_rho_w16_verified",
+      "note": "Cold W=16 negation Pollard rho 112/112 verified (OLS=0.4213, 896 B walk state) vs 0/112 lift and X_0(M) losing 6.01e12x (|D|/12) at 18b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 112.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 259,
+      "name": "panel5_lean4_theorems",
+      "note": "Pure Core Lean 4 v4.34.1 constructive theorems (0 sorry, [propext, Quot.sound] only, incl. Mordell secp256k1 y^2 != x^3 + 7)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 259.0
+    }
+  ],
+  "problem": "ecdlp:prime_modular_curves_heegner_bsd_height_ec_20261225",
+  "raw": [
+    {
+      "bytes": 38467,
+      "path": "benchmarks/20261225-prime-modular-curves-heegner-bsd-height-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/11/11d5517950367ca44341da437139af391d378f96b0f76fb2ac0a0a3b1a78dd59",
+      "sha256": "11d5517950367ca44341da437139af391d378f96b0f76fb2ac0a0a3b1a78dd59",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-modular-curves-heegner-bsd-height-ec",
+  "status": "measured",
+  "summary": "CLOSED_OBSTRUCTED: P1A 45/45 f_11 modularity, P1B 168/168 tiny-k O(1) lift, P2 7/7 BSD Mestre-Nagao monotonic, P3A Omega(p^3) mean |D|/p=2.950 (0/28 j-match), P3B R2=0.999393 & 0/28 broken (AUC=0.4985, MI=0.000065b), P4 112/112 W=16 rho (OLS=0.4213) beating X_0(M) by 6.01e12x (|D|/12) at 18b, P5 259 Core Lean 4 theorems (0 sorry).",
+  "validation": "research/prime_field_modular_curves_heegner_bsd_height_ec_20261225/otto_lab/ledger.jsonl"
+}

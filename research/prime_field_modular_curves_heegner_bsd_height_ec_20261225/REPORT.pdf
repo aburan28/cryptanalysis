@@ -1,0 +1,208 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 8634 >>
+stream
+0.98 0.99 1.0 rg 0 0 612 792 re f
+0.06 0.09 0.16 rg 0 726 612 66 re f
+1 1 1 rg BT /F2 13 Tf 28 766 Td (Wave 102C \(EXP-PBSD-001\): Modular Curves, Heegner Points, BSD & Height Wall) Tj ET
+0.75 0.85 0.95 rg BT /F1 8.5 Tf 28 748 Td (Verdict: CLOSED_OBSTRUCTED | 45/45 f_11 Modularity | 168/168 Tiny-k Lift | 100% BSD Rank | 0/28 Cold Broken | 259 Lean4 Thms [pcc:unverified]) Tj ET
+0.65 0.75 0.85 rg BT /F1 8 Tf 28 735 Td (Campaign: PRIME-MODULAR-CURVES-HEEGNER-BSD-ANALYTIC-RANK-EC-20261225 | Clean-tree benchrec wall: 0.141s [pcc:unverified]) Tj ET
+0.93 0.95 0.98 rg 28 548 556 164 re f
+0.20 0.30 0.45 RG 0.8 w 28 548 556 164 re S
+0.05 0.12 0.25 rg BT /F2 10 Tf 38 696 Td (Executive Panel Summary [pcc:unverified]) Tj ET
+0.10 0.14 0.22 rg BT /F1 8.2 Tf 38 678 Td (P1A Modularity X_0\(11\): 45/45 good primes<=199, 45/45 odd<=211, 200/200 Hecke, 0 Hasse-Weil err) Tj ET
+0.10 0.14 0.22 rg BT /F1 8.2 Tf 38 661 Td (P1B Tiny-k Lift \(37a1\): 168/168 exact \(k=2..8, 12..22b\), OLS=-0.0041 \(O\(1\)\), 228.6x vs rho at 22b) Tj ET
+0.10 0.14 0.22 rg BT /F1 8.2 Tf 38 644 Td (P2  BSD Mestre-Nagao  : 7 Cremona curves strict monotonic r=0 \(4.82\) < r=1 \(8.58..9.75\) < r=2 \(14.45\)) Tj ET
+0.10 0.14 0.22 rg BT /F1 8.2 Tf 38 627 Td (P3A Cubic Genus Wall  : 28 cold curves, mean log2|D|/log2\(p\)=2.950 \(med 3.044\), rad=2.482, 0/28 j-match) Tj ET
+0.10 0.14 0.22 rg BT /F1 8.2 Tf 38 610 Td (P3B Quad Height Wall  : 37a1 h\(x\) vs k^2 R^2=0.999393; 28k cold 37a1: 0/28 broken, 0 non-tiny, AUC_lsb=0.4985, MI=0.000065b) Tj ET
+0.10 0.14 0.22 rg BT /F1 8.2 Tf 38 593 Td (P4  E2E Head-to-Head  : W=16 Pollard rho 112/112 \(OLS=0.4213, 896 B\) vs 0/112 lift; X_0\(M\) loses 1.38e10x \(rad\) / 6.01e12x \(|D|\) at 18b) Tj ET
+0.10 0.14 0.22 rg BT /F1 8.2 Tf 38 576 Td (P5  Core Lean 4 v4.34 : 259 constructive theorems, 0 sorry, [propext, Quot.sound] only, incl. Mordell secp256k1 y^2 != x^3 + 7) Tj ET
+1 1 1 rg 28 300 268 224 re f
+0.7 0.75 0.82 RG 0.8 w 28 300 268 224 re S
+0.05 0.25 0.50 rg BT /F2 9.5 Tf 38 506 Td (Panel 2: BSD Mestre-Nagao S(E, 500)) Tj ET
+0.3 0.35 0.45 RG 0.8 w 60 332 m 282 332 l 60 332 m 60 492 l S
+0.45 0.52 0.60 rg 66.7 332.0 18.4 43.2 re f
+0.1 0.1 0.2 rg BT /F1 7 Tf 66.7 322.0 Td (11a1) Tj ET
+0.1 0.1 0.2 rg BT /F1 6.5 Tf 66.7 378.2 Td (4.3) Tj ET
+0.45 0.52 0.60 rg 98.4 332.0 18.4 48.2 re f
+0.1 0.1 0.2 rg BT /F1 7 Tf 98.4 322.0 Td (14a1) Tj ET
+0.1 0.1 0.2 rg BT /F1 6.5 Tf 98.4 383.2 Td (4.8) Tj ET
+0.45 0.52 0.60 rg 130.1 332.0 18.4 33.8 re f
+0.1 0.1 0.2 rg BT /F1 7 Tf 130.1 322.0 Td (15a1) Tj ET
+0.1 0.1 0.2 rg BT /F1 6.5 Tf 130.1 368.8 Td (3.4) Tj ET
+0.10 0.55 0.85 rg 161.8 332.0 18.4 85.8 re f
+0.1 0.1 0.2 rg BT /F1 7 Tf 161.8 322.0 Td (37a1) Tj ET
+0.1 0.1 0.2 rg BT /F1 6.5 Tf 161.8 420.8 Td (8.6) Tj ET
+0.10 0.55 0.85 rg 193.5 332.0 18.4 90.6 re f
+0.1 0.1 0.2 rg BT /F1 7 Tf 193.5 322.0 Td (43a1) Tj ET
+0.1 0.1 0.2 rg BT /F1 6.5 Tf 193.5 425.6 Td (9.1) Tj ET
+0.10 0.55 0.85 rg 225.2 332.0 18.4 97.5 re f
+0.1 0.1 0.2 rg BT /F1 7 Tf 225.2 322.0 Td (53a1) Tj ET
+0.1 0.1 0.2 rg BT /F1 6.5 Tf 225.2 432.5 Td (9.7) Tj ET
+0.10 0.65 0.35 rg 256.9 332.0 18.4 144.5 re f
+0.1 0.1 0.2 rg BT /F1 7 Tf 256.9 322.0 Td (389a1) Tj ET
+0.1 0.1 0.2 rg BT /F1 6.5 Tf 256.9 479.5 Td (14.5) Tj ET
+1 1 1 rg 316 300 268 224 re f
+0.7 0.75 0.82 RG 0.8 w 316 300 268 224 re S
+0.05 0.25 0.50 rg BT /F2 9.5 Tf 326 506 Td (Panel 3B: Quadratic Height h(x) vs k^2) Tj ET
+0.3 0.35 0.45 RG 0.8 w 348 332 m 570 332 l 348 332 m 348 492 l S
+0.10 0.50 0.85 RG 1.4 w
+348.6 332.0 m
+350.2 332.0 l
+353.0 332.0 l
+356.9 337.0 l
+361.9 342.1 l
+368.0 345.0 l
+375.2 348.0 l
+383.5 355.4 l
+393.0 360.3 l
+403.5 369.0 l
+415.2 377.6 l
+427.9 384.5 l
+441.8 391.8 l
+456.8 403.5 l
+472.9 415.6 l
+490.1 427.1 l
+508.4 438.7 l
+527.8 451.5 l
+548.4 463.1 l
+570.0 480.0 l
+S
+0.85 0.20 0.20 RG 0.9 w 348.0 374.8 m 570.0 374.8 l S
+0.75 0.15 0.15 rg BT /F1 7 Tf 482.0 378.8 Td (18b EEA ceiling) Tj ET
+0.1 0.1 0.2 rg BT /F1 7.5 Tf 348 318.0 Td (k^2 in [1..400], R^2 = 0.999393) Tj ET
+1 1 1 rg 28 48 556 232 re f
+0.7 0.75 0.82 RG 0.8 w 28 48 556 232 re S
+0.05 0.25 0.50 rg BT /F2 9.5 Tf 38 262 Td (Panels 3A & 4: Cubic Discriminant/Conductor Wall Omega(p^3) vs W=16 Pollard Rho O(sqrt(N))) Tj ET
+0.3 0.35 0.45 RG 0.8 w 72 80 m 560 80 l 72 80 m 72 248 l S
+0.1 0.1 0.2 rg BT /F1 7.5 Tf 100.9 68.0 Td (12b) Tj ET
+0.1 0.1 0.2 rg BT /F1 7.5 Tf 170.6 68.0 Td (13b) Tj ET
+0.1 0.1 0.2 rg BT /F1 7.5 Tf 240.3 68.0 Td (14b) Tj ET
+0.1 0.1 0.2 rg BT /F1 7.5 Tf 310.0 68.0 Td (15b) Tj ET
+0.1 0.1 0.2 rg BT /F1 7.5 Tf 379.7 68.0 Td (16b) Tj ET
+0.1 0.1 0.2 rg BT /F1 7.5 Tf 449.4 68.0 Td (17b) Tj ET
+0.1 0.1 0.2 rg BT /F1 7.5 Tf 519.1 68.0 Td (18b) Tj ET
+0.1 0.1 0.2 rg BT /F1 7 Tf 46.0 96.7 Td (2^10) Tj ET
+0.1 0.1 0.2 rg BT /F1 7 Tf 46.0 127.8 Td (2^20) Tj ET
+0.1 0.1 0.2 rg BT /F1 7 Tf 46.0 158.9 Td (2^30) Tj ET
+0.1 0.1 0.2 rg BT /F1 7 Tf 46.0 190.0 Td (2^40) Tj ET
+0.1 0.1 0.2 rg BT /F1 7 Tf 46.0 221.1 Td (2^50) Tj ET
+0.85 0.15 0.15 rg 93.8 183.1 4 4 re f
+0.90 0.55 0.05 rg 94.0 164.6 3.6 3.6 re f
+0.10 0.65 0.30 rg 93.8 82.8 4 4 re f
+0.85 0.15 0.15 rg 64.5 176.0 4 4 re f
+0.90 0.55 0.05 rg 64.7 166.9 3.6 3.6 re f
+0.10 0.65 0.30 rg 64.5 83.9 4 4 re f
+0.85 0.15 0.15 rg 104.8 181.9 4 4 re f
+0.90 0.55 0.05 rg 105.0 156.6 3.6 3.6 re f
+0.10 0.65 0.30 rg 104.8 84.6 4 4 re f
+0.85 0.15 0.15 rg 44.3 178.0 4 4 re f
+0.90 0.55 0.05 rg 44.5 159.0 3.6 3.6 re f
+0.10 0.65 0.30 rg 44.3 82.7 4 4 re f
+0.85 0.15 0.15 rg 165.8 194.0 4 4 re f
+0.90 0.55 0.05 rg 166.0 184.8 3.6 3.6 re f
+0.10 0.65 0.30 rg 165.8 86.3 4 4 re f
+0.85 0.15 0.15 rg 169.1 192.8 4 4 re f
+0.90 0.55 0.05 rg 169.3 170.2 3.6 3.6 re f
+0.10 0.65 0.30 rg 169.1 85.3 4 4 re f
+0.85 0.15 0.15 rg 154.9 182.9 4 4 re f
+0.90 0.55 0.05 rg 155.1 173.7 3.6 3.6 re f
+0.10 0.65 0.30 rg 154.9 85.7 4 4 re f
+0.85 0.15 0.15 rg 137.0 176.8 4 4 re f
+0.90 0.55 0.05 rg 137.2 161.5 3.6 3.6 re f
+0.10 0.65 0.30 rg 137.0 84.8 4 4 re f
+0.85 0.15 0.15 rg 221.0 201.7 4 4 re f
+0.90 0.55 0.05 rg 221.2 186.4 3.6 3.6 re f
+0.10 0.65 0.30 rg 221.0 88.2 4 4 re f
+0.85 0.15 0.15 rg 237.6 171.7 4 4 re f
+0.90 0.55 0.05 rg 237.8 150.1 3.6 3.6 re f
+0.10 0.65 0.30 rg 237.6 86.1 4 4 re f
+0.85 0.15 0.15 rg 236.0 185.3 4 4 re f
+0.90 0.55 0.05 rg 236.2 152.8 3.6 3.6 re f
+0.10 0.65 0.30 rg 236.0 87.9 4 4 re f
+0.85 0.15 0.15 rg 244.0 205.1 4 4 re f
+0.90 0.55 0.05 rg 244.2 176.2 3.6 3.6 re f
+0.10 0.65 0.30 rg 244.0 87.8 4 4 re f
+0.85 0.15 0.15 rg 294.0 201.4 4 4 re f
+0.90 0.55 0.05 rg 294.2 178.2 3.6 3.6 re f
+0.10 0.65 0.30 rg 294.0 88.6 4 4 re f
+0.85 0.15 0.15 rg 307.9 204.9 4 4 re f
+0.90 0.55 0.05 rg 308.1 195.8 3.6 3.6 re f
+0.10 0.65 0.30 rg 307.9 87.9 4 4 re f
+0.85 0.15 0.15 rg 303.9 213.2 4 4 re f
+0.90 0.55 0.05 rg 304.1 204.1 3.6 3.6 re f
+0.10 0.65 0.30 rg 303.9 88.8 4 4 re f
+0.85 0.15 0.15 rg 294.3 205.4 4 4 re f
+0.90 0.55 0.05 rg 294.5 196.2 3.6 3.6 re f
+0.10 0.65 0.30 rg 294.3 89.5 4 4 re f
+0.85 0.15 0.15 rg 329.9 192.8 4 4 re f
+0.90 0.55 0.05 rg 330.1 183.7 3.6 3.6 re f
+0.10 0.65 0.30 rg 329.9 88.8 4 4 re f
+0.85 0.15 0.15 rg 363.3 214.3 4 4 re f
+0.90 0.55 0.05 rg 363.5 178.9 3.6 3.6 re f
+0.10 0.65 0.30 rg 363.3 89.8 4 4 re f
+0.85 0.15 0.15 rg 377.3 208.1 4 4 re f
+0.90 0.55 0.05 rg 377.5 173.5 3.6 3.6 re f
+0.10 0.65 0.30 rg 377.3 89.8 4 4 re f
+0.85 0.15 0.15 rg 358.2 179.6 4 4 re f
+0.90 0.55 0.05 rg 358.4 159.7 3.6 3.6 re f
+0.10 0.65 0.30 rg 358.2 89.9 4 4 re f
+0.85 0.15 0.15 rg 388.2 178.0 4 4 re f
+0.90 0.55 0.05 rg 388.4 138.9 3.6 3.6 re f
+0.10 0.65 0.30 rg 388.2 92.1 4 4 re f
+0.85 0.15 0.15 rg 434.0 226.6 4 4 re f
+0.90 0.55 0.05 rg 434.2 191.5 3.6 3.6 re f
+0.10 0.65 0.30 rg 434.0 92.1 4 4 re f
+0.85 0.15 0.15 rg 420.0 212.9 4 4 re f
+0.90 0.55 0.05 rg 420.2 177.8 3.6 3.6 re f
+0.10 0.65 0.30 rg 420.0 90.9 4 4 re f
+0.85 0.15 0.15 rg 415.9 221.6 4 4 re f
+0.90 0.55 0.05 rg 416.1 212.4 3.6 3.6 re f
+0.10 0.65 0.30 rg 415.9 89.7 4 4 re f
+0.85 0.15 0.15 rg 474.7 205.6 4 4 re f
+0.90 0.55 0.05 rg 474.9 184.0 3.6 3.6 re f
+0.10 0.65 0.30 rg 474.7 91.3 4 4 re f
+0.85 0.15 0.15 rg 486.5 237.3 4 4 re f
+0.90 0.55 0.05 rg 486.7 200.8 3.6 3.6 re f
+0.10 0.65 0.30 rg 486.5 89.1 4 4 re f
+0.85 0.15 0.15 rg 507.2 237.8 4 4 re f
+0.90 0.55 0.05 rg 507.4 213.1 3.6 3.6 re f
+0.10 0.65 0.30 rg 507.2 89.7 4 4 re f
+0.85 0.15 0.15 rg 505.6 219.8 4 4 re f
+0.90 0.55 0.05 rg 505.8 200.8 3.6 3.6 re f
+0.10 0.65 0.30 rg 505.6 93.6 4 4 re f
+0.85 0.15 0.15 rg BT /F2 8 Tf 82 236 Td (Red: log2|Delta| mean 2.95*b) Tj ET
+0.80 0.45 0.00 rg BT /F2 8 Tf 237 236 Td (Amber: log2 rad|Delta| mean 2.48*b) Tj ET
+0.10 0.55 0.25 rg BT /F2 8 Tf 417 236 Td (Green: W=16 Rho 112/112, OLS=0.421) Tj ET
+0.2 0.25 0.35 rg BT /F1 7.5 Tf 38 56 Td (secp256k1: generic lift 3*256 = 768b vs 128b rho [+640b gap]; Mordell theorem: 0 integer points on y^2 = x^3 + 7 [pcc:unverified]) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+9082
+%%EOF
