@@ -108,3 +108,31 @@ this schedule, not other relation-yield mechanisms.
 - `crypto-autoresearcher:knowledge/leads/ecdlp/ic-engine/LEAD-ICE-relation-graph-rank-large-prime.yaml`.
 - Corrected dense PR #3535 and deterministic-grafting control null PR #3540.
 No novelty or prior-art absence claim is made for base-adding walks themselves.
+
+## Pre-outcome review amendment 2026-12-26: accounting and admission controls
+
+No smoke or scaling-cell outcome existed at this amendment. Independent implementation review
+confirmed the relation algebra and target-recovery path, then required the following clarifications
+before the panel.
+
+Each M2/M4 base-coefficient update charges one scalar operation. A negative base step additionally
+charges one field-add equivalent for point negation; the signed scalar multiplication and point
+addition remain separately counted. Negative extra coefficients in partial replay likewise charge
+one field-add equivalent for point negation. D0 is unchanged. `total_steps` counts all steps, `base_steps`
+counts base steps, and `natural_steps=total_steps-base_steps`; the schedule identity is
+`base_steps=total_steps//period`.
+
+Formal repeatability compares raw mathematical stdout and replay-file bytes. Admission requires
+two successful, non-timeout invocations in addition to both byte-equality checks. Formal analysis
+requires the pinned corrected dense 12-cell reference and exact D0 reproduction before any
+comparative fit or ratio is emitted; the reference SHA-256 must be
+`863ad16266bfb518e5b89de665e1ab2fa21e48b0ac4468e250d689c4ca688914`.
+A failed, missing, or different-digest reference suppresses analysis.
+
+Deterministic controls explicitly plant repeated and cancelling base steps, pass a misreported
+partial through collector acceptance with unchanged rank/partials, and mutate every extra
+coefficient plus out-of-range and noncanonical indices in a planted independent ReplayDocument.
+The initial control run had 9 passes and one failure because it incorrectly expected the
+unprojected residual (which still omits LP labels) to verify as a full base relation. The corrected
+control separately constructs and verifies the corresponding base-only relation; this test-fix
+history is retained and supplies no scientific outcome.
