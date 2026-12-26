@@ -1,0 +1,47 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 531 >>
+stream
+BT
+/F1 10 Tf
+45 800 Td
+14 TL
+(Independent-replay accounting correction) Tj T*
+([pcc:unverified]) Tj T*
+(Producer reproduction: PASS) Tj T*
+(d0 total-work exponent 1.915767, n=24) Tj T*
+(p4 total-work exponent 1.877653, n=22) Tj T*
+(p8 total-work exponent 1.791117, n=21) Tj T*
+(p4_vs_d0 median 1.199862286445156) Tj T*
+(p8_vs_d0 median 1.1926386293488986) Tj T*
+(d0 replay share 0.378050) Tj T*
+(p4 replay share 0.406828) Tj T*
+(p8 replay share 0.401292) Tj T*
+(Accounting correction only; no asymptotic or sub-rho claim.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000823 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+893
+%%EOF
