@@ -273,7 +273,47 @@ pub fn find_full_torsion(p: u64, ell: u64) -> Option<(u64, u64, (u64, u64), (u64
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::cryptanalysis::ec_index_calculus::{semaev_s3, semaev_s3_in_x3};
     use crate::cryptanalysis::eds_tate::tate_pairing;
+    use crate::ecc::field::FieldElement;
+    use num_bigint::BigUint;
+
+    #[derive(Debug, PartialEq, Eq)]
+    enum S3ChartExclusion {
+        PointAtInfinity,
+        RepeatedAbscissa,
+    }
+
+    // A value-level control for the S3 summation polynomial on the affine,
+    // distinct-abscissa chart. This uses the signed group law, independently
+    // of semaev_s3's polynomial arithmetic; it is not a rank-3 net formula.
+    fn signed_addition_s3_value(
+        left: Pt,
+        right: Pt,
+        target: Pt,
+        a: u64,
+        p: u64,
+    ) -> Result<u64, S3ChartExclusion> {
+        let (Some(left), Some(right), Some(target)) = (left, right, target) else {
+            return Err(S3ChartExclusion::PointAtInfinity);
+        };
+        if left.0 == right.0 {
+            return Err(S3ChartExclusion::RepeatedAbscissa);
+        }
+        // On a nonsingular curve, P+Q=O or P-Q=O would imply x(P)=x(Q),
+        // which the chart check above excludes. This also covers 2-torsion:
+        // the two x-roots can coincide, but the product remains defined.
+        let sum =
+            ec_add(Some(left), Some(right), a, p).expect("distinct abscissae imply a finite sum");
+        let difference = ec_add(Some(left), Some((right.0, subm(0, right.1, p))), a, p)
+            .expect("distinct abscissae imply a finite difference");
+        let delta = subm(left.0, right.0, p);
+        Ok(mulm(
+            mulm(delta, delta, p),
+            mulm(subm(sum.0, target.0, p), subm(difference.0, target.0, p), p),
+            p,
+        ))
+    }
 
     /// Find a toy curve + point of order ≥ min_r over F_p (any odd prime).
     fn toy_instance(p: u64, min_r: u64) -> Option<(u64, u64, (u64, u64), u64)> {
@@ -512,8 +552,11 @@ mod tests {
         let net = build_net(ca, cb, p, pp, k, amax, bmax);
         let pt = Some(pp);
         let qq = ec_mul(k, pt, ca, p);
-        // Every genuine zero aP+bQ=O must be None in the net.
+        // A missing cell may be a genuine zero or a failed continuation past
+        // one. Classify it with independent point arithmetic in this test;
+        // callers must not interpret every None as a zero-lattice hit.
         let mut zeros_seen = 0;
+        let mut uncomputed_seen = 0;
         for b in 0..=bmax {
             for a in 0..=amax {
                 let is_o = ec_add(
@@ -526,9 +569,173 @@ mod tests {
                 if is_o {
                     assert!(net.get(a, b).is_none(), "missing zero at ({},{})", a, b);
                     zeros_seen += 1;
+                } else if net.get(a, b).is_none() {
+                    uncomputed_seen += 1;
                 }
             }
         }
         assert!(zeros_seen >= 3, "band should contain several lattice zeros");
+        assert!(
+            uncomputed_seen > 0,
+            "band should contain an uncomputed cell distinct from a true zero"
+        );
+    }
+
+    #[test]
+    fn signed_addition_product_matches_s3_values_on_valid_chart() {
+        // Pinned toy field and curve search already used by the net tests.
+        let p = 1009u64;
+        let (a, b, base, _) = toy_instance(p, 300).expect("instance");
+        let modulus = BigUint::from(p);
+        let fe = |value: u64| FieldElement::new(BigUint::from(value), modulus.clone());
+        let negate = |point: (u64, u64)| (point.0, subm(0, point.1, p));
+        let mut zero_cases = 0;
+        let mut nonzero_cases = 0;
+
+        // The first two pairs have a signed sum equal to the target;
+        // the last member of each trio is an explicit nonzero control.
+        for (i, j, k) in [
+            (3, 7, 10),
+            (3, 7, 4),
+            (3, 7, 13),
+            (4, 9, 13),
+            (4, 9, 5),
+            (4, 9, 11),
+        ] {
+            let left = ec_mul(i, Some(base), a, p).expect("left affine");
+            let right = ec_mul(j, Some(base), a, p).expect("right affine");
+            let target = ec_mul(k, Some(base), a, p).expect("target affine");
+            assert_ne!(left.0, right.0, "chart requires distinct abscissae");
+
+            let direct = semaev_s3(&fe(left.0), &fe(right.0), &fe(target.0), &fe(a), &fe(b));
+            if direct.is_zero() {
+                zero_cases += 1;
+            } else {
+                nonzero_cases += 1;
+            }
+            // S3 depends on x-coordinates only. Negating any input may
+            // exchange the two group-law factors, but not their product.
+            for flip_left in [false, true] {
+                for flip_right in [false, true] {
+                    for flip_target in [false, true] {
+                        let l = if flip_left { negate(left) } else { left };
+                        let r = if flip_right { negate(right) } else { right };
+                        let t = if flip_target { negate(target) } else { target };
+                        let product = signed_addition_s3_value(Some(l), Some(r), Some(t), a, p)
+                            .expect("valid affine chart");
+                        assert_eq!(
+                            direct.value,
+                            BigUint::from(product),
+                            "indices ({i},{j},{k})"
+                        );
+                    }
+                }
+            }
+        }
+        assert_eq!((zero_cases, nonzero_cases), (4, 2));
+
+        let left = ec_mul(3, Some(base), a, p).unwrap();
+        let right = ec_mul(7, Some(base), a, p).unwrap();
+        assert_eq!(
+            signed_addition_s3_value(None, Some(right), Some(left), a, p),
+            Err(S3ChartExclusion::PointAtInfinity)
+        );
+        for repeated in [left, negate(left)] {
+            assert_eq!(
+                signed_addition_s3_value(Some(left), Some(repeated), Some(right), a, p),
+                Err(S3ChartExclusion::RepeatedAbscissa)
+            );
+        }
+        // (0,0) is 2-torsion on y²=x³+x over F_7. The signed roots
+        // coincide, but the cleared product still equals S3 as a value.
+        let small_modulus = BigUint::from(7u64);
+        let small_fe = |value: u64| FieldElement::new(BigUint::from(value), small_modulus.clone());
+        let torsion = (0, 0);
+        let other = (1, 3); // 3² = 1³ + 1 = 2 (mod 7)
+        for (target, expected) in [((1, 4), 0u64), ((3, 3), 4), (torsion, 1)] {
+            for (l, r) in [(torsion, other), (other, torsion)] {
+                let direct = semaev_s3(
+                    &small_fe(l.0),
+                    &small_fe(r.0),
+                    &small_fe(target.0),
+                    &small_fe(1),
+                    &small_fe(0),
+                );
+                let product = signed_addition_s3_value(Some(l), Some(r), Some(target), 1, 7)
+                    .expect("2-torsion lies on the distinct-abscissa chart");
+                assert_eq!(product, expected, "2-torsion target {target:?}");
+                assert_eq!(
+                    direct.value,
+                    BigUint::from(product),
+                    "2-torsion target {target:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn repeated_abscissa_s3_matches_doubling_limit() {
+        // The valid-chart helper deliberately rejects x(P)=x(Q). Check that
+        // branch independently against S3's coefficients and point doubling.
+        let p = 1009u64;
+        let (a, b, base, _) = toy_instance(p, 300).expect("instance");
+        let point = ec_mul(3, Some(base), a, p).expect("non-2-torsion point");
+        let doubled = ec_add(Some(point), Some(point), a, p).expect("finite double");
+        assert_ne!(point.0, doubled.0, "all-equal case must be nonzero");
+        let modulus = BigUint::from(p);
+        let fe = |value: u64| FieldElement::new(BigUint::from(value), modulus.clone());
+        let four_y_squared = mulm(4, mulm(point.1, point.1, p), p);
+
+        for right in [point, (point.0, subm(0, point.1, p))] {
+            assert_eq!(point.0, right.0, "P and ±P share an abscissa");
+            let (quadratic, linear, constant) =
+                semaev_s3_in_x3(&fe(point.0), &fe(right.0), &fe(a), &fe(b));
+            assert!(quadratic.is_zero(), "quadratic coefficient drops out");
+            assert_eq!(linear.value, BigUint::from(subm(0, four_y_squared, p)));
+            assert_eq!(
+                constant.value,
+                BigUint::from(mulm(four_y_squared, doubled.0, p))
+            );
+            for target in [
+                doubled,
+                (doubled.0, subm(0, doubled.1, p)),
+                point,
+                ec_mul(5, Some(base), a, p).unwrap(),
+            ] {
+                let direct = semaev_s3(&fe(point.0), &fe(right.0), &fe(target.0), &fe(a), &fe(b));
+                // S3(x(P),x(P),z) = -4y(P)^2 (z - x(2P)).
+                let cleared_limit = mulm(four_y_squared, subm(doubled.0, target.0, p), p);
+                assert_eq!(direct.value, BigUint::from(cleared_limit));
+                // S3 sees the abscissa, so ±2P are the same root.
+                assert_eq!(direct.is_zero(), target.0 == doubled.0);
+            }
+        }
+
+        // On y²=x³+x over F_7, T=(0,0) is 2-torsion. S3(x(T),x(T),z)
+        // loses both its quadratic and linear terms and equals 1 for every z.
+        let small_modulus = BigUint::from(7u64);
+        let small_fe = |value: u64| FieldElement::new(BigUint::from(value), small_modulus.clone());
+        let (quadratic, linear, constant) =
+            semaev_s3_in_x3(&small_fe(0), &small_fe(0), &small_fe(1), &small_fe(0));
+        assert!(quadratic.is_zero());
+        assert!(linear.is_zero());
+        assert_eq!(constant.value, BigUint::from(1u64));
+        for z in [0u64, 1, 3] {
+            assert_eq!(
+                semaev_s3(
+                    &small_fe(0),
+                    &small_fe(0),
+                    &small_fe(z),
+                    &small_fe(1),
+                    &small_fe(0)
+                )
+                .value,
+                BigUint::from(1u64)
+            );
+        }
+        assert_eq!(
+            signed_addition_s3_value(Some((0, 0)), Some((0, 0)), Some((1, 3)), 1, 7),
+            Err(S3ChartExclusion::RepeatedAbscissa)
+        );
     }
 }
