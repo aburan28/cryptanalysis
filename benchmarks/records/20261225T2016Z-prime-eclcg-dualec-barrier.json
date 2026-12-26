@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-eclcg-dualec-barrier-20261225",
+  "closed_utc": "2026-12-25T20:19:07+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_eclcg_dualec_barrier_20261225/native/target/release/prime_eclcg_dualec",
+        "--seeds",
+        "research/prime_field_eclcg_dualec_barrier_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-eclcg-dualec-barrier/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T20:16:33+00:00",
+      "wall_s": 7.307
+    }
+  ],
+  "commit": "1664adaa6a2c4d8546103ac2872dca3a3f180162",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T20:16:33+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-eclcg-dualec-barrier"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2016Z-prime-eclcg-dualec-barrier",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "eclcg_l2_l4_recovery_rate",
+      "note": "Exact P_0 and hidden-LSB recovery at l=2 (24/24) and l=4 (24/24) across 20..32b prime-order curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "eclcg_l6_recovery_rate",
+      "note": "Exact P_0 recovery at l=6 (21/24; 0/2 at 20b, 1/2 at 21b, 19/19 at 22..32b, 10/10 at >=27b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.875
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2048,
+      "name": "ecdlp_traj_max_abs_z",
+      "note": "Max pooled |Z| across m in {4,8,12} for trajectory & S_3-diff LLL vs random_fp_vector_null (32 curves, 14..22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6643
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 96,
+      "name": "dual_ec_trapdoor_recovery_rate",
+      "note": "Exact s_2 and next-output r_4 recovery in <= 2^t trapdoor scalar muls (96/96 across 24 curves 14..22b, t in {0,2,4,6})",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "dual_ec_stream_max_abs_z",
+      "note": "Max pooled Stouffer |Z| of L=64 Dual_EC streams (t=2) vs random_stream_null (bias +0.082, autocorr -1.834, coll +0.029)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.8343
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "pollard_rho_mean_s",
+      "note": "Mean S_rho = ops/sqrt(N) for W=16 cycle-free Pollard rho (96/96 verified, 24/24 Dual_EC backdoors, 0 restarts; 1.855 at 22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 2.2535
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1+2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 7.307
+    }
+  ],
+  "problem": "ecdlp:prime-eclcg-dualec-barrier",
+  "raw": [
+    {
+      "bytes": 53833,
+      "path": "benchmarks/20261225-prime-eclcg-dualec-barrier/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/67/67939409a9eb06ffd4b4fd5afa7ad5aaccc0c7a472745afc16a4dbc06a6a8523",
+      "sha256": "67939409a9eb06ffd4b4fd5afa7ad5aaccc0c7a472745afc16a4dbc06a6a8523",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_eclcg_dualec_barrier_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_eclcg_dualec_barrier_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-eclcg-dualec-barrier",
+  "status": "measured",
+  "summary": "Wave 55B EC-LCG LLL state recovery (24/24 at l=2,4; 21/24 at l=6 across 20..32b) vs translation-invariant ECDLP trajectory/S_3-diff LLL (32 curves 14..22b, max |Z|=0.664, 0.000000 alg. MI) & Dual_EC_DRBG trapdoor (96/96 <=2^t) vs trapdoor-free L=64 streams (max |Z|=1.834) & W=16 Pollard rho (96/96, S_rho=2.253) + 63 Lean 4 theorems",
+  "validation": null
+}
