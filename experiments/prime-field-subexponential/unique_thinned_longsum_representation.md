@@ -4826,6 +4826,80 @@ character for a prime-order `ell` target subgroup must itself
 have order divisible by `ell`. This is a restricted control,
 not an attack on the large-prime component. [pcc:unverified]
 
+There is an exact **affine Fourier invariance screen** for
+cheap attempts to turn such a control into high-order leakage.
+On a prime-cyclic `K`, translation of `h(k)` multiplies each
+Fourier coefficient by a unit phase; precomposition
+`k |-> a*k` for `a!=0` permutes the frequency labels;
+and multiplication by a known character shifts those labels.
+For a weighted translate sum
+`h_new(k)=sum_j w_j*h(k+b_j)` with
+`sum_j |w_j|<=1`, each coefficient obeys
+
+`|hat(h_new)(r)|
+ <= |hat(h)(r)|*sum_j |w_j|
+ <= |hat(h)(r)|`.
+
+Thus translations, invertible scalar maps, two-torsion
+character modulation, and bounded linear orbit averages
+cannot amplify a `p^(-Omega(1))` high-order coefficient
+to the required `p^-o(1)` size. This screen leaves
+**nonlinear** short-circuit statistics open, for example
+bounded products or thresholds of `h_0(P+[2^j]R)`
+over `L=p^o(1)` shifts. A useful candidate must be
+coordinate-evaluable in `p^o(1)` total work and exhibit
+a Fourier coefficient `p^-o(1)` whose character is
+nontrivial on the large prime subgroup; merely increasing
+algebraic degree or circuit depth is insufficient.
+[pcc:unverified]
+
+The first nonlinear-orbit control is frozen before its run.
+On the existing public `p=31`, order-`179` and `p=53`,
+order-`2719` genus-two prime subgroups, set
+`h_0(P)` to the quadratic character of `u_0(P)+1`,
+with zero mapped to zero. For `L=1,2,4,8,16`, define
+
+`h_L(P)=prod_(j=0)^(L-1) h_0(P+[2^j]G)`.
+
+The coordinate-input evaluator uses only the Mumford
+pair of `P`, public `G`, point addition, and Legendre
+evaluation; exhaustive scalar enumeration is solely a
+finite control. Two deterministic SHA-256 permutations
+of the same `h_0` values preserve its histogram and
+serve as paired baseline sequences, using keys
+`orbit-product-control-0` and
+`orbit-product-control-1`. The
+[seed manifest](orbit_product_seeds.json) freezes both
+streams. The script `orbit_product_spectral_control.py`
+records every
+nonzero-frequency normalized DFT magnitude maximum,
+its frequency, zero fraction, full-sequence digest,
+and both controls for both fixtures and every `L`.
+There is no PRNG. A `4x` candidate/control maximum
+ratio at the same `L` on **both** fixtures would retain
+this family as a toy lead; otherwise the fixed family
+fails this finite signal gate. Neither outcome proves
+an asymptotic bias or a DLP algorithm. [pcc:unverified]
+
+The frozen [orbit-product control](orbit_product_spectral_control.py)
+used NumPy `2.3.5` and evaluated every scalar class in both
+prime subgroups through the coordinate-only point evaluator.
+The candidate/max-control Fourier ratios for
+`L=1,2,4,8,16` were respectively
+`(1.189,1.178,0.828,1.093,0.836)` at `p=31`, and
+`(1.162,1.058,0.777,0.867,0.924)` at `p=53`.
+No length met the predeclared `4x` rule on both panels;
+`retained_lengths=[]`. The full
+[JSON report](orbit_product_spectral_control.json) has
+SHA-256
+`6517dc7b40d555c27c18dfed9a0d479562971c1b905980a5592f684d4b2ee75d`;
+the script SHA-256 is
+`da3118a19f67d1cf8049bc6b9fe41109e5ae8ab00b4e5f4ef00f6455bccf426b`.
+This rejects only this fixed small-toy family under its
+frozen signal rule. Other nonlinear statistics, larger
+fields, and a genuine `p^-o(1)` heavy coefficient remain
+open; no DLP cost changed. [pcc:unverified]
+
 For the **leading Mumford `u` coefficient on an odd-degree
 hyperelliptic model**, that proof obligation has a more specific
 route. Let `C:y^2=f(x)` have genus `g>=2`, `deg(f)=2g+1`, and rational
