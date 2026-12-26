@@ -1,0 +1,210 @@
+schema: crypto.experiment/v1
+id: EXP-PBCZ-001
+version: 1
+title: Berlekamp Frobenius kernel and Cantor-Zassenhaus F_p[x] factorization vs prime-order E(F_p) ECDLP
+status: draft
+owner: antigravity-wave100a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - berlekamp-frobenius-kernel
+  - cantor-zassenhaus
+  - division-polynomials
+  - schoof-sea
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225/PROTOCOL.md
+  results: research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test and formally separate why Berlekamp Frobenius kernel Q-I and Cantor-Zassenhaus
+    F_p[x] polynomial factorization compute #E(F_p) via small-ell division polynomials and
+    solve small-scalar [k]P=Q in poly(log p), yet yield zero sub-rho shortcut on cold
+    prime-order E(F_p) ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does zero-dep Rust Berlekamp kernel Q-I + Cantor-Zassenhaus factor 48/48 random
+        squarefree polynomials (d in {8,12,16,24}, 16 primes 12..20b) with 48/48 exact
+        dim ker(Q-I) agreement and logarithmic OLS slope << 0.50, and split psi_ell
+        (ell in {3,5,7}) on 24 curves recovering 100.0% ell-torsion and t mod ell [pcc:unverified]?
+    - id: Q2
+      text: >-
+        For tiny scalars k in {2..7} on 16 prime-order curves (96 instances), does
+        gcd(F_k, x^p - x) + Cantor-Zassenhaus recover 96/96 exact x(G) with unique root
+        deg==1 and flat OLS slope ~0.08 << 0.50 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 16 small prime-order curves (p in [101,509]), do division polynomials obey exact
+        deg(phi_k)=k^2 and deg(psi_k^2)=k^2-1 (144/144, 0 drops) while Frobenius fixes
+        100.0% of F_p-rational points (pi(P)=P) with zero eigenvalue separation [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 28 cold prime-order curves (12..18b) and 28,000 targets (112,000 probes for
+        ell in {2,3,5,7}), do 100.0% obey deg(gcd(F_ell, x^p - x))==1 with 0/28 statistical
+        leakage of k, k mod ell, or LSB(k), and 0/28 cold solves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Does W=16 negation Pollard rho (112/112 solves, OLS ~0.50, O(1) RAM) decisively
+        beat division-polynomial sequential k-scan (OLS >= 1.00), and does zero-dep core
+        Lean 4 v4.34.1 prove >= 150 constructive theorems (0 sorry, standard axioms only)
+        including concrete secp256k1 certification [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        48/48 squarefree polynomials factor completely with 48/48 dim ker(Q-I) parity and
+        OLS ops slope < 0.20 in log2(p); 72/72 psi_ell splittings recover 100.0% rational
+        ell-torsion x-coordinates and exact t mod ell [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        96/96 small-scalar F_k instances satisfy deg(gcd(F_k, x^p - x))==1 and recover
+        exact x(G) with OLS ops slope in [0.02, 0.18] (<< 0.50) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        144/144 division polynomials (k=2..10, 16 curves) obey deg(phi_k)=k^2 and
+        deg(psi_k^2)=k^2-1 with 0 drops, and 100.0% of affine E(F_p) points obey pi(P)=P [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        112,000/112,000 cold F_ell probes obey deg(gcd(F_ell, x^p - x))==1; 0/28 curves
+        exhibit k, k mod ell, or LSB(k) leakage (mean AUC ~0.50, MI_bc ~0.000 bits,
+        max |Z| < 3.5); 0/28 cold solves [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        W=16 negation Pollard rho verifies 112/112 solves (OLS ~0.50, < 2 KiB RAM) vs
+        divpoly_seq_k_scan OLS >= 0.95 (28/28 verified, orders of magnitude slower at 18b)
+        and cold_psi_ell_berlekamp_probe 0/28 solves [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/BerlekampCantorZassenhausFrobeniusEcWall.lean builds in < 15 s under Core
+        Lean 4 v4.34.1 with >= 150 public constructive theorems, 0 sorry, and standard
+        axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-berlekamp-cantor-zassenhaus-frobenius-ec-20261225
+paths:
+  root: research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225
+  out: research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Berlekamp/CZ/EC crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 150 theorems)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225/native/target/release/prime_berlekamp_cz_ec
+      - --seeds
+      - research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-berlekamp-cantor-zassenhaus-frobenius-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-berlekamp-cantor-zassenhaus-frobenius-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        48/48 squarefree factorizations and dim ker(Q-I) counts match with logarithmic
+        OLS slope << 0.50; 72/72 psi_ell splittings recover exact torsion and t mod ell;
+        96/96 small-k F_k roots recover exact x(G) with deg==1 and flat OLS slope [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: Berlekamp Frobenius kernel and Cantor-Zassenhaus run
+        in poly(log p) on bounded-degree polynomials, Schoof/SEA psi_ell splitting, and
+        tiny-scalar F_k root extraction [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4, Q5]
+      when: >-
+        144/144 division polynomials obey exact deg(phi_k)=k^2 and deg(psi_k^2)=k^2-1;
+        100.0% of E(F_p) points obey pi(P)=P; 112,000/112,000 cold F_ell probes obey
+        deg==1 with 0/28 leakage and 0/28 cold solves; W=16 rho (112/112, OLS ~0.50)
+        beats sequential k-scan (OLS >= 0.95) [pcc:unverified].
+      verdict: >-
+        Negative ECDLP wall confirmed: Frobenius triviality on E(F_p), k^2 division-polynomial
+        degree explosion, and gcd(N,ell)=1 bijection uniqueness prevent any sub-rho ECDLP
+        shortcut from Berlekamp/Cantor-Zassenhaus factorization [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 150 public constructive theorems,
+        0 sorry, and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Frobenius triviality, Cantor-Zassenhaus splitting, degree explosion, bijection
+        uniqueness, and concrete secp256k1 separation certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1A factorization mismatch or Berlekamp/CZ count discrepancy occurs.
+    - Any Panel 1B torsion x-coordinate or Frobenius trace t mod ell mismatch occurs.
+    - Any Panel 2 small-k recovery fails deg(gcd(F_k, x^p - x))==1 or [k]P==Q.
+    - Any Panel 3A degree drop or Frobenius fixed-point exception occurs.
+    - Any Panel 3B cold probe fails deg(gcd(F_ell, x^p - x))==1.
+    - Any Panel 4 solver fails [k_rec]G==Q verification.
+    - Any sorry, custom axiom, native_decide, or < 150 theorems appears in Lean 4.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225/REPORT.md
+    - research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225/REPORT.svg
+    - research/prime_field_berlekamp_cantor_zassenhaus_frobenius_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-berlekamp-cantor-zassenhaus-frobenius-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
