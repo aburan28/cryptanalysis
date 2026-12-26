@@ -1,0 +1,8 @@
+[package]
+name = "prime_marsaglia_weyl_ec"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_marsaglia_weyl_ec"
+path = "src/main.rs"
