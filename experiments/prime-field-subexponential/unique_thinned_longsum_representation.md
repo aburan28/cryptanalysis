@@ -2224,6 +2224,76 @@ missing operation is a compact, target-conditioned norm
 evaluation with a positive-and-empty correctness proof.
 [pcc:unverified]
 
+### Ten compact residual-norm leads
+
+These are proposed interfaces for the missing scalar evaluation,
+not algorithm or priority claims. Each needs `p^o(1)` total setup,
+positive and empty decision, and queries for every restricted base
+encountered by deletion. The separate Lean draft PR #58 proves the
+finite Boolean support bound for signed panels; it does not build a
+norm evaluator or formalize the curve reduction. [pcc:unverified]
+
+1. **Query-divisor norm.** Compute the residual cycle only modulo
+   `Z-tau(P)` using small resultants. Bound every intermediate degree;
+   constructing the full degree-`p^(1-o(1))` cycle fails the gate.
+   [pcc:unverified]
+2. **Transposed curve evaluation.** Build a circuit for
+   `P |-> F_(T,H)(tau(P))` and answer all deletion queries by
+   transposed multipoint evaluation. Its expanded coefficients are
+   too numerous; a short arithmetic circuit is the missing theorem.
+   [pcc:unverified]
+3. **Target-twisted group-algebra coefficient.** In the integral
+   group algebra, form
+   `prod_(i in H)(1+u[P_i-P_0])`, extract the degree-`m-1`
+   coefficient at `T-[P-P_0]`. It counts completions through `P`.
+   The full group algebra has `#J(F_p)=p^(g+o(1))` entries;
+   a fast single-coefficient query remains open. [pcc:unverified]
+4. **Small-prime counts.** Compute that integer completion count
+   modulo primes whose product exceeds `binom(K,m-1)`. CRT then
+   certifies zero exactly with `O_g(log p)` modulus bits, but each
+   modular coefficient computation needs its own subpolynomial
+   algorithm. One residue can vanish through cancellation.
+   [pcc:unverified]
+5. **Constrained high derivative.** Impose `P` in the Hasse or
+   Cauchy--Binet circuit before differentiating the other `m-1`
+   choices. Seek a bounded-rank operator that finds a completed
+   support; testing one derivative still leaves
+   `binom(K-1,m-1)=p^(g+o(1))` candidates. [pcc:unverified]
+6. **Brill--Noether pushforward.** Push the incidence of
+   penultimate subsets and residual points to `C`, and evaluate
+   its divisor at `P` through a determinant-of-cohomology circuit.
+   Its presentation must stay short although its actual support
+   has `p^(1-o(1))` distinct points on typical positive inputs.
+   [pcc:unverified]
+7. **Fiber transfer matrix.** Sample points in fibers of a
+   low-degree map `C -> P^1` and update the residual cycle one
+   fiber at a time. Prove subpolynomial transfer width, target
+   coverage, and relation rank after forced fiber symmetries.
+   [pcc:unverified]
+8. **Joint deletion circuit.** Keep all exclusions `B\{P_i}` as
+   formal variables and obtain the `K` leave-one-out values by
+   automatic differentiation. Saving a polynomial factor in `K`
+   helps only if the underlying circuit skips the exponential
+   subset expansion. [pcc:unverified]
+9. **Character-projected coefficient.** Use a small family of
+   Jacobian characters to filter the target coefficient, then
+   certify survivors. A `p^o(1)`-size hash of near-uniform subset
+   sums still has `p^(g-o(1))` candidates per bucket; a gain
+   needs proved curve-specific correlation or a compressed bucket
+   decision. [pcc:unverified]
+10. **Selected algebraic branch.** Express a residual point as a
+    branch of a bounded-degree correspondence and select the
+    target-relevant branch at subpolynomial cost. Tracing all
+    branches gives only an affine class map by the Albanese screen
+    below; branch selection remains unproved. [pcc:unverified]
+
+Lead 3 gives a check on any claimed norm circuit. If
+`W_(T,H)(P)` is the number of size-`m-1` subsets of `H`
+whose point-class sum is `T-[P-P_0]`, then
+`W_(T,H)(P)>0` exactly when `F_(T,H)(tau(P))=0`.
+Repeated residual points change the count, not this equivalence.
+This is a reformulation, not an evaluator. [pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
