@@ -39,6 +39,8 @@ pub struct IndexReport {
     /// Summands per decomposition (`m`), 2 to 4.
     pub summands: u32,
     pub relation_queries: u64,
+    /// Wall time spent inside the ordinary relation collection loop.
+    pub relation_collection_ns: u64,
     pub verified_relations: u64,
     pub trivial_relations: u64,
     pub dependent_relations: u64,
@@ -496,6 +498,7 @@ fn index_impl(
     let mut matrix: Vec<Vec<BigUint>> = Vec::new();
     let mut rhs: Vec<BigUint> = Vec::new();
     let mut logs = None;
+    let relation_collection_started = Instant::now();
     for trial in 0..opts.max_iterations {
         check_deadline(deadline)?;
         let a = match input {
@@ -565,6 +568,11 @@ fn index_impl(
             break;
         }
     }
+    stages.relation_collection_ns = relation_collection_started
+        .elapsed()
+        .as_nanos()
+        .try_into()
+        .unwrap_or(u64::MAX);
     if let Some(logs) = logs {
         for trial in 0..opts.max_iterations {
             check_deadline(deadline)?;
