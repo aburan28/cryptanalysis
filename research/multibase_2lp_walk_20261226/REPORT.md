@@ -38,6 +38,9 @@ mutation controls. All were implemented; final review cleared commit `3fb66c835f
   or replay failures. All 36 cells are admitted.
 - D0 reproduces the pinned corrected dense reference in all 12 cells with zero mismatches;
   reference SHA-256 is `863ad16266bfb518e5b89de665e1ab2fa21e48b0ac4468e250d689c4ca688914`.
+- Independent measurement audit found no discrepancies: it freshly replayed **3,507 relations,
+  5,277 partials, 21,447 extra terms, and 36 target scalars**, checked all **144 charged-work
+  identities and 36 schedule identities**, and recomputed every fit, ratio, and yield field.
 `[pcc:unverified]`
 
 The initial unprojected-residual test expectation and a later private-method compile failure are
