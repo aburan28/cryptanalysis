@@ -721,6 +721,35 @@ field-value tests, high-degree formulas, and
 adaptive coefficient extraction remain outside the
 screen. [pcc:unverified]
 
+The **target coefficient function itself** has a
+branch-free degree floor on a good digit base.
+For that fixed base let `X_T` be its integer
+representation count, so `sum_(T in J) X_T=M`.
+Since `M/N=1/2+o(1)`, at least
+`(1/2-o(1))*N` targets are empty for **every**
+base. On a good base as above, at least `N/8`
+targets have `X_T=1`. Thus the modular target
+coefficient `c(T)=X_T mod p` equals zero on a
+constant fraction and one on another constant
+fraction. [pcc:unverified]
+
+Suppose a single rational function `f` of theta
+degree `d` is defined on those targets and equals
+`c(T)` there (or merely outputs zero on every
+empty target and nonzero on every unique target).
+It cannot be identically zero because of the
+unique targets. The Jacobian point-degree bound
+therefore gives at most `O_g(d*p^(g-1))` rational
+zeros, while the empty set supplies
+`Theta(p^g)` zeros. Consequently `d=Omega_g(p)`.
+This rules out a **low-degree branch-free rational
+formula** for the exact coefficient on a good base.
+It does not lower-bound circuit work: a short
+arithmetic circuit can have degree at least `p`,
+and branching or target-specific preprocessing
+can avoid a single rational formula.
+[pcc:unverified]
+
 The digit target condition has an exact **confluent
 AG-code** form when the sampled points are distinct.
 For a supplied digit vector `a`, put
