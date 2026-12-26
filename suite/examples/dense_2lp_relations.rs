@@ -26,6 +26,8 @@ enum DenseArm {
     M4,
     B4,
     B8,
+    P4,
+    P8,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -160,6 +162,25 @@ impl TrackedWalk {
             base_steps: 0,
             base_stream: stream(0x6261736573746570, bits, seed),
         }
+    }
+
+    fn with_priming(
+        public: &PublicInstance,
+        base: &FactorBase,
+        b: usize,
+        bits: u32,
+        seed: u64,
+        priming: usize,
+    ) -> Self {
+        let mut walk = Self::with_budget(public, b, bits, seed, 0, priming);
+        for _ in 0..priming {
+            let z = splitmix64(&public.curve.work, &mut walk.base_stream);
+            let index = z as usize % base.len();
+            let sign = if z >> 63 == 0 { 1 } else { -1 };
+            walk.base_step(public, base, index, sign);
+            walk.steps += 1;
+        }
+        walk
     }
 
     fn step(&mut self, public: &PublicInstance, base: &FactorBase) {
@@ -458,6 +479,7 @@ fn dense_arm(
     seed: u64,
     base_period: usize,
     base_budget: usize,
+    priming: usize,
 ) -> (Dense2lpCollector, usize, MultiBaseStats) {
     let base = FactorBase::build(&public.curve, b).expect("frozen factor base");
     let pool = build_disjoint_pool(&public.curve, &base, pool_size).expect("frozen pool");
@@ -484,14 +506,25 @@ fn dense_arm(
     }
     let table_entries = table.values().map(Vec::len).sum();
     let mut collector = Dense2lpCollector::new(public, base, pool);
-    let mut walk = TrackedWalk::with_budget(
-        &collector.base.public,
-        b,
-        bits,
-        seed,
-        base_period,
-        base_budget,
-    );
+    let mut walk = if priming > 0 {
+        TrackedWalk::with_priming(
+            &collector.base.public,
+            &collector.base.base,
+            b,
+            bits,
+            seed,
+            priming,
+        )
+    } else {
+        TrackedWalk::with_budget(
+            &collector.base.public,
+            b,
+            bits,
+            seed,
+            base_period,
+            base_budget,
+        )
+    };
     let mut stats = MultiBaseStats::default();
     while !collector.base.complete() && collector.base.public.curve.work.complete_work() <= CAP {
         walk.step(&collector.base.public, &collector.base.base);
@@ -514,7 +547,7 @@ fn dense_arm(
                 continue;
             };
             for term in terms {
-                let extra_base_coefficients = if base_period > 0 {
+                let extra_base_coefficients = if base_period > 0 || priming > 0 {
                     walk.extra_coefficients(&collector.base.public)
                 } else {
                     Vec::new()
@@ -862,15 +895,17 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         | DenseArm::M2
         | DenseArm::M4
         | DenseArm::B4
-        | DenseArm::B8 => {
+        | DenseArm::B8
+        | DenseArm::P4
+        | DenseArm::P8 => {
             base_period = match arm {
                 DenseArm::M2 | DenseArm::B4 | DenseArm::B8 => 2,
                 DenseArm::M4 => 4,
                 _ => 0,
             };
             base_budget = match arm {
-                DenseArm::B4 => 4,
-                DenseArm::B8 => 8,
+                DenseArm::B4 | DenseArm::P4 => 4,
+                DenseArm::B8 | DenseArm::P8 => 8,
                 DenseArm::M2 | DenseArm::M4 | DenseArm::Dense2lp => usize::MAX,
                 _ => 0,
             };
@@ -882,6 +917,11 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 seed,
                 base_period,
                 base_budget,
+                match arm {
+                    DenseArm::P4 => 4,
+                    DenseArm::P8 => 8,
+                    _ => 0,
+                },
             );
             multi_stats = stats;
             let (graph_summary, nulls, null_work) = null_analysis(&dense, bits, seed);
@@ -923,7 +963,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
     let report = Report {
-        schema: if matches!(arm, DenseArm::B4 | DenseArm::B8) {
+        schema: if matches!(arm, DenseArm::P4 | DenseArm::P8) {
+            "primed-multibase-walk-row/v1"
+        } else if matches!(arm, DenseArm::B4 | DenseArm::B8) {
             "budgeted-multibase-walk-row/v1"
         } else if matches!(arm, DenseArm::D0 | DenseArm::M2 | DenseArm::M4) {
             "multibase-2lp-walk-row/v1"
@@ -984,6 +1026,8 @@ fn parse_arm(value: &str) -> DenseArm {
         "m4" => DenseArm::M4,
         "b4" => DenseArm::B4,
         "b8" => DenseArm::B8,
+        "p4" => DenseArm::P4,
+        "p8" => DenseArm::P8,
         _ => panic!("unknown arm"),
     }
 }
@@ -1156,6 +1200,46 @@ mod multibase_tests {
         let mut zero = document;
         zero.partials[0].extra_base_coefficients[2].1 = 0;
         assert_eq!(zero.verify().partials_failed, 1);
+    }
+
+    #[test]
+    fn setup_primed_cell_replays_extras_and_step_counters() {
+        let (report, replay) = run_cell(12, 11, DenseArm::P4);
+        assert!(report.complete);
+        assert_eq!(report.base_steps, 4);
+        assert_eq!(report.base_budget, 4);
+        assert_eq!(report.total_steps, report.natural_steps + report.base_steps);
+        assert!(report.total_extra_terms > 0);
+        assert!(report.max_extra_terms <= 4);
+        let outcome = replay.verify();
+        assert!(outcome.target_replayed);
+        assert_eq!(outcome.partials_failed, 0);
+        assert_eq!(outcome.extra_terms_replayed, report.total_extra_terms);
+    }
+
+    #[test]
+    fn setup_priming_preserves_exact_d0_stream() {
+        let raw = generate_instance(12, 11);
+        let public = PublicInstance::from_raw(&raw);
+        let base = FactorBase::build(&public.curve, 4).unwrap();
+        for priming in [4, 8] {
+            let mut primed = TrackedWalk::with_priming(&public, &base, 4, 12, 11, priming);
+            let mut original = Walk::new(&public, stream(0x64656e7365, 12, 11));
+            assert_eq!(primed.base_steps, priming);
+            assert!(primed.extra_coefficients(&public).len() <= priming);
+            assert_tracked_point(&public, &base, &primed);
+            assert_eq!(primed.walk.a, original.a);
+            assert_eq!(primed.walk.b, original.b);
+            assert_eq!(primed.walk.state, original.state);
+            for _ in 0..20 {
+                primed.step(&public, &base);
+                original.step(&public);
+                assert_eq!(primed.walk.a, original.a);
+                assert_eq!(primed.walk.b, original.b);
+                assert_eq!(primed.walk.state, original.state);
+                assert_tracked_point(&public, &base, &primed);
+            }
+        }
     }
 
     #[test]

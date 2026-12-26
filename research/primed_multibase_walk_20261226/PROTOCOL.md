@@ -65,3 +65,18 @@ Generate Markdown/SVG/PDF and obtain independent review. Retain every cap/failur
 - `problems/collision-relation-harvest-birthday-bound.md`; this candidate remains representation-dependent
   residual-table work, not plain generic collision harvesting.
 No novelty claim is made for setup offsets themselves.
+
+## Pre-panel integration amendment 2026-12-26: primed extras and counters
+
+Independent review found four integration defects before any smoke or scaling-cell outcome.
+P4/P8 originally omitted extras, setup was excluded from total steps, yield used old arm names,
+and D0 reproduction incorrectly included new rungs. The implementation and analysis now:
+
+- attach extras whenever base_period>0 or priming>0;
+- count setup in total_steps so total=natural+base and base_steps=priming;
+- use D0/P4/P8 for every aggregate;
+- compare only the 12 pinned 12/14/16/18-bit D0 cells, while retaining all admitted 12–26-bit
+  D0 rows for P4/P8 comparisons.
+
+A full P4 cell control must complete with nonzero extras, exact counters, and independent replay.
+All original controls remain binding. No outcome is claimed from the pre-amendment build.
