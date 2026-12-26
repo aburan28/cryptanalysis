@@ -1,0 +1,6 @@
+name = "rittLattesChebyshevDicksonEcWall"
+version = "0.1.0"
+defaultTargets = ["RittLattesChebyshevDicksonEcWall"]
+
+[[lean_lib]]
+name = "RittLattesChebyshevDicksonEcWall"
