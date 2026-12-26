@@ -25,19 +25,14 @@
       "reason": "The raw outputs, entry directory and report PDF are absent. The record is pinned in benchmarks/evidence-loss.json and excluded from comparisons; its report.pdf is a loss note.",
       "record": "benchmarks/records/20261121T2238Z-mitm-coset-filter-ratchet.json",
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
-    },
-    {
-      "reason": "Closed historical evidence retained unchanged. Its cold interval omitted closure enumeration and output certification, and U=7 discovery was unresolved; its 1.401260 value is only the OLS slope of discovery-inclusive lower-bound medians and its cold gate is undecided. Corrected measurements use a separate record and raw paths.",
-      "record": "benchmarks/records/20261223T0030Z-mw-lattice-lift.json",
-      "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
+  "latest_record": "20261222T1707Z-m6-hashed-holdout-replay",
+  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
-    "invalid": 49,
-    "measured": 110,
+    "invalid": 52,
+    "measured": 114,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -1752,170 +1747,6 @@
       ],
       "problem": "ecdlp:rho-plain-negmap",
       "unit": "S"
-    },
-    {
-      "better": "neutral",
-      "first": 3.0,
-      "latest": 3.0,
-      "latest_derived": {},
-      "metric": "certificate_counter_witnesses",
-      "points": [
-        {
-          "commit": "648953c81308",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
-          "value": 3.0
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 38.9298474775,
-      "latest": 38.9298474775,
-      "latest_derived": {},
-      "metric": "complete_cold_median_u17",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 38.9298474775
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "wall_s"
-    },
-    {
-      "better": "lower",
-      "first": 1.5928754980877462,
-      "latest": 1.5928754980877462,
-      "latest_derived": {},
-      "metric": "complete_cold_slope_bits_per_unknown",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": 2000,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": [
-            1.5924945156122436,
-            1.593410135343845
-          ],
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 1.5928754980877462
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "ratio"
-    },
-    {
-      "better": "neutral",
-      "first": 24.0,
-      "latest": 24.0,
-      "latest_derived": {},
-      "metric": "corrected_invalid_control_rows",
-      "points": [
-        {
-          "commit": "648953c81308",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
-          "value": 24.0
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 0.8253954896299731,
-      "latest": 0.8253954896299731,
-      "latest_derived": {},
-      "metric": "enumeration_slope_bits_per_unknown",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 0.8253954896299731
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "ratio"
-    },
-    {
-      "better": "neutral",
-      "first": 14.0,
-      "latest": 14.0,
-      "latest_derived": {},
-      "metric": "output_certificate_operations_per_match",
-      "points": [
-        {
-          "commit": "648953c81308",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
-          "value": 14.0
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 0.9832860412019693,
-      "latest": 0.9832860412019693,
-      "latest_derived": {},
-      "metric": "solver_slope_bits_per_unknown",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 0.9832860412019693
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "ratio"
     },
     {
       "better": "neutral",
@@ -11633,6 +11464,266 @@
       ],
       "problem": "prime-ic-pipeline-phase-map",
       "unit": "percent"
+    },
+    {
+      "better": "higher",
+      "first": 4.0,
+      "latest": 4.0,
+      "latest_derived": {},
+      "metric": "eligible_curves",
+      "points": [
+        {
+          "commit": "061a6486ae63",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": null,
+          "record": "20261222T1645Z-m6-hashed-curve-selection-retry",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Four first-eligible prime-order ordinary curves selected from frozen candidate lists; 54 order lookups recorded.",
+          "value": 4.0
+        }
+      ],
+      "problem": "prime-m6-hashed-btn-curve-selection",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 192.0,
+      "latest": 64.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": -66.6667,
+        "improvement_vs_previous_percent": -66.6667
+      },
+      "metric": "candidate_sources",
+      "points": [
+        {
+          "commit": "0c5f0290d7de",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
+          "n": null,
+          "record": "20261222T1652Z-m6-hashed-direct-development",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen direct 3+3 component screen, 192 coordinate-only development sources across three ordinary prime-field curves; no target log from candidate.",
+          "value": 192.0
+        },
+        {
+          "commit": "07bd84e4ea19",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -66.6667,
+            "improvement_vs_previous_percent": -66.6667
+          },
+          "n": null,
+          "record": "20261222T1705Z-m6-hashed-holdout-candidate",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Untouched p=131111 candidate run frozen before audit; 64 coordinate-only direct-screen sources across eight fixed seeds.",
+          "value": 64.0
+        }
+      ],
+      "problem": "prime-m6-hashed-btn-direct-screen",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 2.0,
+      "latest": 2.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": -0.0,
+        "improvement_vs_previous_percent": -0.0
+      },
+      "metric": "exact_replay_files",
+      "points": [
+        {
+          "commit": "79fb62f0b9ee",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
+          "n": null,
+          "record": "20261222T1707Z-m6-hashed-development-replay",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "One frozen development candidate TSV and independent audit TSV reproduced byte for byte.",
+          "value": 2.0
+        },
+        {
+          "commit": "79fb62f0b9ee",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -0.0,
+            "improvement_vs_previous_percent": -0.0
+          },
+          "n": null,
+          "record": "20261222T1707Z-m6-hashed-holdout-replay",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Frozen family-disjoint holdout candidate TSV and independent audit TSV reproduced byte for byte.",
+          "value": 2.0
+        }
+      ],
+      "problem": "prime-m6-hashed-btn-replay",
+      "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 4.579049701532836,
+      "latest": 4.579049701532836,
+      "latest_derived": {
+        "value_over_reference": 4.57905
+      },
+      "metric": "best_cold_over_rho_p131111",
+      "points": [
+        {
+          "commit": "79fb62f0b9ee",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 4.57905
+          },
+          "n": null,
+          "record": "20261222T1706Z-m6-hashed-holdout-audit",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Independent exact support verified all holdout candidates; cold negation-aware rho recovered the same-Q log; direct projection exceeds rho.",
+          "value": 4.579049701532836
+        }
+      ],
+      "problem": "prime-m6-hashed-btn-support-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 2.78074687203812,
+      "latest": 2.78074687203812,
+      "latest_derived": {
+        "value_over_reference": 2.780747
+      },
+      "metric": "best_cold_over_rho_p2027",
+      "points": [
+        {
+          "commit": "211a4163a395",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 2.780747
+          },
+          "n": null,
+          "record": "20261222T1659Z-m6-hashed-development-audit-signed",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Independent exact support audited all development sources; signed-point negation-aware rho recovered three same-Q logs, with all direct projections above rho.",
+          "value": 2.78074687203812
+        }
+      ],
+      "problem": "prime-m6-hashed-btn-support-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 5.083892125564987,
+      "latest": 5.083892125564987,
+      "latest_derived": {
+        "value_over_reference": 5.083892
+      },
+      "metric": "best_cold_over_rho_p32003",
+      "points": [
+        {
+          "commit": "211a4163a395",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 5.083892
+          },
+          "n": null,
+          "record": "20261222T1659Z-m6-hashed-development-audit-signed",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Independent exact support audited all development sources; signed-point negation-aware rho recovered three same-Q logs, with all direct projections above rho.",
+          "value": 5.083892125564987
+        }
+      ],
+      "problem": "prime-m6-hashed-btn-support-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 6.110347947884579,
+      "latest": 6.110347947884579,
+      "latest_derived": {
+        "value_over_reference": 6.110348
+      },
+      "metric": "best_cold_over_rho_p8087",
+      "points": [
+        {
+          "commit": "211a4163a395",
+          "date": "2026-12-22",
+          "derived": {
+            "value_over_reference": 6.110348
+          },
+          "n": null,
+          "record": "20261222T1659Z-m6-hashed-development-audit-signed",
+          "reference": 1.0,
+          "reference_kind": "matched_rho",
+          "spread": null,
+          "summary": "Independent exact support audited all development sources; signed-point negation-aware rho recovered three same-Q logs, with all direct projections above rho.",
+          "value": 6.110347947884579
+        }
+      ],
+      "problem": "prime-m6-hashed-btn-support-rho",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 3.0,
+      "latest": 1.0,
+      "latest_derived": {
+        "improvement_vs_first_percent": -66.6667,
+        "improvement_vs_previous_percent": -66.6667
+      },
+      "metric": "rho_recovered_logs",
+      "points": [
+        {
+          "commit": "211a4163a395",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -0.0
+          },
+          "n": null,
+          "record": "20261222T1659Z-m6-hashed-development-audit-signed",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent exact support audited all development sources; signed-point negation-aware rho recovered three same-Q logs, with all direct projections above rho.",
+          "value": 3.0
+        },
+        {
+          "commit": "79fb62f0b9ee",
+          "date": "2026-12-22",
+          "derived": {
+            "improvement_vs_first_percent": -66.6667,
+            "improvement_vs_previous_percent": -66.6667
+          },
+          "n": null,
+          "record": "20261222T1706Z-m6-hashed-holdout-audit",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Independent exact support verified all holdout candidates; cold negation-aware rho recovered the same-Q log; direct projection exceeds rho.",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-m6-hashed-btn-support-rho",
+      "unit": "count"
     },
     {
       "better": "neutral",

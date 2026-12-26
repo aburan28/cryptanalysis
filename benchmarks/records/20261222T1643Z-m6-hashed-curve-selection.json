@@ -1,0 +1,45 @@
+{
+  "branch": "codex/prime-m6-hashed-btn-20261222",
+  "closed_utc": "2026-12-22T16:45:21+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "for p in 2027 8087 32003 131111; do seed=$(awk -v p=\"$p\" \"$1==\\\"field\\\" && $2==p {print $4}\" research/prime_m6_hashed_btn_20261222/SEED_MANIFEST_v2.txt); /tmp/m6-hashed-btn curves \"$p\" \"$seed\" > \"research/prime_m6_hashed_btn_20261222/curve-candidates-${p}.tsv\" || exit; done"
+      ],
+      "cwd": ".",
+      "exit": 101,
+      "started_utc": "2026-12-22T16:44:17+00:00",
+      "wall_s": 0.299
+    }
+  ],
+  "commit": "061a6486ae63733ce60603d64afc5ddc5a9591d1",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T16:43:58+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1643Z-m6-hashed-curve-selection",
+  "metrics": [],
+  "problem": "prime-m6-hashed-btn-curve-selection",
+  "raw": [],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m6-hashed-curve-selection",
+  "status": "invalid",
+  "summary": "Shell quoting expanded the AWK field references; no curve candidates were generated.",
+  "validation": null
+}

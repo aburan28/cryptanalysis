@@ -1,0 +1,75 @@
+{
+  "branch": "codex/prime-m6-hashed-btn-20261222",
+  "closed_utc": "2026-12-22T17:12:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "set -e; m=research/prime_m6_hashed_btn_20261222/SEED_MANIFEST_v2.txt; /tmp/m6-hashed-btn screen 131111 94923 2148 131267 262231 \"$m\" > research/prime_m6_hashed_btn_20261222/replay-holdout.tsv; cmp research/prime_m6_hashed_btn_20261222/holdout-candidate.tsv research/prime_m6_hashed_btn_20261222/replay-holdout.tsv; /tmp/m6-hashed-btn audit 131111 94923 2148 131267 262231 \"$m\" research/prime_m6_hashed_btn_20261222/replay-holdout.tsv > research/prime_m6_hashed_btn_20261222/replay-holdout-audit.tsv; cmp research/prime_m6_hashed_btn_20261222/holdout-audit.tsv research/prime_m6_hashed_btn_20261222/replay-holdout-audit.tsv"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T17:08:04+00:00",
+      "wall_s": 0.37
+    }
+  ],
+  "commit": "79fb62f0b9ee6786d71a2e94ff29143a2ce33054",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T17:07:39+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1707Z-m6-hashed-holdout-replay",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "exact_replay_files",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2.0
+    }
+  ],
+  "problem": "prime-m6-hashed-btn-replay",
+  "raw": [
+    {
+      "bytes": 7675,
+      "path": "research/prime_m6_hashed_btn_20261222/replay-holdout.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0c/0caf9f11fafe2014c1d1dfb28adc4fa17290e2984b410d445f470d21fce7979a",
+      "sha256": "0caf9f11fafe2014c1d1dfb28adc4fa17290e2984b410d445f470d21fce7979a",
+      "uploaded": false
+    },
+    {
+      "bytes": 376,
+      "path": "research/prime_m6_hashed_btn_20261222/replay-holdout-audit.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fc/fc41dcb3e9b84bc10657eecb3748716326674fc5f7c47c109d05b45d5cc53c93",
+      "sha256": "fc41dcb3e9b84bc10657eecb3748716326674fc5f7c47c109d05b45d5cc53c93",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_hashed_btn_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_hashed_btn_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m6-hashed-holdout-replay",
+  "status": "measured",
+  "summary": "Frozen family-disjoint holdout candidate TSV and independent audit TSV reproduced byte for byte.",
+  "validation": null
+}

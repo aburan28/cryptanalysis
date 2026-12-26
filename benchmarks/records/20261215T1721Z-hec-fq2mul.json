@@ -1,0 +1,174 @@
+{
+  "branch": "claude/hec-fq2-mul-20261215",
+  "closed_utc": "2026-12-15T18:38:11+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "suite/docs/highgenus/evidence/hec-fq2mul-20261215/mul_ab.sh",
+        "/tmp/claude-0/s/195854407522/scratchpad/mulpilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-15T17:21:29+00:00",
+      "wall_s": 413.668
+    },
+    {
+      "argv": [
+        "bash",
+        "suite/docs/highgenus/evidence/hec-fq2mul-20261215/mul_ab.sh",
+        "/tmp/claude-0/s/195854407522/scratchpad/mulmeasured"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-15T17:28:56+00:00",
+      "wall_s": 3964.655
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd suite && cargo test --release --test mul_bench -- --ignored --nocapture"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-15T18:35:27+00:00",
+      "wall_s": 3.658
+    }
+  ],
+  "commit": "8cd8b688350ef6d8c044ea6504134560d4a7bfec",
+  "commit_dirty": true,
+  "created_utc": "2026-12-15T17:21:17+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39"
+  },
+  "id": "20261215T1721Z-hec-fq2mul",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_seconds_m1_over_m0_p101",
+      "note": "end-to-end seconds_total, --fast-fq-mul on/off, p=101 F_{p^2}; A/A band min 0.841",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.363
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_seconds_m1_over_m0_p163",
+      "note": "A/A band min 0.819",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.38
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_seconds_m1_over_m0_p197",
+      "note": "A/A band min 0.856",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.398
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_relations_seconds_m1_over_m0_p197",
+      "note": "the saving sits in the relation stage",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.346
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "walk_seconds_m1_over_m0_p163",
+      "note": "NULL cell: does not clear the A/A band (0.860); the walk's linear algebra dominates its wall",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.935
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "fq2_mul_product_ratio_on_over_off_p101",
+      "note": "registered component M: 126.40 -> 22.79 ns per Fp::mul over F_{p^2}, 8M products",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.18
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_seconds_total_m0_p197",
+      "note": "median baseline end-to-end seconds, p=197",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 108.17
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_seconds_total_m1_p197",
+      "note": "median lever end-to-end seconds, p=197",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 43.336
+    }
+  ],
+  "problem": "hec-g3-fp2-mul-ab",
+  "raw": [
+    {
+      "bytes": 33500,
+      "path": "suite/docs/highgenus/evidence/hec-fq2mul-20261215/fq2mul-runs.tar.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fe/febaecb97ad6bb1f96e4cd884e9fdbc332a634d043a131266bdc77760a429973",
+      "sha256": "febaecb97ad6bb1f96e4cd884e9fdbc332a634d043a131266bdc77760a429973",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "suite/docs/highgenus/evidence/hec-fq2mul-20261215/report.pdf",
+    "png": [],
+    "svg": [
+      "suite/docs/highgenus/evidence/hec-fq2mul-20261215/chart.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "hec-fq2mul",
+  "status": "measured",
+  "summary": "Specialised k=2 product over F_{p^2} (--fast-fq-mul) paired A/B, study hec-fq2mul-20261215. Identity gate E0' holds in every pair and every counted quantity is identical (total, S_8, S_32, relations_total ratios exactly 1.000) -- the lever changes only time. d2 (decomposition + +/- fold) end-to-end seconds 0.363/0.380/0.398 at p=101/163/197, 3/3 seeds lower, clearing the A/A band (0.819-0.856); the saving is in the relation stage (98.4 -> 34.1 s at p=197). walk@101 0.600 clears; walk@163 0.935 does NOT clear the band and is reported as not separated from timing noise (its linear algebra dominates). Component M: 122-126 -> 22.2-22.8 ns per product (0.178-0.182). Engineering, not algorithm: operation counts unchanged, so no exponent change. 78 runs, all exit 0, single host. [pcc:unverified]",
+  "validation": null
+}

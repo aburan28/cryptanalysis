@@ -1,0 +1,151 @@
+{
+  "branch": "claude/hec-fq2-extension-20261208",
+  "closed_utc": "2026-12-09T01:48:41+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "suite/docs/highgenus/evidence/hec-fq2-20261208/profile_ab.sh",
+        "/tmp/claude-0/s/195854407522/scratchpad/pilot"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-09T00:00:55+00:00",
+      "wall_s": 489.9
+    },
+    {
+      "argv": [
+        "bash",
+        "suite/docs/highgenus/evidence/hec-fq2-20261208/profile_ab.sh",
+        "/tmp/claude-0/s/195854407522/scratchpad/measured"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-09T00:51:10+00:00",
+      "wall_s": 3272.351
+    }
+  ],
+  "commit": "9f30d8f138fe7871552cbb62e392340d84cf1fd0",
+  "commit_dirty": true,
+  "created_utc": "2026-12-09T00:00:33+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpus_online": 4,
+    "hostname": "vm",
+    "isolation": "unstated",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39"
+  },
+  "id": "20261209T0000Z-hec-fq2-fastplaces",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_total_fb1_over_fb0_p101",
+      "note": "counted total (la mulmods + ic.mul), lever on/off, p=101 F_{p^2}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.953
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_total_fb1_over_fb0_p163",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.963
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_total_fb1_over_fb0_p197",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.967
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_seconds_fb1_over_fb0_p163",
+      "note": "end-to-end seconds_total, lever on/off, p=163",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.869
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_fb_mul_fb1_over_fb0_p101",
+      "note": "factor-base products; inversions go 5.6M->0",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.268
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_fb1_total_over_matched_rho_p197",
+      "note": "distance remaining to matched rho (rhop) at p=197, N=41-bit; fb0 is 2.527",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.444
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "d2_s8_fb1_over_fb0_p101",
+      "note": "S_8 (inv-weighted) lever on/off, p=101; factor-base inversions eliminated",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.746
+    }
+  ],
+  "problem": "hec-g3-fp2-fastplaces-ab",
+  "raw": [
+    {
+      "bytes": 25823,
+      "path": "suite/docs/highgenus/evidence/hec-fq2-20261208/fq2-runs.tar.gz",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/12/12a9c50d33bf998e0611c25ae600f118703e657355072d5908d2b06a9518275c",
+      "sha256": "12a9c50d33bf998e0611c25ae600f118703e657355072d5908d2b06a9518275c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "suite/docs/highgenus/evidence/hec-fq2-20261208/report.pdf",
+    "png": [],
+    "svg": [
+      "suite/docs/highgenus/evidence/hec-fq2-20261208/chart.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "hec-fq2-fastplaces",
+  "status": "measured",
+  "summary": "F_{p^2} fast degree-1 enumeration (--fast-places) paired A/B, study hec-fq2-20261208. E0 identical in all pairs; d2 (decomposition + \u00b1 fold) improves+robust at p=101/163/197: counted total 0.953/0.963/0.967, seconds_total 0.91/0.87/0.90, S_8 0.75/0.78/0.80, factor-base inversions 5.6-23M -> 0, products -> ~0.27x. Distance to matched rho (rhop) at p=197 (N=41b): 2.527 -> 2.444. Record created on a 2.30GHz host; committed measured data is the single-host (2.80GHz) rerun per PREREG Amendment 2 after a mid-stage container restart (see archived host.log). Binary sha256 e687ee3fa651db695776bb68972c2597f964cc83070fc4bc358a18ec83bf0e07. [pcc:unverified]",
+  "validation": null
+}

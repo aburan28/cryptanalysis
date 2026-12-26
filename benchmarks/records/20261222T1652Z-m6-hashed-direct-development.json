@@ -1,0 +1,110 @@
+{
+  "branch": "codex/prime-m6-hashed-btn-20261222",
+  "closed_utc": "2026-12-22T17:04:24+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "m=research/prime_m6_hashed_btn_20261222/SEED_MANIFEST_v2.txt; /usr/bin/time -l /tmp/m6-hashed-btn screen 2027 1086 64 2069 4057 \"$m\" > research/prime_m6_hashed_btn_20261222/dev-2027.tsv 2> research/prime_m6_hashed_btn_20261222/dev-2027.time; /usr/bin/time -l /tmp/m6-hashed-btn screen 8087 2899 29 7951 16183 \"$m\" > research/prime_m6_hashed_btn_20261222/dev-8087.tsv 2> research/prime_m6_hashed_btn_20261222/dev-8087.time; /usr/bin/time -l /tmp/m6-hashed-btn screen 32003 27725 27885 31907 64007 \"$m\" > research/prime_m6_hashed_btn_20261222/dev-32003.tsv 2> research/prime_m6_hashed_btn_20261222/dev-32003.time"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T16:52:34+00:00",
+      "wall_s": 0.13
+    }
+  ],
+  "commit": "0c5f0290d7de18768cb7bc034b8ba53f497c40b8",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T16:52:21+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1652Z-m6-hashed-direct-development",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "candidate_sources",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 192.0
+    }
+  ],
+  "problem": "prime-m6-hashed-btn-direct-screen",
+  "raw": [
+    {
+      "bytes": 6567,
+      "path": "research/prime_m6_hashed_btn_20261222/dev-2027.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8b/8be214101064421cffdb89b4420e3ca2832834a6728f5d9b6a038f2ff3e47e77",
+      "sha256": "8be214101064421cffdb89b4420e3ca2832834a6728f5d9b6a038f2ff3e47e77",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_hashed_btn_20261222/dev-2027.time",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b9/b9485b031e2c947a57dc4b601f827abe6d1f39437fd1ad1bd51c5972a30e25d9",
+      "sha256": "b9485b031e2c947a57dc4b601f827abe6d1f39437fd1ad1bd51c5972a30e25d9",
+      "uploaded": false
+    },
+    {
+      "bytes": 7347,
+      "path": "research/prime_m6_hashed_btn_20261222/dev-8087.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/13/13504913d93542894182dc599452d27aa1eef9fbf9d43821ffc7196e445b6e35",
+      "sha256": "13504913d93542894182dc599452d27aa1eef9fbf9d43821ffc7196e445b6e35",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_hashed_btn_20261222/dev-8087.time",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9e/9ee26c1d145be7a5992e76daf349fdcb09247971bb82e24a134a8831889746dd",
+      "sha256": "9ee26c1d145be7a5992e76daf349fdcb09247971bb82e24a134a8831889746dd",
+      "uploaded": false
+    },
+    {
+      "bytes": 7498,
+      "path": "research/prime_m6_hashed_btn_20261222/dev-32003.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/0d/0d0c109e8a537e56b94e8701e01bfffbb53435f243a7b478295389d9e510e3e9",
+      "sha256": "0d0c109e8a537e56b94e8701e01bfffbb53435f243a7b478295389d9e510e3e9",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_hashed_btn_20261222/dev-32003.time",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9e/9e3db1dc0507fda08461dd3e3ab933bddd5d01c6112ba2f0b485e86478500fb2",
+      "sha256": "9e3db1dc0507fda08461dd3e3ab933bddd5d01c6112ba2f0b485e86478500fb2",
+      "uploaded": false
+    },
+    {
+      "bytes": 1379,
+      "path": "research/prime_m6_hashed_btn_20261222/candidate-output-freeze.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/10/101773256993622c921f441d8ab8c34d71eaf1ac582041e8cd4df0ade4fff3c3",
+      "sha256": "101773256993622c921f441d8ab8c34d71eaf1ac582041e8cd4df0ade4fff3c3",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_hashed_btn_20261222/DEV_REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_hashed_btn_20261222/DEV_REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m6-hashed-direct-development",
+  "status": "measured",
+  "summary": "Frozen direct 3+3 component screen, 192 coordinate-only development sources across three ordinary prime-field curves; no target log from candidate.",
+  "validation": null
+}
