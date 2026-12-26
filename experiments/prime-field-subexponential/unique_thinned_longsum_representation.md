@@ -440,6 +440,42 @@ their full rank remains to be proved. The `ell>H`
 condition is not automatic for every Jacobian order.
 [pcc:unverified]
 
+The exact missing digit oracle has a short expression.
+In the group algebra over `F_p`, write `e_Q` for the
+group basis element of `Q`, and for each digit interval
+`I_i subset {1,...,H}` put
+
+`F_I=prod_(i=1)^B (sum_(a in I_i)e_(aQ_i))`.
+
+The coefficient `[e_(T-U)]F_I` is the representation
+count modulo `p` for the restricted digit box.
+If a target-coefficient evaluator handles arbitrary
+intervals and positive/empty calls in `p^o(1)`
+total work per call, including setup, one full-box
+query followed by at most `B*ceil(log_2 H)` binary
+interval queries locates a witness whenever the
+initial coefficient is nonzero. At each split, the
+parent coefficient is the sum of its two child
+coefficients, so one nonzero child exists; the final
+singleton is checked directly in `J`. A unique
+representation has coefficient one, ensuring that
+fresh shifted trials succeed with constant probability
+for every fixed target. The number of calls is
+`O(B*log H)=O_g(log p)`, and each output is verified.
+This is a conditional Las Vegas inversion reduction,
+not a coefficient evaluator or a shared-base relation
+rank proof. [pcc:unverified]
+
+Each factor is a geometric series in `e_(Q_i)`, but
+the tempting quotient
+`e_(Q_i)*(1-e_(H*Q_i))/(1-e_(Q_i))` is not a
+group-algebra evaluation algorithm: `1-e_(Q_i)`
+is a zero divisor because `Q_i` has finite order.
+Explicit coefficient arrays still have `N=p^(g+o(1))`
+positions. A useful compact evaluator must exploit
+curve coordinates while avoiding that full array.
+[pcc:unverified]
+
 Five bounded-digit inversion leads now have concrete
 acceptance tests:
 
