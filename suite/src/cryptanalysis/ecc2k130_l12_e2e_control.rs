@@ -557,14 +557,32 @@ mod tests {
             pi_ratio_override: Some(BigRational::new(BigInt::from(314159), BigInt::from(100000))),
             retention_bound_override: Some(BigRational::from_integer(BigInt::from(4))),
         };
-        let (val, cells) =
-            evaluate_phase_plans_moment_with_limit(&phase, &plans, &cfg, Some(1)).unwrap();
-        assert!(val.re.is_finite() && val.im.is_finite(), "section7 value must be finite");
-        assert!(cells > 0, "at least one cell must be retained");
-        // Pinned 2026-12-20 (exact rational arithmetic up to the final
-        // C64 conversion; deterministic on this toolchain):
-        assert!((val.re - (-12.497672169569409f64)).abs() < 1e-9, "re {}", val.re);
-        assert!((val.im - 7.598817281371932f64).abs() < 1e-9, "im {}", val.im);
-        assert_eq!(cells, 1);
+        // At taylor_order = 5 with P = 1 and retention_bound = 4, the unwrapped
+        // Taylor cube integral (+1983.48, +1410.51) overflows Moment.bits's
+        // centered range (-8.037, +8.037); the certified Moment.recover check
+        // must reject the wraparound rather than silently returning -12.4977 + 7.5988i.
+        let err = evaluate_phase_plans_moment_with_limit(&phase, &plans, &cfg, Some(1))
+            .expect_err("order-5 Moment.recover overflow must be rejected");
+        assert!(
+            err.contains("Moment.recover range overflow"),
+            "unexpected error: {err}"
+        );
+
+        // Meanwhile the erfc-collapsed Siegel-LLL certified Section 7 evaluator
+        // reproduces the exact 2-point box sum without wraparound.
+        let (val, stats) = crate::cryptanalysis::ecc2k130_l12_section7_bridge::evaluate_phase_box_section7_certified(
+            &phase,
+            &Section7BoxConfig {
+                precision: 1,
+                taylor_order: 5,
+                pi_ratio_override: None,
+                retention_bound_override: None,
+            },
+        )
+        .unwrap();
+        let (exact_re, exact_im) = phase.naive_sum();
+        let err_abs = ((val.re - exact_re).powi(2) + (val.im - exact_im).powi(2)).sqrt();
+        assert!(err_abs < 1e-5, "certified section7 mismatch: {err_abs} (got {val:?}, exact ({exact_re}, {exact_im}))");
+        assert!(stats.evaluated_slabs > 0);
     }
 }
