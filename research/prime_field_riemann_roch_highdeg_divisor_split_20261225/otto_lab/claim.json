@@ -1,0 +1,12 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "d83bc30861d62be8f9bae18976a8dfc357d7f0e1c4b8dacb7d8101bc8c1bbc0b",
+  "lean_file": "RiemannRochHighdegDivisorSplit.lean",
+  "lean_sha256": "4faceb8f1cb699edefd09ac149b2721f1a8692a674e28bd707e0b52155d47b37",
+  "lean_theorems": 111,
+  "panel1_abel_jacobi": "7220/7220",
+  "panel2_extra_rank": 0,
+  "panel3_verified_solves": 168,
+  "falsifier_triggered": false,
+  "transfers_to_prime_field_fp": false
+}
