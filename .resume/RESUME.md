@@ -1,25 +1,25 @@
-# Resume: cryptanalysis @ research/prime-m6-hypercube-20261221
+# Resume: bounded-height modular chord-slope six-sum screen
 
 ## Goal
-Test whether a Boolean subset-sum factor base supplies the explicit cold six-summand routine missing from workspace PR #354, with a justified exponent below one-half on ordinary prime-field ECDLP.
+Test whether rational-height chord slopes yield an explicit cold six-summand decomposition routine below r^(1/2) on general ordinary prime-field curves, toward the active r^(1/3+o(1)) single-target ECDLP objective.
 
 ## Lead / hypothesis
-Choose d unknown-log atomic points P_i and let F be their 2^d binary subset sums. Six F summands correspond exactly to coefficient vectors in {0,...,6}^d. Two-list meet-in-the-middle searches this box. The frozen gate rejects this explicit algorithm if setup plus failed probes divided by natural relation yield retains an Omega(sqrt(r)) term. Related dense-transform obstruction is already in workspace PR #354; this route tests non-indexed structure.
+Enumerate modular slopes a/b of bounded rational height, recover full-point factor-base chord pairs by quadratic root solving, then combine a selected pair and one base point with an explicit three-sum table. The frozen run finds the setup and relation-yield tradeoff negative for this matcher. Workspace PR #354 remains the objective baseline.
 
 ## Spec
-`research/prime_m6_hypercube_20261221/PROTOCOL.md` and `SEEDS.json`, frozen at commit a4cceb7da5 on draft PR #3235. Four public ordinary prime-order toy curves, 128 uniform source tests per rung, exact support enumeration. FactorDB p/r status P checked twice 2026-12-21 UTC. No end-to-end performance claim is made after this failed component gate.
+Frozen protocol research/prime_m6_slope_height_20261221/PROTOCOL.md and SEEDS.json at commit 2260f06f53, draft PR #3236. Four public ordinary prime-order toy curves, two height cutoffs each, 128 uniform sources per curve paired across arms. FactorDB p/r status P checked 2026-12-21 UTC. No end-to-end performance claim is made.
 
 ## State
-Conductor T-14059 was cancelled when its lease was released; T-14061 is claimed with the expanded scopes. The configured Conductor project is `conductor`, not cryptanalysis, so linking PR #3235 failed; no transcript was placed in metadata. Separate worktree `/Users/adamburan/.codex/worktrees/prime-m6-hypercube/cryptanalysis`, branch `research/prime-m6-hypercube-20261221`, draft PR #3235. Frozen run `20261221T2234Z-prime-m6-hypercube` and deterministic RSS repeat `20261221T2237Z-prime-m6-hypercube-rss` are closed; raw data in `research/prime_m6_hypercube_20261221/`, report and exact negative ledger there. Rust checks 3/3 pass including independent cyclic-support replay; report PDF two pages inspected. Exact support counts: 1479, 12797, 44055, 558261; peak process RSS 55,377,920 bytes. The explicit two-list mechanism has an Omega(sqrt(r)) cold lower bound. Full benchrec gate fails on historical records absent from sparse checkout, and even the main checkout has historical failures.
+Conductor cryptanalysis task T-647, epoch 2 claimed with scopes, check clear. Its configured repository is aburan28/cryptanalysis, so link-pr rejected the isogeny-labs PR URL. Worktree /Users/adamburan/.codex/worktrees/prime-m6-slope-height/cryptanalysis, branch research/prime-m6-slope-height-20261221, PR #3236. Frozen run 20261221T2257Z-prime-m6-slope-height is measured and closed; raw CSV and stderr, report, negative ledger, diagram and inspected two-page PDF are in research/prime_m6_slope_height_20261221. Rust -D warnings build and 3/3 tests pass; all eight runtime direct-pair and six-sum exact support replay assertions pass. Largest-rung H=32 and H=100 each select one pair and support 715/999377; setup rises 753949 to 6910598 Fp M/S/A. Exact matcher lower bound Omega(N^3+r/N^2), optimized exponent at least 3/5. Peak process RSS 3145728 bytes. New record is closed and progress regenerated. No cold log/rho claim.
 
 ## Next steps
-In the worktree: review `git diff --check`, `python3 tools/pcc/pcc.py lint-prose` and `python3 tools/prepush_research_gate.py --base upstream/main`; commit the report, ledger, raw files, visuals, receipts, progress and active line. Push PR #3235, update its body with measured result, mark ready and enable auto-merge. Follow PR activity at the repository cadence. The next research cycle should freeze a genuinely different mechanism whose probe covers superlinear combinations without explicit sqrt(S) full-point labels.
+In this worktree: run pcc prose lint, pre-push research gate, benchrec progress check and full gate; record any base-only historical gate failure. Recheck FactorDB before final report. Commit raw files, report, visuals, benchrec record/progress and active line. Push PR #3236, update its body with exact evidence, mark ready and enable auto-merge. Follow at scheduled repository cadence. The next research cycle must test a different algebraic elimination mechanism that avoids the explicit three-sum/probe floor.
 
 ## Runs in flight
 none
 
 ## Stop and success conditions
-The screen stops before full solver plumbing if the derived optimistic cost has an Omega(sqrt(r)) term. A positive component requires a justified exponent below 1/2 with full field-op accounting, then a separately frozen cold held-out ECDLP and matched rho trial before any performance claim. No toy-only exponent fit or security claim. Preserve all misses and failures. Peak memory is mandatory.
+This component failed the frozen sub-square-root gate; it is a scoped negative, not a general ECDLP impossibility. The global r^(1/3+o(1)) cold single-target objective remains open. Any future positive component needs independently verified natural arbitrary-target cold log recoveries alongside matched rho before an end-to-end performance claim.
 
 ## Open questions
-No F duplicates occurred. The checked Sage launcher is absent on this host; the Rust cyclic-label verifier supplied independent representation replay. S3 upload from this host lacks AWS credentials; small raw files are committed for CI upload. Full historical benchrec gate is red on missing historical objects, unrelated to this branch; new records are closed and self-contained. Cold held-out log/rho testing remains a future obligation only for a mechanism that clears the component exponent gate.
+Full historical benchrec gate is red on missing base artifacts in sparse worktrees; validate this run's closed receipt and raw files. Checked Sage launcher is absent on this host, but the Rust direct-pair and multiset support replay passed. S3 upload lacks AWS credentials; small raw files are committed for CI upload.
