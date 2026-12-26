@@ -38,10 +38,9 @@ use serde_json::{json, Value};
 
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
 use crate::cryptanalysis::{
-    ic_engine, lie_coleman_gauge, mw_basis_completion, prime_fp_m3_ir, prime_fp_trail_truth,
-    prime_m3_pencil_ratchet, prime_m4_ratchet, prime_qq_prym_relations, prime_relation_hilbert,
-    prime_split_graph, prime_split_graph_replay, quadratic_chabauty, torsion_miller_gauge, xedni,
-    xedni_lift, xedni_solver,
+    ic_engine, prime_fp_m3_ir, prime_fp_trail_truth, prime_m3_pencil_ratchet, prime_m4_ratchet,
+    prime_qq_prym_relations, prime_split_graph, prime_split_graph_replay, xedni, xedni_lift,
+    xedni_solver,
 };
 
 #[derive(Parser)]

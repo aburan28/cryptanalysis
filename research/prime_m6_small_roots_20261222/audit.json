@@ -1,0 +1,82 @@
+{
+  "candidate_sha256": "50653d670bc309b775cd0a6ee5535ac35a5ef5b120f4527545b420ba2e0234d2",
+  "exceptional_controls": {
+    "all_equal_triple": true,
+    "fid": 101,
+    "inverse_same_x": true,
+    "p": 101,
+    "projective_infinity": true,
+    "two_torsion": true
+  },
+  "rows": [
+    {
+      "Q": [
+        1582,
+        3462
+      ],
+      "natural_hits": 2,
+      "r": 4073,
+      "rho": {
+        "floyd_iterations": 14,
+        "fp_ops": 13641,
+        "inversions": 549,
+        "restarts": 0,
+        "scalar": 3950
+      },
+      "support_rows": 462,
+      "support_size": 452
+    },
+    {
+      "Q": [
+        16147,
+        13178
+      ],
+      "natural_hits": 3,
+      "r": 65831,
+      "rho": {
+        "floyd_iterations": 300,
+        "fp_ops": 62888,
+        "inversions": 1618,
+        "restarts": 0,
+        "scalar": 57175
+      },
+      "support_rows": 12376,
+      "support_size": 11510
+    },
+    {
+      "Q": [
+        36849,
+        81740
+      ],
+      "natural_hits": 2,
+      "r": 131009,
+      "rho": {
+        "floyd_iterations": 349,
+        "fp_ops": 75449,
+        "inversions": 1804,
+        "restarts": 0,
+        "scalar": 129059
+      },
+      "support_rows": 27132,
+      "support_size": 24483
+    },
+    {
+      "Q": [
+        333769,
+        308746
+      ],
+      "natural_hits": 1,
+      "r": 524497,
+      "rho": {
+        "floyd_iterations": 949,
+        "fp_ops": 167379,
+        "inversions": 3682,
+        "restarts": 0,
+        "scalar": 392829
+      },
+      "support_rows": 134596,
+      "support_size": 117202
+    }
+  ],
+  "schema": "prime-m6-small-roots-audit/1"
+}
