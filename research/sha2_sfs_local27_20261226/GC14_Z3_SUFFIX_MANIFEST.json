@@ -1,0 +1,19 @@
+{
+  "schema": "sha2-sfs-gc14-z3-suffix-manifest/v1",
+  "status": "source-and-solver-frozen-before-search",
+  "protocol_and_source_commit": "5987159f0e8c986a8ff92595e85e07632a571d8b",
+  "hashes_sha256": {
+    "solver_script": "78cb7e7fe892a2dfad8b4e361b67f85a9dba3fa7e8d57111769464da4f1618c7",
+    "independent_sha256_reference": "e7a5aa1e6d6c9e05ad6f62448121fda885597115448d7dd02acb03f205c0875d",
+    "positive_control_jsonl": "e5130931eb07b23a6808f1d9b2463a136032fccd17f81a54807e252de920b1f4",
+    "z3_lib": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3"
+  },
+  "python": "/workspace/sha2venv/bin/python (Python 3.12)",
+  "z3_solver_package": "4.15.4.0",
+  "z3_library": "4.15.4",
+  "random_seed": 1,
+  "z3_timeout_ms": 120000,
+  "external_wall_cap_seconds": 180,
+  "workers": 1,
+  "run_command": "timeout 180 /workspace/sha2venv/bin/python research/sha2_sfs_local27_20261226/solve_gc14_z3_suffix.py > research/sha2_sfs_local27_20261226/runs/gc14_z3_suffix/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_z3_suffix/stderr.log"
+}
