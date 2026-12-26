@@ -1,0 +1,204 @@
+schema: crypto.experiment/v1
+id: EXP-PBKT-001
+version: 1
+title: Prime-field E(F_p) Bourgain-Katz-Tao sum-product repulsion, additive energy, and BSG popular-difference core wall
+status: draft
+owner: antigravity-wave92a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - additive-combinatorics
+  - sum-product
+  - bourgain-katz-tao
+  - balog-szemeredi-gowers
+  - additive-energy
+  - lean4
+links:
+  protocol: research/prime_field_sum_product_bsg_additive_energy_20261225/PROTOCOL.md
+  results: research/prime_field_sum_product_bsg_additive_energy_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether coordinate-defined factor bases B subset E(F_p) (small-x, 13-smooth x,
+    QR-filtered x, low-Hamming-weight x) exhibit any excess elliptic-curve additive energy
+    E_E(B) >> E_rand, small Freiman doubling K_E(B) = |B +_E B|/|B|, or BSG popular-difference
+    core compared to exact Freiman/BKT controls and planted BSG controls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 20 prime-order curves (10b..16b) and M in {32, 64, 128}, do F_p^+ AP, F_p^* GP,
+        and planted EC AP satisfy exact 2M-1 doubling and exact (2M^3+M)/3 energy while the
+        dual field operation expands (BKT repulsion) and X(A_AP) shows 100% sum-product
+        dissociation from E(F_p) addition [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 24 prime-order curves (12b..18b), does a 50%-planted EC AP factor base (M=128)
+        exhibit > 5x additive energy excess and >= 32 popular differences enabling 24/24 live
+        BSG core extraction and sub-rho target recovery (OLS ops30 slope < 0.25) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order curves (12b..18b) across 4 coordinate-defined factor bases
+        and M in {64, 128, 256}, do all cold bases collapse to E_E(B)/E_rand ~ 1.00, linear
+        doubling K_E(B) = Theta(|B|), zero BSG popular differences >= |B|/4, and 0/28 cold
+        BSG solves vs 112/112 W=16 Pollard rho solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can finite Cauchy-Schwarz, the Energy-Doubling Theorem, exact AP doubling and energy,
+        the Random-Energy Quadratic Expansion Wall, popular-difference bounds, and generic
+        sqrt(N) + secp256k1 certification be proved in zero-dep core Lean 4 v4.34.1 with
+        >= 120 public theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        60/60 Panel 1 instances verify exact 2M-1 doubling and exact (2M^3+M)/3 energy on
+        F_p^+ AP, F_p^* GP, and EC AP, while dual operations expand and X(A_AP) shows
+        E_+(X)/E_rand ~ 1.00 and E_*(X)/E_rand ~ 1.00 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        24/24 planted BSG controls show E_E(B_planted)/E_rand >= 5.0, max r_{B-B}(D) >= 63,
+        100% dense core extraction, and 24/24 verified solves with OLS ops30 slope < 0.25
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        336/336 cold factor bases across 28 cold curves satisfy Cauchy-Schwarz >= 1.000000,
+        mean E_E(B)/E_rand in [0.95, 1.05], linear K_E(B), and 0/28 curves ever produce a
+        BSG popular difference >= |B|/4 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Live W=16 Pollard rho verifies 112/112 cold solves with OLS ops30 slope in [0.45, 0.56]
+        and O(1) RAM < 2 KiB, while cold small-x and 13-smooth-x BSG probes solve 0/28 cold
+        curves each [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/SumProductAdditiveCombBsgEcWall.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 120 public theorems, 0 sorry, and standard axioms [propext, Quot.sound]
+        only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-sum-product-bsg-additive-energy-20261225
+paths:
+  root: research/prime_field_sum_product_bsg_additive_energy_20261225
+  out: research/prime_field_sum_product_bsg_additive_energy_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep sum-product/BSG/EC additive-energy crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_sum_product_bsg_additive_energy_20261225/native/Cargo.toml
+    timeout_s: 30
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_sum_product_bsg_additive_energy_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_sum_product_bsg_additive_energy_20261225/native/target/release/prime_sum_product_bsg_ec
+      - --seeds
+      - research/prime_field_sum_product_bsg_additive_energy_20261225/SEEDS.json
+      - --out
+      - research/prime_field_sum_product_bsg_additive_energy_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_sum_product_bsg_additive_energy_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        60/60 Panel 1 instances verify exact 2M-1 doubling and exact (2M^3+M)/3 energy on
+        F_p^+ AP, F_p^* GP, and EC AP, dual operations expand sharply, and X(A_AP) shows
+        random F_p sum and product energies [pcc:unverified].
+      verdict: >-
+        Positive control A confirmed: BKT sum-product repulsion and 100% E(F_p)-vs-F_p
+        coordinate dissociation hold cleanly [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        24/24 planted BSG controls show E_E/E_rand >= 5.0, max r_{B-B}(D) >= 63, 24/24 core
+        recoveries, and 24/24 verified solves with OLS ops30 slope < 0.25 [pcc:unverified].
+      verdict: >-
+        Positive control B confirmed: BSG popular-difference core extraction genuinely solves
+        structured EC factor bases strictly faster than Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        336/336 cold factor bases across 28 cold curves satisfy Cauchy-Schwarz >= 1.000000,
+        mean E_E/E_rand in [0.95, 1.05], 0/28 cold BSG popular differences >= |B|/4, 0/28
+        cold BSG solves, and 112/112 verified W=16 Pollard rho solves [pcc:unverified].
+      verdict: >-
+        Cold prime-order E(F_p) additive-combinatorics wall confirmed: natural coordinate-defined
+        factor bases carry zero excess Freiman energy and cannot support BSG index calculus
+        [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds in < 15 s with >= 120 public theorems, 0 sorry, and standard
+        axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Cauchy-Schwarz Energy-Doubling, AP exact formulas, Random-Energy Quadratic Expansion
+        Wall, and generic sqrt(N) / secp256k1 bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 AP, GP, or EC AP instance fails exact 2M-1 doubling or (2M^3+M)/3 energy.
+    - Any Panel 2 planted solve or Panel 4 Pollard rho solve fails exact [k_rec]G == Q verification.
+    - Any Panel 3 factor base violates exact Cauchy-Schwarz |B+B|*E_E(B) >= |B|^4.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_sum_product_bsg_additive_energy_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_sum_product_bsg_additive_energy_20261225/REPORT.md
+    - research/prime_field_sum_product_bsg_additive_energy_20261225/REPORT.svg
+    - research/prime_field_sum_product_bsg_additive_energy_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-sum-product-bsg-additive-energy
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

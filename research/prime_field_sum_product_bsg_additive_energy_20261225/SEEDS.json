@@ -1,0 +1,42 @@
+{
+  "study_id": "PRIME-SUM-PRODUCT-BOURGAIN-KATZ-TAO-ADDITIVE-COMB-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T11:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259201,
+  "streams": {
+    "panel1_prime_curve_gen": 202612259211,
+    "panel2_planted_curve_gen": 202612259221,
+    "panel2_planted_base_gen": 202612259222,
+    "panel2_planted_target_q": 202612259223,
+    "panel3_cold_curve_gen": 202612259231,
+    "panel4_cold_rho_targets": 202612259241,
+    "panel4_cold_rho_walks": 202612259242
+  },
+  "panel1_prime_bits": [
+    10, 10, 10, 11, 11, 11, 12, 12, 12, 13,
+    13, 13, 14, 14, 14, 15, 15, 15, 16, 16
+  ],
+  "panel1_m_values": [32, 64, 128],
+  "panel2_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 14, 14, 14, 14, 15,
+    15, 15, 16, 16, 16, 16, 17, 17, 17, 18, 18, 18
+  ],
+  "panel2_params": {
+    "factor_base_size": 128,
+    "planted_ap_size": 64,
+    "bsg_popular_threshold": 32
+  },
+  "panel3_cold_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15,
+    15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18
+  ],
+  "panel3_m_values": [64, 128, 256],
+  "panel3_bases": ["small_x", "smooth_13", "qr_x", "low_hw"],
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "probe_factor_base_size": 128,
+    "probe_bsg_threshold": 32
+  }
+}
