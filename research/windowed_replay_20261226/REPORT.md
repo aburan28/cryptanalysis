@@ -79,5 +79,5 @@ failures. The archived `GCS-READBACK.json` receipt has SHA-256
 Exact per-cell producer/replay/total values are in `RESULTS.md` and the archived analysis. Bulk data
 remains outside Git. The scoped artifacts package is completed before publication.
 
-The result is a known repeated-base engineering improvement at toy sizes, not a novel sub-rho
+The result is a known repeated-base engineering reduction at toy sizes, not a novel sub-rho
 algorithm.
