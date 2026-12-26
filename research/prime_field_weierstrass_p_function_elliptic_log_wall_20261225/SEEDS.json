@@ -1,0 +1,77 @@
+{
+  "study_id": "PRIME-COMPLEX-ANALYTIC-WEIERSTRASS-P-FUNCTION-ELLIPTIC-LOG-WALL-20261225",
+  "experiment_id": "EXP-PWPF-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T14:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259902,
+  "streams": {
+    "panel1_real_curve_gen": 202612259911,
+    "panel1_real_add_pairs": 202612259912,
+    "panel1_real_dlog_targets": 202612259913,
+    "panel1_real_wrap_targets": 202612259914,
+    "panel2_anomalous_curve_gen": 202612259921,
+    "panel2_anomalous_targets": 202612259922,
+    "panel2_anomalous_rho_walks": 202612259923,
+    "panel3_cold_curve_gen": 202612259931,
+    "panel3a_rlift_targets": 202612259932,
+    "panel3a_rlift_hom_pairs": 202612259933,
+    "panel3b_padic_targets": 202612259934,
+    "panel3b_fiber_shifts": 202612259935,
+    "panel3b_formal_series_pairs": 202612259936,
+    "panel4_cold_rho_targets": 202612259941,
+    "panel4_cold_rho_walks": 202612259942
+  },
+  "panel1_real_bit_schedule": [
+    12, 12, 12, 12,
+    14, 14, 14, 14,
+    16, 16, 16, 16,
+    18, 18, 18, 18,
+    20, 20, 20,
+    22, 22, 22,
+    24, 24
+  ],
+  "panel2_anomalous_bit_schedule": [
+    12, 12,
+    13, 13,
+    14, 14,
+    15, 15,
+    16, 16,
+    17, 17,
+    18, 18,
+    20, 20
+  ],
+  "panel3_cold_bit_schedule": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel1_params": {
+    "curves": 24,
+    "homomorphism_pairs_per_curve": 100,
+    "dlog_targets_per_curve": 4,
+    "max_hom_err": 1e-10,
+    "max_agm_rf_iters": 12,
+    "rf_tol": 1e-13
+  },
+  "panel2_params": {
+    "anomalous_curves": 16,
+    "targets_per_curve": 4,
+    "rho_walk_width": 16
+  },
+  "panel3_params": {
+    "cold_curves": 28,
+    "targets_per_curve": 1000,
+    "formal_series_degree": 15,
+    "mi_bins": 8
+  },
+  "panel4_params": {
+    "cold_curves": 28,
+    "targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}
