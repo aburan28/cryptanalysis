@@ -20,6 +20,10 @@ By taking any fixed r>g+A, the high-multiplicity event max_T X_B(T)>=p has proba
 
 The same pointwise curve-character mixing sharpens the original first/second-moment supply theorem: for each prescribed fixed target T, not only a uniform target, a fresh random sampled/thinned base has exactly one m-subset with probability at least lambda_0-lambda_0^2-o(1), hence >=1/4-o(1) at lambda_0=1/2. For pair difference k, if overlap h=m-k>=2g+2, condition on the common sum to get (1+o)c_k/N; otherwise k>=2g+2 and the independent unique sums give (1+o)/N^2. This is still a supply result without an inverter. The high-moment bound itself also holds uniformly for each fixed target.
 
+Conditional Las Vegas reduction: if an F_p[J(F_p)] degree-m target coefficient evaluator worked on every sampled subbase in p^o total work, then for any fixed target T repeatedly sample bases; skip a zero coefficient, otherwise run modular deletion and verify. Every unique-witness base (probability >=1/4-o) succeeds, so expected base trials are O(1) and all emitted witnesses are verified, even if multiple-witness trials suffer modular cancellation. This does not solve the shared-base relation cycle or construct the coefficient evaluator.
+
+The earlier prime-order opaque generic-group lower bound rules out a p^o group-only implementation of this coefficient primitive on random unique bases: K+1 coefficient calls would recover the witness. Any viable implementation must use curve coordinates or structure beyond that model. The bound does not constrain coordinate-aware algorithms.
+
 The sparse-DP screen chooses the first prefix length s with binom(s,m)>=p. For random independent sampled curve points, collision bounds show the degree-m coefficient of that prefix product in F_p[J] has p^(1+o_p(1)) nonzero positions, since all but o_p(p) labels occur once. Thus explicit sparse dictionary multiplication has at least p^(1-o(1)) intermediate work over any coefficient field. This does not screen compact target-specific circuits.
 
 ## Spec

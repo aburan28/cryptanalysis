@@ -2563,6 +2563,36 @@ the witness count is divisible by the coefficient
 characteristic.
 [pcc:unverified]
 
+The fixed-target supply bound also gives a **conditional
+Las Vegas witness finder** without an empty certificate for
+each sampled base. Given any prescribed `T`, independently
+sample and thin bases under the `lambda_0=1/2` schedule.
+For each base, query the hypothetical `F_p[J(F_p)]`
+coefficient oracle on the full base. If it returns zero,
+resample. Otherwise run deletion with the same oracle and
+verify the final size-`m` subset sum; resample if verification
+fails. On the unique-witness event, of probability at least
+`1/4-o(1)` for **every fixed target**, the coefficient is
+one on the full base, every deletion answer is exact, and
+verification succeeds. Hence the number of independent
+base trials has bounded expectation and total expected work
+would be `p^o(1)` if each oracle call, setup, and failed
+trial had that cost. Verification makes emitted witnesses
+correct even when modular cancellation affects other trials.
+This is only a reduction to the missing oracle; changing
+bases between calls cannot by itself close the relation
+system for discrete logarithms. [pcc:unverified]
+
+The earlier prime-order **group-only** screen applies to
+this proposed evaluator. If a `p^o(1)` coefficient oracle
+could be implemented using only opaque group operations and
+equality, then on a unique-witness base its `K+1` answers
+would recover the witness. That contradicts the model's
+`p^(-1+o(1))` success upper bound for such work. A viable
+coefficient circuit must exploit curve coordinates or other
+structure outside that restricted model. This is not a lower
+bound on coordinate-aware arithmetic. [pcc:unverified]
+
 Choose `t=ceil(2^m*(K*log 2+log N+c*log p))`
 independent uniform masks on the full `K` indices. For any
 particular positive pair `(H,T)`, the chance that all masks
