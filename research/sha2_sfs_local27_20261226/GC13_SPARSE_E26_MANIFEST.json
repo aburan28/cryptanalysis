@@ -1,0 +1,22 @@
+{
+  "schema": "sha2-sfs-gc13-sparse-e26/v1",
+  "status": "source-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "6dac092f729a07799ce91df90b6111def8f30590",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "eab8a16543131849f778f0fe9ae0eebb26ff1d375dfb5ceb68953629514e9ff0",
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "binary": "a9730fc38f27830d515079aedcd7800d5f6a87bd161dcacec4bf426112b30e53"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "master_seed_u64_hex": "0x0000000000000001",
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "run_order": ["positive_9", "target_root", "target_13_sparse_e26_if_root_consistent"],
+  "max_decisions_per_search": 1000000,
+  "wall_seconds_per_search": 120,
+  "external_wall_cap_seconds": 300,
+  "workers": 1,
+  "decision_order": "StepOrder",
+  "run_command": "timeout 300 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc13_sparse_e26 > research/sha2_sfs_local27_20261226/runs/gc13_sparse_e26/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc13_sparse_e26/stderr.log"
+}
