@@ -1,0 +1,47 @@
+{
+  "study_id": "PRIME-LATTES-MAP-ARITHMETIC-DYNAMICS-ORBIT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T08:45:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258201,
+  "streams": {
+    "panel1_prime_curves": 202612258211,
+    "panel1_even_curves": 202612258212,
+    "panel1_random_deg4_maps": 202612258213,
+    "panel1_formula_verify": 202612258214,
+    "panel2_small_ord_curves": 202612258221,
+    "panel2_generic_curves": 202612258222,
+    "panel2_planted_targets": 202612258223,
+    "panel2_cold_targets": 202612258224,
+    "panel2_rho_walks": 202612258225,
+    "panel3_cold_curves": 202612258231,
+    "panel3_pure_lattes_starts": 202612258232,
+    "panel3_preimage_targets": 202612258233,
+    "panel3_rho_targets": 202612258234,
+    "panel3_rho_walks": 202612258235
+  },
+  "panel1_params": {
+    "bit_schedule": [10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14],
+    "formula_verify_points_per_curve": 1200,
+    "random_deg4_replicates_per_prime": 4,
+    "min_even_2val": 2
+  },
+  "panel2_params": {
+    "small_ord2_primes": [2731, 8191, 43691, 65537, 131071, 174763, 524287, 599479],
+    "showcase_small_ord2_primes": [15790321, 2147483647],
+    "generic_bit_schedule": [12, 13, 15, 16, 17, 18, 19, 20],
+    "planted_targets_per_curve": 16,
+    "showcase_planted_targets_per_curve": 4,
+    "cold_targets_per_curve": 2048,
+    "rho_walk_width": 16
+  },
+  "panel3_params": {
+    "bit_schedule": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18],
+    "pure_lattes_trials_per_curve": 32,
+    "preimage_targets_per_curve": 8,
+    "preimage_depth": 16,
+    "rho_targets_per_curve": 32,
+    "rho_walk_width": 16,
+    "lattes_doubling_branches": 4
+  }
+}
