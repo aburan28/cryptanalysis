@@ -1,0 +1,230 @@
+schema: crypto.experiment/v1
+id: EXP-PMSCF-001
+version: 1
+title: "Prime-Field E(F_p) Modular Parametrization (X_0(N) -> E), Manin Symbols, Lift Conductor Explosion & Planted Small-Conductor Mordell-Weil Barrier"
+status: draft
+owner: antigravity-wave57d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - modular-symbols
+  - manin-symbols
+  - eichler-shimura
+  - conductor-floor
+  - mordell-weil
+  - lean4
+links:
+  protocol: research/prime_field_modular_symbols_conductor_floor_20261225/PROTOCOL.md
+  results: research/prime_field_modular_symbols_conductor_floor_20261225/REPORT.md
+question:
+  summary: >-
+    Investigate whether characteristic-zero modular-curve structure — modular parametrization
+    phi_E : X_0(N_cond) -> E, Manin symbols M_2(Gamma_0(N_cond)), Hecke operators T_ell, and
+    small-height Mordell-Weil rational points — can bypass generic LLL height blowup to yield
+    sub-Pollard-rho relations or discrete-log recovery on prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact rational Manin-symbol reduction on P^1(Z/NZ) with Heilbronn-Merel Hecke
+        operators T_ell match dim S_2^+(Gamma_0(N)) = g(X_0(N)) on 9/9 levels N in
+        {11,14,15,17,19,20,21,32,37} and 100% of Frobenius traces a_ell(E) across 10 curves,
+        confirming linear Omega(N) Manin-symbol dimension scaling [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across an exhaustive naive-height box H(A,B) = max(4|A|^3, 27 B^2) <= 108,000,000
+        (> 100,000 distinct rational j-invariants) reduced mod 30 primes (8..17b), does exact
+        j-coverage scale as H^{5/6}/p (H_50 OLS slope ~ 6/5 = 1.20) and do minimum global lift
+        discriminant |Delta_min| and modular-symbol dimension psi(rad(|Delta|)) diverge as
+        Omega(p^{6/5}) strictly above Pollard rho O(p^{1/2}) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Even given a FREE tiny-conductor global lift (37a1, 43a1, 53a1, 61a1 rank-1 and 389a1
+        rank-2) and its exact Mordell-Weil generators reduced mod 35 prime-order curves (14..22b),
+        does exact quadratic canonical height blowup (> 100 decimal digits) force cold target
+        lift-search & 2D Gauss/LLL rational reconstruction to generic O(B^{r/2}/p) hit rate
+        with zero speedup over matched W=16 Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does zero-dependency core Lean 4 v4.34.1 prove >= 55 constructive theorems (0 sorry,
+        standard axioms only) formalizing SL_2(Z) Manin relations, |P^1(Z/pZ)| = p+1, the
+        pigeonhole Omega(p^{6/5}) conductor floor, Omega(p^{7/10}) super-rho gap, quadratic
+        Mordell-Weil height-ball bounds forcing B = Omega(N^2), and the free-lift DLP barrier
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 reproduces dim S_2^+(Gamma_0(N)) = g(X_0(N)) on 9/9 levels, 100% exact
+        Eichler-Shimura a_ell match across all 10 curves and 11 primes (ell nmid N), and exact
+        |P^1(Z/NZ)| = psi(N) >= N+1 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 enumerates > 500,000 distinct rational j-invariants in H <= 108,000,000; OLS
+        slope of log H_50(p) vs log p lies in [1.12, 1.28] (matching 6/5 = 1.20); and both
+        |Delta_min| and psi(rad_min) grow super-linearly, diverging above sqrt(p) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Control 3A achieves 100% E(Q) -> E(F_p) homomorphism preservation across 35 prime-order
+        reductions with quadratic height growth (> 100 decimal digits); Target 3B recovers
+        120/120 planted controls, achieves 0 sub-rho cold solves (z < 3.0), and W=16 Pollard
+        rho verifies 120/120 cold targets (0 A/A drift) dominating lift search [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/ModularSymbolsConductorFloor.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 55 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-modular-symbols-conductor-floor-20261225
+paths:
+  root: research/prime_field_modular_symbols_conductor_floor_20261225
+  out: research/prime_field_modular_symbols_conductor_floor_20261225/results
+steps:
+  - id: rust-tests
+    title: Build zero-dependency Rust crate, run clippy and release tests
+    scope: once
+    runs_on: host
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_modular_symbols_conductor_floor_20261225/native/Cargo.toml
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: Kernel-check zero-dependency Lean 4 v4.34.1 formalization (>= 55 theorems, 0 sorry)
+    scope: once
+    runs_on: host
+    cwd: research/prime_field_modular_symbols_conductor_floor_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-modular-symbols-conductor-floor
+    title: Execute Panels 1, 2, and 3 and emit exact structured JSON measurements
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/prime_field_modular_symbols_conductor_floor_20261225/native/Cargo.toml
+      - --
+      - --seeds
+      - research/prime_field_modular_symbols_conductor_floor_20261225/SEEDS.json
+      - --out
+      - research/prime_field_modular_symbols_conductor_floor_20261225/results/measurements.json
+    timeout_s: 45
+    outputs:
+      - research/prime_field_modular_symbols_conductor_floor_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: Structured measurements JSON exists on disk after sweep
+    checks:
+      - kind: file_exists
+        path: research/prime_field_modular_symbols_conductor_floor_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0125
+metrics:
+  - id: panel1-eichler-shimura-match-rate
+    kind: derived
+    unit: ratio
+    description: Fraction of exact Eichler-Shimura (curve, ell) Hecke eigenvalue matches (required 1.0).
+    source:
+      file: research/prime_field_modular_symbols_conductor_floor_20261225/results/measurements.json
+      path: panel1_eichler_shimura_match_rate
+    primary: true
+  - id: panel2-h50-log-slope
+    kind: derived
+    unit: ratio
+    description: OLS log-log slope of H_50(p) vs p across 30 primes 8..17b (theory 6/5 = 1.20).
+    source:
+      file: research/prime_field_modular_symbols_conductor_floor_20261225/results/measurements.json
+      path: panel2_h50_log_slope
+    primary: true
+  - id: panel2-max-psi-over-sqrtp
+    kind: derived
+    unit: ratio
+    description: Ratio of mean minimum-radical Manin-symbol dimension psi(rad_min) to sqrt(p) at 17b.
+    source:
+      file: research/prime_field_modular_symbols_conductor_floor_20261225/results/measurements.json
+      path: panel2_17b_psi_over_sqrtp
+    primary: true
+  - id: panel3-planted-recovery-rate
+    kind: derived
+    unit: ratio
+    description: Fraction of 120 planted small-scalar rational points recovered by lift search & 2D Gauss/LLL (required 1.0).
+    source:
+      file: research/prime_field_modular_symbols_conductor_floor_20261225/results/measurements.json
+      path: panel3_planted_recovery_rate
+    primary: true
+  - id: panel3-rho-20b-s
+    kind: derived
+    unit: S
+    description: Measured W=16 cycle-free Pollard rho S_rho at 20b (120/120 verified overall, 0 A/A drift).
+    source:
+      file: research/prime_field_modular_symbols_conductor_floor_20261225/results/measurements.json
+      path: panel3_rho_20b_s
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-PMSCF
+      about: [Q2, Q3]
+      when: "Panel 2 H_50 slope < 1.05 or psi(rad_min)/sqrt(p) fails to grow, OR Panel 3 cold lift hit rate exceeds generic Mordell-Weil ball bound (z >= 3.0) or beats W=16 Pollard rho on b >= 16"
+      verdict: "falsifier-triggered"
+    - id: CLOSED-OBSTRUCTED-PMSCF
+      about: [Q1, Q2, Q3, Q4]
+      when: "Panel 1 9/9 genera and 100% Eichler-Shimura match, Panel 2 H_50 slope in [1.12, 1.28] and psi(rad_min) >> sqrt(p), Panel 3 100% homomorphism & planted recovery, 0 sub-rho cold solves, 120/120 verified Pollard rho with 0 A/A drift, runtime < 45 s, and Lean 4 proves >= 55 theorems with 0 sorry"
+      verdict: "closed_obstructed"
+  invalidation:
+    - "Any Panel 1 genus or Eichler-Shimura eigenvalue mismatch."
+    - "Any Panel 3 Control 3A homomorphism discrepancy or Target 3B planted recovery failure."
+    - "Any unverified Pollard rho solve or non-zero A/A drift."
+    - "Any sorry, non-standard axiom, or build failure in Lean 4."
+  censoring:
+    - "Full Panels 1+2+3 runtime must remain strictly < 45 s."
+reporting:
+  results_file: research/prime_field_modular_symbols_conductor_floor_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_modular_symbols_conductor_floor_20261225/results/measurements.json
+    - research/prime_field_modular_symbols_conductor_floor_20261225/REPORT.md
+    - research/prime_field_modular_symbols_conductor_floor_20261225/REPORT.svg
+    - research/prime_field_modular_symbols_conductor_floor_20261225/REPORT.pdf
+    - research/prime_field_modular_symbols_conductor_floor_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]
