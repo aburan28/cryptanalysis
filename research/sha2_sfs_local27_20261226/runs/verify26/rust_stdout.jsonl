@@ -1,0 +1,1 @@
+{"all_pass":true,"checks":[[13,true,true],[26,true,true],[27,false,false]],"schedule_diff_26":true,"schedule_equal_13_25":true,"schema":"sha256-sfs-26-crate-verification/v1","shared_chaining":true,"support":[3,11,12]}
