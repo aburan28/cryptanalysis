@@ -1,0 +1,6 @@
+name = "quadraticSievePeriodicityVsEc"
+version = "0.1.0"
+defaultTargets = ["QuadraticSievePeriodicityVsEc"]
+
+[[lean_lib]]
+name = "QuadraticSievePeriodicityVsEc"
