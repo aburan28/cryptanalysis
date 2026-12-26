@@ -122,6 +122,7 @@ num-integer = "0.1"
 num-rational = "0.4"
 # Also the source of OS randomness (`rand::rngs::OsRng`).
 rand = { version = "0.8", features = ["small_rng"] }
+# Stable seeded streams for deterministic toy evaluator replay.
 rand_chacha = "0.3"
 # Constant-time equality for MAC/tag verification.
 subtle = "2.5"
