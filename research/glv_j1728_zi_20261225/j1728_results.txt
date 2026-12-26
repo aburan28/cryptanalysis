@@ -1,0 +1,28 @@
+== PART 1: pi-annihilation on j=1728: (u + v*psi)(P) = O ==
+  n=18 p=170773 r=85009
+    pi=272+84904*i  N=r ok; lam^2=-1 mod r; psi(P)=lam*P: True; psi^2=-1: True; (u+v*psi)(P)=O: True
+  n=22 p=3950893 r=395273
+    pi=452+437*i  N=r ok; lam^2=-1 mod r; psi(P)=lam*P: True; psi^2=-1: True; (u+v*psi)(P)=O: True
+  n=26 p=51417853 r=5143133
+    pi=2267+62*i  N=r ok; lam^2=-1 mod r; psi(P)=lam*P: True; psi^2=-1: True; (u+v*psi)(P)=O: True
+
+== PART 2: exhaustive scan, non-unit alpha in Z[i], small ord mod r ==
+  m= 1: N(alpha)<=786452 -> non-unit order in (_sage_const_4 ,_sage_const_24 ]: (851, -19, 724562, 16)
+  m= 2: N(alpha)<=889 -> non-unit order in (_sage_const_4 ,_sage_const_24 ]: (-16, -11, 377, 13)
+  m= 3: N(alpha)<=95 -> non-unit order in (_sage_const_4 ,_sage_const_24 ]: None
+  m= 4: N(alpha)<=32 -> non-unit order in (_sage_const_4 ,_sage_const_24 ]: None
+  m= 6: N(alpha)<=12 -> non-unit order in (_sage_const_4 ,_sage_const_24 ]: None
+  m= 8: N(alpha)<=8 -> non-unit order in (_sage_const_4 ,_sage_const_24 ]: None
+  m=12: N(alpha)<=6 -> non-unit order in (_sage_const_4 ,_sage_const_24 ]: None
+  m=24: N(alpha)<=4 -> non-unit order in (_sage_const_4 ,_sage_const_24 ]: None
+  note: any found alpha is NOT a coordinate automorphism;
+  canon costs ord(alpha) muls/step, erasing the sqrt gain.
+
+== PART 3: inert primes r=3 mod 4 divide #E(j=1728) to even order ==
+  300 curves; primes r=3 mod 4 | #E: 51; odd multiplicity: 0
+  => large subgroups of j=1728 (p=1 mod 4) are automatically r=1 mod 4
+
+== PART 4: vanilla vs 4-orbit rho, same natural target ==
+   n   vanilla    orbit4  ratio  theory4
+  18       594       324   1.83      100   (orbit4/theory=3.25)
+  22      1842      1116   1.65      517   (orbit4/theory=2.16)
