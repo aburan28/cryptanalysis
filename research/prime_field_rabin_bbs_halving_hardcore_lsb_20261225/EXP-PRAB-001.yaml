@@ -1,0 +1,195 @@
+schema: crypto.experiment/v1
+id: EXP-PRAB-001
+version: 1
+title: Prime-field E(F_p) Rabin/BBS point halving, N-free quartic halving, and hardcore-bit LSB(k)-oracle reduction wall
+status: draft
+owner: antigravity-wave97d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - rabin-factoring
+  - blum-blum-shub
+  - point-halving
+  - hardcore-bit
+  - lean4
+links:
+  protocol: research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/PROTOCOL.md
+  results: research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/REPORT.md
+question:
+  summary: >-
+    Contrast unknown-order RSA/Blum square-root halving (Rabin factoring and BBS
+    trapdoor reversal) against prime-order E(F_p) point halving, N-free quartic
+    algebraic halving, and exact + noisy 80% LSB(k)-oracle to full ECDLP reductions
+    versus the cold prime-order E(F_p) hardcore-bit wall, certified with >= 120
+    zero-dep Core Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does a blind square-root oracle mod M factor 24/24 Blum moduli (24b..56b)
+        in O(1) queries (mean ~2.0, OLS ~ 0.00), and does the (p,q) trapdoor
+        reverse 240/240 BBS squaring steps exactly [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 24 prime-order E(F_p) curves (12b..22b), does N-free quartic algebraic
+        halving phi_2(x) - x(Q)*psi_2(x)^2 = 0 yield a unique F_p-rational root
+        matching [(N+1)/2]Q (contrasting 4 roots on full-2-torsion curves), and
+        do exact and noisy 80% LSB(k) oracles recover 96/96 keys in O(log^2 N)
+        via halving and randomized even shifts [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b, 28,000 targets), do
+        coordinate predictors (x mod 2, y mod 2, Legendre (x/p), half-point x mod 2)
+        or the quartic halving cubic-cofactor discriminant leak LSB(k) above 50%
+        chance or enable cold plug-in halving recovery [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Rabin factoring soundness, odd-order halving bijection, constructive
+        inductive LSB(k)-oracle halving recovery, randomized even-shift parity
+        preservation, quartic unique-root rigidity, and the secp256k1 2^256 wall
+        be proved in zero-dep Core Lean 4 v4.34.1 with >= 120 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        24/24 Blum moduli (24b..56b) factor in mean ~2.0 oracle queries (OLS in
+        [-0.08, 0.08] << 0.50) and 240/240 BBS backwards steps verify identically [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        24,000/24,000 scalar halvings and 2,400/2,400 N-free quartic halvings match
+        exactly with unique deg == 1 (vs deg == 4 on 400/400 full-2-torsion points);
+        exact and 80%-noisy majority-vote LSB(k) oracles recover 96/96 keys with
+        halving OLS <= 0.12 << 0.50, beating matched W=16 Pollard rho by > 100x at 22b [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 28,000/28,000 cold points show exact 8-step halving-orbit reversibility
+        and unique deg == 1 quartic roots; all 5 cold predictors sit at chance
+        (AUC in [0.49, 0.51], MI_bc <= 0.002 bits, 0/28 leaking curves), and cold
+        plug-in halving recovers 0/28 curves (0/112 targets) while W=16 Pollard rho
+        solves 112/112 targets at OLS ~ 0.50 [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Zero-dep Core Lean 4 formalization compiles cleanly under v4.34.1 in < 15 s
+        with >= 120 public constructive theorems, 0 sorry, and [propext, Quot.sound]
+        axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-rabin-bbs-halving-hardcore-lsb-20261225
+paths:
+  root: research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225
+  out: research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/native/Cargo.toml
+    timeout_s: 30
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/lean
+    timeout_s: 60
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/native/target/release/prime_rabin_bbs_halving
+      - --seeds
+      - research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/SEEDS.json
+      - --out
+      - research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 factors 24/24 Blum moduli in mean ~2 queries and reverses 240/240
+        BBS steps; Panel 2 verifies 24,000/24,000 exact halvings, 2,400/2,400 unique
+        N-free quartic roots (vs 400/400 deg-4 full-2-torsion), and 96/96 exact +
+        96/96 noisy-80% LSB(k)-oracle recoveries beating W=16 Pollard rho by > 100x at 22b [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exponent halving breaks unknown-order RSA/Blum
+        moduli in O(1) queries, while prime-order E(F_p) halving is trivial and reduces
+        full ECDLP to exact or 80%-noisy LSB(k) in O(log^2 N) [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        All 28,000 cold points show exact 8-step orbit bijection and unique deg-1
+        quartic roots, all 5 cold predictors sit at chance (0/28 curves leaking,
+        AUC ~ 0.50, MI_bc ~ 0.000 bits), cold plug-in halving solves 0/28 curves,
+        and W=16 Pollard rho verifies 112/112 targets at OLS ~ 0.50 [pcc:unverified].
+      verdict: >-
+        Negative cold-wall result: trivial prime-order E(F_p) point halving and N-free
+        quartic halving expose zero LSB(k) hardcore-bit leakage on cold curves, leaving
+        generic O(sqrt(N)) Pollard rho intact [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Zero-dep Core Lean 4 builds cleanly in < 15 s with >= 120 public constructive
+        theorems, 0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      verdict: >-
+        Formal Rabin factoring, odd-order halving bijection, constructive LSB(k)-oracle
+        recovery, and secp256k1 2^256 wall certified [pcc:unverified].
+  invalidation:
+    - Any Rabin factor failing 1 < g < M or g * (M / g) != M, or any BBS reversal mismatch.
+    - Any exact or N-free quartic halving failing [2]H == Q or deg != 1 on prime-order curves.
+    - Any reported ECDLP recovery failing [k_rec]G == Q verification.
+    - Any Lean 4 sorry/axiom/native_decide or Rust clippy warning.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/REPORT.md
+    - research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/REPORT.svg
+    - research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-rabin-bbs-halving-hardcore-lsb
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
