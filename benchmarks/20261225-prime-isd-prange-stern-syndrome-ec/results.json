@@ -1,0 +1,99 @@
+{
+  "study_id": "PRIME-ISD-PRANGE-STERN-SYNDROME-EC-WALL-20261225",
+  "master_seed": 202612259401,
+  "wall_s": 0.197126,
+  "panel1_summary": {
+    "total_codes": 24,
+    "total_instances": 48,
+    "total_prange_verified": 48,
+    "total_stern_verified": 48
+  },
+  "panel1_cells": [
+    {"n": 24, "k": 12, "w": 4, "instances": 6, "prange_verified": 6, "stern_verified": 6, "exhaustive_space": 10626, "prange_mean_iters": 9.6667, "prange_mean_ops": 605.8333, "prange_mean_wall_us": 9.1207, "stern_mean_iters": 3.6667, "stern_mean_ops": 415.3333, "stern_mean_wall_us": 5.9387, "speedup_prange_vs_exhaustive": 17.5395, "speedup_stern_vs_exhaustive": 25.5843, "speedup_stern_vs_prange_ops": 1.4587, "speedup_stern_vs_prange_iters": 2.6364},
+    {"n": 24, "k": 12, "w": 6, "instances": 6, "prange_verified": 6, "stern_verified": 6, "exhaustive_space": 134596, "prange_mean_iters": 4.3333, "prange_mean_ops": 278.3333, "prange_mean_wall_us": 3.8525, "stern_mean_iters": 1.0000, "stern_mean_ops": 75.3333, "stern_mean_wall_us": 1.3270, "speedup_prange_vs_exhaustive": 483.5784, "speedup_stern_vs_exhaustive": 1786.6726, "speedup_stern_vs_prange_ops": 3.6947, "speedup_stern_vs_prange_iters": 4.3333},
+    {"n": 30, "k": 15, "w": 4, "instances": 6, "prange_verified": 6, "stern_verified": 6, "exhaustive_space": 27405, "prange_mean_iters": 6.3333, "prange_mean_ops": 627.8333, "prange_mean_wall_us": 8.3362, "stern_mean_iters": 4.8333, "stern_mean_ops": 861.8333, "stern_mean_wall_us": 10.5538, "speedup_prange_vs_exhaustive": 43.6501, "speedup_stern_vs_exhaustive": 31.7985, "speedup_stern_vs_prange_ops": 0.7285, "speedup_stern_vs_prange_iters": 1.3103},
+    {"n": 30, "k": 15, "w": 6, "instances": 6, "prange_verified": 6, "stern_verified": 6, "exhaustive_space": 593775, "prange_mean_iters": 5.5000, "prange_mean_ops": 553.0000, "prange_mean_wall_us": 6.9087, "stern_mean_iters": 1.0000, "stern_mean_ops": 158.0000, "stern_mean_wall_us": 2.0617, "speedup_prange_vs_exhaustive": 1073.7342, "speedup_stern_vs_exhaustive": 3758.0696, "speedup_stern_vs_prange_ops": 3.5000, "speedup_stern_vs_prange_iters": 5.5000},
+    {"n": 36, "k": 18, "w": 4, "instances": 6, "prange_verified": 6, "stern_verified": 6, "exhaustive_space": 58905, "prange_mean_iters": 20.0000, "prange_mean_ops": 2921.8333, "prange_mean_wall_us": 36.0263, "stern_mean_iters": 9.6667, "stern_mean_ops": 2384.8333, "stern_mean_wall_us": 25.0110, "speedup_prange_vs_exhaustive": 20.1603, "speedup_stern_vs_exhaustive": 24.6998, "speedup_stern_vs_prange_ops": 1.2252, "speedup_stern_vs_prange_iters": 2.0690},
+    {"n": 36, "k": 18, "w": 6, "instances": 6, "prange_verified": 6, "stern_verified": 6, "exhaustive_space": 1947792, "prange_mean_iters": 12.6667, "prange_mean_ops": 1839.6667, "prange_mean_wall_us": 22.8277, "stern_mean_iters": 1.0000, "stern_mean_ops": 199.0000, "stern_mean_wall_us": 3.2115, "speedup_prange_vs_exhaustive": 1058.7744, "speedup_stern_vs_exhaustive": 9787.8995, "speedup_stern_vs_prange_ops": 9.2446, "speedup_stern_vs_prange_iters": 12.6667},
+    {"n": 42, "k": 21, "w": 4, "instances": 6, "prange_verified": 6, "stern_verified": 6, "exhaustive_space": 111930, "prange_mean_iters": 13.5000, "prange_mean_ops": 2702.0000, "prange_mean_wall_us": 30.7365, "stern_mean_iters": 9.8333, "stern_mean_ops": 3303.3333, "stern_mean_wall_us": 34.4788, "speedup_prange_vs_exhaustive": 41.4249, "speedup_stern_vs_exhaustive": 33.8840, "speedup_stern_vs_prange_ops": 0.8180, "speedup_stern_vs_prange_iters": 1.3729},
+    {"n": 42, "k": 21, "w": 6, "instances": 6, "prange_verified": 6, "stern_verified": 6, "exhaustive_space": 5245786, "prange_mean_iters": 62.3333, "prange_mean_ops": 12589.6667, "prange_mean_wall_us": 139.7313, "stern_mean_iters": 2.3333, "stern_mean_ops": 700.8333, "stern_mean_wall_us": 9.0837, "speedup_prange_vs_exhaustive": 416.6739, "speedup_stern_vs_exhaustive": 7485.0692, "speedup_stern_vs_prange_ops": 17.9639, "speedup_stern_vs_prange_iters": 26.7143}
+  ],
+  "panel2_summary": {
+    "total_curves": 24,
+    "total_targets": 96,
+    "total_stern_verified": 96,
+    "total_rho_verified": 96,
+    "stern_ols": {"slope": 0.152859, "intercept": 4.868059, "ci95_low": 0.078984, "ci95_high": 0.226735, "r2": 0.653441, "ops30": 701.27, "n": 13},
+    "rho_ols": {"slope": 0.490539, "intercept": 1.079486, "ci95_low": 0.423802, "ci95_high": 0.557276, "r2": 0.959667, "ops30": 56880.97, "n": 13},
+    "speedup_at_26b_ops": 37.5584,
+    "speedup_ops30": 81.1109
+  },
+  "panel2_by_bit": [
+    {"bits": 14, "curves": 2, "targets": 8, "mean_log2_n": 13.703378, "stern_verified": 8, "rho_verified": 8, "stern_mean_ops": 144.7500, "stern_mean_partitions": 3.0000, "stern_mean_ram": 49.0000, "stern_mean_wall_us": 12.1749, "rho_mean_ops": 199.5000, "rho_mean_wall_us": 57.7884, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 1.3782, "speedup_rho_over_stern_wall": 4.7465},
+    {"bits": 15, "curves": 2, "targets": 8, "mean_log2_n": 14.506038, "stern_verified": 8, "rho_verified": 8, "stern_mean_ops": 164.5000, "stern_mean_partitions": 3.1250, "stern_mean_ram": 51.0000, "stern_mean_wall_us": 14.1275, "rho_mean_ops": 320.6250, "rho_mean_wall_us": 71.8714, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 1.9491, "speedup_rho_over_stern_wall": 5.0873},
+    {"bits": 16, "curves": 2, "targets": 8, "mean_log2_n": 15.795866, "stern_verified": 8, "rho_verified": 8, "stern_mean_ops": 225.2500, "stern_mean_partitions": 3.7500, "stern_mean_ram": 60.0000, "stern_mean_wall_us": 20.4209, "rho_mean_ops": 557.7500, "rho_mean_wall_us": 100.3341, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 2.4761, "speedup_rho_over_stern_wall": 4.9133},
+    {"bits": 17, "curves": 2, "targets": 8, "mean_log2_n": 16.401794, "stern_verified": 8, "rho_verified": 8, "stern_mean_ops": 108.5000, "stern_mean_partitions": 1.3750, "stern_mean_ram": 62.0000, "stern_mean_wall_us": 10.6898, "rho_mean_ops": 626.1250, "rho_mean_wall_us": 110.5084, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 5.7707, "speedup_rho_over_stern_wall": 10.3378},
+    {"bits": 18, "curves": 2, "targets": 8, "mean_log2_n": 17.551931, "stern_verified": 8, "rho_verified": 8, "stern_mean_ops": 169.1250, "stern_mean_partitions": 2.1250, "stern_mean_ram": 72.0000, "stern_mean_wall_us": 16.3609, "rho_mean_ops": 513.7500, "rho_mean_wall_us": 110.5982, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 3.0377, "speedup_rho_over_stern_wall": 6.7599},
+    {"bits": 19, "curves": 2, "targets": 8, "mean_log2_n": 18.740226, "stern_verified": 8, "rho_verified": 8, "stern_mean_ops": 172.7500, "stern_mean_partitions": 1.8750, "stern_mean_ram": 74.0000, "stern_mean_wall_us": 17.1836, "rho_mean_ops": 1035.8750, "rho_mean_wall_us": 167.5884, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 5.9964, "speedup_rho_over_stern_wall": 9.7528},
+    {"bits": 20, "curves": 2, "targets": 8, "mean_log2_n": 19.438023, "stern_verified": 8, "rho_verified": 8, "stern_mean_ops": 165.5000, "stern_mean_partitions": 1.6250, "stern_mean_ram": 85.0000, "stern_mean_wall_us": 16.8769, "rho_mean_ops": 1495.8750, "rho_mean_wall_us": 214.0011, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 9.0385, "speedup_rho_over_stern_wall": 12.6801},
+    {"bits": 21, "curves": 2, "targets": 8, "mean_log2_n": 20.482172, "stern_verified": 8, "rho_verified": 8, "stern_mean_ops": 250.3750, "stern_mean_partitions": 2.2500, "stern_mean_ram": 87.0000, "stern_mean_wall_us": 25.7890, "rho_mean_ops": 2576.0000, "rho_mean_wall_us": 326.9816, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 10.2886, "speedup_rho_over_stern_wall": 12.6791},
+    {"bits": 22, "curves": 2, "targets": 8, "mean_log2_n": 21.275646, "stern_verified": 8, "rho_verified": 8, "stern_mean_ops": 220.5000, "stern_mean_partitions": 1.7500, "stern_mean_ram": 99.0000, "stern_mean_wall_us": 24.5397, "rho_mean_ops": 4469.8750, "rho_mean_wall_us": 519.2498, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 20.2715, "speedup_rho_over_stern_wall": 21.1595},
+    {"bits": 23, "curves": 1, "targets": 4, "mean_log2_n": 22.311304, "stern_verified": 4, "rho_verified": 4, "stern_mean_ops": 579.0000, "stern_mean_partitions": 4.7500, "stern_mean_ram": 101.0000, "stern_mean_wall_us": 62.5095, "rho_mean_ops": 4770.7500, "rho_mean_wall_us": 584.2503, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 8.2396, "speedup_rho_over_stern_wall": 9.3466},
+    {"bits": 24, "curves": 2, "targets": 8, "mean_log2_n": 23.887667, "stern_verified": 8, "rho_verified": 8, "stern_mean_ops": 286.2500, "stern_mean_partitions": 2.1250, "stern_mean_ram": 114.0000, "stern_mean_wall_us": 34.2955, "rho_mean_ops": 6761.5000, "rho_mean_wall_us": 833.9552, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 23.6210, "speedup_rho_over_stern_wall": 24.3168},
+    {"bits": 25, "curves": 1, "targets": 4, "mean_log2_n": 24.965791, "stern_verified": 4, "rho_verified": 4, "stern_mean_ops": 519.7500, "stern_mean_partitions": 3.5000, "stern_mean_ram": 116.0000, "stern_mean_wall_us": 61.1597, "rho_mean_ops": 6127.2500, "rho_mean_wall_us": 786.6735, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 11.7888, "speedup_rho_over_stern_wall": 12.8626},
+    {"bits": 26, "curves": 2, "targets": 8, "mean_log2_n": 25.549379, "stern_verified": 8, "rho_verified": 8, "stern_mean_ops": 436.5000, "stern_mean_partitions": 2.6250, "stern_mean_ram": 130.0000, "stern_mean_wall_us": 53.4369, "rho_mean_ops": 16394.2500, "rho_mean_wall_us": 1936.8169, "rho_total_restarts": 0, "speedup_rho_over_stern_ops": 37.5584, "speedup_rho_over_stern_wall": 36.2450}
+  ],
+  "panel3_summary": {
+    "total_curves": 28,
+    "total_nonlin_pairs": 28000,
+    "nonlin_x_fail_rate": 0.99985714,
+    "nonlin_y_fail_rate": 0.99996429,
+    "total_infoset_probes": 2800,
+    "coord_prange_curves_solved": 0,
+    "coord_prange_2x2_exact_hits": 0,
+    "coord_prange_2x2_parity_hits": 0,
+    "coord_prange_4x4_exact_hits": 0,
+    "coord_prange_4x4_parity_hits": 0,
+    "total_cold_keys": 28000,
+    "overall_mean_wt_ratio": 0.490722,
+    "overall_std_wt_ratio": 0.126832,
+    "max_abs_z_low_wt_le4": 1.386599,
+    "auc_x_vs_high_wt": 0.500492,
+    "mi_raw_bits": 0.000681,
+    "mi_bc_bits": 0.000294,
+    "oracle_table_ols": {"slope": 0.454958, "intercept": -1.600638, "ci95_low": 0.332172, "ci95_high": 0.577744, "r2": 0.947781, "ops30": 4234.84, "n": 7},
+    "oracle_full_ops_est_ols": {"slope": 0.495187, "intercept": 0.420960, "ci95_low": 0.476233, "ci95_high": 0.514140, "r2": 0.998893, "ops30": 39692.11, "n": 7},
+    "secp256k1": {"c_128_64_dec": "23951146041928082866135587776380551750", "log2_c_128_64": 124.171434, "c_256_128_dec": "5768658823449206338089748357862286887740211701975162032608436567264518750790", "log2_c_256_128": 251.672843, "expected_partitions_w128": 10.055930, "log2_total_stern_ops_w128": 128.501409, "log2_pollard_rho_ops": 128.325748}
+  },
+  "panel3_by_bit": [
+    {"bits": 12, "curves": 4, "mean_log2_n": 11.967445, "cold_keys": 4000, "mean_wt_ratio": 0.490792, "std_wt_ratio": 0.142200, "low_wt_le4_observed": 810, "low_wt_le4_expected": 792.3624, "low_wt_le4_z": 0.6997, "mean_oracle_table_size": 16.1842, "mean_oracle_full_ops_est": 79.3027, "nonlin_x_fail_rate": 1.00000000, "coord_prange_solves_2x2": 0, "coord_prange_solves_4x4": 0},
+    {"bits": 13, "curves": 4, "mean_log2_n": 12.889969, "cold_keys": 4000, "mean_wt_ratio": 0.484038, "std_wt_ratio": 0.132766, "low_wt_le4_observed": 606, "low_wt_le4_expected": 575.2279, "low_wt_le4_z": 1.3866, "mean_oracle_table_size": 16.4540, "mean_oracle_full_ops_est": 115.3397, "nonlin_x_fail_rate": 0.99900000, "coord_prange_solves_2x2": 0, "coord_prange_solves_4x4": 0},
+    {"bits": 14, "curves": 4, "mean_log2_n": 13.934715, "cold_keys": 4000, "mean_wt_ratio": 0.491339, "std_wt_ratio": 0.128414, "low_wt_le4_observed": 383, "low_wt_le4_expected": 375.5875, "low_wt_le4_z": 0.4018, "mean_oracle_table_size": 30.4850, "mean_oracle_full_ops_est": 157.9175, "nonlin_x_fail_rate": 1.00000000, "coord_prange_solves_2x2": 0, "coord_prange_solves_4x4": 0},
+    {"bits": 15, "curves": 4, "mean_log2_n": 14.918501, "cold_keys": 4000, "mean_wt_ratio": 0.489267, "std_wt_ratio": 0.124366, "low_wt_le4_observed": 232, "low_wt_le4_expected": 250.6628, "low_wt_le4_z": -1.2175, "mean_oracle_table_size": 30.6140, "mean_oracle_full_ops_est": 229.5898, "nonlin_x_fail_rate": 1.00000000, "coord_prange_solves_2x2": 0, "coord_prange_solves_4x4": 0},
+    {"bits": 16, "curves": 4, "mean_log2_n": 15.935525, "cold_keys": 4000, "mean_wt_ratio": 0.492078, "std_wt_ratio": 0.124030, "low_wt_le4_observed": 172, "low_wt_le4_expected": 160.6769, "low_wt_le4_z": 0.9118, "mean_oracle_table_size": 56.6815, "mean_oracle_full_ops_est": 310.4591, "nonlin_x_fail_rate": 1.00000000, "coord_prange_solves_2x2": 0, "coord_prange_solves_4x4": 0},
+    {"bits": 17, "curves": 4, "mean_log2_n": 16.937888, "cold_keys": 4000, "mean_wt_ratio": 0.491206, "std_wt_ratio": 0.117030, "low_wt_le4_observed": 103, "low_wt_le4_expected": 102.4126, "low_wt_le4_z": 0.0588, "mean_oracle_table_size": 57.3465, "mean_oracle_full_ops_est": 457.9830, "nonlin_x_fail_rate": 1.00000000, "coord_prange_solves_2x2": 0, "coord_prange_solves_4x4": 0},
+    {"bits": 18, "curves": 4, "mean_log2_n": 17.926257, "cold_keys": 4000, "mean_wt_ratio": 0.496333, "std_wt_ratio": 0.116788, "low_wt_le4_observed": 72, "low_wt_le4_expected": 65.0044, "low_wt_le4_z": 0.8748, "mean_oracle_table_size": 107.9207, "mean_oracle_full_ops_est": 620.1396, "nonlin_x_fail_rate": 1.00000000, "coord_prange_solves_2x2": 0, "coord_prange_solves_4x4": 0}
+  ],
+  "panel4_summary": {
+    "total_curves": 28,
+    "rho_total_targets": 112,
+    "rho_total_verified": 112,
+    "rho_total_restarts": 0,
+    "rho_ols": {"slope": 0.458897, "intercept": 1.581941, "ci95_low": 0.394991, "ci95_high": 0.522802, "r2": 0.985543, "ops30": 41731.37, "n": 7},
+    "stern_oracle_total_targets": 28,
+    "stern_oracle_total_verified": 28,
+    "stern_oracle_ops_ols": {"slope": 0.456613, "intercept": 1.901382, "ci95_low": 0.242100, "ci95_high": 0.671126, "r2": 0.856937, "ops30": 49659.14, "n": 7},
+    "stern_oracle_ram_ols": {"slope": 0.435668, "intercept": -1.334533, "ci95_low": 0.224432, "ci95_high": 0.646904, "r2": 0.849023, "ops30": 3409.88, "n": 7},
+    "coord_prange_total_targets": 28,
+    "coord_prange_total_solved": 0
+  },
+  "panel4_by_bit": [
+    {"bits": 12, "curves": 4, "mean_log2_n": 11.967445, "rho_targets": 16, "rho_verified": 16, "rho_mean_ops": 147.4375, "rho_mean_ram": 20.0000, "rho_mean_wall_us": 43.0588, "rho_total_restarts": 0, "stern_oracle_targets": 4, "stern_oracle_verified": 4, "stern_oracle_mean_ops": 248.5000, "stern_oracle_mean_ram": 16.2500, "stern_oracle_mean_parts": 3.5000, "stern_oracle_mean_wall_us": 19.0360, "coord_prange_solves": 0},
+    {"bits": 13, "curves": 4, "mean_log2_n": 12.889969, "rho_targets": 16, "rho_verified": 16, "rho_mean_ops": 157.0000, "rho_mean_ram": 20.0000, "rho_mean_wall_us": 49.5224, "rho_total_restarts": 0, "stern_oracle_targets": 4, "stern_oracle_verified": 4, "stern_oracle_mean_ops": 139.2500, "stern_oracle_mean_ram": 17.5000, "stern_oracle_mean_parts": 1.2500, "stern_oracle_mean_wall_us": 12.1205, "coord_prange_solves": 0},
+    {"bits": 14, "curves": 4, "mean_log2_n": 13.934715, "rho_targets": 16, "rho_verified": 16, "rho_mean_ops": 260.1875, "rho_mean_ram": 20.0000, "rho_mean_wall_us": 66.0874, "rho_total_restarts": 0, "stern_oracle_targets": 4, "stern_oracle_verified": 4, "stern_oracle_mean_ops": 317.7500, "stern_oracle_mean_ram": 35.0000, "stern_oracle_mean_parts": 2.0000, "stern_oracle_mean_wall_us": 26.9408, "coord_prange_solves": 0},
+    {"bits": 15, "curves": 4, "mean_log2_n": 14.918501, "rho_targets": 16, "rho_verified": 16, "rho_mean_ops": 367.4375, "rho_mean_ram": 20.0000, "rho_mean_wall_us": 79.0331, "rho_total_restarts": 0, "stern_oracle_targets": 4, "stern_oracle_verified": 4, "stern_oracle_mean_ops": 336.0000, "stern_oracle_mean_ram": 21.0000, "stern_oracle_mean_parts": 2.2500, "stern_oracle_mean_wall_us": 27.9725, "coord_prange_solves": 0},
+    {"bits": 16, "curves": 4, "mean_log2_n": 15.935525, "rho_targets": 16, "rho_verified": 16, "rho_mean_ops": 436.2500, "rho_mean_ram": 20.0000, "rho_mean_wall_us": 90.2682, "rho_total_restarts": 0, "stern_oracle_targets": 4, "stern_oracle_verified": 4, "stern_oracle_mean_ops": 692.2500, "stern_oracle_mean_ram": 63.0000, "stern_oracle_mean_parts": 2.5000, "stern_oracle_mean_wall_us": 60.0482, "coord_prange_solves": 0},
+    {"bits": 17, "curves": 4, "mean_log2_n": 16.937888, "rho_targets": 16, "rho_verified": 16, "rho_mean_ops": 666.8750, "rho_mean_ram": 20.0000, "rho_mean_wall_us": 119.4780, "rho_total_restarts": 0, "stern_oracle_targets": 4, "stern_oracle_verified": 4, "stern_oracle_mean_ops": 848.5000, "stern_oracle_mean_ram": 63.0000, "stern_oracle_mean_parts": 2.0000, "stern_oracle_mean_wall_us": 72.0513, "coord_prange_solves": 0},
+    {"bits": 18, "curves": 4, "mean_log2_n": 17.926257, "rho_targets": 16, "rho_verified": 16, "rho_mean_ops": 916.1250, "rho_mean_ram": 20.0000, "rho_mean_wall_us": 151.6234, "rho_total_restarts": 0, "stern_oracle_targets": 4, "stern_oracle_verified": 4, "stern_oracle_mean_ops": 1085.2500, "stern_oracle_mean_ram": 94.5000, "stern_oracle_mean_parts": 2.7500, "stern_oracle_mean_wall_us": 99.1973, "coord_prange_solves": 0}
+  ]
+}
