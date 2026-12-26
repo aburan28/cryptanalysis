@@ -63,10 +63,10 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
 
 ## Next discriminating step
 
-- **Action:** retain branch refutations in `characteristic_search`, or encode
-  a constrained 14-step `{4,12,13}` characteristic in an exact bit-vector
-  solver. If a local solution appears, apply the `W_4` / `E_11`
-  post-processing described in `dense_lc.rs`.
+- **Action:** retain branch refutations across ordinary restarts in
+  `characteristic_search`, or add structural constraints that reduce the
+  14-step `{4,12,13}` exact-solver search space. If a local solution appears,
+  apply the `W_4` / `E_11` post-processing described in `dense_lc.rs`.
 - **Inputs and controls:** control: the same tooling must reproduce the
   25-step path of `dense_lc.rs`.
 - **Execution limits and stop condition:** under 4 GB RSS, shared 4-core host.
@@ -112,3 +112,10 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   `GC14_DEFAULT_RESUME_REPORT.md` in that directory. A solver that retains
   branch refutations or an exact constrained bit-vector search is the next
   discriminating method.
+- 2026-12-26: disabling phase-cross restarts in the carry-aware search still
+  stopped at 120 seconds without a pair. Full and four-round-reduced Z3
+  bit-vector encodings of the same local path both returned `unknown` on
+  120-second internal timeouts. The controls passed and no infeasibility
+  verdict or model was produced. See `GC14_NO_PHASE_RESTART_REPORT.md`,
+  `GC14_Z3_REPORT.md` and `GC14_Z3_SUFFIX_REPORT.md` in
+  `research/sha2_sfs_local27_20261226/`.

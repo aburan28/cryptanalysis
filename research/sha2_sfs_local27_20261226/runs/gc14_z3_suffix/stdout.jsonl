@@ -1,0 +1,2 @@
+{"kind": "control", "result": {"positive_9": "direct-and-bitvector-verified", "source": "runs/gc14_mod/stdout.jsonl"}, "z3": "4.15.4"}
+{"kind": "target_14_z3", "result": "unknown", "seconds": 123.76209935499901, "maxrss_kib": 654568, "reason_unknown": "timeout", "z3": "4.15.4", "timeout_ms": 120000, "random_seed": 1, "support": [4, 12, 13], "delta": 670311701, "start_round": 4}
