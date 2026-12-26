@@ -1,0 +1,132 @@
+{
+  "branch": "research/prime-cauchy-pade-rational-interp-ec-20261225",
+  "closed_utc": "2026-12-26T13:46:23+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_cauchy_pade_rational_interp_ec_20261225/native/target/release/prime_ppad_wall",
+        "--seeds",
+        "research/prime_field_cauchy_pade_rational_interp_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-cauchy-pade-rational-interp/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T13:43:40+00:00",
+      "wall_s": 0.593
+    }
+  ],
+  "commit": "cf21843d5140210b6f2dbad6e5d68552ed73c2c9",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T13:43:39+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-cauchy-pade-rational-interp"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1343Z-prime-cauchy-pade-rational-interp",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 96,
+      "name": "p1_random_rational_ols",
+      "note": "Panel 1 mean fixed-d Cauchy-Pade EEA OLS fmul slope across 96 random rationals (96/96 exact, 9600/9600 held-out)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "p2_lattes_maps_recovered",
+      "note": "Panel 2 exact black-box Lattes L_2 (24/24, deg 4/3) & L_3 (24/24, deg 9/8) recoveries (4800/4800 held-out)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3a_rdeg_ols_slope",
+      "note": "Panel 3A exhaustive full-trace EEA minimal rdeg(DLP_G) OLS slope vs log2(M) across 16 curves (16/16 sum>=M-2, R^2=0.9999)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.998743
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3b_max_pooled_mi_bc_bits",
+      "note": "Panel 3B max pooled Miller-Madow MI_bc (bits) across DLP_G (0.000078b) & SQDH (0.000413b) on 28,000 held-out targets (0/28 rec)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000413
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_pollard_rho_w16_s",
+      "note": "Panel 4 W=16 negation Pollard rho mean S = steps/sqrt(N) across 28 cold curves x 4 seeds (112/112 verified, OLS 0.5370, wins 28/28)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 0.968917
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p4_full_eea_18b_ratio",
+      "note": "Panel 4 full-domain EEA O(M^2) floor / Pollard rho W=16 fmul ratio at 18b (OLS 2.0001 vs 0.5370)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 20068261.86
+    }
+  ],
+  "problem": "ecdlp:prime-cauchy-pade-rational-interp",
+  "raw": [
+    {
+      "bytes": 26490,
+      "path": "benchmarks/20261225-prime-cauchy-pade-rational-interp/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b1/b115db22f9d8ea39c558f1de9f43c0a926143b2707fa8e9539a9dc06ee074991",
+      "sha256": "b115db22f9d8ea39c558f1de9f43c0a926143b2707fa8e9539a9dc06ee074991",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_cauchy_pade_rational_interp_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_cauchy_pade_rational_interp_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-cauchy-pade-rational-interp",
+  "status": "measured",
+  "summary": "Wave 97B (PRIME-CAUCHY-PADE-RATIONAL-INTERPOLATION-EC-WALL-20261225): P1 96/96 random rationals (9600/9600 held-out, OLS 0.0000), P2 24/24 Lattes L_2 & 24/24 L_3 (4800/4800 held-out, OLS 0.0000/0.0001), P3A 16/16 saturate sum>=M-2 & rdeg>=M/2-1 (OLS 0.9987, sum R^2 0.9999; L_2 deg7 16/16), P3B 0/28 cold DLP_G & 0/28 SQDH across 28,000 targets (max pooled MI_bc 0.000413b), P4 W=16 Pollard rho 112/112 (S=0.9689, OLS 0.5370, wins 28/28, 20.07M x faster than full EEA @18b), 190 Lean 4 theorems (0 sorry) [pcc:unverified].",
+  "validation": null
+}
