@@ -1,0 +1,14 @@
+{
+  "experiment": "BIN-PRIME-KOBLITZ-SETUP-PHASE-VS-RHO-20261225",
+  "spec_id": "EXP-BPKS-001",
+  "lead_id": "LEAD-ICB-koblitz-setup-phase-cost",
+  "panel1_verified_solves": 96,
+  "panel2_verified_solves": 48,
+  "panel3_verified_solves": 64,
+  "transfers_to_prime_field_fp": false,
+  "lean_file": "KoblitzSetupPhaseVsRho.lean",
+  "lean_sha256": "3bb4de699201b3edbc68a281bcd6645cb419854571246404af60aae19abf6ee7",
+  "lean_theorems": 106,
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "13cafc245585798c835dd8c3675a915eed8cc41f4d63cb45cd87b0eaffddc1fa"
+}

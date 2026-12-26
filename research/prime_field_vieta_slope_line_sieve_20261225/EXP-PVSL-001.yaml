@@ -1,0 +1,196 @@
+schema: crypto.experiment/v1
+id: EXP-PVSL-001
+version: 1
+title: Prime-field E(F_p) O(1)-RAM Vieta square-root slope sieve (m=2,3) and exact last-coefficient wraparound barrier
+status: draft
+owner: antigravity-wave64a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - vieta-slope-sieve
+  - secant-line-sieve
+  - last-coefficient-wraparound
+  - index-calculus
+  - lean4
+links:
+  protocol: research/prime_field_vieta_slope_line_sieve_20261225/PROTOCOL.md
+  results: research/prime_field_vieta_slope_line_sieve_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether the O(1)-RAM Vieta square-root slope sieve (m=2,3) or direct small-(m,b)
+    secant-line sieving on prime-order E(F_p) can break Omega(sqrt(N)), contrasting exact
+    Vieta completeness and live F_p^* 2D line-sieving controls against last-coefficient
+    wraparound and matched cold ECDLP solving [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does the O(1)-RAM Vieta slope sieve achieve 100.0% recall against exhaustive B^2
+        (24 curves, 480 targets) and B^3 (12 curves) ground truth with p/(2L) and p^2/(9L^3)
+        compression, and does live 2D line sieving in F_p^* (10 safe primes 24..32b) beat
+        Pollard rho with sub-0.50 OLS scaling and 100% verified solves [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order E(F_p) curves (12..18b), do the remaining Vieta coefficients
+        e_2(m) mod p (m=2, >=200k slopes) and e_3(m,b) mod p (m=3, >=200k lines) wrap uniformly
+        mod p conserving Omega(p/L) and Omega(p) work per relation, with zero enrichment for
+        direct small-(m,b) box sieving [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 16 prime-order curves (12..18b, 64/64 verified [k_rec]G==Q), does
+        vieta_slope_sieve_m2_ic scale at alpha >= 0.75 and lose strictly on 16/16 curves to
+        both mitm_hash_m2_ic and W=16 negation-map pollard_rho_w16 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can exact secant-line cubic Vieta identities, m=2,3 Vieta completeness bounds, and
+        last-coefficient conservation barriers W_m2 >= 2cN and W_m3 >= 6cLN >> sqrt(N) be proved
+        constructively in zero-dep core Lean 4 v4.34.1 (>=55 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Vieta slope sieve achieves 100.0% recall and 0 false positives on 480 m=2 targets
+        (24 curves 10..16b) and 12 m=3 curves (10..12b) with exact p/(2L-1) and p^2/(9L^3)
+        compression [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Live 2D line sieving in F_p^* verifies 10/10 safe-prime solves (24..32b), achieves
+        sub-0.50 OLS ops slope in [0.15, 0.40] vs [0.45, 0.56] for Pollard rho, and beats
+        Pollard rho in ops on 30..32b safe primes [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q2]
+      text: >-
+        Across 24 prime-order curves (12..18b), e_2(m) mod p (>=200k m=2 slopes) and e_3(m,b)
+        mod p (>=200k m=3 lines) pass chi-squared and KS uniformity (p > 0.05) and box/relation
+        conservation (|Z| < 2.0), and small-(m,b) box sieving yields zero enrichment (|Z| < 2.0)
+        [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q3]
+      text: >-
+        Across 16 curves (12..18b, 64/64 verified), vieta_slope_sieve_m2_ic scales at OLS
+        ops30 slope >= 0.75 (expected [0.90, 1.15]) and loses strictly to both mitm_hash_m2_ic
+        and W=16 negation-map pollard_rho_w16 on 16/16 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/VietaSlopeLineSieve.lean compiles cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 55 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-vieta-slope-line-sieve-20261225
+paths:
+  root: research/prime_field_vieta_slope_line_sieve_20261225
+  out: research/prime_field_vieta_slope_line_sieve_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Vieta slope-sieve crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_vieta_slope_line_sieve_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_vieta_slope_line_sieve_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_vieta_slope_line_sieve_20261225/native/target/release/prime_vieta_slope_sieve
+      - --seeds
+      - research/prime_field_vieta_slope_line_sieve_20261225/SEEDS.json
+      - --out
+      - research/prime_field_vieta_slope_line_sieve_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_vieta_slope_line_sieve_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Vieta slope sieve achieves 100.0% recall (0 FP) on all 480 m=2 targets and 12 m=3
+        curves, and F_p^* 2D line sieve verifies 10/10 solves with sub-0.50 OLS ops slope
+        beating Pollard rho on 30..32b safe primes [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: O(1)-RAM Vieta inversion is exact and compresses naive
+        line sieving by p/(2L) and p^2/(9L^3), while 2D line sieving achieves genuine L(1/2)
+        speedup in F_p^* where no wraparound occurs [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        e_2(m) mod p and e_3(m,b) mod p pass uniformity and conservation tests (p > 0.05,
+        |Z| < 2.0), small-(m,b) box sieving has |Z| < 2.0, and all 64/64 Panel 3 solves verify
+        [k_rec]G==Q with vieta_slope_sieve_m2_ic scaling >= 0.75 and losing on 16/16 curves
+        to both mitm_hash_m2_ic and W=16 negation-map pollard_rho_w16 [pcc:unverified].
+      verdict: >-
+        Negative prime-order E(F_p) obstruction confirmed: last-coefficient mod-p wraparound
+        locks Vieta m=2 sieving at Omega(N log N) and m=3 at Omega(L*N), strictly slower than
+        both hash m=2 IC and O(sqrt(N)) Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Secant-line Vieta identities, completeness bounds, and Omega(N) / Omega(LN) >> Omega(sqrt(N))
+        conservation barriers certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1A recall < 100.0% or false positive > 0 vs exhaustive ground truth.
+    - Any Panel 1B failed g^{k_rec} == h mod p verification.
+    - Any Panel 2 or Panel 3 unverified curve relation or failed [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_vieta_slope_line_sieve_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_vieta_slope_line_sieve_20261225/REPORT.md
+    - research/prime_field_vieta_slope_line_sieve_20261225/REPORT.svg
+    - research/prime_field_vieta_slope_line_sieve_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-vieta-slope-line-sieve
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

@@ -1,0 +1,258 @@
+{
+  "candidate_sha256": "aa40e7d8af84ee686817005be9e1e8a18d86af75afbd4bb6c4ddbc10e936b322",
+  "rows": [
+    {
+      "G": [
+        2,
+        1636
+      ],
+      "Q": [
+        4097,
+        1434
+      ],
+      "branch_counts": {
+        "doubling": 3326,
+        "identity": 331,
+        "inverse": 0,
+        "ordinary": 2030
+      },
+      "censored": false,
+      "collision": {
+        "a_new": 3019,
+        "a_old": 3886,
+        "b_new": 91,
+        "b_old": 204,
+        "denominator_mod_r": 113
+      },
+      "failed_collisions": 4,
+      "max_seen": 64,
+      "p": 4099,
+      "partition_hash_calls": 177,
+      "phase_counts": {
+        "setup": {
+          "A": 30979,
+          "I": 5163,
+          "M": 27282,
+          "S": 70434,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "verify": {
+          "A": 96,
+          "I": 16,
+          "M": 86,
+          "S": 219,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "walk": {
+          "A": 1161,
+          "I": 177,
+          "M": 708,
+          "S": 2301,
+          "legendre": 0,
+          "sqrt": 0
+        }
+      },
+      "process_peak_rss_bytes": 21905408,
+      "r": 4073,
+      "restarts": 5,
+      "scalar": 2984,
+      "seed_sha256": "51fda9cf38dfb319cf1a40620d0f66f8d4e9f5648fbeffa451d80d8b13ef0904",
+      "steps": 177,
+      "total_fp_ops": 133266,
+      "verified": true,
+      "wall_s": 0.012133625001297332
+    },
+    {
+      "G": [
+        0,
+        23000
+      ],
+      "Q": [
+        65516,
+        53336
+      ],
+      "branch_counts": {
+        "doubling": 34234,
+        "identity": 2443,
+        "inverse": 0,
+        "ordinary": 20075
+      },
+      "censored": false,
+      "collision": {
+        "a_new": 32386,
+        "a_old": 14521,
+        "b_new": 38593,
+        "b_old": 35723,
+        "denominator_mod_r": 62961
+      },
+      "failed_collisions": 36,
+      "max_seen": 216,
+      "p": 65519,
+      "partition_hash_calls": 1734,
+      "phase_counts": {
+        "setup": {
+          "A": 315366,
+          "I": 52558,
+          "M": 909372,
+          "S": 875150,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "verify": {
+          "A": 102,
+          "I": 17,
+          "M": 296,
+          "S": 284,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "walk": {
+          "A": 11294,
+          "I": 1734,
+          "M": 27744,
+          "S": 27744,
+          "legendre": 0,
+          "sqrt": 0
+        }
+      },
+      "process_peak_rss_bytes": 21954560,
+      "r": 65831,
+      "restarts": 37,
+      "scalar": 6531,
+      "seed_sha256": "8bc041ea02cec4f645c368f6e35bf7657cf002dcaeb7d9cdbb71594a69f56518",
+      "steps": 1734,
+      "total_fp_ops": 2167352,
+      "verified": true,
+      "wall_s": 0.18851512499531964
+    },
+    {
+      "G": [
+        1,
+        58832
+      ],
+      "Q": [
+        131070,
+        41498
+      ],
+      "branch_counts": {
+        "doubling": 999,
+        "identity": 67,
+        "inverse": 0,
+        "ordinary": 583
+      },
+      "censored": false,
+      "collision": {
+        "a_new": 14390,
+        "a_old": 15636,
+        "b_new": 47227,
+        "b_old": 119430,
+        "denominator_mod_r": 72203
+      },
+      "failed_collisions": 0,
+      "max_seen": 59,
+      "p": 131071,
+      "partition_hash_calls": 59,
+      "phase_counts": {
+        "setup": {
+          "A": 9012,
+          "I": 1502,
+          "M": 29008,
+          "S": 26520,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "verify": {
+          "A": 126,
+          "I": 21,
+          "M": 404,
+          "S": 370,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "walk": {
+          "A": 384,
+          "I": 59,
+          "M": 1062,
+          "S": 1003,
+          "legendre": 0,
+          "sqrt": 0
+        }
+      },
+      "process_peak_rss_bytes": 21954560,
+      "r": 131009,
+      "restarts": 1,
+      "scalar": 11451,
+      "seed_sha256": "e29896642392a16e0dcb6084a3021a898cfda91b36e867562fb5a3eaefc87676",
+      "steps": 59,
+      "total_fp_ops": 67889,
+      "verified": true,
+      "wall_s": 0.005703375005396083
+    },
+    {
+      "G": [
+        0,
+        415214
+      ],
+      "Q": [
+        524286,
+        479292
+      ],
+      "branch_counts": {
+        "doubling": 3391,
+        "identity": 199,
+        "inverse": 0,
+        "ordinary": 1872
+      },
+      "censored": false,
+      "collision": {
+        "a_new": 246501,
+        "a_old": 268630,
+        "b_new": 389873,
+        "b_old": 508728,
+        "denominator_mod_r": 118855
+      },
+      "failed_collisions": 2,
+      "max_seen": 37,
+      "p": 524287,
+      "partition_hash_calls": 80,
+      "phase_counts": {
+        "setup": {
+          "A": 30943,
+          "I": 5157,
+          "M": 109888,
+          "S": 101357,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "verify": {
+          "A": 156,
+          "I": 26,
+          "M": 554,
+          "S": 511,
+          "legendre": 0,
+          "sqrt": 0
+        },
+        "walk": {
+          "A": 523,
+          "I": 80,
+          "M": 1600,
+          "S": 1520,
+          "legendre": 0,
+          "sqrt": 0
+        }
+      },
+      "process_peak_rss_bytes": 21954560,
+      "r": 524497,
+      "restarts": 3,
+      "scalar": 233849,
+      "seed_sha256": "40ff2fcf4cbac3c31885afe6624500c95072b9323b97211faaee5cd76cce7177",
+      "steps": 80,
+      "total_fp_ops": 247052,
+      "verified": true,
+      "wall_s": 0.020217875004163943
+    }
+  ],
+  "schema": "prime-m6-korobov-rho-v2/1"
+}

@@ -101,11 +101,11 @@ impl<'i> AffineS3Oracle<'i> {
         };
         self.candidates = self.candidates.saturating_add(roots.affine_candidates);
         for (x, y) in roots.pairs {
-            let (Some(left), Some(right)) = (fb.x_index.get(&x), fb.x_index.get(&y)) else {
+            let (Some(left), Some(right)) = (fb.x_index.get(x), fb.x_index.get(y)) else {
                 continue;
             };
-            for &i in left {
-                for &j in right {
+            for i in left.iter() {
+                for j in right.iter() {
                     self.lift_checks += 1;
                     if Self::add(ctx.group, ops, fb.points[i], fb.points[j], group_ns) == point {
                         return Some(vec![i, j]);

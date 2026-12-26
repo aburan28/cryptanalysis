@@ -1,0 +1,120 @@
+{
+  "branch": "research/rho-native-canon-sigma-audit-20261225",
+  "closed_utc": "2026-12-25T20:50:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/wt55d_cargo_target/release/rho_native_canon_sigma",
+        "--seeds",
+        "research/rho_native_canon_sigma_audit_20261225/SEEDS.json",
+        "--out",
+        "research/rho_native_canon_sigma_audit_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T20:47:15+00:00",
+      "wall_s": 24.561
+    }
+  ],
+  "commit": "027cc833eeb12324fe29f36042af83b1b4a373a7",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T20:47:15+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/rho_native_canon_sigma_audit_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2047Z-rho-native-canon-sigma-audit-20261225",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_design_c_vs_floor_ratio",
+      "note": "ECC2K-130 W=64 Design C per-step canon2 (902.79 ns = 12.19 fmul) vs plain unquotiented floor (417.04 ns = 5.63 fmul); u64-ops 2.272x [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.164755
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_bailey_sigma_vs_floor_ratio",
+      "note": "ECC2K-130 W=64 Bailey sigma DP-only (482.15 ns = 6.51 fmul, AA drift 0.305%) vs plain unquotiented floor [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.156129
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_rot_inv_vs_floor_ratio",
+      "note": "ECC2K-130 W=64 IDEA-20261015-2d8e5a 3-lag circular autocorrelation key DP-only (500.40 ns = 6.76 fmul) vs plain floor [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.199888
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "p2_koblitz_e2e_solves_verified",
+      "note": "1,536/1,536 (100.0%) DP-replayed Koblitz E2E solves across n in {23,29,37,43} x 6 kernels; #1 class_signed_sigma (c43=0.983), #2 rot_invariant_poly_key (c43=1.000, H=0.9947) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1536.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p3_fp64_branchfree_speedup",
+      "note": "Geometric-mean ns/step speedup of arithmetic-mask (sar 63) branch-free Montgomery Fp64 over branching Fp64 across 24..36b (0 mismatches, 256/256 solves/kernel, OLS 0.5081) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.894375
+    }
+  ],
+  "problem": "LEAD-RHO-native-step-cost",
+  "raw": [
+    {
+      "bytes": 20548,
+      "path": "research/rho_native_canon_sigma_audit_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/18/1883ae9a812e1cf47a67958d2c55a76d577b9cd4ba2cbebc2178d22d79bf1f44",
+      "sha256": "1883ae9a812e1cf47a67958d2c55a76d577b9cd4ba2cbebc2178d22d79bf1f44",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/rho_native_canon_sigma_audit_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/rho_native_canon_sigma_audit_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "rho-native-canon-sigma-audit-20261225",
+  "status": "measured",
+  "summary": "Resolved LEAD-RHO-native-step-cost (EXP-CERTBIN-b4d29c, IDEA-20261015-2d8e5a) and LEAD-RHO-ecc2k130-iteration-function: ECC2K-130 Design C per-step canon2=2.165x floor (12.19 fmul) vs DP-only Bailey sigma 1.156x (6.51 fmul), class_signed_sigma 1.174x (6.61 fmul), IDEA-20261015-2d8e5a autocorr 1.200x (6.76 fmul), v3 table 1.258x (7.08 fmul), AA 0.305%; 1,536/1,536 verified Koblitz E2E solves (n=23..43, #1 class_signed_sigma 29.74 rel ns/solve, #2 rot_invariant_poly_key 30.90); prime Fp64 branch-free 1.894x speedup at 0 bit mismatches and 256/256 solves (OLS 0.5081); 58 zero-sorry Lean 4 theorems; wall 24.56s [pcc:unverified]",
+  "validation": null
+}

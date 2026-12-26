@@ -1,0 +1,10 @@
+{
+  "frozen_utc": "2026-12-22T12:31:17.143981+00:00",
+  "gzip_bytes": 20834,
+  "gzip_sha256": "5d33a16cb4b63471d895ed68b79898fbce76d84584238a2a86ebe65e41159c7a",
+  "protocol_sha256": "e35ab70bb9ed6ad23ae6ffb209aad235435af1c69ce4c4b1d82c479816f473e8",
+  "schema": "prime-m6-height-freeze/1",
+  "source_sha256": "6512964fc95f033e19cfde3a817ad6913af576f778643978ca9b59114bde0778",
+  "uncompressed_bytes": 443404,
+  "uncompressed_sha256": "5e4b38044d0d18427e5949269563a6d13a47a32a0965595606d8a3ed5712965b"
+}

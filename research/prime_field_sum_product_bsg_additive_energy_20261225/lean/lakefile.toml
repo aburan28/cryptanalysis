@@ -1,0 +1,6 @@
+name = "sumProductAdditiveCombBsgEcWall"
+version = "0.1.0"
+defaultTargets = ["SumProductAdditiveCombBsgEcWall"]
+
+[[lean_lib]]
+name = "SumProductAdditiveCombBsgEcWall"

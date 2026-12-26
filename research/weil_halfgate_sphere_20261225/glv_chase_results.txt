@@ -1,0 +1,25 @@
+== PART 1: pi-annihilation identity (u + v*psi)(P) = O on E[r] ==
+  n=18 p=162823 r=18181
+    pi=140+11*z3  N=r ok; lam=-u/v mod r satisfies lam^2+lam+1=0
+    psi(P)=lam*P: True   (u+v*psi)(P)=O: True
+  n=22 p=2896903 r=414097
+    pi=472+-261*z3  N=r ok; lam=-u/v mod r satisfies lam^2+lam+1=0
+    psi(P)=lam*P: True   (u+v*psi)(P)=O: True
+  n=26 p=65120707 r=16281757
+    pi=3724+-563*z3  N=r ok; lam=-u/v mod r satisfies lam^2+lam+1=0
+    psi(P)=lam*P: True   (u+v*psi)(P)=O: True
+
+== PART 2: pi/pibar-mixed walk coverage ==
+  coverage/W plain=0.093 mixed=0.000 (equal => psi-jumps stay inside the 6-orbit quotient: no gain)
+
+== PART 3: vanilla vs 6-orbit rho, same natural target ==
+   n   vanilla    orbit6  ratio  sqrt6?
+  theory: vanilla sqrt(pi r/2)=337  orbit6 sqrt(pi r/12)=137
+  measured avg ops: vanilla=712 orbit6=462 (orbit6/theory=3.36; orbit6 matches GLV prediction)
+  18     712.0     462.0   1.99   ~2.45  (ok)
+  theory: vanilla sqrt(pi r/2)=2466  orbit6 sqrt(pi r/12)=1007
+  measured avg ops: vanilla=9982 orbit6=1053 (orbit6/theory=1.05; orbit6 matches GLV prediction)
+  22    9982.0    1053.0  10.04   ~2.45  (ok)
+  theory: vanilla sqrt(pi r/2)=7946  orbit6 sqrt(pi r/12)=3244
+  measured avg ops: vanilla=7631 orbit6=2358 (orbit6/theory=0.73; orbit6 matches GLV prediction)
+  26    7631.0    2358.0   3.97   ~2.45  (ok)

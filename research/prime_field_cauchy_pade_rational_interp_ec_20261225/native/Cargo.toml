@@ -1,0 +1,12 @@
+[package]
+name = "prime_ppad_wall"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 97B: Cauchy-Pade EEA rational function interpolation vs prime-field E(F_p) maximal rational-degree wall"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

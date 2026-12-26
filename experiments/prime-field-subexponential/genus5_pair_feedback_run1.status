@@ -1,0 +1,11 @@
+Source commit: 4c81d5f7bf
+Python: 3.12.14
+Command: timeout 120s python3 experiments/prime-field-subexponential/genus5_pair_feedback_graph.py > experiments/prime-field-subexponential/genus5_pair_feedback_graph.json
+Exit status: 0
+Script SHA-256: 1509b14f32a5e1d5b7e9857506e08905d43291a9bd950a4ff588d482d98703a7
+Raw JSON SHA-256: 20d9f2da620360ac6c56ec233bae570254f8a100569d040a81b08baff4027497
+Raw JSON retained as: genus5_pair_feedback_graph_v1.json
+Replay: timeout 120s python3 experiments/prime-field-subexponential/genus5_pair_feedback_graph.py > /tmp/genus5_pair_feedback_graph_v1_replay.json; cmp against the raw JSON exited 0.
+Observed: 48 curve points, 1128 input pairs, 4000 directed split edges, 2000 undirected edges, 992 active pair states, 96 components, cycle rank 1104, shortest cycle length 3.
+Component histogram correction: 40 components of size 4, 8 of size 8, and 48 of size 16. The raw JSON always contained the correct full component-size list; the initial text summary incorrectly said all 96 had size 16.
+Interpretation gap: quadric parameter alone is not a tetragonal pencil label; the two rulings can carry different classes. Graph topology and these counts are valid, but the class identity of cycle witnesses needs ruling orientation.

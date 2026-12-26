@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="780" viewBox="0 0 1140 780">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #16202a; }
+  .title { font-size: 15.5px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #4a5568; }
+  .ptitle { font-size: 11.4px; font-weight: 700; fill: #0f172a; }
+  .lbl { font-size: 9.2px; fill: #334155; }
+  .tick { font-size: 8.6px; fill: #475569; }
+  .note { font-size: 8.4px; fill: #1e293b; }
+  .badge { font-size: 8.3px; font-weight: 700; fill: #ffffff; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="28" class="title">Wave 59D: Binary Affine-2-Flat / Orbit Bases, Frobenius Symmetry, &amp; Prime-Field Aut(E) Ceiling</text>
+<text x="24" y="45" class="subtitle">EXP-BPOF-001 (BIN-PRIME-ORBIT-FLAT-DECOMP-AUDIT-20261225) | Closes LEAD-ICB-kic-golden-base-exact-decomp &amp; LEAD-ICB-frobenius-search-symmetry | 484/484 [k]G==Q, 108/108 cadical 2.1.3, 86 Lean 4 thms [pcc:unverified]</text>
+<rect x="22" y="60" width="540" height="340" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="578" y="60" width="540" height="340" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="22" y="418" width="540" height="340" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="578" y="418" width="540" height="340" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="34" y="80" class="ptitle">A. Binary Coverage Null (m=2, 3) &amp; Live cadical 2.1.3 vs MITM</text>
+<rect x="76" y="96" width="300" height="232" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="76" y="134.7" width="300" height="154.7" fill="#dcfce7" fill-opacity="0.55"/>
+<line x1="76" y1="328.0" x2="376" y2="328.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="70" y="331.0" text-anchor="end" class="tick">-3</text>
+<line x1="76" y1="289.3" x2="376" y2="289.3" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="70" y="292.3" text-anchor="end" class="tick">-2</text>
+<line x1="76" y1="250.7" x2="376" y2="250.7" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="70" y="253.7" text-anchor="end" class="tick">-1</text>
+<line x1="76" y1="212.0" x2="376" y2="212.0" stroke="#94a3b8"/>
+<text x="70" y="215.0" text-anchor="end" class="tick">+0</text>
+<line x1="76" y1="173.3" x2="376" y2="173.3" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="70" y="176.3" text-anchor="end" class="tick">+1</text>
+<line x1="76" y1="134.7" x2="376" y2="134.7" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="70" y="137.7" text-anchor="end" class="tick">+2</text>
+<line x1="76" y1="96.0" x2="376" y2="96.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="70" y="99.0" text-anchor="end" class="tick">+3</text>
+<text x="106.0" y="342" text-anchor="middle" class="tick">n=13</text>
+<circle cx="94.0" cy="158.4" r="3.6" fill="#2563eb"/>
+<circle cx="102.0" cy="182.9" r="3.6" fill="#dc2626"/>
+<circle cx="110.0" cy="225.9" r="3.6" fill="#059669"/>
+<rect x="91.0" y="217.3" width="6" height="6" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="99.0" y="241.1" width="6" height="6" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="107.0" y="202.0" width="6" height="6" fill="none" stroke="#059669" stroke-width="1.6"/>
+<text x="166.0" y="342" text-anchor="middle" class="tick">n=17</text>
+<circle cx="154.0" cy="190.3" r="3.6" fill="#2563eb"/>
+<circle cx="162.0" cy="259.2" r="3.6" fill="#dc2626"/>
+<circle cx="170.0" cy="194.8" r="3.6" fill="#059669"/>
+<rect x="151.0" y="172.8" width="6" height="6" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="159.0" y="249.9" width="6" height="6" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="167.0" y="249.9" width="6" height="6" fill="none" stroke="#059669" stroke-width="1.6"/>
+<text x="226.0" y="342" text-anchor="middle" class="tick">n=19</text>
+<circle cx="214.0" cy="233.6" r="3.6" fill="#2563eb"/>
+<circle cx="222.0" cy="197.8" r="3.6" fill="#dc2626"/>
+<circle cx="230.0" cy="238.4" r="3.6" fill="#059669"/>
+<rect x="211.0" y="180.6" width="6" height="6" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="219.0" y="145.4" width="6" height="6" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="227.0" y="286.5" width="6" height="6" fill="none" stroke="#059669" stroke-width="1.6"/>
+<text x="286.0" y="342" text-anchor="middle" class="tick">n=23</text>
+<circle cx="274.0" cy="235.2" r="3.6" fill="#2563eb"/>
+<circle cx="282.0" cy="132.4" r="3.6" fill="#dc2626"/>
+<circle cx="290.0" cy="156.7" r="3.6" fill="#059669"/>
+<rect x="271.0" y="256.5" width="6" height="6" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="279.0" y="125.5" width="6" height="6" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="287.0" y="163.3" width="6" height="6" fill="none" stroke="#059669" stroke-width="1.6"/>
+<text x="346.0" y="342" text-anchor="middle" class="tick">n=29</text>
+<circle cx="334.0" cy="255.0" r="3.6" fill="#2563eb"/>
+<circle cx="342.0" cy="147.7" r="3.6" fill="#dc2626"/>
+<circle cx="350.0" cy="228.2" r="3.6" fill="#059669"/>
+<rect x="331.0" y="198.5" width="6" height="6" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="339.0" y="213.1" width="6" height="6" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+<rect x="347.0" y="125.8" width="6" height="6" fill="none" stroke="#059669" stroke-width="1.6"/>
+<text x="226.0" y="358" text-anchor="middle" class="lbl">Koblitz degree n (mean |Z|: m=2 0.91, m=3 1.05)</text>
+<text x="37" y="212.0" text-anchor="middle" class="lbl" transform="rotate(-90 37 212.0)">Z-score vs 16x random null</text>
+<rect x="394" y="96" width="152" height="232" fill="#ffffff" stroke="#cbd5e1" rx="4"/>
+<text x="470.0" y="112" text-anchor="middle" class="note" font-weight="700">cadical / MITM Ratio</text>
+<text x="470.0" y="125" text-anchor="middle" class="tick">36/36 parity, 0 timeouts</text>
+<text x="404" y="141" class="tick">n=13: 12,192x slower</text>
+<rect x="404" y="144" width="103.0" height="16" rx="2" fill="#dc2626" fill-opacity="0.85"/>
+<text x="404" y="183" class="tick">n=17: 41,950x slower</text>
+<rect x="404" y="186" width="116.5" height="16" rx="2" fill="#dc2626" fill-opacity="0.85"/>
+<text x="404" y="225" class="tick">n=19: 31,697x slower</text>
+<rect x="404" y="228" width="113.4" height="16" rx="2" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="408" cy="282" r="3.4" fill="#2563eb"/><text x="416" y="285" class="tick">Subspace V</text>
+<circle cx="408" cy="297" r="3.4" fill="#dc2626"/><text x="416" y="300" class="tick">Pure 2-Flats</text>
+<circle cx="408" cy="312" r="3.4" fill="#059669"/><text x="416" y="315" class="tick">tau-Canon (o=m2, []=m3)</text>
+<text x="590" y="80" class="ptitle">B. Frobenius Symmetry Audit: False UNSAT &amp; Proposition T</text>
+<rect x="632" y="96" width="464" height="232" fill="#ffffff" stroke="#e2e8f0"/>
+<line x1="632" y1="328.0" x2="1096" y2="328.0" stroke="#e2e8f0"/>
+<text x="626" y="331.0" text-anchor="end" class="tick">0%</text>
+<line x1="632" y1="270.0" x2="1096" y2="270.0" stroke="#e2e8f0"/>
+<text x="626" y="273.0" text-anchor="end" class="tick">25%</text>
+<line x1="632" y1="212.0" x2="1096" y2="212.0" stroke="#e2e8f0"/>
+<text x="626" y="215.0" text-anchor="end" class="tick">50%</text>
+<line x1="632" y1="154.0" x2="1096" y2="154.0" stroke="#e2e8f0"/>
+<text x="626" y="157.0" text-anchor="end" class="tick">75%</text>
+<line x1="632" y1="96.0" x2="1096" y2="96.0" stroke="#e2e8f0"/>
+<text x="626" y="99.0" text-anchor="end" class="tick">100%</text>
+<rect x="654.4" y="143.1" width="21" height="184.9" fill="#dc2626" rx="2"/>
+<text x="664.9" y="139.1" text-anchor="middle" class="tick">80%</text>
+<rect x="680.4" y="173.3" width="21" height="154.7" fill="#f59e0b" rx="2"/>
+<text x="690.9" y="169.3" text-anchor="middle" class="tick">67%</text>
+<text x="678.4" y="342" text-anchor="middle" class="tick">n=13</text>
+<rect x="747.2" y="143.1" width="21" height="184.9" fill="#dc2626" rx="2"/>
+<text x="757.7" y="139.1" text-anchor="middle" class="tick">80%</text>
+<rect x="773.2" y="173.3" width="21" height="154.7" fill="#f59e0b" rx="2"/>
+<text x="783.7" y="169.3" text-anchor="middle" class="tick">67%</text>
+<text x="771.2" y="342" text-anchor="middle" class="tick">n=17</text>
+<rect x="840.0" y="132.2" width="21" height="195.8" fill="#dc2626" rx="2"/>
+<text x="850.5" y="128.2" text-anchor="middle" class="tick">84%</text>
+<rect x="866.0" y="154.0" width="21" height="174.0" fill="#f59e0b" rx="2"/>
+<text x="876.5" y="150.0" text-anchor="middle" class="tick">75%</text>
+<text x="864.0" y="342" text-anchor="middle" class="tick">n=19</text>
+<rect x="932.8" y="110.5" width="21" height="217.5" fill="#dc2626" rx="2"/>
+<text x="943.3" y="106.5" text-anchor="middle" class="tick">94%</text>
+<text x="969.3" y="322.0" text-anchor="middle" class="tick" fill="#94a3b8">exh</text>
+<text x="956.8" y="342" text-anchor="middle" class="tick">n=23</text>
+<rect x="1025.6" y="110.5" width="21" height="217.5" fill="#dc2626" rx="2"/>
+<text x="1036.1" y="106.5" text-anchor="middle" class="tick">94%</text>
+<text x="1062.1" y="322.0" text-anchor="middle" class="tick" fill="#94a3b8">exh</text>
+<text x="1049.6" y="342" text-anchor="middle" class="tick">n=29</text>
+<rect x="640" y="270" width="265" height="50" fill="#ffffff" fill-opacity="0.94" stroke="#cbd5e1" rx="4"/>
+<rect x="646" y="279" width="11" height="9" fill="#dc2626"/><text x="662" y="287" class="note">Exhaustive false UNSAT: 276/320 (86.2%)</text>
+<rect x="646" y="293" width="11" height="9" fill="#f59e0b"/><text x="662" y="301" class="note">Live cadical false UNSAT: 25/36 (69.4%)</text>
+<text x="646" y="314" class="tick">Unfiltered: 0% false UNSAT | Prop T: 25,856/25,856 (1.00x cost)</text>
+<text x="864.0" y="358" text-anchor="middle" class="lbl">Koblitz degree n (non-tau-invariant 6-dim subspace V)</text>
+<text x="593" y="212.0" text-anchor="middle" class="lbl" transform="rotate(-90 593 212.0)">False UNSAT rate on planted SAT</text>
+<text x="34" y="438" class="ptitle">C. Binary Positive Controls: sqrt(2n) Koblitz Rho &amp; n-fold LA</text>
+<rect x="76" y="454" width="464" height="232" fill="#ffffff" stroke="#e2e8f0"/>
+<line x1="76" y1="686.0" x2="540" y2="686.0" stroke="#e2e8f0"/>
+<text x="70" y="689.0" text-anchor="end" class="tick">0x</text>
+<line x1="76" y1="639.6" x2="540" y2="639.6" stroke="#e2e8f0"/>
+<text x="70" y="642.6" text-anchor="end" class="tick">2x</text>
+<line x1="76" y1="593.2" x2="540" y2="593.2" stroke="#e2e8f0"/>
+<text x="70" y="596.2" text-anchor="end" class="tick">4x</text>
+<line x1="76" y1="546.8" x2="540" y2="546.8" stroke="#e2e8f0"/>
+<text x="70" y="549.8" text-anchor="end" class="tick">6x</text>
+<line x1="76" y1="500.4" x2="540" y2="500.4" stroke="#e2e8f0"/>
+<text x="70" y="503.4" text-anchor="end" class="tick">8x</text>
+<line x1="76" y1="454.0" x2="540" y2="454.0" stroke="#e2e8f0"/>
+<text x="70" y="457.0" text-anchor="end" class="tick">10x</text>
+<path d="M112.0,567.7 L136.5,563.2 L161.0,558.9 L185.5,554.8 L210.0,550.7 L234.5,546.8 L259.0,543.0 L283.5,539.3 L308.0,535.6 L332.5,532.1 L357.0,528.6 L381.5,525.3 L406.0,522.0 L430.5,518.7 L455.0,515.5 L479.5,512.4 L504.0,509.3" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6,4"/>
+<path d="M112.0,493.7 L210.0,531.3 L259.0,555.6 L357.0,532.4 L504.0,520.6" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="112.0" cy="493.7" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="112.0" y="485.7" text-anchor="middle" class="tick">8.29x</text>
+<text x="112.0" y="700" text-anchor="middle" class="tick">n=13</text>
+<circle cx="210.0" cy="531.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="210.0" y="523.3" text-anchor="middle" class="tick">6.67x</text>
+<text x="210.0" y="700" text-anchor="middle" class="tick">n=17</text>
+<circle cx="259.0" cy="555.6" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="259.0" y="547.6" text-anchor="middle" class="tick">5.62x</text>
+<text x="259.0" y="700" text-anchor="middle" class="tick">n=19</text>
+<circle cx="357.0" cy="532.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="357.0" y="524.4" text-anchor="middle" class="tick">6.62x</text>
+<text x="357.0" y="700" text-anchor="middle" class="tick">n=23</text>
+<circle cx="504.0" cy="520.6" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="504.0" y="512.6" text-anchor="middle" class="tick">7.13x</text>
+<text x="504.0" y="700" text-anchor="middle" class="tick">n=29</text>
+<rect x="261" y="616" width="270" height="62" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" rx="4"/>
+<line x1="269" y1="631" x2="289" y2="631" stroke="#2563eb" stroke-width="2.2"/><text x="295" y="634" class="note">Measured &lt;-1,tau&gt;-rho (80/80 [k]G==Q)</text>
+<line x1="269" y1="646" x2="289" y2="646" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5,3"/><text x="295" y="649" class="note">Exact theory sqrt(2n) (5.10x..7.62x)</text>
+<text x="269" y="666" class="tick">tau-orbit LA: exact 13x/17x/19x col compress (36/36)</text>
+<text x="308.0" y="716" text-anchor="middle" class="lbl">Koblitz degree n (rho beats IC on 5/5 degrees)</text>
+<text x="37" y="570.0" text-anchor="middle" class="lbl" transform="rotate(-90 37 570.0)">Plain / Quotiented Rho Speedup</text>
+<text x="590" y="438" class="ptitle">D. Prime-Field E(F_p) Analog (24 Curves, 12..18b): Aut(E) Ceiling</text>
+<rect x="632" y="454" width="464" height="232" fill="#ffffff" stroke="#e2e8f0"/>
+<line x1="632" y1="686.0" x2="1096" y2="686.0" stroke="#e2e8f0"/>
+<text x="626" y="689.0" text-anchor="end" class="tick">0.0x</text>
+<line x1="632" y1="652.9" x2="1096" y2="652.9" stroke="#e2e8f0"/>
+<text x="626" y="655.9" text-anchor="end" class="tick">0.5x</text>
+<line x1="632" y1="619.7" x2="1096" y2="619.7" stroke="#e2e8f0"/>
+<text x="626" y="622.7" text-anchor="end" class="tick">1.0x</text>
+<line x1="632" y1="586.6" x2="1096" y2="586.6" stroke="#e2e8f0"/>
+<text x="626" y="589.6" text-anchor="end" class="tick">1.5x</text>
+<line x1="632" y1="553.4" x2="1096" y2="553.4" stroke="#e2e8f0"/>
+<text x="626" y="556.4" text-anchor="end" class="tick">2.0x</text>
+<line x1="632" y1="520.3" x2="1096" y2="520.3" stroke="#e2e8f0"/>
+<text x="626" y="523.3" text-anchor="end" class="tick">2.5x</text>
+<line x1="632" y1="487.1" x2="1096" y2="487.1" stroke="#e2e8f0"/>
+<text x="626" y="490.1" text-anchor="end" class="tick">3.0x</text>
+<line x1="632" y1="454.0" x2="1096" y2="454.0" stroke="#e2e8f0"/>
+<text x="626" y="457.0" text-anchor="end" class="tick">3.5x</text>
+<line x1="632" y1="523.6" x2="1096" y2="523.6" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="1090" y="518.6" text-anchor="end" class="note" fill="#dc2626">Hard ceiling sqrt(6) = 2.449x (|Aut| &lt;= 6)</text>
+<rect x="673.3" y="590.9" width="32" height="95.1" fill="#64748b" rx="3"/>
+<text x="689.3" y="586.9" text-anchor="middle" class="tick">1.43x</text>
+<rect x="713.3" y="592.3" width="32" height="93.7" fill="#64748b" fill-opacity="0.30" stroke="#64748b" stroke-width="1.4" rx="3"/>
+<text x="729.3" y="588.3" text-anchor="middle" class="tick">1.41x</text>
+<text x="709.3" y="700" text-anchor="middle" class="tick">Generic (|Aut|=2)</text>
+<text x="709.3" y="712" text-anchor="middle" class="tick" fill="#475569">1x LA</text>
+<rect x="828.0" y="536.6" width="32" height="149.4" fill="#d97706" rx="3"/>
+<text x="844.0" y="532.6" text-anchor="middle" class="tick">2.25x</text>
+<rect x="868.0" y="553.4" width="32" height="132.6" fill="#d97706" fill-opacity="0.30" stroke="#d97706" stroke-width="1.4" rx="3"/>
+<text x="884.0" y="549.4" text-anchor="middle" class="tick">2.00x</text>
+<text x="864.0" y="700" text-anchor="middle" class="tick">j=1728 (|Aut|=4)</text>
+<text x="864.0" y="712" text-anchor="middle" class="tick" fill="#475569">2x LA</text>
+<rect x="982.7" y="519.9" width="32" height="166.1" fill="#2563eb" rx="3"/>
+<text x="998.7" y="515.9" text-anchor="middle" class="tick">2.51x</text>
+<rect x="1022.7" y="523.6" width="32" height="162.4" fill="#2563eb" fill-opacity="0.30" stroke="#2563eb" stroke-width="1.4" rx="3"/>
+<text x="1038.7" y="519.6" text-anchor="middle" class="tick">2.45x</text>
+<text x="1018.7" y="700" text-anchor="middle" class="tick">j=0 (|Aut|=6)</text>
+<text x="1018.7" y="712" text-anchor="middle" class="tick" fill="#475569">3x LA</text>
+<rect x="642" y="462" width="232" height="44" fill="#ffffff" fill-opacity="0.94" stroke="#cbd5e1" rx="4"/>
+<text x="648" y="476" class="note">Solid = Measured (96/96 rho) | Shaded = sqrt(|Aut|)</text>
+<text x="648" y="490" class="tick">AP/Canon |Z|=0.73/0.91 | 96/96 IC | 0 sub-rho</text>
+<text x="593" y="570.0" text-anchor="middle" class="lbl" transform="rotate(-90 593 570.0)">Aut(E)-Quotiented Rho Speedup</text>
+</svg>

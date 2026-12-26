@@ -1,0 +1,6 @@
+name = "booleanAlgebraicImmunityEcWall"
+version = "0.1.0"
+defaultTargets = ["BooleanAlgebraicImmunityEcWall"]
+
+[[lean_lib]]
+name = "BooleanAlgebraicImmunityEcWall"

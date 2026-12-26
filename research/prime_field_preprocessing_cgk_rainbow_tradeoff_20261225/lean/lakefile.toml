@@ -1,0 +1,6 @@
+name = "preprocessingCgkRainbowTradeoff"
+version = "0.1.0"
+defaultTargets = ["PreprocessingCgkRainbowTradeoff"]
+
+[[lean_lib]]
+name = "PreprocessingCgkRainbowTradeoff"

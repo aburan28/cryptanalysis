@@ -1,0 +1,206 @@
+schema: crypto.experiment/v1
+id: EXP-PGSA-001
+version: 1
+title: Prime-field E(F_p) Guruswami-Sudan multiplicity-s list-decoding and Approximate Lange-Winterhof (tau^2 N) partial-agreement barrier
+status: draft
+owner: antigravity-wave62d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - guruswami-sudan
+  - list-decoding
+  - lange-winterhof
+  - lattes-map
+  - cauchy-schwarz
+  - lean4
+links:
+  protocol: research/prime_field_guruswami_sudan_approx_lw_20261225/PROTOCOL.md
+  results: research/prime_field_guruswami_sudan_approx_lw_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether Guruswami-Sudan multiplicity-s list-decoding down to the Johnson radius
+    t > sqrt(d * n) can uncover any partial-agreement polynomial or rational relation on
+    prime-order E(F_p), and prove the Approximate Lange-Winterhof d >= Omega(tau^2 N)
+    barrier constructively in zero-dep core Lean 4 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact F_p multiplicity-s Guruswami-Sudan list-decoding + Roth-Ruckenstein
+        extraction recover 48/48 noisy Reed-Solomon polynomials at 66.7..75.0% corruption
+        (where unique decoding gets 0/48) and 32/32 noisy small-k Lattes rational maps
+        (k in {2, 3}, 16 curves 14..20b) at 60.0% corruption [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 cold prime-order E(F_p) curves (12..18b), 4 channels, and s in {1, 2, 3},
+        d in {2, 4, 8}, does Guruswami-Sudan list-decoding find 0 Johnson-bound factors and
+        null-indistinguishable candidate agreement (max |pooled Z| < 2.0) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 24 prime-order curves (8..12b) and d in {1, 2, 4, 8, 16, 32}, do 100.0% of
+        exact full-curve agreements satisfy |A(f)| <= sqrt(2*d*N) + 1 and the Cauchy-Schwarz
+        shift-overlap bound while matching the Poisson(1) pseudorandom floor, alongside
+        64/64 verified W=16 Pollard rho solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Guruswami-Sudan multiplicity-s vanishing, the Cauchy-Schwarz shift-overlap
+        pigeonhole lemma on Z/NZ, the Approximate Lange-Winterhof tau^2 N lower bound,
+        and the Johnson-radius n > N/D sample barrier be proved constructively in core
+        Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A recovers 48/48 (100.0%) noisy Reed-Solomon polynomials at 66.7..75.0%
+        corruption with 0 Hasse residuals vs 0/48 for Berlekamp-Welch unique decoding
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Control 1B recovers 32/32 (100.0%) exact small-k Lattes rational maps L_k(x) and
+        k = sqrt(deg u) at 60.0% adversarial corruption across 16 curves 14..20b
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        Panel 2 finds 0 Johnson-bound (t > sqrt(d*n)) factors across all 24 curves,
+        4 cold channels, and (s, d) in {1,2,3}x{2,4,8}, with max |pooled Z| < 2.0 vs
+        matched random-permutation nulls [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 3 confirms 4,608/4,608 (100.0%) satisfaction of |A(f)| <= sqrt(2*d*N)+1 and
+        the exact Cauchy-Schwarz shift-overlap bound, mean extra agreement in [0.75, 1.25],
+        and 64/64 verified W=16 Pollard rho solves with OLS ops30 slope in [0.44, 0.58]
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/GuruswamiSudanApproxLw.lean builds cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 55 constructive proved theorems, 0 sorry, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-guruswami-sudan-approx-lw-20261225
+paths:
+  root: research/prime_field_guruswami_sudan_approx_lw_20261225
+  out: research/prime_field_guruswami_sudan_approx_lw_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Guruswami-Sudan list-decoding crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_guruswami_sudan_approx_lw_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_guruswami_sudan_approx_lw_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_guruswami_sudan_approx_lw_20261225/native/target/release/prime_gs_approx_lw
+      - --seeds
+      - research/prime_field_guruswami_sudan_approx_lw_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-guruswami-sudan-approx-lw/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-guruswami-sudan-approx-lw/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A recovers 48/48 noisy Reed-Solomon polynomials (0/48 unique decoding)
+        and Control 1B recovers 32/32 noisy small-k Lattes rational maps at 60% corruption
+        [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact multiplicity-s Guruswami-Sudan polynomial and
+        rational list-decoding works cleanly far beyond half the minimum distance
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2 extracts 0 Johnson-bound factors across 24 curves, 4 channels, and
+        (s, d) in {1,2,3}x{2,4,8}, with max |pooled Z| < 2.0 vs random-permutation nulls
+        [pcc:unverified].
+      verdict: >-
+        Cold prime-order E(F_p) exhibits zero list-decodable partial polynomial relations
+        down to the Johnson radius [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        4,608/4,608 full-curve agreements satisfy |A(f)| <= sqrt(2*d*N) + 1 and exact
+        Cauchy-Schwarz shift-overlap bounds with Poisson(1) typical floor, and 64/64
+        Pollard rho solves verify [k_rec]G == Q [pcc:unverified].
+      verdict: >-
+        Approximate Lange-Winterhof sqrt(2*d*N) barrier and pseudorandom floor confirmed
+        empirically alongside O(sqrt(N)) Pollard rho [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Guruswami-Sudan multiplicity-s vanishing, Cauchy-Schwarz shift-overlap pigeonhole,
+        Approximate Lange-Winterhof tau^2 N bound, and Johnson-radius n > N/D barrier
+        certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Control 1A or Control 1B recovery failure or nonzero Hasse-derivative residual.
+    - Any Cauchy-Schwarz shift-overlap identity mismatch or Pollard rho solve verification failure.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_guruswami_sudan_approx_lw_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_guruswami_sudan_approx_lw_20261225/REPORT.md
+    - research/prime_field_guruswami_sudan_approx_lw_20261225/REPORT.svg
+    - research/prime_field_guruswami_sudan_approx_lw_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-guruswami-sudan-approx-lw
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

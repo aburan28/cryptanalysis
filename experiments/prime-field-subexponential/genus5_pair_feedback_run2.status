@@ -1,0 +1,10 @@
+Source commit: c1347cdf4a
+Python: 3.12.14
+Command: timeout 120s python3 experiments/prime-field-subexponential/genus5_pair_feedback_graph.py > experiments/prime-field-subexponential/genus5_pair_feedback_graph.json
+Exit status: 0
+Script SHA-256: b1dbeb1dfd3a6c5da75767a92e6f6a32f9bf957abef0e447a6fb99250fe83127
+Raw JSON SHA-256: 404eed9351261706203b7128efe336a7878977e60a3870df5e310d773b145b41
+Observed: graph counts and component sizes match v1 exactly. There are 78 quadric parameters and 156 oriented pencil labels. The shortest cycle length is 3. The sampled even cycle has length 4; its oriented label coefficients are +L_(A,0)+L_(A,1)-L_(B,0)-L_(B,1)=K_C-K_C=0, a canonical ruling identity.
+Scope: special diagonal F_31 graph only. This one four-cycle does not certify all cycles or generic feedback behavior.
+Replay: after a postrun Git checkpoint, timeout 120s python3 experiments/prime-field-subexponential/genus5_pair_feedback_graph.py > /tmp/genus5_pair_feedback_graph_v1_1_replay.json; cmp against the raw JSON exited 0.
+Independent four-cycle audit: for each of its two repeated quadrics, the two edge planes have combined vector-span rank four, confirming opposite rulings; the alternating label relation is K_C-K_C=0.

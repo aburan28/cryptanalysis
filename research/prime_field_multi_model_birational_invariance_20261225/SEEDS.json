@@ -1,0 +1,54 @@
+{
+  "study_id": "PRIME-MULTI-MODEL-BIRATIONAL-INVARIANCE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T01:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256203,
+  "streams": {
+    "panel1_fama_curves": 202612256211,
+    "panel1_famb_curves": 202612256212,
+    "panel1_famc_curves": 202612256213,
+    "panel1_iso_pairs": 202612256214,
+    "panel1_arith_scalars": 202612256215,
+    "panel2_fama_curves": 202612256221,
+    "panel2_famb_curves": 202612256222,
+    "panel2_famc_curves": 202612256223,
+    "panel2_rel_targets": 202612256224,
+    "panel2_rand_fbs": 202612256225,
+    "panel2_perm_null": 202612256226,
+    "panel2_ecdlp_targets": 202612256227,
+    "panel2_rho_walks": 202612256228,
+    "panel3_targets": 202612256231
+  },
+  "panel1_params": {
+    "fama_bits": [14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 20],
+    "famb_bits": [14, 15, 16, 16, 17, 18, 19, 20],
+    "famc_bits": [14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 20],
+    "iso_pairs_per_curve": 400,
+    "arith_scalars_per_curve": 100
+  },
+  "panel2_params": {
+    "fama_bits": [12, 13, 14, 15, 16, 16, 17, 18],
+    "famb_bits": [12, 13, 14, 15, 16, 16, 17, 18],
+    "famc_bits": [12, 13, 14, 15, 16, 16, 17, 18],
+    "rel_targets_per_curve": 500,
+    "rand_fb_trials": 10,
+    "m2_fb_sqrt_coeff": 1.0,
+    "m3_fb_cbrt_coeff": 1.2,
+    "seq_len_fwht": 512,
+    "mi_bins": 16,
+    "perm_null_trials": 200,
+    "rho_walk_width": 16,
+    "fama_ecdlp_targets_per_curve": 2,
+    "famb_ecdlp_targets_per_curve": 1,
+    "famc_ecdlp_targets_per_curve": 1
+  },
+  "panel3_params": {
+    "primes": [103, 307, 1009],
+    "fb_sizes": [4, 6, 8],
+    "fama_aj": [3, 10, 54],
+    "famb_d": [5, 10, 2],
+    "unified_p1009_d": 14,
+    "msolve_timeout_ms": 2500
+  }
+}

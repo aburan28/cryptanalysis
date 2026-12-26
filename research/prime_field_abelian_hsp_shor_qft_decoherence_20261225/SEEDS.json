@@ -1,0 +1,60 @@
+{
+  "study_id": "PRIME-ABELIAN-HSP-SHOR-QFT-DECOHERENCE-VS-CLASSICAL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T10:58:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258803,
+  "streams": {
+    "panel1_small_curve_gen": 202612258811,
+    "panel1_small_targets": 202612258812,
+    "panel2_cf_sampling": 202612258821,
+    "panel3b_cold_curve_gen": 202612258831,
+    "panel3b_cold_targets": 202612258832,
+    "panel3b_qft_queries": 202612258833,
+    "panel3b_probe_pairs": 202612258834,
+    "panel4_rho_small_targets": 202612258841,
+    "panel4_rho_cold_targets": 202612258842,
+    "panel4_rho_walks": 202612258843
+  },
+  "panel1_target_orders": [
+    17, 19, 23, 29, 31, 37, 41, 43,
+    47, 53, 61, 67, 73, 89, 101, 127
+  ],
+  "panel1_params": {
+    "timing_repeats": 3,
+    "explicit_density_matrix_max_n": 43
+  },
+  "panel2_params": {
+    "min_2d_oversample_factor": 4,
+    "min_1d_n2_factor": 2,
+    "mc_sample_shots": 1000
+  },
+  "panel3a_gammas": [
+    0.0, 0.2, 0.4, 0.6, 0.8, 1.0
+  ],
+  "panel3b_cold_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3b_k_queries": [
+    32, 64, 128, 256
+  ],
+  "panel3b_params": {
+    "probe_pairs_per_class": 1024,
+    "mi_bins": 8,
+    "blind_candidate_count": 256
+  },
+  "panel3c_resource_bits": [
+    12, 18, 32, 64, 128, 192, 224, 256
+  ],
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_small_curve": 4,
+    "rho_targets_per_cold_curve": 4
+  }
+}

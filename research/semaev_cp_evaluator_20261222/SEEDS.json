@@ -1,0 +1,37 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "SEMAEV-CP-EVALUATOR-20261222",
+  "master_seed_hex": "00000000013524b4",
+  "master_seed_decimal": 20260020,
+  "prng": {
+    "algorithm": "SplitMix64",
+    "implementation": "Rust u64 wrapping arithmetic; state += 0x9E3779B97F4A7C15; z=(z^(z>>30))*0xBF58476D1CE4E5B9; z=(z^(z>>27))*0x94D049BB133111EB; output=z^(z>>31)",
+    "seed_width_bits": 64,
+    "encoding": "unsigned decimal and fixed-width hexadecimal in this manifest; u64 wrapping arithmetic",
+    "initialization": "SplitMix64::new(child_seed)"
+  },
+  "child_stream_rule": "child_seed = master_seed XOR domain_constant XOR (p * 0xD1B54A32D192ED03) XOR (replicate * 0x9E3779B97F4A7C15), all modulo 2^64",
+  "domain_constants_hex": {
+    "curve_selection": "A5A55A5AF0F00F0F",
+    "planted_control": "C0FFEE123456789A",
+    "replay": "5EED5EED5EED5EED"
+  },
+  "selection_rule": "Starting at the child stream, generate a=1+next_range(p-1), b=1+next_range(p-1), reject duplicate/singular/special/anomalous/composite-order curves, and select the first ordinary non-special prime-order curve. Curve order is counted by quadratic-character table. For each cell choose the first B two-lift abscissae and the last two-lift abscissa as target, with canonical y <= p-y.",
+  "development": {
+    "primes": [103],
+    "curves_ab": [[0, 5], [-3, 45], [2, 11]],
+    "base_sizes": [3, 5, 8],
+    "replicates": [0]
+  },
+  "held_out": {
+    "primes": [101, 107],
+    "curve_selection_replicates": [1, 2],
+    "base_sizes": [3, 5, 8],
+    "reuse_rule": "Replicate 2 is an independent curve-selection sample, not a noise repetition. Neither held-out replicate may alter code, cells, or gates."
+  },
+  "arm_streams": "No arm has an internal random stream. All four arms receive identical materialized public coordinates. F4 and map iteration are deterministic.",
+  "scheduling_seed_hex": "0000000000000000",
+  "scheduling_rule": "Single-threaded operation-count run in arm order direct_grid, cp_split, secant_join, expanded_f4; any admitted timing uses separate predeclared alternating pairs and is not part of this counted protocol.",
+  "target_custody": "No target-generation scalar is needed for natural cells. Planted scalar/sign material remains in fixture custody and is excluded from PublicInstance.",
+  "manifest_sha256": "computed and recorded in the session log before the frozen run; the manifest is immutable thereafter"
+}

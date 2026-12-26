@@ -391,8 +391,7 @@ pub fn cm_orbit_factor_base(
     for (i, pt) in fb.points.iter().enumerate() {
         fb.point_index.insert(curve.key(pt), i);
     }
-    fb.abscissa_list = fb.x_index.keys().copied().collect();
-    fb.abscissa_list.sort_unstable();
+    fb.abscissa_list = fb.x_index.sorted_keys();
     fb.cost.wall_ns = start.elapsed().as_nanos() as u64;
     fb.cost.count("abscissae_scanned", scanned);
     fb.cost.count("legendre_symbols", scanned);
@@ -698,7 +697,7 @@ impl<'i> CmOrbitOracle<'i> {
     fn read_columns(&mut self, fb: &FactorBase<PrimePoint>, cm: &CmData) -> Result<(), String> {
         let mut by_col: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
         for x in &fb.abscissa_list {
-            let Some(&i) = fb.x_index.get(x).and_then(|v| v.first()) else {
+            let Some(i) = fb.x_index.get(*x).and_then(|v| v.first()) else {
                 continue;
             };
             by_col.entry(fb.col_of[i]).or_default().push(i);

@@ -1,0 +1,55 @@
+{
+  "study_id": "PRIME-RITT-LATTES-CHEBYSHEV-DICKSON-COMMUTING-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T12:45:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259404,
+  "streams": {
+    "panel1_prime_gen": 202612259411,
+    "panel1_commutation_rng": 202612259412,
+    "panel1_t2_ic_rng": 202612259413,
+    "panel1_t2_rho_rng": 202612259414,
+    "panel2_prime_gen": 202612259421,
+    "panel2_fp_ic_rng": 202612259422,
+    "panel2_fp_rho_rng": 202612259423,
+    "panel3_cold_curve_gen": 202612259431,
+    "panel3a_commutation_rng": 202612259432,
+    "panel3b_lift_targets_rng": 202612259433,
+    "panel4_rho_targets_rng": 202612259441,
+    "panel4_rho_walk_rng": 202612259442,
+    "panel4_probe_rng": 202612259443
+  },
+  "panel1_params": {
+    "bit_schedule": [12, 14, 16, 18, 20, 22],
+    "primes_per_bits": [3, 3, 4, 4, 3, 3],
+    "total_primes": 20,
+    "commutation_checks_per_prime": 100,
+    "total_commutation_checks": 2000,
+    "covering_checks_per_prime": 100,
+    "total_covering_checks": 2000,
+    "t2_rho_walk_width": 16
+  },
+  "panel2_params": {
+    "bit_schedule": [12, 14, 16, 18, 20],
+    "primes_per_bits": [4, 4, 4, 4, 4],
+    "total_primes": 20,
+    "fp_rho_walk_width": 16
+  },
+  "panel3_params": {
+    "bit_schedule": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bits": 4,
+    "total_curves": 28,
+    "lattes_k_values": [2, 3, 4, 5],
+    "commutation_checks_per_curve": 10,
+    "total_commutation_checks": 280,
+    "lift_targets_per_curve": 1000,
+    "total_lift_targets": 28000,
+    "mi_bins": 8
+  },
+  "panel4_params": {
+    "cold_curves": 28,
+    "targets_per_curve": 4,
+    "total_cold_rho_targets": 112,
+    "rho_walk_width": 16
+  }
+}

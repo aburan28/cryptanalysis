@@ -1,0 +1,6 @@
+name = "classGroupHafnerMcCurleyVsEcNorm"
+version = "0.1.0"
+defaultTargets = ["ClassGroupHafnerMcCurleyVsEcNorm"]
+
+[[lean_lib]]
+name = "ClassGroupHafnerMcCurleyVsEcNorm"

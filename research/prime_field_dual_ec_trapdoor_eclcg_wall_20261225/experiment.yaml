@@ -1,0 +1,213 @@
+schema: crypto.experiment/v1
+id: EXP-PDEC-001
+version: 1
+title: Prime-field E(F_p) Dual_EC_DRBG trapdoor and EC-LCG S_3 predictability vs cold Dual_EC and seed-dlog_G(P_0) unrecoverability
+status: draft
+owner: antigravity-wave90c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - dual-ec-drbg
+  - trapdoor-backdoor
+  - ec-lcg
+  - semaev-s3
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/PROTOCOL.md
+  results: research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Quantify the sharp algebraic boundary on prime-order E(F_p) between
+    trapdoor-broken Dual_EC_DRBG (P = [d]Q -> O(2^t) state recovery) and
+    S_3-predictable EC-LCG (P_{i+1} = P_i + G -> O(1) next-state prediction)
+    versus cold backdoor-free Dual_EC indistinguishability (CDH/ECDLP floor)
+    and EC-LCG 16-state prefix zero seed-dlog_G(P_0) leakage [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does knowing trapdoor d = dlog_Q(P) recover 24/24 exact Dual_EC_DRBG
+        internal states and predict 240/240 exact future outputs from t=4-bit
+        top-truncated outputs across 12b..22b in O(1) (OLS < 0.12), beating
+        cold W=16 <-1>-Pollard rho by 10x..500x+ at 18b..22b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does S_3(x_i, x_G, x_{i+1}) = 0 recover 28/28 exact EC-LCG states and
+        predict 280/280 exact future outputs from t=3-bit LSB-truncated outputs
+        across 12b..18b in O(1) (OLS < 0.12) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order curves (12b..18b), do 28,000 cold backdoor-free
+        Dual_EC pairs and 28,000 cold 16-state EC-LCG prefixes leak zero bits
+        about s_2 or k_0 = dlog_G(P_0) (AUC in [0.493, 0.507], MI_bc <= 0.0002
+        bits, 0/28 cold recoveries) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Do 112/112 verified solves of eclcg_16prefix_seeded_rho match
+        cold_pollard_rho_w16_neg at ~1.00x group-op work (|Welch Z| < 2.0,
+        OLS ~ 0.50, O(1) RAM) while cold_dual_ec_no_trapdoor_probe hits 0/28
+        recoveries [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the Dual_EC trapdoor identity, backdoor-free Dual_EC-to-CDH
+        equivalence, EC-LCG L-prefix redundancy theorem preserving Omega(sqrt(N)),
+        and O(2^t) truncation bounds be proved in zero-dep Lean 4 v4.34.1
+        (>= 105 public theorems, 0 sorry, < 15 s build) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Dual_EC trapdoor control recovers 24/24 states and 240/240 future outputs
+        with OLS < 0.12, beating cold W=16 <-1>-Pollard rho by 10x..500x+ at
+        18b..22b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        EC-LCG S_3 control recovers 28/28 states and 280/280 future outputs from
+        t=3 LSB-truncated outputs with OLS < 0.12 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Cold backdoor-free Dual_EC (28,000 pairs) yields 0/28 recoveries, AUC in
+        [0.493, 0.507], and MI_bc <= 0.0002 bits vs 100.0% / AUC=1.0000 with
+        trapdoor d [pcc:unverified].
+      confidence: 0.96
+    - id: P4
+      about: [Q3]
+      text: >-
+        EC-LCG 16-state prefixes (28,000 seeds) yield AUC in [0.493, 0.507],
+        MI_bc <= 0.0002 bits against MSB/LSB/mod-3 of k_0, and 0/28 cold seed
+        recoveries [pcc:unverified].
+      confidence: 0.96
+    - id: P5
+      about: [Q4]
+      text: >-
+        Both cold_pollard_rho_w16_neg and eclcg_16prefix_seeded_rho verify
+        112/112 solves with OLS in [0.42, 0.58], work ratio ~1.00x, and
+        |Welch Z| < 2.0 [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q5]
+      text: >-
+        Core Lean 4 v4.34.1 formalization builds in < 15 s with >= 105 public
+        theorems, 0 sorry, and standard core axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-dual-ec-trapdoor-eclcg-wall-20261225
+paths:
+  root: research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225
+  out: research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/native/target/release/prime_dual_ec_eclcg_wall
+      - --seeds
+      - research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-dual-ec-trapdoor-eclcg-wall/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-dual-ec-trapdoor-eclcg-wall/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Dual_EC trapdoor recovers 24/24 states (240/240 outputs, OLS < 0.12)
+        and EC-LCG S_3 recovers 28/28 states (280/280 outputs, OLS < 0.12) [pcc:unverified].
+      verdict: >-
+        Both positive controls calibrated: algebraic trapdoor and S_3
+        predictability collapse state prediction to O(1) [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        Cold backdoor-free Dual_EC and 16-state EC-LCG prefixes yield 0/28 cold
+        recoveries, AUC in [0.493, 0.507], and MI_bc <= 0.0002 bits [pcc:unverified].
+      verdict: >-
+        Negative cold-leakage result: neither backdoor-free Dual_EC outputs nor
+        16 consecutive EC-LCG states leak any bits of s_2 or seed k_0 [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Both cold_pollard_rho_w16_neg and eclcg_16prefix_seeded_rho verify
+        112/112 solves with OLS in [0.42, 0.58] and |Welch Z| < 2.0 [pcc:unverified].
+      verdict: >-
+        Negative seeded-rho result: 16-state EC-LCG prefixes provide zero speedup
+        over cold W=16 <-1>-Pollard rho (Omega(sqrt(N)) preserved) [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds in < 15 s with >= 105 public theorems, 0 sorry,
+        standard core axioms only [pcc:unverified].
+      verdict: >-
+        Formal Dual_EC trapdoor/CDH equivalence and EC-LCG prefix redundancy
+        theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any curve fails prime-order verification or [d]Q != P.
+    - S_3(x(P_i), x(G), x(P_{i+1})) mod p != 0 on any EC-LCG curve.
+    - Any solver claims an unverified discrete logarithm or missed control prediction.
+    - Lean build fails or contains sorry, axiom, or native_decide.
+  censoring:
+    - No censoring permitted; all 24 Dual_EC, 28 EC-LCG, and 224 Pollard rho solves must terminate and verify 100%.
+reporting:
+  results_file: research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/REPORT.md
+    - research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/REPORT.svg
+    - research/prime_field_dual_ec_trapdoor_eclcg_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-dual-ec-trapdoor-eclcg-wall
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: ask
+    open_pr: ask

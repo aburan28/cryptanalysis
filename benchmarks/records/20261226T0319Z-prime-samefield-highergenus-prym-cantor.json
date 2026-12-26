@@ -1,0 +1,198 @@
+{
+  "branch": "research/prime-samefield-highergenus-prym-cantor-20261225",
+  "closed_utc": "2026-12-26T03:21:56+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_samefield_highergenus_prym_cantor_20261225/native/target/release/prime_samefield_prym_cantor",
+        "--seeds",
+        "research/prime_field_samefield_highergenus_prym_cantor_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-samefield-highergenus-prym-cantor/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T03:19:10+00:00",
+      "wall_s": 15.524
+    }
+  ],
+  "commit": "d46cb8577926901bf632c16f518f824c474d960a",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T03:19:09+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-samefield-highergenus-prym-cantor"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0319Z-prime-samefield-highergenus-prym-cantor",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p1_ic_cantor_slope_vs_jac",
+      "note": "Panel 1 g=3 GTTD IC Cantor-ops OLS slope vs |Jac| (R^2=0.9448; 11.19x win @p=307)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.2394,
+        0.3252
+      ],
+      "unit": "ratio",
+      "value": 0.2823
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p1_rho_cantor_slope_vs_jac",
+      "note": "Panel 1 Jac(C_3) W=16 Pollard rho Cantor-ops OLS slope vs |Jac| (42/42 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4434,
+        0.6818
+      ],
+      "unit": "ratio",
+      "value": 0.5626
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "p1_largest_p_cantor_speedup",
+      "note": "Panel 1 p=307 (24.85b Jac) rho/IC Cantor-ops speedup (6.48x in ops30)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 11.1904
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p2_bielliptic_g3_ic_ops30_slope",
+      "note": "Panel 2 bielliptic g=3 GTTD IC ops30 OLS slope vs p (R^2=0.9993; exact 4/3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        1.323,
+        1.3624
+      ],
+      "unit": "ratio",
+      "value": 1.3427
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p2_direct_e_rho_ops30_slope",
+      "note": "Panel 2 direct E(F_p) W=16 Pollard rho ops30 OLS slope vs p (48/48 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3389,
+        0.5786
+      ],
+      "unit": "ratio",
+      "value": 0.4588
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3,
+      "name": "p2_16b_ic_over_rho_ratio",
+      "note": "Panel 2 16b mean ops30 slowdown of transferred g=3 IC vs direct E(F_p) Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 45877.99
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3_kuhn_g2_ic_ops30_slope",
+      "note": "Panel 3 Kuhn (3,3)-split g=2 GTTD IC ops30 OLS slope vs p (R^2=0.9963; exact 1.0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.9514,
+        1.0202
+      ],
+      "unit": "ratio",
+      "value": 0.9858
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3_direct_e_rho_ops30_slope",
+      "note": "Panel 3 direct E(F_p) W=16 Pollard rho ops30 OLS slope vs p (48/48 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.343,
+        0.5603
+      ],
+      "unit": "ratio",
+      "value": 0.4516
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 9,
+      "name": "p3_16b_ic_over_rho_ratio",
+      "note": "Panel 3 16b mean ops30 slowdown of transferred g=2 IC vs direct E(F_p) Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 357.23
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 15.524
+    }
+  ],
+  "problem": "ecdlp:prime-samefield-highergenus-prym-cantor",
+  "raw": [
+    {
+      "bytes": 32618,
+      "path": "benchmarks/20261225-prime-samefield-highergenus-prym-cantor/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/6b/6bedca2c39b702fa660362394d5c7d04b94f184c3e00ab186ec2b5563a16dc07",
+      "sha256": "6bedca2c39b702fa660362394d5c7d04b94f184c3e00ab186ec2b5563a16dc07",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_samefield_highergenus_prym_cantor_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_samefield_highergenus_prym_cantor_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-samefield-highergenus-prym-cantor",
+  "status": "measured",
+  "summary": "Wave 66C same-field higher-genus Prym & Cantor-Mumford paradox: P1 14 Jac(C_3) curves (4200/4200 axioms, 42/42 solves) GTTD IC slope 0.2823 vs Jac rho 0.5626 (11.19x win @p=307); P2 16 bielliptic g=3 covers (4096/4096 homs, 65536 trials, 0 pure non-taut, Prym Z=-0.37) IC ops30 slope 1.3427 (45878x loss @16b vs direct E rho 0.4588); P3 16 Kuhn g=2 covers (4096/4096 homs, 65536 trials, Z=+0.90, 48/48 IC) IC slope 0.9858 (357.2x loss @16b vs E rho 0.4516); P4 90 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

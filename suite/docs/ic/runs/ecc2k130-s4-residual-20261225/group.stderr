@@ -1,0 +1,5 @@
+s4_six_lowered_xors=3750 added_clauses=18122
+s4_six_circuit vars=158553 clauses=453551 xors=7810
+s4_residual_root activation=1 roots=8 guard=15 clauses=1024
+s4_residual_root activation=1 roots=8 guard=15 clauses=1032
+s4_six_fixed_control_total_s=4.243

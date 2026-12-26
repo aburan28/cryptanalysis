@@ -1,0 +1,6 @@
+name = "shorMpsEntanglementBarrier"
+version = "0.1.0"
+defaultTargets = ["ShorMpsEntanglementBarrier"]
+
+[[lean_lib]]
+name = "ShorMpsEntanglementBarrier"

@@ -1,0 +1,388 @@
+{
+  "all_squarefree": true,
+  "cases": [
+    {
+      "curve_smooth": true,
+      "degree_bound": 16,
+      "discriminant_degree": 8,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 2,
+      "gcd_degree": 0,
+      "k": 0,
+      "n": 5
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 16,
+      "discriminant_degree": 10,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 2,
+      "gcd_degree": 0,
+      "k": 1,
+      "n": 5
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 24,
+      "discriminant_degree": 12,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 3,
+      "gcd_degree": 0,
+      "k": 0,
+      "n": 7
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 24,
+      "discriminant_degree": 14,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 3,
+      "gcd_degree": 0,
+      "k": 1,
+      "n": 7
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 24,
+      "discriminant_degree": 14,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 3,
+      "gcd_degree": 0,
+      "k": 2,
+      "n": 7
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 32,
+      "discriminant_degree": 16,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 4,
+      "gcd_degree": 0,
+      "k": 0,
+      "n": 9
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 32,
+      "discriminant_degree": 18,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 4,
+      "gcd_degree": 0,
+      "k": 1,
+      "n": 9
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 32,
+      "discriminant_degree": 18,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 4,
+      "gcd_degree": 0,
+      "k": 2,
+      "n": 9
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 32,
+      "discriminant_degree": 18,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 4,
+      "gcd_degree": 0,
+      "k": 3,
+      "n": 9
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 40,
+      "discriminant_degree": 20,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 5,
+      "gcd_degree": 0,
+      "k": 0,
+      "n": 11
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 40,
+      "discriminant_degree": 22,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 5,
+      "gcd_degree": 0,
+      "k": 1,
+      "n": 11
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 40,
+      "discriminant_degree": 22,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 5,
+      "gcd_degree": 0,
+      "k": 2,
+      "n": 11
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 40,
+      "discriminant_degree": 22,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 5,
+      "gcd_degree": 0,
+      "k": 3,
+      "n": 11
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 40,
+      "discriminant_degree": 22,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 5,
+      "gcd_degree": 0,
+      "k": 4,
+      "n": 11
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 48,
+      "discriminant_degree": 24,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 6,
+      "gcd_degree": 0,
+      "k": 0,
+      "n": 13
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 48,
+      "discriminant_degree": 26,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 6,
+      "gcd_degree": 0,
+      "k": 1,
+      "n": 13
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 48,
+      "discriminant_degree": 26,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 6,
+      "gcd_degree": 0,
+      "k": 2,
+      "n": 13
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 48,
+      "discriminant_degree": 26,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 6,
+      "gcd_degree": 0,
+      "k": 3,
+      "n": 13
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 48,
+      "discriminant_degree": 26,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 6,
+      "gcd_degree": 0,
+      "k": 4,
+      "n": 13
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 48,
+      "discriminant_degree": 26,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 6,
+      "gcd_degree": 0,
+      "k": 5,
+      "n": 13
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 56,
+      "discriminant_degree": 28,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 7,
+      "gcd_degree": 0,
+      "k": 0,
+      "n": 15
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 56,
+      "discriminant_degree": 30,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 7,
+      "gcd_degree": 0,
+      "k": 1,
+      "n": 15
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 56,
+      "discriminant_degree": 30,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 7,
+      "gcd_degree": 0,
+      "k": 2,
+      "n": 15
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 56,
+      "discriminant_degree": 30,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 7,
+      "gcd_degree": 0,
+      "k": 3,
+      "n": 15
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 56,
+      "discriminant_degree": 30,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 7,
+      "gcd_degree": 0,
+      "k": 4,
+      "n": 15
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 56,
+      "discriminant_degree": 30,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 7,
+      "gcd_degree": 0,
+      "k": 5,
+      "n": 15
+    },
+    {
+      "curve_smooth": true,
+      "degree_bound": 56,
+      "discriminant_degree": 30,
+      "extra_checks": [
+        true,
+        true,
+        true
+      ],
+      "g": 7,
+      "gcd_degree": 0,
+      "k": 6,
+      "n": 15
+    }
+  ],
+  "field_prime": 257,
+  "fixed_v_coefficients": 0,
+  "model": "y^2=x^(2g+1)-x+1",
+  "prng": "none",
+  "sympy_version": "1.14.0"
+}

@@ -42,8 +42,11 @@
 //! recovered ratio is `d + (random unit)` mod `p`, **uniformly random
 //! in `F_p`**.  The attack fails for Hensel lifts.
 //!
-//! Canonical lifts force `T = 0` by construction.  Constructing them
-//! at cryptographic scale is the open hard problem.
+//! Canonical curve lifts alone do not force `T = 0`. The compatible prime-to-`p`
+//! torsion section is homomorphic, but its formal logarithm vanishes: `[n]` of
+//! each lifted point is exactly the identity, so the proposed ratio is `0/0`.
+//! Non-additive extraction needs an independent relation and a charged scalar
+//! selector; the torsion/Miller screen tests one such proposal explicitly.
 //!
 //! # What this module does
 //!

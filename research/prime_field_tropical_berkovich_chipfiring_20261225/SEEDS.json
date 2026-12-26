@@ -1,0 +1,58 @@
+{
+  "study_id": "PRIME-TROPICAL-BERKOVICH-CHIPFIRING-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:56:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255801,
+  "streams": {
+    "panel1a_chipfiring_targets": 202612255811,
+    "panel1a_rho_baseline": 202612255812,
+    "panel1b_tate_points": 202612255813,
+    "panel2_curve_gen": 202612255821,
+    "panel2_graph_audit": 202612255822,
+    "panel2_mi_perm_null": 202612255823,
+    "panel3_curve_gen": 202612255831,
+    "panel3_s3_sample": 202612255832,
+    "panel3_s4_sample": 202612255833,
+    "panel3_eq_control": 202612255834
+  },
+  "panel1a_params": {
+    "plain_cycles": [16, 24, 32],
+    "plain_cycle_targets": 2,
+    "multi_cycles": [[10, 2], [12, 3], [15, 4], [18, 5]],
+    "wheels_k": [8, 14, 22, 31],
+    "mobius_k": [6, 9, 12, 16],
+    "theta_banana_circulant": [
+      {"kind": "theta", "lengths": [3, 4, 5, 5, 5]},
+      {"kind": "theta", "lengths": [5, 5, 5, 6, 6, 6]},
+      {"kind": "banana_chain", "n": 10, "w": 3},
+      {"kind": "circulant_12", "n": 31}
+    ],
+    "high_order_targets": 4,
+    "live_rho_max_order_bits": 20
+  },
+  "panel1b_params": {
+    "tate_curves": [
+      {"p": 5, "n": 5, "u_q": 2},
+      {"p": 7, "n": 7, "u_q": 3},
+      {"p": 11, "n": 11, "u_q": 2},
+      {"p": 13, "n": 13, "u_q": 5}
+    ],
+    "pairs_per_curve": 1500,
+    "dlp_targets_per_curve": 100
+  },
+  "panel2_params": {
+    "bit_schedule": [12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 18, 18, 18, 18],
+    "factor_base_sizes": [16, 32, 64],
+    "mi_perm_replicates": 20,
+    "mi_bins": 4
+  },
+  "panel3_params": {
+    "bit_schedule": [12, 12, 12, 12, 14, 14, 14, 14, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18, 20, 20, 20, 20],
+    "s3_pairs_per_curve": 1000,
+    "s4_tuples_per_curve": 200,
+    "ell_primes": [2, 3, 5, 7],
+    "eq_s3_triples_per_curve": 100,
+    "eq_s4_quads_per_curve": 40
+  }
+}

@@ -1,0 +1,6 @@
+name = "galoisCohomologyHilbert90KummerEcWall"
+version = "0.1.0"
+defaultTargets = ["GaloisCohomologyHilbert90KummerEcWall"]
+
+[[lean_lib]]
+name = "GaloisCohomologyHilbert90KummerEcWall"

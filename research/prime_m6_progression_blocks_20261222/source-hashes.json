@@ -1,0 +1,255 @@
+{
+  "schema": "prime-m6-progression-source-hashes/v1",
+  "files": [
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/AMENDMENT.md",
+      "sha256": "64d47fd867948dd9c7e5f5ae1013355c501258f86a6a85c9e125ac60ede36337",
+      "bytes": 1691
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/COLD_FREEZE.md",
+      "sha256": "e16a11cfe86b3b70f99bfa05b260c4a3d0c3ba11109dc2310fc8114478025919",
+      "bytes": 1107
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/CORRECTNESS_ADDENDUM.md",
+      "sha256": "140693330167539e4d81a90bd54e966ed400b71fe76ab17d2cda424cfa6e5a69",
+      "bytes": 1726
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/DEV_DECISION.md",
+      "sha256": "e3154eaf3867a0ac8ae92b0395e0f211cc971b17bd6c77295ade2bee9b6a22e1",
+      "bytes": 1912
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/HOLDOUT_FREEZE.md",
+      "sha256": "8e264ffe2a59f8849eb860d37f419d9e3cc02277e73f9f6fccf44ceae5be252d",
+      "bytes": 1331
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/NEGATIVE_RESULTS.md",
+      "sha256": "01b9943ff5c857f0c1e886cee842f3e9b0468fec42c622abb60a5fdfd16308dc",
+      "bytes": 3145
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/PROTOCOL.md",
+      "sha256": "18fc20bf424fd3ad3a46dfb9ab69a4918ac40f75086488d247498d1c8e770414",
+      "bytes": 6773
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/REPORT.md",
+      "sha256": "a2e9193cd3aad187c8af481832e5c8531b5ff4d7e97cd8929b75a67722c78b66",
+      "bytes": 9292
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/audit-receipt.pdf",
+      "sha256": "c3596024f0639308fb42866ca571b085b5a847d433001dee45ef5fde163cd38d",
+      "bytes": 2650
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/audit.json",
+      "sha256": "2bf38df572e49c9131b5ac2bacf30e38fe5c3e5823e011df640c7adf0c956f8c",
+      "bytes": 2182
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/audit.py",
+      "sha256": "4d2b032830cf17dd81bb8ebb9f05765dfcf7696dc2e6f4106d3a163312e08166",
+      "bytes": 8112
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/audit_cold.py",
+      "sha256": "fda470158847f52f4e8f6c80c6b49be0ae4c99a055f3760a15d69a509adb08ec",
+      "bytes": 3799
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/candidate-dev.json",
+      "sha256": "385f6c5cfb59b7a9efb8418df221d518e914010f8cdf56d5aea10a9b45c22768",
+      "bytes": 2946589
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/candidate-dev.pdf",
+      "sha256": "886415d6c96fdc1e8f7e3bf7779a452741140336cc61e7c232bfab678a8f77b2",
+      "bytes": 2770
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/candidate-holdout.json",
+      "sha256": "643217acdc806b2d81d3dc0ba13546f9b73e1ffd9107469cb9ad4535a5ebd214",
+      "bytes": 990689
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/candidate-holdout.pdf",
+      "sha256": "0a07ea951308a02578f8a83b948f6908a7bb06a1f9c1d828f9e81e7ea7d9e109",
+      "bytes": 2530
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/cold-audit-receipt.pdf",
+      "sha256": "cc07735b39280ac2dfdc0aa7e1bfd9c20c427a03d6a0fcaf6ac7a952232faafd",
+      "bytes": 2392
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/cold-audit.json",
+      "sha256": "4b48716da63c643154becc5106a5d86d06fd9ee8e63d0e11578d393bc59b5d6f",
+      "bytes": 6026
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/cold-candidate-controls.json",
+      "sha256": "d8717d931b706cdeb15bb2d65c4013b152a532d1bd105de7fcab0f3965ed1a8f",
+      "bytes": 29682
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/cold-candidate-receipt.pdf",
+      "sha256": "26ae953f2e2fb8b7d237949427111b2abf1045d5f7bedd2687b1ff8161c12b79",
+      "bytes": 3106
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/controls-receipt.pdf",
+      "sha256": "10ffd199f3b413469e7ca35c2d285806e28d351f8b9bdedf5320ec1680a73976",
+      "bytes": 2963
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/controls.json",
+      "sha256": "1688ab97e75030dfb59078c9c8899988d439ac613eb40644a5725fdfe692a450",
+      "bytes": 11874
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/cost-comparison.pdf",
+      "sha256": "333e10eeb055e7c7ef90197ec11746f6ed50d429c5cc1aef95f5ce3563096fb5",
+      "bytes": 22772
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/cost-comparison.svg",
+      "sha256": "58d5ed1a7e24c2ebdecc08f2f44ba5709d03366b9965027ad9784931c9a37cfa",
+      "bytes": 69120
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/exceptions.json",
+      "sha256": "7f5638489c6a59d81c31f71a0ff01351a493c00605e543322207b420e4cf433b",
+      "bytes": 572
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/exceptions.py",
+      "sha256": "293cf95ca1b31efc92b6c2145719ccf36d36a714ba6f91d5341a48dd5c2abb99",
+      "bytes": 1622
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/factordb-recheck.json",
+      "sha256": "f68d875f23e3c5ff7e828018f77ef4d658df04e2f04d54f9fb665c0285e4d819",
+      "bytes": 1470
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/make_source_hashes.py",
+      "sha256": "075c4cd891c0346cdca01a626d53a7a38722a64363643438adf4e33cd0e221cf",
+      "bytes": 721
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/probe_blocks.py",
+      "sha256": "2243c035e9011fe4e2a94e757086d3e976844176d0babef929843d57c5835129",
+      "bytes": 8280
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/recheck_factordb.py",
+      "sha256": "7c7aabbeae72d7778b8f9720dad31fc8c8e96231e3aa3395523386c28bea12f7",
+      "bytes": 951
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/render_audit.py",
+      "sha256": "ef461e8bb428f58f88b29aa0315819c7b2dc22d6a4cbc48eb430d4d93f3cbf3b",
+      "bytes": 2634
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/render_cold.py",
+      "sha256": "90b5cafda67daa2ba3f4d8b5bbb04b142d065562f3e38cb7ac6c5093a83b7cce",
+      "bytes": 2255
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/render_cold_audit.py",
+      "sha256": "bde67d0489b0515d156dfe0fdfb0ee8ee6458d436e2a21521ecb573cf47b315f",
+      "bytes": 1985
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/render_controls.py",
+      "sha256": "275d1178b79bd1b32690f538c6f48e2d2bf9b3518168ee95f407fa312e31e05f",
+      "bytes": 2028
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/render_panel.py",
+      "sha256": "1595bea6728bc2bb179ac6156307486b1f92ee5fef516ea1c593be8a2d7a01b3",
+      "bytes": 2713
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/render_selection.py",
+      "sha256": "8b1db19cf19014602781101963eae6e08c4c83c78067688d3c0748309dbb3ea6",
+      "bytes": 2664
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/render_summary.py",
+      "sha256": "94fe2f751b5022d7418b0dd9c3b5fd9f2ff09d41bce3e167f1ad5996bddc6767",
+      "bytes": 3795
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/select_blocks.py",
+      "sha256": "6524999654bd72ebe3d0238fad66763e08ffa83aac7be8e700ee92239928424e",
+      "bytes": 6724
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/selection-receipt.pdf",
+      "sha256": "1f36c27327d4acbe6465c2fa7eed3d86c61107f6a563a768c5af9d872c5e6d01",
+      "bytes": 2722
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/selection.json",
+      "sha256": "a4c836b97c3f82fa51d186730fd15f134adb9bd5df2914b54767252cf6245cfc",
+      "bytes": 101695
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/solve_candidate.py",
+      "sha256": "bb19965a6becb428faefd4881b5ead89d3a63bfc2fbd77461edaf225fc5c3c91",
+      "bytes": 4548
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/solve_controls.py",
+      "sha256": "e2d7384462970419a2a410075d3f4d6184debf5e0dc74e10f77bbea6e89cdd2e",
+      "bytes": 4946
+    },
+    {
+      "path": "research/prime_m6_progression_blocks_20261222/summary.csv",
+      "sha256": "79a2aac6bb35965a108ec953f2cbe24060a0b3ac381724d1624841b94a62a4fa",
+      "bytes": 1930
+    },
+    {
+      "path": "benchmarks/records/20261222T2017Z-prime-m6-progression-selection.json",
+      "sha256": "224e94a3b3db1d572bb8c69e379f7fc8f5ac29502d283f654bc369d3f173d104",
+      "bytes": 1921
+    },
+    {
+      "path": "benchmarks/records/20261222T2021Z-prime-m6-progression-dev.json",
+      "sha256": "c2fc4e5df54f677a68c57a1366d6590d8741ec3292ea091615eeadeef9410172",
+      "bytes": 1960
+    },
+    {
+      "path": "benchmarks/records/20261222T2023Z-prime-m6-progression-holdout.json",
+      "sha256": "005967f7ef6c6d8d06f1323aff356782eb40c45591d9d5c6551957bdf68c0b42",
+      "bytes": 1929
+    },
+    {
+      "path": "benchmarks/records/20261222T2025Z-prime-m6-progression-controls.json",
+      "sha256": "d8a4000f8e13b4a1cbbd5cbfb29a4c881ece6b7ca5dd22a1a505871d015f3a2c",
+      "bytes": 1917
+    },
+    {
+      "path": "benchmarks/records/20261222T2029Z-prime-m6-progression-audit.json",
+      "sha256": "5b9f25ee937a0e4ae3941dd151ac6e4d9024519501e55a015410c748834b7c02",
+      "bytes": 2796
+    },
+    {
+      "path": "benchmarks/records/20261222T2035Z-prime-m6-progression-cold-candidate.json",
+      "sha256": "ff916f7ce882436832d56f06ea6070cecb800f7f05c34dc3d968a03b504eb652",
+      "bytes": 1968
+    },
+    {
+      "path": "benchmarks/records/20261222T2037Z-prime-m6-progression-cold-audit.json",
+      "sha256": "deb6ecff85067a87a9d2b643cd417c37797b9cdd09068c0122d4292114e05d2b",
+      "bytes": 1906
+    }
+  ]
+}

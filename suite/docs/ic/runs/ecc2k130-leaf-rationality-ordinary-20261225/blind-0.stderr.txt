@@ -1,0 +1,23 @@
+id=blind-0 setup_s=4.081317 vars=214464 clauses=608528 xors=11836
+id=blind-0 lowered_xors=4142 added_clauses=18230 conversion_s=0.063269
+sat_telemetry elapsed_s=0.007 phase=cnf phase_s=0.000 progress=0/20 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
+sat_telemetry elapsed_s=1.007 phase=xor-pivot phase_s=0.156 progress=2572508/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=17796 xor_row_scans=0 cnf_ns=5739 xor_ns=0
+sat_telemetry elapsed_s=2.007 phase=xor-pivot phase_s=1.156 progress=40854228/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=107503 xor_row_scans=0 cnf_ns=5739 xor_ns=0
+sat_telemetry elapsed_s=3.007 phase=xor-pivot phase_s=2.156 progress=83483404/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=194655 xor_row_scans=0 cnf_ns=5739 xor_ns=0
+sat_telemetry elapsed_s=4.007 phase=xor-pivot phase_s=3.156 progress=122049188/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=271925 xor_row_scans=0 cnf_ns=5739 xor_ns=0
+lazy_target_root activation=1 roots=2 guard=5 clauses=181
+lazy_leaf check=1 side=0 weight=5 finite=false
+lazy_leaf block=1 side=0 weight=5 guard=5
+lazy_leaf check=2 side=2 weight=5 finite=true
+sat_telemetry elapsed_s=5.009 phase=xor-pivot phase_s=0.226 progress=49399820/140090896 decisions=170 conflicts=0 clause_visits=26823 xor_passes=8 xor_row_ops=358109 xor_row_scans=82807 cnf_ns=13274278 xor_ns=4757510964
+lazy_leaf check=3 side=1 weight=5 finite=true
+sat_telemetry elapsed_s=6.011 phase=xor-pivot phase_s=0.045 progress=690584/140090896 decisions=266 conflicts=0 clause_visits=88435 xor_passes=14 xor_row_ops=423087 xor_row_scans=144096 cnf_ns=33153741 xor_ns=5920909713
+lazy_leaf check=4 side=0 weight=4 finite=true
+lazy_three_leaf activation=1 roots=4 guard=142 clauses=516
+lazy_leaf check=5 side=3 weight=5 finite=true
+sat_telemetry elapsed_s=7.011 phase=xor-pivot phase_s=0.295 progress=69911608/140090896 decisions=298 conflicts=0 clause_visits=133043 xor_passes=18 xor_row_ops=522864 xor_row_scans=180023 cnf_ns=45486852 xor_ns=6653035108
+sat_telemetry elapsed_s=8.012 phase=xor-pivot phase_s=0.008 progress=1792/11836 decisions=426 conflicts=0 clause_visits=195590 xor_passes=27 xor_row_ops=552134 xor_row_scans=240546 cnf_ns=68749251 xor_ns=7917184894
+sat_telemetry elapsed_s=9.012 phase=xor-pivot phase_s=0.001 progress=256/11836 decisions=1322 conflicts=26 clause_visits=202122 xor_passes=55 xor_row_ops=556079 xor_row_scans=253134 cnf_ns=71681611 xor_ns=8919226116
+sat_telemetry elapsed_s=10.014 phase=xor-pivot phase_s=0.009 progress=2560/11836 decisions=2442 conflicts=61 clause_visits=204740 xor_passes=90 xor_row_ops=556079 xor_row_scans=253134 cnf_ns=72798991 xor_ns=9907759405
+sat_telemetry elapsed_s=11.014 phase=xor-pivot phase_s=0.021 progress=7424/11836 decisions=3562 conflicts=96 clause_visits=207358 xor_passes=125 xor_row_ops=556079 xor_row_scans=253134 cnf_ns=73903325 xor_ns=10891371038
+id=blind-0 solver_stats=SolverStats { decisions: 3658, conflicts: 100, restarts: 0, propagations: 146415, xor_passes: 128, xor_propagations: 5542, xor_conflicts: 100, xor_repivots: 643490, learnt_clauses: 99, xor_row_ops: 556079, xor_row_scans: 253134, xor_reason_lits: 573203, clause_visits: 207589, clause_lit_visits: 102043, analyze_lit_visits: 848, learnt_lits_raw: 846, learnt_lits_kept: 846, ns_propagate_clauses: 74000782, ns_propagate_xors: 11000916383, ns_analyze: 1819463, ns_minimize: 1110818, ns_reduce_db: 0, conflict_level_sum: 55562, max_level: 557 }

@@ -1,0 +1,209 @@
+schema: crypto.experiment/v1
+id: EXP-PGLD-001
+version: 1
+title: Matrix-group GL_2(F_p)/SL_2(F_p) Menezes-Wu eigenvalue DLP collapse vs prime-order E(F_p) faithful linear-representation dimension wall
+status: draft
+owner: antigravity-wave89c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - matrix-group-dlp
+  - menezes-wu
+  - gl2-sl2
+  - representation-dimension
+  - tate-pairing
+  - index-calculus
+  - lean4
+links:
+  protocol: research/prime_field_matrix_group_gl2_rep_dim_20261225/PROTOCOL.md
+  results: research/prime_field_matrix_group_gl2_rep_dim_20261225/REPORT.md
+question:
+  summary: >-
+    Demonstrate why GL_2(F_p)/SL_2(F_p) matrix DLPs and k=2 supersingular curves collapse
+    via Menezes-Wu diagonalization to O(1) or live sub-rho index calculus (OLS < 0.35),
+    while cold prime-order E(F_p) admits zero faithful F_p-linear representations below
+    d_min = ord_N(p) = Theta(N), forcing Omega(N^2) matrix-vector cost [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 24 primes (12b..22b), do zero-dep Menezes-Wu GL_2/SL_2 solvers verify 24/24
+        unipotent O(1), 24/24 split F_p^* index calculus (OLS < 0.35), and 24/24 nonsplit
+        Z[i] T_2(F_p) index calculus (OLS < 0.35) vs matched Pollard rho (~0.50) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 supersingular k=2 curves y^2=x^3+x (12b..22b), does the reduced Tate
+        pairing regular representation M(P) in SL_2(F_p) verify 1,600/1,600 homomorphisms
+        and solve 16/16 live ECDLP instances via Menezes-Wu at OLS < 0.35 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 32 cold prime-order E(F_p) curves (12b..20b), do 32/32 have N dividing no
+        |GL_d(F_p)| for d<=32 with d_min=ord_N(p) scaling ~1.00 (median d_min/N > 0.20)
+        and 0/160 auxiliary chars d_min(F_q)<=32, while 28,000 cold GL_2/GL_3 coordinate
+        lifts give 0/28,000 homomorphisms and null AUC/MI [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Comparing all 6 methods end-to-end (including 112/112 cold W=16 Pollard rho solves
+        on 28 curves), does the single-matvec Omega(d_min^2) floor scale at OLS ~2.00 and
+        lose exponentially to O(sqrt(N)) rho on 32/32 curves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can unipotent power, 2x2 similarity/Menezes-Wu, SL_2 complex-regular-rep
+        homomorphism, GL_d(F_p) prime-order divisibility dichotomy, and Omega(d_min^2) vs
+        O(sqrt(N)) separation be machine-checked in >= 105 zero-sorry core Lean 4 v4.34.1
+        theorems in < 15 s [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 3 GL_2/SL_2 classes verify 24/24 A^k==B mod p: unipotent O(1) (slope ~0.00),
+        split F_p^* IC slope < 0.35 vs rho ~0.50, and nonsplit Z[i] IC slope < 0.35 vs
+        rho ~0.50 [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        k=2 supersingular Tate regular rep verifies 1,600/1,600 exact SL_2 homomorphisms
+        and solves 16/16 live ECDLP targets via Menezes-Wu at OLS < 0.35 [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        32/32 cold prime-order curves have N not dividing |GL_d(F_p)| for d<=32, d_min
+        scales in [0.85, 1.15] with median d_min/N > 0.20, and 0/160 auxiliary-char pairs
+        have d_min(F_q) <= 32 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Explicit GL_2/GL_3 polynomial coordinate lifts yield 0/28,000 exact homomorphisms
+        with pooled AUC in [0.493, 0.507] and MI_bc <= 0.0002 bits [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        cold_ec_pollard_rho_w16_neg verifies 112/112 solves (OLS ~0.50, O(1) RAM < 1 KiB),
+        while cold_gl_dmin_matmul_floor scales at OLS ~2.00 and loses on 32/32 curves
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/MatrixGroupGl2RepDimEcWall.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 105 constructive theorems, 0 sorry, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-matrix-group-gl2-rep-dim-20261225
+paths:
+  root: research/prime_field_matrix_group_gl2_rep_dim_20261225
+  out: research/prime_field_matrix_group_gl2_rep_dim_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep GL_2/SL_2 Menezes-Wu & rep-dim crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_matrix_group_gl2_rep_dim_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_matrix_group_gl2_rep_dim_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_matrix_group_gl2_rep_dim_20261225/native/target/release/prime_gl2_rep_dim
+      - --seeds
+      - research/prime_field_matrix_group_gl2_rep_dim_20261225/SEEDS.json
+      - --out
+      - research/prime_field_matrix_group_gl2_rep_dim_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_matrix_group_gl2_rep_dim_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        24/24 unipotent O(1), 24/24 split IC (OLS < 0.35), 24/24 nonsplit IC (OLS < 0.35),
+        1,600/1,600 k=2 Tate SL_2 homomorphisms, and 16/16 k=2 ECDLP solves (OLS < 0.35)
+        all verify cleanly [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: Menezes-Wu linear algebra collapses GL_2/SL_2 matrix
+        DLPs and k=2 supersingular EC embeddings to O(1) or live sub-rho index calculus
+        [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        32/32 cold curves have N dividing no |GL_d(F_p)| for d<=32, d_min scales ~1.00
+        (median d_min/N > 0.20), 0/160 aux chars have d_min<=32, 0/28,000 coordinate lifts
+        are homomorphic (AUC in [0.493, 0.507], MI_bc <= 0.0002), 112/112 cold rho verify
+        at ~0.50, and single-matvec floor scales ~2.00 losing on 32/32 curves [pcc:unverified].
+      verdict: >-
+        Faithful linear-representation dimension wall confirmed: cold prime-order E(F_p)
+        cannot embed faithfully into GL_d(F_p) below d_min = ord_N(p) = Theta(N), blocking
+        matrix-group Menezes-Wu reductions by an Omega(N^2) vs O(sqrt(N)) exponential wall
+        [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public constructive theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Unipotent power, similarity/Menezes-Wu reduction, SL_2 regular-rep homomorphism,
+        GL_d(F_p) prime-divisibility dichotomy, and Omega(d_min^2) separation certified in
+        core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any matrix DLP fails A^k==B mod p or any ECDLP solve fails [k_rec]G==Q.
+    - Any k=2 supersingular homomorphism check fails M(P+Q)==M(P)*M(Q) or det==1.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_matrix_group_gl2_rep_dim_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_matrix_group_gl2_rep_dim_20261225/REPORT.md
+    - research/prime_field_matrix_group_gl2_rep_dim_20261225/REPORT.svg
+    - research/prime_field_matrix_group_gl2_rep_dim_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-matrix-group-gl2-rep-dim
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

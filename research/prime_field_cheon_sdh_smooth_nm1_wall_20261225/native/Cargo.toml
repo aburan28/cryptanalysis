@@ -1,0 +1,10 @@
+[package]
+name = "prime_cheon_sdh"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 88A: Cheon q-DLOG/q-SDH O(N^{1/4}) auxiliary-power sub-rho vs cold smooth-(N-1) wall on prime-order E(F_p)"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

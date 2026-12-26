@@ -1,0 +1,22 @@
+# Pre-Registered Predictions (`PRIME-MATRIX-GROUP-GL2-FAITHFUL-REP-DIM-EC-WALL-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Positive Control A — Live Menezes–Wu `GL_2(F_p)` / `SL_2(F_p)` Collapse across All `3` Conjugacy Classes):** Across all `24` primes (`12b..22b`, $p \equiv 3 \pmod 4$), all three matrix-DLP solvers recover `24/24` (`100.0%`) exact discrete logarithms verified by $A^{k_{\text{rec}}} \equiv B \pmod p$:
+  - `gl2_unipotent_o1_control` solves `24/24` in exact $O(1)$ arithmetic (OLS slope in `[-0.05, 0.05]`),
+  - `gl2_split_mw_ic_control` solves `24/24` via live $\mathbb{F}_p^*$ index calculus at live sub-rho OLS `ops` slope `< 0.35` (expected `[0.18, 0.34]`) vs matched `gl2_split_pollard_rho` in `[0.45, 0.56]`,
+  - `sl2_nonsplit_mw_ic_control` solves `24/24` via live $\mathbb{Z}[i]$ smooth-norm index calculus in $T_2(\mathbb{F}_p)$ at live sub-rho OLS `ops` slope `< 0.35` (expected `[0.18, 0.34]`) vs matched `sl2_nonsplit_pollard_rho` in `[0.45, 0.56]` (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any unverified `A^k != B mod p`, or either live index-calculus OLS slope `>= 0.35` `[pcc:unverified]`.
+
+- **P2 (Positive Control B — Live Faithful `k = 2` Supersingular `E(F_p) -> SL_2(F_p)` Embedding):** Across all `16` supersingular $k = 2$ curves $y^2 = x^3 + x$ (`12b..22b`), the reduced Tate pairing regular representation verifies `1,600/1,600` (`100.0%`) exact matrix homomorphisms $M(P + Q) \equiv M(P) M(Q) \pmod p$ with $\det M(P) \equiv 1 \pmod p$, and `k2_ec_sl2_embed_mw_control` solves `16/16` live ECDLP instances verified `[k_rec]G == Q` at live sub-rho OLS `ops` slope `< 0.35` vs matched `k2_ec_pollard_rho` in `[0.44, 0.57]` (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any homomorphism mismatch out of `1,600`, any failed ECDLP solve, or embedding+MW+IC OLS slope `>= 0.35` `[pcc:unverified]`.
+
+- **P3 (Panel 3A — Core Cold Prime-Order `E(F_p)` Faithful Linear-Representation Dimension Wall):** Across `32` cold prime-order $E(\mathbb{F}_p)$ curves (`12b..20b`), `32/32` (`100.0%`) satisfy $N \nmid |\mathrm{GL}_d(\mathbb{F}_p)|$ for all $d \le 32$, $d_{\min}(\mathbb{F}_p) = \mathrm{ord}_N(p)$ scales at OLS log-log slope in `[0.85, 1.15]` ($\Theta(N)$) with median $d_{\min}(\mathbb{F}_p) / N > 0.20$, and `0/160` auxiliary-characteristic pairs ($q \in \{2, 3, 5, 7, 11\}$) satisfy $d_{\min}(\mathbb{F}_q) \le 32$ (`[pcc:unverified]`).
+  - *Falsification of obstruction:* If any cold curve has $d_{\min}(\mathbb{F}_p) \le 32$ or OLS slope `< 0.65` `[pcc:unverified]`.
+
+- **P4 (Panel 3B — Heuristic `GL_2(F_p)` / `GL_3(F_p)` Coordinate-to-Matrix Lift Audit):** Across `28` cold curves (`12b..18b`, `28,000` cold point additions), all three explicit polynomial coordinate lifts (`gl2_rot_lift`, `gl2_aff_lift`, `gl3_weier_lift`) yield `0/28,000` exact multiplicative homomorphisms $M(P + Q) \equiv M(P) M(Q) \pmod p$, and all pooled matrix invariants (`tr`, `det`, discriminant Legendre symbol) yield ROC `AUC in [0.493, 0.507]` and Miller–Madow `MI_bc <= 0.0002` bits against scalar parity and half-range bits (`[pcc:unverified]`).
+  - *Falsification / positive lead:* Any consistent coordinate lift achieving non-trivial homomorphism rate or invariant `|AUC - 0.50| > 0.01` / `MI_bc > 0.002` bits `[pcc:unverified]`.
+
+- **P5 (Panel 4 — End-to-End Benchmarks & `Omega(d_min^2)` Matvec Floor):** `cold_ec_pollard_rho_w16_neg` verifies `112/112` (`28` curves $\times$ `4` seeds) with OLS `ops` slope in `[0.45, 0.56]` and $O(1)$ working RAM (`< 1 KiB`), whereas `cold_gl_dmin_matmul_floor` ($d_{\min}^2$ $\mathbb{F}_p$-muls for a single matrix-vector product) scales at OLS slope in `[1.70, 2.30]` (`~2.00`) and strictly exceeds $O(\sqrt{N})$ Pollard $\rho$ on `32/32` curves (`28/28` head-to-head live + `32/32` vs $\sqrt{N}$) (`[pcc:unverified]`).
+
+- **P6 (Panel 5 — Zero-Dependency Core Lean 4 Formalization):** `lean/MatrixGroupGl2RepDimEcWall.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with `>= 105` public constructive theorems, `0 sorry`, and standard axioms only, certifying the unipotent power formula, similarity power / Menezes–Wu reduction, $\mathrm{SL}_2$ complex-regular-rep homomorphism, $\mathrm{GL}_d(\mathbb{F}_p)$ prime-order divisibility dichotomy, and $\Omega(d_{\min}^2)$ vs $O(\sqrt{N})$ separation (`[pcc:unverified]`).

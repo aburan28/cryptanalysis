@@ -1,0 +1,67 @@
+{
+  "branch": "codex/prime-m6-progression-blocks-20261222",
+  "closed_utc": "2026-12-22T20:23:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_progression_blocks_20261222/probe_blocks.py",
+        "--phase",
+        "dev"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T20:21:58+00:00",
+      "wall_s": 1.406
+    }
+  ],
+  "commit": "06e0d71dc750907ef8cb2c3d2f151ed9f71ff8c0",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T20:21:54+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T2021Z-prime-m6-progression-dev",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "development_probes",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3072.0
+    }
+  ],
+  "problem": "ecdlp:prime-m6-progression-blocks",
+  "raw": [
+    {
+      "bytes": 2946589,
+      "path": "research/prime_m6_progression_blocks_20261222/candidate-dev.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/38/385f6c5cfb59b7a9efb8418df221d518e914010f8cdf56d5aea10a9b45c22768",
+      "sha256": "385f6c5cfb59b7a9efb8418df221d518e914010f8cdf56d5aea10a9b45c22768",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_progression_blocks_20261222/candidate-dev.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-progression-dev",
+  "status": "measured",
+  "summary": "Three frozen development rungs: progression intervals cut triple keys but exact six-sum support and cold one-hit cost worsen versus paired known-log random bases.",
+  "validation": null
+}

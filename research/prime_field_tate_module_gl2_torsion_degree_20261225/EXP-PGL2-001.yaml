@@ -1,0 +1,198 @@
+schema: crypto.experiment/v1
+id: EXP-PGL2-001
+version: 1
+title: Mod-ell Galois representations GL2(F_ell), Balasubramanian-Koblitz N-torsion field degree, and cold prime-order E(F_p) Weil self-pairing collapse
+status: draft
+owner: antigravity-wave86a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - galois-representations
+  - tate-module
+  - weil-pairing
+  - mov-attack
+  - torsion-degree
+  - lean4
+links:
+  protocol: research/prime_field_tate_module_gl2_torsion_degree_20261225/PROTOCOL.md
+  results: research/prime_field_tate_module_gl2_torsion_degree_20261225/REPORT.md
+question:
+  summary: >-
+    Determine why global Borel-image curves (11a1 at ell=5) and CM curves (32a1) show
+    massive GL_2(F_ell) Chebotarev deviations and why k=2 supersingular curves expose a
+    second N-torsion basis point P_2 in E(F_{p^2})[N] driving live sub-rho Weil-pairing
+    MOV recovery, yet cold prime-order E(F_p) forces [F_p(E[N]):F_p] = ord_N(p) = Theta(N),
+    collapses e_N(G, [k]G) == 1 identically over F_p, and renders Borel 11a1 inert for
+    cold ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 450+ good primes (p <= 4,500) at ell in {5, 7}, does exact Frobenius charpoly
+        classification cleanly separate Borel 11a1 (100% split/ramified at ell=5, >20 sigma)
+        and CM 32a1 (~50%+ a_p==0 mod ell, >15 sigma) from non-CM surjective 37a1/389a1
+        matching exact GL_2(F_ell) Chebotarev proportions [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 supersingular k=2 curves (12b..22b), does explicit E(F_{p^2})[N] basis
+        construction plus exact Miller-loop Weil pairing verify 1,600/1,600 alternating,
+        non-degenerate, and bilinear checks and achieve live sub-rho MOV recovery
+        (OLS < 0.35 << 0.50) via Z[i] smooth-norm index calculus [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 32 cold prime-order E(F_p) curves (12b..20b) plus 16 Borel 11a1 vs 16 surjective
+        37a1 reductions (12b..18b), does cold E(F_p) enforce k=ord_N(p)=Theta(N) (0/32 k<=32,
+        median k/N > 0.20, OLS ~ 0.90..1.05), 3,200/3,200 exact e_N(G,[k]G)==1 collapse in F_p,
+        and zero 11a1 Borel leakage (AUC in [0.493, 0.507], MI_bc <= 0.0002b, |Welch Z| < 2.0)
+        [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Frobenius upper-triangular matrix power induction, Balasubramanian-Koblitz k>1
+        diagonalizability, prime-order E[N] impossibility, alternating Weil self-pairing
+        collapse, and Borel discriminant square identity be formally proved with >= 105
+        theorems in zero-dep Lean 4 v4.34.1 with 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        11a1 at ell=5 exhibits 100.0% split/ramified discriminants (0% irreducible, >20 sigma),
+        32a1 exhibits >15 sigma trace-zero excess at ell=5,7, and 37a1/389a1 pass exact
+        GL_2(F_ell) chi-squared tests [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 16/16 k=2 supersingular curves verify Frob_p = [[1,0],[0,p]], 1,600/1,600 Weil
+        pairing identities, and 16/16 live MOV solves with OLS < 0.35 vs matched W=16 rho
+        at ~0.50 [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 32/32 cold curves satisfy N^2 nmid #E(F_p), 0/32 have k<=32, median k/N > 0.20,
+        OLS log2(k) vs log2(N) in [0.90, 1.05], 3,200/3,200 exact e_N(G,Q)==1 over F_p
+        (0.000 bits MI), and Borel 11a1 shows AUC in [0.493, 0.507], MI_bc <= 0.0002b, and
+        |Welch Z| < 2.0 in live W=16 negation Pollard rho [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/TateModuleGl2TorsionDegree.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15s with >= 105 public theorems, 0 sorry, and zero external dependencies
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-tate-module-gl2-torsion-degree-20261225
+paths:
+  root: research/prime_field_tate_module_gl2_torsion_degree_20261225
+  out: research/prime_field_tate_module_gl2_torsion_degree_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_tate_module_gl2_torsion_degree_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_tate_module_gl2_torsion_degree_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_tate_module_gl2_torsion_degree_20261225/native/target/release/prime_tate_gl2_torsion
+      - --seeds
+      - research/prime_field_tate_module_gl2_torsion_degree_20261225/SEEDS.json
+      - --out
+      - research/prime_field_tate_module_gl2_torsion_degree_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_tate_module_gl2_torsion_degree_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 confirms >20 sigma Borel 11a1 and >15 sigma CM 32a1 separation with exact
+        37a1/389a1 GL_2(F_ell) chi-squared pass, AND Panel 2 confirms 16/16 Frob_p matrices,
+        1,600/1,600 Weil pairing checks, and 16/16 MOV solves with OLS < 0.35 [pcc:unverified].
+      verdict: >-
+        Positive controls A and B confirmed: global Galois image deviations and small-k
+        torsion-field MOV sub-rho attacks are both faithfully reproduced [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        Panel 3 confirms 32/32 N^2 nmid #E(F_p), 0/32 k<=32, median k/N > 0.20, OLS in
+        [0.90, 1.05], 3,200/3,200 exact e_N(G,[k]G)==1 over F_p (0.000b MI), Borel 11a1
+        AUC in [0.493, 0.507], MI_bc <= 0.0002b, Panel 4 100% verified solves with
+        |Welch Z| < 2.0, and 32/32 cold F_{p^k} representation floor worse than rho
+        [pcc:unverified].
+      verdict: >-
+        Closed obstruction confirmed: cold prime-order E(F_p) collapses F_p Weil pairings
+        identically to 1, forces Theta(N) torsion-field degree, and leaves small-ell Borel
+        images inert for cold ECDLP [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15s with >= 105 public theorems, 0 sorry, and
+        standard axioms only [pcc:unverified].
+      verdict: >-
+        Balasubramanian-Koblitz torsion-field degree, Weil self-pairing collapse, prime-order
+        non-divisibility, and Borel discriminant square identities formally certified in
+        core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any GL_2(F_ell) Chebotarev count or Frobenius trace fails exact cross-check.
+    - Any of the 1,600 Panel 2 Weil pairing checks fails alternating/non-degeneracy/bilinearity.
+    - Any ECDLP solver across Panels 2 or 4 fails [k_rec]G == Q verification.
+    - Panel 2 MOV control fails to achieve OLS < 0.35.
+    - Any cold E(F_p) Weil self-pairing returns != 1.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_tate_module_gl2_torsion_degree_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_tate_module_gl2_torsion_degree_20261225/REPORT.md
+    - research/prime_field_tate_module_gl2_torsion_degree_20261225/REPORT.svg
+    - research/prime_field_tate_module_gl2_torsion_degree_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-tate-module-gl2-torsion-degree
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

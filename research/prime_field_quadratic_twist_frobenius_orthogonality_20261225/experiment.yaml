@@ -1,0 +1,214 @@
+schema: crypto.experiment/v1
+id: EXP-PQTF-001
+version: 1
+title: Prime-field E(F_p) quadratic-twist F_{p^2}-isomorphism, Frobenius eigenspace orthogonality, S_3 cross-twist parity, and active-vs-passive ECDLP audit
+status: draft
+owner: antigravity-wave69c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - quadratic-twist
+  - frobenius-orthogonality
+  - invalid-curve-attack
+  - semaev-s3
+  - lean4
+links:
+  protocol: research/prime_field_quadratic_twist_frobenius_orthogonality_20261225/PROTOCOL.md
+  results: research/prime_field_quadratic_twist_frobenius_orthogonality_20261225/REPORT.md
+question:
+  summary: >-
+    Determine experimentally and formally why the explicit F_{p^2}-isomorphism
+    psi(x, y) = (d*x, d*u*y) between a prime-order curve E(F_p) and a 100% smooth
+    quadratic twist E^d(F_p) enables O(log^2 p) CRT key recovery under active
+    unvalidated x-only and invalid-curve B'-variation oracles yet delivers zero
+    passive speedup for cold coordinate-only E(F_p) ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live active smooth-twist x-only oracle attacks (Control 1A, 16 smooth-twist
+        curves 16..28b, 64 trials) and invalid-curve B'-variation attacks on strictly
+        twist-prime curves (Control 1B, 16 twist-prime curves 16..28b, 64 trials) achieve
+        100.0% (64/64 each) verified [k_rec]G == Q key recovery in polynomial time,
+        beating live cold W=16 Pollard rho by >> 10x..1,000x [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 32 prime-order curves (16 smooth-twist + 16 twist-prime, 14..22b), do
+        explicit F_{p^2} arithmetic and genuine p-th power Frobenius confirm 100.0%
+        order identities, 100.0% psi homomorphism, 100.0% Frobenius eigenspace
+        orthogonality (Frob(psi(P)) == -psi(P), Tr(psi(P)) == O, [#E]psi(P) == O,
+        [#E^d]psi(P) != O), and 1.00x Semaev S_3 root-splitting and m=2 relation
+        parity between smooth-twist and twist-prime cohorts (max |Z| < 2.0)
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        In live cold W=16 Pollard rho (128/128 verified E(F_p) solves + 128/128 verified
+        T_2 = psi(E(F_p)) solves across the 32 curves, 14..22b), do smooth-twist and
+        twist-prime E(F_p) curves exhibit exact passive parity (ratio ~ 1.00, |Z| < 2.0,
+        alpha_rho ~ 0.50), while T_2 = psi(E(F_p)) in E^d(F_{p^2}) preserves alpha_rho
+        ~ 0.50 with zero group-op speedup and >= 3x F_p-multiplication overhead
+        [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can trace negation, quadratic-extension order factorization, Frobenius sign-flip
+        Frob(psi(P)) = -psi(P) and trace-zero annihilation, eigenspace disjointness,
+        coprime-order Hom-vanishing, S_3 discriminant identity, active CRT uniqueness,
+        and >= 3x F_{p^2} Karatsuba overhead be proved in zero-dep core Lean 4 v4.34.1
+        with >= 65 theorems, 0 sorry, and standard axioms only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A achieves 64/64 verified [k_rec]G == Q recoveries and Control 1B
+        achieves 64/64 verified [k_rec]G == Q recoveries across 16..28b, beating matched
+        cold W=16 Pollard rho by > 10x at 24b and > 50x at 28b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Across 32 prime-order curves (14..22b), 32/32 satisfy exact order and coprimality
+        identities, 8,192/8,192 points satisfy psi homomorphism, Frob(psi(P)) == -psi(P),
+        Tr(psi(P)) == O, [#E]psi(P) == O, and [#E^d]psi(P) != O, and S_3 cross-twist
+        root-splitting and m=2 relation density show max |Z| < 2.0 between smooth-twist
+        and twist-prime cohorts [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Across 128/128 verified E(F_p) solves and 128/128 verified T_2 solves, smooth-twist
+        vs twist-prime E(F_p) rho cost ratio lies in [0.85, 1.15] (|Z| < 2.0, alpha ~ 0.50),
+        and T_2 pays >= 3.0x F_p-multiplication overhead with zero group-op speedup
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/QuadraticTwistFrobeniusOrthogonality.lean builds cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-quadratic-twist-frobenius-orthogonality-20261225
+paths:
+  root: research/prime_field_quadratic_twist_frobenius_orthogonality_20261225
+  out: research/prime_field_quadratic_twist_frobenius_orthogonality_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dependency Rust quadratic-twist crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_quadratic_twist_frobenius_orthogonality_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dependency core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_quadratic_twist_frobenius_orthogonality_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Execute Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_quadratic_twist_frobenius_orthogonality_20261225/native/target/release/prime_quadratic_twist_frobenius
+      - --seeds
+      - research/prime_field_quadratic_twist_frobenius_orthogonality_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-quadratic-twist-frobenius-orthogonality/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-quadratic-twist-frobenius-orthogonality/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A achieves 64/64 verified [k_rec]G == Q recoveries and Control 1B achieves
+        64/64 verified [k_rec]G == Q recoveries with > 10x speedup at 24b and > 50x at 28b
+        over live cold W=16 Pollard rho [pcc:unverified].
+      verdict: >-
+        Active oracle positive controls confirmed: unvalidated x-only smooth-twist and
+        invalid-curve B'-variation oracles shatter prime-order E(F_p) in polynomial time
+        via CRT [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Across 32 prime-order curves (14..22b), 32/32 satisfy order and coprimality
+        identities, 8,192/8,192 points satisfy psi homomorphism, Frob(psi(P)) == -psi(P),
+        Tr(psi(P)) == O, [#E]psi(P) == O, and [#E^d]psi(P) != O, and S_3 cross-twist
+        root-splitting and m=2 relation density show max |Z| < 2.0 [pcc:unverified].
+      verdict: >-
+        Frobenius eigenspace orthogonality and S_3 cross-twist parity confirmed:
+        psi(E(F_p)) lies identically in the trace-zero ker(Frob + 1) eigenspace with
+        zero projection onto smooth E^d(F_p) and zero S_3 bias [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Across 128/128 verified E(F_p) solves and 128/128 verified T_2 solves, smooth-twist
+        vs twist-prime rho ratio lies in [0.85, 1.15] (|Z| < 2.0, alpha ~ 0.50) and T_2
+        pays >= 3.0x F_p-multiplication overhead with zero group-op speedup
+        [pcc:unverified].
+      verdict: >-
+        Passive negative ECDLP result confirmed: smooth quadratic twists are purely an
+        active-oracle vulnerability and yield zero passive sub-rho leverage on prime-order
+        E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Quadratic-twist trace negation, Frobenius orthogonality, coprime Hom-vanishing,
+        S_3 discriminant separation, active CRT soundness, and >= 3x F_{p^2} overhead
+        certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any curve fails exact Hasse-interval BSGS order verification or on-curve invariant.
+    - Any active oracle control or cold Pollard rho solve fails [k_rec]G == Q verification.
+    - Any Panel 2 point fails psi homomorphism or Frobenius eigenspace orthogonality.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_quadratic_twist_frobenius_orthogonality_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_quadratic_twist_frobenius_orthogonality_20261225/REPORT.md
+    - research/prime_field_quadratic_twist_frobenius_orthogonality_20261225/REPORT.svg
+    - research/prime_field_quadratic_twist_frobenius_orthogonality_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-quadratic-twist-frobenius-orthogonality
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

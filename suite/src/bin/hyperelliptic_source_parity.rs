@@ -998,37 +998,23 @@ mod tests {
     }
 
     #[test]
-    fn prime_module_adapter_removes_only_the_catalog_export_block() {
-        let source = b"before\npub use catalog_replay::{\n    assess_direct_prime_named_subgroup, bind_direct_prime_named_subgroup,\n    classify_direct_prime_admission, declared_annihilator, parse_catalog_unsigned,\n    parse_hex_coordinate, replay_direct_prime_named_subgroup, representation_ids,\n    CatalogReplayFailure, DirectPrimeAdmission, DirectPrimeFiberKind,\n    DirectPrimeNamedSubgroupAssessment, DirectPrimeNamedSubgroupBinding,\n    DirectPrimeReplayCertificate,\n};\npub use extension_field::{QuadraticElement, QuadraticField};\npub(crate) use rational_cover::genus3_quadratic_source_coefficients;\nafter\n";
-        assert_eq!(
-            prime_module_adapter(source),
-            b"before\npub use extension_field::{QuadraticElement, QuadraticField};\nafter\n"
-        );
-    }
-
-    #[test]
-    fn prime_operation_adapter_emits_only_the_reviewed_private_noop_shim() {
-        let source = b"pub fn validating() -> ValidationGuard { todo!() }\npub fn fp_add(n: u64) {}\npub fn fp_mul(n: u64) {}\npub fn fp_sqr(n: u64) {}\npub fn fp_inv(n: u64) {}\npub fn word_op(n: u64) {}\n";
-        let adapted = prime_ops_adapter(source);
-        assert_eq!(adapted, PRIME_OPS_NOOP_SHIM);
-        let adapted = std::str::from_utf8(&adapted).unwrap();
-        assert!(!adapted.contains("\npub fn "));
-        assert!(!adapted.contains("\npub struct "));
-        assert_eq!(adapted.matches("pub(crate) fn ").count(), 6);
-        assert_eq!(adapted.matches("pub(crate) struct ").count(), 1);
-    }
-
-    #[test]
-    fn prime_operation_adapter_fails_closed_when_a_called_hook_is_missing() {
-        let source = b"pub fn validating() -> ValidationGuard { todo!() }\npub fn fp_add(n: u64) {}\npub fn fp_mul(n: u64) {}\npub fn fp_sqr(n: u64) {}\npub fn fp_inv(n: u64) {}\n";
-        assert!(prime_ops_adapter(source).is_empty());
-    }
-
-    #[test]
-    fn curve_traits_adapter_emits_only_the_reviewed_private_forwarder() {
-        let source = b"use crate::cryptanalysis::isogeny_class_search::is_probable_prime;\npub fn is_prime(n: &BigUint) -> bool {\n    is_probable_prime(&BigInt::from(n.clone()))\n}\n";
-        let adapted = curve_traits_primality_adapter(source);
-        assert_eq!(adapted, CURVE_TRAITS_PRIMALITY_SHIM);
+    fn prime_module_adapter_records_word_size_rational_cover_boundary() {
+        let source = "//! - [`curve::HyperellipticCurveP`] — `C : y² = f(x)` over a checked odd\n\
+//!   modulus, with `f` monic and squarefree of exact degree `2g+1`. The\n\
+//!   one-infinity backend is deterministic through 64 bits and retains a\n\
+//!   cached probable-prime screen for wider moduli.\n\
+//! - [`rational_cover::PrimeGenus3QuadraticCoverP`] — checked geometry for\n\
+//!   the odd-prime degree-two rational pullback with a monic degree-seven,\n\
+//!   one-infinity genus-three source.  This constructor does not promote the\n\
+//!   existing bounded point pullback into an arbitrary-class pushforward or\n\
+//!   subgroup certificate.\n\
+pub(crate) use rational_cover::genus3_quadratic_source_coefficients;\n\
+pub use rational_cover::{\n\
+    PrimeGenus3DegreeSeparabilityWitness, PrimeGenus3GeometryCertificate,\n\
+    PrimeGenus3LocalValuationWitness, PrimeGenus3QuadraticCoverError, PrimeGenus3QuadraticCoverP,\n\
+    PrimeGenus3SourcePointP,\n\
+};\n";
+        let adapted = prime_module_adapter(source.as_bytes());
         let adapted = std::str::from_utf8(&adapted).unwrap();
         assert!(!adapted.contains("\npub fn "));
         assert!(!adapted.contains("\npub mod "));

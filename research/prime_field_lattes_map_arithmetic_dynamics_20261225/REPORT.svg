@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #4a5568; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.4px; fill: #475569; }
+  .lbl { font-size: 9.9px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.9px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 82A: Elliptic Lattes Rational Maps (f_2 &amp; f_3 on P^1(F_p)) Arithmetic Dynamics Audit</text>
+<text x="24" y="44" class="subtitle">PRIME-LATTES-MAP-ARITHMETIC-DYNAMICS-ORBIT-20261225 | 24,000/24,000 exact f_2 &amp; f_3, 20/20 pure bijection vs 20/20 even trees &amp; 80 rand deg-4 (154.5s at 14b), 136/136 planted + 1,344/1,344 rho, 98 Lean 4 theorems (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="328" class="card"/>
+<rect x="570" y="56" width="530" height="328" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="78" class="ptitle">A. Exhaustive f_2 Tail Fraction: Prime E(F_p) vs Even Trees &amp; Rand Deg-4</text>
+<line x1="76" y1="332.0" x2="526" y2="332.0" class="grid"/>
+<text x="68" y="335.0" text-anchor="end" class="tick">0%</text>
+<line x1="76" y1="275.3" x2="526" y2="275.3" class="grid"/>
+<text x="68" y="278.3" text-anchor="end" class="tick">25%</text>
+<line x1="76" y1="218.7" x2="526" y2="218.7" class="grid"/>
+<text x="68" y="221.7" text-anchor="end" class="tick">50%</text>
+<line x1="76" y1="162.0" x2="526" y2="162.0" class="grid"/>
+<text x="68" y="165.0" text-anchor="end" class="tick">75%</text>
+<line x1="76" y1="105.3" x2="526" y2="105.3" class="grid"/>
+<text x="68" y="108.3" text-anchor="end" class="tick">100%</text>
+<text x="121.0" y="347" text-anchor="middle" class="tick">10b</text>
+<text x="211.0" y="347" text-anchor="middle" class="tick">11b</text>
+<text x="301.0" y="347" text-anchor="middle" class="tick">12b</text>
+<text x="391.0" y="347" text-anchor="middle" class="tick">13b</text>
+<text x="481.0" y="347" text-anchor="middle" class="tick">14b</text>
+<line x1="76" y1="94" x2="76" y2="332" class="axis"/>
+<line x1="76" y1="332" x2="526" y2="332" class="axis"/>
+<circle cx="121.0" cy="332.0" r="4.0" fill="#059669" stroke="#fff" stroke-width="0.8"/>
+<circle cx="121.0" cy="140.4" r="4.0" fill="#d97706" stroke="#fff" stroke-width="0.8"/>
+<circle cx="121.0" cy="116.1" r="4.0" fill="#dc2626" stroke="#fff" stroke-width="0.8"/>
+<circle cx="211.0" cy="332.0" r="4.0" fill="#059669" stroke="#fff" stroke-width="0.8"/>
+<circle cx="211.0" cy="154.8" r="4.0" fill="#d97706" stroke="#fff" stroke-width="0.8"/>
+<circle cx="211.0" cy="113.5" r="4.0" fill="#dc2626" stroke="#fff" stroke-width="0.8"/>
+<circle cx="301.0" cy="332.0" r="4.0" fill="#059669" stroke="#fff" stroke-width="0.8"/>
+<circle cx="301.0" cy="144.2" r="4.0" fill="#d97706" stroke="#fff" stroke-width="0.8"/>
+<circle cx="301.0" cy="111.1" r="4.0" fill="#dc2626" stroke="#fff" stroke-width="0.8"/>
+<circle cx="391.0" cy="332.0" r="4.0" fill="#059669" stroke="#fff" stroke-width="0.8"/>
+<circle cx="391.0" cy="144.3" r="4.0" fill="#d97706" stroke="#fff" stroke-width="0.8"/>
+<circle cx="391.0" cy="109.0" r="4.0" fill="#dc2626" stroke="#fff" stroke-width="0.8"/>
+<circle cx="481.0" cy="332.0" r="4.0" fill="#059669" stroke="#fff" stroke-width="0.8"/>
+<circle cx="481.0" cy="130.1" r="4.0" fill="#d97706" stroke="#fff" stroke-width="0.8"/>
+<circle cx="481.0" cy="107.8" r="4.0" fill="#dc2626" stroke="#fff" stroke-width="0.8"/>
+<polyline points="121.0,116.1 211.0,113.5 301.0,111.1 391.0,109.0 481.0,107.8" fill="none" stroke="#dc2626" stroke-width="2.1"/>
+<polyline points="121.0,140.4 211.0,154.8 301.0,144.2 391.0,144.3 481.0,130.1" fill="none" stroke="#d97706" stroke-width="2.1"/>
+<polyline points="121.0,332.0 211.0,332.0 301.0,332.0 391.0,332.0 481.0,332.0" fill="none" stroke="#059669" stroke-width="2.1"/>
+<rect x="86" y="164" width="305" height="58" fill="#fff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="92" y1="175" x2="106" y2="175" stroke="#dc2626" stroke-width="2.2"/>
+<text x="112" y="178" class="note">Random deg-4 g(x): 95.2..98.9% tail (154.5s at 14b)</text>
+<line x1="92" y1="190" x2="106" y2="190" stroke="#d97706" stroke-width="2.2"/>
+<text x="112" y="193" class="note">Matched even-order E_even: 78..89% (exact e-depth trees)</text>
+<line x1="92" y1="205" x2="106" y2="205" stroke="#059669" stroke-width="2.2"/>
+<text x="112" y="208" class="note">Prime-order E(F_p) &amp; twist E': 0.0% tail (100% bijection)</text>
+<text x="301.0" y="372" text-anchor="middle" class="lbl">Prime bit-length b (exhaustive P^1(F_p) functional graphs)</text>
+<text x="36" y="213.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 213.0)">Non-periodic tail nodes (%)</text>
+<text x="584" y="78" class="ptitle">B. Small-ord_N(2) Trap: Planted Speedup vs Cold On-Orbit Hit Rate</text>
+<line x1="630" y1="322.6" x2="1074" y2="322.6" class="grid"/>
+<text x="622" y="325.6" text-anchor="end" class="tick">10^-8</text>
+<line x1="630" y1="285.1" x2="1074" y2="285.1" class="grid"/>
+<text x="622" y="288.1" text-anchor="end" class="tick">10^-6</text>
+<line x1="630" y1="247.7" x2="1074" y2="247.7" class="grid"/>
+<text x="622" y="250.7" text-anchor="end" class="tick">10^-4</text>
+<line x1="630" y1="210.2" x2="1074" y2="210.2" class="grid"/>
+<text x="622" y="213.2" text-anchor="end" class="tick">10^-2</text>
+<line x1="630" y1="172.7" x2="1074" y2="172.7" class="grid"/>
+<text x="622" y="175.7" text-anchor="end" class="tick">10^0</text>
+<line x1="630" y1="135.2" x2="1074" y2="135.2" class="grid"/>
+<text x="622" y="138.2" text-anchor="end" class="tick">10^2</text>
+<line x1="630" y1="97.7" x2="1074" y2="97.7" class="grid"/>
+<text x="622" y="100.7" text-anchor="end" class="tick">10^4</text>
+<text x="651.1" y="347" text-anchor="middle" class="tick">12b</text>
+<text x="735.7" y="347" text-anchor="middle" class="tick">16b</text>
+<text x="820.3" y="347" text-anchor="middle" class="tick">20b</text>
+<text x="904.9" y="347" text-anchor="middle" class="tick">24b</text>
+<text x="989.4" y="347" text-anchor="middle" class="tick">28b</text>
+<text x="1052.9" y="347" text-anchor="middle" class="tick">31b</text>
+<line x1="630" y1="172.7" x2="1074" y2="172.7" stroke="#64748b" stroke-width="1.0" stroke-dasharray="4,3"/>
+<line x1="630" y1="94" x2="630" y2="332" class="axis"/>
+<line x1="630" y1="332" x2="1074" y2="332" class="axis"/>
+<circle cx="651.1" cy="153.5" r="3.8" fill="#2563eb" stroke="#fff" stroke-width="0.7"/>
+<circle cx="651.1" cy="210.6" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="672.3" cy="148.3" r="3.8" fill="#2563eb" stroke="#fff" stroke-width="0.7"/>
+<circle cx="672.3" cy="219.5" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="735.7" cy="142.0" r="3.8" fill="#2563eb" stroke="#fff" stroke-width="0.7"/>
+<circle cx="735.7" cy="231.0" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="756.9" cy="139.3" r="3.8" fill="#2563eb" stroke="#fff" stroke-width="0.7"/>
+<circle cx="756.9" cy="234.8" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="756.9" cy="137.7" r="3.8" fill="#2563eb" stroke="#fff" stroke-width="0.7"/>
+<circle cx="756.9" cy="239.9" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="778.0" cy="142.5" r="3.8" fill="#2563eb" stroke="#fff" stroke-width="0.7"/>
+<circle cx="778.0" cy="241.4" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="799.1" cy="135.9" r="3.8" fill="#2563eb" stroke="#fff" stroke-width="0.7"/>
+<circle cx="799.1" cy="250.3" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="820.3" cy="135.7" r="3.8" fill="#2563eb" stroke="#fff" stroke-width="0.7"/>
+<circle cx="820.3" cy="246.9" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="904.9" cy="127.7" r="3.8" fill="#2563eb" stroke="#fff" stroke-width="0.7"/>
+<circle cx="904.9" cy="274.8" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="1052.9" cy="104.3" r="3.8" fill="#2563eb" stroke="#fff" stroke-width="0.7"/>
+<circle cx="1052.9" cy="314.0" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<polyline points="651.1,153.5 672.3,148.3 735.7,142.0 756.9,139.3 756.9,137.7 778.0,142.5 799.1,135.9 820.3,135.7 904.9,127.7 1052.9,104.3" fill="none" stroke="#2563eb" stroke-width="2.0"/>
+<polyline points="651.1,210.6 672.3,219.5 735.7,231.0 756.9,234.8 756.9,239.9 778.0,241.4 799.1,250.3 820.3,246.9 904.9,274.8 1052.9,314.0" fill="none" stroke="#dc2626" stroke-width="2.0"/>
+<text x="1070.0" y="118.3" text-anchor="end" class="note" style="fill:#1d4ed8;font-weight:700">Planted Q=[+-2^t]G: 4,443x at M_31</text>
+<text x="1070.0" y="306.0" text-anchor="end" class="note" style="fill:#b91c1c;font-weight:700">Cold hit 2*L_2/(N-1): 2.89e-8 at M_31</text>
+<text x="852.0" y="372" text-anchor="middle" class="lbl">Prime order bit-length b (L_2 in [13, 33], 136/136 planted verified)</text>
+<text x="586" y="213.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 213.0)">Speedup (top) / Cold Hit Prob (bot)</text>
+<text x="34" y="426" class="ptitle">C. Cold Orbital Observables (32,768 Targets) vs F_p* Legendre Control</text>
+<line x1="168.6" y1="446" x2="168.6" y2="686" class="grid"/>
+<text x="168.6" y="701" text-anchor="middle" class="tick">0.50</text>
+<line x1="235.9" y1="446" x2="235.9" y2="686" class="grid"/>
+<text x="235.9" y="701" text-anchor="middle" class="tick">0.60</text>
+<line x1="303.1" y1="446" x2="303.1" y2="686" class="grid"/>
+<text x="303.1" y="701" text-anchor="middle" class="tick">0.70</text>
+<line x1="370.3" y1="446" x2="370.3" y2="686" class="grid"/>
+<text x="370.3" y="701" text-anchor="middle" class="tick">0.80</text>
+<line x1="437.6" y1="446" x2="437.6" y2="686" class="grid"/>
+<text x="437.6" y="701" text-anchor="middle" class="tick">0.90</text>
+<line x1="504.8" y1="446" x2="504.8" y2="686" class="grid"/>
+<text x="504.8" y="701" text-anchor="middle" class="tick">1.00</text>
+<line x1="168.6" y1="446" x2="168.6" y2="686" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="135" y1="446" x2="135" y2="686" class="axis"/>
+<line x1="135" y1="686" x2="525" y2="686" class="axis"/>
+<text x="129" y="467.4" text-anchor="end" class="tick">F_p* Legendre ctrl</text>
+<rect x="135.0" y="453.5" width="369.8" height="18.5" fill="#dc2626" rx="2"/>
+<text x="500.8" y="467.4" text-anchor="end" class="note" style="fill:#ffffff;font-weight:700">Z=128s</text>
+<text x="129" y="501.7" text-anchor="end" class="tick">x_f2_1 (small L_2)</text>
+<rect x="135.0" y="487.8" width="28.3" height="18.5" fill="#2563eb" rx="2"/>
+<text x="169.3" y="501.7" text-anchor="start" class="note" style="fill:#334155">AUC=0.4921</text>
+<text x="129" y="536.0" text-anchor="end" class="tick">x_f2_2 (small L_2)</text>
+<rect x="135.0" y="522.1" width="29.2" height="18.5" fill="#2563eb" rx="2"/>
+<text x="170.2" y="536.0" text-anchor="start" class="note" style="fill:#334155">AUC=0.4934</text>
+<text x="129" y="570.3" text-anchor="end" class="tick">x_f2_4 (small L_2)</text>
+<rect x="135.0" y="556.4" width="29.3" height="18.5" fill="#2563eb" rx="2"/>
+<text x="170.3" y="570.3" text-anchor="start" class="note" style="fill:#334155">AUC=0.4936</text>
+<text x="129" y="604.6" text-anchor="end" class="tick">leg_f2_1 (small L_2)</text>
+<rect x="135.0" y="590.7" width="30.6" height="18.5" fill="#2563eb" rx="2"/>
+<text x="171.6" y="604.6" text-anchor="start" class="note" style="fill:#334155">AUC=0.4955</text>
+<text x="129" y="638.9" text-anchor="end" class="tick">x_f2_1 (generic)</text>
+<rect x="135.0" y="625.0" width="38.5" height="18.5" fill="#2563eb" rx="2"/>
+<text x="179.5" y="638.9" text-anchor="start" class="note" style="fill:#334155">AUC=0.5072</text>
+<text x="129" y="673.1" text-anchor="end" class="tick">leg_f2_1 (generic)</text>
+<rect x="135.0" y="659.3" width="29.9" height="18.5" fill="#2563eb" rx="2"/>
+<text x="170.9" y="673.1" text-anchor="start" class="note" style="fill:#334155">AUC=0.4945</text>
+<text x="330.0" y="728" text-anchor="middle" class="lbl">ROC-AUC (all 40 cold cells in [0.492, 0.508], MI_bc &lt;= 0.00013 bits, max |Z| = 1.98)</text>
+<text x="584" y="426" class="ptitle">D. Live 12b..18b W=16 &lt;-1&gt;-Rho: Field-Mult Overhead of Lattes Mixing</text>
+<line x1="628" y1="647.0" x2="1076" y2="647.0" class="grid"/>
+<text x="620" y="650.0" text-anchor="end" class="tick">2^8</text>
+<line x1="628" y1="598.2" x2="1076" y2="598.2" class="grid"/>
+<text x="620" y="601.2" text-anchor="end" class="tick">2^9</text>
+<line x1="628" y1="549.4" x2="1076" y2="549.4" class="grid"/>
+<text x="620" y="552.4" text-anchor="end" class="tick">2^10</text>
+<line x1="628" y1="500.6" x2="1076" y2="500.6" class="grid"/>
+<text x="620" y="503.6" text-anchor="end" class="tick">2^11</text>
+<line x1="628" y1="451.8" x2="1076" y2="451.8" class="grid"/>
+<text x="620" y="454.8" text-anchor="end" class="tick">2^12</text>
+<text x="660.0" y="701" text-anchor="middle" class="tick">12b</text>
+<text x="724.0" y="701" text-anchor="middle" class="tick">13b</text>
+<text x="788.0" y="701" text-anchor="middle" class="tick">14b</text>
+<text x="852.0" y="701" text-anchor="middle" class="tick">15b</text>
+<text x="916.0" y="701" text-anchor="middle" class="tick">16b</text>
+<text x="980.0" y="701" text-anchor="middle" class="tick">17b</text>
+<text x="1044.0" y="701" text-anchor="middle" class="tick">18b</text>
+<line x1="628" y1="442" x2="628" y2="686" class="axis"/>
+<line x1="628" y1="686" x2="1076" y2="686" class="axis"/>
+<circle cx="660.0" cy="605.3" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="724.0" cy="589.3" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="788.0" cy="569.2" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="852.0" cy="539.7" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="916.0" cy="526.8" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="980.0" cy="491.7" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="1044.0" cy="471.6" r="3.8" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<polyline points="660.0,605.3 724.0,589.3 788.0,569.2 852.0,539.7 916.0,526.8 980.0,491.7 1044.0,471.6" fill="none" stroke="#dc2626" stroke-width="2.1"/>
+<circle cx="660.0" cy="647.9" r="3.8" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="724.0" cy="617.9" r="3.8" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="788.0" cy="598.0" r="3.8" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="852.0" cy="564.7" r="3.8" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="916.0" cy="552.1" r="3.8" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="980.0" cy="519.6" r="3.8" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="1044.0" cy="502.8" r="3.8" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<polyline points="660.0,647.9 724.0,617.9 788.0,598.0 852.0,564.7 916.0,552.1 980.0,519.6 1044.0,502.8" fill="none" stroke="#d97706" stroke-width="2.1"/>
+<circle cx="660.0" cy="651.8" r="3.8" fill="#059669" stroke="#fff" stroke-width="0.7"/>
+<circle cx="724.0" cy="633.8" r="3.8" fill="#059669" stroke="#fff" stroke-width="0.7"/>
+<circle cx="788.0" cy="598.9" r="3.8" fill="#059669" stroke="#fff" stroke-width="0.7"/>
+<circle cx="852.0" cy="577.0" r="3.8" fill="#059669" stroke="#fff" stroke-width="0.7"/>
+<circle cx="916.0" cy="556.7" r="3.8" fill="#059669" stroke="#fff" stroke-width="0.7"/>
+<circle cx="980.0" cy="535.4" r="3.8" fill="#059669" stroke="#fff" stroke-width="0.7"/>
+<circle cx="1044.0" cy="514.7" r="3.8" fill="#059669" stroke="#fff" stroke-width="0.7"/>
+<polyline points="660.0,651.8 724.0,633.8 788.0,598.9 852.0,577.0 916.0,556.7 980.0,535.4 1044.0,514.7" fill="none" stroke="#059669" stroke-width="2.1"/>
+<rect x="636" y="448" width="322" height="58" fill="#fff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="642" y1="459" x2="656" y2="459" stroke="#dc2626" stroke-width="2.2"/>
+<text x="662" y="462" class="note">lattes_mixed_rho_w16: 1.75x fmul+fsqr (a_gops=0.500)</text>
+<line x1="642" y1="474" x2="656" y2="474" stroke="#d97706" stroke-width="2.2"/>
+<text x="662" y="477" class="note">tangent_mixed_rho_w16: 1.16x fmul+fsqr (a_gops=0.533)</text>
+<line x1="642" y1="489" x2="656" y2="489" stroke="#059669" stroke-width="2.2"/>
+<text x="662" y="492" class="note">standard_rho_w16: 1.00x baseline (a_gops=0.509, 1,360 B)</text>
+<text x="852.0" y="728" text-anchor="middle" class="lbl">Curve bit-length b (448/448 verified per solver, 0 pure f_2 collisions)</text>
+<text x="586" y="564.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 564.0)">Mean field cost log2(fmul + fsqr)</text>
+</svg>

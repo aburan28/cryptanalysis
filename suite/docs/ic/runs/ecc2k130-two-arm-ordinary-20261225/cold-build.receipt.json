@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--example",
+    "ecc2k130_two_arm_ordinary"
+  ],
+  "returncode": 0,
+  "wall_s": 445.53606729799867,
+  "child_user_s": 1187.598331,
+  "child_sys_s": 53.133028,
+  "peak_child_rss_kb": 4077416,
+  "binary_sha256": "7fbcab33fa2e332a3b0d59c062e78f1bea2de63a6839794bb743aa6da2481874",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "841cfc0c2b009a57c8a7a9cc321c5c61fff93773f6b11486169e3e0a6a000c97"
+}

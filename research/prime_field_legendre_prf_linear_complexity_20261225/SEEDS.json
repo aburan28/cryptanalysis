@@ -1,0 +1,57 @@
+{
+  "study_id": "PRIME-LEGENDRE-PRF-LINEAR-COMPLEXITY-VS-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T10:25:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258604,
+  "streams": {
+    "panel1_prime_gen": 202612258611,
+    "panel1_equivariance": 202612258612,
+    "panel1_attack_keys": 202612258613,
+    "panel2_lfsr_gen": 202612258621,
+    "panel2_ec_curve_gen": 202612258622,
+    "panel3_cold_curve_gen": 202612258631,
+    "panel3_equivariance_audit": 202612258632,
+    "panel3_window_audit": 202612258633,
+    "panel4_e2e_targets": 202612258641,
+    "panel4_rho_walks": 202612258642
+  },
+  "panel1_prime_bits": [
+    12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15,
+    16, 16, 16, 17, 17, 17, 18, 18, 19, 19, 20, 20
+  ],
+  "panel1_params": {
+    "equivariance_triples_per_prime": 100,
+    "window_len": 24,
+    "verify_queries": 32,
+    "tmd_online_trials_per_prime": 4
+  },
+  "panel2_params": {
+    "lfsr_degrees": [8, 8, 8, 8, 12, 12, 12, 12, 16, 16, 16, 16, 20, 20, 20, 20],
+    "lfsr_seq_len": 1024,
+    "ec_curve_bits": [9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11],
+    "ec_min_order": 500,
+    "ec_max_order": 2053
+  },
+  "panel3_cold_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "equivariance_pairs_per_curve": 1000,
+    "neg1_checks_per_p3mod4_curve": 1000,
+    "window_targets_per_curve": 1000,
+    "window_len": 24
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4,
+    "ec_bsgs_window_len": 16,
+    "equivariance_probe_window_len": 16
+  }
+}

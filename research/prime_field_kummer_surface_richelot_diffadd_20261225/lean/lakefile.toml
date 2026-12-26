@@ -1,0 +1,6 @@
+name = "kummerSurfaceRichelotDiffAdd"
+version = "0.1.0"
+defaultTargets = ["KummerSurfaceRichelotDiffAdd"]
+
+[[lean_lib]]
+name = "KummerSurfaceRichelotDiffAdd"

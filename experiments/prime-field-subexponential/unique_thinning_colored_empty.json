@@ -1,0 +1,44 @@
+{
+  "algorithm_claimed": false,
+  "color_class_sizes": [
+    3,
+    2,
+    2,
+    2
+  ],
+  "colored_empty": {
+    "basis": [
+      "1"
+    ],
+    "basis_total_terms": 1,
+    "input_equations": 4,
+    "input_max_total_degree": 3,
+    "input_total_terms": 26,
+    "max_raw_s_degree": 4,
+    "max_raw_s_terms": 9,
+    "s_pairs": 5
+  },
+  "colors": [
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3,
+    0
+  ],
+  "field_zeros": [],
+  "length": 4,
+  "panel_sha256": "6698551be8101f2546665d7b99d4ceaf4b0c5194a0554f4bc5ef0a64e13ab78f",
+  "planted_indices": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "pool_size": 9,
+  "prime": 31,
+  "protocol": "unique_thinning_colored_empty_protocol.md"
+}
