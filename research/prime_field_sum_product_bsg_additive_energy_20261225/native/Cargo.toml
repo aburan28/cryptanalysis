@@ -1,0 +1,10 @@
+[package]
+name = "prime_sum_product_bsg_ec"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+[[bin]]
+name = "prime_sum_product_bsg_ec"
+path = "src/main.rs"
