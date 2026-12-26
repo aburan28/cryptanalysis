@@ -2487,6 +2487,19 @@ retained `K`,
 
 `Pr_B(exists T: X_B(T)>=p)=p^(-1+o(1))`.
 
+For any fixed `A>0`, choosing a fixed integer `r>g+A`
+in the same estimate strengthens this to
+`p^(-A+o(1))` conditional on an observed `K` with
+`M/N=O(1)`. The Weil bound lets setup check this by a
+fixed cap `M<=C*p^g`, without computing `N` exactly.
+A setup can reject and resample atypical
+retained counts or repeated sampled points, both directly
+checkable, with expected `p^o(1)` work under the schedule.
+The remaining high-multiplicity event is not directly
+certified, but its probability can be made smaller than any
+chosen inverse power of `p` before `p^o(1)` later calls.
+[pcc:unverified]
+
 More generally, for any fixed `epsilon>0`, choose a fixed
 integer `r>g/epsilon`. The same Markov argument gives
 
