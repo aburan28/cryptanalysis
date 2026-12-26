@@ -137,6 +137,7 @@ pub mod coordinate_search;
 pub mod cover_search;
 pub mod crossbred;
 pub mod curve_catalog;
+pub(crate) mod curve_traits;
 pub mod degree_reduction;
 pub mod degree_reduction_anf;
 pub mod descent_algebraic;
