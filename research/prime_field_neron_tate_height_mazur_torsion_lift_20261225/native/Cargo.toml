@@ -1,0 +1,8 @@
+[package]
+name = "prime_neron_tate_lift"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_neron_tate_lift"
+path = "src/main.rs"
