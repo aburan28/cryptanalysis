@@ -1,0 +1,6 @@
+name = "isdPrangeSternSyndromeEcWall"
+version = "0.1.0"
+defaultTargets = ["IsdPrangeSternSyndromeEcWall"]
+
+[[lean_lib]]
+name = "IsdPrangeSternSyndromeEcWall"
