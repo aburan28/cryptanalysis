@@ -2363,11 +2363,29 @@ mod simd512 {
                 dens.push(p.x ^ q.x);
             }
             // Pad to whole vectors with a harmless denominator of 1.
-            qx.resize(padded, 0);
-            qy.resize(padded, 0);
+            // Increment 44: only the denominators need a fill.  The three
+            // zero-resizes were a libc memset each, every block (~9 KB on a
+            // full block); the kernel's forward pass writes every `acc`
+            // word — the prefix-product store — before anything reads it,
+            // and the `qx`/`qy` padding lanes are discarded lane-wise (the
+            // caller reads only `[..qs.len()]`), so the same inc39
+            // `reserve_exact` + `set_len` sizing replaces them.  The
+            // exposed padding bytes are plain `u64`s — stale from an
+            // earlier block, or allocator-fresh — which the kernel reads
+            // and throws away.
             dens.resize(padded, 1);
-            acc.clear();
-            acc.resize(padded, 0);
+            qx.reserve_exact(padded);
+            qy.reserve_exact(padded);
+            acc.reserve_exact(padded);
+            // SAFETY: every element the kernel reads is written by the
+            // push loop (qx/qy/dens[0..qs.len()]), filled here
+            // (dens[qs.len()..padded]), written by the kernel before any
+            // read (acc), or a discarded padding lane (qx/qy).
+            unsafe {
+                qx.set_len(padded);
+                qy.set_len(padded);
+                acc.set_len(padded);
+            }
             // SAFETY: a `Simd512` is only built after detecting avx512f
             // and vpclmulqdq; every slice holds `padded` words.
             unsafe { self.kernel(curve, p, dens, acc, qx, qy, tmp) };
@@ -2415,13 +2433,28 @@ mod simd512 {
             qx.clear();
             qy.clear();
             // Size the scratch to whole vectors first: the extraction below
-            // writes through raw pointers (no capacity growth), and the
-            // padding region must already hold its harmless values.
-            qx.resize(padded, 0);
-            qy.resize(padded, 0);
+            // writes through raw pointers (no capacity growth).  Increment
+            // 44: only the denominators need a fill — the kernel's forward
+            // pass writes every `acc` word before anything reads it, and
+            // the `qx`/`qy` padding lanes are discarded lane-wise (the mask
+            // pass below forces their bits and only `acc[..n]` is read),
+            // so the three zero-resizes — a libc memset each, every block —
+            // become the inc39 `reserve_exact` + `set_len` sizing.  The
+            // exposed padding bytes are plain `u64`s the kernel reads and
+            // throws away.
             dens.resize(padded, 1);
-            acc.clear();
-            acc.resize(padded, 0);
+            qx.reserve_exact(padded);
+            qy.reserve_exact(padded);
+            acc.reserve_exact(padded);
+            // SAFETY: every element the kernel reads is written by the
+            // extraction (qx/qy/dens[0..n]), filled here (dens[n..padded]),
+            // written by the kernel before any read (acc), or a discarded
+            // padding lane (qx/qy[n..padded]).
+            unsafe {
+                qx.set_len(padded);
+                qy.set_len(padded);
+                acc.set_len(padded);
+            }
             // Increment 11: eight-lane copy + denominator formation
             // replaces the per-point push loop.  Degenerate lanes are
             // flagged before any kernel work, so the scratch writes of a
@@ -2871,11 +2904,27 @@ mod simdaarch64 {
                 qy.push(q.y);
                 dens.push(p.x ^ q.x);
             }
-            qx.resize(padded, 0);
-            qy.resize(padded, 0);
+            // Increment 44, as in the x86 entry points: only the
+            // denominators need a fill.  The kernel's forward pass writes
+            // every `acc` word before anything reads it, and the `qx`/`qy`
+            // padding lanes are discarded lane-wise (the caller reads only
+            // `[..qs.len()]`), so the three zero-resizes — a libc memset
+            // each, every block — become the inc39 `reserve_exact` +
+            // `set_len` sizing.  The exposed padding bytes are plain
+            // `u64`s the kernel reads and throws away.
             dens.resize(padded, 1);
-            acc.clear();
-            acc.resize(padded, 0);
+            qx.reserve_exact(padded);
+            qy.reserve_exact(padded);
+            acc.reserve_exact(padded);
+            // SAFETY: every element the kernel reads is written by the
+            // push loop (qx/qy/dens[0..qs.len()]), filled here
+            // (dens[qs.len()..padded]), written by the kernel before any
+            // read (acc), or a discarded padding lane (qx/qy).
+            unsafe {
+                qx.set_len(padded);
+                qy.set_len(padded);
+                acc.set_len(padded);
+            }
             // SAFETY: `SimdNeon` verified `aes` (`PMULL`) support and `padded` is a multiple of 8.
             unsafe { self.kernel(curve, p, dens, acc, qx, qy) };
             out.reserve(qs.len());
