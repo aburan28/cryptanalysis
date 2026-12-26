@@ -440,6 +440,40 @@ their full rank remains to be proved. The `ell>H`
 condition is not automatic for every Jacobian order.
 [pcc:unverified]
 
+Both coordinate projections can be controlled by a
+slightly larger shared pool. Take instead
+`C=ceil((2+epsilon)*B)`. Jensen and the same Fourier
+calculation give
+
+`E_R[sum_(chi != 1)|hat(mu_R)(chi)|]
+ <=sum_(chi != 1)(F_chi/H^2)^(C/2)=o(1)`.
+
+The high-order part is
+`N/H^(C/2)*(1+o(1))=p^(-epsilon*g/2+o(1))`;
+the order-wise low-character sum tends to zero
+because `C/2->infinity`. Thus, with probability
+`1-o(1)` over the pool, Fourier inversion gives the
+**pointwise relative** estimate
+
+`sup_(x in J)|N*mu_R(x)-1|=o(1)`.
+
+Fix a digit base whose unique-target fraction is
+`rho>=c>0`. Exactly `rho*N` digit vectors map to
+unique targets, a constant fraction of its `M~N/2`
+digit box. Conditional on an accepted random shift
+for any prescribed target, each of those unique
+digit vectors occurs with probability
+`(1+o(1))/(rho*N)`. A proper subspace of
+`F_ell^B`, for prime `ell>H`, intersects the digit
+box in at most `H^(B-1)` vectors. Hence `B`
+accepted rows span the `B` recovered-digit
+coordinates with probability `1-O(B/(cH))=1-o(1)`.
+With `O(B+C)` accepted rows, both coordinate
+projections span their respective spaces. Their
+combined rows may still occupy a proper subspace;
+full relation rank and a scale anchor remain open.
+[pcc:unverified]
+
 The exact missing digit oracle has a short expression.
 In the group algebra over `F_p`, write `e_Q` for the
 group basis element of `Q`, and for each digit interval
@@ -513,8 +547,9 @@ acceptance tests:
    have rank `B+C` with known-scalar right sides,
    or rank `B+C-1` plus a scale anchor for
    homogeneous relations, in `p^o(1)` work.
-   Shift-column rank alone leaves the `B` digit
-   columns and the large-prime-factor assumption open.
+   Even full rank of both separate coordinate
+   projections leaves the combined row rank and
+   the large-prime-factor assumption open.
    [pcc:unverified]
 
 These are proposed routes, not faster algorithms.
