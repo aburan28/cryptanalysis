@@ -1,0 +1,140 @@
+{
+ "artifacts": [
+  {
+   "bytes": 2216,
+   "path": "experiments/groebner-perf-20260924/results/baseline-m4ri-12.json.gz",
+   "sha256": "ee287e0c30fcce13768f19f284c8a64b8392058c9f5152cf1e7cf61a0220dc80"
+  },
+  {
+   "bytes": 6186,
+   "path": "experiments/groebner-perf-20260924/results/baseline.json.gz",
+   "sha256": "20ece6900ee51139765a9b1ff927e3955cacd3008785f705de8eb83df976e3ef"
+  },
+  {
+   "bytes": 2364,
+   "path": "experiments/groebner-perf-20260924/results/build-manifest.json.gz",
+   "sha256": "4efb2289ec6094ae59055dbd52d3598f0e011777a778ecfb7ee018ece62421b4"
+  },
+  {
+   "bytes": 185,
+   "path": "experiments/groebner-perf-20260924/results/gbrl-build.log",
+   "sha256": "051843514dce9c4990c92fb3f0816c099440488a8f6e16dea5c98f2b0b763160"
+  },
+  {
+   "bytes": 646,
+   "path": "experiments/groebner-perf-20260924/results/gbrl-preprocess.json.gz",
+   "sha256": "097f1cd9af1f3cadd059c01d52ba66220916633951b48c4deb954bb1ece0508f"
+  },
+  {
+   "bytes": 848,
+   "path": "experiments/groebner-perf-20260924/results/gbrl-tests.log",
+   "sha256": "5f2d3d0f3f7c4c7a137527140229eac8be1fbcdf64885043658c226ea8566988"
+  },
+  {
+   "bytes": 24345,
+   "path": "experiments/groebner-perf-20260924/results/hybrid-confirmation.json.gz",
+   "sha256": "39cc6233164bc2ee7554bc2fea3639e2b3c347860aac3b3adaf00d8b7ea1ab42"
+  },
+  {
+   "bytes": 2113,
+   "path": "experiments/groebner-perf-20260924/results/metal-panel-vector.json.gz",
+   "sha256": "ac1b8f46ba1a47168cfca361b146e82617e8f99e00eeab7c2b2c5a777d985cf7"
+  },
+  {
+   "bytes": 2096,
+   "path": "experiments/groebner-perf-20260924/results/metal-panel.json.gz",
+   "sha256": "a2397eb08d463032729567a5b5bb40c60ed56bb8ea5ccc6be7b2e647f6af8c30"
+  },
+  {
+   "bytes": 686,
+   "path": "experiments/groebner-perf-20260924/results/native-12-budget-probe.json.gz",
+   "sha256": "0518640ac875b64621bc7329b7f20f09d6ba80d76e21feda005584269acee7c0"
+  },
+  {
+   "bytes": 20110,
+   "path": "experiments/groebner-perf-20260924/results/native-confirmation.json.gz",
+   "sha256": "1368d73c636c98af37a9fb55d8808737d3f2924fac15f4e6e80624dca7f429da"
+  },
+  {
+   "bytes": 12243,
+   "path": "experiments/groebner-perf-20260924/results/native-screen.json.gz",
+   "sha256": "16fc78210f259074dbad2c09335e3bc3a58995c2ca41b6fdb4d9a6519fb87261"
+  },
+  {
+   "bytes": 11293,
+   "path": "experiments/groebner-perf-20260924/results/packed-screen.json.gz",
+   "sha256": "75c7030e49a27c66cb54e01b9af13b95facd903838d0c4dec2cb3bb5a615741f"
+  },
+  {
+   "bytes": 1600,
+   "path": "experiments/groebner-perf-20260924/results/python-tests-final.log",
+   "sha256": "332db5fd23f751d78fc94d8580340975491aef50320bde0b0981f7e9d1accba9"
+  },
+  {
+   "bytes": 1600,
+   "path": "experiments/groebner-perf-20260924/results/python-tests.log",
+   "sha256": "f49f8de7885a4a593b867cbfc74821b710bfcedc09f49c3748a1e00d18b83477"
+  },
+  {
+   "bytes": 3402,
+   "path": "experiments/groebner-perf-20260924/results/query-before-filter.json.gz",
+   "sha256": "ebc306bb1a06b0c7a619a8574317fd3448cf743f380b26075417680b003b0024"
+  },
+  {
+   "bytes": 3560,
+   "path": "experiments/groebner-perf-20260924/results/query-confirmation.json.gz",
+   "sha256": "261885baf26c1919812e19e0800244cdffa9ab7324e39eed4f8a968759373481"
+  },
+  {
+   "bytes": 3555,
+   "path": "experiments/groebner-perf-20260924/results/query-filter-screen.json.gz",
+   "sha256": "598f522e4eb3c2163fb1b86088e199525e42e8ef20aa613c9fd0c74e47600b4f"
+  },
+  {
+   "bytes": 1798,
+   "path": "experiments/groebner-perf-20260924/results/query-profile.txt",
+   "sha256": "46ddb197eb9c3d5b030ce013d166e3e9aae6b346de8049e1d1089244072688bc"
+  },
+  {
+   "bytes": 1437,
+   "path": "experiments/groebner-perf-20260924/results/rust-baseline.json.gz",
+   "sha256": "42ba8a0c099d1216317ceb379a837f548c571170bfb748d5c396d46648111d14"
+  },
+  {
+   "bytes": 1450,
+   "path": "experiments/groebner-perf-20260924/results/sanitizer.log",
+   "sha256": "e92e90122b20416f304717f63c12b8924d391b51d4703492e2103e54b1ce4ca8"
+  },
+  {
+   "bytes": 19282,
+   "path": "experiments/groebner-perf-20260924/results/screened-screen.json.gz",
+   "sha256": "70c0f95ff7030c44828a1487ff6fc075adf5bf92a72771d81b9a8d46d0097024"
+  },
+  {
+   "bytes": 344,
+   "path": "experiments/groebner-perf-20260924/results/ubsan-validation.json.gz",
+   "sha256": "3dd193520ddbadbee504ab9e34e2ab39eb6e06e6122f9a9411c05473abd10636"
+  },
+  {
+   "bytes": 451,
+   "path": "experiments/groebner-perf-20260924/results/ubsan.log",
+   "sha256": "f986003e26a012b48e5db05f7252175521c6e26aff528bea40a87c2103053338"
+  },
+  {
+   "bytes": 339,
+   "path": "experiments/groebner-perf-20260924/results/validation.json.gz",
+   "sha256": "11d17ee8f4bb48ef6a7438727b33d1305d4961c725d50345963284ec26fba375"
+  }
+ ],
+ "attestation_id": "af73cde00fe6fc75fcc5d3a43914361c4bccce3c36c63e7167274e5a610bd85e",
+ "generated_by": "tools/experiment_compliance.py --backfill",
+ "id": "groebner-perf-20260924",
+ "kind": "hash-attestation",
+ "note": "Hash-chain integrity attestation of recorded artifacts. NOT a zero-knowledge proof of computation: no circuit or verifier exists for these runs; this binds hashes only, so artifacts cannot be silently altered.",
+ "schema": "cryptanalysis.experiment-attestation/v1",
+ "spec": {
+  "path": "experiments/groebner-perf-20260924/spec.yaml",
+  "sha256": "447626b16f1fcde1864b070a12baf15fd3998953b9f96a719b1141fa19048313"
+ },
+ "zk_proof": false
+}
