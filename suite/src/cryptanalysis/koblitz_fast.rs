@@ -1720,6 +1720,103 @@ mod invert8_tests {
     }
 }
 
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
+}
+
 /// Four-lane cached pair arithmetic for AVX2/PCLMUL hosts; VPCLMUL where available.
 /// Reuses the same two-fold sparse-tail reduction as the existing AVX-512
 /// kernel, without requiring AVX-512. Runtime dispatch keeps other hosts safe.
@@ -2581,8 +2678,9 @@ mod simd512 {
                 acc.set_len(padded);
             }
             // SAFETY: a `Simd512` is only built after detecting avx512f
-            // and vpclmulqdq; every slice holds `padded` words.
-            unsafe { self.kernel(curve, p, dens, acc, qx, qy, tmp) };
+            // and vpclmulqdq; every slice holds `padded` words.  The
+            // point-array path has no mask (increment 47): null.
+            unsafe { self.kernel(curve, p, dens, acc, qx, qy, 0, std::ptr::null_mut()) };
             // `acc` now holds the abscissae and `dens` the slopes.
             out.reserve(qs.len());
             lambdas.reserve(qs.len());
@@ -2665,31 +2763,19 @@ mod simd512 {
                 lambdas.set_len(0);
                 return false;
             }
-            // Pin every `dens` lane past the current block to 1: they may
-            // hold the previous block's slopes (possibly zero).
-            dens[n..].fill(1);
-            // SAFETY: a `Simd512` is only built after detecting avx512f
-            // and vpclmulqdq; every slice holds `padded` words.
-            unsafe { self.kernel(curve, p, lambdas, out, qx, qy) };
-            // `out` now holds the abscissae and `lambdas` the slopes.
-            // Increment 33: the out-of-bound mask — one vector compare per
-            // eight lanes over the abscissae the kernel just produced; the
-            // padding lanes' bits are forced set so the caller's bulk scan
-            // never reads past `n`.
+            // Increment 47: the out-of-bound mask is folded into the
+            // kernel's backward loop (the x₃ is in a register there).
+            // The words are zero-initialised for the RMW accumulation,
+            // and the padding lanes' tail bits are forced set here so
+            // the caller's bulk scan never reads past `n`.
             mask_out.clear();
             let words = padded.div_ceil(64);
             mask_out.resize(words, 0);
-            // SAFETY: as above — `Simd512` is only built after detecting
-            // avx512f/vpclmulqdq; `out` holds `padded` words.
-            unsafe {
-                let boundv = _mm512_set1_epi64(bound as i64);
-                for g in (0..padded).step_by(8) {
-                    let x3 = _mm512_loadu_si512(out.as_ptr().add(g) as *const _);
-                    let m = _mm512_cmpge_epu64_mask(x3, boundv) as u64;
-                    let wi = g >> 6;
-                    mask_out[wi] |= m << (g & 63);
-                }
-            }
+            // SAFETY: a `Simd512` is only built after detecting avx512f
+            // and vpclmulqdq; every slice holds `padded` words and
+            // `mask_out` holds `words` zeroed words for the kernel's
+            // RMW (the highest word it touches is `(groups - 1) >> 3`).
+            unsafe { self.kernel(curve, p, lambdas, out, qx, qy, bound, mask_out.as_mut_ptr()) };
             if n & 63 != 0 {
                 mask_out[n >> 6] |= !0u64 << (n & 63);
             }
@@ -2701,87 +2787,6 @@ mod simd512 {
             // to `n` is the whole emission.
             out.set_len(n);
             lambdas.set_len(n);
-            true
-        }
-
-        /// Increment 16/17: the single-block SoA path writing the sums'
-        /// abscissae and slopes **directly into the caller's output
-        /// buffers** — `out_x` serves as the kernel's prefix-product
-        /// array (the forward pass writes prefix products there, the
-        /// peel overwrites them with the abscissae) and `lambdas` as
-        /// its denominator array (the extraction writes denominators,
-        /// the peel overwrites the real lanes with the slopes).  The
-        /// abscissae never round-trip through scratch and the output
-        /// copies disappear.  Same kernel, same values; the vectors
-        /// hold `padded` entries — the caller reads the first `n`.
-        /// `false` on a degenerate block, as always.
-        pub(super) fn add_many_lazy_soa_x(
-            &self,
-            curve: &FastCurve,
-            p: FastPoint,
-            mx: &[u64],
-            my: &[u64],
-            out_x: &mut Vec<u64>,
-            lambdas: &mut Vec<u64>,
-            scratch: &mut BatchScratch,
-        ) -> bool {
-            if p.infinity || mx.is_empty() {
-                return false;
-            }
-            let n = mx.len();
-            let padded = n.div_ceil(8) * 8;
-            let BatchScratch { qx, qy, tmp, .. } = scratch;
-            // Increment 20: for a whole number of vectors — the common
-            // case — every slot is written before anything reads it: the
-            // extraction writes the addend copies and the denominators,
-            // the kernel's forward pass overwrites the prefix-product
-            // buffer.  The four fill passes (the profile's
-            // __memset_avx512) are redundant; size the buffers and let
-            // the writers cover them.  A ragged block keeps the fills —
-            // its padding lanes need the harmless values.
-            qx.clear();
-            qy.clear();
-            lambdas.clear();
-            out_x.clear();
-            if padded == n {
-                qx.reserve(padded);
-                qy.reserve(padded);
-                lambdas.reserve(padded);
-                out_x.reserve(padded);
-                if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, lambdas) } {
-                    out_x.clear();
-                    lambdas.clear();
-                    return false;
-                }
-                // SAFETY: the extraction wrote every slot of all four
-                // buffers (whole vectors: no padding lanes exist).
-                unsafe {
-                    qx.set_len(padded);
-                    qy.set_len(padded);
-                    lambdas.set_len(padded);
-                    out_x.set_len(padded);
-                }
-            } else {
-                // Size the scratch to whole vectors first: the extraction
-                // writes through raw pointers (no capacity growth), and
-                // the padding region must already hold its harmless
-                // values.
-                qx.resize(padded, 0);
-                qy.resize(padded, 0);
-                lambdas.resize(padded, 1);
-                out_x.resize(padded, 0);
-                if !unsafe { self.extract_soa(p.x, mx, my, qx, qy, lambdas) } {
-                    // Nothing computed: the caller's buffers go back
-                    // empty, so a fallback path that appends to them
-                    // starts clean.
-                    out_x.clear();
-                    lambdas.clear();
-                    return false;
-                }
-            }
-            // SAFETY: a `Simd512` is only built after detecting avx512f
-            // and vpclmulqdq; every slice holds `padded` words.
-            unsafe { self.kernel(curve, p, lambdas, out_x, qx, qy, tmp) };
             true
         }
 
@@ -2830,7 +2835,13 @@ mod simd512 {
 
         /// Montgomery's trick across eight lanes, then the slope and
         /// abscissa of every sum.  On return `pre` holds `x₃` and `dens`
-        /// holds `λ`, lane for lane.
+        /// holds `λ`, lane for lane.  With a non-null `mask`, the
+        /// increment-33 out-of-bound bits are folded in here (increment
+        /// 47): the `x₃` is in a register at the lane's store, so the
+        /// compare and the mask RMW replace the separate pass that
+        /// re-loaded the abscissae.  `mask` holds `dens.len() / 64`
+        /// words, zero-initialised by the caller; the point-array path
+        /// passes null and gets no mask.
         #[target_feature(enable = "avx512f,vpclmulqdq")]
         unsafe fn kernel(
             &self,
@@ -2840,7 +2851,8 @@ mod simd512 {
             pre: &mut [u64],
             qx: &[u64],
             qy: &[u64],
-            tmp: &mut Vec<u64>,
+            bound: u64,
+            mask: *mut u64,
         ) {
             let groups = dens.len() / 8;
             let ld = |s: &[u64], g: usize| _mm512_loadu_si512(s.as_ptr().add(8 * g) as *const _);
@@ -2860,6 +2872,7 @@ mod simd512 {
             let mut inv_acc = _mm512_loadu_si512(lanes.as_ptr() as *const _);
             let py = _mm512_set1_epi64(p.y as i64);
             let px_a = _mm512_set1_epi64((p.x ^ curve.a) as i64);
+            let boundv = _mm512_set1_epi64(bound as i64);
             for g in (0..groups).rev() {
                 let d = ld(dens, g);
                 let inv = self.mul(inv_acc, ld(pre, g));
@@ -2871,6 +2884,14 @@ mod simd512 {
                 );
                 _mm512_storeu_si512(pre.as_mut_ptr().add(8 * g) as *mut _, x3);
                 _mm512_storeu_si512(dens.as_mut_ptr().add(8 * g) as *mut _, lambda);
+                if !mask.is_null() {
+                    // Increment 47: the lane's out-of-bound bit — the
+                    // same compare and the same word/bit mapping as the
+                    // separate pass this replaces (group `g` holds lanes
+                    // `8g..8g+8`; word `g >> 3`, bits `(g & 7) << 3`).
+                    let m = _mm512_cmpge_epu64_mask(x3, boundv) as u64;
+                    *mask.add(g >> 3) |= m << ((g & 7) << 3);
+                }
             }
         }
 
