@@ -1,0 +1,55 @@
+{
+  "study_id": "PRIME-SYMMETRIC-VIETA-S4-CHEBOTAREV-BOX-WRAP-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T07:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257901,
+  "streams": {
+    "panel1_curve_gen": 202612257911,
+    "panel1_s4_identity": 202612257912,
+    "panel1_s4_perms": 202612257913,
+    "panel1_archimedean_box": 202612257914,
+    "panel1_chebotarev_cubics": 202612257915,
+    "panel2_wrap_sweep": 202612257921,
+    "panel2_vieta_uniform": 202612257922,
+    "panel2_vieta_smallbox": 202612257923,
+    "panel3_curve_gen": 202612257931,
+    "panel3_targets": 202612257932,
+    "panel3_rho_walks": 202612257933,
+    "panel3_vieta_ic": 202612257934,
+    "panel3_s3_m2_ic": 202612257935
+  },
+  "panel2_bit_schedule": [
+    12, 12, 12, 12, 12, 12, 12, 12,
+    14, 14, 14, 14, 14, 14, 14, 14,
+    16, 16, 16, 16, 16, 16,
+    18, 18, 18, 18, 18, 18,
+    20, 20, 20, 20
+  ],
+  "panel1_params": {
+    "s4_identity_triples_per_curve": 750,
+    "s4_perm_tuples": 1000,
+    "archimedean_triples_per_curve": 750,
+    "chebotarev_random_cubics": 120000
+  },
+  "panel2_params": {
+    "wrap_alphas": [0.20, 0.25, 0.30, 0.33, 0.36, 0.40, 0.45],
+    "wrap_triples_per_cell": 1000,
+    "vieta_uniform_trials_per_curve": 2000,
+    "vieta_smallbox_trials_per_curve": 2000,
+    "smallbox_alpha": 0.25,
+    "hit_width_fracs": [0.25, 0.15],
+    "e3_histogram_bins": 16
+  },
+  "panel3_params": {
+    "bit_schedule": [
+      12, 12, 12, 12, 12, 12,
+      14, 14, 14, 14, 14, 14,
+      16, 16, 16, 16, 16, 16,
+      18, 18, 18, 18, 18, 18
+    ],
+    "rho_walk_width": 16,
+    "vieta_ic_extra_relations": 10,
+    "s3_m2_extra_relations": 10
+  }
+}
