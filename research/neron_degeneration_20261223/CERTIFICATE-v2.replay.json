@@ -1,0 +1,214 @@
+{
+  "schema": "neron-nodal-certificate/v2",
+  "global_curve": "y^2-y=x^3-x^2 over Q",
+  "global_discriminant": "-11",
+  "global_c4": "16",
+  "source_prime": 5,
+  "auxiliary_prime": 11,
+  "source_group_order": 5,
+  "global_generator_order": 5,
+  "special_node": "(8,6)",
+  "tangent_slopes": [
+    1,
+    10
+  ],
+  "torus_generator": 3,
+  "torus_generator_order": 5,
+  "homomorphism_pairs": 25,
+  "inverse_round_trips": 5,
+  "targets": [
+    {
+      "target": "(0,0)",
+      "torus_target": 3,
+      "recovered_scalar": 1,
+      "source_replay": true,
+      "transport": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 0,
+        "field_multiplications": 0,
+        "field_inversions": 0,
+        "torus_multiplications": 0,
+        "equality_checks": 4,
+        "certificate_checks": 0
+      },
+      "destination": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 0,
+        "field_multiplications": 2,
+        "field_inversions": 0,
+        "torus_multiplications": 2,
+        "equality_checks": 3,
+        "certificate_checks": 0
+      },
+      "return_map": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 1,
+        "field_multiplications": 9,
+        "field_inversions": 0,
+        "torus_multiplications": 0,
+        "equality_checks": 1,
+        "certificate_checks": 0
+      }
+    },
+    {
+      "target": "(1,1)",
+      "torus_target": 9,
+      "recovered_scalar": 2,
+      "source_replay": true,
+      "transport": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 0,
+        "field_multiplications": 0,
+        "field_inversions": 0,
+        "torus_multiplications": 0,
+        "equality_checks": 4,
+        "certificate_checks": 0
+      },
+      "destination": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 0,
+        "field_multiplications": 4,
+        "field_inversions": 0,
+        "torus_multiplications": 4,
+        "equality_checks": 4,
+        "certificate_checks": 0
+      },
+      "return_map": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 2,
+        "field_multiplications": 49,
+        "field_inversions": 1,
+        "torus_multiplications": 0,
+        "equality_checks": 1,
+        "certificate_checks": 0
+      }
+    },
+    {
+      "target": "(1,0)",
+      "torus_target": 5,
+      "recovered_scalar": 3,
+      "source_replay": true,
+      "transport": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 0,
+        "field_multiplications": 0,
+        "field_inversions": 0,
+        "torus_multiplications": 0,
+        "equality_checks": 4,
+        "certificate_checks": 0
+      },
+      "destination": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 0,
+        "field_multiplications": 6,
+        "field_inversions": 0,
+        "torus_multiplications": 6,
+        "equality_checks": 5,
+        "certificate_checks": 0
+      },
+      "return_map": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 3,
+        "field_multiplications": 81,
+        "field_inversions": 2,
+        "torus_multiplications": 0,
+        "equality_checks": 1,
+        "certificate_checks": 0
+      }
+    },
+    {
+      "target": "(0,1)",
+      "torus_target": 4,
+      "recovered_scalar": 4,
+      "source_replay": true,
+      "transport": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 0,
+        "field_multiplications": 0,
+        "field_inversions": 0,
+        "torus_multiplications": 0,
+        "equality_checks": 4,
+        "certificate_checks": 0
+      },
+      "destination": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 0,
+        "field_multiplications": 8,
+        "field_inversions": 0,
+        "torus_multiplications": 8,
+        "equality_checks": 6,
+        "certificate_checks": 0
+      },
+      "return_map": {
+        "rational_group_operations": 0,
+        "finite_group_operations": 3,
+        "field_multiplications": 89,
+        "field_inversions": 2,
+        "torus_multiplications": 0,
+        "equality_checks": 1,
+        "certificate_checks": 0
+      }
+    }
+  ],
+  "obstructions": [
+    {
+      "curve": "E/F_7:y^2=x^3+0*x+3",
+      "subgroup_order": 13,
+      "generator": "(1,2)",
+      "rational_global_section_exists": false,
+      "reason": "Mazur: cyclic rational torsion on E/Q has order 1..10 or 12"
+    },
+    {
+      "curve": "E/F_67:y^2=x^3+3*x+5",
+      "subgroup_order": 53,
+      "generator": "(1,3)",
+      "rational_global_section_exists": false,
+      "reason": "Mazur: cyclic rational torsion on E/Q has order 1..10 or 12"
+    }
+  ],
+  "model_construction": {
+    "rational_group_operations": 43,
+    "finite_group_operations": 67,
+    "field_multiplications": 44821,
+    "field_inversions": 143,
+    "torus_multiplications": 0,
+    "equality_checks": 69,
+    "certificate_checks": 4714
+  },
+  "transport": {
+    "rational_group_operations": 0,
+    "finite_group_operations": 25,
+    "field_multiplications": 1457,
+    "field_inversions": 68,
+    "torus_multiplications": 25,
+    "equality_checks": 50,
+    "certificate_checks": 29
+  },
+  "destination": {
+    "rational_group_operations": 0,
+    "finite_group_operations": 0,
+    "field_multiplications": 20,
+    "field_inversions": 0,
+    "torus_multiplications": 20,
+    "equality_checks": 18,
+    "certificate_checks": 0
+  },
+  "return_map": {
+    "rational_group_operations": 0,
+    "finite_group_operations": 9,
+    "field_multiplications": 228,
+    "field_inversions": 5,
+    "torus_multiplications": 0,
+    "equality_checks": 4,
+    "certificate_checks": 0
+  },
+  "cold_total": {
+    "rational_group_operations": 43,
+    "finite_group_operations": 101,
+    "field_multiplications": 46526,
+    "field_inversions": 216,
+    "torus_multiplications": 45,
+    "equality_checks": 141,
+    "certificate_checks": 4743
+  }
+}

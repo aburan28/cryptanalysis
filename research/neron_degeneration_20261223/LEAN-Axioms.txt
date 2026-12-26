@@ -1,0 +1,5 @@
+'NeronDegeneration.source_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeronDegeneration.homomorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeronDegeneration.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeronDegeneration.inverse_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeronDegeneration.subgroup_roundtrips' depends on axioms: [propext, Classical.choice, Quot.sound]

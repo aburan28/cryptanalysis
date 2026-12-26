@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xurl}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\begin{document}
+
+{\Large\bfseries Auxiliary-prime degeneration through a Néron model}\par
+{\small Exact order-five certificate and bounded rational-section obstruction. All research statements are [pcc:unverified].}
+
+\section*{Global model and exact map}
+The frozen model is
+\[
+ E/\mathbb Q:y^2-y=x^3-x^2,\qquad \widetilde P=(0,0),\qquad r=5,\qquad p=5,\qquad \ell=11.
+\]
+Its invariants are $\Delta=-11$ and $c_4=16$: good reduction at $5$ and multiplicative $I_1$ reduction at the distinct auxiliary prime $11$. The global generator has exact order five, and its reductions exhaust the five-point source group.
+
+The special-fibre node is $N=(8,6)$. With $X=x-8$, $Y=y-6$, the translated cubic is
+\[
+ Y^2-X^3-23X^2-176X+11Y-418=0.
+\]
+The tangent slopes are $s_1=1,s_2=10$. For $t=Y/X$, the split-torus coordinate and its inverse are
+\[
+ u=\frac{t-s_1}{t-s_2},\qquad
+ t=\frac{s_1-us_2}{1-u},\qquad X=t^2-23,\qquad Y=tX,
+\]
+with $O\leftrightarrow1$. Exact computation gives $u(\widetilde P\bmod11)=3$, $3^5=1$, $3\ne1$, hence
+\[
+ \boxed{\Phi([d]P)=3^d\quad\text{in }\mathbb F_{11}^{\times},\quad d\bmod5.}
+\]
+The global/source/special multiples are
+\[
+ O,\ (0,0),\ (1,1),\ (1,0),\ (0,1),
+\]
+with torus images $1,3,9,5,4$. All 25 ordered-pair homomorphism checks and five inverse round trips are certified.
+
+\section*{Coordinate transfer, certificates and charged work}
+For every evaluator-held $d=1,2,3,4$, only $Q=[d]P$ coordinates enter transfer. A public section-reduction scan emits $u(Q)$ and discards the section index. A bounded finite-field logarithm proposes $d$, and independent $[d]P=Q$ replay completes return. This is exact recovery on the toy subgroup, not a complexity improvement: the linear section scan and ordinary finite-field DLP are both charged.
+
+{\scriptsize
+\begin{tabular}{lrrrrrrr}
+\toprule
+Phase & RGrp & FGrp & FMul & FInv & TMul & Eq & Cert \\
+\midrule
+Model & 43 & 67 & 44821 & 143 & 0 & 69 & 4714 \\
+Transport & 0 & 25 & 1457 & 68 & 25 & 50 & 29 \\
+Destination & 0 & 0 & 20 & 0 & 20 & 18 & 0 \\
+Return & 0 & 9 & 228 & 5 & 0 & 4 & 0 \\
+\midrule
+Cold total & 43 & 101 & 46526 & 216 & 45 & 141 & 4743 \\
+\bottomrule
+\end{tabular}}\par
+RGrp/FGrp are rational/finite group operations, FMul/FInv are field multiplications/inversions, TMul is torus multiplication, Eq is equality checking, and Cert is a charged high-level certificate test. Model setup is included in the cold total. In v2 every finite-field multiplication/inversion takes a stage ledger, including certificate internals. Direct probes reconcile 50 two-coordinate reductions to 100/100 multiplications/inversions, the order power to four multiplications, and both negation group counters. The v1 receipts remain unchanged as superseded accounting evidence.
+
+The Rust module checks exact rational and finite arithmetic, invariants, complete point counts, global and special orders, smooth-input rejection, node/tangent certification, forward/inverse maps, homomorphism, destination replay, source return, and negative mutations. The initial tangent-cone defect and its $-3h-a_2$ correction are retained in the session log. Lean checks the source images, finite homomorphism, exact order and inverse identities using only standard axioms; the receipt is \texttt{LEAN-Axioms.txt}.
+
+\section*{Bounded obstruction and remaining gaps}
+The controls $E/\mathbb F_7:y^2=x^3+3$, $r=13$, $P=(1,2)$, and $E/\mathbb F_{67}:y^2=x^3+3x+5$, $r=53$, $P=(1,3)$ receive exact point-count and order checks. A route induced by compatible global rational $r$-torsion on an elliptic curve over $\mathbb Q$ is impossible for these two orders by Mazur's cyclic-torsion list $1,\ldots,10,12$. This says nothing about number-field or function-field sections, nonsplit tori, nontrivial $I_n$ components, or abstract maps without compatible global geometry.
+
+A scalable continuation needs global sections beyond rational small torsion, a sublinear coordinate-only section selector, and a separately charged destination mechanism. The present certificate does not meet the $o(\sqrt r)$ escalation gate.
+
+The corrected head passes 8/8 focused release tests on Rust 1.101.0 under Git checkpoint \path{20261224T210322Z-79dd36f0fac7}. The research pre-push gate passes with zero touched claims. Strict Clippy stops on 42 inherited findings, none in the corrected module. The additive v2 same-head reports have identical SHA-256 \path{f2583389190752a2239fc123d718791b9643570e4e32416ab13ee3a993eb13ad}; the executable SHA-256 is \path{28ad19019c342f43302319e4c6cbf3388789ca1e5898ea352e680b2f139538d2}.
+
+Frozen inputs: \texttt{INPUTS.json} SHA-256 \path{e8f1037d66bcc316fd25704b036ccbcd4b929572d727324133807b51ab686687};
+\texttt{SEEDS.json} SHA-256 \path{523ca54cb287f69303a4d0cb313ce434b0403f951a4a52305db54f2ad6e2fa6a}. Source: \path{79dd36f0fac7f69e13ef15a5d7d70ccdf312d60e}. Protocol and report: \url{https://github.com/isogeny-labs/cryptanalysis/pull/3415}.
+
+\clearpage
+\begin{center}
+\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{REPORT.png}
+\end{center}
+
+\end{document}

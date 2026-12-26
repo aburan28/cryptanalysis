@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#fbfaf7"/>
+  <style>
+    .title { font: 700 28px sans-serif; fill: #18232d; }
+    .head { font: 700 19px sans-serif; fill: #18232d; }
+    .body { font: 16px sans-serif; fill: #263642; }
+    .small { font: 14px sans-serif; fill: #40515e; }
+    .box { fill: #ffffff; stroke: #41657c; stroke-width: 2; rx: 12; }
+    .good { fill: #edf6ef; stroke: #3f7750; }
+    .bad { fill: #fff3e8; stroke: #9a5d27; }
+    .arrow { stroke: #315c77; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+    .limit { stroke: #9a5d27; stroke-width: 2; fill: none; marker-end: url(#orangehead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#315c77"/></marker>
+    <marker id="orangehead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#9a5d27"/></marker>
+  </defs>
+  <text x="48" y="52" class="title">Auxiliary-prime Néron degeneration: exact order-five control</text>
+  <text x="48" y="82" class="body">One global curve, good reduction at p = 5, split multiplicative I₁ reduction at ℓ = 11</text>
+
+  <rect x="48" y="120" width="320" height="160" class="box good"/>
+  <text x="70" y="153" class="head">Global torsion sections</text>
+  <text x="70" y="185" class="body">E/ℚ: y² − y = x³ − x²</text>
+  <text x="70" y="215" class="body">P̃ = (0,0), 5P̃ = O, P̃ ≠ O</text>
+  <text x="70" y="245" class="small">Δ = −11, c₄ = 16</text>
+
+  <rect x="48" y="370" width="320" height="150" class="box good"/>
+  <text x="70" y="403" class="head">Good source fibre</text>
+  <text x="70" y="435" class="body">E(F₅) = {O,P,2P,3P,4P}</text>
+  <text x="70" y="465" class="body">P = (0,0), exact order 5</text>
+  <text x="70" y="495" class="small">Complete point-count and reduction replay</text>
+
+  <rect x="490" y="120" width="330" height="180" class="box"/>
+  <text x="512" y="153" class="head">Nodal special fibre</text>
+  <text x="512" y="185" class="body">Node N = (8,6) over F₁₁</text>
+  <text x="512" y="215" class="body">X = x − 8, Y = y − 6, t = Y/X</text>
+  <text x="512" y="245" class="body">Tangent slopes s₁ = 1, s₂ = 10</text>
+  <text x="512" y="275" class="small">u = (t−s₁)/(t−s₂), u(O) = 1</text>
+
+  <rect x="850" y="120" width="300" height="180" class="box"/>
+  <text x="872" y="153" class="head">Split torus</text>
+  <text x="872" y="190" class="body">u(P̃ mod 11) = 3</text>
+  <text x="872" y="225" class="body">3⁵ = 1, 3 ≠ 1 in F₁₁*</text>
+  <text x="872" y="260" class="small">[d]P ↦ 3ᵈ for every d mod 5</text>
+
+  <path d="M368 200 L490 200" class="arrow"/>
+  <path d="M820 200 L850 200" class="arrow"/>
+  <path d="M208 370 L208 280" class="arrow"/>
+  <text x="220" y="330" class="small">reduce at p = 5</text>
+  <text x="380" y="184" class="small">reduce at ℓ = 11</text>
+
+  <rect x="490" y="370" width="660" height="150" class="box bad"/>
+  <text x="512" y="403" class="head">Charged destination and return</text>
+  <text x="512" y="437" class="body">coordinates Q → unique public section reduction → u(Q)</text>
+  <text x="512" y="467" class="body">bounded log in ⟨3⟩ → d → independent [d]P = Q</text>
+  <text x="512" y="497" class="small">Certificate only: section scan + ordinary finite-field DLP remain in the cost</text>
+  <path d="M1000 300 L1000 370" class="limit"/>
+
+  <rect x="48" y="575" width="1102" height="95" class="box bad"/>
+  <text x="70" y="608" class="head">Bounded obstruction and scope</text>
+  <text x="70" y="638" class="body">For global E/ℚ with rational r-torsion, Mazur excludes the tested r = 13 and r = 53 controls.</text>
+  <text x="70" y="662" class="small">Number-field/function-field sections, nonsplit tori, Iₙ components and sublinear selectors remain open.</text>
+</svg>

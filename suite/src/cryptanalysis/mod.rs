@@ -241,6 +241,8 @@ pub mod mov_attack;
 pub mod mq_fes;
 pub mod mq_monica;
 pub mod multi_key_hnp;
+pub mod neron_degeneration;
+pub mod numberfield_neron;
 pub mod nonanom_formal_log;
 pub mod ntt_multiradix_resultant_weighted_cone_ic;
 pub mod orbit_homology;

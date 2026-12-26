@@ -11,9 +11,10 @@
   `research/xedni_lift_relations_20261209/` (PR #2559); coordinate-only E2E
   control and held-out relation screens in
   `research/prime_lifting_e2e_20261220/` (PR #3108); target-dependent rational
-  curves and height-pairing completion in `research/mw_basis_completion_20261222/` (PR #3388)
+  curves and height-pairing completion in `research/mw_basis_completion_20261222/` (PR #3388); auxiliary-prime
+  global-torsion/nodal transport in `research/neron_degeneration_20261223/` (PR #3415)
 - **Next action owner:** unassigned
-- **Last updated:** 2026-12-22
+- **Last updated:** 2026-12-23
 
 ## Problem
 
@@ -196,3 +197,13 @@ rho would remain to be measured.
   `51d50de88c`. Affected F7 has zero residuals. Affected F67 runs stop inside d=5 with zero residuals and exact
   stop/aggregate operations7,067 and7,066, one error each and205/204 partial operations;47 targets remain
   unevaluated and repeatability is unresolved. `[pcc:unverified]`
+- **2026-12-23 auxiliary-prime Néron degeneration:** PR #3415 constructs an exact order-five example on
+  `E/Q:y^2-y=x^3-x^2`, with good reduction at5 and split multiplicative I1 reduction at11. Global rational
+  torsion gives the exact homomorphism `[d]P -> 3^d` in `F_11^*`, with inverse, all-pairs, coordinate-only and
+  source-replay certificates. This does not remove the present obstruction: target transport scans the global
+  section table and the destination is ordinary finite-field DLP, with both charged. For the tested r=13 and
+  r=53 source controls, Mazur proves that the required global rational-r-torsion sections do not exist; that
+  conclusion is restricted to elliptic curves over Q and does not cover number-field or function-field models.
+  The next discriminating requirement is a compatible global construction beyond rational small torsion together
+  with a sublinear coordinate-only section selector and a separately charged destination mechanism. Unresolved.
+  `[pcc:unverified]`
