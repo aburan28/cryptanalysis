@@ -1,0 +1,6 @@
+name = "traceZeroVarietyG3G5Orthogonality"
+version = "0.1.0"
+defaultTargets = ["TraceZeroVarietyG3G5Orthogonality"]
+
+[[lean_lib]]
+name = "TraceZeroVarietyG3G5Orthogonality"
