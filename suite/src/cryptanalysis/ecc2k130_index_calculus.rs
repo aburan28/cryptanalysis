@@ -267,35 +267,48 @@ fn canonical_frobenius_coordinate(coordinates: &BigUint, onb: &Onb) -> BigUint {
     best
 }
 
-/// A stable normal-coordinate key for one projected abscissa's Frobenius
-/// orbit. Equal keys can be deduplicated across independently written census
-/// shards without materializing the base's signed points.
-pub fn projected_normal_orbit_key(
-    conversion: &CheckpointBasis,
-    projected_x: &F2mElement,
-) -> Result<BigUint, String> {
-    Ok(canonical_frobenius_coordinate(
-        &conversion.to_coordinates(projected_x)?,
-        &Onb::new(DEGREE),
-    ))
-}
-
-/// Abscissa of `P + Frobenius(P)` on K0: `y² + xy = x³ + 1`.
-/// For any rational point with nonzero x, the binary addition law simplifies
-/// to `x(P + Frobenius(P)) = x + 1/x`. Negating P negates the sum and leaves
-/// its abscissa unchanged. In the prime subgroup this point is
-/// `[1 + lambda]P`, so it reuses P's signed Frobenius log column.
-pub fn adjacent_frobenius_sum_x(
-    x: &F2mElement,
-    curve: &KoblitzCurve,
-) -> Result<F2mElement, String> {
-    if curve.n != DEGREE || curve.a != 0 || curve.curve.b != F2mElement::one(DEGREE) {
-        return Err("adjacent Frobenius formula requires ECC2K-130 K0".into());
+/// Reconstruct the exact Hamming-weight-two factor base used by the durable
+/// fixed workflow, then hand it to the native Rust orbit machinery.
+pub fn hamming_weight_two_factor_base(curve: &KoblitzCurve) -> Result<FrobeniusFactorBase, String> {
+    if curve.n != DEGREE || curve.a != 0 {
+        return Err("the ECC2K-130 Hamming base requires K_0 over GF(2^131)".into());
     }
-    let inverse = x
-        .flt_inverse(&curve.curve.irreducible)
-        .ok_or("adjacent Frobenius formula requires nonzero x")?;
-    Ok(x.add(&inverse))
+    let onb = Onb::new(DEGREE);
+    let conversion = CheckpointBasis::new()?;
+    let mut candidate_coordinates = BTreeSet::new();
+    let singleton = BigUint::one();
+    candidate_coordinates.insert(canonical_frobenius_coordinate(&singleton, &onb));
+    for tail in 1..DEGREE {
+        let coordinate = &singleton | (BigUint::one() << tail);
+        candidate_coordinates.insert(canonical_frobenius_coordinate(&coordinate, &onb));
+    }
+
+    let mut representatives = Vec::new();
+    for coordinates in candidate_coordinates {
+        // Odd-order points are doubles, and x(2P) has absolute trace zero.
+        if coordinates.count_ones() % 2 == 1 {
+            continue;
+        }
+        let x = conversion.from_coordinates(&coordinates)?;
+        let points = points_with_x(&curve.curve, &x);
+        let Some(point) = points.first() else {
+            continue;
+        };
+        if curve.mul(point, &curve.subgroup_order) == BinaryPoint::Infinity {
+            representatives.push(x);
+        }
+    }
+
+    let base = build_explicit_frobenius_orbit_factor_base(curve, &representatives)
+        .ok_or_else(|| "native ECC2K-130 factor-base construction failed".to_string())?;
+    if base.unknowns() != EXPECTED_ORBIT_COLUMNS || base.points.len() != EXPECTED_SIGNED_POINTS {
+        return Err(format!(
+            "native ECC2K-130 factor base disagrees with the fixed profile: got {} columns and {} points",
+            base.unknowns(),
+            base.points.len()
+        ));
+    }
+    Ok(base)
 }
 
 /// Construct and cross-check every public mathematical input needed by the
