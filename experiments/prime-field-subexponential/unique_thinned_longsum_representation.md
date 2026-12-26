@@ -4745,6 +4745,50 @@ prime-field Jacobian coordinate function with the required
 nontrivial bias and charged evaluation cost is known here.
 [pcc:unverified]
 
+The heavy-frequency implication can reach a **prime-order
+subgroup of a noncyclic Jacobian** if the leaked global
+character detects that subgroup. Let `K=<G> subset J(F_p)`
+have prime order `ell`, handle `T=0` directly, and otherwise
+write `T=[s]G`. Let a bounded
+`p^o(1)`-evaluable `h:J->C` have a group Fourier coefficient
+`hat(h)(chi)=E_(x in J)h(x)*conj(chi(x))` of magnitude at least
+`theta=p^-o(1)` for some `chi` whose restriction
+`lambda=chi|_K` is nontrivial. For a uniform known shift
+`U in J`, define
+
+`c_U(lambda)=E_(k in K)h(U+k)*conj(lambda(k))`.
+
+Changing variables `x=U+k` gives the exact correlation
+
+`E_U c_U(lambda)*conj(chi(U))=hat(h)(chi)`.
+
+Thus `E_U |c_U(lambda)|^2>=theta^2`. Since `|h|<=1`,
+`|c_U|<=1`, so
+`Pr_U(|c_U(lambda)|>=theta/2)>=3*theta^2/4`.
+The shift may be sampled as the sum of `2g+2` independent
+rational curve-point classes; its law is `O_g(p^-1)` in
+total variation from uniform, negligible against
+`theta^2=p^-o(1)`. Its class `U` is known by group
+addition even though its logarithm to base `G` is not.
+
+On each sampled coset, give the heavy-frequency learner the
+two scalar-indexed oracles
+`F_U(k)=h(U+[k]G)` and
+`F_(U,T)(k)=h(U+[k]T)=F_U(s*k)` on `Z/ell`.
+Whenever `c_U(lambda)` is heavy, both returned lists
+contain corresponding nonzero frequencies with ratio `s`.
+Try and verify every ratio. The expected number of shifts
+is `O(theta^-2)`, and the learner, scalar multiplication,
+and ratio checks remain `poly(theta^-1,log p)=p^o(1)`.
+No knowledge of `chi` or its frequency is needed by the
+algorithm. A small-doubling bucket supplies a possible
+heavy character, but it might annihilate `K`; the
+nontrivial-restriction condition cannot be dropped.
+This is a conditional prime-subgroup DLP reduction, not
+an index-calculus inverter or a generic fixed-genus
+algorithm, because no qualifying coordinate statistic
+has been constructed. [pcc:unverified]
+
 For the **leading Mumford `u` coefficient on an odd-degree
 hyperelliptic model**, that proof obligation has a more specific
 route. Let `C:y^2=f(x)` have genus `g>=2`, `deg(f)=2g+1`, and rational
