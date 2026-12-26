@@ -247,7 +247,10 @@ More generally, let `f=f(L)->infinity` with
 `eta=O_g(1/f)=o(1)`. Thus `f` may grow arbitrarily
 slowly while `m=o(L)` and the unique-witness supply
 bound persists. This does not reduce the unknown
-inversion cost. [pcc:unverified]
+inversion cost. A hypothetical target-conditioned solver
+with total cost `K^O(1)*2^O(m)` on positive and empty
+calls would still take `p^o(1)` on every such schedule;
+no such solver has been constructed. [pcc:unverified]
 
 The base-size order is sharp for the sublinear-length
 subset construction: if `B=O(L)` and `m=o(L)`, then
@@ -258,6 +261,17 @@ constant-supply regime of this form exists with
 `B=O(L)`. The slowly diverging factor `f` is needed
 for this method, not proved necessary for arbitrary
 index-calculus algorithms. [pcc:unverified]
+
+The smaller base does not rescue ordinary AG-code list
+decoding. On the typical retained base `K=(1+o_p(1))*L*f`,
+the target-conditioned evaluation code has dimension
+`r=m-g+1~m`. A witness codeword has `m` zero positions,
+whereas the usual Johnson/Guruswami--Sudan agreement scale
+is `sqrt(K*r)`. Here
+`m/sqrt(K*r)=Theta_g(1/sqrt(f*log f))->0`.
+Thus that standard interpolation radius remains too far
+from the sought witness; a target-aware method would be
+needed. [pcc:unverified]
 
 There is a separate **fresh-section relation screen**, now with a
 uniform split count rather than a split-acceptance hypothesis.
