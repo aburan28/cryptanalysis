@@ -370,6 +370,76 @@ only constant many columns to a possible relation
 base. This supplies no locator, relation-rank proof,
 or end-to-end DLP algorithm. [pcc:unverified]
 
+The shift can use a **fixed shared point pool** rather
+than fresh private columns per relation. Keep the
+bounded-digit `B,H` above, fix `epsilon>0`, and sample
+`C=ceil((1+epsilon)*B)` independent curve classes
+`R_1,...,R_C` once. Conditional on this pool, let
+`mu_R` be the law of `U_b=sum_j b_j R_j` for uniform
+independent digits `b_j in {1,...,H}`. Character
+orthogonality gives the exact averaged squared Fourier
+mass
+
+`E_R[sum_(chi != 1)|hat(mu_R)(chi)|^2]
+ =sum_(chi != 1)(F_chi/H^2)^C`.
+
+For character order `t>H`, the summand is
+`H^(-C)*(1+O_g(C*H*delta))`; summing gives
+`N/H^C*(1+o(1))=p^(-epsilon*g+o(1))`.
+For orders `2<=t<=H`, the same order-wise estimate
+with exponent `C` gives `o(1)`. By Fourier inversion,
+Cauchy--Schwarz, and Markov,
+
+`TV(mu_R,uniform(J))
+ <= (1/2)*sqrt(sum_(chi != 1)|hat(mu_R)(chi)|^2)
+ =o_p(1)`.
+
+Thus with probability `1-o(1)` over one fixed shared
+shift pool, its digit choices approximate uniform
+targets. For any fixed digit base and target `T`,
+the probability over `b` of exactly one `a` solving
+`sum_i a_i Q_i+sum_j b_j R_j=T` differs by `o(1)`
+from the fraction of uniquely represented targets
+of that digit base. Averaging over digit bases gives
+at least `1/4-o(1)` success; in particular a constant
+fraction of digit bases have constant success over
+shift digits. All relation rows use the same `B+C`
+point columns, and `B+C` may diverge arbitrarily
+slowly. Full row rank, a positive/empty digit inverter,
+and the end-to-end DLP bound remain open.
+[pcc:unverified]
+
+There is a partial **shift-column rank** conclusion.
+Fix a digit base, a shared shift pool, and a target
+for which the successful shift set
+
+`S_T={b in {1,...,H}^C: a unique a satisfies
+      sum_i a_i Q_i+sum_j b_j R_j=T}`
+
+has density at least a constant `c>0`. Let `ell>H`
+be prime. Every proper linear subspace of `F_ell^C`
+is contained in a nonzero linear hyperplane. Fixing
+all but a coordinate with nonzero coefficient leaves
+at most one permitted digit in `{1,...,H}`, so that
+hyperplane contains at most `H^(C-1)` digit vectors.
+Hence at most `1/(cH)` of the successful shifts lie
+in any proper subspace. Independent uniform samples
+from `S_T` therefore span all `C` shift coordinates
+over `F_ell` after `C` accepted rows with probability
+at least `1-O(C/(cH))=1-o(1)`.
+
+This does **not** establish full coefficient-row rank:
+the `B` recovered digit coordinates can be correlated
+with the shift coordinates. For homogeneous zero-target
+relations in a prime-order component with a nonzero
+factor-base log vector, rank is in fact
+at most `B+C-1`, since the true factor-base log vector
+lies in the kernel. Solving its scale needs an anchor;
+known-scalar targets give inhomogeneous equations, but
+their full rank remains to be proved. The `ell>H`
+condition is not automatic for every Jacobian order.
+[pcc:unverified]
+
 Five bounded-digit inversion leads now have concrete
 acceptance tests:
 
@@ -404,10 +474,11 @@ acceptance tests:
    really are at the second-moment level.
 5. **Relation-rank audit.** If digit witnesses can be
    extracted, test whether their coefficient rows
-   span the `B` factor-base logs with `p^o(1)`
-   verified relations and field operations. The
-   uniform-target supply bound alone gives no rank
-   guarantee or shared-base collection algorithm.
+   have rank `B+C` with known-scalar right sides,
+   or rank `B+C-1` plus a scale anchor for
+   homogeneous relations, in `p^o(1)` work.
+   Shift-column rank alone leaves the `B` digit
+   columns and the large-prime-factor assumption open.
    [pcc:unverified]
 
 These are proposed routes, not faster algorithms.
