@@ -1,0 +1,25 @@
+{
+  "study_id": "PRIME-PICARD-FUCHS-IGUSA-MODULI-DEFORMATION-20261225",
+  "expspec_id": "EXP-PFIM-001",
+  "master_seed": 2026122582,
+  "panel1_hasse_igusa_primes": [
+    11, 13, 17, 19, 23, 29, 31, 37, 41, 43,
+    47, 53, 59, 61, 67, 71, 73, 79, 83, 89,
+    97, 101, 103, 107, 109, 113, 127, 131, 137, 139,
+    149, 151, 173, 199, 251, 307, 353, 401, 457, 509
+  ],
+  "panel2_weak_neighbor_seed": 202612258202,
+  "panel2_bits": [12, 14, 16, 18, 20],
+  "panel2_curves_per_bit": 4,
+  "panel2_targets_per_curve": 2,
+  "panel2_smooth_delta_max": 32,
+  "panel2_smooth_lpf_max": 101,
+  "panel3_cold_seed": 202612258203,
+  "panel3_bits": [12, 14, 16, 18],
+  "panel3_curves_per_bit": 8,
+  "panel3_neighbors_per_curve": 32,
+  "panel3_targets_per_curve": 512,
+  "panel3_bench_curves_per_bit": 4,
+  "panel3_bench_targets_per_curve": 2,
+  "panel3_rho_walks": 16
+}
