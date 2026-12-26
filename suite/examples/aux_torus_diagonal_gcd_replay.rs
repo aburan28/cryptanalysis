@@ -537,16 +537,18 @@ fn replacement_zero(fp: Fp, a: Field, exceptional: bool) -> Vec<Field> {
     }
 }
 
-fn assert_profile(
+fn assert_profile_n(
     label: &str,
     fp: Fp,
+    n: usize,
+    max_degree: usize,
     a: Field,
     b: Field,
     expected_degrees: (usize, usize, usize, usize, usize),
     expected_gcd: Vec<Field>,
 ) {
-    let replay = SemaevReplay::new(fp, 8, a, b);
-    let profile = determinant_cofactor_profile(&replay, 130);
+    let replay = SemaevReplay::new(fp, n, a, b);
+    let profile = determinant_cofactor_profile(&replay, max_degree);
     let (det_deg, cof_deg, gcd_deg, num_deg, den_deg) = expected_degrees;
     assert_eq!(
         degree(&profile.determinant),
@@ -573,6 +575,17 @@ fn assert_profile(
     println!("{label}: det={det_deg} cofactor={cof_deg} gcd={gcd_deg} reduced={num_deg}/{den_deg}");
 }
 
+fn assert_profile(
+    label: &str,
+    fp: Fp,
+    a: Field,
+    b: Field,
+    expected_degrees: (usize, usize, usize, usize, usize),
+    expected_gcd: Vec<Field>,
+) {
+    assert_profile_n(label, fp, 8, 130, a, b, expected_degrees, expected_gcd);
+}
+
 fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
     let inverse = fp
         .inv(*polynomial.last().expect("nonzero polynomial"))
@@ -581,13 +594,47 @@ fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
 }
 
 fn main() {
-    println!("=== N=8 diagonal gcd replay (toy split moduli only) ===");
-    println!("schema=aux-torus-diagonal-gcd-replay/v1");
+    println!("=== diagonal gcd replay (toy split moduli only) ===");
+    println!("schema=aux-torus-diagonal-gcd-replay/v2");
     println!("standing=repository-native independent replay; no PCC claim");
 
     let fp191 = Fp::new(191);
     let roots191 = [0, 1, 67, 124, 190];
     let mult191 = [2_usize, 1, 2, 2, 1];
+
+    // N=4 controls for the general even-N replacement-degree rule.  The
+    // double-root set is {0}, so an endpoint line gains exactly one linear
+    // replacement factor.
+    let roots4 = [0, 1, 190];
+    let mult4 = [2_usize, 1, 1];
+    let expected4 = monic_scale(
+        fp191,
+        &generic_gcd_template(fp191, 1, 3, &roots4, &mult4, None),
+    );
+    assert_profile_n(
+        "p191 N4 generic a=1 b=3",
+        fp191,
+        4,
+        35,
+        1,
+        3,
+        (26, 26, 11, 15, 15),
+        expected4,
+    );
+    let b4 = fp191.neg(2); // b=-(a+1) for a=1
+    let mut expected4_endpoint = generic_gcd_template(fp191, 1, b4, &roots4, &mult4, Some(1));
+    expected4_endpoint =
+        polynomial_multiply(fp191, &expected4_endpoint, &vec![fp191.sub(1, b4), 1]);
+    assert_profile_n(
+        "p191 N4 endpoint u=1 a=1",
+        fp191,
+        4,
+        35,
+        1,
+        b4,
+        (25, 25, 12, 13, 13),
+        monic_scale(fp191, &expected4_endpoint),
+    );
 
     for (a, b) in [(1, 3), (5, 7)] {
         let expected = monic_scale(
