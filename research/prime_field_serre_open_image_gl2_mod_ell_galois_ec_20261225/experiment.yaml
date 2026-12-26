@@ -1,0 +1,227 @@
+schema: crypto.experiment/v1
+id: EXP-PGAL-001
+version: 1
+title: Serre open-image GL_2(F_ell) Frobenius conjugacy classes, Schoof-CRT trace recovery, and E[N] eigenspace isolation wall on cold prime-order E(F_p)
+status: draft
+owner: antigravity-wave103b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - serre-open-image
+  - gl2-galois-rep
+  - schoof-crt
+  - frobenius-eigenspace
+  - lean4
+links:
+  protocol: research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/PROTOCOL.md
+  results: research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Methodically test and formally separate why GL_2(F_ell) Frobenius conjugacy
+    classes recover #E(F_p) at 100% via Schoof-CRT and break Borel-reducible
+    smooth-order curves via Pohlig-Hellman, yet yield ZERO 1-eigenvalues, ZERO
+    scalar leakage, and ZERO sub-rho shortcut on cold prime-order E(F_p), while
+    M_{pi,N} = diag(1, p mod N) isolates E(F_p) from the unreachable F_{p^k}
+    p-eigenspace [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On positive controls, does live GL_2(F_ell) Schoof-CRT recover #E(F_p)
+        exactly on 24/24 curves (12..18b, ell in {2..17}, OLS << 0.50), and on
+        16 Borel-reducible 19-smooth curves (14..22b) does Borel parity hold
+        100% (128/128) with EC Pohlig-Hellman solving 16/16 curves (800/800
+        targets) at OLS < 0.15 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 k=2 supersingular curves (p == -1 mod N, 12..20b), does Frobenius
+        satisfy pi(P)=P on G_1 (1,600/1,600) and pi(Q)=-Q=[p]Q on G_2
+        (1,600/1,600) with G_1 cap G_2 = {O} and non-degenerate Tate pairing
+        e_N(G_1, G_2) solving 16/16 targets [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12..18b, prime N > 19, 28,000
+        targets), do 196/196 curve-prime pairs satisfy det(I - M_{pi,ell}) == N
+        != 0 mod ell (0/196 Borel 1-eigenvalues, Chebotarev ~50/50 Cartan
+        split), do 28/28 satisfy p != 1 mod N with exponential k = ord_N(p) and
+        G_2 cap E(F_p) = {O}, and do GL_2 classes + psi_ell(x(Q)) Legendre
+        residues (ell in {3,5,7}) leak 0/28 curves (AUC ~ 0.50, MI_bc ~ 0.000 b,
+        max |Z| < 3.5) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does W=16 negation Pollard rho verify 112/112 cold solves (OLS ~ 0.50,
+        O(1) RAM) vs Borel-PH (0/28 cold), Schoof-CRT (0/28 cold ECDLP), and
+        E[N] G_2 bit-width floor ord_N(p)*log2(p) (OLS ~ 1.00 >> 0.50), and can
+        frob_det_one_minus_eq_order, prime_order_no_small_borel_eigenvalue,
+        frob_eigenspaces_disjoint, and secp256k1 certification (ell in {2..29})
+        be proved in >= 150 zero-sorry Core Lean 4 (v4.34.1) theorems
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 24/24 (168/168 traces) exact Schoof-CRT #E(F_p)
+        recovery (OLS <= 0.25 << 0.50), 128/128 exact Borel parity on 16
+        19-smooth curves (14..22b), and 800/800 verified EC Pohlig-Hellman
+        solves at OLS < 0.15 << 0.50 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 1,600/1,600 pi(P)=P on G_1, 1,600/1,600 pi(Q)=-Q=[p]Q
+        on G_2, 16/16 G_1 cap G_2 = {O}, and 16/16 verified Tate pairing
+        e_N(G_1, G_2) solves on k=2 supersingular curves (12..20b)
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A verifies 196/196 det(I - M_{pi,ell}) == N != 0 mod ell (0/196
+        Borel 1-eigenvalues, odd-prime split Cartan in [0.35, 0.65]), 28/28
+        p != 1 mod N, exponential k = ord_N(p) (min k > 12, median k/N >= 0.20),
+        and 0/28 F_p-rational p-eigenvectors [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 3B verifies 100% target-invariance of GL_2(F_ell) classes across
+        28,000 cold targets and 0/28 leaked curves from psi_ell(x(Q)) Legendre
+        residues (ell in {3,5,7}): mean AUC in [0.49, 0.51], mean MI_bc <= 0.005
+        bits, max |Z| < 3.5, 0/28 cold solves [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        Panel 4 W=16 negation Pollard rho verifies 112/112 cold solves (OLS in
+        [0.42, 0.58], O(1) RAM < 1 KiB), while Borel-PH & Schoof-CRT yield 0/28
+        cold ECDLP solves and G_2 bit-width floor ord_N(p)*log2(p) scales at
+        OLS in [0.80, 1.20] (>> 0.50) [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q4]
+      text: >-
+        Zero-dep Core Lean 4 (v4.34.1) compiles in < 15 s with >= 150 public
+        constructive theorems, 0 sorry, and [propext, Quot.sound] axioms only,
+        certifying secp256k1 for all ell in {2..29} [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-serre-open-image-gl2-mod-ell-galois-ec-20261225
+paths:
+  root: research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225
+  out: research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, 3A, 3B, and 4 under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/native/target/release/prime_serre_gl2_galois_ec_wall
+      - --seeds
+      - research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-serre-open-image-gl2-mod-ell-galois-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-serre-open-image-gl2-mod-ell-galois-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 achieves 24/24 Schoof-CRT #E(F_p) recovery (OLS <= 0.25),
+        128/128 Borel parity, and 800/800 EC Pohlig-Hellman solves (OLS < 0.15);
+        Panel 2 achieves 1,600/1,600 G_1 and 1,600/1,600 G_2 Frobenius checks,
+        16/16 G_1 cap G_2 = {O}, and 16/16 verified Tate pairing solves
+        [pcc:unverified].
+      verdict: >-
+        GL_2(F_ell) Schoof-CRT, Borel smooth-order PH, and k=2 eigenspace
+        splitting positive controls calibrated and verified [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        On 28 cold prime-order curves (28,000 targets), Panel 3A confirms
+        196/196 det(I - M_{pi,ell}) == N != 0 mod ell (0/196 Borel), 28/28
+        p != 1 mod N with exponential k = ord_N(p) and 0/28 F_p-rational
+        p-eigenvectors, and Panel 3B confirms 100% GL_2 target-invariance and
+        0/28 leaked curves from psi_ell(x(Q)) residues (mean AUC ~ 0.50,
+        mean MI_bc <= 0.005 b, max |Z| < 3.5) [pcc:unverified].
+      verdict: >-
+        Scoped negative result: GL_2(F_ell) Frobenius conjugacy classes yield
+        zero Borel 1-eigenvalues and zero scalar leakage on cold prime-order
+        E(F_p), while M_{pi,N} = diag(1, p mod N) isolates E(F_p) from the
+        exponentially distant F_{p^k} p-eigenspace [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Panel 4 W=16 negation Pollard rho verifies 112/112 cold solves (OLS in
+        [0.42, 0.58], < 1 KiB RAM) against G_2 floor OLS ~ 1.00, and Panel 5
+        Core Lean 4 v4.34.1 compiles in < 15 s with >= 150 public constructive
+        theorems, 0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      verdict: >-
+        Frobenius characteristic determinant, prime-order Borel exclusion,
+        E[N] eigenspace disjointness, and secp256k1 certification (ell in
+        {2..29}) formally proved in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1A Schoof-CRT failure (< 24/24) or Panel 1B Borel parity (< 128/128) or PH failure (< 800/800).
+    - Any Panel 2 G_1/G_2 Frobenius check (< 1,600/1,600) or Tate pairing failure (< 16/16).
+    - Any Borel 1-eigenvalue or F_p-rational p-eigenvector on cold prime-order E(F_p) in Panel 3A, or reproducible division-orbit leakage in Panel 3B.
+    - Any unverified Pollard rho solve ([k_rec]G != Q) in Panel 4.
+    - Any sorry, custom axiom, native_decide, or Lean build failure in Panel 5.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/REPORT.md
+    - research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/REPORT.svg
+    - research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-serre-open-image-gl2-mod-ell-galois-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

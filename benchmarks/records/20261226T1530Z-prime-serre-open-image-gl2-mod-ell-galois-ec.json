@@ -1,0 +1,146 @@
+{
+  "branch": "research/prime-serre-open-image-gl2-mod-ell-galois-ec-20261225",
+  "closed_utc": "2026-12-26T15:32:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/native/target/release/prime_serre_gl2_galois_ec_wall",
+        "--seeds",
+        "research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-serre-open-image-gl2-mod-ell-galois-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T15:30:09+00:00",
+      "wall_s": 0.781
+    }
+  ],
+  "commit": "1426ddbb40c2b9d5c5adabd10f278aaeb50182a9",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T15:30:09+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-serre-open-image-gl2-mod-ell-galois-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1530Z-prime-serre-open-image-gl2-mod-ell-galois-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "panel1a_schoof_crt_exact",
+      "note": "Live Schoof GL_2(F_ell) + CRT #E(F_p) recovery across 24 curves (168/168 traces, OLS=0.0949)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 24.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 800,
+      "name": "panel1b_borel_ph_solved",
+      "note": "16 19-smooth Borel-reducible curves (128/128 Borel parity, 800/800 EC PH solves, OLS=0.1089)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 800.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "panel2_k2_tate_solved",
+      "note": "16 k=2 supersingular curves (1600/1600 G1, 1600/1600 G2, 16/16 disjoint & Tate solves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 196,
+      "name": "panel3a_cold_borel_eigs",
+      "note": "Cold prime-order E(F_p): 196/196 det(I-M)!=0 (0/196 Borel, 28/28 p!=1 mod N, min k=247, med k/N=0.4166)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "panel4_cold_rho_mean_s",
+      "note": "Cold W=16 negation Pollard rho (112/112 verified, OLS=0.5203, 720 B O(1) RAM vs G2 floor OLS=1.0622)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.9611
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust clean-tree probe wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.781
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "panel3b_cold_curves_leaked",
+      "note": "28k cold targets psi_ell(x(Q)) residues: mean AUC=0.5005, MI_bc=0.000450b, max|Z|=2.573 < 3.5, 0/28 leaked",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "ecdlp:prime-serre-open-image-gl2-mod-ell-galois-ec",
+  "raw": [
+    {
+      "bytes": 30558,
+      "path": "benchmarks/20261225-prime-serre-open-image-gl2-mod-ell-galois-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/05/053657800b8e8d5c1c04d3c2231eb469b0a297f70deea33e76cb2f5f585bacdb",
+      "sha256": "053657800b8e8d5c1c04d3c2231eb469b0a297f70deea33e76cb2f5f585bacdb",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_serre_open_image_gl2_mod_ell_galois_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-serre-open-image-gl2-mod-ell-galois-ec",
+  "status": "measured",
+  "summary": "Wave 103B Serre open-image GL_2(F_ell) Frobenius & E[N] eigenspace wall (EXP-PGAL-001): P1A Schoof-CRT 24/24 (168/168 tr, OLS=0.0949), P1B Borel 128/128 & PH 800/800 (OLS=0.1089), P2 k=2 G1/G2 1.6k/1.6k & Tate 16/16 vs P3A 196/196 det!=0 (0/196 Borel, min k=247, med k/N=0.4166), P3B 28k tgts AUC=0.5005 MI_bc=0.00045b max|Z|=2.573 (0/28 leaked), P4 112/112 W=16 rho (OLS=0.5203, 720 B) vs G2 OLS=1.0622, and 267 zero-sorry Lean 4 theorems",
+  "validation": null
+}
