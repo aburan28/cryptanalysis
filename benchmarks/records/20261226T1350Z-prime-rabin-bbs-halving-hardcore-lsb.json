@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-rabin-bbs-halving-hardcore-lsb-20261225",
+  "closed_utc": "2026-12-26T13:53:24+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/native/target/release/prime_rabin_bbs_halving",
+        "--seeds",
+        "research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-rabin-bbs-halving-hardcore-lsb/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T13:50:25+00:00",
+      "wall_s": 0.899
+    }
+  ],
+  "commit": "e0dcc0a2f1218e38901eee01c82f3201360a89d5",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T13:50:25+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-rabin-bbs-halving-hardcore-lsb"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1350Z-prime-rabin-bbs-halving-hardcore-lsb",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.899
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "rabin_mean_queries",
+      "note": "Panel 1 live Rabin blind sqrt-oracle mean queries across 24 Blum moduli 24..56b (384/384 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.049479
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "rabin_query_ols",
+      "note": "Panel 1 Rabin log2(queries) vs log2(M) OLS slope (flat O(1))",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.002301
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "exact_lsb_halvings_ols",
+      "note": "Panel 2B exact LSB(k)-oracle halving steps OLS slope across 24 curves 12..22b (96/96 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.087765
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "noisy80_lsb_halvings_ols",
+      "note": "Panel 2B noisy-80% majority-vote (T=75 even shifts) LSB(k)-oracle halvings OLS slope (96/96 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.08211
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "lsb_22b_speedup_vs_rho",
+      "note": "Panel 2B exact LSB(k)-oracle halvings vs matched W=16 Pollard rho steps speedup at 22b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 206.894886
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cold_rho_steps_ols",
+      "note": "Panel 4 cold W=16 negation Pollard rho steps OLS slope across 28 curves 12..18b (112/112 verified, 704 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.545537
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "cold_rho_ec_ops_ols",
+      "note": "Panel 4 cold W=16 negation Pollard rho EC ops OLS slope across 28 curves 12..18b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.436549
+    }
+  ],
+  "problem": "ecdlp:prime_rabin_bbs_halving_hardcore_lsb_20261225",
+  "raw": [
+    {
+      "bytes": 34688,
+      "path": "benchmarks/20261225-prime-rabin-bbs-halving-hardcore-lsb/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e7/e7157000897782837a45dbb09279ea3b7e52ea363f2a406ac454adbf1db32c73",
+      "sha256": "e7157000897782837a45dbb09279ea3b7e52ea363f2a406ac454adbf1db32c73",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_rabin_bbs_halving_hardcore_lsb_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-rabin-bbs-halving-hardcore-lsb",
+  "status": "measured",
+  "summary": "Wave 97D (EXP-PRAB-001): Rabin 24/24 (2.05q, OLS 0.002) & BBS 240/240; prime-order halving 24k/24k, N-free quartic deg=1 2.4k/2.4k vs full-2T deg=4 400/400; exact+noisy-80% LSB(k) 96/96 (206.9x vs rho at 22b); cold 28k targets 0/28 leaks & 0/28 plug-in solves; cold W=16 rho 112/112 (OLS 0.546); 130 Lean 4 thms (0 sorry) [pcc:unverified]",
+  "validation": null
+}
