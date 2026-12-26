@@ -4634,6 +4634,78 @@ whenever `H_0^3*polylog(p)^2=o(p)`; that uniform estimate
 has not been proved here and is a separate proof obligation.
 [pcc:unverified]
 
+The same gate applies to **complementary buckets**. If
+`|A|=|B|=M=N/H_0`, define
+`E(A,B)=#{a+b=a'+b':a,a' in A; b,b' in B}`. Fourier
+orthogonality gives
+
+`E(A,B)=(M^4/N)*sum_chi
+ |hat(mu_A)(chi)|^2*|hat(mu_B)(chi)|^2`.
+
+If every nontrivial coefficient of `A` has magnitude at most
+`epsilon`, Parseval for `B` bounds the nontrivial sum by
+`epsilon^2*(H_0-1)`. Hence
+`|A+B|>=N/(1+epsilon^2*(H_0-1))`. In particular one
+Fourier-flat bucket is enough to prevent a constant-size
+target-aligned cross-sumset with *any* comparably sized
+partner. Conversely `|A+B|<=C*M` forces a common nontrivial
+character with
+`|hat(mu_A)(chi)*hat(mu_B)(chi)| >=
+ (H_0/C-1)/(H_0-1)`, by Cauchy--Schwarz on the nontrivial
+Fourier mass. This still screens a small-cross-sumset
+filtration only, not every target-specific merge rule.
+[pcc:unverified]
+
+For the **leading Mumford `u` coefficient on an odd-degree
+hyperelliptic model**, that proof obligation has a more specific
+route. Let `C:y^2=f(x)` have genus `g>=2`, `deg(f)=2g+1`, and rational
+point `infinity`. On the full-degree reduced chart, write
+`u_D(X)=prod_(P in D)(X-x(P))`; then
+`s(D)=-[X^(g-1)]u_D=sum_(P in D)x(P)` lies in `F_p`, with field traces
+for closed points. For every nontrivial group character `chi` and
+every additive character parameter `t in F_p`, the sum
+
+`S_(chi,t)=sum_(A in J(F_p), reduced degree g)
+  chi(A)*psi(t*s(A))`
+
+is a degree-`g` effective-divisor coefficient of a rank-one curve
+`L`-function, up to `O_g(p^(g-1))` exceptional divisors. Pull the
+Lang character sheaf for `chi` back along `C -> J`, and tensor it
+with the Artin--Schreier sheaf for `psi(t*x)`. Its Euler-product
+coefficient counts effective divisors with precisely the displayed
+weight, because both the Abel class and the trace of `x` add over
+closed places. If `t!=0`, the `x` pole of order two at infinity
+gives bounded wild conductor and a geometrically nontrivial sheaf;
+if `t=0`, nontrivial `chi` gives a nontrivial unramified sheaf.
+The standard curve Riemann-hypothesis bound on its fixed-degree
+`L`-polynomial gives `O_g(p^(g/2))` for that coefficient, uniformly
+in `chi,t`. A degree-`g` effective divisor that is not its unique
+full-degree reduced representative contains infinity or a
+hyperelliptic conjugate pair; counting the remaining support and
+each pair parameter gives `O_g(p^(g-1))` such divisors. Hence
+
+`|S_(chi,t)|=O_g(p^(g/2)+p^(g-1))=O_g(p^(g-1))`.
+
+The same bound holds for `chi=1,t!=0`. Assign lower-degree reduced
+classes arbitrarily to bucket labels; there are only
+`O_g(p^(g-1))` of them. If `I subset F_p` is an ordinary interval of
+length `p/H_0+O(1)` and `H_0=p^o(1)`, additive Fourier expansion of
+`1_I` with coefficient `l_1` norm `O(log p)` then gives
+
+`|A_I|=(1+o(1))*N/H_0`,
+`max_(chi != 1)|hat(mu_(A_I))(chi)|
+ =O_g(H_0*log(p)/p)`.
+
+Thus `epsilon^2*H_0=o(1)` and the cross-energy bound yields
+`|A_I+B|=(1-o(1))*N` for **every** comparably sized bucket
+`B`. So this particular coordinate-interval bucket cannot be
+a constant-carry Wagner bucket as `H_0->infinity`. This is a
+restricted hyperelliptic
+screen, using standard rank-one sheaf bounds but not independently
+formalized here; it does not address other Mumford coordinates,
+nonhyperelliptic charts, or target-specific nonlinear merges.
+[pcc:unverified]
+
 The [frozen additive-energy companion](wagner_ambiguity_limit.md)
 tests the already studied eight-bucket Mumford labels on prime-order
 toy subgroups of sizes 233, 179, and 2719. On the largest fixture,
