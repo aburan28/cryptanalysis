@@ -1,0 +1,23 @@
+{
+  "schema": "sha2-sfs-gc14-no-phase-restart-manifest/v1",
+  "status": "source-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "82aeb8a6aadda9636f00b833ecd87f31523fcae4",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "1c3e3eabce6bcf5f738810b4611edc1a0bb7ebd0b166dee7452b574de4c97aca",
+    "characteristic_search_source_and_copied_source": "eb7cd08ded7750bb8576bdb5eaa075d14f545ca34c5c8d009e3d2194fafd4c8b",
+    "binary": "b96f277f90d8ccf4772449d3ef71ecabd0a6596d951509826d15a520fbf4483f"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "seed": 1,
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "run_order": ["positive_9", "target_14_no_phase_restart"],
+  "max_decisions_per_run": 1000000,
+  "wall_seconds_per_run": 120,
+  "external_wall_cap_seconds": 300,
+  "workers": 1,
+  "decision_order": "StepOrder",
+  "restart_on_phase_cross": false,
+  "run_command": "timeout 300 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14_no_phase_restart > research/sha2_sfs_local27_20261226/runs/gc14_no_phase_restart/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_no_phase_restart/stderr.log"
+}
