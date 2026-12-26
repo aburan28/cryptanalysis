@@ -1,0 +1,208 @@
+schema: crypto.experiment/v1
+id: EXP-PBMM-001
+version: 1
+title: Prime-field E(F_p) Biehl-Meyer-Muller invalid-curve CRT & active x-only twist transfer vs cold (G, Q) b-fiber and twist-coprimality wall
+status: draft
+owner: antigravity-wave103c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - invalid-curve-attack
+  - biehl-meyer-muller
+  - quadratic-twist
+  - x-only-oracle
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/PROTOCOL.md
+  results: research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Separate rigorously why active Biehl-Meyer-Muller (BMM) b-free invalid-curve CRT and
+    active x-only quadratic-twist Pohlig-Hellman completely break prime-order E(F_p) in
+    O(log N), yet yield zero sub-rho advantage, zero curve-to-twist homomorphism, zero
+    perturbed-b' leakage, and zero hardness degradation (even on 19-smooth-twist curves)
+    in the cold (G, Q) prime-field ECDLP model [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust b-free short-Weierstrass oracle + BMM invalid-curve CRT
+        solver recover 24/24 exact secrets on 12..22b prime-order curves with OLS slope
+        << 0.50 and > 10x speedup over matched W=16 Pollard rho at 22b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does our active x-only Brier-Joye oracle + quadratic-twist Pohlig-Hellman attack
+        recover 16/16 exact secrets on 14..22b 19-smooth-twist prime-order curves with
+        attacker OLS slope < 0.15 << 0.50, cleanly beating matched W=16 Pollard rho
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 matched cold curves (14 19-smooth-twist vs 14 hard-twist, 12..18b), do
+        28/28 satisfy gcd(N, #E^d)=1, 28,000/28,000 cold targets lie uniquely on E_b,
+        0/28 curves leak under (x(Q), y(Q)+1) perturbation, and W=16 Pollard rho achieve
+        112/112 cold solves with |Welch Z| < 2.0 between twist cohorts [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can unique b-fiber disjointness, prime non-supersingular twist coprimality
+        gcd(N, #E^d)=1 and Hom(E, E^d)={0}, b-free slope invariance + BMM CRT soundness,
+        and concrete secp256k1 certification be proved in zero-dep core Lean 4 v4.34.1
+        with >= 150 constructive theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        BMM b-free invalid-curve CRT recovers 24/24 exact k_rec==k on 12..22b prime-order
+        curves with OLS ops30 slope < 0.30 (attacker < 0.15) and beats matched W=16
+        Pollard rho by > 10x at 22b [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        Active x-only twist-transfer Pohlig-Hellman recovers 16/16 exact k_rec==k on
+        14..22b 19-smooth-twist prime-order curves with attacker OLS slope < 0.15 << 0.50
+        and cleanly beats matched W=16 Pollard rho [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        28/28 cold curves satisfy gcd(N, #E^d)=1, 28,000/28,000 targets lie uniquely on
+        the b-fiber, and perturbed-b' probes show 0/28 leaking curves (mean AUC ~ 0.50,
+        MI_bc ~ 0.000 bits, max |Z| < 3.5) and 0/28 cold solves [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        W=16 negation Pollard rho solves 112/112 cold targets (56 smooth-twist + 56
+        hard-twist) with pooled OLS slope in [0.45, 0.55], O(1) RAM < 2 KiB, and
+        |Welch Z| < 2.0 between cohorts [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/InvalidCurveBmmTwistTransferEcWall.lean builds cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 150 public constructive theorems,
+        0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-invalid-curve-bmm-twist-transfer-ec-20261225
+paths:
+  root: research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225
+  out: research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust BMM/twist/cold-wall crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/native/target/release/prime_bmm_twist_wall
+      - --seeds
+      - research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-invalid-curve-bmm-twist-transfer-ec/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-invalid-curve-bmm-twist-transfer-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        24/24 BMM invalid-curve CRT active recoveries verify k_rec==k and [k_rec]G==Q
+        with attacker OLS slope < 0.15 and > 10x 22b speedup over matched W=16 rho
+        [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: active b-free invalid-curve oracle shatters
+        prime-order E(F_p) in O(log N) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        16/16 active x-only twist-transfer PH recoveries verify k_rec==k and [k_rec]G==Q
+        on 19-smooth-twist curves with attacker OLS slope < 0.15, beating matched W=16
+        Pollard rho [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: active x-only unvalidated twist oracle shatters
+        smooth-twist prime-order E(F_p) in O(log N) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        28/28 cold curves satisfy gcd(N, #E^d)=1, 28,000/28,000 cold targets lie uniquely
+        on E_b, 0/28 curves leak under b' perturbation, 0/28 cold solves occur, and W=16
+        Pollard rho solves 112/112 cold targets with pooled slope in [0.45, 0.55] and
+        |Welch Z| < 2.0 between smooth-twist and hard-twist cohorts [pcc:unverified].
+      verdict: >-
+        Cold prime-order E(F_p) wall confirmed: active BMM and twist-transfer attacks
+        yield zero sub-rho advantage, zero curve-to-twist homomorphism, and zero twist-
+        smoothness degradation in the cold (G, Q) model [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        lean/InvalidCurveBmmTwistTransferEcWall.lean builds in < 15 s under v4.34.1 with
+        >= 150 public constructive theorems, 0 sorry, and [propext, Quot.sound] axioms
+        only [pcc:unverified].
+      verdict: >-
+        Unique b-fiber partition, twist coprimality, Hom(E, E^d)={0}, BMM CRT soundness,
+        and concrete secp256k1 wall certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 BMM or Panel 2 x-only twist recovery fails k_rec==k or [k_rec]G==Q.
+    - Any b-free vs standard or x-only vs affine twist oracle cross-check mismatches.
+    - Any Panel 3B W=16 Pollard rho solve fails [k_rec]G==Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/REPORT.md
+    - research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/REPORT.svg
+    - research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-invalid-curve-bmm-twist-transfer-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
