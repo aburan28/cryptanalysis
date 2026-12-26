@@ -1,0 +1,60 @@
+{
+  "study_id": "PRIME-COPPERSMITH-BIVARIATE-SEMAEV-SMALLROOT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T04:18:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257002,
+  "streams": {
+    "panel1_s3_curves": 202612257011,
+    "panel1_deg2_controls": 202612257012,
+    "panel2_cliff_curves": 202612257021,
+    "panel2_cold_scan_curves": 202612257022,
+    "panel2_cold_targets": 202612257023,
+    "panel3_rho_curves": 202612257031,
+    "panel3_rho_targets": 202612257032,
+    "panel3_rho_walks": 202612257033
+  },
+  "panel1_s3_curve_bits": [24, 24, 24, 28, 28, 28, 32, 32, 32, 36, 36, 36],
+  "panel1_s3_betas": [0.08, 0.10, 0.115, 0.128],
+  "panel1_deg2_bits": [24, 24, 28, 28, 32, 32, 36, 36],
+  "panel1_deg2_betas": [0.10, 0.14, 0.18, 0.21],
+  "panel1_params": {
+    "s3_sym_m": 3,
+    "s3_sym_t": 2,
+    "s3_direct_m": 2,
+    "s3_direct_t": 1,
+    "s3_direct_beta": 0.08,
+    "deg2_m": 4,
+    "deg2_t": 2,
+    "lll_delta_num": 99,
+    "lll_delta_den": 100
+  },
+  "panel2_cliff_curve_bits": [
+    16, 16, 18, 18, 20, 20, 22, 22,
+    24, 24, 26, 26, 28, 28, 32, 32
+  ],
+  "panel2_cliff_betas": [
+    0.08, 0.10, 0.12, 0.14, 0.167, 0.18, 0.22, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50
+  ],
+  "panel2_cold_scan_curve_bits": [
+    14, 14, 14, 14, 16, 16, 16, 16,
+    18, 18, 18, 18, 20, 20, 20, 20
+  ],
+  "panel2_cold_scan_betas": [
+    0.10, 0.167, 0.22, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50
+  ],
+  "panel2_params": {
+    "cliff_m": 3,
+    "cliff_t": 1,
+    "cold_targets_per_curve": 4
+  },
+  "panel3_rho_curve_bits": [
+    16, 16, 17, 17, 18, 18, 19, 19,
+    20, 20, 21, 21, 22, 22, 24, 24
+  ],
+  "panel3_params": {
+    "higher_m_values": [2, 3, 4, 5, 6],
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}
