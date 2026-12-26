@@ -1,0 +1,53 @@
+{
+  "study_id": "PRIME-NULLSTELLENSATZ-PC-SOS-REFUTATION-DEGREE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T06:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257704,
+  "streams": {
+    "panel1a_linear": 202612257711,
+    "panel1b_php": 202612257712,
+    "panel1c_fp3_weil": 202612257713,
+    "panel2a_planted": 202612257721,
+    "panel2b_cold_sos": 202612257722,
+    "panel3_cold_curves": 202612257731,
+    "panel3_cold_targets": 202612257732,
+    "panel4_e2e_fp_curves": 202612257741,
+    "panel4_e2e_fp_targets": 202612257742,
+    "panel4_e2e_fp_rho": 202612257743,
+    "panel4_e2e_fp3_curves": 202612257744
+  },
+  "panel1a_linear_primes": [101, 257, 1009, 65521],
+  "panel1a_linear_dims": [2, 3, 4],
+  "panel1b_php_ns": [2, 3, 4],
+  "panel1b_php_prime": 1009,
+  "panel1c_fp3_primes": [19, 31, 37, 43, 61, 67],
+  "panel1c_targets_per_prime": 4,
+  "panel2_bits": [12, 14, 16, 18],
+  "panel2_curves_per_bit": 8,
+  "panel2_sos_iters": 40,
+  "panel3_curve_bits": [
+    12, 12, 12, 12, 12, 12,
+    14, 14, 14, 14, 14, 14, 14,
+    16, 16, 16, 16, 16, 16, 16,
+    18, 18, 18, 18, 18, 18,
+    20, 20, 20, 20, 20, 20
+  ],
+  "panel3_fb_sizes": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "panel3_nonsplit_probe_targets": 200,
+  "panel4_fp_bits": [
+    12, 12, 12, 12,
+    14, 14, 14, 14,
+    16, 16, 16, 16,
+    18, 18, 18, 18
+  ],
+  "panel4_fp_fb_by_bit": {
+    "12": 5,
+    "14": 7,
+    "16": 9,
+    "18": 11
+  },
+  "panel4_rho_walk_width": 16,
+  "panel4_rho_targets_per_curve": 4,
+  "panel4_fp3_primes": [19, 19, 19, 31, 31, 31, 43, 43, 43, 67, 67, 67]
+}
