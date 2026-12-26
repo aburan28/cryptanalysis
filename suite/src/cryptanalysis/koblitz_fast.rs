@@ -956,6 +956,65 @@ impl FastCurve {
         self.ld_to_affine(r)
     }
 
+    /// Increment 52's degree gate: the ladder pays off when the
+    /// Euclidean inversion it replaces is expensive — measured
+    /// break-even-to-worse at degree 13 (the ladder's extra field
+    /// multiplications outweigh the short walk), −0.89% at degree 23.
+    /// Below it, the counted affine walk wins; at or above it, the
+    /// ladder does.  The pipeline degrees are 13, 19, 23, 31, 53, 61.
+    const LADDER_MIN_DEGREE: u32 = 19;
+
+    /// `[k]P` over the counted `GroupOps` — the López–Dahab ladder with
+    /// the **affine double-and-add's logical op count**: one doubling
+    /// per bit below the top, one addition per set bit, no more and no
+    /// less, so the pinned counters see no difference.  The affine walk
+    /// this replaces paid a Euclidean inversion on every step; the
+    /// ladder pays one inversion at the final conversion.  Below
+    /// [`Self::LADDER_MIN_DEGREE`] the affine walk is the cheaper of
+    /// the two and runs instead, under the same op count.
+    pub fn mul_laddered(
+        &self,
+        p: FastPoint,
+        k: u64,
+        doubles: &mut u64,
+        adds: &mut u64,
+    ) -> FastPoint {
+        if k == 0 || p.infinity {
+            return FastPoint::INFINITY;
+        }
+        let bits = 64 - k.leading_zeros();
+        if self.field.n < Self::LADDER_MIN_DEGREE {
+            let mut acc = p;
+            for i in (0..bits - 1).rev() {
+                *doubles += 1;
+                acc = self.double(acc);
+                if (k >> i) & 1 == 1 {
+                    *adds += 1;
+                    acc = self.add(acc, p);
+                }
+            }
+            return acc;
+        }
+        // The affine walk starts from `acc = p` and walks the bits below
+        // the top; the ladder starts from the same point embedded with
+        // `Z = 1`, so the two sequences of logical operations — and
+        // their counts — are identical, including `k == 1` (empty loop).
+        let mut r = LdPoint {
+            x: p.x,
+            y: p.y,
+            z: 1,
+        };
+        for i in (0..bits - 1).rev() {
+            *doubles += 1;
+            r = self.ld_double(r);
+            if (k >> i) & 1 == 1 {
+                *adds += 1;
+                r = self.ld_add_affine(r, p);
+            }
+        }
+        self.ld_to_affine(r)
+    }
+
     /// López–Dahab doubling (Hankerson–Menezes–Vanstone, Alg. 3.24):
     /// `Z₃ = X₁²Z₁²`, `X₃ = X₁⁴ + bZ₁⁴`,
     /// `Y₃ = bZ₁⁴·Z₃ + X₃·(aZ₃ + Y₁² + bZ₁⁴)`.  `O` and the 2-torsion
@@ -1524,6 +1583,103 @@ pub struct BatchScratch {
     /// allocation removed (increment 22).
     #[cfg(all(target_arch = "x86_64", suite_avx512))]
     tmp: Vec<u64>,
+}
+
+/// One Montgomery tree over eight values and a single inversion
+/// (increment 45), with the same zero semantics as [`Gf2::batch_inv`]:
+/// zero factors are skipped — so every product is non-zero — and zero
+/// lanes map to zero.  For eight values the four-lane batch spends 42
+/// multiplications and two inversions (two chunks); this tree spends
+/// 24 and one.  The SIMD batch-add kernel's eight lane products are
+/// all non-zero by construction (the padding denominator is 1), so the
+/// skips never fire on that path; they are kept for parity with
+/// `batch_inv`.
+///
+/// `#[inline]`: the callers are feature-carrying kernels, where the
+/// inlined `Gf2::mul` chain (pclmulqdq / PMULL) folds into them; a
+/// stand-alone symbol would turn each multiplication into a call.
+#[inline]
+fn invert8(field: &Gf2, xs: &mut [u64; 8]) {
+    // p[i] = product of the non-zero xs[0..i] (batch_inv's prefixes).
+    let mut p = [1u64; 8];
+    for i in 0..7 {
+        p[i + 1] = if xs[i] != 0 {
+            field.mul(p[i], xs[i])
+        } else {
+            p[i]
+        };
+    }
+    // The product of every non-zero element; its inverse seeds the
+    // backward walk, which recovers each lane's inverse as
+    // `inv_acc · p[i]` and re-arms `inv_acc` for the next lane.
+    let full = if xs[7] != 0 {
+        field.mul(p[7], xs[7])
+    } else {
+        p[7]
+    };
+    let mut inv_acc = field.inv(full);
+    for i in (0..8).rev() {
+        if xs[i] != 0 {
+            let xi = xs[i];
+            xs[i] = field.mul(inv_acc, p[i]);
+            inv_acc = field.mul(inv_acc, xi);
+        }
+    }
+}
+
+#[cfg(test)]
+mod invert8_tests {
+    use super::*;
+    use crate::binary_ecc::IrreduciblePoly;
+
+    /// `invert8` must match `batch_inv` element for element, on the
+    /// patterns where the skip semantics matter (increment 45's
+    /// control): all-zero, all-one, random, and every zero/non-zero
+    /// placement.
+    #[test]
+    fn invert8_matches_batch_inv() {
+        let field = Gf2::new(&IrreduciblePoly {
+            degree: 23,
+            low_terms: vec![0, 5],
+        });
+        let mut s = 0xDEAD_BEEF_1234_5678u64;
+        let mut word = || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            s & field.mask
+        };
+        let mut patterns: Vec<[u64; 8]> = vec![[0u64; 8], [1u64; 8]];
+        for _ in 0..64 {
+            patterns.push([
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+                word(),
+            ]);
+        }
+        for k in 0u32..32 {
+            let mut xs = [0u64; 8];
+            for (i, x) in xs.iter_mut().enumerate() {
+                if (k >> i) & 1 == 1 {
+                    *x = word();
+                }
+            }
+            patterns.push(xs);
+        }
+        for xs in patterns {
+            let mut mine = xs;
+            invert8(&field, &mut mine);
+            let mut theirs = xs;
+            let mut scratch = Vec::new();
+            field.batch_inv(&mut theirs, &mut scratch);
+            assert_eq!(mine, theirs, "xs = {xs:x?}");
+        }
+    }
 }
 
 /// One Montgomery tree over eight values and a single inversion
@@ -3719,6 +3875,107 @@ mod tests {
 
     fn nb_field(n: u32) -> Gf2 {
         Gf2::new(&crate::cryptanalysis::koblitz_index_calculus::find_irreducible_sparse(n).unwrap())
+    }
+
+    #[test]
+    fn repro_inc52_instance_failure() {
+        // The exact curve of the failing run (instance cache
+        // bin-23-000000000135283a-8-v1.txt): a=1, b=0x5c3f52,
+        // r=0x400a75, generator (0x6b4dd9, 0x5e3caf).
+        let n = 23u32;
+        let irr = crate::binary_ecc::IrreduciblePoly { degree: n, low_terms: vec![0, 5] };
+        let gf = Gf2::new(&irr);
+        let curve = crate::binary_ecc::BinaryCurve {
+            m: n,
+            irreducible: irr.clone(),
+            a: gf.to_element(1),
+            b: gf.to_element(0x5c3f52),
+            generator: crate::binary_ecc::BinaryPoint::Infinity,
+            order: BigUint::from(0x400a75u64),
+            cofactor: BigUint::from(2u64),
+        };
+        let fc = FastCurve::new(&curve).unwrap();
+        let gen = FastPoint { x: 0x6b4dd9, y: 0x5e3caf, infinity: false };
+        let r = 0x400a75u64;
+        let bits = 64 - r.leading_zeros();
+        let mut acc = gen;
+        for i in (0..bits - 1).rev() {
+            acc = fc.double(acc);
+            if (r >> i) & 1 == 1 {
+                acc = fc.add(acc, gen);
+            }
+        }
+        let (mut d, mut a) = (0u64, 0u64);
+        let got = fc.mul_laddered(gen, r, &mut d, &mut a);
+        eprintln!(
+            "affine inf={} x={:x} y={:x} | ladder inf={} x={:x} y={:x} d={} a={}",
+            acc.infinity, acc.x, acc.y, got.infinity, got.x, got.y, d, a
+        );
+        assert!(
+            got.infinity == acc.infinity && got.x == acc.x && got.y == acc.y,
+            "MISMATCH affine vs ladder on the failing instance"
+        );
+    }
+
+    /// Increment 52's control: the counted López–Dahab ladder must agree
+    /// with the affine double-and-add it replaces — same point, every
+    /// edge shape (k = 1, 2, the subgroup order and its neighbours,
+    /// torsion and non-subgroup points) — at the pipeline degrees.
+    #[test]
+    fn mul_laddered_matches_the_affine_double_and_add() {
+        fn affine_mul(fc: &FastCurve, p: FastPoint, k: u64) -> FastPoint {
+            if k == 0 || p.infinity {
+                return FastPoint::INFINITY;
+            }
+            let bits = 64 - k.leading_zeros();
+            let mut acc = p;
+            for i in (0..bits - 1).rev() {
+                acc = fc.double(acc);
+                if (k >> i) & 1 == 1 {
+                    acc = fc.add(acc, p);
+                }
+            }
+            acc
+        }
+        for n in [13u32, 23u32, 31u32] {
+            let kc = KoblitzCurve::new(1, n)
+                .or_else(|| KoblitzCurve::new(0, n))
+                .unwrap();
+            let fc = FastCurve::new(&kc.curve).unwrap();
+            let r = kc.subgroup_order.to_u64_digits()[0];
+            let mut points: Vec<FastPoint> = random_points(&kc, 30, 0x1C52 + u64::from(n))
+                .iter()
+                .map(|p| fc.lift(p))
+                .collect();
+            points.push(fc.lift(&kc.generator()));
+            let mut rng = StdRng::seed_from_u64(0x1C52 + u64::from(n));
+            let mut scalars: Vec<u64> = vec![1, 2, 3, r - 1, r, r + 1, u64::MAX >> 1];
+            for _ in 0..30 {
+                scalars.push(rng.gen_range(1..(1u64 << 40)));
+            }
+            for &p in &points {
+                for &k in &scalars {
+                    let want = affine_mul(&fc, p, k);
+                    let (mut d, mut a) = (0u64, 0u64);
+                    let got = fc.mul_laddered(p, k, &mut d, &mut a);
+                    assert!(
+                        want.infinity == got.infinity && want.x == got.x && want.y == got.y,
+                        "ladder vs affine: n={n} k={k} inf_affine={} inf_ladder={}",
+                        want.infinity,
+                        got.infinity
+                    );
+                    // The logical op count must match the affine walk's.
+                    let bits = 64 - k.leading_zeros();
+                    let want_d = if k == 0 || p.infinity { 0 } else { (bits - 1) as u64 };
+                    let want_a = if k == 0 || p.infinity {
+                        0
+                    } else {
+                        (0..bits - 1).filter(|&i| (k >> i) & 1 == 1).count() as u64
+                    };
+                    assert_eq!((d, a), (want_d, want_a), "op counts: n={n} k={k}");
+                }
+            }
+        }
     }
 
     #[test]
