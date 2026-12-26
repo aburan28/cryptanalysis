@@ -1,0 +1,25 @@
+{
+  "schema": "sha2-sfs-gc14-lsb-run-manifest/v1",
+  "status": "source-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "b689c4a4f01fd30aa9312cfc393b302177b9a407",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "217241767d157c8367ab4074dc40ea96e7066b7d6f8c151d53d63c723322ca48",
+    "characteristic_search_source_and_copied_source": "43adf87d946cde9ab299a5cbfcebaf00388a73f4843135c9c6b81f705e577f76",
+    "binary": "59684e3373926cbe0577e7240422e6c792669b9cd83933fc6cb5a208545cd740",
+    "modular_compatibility_checker": "a4337b44f613c1ae591f22e6984e708f056e2d0bdd6f602cd360e8f015b60e9e"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "seed": 1,
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "run_order": ["positive_9", "target_14_lsb"],
+  "max_decisions_per_run": 1000000,
+  "wall_seconds_per_run": 120,
+  "external_wall_cap_seconds": 300,
+  "workers": 1,
+  "decision_order": "StepOrder",
+  "build_command": "RUSTUP_HOME=/workspace/.rustup CARGO_HOME=/workspace/.cargo /workspace/.cargo/bin/cargo build --release --locked --example sha2_sfs_gc14_lsb --manifest-path /workspace/cryptanalysis_study/suite/Cargo.toml after copying the pinned driver and current characteristic_search.rs into the study checkout",
+  "run_command": "timeout 300 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14_lsb > research/sha2_sfs_local27_20261226/runs/gc14_lsb/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_lsb/stderr.log",
+  "check_command": "python3 research/sha2_sfs_local27_20261226/check_gc_mod_diff.py research/sha2_sfs_local27_20261226/runs/gc14_lsb/stdout.jsonl --label target_14_lsb"
+}
