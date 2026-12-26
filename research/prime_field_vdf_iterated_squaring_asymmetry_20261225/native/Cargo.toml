@@ -1,0 +1,6 @@
+[package]
+name = "prime_vdf_asymmetry"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
