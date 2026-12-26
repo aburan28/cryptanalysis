@@ -1,0 +1,29 @@
+{
+  "schema": "sha2-sfs-suffix27-manifest/v1",
+  "status": "input-frozen-before-solver",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "826010af56c57f6a9242ba42672d4c7d1599aa73",
+  "hashes_sha256": {
+    "exporter_source": "beadeed17fb17a4bceb22a0e8bd3dccbcc50155c4676b1941ad074bd2d95d140",
+    "exporter_binary": "8bc5e3944429770ec04d7e828f6fe3756a58efb847c9f84f47adf53bece0100c",
+    "solver_source": "ee55d775f53ef248dcf209479b9e0a1099e24768a459a218dc873f4c4d95fd34",
+    "independent_sha256": "e7a5aa1e6d6c9e05ad6f62448121fda885597115448d7dd02acb03f205c0875d",
+    "dimacs": "752bc3441d37f92446506deee7db50035efe4e9297425c55d8af09e5aa05f063",
+    "dimacs_gzip_n": "c67f5f4a452a7a644fce4fad2b1e4b251bc0d55cb72c1c68c6521e7a0085a39a",
+    "input_map": "a5b66a393ec8e6976fcc2d520c9490e88f46c2be18ab1912b369d8e4d8722c17"
+  },
+  "dimacs_variables": 17724,
+  "dimacs_clauses": 75484,
+  "solver": "Python-SAT 1.9.dev27, cadical195",
+  "solver_conflict_budget": 5000000,
+  "solver_wall_cap_seconds": 600,
+  "solver_virtual_memory_cap_bytes": 4294967296,
+  "solver_workers": 1,
+  "random_seed": null,
+  "export_command": "RUSTUP_HOME=/workspace/.rustup CARGO_HOME=/workspace/.cargo /workspace/.cargo/bin/cargo build --release --locked --example sha2_sfs_suffix27 (from suite at study_base_commit, with byte-identical exporter source copied in); target/release/examples/sha2_sfs_suffix27 research/sha2_sfs_local27_20261226/runs/suffix27/instance",
+  "solve_command": "timeout 600 /workspace/sha2venv/bin/python research/sha2_sfs_local27_20261226/solve_suffix27.py research/sha2_sfs_local27_20261226/runs/suffix27/instance.cnf research/sha2_sfs_local27_20261226/runs/suffix27/instance.map.json research/sha2_sfs_local27_20261226/runs/suffix27/result.json",
+  "controls": {
+    "exporter_constant_rounds_4_through_13": "pass, standard IV and all-zero block",
+    "inverse_rounds_0_through_3": "pass, standard IV and all-zero block"
+  }
+}
