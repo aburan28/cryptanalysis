@@ -1,0 +1,49 @@
+{
+  "study_id": "PRIME-POLLARD-KANGAROO-GAUDRY-SCHOST-INTERVAL-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T21:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258501,
+  "streams": {
+    "panel1_curves": 202612258511,
+    "panel1_targets": 202612258512,
+    "panel1_walks": 202612258513,
+    "panel2_curves": 202612258521,
+    "panel2_targets": 202612258522,
+    "panel2_walks": 202612258523,
+    "panel3a_curves": 202612258531,
+    "panel3a_targets": 202612258532,
+    "panel3a_walks": 202612258533,
+    "panel3b_curves": 202612258541,
+    "panel3b_targets": 202612258542,
+    "panel4_targets": 202612258551,
+    "panel4_walks": 202612258552,
+    "bootstrap_ci": 202612258561
+  },
+  "panel1_params": {
+    "bit_schedule": [12, 12, 12, 12, 14, 14, 14, 14, 16, 16, 16, 16, 18, 18, 18, 18, 20, 20, 20, 20, 22, 22, 22, 22],
+    "seeds_per_curve": 4,
+    "width_exponents": [0.5, 0.75]
+  },
+  "panel2_params": {
+    "bit_schedule": [12, 12, 12, 12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 16, 16, 16],
+    "seeds_per_curve": 8
+  },
+  "panel3a_params": {
+    "bit_schedule": [12, 12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 16, 16],
+    "seeds_per_curve": 4,
+    "bucket_counts": [1, 4, 16, 64],
+    "bucket_budget_mult": 4.0
+  },
+  "panel3b_params": {
+    "bit_schedule": [12, 12, 12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 16, 16, 18, 18, 18, 18, 18, 18, 18],
+    "targets_per_curve": 1000,
+    "observables": ["x_over_p", "y_over_p", "legendre_x", "x_2q_over_p"]
+  },
+  "panel4_params": {
+    "seeds_per_curve_full": 4,
+    "seeds_per_curve_single": 1,
+    "split_buckets": 16,
+    "bootstrap_resamples": 2000
+  }
+}
