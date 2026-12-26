@@ -4678,6 +4678,15 @@ For a consecutive frequency interval `I`, its energy is
  =E_(x,z uniform) F(x)*conj(F(x-z))*K_I(z)`,
 `K_I(z)=sum_(j in I)exp(-2*pi*i*j*z/N)`.
 
+For `I={a,...,a+m-1}` and `omega=exp(-2*pi*i/N)`, evaluate
+the kernel in `poly(log N,log(theta^-1))` bit work as
+`K_I(0)=m` and
+`K_I(z)=omega^(a*z)*(1-omega^(m*z))/(1-omega^z)` for
+`z!=0`; this avoids an `m`-term summation. Precision
+polynomial in `log N+log(theta^-1)` suffices for the
+`theta^2/4` energy tolerance, including when the denominator
+has magnitude `Theta(1/N)`.
+
 For `m=|I|`, the Dirichlet kernel obeys
 `|K_I(0)|=m` and
 `|K_I(z)|<=min(m,N/(2*||z||_N))` for `z!=0`, where
@@ -4723,6 +4732,18 @@ a computable bucket with genuine small doubling would itself
 solve the prime-cyclic case; no such bucket has been found.
 The generic noncyclic Jacobian and all relation-cycle costs
 remain outside this restricted implication. [pcc:unverified]
+
+The actual oracle design target is even weaker than small doubling:
+any `p^o(1)`-evaluable bounded coordinate function `h:J->C`
+whose restriction `k |-> h([k]G)` has a **nonzero** Fourier
+coefficient of magnitude at least `theta=p^-o(1)` gives the same
+prime-cyclic DLP reduction by heavy-frequency lists and verified
+ratios. Small doubling is one sufficient certificate of such
+leakage. A function with only `p^(-Omega(1))` nontrivial bias
+does not meet this learner's `p^o(1)` cost target. No generic
+prime-field Jacobian coordinate function with the required
+nontrivial bias and charged evaluation cost is known here.
+[pcc:unverified]
 
 For the **leading Mumford `u` coefficient on an odd-degree
 hyperelliptic model**, that proof obligation has a more specific
