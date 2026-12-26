@@ -1,0 +1,6 @@
+name = "satCdclTseitinEcWall"
+version = "0.1.0"
+defaultTargets = ["SatCdclTseitinEcWall"]
+
+[[lean_lib]]
+name = "SatCdclTseitinEcWall"
