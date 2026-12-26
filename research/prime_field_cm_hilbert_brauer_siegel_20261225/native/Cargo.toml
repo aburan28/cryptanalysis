@@ -1,0 +1,8 @@
+[package]
+name = "prime_cm_hilbert_bs"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_cm_hilbert_bs"
+path = "src/main.rs"
