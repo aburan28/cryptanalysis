@@ -1,0 +1,135 @@
+{
+  "branch": "research/bin-prime-pdp-sat-f4-closure-20261225",
+  "closed_utc": "2026-12-26T01:07:03+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/bin_prime_pdp_sat_f4_closure_20261225/native/target/release/bin_prime_pdp_sat_f4_closure",
+        "--seeds",
+        "research/bin_prime_pdp_sat_f4_closure_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-bin-prime-pdp-sat-f4-closure/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T01:03:51+00:00",
+      "wall_s": 17.0
+    }
+  ],
+  "commit": "6fa9fb92381632f50525a8b53316329757b7bf58",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T01:03:51+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-bin-prime-pdp-sat-f4-closure"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0103Z-bin-prime-pdp-sat-f4-closure",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "peak_best_cdcl_over_msolve",
+      "note": "Peak best-CDCL (CaDiCaL) / msolve GF(2) F4 wall ratio at m=3, n=17, l=5, direct (triggers >=10x H-ICPERF-c9380d gap on 5 cells)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 21.94
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "binary_mitm_win_count",
+      "note": "328/328 (100%) binary UNSAT cells where exact MITM beats CaDiCaL, Kissat, and msolve F4",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 328.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "s4_emem_conflict_reduction",
+      "note": "Geomean CaDiCaL UNSAT conflict reduction from Artin-Schreier E-membership (<= 2^3=8x ceiling; 24/24 twist-only eliminated)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.556
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "fp_b10_cadical_over_mitm",
+      "note": "Bit-blasted CaDiCaL / exact MITM wall-time blowup at b=10 (p=1009, |B|=32); msolve F_p F4 is 2749.6x MITM",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 54099.1
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "lean_theorem_count",
+      "note": "80 constructive proved theorems (0 sorry, [propext, Quot.sound]) in zero-dep Lean 4 v4.34.1",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 80.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "s4_direct_cadical_alpha",
+      "note": "Pooled OLS log2(CaDiCaL conflicts) per unit l on binary S4 direct (sub-rho threshold < 0.50)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        2.21,
+        2.94
+      ],
+      "unit": "ratio",
+      "value": 2.576
+    }
+  ],
+  "problem": "ecdlp:bin-prime-pdp-sat-f4-closure",
+  "raw": [
+    {
+      "bytes": 299373,
+      "path": "benchmarks/20261225-bin-prime-pdp-sat-f4-closure/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/10/10a302b3e364c2f20a5e0a0eb38ae7b768ee15d1032f39fba0e3f030ecb5db07",
+      "sha256": "10a302b3e364c2f20a5e0a0eb38ae7b768ee15d1032f39fba0e3f030ecb5db07",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_prime_pdp_sat_f4_closure_20261225/REPORT.md",
+    "png": [],
+    "svg": [
+      "research/bin_prime_pdp_sat_f4_closure_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-prime-pdp-sat-f4-closure",
+  "status": "measured",
+  "summary": "Wave 59B closes LEAD-ICP-icperf-binary-pdp-solver & LEAD-ICB-decomposition-encoding-and-sat: msolve F4 beats CDCL by up to 21.94x on hard S4 UNSAT, E-membership/sym yield bounded constant factors only (2.56x/1.50x/4.81x), all solvers stay far above alpha < 0.50 and lose 328/328 to exact MITM; prime-field F_p blows up 2,750x-134,902x over MITM (transfers_to_prime_field_fp: false).",
+  "validation": "research/bin_prime_pdp_sat_f4_closure_20261225/otto_lab/ledger.jsonl"
+}
