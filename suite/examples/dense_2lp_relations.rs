@@ -915,8 +915,11 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
     let replay_outcome = replay.verify();
     let correct = collector.recovered.map(|d| d == instance.d);
     let producer_work = collector.public.curve.work.snapshot();
-    let work = producer_work.saturating_add(replay_outcome.independent_work);
+    let work = producer_work
+        .checked_add(replay_outcome.independent_work)
+        .expect("charged work counter overflow");
     let complete = collector.complete()
+        && work.complete_work() <= CAP
         && correct == Some(true)
         && replay_outcome.failed == 0
         && replay_outcome.partials_failed == 0
@@ -1191,9 +1194,21 @@ mod multibase_tests {
             report.work,
             report
                 .producer_work
-                .saturating_add(report.independent_replay_work)
+                .checked_add(report.independent_replay_work)
+                .unwrap()
         );
         assert_eq!(report.work.complete_work(), report.complete_work);
+        assert_eq!(
+            OperationCounts {
+                fp_mul: u64::MAX,
+                ..OperationCounts::default()
+            }
+            .checked_add(OperationCounts {
+                fp_mul: 1,
+                ..OperationCounts::default()
+            }),
+            None
+        );
     }
 
     #[test]
