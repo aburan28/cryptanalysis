@@ -18,7 +18,7 @@ This is an engineering transfer of an existing generic-pipeline technique, not a
 
 All 96 cells and 192 invocation slots completed with identical repeat mathematical JSON and replay bytes.
 All 48 D0BR/P8BR baselines reproduce exactly. All 46 mutually admitted baseline/batched pairs have
-byte-identical replay documents and identical independent-replay work. Admission is 24/22/24/23 = 92.
+byte-identical replay documents and identical independent-replay work. Admission is 24/22/24/23 = 93.
 P8BT is admitted at 26-bit seed 37 while P8BR is censored, one candidate-admitted transition; that cell is
 excluded from matched ratios.
 
