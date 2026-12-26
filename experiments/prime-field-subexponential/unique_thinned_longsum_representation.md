@@ -2760,6 +2760,84 @@ not exclude importance sampling, correlated character
 queries, nonlinear decoding, or a curve-aware trace.
 [pcc:unverified]
 
+### Selector-scheme trace and a Frobenius-orbit screen
+
+The subset coefficient also has an exact finite-scheme
+trace formulation with a **compact presentation**. Assume
+`K<p`, as in the schedule, and set
+
+`R_m=F_p[z_1,...,z_K]/(z_i^2-z_i (all i), sum_i z_i-m)`.
+
+The Boolean idempotents split this algebra as
+`R_m = product_(S subset [K], |S|=m) F_p`; its dimension
+is `M=binom(K,m)`. Thus the selector scheme
+`X_m=Spec(R_m)` is finite etale, with one rational point
+for each allowed subset. The Abel-sum map
+`sigma:X_m -> J`, `S |-> sum_(i in S)[P_i-P_0]`,
+has a succinct description by Boolean selectors and
+successive Jacobian additions. For rational `T`, the
+geometric stalk of `sigma_* Q_ell` has one basis vector
+per subset summing to `T`. Every such point is rational,
+so Frobenius acts as the identity and
+
+`Tr(Frob^n | (sigma_* Q_ell)_T)=f(T)` for every `n>=1`.
+
+Equivalently, the target fiber's zeta function is
+`(1-t)^(-f(T))`. This formulation preserves the target
+test and has `O(K)` selector equations, but direct finite
+algebra or pushforward construction has `M=p^(g+o(1))`
+states. Passing to extension fields does not shorten it
+through nontrivial Frobenius orbits: all selector points
+remain fixed. A compact presentation and a zero- or
+one-dimensional **final** target stalk do not establish
+a fast way to compute that stalk or certify it empty.
+The missing step is a `p^o(1)` target-fiber trace algorithm
+on this particular structured map, including setup and
+negative instances. [pcc:unverified]
+
+This suggests three precise successor tests. First, seek a
+relative trace algorithm for `sigma` that contracts the
+Boolean product before constructing its degree-`M`
+pushforward, and bound all intermediate ranks. Second,
+combine the selector map with the Lang delta sheaf and
+prove a trace algorithm whose complexity is tied to a
+small target fiber rather than to `M*N`; a compact fiber
+description alone does not imply that bound. Third, seek
+a product-aware **correlated** character quadrature that
+recovers `f(T)` from `p^o(1)` character values on every
+queried subbase; it must evade both the exact universal
+Fourier-support count and the independent-sample variance
+bound above. Each test requires a positive/empty decision
+and witnessed positive output under the full end-to-end
+work budget. None is yet an algorithm. [pcc:unverified]
+
+The first successor has an immediate **linear-state**
+screen at a balanced selector cut. Take
+`s=floor(K/2)`, `j=floor(m/2)`, and
+`B=binom(s,j)=p^(g/2+o(1))` on the explicit schedule.
+For two distinct `j`-subsets of the first `s` independently
+sampled curve points, let `k` be the size of either side
+of their symmetric difference. The existing curve-sum
+collision estimates give `c_k=O_g(1/p)` for `k<=g`
+and `c_k<=(1+o(1))/N` for `k>=g+1`. Thus the expected
+number of ordered colliding pairs divided by `B` is at
+most
+
+`sum_(k=1)^j binom(j,k)binom(s-j,k)c_k`
+` <= p^(-1+o(1))+B/N=o(1)`.
+
+With probability `1-o(1)`, at least `(1-o(1))*B`
+partial subsets have distinct Jacobian labels. Masking
+to any one exact size-`j` subset makes its degree-`j`
+group-algebra coefficient the corresponding basis vector
+`e_label`. Therefore a linear sketch that answers **all**
+target coefficients for **all** these masks by linear
+decoding has dimension at least
+`p^(g/2+o(1))`. This excludes that explicit family of
+universal linear contractions. It does not lower-bound a
+nonlinear, target-specific trace algorithm, nor one that
+uses only the unmasked full product. [pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
