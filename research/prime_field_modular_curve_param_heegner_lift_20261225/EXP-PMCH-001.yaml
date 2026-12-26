@@ -1,0 +1,186 @@
+schema: crypto.experiment/v1
+id: EXP-PMCH-001
+version: 1
+title: "Modular Curves X_0(N_E)/X_0(ell), Modular Parameterization Phi_E, Heegner Points, and Serre Mod-ell Galois vs Cold Prime-Order E(F_p) ECDLP"
+status: draft
+owner: antigravity-wave74d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - modular-curves
+  - modular-parameterization
+  - heegner-points
+  - serre-galois-representation
+  - velu-isogeny
+  - conductor-blowup
+  - lean4
+links:
+  protocol: research/prime_field_modular_curve_param_heegner_lift_20261225/PROTOCOL.md
+  results: research/prime_field_modular_curve_param_heegner_lift_20261225/REPORT.md
+question:
+  summary: >-
+    Rigorously audit whether modular curves (X_0(N_E), X_0(ell), X_1(ell)), classical modular
+    parameterizations Phi_E: X_0(N_E) -> E, Heegner points, or Serre's mod-ell GL_2(F_ell)
+    Galois representations provide a char-0 algebraic lift or correspondence that avoids
+    height/conductor blowup and beats O(sqrt(p)) Pollard rho on cold prime-order E(F_p) ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 8 small-conductor Cremona curves (11a1..53a1), do exact Frobenius traces (q <= 250),
+        Hecke q-expansions (verified against Dedekind eta products for 11a1/14a1/15a1), live
+        Heegner evaluations Phi_E(tau_{-7}) -> (0,0) on 37a1/43a1/53a1, and planted O(1) char-0
+        Mordell-Weil lifts achieve 100% accuracy and O(1)-op DLP recovery [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 36 positive-control curves (12 each for ell in {2,3,5}) and 24 smooth/eigenvalue-1
+        Serre Galois controls, do Phi_2, Phi_3, X_0(5) Hauptmodul, Kohel-Velu isogenies, and
+        eigenvalue-1 Pohlig-Hellman verify 100% exactness and live >= ell^(1/2) speedup [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 60 cold prime-order E(F_p) curves (12b..20b), do naive, LLL, and exhaustive
+        global-minimum discriminant/conductor lifts all suffer Omega(p^(1.1..3.0)) conductor
+        blowup, 0/180 eigenvalue-1 occurrences, 0/total X_0(ell) pushforward rank gain, and
+        strict E2E loss (12b..18b) to matched W=16 negation Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does zero-dependency core Lean 4 (v4.34.1) formally certify >= 75 constructive 0-sorry
+        theorems covering Hecke recurrences, GL_2(F_ell) eigenvalue-1 exclusion, X_0(ell) zero
+        rank-gain isomorphism, and discriminant/conductor/modular-degree/height lower bounds [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100% of 424 Cremona Frobenius traces satisfy Hasse bounds and bad-reduction Euler factors,
+        11a1/14a1/15a1 match eta products on 100% of n=1..250, Phi_E(tau_{-7}) recovers (0,0) to
+        < 1e-8 on 37a1/43a1/53a1, and 12/12 planted lift controls solve in O(1) ops (OLS slope in [-0.08, 0.08]) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        36/36 X_0(ell) Velu controls satisfy Phi_ell=0 and #E'=#E exactly; 24/24 Serre eigenvalue-1
+        controls verify chi_p(1)==0 mod ell and live Pohlig-Hellman speedup >= ell^(1/2) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Across 60 cold prime-order curves (12b..20b), naive log2|Delta| scales ~3.0, LLL >= 1.50,
+        exhaustive global-min log2|Delta_iso| scales in [1.05, 1.55] and min rad >= 1.00; 0/180
+        eigenvalue-1 hits; 0/total X_0(ell) rank gain; 204/204 E2E+planted solves verify [k]G==Q
+        with cold modular lift and X_0(ell) IC strictly losing to W=16 negation Pollard rho [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/ModularCurveHeegnerLift.lean builds in < 15 s with >= 75 theorems, 0 sorry,
+        zero external deps, zero custom axioms, and zero native_decide [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-modular-curve-param-heegner-lift-20261225
+paths:
+  root: research/prime_field_modular_curve_param_heegner_lift_20261225
+  out: research/prime_field_modular_curve_param_heegner_lift_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust modular-curve / Heegner / Serre audit crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_modular_curve_param_heegner_lift_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Build zero-dep core Lean 4 v4.34.1 formalization (>= 75 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_modular_curve_param_heegner_lift_20261225/lean
+    timeout_s: 60
+  - id: run-probe
+    title: Execute all 4 live panels under benchrec and emit structured JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_modular_curve_param_heegner_lift_20261225/native/target/release/prime_modular_heegner_lift
+      - --seeds
+      - research/prime_field_modular_curve_param_heegner_lift_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-modular-curve-param-heegner-lift/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-modular-curve-param-heegner-lift/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        100% of Cremona traces, eta products, Heegner point evaluations, planted O(1) lift
+        controls, X_0(ell) Phi_ell/Tate Velu controls, and Serre eigenvalue-1 PH controls pass [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: modular curves, Heegner points, and mod-ell Galois
+        eigenvalue-1 projections work exactly when small conductor or ell-torsion holds [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        All 60 cold prime-order curves show >= 1.0 minimal-conductor slope, 0/180 eigenvalue-1
+        hits, 0/total X_0(ell) rank gain, and 204/204 verified E2E solves with both cold modular
+        routes strictly losing to matched W=16 negation Pollard rho [pcc:unverified].
+      verdict: >-
+        Closed/obstructed on cold prime-order E(F_p): modular parameterization suffers
+        Omega(p^(1.1..3.0)) conductor blowup (q-expansion cost >= Omega(sqrt(p)) before search),
+        Serre mod-ell excludes eigenvalue 1, and X_0(ell) yields zero rank gain [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        lean/ModularCurveHeegnerLift.lean builds in < 15 s with >= 75 constructive 0-sorry
+        theorems and standard axioms only [pcc:unverified].
+      verdict: >-
+        Algebraic obstructions formally certified in zero-dep core Lean 4 v4.34.1 [pcc:unverified].
+  invalidation:
+    - Any Cremona trace, eta product, Heegner point, Phi_ell, or Tate order-preservation failure.
+    - Any E2E or planted control solve failing [k_rec]G == Q.
+    - Any sorry, custom axiom, or native_decide in Lean 4.
+    - cargo test --release >= 2 s, benchrec wall >= 20 s, or lake build >= 15 s.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_modular_curve_param_heegner_lift_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_modular_curve_param_heegner_lift_20261225/REPORT.md
+    - research/prime_field_modular_curve_param_heegner_lift_20261225/REPORT.svg
+    - research/prime_field_modular_curve_param_heegner_lift_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-modular-curve-param-heegner-lift
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
