@@ -1,0 +1,180 @@
+{
+  "branch": "research/prime-cheon-sdh-smooth-nm1-wall-20261225",
+  "closed_utc": "2026-12-26T11:02:42+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_cheon_sdh_smooth_nm1_wall_20261225/native/target/release/prime_cheon_sdh",
+        "--seeds",
+        "research/prime_field_cheon_sdh_smooth_nm1_wall_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-cheon-sdh-smooth-nm1-wall/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T10:59:59+00:00",
+      "wall_s": 1.318
+    }
+  ],
+  "commit": "8e20484a3afae135af9191f26fcfd2d78f7449e4",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T10:59:59+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-cheon-sdh-smooth-nm1-wall"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1059Z-prime-cheon-sdh-smooth-nm1-wall",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_cheon_steps_slope",
+      "note": "Panel 1 live Cheon d|(N-1) steps OLS slope across 24 curves (14..24b); exact O(N^1/4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.237393
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_cheon_ecops_slope",
+      "note": "Panel 1 live Cheon d|(N-1) full raw EC-ops OLS slope across 24 curves (14..24b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.23762
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p1_rho_ecops_slope",
+      "note": "Panel 1 matched W=16 <-1>-Pollard rho EC-ops OLS slope across 24 curves (14..24b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.470687
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p1_speedup_steps_24b",
+      "note": "Panel 1 mean rho_ec_ops / cheon_steps speedup at 24b (4 curves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 54.7137
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3a_max_mi_bc_bits",
+      "note": "Panel 3A max Miller-Madow MI_bc (bits) across 28,000 cold Cohort U targets",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000158
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p4_cheon_u_slope",
+      "note": "Panel 4 Cohort U auxiliary [k^d]G Cheon OLS slope (28/28 verified, 12..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.228836
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p4_cheon_s_slope",
+      "note": "Panel 4 Cohort S safe-order N=2q+1 Cheon d=2 OLS slope (28/28 verified, 12..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.502801
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p4_cohort_rho_ratio",
+      "note": "Panel 4 cold W=16 rho normalized S ratio Cohort U / Cohort S (112/112 each, Welch Z=+0.756)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.059743
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p4_mean_emul_ratio",
+      "note": "Panel 4 cold_emulated_cheon_via_rho / cold_rho mean cost ratio (28/28 > 1.0x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.58935
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 1.3157
+    }
+  ],
+  "problem": "ecdlp:prime-cheon-sdh-smooth-nm1-wall",
+  "raw": [
+    {
+      "bytes": 33143,
+      "path": "benchmarks/20261225-prime-cheon-sdh-smooth-nm1-wall/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c7/c7cf4d0d5949ffbbef4d3b70f56084b77116377d354c37cbe582eaf207d3802f",
+      "sha256": "c7cf4d0d5949ffbbef4d3b70f56084b77116377d354c37cbe582eaf207d3802f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_cheon_sdh_smooth_nm1_wall_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_cheon_sdh_smooth_nm1_wall_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-cheon-sdh-smooth-nm1-wall",
+  "status": "measured",
+  "summary": "Wave 88A: Cheon d|(N-1) O(N^1/4) live sub-rho (24/24, OLS 0.2374, 54.7x steps / 8.0x ecops at 24b), 72/72 U-sweep (12/12 min@sqrtN) + 12/12 safe-order d|(N+1) torus vs cold 28-curve Cohort U vs 28-curve safe Cohort S (28k AUC [0.4960,0.5029], MI<=0.000158b; 5.6k deg<=3 poly 3/1 hits vs 5600 dbl; cold rho U/S=1.0597, Welch Z=+0.756; 28/28 emulated Cheon >1x) + 119 Lean 4 theorems (0 sorry)",
+  "validation": null
+}
