@@ -4120,6 +4120,70 @@ zeros, where the residual section is no longer guaranteed.
 This is a restricted sampling statement, not a lower bound on
 arbitrary circuit samplers. [pcc:unverified]
 
+A fixed-index **generalized Hamming weight** reformulation
+sharpens the matroid target bit. Assume `K>=m+1` and
+let `C_T` be the length-`K`
+evaluation code with parity-check dual
+`D_T=C_T^perp=ker(E^T)`. For an index set `S`, the
+shortened dual subcode supported on `S` is
+`ker(E_S^T)` and has dimension
+`|S|-rank(E_S)`. For `|S|=m-1`, the residual bundle
+`L_T(-S)` has degree one and at most one section, so
+`rank(E_S)>=r-1` and this shortened dimension is at
+most `g-1`. The same holds for smaller supports by
+extending them to size `m-1`. [pcc:unverified]
+
+For `|S|=m`, `L_T(-S)` has degree zero and its section
+dimension is one exactly when `S` represents `T`.
+Consequently the shortened dual dimension is `g` on a
+witness and `g-1` otherwise. Write `d_g(D_T)` for the
+smallest support size of a `g`-dimensional subcode.
+The preceding argument gives `d_g(D_T)>=m`. The
+generalized Singleton bound gives `d_g(D_T)<=m+1`:
+`dim D_T=K-r`, and any coordinate set of size
+`r+g=m+1` leaves at least `g` dimensions after
+imposing the `K-(m+1)` outside-zero constraints.
+Hence, for `K>=m+1`,
+
+`d_g(D_T)=m` exactly on represented targets, and
+`d_g(D_T)=m+1` exactly on empty targets.
+
+The index `g` is fixed even though `m` grows. A
+`p^o(1)` algorithm for this **one-bit generalized-weight
+decision** on the target-conditioned AG dual code and
+every queried subbase would be an exact positive/empty
+oracle. Greedy deletion would then use at most `K` such
+calls; at a final base of size `m`, direct rank testing
+and Jacobian verification finish the witness. Standard
+support enumeration still visits `binom(K,m)=p^(g+o(1))`
+sets, and a small `g` or a compact exterior-power
+description of the dual code alone supplies no fast
+generalized-weight algorithm. The open test is a
+curve-adapted fixed-index weight method with charged
+setup, decision, and witness costs. [pcc:unverified]
+
+The fixed index is not by itself a generic-code shortcut.
+For any code `D`, append `g-1` independent one-coordinate
+codewords on new positions to form
+`D'=D direct_sum F_p^(g-1)`. Its generalized weights obey
+`d_g(D')=d_1(D)+g-1`: a minimum-weight word plus all
+new coordinates attains this value, while a
+`g`-dimensional subcode projecting to a `j`-dimensional
+subcode of `D` has support at least
+`d_j(D)+g-j>=d_1(D)+g-1` by the strict increase of
+generalized weights. Thus a useful fixed-`g` method
+must exploit the AG evaluation geometry, not merely
+the number of subcode dimensions sought.
+[pcc:unverified]
+
+Sources checked for this lead: the preceding matroid and
+rank-band sections; the local
+`crypto-autoresearcher:knowledge/leads/ecdlp/` atlas at
+`HEAD` had no text match for generalized Hamming weight,
+Wei duality, or weight hierarchy. The shared
+`research-kb` executable remained unavailable. This
+does not establish priority. [pcc:unverified]
+
 An **exact row-span memoization screen** applies even before that
 correction band. For any `k<=m-2g`, let `A` be a `k`-subset and
 `P` a sampled point outside it. The residual bundle `L(-A)`
