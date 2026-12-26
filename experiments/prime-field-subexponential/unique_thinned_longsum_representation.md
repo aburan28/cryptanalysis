@@ -4770,10 +4770,52 @@ On an odd-degree hyperelliptic model with `f=x`,
 `e_2` is the coefficient `u_(g-2)` of the full-degree
 Mumford polynomial, while `s_1=-u_(g-1)`. In genus two
 these are **both** `u` coefficients, and their ordinary
-interval buckets fail this constant-carry test. This does not screen `v`
-coefficients, nonlinear digit-dependent filters, or all
+interval buckets fail this constant-carry test. This does not
+screen `v` coefficients, nonlinear digit-dependent filters, or all
 possible bucket encodings; the sheaf and exceptional-locus
 steps remain unverified prose. [pcc:unverified]
+
+In fact the same argument reaches **every elementary symmetric
+coordinate** `e_k` for `1<=k<=g`, without requiring a special
+quadratic Gauss identity. Assume `p>g*(g+1)` and keep
+`s_j=sum_D f^j`. Newton's identities express
+
+`e_k=(-1)^(k-1)*s_k/k+R_k(s_1,...,s_(k-1))`.
+
+For `t!=0`, expand the unit-modulus function
+`psi(t*R_k)` on `F_p^(k-1)` in additive characters.
+Parseval makes the squared `l_2` norm of its normalized
+Fourier coefficients one, so their `l_1` norm is at most
+`p^((k-1)/2)`. Each resulting effective-divisor sum has
+phase `psi(sum_D h(P))` for
+
+`h=(-1)^(k-1)*t*f^k/k+sum_(j<k) v_j*f^j`.
+
+The leading pole of `h` has order `k*d<=g*(g+1)<p`,
+independent of the Fourier frequencies. Its rank-one
+`L`-function therefore has bounded conductor and a
+degree-`g` coefficient `O_g(p^(g/2))`. Expand the full
+effective-divisor sum before charging the same
+`O_g(p^(g-1))` exceptional divisors. The twisted sum
+on good Jacobian classes is bounded by
+
+`O_g(p^((g+k-1)/2)+p^(g-1))
+ <= O_g(p^(g-1/2))` for `k<=g`.
+
+An interval bucket of any `e_k` with `H_0=p^o(1)` hence
+has nontrivial normalized group Fourier bias at most
+`O_g(H_0*log(p)/sqrt(p))`, and its sum with any
+comparably sized bucket occupies `(1-o(1))*N` classes.
+For an odd-degree hyperelliptic curve with `f=x`, the
+`e_k` are, up to alternating signs, **all** coefficients
+of the full-degree Mumford `u` polynomial. This screens
+ordinary interval buckets of every `u` coefficient in
+fixed genus, including genus `2` through `7`; it leaves
+`v` coefficients, high-complexity bucket functions, and
+target-specific nonlinear merging open. The uniform
+sheaf and exceptional-locus arguments remain unverified
+prose, and this is not an inversion algorithm.
+[pcc:unverified]
 
 The [frozen additive-energy companion](wagner_ambiguity_limit.md)
 tests the already studied eight-bucket Mumford labels on prime-order
