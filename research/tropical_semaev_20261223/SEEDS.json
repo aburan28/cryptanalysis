@@ -1,0 +1,47 @@
+{
+  "schema": "experiment-seeds/v1",
+  "study_id": "TROPICAL-SEMAEV-20261223",
+  "master_seed_hex": "00000000013524b4",
+  "master_seed_decimal": 20260020,
+  "inherited_manifest": {
+    "path": "research/semaev_cp_evaluator_20261222/SEEDS.json",
+    "sha256": "4f270dc8c2b0b25630930ea6211dceff8d7b1cce9144c0046ed7a0a5c8fa2fa4",
+    "reuse": "Byte-identical development and held-out public instances; no new curve or target sampling."
+  },
+  "prng": {
+    "algorithm": "SplitMix64",
+    "implementation": "Rust u64 wrapping arithmetic; state += 0x9E3779B97F4A7C15; z=(z^(z>>30))*0xBF58476D1CE4E5B9; z=(z^(z>>27))*0x94D049BB133111EB; output=z^(z>>31)",
+    "seed_width_bits": 64,
+    "encoding": "unsigned decimal and fixed-width hexadecimal in this manifest; u64 wrapping arithmetic",
+    "initialization": "SplitMix64::new(child_seed)"
+  },
+  "child_stream_rule": "child_seed = master_seed XOR domain_constant XOR (p * 0xD1B54A32D192ED03) XOR (replicate * 0x9E3779B97F4A7C15), all modulo 2^64",
+  "domain_constants_hex": {
+    "curve_selection": "A5A55A5AF0F00F0F",
+    "planted_control": "C0FFEE123456789A",
+    "replay": "5EED5EED5EED5EED"
+  },
+  "development": {
+    "primes": [103],
+    "curves_ab": [[0, 5], [-3, 45], [2, 11]],
+    "base_sizes": [3, 5, 8],
+    "replicates": [0]
+  },
+  "held_out": {
+    "primes": [101, 107],
+    "curve_selection_replicates": [1, 2],
+    "base_sizes": [3, 5, 8],
+    "reuse_rule": "Replicate 2 is an independent curve-selection sample, not a noise repetition. Neither held-out replicate may alter code, cells, weights, shift degree, or gates."
+  },
+  "arm_streams": "No arm has an internal random stream. All arms receive identical materialized public coordinates. Graph iteration, F4, and map iteration are deterministic.",
+  "logical_streams": {
+    "natural_cells": "inherited curve_selection only",
+    "planted_controls": "deterministic first direct-grid relation key and lexicographically smallest valid sign witness; no random draw",
+    "mutated_targets": "deterministic ordinate mutations specified in PROTOCOL.md; no random draw",
+    "replay": "same frozen inputs; repeatability only, not an independent sample"
+  },
+  "scheduling_seed_hex": "0000000000000000",
+  "scheduling_rule": "Single-threaded operation-count run in arm order direct_grid, full_shift_f4, tropical_shift_f4, null_valuation_f4, tropical_cell_screen. No randomized scheduling or timing comparison.",
+  "target_custody": "No target-generation scalar is needed for natural cells. Planted sign material remains in fixture custody and is excluded from PublicInstance.",
+  "manifest_sha256": "Computed over the committed file and recorded externally in the draft PR and session log before the frozen run; this field is excluded from that digest."
+}

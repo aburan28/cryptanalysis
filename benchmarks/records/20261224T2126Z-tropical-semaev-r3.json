@@ -1,0 +1,149 @@
+{
+  "branch": "research/tropical-semaev-20261223",
+  "closed_utc": "2026-12-24T21:57:24+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd suite && CARGO_PROFILE_RELEASE_LTO=false cargo run --release --example tropical_semaev -- --panel all > ../research/tropical_semaev_20261223/results-all-r3.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-24T21:27:05+00:00",
+      "wall_s": 434.738
+    }
+  ],
+  "commit": "5cca7172f2cc10cb8e278a1d6f30f84e046055cf",
+  "commit_dirty": true,
+  "created_utc": "2026-12-24T21:26:15+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261224T2126Z-tropical-semaev-r3",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "f4_cells_exact",
+      "note": "All four arms exact on seven cells",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "realized_matrix_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "one_sided_matrix_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": 4204717.0,
+      "better": "lower",
+      "n": null,
+      "name": "unshifted_complete_work",
+      "note": "Unshifted versus tropical declared work; input/preprocessing only",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2728122.0
+    },
+    {
+      "baseline": 4362458.0,
+      "better": "lower",
+      "n": null,
+      "name": "tropical_complete_work",
+      "note": "Tropical versus full declared work; zero realized matrices",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4204717.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "null_complete_work",
+      "note": "Includes matched 378 nonconvexity tests",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4209030.0
+    }
+  ],
+  "problem": "ecdlp:semaev-tropical-shift-public-toys",
+  "raw": [
+    {
+      "bytes": 1057457,
+      "path": "research/tropical_semaev_20261223/results-all-r3.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8c/8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71",
+      "sha256": "8c7bedac8be032a66cc6876e2ac1fa0428742f81cd0f7cde6d3d6c5cfb359d71",
+      "uploaded": false
+    },
+    {
+      "bytes": 35449,
+      "path": "research/tropical_semaev_20261223/analysis-summary-r3.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/cd/cd242cb7605009aef9673f0bf4d316a411ba6ebb586776b632db863e0f7e4b20",
+      "sha256": "cd242cb7605009aef9673f0bf4d316a411ba6ebb586776b632db863e0f7e4b20",
+      "uploaded": false
+    },
+    {
+      "bytes": 623,
+      "path": "research/tropical_semaev_20261223/replay-summary-r4.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f2/f24d5c8df61d87650eae3654e6813753c51233c501feb32a6efe49b7648d28eb",
+      "sha256": "f24d5c8df61d87650eae3654e6813753c51233c501feb32a6efe49b7648d28eb",
+      "uploaded": false
+    },
+    {
+      "bytes": 2045,
+      "path": "research/tropical_semaev_20261223/HARDWARE-r3-r4.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/a0/a07c0007e5f14c932678ca4e3a420b27bca828bb1ba56af34b54b0f586dcbe17",
+      "sha256": "a07c0007e5f14c932678ca4e3a420b27bca828bb1ba56af34b54b0f586dcbe17",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/tropical_semaev_20261223/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/tropical_semaev_20261223/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "tropical-semaev-r3",
+  "status": "measured",
+  "summary": "A2 corrected run: all four arms exact on 7/7 cells; unshifted/full/tropical/null work 2728122/4362458/4204717/4209030; input arrays 243/944/819/819; zero matrices and zero one-sided cells; no escalation.",
+  "validation": "research/tropical_semaev_20261223/replay-summary-r4.json"
+}
