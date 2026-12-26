@@ -1,0 +1,64 @@
+{
+  "study_id": "PRIME-ADDITION-CHAIN-STRAIGHT-LINE-PROGRAM-GGM-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T10:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258504,
+  "streams": {
+    "panel1_curve_gen": 202612258511,
+    "panel1_scalars": 202612258512,
+    "panel1_msm": 202612258513,
+    "panel1_sim256": 202612258514,
+    "panel2_curve_gen": 202612258521,
+    "panel2_planted_hw4": 202612258522,
+    "panel2_rho_walks": 202612258523,
+    "panel3_curve_gen": 202612258531,
+    "panel3_cold_keys": 202612258532,
+    "panel3_slp_trials": 202612258533,
+    "panel4_targets": 202612258541,
+    "panel4_rho_walks": 202612258542,
+    "panel4_bootstrap": 202612258543
+  },
+  "panel1_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17,
+    18, 18, 19, 19, 20, 20, 21, 21, 21, 22, 22, 22
+  ],
+  "panel1_params": {
+    "scalars_per_curve": 100,
+    "wnaf_widths": [2, 3, 4, 5],
+    "brauer_widths": [2, 3, 4],
+    "msm_sizes": [4, 16, 64, 256],
+    "sim256_trials": 1000,
+    "sim256_msm_sizes": [4, 16, 64, 256, 1024, 4096]
+  },
+  "panel2_curve_bits": [
+    14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19,
+    20, 20, 21, 21, 22, 22, 23, 23, 23, 24, 24, 24
+  ],
+  "panel2_params": {
+    "planted_hw": 4,
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4,
+    "bootstrap_resamples": 1000
+  },
+  "panel3_4_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "cold_keys_per_curve": 1000,
+    "mi_bins": 8,
+    "slp_gate_counts": [16, 32, 64, 128, 256],
+    "slp_trials_per_cell": 100
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_seeds_per_curve": 4,
+    "bootstrap_resamples": 1000
+  }
+}
