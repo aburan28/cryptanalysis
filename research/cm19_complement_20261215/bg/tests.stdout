@@ -1,0 +1,10 @@
+
+running 1 test
+test kernels::cm19_polarized_minima ... {"accepted":[0,0,0,0,0,0,0,0,0,0,0],"all":64,"first":0,"shells":[24,24],"source_mixed":false,"target_mixed":false}
+{"accepted":[0,0,0,0,0,0,0,0,0,0,0],"all":24,"first":0,"shells":[12,12],"source_mixed":false,"target_mixed":true}
+{"accepted":[0,0,0,0,0,0,0,0,0,0,0],"all":24,"first":0,"shells":[48,48],"source_mixed":true,"target_mixed":false}
+{"accepted":[0,0,0,0,0,0,0,0,0,0,0],"all":44,"first":0,"shells":[72,48],"source_mixed":true,"target_mixed":true}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s
+

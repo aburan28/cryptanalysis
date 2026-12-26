@@ -1,0 +1,76 @@
+{
+  "branch": "research/prime-m6-hypercube-20261221",
+  "closed_utc": "2026-12-21T22:40:45+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/zsh",
+        "-c",
+        "/usr/bin/time -l .resume/prime_m6_hypercube > research/prime_m6_hypercube_20261221/rss-repeat.csv 2> research/prime_m6_hypercube_20261221/rss-repeat.stderr"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T22:37:40+00:00",
+      "wall_s": 0.182
+    }
+  ],
+  "commit": "ba20dad586980b96d95d8bc4af0d896ab6dd7c1a",
+  "commit_dirty": true,
+  "created_utc": "2026-12-21T22:37:36+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2237Z-prime-m6-hypercube-rss",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "peak_rss",
+      "note": "Deterministic repeat of frozen panel; not independent replicate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 55377920.0
+    }
+  ],
+  "problem": "prime-m6-six-summand-memory",
+  "raw": [
+    {
+      "bytes": 632,
+      "path": "research/prime_m6_hypercube_20261221/rss-repeat.csv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3e/3e3485180884a689a1d4224d486cb13c5296f32af65bbc5e6621581137f91169",
+      "sha256": "3e3485180884a689a1d4224d486cb13c5296f32af65bbc5e6621581137f91169",
+      "uploaded": false
+    },
+    {
+      "bytes": 1372,
+      "path": "research/prime_m6_hypercube_20261221/rss-repeat.stderr",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2e/2e6b2364aea0e7ebc16c45ab0ebe9725bf95b944926a7e58ba01dac4595ab5f9",
+      "sha256": "2e6b2364aea0e7ebc16c45ab0ebe9725bf95b944926a7e58ba01dac4595ab5f9",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_hypercube_20261221/reports/run-20261221T2234Z/report.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_hypercube_20261221/reports/run-20261221T2234Z/mechanism.svg",
+      "research/prime_m6_hypercube_20261221/reports/run-20261221T2234Z/support.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-hypercube-rss",
+  "status": "measured",
+  "summary": "Deterministic memory repeat of the frozen toy component screen; byte-identical raw CSV and 55,377,920-byte process peak RSS",
+  "validation": null
+}

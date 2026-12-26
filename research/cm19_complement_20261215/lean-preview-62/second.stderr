@@ -1,0 +1,207 @@
+/tmp/Next62.lean:22:26: error: `grind` failed
+case grind.1.1.1.2
+x y u v : Int
+h : u * u + v * v ≤ x * x + y * y
+h_1 : (x + u) ^ 2 + 1 ≤ 0
+h_2 : v = x + u
+h_3 : u = x + u
+h_4 : y = x + u
+h_5 : ¬x = x + u
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] -1 * (x * x) + -1 * (y * y) + u * u + v * v ≤ 0
+    [prop] (x + u) ^ 2 + 1 ≤ 0
+    [prop] v = x + u
+    [prop] u = x + u
+    [prop] y = x + u
+    [prop] ¬x = x + u
+  [eqc] True propositions
+    [prop] y = u
+    [prop] y = v
+    [prop] y = x + u
+    [prop] u = v
+    [prop] u = x + u
+    [prop] v = x + u
+    [prop] -1 * (x * x) + -1 * (y * y) + u * u + v * v ≤ 0
+    [prop] (x + u) ^ 2 + 1 ≤ 0
+  [eqc] False propositions
+    [prop] x = y
+    [prop] x = u
+    [prop] x = v
+    [prop] x = x + u
+  [eqc] Equivalence classes
+    [eqc] {y, u, v, x + u}
+    [eqc] {y ^ 2 + -1 * v ^ 2, u ^ 2 + -1 * v ^ 2}
+    [eqc] {y * y, u * u, v * v}
+    [eqc] {-1 * y ^ 2, -1 * u ^ 2, -1 * v ^ 2}
+    [eqc] {y ^ 2, u ^ 2, v ^ 2, (x + u) ^ 2}
+  [cases] Case analyses
+    [cases] [1/2]: v = x + u
+      [cases] source: Model-based theory combination at argument #4 of
+            (x + u) ^ 2
+          and
+            v ^ 2
+    [cases] [1/2]: u = x + u
+      [cases] source: Model-based theory combination at argument #4 of
+            (x + u) ^ 2
+          and
+            u ^ 2
+    [cases] [1/2]: y = x + u
+      [cases] source: Model-based theory combination at argument #4 of
+            (x + u) ^ 2
+          and
+            y ^ 2
+    [cases] [2/2]: x = x + u
+      [cases] source: Model-based theory combination at argument #4 of
+            (x + u) ^ 2
+          and
+            x ^ 2
+  [ematch] E-matching patterns
+    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] x := 0
+    [assign] y := 1
+    [assign] u := 1
+    [assign] v := 1
+    [assign] 「x ^ 2」 := 0
+    [assign] 「y ^ 2」 := 0
+    [assign] 「u ^ 2」 := 0
+    [assign] 「v ^ 2」 := 0
+    [assign] 「(x + u) ^ 2」 := 0
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] x + u + -1 * v = 0
+      [_] y + -1 * v = 0
+      [_] u + -1 * v = 0
+    [diseqs] Disequalities
+      [_] ¬-1 * v = 0
+      [_] ¬-1 * v = 0
+      [_] ¬-1 * v = 0
+      [_] ¬-1 * v = 0
+/tmp/Next62.lean:23:26: error: `grind` failed
+case grind.2.1.1.2.1.2.2
+x y u v : Int
+h : u * u + v * v ≤ x * x + y * y
+hp : 0 ≤ (x + u) ^ 2
+h_1 : (y + v) ^ 2 + 1 ≤ 0
+h_2 : ¬x + u = y + v
+h_3 : v = y + v
+h_4 : u = y + v
+h_5 : ¬y = y + v
+h_6 : y = x + u
+h_7 : ¬x = y + v
+h_8 : ¬x = x + u
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] -1 * (x * x) + -1 * (y * y) + u * u + v * v ≤ 0
+    [prop] -1 * (x + u) ^ 2 ≤ 0
+    [prop] (y + v) ^ 2 + 1 ≤ 0
+    [prop] ¬x + u = y + v
+    [prop] v = y + v
+    [prop] u = y + v
+    [prop] ¬y = y + v
+    [prop] y = x + u
+    [prop] ¬x = y + v
+    [prop] ¬x = x + u
+  [eqc] True propositions
+    [prop] y = x + u
+    [prop] u = v
+    [prop] u = y + v
+    [prop] v = y + v
+    [prop] -1 * (x * x) + -1 * (y * y) + u * u + v * v ≤ 0
+    [prop] (y + v) ^ 2 + 1 ≤ 0
+    [prop] -1 * (x + u) ^ 2 ≤ 0
+  [eqc] False propositions
+    [prop] x = y
+    [prop] x = u
+    [prop] x = v
+    [prop] x = x + u
+    [prop] x = y + v
+    [prop] y = u
+    [prop] y = v
+    [prop] y = y + v
+    [prop] u = x + u
+    [prop] v = x + u
+    [prop] x + u = y + v
+  [eqc] Equivalence classes
+    [eqc] {y, x + u}
+    [eqc] {u, v, y + v}
+    [eqc] {u * u, v * v}
+    [eqc] {-1 * y ^ 2, -1 * (x + u) ^ 2}
+    [eqc] {-1 * u ^ 2, -1 * v ^ 2}
+    [eqc] {y ^ 2, (x + u) ^ 2}
+    [eqc] {u ^ 2, v ^ 2, (y + v) ^ 2}
+  [cases] Case analyses
+    [cases] [2/2]: x + u = y + v
+      [cases] source: Model-based theory combination at argument #4 of
+            (y + v) ^ 2
+          and
+            (x + u) ^ 2
+    [cases] [1/2]: v = y + v
+      [cases] source: Model-based theory combination at argument #4 of
+            (y + v) ^ 2
+          and
+            v ^ 2
+    [cases] [1/2]: u = y + v
+      [cases] source: Model-based theory combination at argument #4 of
+            (y + v) ^ 2
+          and
+            u ^ 2
+    [cases] [2/2]: y = y + v
+      [cases] source: Model-based theory combination at argument #4 of
+            (y + v) ^ 2
+          and
+            y ^ 2
+    [cases] [1/2]: y = x + u
+      [cases] source: Model-based theory combination at argument #4 of
+            (x + u) ^ 2
+          and
+            y ^ 2
+    [cases] [2/2]: x = y + v
+      [cases] source: Model-based theory combination at argument #4 of
+            (y + v) ^ 2
+          and
+            x ^ 2
+    [cases] [2/2]: x = x + u
+      [cases] source: Model-based theory combination at argument #4 of
+            (x + u) ^ 2
+          and
+            x ^ 2
+  [ematch] E-matching patterns
+    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] x := -1
+    [assign] y := 0
+    [assign] u := 1
+    [assign] v := 1
+    [assign] 「x ^ 2」 := 0
+    [assign] 「y ^ 2」 := 0
+    [assign] 「u ^ 2」 := 0
+    [assign] 「v ^ 2」 := 0
+    [assign] 「(x + u) ^ 2」 := 0
+    [assign] 「(y + v) ^ 2」 := 0
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] x + v = 0
+      [_] y = 0
+      [_] u + -1 * v = 0
+    [diseqs] Disequalities
+      [_] ¬-1 * v = 0
+      [_] ¬v = 0
+      [_] ¬v = 0
+      [_] ¬-1 * v = 0
+      [_] ¬-1 * v = 0
+      [_] ¬-1 * v = 0
+      [_] ¬-2 * v = 0
+      [_] ¬-2 * v = 0
+      [_] ¬-2 * v = 0
+      [_] ¬-1 * v = 0
+      [_] ¬-1 * v = 0
+'CM19.primitiveDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.contentReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.reverseColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM19.nearestRadius' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

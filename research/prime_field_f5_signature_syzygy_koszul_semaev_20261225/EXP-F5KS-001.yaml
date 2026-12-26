@@ -1,0 +1,208 @@
+schema: crypto.experiment/v1
+id: EXP-F5KS-001
+version: 1
+title: Faugere F5 signature pruning, Koszul syzygy exactness, symmetric S_3/S_4, and d_reg on prime-field E(F_p) vs F_{p^n} Weil-descent controls
+status: draft
+owner: antigravity-wave75a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - f5-algorithm
+  - signature-groebner
+  - koszul-syzygy
+  - degree-of-regularity
+  - semaev-s3
+  - semaev-s4
+  - weil-descent
+  - lean4
+links:
+  protocol: research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/PROTOCOL.md
+  results: research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/REPORT.md
+question:
+  summary: >-
+    Audit Faugere F5 signature-based Groebner pruning, Koszul principal-syzygy exactness,
+    elementary-symmetric S_3/S_4 compression, and Castelnuovo-Mumford degree of regularity
+    d_reg on cold prime-order E(F_p) Semaev relation systems vs composite-extension F_{p^n}
+    (n=2,3) Weil-descent positive controls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust exact F5 engine match classic Buchberger on 24/24 regular and
+        degenerate F_p[x_1..x_m] systems while eliminating 100% of trivial Koszul principal-syzygy
+        zero reductions on regular systems (cutting Buchberger zero-reductions by >= 5x..50x) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On F_{p^2} and F_{p^3} Weil-descent S_3 systems with subfield factor base x_i in F_p,
+        does F5 achieve constant d_reg <= 4 with 100% Koszul pruning, and does live F_{p^3}
+        Weil-descent relation solving + ECDLP recovery achieve sub-rho scaling (slope < 0.50
+        vs log_2(p^3)) against matched <-1>-rho (W=16) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On cold prime-order E(F_p) curves (12..20b), do raw and symmetric S_3/S_4 + factor-base
+        ideals (|B|=4..12, slice deg=2..6) saturate the exact Froberg-Bardet semi-regular
+        degree d_reg == d_semi_reg on 100% of trials across grevlex, lex, and weighted (2,2,2),
+        with F5 never lowering d_reg and symmetric (e_1,e_2) remaining Omega(|B|) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 14 cold prime-order E(F_p) curves (12..18b), do buchberger_semaev_fp_ic,
+        f5_semaev_fp_ic, and symmetric_e1e2_semaev_fp_ic all fail to beat matched cold
+        <-1>-rho (W=16) in field muls, wall time, and scaling slope while live
+        f5_weil_descent_fp3_control achieves sub-rho scaling [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Koszul complex exactness, F5 soundness, Hilbert/Macaulay/Froberg-Bardet formulas,
+        exact symmetric S_3 Weierstrass identity, Vieta degree preservation, prime-field m=2
+        oracle barriers, and the F5-Non-Lowering Theorem be certified in zero-dep core Lean 4
+        v4.34.1 with >= 80 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        F5 matches Buchberger reduced GB and roots on 24/24 systems and eliminates 100% of
+        Koszul zero reductions on 18/18 regular systems (>= 5x..50x fewer zero reductions) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        F_{p^2} and F_{p^3} Weil-descent S_3 systems attain d_reg <= 4 with 100% Koszul
+        pruning, and live F_{p^3} Weil-descent verifies 8/8 exact ECDLP solves with relation
+        scaling slope in [0.30, 0.44] (< 0.50) vs ~0.50 for matched W=16 rho [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        100% of cold E(F_p) raw, symmetric (e_1,e_2)/(e_1,e_2,e_3), and trivariate S_3/S_4
+        factor-base ideals hit d_reg == d_semi_reg across grevlex, lex, and weighted (2,2,2),
+        with 0 d_reg drops from F5 and symmetric d_reg = |B| - 1 = Omega(|B|) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        All 14/14 cold E(F_p) solves verify [k_rec]G==Q; F5 and symmetric F5 beat naive
+        Buchberger via Koszul pruning, yet all three prime-field GB solvers scale >= 0.90
+        and lose strictly to matched W=16 <-1>-rho (slope ~0.50) on 14/14 curves [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/F5SignatureSyzygyKoszulSemaev.lean compiles in < 15 s under Lean 4 v4.34.1
+        with >= 80 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-f5-signature-syzygy-koszul-semaev-20261225
+paths:
+  root: research/prime_field_f5_signature_syzygy_koszul_semaev_20261225
+  out: research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust F5/Koszul/Macaulay/Semaev crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/native/target/release/prime_f5_koszul_semaev
+      - --seeds
+      - research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/SEEDS.json
+      - --out
+      - research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        24/24 systems achieve exact F5==Buchberger reduced GB and root parity, and 18/18
+        regular systems show 0 F5 zero reductions vs >= 5x Buchberger zero reductions [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: F5 signature engine eliminates 100% of trivial Koszul
+        principal-syzygy zero reductions while preserving exact Groebner bases [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All F_{p^2} and F_{p^3} S_3 Weil-descent systems satisfy d_reg <= 4 with 100% Koszul
+        pruning, and live F_{p^3} Weil-descent verifies 8/8 exact ECDLP solves with relation
+        scaling slope < 0.50 vs ~0.50 for matched W=16 rho [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: composite-extension Weil descent genuinely delivers
+        constant d_reg <= 4 and sub-rho scaling where subfield factor bases exist [pcc:unverified].
+    - id: R3
+      about: [Q3, Q4]
+      when: >-
+        100% of cold E(F_p) ideals hit d_reg == d_semi_reg with 0 F5 d_reg drops, symmetric
+        (e_1,e_2) remains d_reg = |B| - 1 = Omega(|B|), and all three prime-field Semaev GB
+        solvers scale >> 0.50 and lose strictly to matched W=16 <-1>-rho on 14/14 curves [pcc:unverified].
+      verdict: >-
+        Cold prime-field E(F_p) regularity wall confirmed: F5 Koszul pruning gives only a
+        constant/polynomial speedup over Buchberger and cannot lower d_reg or break O(N^{1/2}) [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly in < 15 s with >= 80 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Koszul exactness, F5-Non-Lowering Theorem, symmetric S_3 Weierstrass identity, and
+        prime-field m=2 oracle barriers certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any F5 vs Buchberger reduced-GB or root mismatch on any system.
+    - Any failed curve relation or [k_rec]G==Q verification on E(F_{p^3}) or E(F_p).
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/REPORT.md
+    - research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/REPORT.svg
+    - research/prime_field_f5_signature_syzygy_koszul_semaev_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-f5-signature-syzygy-koszul-semaev
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

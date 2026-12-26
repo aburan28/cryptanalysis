@@ -1,0 +1,1730 @@
+[
+  {
+    "p": 12011,
+    "r": 12161,
+    "arm": "blocks",
+    "target_index": 0,
+    "Q": [
+      11309,
+      1758
+    ],
+    "status": "solved",
+    "first_hit_index": 0,
+    "probes": 1,
+    "log": 11336,
+    "u": 5971,
+    "R": [
+      10273,
+      5879
+    ],
+    "first": 11315,
+    "second": 5992,
+    "base_ops": {
+      "M": 110,
+      "S": 89,
+      "A": 432,
+      "I": 55
+    },
+    "table_ops": {
+      "M": 410,
+      "S": 320,
+      "A": 1575,
+      "I": 205
+    },
+    "source_ops": {
+      "M": 40,
+      "S": 32,
+      "A": 156,
+      "I": 20
+    },
+    "query_ops": {
+      "M": 102,
+      "S": 64,
+      "A": 379,
+      "I": 51
+    },
+    "total_fp_ops": 4040,
+    "hash_lookups": 34,
+    "mask_sha256_calls": 1,
+    "table_insertions": 40,
+    "table_entries": 40,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21233664
+  },
+  {
+    "p": 12011,
+    "r": 12161,
+    "arm": "paired",
+    "target_index": 0,
+    "Q": [
+      11309,
+      1758
+    ],
+    "status": "solved",
+    "first_hit_index": 22,
+    "probes": 23,
+    "log": 11336,
+    "u": 1529,
+    "R": [
+      2414,
+      4685
+    ],
+    "first": 8315,
+    "second": 4550,
+    "base_ops": {
+      "M": 220,
+      "S": 180,
+      "A": 870,
+      "I": 110
+    },
+    "table_ops": {
+      "M": 154,
+      "S": 83,
+      "A": 480,
+      "I": 77
+    },
+    "source_ops": {
+      "M": 858,
+      "S": 694,
+      "A": 3369,
+      "I": 429
+    },
+    "query_ops": {
+      "M": 2528,
+      "S": 1277,
+      "A": 8872,
+      "I": 1264
+    },
+    "total_fp_ops": 21465,
+    "hash_lookups": 1248,
+    "mask_sha256_calls": 23,
+    "table_insertions": 56,
+    "table_entries": 56,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21266432
+  },
+  {
+    "p": 12011,
+    "r": 12161,
+    "arm": "blocks",
+    "target_index": 1,
+    "Q": [
+      7867,
+      2618
+    ],
+    "status": "solved",
+    "first_hit_index": 29,
+    "probes": 30,
+    "log": 4832,
+    "u": 5499,
+    "R": [
+      9210,
+      8465
+    ],
+    "first": 525,
+    "second": 9806,
+    "base_ops": {
+      "M": 110,
+      "S": 89,
+      "A": 432,
+      "I": 55
+    },
+    "table_ops": {
+      "M": 410,
+      "S": 320,
+      "A": 1575,
+      "I": 205
+    },
+    "source_ops": {
+      "M": 1116,
+      "S": 907,
+      "A": 4395,
+      "I": 558
+    },
+    "query_ops": {
+      "M": 2368,
+      "S": 1196,
+      "A": 8308,
+      "I": 1184
+    },
+    "total_fp_ops": 23228,
+    "hash_lookups": 1168,
+    "mask_sha256_calls": 30,
+    "table_insertions": 40,
+    "table_entries": 40,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21266432
+  },
+  {
+    "p": 12011,
+    "r": 12161,
+    "arm": "paired",
+    "target_index": 1,
+    "Q": [
+      7867,
+      2618
+    ],
+    "status": "solved",
+    "first_hit_index": 49,
+    "probes": 50,
+    "log": 4832,
+    "u": 338,
+    "R": [
+      10290,
+      1884
+    ],
+    "first": 4302,
+    "second": 868,
+    "base_ops": {
+      "M": 220,
+      "S": 180,
+      "A": 870,
+      "I": 110
+    },
+    "table_ops": {
+      "M": 154,
+      "S": 83,
+      "A": 480,
+      "I": 77
+    },
+    "source_ops": {
+      "M": 1822,
+      "S": 1492,
+      "A": 7210,
+      "I": 911
+    },
+    "query_ops": {
+      "M": 5412,
+      "S": 2718,
+      "A": 19020,
+      "I": 2706
+    },
+    "total_fp_ops": 43465,
+    "hash_lookups": 2747,
+    "mask_sha256_calls": 50,
+    "table_insertions": 56,
+    "table_entries": 56,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21266432
+  },
+  {
+    "p": 12011,
+    "r": 12161,
+    "arm": "blocks",
+    "target_index": 2,
+    "Q": [
+      949,
+      1476
+    ],
+    "status": "solved",
+    "first_hit_index": 92,
+    "probes": 93,
+    "log": 2210,
+    "u": 6675,
+    "R": [
+      6470,
+      7875
+    ],
+    "first": 11243,
+    "second": 9803,
+    "base_ops": {
+      "M": 110,
+      "S": 89,
+      "A": 432,
+      "I": 55
+    },
+    "table_ops": {
+      "M": 410,
+      "S": 320,
+      "A": 1575,
+      "I": 205
+    },
+    "source_ops": {
+      "M": 3376,
+      "S": 2755,
+      "A": 13329,
+      "I": 1688
+    },
+    "query_ops": {
+      "M": 7414,
+      "S": 3718,
+      "A": 25968,
+      "I": 3707
+    },
+    "total_fp_ops": 65151,
+    "hash_lookups": 3693,
+    "mask_sha256_calls": 93,
+    "table_insertions": 40,
+    "table_entries": 40,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21282816
+  },
+  {
+    "p": 12011,
+    "r": 12161,
+    "arm": "paired",
+    "target_index": 2,
+    "Q": [
+      949,
+      1476
+    ],
+    "status": "solved",
+    "first_hit_index": 4,
+    "probes": 5,
+    "log": 2210,
+    "u": 8157,
+    "R": [
+      9765,
+      4856
+    ],
+    "first": 8836,
+    "second": 1531,
+    "base_ops": {
+      "M": 220,
+      "S": 180,
+      "A": 870,
+      "I": 110
+    },
+    "table_ops": {
+      "M": 154,
+      "S": 83,
+      "A": 480,
+      "I": 77
+    },
+    "source_ops": {
+      "M": 198,
+      "S": 160,
+      "A": 777,
+      "I": 99
+    },
+    "query_ops": {
+      "M": 570,
+      "S": 296,
+      "A": 2014,
+      "I": 285
+    },
+    "total_fp_ops": 6573,
+    "hash_lookups": 271,
+    "mask_sha256_calls": 5,
+    "table_insertions": 56,
+    "table_entries": 56,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21282816
+  },
+  {
+    "p": 12011,
+    "r": 12161,
+    "arm": "blocks",
+    "target_index": 3,
+    "Q": [
+      10663,
+      5953
+    ],
+    "status": "solved",
+    "first_hit_index": 244,
+    "probes": 245,
+    "log": 7987,
+    "u": 11624,
+    "R": [
+      11060,
+      781
+    ],
+    "first": 9805,
+    "second": 9806,
+    "base_ops": {
+      "M": 110,
+      "S": 89,
+      "A": 432,
+      "I": 55
+    },
+    "table_ops": {
+      "M": 410,
+      "S": 320,
+      "A": 1575,
+      "I": 205
+    },
+    "source_ops": {
+      "M": 8936,
+      "S": 7303,
+      "A": 35313,
+      "I": 4468
+    },
+    "query_ops": {
+      "M": 19614,
+      "S": 9819,
+      "A": 68665,
+      "I": 9807
+    },
+    "total_fp_ops": 167121,
+    "hash_lookups": 9787,
+    "mask_sha256_calls": 245,
+    "table_insertions": 40,
+    "table_entries": 40,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21331968
+  },
+  {
+    "p": 12011,
+    "r": 12161,
+    "arm": "paired",
+    "target_index": 3,
+    "Q": [
+      10663,
+      5953
+    ],
+    "status": "solved",
+    "first_hit_index": 34,
+    "probes": 35,
+    "log": 7987,
+    "u": 4868,
+    "R": [
+      3417,
+      7253
+    ],
+    "first": 4302,
+    "second": 8553,
+    "base_ops": {
+      "M": 220,
+      "S": 180,
+      "A": 870,
+      "I": 110
+    },
+    "table_ops": {
+      "M": 154,
+      "S": 83,
+      "A": 480,
+      "I": 77
+    },
+    "source_ops": {
+      "M": 1260,
+      "S": 1030,
+      "A": 4980,
+      "I": 630
+    },
+    "query_ops": {
+      "M": 3854,
+      "S": 1939,
+      "A": 13505,
+      "I": 1927
+    },
+    "total_fp_ops": 31299,
+    "hash_lookups": 1907,
+    "mask_sha256_calls": 35,
+    "table_insertions": 56,
+    "table_entries": 56,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21348352
+  },
+  {
+    "p": 48017,
+    "r": 48163,
+    "arm": "blocks",
+    "target_index": 0,
+    "Q": [
+      29572,
+      11836
+    ],
+    "status": "solved",
+    "first_hit_index": 143,
+    "probes": 144,
+    "log": 4568,
+    "u": 7900,
+    "R": [
+      27165,
+      42902
+    ],
+    "first": 28658,
+    "second": 31973,
+    "base_ops": {
+      "M": 126,
+      "S": 103,
+      "A": 498,
+      "I": 63
+    },
+    "table_ops": {
+      "M": 540,
+      "S": 405,
+      "A": 2025,
+      "I": 270
+    },
+    "source_ops": {
+      "M": 6210,
+      "S": 5086,
+      "A": 24573,
+      "I": 3105
+    },
+    "query_ops": {
+      "M": 20056,
+      "S": 10042,
+      "A": 70221,
+      "I": 10028
+    },
+    "total_fp_ops": 153351,
+    "hash_lookups": 10011,
+    "mask_sha256_calls": 144,
+    "table_insertions": 70,
+    "table_entries": 70,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21364736
+  },
+  {
+    "p": 48017,
+    "r": 48163,
+    "arm": "paired",
+    "target_index": 0,
+    "Q": [
+      29572,
+      11836
+    ],
+    "status": "solved",
+    "first_hit_index": 16,
+    "probes": 17,
+    "log": 4568,
+    "u": 40076,
+    "R": [
+      15657,
+      6860
+    ],
+    "first": 40458,
+    "second": 4186,
+    "base_ops": {
+      "M": 342,
+      "S": 302,
+      "A": 1419,
+      "I": 171
+    },
+    "table_ops": {
+      "M": 420,
+      "S": 219,
+      "A": 1287,
+      "I": 210
+    },
+    "source_ops": {
+      "M": 764,
+      "S": 622,
+      "A": 3012,
+      "I": 382
+    },
+    "query_ops": {
+      "M": 5492,
+      "S": 2758,
+      "A": 19241,
+      "I": 2746
+    },
+    "total_fp_ops": 39387,
+    "hash_lookups": 2729,
+    "mask_sha256_calls": 17,
+    "table_insertions": 165,
+    "table_entries": 165,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21430272
+  },
+  {
+    "p": 48017,
+    "r": 48163,
+    "arm": "blocks",
+    "target_index": 1,
+    "Q": [
+      20396,
+      18272
+    ],
+    "status": "solved",
+    "first_hit_index": 7,
+    "probes": 8,
+    "log": 26935,
+    "u": 32499,
+    "R": [
+      29814,
+      29310
+    ],
+    "first": 1726,
+    "second": 9545,
+    "base_ops": {
+      "M": 126,
+      "S": 103,
+      "A": 498,
+      "I": 63
+    },
+    "table_ops": {
+      "M": 540,
+      "S": 405,
+      "A": 2025,
+      "I": 270
+    },
+    "source_ops": {
+      "M": 336,
+      "S": 277,
+      "A": 1335,
+      "I": 168
+    },
+    "query_ops": {
+      "M": 1138,
+      "S": 583,
+      "A": 4003,
+      "I": 569
+    },
+    "total_fp_ops": 12439,
+    "hash_lookups": 547,
+    "mask_sha256_calls": 8,
+    "table_insertions": 70,
+    "table_entries": 70,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21430272
+  },
+  {
+    "p": 48017,
+    "r": 48163,
+    "arm": "paired",
+    "target_index": 1,
+    "Q": [
+      20396,
+      18272
+    ],
+    "status": "solved",
+    "first_hit_index": 12,
+    "probes": 13,
+    "log": 26935,
+    "u": 22211,
+    "R": [
+      25218,
+      26982
+    ],
+    "first": 13129,
+    "second": 36017,
+    "base_ops": {
+      "M": 342,
+      "S": 302,
+      "A": 1419,
+      "I": 171
+    },
+    "table_ops": {
+      "M": 420,
+      "S": 219,
+      "A": 1287,
+      "I": 210
+    },
+    "source_ops": {
+      "M": 566,
+      "S": 463,
+      "A": 2238,
+      "I": 283
+    },
+    "query_ops": {
+      "M": 4032,
+      "S": 2030,
+      "A": 14132,
+      "I": 2016
+    },
+    "total_fp_ops": 30130,
+    "hash_lookups": 1994,
+    "mask_sha256_calls": 13,
+    "table_insertions": 165,
+    "table_entries": 165,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21430272
+  },
+  {
+    "p": 48017,
+    "r": 48163,
+    "arm": "blocks",
+    "target_index": 2,
+    "Q": [
+      39083,
+      33409
+    ],
+    "status": "solved",
+    "first_hit_index": 44,
+    "probes": 45,
+    "log": 30618,
+    "u": 30013,
+    "R": [
+      27165,
+      42902
+    ],
+    "first": 28658,
+    "second": 31973,
+    "base_ops": {
+      "M": 126,
+      "S": 103,
+      "A": 498,
+      "I": 63
+    },
+    "table_ops": {
+      "M": 540,
+      "S": 405,
+      "A": 2025,
+      "I": 270
+    },
+    "source_ops": {
+      "M": 1950,
+      "S": 1598,
+      "A": 7719,
+      "I": 975
+    },
+    "query_ops": {
+      "M": 6208,
+      "S": 3118,
+      "A": 21747,
+      "I": 3104
+    },
+    "total_fp_ops": 50449,
+    "hash_lookups": 3081,
+    "mask_sha256_calls": 45,
+    "table_insertions": 70,
+    "table_entries": 70,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21463040
+  },
+  {
+    "p": 48017,
+    "r": 48163,
+    "arm": "paired",
+    "target_index": 2,
+    "Q": [
+      39083,
+      33409
+    ],
+    "status": "solved",
+    "first_hit_index": 24,
+    "probes": 25,
+    "log": 30618,
+    "u": 47656,
+    "R": [
+      36892,
+      42467
+    ],
+    "first": 23373,
+    "second": 6738,
+    "base_ops": {
+      "M": 342,
+      "S": 302,
+      "A": 1419,
+      "I": 171
+    },
+    "table_ops": {
+      "M": 420,
+      "S": 219,
+      "A": 1287,
+      "I": 210
+    },
+    "source_ops": {
+      "M": 1080,
+      "S": 880,
+      "A": 4260,
+      "I": 540
+    },
+    "query_ops": {
+      "M": 7970,
+      "S": 3999,
+      "A": 27914,
+      "I": 3985
+    },
+    "total_fp_ops": 54998,
+    "hash_lookups": 3962,
+    "mask_sha256_calls": 25,
+    "table_insertions": 165,
+    "table_entries": 165,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21463040
+  },
+  {
+    "p": 48017,
+    "r": 48163,
+    "arm": "blocks",
+    "target_index": 3,
+    "Q": [
+      7898,
+      43668
+    ],
+    "status": "solved",
+    "first_hit_index": 11,
+    "probes": 12,
+    "log": 28487,
+    "u": 7495,
+    "R": [
+      21527,
+      9085
+    ],
+    "first": 34255,
+    "second": 1727,
+    "base_ops": {
+      "M": 126,
+      "S": 103,
+      "A": 498,
+      "I": 63
+    },
+    "table_ops": {
+      "M": 540,
+      "S": 405,
+      "A": 2025,
+      "I": 270
+    },
+    "source_ops": {
+      "M": 508,
+      "S": 419,
+      "A": 2019,
+      "I": 254
+    },
+    "query_ops": {
+      "M": 1672,
+      "S": 850,
+      "A": 5871,
+      "I": 836
+    },
+    "total_fp_ops": 16459,
+    "hash_lookups": 813,
+    "mask_sha256_calls": 12,
+    "table_insertions": 70,
+    "table_entries": 70,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21479424
+  },
+  {
+    "p": 48017,
+    "r": 48163,
+    "arm": "paired",
+    "target_index": 3,
+    "Q": [
+      7898,
+      43668
+    ],
+    "status": "solved",
+    "first_hit_index": 32,
+    "probes": 33,
+    "log": 28487,
+    "u": 9548,
+    "R": [
+      35302,
+      1181
+    ],
+    "first": 13686,
+    "second": 24349,
+    "base_ops": {
+      "M": 342,
+      "S": 302,
+      "A": 1419,
+      "I": 171
+    },
+    "table_ops": {
+      "M": 420,
+      "S": 219,
+      "A": 1287,
+      "I": 210
+    },
+    "source_ops": {
+      "M": 1376,
+      "S": 1141,
+      "A": 5487,
+      "I": 688
+    },
+    "query_ops": {
+      "M": 10838,
+      "S": 5433,
+      "A": 37952,
+      "I": 5419
+    },
+    "total_fp_ops": 72704,
+    "hash_lookups": 5396,
+    "mask_sha256_calls": 33,
+    "table_insertions": 165,
+    "table_entries": 165,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21479424
+  },
+  {
+    "p": 192007,
+    "r": 191141,
+    "arm": "blocks",
+    "target_index": 0,
+    "Q": [
+      104649,
+      163934
+    ],
+    "status": "solved",
+    "first_hit_index": 555,
+    "probes": 556,
+    "log": 143773,
+    "u": 160525,
+    "R": [
+      100119,
+      127553
+    ],
+    "first": 66211,
+    "second": 46946,
+    "base_ops": {
+      "M": 158,
+      "S": 127,
+      "A": 618,
+      "I": 79
+    },
+    "table_ops": {
+      "M": 630,
+      "S": 474,
+      "A": 2367,
+      "I": 315
+    },
+    "source_ops": {
+      "M": 27030,
+      "S": 22237,
+      "A": 107256,
+      "I": 13515
+    },
+    "query_ops": {
+      "M": 111106,
+      "S": 55570,
+      "A": 388897,
+      "I": 55553
+    },
+    "total_fp_ops": 785932,
+    "hash_lookups": 55528,
+    "mask_sha256_calls": 556,
+    "table_insertions": 100,
+    "table_entries": 100,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21495808
+  },
+  {
+    "p": 192007,
+    "r": 191141,
+    "arm": "paired",
+    "target_index": 0,
+    "Q": [
+      104649,
+      163934
+    ],
+    "status": "solved",
+    "first_hit_index": 2,
+    "probes": 3,
+    "log": 143773,
+    "u": 161904,
+    "R": [
+      14217,
+      168649
+    ],
+    "first": 189638,
+    "second": 116039,
+    "base_ops": {
+      "M": 548,
+      "S": 458,
+      "A": 2196,
+      "I": 274
+    },
+    "table_ops": {
+      "M": 884,
+      "S": 454,
+      "A": 2688,
+      "I": 442
+    },
+    "source_ops": {
+      "M": 142,
+      "S": 117,
+      "A": 564,
+      "I": 71
+    },
+    "query_ops": {
+      "M": 2084,
+      "S": 1059,
+      "A": 7320,
+      "I": 1042
+    },
+    "total_fp_ops": 20343,
+    "hash_lookups": 1017,
+    "mask_sha256_calls": 3,
+    "table_insertions": 364,
+    "table_entries": 364,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21561344
+  },
+  {
+    "p": 192007,
+    "r": 191141,
+    "arm": "blocks",
+    "target_index": 1,
+    "Q": [
+      57105,
+      127381
+    ],
+    "status": "solved",
+    "first_hit_index": 255,
+    "probes": 256,
+    "log": 42445,
+    "u": 109245,
+    "R": [
+      153221,
+      96542
+    ],
+    "first": 171414,
+    "second": 171417,
+    "base_ops": {
+      "M": 158,
+      "S": 127,
+      "A": 618,
+      "I": 79
+    },
+    "table_ops": {
+      "M": 630,
+      "S": 474,
+      "A": 2367,
+      "I": 315
+    },
+    "source_ops": {
+      "M": 12476,
+      "S": 10264,
+      "A": 49506,
+      "I": 6238
+    },
+    "query_ops": {
+      "M": 51060,
+      "S": 25546,
+      "A": 178735,
+      "I": 25530
+    },
+    "total_fp_ops": 364123,
+    "hash_lookups": 25507,
+    "mask_sha256_calls": 256,
+    "table_insertions": 100,
+    "table_entries": 100,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21577728
+  },
+  {
+    "p": 192007,
+    "r": 191141,
+    "arm": "paired",
+    "target_index": 1,
+    "Q": [
+      57105,
+      127381
+    ],
+    "status": "solved",
+    "first_hit_index": 12,
+    "probes": 13,
+    "log": 42445,
+    "u": 116043,
+    "R": [
+      11847,
+      141072
+    ],
+    "first": 126541,
+    "second": 31947,
+    "base_ops": {
+      "M": 548,
+      "S": 458,
+      "A": 2196,
+      "I": 274
+    },
+    "table_ops": {
+      "M": 884,
+      "S": 454,
+      "A": 2688,
+      "I": 442
+    },
+    "source_ops": {
+      "M": 650,
+      "S": 533,
+      "A": 2574,
+      "I": 325
+    },
+    "query_ops": {
+      "M": 9092,
+      "S": 4561,
+      "A": 31844,
+      "I": 4546
+    },
+    "total_fp_ops": 62069,
+    "hash_lookups": 4523,
+    "mask_sha256_calls": 13,
+    "table_insertions": 364,
+    "table_entries": 364,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21577728
+  },
+  {
+    "p": 192007,
+    "r": 191141,
+    "arm": "blocks",
+    "target_index": 2,
+    "Q": [
+      33564,
+      165232
+    ],
+    "status": "solved",
+    "first_hit_index": 131,
+    "probes": 132,
+    "log": 133013,
+    "u": 118611,
+    "R": [
+      27614,
+      77698
+    ],
+    "first": 13537,
+    "second": 46946,
+    "base_ops": {
+      "M": 158,
+      "S": 127,
+      "A": 618,
+      "I": 79
+    },
+    "table_ops": {
+      "M": 630,
+      "S": 474,
+      "A": 2367,
+      "I": 315
+    },
+    "source_ops": {
+      "M": 6328,
+      "S": 5228,
+      "A": 25176,
+      "I": 3164
+    },
+    "query_ops": {
+      "M": 26276,
+      "S": 13155,
+      "A": 91993,
+      "I": 13138
+    },
+    "total_fp_ops": 189226,
+    "hash_lookups": 13114,
+    "mask_sha256_calls": 132,
+    "table_insertions": 100,
+    "table_entries": 100,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21577728
+  },
+  {
+    "p": 192007,
+    "r": 191141,
+    "arm": "paired",
+    "target_index": 2,
+    "Q": [
+      33564,
+      165232
+    ],
+    "status": "solved",
+    "first_hit_index": 0,
+    "probes": 1,
+    "log": 133013,
+    "u": 8586,
+    "R": [
+      98969,
+      59561
+    ],
+    "first": 94699,
+    "second": 46900,
+    "base_ops": {
+      "M": 548,
+      "S": 458,
+      "A": 2196,
+      "I": 274
+    },
+    "table_ops": {
+      "M": 884,
+      "S": 454,
+      "A": 2688,
+      "I": 442
+    },
+    "source_ops": {
+      "M": 36,
+      "S": 31,
+      "A": 147,
+      "I": 18
+    },
+    "query_ops": {
+      "M": 206,
+      "S": 120,
+      "A": 748,
+      "I": 103
+    },
+    "total_fp_ops": 9353,
+    "hash_lookups": 79,
+    "mask_sha256_calls": 1,
+    "table_insertions": 364,
+    "table_entries": 364,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21577728
+  },
+  {
+    "p": 192007,
+    "r": 191141,
+    "arm": "blocks",
+    "target_index": 3,
+    "Q": [
+      30372,
+      32732
+    ],
+    "status": "solved",
+    "first_hit_index": 409,
+    "probes": 410,
+    "log": 159003,
+    "u": 145152,
+    "R": [
+      19102,
+      93350
+    ],
+    "first": 171408,
+    "second": 132747,
+    "base_ops": {
+      "M": 158,
+      "S": 127,
+      "A": 618,
+      "I": 79
+    },
+    "table_ops": {
+      "M": 630,
+      "S": 474,
+      "A": 2367,
+      "I": 315
+    },
+    "source_ops": {
+      "M": 19828,
+      "S": 16326,
+      "A": 78720,
+      "I": 9914
+    },
+    "query_ops": {
+      "M": 81854,
+      "S": 40945,
+      "A": 286517,
+      "I": 40927
+    },
+    "total_fp_ops": 579799,
+    "hash_lookups": 40901,
+    "mask_sha256_calls": 410,
+    "table_insertions": 100,
+    "table_entries": 100,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21610496
+  },
+  {
+    "p": 192007,
+    "r": 191141,
+    "arm": "paired",
+    "target_index": 3,
+    "Q": [
+      30372,
+      32732
+    ],
+    "status": "solved",
+    "first_hit_index": 19,
+    "probes": 20,
+    "log": 159003,
+    "u": 149633,
+    "R": [
+      169485,
+      25665
+    ],
+    "first": 57242,
+    "second": 60253,
+    "base_ops": {
+      "M": 548,
+      "S": 458,
+      "A": 2196,
+      "I": 274
+    },
+    "table_ops": {
+      "M": 884,
+      "S": 454,
+      "A": 2688,
+      "I": 442
+    },
+    "source_ops": {
+      "M": 1040,
+      "S": 841,
+      "A": 4083,
+      "I": 520
+    },
+    "query_ops": {
+      "M": 14320,
+      "S": 7177,
+      "A": 50145,
+      "I": 7160
+    },
+    "total_fp_ops": 93230,
+    "hash_lookups": 7134,
+    "mask_sha256_calls": 20,
+    "table_insertions": 364,
+    "table_entries": 364,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21626880
+  },
+  {
+    "p": 768013,
+    "r": 769007,
+    "arm": "blocks",
+    "target_index": 0,
+    "Q": [
+      725598,
+      37053
+    ],
+    "status": "solved",
+    "first_hit_index": 518,
+    "probes": 519,
+    "log": 490852,
+    "u": 230843,
+    "R": [
+      671781,
+      611735
+    ],
+    "first": 579774,
+    "second": 141921,
+    "base_ops": {
+      "M": 174,
+      "S": 137,
+      "A": 672,
+      "I": 87
+    },
+    "table_ops": {
+      "M": 758,
+      "S": 554,
+      "A": 2799,
+      "I": 379
+    },
+    "source_ops": {
+      "M": 28332,
+      "S": 23324,
+      "A": 112470,
+      "I": 14166
+    },
+    "query_ops": {
+      "M": 134790,
+      "S": 67413,
+      "A": 471792,
+      "I": 67395
+    },
+    "total_fp_ops": 925242,
+    "hash_lookups": 67367,
+    "mask_sha256_calls": 519,
+    "table_insertions": 130,
+    "table_entries": 130,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21626880
+  },
+  {
+    "p": 768013,
+    "r": 769007,
+    "arm": "paired",
+    "target_index": 0,
+    "Q": [
+      725598,
+      37053
+    ],
+    "status": "solved",
+    "first_hit_index": 17,
+    "probes": 18,
+    "log": 490852,
+    "u": 765234,
+    "R": [
+      83072,
+      363441
+    ],
+    "first": 14890,
+    "second": 472189,
+    "base_ops": {
+      "M": 762,
+      "S": 636,
+      "A": 3051,
+      "I": 381
+    },
+    "table_ops": {
+      "M": 1600,
+      "S": 815,
+      "A": 4845,
+      "I": 800
+    },
+    "source_ops": {
+      "M": 982,
+      "S": 806,
+      "A": 3891,
+      "I": 491
+    },
+    "query_ops": {
+      "M": 23216,
+      "S": 11626,
+      "A": 81281,
+      "I": 11608
+    },
+    "total_fp_ops": 146791,
+    "hash_lookups": 11579,
+    "mask_sha256_calls": 18,
+    "table_insertions": 680,
+    "table_entries": 680,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21676032
+  },
+  {
+    "p": 768013,
+    "r": 769007,
+    "arm": "blocks",
+    "target_index": 1,
+    "Q": [
+      420960,
+      388404
+    ],
+    "status": "solved",
+    "first_hit_index": 1061,
+    "probes": 1062,
+    "log": 498697,
+    "u": 329713,
+    "R": [
+      635382,
+      373286
+    ],
+    "first": 414200,
+    "second": 414210,
+    "base_ops": {
+      "M": 174,
+      "S": 137,
+      "A": 672,
+      "I": 87
+    },
+    "table_ops": {
+      "M": 758,
+      "S": 554,
+      "A": 2799,
+      "I": 379
+    },
+    "source_ops": {
+      "M": 57986,
+      "S": 47774,
+      "A": 230301,
+      "I": 28993
+    },
+    "query_ops": {
+      "M": 275914,
+      "S": 137976,
+      "A": 965730,
+      "I": 137957
+    },
+    "total_fp_ops": 1888191,
+    "hash_lookups": 137931,
+    "mask_sha256_calls": 1062,
+    "table_insertions": 130,
+    "table_entries": 130,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21676032
+  },
+  {
+    "p": 768013,
+    "r": 769007,
+    "arm": "paired",
+    "target_index": 1,
+    "Q": [
+      420960,
+      388404
+    ],
+    "status": "solved",
+    "first_hit_index": 0,
+    "probes": 1,
+    "log": 498697,
+    "u": 297147,
+    "R": [
+      428739,
+      637516
+    ],
+    "first": 274786,
+    "second": 521058,
+    "base_ops": {
+      "M": 762,
+      "S": 636,
+      "A": 3051,
+      "I": 381
+    },
+    "table_ops": {
+      "M": 1600,
+      "S": 815,
+      "A": 4845,
+      "I": 800
+    },
+    "source_ops": {
+      "M": 54,
+      "S": 45,
+      "A": 216,
+      "I": 27
+    },
+    "query_ops": {
+      "M": 60,
+      "S": 48,
+      "A": 238,
+      "I": 30
+    },
+    "total_fp_ops": 13608,
+    "hash_lookups": 4,
+    "mask_sha256_calls": 1,
+    "table_insertions": 680,
+    "table_entries": 680,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21757952
+  },
+  {
+    "p": 768013,
+    "r": 769007,
+    "arm": "blocks",
+    "target_index": 2,
+    "Q": [
+      553959,
+      41319
+    ],
+    "status": "solved",
+    "first_hit_index": 145,
+    "probes": 146,
+    "log": 179992,
+    "u": 707294,
+    "R": [
+      23719,
+      749638
+    ],
+    "first": 745359,
+    "second": 141927,
+    "base_ops": {
+      "M": 174,
+      "S": 137,
+      "A": 672,
+      "I": 87
+    },
+    "table_ops": {
+      "M": 758,
+      "S": 554,
+      "A": 2799,
+      "I": 379
+    },
+    "source_ops": {
+      "M": 8150,
+      "S": 6700,
+      "A": 32325,
+      "I": 4075
+    },
+    "query_ops": {
+      "M": 37906,
+      "S": 18970,
+      "A": 132696,
+      "I": 18953
+    },
+    "total_fp_ops": 265335,
+    "hash_lookups": 18927,
+    "mask_sha256_calls": 146,
+    "table_insertions": 130,
+    "table_entries": 130,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21757952
+  },
+  {
+    "p": 768013,
+    "r": 769007,
+    "arm": "paired",
+    "target_index": 2,
+    "Q": [
+      553959,
+      41319
+    ],
+    "status": "solved",
+    "first_hit_index": 1,
+    "probes": 2,
+    "log": 179992,
+    "u": 25370,
+    "R": [
+      766413,
+      383128
+    ],
+    "first": 640568,
+    "second": 333801,
+    "base_ops": {
+      "M": 762,
+      "S": 636,
+      "A": 3051,
+      "I": 381
+    },
+    "table_ops": {
+      "M": 1600,
+      "S": 815,
+      "A": 4845,
+      "I": 800
+    },
+    "source_ops": {
+      "M": 92,
+      "S": 78,
+      "A": 372,
+      "I": 46
+    },
+    "query_ops": {
+      "M": 1672,
+      "S": 853,
+      "A": 5877,
+      "I": 836
+    },
+    "total_fp_ops": 22716,
+    "hash_lookups": 810,
+    "mask_sha256_calls": 2,
+    "table_insertions": 680,
+    "table_entries": 680,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21757952
+  },
+  {
+    "p": 768013,
+    "r": 769007,
+    "arm": "blocks",
+    "target_index": 3,
+    "Q": [
+      296277,
+      67355
+    ],
+    "status": "solved",
+    "first_hit_index": 552,
+    "probes": 553,
+    "log": 23910,
+    "u": 648582,
+    "R": [
+      169398,
+      103265
+    ],
+    "first": 414200,
+    "second": 258292,
+    "base_ops": {
+      "M": 174,
+      "S": 137,
+      "A": 672,
+      "I": 87
+    },
+    "table_ops": {
+      "M": 758,
+      "S": 554,
+      "A": 2799,
+      "I": 379
+    },
+    "source_ops": {
+      "M": 30126,
+      "S": 24802,
+      "A": 119595,
+      "I": 15063
+    },
+    "query_ops": {
+      "M": 143566,
+      "S": 71797,
+      "A": 502501,
+      "I": 71783
+    },
+    "total_fp_ops": 984793,
+    "hash_lookups": 71761,
+    "mask_sha256_calls": 553,
+    "table_insertions": 130,
+    "table_entries": 130,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21757952
+  },
+  {
+    "p": 768013,
+    "r": 769007,
+    "arm": "paired",
+    "target_index": 3,
+    "Q": [
+      296277,
+      67355
+    ],
+    "status": "solved",
+    "first_hit_index": 1,
+    "probes": 2,
+    "log": 23910,
+    "u": 190790,
+    "R": [
+      523675,
+      668603
+    ],
+    "first": 28163,
+    "second": 186537,
+    "base_ops": {
+      "M": 762,
+      "S": 636,
+      "A": 3051,
+      "I": 381
+    },
+    "table_ops": {
+      "M": 1600,
+      "S": 815,
+      "A": 4845,
+      "I": 800
+    },
+    "source_ops": {
+      "M": 114,
+      "S": 91,
+      "A": 444,
+      "I": 57
+    },
+    "query_ops": {
+      "M": 1890,
+      "S": 959,
+      "A": 6635,
+      "I": 945
+    },
+    "total_fp_ops": 24025,
+    "hash_lookups": 923,
+    "mask_sha256_calls": 2,
+    "table_insertions": 680,
+    "table_entries": 680,
+    "root_recovery_ops": 0,
+    "linear_algebra_ops": 0,
+    "descent_ops": 0,
+    "peak_rss_bytes": 21823488
+  }
+]

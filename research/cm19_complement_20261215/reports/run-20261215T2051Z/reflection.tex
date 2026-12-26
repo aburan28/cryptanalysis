@@ -1,0 +1,30 @@
+\input{reflection-common}
+\begin{document}
+\heading{PRIMITIVE CHAINS / BP--BR}{260 shortest maps have 130 kernels}
+Consider the fixed mixed trace targets in degree eleven, conditional on the \evidence{README.md}{mixed pairing identities}. Count geometric matrices of minimum cubic depth with one final multiplier-eleven step. Distinct words may give the same matrix.
+\subhead{How to count a matrix once}
+Modulo three a primitive product has rank one. Its kernel selects one of four canonical first steps. After that, three of the four choices keep the product nonzero. The \evidence{bp/tests.stdout}{image-line search} found primitive witnesses at every previous minimum. The \evidence{bq/tests.stdout}{matrix enumeration} also recovers scalar multiples by adding two cubic steps per factor of three.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ up to sign & Depth & Primitive & One factor & Two factors & Total\\
+\midrule
+2 & 6 & 2 & 0 & 0 & 2\\
+5 & 7 & 4 & 2 & 0 & 6\\
+4 & 8 & 8 & 0 & 0 & 8\\
+1 & 9 & 16 & 2 & 0 & 18\\
+3 & 10 & 86 & 8 & 2 & 96\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row counts one sign. For the trace pair at depth nine, the \evidence{bo2/tests.stdout}{earlier witness} has a common factor of three. Sixteen other matrices are primitive at that same depth.
+\subhead{Why the signs pair up}
+The mixed reflection $J$ preserves the form and squares to identity. On rational outputs it acts as
+\[
+(X,X+kT)\quad\xrightarrow{\quad J\quad}\quad (X,X-kT).
+\]
+Postcomposition with this reflection preserves the kernel. Of the four mixed isometries, only the identity fixes all rational pairs. Since the outputs cover that square, no further coincidences are possible within one sign.
+\subhead{Independent check}
+The \evidence{br/tests.stdout}{relative matrix test} compared all 19,158 pairs of equal depth. Exactly 130 quotients were integral. Each was the predicted reflection. Different depths already have different geometric degrees.
+\finishreport
+\end{document}

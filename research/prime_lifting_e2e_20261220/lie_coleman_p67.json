@@ -1,0 +1,11 @@
+{
+  "schema": "prime-lie-coleman-gauge-input/v1",
+  "modulus": 67,
+  "a": 3,
+  "b": 5,
+  "generator": [1, 3],
+  "subgroup_order": 53,
+  "precision": 6,
+  "series_terms": 8,
+  "formal_control_scalar": 5
+}

@@ -1,0 +1,3 @@
+# Frozen ordinary coordinates before search
+
+The Rust SHA-256 generator produced the two [coordinate-only targets](panel.json), SHA-256 `719fa241d464332ca76062bb1832cfbf532c91dd394e32de72fd33b4d15a276a`, before any ordinary solver call. The first accepted counters were 0 for `blind-0` and 3 for `blind-1`; the Rust query program recomputes both targets from the committed seed manifest and rejects a changed panel. Query order remains `blind-0` branches 0 through 3, then `blind-1` branches 0 through 3, each once under 35 seconds/4 GiB and 100 conflicts. The generator receipt is retained. [pcc:unverified]

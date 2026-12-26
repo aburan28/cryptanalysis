@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.8px; font-weight: 700; }
+  .subtitle { font-size: 9.5px; fill: #475569; }
+  .ptitle { font-size: 11.8px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 8.9px; fill: #475569; }
+  .lbl { font-size: 9.5px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.5px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 72C: Distributed E(F_p) Communication Bandwidth, RAM &amp; M*T — vOW vs BSGS vs m=2 IC SpMV</text>
+<text x="24" y="44" class="subtitle">PRIME-DISTRIBUTED-COMMUNICATION-BANDWIDTH-VOW-SPMV-20261225 | 400/400 verified cold solves (12..20b, P in {1,4,16,64}) | 256b P=2^20 Extrapolation vs F_p* L_p[1/2] | 72 Lean 4 Theorems (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="328" class="card"/>
+<rect x="570" y="56" width="530" height="328" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="77" class="ptitle">A. Panel 1: Exact P-Node vOW Latency Scaling &amp; (P-1)/P Calibration</text>
+<line x1="80" y1="332.0" x2="526" y2="332.0" class="grid"/>
+<text x="73" y="335.0" text-anchor="end" class="tick">2^8</text>
+<line x1="80" y1="279.6" x2="526" y2="279.6" class="grid"/>
+<text x="73" y="282.6" text-anchor="end" class="tick">2^10</text>
+<line x1="80" y1="227.1" x2="526" y2="227.1" class="grid"/>
+<text x="73" y="230.1" text-anchor="end" class="tick">2^12</text>
+<line x1="80" y1="174.7" x2="526" y2="174.7" class="grid"/>
+<text x="73" y="177.7" text-anchor="end" class="tick">2^14</text>
+<line x1="80" y1="122.2" x2="526" y2="122.2" class="grid"/>
+<text x="73" y="125.2" text-anchor="end" class="tick">2^16</text>
+<line x1="100.3" y1="96" x2="100.3" y2="332" class="grid"/>
+<text x="100.3" y="346" text-anchor="middle" class="tick">P=1</text>
+<line x1="235.4" y1="96" x2="235.4" y2="332" class="grid"/>
+<text x="235.4" y="346" text-anchor="middle" class="tick">P=4</text>
+<line x1="370.6" y1="96" x2="370.6" y2="332" class="grid"/>
+<text x="370.6" y="346" text-anchor="middle" class="tick">P=16</text>
+<line x1="505.7" y1="96" x2="505.7" y2="332" class="grid"/>
+<text x="505.7" y="346" text-anchor="middle" class="tick">P=64</text>
+<line x1="80" y1="96" x2="80" y2="332" class="axis"/>
+<line x1="80" y1="332" x2="526" y2="332" class="axis"/>
+<circle cx="100.3" cy="120.3" r="4.0" fill="#059669"/>
+<circle cx="235.4" cy="194.6" r="4.0" fill="#059669"/>
+<circle cx="370.6" cy="247.2" r="4.0" fill="#059669"/>
+<circle cx="505.7" cy="294.7" r="4.0" fill="#059669"/>
+<path d="M100.3,120.3 L235.4,194.6 L370.6,247.2 L505.7,294.7" fill="none" stroke="#059669" stroke-width="2.2"/>
+<circle cx="100.3" cy="153.4" r="4.0" fill="#0284c7"/>
+<circle cx="235.4" cy="224.4" r="4.0" fill="#0284c7"/>
+<circle cx="370.6" cy="263.3" r="4.0" fill="#0284c7"/>
+<circle cx="505.7" cy="313.2" r="4.0" fill="#0284c7"/>
+<path d="M100.3,153.4 L235.4,224.4 L370.6,263.3 L505.7,313.2" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+<path d="M100.3,142.3 L505.7,299.6" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,3"/>
+<rect x="245" y="104" width="256" height="84" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<line x1="253" y1="119" x2="271" y2="119" stroke="#059669" stroke-width="2.2"/>
+<text x="277" y="122" class="note">20b dist_vow_dp (OLS slope -1.073)</text>
+<line x1="253" y1="135" x2="271" y2="135" stroke="#0284c7" stroke-width="2.2"/>
+<text x="277" y="138" class="note">18..20b pooled slope: -1.020 (ideal -1.00)</text>
+<line x1="253" y1="151" x2="271" y2="151" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,2"/>
+<text x="277" y="154" class="note">Ideal linear speedup T(P) ~ T(1)/P</text>
+<text x="253" y="170" class="note" style="font-weight:600">Remote (P-1)/P max err: BSGS 0.0057 | SpMV 0.0056</text>
+<text x="253" y="182" class="note">192/192 verified [k]G==Q | 100% work conservation</text>
+<text x="303.0" y="372" text-anchor="middle" class="lbl">Distributed Nodes P (log2 scale); y = Critical-Path Latency T_par (ops30)</text>
+<text x="584" y="77" class="ptitle">B. Panel 2: Cross-Node Network Bytes B_net (12..20b, P = 16)</text>
+<line x1="630" y1="324.8" x2="1076" y2="324.8" class="grid"/>
+<text x="623" y="327.8" text-anchor="end" class="tick">2^8 B</text>
+<line x1="630" y1="267.6" x2="1076" y2="267.6" class="grid"/>
+<text x="623" y="270.6" text-anchor="end" class="tick">2^12 B</text>
+<line x1="630" y1="210.4" x2="1076" y2="210.4" class="grid"/>
+<text x="623" y="213.4" text-anchor="end" class="tick">2^16 B</text>
+<line x1="630" y1="153.2" x2="1076" y2="153.2" class="grid"/>
+<text x="623" y="156.2" text-anchor="end" class="tick">2^20 B</text>
+<line x1="630" y1="96.0" x2="1076" y2="96.0" class="grid"/>
+<text x="623" y="99.0" text-anchor="end" class="tick">2^24 B</text>
+<line x1="650.3" y1="96" x2="650.3" y2="332" class="grid"/>
+<text x="650.3" y="346" text-anchor="middle" class="tick">12b</text>
+<line x1="751.6" y1="96" x2="751.6" y2="332" class="grid"/>
+<text x="751.6" y="346" text-anchor="middle" class="tick">14b</text>
+<line x1="853.0" y1="96" x2="853.0" y2="332" class="grid"/>
+<text x="853.0" y="346" text-anchor="middle" class="tick">16b</text>
+<line x1="954.4" y1="96" x2="954.4" y2="332" class="grid"/>
+<text x="954.4" y="346" text-anchor="middle" class="tick">18b</text>
+<line x1="1055.7" y1="96" x2="1055.7" y2="332" class="grid"/>
+<text x="1055.7" y="346" text-anchor="middle" class="tick">20b</text>
+<line x1="630" y1="96" x2="630" y2="332" class="axis"/>
+<line x1="630" y1="332" x2="1076" y2="332" class="axis"/>
+<path d="M640.1,175.6 L964.5,118.7" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="645.8" cy="173.3" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="606.1" cy="182.4" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="700.3" cy="163.7" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="675.5" cy="170.6" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="742.5" cy="155.4" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="747.0" cy="159.1" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="793.1" cy="147.9" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="783.7" cy="150.1" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="833.2" cy="142.5" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="834.2" cy="142.4" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="887.3" cy="133.0" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="859.8" cy="137.8" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="937.9" cy="122.1" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<circle cx="920.8" cy="126.0" r="3.1" fill="#dc2626" fill-opacity="0.88"/>
+<path d="M640.1,273.7 L1065.9,218.4" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="645.8" cy="268.3" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="606.1" cy="277.7" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="700.3" cy="262.3" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="675.5" cy="268.3" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="742.5" cy="262.7" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="747.0" cy="255.3" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="793.1" cy="262.6" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="783.7" cy="258.2" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="833.2" cy="241.2" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="834.2" cy="247.4" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="887.3" cy="246.5" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="859.8" cy="257.1" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="937.9" cy="235.5" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="920.8" cy="241.9" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="972.8" cy="222.2" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="1001.8" cy="227.9" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="1033.8" cy="222.6" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<circle cx="1040.1" cy="215.1" r="3.1" fill="#d97706" fill-opacity="0.88"/>
+<path d="M640.1,318.4 L1065.9,307.3" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="645.8" cy="311.6" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="606.1" cy="324.2" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="700.3" cy="314.3" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="675.5" cy="314.3" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="742.5" cy="318.9" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="747.0" cy="323.3" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="793.1" cy="308.1" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="783.7" cy="313.5" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="833.2" cy="322.0" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="834.2" cy="310.9" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="887.3" cy="308.8" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="859.8" cy="312.7" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="937.9" cy="311.4" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="920.8" cy="314.9" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="972.8" cy="310.9" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="1001.8" cy="305.1" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="1033.8" cy="307.5" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<circle cx="1040.1" cy="308.1" r="3.1" fill="#059669" fill-opacity="0.88"/>
+<rect x="640" y="102" width="265" height="60" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<circle cx="652" cy="114" r="3.5" fill="#dc2626"/>
+<text x="662" y="117" class="note">dist_ic_m2_spmv (OLS slope 0.622)</text>
+<circle cx="652" cy="131" r="3.5" fill="#d97706"/>
+<text x="662" y="134" class="note">dist_bsgs (OLS slope 0.460)</text>
+<circle cx="652" cy="148" r="3.5" fill="#059669"/>
+<text x="662" y="151" class="note">dist_vow_dp (OLS slope 0.093)</text>
+<text x="853.0" y="372" text-anchor="middle" class="lbl">Group Order log2(N); y = Cross-Node Network Traffic B_net (24 B/msg)</text>
+<text x="34" y="425" class="ptitle">C. Panel 2: Simultaneous 4-Axis Dominance Ratios vs dist_vow_dp (P = 16)</text>
+<line x1="168.0" y1="446" x2="168.0" y2="694" class="grid"/>
+<text x="168.0" y="708" text-anchor="middle" class="tick">1x</text>
+<line x1="239.1" y1="446" x2="239.1" y2="694" class="grid"/>
+<text x="239.1" y="708" text-anchor="middle" class="tick">10^1x</text>
+<line x1="310.2" y1="446" x2="310.2" y2="694" class="grid"/>
+<text x="310.2" y="708" text-anchor="middle" class="tick">10^2x</text>
+<line x1="381.3" y1="446" x2="381.3" y2="694" class="grid"/>
+<text x="381.3" y="708" text-anchor="middle" class="tick">10^3x</text>
+<line x1="452.4" y1="446" x2="452.4" y2="694" class="grid"/>
+<text x="452.4" y="708" text-anchor="middle" class="tick">10^4x</text>
+<line x1="168" y1="446" x2="168" y2="694" class="axis"/>
+<line x1="168" y1="694" x2="488" y2="694" class="axis"/>
+<text x="160" y="464.5" text-anchor="end" class="note">IC/vOW (18b) M*T</text>
+<rect x="168" y="451.5" width="286.4" height="20.0" fill="#b91c1c" fill-opacity="0.88" rx="3"/>
+<text x="460.4" y="464.5" class="note" style="font-weight:700">10,666x</text>
+<text x="160" y="495.5" text-anchor="end" class="note">IC/vOW (18b) B_net</text>
+<rect x="168" y="482.5" width="283.0" height="20.0" fill="#dc2626" fill-opacity="0.88" rx="3"/>
+<text x="457.0" y="495.5" class="note" style="font-weight:700">9,551x</text>
+<text x="160" y="526.5" text-anchor="end" class="note">IC/vOW (18b) Work</text>
+<rect x="168" y="513.5" width="156.5" height="20.0" fill="#ef4444" fill-opacity="0.88" rx="3"/>
+<text x="330.5" y="526.5" class="note" style="font-weight:700">159x</text>
+<text x="160" y="557.5" text-anchor="end" class="note">IC/vOW (18b) RAM</text>
+<rect x="168" y="544.5" width="134.0" height="20.0" fill="#f87171" fill-opacity="0.88" rx="3"/>
+<text x="308.0" y="557.5" class="note" style="font-weight:700">76.6x</text>
+<text x="160" y="588.5" text-anchor="end" class="note">BSGS/vOW (20b) B_net</text>
+<rect x="168" y="575.5" width="133.6" height="20.0" fill="#b45309" fill-opacity="0.88" rx="3"/>
+<text x="307.6" y="588.5" class="note" style="font-weight:700">75.6x</text>
+<text x="160" y="619.5" text-anchor="end" class="note">BSGS/vOW (20b) RAM</text>
+<rect x="168" y="606.5" width="111.8" height="20.0" fill="#d97706" fill-opacity="0.88" rx="3"/>
+<text x="285.8" y="619.5" class="note" style="font-weight:700">37.4x</text>
+<text x="160" y="650.5" text-anchor="end" class="note">BSGS/vOW (20b) M*T</text>
+<rect x="168" y="637.5" width="108.4" height="20.0" fill="#f59e0b" fill-opacity="0.88" rx="3"/>
+<text x="282.4" y="650.5" class="note" style="font-weight:700">33.4x</text>
+<text x="160" y="681.5" text-anchor="end" class="note">BSGS/vOW (20b) Work</text>
+<rect x="168" y="668.5" width="3.2" height="20.0" fill="#64748b" fill-opacity="0.88" rx="3"/>
+<text x="177.2" y="681.5" class="note" style="font-weight:700">1.1x</text>
+<text x="328.0" y="728" text-anchor="middle" class="lbl">Overhead Ratio Relative to dist_vow_dp (log10 scale; higher = worse than vOW)</text>
+<text x="584" y="425" class="ptitle">D. Panel 3: 64..256b (P = 2^20 Nodes) B_net &amp; F_p* L_p[1/2] Contrast</text>
+<line x1="630" y1="683.2" x2="1076" y2="683.2" class="grid"/>
+<text x="623" y="686.2" text-anchor="end" class="tick">2^20 B</text>
+<line x1="630" y1="629.0" x2="1076" y2="629.0" class="grid"/>
+<text x="623" y="632.0" text-anchor="end" class="tick">2^60 B</text>
+<line x1="630" y1="574.8" x2="1076" y2="574.8" class="grid"/>
+<text x="623" y="577.8" text-anchor="end" class="tick">2^100 B</text>
+<line x1="630" y1="520.6" x2="1076" y2="520.6" class="grid"/>
+<text x="623" y="523.6" text-anchor="end" class="tick">2^140 B</text>
+<line x1="630" y1="466.3" x2="1076" y2="466.3" class="grid"/>
+<text x="623" y="469.3" text-anchor="end" class="tick">2^180 B</text>
+<line x1="643.0" y1="446" x2="643.0" y2="690" class="grid"/>
+<text x="643.0" y="704" text-anchor="middle" class="tick">64b</text>
+<line x1="712.3" y1="446" x2="712.3" y2="690" class="grid"/>
+<text x="712.3" y="704" text-anchor="middle" class="tick">96b</text>
+<line x1="781.6" y1="446" x2="781.6" y2="690" class="grid"/>
+<text x="781.6" y="704" text-anchor="middle" class="tick">128b</text>
+<line x1="850.8" y1="446" x2="850.8" y2="690" class="grid"/>
+<text x="850.8" y="704" text-anchor="middle" class="tick">160b</text>
+<line x1="920.1" y1="446" x2="920.1" y2="690" class="grid"/>
+<text x="920.1" y="704" text-anchor="middle" class="tick">192b</text>
+<line x1="989.4" y1="446" x2="989.4" y2="690" class="grid"/>
+<text x="989.4" y="704" text-anchor="middle" class="tick">224b</text>
+<line x1="1058.7" y1="446" x2="1058.7" y2="690" class="grid"/>
+<text x="1058.7" y="704" text-anchor="middle" class="tick">256b</text>
+<line x1="630" y1="446" x2="630" y2="690" class="axis"/>
+<line x1="630" y1="690" x2="1076" y2="690" class="axis"/>
+<path d="M643.0,638.3 L712.3,609.4 L781.6,580.5 L850.8,551.6 L920.1,522.7 L989.4,493.7 L1058.7,464.8" fill="none" stroke="#991b1b" stroke-width="2.1"/>
+<circle cx="643.0" cy="638.3" r="2.8" fill="#991b1b"/>
+<circle cx="712.3" cy="609.4" r="2.8" fill="#991b1b"/>
+<circle cx="781.6" cy="580.5" r="2.8" fill="#991b1b"/>
+<circle cx="850.8" cy="551.6" r="2.8" fill="#991b1b"/>
+<circle cx="920.1" cy="522.7" r="2.8" fill="#991b1b"/>
+<circle cx="989.4" cy="493.7" r="2.8" fill="#991b1b"/>
+<circle cx="1058.7" cy="464.8" r="2.8" fill="#991b1b"/>
+<path d="M643.0,651.9 L712.3,623.0 L781.6,594.0 L850.8,565.1 L920.1,536.2 L989.4,507.3 L1058.7,478.4" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="5,3"/>
+<circle cx="643.0" cy="651.9" r="2.8" fill="#dc2626"/>
+<circle cx="712.3" cy="623.0" r="2.8" fill="#dc2626"/>
+<circle cx="781.6" cy="594.0" r="2.8" fill="#dc2626"/>
+<circle cx="850.8" cy="565.1" r="2.8" fill="#dc2626"/>
+<circle cx="920.1" cy="536.2" r="2.8" fill="#dc2626"/>
+<circle cx="989.4" cy="507.3" r="2.8" fill="#dc2626"/>
+<circle cx="1058.7" cy="478.4" r="2.8" fill="#dc2626"/>
+<path d="M643.0,659.4 L712.3,637.7 L781.6,616.0 L850.8,594.3 L920.1,572.6 L989.4,550.9 L1058.7,529.3" fill="none" stroke="#d97706" stroke-width="2.1"/>
+<circle cx="643.0" cy="659.4" r="2.8" fill="#d97706"/>
+<circle cx="712.3" cy="637.7" r="2.8" fill="#d97706"/>
+<circle cx="781.6" cy="616.0" r="2.8" fill="#d97706"/>
+<circle cx="850.8" cy="594.3" r="2.8" fill="#d97706"/>
+<circle cx="920.1" cy="572.6" r="2.8" fill="#d97706"/>
+<circle cx="989.4" cy="550.9" r="2.8" fill="#d97706"/>
+<circle cx="1058.7" cy="529.3" r="2.8" fill="#d97706"/>
+<path d="M643.0,666.9 L712.3,656.5 L781.6,647.6 L850.8,639.6 L920.1,632.2 L989.4,625.4 L1058.7,618.9" fill="none" stroke="#7c3aed" stroke-width="2.1"/>
+<circle cx="643.0" cy="666.9" r="2.8" fill="#7c3aed"/>
+<circle cx="712.3" cy="656.5" r="2.8" fill="#7c3aed"/>
+<circle cx="781.6" cy="647.6" r="2.8" fill="#7c3aed"/>
+<circle cx="850.8" cy="639.6" r="2.8" fill="#7c3aed"/>
+<circle cx="920.1" cy="632.2" r="2.8" fill="#7c3aed"/>
+<circle cx="989.4" cy="625.4" r="2.8" fill="#7c3aed"/>
+<circle cx="1058.7" cy="618.9" r="2.8" fill="#7c3aed"/>
+<path d="M643.0,676.7 L712.3,676.7 L781.6,676.7 L850.8,676.7 L920.1,676.7 L989.4,676.7 L1058.7,676.7" fill="none" stroke="#059669" stroke-width="2.1"/>
+<circle cx="643.0" cy="676.7" r="2.8" fill="#059669"/>
+<circle cx="712.3" cy="676.7" r="2.8" fill="#059669"/>
+<circle cx="781.6" cy="676.7" r="2.8" fill="#059669"/>
+<circle cx="850.8" cy="676.7" r="2.8" fill="#059669"/>
+<circle cx="920.1" cy="676.7" r="2.8" fill="#059669"/>
+<circle cx="989.4" cy="676.7" r="2.8" fill="#059669"/>
+<circle cx="1058.7" cy="676.7" r="2.8" fill="#059669"/>
+<rect x="638" y="450" width="246" height="90" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<line x1="645" y1="461" x2="663" y2="461" stroke="#991b1b" stroke-width="2.1"/>
+<text x="668" y="464" class="note">E(F_p) IC SpMV rand (2^181 B)</text>
+<line x1="645" y1="476" x2="663" y2="476" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="5,3"/>
+<text x="668" y="479" class="note">E(F_p) IC SpMV 2D-mesh (2^171 B)</text>
+<line x1="645" y1="491" x2="663" y2="491" stroke="#d97706" stroke-width="2.1"/>
+<text x="668" y="494" class="note">E(F_p) Sharded BSGS (2^134 B)</text>
+<line x1="645" y1="506" x2="663" y2="506" stroke="#7c3aed" stroke-width="2.1"/>
+<text x="668" y="509" class="note">F_p* L_p[1/2] SpMV (2^67 B &lt;&lt; sqrt(p))</text>
+<line x1="645" y1="521" x2="663" y2="521" stroke="#059669" stroke-width="2.1"/>
+<text x="668" y="524" class="note">E(F_p) dist_vow_dp opt (2^25 B)</text>
+<text x="645" y="535" class="note" style="font-weight:700">256b 2D-mesh/vOW gap: 2^146.3x (d=30: 2^68.7x)</text>
+<text x="853.0" y="728" text-anchor="middle" class="lbl">Security Parameter log2(N); y = Cross-Node Network Bytes B_net at P = 2^20</text>
+</svg>

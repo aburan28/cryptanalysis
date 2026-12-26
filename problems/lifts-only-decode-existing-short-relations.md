@@ -8,9 +8,11 @@
   hypothesis in `research/xedni_scaling_20261118/README.md`; Theorem X remark
   (b) in crypto `research/prime_leads_chase_20261113/L4-lifting/PROOF.md`;
   supplied-lift relation-row interface in
-  `research/xedni_lift_relations_20261209/` (PR #2559)
+  `research/xedni_lift_relations_20261209/` (PR #2559); coordinate-only E2E
+  control and held-out relation screens in
+  `research/prime_lifting_e2e_20261220/` (PR #3108)
 - **Next action owner:** unassigned
-- **Last updated:** 2026-12-09
+- **Last updated:** 2026-12-20
 
 ## Problem
 
@@ -40,6 +42,21 @@ rather than for one-shot solves? [pcc:unverified]
     distinct curve pooled, and 1.5e-3 to 4.4e-3 per prime. The first text
     gave 1.5e-3 per lift, which treated repeated draws as independent.
   - Positive controls: 20/20 per prime. Replay: identical.
+- **Observed (2026-12-20):** `research/prime_lifting_e2e_20261220/` adds a
+  coordinate-only all-target control and two exact relation-rank panels.
+  - The E2E control recovers and independently replays all 52 nonzero targets
+    on E/F67, with 55 certified relations and 52 non-collinear relations;
+    its work/rho ratio is 795.4537786774625, so this is machinery evidence only.
+  - Nine N=8 cells over p=67,127,251 and nine fresh N=12 cells over
+    p=509,1021,4093 pass every degree-N membership positive control and produce
+    zero below-N rank differences against matched random-curve controls. Each
+    pair of reports is byte-identical; raw files are NAS-backed. This is a
+    bounded coordinate-relation null, not a proof about all lifts.
+  - Merged PR #1846 already tested one Cayley–Bacharach rank-8 pencil successor:
+    all 960 constructions had their forced hyperplane relation, and strict
+    non-tautological hits did not scale. Repeating that construction is not the
+    remaining rank >= 3 experiment.
+  `[pcc:unverified]`
 - **Derived or proved:** Theorem X′ (`l2_lift_harvest/THEOREM_X_PRIME.md`).
   [pcc:unverified]
   - **Hypotheses:** H1 and C = (γ_S ρ₀)^{S/2} < q.
@@ -57,7 +74,10 @@ rather than for one-shot solves? [pcc:unverified]
   - This is a conjecture; no lower bound on the height ratio is proved.
 - **Missing capability:** a decoder for red restricted to small-height
   points (PROOF Remark F2), or lifts of rank ≥ 3 whose rank deficiency is
-  not linear-algebraic mod p.
+  not linear-algebraic mod p. For target recovery, the relation must also be
+  non-tautological in the independently selected source points and carry an
+  invertible target coefficient; a geometrically derived ninth point whose
+  source sum is already known does not meet this condition.
 - **What this evidence does not establish:**
   - nothing about rank ≥ 3 lifts (counting no longer excludes them);
   - nothing about number-field lifts of growing degree;
@@ -108,3 +128,12 @@ rho would remain to be measured.
   target, but it is not a fixed-factor-base rank ≥ 3 harvest and provides no
   new yield evidence. The next discriminating step above remains open.
   [pcc:unverified]
+- **2026-12-20:** PR #3108 adds the all-target coordinate E2E gate and two
+  bounded relation-structure nulls described above. The existing problem stays
+  open: working certificates on one small subgroup do not supply a scalable
+  independent relation source. Before another rank >= 3 harvest, a proposed
+  family must specify its non-tautological source relation and target
+  coefficient, then use `research/prime_lifting_e2e_20261220/E2E-PROTOCOL.md`
+  for coordinate-only replay and full-cost admission. The registered
+  XEDNI-FF-DEG2 proposal remains unrun because its required derived exponent
+  below 1/2 is unavailable. Unresolved. [pcc:unverified]

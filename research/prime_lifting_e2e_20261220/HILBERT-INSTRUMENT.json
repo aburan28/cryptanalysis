@@ -1,0 +1,28 @@
+{
+  "schema": "prime-relation-hilbert-instrument/v1",
+  "source": {
+    "repository": "isogeny-labs/cryptanalysis",
+    "commit": "75447c288cbe343c1fee14b1242b0d1edd0f9240"
+  },
+  "toolchain": {
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "binary": {
+    "path": "suite/target/release/ca-icx",
+    "sha256": "958012a6c85bf9ce752cfe7e2167097d380e56454a6019e00b289670056e59e6"
+  },
+  "inputs": {
+    "protocol_sha256": "d871f419f9bb8359bf4134b9c4a6b0de9eb3302c31105c83ff3ee1b26563d12a",
+    "input_sha256": "e85b4c90c27f06c62f1941102469eaf4f68242ce578f5d2df0b64af7592b6b3e",
+    "instances": 3,
+    "constructions": 3,
+    "base_size": 8,
+    "repeat_invocations": 2
+  },
+  "qualification": {
+    "library_tests": "2/2 pass",
+    "cli_positive_control": "pass",
+    "small_replay": "byte-identical",
+    "pre_run": true
+  }
+}

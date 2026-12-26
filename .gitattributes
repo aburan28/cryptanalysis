@@ -1,10 +1,10 @@
 # Keep hashed source snapshots and raw logs byte-identical to their receipts.
-research/prime_m6_displacement_20261222/**/*.pdf binary
-research/prime_m6_displacement_20261222/*.pdf binary
-research/prime_m6_displacement_20261222/**/*.png binary
-research/prime_m6_displacement_20261222/*.png binary
-research/prime_m6_displacement_20261222/**/*.svg -whitespace
-research/prime_m6_displacement_20261222/*.svg -whitespace
+research/prime_m6_rr_function_sampling_20261222/**/*.pdf binary
+research/prime_m6_rr_function_sampling_20261222/*.pdf binary
+research/prime_m6_rr_function_sampling_20261222/**/*.png binary
+research/prime_m6_rr_function_sampling_20261222/*.png binary
+research/prime_m6_rr_function_sampling_20261222/**/*.svg -whitespace
+research/prime_m6_rr_function_sampling_20261222/*.svg -whitespace
 experiments/factor-base-yield/run-002/sources/toy_group.py whitespace=-blank-at-eof
 experiments/shifted-base-geometry/autolab-followup-20260924/s3-root-tests.stdout.txt whitespace=-blank-at-eof
 ecc2k130/runner/research/kernelagent-20261014/*.log whitespace=-blank-at-eol
@@ -19,7 +19,7 @@ docs/hashed-ecdl.pdf binary
 research/prime_m6_multiplier_closure_20261222/REPORT.pdf binary
 research/xedni_lift_relations_20261209/*.pdf binary
 research/xedni_rank_controlled_relations_20261210/*.pdf binary
-research/prime_m6_local_swap_20261222/*.pdf binary
+research/prime_m6_progression_blocks_20261222/*.pdf binary
 
 # Immutable Git protocol byte captures pinned by PCC-20261113-0aa36b.
 # Their original space/tab records and server trailing spaces are data.
@@ -179,3 +179,6 @@ benchmarks/progress/progress.svg -whitespace
 research/prime_m6_triple_sum_materialization_20261222/*.pdf binary
 research/prime_m6_triple_sum_materialization_20261222/*.png binary
 research/prime_m6_triple_sum_materialization_20261222/*.svg -whitespace
+
+# Preserve byte-exact ECC2K-130 experiment stdout, including terminal blank lines.
+suite/docs/ic/runs/ecc2k130-*/*.stdout -whitespace

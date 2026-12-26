@@ -1,0 +1,39 @@
+{
+  "study_id": "PRIME-SHOR-QFT-DECOHERENCE-SIGNPROBLEM-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T04:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257101,
+  "streams": {
+    "panel1_curve_gen": 202612257111,
+    "panel1_target_k": 202612257112,
+    "panel1_coset_c": 202612257113,
+    "panel1_shor_shots": 202612257114,
+    "panel2_mc_coset": 202612257121,
+    "panel2_mc_single_bin": 202612257122,
+    "panel2_mc_birthday": 202612257123,
+    "panel3_curve_gen": 202612257131,
+    "panel3_rho_targets": 202612257132,
+    "panel3_rho_walks": 202612257133
+  },
+  "panel1_target_primes": [
+    13, 17, 23, 31, 41, 53, 67, 83, 101, 127, 157, 199
+  ],
+  "panel2_params": {
+    "gamma_grid": [0.0, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0],
+    "pz_grid": [0.0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5],
+    "coset_mc_sample_counts": [16, 64, 256],
+    "coset_mc_trials": 64,
+    "single_bin_mc_trials": 64,
+    "birthday_mc_trials": 64
+  },
+  "panel3_curve_bits": [
+    8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20
+  ],
+  "panel3_params": {
+    "rho_walk_width": 16,
+    "panel1_rho_targets_per_curve": 16,
+    "ladder_rho_targets_per_curve": 8,
+    "grover_live_statevector_max_bits": 18
+  }
+}

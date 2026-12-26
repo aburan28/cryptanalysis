@@ -1,0 +1,3 @@
+# Frozen target stream manifest
+
+Before target generation or an ordinary solver call, the two deterministic target streams are specified in [`SEEDS.json`](SEEDS.json), SHA-256 `9ed83e42fa60bac47d7cf4ca79719294c6ab469e3c6be8b261536dca98498f65`. The 192-bit master seed is the UTF-8 study tag; each distinct target tag extends it with `/0` or `/1`, then SHA-256 scans a decimal counter as described in the prospective protocol. The constructed control and SAT solver use no PRNG. The generator must persist the first accepted counter and target coordinates, and all four branches share those same coordinates. This adds a replayable seed manifest without altering the frozen target selection. [pcc:unverified]

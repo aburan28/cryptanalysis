@@ -1,0 +1,51 @@
+{
+  "schema": "hardware-execution-manifest/v1",
+  "study_id": "SEMAEV-CP-EVALUATOR-20261222",
+  "scope": "Frozen operation counts only; wall-time and peak-RSS comparisons are not admitted on this contended host.",
+  "host": {
+    "hostname": "wrx90",
+    "kernel_os": "Linux wrx90 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec 2 13:12:37 UTC 2026 x86_64 GNU/Linux",
+    "virtualization": "AMD-V exposed; container/VM status not established",
+    "cpu_vendor": "AuthenticAMD",
+    "cpu_model_reported": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpu_generation_independently_known": "unknown",
+    "architecture": "x86_64",
+    "cpus_online": 64,
+    "threads_per_core": 2,
+    "cores_per_socket": 32,
+    "sockets": 1,
+    "cache": {
+      "l1d": "1.5 MiB (32 instances)",
+      "l1i": "1 MiB (32 instances)",
+      "l2": "32 MiB (32 instances)",
+      "l3": "128 MiB (4 instances)"
+    },
+    "numa_nodes": [0],
+    "numa_node0_cpus": "0-63",
+    "memory_total_kib": 143191248,
+    "memory_technology": "unknown",
+    "memory_speed": "unknown",
+    "memory_channels": "unknown"
+  },
+  "execution": {
+    "allowed_cpus": "0-3,32-35 (current process affinity)",
+    "allowed_numa_mems": "0",
+    "selected_affinity": "inherit 0-3,32-35; no exclusivity claimed",
+    "memory_policy": "default; first-touch policy not separately measured",
+    "worker_threads": 1,
+    "rayon_threads": 1,
+    "cpu_quota": "unknown; /sys/fs/cgroup/cpu.max absent",
+    "memory_quota": "unknown; /sys/fs/cgroup/memory.max absent",
+    "cgroup": "0::/user.slice/user-1000.slice/session-150.scope",
+    "cpu_scaling_observed": "61% at manifest collection; frequency boost enabled",
+    "isolation": "unisolated operation-count diagnostics on a contended host",
+    "co_runners": "Other CPU/GPU-intensive research, compiler, Lean, and inference processes were observed. No wall-time tier or placement claim is made.",
+    "gpu": "none used"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "python": "Python 3.14.4"
+  },
+  "checkpoint": "refs/heads/checkpoints/cryptanalysis/research__semaev-cp-evaluator-20261222 snapshots/20261223T012815Z-e46668713c7b/"
+}

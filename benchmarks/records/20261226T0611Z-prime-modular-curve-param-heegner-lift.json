@@ -1,0 +1,189 @@
+{
+  "branch": "research/prime-modular-curve-param-heegner-lift-20261225",
+  "closed_utc": "2026-12-26T06:13:46+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_modular_curve_param_heegner_lift_20261225/native/target/release/prime_modular_heegner_lift",
+        "--seeds",
+        "research/prime_field_modular_curve_param_heegner_lift_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-modular-curve-param-heegner-lift/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T06:11:29+00:00",
+      "wall_s": 0.67
+    }
+  ],
+  "commit": "2e44c170688183220c00a91c4289cf8067f2b169",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T06:11:28+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-modular-curve-param-heegner-lift"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0611Z-prime-modular-curve-param-heegner-lift",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p1_planted_lift_gops_slope",
+      "note": "Panel 1 planted small-conductor (37a1/43a1/53a1) O(1) char-0 lift gops OLS slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        -0.3185,
+        0.0744
+      ],
+      "unit": "ratio",
+      "value": -0.1221
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "p1_planted_18b_speedup",
+      "note": "Panel 1 18b planted O(1) lift median gops speedup vs <-1>-rho W=16",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 51.12
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 60,
+      "name": "p4_naive_disc_slope",
+      "note": "Panel 4 cold prime-order naive lift log2|Delta| vs log2(p) OLS slope",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        2.4966,
+        3.1407
+      ],
+      "unit": "ratio",
+      "value": 2.8187
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 60,
+      "name": "p4_min_iso_rad_slope",
+      "note": "Panel 4 exhaustive global-min isomorphic lift log2(rad(Delta)) vs log2(p) OLS slope (~6/5)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.8703,
+        1.4995
+      ],
+      "unit": "ratio",
+      "value": 1.1849
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 60,
+      "name": "p4_qexp_m_min_slope",
+      "note": "Panel 4 modular q-expansion truncation M=sqrt(rad_min) OLS slope (>0.50 before Omega(p) search)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4361,
+        0.7515
+      ],
+      "unit": "ratio",
+      "value": 0.5938
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "p4_rho_ops30_slope",
+      "note": "Panel 4 matched <-1>-Pollard rho W=16 ops30 OLS slope (12b..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5005,
+        0.611
+      ],
+      "unit": "ratio",
+      "value": 0.5557
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "p4_cold_mod_ops30_slope",
+      "note": "Panel 4 cold modular lift search ops30 OLS slope (237.15x slower than rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.902,
+        0.9511
+      ],
+      "unit": "ratio",
+      "value": 0.9265
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "p4_x0_ic_ops30_slope",
+      "note": "Panel 4 X_0(ell) correspondence IC ops30 OLS slope (487.93x slower than rho at 18b, 0 rank gain)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.6563,
+        0.9982
+      ],
+      "unit": "ratio",
+      "value": 0.8273
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "p4_x0_rank_gain",
+      "note": "Panel 4 exact linear rank gain across 64 cold F_p-rational 3- and 5-isogenies",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "ecdlp:prime_modular_curve_heegner_lift",
+  "raw": [
+    {
+      "bytes": 10366,
+      "path": "benchmarks/20261225-prime-modular-curve-param-heegner-lift/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/19/1977cb62c2909474a65e14ac88ad2fc3a9de922e03874651f6491660fa3a1f74",
+      "sha256": "1977cb62c2909474a65e14ac88ad2fc3a9de922e03874651f6491660fa3a1f74",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_modular_curve_param_heegner_lift_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_modular_curve_param_heegner_lift_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-modular-curve-param-heegner-lift",
+  "status": "measured",
+  "summary": "Wave 74D CLOSED_OBSTRUCTED: P1 424/424 Cremona traces, 750/750 eta, 3/3 Heegner (<=1.05e-15), 12/12 planted O(1) (51.12x); P2 36/36 X0(ell) Velu; P3 24/24 Serre PH (4.58x comp); P4 0/180 cold eig-1, min_rad slope 1.1849, 64/64 X0(ell) rank_gain=0, 192/192 cold E2E (cold_mod 237.15x, x0_ic 487.93x vs rho); 112 Lean 4 thms (0 sorry)",
+  "validation": null
+}

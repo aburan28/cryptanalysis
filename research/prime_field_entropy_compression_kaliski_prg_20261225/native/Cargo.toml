@@ -1,0 +1,12 @@
+[package]
+name = "prime_entropy_kaliski"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 67C zero-dep prime-field E(F_p) universal compression, F_2 Berlekamp-Massey linear complexity, online PPM/LZ78 prediction, and Dual-EC Kaliski PRG audit"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

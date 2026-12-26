@@ -78,3 +78,25 @@ tuning, missing noise receipts, and incomplete pairs remain exploratory.
 They can establish correctness, capacity and phase costs. Preserve their
 raw rows, status and caps. Never infer a missing phase cost or a failed
 speedup as zero.
+
+## Measured-binary builds (PGO)
+
+The ECC2K-130 chain's exploratory A/B measures `instructions:u` on
+binaries built with profile-guided optimization: `tools/pgo-build.sh
+<output>` produces the PGO `ca-icx` from the current tree (instrumented
+build, then the chain's benchmark runs as the profile, then the PGO
+build — ≈15 min the first time, ≈3 min after).  The recipe exists
+because `exp build` does not pass `RUSTFLAGS`/`CARGO_TARGET_DIR`
+through, and the system `llvm-profdata` may expect an older raw-profile
+format than the toolchain's LLVM; the script uses the toolchain's
+`llvm-tools` component.
+
+The profile is toolchain-specific (rustc 1.100 / LLVM 23 raw format
+11): regenerate after any toolchain update.  A PGO binary must pass the
+chain's gate before use — outputs, ALL native counters, recovered logs
+identical and `s` bit-identical to the plain build — because PGO changes
+the binary, never the computation.  It was checked bit-identical at both
+benchmark degrees across two independent profile collections
+(2026-12-23: degree 23 −3.4% (−1.42M), degree 13 −5.7…−6.6%).  Chain
+A/Bs build **both** arms with the recipe (or both without it), so a PGO
+win is never counted as an increment's delta.

@@ -1,0 +1,8 @@
+[package]
+name = "prime_cycle_vow"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_cycle_vow"
+path = "src/main.rs"

@@ -1,0 +1,56 @@
+{
+  "study_id": "PRIME-ECLCG-DUALEC-BARRIER-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:10:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255502,
+  "streams": {
+    "panel1a_curve_gen": 202612255511,
+    "panel1a_secret_p0": 202612255512,
+    "panel1a_rr_samples": 202612255513,
+    "panel1b_curve_gen": 202612255521,
+    "panel1b_targets_q": 202612255522,
+    "panel1b_fp_null": 202612255523,
+    "panel1b_mi_perm_null": 202612255524,
+    "panel2_curve_gen": 202612255531,
+    "panel2_backdoor_e": 202612255532,
+    "panel2_initial_state": 202612255533,
+    "panel2_stream_null": 202612255534,
+    "panel2_rho_targets": 202612255541,
+    "panel2_rho_walks": 202612255542
+  },
+  "panel1a_bit_schedule": [
+    20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25,
+    26, 26, 27, 27, 28, 28, 29, 29, 30, 30, 31, 32
+  ],
+  "panel1a_params": {
+    "truncation_lsbs": [2, 4, 6],
+    "trajectory_len": 4,
+    "lll_delta": 0.99
+  },
+  "panel1b_bit_schedule": [
+    14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16,
+    17, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 20,
+    20, 20, 21, 21, 21, 22, 22, 22
+  ],
+  "panel1b_params": {
+    "window_dims": [4, 8, 12],
+    "targets_per_curve": 64,
+    "null_replicates_per_cell": 8,
+    "mi_perm_replicates": 200,
+    "lll_delta": 0.99
+  },
+  "panel2_bit_schedule": [
+    14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17,
+    18, 18, 18, 19, 19, 19, 20, 20, 20, 21, 21, 22
+  ],
+  "panel2_params": {
+    "trapdoor_trunc_bits": [0, 2, 4, 6],
+    "stream_blocks": 64,
+    "stream_trunc_bits": 2,
+    "stream_null_replicates": 32,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "exhaustion_max_bits": 14
+  }
+}

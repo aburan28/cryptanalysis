@@ -1,0 +1,225 @@
+schema: crypto.experiment/v1
+id: EXP-PSFS-001
+version: 1
+title: Prime-field E(F_p) sparse-Fourier / Prony / compressed-sensing shift-detection and exact M = Theta(sqrt(N)) overlap phase-transition barrier
+status: draft
+owner: antigravity-wave60c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - sparse-fft
+  - prony-hankel-svd
+  - bluestein-dft
+  - shift-collision-barrier
+  - compressed-sensing
+  - lean4
+links:
+  protocol: research/prime_field_sparse_fft_shift_collision_20261225/PROTOCOL.md
+  results: research/prime_field_sparse_fft_shift_collision_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether sub-Nyquist sparse-Fourier, Prony/Hankel SVD, or aliased cross-correlation
+    signal-processing methods can exploit the exact cyclic shift c_i = x(Q+[i]P) = a_{(i+k) mod N}
+    or dilation b_i = x([i]Q) = a_{(k*i) mod N} to recover k from M << sqrt(N) samples of
+    prime-order E(F_p), or whether spectral flatness and the M^2/N overlap barrier enforce
+    an exact M = Theta(sqrt(N)) phase transition [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do our positive controls recover exact cyclic shifts k mod N from sub-Nyquist samples:
+        (1A) 96/96 s-sparse Fourier signals (N prime 10..16b, s in {1,2,4,8}, M=4s << sqrt(N))
+        via Hankel SVD + Prony root extraction, and (1B) 48/48 anomalous E(F_p) (#E=p, 12..22b)
+        via Smart p-adic lift rank-2 linear recurrence using M=2 samples [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order E(F_p) curves (9..14b) using exact full N-point Bluestein chirp-Z
+        DFT and r in {16,32,64} Hankel SVD, does a_i = (x([i]P)-p/2)/p match the negation-symmetric
+        white-noise null (Wiener flatness ~ e^{-gamma-ln 2} = 0.2807, PAPR ~ 2 ln N, vanishing
+        top-sqrt(N) energy fraction, autocorrelation |Z| < 2.0, and 100% full Hankel rank)
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 16 prime-order E(F_p) curves (12..18b) and alpha in {0.25,0.35,0.45,0.50,0.55},
+        does aliased M-bin cross-correlation achieve 0% sub-rho recovery (alpha < 0.50) while
+        strided BSGS overlap exhibits a sharp phase transition to ~100% verified [k_rec]P == Q
+        at alpha >= 0.50, and do >= 4,096 empirical overlap trials match the exact birthday
+        1-exp(-M^2/N) and strided min(1, M^2/N) laws [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the flat-spectrum energy concentration ceiling, exact shift-overlap M_1*M_2/N
+        pigeonhole bound, multiplicative dilation-overlap bound, negation-symmetry factor-2
+        bound, and positive-control soundness be proved constructively in zero-dep core
+        Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A achieves 96/96 (100.0%) exact shift recovery k_rec == k with exact numerical
+        Hankel rank r == s (sigma_{s+1}/sigma_1 < 1e-10) using M = 4s << sqrt(N), and Control 1B
+        achieves 48/48 (100.0%) verified [k_rec]P == Q on anomalous #E(F_p)=p curves from M=2
+        Smart-lifted samples with 100% rank-2 second-difference annihilation [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Across all 24 prime-order E(F_p) curves (9..14b), Bluestein DFT passes Parseval and
+        even-symmetry reality (< 1e-9), mean Wiener spectral flatness lies within [0.25, 0.31]
+        matching the chi_1^2 negation-symmetric white-noise null (~0.2807, pooled |Z| < 2.0)
+        and cleanly distinct from non-even random permutation null (~0.5615), PAPR matches
+        neg_sym_null (~O(ln N) vs N/s on Control 1A), and top-sqrt(N) energy fraction decays
+        with negative log-log OLS slope in [-0.55, -0.30] [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q2]
+      text: >-
+        Across all 24 prime-order curves, exact cyclic autocorrelation peak matches neg_sym_null
+        (pooled |Z| < 2.0) and r x r Hankel SVD for r in {16, 32, 64} exhibits 100.0% full
+        effective rank (72/72 matrices with rank == r) with sigma_min/sigma_max matching random
+        Hankel bulk [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        On 16 prime-order curves (12..18b), aliased M-bin cross-correlation yields 0/384 (0.0%)
+        exact recovery at alpha in {0.25, 0.35, 0.45} with peak Z matching null, whereas strided
+        overlap jumps from sub-rho vanishing recovery to 100.0% (128/128) verified [k_rec]P == Q
+        at alpha = 0.55 (and >= 98% at alpha = 0.50) [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Across 7,168 empirical overlap trials (1,024 per ratio M/sqrt(N) in {0.10, 0.25, 0.50,
+        0.75, 1.00, 1.50, 2.00}), random-subset shift and dilation overlap rates match
+        1 - exp(-M^2/N) within max absolute error < 0.04, strided BSGS matches min(1, M^2/N)
+        within < 0.04, and every zero-overlap trial yields 0 sub-rho shift recovery [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/SparseFftShiftCollision.lean compiles cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 55 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-sparse-fft-shift-collision-20261225
+paths:
+  root: research/prime_field_sparse_fft_shift_collision_20261225
+  out: research/prime_field_sparse_fft_shift_collision_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Bluestein DFT, Hankel SVD, and shift-collision crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_sparse_fft_shift_collision_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_sparse_fft_shift_collision_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_sparse_fft_shift_collision_20261225/native/target/release/prime_sparse_fft_shift
+      - --seeds
+      - research/prime_field_sparse_fft_shift_collision_20261225/SEEDS.json
+      - --out
+      - research/prime_field_sparse_fft_shift_collision_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_sparse_fft_shift_collision_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A recovers 96/96 exact s-sparse shifts with exact Hankel rank r == s and
+        Control 1B recovers 48/48 verified [k_rec]P == Q anomalous lifts from M = 2 samples
+        [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: Prony/Hankel SVD and linear recurrence achieve exact
+        sub-Nyquist shift recovery when spectral sparsity or low algebraic rank is present
+        [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 24 prime-order curves pass Bluestein DFT Parseval/reality checks, Wiener flatness
+        matches negation-symmetric chi_1^2 white noise (~0.2807, |Z| < 2.0), top-sqrt(N)
+        energy fraction decays with negative slope, autocorrelation peak matches null (|Z| < 2.0),
+        and 72/72 Hankel matrices have 100% full effective rank [pcc:unverified].
+      verdict: >-
+        Spectral flatness and Hankel full-rank obstruction confirmed: prime-order E(F_p)
+        coordinate sequences carry no sparse Fourier or low-rank Hankel structure beyond the
+        trivial negation involution x(-P) = x(P) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Aliased M-bin cross-correlation recovers 0/384 sub-rho instances (alpha in {0.25,0.35,0.45}),
+        strided BSGS jumps to 128/128 (100.0%) at alpha = 0.55, and 7,168 overlap trials match
+        exact birthday 1-exp(-M^2/N) and strided min(1, M^2/N) laws within < 0.04 [pcc:unverified].
+      verdict: >-
+        Exact M = Theta(sqrt(N)) overlap phase-transition barrier confirmed: sub-rho sample
+        sets extract zero shift or dilation information below the birthday/BSGS threshold
+        [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly in < 15 s with >= 55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Flat-spectrum energy ceiling, shift/dilation M_1*M_2/N pigeonhole bounds, and
+        positive-control soundness certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Control 1A or Control 1B instance fails exact shift recovery or [k_rec]P == Q check.
+    - Any Bluestein DFT fails naive DFT parity (< 1e-10) or Parseval energy identity (< 1e-10).
+    - Any Panel 3 strided recovery fails exact [k_rec]P == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_sparse_fft_shift_collision_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_sparse_fft_shift_collision_20261225/REPORT.md
+    - research/prime_field_sparse_fft_shift_collision_20261225/REPORT.svg
+    - research/prime_field_sparse_fft_shift_collision_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-sparse-fft-shift-collision
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

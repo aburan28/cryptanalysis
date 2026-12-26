@@ -133,7 +133,7 @@ impl<'i> ChainSatOracle<'i> {
         for (leaf, slot) in witnesses.iter_mut().enumerate().take(self.m as usize) {
             let x = self.word(model, leaf);
             self.count("chain_leaf_table_lookups", 1);
-            let &index = fb.x_index.get(&x)?.first()?;
+            let index = fb.x_index.get(x)?.first()?;
             *slot = Some((fb.points[index], vec![index]));
         }
         let nodes = self.nodes.clone();

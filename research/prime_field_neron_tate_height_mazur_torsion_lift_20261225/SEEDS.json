@@ -1,0 +1,51 @@
+{
+  "study_id": "PRIME-NERON-TATE-HEIGHT-MAZUR-TORSION-LIFT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T04:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257201,
+  "streams": {
+    "panel2_curve_gen": 202612257211,
+    "panel2_xedni_tuples": 202612257212,
+    "panel3_curve_gen": 202612257221,
+    "panel3_xedni_tuples": 202612257222,
+    "panel3_rho_curve_gen": 202612257231,
+    "panel3_rho_targets": 202612257232,
+    "panel3_rho_walks": 202612257233
+  },
+  "panel1_params": {
+    "torsion_orders": [3, 4, 5, 6, 7, 8],
+    "cremona_labels": ["37a1", "43a1", "53a1", "61a1", "389a1"],
+    "cremona_k_max": 12,
+    "tate_doublings_q": 3,
+    "tate_doublings_p": 4
+  },
+  "panel2_curve_bits": [
+    12, 12, 14, 14, 15, 15, 16, 16,
+    18, 18, 20, 20, 22, 22, 24, 24
+  ],
+  "panel2_params": {
+    "naive_k_max": 8,
+    "xedni_k_max": 6,
+    "xedni_r_points": 4,
+    "extrapolation_k_pow2": 16
+  },
+  "panel3_xedni_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    16, 16, 17, 17, 18, 18, 20, 20
+  ],
+  "panel3_rho_curve_bits": [
+    12, 12, 14, 14, 15, 15, 16, 16,
+    18, 18, 19, 19, 20, 20, 22, 22
+  ],
+  "panel3_params": {
+    "pos_ctrl_tuples_per_curve": 4,
+    "xedni_tuples_per_curve": 3,
+    "xedni_r_points": 4,
+    "coeff_bound": 3,
+    "aux_prime_count": 6,
+    "aux_prime_min": 101,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

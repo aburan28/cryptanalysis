@@ -1,0 +1,13 @@
+{
+  "exit": 0,
+  "timeout": false,
+  "stdout": "{\n  \"baseline\": {\n    \"added_clauses\": 23406,\n    \"clauses\": 806711,\n    \"lowered_xors\": 5391,\n    \"setup_s\": 6.957672552,\n    \"vars\": 283032,\n    \"xors\": 15127\n  },\n  \"branches\": [\n    {\n      \"added_clauses\": 12226,\n      \"clauses\": 407426,\n      \"index\": 0,\n      \"lowered_xors\": 2986,\n      \"setup_s\": 0.764512497,\n      \"target_x_hex\": \"46a8f3e668c318ac12b5c73a9bfd5f9dc\",\n      \"target_y_hex\": \"6acfc3ba7ed2aba5eb1cd4594e972e292\",\n      \"vars\": 143272,\n      \"xors\": 7142\n    },\n    {\n      \"added_clauses\": 12226,\n      \"clauses\": 407426,\n      \"index\": 1,\n      \"lowered_xors\": 2986,\n      \"setup_s\": 0.962892741,\n      \"target_x_hex\": \"6979aedc8704de772eec4faa2d7401771\",\n      \"target_y_hex\": \"3e98db3864a73ae9b8af5bb730064cdcc\",\n      \"vars\": 143272,\n      \"xors\": 7142\n    },\n    {\n      \"added_clauses\": 12226,\n      \"clauses\": 407426,\n      \"index\": 2,\n      \"lowered_xors\": 2986,\n      \"setup_s\": 0.753942476,\n      \"target_x_hex\": \"2c96d3ad45b4faa2e815a4ef47061b7b2\",\n      \"target_y_hex\": \"25ee0b3372a8e14e4e3a20f701c0ebeb6\",\n      \"vars\": 143272,\n      \"xors\": 7142\n    },\n    {\n      \"added_clauses\": 12226,\n      \"clauses\": 407426,\n      \"index\": 3,\n      \"lowered_xors\": 2986,\n      \"setup_s\": 0.818481424,\n      \"target_x_hex\": \"712601e18d8d0d45c44833d7d7a4a53ec\",\n      \"target_y_hex\": \"39d117d3ea8b2fdddeafdf67871999f01\",\n      \"vars\": 143272,\n      \"xors\": 7142\n    }\n  ],\n  \"panel_sha256\": \"1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a\",\n  \"schema\": \"ecc2k130.pullback_census/v1\",\n  \"target_id\": \"blind-0\",\n  \"total_s\": 10.50467356\n}\n",
+  "stderr": "",
+  "wall_s": 10.60302976299863,
+  "user_s": 7.094185,
+  "system_s": 3.47682,
+  "maxrss_kib": 1040056,
+  "cap_s": 120,
+  "as_limit_bytes": 4294967296,
+  "binary_sha256": "a33e49dc0293da1fc1a26caec73b0bf07015db864d531f8fcf5d9030cd3acc7c"
+}

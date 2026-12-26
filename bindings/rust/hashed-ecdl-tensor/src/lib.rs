@@ -18,6 +18,7 @@ pub mod batch;
 pub mod binary;
 mod collector_metrics;
 pub mod contraction;
+pub mod coordinate;
 pub mod curve;
 pub mod encoding;
 mod factor_base_lsh;

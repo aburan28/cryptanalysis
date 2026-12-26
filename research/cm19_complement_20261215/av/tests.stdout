@@ -1,0 +1,18 @@
+
+running 1 test
+test eleven::cm19_single_row ... {"accepted":1331,"code":0,"length":0,"lift":[1,0],"lost":[11],"obstructions":110,"row":0}
+{"accepted":1331,"code":4,"length":4,"lift":[-17,5],"lost":[10],"obstructions":110,"row":1}
+{"accepted":1331,"code":4,"length":5,"lift":[-17,32],"lost":[5],"obstructions":110,"row":2}
+{"accepted":1331,"code":12,"length":4,"lift":[-71,-4],"lost":[7],"obstructions":110,"row":3}
+{"accepted":1331,"code":0,"length":4,"lift":[1,-40],"lost":[8],"obstructions":110,"row":4}
+{"accepted":1331,"code":8,"length":4,"lift":[-62,-13],"lost":[2],"obstructions":110,"row":5}
+{"accepted":1331,"code":2,"length":2,"lift":[-2,-1],"lost":[9],"obstructions":110,"row":6}
+{"accepted":1331,"code":0,"length":2,"lift":[1,-4],"lost":[3],"obstructions":110,"row":7}
+{"accepted":1331,"code":4,"length":3,"lift":[-17,-4],"lost":[4],"obstructions":110,"row":8}
+{"accepted":1331,"code":0,"length":3,"lift":[1,-13],"lost":[6],"obstructions":110,"row":9}
+{"accepted":1331,"code":0,"length":1,"lift":[1,-1],"lost":[1],"obstructions":110,"row":10}
+{"accepted":1331,"code":6,"length":3,"lift":[-11,-1],"lost":[0],"obstructions":110,"row":11}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 40 filtered out; finished in 0.27s
+

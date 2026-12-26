@@ -1,0 +1,197 @@
+schema: crypto.experiment/v1
+id: EXP-PAGS-001
+version: 1
+title: Prime-field E(F_p) additive combinatorics — exact Gowers U^2/U^3 norms, elliptic doubling |B+_E B|, energy E_E(B) & sum-product barrier
+status: draft
+owner: antigravity-wave61b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - additive-combinatorics
+  - gowers-norms
+  - u3-uniformity
+  - sum-product
+  - elliptic-doubling
+  - lean4
+links:
+  protocol: research/prime_field_additive_combinatorics_gowers_sumprod_20261225/PROTOCOL.md
+  results: research/prime_field_additive_combinatorics_gowers_sumprod_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether prime-order elliptic-curve factor bases B subset E(F_p) defined by
+    low-doubling F_p sets (x-intervals, arithmetic progressions, multiplicative subgroups)
+    exhibit any Freiman low-doubling, excess elliptic additive energy E_E(B), or
+    higher-order Gowers U^3 quadratic-phase / step-2 nilsequence bias invisible to U^2 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do positive controls 1A (Freiman interval in Z/NZ), 1B (U^2-blind / U^3-detected
+        quadratic-phase set on 16 primes 8..11b), and 1C (F_p^* smooth factor base on
+        15 primes 12..16b) validate exact instrument sensitivity and dynamic range [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 24 prime-order E(F_p) curves (8..11b), do exact Bluestein-DFT Gowers U^2 and
+        exact full-sum Gowers U^3 norms across S_int, S_ap, S_mul, and continuous x([k]P)
+        match the negation-symmetric random permutation null with max |pooled Z| < 2.0 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 24 prime-order E(F_p) curves (12..16b), do low-doubling F_p sets S_int, S_ap,
+        and S_mul decouple completely under the elliptic group law, hitting maximal birthday
+        doubling |B +_E B| / E_birthday = 1.000 +/- 0.01 and null E_E(B) (|pooled Z| < 2.0) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can exact finite Cauchy-Schwarz / BSG energy-doubling, Gowers U^3 quadratic-phase
+        3rd discrete-derivative annihilation, and Sidon / m=2 relation-density Omega(sqrt(N))
+        bounds be proved constructively in zero-dep core Lean 4 v4.34.1 (>= 55 theorems, 0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A reproduces exact |A+A|/|A| ~ 2.00, E_+(A)/|A|^3 ~ 2/3, and min Z_{U^2},
+        Z_{U^3} > 100 across 8 primes 8..11b [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Control 1B quadratic-phase set S_quad is U^2-blind (|pooled Z_{U^2}| < 2.0, ratio ~ 1.00)
+        yet explodes in exact U^3 (U^3^8 / null >= 3.5x..25x, min Z_{U^3} > 50) across 16 primes
+        8..11b [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q1]
+      text: >-
+        Control 1C B={1..L} in F_p^* has additive doubling ~ 2.00, multiplicative table
+        compression < 0.70, and P_L smoothness yield >= 18% (>= 15x random m=2 density)
+        across 15 primes 12..16b [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        All 4 E(F_p) signals (S_int, S_ap, S_mul, continuous x([k]P)) across 24 prime-order
+        curves (8..11b) match the negation-symmetric permutation null on both U^2 and U^3
+        with max |pooled Z| < 2.0 [pcc:unverified].
+      confidence: 0.96
+    - id: P5
+      about: [Q3]
+      text: >-
+        Across 24 prime-order E(F_p) curves (12..16b), S_int, S_ap, and S_mul keep tiny F_p
+        doubling (2.00 / 2.00 / 1.00) yet explode to |B+_E B|/E_birthday in [0.99, 1.01] and
+        |pooled Z(E_E(B))| < 2.0 [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/GowersSumProdObstruction.lean compiles under leanprover/lean4:v4.34.1 in < 15 s
+        with >= 55 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-additive-combinatorics-gowers-sumprod-20261225
+paths:
+  root: research/prime_field_additive_combinatorics_gowers_sumprod_20261225
+  out: research/prime_field_additive_combinatorics_gowers_sumprod_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Gowers U2/U3 and elliptic sum-product crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_additive_combinatorics_gowers_sumprod_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_additive_combinatorics_gowers_sumprod_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_additive_combinatorics_gowers_sumprod_20261225/native/target/release/prime_gowers_sumprod
+      - --seeds
+      - research/prime_field_additive_combinatorics_gowers_sumprod_20261225/SEEDS.json
+      - --out
+      - research/prime_field_additive_combinatorics_gowers_sumprod_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_additive_combinatorics_gowers_sumprod_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A exact doubling/energy & Z>100, Control 1B U^2-blind (|pooled Z_{U^2}|<2.0)
+        and U^3-detected (min Z_{U^3}>50, 11b U^3^8/null>=25x), and Control 1C additive
+        doubling ~2.00 with smoothness yield >=18% (>=15x random m=2) [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact Bluestein-DFT U^2/U^3 and sum-product instruments
+        separate Freiman, quadratic-phase nilsequence, and F_p^* smoothness structure cleanly [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        All 8 Panel 2 (signal, norm) pairs satisfy |pooled Z|<2.0 across 24 curves (8..11b)
+        and all 3 Panel 3 bases satisfy |B+_E B|/E_birthday in [0.99, 1.01] and
+        |pooled Z(E_E(B))|<2.0 across 24 curves (12..16b) [pcc:unverified].
+      verdict: >-
+        Negative prime-order E(F_p) additive-combinatorics obstruction confirmed: neither
+        linear U^2, quadratic-phase U^3, nor Freiman/BSG elliptic doubling compression arises
+        from low-doubling F_p coordinate bases [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        lean/GowersSumProdObstruction.lean builds cleanly in < 15 s with >= 55 theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        BSG energy-doubling, Gowers U^3 quadratic-phase annihilation, and Sidon/m=2
+        Omega(sqrt(N)) barrier certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Bluestein DFT vs naive DFT or halved-h U^3 vs full-h / 8-point cube discrepancy > 1e-10.
+    - Any Control 1A/1B/1C failure or curve order/group-law bijection failure.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_additive_combinatorics_gowers_sumprod_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_additive_combinatorics_gowers_sumprod_20261225/REPORT.md
+    - research/prime_field_additive_combinatorics_gowers_sumprod_20261225/REPORT.svg
+    - research/prime_field_additive_combinatorics_gowers_sumprod_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-additive-combinatorics-gowers-sumprod
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

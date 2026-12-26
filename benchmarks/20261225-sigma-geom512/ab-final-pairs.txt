@@ -1,0 +1,7 @@
+pair=1 bin=ec2k-gpu its=2447929916 clk_before=[1950 MHz, 85, 300.08 W] clk_after=[1957 MHz, 86, 299.96 W]
+pair=1 bin=ec2k-gpu-geom512 its=2546393140 clk_before=[1957 MHz, 86, 299.97 W] clk_after=[1852 MHz, 86, 299.71 W]
+pair=2 bin=ec2k-gpu its=2454027522 clk_before=[1837 MHz, 86, 299.80 W] clk_after=[1950 MHz, 86, 299.99 W]
+pair=2 bin=ec2k-gpu-geom512 its=2559534657 clk_before=[1950 MHz, 86, 299.99 W] clk_after=[1920 MHz, 86, 299.93 W]
+pair=3 bin=ec2k-gpu its=2472254833 clk_before=[1920 MHz, 86, 299.96 W] clk_after=[1972 MHz, 86, 300.11 W]
+pair=3 bin=ec2k-gpu-geom512 its=2551540796 clk_before=[1950 MHz, 86, 300.16 W] clk_after=[1920 MHz, 86, 299.92 W]
+DONE

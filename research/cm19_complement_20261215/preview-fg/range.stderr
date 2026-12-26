@@ -1,0 +1,30 @@
+error: the loop variable `i` is only used to index `h`
+    --> suite/tests/cm19/kernels.rs:7303:14
+     |
+7303 |     for i in 0..20 {
+     |              ^^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_range_loop
+     = note: `-D clippy::needless-range-loop` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::needless_range_loop)]`
+help: consider using an iterator
+     |
+7303 -     for i in 0..20 {
+7303 +     for <item> in &h {
+     |
+
+error: the loop variable `j` is only used to index `h`
+    --> suite/tests/cm19/kernels.rs:7304:18
+     |
+7304 |         for j in 0..20 {
+     |                  ^^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_range_loop
+help: consider using an iterator
+     |
+7304 -         for j in 0..20 {
+7304 +         for <item> in &h {
+     |
+
+error: aborting due to 2 previous errors
+

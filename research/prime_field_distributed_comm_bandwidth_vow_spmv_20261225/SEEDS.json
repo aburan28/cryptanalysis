@@ -1,0 +1,41 @@
+{
+  "study_id": "PRIME-DISTRIBUTED-COMMUNICATION-BANDWIDTH-VOW-SPMV-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T05:18:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257203,
+  "streams": {
+    "panel1_curve_gen": 202612257211,
+    "panel1_ic_curve_gen": 202612257212,
+    "panel1_targets": 202612257213,
+    "panel1_vow_walks": 202612257214,
+    "panel1_ic_harvest": 202612257215,
+    "panel1_wiedemann": 202612257216,
+    "panel2_curve_gen": 202612257221,
+    "panel2_targets": 202612257222,
+    "panel2_vow_walks": 202612257223,
+    "panel2_ic_harvest": 202612257224,
+    "panel2_wiedemann": 202612257225
+  },
+  "node_counts": [1, 4, 16, 64],
+  "panel2_node_counts": [16, 64],
+  "panel1_vow_bsgs_bits": [14, 14, 16, 16, 18, 18, 20, 20],
+  "panel1_ic_bits": [12, 12, 14, 14, 16, 16, 18, 18],
+  "panel2_bits_all": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16,
+    17, 17, 18, 18, 19, 19, 20, 20
+  ],
+  "panel2_ic_max_bits": 18,
+  "panel3_extrap_bits": [64, 96, 128, 160, 192, 224, 256],
+  "panel3_nodes_log2": 20,
+  "params": {
+    "vow_walk_width": 16,
+    "vow_targets_per_curve": 4,
+    "packet_bytes": 24,
+    "entry_bytes": 24,
+    "finv_weight_fmul": 30,
+    "ic_fb_c_n_third": 4.0,
+    "ic_min_fb_size": 32,
+    "vow_max_trail_mult": 16
+  }
+}

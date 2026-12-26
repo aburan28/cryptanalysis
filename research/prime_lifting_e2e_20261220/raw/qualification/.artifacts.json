@@ -1,0 +1,7 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "clippy.log": {"sha256": "89f50f281dd5c1d7859d9d543fd0cc3e4a24072854a152e55cbb79553890055b", "bytes": 5353},
+  "tests.log": {"sha256": "d6bb9fba7f21eb3c739400e85f36a8615948442000eded046c5550c0d46e12f7", "bytes": 6245}
+ }
+}

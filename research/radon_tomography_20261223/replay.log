@@ -1,0 +1,12 @@
+Command (cwd suite/):
+./target/release/ca-icx radon-tomography --output ../research/radon_tomography_20261223/replay.json > ../research/radon_tomography_20261223/replay.stdout
+cmp ../research/radon_tomography_20261223/results.json ../research/radon_tomography_20261223/replay.json
+cmp ../research/radon_tomography_20261223/results.stdout ../research/radon_tomography_20261223/replay.stdout
+sha256sum results.json replay.json results.stdout replay.stdout target/release/ca-icx
+
+Exit status: 0 for replay and both cmp commands. [pcc:unverified]
+3604e55c57447cc24f9c290124a26a7b76c6cb807cb7df07822a558e6301cad2  results.json
+3604e55c57447cc24f9c290124a26a7b76c6cb807cb7df07822a558e6301cad2  replay.json
+3ce1b500e539c3768d40d0c5f04caf98322f299087f0f8f643f3dbd464fc56f6  results.stdout
+3ce1b500e539c3768d40d0c5f04caf98322f299087f0f8f643f3dbd464fc56f6  replay.stdout
+c0c4249af1d5791efc89b6092139e3e4cc5aa472e701d9f652c24ef1a9e7fc21  target/release/ca-icx

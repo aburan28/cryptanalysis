@@ -1,0 +1,9 @@
+{
+  "schema": "ecc2k130.pullback_build/v1",
+  "cold_test_build_s_reported": 580,
+  "cached_census_example_build_s_reported": 349,
+  "cached_ca_icx_release_build_s_reported": 2.51,
+  "target_dir_bytes": 550522093,
+  "test_binary_sha256": "004253563eefc65d272139936a4e5c5810ca774601628567585e84ac035dbf3b",
+  "census_binary_sha256": "a33e49dc0293da1fc1a26caec73b0bf07015db864d531f8fcf5d9030cd3acc7c"
+}

@@ -1,0 +1,76 @@
+{
+  "study_id": "PRIME-GURUSWAMI-SUDAN-APPROX-LW-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T01:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256204,
+  "streams": {
+    "panel1a_rs_gen": 202612256211,
+    "panel1a_rs_noise": 202612256212,
+    "panel1b_curve_gen": 202612256221,
+    "panel1b_lattes_noise": 202612256222,
+    "panel2_curve_gen": 202612256231,
+    "panel2_target_q": 202612256232,
+    "panel2_null_perm": 202612256233,
+    "panel2_subset_probe": 202612256234,
+    "panel3_curve_gen": 202612256241,
+    "panel3_poly_subsets": 202612256242,
+    "panel3_rho_targets": 202612256243,
+    "panel3_rho_walks": 202612256244,
+    "factor_cz_rng": 202612256251
+  },
+  "panel1a_configs": [
+    { "label": "n24_d2_s3_t8",  "n": 24, "d": 2, "s": 3, "t": 8,  "instances": 8, "prime_bits": [14, 15, 16, 17, 18, 19, 20, 20] },
+    { "label": "n32_d2_s2_t10", "n": 32, "d": 2, "s": 2, "t": 10, "instances": 8, "prime_bits": [14, 15, 16, 17, 18, 19, 20, 20] },
+    { "label": "n32_d2_s3_t9",  "n": 32, "d": 2, "s": 3, "t": 9,  "instances": 8, "prime_bits": [14, 15, 16, 17, 18, 19, 20, 20] },
+    { "label": "n48_d2_s3_t12", "n": 48, "d": 2, "s": 3, "t": 12, "instances": 8, "prime_bits": [14, 15, 16, 17, 18, 19, 20, 20] },
+    { "label": "n48_d3_s3_t14", "n": 48, "d": 3, "s": 3, "t": 14, "instances": 8, "prime_bits": [14, 15, 16, 17, 18, 19, 20, 20] },
+    { "label": "n48_d4_s3_t16", "n": 48, "d": 4, "s": 3, "t": 16, "instances": 8, "prime_bits": [14, 15, 16, 17, 18, 19, 20, 20] }
+  ],
+  "panel1b_curve_bits": [
+    14, 14, 15, 15, 16, 16, 17, 17,
+    18, 18, 18, 19, 19, 19, 20, 20
+  ],
+  "panel1b_params": {
+    "k_values": [2, 3],
+    "k2_n": 80,
+    "k2_t": 32,
+    "k2_s": 2,
+    "k2_ell": 7,
+    "k2_dx": 30,
+    "k3_n": 150,
+    "k3_t": 60,
+    "k3_s": 2,
+    "k3_ell": 6,
+    "k3_dx": 64
+  },
+  "panel2_curve_bits": [
+    12, 12, 12, 13, 13, 13, 14, 14,
+    14, 14, 15, 15, 15, 15, 16, 16,
+    16, 16, 17, 17, 17, 18, 18, 18
+  ],
+  "panel2_params": {
+    "n_samples": 36,
+    "multiplicities": [1, 2, 3],
+    "degrees": [2, 4, 8],
+    "subset_probe_trials": 16,
+    "channels": [
+      "lattes_transfer",
+      "shift_relation",
+      "scalar_to_coord",
+      "coord_to_dlog"
+    ]
+  },
+  "panel3_curve_bits": [
+    8, 8, 8, 8, 9, 9, 9, 9,
+    10, 10, 10, 10, 10, 11, 11, 11,
+    11, 11, 12, 12, 12, 12, 12, 12
+  ],
+  "panel3_params": {
+    "degrees": [1, 2, 4, 8, 16, 32],
+    "random_subsets_per_deg": 32,
+    "rho_curve_count": 16,
+    "rho_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}

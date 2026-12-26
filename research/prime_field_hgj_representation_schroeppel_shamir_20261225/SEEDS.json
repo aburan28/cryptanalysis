@@ -1,0 +1,53 @@
+{
+  "study_id": "PRIME-HGJ-REPRESENTATION-SCHROEPPEL-SHAMIR-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T03:40:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256803,
+  "streams": {
+    "panel1a_subset_sum": 202612256811,
+    "panel1a_wagner": 202612256812,
+    "panel1b_low_hw_curves": 202612256813,
+    "panel1b_low_hw_targets": 202612256814,
+    "panel1b_rho_walks": 202612256815,
+    "panel2a_curves": 202612256821,
+    "panel2a_tuples": 202612256822,
+    "panel2b_curves": 202612256823,
+    "panel2b_targets": 202612256824,
+    "panel3_curves": 202612256831,
+    "panel3_targets": 202612256832,
+    "panel3_rho_walks": 202612256833
+  },
+  "panel1a_subset_sum_bits": [16, 18, 20, 22, 24, 26, 28],
+  "panel1a_params": {
+    "instances_per_bit": 6,
+    "wagner_list_multiplier": 2.2
+  },
+  "panel1b_curve_bits": [16, 16, 16, 20, 20, 20, 24, 24, 24, 28, 28, 28, 32, 32, 32],
+  "panel1b_params": {
+    "hamming_weights": [2, 4],
+    "rho_walk_width": 16
+  },
+  "panel2a_curve_bits": [
+    14, 14, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18,
+    18, 19, 19, 19, 20, 20, 20, 21, 21, 22, 22, 22
+  ],
+  "panel2a_params": {
+    "tuples_per_curve": 2048,
+    "filter_bit_widths": [2, 3, 4]
+  },
+  "panel2b_curve_bits": [
+    14, 14, 14, 14, 16, 16, 16, 16, 18, 18, 18, 18, 20, 20, 20, 20
+  ],
+  "panel2b_params": {
+    "weight_ratios": [0.125, 0.25, 0.3333333333, 0.5],
+    "naf_exhaustive_bits": [12, 14, 16, 18]
+  },
+  "panel3_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20
+  ],
+  "panel3_params": {
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

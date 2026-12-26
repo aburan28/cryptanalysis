@@ -32,7 +32,7 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261226T1530Z-prime-serre-open-image-gl2-mod-ell-galois-ec",
+  "latest_record": "20261226T0145Z-prime-minrank-support-minors-semaev",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 17,
@@ -9940,167 +9940,6 @@
       ],
       "problem": "ecdlp:prime-selmer-descent-kummer",
       "unit": "ratio"
-    },
-    {
-      "better": "higher",
-      "first": 24.0,
-      "latest": 24.0,
-      "latest_derived": {},
-      "metric": "panel1a_schoof_crt_exact",
-      "points": [
-        {
-          "commit": "1426ddbb40c2",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 24,
-          "record": "20261226T1530Z-prime-serre-open-image-gl2-mod-ell-galois-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 103B Serre open-image GL_2(F_ell) Frobenius & E[N] eigenspace wall (EXP-PGAL-001): P1A Schoof-CRT 24/24 (168/168 tr, OLS=0.0949), P1B Borel 128/128 & PH 800/800 (OLS=0.1089), P2 k=2 G1/G2 1.6k/1.6k & Tate 16/16 vs P3A 196/196 det!=0 (0/196 Borel, min k=247, med k/N=0.4166), P3B 28k tgts AUC=0.5005 MI_bc=0.00045b max|Z|=2.573 (0/28 leaked), P4 112/112 W=16 rho (OLS=0.5203, 720 B) vs G2 OLS=1.0622, and 267 zero-sorry Lean 4 theorems",
-          "value": 24.0
-        }
-      ],
-      "problem": "ecdlp:prime-serre-open-image-gl2-mod-ell-galois-ec",
-      "unit": "count"
-    },
-    {
-      "better": "higher",
-      "first": 800.0,
-      "latest": 800.0,
-      "latest_derived": {},
-      "metric": "panel1b_borel_ph_solved",
-      "points": [
-        {
-          "commit": "1426ddbb40c2",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 800,
-          "record": "20261226T1530Z-prime-serre-open-image-gl2-mod-ell-galois-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 103B Serre open-image GL_2(F_ell) Frobenius & E[N] eigenspace wall (EXP-PGAL-001): P1A Schoof-CRT 24/24 (168/168 tr, OLS=0.0949), P1B Borel 128/128 & PH 800/800 (OLS=0.1089), P2 k=2 G1/G2 1.6k/1.6k & Tate 16/16 vs P3A 196/196 det!=0 (0/196 Borel, min k=247, med k/N=0.4166), P3B 28k tgts AUC=0.5005 MI_bc=0.00045b max|Z|=2.573 (0/28 leaked), P4 112/112 W=16 rho (OLS=0.5203, 720 B) vs G2 OLS=1.0622, and 267 zero-sorry Lean 4 theorems",
-          "value": 800.0
-        }
-      ],
-      "problem": "ecdlp:prime-serre-open-image-gl2-mod-ell-galois-ec",
-      "unit": "count"
-    },
-    {
-      "better": "higher",
-      "first": 16.0,
-      "latest": 16.0,
-      "latest_derived": {},
-      "metric": "panel2_k2_tate_solved",
-      "points": [
-        {
-          "commit": "1426ddbb40c2",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 16,
-          "record": "20261226T1530Z-prime-serre-open-image-gl2-mod-ell-galois-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 103B Serre open-image GL_2(F_ell) Frobenius & E[N] eigenspace wall (EXP-PGAL-001): P1A Schoof-CRT 24/24 (168/168 tr, OLS=0.0949), P1B Borel 128/128 & PH 800/800 (OLS=0.1089), P2 k=2 G1/G2 1.6k/1.6k & Tate 16/16 vs P3A 196/196 det!=0 (0/196 Borel, min k=247, med k/N=0.4166), P3B 28k tgts AUC=0.5005 MI_bc=0.00045b max|Z|=2.573 (0/28 leaked), P4 112/112 W=16 rho (OLS=0.5203, 720 B) vs G2 OLS=1.0622, and 267 zero-sorry Lean 4 theorems",
-          "value": 16.0
-        }
-      ],
-      "problem": "ecdlp:prime-serre-open-image-gl2-mod-ell-galois-ec",
-      "unit": "count"
-    },
-    {
-      "better": "neutral",
-      "first": 0.0,
-      "latest": 0.0,
-      "latest_derived": {},
-      "metric": "panel3a_cold_borel_eigs",
-      "points": [
-        {
-          "commit": "1426ddbb40c2",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 196,
-          "record": "20261226T1530Z-prime-serre-open-image-gl2-mod-ell-galois-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 103B Serre open-image GL_2(F_ell) Frobenius & E[N] eigenspace wall (EXP-PGAL-001): P1A Schoof-CRT 24/24 (168/168 tr, OLS=0.0949), P1B Borel 128/128 & PH 800/800 (OLS=0.1089), P2 k=2 G1/G2 1.6k/1.6k & Tate 16/16 vs P3A 196/196 det!=0 (0/196 Borel, min k=247, med k/N=0.4166), P3B 28k tgts AUC=0.5005 MI_bc=0.00045b max|Z|=2.573 (0/28 leaked), P4 112/112 W=16 rho (OLS=0.5203, 720 B) vs G2 OLS=1.0622, and 267 zero-sorry Lean 4 theorems",
-          "value": 0.0
-        }
-      ],
-      "problem": "ecdlp:prime-serre-open-image-gl2-mod-ell-galois-ec",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 0.0,
-      "latest": 0.0,
-      "latest_derived": {},
-      "metric": "panel3b_cold_curves_leaked",
-      "points": [
-        {
-          "commit": "1426ddbb40c2",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 28,
-          "record": "20261226T1530Z-prime-serre-open-image-gl2-mod-ell-galois-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 103B Serre open-image GL_2(F_ell) Frobenius & E[N] eigenspace wall (EXP-PGAL-001): P1A Schoof-CRT 24/24 (168/168 tr, OLS=0.0949), P1B Borel 128/128 & PH 800/800 (OLS=0.1089), P2 k=2 G1/G2 1.6k/1.6k & Tate 16/16 vs P3A 196/196 det!=0 (0/196 Borel, min k=247, med k/N=0.4166), P3B 28k tgts AUC=0.5005 MI_bc=0.00045b max|Z|=2.573 (0/28 leaked), P4 112/112 W=16 rho (OLS=0.5203, 720 B) vs G2 OLS=1.0622, and 267 zero-sorry Lean 4 theorems",
-          "value": 0.0
-        }
-      ],
-      "problem": "ecdlp:prime-serre-open-image-gl2-mod-ell-galois-ec",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 1.9611,
-      "latest": 1.9611,
-      "latest_derived": {},
-      "metric": "panel4_cold_rho_mean_s",
-      "points": [
-        {
-          "commit": "1426ddbb40c2",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 112,
-          "record": "20261226T1530Z-prime-serre-open-image-gl2-mod-ell-galois-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 103B Serre open-image GL_2(F_ell) Frobenius & E[N] eigenspace wall (EXP-PGAL-001): P1A Schoof-CRT 24/24 (168/168 tr, OLS=0.0949), P1B Borel 128/128 & PH 800/800 (OLS=0.1089), P2 k=2 G1/G2 1.6k/1.6k & Tate 16/16 vs P3A 196/196 det!=0 (0/196 Borel, min k=247, med k/N=0.4166), P3B 28k tgts AUC=0.5005 MI_bc=0.00045b max|Z|=2.573 (0/28 leaked), P4 112/112 W=16 rho (OLS=0.5203, 720 B) vs G2 OLS=1.0622, and 267 zero-sorry Lean 4 theorems",
-          "value": 1.9611
-        }
-      ],
-      "problem": "ecdlp:prime-serre-open-image-gl2-mod-ell-galois-ec",
-      "unit": "S"
-    },
-    {
-      "better": "lower",
-      "first": 0.781,
-      "latest": 0.781,
-      "latest_derived": {},
-      "metric": "wall_s",
-      "points": [
-        {
-          "commit": "1426ddbb40c2",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": null,
-          "record": "20261226T1530Z-prime-serre-open-image-gl2-mod-ell-galois-ec",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 103B Serre open-image GL_2(F_ell) Frobenius & E[N] eigenspace wall (EXP-PGAL-001): P1A Schoof-CRT 24/24 (168/168 tr, OLS=0.0949), P1B Borel 128/128 & PH 800/800 (OLS=0.1089), P2 k=2 G1/G2 1.6k/1.6k & Tate 16/16 vs P3A 196/196 det!=0 (0/196 Borel, min k=247, med k/N=0.4166), P3B 28k tgts AUC=0.5005 MI_bc=0.00045b max|Z|=2.573 (0/28 leaked), P4 112/112 W=16 rho (OLS=0.5203, 720 B) vs G2 OLS=1.0622, and 267 zero-sorry Lean 4 theorems",
-          "value": 0.781
-        }
-      ],
-      "problem": "ecdlp:prime-serre-open-image-gl2-mod-ell-galois-ec",
-      "unit": "wall_s"
     },
     {
       "better": "neutral",
@@ -37456,6 +37295,121 @@
       ],
       "problem": "prime-m6-split-line-pencil",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 89.47,
+      "latest": 89.47,
+      "latest_derived": {},
+      "metric": "ks_sm_macaulay_blowup_b10",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 6,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 89.47
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "m3_curve_full_rank_rate",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 16384,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 80.0,
+      "latest": 80.0,
+      "latest_derived": {},
+      "metric": "panel3_parity_and_rho_verified",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 80,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 80.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "planted_sm_ks_recovery",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 48,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1231.94,
+      "latest": 1231.94,
+      "latest_derived": {},
+      "metric": "sylvester_macaulay_blowup_b10",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 6,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1231.94
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
     },
     {
       "better": "lower",

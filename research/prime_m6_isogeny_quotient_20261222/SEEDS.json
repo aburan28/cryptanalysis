@@ -1,0 +1,11 @@
+{
+  "study": "prime-m6-isogeny-quotient-20261222",
+  "schema": "deterministic-coordinate-v1",
+  "frozen_utc": "2026-12-22T02:03:25Z",
+  "randomness": "none",
+  "curve_selection": "fixed PANEL.json",
+  "factor_base": "coordinate order and canonical y, then doubling",
+  "sources": "complete r-subgroup census in group addition order",
+  "replicates": ["exact-census"],
+  "independence": "No random replicate or independent performance sample is claimed."
+}

@@ -1,0 +1,11 @@
+{
+  "study": "prime-m6-binary-orbit-20261222",
+  "schema": "deterministic-coordinate-v1",
+  "randomness": "none",
+  "curve_panel": "PANEL.json",
+  "factor_base": "fixed coordinate scan and deterministic doubling",
+  "source_law": "uniform full group, exactly enumerated from support residues",
+  "target_panel": "fixed upper-third coordinate scan",
+  "replicates": ["exact-census"],
+  "independence": "No random replicate or independent performance sample is claimed."
+}

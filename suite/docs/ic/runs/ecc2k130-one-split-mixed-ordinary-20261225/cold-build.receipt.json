@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/workspace/.cargo/bin/cargo",
+    "+1.88.0",
+    "build",
+    "--release",
+    "--example",
+    "ecc2k130_two_arm_ordinary",
+    "--target-dir",
+    "/workspace/scratch/cryptanalysis/.resume/one-split-mixed-ordinary-cold-target"
+  ],
+  "returncode": 0,
+  "wall_s": 433.75939594399824,
+  "child_user_s": 1124.980154,
+  "child_sys_s": 51.233542,
+  "peak_child_rss_kb": 4071952,
+  "binary_sha256": "291106759ff628958b54681980c9c49bcf61a63c14be80f16aa9a2e8ff4dd94f",
+  "binary_bytes": 1287896,
+  "target_dir_bytes": 426873868,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "29b30774e0076942924f7a75242ffb005f9b0707207debe4de31166f5943448f"
+}

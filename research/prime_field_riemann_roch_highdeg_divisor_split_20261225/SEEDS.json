@@ -1,0 +1,61 @@
+{
+  "study_id": "EXP-PRRH-001",
+  "wave": "Wave 69B",
+  "slug": "PRIME-RIEMANN-ROCH-HIGHDEG-DIVISOR-SPLIT-20261225",
+  "frozen_date": "2026-12-25",
+  "panel1_controls": {
+    "degrees": [3, 4, 5, 6, 8, 12],
+    "residuals": [1, 2, 3, 4],
+    "curve_bits": [12, 14, 16],
+    "curves_per_rung": 2,
+    "divisors_per_curve_per_deg": 200,
+    "osculating_orders": [2, 3, 4],
+    "osculating_trials_per_deg": 100,
+    "subgroup_control_curves": 4,
+    "subgroup_control_bits": [12, 13, 14, 15],
+    "subgroup_control_trials_per_deg": 400,
+    "conic_control_curves": 4,
+    "conic_control_bits": [12, 13, 14, 15],
+    "conic_control_trials_per_deg": 400,
+    "seed": 20261225691
+  },
+  "panel2_splitting": {
+    "rungs_bits": [10, 12, 14, 16],
+    "curves_per_rung": 4,
+    "curve_gen_seed": 20261225692,
+    "r1_degrees": [3, 4, 5, 6, 8, 12],
+    "r1_fb_fraction": 0.10,
+    "r1_trials_per_curve": 1000,
+    "r1_seed": 20261225693,
+    "r_multi_degrees": [4, 6, 8, 12],
+    "r_multi_residuals": [2, 3, 4],
+    "r_multi_fb_fractions": {
+      "2": 0.25,
+      "3": 0.45,
+      "4": 0.60
+    },
+    "r_multi_trials_per_curve": {
+      "2": 1200,
+      "3": 1600,
+      "4": 2000
+    },
+    "r_multi_seed": 20261225694,
+    "special_coeff_trials_per_curve": 1000,
+    "osculating_split_trials_per_curve": 1000,
+    "rank_audit_curves": 8,
+    "rank_audit_degrees": [3, 4, 6, 8],
+    "rank_audit_seed": 20261225695
+  },
+  "panel3_e2e_ecdlp": {
+    "rungs_bits": [10, 11, 12, 13, 14, 15],
+    "curves_per_rung": 4,
+    "curve_gen_seed": 20261225696,
+    "target_scalar_seed": 20261225697,
+    "rr_r1_degrees": [3, 4, 6, 8],
+    "rr_r2_degree": 6,
+    "rr_solver_seed": 20261225698,
+    "rho_w16_seed": 20261225699,
+    "rho_w16_aa_seed": 20261225700,
+    "rho_walks": 16
+  }
+}

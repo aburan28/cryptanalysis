@@ -1,0 +1,6 @@
+name = "coordInvarianceAudit"
+version = "0.1.0"
+defaultTargets = ["CoordInvarianceAudit"]
+
+[[lean_lib]]
+name = "CoordInvarianceAudit"

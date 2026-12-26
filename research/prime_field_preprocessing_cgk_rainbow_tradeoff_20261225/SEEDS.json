@@ -1,0 +1,50 @@
+{
+  "study_id": "PRIME-PREPROCESSING-CGK-RAINBOW-TRADEOFF-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T02:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256302,
+  "streams": {
+    "panel1a_safe_prime_gen": 202612256311,
+    "panel1a_fb_relations": 202612256312,
+    "panel1a_cold_targets": 202612256313,
+    "panel1b_curve_gen": 202612256321,
+    "panel1b_dp_table": 202612256322,
+    "panel1b_cold_targets": 202612256323,
+    "panel2_rainbow_table": 202612256331,
+    "panel2_small_x_probes": 202612256332,
+    "panel3_multitarget_tables": 202612256341,
+    "panel3_multitarget_q": 202612256342,
+    "panel3_kuhn_struik_rho": 202612256343
+  },
+  "panel1a_safe_prime_bits": [
+    24, 24, 25, 25, 26, 26, 28, 28, 30, 30, 32, 32
+  ],
+  "panel1a_params": {
+    "targets_per_prime": 16,
+    "fb_sizes": [36, 36, 42, 42, 48, 48, 64, 64, 88, 88, 120, 120],
+    "extra_relations": 24
+  },
+  "panel1b_curve_bits": [
+    14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 18, 19, 19, 19, 20, 20
+  ],
+  "panel1b_s_grid": [4, 16, 64, 256],
+  "panel1b_params": {
+    "targets_per_curve_s": 32,
+    "walk_width": 32,
+    "dp_density_scale": 1.0
+  },
+  "panel2_params": {
+    "rainbow_k_colors": 4,
+    "rainbow_full_max_t": 48,
+    "rainbow_step_pool": 64,
+    "small_x_scan_full_group": true
+  },
+  "panel3_curve_count": 10,
+  "panel3_l_grid": [1, 4, 16, 64],
+  "panel3_s_grid": [4, 16, 64, 256],
+  "panel3_params": {
+    "trials_per_curve_s": 2,
+    "kuhn_struik_trials": 2
+  }
+}

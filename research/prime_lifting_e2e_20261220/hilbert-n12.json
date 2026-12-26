@@ -1,0 +1,9 @@
+{
+  "base_size": 12,
+  "seed": 20261221,
+  "instances": [
+    {"modulus": 509, "a": 3, "b": 2},
+    {"modulus": 1021, "a": 3, "b": 64},
+    {"modulus": 4093, "a": 3, "b": 2}
+  ]
+}

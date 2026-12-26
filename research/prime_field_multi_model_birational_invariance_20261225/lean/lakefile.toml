@@ -1,0 +1,6 @@
+name = "primeMultiModelBirational"
+version = "0.1.0"
+defaultTargets = ["PrimeMultiModelBirational"]
+
+[[lean_lib]]
+name = "PrimeMultiModelBirational"

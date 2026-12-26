@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-weakclass-instrument-calibration-20261225",
+  "closed_utc": "2026-12-26T01:00:14+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_weakclass_instrument_calibration_20261225/native/target/release/prime_weakclass_calibration",
+        "--seeds",
+        "research/prime_field_weakclass_instrument_calibration_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-weakclass-instrument-calibration/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T00:56:19+00:00",
+      "wall_s": 8.354
+    }
+  ],
+  "commit": "2c07e3e39260794f9ac9ee1e5586e62791525010",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T00:56:18+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-weakclass-instrument-calibration"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0056Z-prime-weakclass-instrument-calibration",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep 240-curve 6-instrument calibration wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 8.354
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "i1_l12_rank4_z_sep",
+      "note": "I1 L=12 (chi_max=64) non-saturated null vs rank-4 structured control Z separation",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 160.7494
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "i1_l12_class_d_r_eff",
+      "note": "I1 L=12 Class D mean effective rank (non-saturated vs chi_max=64)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 39.0354
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "i2_c_zeta_corr3",
+      "note": "I2 Class C B_zeta exact 3-fold spectral correlation (48/48 curves; p=1.31e-96 vs B_int)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "i4_c_zeta_yield_ratio",
+      "note": "I4 Class C B_zeta self-decomposition yield ratio vs B_rand (t=+11.65, p=6.79e-18, AUC=0.948)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.4167
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "i4_c_zeta_nontrivial_ratio",
+      "note": "I4 Class C B_zeta nontrivial yield after subtracting 4*|B| horizontal-line identities",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9118
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "i5_smart_verified",
+      "note": "I5 Smart p-adic lift verified live solves on Class A (48/48, 0/192 FP)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "i6_mov_tate_verified",
+      "note": "I6 MOV Miller-Tate pairing verified live F_{p^k}^* solves on Class B (48/48, 16/16/16, 0/192 FP)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 48.0
+    }
+  ],
+  "problem": "ecdlp:prime-weakclass-instrument-calibration",
+  "raw": [
+    {
+      "bytes": 77486,
+      "path": "benchmarks/20261225-prime-weakclass-instrument-calibration/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d4/d4419f6eddbdd4a0cb519c5693072a8175085001954f7ede1f4dfe64e3a5d49c",
+      "sha256": "d4419f6eddbdd4a0cb519c5693072a8175085001954f7ede1f4dfe64e3a5d49c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_weakclass_instrument_calibration_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_weakclass_instrument_calibration_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-weakclass-instrument-calibration",
+  "status": "measured",
+  "summary": "Wave 58C closure of LEAD-EXO-weak-class-instrument-calibration: 240 strictly prime-order 12..16b curves (48/class A/B/C/D + 48 A/A), I1 non-saturated QTT L=12 160.75 sigma control vs natural blind (p>=0.437), I2/I4 blind on A/B/C(B_int) while C(B_zeta) yields p=1.31e-96 corr3=1.000 & 1.417x p=6.79e-18 (nontrivial 0.912x), I5 Smart 48/48 (0 FP), I6 MOV Tate 48/48 (0 FP), 65 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

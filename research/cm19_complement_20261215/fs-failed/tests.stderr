@@ -1,0 +1,6 @@
+
+thread 'kernels::cm19_principal_trace_kernel' (157114) panicked at suite/tests/cm19/kernels.rs:7978:5:
+assertion `left == right` failed
+  left: [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+ right: [[1, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

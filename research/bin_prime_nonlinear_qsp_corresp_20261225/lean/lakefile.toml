@@ -1,0 +1,6 @@
+name = "binPrimeNonlinearQspCorresp"
+version = "0.1.0"
+defaultTargets = ["BinPrimeNonlinearQspCorresp"]
+
+[[lean_lib]]
+name = "BinPrimeNonlinearQspCorresp"

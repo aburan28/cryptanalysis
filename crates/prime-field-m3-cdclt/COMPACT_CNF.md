@@ -126,9 +126,44 @@ There has **not** been an independent SAT-level enumeration of every
 selector's auxiliary completions, so the parser test alone must not
 be described as such a check. The natural and exact-UNSAT cases stay
 null under the algebraic predicate; their emitted CNFs have not been
-separately solved to completion.
+separately solved to completion. `[pcc:unverified]`
 
 A later SP cohort needs matched SAT and UNSAT cases, identical
 encoding and solver settings, declared preprocessing, and setup
 versus solve cost. The checkpoint gate remains a prerequisite to
 that screen. No screen or SP run is performed here.
+
+## Solver admission update (2026-12-20)
+
+The frozen CaDiCaL 2.1.3 comparison did not complete. The full-theory planted baseline returned SAT; native
+`m3-cnf-replay` checked all 4,101 clauses and exact signed group addition for selector `0x2eddf`, and the
+blocked-selector continuation returned UNSAT with independent DRAT verification. Baseline decisions,
+conflicts and propagations were 403, 1,070 and 781. `[pcc:unverified]`
+
+Both compact two-chord planted invocations returned UNKNOWN at 300 seconds. Run 1/2 recorded 8,215,419 /
+8,160,310 decisions, 2,526,635 / 2,474,377 conflicts and 1,254,444,688 / 1,227,726,963 propagations. The
+outcomes repeat but exact counters do not, and neither invocation reaches the other SAT/UNSAT cases. These
+are unresolved solver-admission results, not nonexistence or complete practical-comparison evidence.
+Incomplete DRAT files are retained only as timeout artifacts. `[pcc:unverified]`
+
+## Functional modular-reduction ablation (2026-12-20)
+
+`m3-functional-cnf` is a native alternative to the existential quotient/remainder encoding. Its only
+independent production inputs are the 18 selector bits. Ripple add/subtract and 41-step MSB-to-LSB modular
+reduction determine every arithmetic wire; every production auxiliary is a gate output with defining clauses.
+The planted CNF has 101,381 variables and 358,310 clauses, SHA-256
+`20ba269b5dd0febc8a80ff00b00b61f2a3ce437867cebfb0eabaa22d85aafcf1`.
+
+Pre-solver controls pass all 25 ordered F_5 pairs for each modular operation, gate/output mutations, complete
+planted clause/group replay and corrupted-auxiliary rejection. CNF bytes are independent of the witness
+assignment. All 17 native crate tests and four existing emitter tests pass. `[pcc:unverified]` These controls
+establish the finite encoding semantics; solver admission is evaluated separately under
+`FUNCTIONAL-CNF-PROTOCOL.md`.
+
+### Functional solver outcome
+
+Planted SAT returned UNKNOWN at 300 seconds with 5,145,163 decisions, 1,771,407 conflicts and 1,909,254,003
+propagations. Relative to existential CaDiCaL run 1, decisions and conflicts fell but propagations rose, and
+no witness was found. The frozen protocol therefore stops before uniqueness and null cases. This is an
+unresolved ablation result, not a failure of the independently replayed planted arithmetic. `[pcc:unverified]`
+The compressed incomplete DRAT and all generated CNFs/logs are NAS-backed.

@@ -1,0 +1,10 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "build.log": {"sha256": "765f1396d07f30f3a451cd3f9d9cad4e83c92c8e0aecf955ffc09061a6cf1e02", "bytes": 62},
+  "clippy.log": {"sha256": "26d22321f72316c4113563576a361b906bb9d8fffe9ae56e4b3e399476b3e869", "bytes": 2479},
+  "msrv.log": {"sha256": "59ab350dae4fa18cb9c479d5d33f347b478554c96e5e6c2e02b5cfcfb95c3742", "bytes": 197},
+  "rustdoc.log": {"sha256": "4a1aa57713f890dd0f606f2461fa187ee51f0af700bf7b4b0983914d7acf7497", "bytes": 1894},
+  "tests.log": {"sha256": "d7bbd8c9d6c7c3f1962723c82bc70fc7da8d4e016aa1eeba8e6b328c2257fc6a", "bytes": 21813}
+ }
+}

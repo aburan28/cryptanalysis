@@ -1,0 +1,52 @@
+{
+  "study_id": "PRIME-MAURER-WOLF-CDH-DDH-BARRIER-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T02:22:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256502,
+  "streams": {
+    "panel1_curve_gen": 202612256511,
+    "panel1_targets": 202612256512,
+    "panel1_aux_census": 202612256513,
+    "panel1_rho_walks": 202612256514,
+    "panel2_ss_curves": 202612256521,
+    "panel2_ss_triples": 202612256522,
+    "panel2_even_curves": 202612256523,
+    "panel2_even_triples": 202612256524,
+    "panel3_curve_gen": 202612256531,
+    "panel3_triples": 202612256532
+  },
+  "panel1_curve_bits": [
+    14, 14, 15, 15, 16, 16, 18, 18,
+    19, 19, 20, 20, 22, 22, 24, 24
+  ],
+  "panel1_params": {
+    "targets_per_curve": 4,
+    "aux_smooth_coeff_half_b2": 0.5,
+    "aux_smooth_min_bound": 31,
+    "aux_census_curves_per_n": 64,
+    "rho_walk_width": 16
+  },
+  "panel2_ss_bits": [
+    14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 20, 20
+  ],
+  "panel2_even_bits": [
+    14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 20, 20
+  ],
+  "panel2_params": {
+    "real_triples_per_curve": 256,
+    "rand_triples_per_curve": 256
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13,
+    14, 14, 14, 14, 15, 15, 15, 15,
+    16, 16, 16, 16, 17, 17, 17, 17,
+    18, 18, 18, 18, 20, 20, 20, 20
+  ],
+  "panel3_params": {
+    "real_triples_per_curve": 1024,
+    "rand_triples_per_curve": 1024,
+    "ridge_lambda": 1.0,
+    "mi_bins": 8
+  }
+}

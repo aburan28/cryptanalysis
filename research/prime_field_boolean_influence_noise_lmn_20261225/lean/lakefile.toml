@@ -1,0 +1,6 @@
+name = "booleanInfluenceNoiseLmn"
+version = "0.1.0"
+defaultTargets = ["BooleanInfluenceNoiseLmn"]
+
+[[lean_lib]]
+name = "BooleanInfluenceNoiseLmn"

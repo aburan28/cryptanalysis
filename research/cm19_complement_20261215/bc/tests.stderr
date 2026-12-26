@@ -1,0 +1,6 @@
+
+thread 'eleven::cm19_distinct_minimizers' (48950) panicked at suite/tests/cm19/eleven.rs:2779:13:
+assertion `left == right` failed
+  left: true
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

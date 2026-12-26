@@ -1,0 +1,6 @@
+name = "weilExponentialSumDiscrepancy"
+version = "0.1.0"
+defaultTargets = ["WeilExponentialSumDiscrepancy"]
+
+[[lean_lib]]
+name = "WeilExponentialSumDiscrepancy"

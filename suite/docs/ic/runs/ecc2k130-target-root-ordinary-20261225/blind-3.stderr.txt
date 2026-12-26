@@ -1,0 +1,11 @@
+id=blind-3 setup_s=3.205720 vars=214464 clauses=608528 xors=11836
+id=blind-3 lowered_xors=4142 added_clauses=18230 conversion_s=0.068548
+sat_telemetry elapsed_s=0.004 phase=cnf phase_s=0.000 progress=0/20 decisions=0 conflicts=0 clause_visits=0 xor_passes=0 xor_row_ops=0 xor_row_scans=0 cnf_ns=0 xor_ns=0
+sat_telemetry elapsed_s=1.005 phase=xor-pivot phase_s=0.634 progress=20125296/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=48225 xor_row_scans=0 cnf_ns=5999 xor_ns=0
+sat_telemetry elapsed_s=2.005 phase=xor-pivot phase_s=1.634 progress=49719392/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=115404 xor_row_scans=0 cnf_ns=5999 xor_ns=0
+sat_telemetry elapsed_s=3.005 phase=xor-pivot phase_s=2.634 progress=76500164/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=194281 xor_row_scans=0 cnf_ns=5999 xor_ns=0
+sat_telemetry elapsed_s=4.005 phase=xor-pivot phase_s=3.635 progress=109167524/140090896 decisions=0 conflicts=0 clause_visits=0 xor_passes=1 xor_row_ops=249279 xor_row_scans=0 cnf_ns=5999 xor_ns=0
+lazy_target_root activation=1 roots=2 guard=5 clauses=203
+sat_telemetry elapsed_s=5.007 phase=xor-pivot phase_s=0.185 progress=97789032/140090896 decisions=32 conflicts=0 clause_visits=27759 xor_passes=2 xor_row_ops=294027 xor_row_scans=11836 cnf_ns=7574312 xor_ns=4808053403
+sat_telemetry elapsed_s=6.008 phase=xor-pivot phase_s=0.005 progress=9216/11836 decisions=1088 conflicts=29 clause_visits=64212 xor_passes=38 xor_row_ops=329057 xor_row_scans=88745 cnf_ns=30542916 xor_ns=5963912309
+id=blind-3 solver_stats=SolverStats { decisions: 3328, conflicts: 100, restarts: 0, propagations: 53376, xor_passes: 108, xor_propagations: 1097, xor_conflicts: 100, xor_repivots: 128621, learnt_clauses: 99, xor_row_ops: 329057, xor_row_scans: 88745, xor_reason_lits: 114266, clause_visits: 73055, clause_lit_visits: 36950, analyze_lit_visits: 572, learnt_lits_raw: 570, learnt_lits_kept: 570, ns_propagate_clauses: 36394926, ns_propagate_xors: 6424986004, ns_analyze: 3364503, ns_minimize: 2690561, ns_reduce_db: 0, conflict_level_sum: 22683, max_level: 228 }

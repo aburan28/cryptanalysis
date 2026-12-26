@@ -1,0 +1,193 @@
+schema: crypto.experiment/v1
+id: EXP-PWIC-001
+version: 1
+title: High-power prime-order weak-class instrument calibration, non-saturated QTT rank, and Detect-or-Blind Table across 4 natural curve classes
+status: draft
+owner: antigravity-wave58c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - weak-class-calibration
+  - qtt-svd
+  - character-sum
+  - sumset-yield
+  - smart-padic
+  - mov-tate-pairing
+  - lean4
+links:
+  protocol: research/prime_field_weakclass_instrument_calibration_20261225/PROTOCOL.md
+  results: research/prime_field_weakclass_instrument_calibration_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve and close LEAD-EXO-weak-class-instrument-calibration via a strictly prime-order
+    192-curve 4-class panel (48 curves/class across 12..16b plus 48 A/A null curves) tested
+    with 6 instruments: non-saturated QTT/MPS SVD rank (I1), exact Bluestein character-sum
+    maximum (I2), relation-free low-degree F_p polynomial rank (I3), m=2 x-keyed sumset yield
+    (I4), Smart p-adic lift (I5), and live Miller-Tate MOV pairing (I6), backed by >= 55
+    zero-dep Lean 4 v4.34.1 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        At larger p (12..16b) with strictly prime-order curves and non-saturated middle-bond
+        QTT SVD (L=10,12, chi_max up to 64 vs chi<=4 positive controls), do anomalous (A),
+        MNT k in {3,4,6} (B), or j=0 CM (C) curves separate from ordinary generic curves (D)
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 48 strictly prime-order curves per class, do exact character-sum maximum (I2),
+        relation-free low-degree polynomial evaluation rank (I3), or m=2 x-keyed sumset yield
+        (I4) detect Class A or Class B, and does isolating a zeta_3-stable factor base on
+        Class C (j=0) produce a p < 1e-6 symmetry signal whose nontrivial yield remains null
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do explicit algebraic-geometry detectors I5 (Smart p-adic lift) and I6 (live Miller
+        Tate pairing in F_{p^k}^*) achieve 100.0% (48/48) live verified ECDLP recovery on
+        Classes A and B respectively with 0/144 false positives, completing the definitive
+        Detect-or-Blind Table [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can group-order vs coordinate-statistic blindness, zeta_3-orbit character-sum and
+        sumset invariance, non-saturated SVD/QTT rank separation, Smart p-adic homomorphism
+        soundness, and MOV Tate pairing bilinearity be proved in zero-dep Lean 4 v4.34.1
+        with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        At L=12 (chi_max=64), rank-<=4 controls stay at r_eff <= 4.0 (E_4=1.0) while
+        random_perm_null is strictly non-saturated (r_eff in [34, 44]), and all 4 natural
+        classes A, B, C, D plus A/A null D_AA remain statistically indistinguishable from
+        Class D and null (p > 0.01) [pcc:unverified].
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: >-
+        Classes A, B, and non-zeta Class C (B_int/B_x) are strictly blind on I2, I3, and I4
+        (p > 0.01, full rank 21/21 on I3, Y_x/Y_rand in [0.95, 1.05] on I4); Class C with
+        zeta_3-stable B_zeta separates cleanly at p < 1e-6 on I2 (corr_3=1.000) and I4
+        (self-yield >= 1.25x, 100% orbit equivariance) while nontrivial yield collapses to
+        1.000 after subtracting 4*|B_zeta| horizontal-line identities [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q3]
+      text: >-
+        I5 achieves 48/48 (100.0%) verified live Smart solves on Class A with 0/144 false
+        positives; I6 achieves 48/48 (100.0%) exact ord_N(p) in {3,4,6} and verified live
+        Miller-Tate pairing transfers and F_{p^k}^* BSGS solves on Class B with 0/144 false
+        positives [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization compiles in < 15 s with >= 55 constructive
+        proved theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-weakclass-instrument-calibration-20261225
+paths:
+  root: research/prime_field_weakclass_instrument_calibration_20261225
+  out: research/prime_field_weakclass_instrument_calibration_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_weakclass_instrument_calibration_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_weakclass_instrument_calibration_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run 6-instrument 240-curve calibration under benchrec and emit JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_weakclass_instrument_calibration_20261225/native/target/release/prime_weakclass_calibration
+      - --seeds
+      - research/prime_field_weakclass_instrument_calibration_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-weakclass-instrument-calibration/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-weakclass-instrument-calibration/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3]
+      when: >-
+        All 240 prime-order curves pass verification, A/A null is clean (0/6 false positives),
+        positive controls separate cleanly (I1 rank<=4 > 100 sigma, I3 100%, I5 48/48, I6 48/48),
+        Classes A, B, and non-zeta Class C are blind across I1-I4, and Class C zeta_3-stable FB
+        produces p < 1e-6 detection on I2 and I4 with nontrivial yield collapsing to null
+        [pcc:unverified].
+      verdict: >-
+        Definitive closure of LEAD-EXO-weak-class-instrument-calibration: coordinate, spectral,
+        non-saturated QTT, polynomial-rank, and m=2 sumset instruments are strictly blind to
+        global arithmetic weak classes (Smart anomalous and MOV small-k) once subgroup order r=N
+        is matched, detect only explicit factor-base automorphism symmetry (j=0 zeta_3-stable FB,
+        giving at most constant sqrt(3)/sqrt(6) speedup), while explicit algebraic-geometry
+        detectors I5 and I6 achieve 100.0% detection with 0.0% false positives [pcc:unverified].
+    - id: R2
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, standard axioms
+        only [pcc:unverified].
+      verdict: >-
+        Formal blindness, zeta_3-invariance, non-saturated rank, Smart, and MOV pairing
+        theorems certified [pcc:unverified].
+  invalidation:
+    - Any curve fails exact O(p) Legendre prime-order verification.
+    - Any Bluestein vs direct DFT discrepancy >= 1e-6 or QTT SVD Frobenius error >= 1e-9.
+    - Any positive control fails (I1 rank<=4, I3 k=2/quadratic/lambda, I5 48/48, I6 48/48).
+    - Any reported Smart or MOV ECDLP recovery fails [k_rec]P == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_weakclass_instrument_calibration_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_weakclass_instrument_calibration_20261225/REPORT.md
+    - research/prime_field_weakclass_instrument_calibration_20261225/REPORT.svg
+    - research/prime_field_weakclass_instrument_calibration_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-weakclass-instrument-calibration
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

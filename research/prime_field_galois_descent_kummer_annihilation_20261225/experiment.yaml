@@ -1,0 +1,206 @@
+schema: crypto.experiment/v1
+id: EXP-PGDK-001
+version: 1
+title: Prime-field E(F_p) Galois-cohomology m-descent (H^1(F_p, E[m])), cubic-extension 2-descent, etale-algebra 3-descent, and Lang torsor-triviality barrier
+status: draft
+owner: antigravity-wave60b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - galois-cohomology
+  - kummer-descent
+  - cubic-extension
+  - etale-algebra
+  - lang-theorem
+  - lean4
+links:
+  protocol: research/prime_field_galois_descent_kummer_annihilation_20261225/PROTOCOL.md
+  results: research/prime_field_galois_descent_kummer_annihilation_20261225/REPORT.md
+question:
+  summary: >-
+    Determine experimentally and formally whether finite-field Galois-cohomology m-descent
+    maps delta_m: E(F_p) -> H^1(F_p, E[m]) (m in {2, 3} via L_2 and L_3), explicit
+    2-covering quartic torsors, or higher non-homomorphic r-th power residue characters in
+    L_2^* leak any discrete-log information or yield sub-rho index-calculus relations on
+    prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do explicit finite-field 2-descent (Control 1A, 16 full 2-torsion curves, 14..22b)
+        and tangent-line 3-descent (Control 1B, 16 rational 3-torsion curves, p==1 mod 3,
+        14..22b) satisfy 100.0% exact homomorphisms across 4,800 pairs each and achieve
+        100.0% (768/768) O(1) recovery of k mod 2 and k mod 3 without knowing #E
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 32 prime-order curves E(F_p) (12..20b, gcd(6, N)=1), do cubic-field 2-descent
+        delta_{L_2} (16,384 points) and etale-algebra 3-descent delta_{L_3} via psi_3(x)
+        (8,192 points) suffer 100.0000% identical annihilation (0.000000 bits entropy/MI)
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On the same 32 prime-order curves, do higher non-homomorphic L_2^* torus characters
+        chi_r (r | p^2+p+1, r in {7, 13, 19}), explicit 2-covering quartics, and cubic-torus
+        or L_2-smooth factor bases leak zero discrete-log information (max |Z| < 2.0), yield
+        zero m=2 relation boost over matched random bases, and lose strictly to W=16 Pollard
+        rho across 64/64 verified cold ECDLP solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Universal m-Descent Annihilation, Exact Norm-Character Collapse in L_2,
+        2- and 3-Descent Positive-Control Soundness, Lang Torsor-Triviality Consequence,
+        and Omega(sqrt(N)) preservation be proved in zero-dep core Lean 4 v4.34.1 with
+        >= 55 theorems, 0 sorry, and standard axioms only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Control 1A achieves 4,800/4,800 exact homomorphisms and 768/768 O(1) k mod 2
+        recoveries; Control 1B achieves 4,800/4,800 exact homomorphisms and 768/768 O(1)
+        k mod 3 recoveries [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Across 32 prime-order curves (12..20b), 32/32 have irreducible f(x), 16,384/16,384
+        satisfy N_{L_2/F_p}(x-theta)==y^2 and chi_{L_2}(x-theta)==+1 (0.000000 bits), and
+        8,192/8,192 satisfy delta_{L_3}(P)==1 across every nontrivial psi_3 algebra factor
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Torus characters chi_r fail homomorphism at rate ~ 1 - 1/r, show max |Z| < 2.0
+        for Pearson/MI/FWHT with k mod N, halving quartics have 100% unique F_p-root (vs
+        {0,4} on Control 1A), B_tor/B_smooth match B_rand relation yield (|Z| < 2.0), and
+        W=16 Pollard rho (64/64, OLS slope ~0.50) beats B_tor IC (64/64, slope >= 0.62) on
+        32/32 curves [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/PrimeGaloisDescentKummer.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 55 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-galois-descent-kummer-annihilation-20261225
+paths:
+  root: research/prime_field_galois_descent_kummer_annihilation_20261225
+  out: research/prime_field_galois_descent_kummer_annihilation_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dependency Rust Galois-descent crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_galois_descent_kummer_annihilation_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dependency core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_galois_descent_kummer_annihilation_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Execute Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_galois_descent_kummer_annihilation_20261225/native/target/release/prime_galois_descent_kummer
+      - --seeds
+      - research/prime_field_galois_descent_kummer_annihilation_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-galois-descent-kummer-annihilation/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-galois-descent-kummer-annihilation/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Control 1A achieves 4,800/4,800 homomorphisms and 768/768 k mod 2 recoveries, and
+        Control 1B achieves 4,800/4,800 homomorphisms and 768/768 k mod 3 recoveries
+        [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: finite-field 2-descent and 3-descent recover k mod 2
+        and k mod 3 in O(1) whenever 2 | #E or 3 | #E [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        On 32 prime-order curves (12..20b), 16,384/16,384 cubic-field 2-descent characters
+        equal +1 and 8,192/8,192 etale-algebra 3-descent characters equal 1 across all
+        nontrivial factors [pcc:unverified].
+      verdict: >-
+        Kummer m-descent annihilation confirmed on prime-order E(F_p): both 2-descent and
+        3-descent collapse identically to zero with 0.000000 bits leakage [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Higher L_2^* torus characters chi_r fail homomorphism (~1-1/r) and show max |Z|<2.0
+        vs k mod N, 2-covering quartics verify Lang triviality, B_tor/B_smooth match B_rand
+        (|Z|<2.0), and W=16 Pollard rho beats B_tor IC on 32/32 curves across 64/64 verified
+        solves [pcc:unverified].
+      verdict: >-
+        Negative ECDLP result confirmed: higher L_2^* characters, 2-covering quartics, and
+        torus/smoothness factor bases yield zero leakage and zero sub-rho advantage on
+        prime-order E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Universal m-descent annihilation, norm-character collapse, positive-control
+        soundness, Lang triviality, and Omega(sqrt(N)) barrier certified in core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any curve fails exact Shanks-BSGS order verification or point on-curve invariant.
+    - Any Panel 2A point fails N_{L_2/F_p}(x-theta) == y^2 or f(x) irreducibility.
+    - Any Panel 3 cold ECDLP solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_galois_descent_kummer_annihilation_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_galois_descent_kummer_annihilation_20261225/REPORT.md
+    - research/prime_field_galois_descent_kummer_annihilation_20261225/REPORT.svg
+    - research/prime_field_galois_descent_kummer_annihilation_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-galois-descent-kummer-annihilation
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

@@ -1,0 +1,214 @@
+schema: crypto.experiment/v1
+id: EXP-JTRQ-001
+version: 1
+title: Level-2/4 Jacobi Theta in P^3, Hadamard H_4, Riemann Quadratic Relations, and Lubicz-Robert 2-Isogenies vs Cold Prime-Field E(F_p) ECDLP
+status: draft
+owner: antigravity-wave75d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - jacobi-theta
+  - hadamard-h4
+  - riemann-quadratic
+  - lubicz-robert-2-isogeny
+  - semaev-s3
+  - index-calculus
+  - lean4
+links:
+  protocol: research/prime_field_jacobi_theta_riemann_quadratic_20261225/PROTOCOL.md
+  results: research/prime_field_jacobi_theta_riemann_quadratic_20261225/REPORT.md
+question:
+  summary: >-
+    Audit rigorously whether Level-2/Level-4 Jacobi theta coordinates in P^3, Hadamard H_4
+    duality, Riemann quadratic addition relations, and Lubicz-Robert O(1) 2-isogenies
+    compress Semaev S_3, enhance factor-base smoothness/additive energy, or break the
+    Omega(sqrt(r)) barrier on cold prime-order subgroups G <= E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 18 h=8 Jacobi-theta and 9 h=4 Jacobi-intersection curves (12b..20b), do our exact
+        P^3 theta/Jacobi/H_4/level-2 models verify 100% Riemann quadratic addition, H_4
+        involution/Parseval, birational group isomorphism to Short Weierstrass, and live
+        differential ladder fmul/ops30 speedup [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On all 18 h=8 curves (12b..20b), does the loop-free O(1) Hadamard-squaring 2-isogeny
+        phi_2 verify 100% curve satisfaction on E', homomorphism parity, order preservation
+        #E'==#E, 2-torsion kernel annihilation, and O(1) cofactor leakage on full-curve
+        targets vs 0 bits leaked on the cleared prime subgroup G [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On cold prime-order subgroups G (12b..20b), does the P^3 Riemann quadric system
+        eliminate to Semaev S_3 with 0 degree drop and strict Bezout/Macaulay inflation,
+        do 40,000 prime-subgroup points across 5 projections show null smoothness/energy/S_3
+        yield, and do live <-1>-rho (W=16) and m=2 Wiedemann IC (12b..18b) preserve
+        alpha_rho ~ 0.50 and alpha_ic >= 0.65..1.00 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can H_4 involution/Parseval/convolution, Jacobi/theta algebraic closure, exact
+        birational map to Legendre, 2-isogeny odd-subgroup isomorphism, and Omega(sqrt(r)) /
+        Omega(r^(2/3)) prime-subgroup bounds be proved in zero-dep core Lean 4 v4.34.1 with
+        >= 80 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100% exact verification on 3,600 P^3 Riemann diff-adds, 3,600 level-2 H_2 diff-adds,
+        1,800 level-2 doublings, 3,600 H_4 checks, 5,400 birational homomorphisms, and 360
+        ladders, with >= 1.30x fmul speedup vs projective Weierstrass and >= 3.50x ops30
+        speedup vs affine Weierstrass [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        100% exact phi_2 curve satisfaction (3,600/3,600), homomorphism (3,600/3,600), order
+        preservation (18/18), kernel size 2 (18/18), and 864/864 full-curve cofactor leakage
+        vs exact 0/864 bits leaked on cleared prime-order subgroup G [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        3,600/3,600 P^3 triples satisfy all 9 quadric/Riemann equations and eliminate to exact
+        bi-degree (2,2,2) / total degree 4 S_3 with 0 degree drop and strict Bezout (512 vs 4)
+        and d=4 Macaulay (715 vs 35) inflation [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Across 40,000 prime-subgroup points and 5 projections (Weierstrass x, Jacobi X/Z,
+        Jacobi Y/Z, theta_00/theta_11, H_4-dual), max |Z| < 2.5, E(B)/E_null in [0.95, 1.05],
+        and m=2 / S_3 yield ratio in [0.92, 1.08] [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q3]
+      text: >-
+        Across 14 curves (12b..18b, 140/140 verified solves), both Weierstrass and theta
+        <-1>-rho (W=16) scale at alpha in [0.44, 0.56], while live m=2 Wiedemann IC in both
+        Weierstrass and theta scales at alpha >= 0.62 and loses strictly to rho [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/JacobiThetaRiemannQuadratic.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 80 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-jacobi-theta-riemann-quadratic-20261225
+paths:
+  root: research/prime_field_jacobi_theta_riemann_quadratic_20261225
+  out: research/prime_field_jacobi_theta_riemann_quadratic_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Jacobi-theta crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_jacobi_theta_riemann_quadratic_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_jacobi_theta_riemann_quadratic_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_jacobi_theta_riemann_quadratic_20261225/native/target/release/prime_jacobi_theta_riemann
+      - --seeds
+      - research/prime_field_jacobi_theta_riemann_quadratic_20261225/SEEDS.json
+      - --out
+      - research/prime_field_jacobi_theta_riemann_quadratic_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_jacobi_theta_riemann_quadratic_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100% exact Riemann diff-add, H_4 identities, birational isomorphism, and ladder
+        parity across all 27 curves, with theta ladder >= 1.30x faster in fmul vs projective
+        Weierstrass [pcc:unverified].
+      verdict: >-
+        Positive control A confirmed: level-2/4 theta & Jacobi coordinates provide exact
+        group arithmetic and O(1) differential ladder acceleration [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        100% exact phi_2 curve/homomorphism/order/kernel verification across 18 h=8 curves
+        and 864/864 full-curve cofactor leakage vs 0/864 bits on cleared prime subgroup G
+        [pcc:unverified].
+      verdict: >-
+        Positive control B confirmed: Lubicz-Robert O(1) 2-isogeny is exact and cofactor
+        torsion leaks strictly outside the cleared prime-order subgroup G [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        3,600/3,600 P^3->S_3 elimination parity with 0 degree drop, 40,000-point null
+        smoothness/energy/S_3 yield across all 5 projections, and 140/140 verified ECDLP
+        solves showing alpha_rho in [0.44, 0.56] and alpha_ic >= 0.62 [pcc:unverified].
+      verdict: >-
+        Cold prime-field obstruction confirmed: P^3 Jacobi theta, H_4 duality, Riemann
+        quadratic relations, and 2-isogenies yield only O(1) arithmetic constants and cannot
+        compress S_3 or break Omega(sqrt(r)) on prime-order subgroups G [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        H_4 duality, Jacobi/theta closure, 2-isogeny subgroup isomorphism, and prime-subgroup
+        Omega(sqrt(r)) / Omega(r^(2/3)) bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any quadric, Riemann diff-add, birational isomorphism, or phi_2 verification failure.
+    - Any S_3 / S_{3,J} residual != 0 or any ECDLP solve failing [k_rec]G == Q.
+    - Any sorry, custom axiom, native_decide, or theorem count < 80 in Lean 4.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_jacobi_theta_riemann_quadratic_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_jacobi_theta_riemann_quadratic_20261225/REPORT.md
+    - research/prime_field_jacobi_theta_riemann_quadratic_20261225/REPORT.svg
+    - research/prime_field_jacobi_theta_riemann_quadratic_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-jacobi-theta-riemann-quadratic
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

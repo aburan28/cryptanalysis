@@ -1,0 +1,17 @@
+{
+  "stage": "install",
+  "command": [
+    ".resume/external-xor-venv/bin/python",
+    "-m",
+    "pip",
+    "install",
+    "--disable-pip-version-check",
+    "--no-input",
+    "pycryptosat==5.19.0"
+  ],
+  "returncode": 0,
+  "wall_s": 1.1314128579979297,
+  "child_user_s": 0.5377879999999999,
+  "child_sys_s": 0.147737,
+  "peak_child_rss_kb": 65936
+}

@@ -835,8 +835,8 @@ mod tests {
         let mut out = Vec::new();
         for (i, &xa) in xs.iter().enumerate() {
             for &xb in xs.iter().skip(i + 1) {
-                let p1 = fb.points[fb.x_index[&xa][0]];
-                let p2 = fb.points[fb.x_index[&xb][0]];
+                let p1 = fb.points[fb.x_index.first_index(xa).unwrap()];
+                let p2 = fb.points[fb.x_index.first_index(xb).unwrap()];
                 for (c1, c2) in [(1i32, 1i32), (1, -1), (-1, 1), (-1, -1)] {
                     let q1 = if c1 < 0 { inst.curve.neg(p1) } else { p1 };
                     let q2 = if c2 < 0 { inst.curve.neg(p2) } else { p2 };

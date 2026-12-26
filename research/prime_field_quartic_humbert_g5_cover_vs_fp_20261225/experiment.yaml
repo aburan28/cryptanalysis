@@ -1,0 +1,212 @@
+schema: crypto.experiment/v1
+id: EXP-PQHG-001
+version: 1
+title: Quartic-extension genus-5 Humbert cover (F_{q^4}) vs prime-field E(F_p) obstruction audit
+status: draft
+owner: antigravity-wave73a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - humbert-curve
+  - genus-5
+  - weil-descent
+  - quartic-extension
+  - kani-rosen
+  - lean4
+links:
+  protocol: research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/PROTOCOL.md
+  results: research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/REPORT.md
+question:
+  summary: >-
+    Audit LEAD-TRF-quartic-genus5-humbert-cover by constructing explicit smooth genus-5
+    Humbert curves H_5 in P^4, verifying 5-elliptic-quotient splitting and F_{q^4}
+    O(q^1.60) < O(q^2) Weil descent, and proving both empirically and in Lean 4 why
+    same-field or base-changed F_p Humbert descent cannot beat O(p^0.50) Pollard rho
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do 12 explicit smooth diagonal genus-5 Humbert curves H_5 in P^4 (8..13b) satisfy
+        100% smoothness, exact (Z/2Z)^4 automorphism group of order 16, 100% validity of all
+        5 elliptic quotient maps pi_k: H_5 -> E_k, exact Kani-Rosen point-count splitting,
+        100% 8-point hyperplane pushforward vanishing, and F_{q^4} O(q^1.60) < O(q^2.00)
+        positive control [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On prime fields F_p (n=1), do 8-point hyperplane pencils through 3 factor-base points
+        match random (|B_H|/p)^5/5! residual splitting with zero enrichment, do E_2..E_5 yield
+        0 extra mod r_1 rank and 100% fiber cancellation, and does F_{p^4} base-change trap
+        E_1(F_p) in the 1D Frob=+1 eigenspace [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 16 Humbert curves (10..20b), does live cold W=16 Pollard rho verify 64/64
+        solves at slope ~0.50 and O(1) RAM while H_5(F_p) g=5 index calculus scales at
+        slope 1.600 (+1.10 exponent penalty, 2^281.6x worse at 256b) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can complete-intersection g=5 adjunction, |(Z/2Z)^4|=16 5-quotient splitting, Bezout
+        8-point pushforward linearity, Quartic-Extension Win (8/5 < 2), Prime-Field n=1
+        Obstruction (8/5 > 1/2), and 5-quotient coprime orthogonality be certified in
+        zero-dep core Lean 4 v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        12/12 smooth diagonal Humbert curves (8..13b) verify 100% rank(J)=3 smoothness,
+        16 sign-flip automorphisms, 100% pi_k point maps, 12/12 Kani-Rosen point-count
+        splitting, and 100% 8-point hyperplane canonical pushforward vanishing [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        F_{q^4} positive control verifies 6/6 live 4D Weil-restriction orders and exact
+        g=5 GTTD slope 1.600 vs 2.000 F_{q^4} Pollard rho across log2(q)=8..64
+        (2^25.6x faster at 256b quartic field) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        360,000 P^3 hyperplane-pencil trials across 12 curves (8..13b) match random
+        5-point residual splitting with pooled |Z| < 2.0 and zero enrichment [pcc:unverified].
+      confidence: 0.95
+    - id: P4
+      about: [Q2]
+      text: >-
+        100% of E_2..E_5 fibers cancel under pi_{1*}, adding strictly 0 extra mod r_1 rank
+        on 12/12 curves, and base-change traps E_1(F_p) with gcd(r_1, C_4) = 1 on 12/12
+        Humbert curves and 12/12 cofactor-1 prime-order curves [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        64/64 cold W=16 Pollard rho solves (10..20b) verify [k_rec]G==Q in O(1) RAM (< 2 KiB)
+        with OLS ops30 slope in [0.45, 0.55] vs g=5 GTTD slope 1.600 (+1.10 penalty,
+        2^281.6x worse at 256b prime field) [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/QuarticHumbertG5CoverVsFp.lean builds under leanprover/lean4:v4.34.1 in < 15 s
+        with >= 65 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-quartic-humbert-g5-cover-vs-fp-20261225
+paths:
+  root: research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225
+  out: research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Humbert g=5 crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/native/target/release/prime_humbert_g5_vs_fp
+      - --seeds
+      - research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/SEEDS.json
+      - --out
+      - research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 12 Humbert curves satisfy 100% smoothness, 16 automorphisms, 100% pi_k maps,
+        12/12 Kani-Rosen point-count splitting, and 100% 8-point hyperplane pushforward,
+        and F_{q^4} positive control confirms O(q^1.60) < O(q^2.00) [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: explicit genus-5 Humbert curves split into 5 elliptic
+        quotients and yield a genuine q^0.40 asymptotic win over F_{q^4} [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Hyperplane residual splitting matches random null with pooled |Z| < 2.0,
+        E_2..E_5 contribute 0 extra mod r_1 rank with 100% fiber cancellation, and F_{p^4}
+        base-change traps E_1(F_p) with gcd(r_1, C_4) = 1 [pcc:unverified].
+      verdict: >-
+        Same-field and base-changed F_p Humbert obstruction confirmed: zero relation
+        enrichment, strict 5-quotient orthogonality, and Frobenius eigenspace trapping
+        [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        64/64 cold W=16 Pollard rho solves verify [k_rec]G==Q at slope ~0.50 and O(1) RAM
+        while H_5(F_p) g=5 index calculus scales at 1.600 (+1.10 penalty) [pcc:unverified].
+      verdict: >-
+        LEAD-TRF-quartic-genus5-humbert-cover strictly fails to transfer to prime-field
+        E(F_p) (transfers_to_prime_field_fp: false) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Quartic-extension win vs prime-field n=1 Humbert obstruction formally certified
+        in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any smoothness, automorphism, point-map, Kani-Rosen, or 8-point pushforward failure.
+    - Any norm-solver vs brute-force point-scan discrepancy on 8..10b curves.
+    - Any nonzero mod r_1 rank contribution from E_2..E_5 or fiber cancellation failure.
+    - Any Pollard rho solve failing [k_rec]G==Q verification.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/REPORT.md
+    - research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/REPORT.svg
+    - research/prime_field_quartic_humbert_g5_cover_vs_fp_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-quartic-humbert-g5-cover-vs-fp
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

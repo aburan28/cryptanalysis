@@ -1,0 +1,42 @@
+{
+  "study_id": "PRIME-KUMMER-SURFACE-RICHELOT-DIFFADD-20261225",
+  "spec_id": "EXP-PKSR-001",
+  "master_seed": "0x576176653636442d4b756d6d657252696368656c6f74",
+  "prng": "SplitMix64",
+  "seed_uint64": 6644202612250001,
+  "panel1": {
+    "description": "Exact (2,2)-Richelot gluing, Cassels-Flynn & Gaudry Kummer P^3 quartic verification, 16_6 node-trope incidence, and live forward split-Jacobian positive control",
+    "algebraic_bit_sizes": [14, 16, 18, 20, 22],
+    "curves_per_bit": 3,
+    "algebraic_checks_per_curve": 256,
+    "forward_dlp_bit_sizes": [12, 14, 16, 18, 20],
+    "forward_dlp_curves_per_bit": 3,
+    "forward_dlp_targets_per_curve": 2,
+    "seed_offset": 100000
+  },
+  "panel2": {
+    "description": "Reverse embedding E1 -> Jac(C) -> K(C): Mumford smoothness, 16-trope/16-node Kummer geometry & scalar-leakage audit, and live reverse-gluing Gaudry g=2 index calculus vs cold E1 Pollard rho",
+    "smoothness_bit_sizes": [14, 16, 18, 20, 22],
+    "smoothness_samples_per_curve": 4096,
+    "smoothness_fb_fraction": 0.125,
+    "prime_order_e1_bit_sizes": [14, 16, 18, 20, 22],
+    "prime_order_e1_curves_per_bit": 1,
+    "kummer_audit_samples_per_curve": 1024,
+    "live_ic_bit_sizes": [12, 14, 16, 18],
+    "live_ic_curves_per_bit": 3,
+    "live_ic_targets_per_curve": 2,
+    "classic_fb_coeff": 2.5,
+    "opt_fb_fraction": 0.55,
+    "rho_walks": 16,
+    "seed_offset": 200000
+  },
+  "panel3": {
+    "description": "2-torsion equivalence-class symmetry collapse audit and projective Kummer xDBLADD vs Montgomery E1 x-only and Jacobian r-adding step cost benchmark",
+    "symmetry_bit_sizes": [14, 16, 18, 20, 22],
+    "neg_quotient_bit_sizes": [12, 14, 16, 18],
+    "neg_quotient_targets_per_bit": 6,
+    "parity_ladder_checks": 1000,
+    "microbench_steps": 200000,
+    "seed_offset": 300000
+  }
+}

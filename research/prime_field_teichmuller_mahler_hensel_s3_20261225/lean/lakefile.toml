@@ -1,0 +1,6 @@
+name = "teichmullerMahlerHenselS3"
+version = "0.1.0"
+defaultTargets = ["TeichmullerMahlerHenselS3"]
+
+[[lean_lib]]
+name = "TeichmullerMahlerHenselS3"

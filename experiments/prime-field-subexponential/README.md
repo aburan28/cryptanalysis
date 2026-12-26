@@ -258,12 +258,12 @@ both the query and sparse seed-log linear algebra. The next obligation is a
 compressed large logged set and log functional, not another explicit small
 seed. [pcc:unverified]
 
-For a fixed explicit seed and a uniform target in an order-`r` subgroup, the
-one-step success probability is rigorously at most `B^4/r`, or more tightly
-`e_4((m_x)_x)/r` for four distinct abscissae. This statement does not use
-independence of curve relations. The finite closure panels instead condition
-on degree-one targets, so their first bridges are not subject to this
-uniform-subgroup bound. [pcc:unverified]
+The [known-log progression note](known_log_progression_limit.md) checks a
+compact large-set candidate. A rank-`d` scalar grid with `M` parameter
+tuples has at most `k^d M` distinct `k`-fold sums, although it has `M^k`
+formal words. At arity four, an interval of known multiples reaches at most
+`4M-3` group targets. Subexponential grid size therefore has subexponential
+fourfold coverage, even if its logs are supplied for free. [pcc:unverified]
 
 | Fixture | Scope |
 | --- | --- |
@@ -902,27 +902,171 @@ python3 "$fixture_dir/known_log_divisor_atom_tradeoff.py" |
 python3 -m py_compile "$fixture_dir/known_log_divisor_atom_tradeoff.py"
 ```
 
-The [compact root-factor selector note](compact_root_factor_selector_limit.md)
-encodes a long-sum divisor by a monic factor of the split-root polynomial.
-The exact genus-two controls over `p=31,53,61` retain substantial target
-coverage at degree four, but the full factor coordinate algebra has
-dimension `binom(s,m)=p^(g+o(1))` at long-sum occupancy. A targeted solver
-that avoids this full algebra remains open. [pcc:unverified]
+The [unique-thinning note](unique_thinned_longsum_representation.md) uses
+first and second factorial moments to show that a random subexponential
+prime-field point base has exactly one length-`m` representation of a uniform
+Jacobian target with probability at least `1/4-o(1)` after an appropriate
+independent thinning. The bound covers fixed-genus hyperelliptic and
+non-hyperelliptic curves. It is a representation-supply theorem, not an
+efficient inversion algorithm or a discrete-logarithm speedup.
+[pcc:unverified]
 
-```sh
-python3 "$fixture_dir/compact_root_factor_selector.py" |
-  cmp - <(gzip -dc "$fixture_dir/compact_root_factor_selector.json.gz")
-```
+The note also sources independent completely split fibers from random
+functions in `L((2g+2)P_0)` on any fixed-genus curve. Uniformly orienting
+each fiber recovers nearly uniform curve points, while a compact
+elementary-symmetric circuit detects sections with `m` zero slots.
+Vandermonde reweighting removes local tangent nilpotence on the regular
+scheme; the [frozen genus-two tangent control](unique_thinning_elimination_limit.md)
+checks rank one versus rank three at one planted point. Constructing
+or solving the growing scheme in `p^{o(1)}` work remains open.
+[pcc:unverified]
 
-The [target-conditioned factor note](target_factor_elimination_limit.md)
-tests one normalized degree-four target from the `p=31` compact-factor
-census. Four remainder equations of maximum total degree 12 reduce to a
-linear-plus-quadratic Groebner basis with exactly two signed solutions,
-both verified against the parent exhaustive census. This is finite
-solution-count pruning; symbolic solve cost and a family-uniform degree
-bound remain open. [pcc:unverified]
+Balanced color coding gives a second regular system: one product
+equation per color, `O_g(K)` circuit gates, and `m` equations. A fixed
+unique witness survives a coloring with probability
+`(m!/m^m)*(1+o(1))=p^{-o(1)}`; `p^{o(1)}` trials suffice for constant
+retention probability. The expanded Bezout bound remains
+`p^{g+o(1)}`, and no `p^{o(1)}` solver for either positive or empty
+colored systems is known. On an oriented point base, each factor is
+a linear section evaluation, so the same oracle becomes a colorful
+intersection problem for affine hyperplanes with one solution on the
+signed unique event. [pcc:unverified]
 
-```sh
-python3 "$fixture_dir/target_factor_elimination.py" |
-  diff -u "$fixture_dir/target_factor_elimination.json" -
-```
+A [frozen colored-linear positive control](unique_thinning_elimination_limit.md)
+on the `p=31, K=9, m=4` signed panel gave the same unique chart point
+with five SymPy Buchberger S-pairs, versus 38 for the prior signed
+equations. Its coloring was chosen to retain that known witness; the
+matching [designed empty control](unique_thinning_elimination_limit.md)
+also finished in five S-pairs with unit basis. Typical random
+colorings and growing-field cost remain open.
+[pcc:unverified]
+
+On the earlier `p=31, K=11, m=6` panel, a
+[frozen colored comparison](unique_thinning_elimination_limit.md)
+completed a designed positive solve in 51 S-pairs and an empty solve
+in 49, while both earlier signed Buchberger and F5B arms timed out at
+120 seconds after equation construction. The toy color classes have
+size at most two; no growing-class solver bound follows.
+[pcc:unverified]
+
+For a general-position colored hyperplane arrangement, explicitly
+intersecting the first `m-g` color classes yields
+`prod_(j<=m-g) k_j=p^(g-o(1))` distinct partial components under the
+explicit asymptotic schedule. This screens component enumeration,
+while leaving compressed product-circuit solvers open.
+[pcc:unverified]
+
+The same oriented-point inversion is a target-conditioned AG-code
+minimum-weight search: a length-`K`, dimension-`m-g+1` evaluation
+code has designed distance `K-m` and Singleton bound `K-m+g`.
+A unique representation is its unique projective word at the designed
+distance. Finding or ruling out that word in `p^{o(1)}` total work is
+the still-open oracle target. [pcc:unverified]
+
+Standard searches do not settle it: sampling `m-g` candidate zero
+positions before linear section reconstruction needs
+`p^{g-o(1)}` trials on a unique witness, while half-subset
+meet-in-the-middle uses `p^{g/2+o(1)}` time and memory. These are
+algorithm-specific screens, not lower bounds on structured decoding.
+[pcc:unverified]
+
+A second compact oracle uses the product `P(s)` of all oriented point
+evaluation forms. Its Hasse derivatives of order below `m` vanish
+exactly at sections with `m` sampled zeros. There are
+`binom(2m-g-1,m-g)=4^{m+o(m)}` such equations, constructible as a
+`p^{o(1)}` truncated-Taylor circuit; the regular unique solution has
+full-rank Jacobian. Finding or excluding roots of that circuit in
+`p^{o(1)}` total work is still open. [pcc:unverified]
+
+The [frozen Hasse control](unique_thinning_elimination_limit.md) on the
+`p=31, K=9, m=4` signed panel confirmed its unique chart point and
+rank-two local Jacobian. Expanded SymPy Buchberger needed 115 S-pairs
+and 350 input terms, versus 38 S-pairs for the earlier signed
+equations and five for the designed colored equations. This finite
+expanded-input result gives no growing-parameter solver bound.
+[pcc:unverified]
+
+A fresh random linear normalization of the target-conditioned
+Riemann--Roch space misses any fixed witness line with probability
+`1/p`. Together with direct evaluation and Jacobian verification,
+this makes the Hasse-circuit root-finding requirement an explicit
+conditional input to the order-free end-to-end DLP reduction.
+The root finder, including empty-instance cost, remains missing.
+[pcc:unverified]
+
+A generalized-birthday tree for `N=#J` would need lists of size
+`N^(1/(log_2 m+1))=p^{o(1)}` and nested sum filters that survive
+addition. The unique-thinning base is too small to feed those lists
+directly; replacing the filters with arbitrary coordinate hashes
+leaves at most `H^2/N` final-target coverage for `H` retained entries
+per side. A coordinate-aware additive or controlled-carry filter is
+an open alternative. [pcc:unverified]
+
+For the Hasse oracle, one direction nonorthogonal to all nonconstant
+evaluation forms gives `m` one-variable Taylor equations with exactly
+the full geometric zero set, in `O(Km)` circuit gates. Such a
+direction is found in expected `O(K(m-g))` work because `K=o(p)`.
+Using `m-g+2` independently accepted directions also preserves full
+local tangent rank at a fixed regular witness with failure
+`p^{-2+o(1)}`. Finding or excluding the roots in `p^{o(1)}` total
+work remains unresolved. [pcc:unverified]
+
+A [frozen directional control](unique_thinning_elimination_limit.md)
+on the `p=31, K=9, m=4` signed panel found the same sole chart point
+with one transversal direction, but its basis had a double root and
+Jacobian rank one. Four directions restored rank two and a reduced
+linear basis. SymPy used 199 and 111 S-pairs respectively, versus
+115 for the full Hasse system; no asymptotic solver follows.
+[pcc:unverified]
+
+The [frozen empty-target companion](unique_thinning_elimination_limit.md)
+selected a regular target outside all 126 four-subset sums of that
+base. One and four directions returned the unit basis in 197 and 123
+S-pairs respectively, with byte-identical replay. This establishes a
+finite negative control, not a bound on empty-call elimination cost.
+[pcc:unverified]
+
+The [balanced-gate degree control](unique_thinning_gate_degree_limit.md)
+encoded the same one-direction positive and empty targets with 28
+auxiliary gates and 32 equations of maximum degree two. Exact sparse
+Macaulay reduction found no unit in either degree-two or degree-three
+row space; both arms had rank 4,496 after 6,572 degree-three rows.
+The separately frozen degree-four follow-up also found no unit in
+either arm after 75,392 rows, with rank 42,380 in each. These finite
+empty-certificate thresholds do not bound the growing-parameter
+circuit-solving degree.
+[pcc:unverified]
+
+At a regular witness, the one-direction local ideal is a linear
+restriction of the symmetric-group coinvariant ideal, so its length
+is at most `m!`. If the system has `Y` geometric roots, its final
+quotient dimension is at most `Y*m!=p^{o(1)}` when `Y=p^{o(1)}`.
+The frozen single-direction toy has length two. Constructing that
+quotient or certifying an empty system may still cost `p^{Omega(1)}`.
+[pcc:unverified]
+
+The expanded one-direction equations have exact degrees
+`K,K-1,...,K-m+1` on a generic affine chart (`K<p`). A standard
+dense Macaulay matrix first acquires rows at degree `K-m+1`, where
+its monomial basis already has `p^{g-o(1)}` columns under the
+explicit schedule. The small final quotient does not make that
+expanded solver subexponential; a circuit-aware construction remains
+the open requirement. [pcc:unverified]
+
+An alternate supply schedule with `log B=(log p)^(1/3)` and
+`m~g*(log p)^(2/3)` still gives a constant-density unique-witness
+event. Using `m-g+2` transversal balanced product trees gives
+`O(Km^2)` quadratic gate variables, reduced regular roots with high
+probability, and depth `O((log p)^(1/3))`. **If** a complete circuit
+solver, including empty instances, had solving degree at most that
+depth, its Macaulay matrix would have `p^{o(1)}` size. No such degree
+bound is proved; depth alone does not imply it. [pcc:unverified]
+
+The [weighted-elimination holdout](unique_thinning_elimination_limit.md)
+on the frozen `p=31, K=9, m=4` panel timed out after equation
+construction at 120 seconds, without a basis or S-pair count. A
+separate exact grid diagnostic retained the baseline's four field
+solutions, but the expanded weighted input had 16 equations and
+2,154 terms versus four equations and 211 terms for the unsigned
+remainder baseline. This is a finite implementation limit.
+[pcc:unverified]

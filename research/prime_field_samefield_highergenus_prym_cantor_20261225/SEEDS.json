@@ -1,0 +1,59 @@
+{
+  "study_id": "PRIME-SAMEFIELD-HIGHERGENUS-PRYM-CANTOR-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T02:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256603,
+  "streams": {
+    "panel1_curve_gen": 202612256611,
+    "panel1_axiom_audit": 202612256612,
+    "panel1_dlp_targets": 202612256613,
+    "panel1_ic_walk": 202612256614,
+    "panel1_rho_walk": 202612256615,
+    "panel2_curve_gen": 202612256621,
+    "panel2_hom_audit": 202612256622,
+    "panel2_smooth_audit": 202612256623,
+    "panel2_dlp_targets": 202612256624,
+    "panel2_solver_walks": 202612256625,
+    "panel3_curve_gen": 202612256631,
+    "panel3_hom_audit": 202612256632,
+    "panel3_smooth_audit": 202612256633,
+    "panel3_dlp_targets": 202612256634,
+    "panel3_solver_walks": 202612256635
+  },
+  "panel1_primes": [
+    31, 41, 47, 59, 67, 79, 97, 113, 131, 151, 179, 211, 251, 307
+  ],
+  "panel1_params": {
+    "axiom_pairs_per_curve": 300,
+    "targets_per_curve": 3,
+    "rho_walk_width": 16,
+    "ic_fb_scale": 0.90,
+    "ic_oversample": 6
+  },
+  "panel2_curve_bits": [
+    10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 15, 16, 16, 16
+  ],
+  "panel2_params": {
+    "hom_pairs_per_curve": 256,
+    "smooth_trials_per_curve": 4096,
+    "audit_fb_fraction": 0.50,
+    "targets_per_curve": 3,
+    "rho_walk_width": 16,
+    "ic_fb_scale": 0.90,
+    "ic_oversample": 6,
+    "ic_live_targets_per_curve": 1
+  },
+  "panel3_curve_bits": [
+    10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 15, 16, 16, 16
+  ],
+  "panel3_params": {
+    "hom_pairs_per_curve": 256,
+    "smooth_trials_per_curve": 4096,
+    "audit_fb_fraction": 0.50,
+    "targets_per_curve": 3,
+    "rho_walk_width": 16,
+    "ic_fb_scale": 1.00,
+    "ic_oversample": 6
+  }
+}

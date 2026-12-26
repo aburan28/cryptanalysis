@@ -131,8 +131,8 @@ fn coordinates(point: &Point) -> Result<[String; 2]> {
     }
 }
 fn digest(bytes: &[u8]) -> String {
-    // Encode each byte explicitly to keep the receipt format independent of
-    // digest formatting traits.
+    // Encode digest bytes explicitly so the serialized value is stable across
+    // digest-array implementations.
     const HEX: &[u8; 16] = b"0123456789abcdef";
     let bytes = Sha256::digest(bytes);
     let mut text = String::with_capacity(2 * bytes.len());

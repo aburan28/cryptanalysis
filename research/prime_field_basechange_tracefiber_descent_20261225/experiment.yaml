@@ -1,0 +1,194 @@
+schema: crypto.experiment/v1
+id: EXP-BCTF-001
+version: 1
+title: Base-change trace-fiber lifting and Weil-descended F_{p^r}/F_p decomposition on prime-order E(F_p)
+status: draft
+owner: antigravity-wave56c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - weil-descent
+  - base-change
+  - trace-fiber
+  - msolve-f4
+  - lean4
+links:
+  protocol: research/prime_field_basechange_tracefiber_descent_20261225/PROTOCOL.md
+  results: research/prime_field_basechange_tracefiber_descent_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether lifting prime-order E(F_p) by base change to E(F_{p^2}) or E(F_{p^3}),
+    widening the target Q into the free (r-1)-dimensional trace-zero fiber Q + T_r(E),
+    and running Weil-descended decomposition into an extension-field line factor base
+    yields any relation-density, F4-degree, or E2E cost advantage over direct E(F_p)
+    or W=16 Pollard rho [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 24 prime-order E(F_p) curves (12..18b), do Frobenius trace identities
+        and exact two-way trace-fiber conservation hold with 0 counterexamples across
+        100,000+ m=2,3 tuples, and does projected Tr_r(F_ext) match plain E(F_p)
+        relation yield within |Z| < 2.5 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Using live msolve 0.11.0 F4, does genuine non-subfield E_ext/F_{p^3} solve
+        S_4 over V=F_p in O(p^0) fixed degree while base-changed E/F_p lifted to
+        F_{p^2}/F_{p^3} inflates d_F4 and peak Macaulay cells at 100% solution-set
+        parity, and do matched 12..18b E2E trace-fiber IC solves inflate F_p field
+        ops by 3x-9x+ behind W=16 Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can Frobenius-trace homomorphism, fixed-point scaling, trace-zero kernel
+        characterization, exact trace-fiber conservation biconditional, gcd(r,N)=1
+        invertibility, and Omega(sqrt(N)) barrier preservation be proved in zero-dep
+        core Lean 4 v4.34.1 with >= 35 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 24,000 random extension points across 24 curves satisfy exact Frobenius
+        trace homomorphism, fixed-point scaling, trace-zero kernel, and exact |T_2|,
+        |T_3| order identities with 0 failures [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        All 219,840 m=2,3 line-base tuples satisfy exact two-way trace-fiber
+        conservation (0 counterexamples), and projected Tr_r(F_ext) relation yield
+        matches plain E(F_p) interval and random bases within |Z| < 2.5 [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q2]
+      text: >-
+        Genuine non-subfield E_ext/F_{p^3} (p in {11,13,17,19}) solves 12/12 Weil-descended
+        S_4 systems in msolve 0.11.0 with 100% parity against exhaustive V^3 and
+        constant O(p^0) d_F4 and Macaulay matrix size [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q2]
+      text: >-
+        Base-changed E/F_p in F_{p^2} (p in {103,307,1009}, |B| in {4,6,8}) matches
+        direct E(F_p) S_3 and exhaustive B^2 with 100% solution-set parity while
+        strictly increasing d_F4 and inflating peak Macaulay cells by > 50x [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q2]
+      text: >-
+        All 64/64 matched E2E solves (16 curves, 12..18b) verify [k_rec]G == Q;
+        trace_fiber_f2_ic and trace_fiber_f3_ic leave yield unchanged while inflating
+        F_p field ops >= 3x and >= 8x over direct_fp_m2_ic behind W=16 Pollard rho [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q3]
+      text: >-
+        Lean 4 v4.34.1 builds lean/BaseChangeTraceFiber.lean in < 5 s with >= 35
+        theorems, 0 sorry, and standard core axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-basechange-tracefiber-descent-20261225
+paths:
+  root: research/prime_field_basechange_tracefiber_descent_20261225
+  out: research/prime_field_basechange_tracefiber_descent_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_basechange_tracefiber_descent_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_basechange_tracefiber_descent_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 (including live msolve 0.11.0) under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_basechange_tracefiber_descent_20261225/native/target/release/prime_basechange_tracefiber
+      - --seeds
+      - research/prime_field_basechange_tracefiber_descent_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-basechange-tracefiber-descent/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-basechange-tracefiber-descent/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100% trace identities and 100% two-way trace-fiber conservation hold (0
+        counterexamples across 219,840 tuples) and projected Tr_r(F_ext) relation
+        yield matches plain E(F_p) within |Z| < 2.5 [pcc:unverified].
+      verdict: >-
+        Negative conservation result: the free (r-1)-dimensional trace-zero fiber
+        T_r(E) contributes zero net relation yield beyond E(F_p) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Non-subfield E_ext/F_{p^3} solves S_4 in O(p^0) fixed degree while base-changed
+        E/F_p inflates d_F4, peak Macaulay cells (> 50x), and E2E F_p field ops
+        (>= 3x F_{p^2}, >= 8x F_{p^3}) behind W=16 Pollard rho [pcc:unverified].
+      verdict: >-
+        Negative Weil-descent base-change result: lifting E/F_p into F_{p^r}
+        strictly inflates algebraic and arithmetic cost without bypassing Omega(sqrt(N)) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal trace-fiber conservation and barrier theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any trace-homomorphism or trace-fiber conservation counterexample.
+    - Any msolve solution-set mismatch against exhaustive V^3 or B^2 search.
+    - Any E2E solve failing [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_basechange_tracefiber_descent_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_basechange_tracefiber_descent_20261225/REPORT.md
+    - research/prime_field_basechange_tracefiber_descent_20261225/REPORT.svg
+    - research/prime_field_basechange_tracefiber_descent_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-basechange-tracefiber-descent
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

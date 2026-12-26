@@ -1,0 +1,15 @@
+{
+  "study": "prime-m6-translate-rank-20261222",
+  "frozen_utc": "2026-12-22T05:14:28Z",
+  "source_law": "uniform full point in E(Fp); exact six-distinct support census",
+  "base_rule": "first N even-y low-third points excluding first such generator G",
+  "matrix_rule": "K_ij = x(P_i + P_j) over Fp, with both row and column points from the base",
+  "curves": [
+    {"p": 4099, "a": 3368, "b": 1303, "r": 4073, "n": 20, "p_fid": 4099, "r_fid": 4073},
+    {"p": 65519, "a": 35217, "b": 65113, "r": 65831, "n": 24, "p_fid": 65519, "r_fid": 65831},
+    {"p": 131071, "a": 35095, "b": 108302, "r": 131009, "n": 28, "p_fid": 131071, "r_fid": 131009},
+    {"p": 524287, "a": 45093, "b": 323012, "r": 524497, "n": 30, "p_fid": 524287, "r_fid": 524497}
+  ],
+  "factor_db_fetched_utc_date": "2026-12-22",
+  "factor_db_status": "P for every listed p and r"
+}

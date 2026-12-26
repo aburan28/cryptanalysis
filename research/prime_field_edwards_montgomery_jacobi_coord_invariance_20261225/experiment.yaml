@@ -1,0 +1,217 @@
+schema: crypto.experiment/v1
+id: EXP-PEMJ-001
+version: 1
+title: Birational curve models (Edwards, Montgomery, Hessian vs Weierstrass) on prime-field E(F_p) ECDLP, Semaev S_3 Mobius invariance, and cofactor controls
+status: draft
+owner: antigravity-wave75c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - twisted-edwards
+  - montgomery-curves
+  - hessian-curves
+  - birational-invariance
+  - semaev-s3
+  - cofactor-security
+  - lean4
+links:
+  protocol: research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/PROTOCOL.md
+  results: research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/REPORT.md
+question:
+  summary: >-
+    Audit whether birational curve models (Complete Twisted Edwards a x^2 + y^2 = 1 + d x^2 y^2,
+    Montgomery B v^2 = u^3 + A u^2 + u, and Hessian X^3 + Y^3 + Z^3 = 3 D X Y Z vs Short
+    Weierstrass) yield any non-constant-factor cryptographic advantage for prime-field E(F_p)
+    ECDLP on the prime-order subgroup G = [h]E(F_p), contrasting live arithmetic speedups and
+    unclamped cofactor leakage controls against cold Semaev S_3 Mobius invariance, coordinate
+    factor-base smoothness and additive energy, and native 4-model Pollard rho and S_3 m=2 IC
+    solvers [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 40 prime-field curves (12b..20b; 20 Montgomery/Twisted Edwards/Weierstrass with
+        h in {4, 8} and 20 Hessian/Weierstrass with h = 3), do the birational maps verify as
+        100% exact group homomorphisms and deliver 1.3x..2.8x fewer F_p-muls / faster wall-clock
+        scalar multiplication in Twisted Edwards extended and Montgomery x-only ladder models vs
+        Short Weierstrass projective [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does unclamped full-curve E(F_p) leak k mod h (h in {3, 4, 8}) with 100% exact O(1)
+        recovery across 640 instances, while cofactor clamping into G = [h]E(F_p) reduces small-
+        torsion leakage identically to 0 bits (0/640 non-trivial projections) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Do Semaev S_3 transformations across Weierstrass, Montgomery, Twisted Edwards, and Hessian
+        preserve exact bi-degree (2, 2, 2) and total degree >= 4 (0 degree drop), and do all 5
+        coordinate projections (W_x, M_u, Ed_x, Ed_y, H_x) match uniform smoothness (max |Z| < 2),
+        Sidon additive energy (~1.0x), and matched-|B| S_3 2-split yield (0 cross-model advantage)
+        across 64,000 subgroup points [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 12b..18b live verified E2E ECDLP solves in all 4 native models, do <-1>-Pollard rho
+        (W=16) and S_3 m=2 IC (2-core + sparse Wiedemann mod r) exhibit only O(1) arithmetic
+        constants, identical alpha_rho ~ 0.50, identical alpha_ic >= 0.65, and 0 sub-rho escape
+        [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the Montgomery-Edwards birational isomorphism, Twisted Edwards complete addition
+        closure, Hessian S_3 symmetry and 3-torsion collinearity, PGL_2 Mobius bijection and S_3
+        degree preservation, cofactor-clearing exact order r theorem, and Omega(sqrt(r)) /
+        Omega(r^(2/3)) lower-bound invariance be proved in zero-dep core Lean 4 v4.34.1 with
+        >= 80 constructive 0-sorry theorems [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100.0% (20,000/20,000) birational homomorphism parity across all 40 curves; Montgomery
+        x-only ladder and Twisted Edwards extended coordinates achieve 1.3x..2.8x fewer F_p-muls
+        and faster wall-clock vs Short Weierstrass projective with 100% output parity
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        640/640 (100.0%) exact O(1) recovery of k mod h on unclamped E(F_p) vs 0/640 non-trivial
+        torsion projections (0.000000 bits leaked) on clamped G = [h]E(F_p) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        8,000/8,000 exact S_3/collinearity checks with 0/40 degree drops; across 64,000 subgroup
+        points all 5 coordinate models match uniform smoothness (max |Z| < 2.0), Sidon additive
+        energy (~1.00x), and matched-|B| 2-split yield (~1.00x) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        100.0% verified E2E solves across all 4 models (12b..18b); alpha_rho in [0.45, 0.56]
+        and alpha_ic in [0.62, 1.05] with only O(1) fmul ratios (1.2x..2.5x) and 0 sub-rho
+        escapes [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/CoordInvarianceAudit.lean compiles under leanprover/lean4:v4.34.1 in < 15 s with
+        >= 80 proved theorems, 0 sorry, zero external deps, and standard axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-edwards-montgomery-jacobi-coord-invariance-20261225
+paths:
+  root: research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225
+  out: research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust birational curve-model invariance crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/native/target/release/coord_invariance_audit
+      - --seeds
+      - research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-edwards-montgomery-jacobi-coord-invariance/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-edwards-montgomery-jacobi-coord-invariance/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100% birational homomorphism parity across 40 curves and 1.3x..2.8x scalar-mul speedup
+        for Twisted Edwards extended and Montgomery x-only ladder vs Short Weierstrass projective
+        [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: birational models deliver real O(1) arithmetic speedups
+        with 100% group-homomorphism fidelity [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        640/640 unclamped full-curve O(1) recovery of k mod h vs 0/640 non-trivial projections
+        (0 bits leaked) on clamped prime-order subgroup G = [h]E(F_p) [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: small-torsion leakage is eliminated identically by cofactor
+        clamping [pcc:unverified].
+    - id: R3
+      about: [Q3, Q4]
+      when: >-
+        0/40 S_3 degree drops, max |Z| < 2.5 across all 5 coordinate projections (64,000 points),
+        additive energy and 2-split yield ~1.0x random null, and 100% verified 4-model E2E solves
+        show identical alpha_rho ~ 0.50 and alpha_ic >= 0.65 with 0 sub-rho escapes
+        [pcc:unverified].
+      verdict: >-
+        Core coordinate-model invariance obstruction confirmed: birational curve models provide
+        O(1) arithmetic constants only and zero asymptotic ECDLP advantage on G [pcc:unverified].
+    - id: R4
+      about: [Q5]
+      when: >-
+        Core Lean 4 v4.34.1 builds in < 15 s with >= 80 proved theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Birational curve-model ECDLP invariance machine-checked in zero-dep core Lean 4
+        [pcc:unverified].
+  invalidation:
+    - Any birational homomorphism check or scalar-multiplication parity check fails.
+    - Any E2E Pollard rho or S_3 m=2 IC solve fails [k_rec]G == Q verification.
+    - Positive Control A or B fails calibration.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/REPORT.md
+    - research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/REPORT.svg
+    - research/prime_field_edwards_montgomery_jacobi_coord_invariance_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-edwards-montgomery-jacobi-coord-invariance
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

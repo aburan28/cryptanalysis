@@ -1,0 +1,6 @@
+name = "hgjRepresentationSchroeppelShamir"
+version = "0.1.0"
+defaultTargets = ["HgjRepresentationSchroeppelShamir"]
+
+[[lean_lib]]
+name = "HgjRepresentationSchroeppelShamir"

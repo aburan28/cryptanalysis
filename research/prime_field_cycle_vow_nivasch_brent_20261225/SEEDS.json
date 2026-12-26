@@ -1,0 +1,47 @@
+{
+  "study_id": "PRIME-CYCLE-VOW-NIVASCH-BRENT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T02:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256601,
+  "streams": {
+    "panel1_curve_gen": 202612256611,
+    "panel1_starts": 202612256612,
+    "panel1_walk_tables": 202612256613,
+    "panel2_curve_gen": 202612256621,
+    "panel2_targets": 202612256622,
+    "panel2_walk_tables": 202612256623,
+    "panel3_vow_tuned": 202612256631,
+    "panel3_vow_sparse": 202612256632,
+    "panel3_golden_contrast": 202612256633
+  },
+  "walk_branches_r": 32,
+  "panel1_curve_bits": [
+    10, 10, 10, 11, 11, 11, 12, 12,
+    12, 13, 13, 13, 14, 14, 14, 14
+  ],
+  "panel1_params": {
+    "starts_per_curve": 32,
+    "nivasch_ks": [1, 4, 16],
+    "dp_target_ratio": 16.0
+  },
+  "panel2_curve_bits": [
+    16, 16, 18, 18, 19, 20, 20, 21,
+    22, 22, 23, 24, 24, 25, 26, 26
+  ],
+  "panel2_params": {
+    "targets_per_curve": 8,
+    "nivasch_ks": [1, 8],
+    "dp_target_ratio": 24.0
+  },
+  "panel3_params": {
+    "processors_m": [1, 4, 16, 64],
+    "tuned_targets_per_curve": 8,
+    "tuned_dp_tail_budget": 0.10,
+    "sparse_curve_indices": [12, 13, 14, 15],
+    "sparse_targets_per_curve": 4,
+    "sparse_dp_bits": 8,
+    "golden_domain_bits": [8, 10, 12, 14],
+    "golden_trials_per_bit": 16
+  }
+}

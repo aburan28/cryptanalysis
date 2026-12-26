@@ -1,0 +1,34 @@
+warning: struct `BitSampleIndex` is never constructed
+  --> /workspace/scratch/cryptanalysis/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:14:19
+   |
+14 | pub(crate) struct BitSampleIndex {
+   |                   ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: associated items `new`, `signature`, and `contains_exact` are never used
+  --> /workspace/scratch/cryptanalysis/bindings/rust/hashed-ecdl-tensor/src/factor_base_lsh.rs:21:19
+   |
+20 | impl BitSampleIndex {
+   | ------------------- associated items in this implementation
+21 |     pub(crate) fn new(
+   |                   ^^^
+...
+79 |     fn signature(&self, point: &Point) -> Option<u32> {
+   |        ^^^^^^^^^
+...
+97 |     pub(crate) fn contains_exact(
+   |                   ^^^^^^^^^^^^^^
+
+warning: `hashed-ecdl-tensor` (lib) generated 2 warnings
+warning: unused import: `curve::point_neg`
+ --> src/cryptanalysis/cofactor_pullback_sat.rs:8:25
+  |
+8 | use crate::binary_ecc::{curve::point_neg, BinaryPoint, F2mElement};
+  |                         ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: `cryptanalysis-suite` (lib) generated 1 warning (run `cargo fix --lib -p cryptanalysis-suite` to apply 1 suggestion)
+   Compiling cryptanalysis-suite v0.1.0 (/workspace/scratch/cryptanalysis/suite)
+    Finished `release` profile [optimized] target(s) in 3.53s

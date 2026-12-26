@@ -1,0 +1,201 @@
+schema: crypto.experiment/v1
+id: EXP-PKGC-001
+version: 1
+title: "Prime-field E(F_p) bounded-interval ECDLP: live Cheon O(N^(1/3)) control vs 2-kangaroo, 4-kangaroo, GPR 1.36 sqrt(W), and short-exponent audit"
+status: draft
+owner: antigravity-wave64c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - bounded-interval
+  - pollard-kangaroo
+  - four-kangaroo
+  - gpr-equivalence-classes
+  - cheon-auxiliary-input
+  - short-exponent
+  - lean4
+links:
+  protocol: research/prime_field_kangaroo_gpr_cheon_interval_20261225/PROTOCOL.md
+  results: research/prime_field_kangaroo_gpr_cheon_interval_20261225/REPORT.md
+question:
+  summary: >-
+    Evaluate the exact complexity frontier of bounded-interval prime-order E(F_p) ECDLP
+    (k in [0, W]) against auxiliary-input Cheon attacks ((G, [k]G, [k^d]G) with d|(N-1)),
+    proving empirically and formally why cold bounded-interval ECDLP stays locked at
+    Omega(sqrt(W)) while auxiliary [k^d]G cleanly achieves O(N^(1/3)) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust 2-stage Cheon BSGS solver recover 84/84 verified [k_rec]G==Q
+        solves across 21 prime-order 16..28b curves (d|(N-1), d~N^(1/3)) with sub-rho scaling
+        (alpha in [0.30, 0.40]) and beat matched cold W=16 Pollard rho by 2x..20x+ [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 768 matched bounded-interval solves (8 prime-order 24..32b curves,
+        W in {2^12, 2^16, 2^20, 2^24}), do bsgs_centered_negation, gpr_equivalence_kangaroo,
+        four_kangaroo, and pollard_2kangaroo obey the exact constant hierarchy
+        ~1.00 < ~1.36..1.45 < ~1.71 < ~2.00 while all locking at OLS alpha_W == 0.500 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Are >= 16,384 strictly distinct short-exponent points [k]G (k in [1, W],
+        W in {N^0.25, N^0.50}) across 24 prime-order 16..24b curves statistically
+        indistinguishable from full-range curve points across 6 coordinate statistics
+        (max |pooled Z| < 2.0) while a linear control separates by > 100 sigma [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Cheon two-stage O(N^(1/3)) balance, centered interval negation-halving,
+        4-kangaroo parity separation, and the Omega(sqrt(W)) bounded-interval generic lower
+        bound be proved constructively in zero-dep core Lean 4 v4.34.1 (>= 55 theorems,
+        0 sorry, standard axioms only) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Cheon d|(N-1) recovers 84/84 verified solves across 21 prime-order 16..28b curves
+        with step OLS slope in [0.30, 0.40] and EC-op slope in [0.33, 0.44] vs cold rho
+        in [0.46, 0.55], beating cold rho by 2x..30x in steps and >2x in raw EC ops at 24..28b [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 768/768 bounded-interval solves verify [k_rec]G==Q with strict constant hierarchy
+        bsgs (~1.00) < gpr (~1.36..1.45) < 4-kangaroo (~1.71) < 2-kangaroo (~2.00) and
+        O(1) DP-table RAM (< 8 KiB) for all three kangaroo solvers [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q2]
+      text: >-
+        All four cold bounded-interval solvers exhibit OLS log2(steps) vs log2(W) exponent
+        alpha_W in [0.47, 0.53] across W=2^12..2^24 with zero sub-sqrt(W) escape [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Short-exponent points across 24 prime-order 16..24b curves (16,384 distinct W=N^0.50
+        and exhaustive distinct W=N^0.25) match full-range points with max |pooled Z| < 2.5
+        (target < 2.0) across all 6 coordinate statistics while linear control exceeds 100 sigma [pcc:unverified].
+      confidence: 0.95
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/KangarooGprCheonInterval.lean builds cleanly under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 55 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-kangaroo-gpr-cheon-interval-20261225
+paths:
+  root: research/prime_field_kangaroo_gpr_cheon_interval_20261225
+  out: research/prime_field_kangaroo_gpr_cheon_interval_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_kangaroo_gpr_cheon_interval_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_kangaroo_gpr_cheon_interval_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_kangaroo_gpr_cheon_interval_20261225/native/target/release/prime_kangaroo_gpr_cheon
+      - --seeds
+      - research/prime_field_kangaroo_gpr_cheon_interval_20261225/SEEDS.json
+      - --out
+      - research/prime_field_kangaroo_gpr_cheon_interval_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_kangaroo_gpr_cheon_interval_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        84/84 Cheon and cold rho solves verify [k_rec]G==Q, Cheon step OLS slope is in
+        [0.30, 0.40], and Cheon beats cold Pollard rho by >= 2x in steps and raw EC ops at 28b [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: auxiliary [k^d]G with d|(N-1) genuinely breaks sqrt(N)
+        down to O(N^(1/3)) on prime-order E(F_p) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        768/768 bounded-interval solves verify [k_rec]G==Q, pooled S/sqrt(W) obeys
+        bsgs < gpr < 4-kangaroo < 2-kangaroo with O(1) DP-table RAM for kangaroos, and
+        all four solvers lock at alpha_W in [0.47, 0.53] [pcc:unverified].
+      verdict: >-
+        Cold bounded-interval frontier confirmed: equivalence classes and multi-kangaroo walks
+        sharpen the leading constant (2.00 -> 1.71 -> 1.36 -> 1.00) while remaining locked at
+        Omega(sqrt(W)) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        16,384 distinct W=N^0.50 and exhaustive W=N^0.25 short-exponent points show
+        max |pooled Z| < 2.5 across all 6 coordinate statistics while linear control > 100 sigma [pcc:unverified].
+      verdict: >-
+        Short-exponent coordinate indistinguishability confirmed on prime-order E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Cheon O(N^(1/3)) balance, negation-halving, parity separation, and Omega(sqrt(W))
+        generic lower bound formally certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 or Panel 2 solve fails exact [k_rec]G==Q verification.
+    - Panel 1 Cheon positive control fails to beat cold W=16 Pollard rho or has step slope >= 0.45.
+    - Panel 3 linear positive control fails to separate by > 100 sigma.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_kangaroo_gpr_cheon_interval_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_kangaroo_gpr_cheon_interval_20261225/REPORT.md
+    - research/prime_field_kangaroo_gpr_cheon_interval_20261225/REPORT.svg
+    - research/prime_field_kangaroo_gpr_cheon_interval_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-kangaroo-gpr-cheon-interval
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

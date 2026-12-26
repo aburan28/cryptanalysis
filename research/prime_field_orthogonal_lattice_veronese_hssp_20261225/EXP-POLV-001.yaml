@@ -1,0 +1,199 @@
+schema: crypto.experiment/v1
+id: EXP-POLV-001
+version: 1
+title: Prime-field E(F_p) Nguyen-Stern orthogonal lattices, coordinate subset-sum LLL decoupling, and Veronese Riemann-Roch kernel audit
+status: draft
+owner: antigravity-wave61d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - orthogonal-lattice
+  - nguyen-stern-hssp
+  - lll-reduction
+  - veronese-embedding
+  - riemann-roch
+  - lean4
+links:
+  protocol: research/prime_field_orthogonal_lattice_veronese_hssp_20261225/PROTOCOL.md
+  results: research/prime_field_orthogonal_lattice_veronese_hssp_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether polynomial-time exact integer LLL on orthogonal lattices
+    L^perp(a) mod p, Lagarias-Odlyzko coordinate subset-sum lattices, or degree-d Veronese
+    Riemann-Roch coordinate embeddings (1, x, y, x^2, xy, x^3) can extract hidden discrete-log
+    or multi-scalar relations on prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep exact BigInt Cohen LLL engine achieve 100.0% recovery on all three
+        positive controls: 48/48 Nguyen-Stern HSSP (28..36b), 48/48 Kannan-embedding HNP
+        (24..32b, 8..12 MSBs), and 240/240 planted E(F_p) collinear triples [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 prime-order E(F_p) curves (16..28b) and m in {6, 8, 12, 16}, do 12,096
+        exact LLL-reduced basis vectors of L^perp(x) and L^perp(x,y) show 0 excess group-zero
+        hits, |Z| < 2.0 small-x smoothness vs norm-identical random vectors, uniform scalar
+        residues s_v mod N, and 0.0% group transfer from exact ternary coordinate subset-sum
+        solutions [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 16 prime-order curves (12..18b), do degree-2 L(4O) and degree-3 L(6O) Veronese
+        determinants vanish on 100.0% of planted zero-sum tuples and 0.0% of random tuples
+        while Veronese LLL yields 0 excess smoothness, and does LLL-filtered IC lose strictly
+        in ops30 and wall time to direct IC and W=16 Pollard rho on 64/64 targets [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Nguyen-Stern lifting soundness, Riemann-Roch collinear-triple & Veronese kernel
+        equivalence, short-Weierstrass coordinate non-additivity (L^perp(x) not sublattice of
+        L_E), and Minkowski/counting Omega(sqrt(N)) bounds be proved constructively in core
+        Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Positive controls achieve 48/48 (100.0%) Nguyen-Stern HSSP recovery, 48/48 (100.0%)
+        Kannan HNP recovery, and 240/240 (100.0%) planted collinear-triple detection with
+        0 false positives [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 12,096/12,096 LLL vectors satisfy exact F_p orthogonality and [s_v]G==R_v, with
+        0 cold group-zero hits, |Z| < 2.0 small-x smoothness vs norm-identical random vectors,
+        uniform s_v mod N (|Z_chi2| < 2.0, KS p > 0.05), and 0.0% transfer from ternary
+        x-coordinate subset-sum solutions to E(F_p) [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Veronese L(4O) and L(6O) determinants vanish on 320/320 planted zero-sum tuples each
+        and ~0/320 random tuples, Veronese LLL shows |Z| < 2.0 smoothness vs random vectors,
+        and LLL-filtered IC loses strictly in ops30 and wall_ms to both direct IC and W=16
+        Pollard rho on 64/64 matched targets [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/PrimeOrthogonalVeroneseHssp.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 55 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-orthogonal-lattice-veronese-hssp-20261225
+paths:
+  root: research/prime_field_orthogonal_lattice_veronese_hssp_20261225
+  out: research/prime_field_orthogonal_lattice_veronese_hssp_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep exact BigInt Cohen LLL & Veronese crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_orthogonal_lattice_veronese_hssp_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_orthogonal_lattice_veronese_hssp_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_orthogonal_lattice_veronese_hssp_20261225/native/target/release/prime_orth_veronese_hssp
+      - --seeds
+      - research/prime_field_orthogonal_lattice_veronese_hssp_20261225/SEEDS.json
+      - --out
+      - research/prime_field_orthogonal_lattice_veronese_hssp_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_orthogonal_lattice_veronese_hssp_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        48/48 Nguyen-Stern HSSP, 48/48 Kannan HNP, and 240/240 planted collinear triples
+        recover with 100.0% accuracy and 0 false positives [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: exact BigInt Cohen LLL and Veronese determinants
+        faithfully solve linear modular/geometric hidden-structure problems [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 12,096 LLL vectors pass exact F_p orthogonality & group parity with 0 excess
+        group-zero hits, |Z| < 2.0 smoothness vs random vectors, uniform scalar residues,
+        and 0.0% transfer from ternary coordinate subset-sum hits [pcc:unverified].
+      verdict: >-
+        Coordinate orthogonal-lattice decoupling confirmed on prime-order E(F_p):
+        short modular coordinate relations do not induce group relations or smoothness [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Veronese L(4O)/L(6O) determinants match planted zero-sum tuples 320/320 each vs ~0/320
+        random, Veronese LLL gives |Z| < 2.0 smoothness, and LLL-filtered IC loses strictly
+        to direct IC and W=16 Pollard rho on 64/64 targets [pcc:unverified].
+      verdict: >-
+        Veronese Riemann-Roch kernel audit and cold solver obstruction confirmed:
+        Riemann-Roch detects only pre-existing zero-sum tuples and LLL filtering adds pure
+        overhead without escaping Omega(sqrt(N)) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry, and standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        Nguyen-Stern lifting, Riemann-Roch collinearity, short-Weierstrass coordinate
+        non-additivity, and Omega(sqrt(N)) counting bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 positive control fails 100.0% exact recovery.
+    - Any Panel 2 or Panel 3B vector fails exact F_p orthogonality or [s_v]G==R_v verification.
+    - Any Panel 3A planted Veronese determinant is nonzero or any Panel 3C solve fails [k_rec]G==Q.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_orthogonal_lattice_veronese_hssp_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_orthogonal_lattice_veronese_hssp_20261225/REPORT.md
+    - research/prime_field_orthogonal_lattice_veronese_hssp_20261225/REPORT.svg
+    - research/prime_field_orthogonal_lattice_veronese_hssp_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-orthogonal-lattice-veronese-hssp
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

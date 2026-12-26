@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "timeout": false,
+  "stdout": "\nrunning 1 test\ntest cryptanalysis::projected_five_union_sat::tests::exact_union_five_s3_correlated_source_fixed_witness_replays ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4265 filtered out; finished in 22.27s\n\n",
+  "stderr": "union_short_xor_lowering rows=5456 clauses=23506 conversion_s=0.147\nunion_circuit vars=285908 clauses=819151 xors=13910 build_s=7.483\nunion_fixed_control_total_s=21.707\n",
+  "wall_s": 22.286509016004857,
+  "user_s": 11.677669999999999,
+  "system_s": 10.591714,
+  "maxrss_kib": 2433372,
+  "cap_s": 120,
+  "as_limit_bytes": 4294967296
+}

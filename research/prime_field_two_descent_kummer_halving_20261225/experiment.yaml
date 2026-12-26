@@ -1,0 +1,207 @@
+schema: crypto.experiment/v1
+id: EXP-PTDKH-001
+version: 1
+title: Prime-field 2-descent Kummer homomorphisms, char-0 quartic coverings, exact algebraic point-halving chains, and odd-prime LSB(k) indistinguishability
+status: draft
+owner: antigravity-wave77c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - two-descent
+  - kummer-homomorphism
+  - point-halving
+  - quartic-homogeneous-space
+  - pohlig-hellman
+  - lean4
+links:
+  protocol: research/prime_field_two_descent_kummer_halving_20261225/PROTOCOL.md
+  results: research/prime_field_two_descent_kummer_halving_20261225/REPORT.md
+question:
+  summary: >-
+    Audit whether 2-descent Kummer homomorphisms, char-0 quartic homogeneous spaces
+    C_d: w^2 = d u^4 + A u^2 + B/d, or coordinate-only algebraic point-halving chains
+    (quartic factorization H_P(x) = 0 mod p) transfer any LSB(k) leakage or sub-rho
+    speedup to prime-order E(F_p), contrasted against live 2^e | #E(F_p) Kummer
+    Pohlig-Hellman and char-0 E(Q) height-compression positive controls [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 18 cyclic even-order E(F_p) curves with 2^e | #E(F_p) (e in {1..6}, 12..20b),
+        does delta(P) = (x(P) - e_1 | p) achieve 100% homomorphism accuracy, 100% O(1)
+        LSB(k) extraction (MI = 1.000000 bit), and live 2^e-Sylow halving Pohlig-Hellman
+        beating matched <-1>-rho by ~2^{e/2}x [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 12 explicit rational curves E/Q: y^2 = x(x^2 + A x + B) with rational points
+        on C_d: w^2 = d u^4 + A u^2 + B/d, do exact BigInt maps pi_d and phi achieve 100%
+        curve membership and 2x..4x logarithmic height compression vs ~1.00x mod-p collapse [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 36 prime-order E(F_p) curves (12..20b), does E(F_p)[2] = {O} collapse
+        E(F_p)/2E(F_p) = {0}, does coordinate-only quartic factorization half(P) achieve
+        10,800/10,800 exact unique halvings, and do 6 halving-chain observables across
+        18,000 cold targets (j = 1..16) show MI_bc ~ 0.0000 bits, AUC in [0.49, 0.51],
+        and |Z| < 2.5 against LSB(k), k mod 4, k mod 8, and MSB(k) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 336 verified live ECDLP solves (12..18b prime-order + 12..20b even-order),
+        do halving_step_rho and halving_chain_bsgs stay Omega(sqrt(N)) while incurring
+        15x..80x higher fmul than matched W=16 <-1>-rho [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can odd-order [2]-bijection, Hom(Z/NZ, Z/2Z) = {0}, the even-vs-odd parity
+        dichotomy, Weierstrass halving quartic and Kummer identities, char-0 C_d covering
+        identities, and Omega(sqrt(N)) walk invariance be certified in zero-dep Lean 4
+        v4.34.1 (>= 80 constructive 0-sorry theorems, < 15 s build) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Positive Control A: 3,600/3,600 Kummer homomorphism checks, 9,000/9,000 O(1)
+        LSB(k) extractions (MI = 1.000000 bit), exact 0/2 (and 0/4) halving multiplicity,
+        and 72/72 verified 2^e-Sylow halving PH solves beating matched rho by ~2^{e/2}x [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Positive Control B: 12/12 exact BigInt char-0 covering maps pi_d, phi, and [2]
+        with mean h(x(P))/h(u) ~ 2x and h(X(phi(P)))/h(u) ~ 4x vs ~1.00x mod-p collapse [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        36/36 prime-order curves have 0 F_p-rational 2-torsion points and 10,800/10,800
+        exact coordinate-only unique halvings [2]half(P) == P (0 remaining-cubic roots) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Across 18,000 cold targets (288,000 verified halvings, j = 1..16), all 6 chain
+        observables yield MI_bc < 0.002 bits, AUC in [0.49, 0.51], and max |Z| < 2.5
+        against LSB(k), k mod 4, k mod 8, and MSB(k) [pcc:unverified].
+      confidence: 0.95
+    - id: P5
+      about: [Q4]
+      text: >-
+        336/336 verified [k_rec]G == Q solves; prime-order neg_rho_w16, halving_step_rho,
+        and halving_chain_bsgs all satisfy alpha_gops in [0.42, 0.58], with halving_step_rho
+        incurring 15x..80x higher fmul than matched neg_rho_w16 [pcc:unverified].
+      confidence: 0.95
+    - id: P6
+      about: [Q5]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization compiles in < 15 s with >= 80 constructive
+        theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-two-descent-kummer-halving-20261225
+paths:
+  root: research/prime_field_two_descent_kummer_halving_20261225
+  out: research/prime_field_two_descent_kummer_halving_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_two_descent_kummer_halving_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_two_descent_kummer_halving_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 (Kummer PH, char-0 C_d, prime-order halving chain, and E2E ECDLP) under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_two_descent_kummer_halving_20261225/native/target/release/prime_two_descent_kummer_halving
+      - --seeds
+      - research/prime_field_two_descent_kummer_halving_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-two-descent-kummer-halving/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-two-descent-kummer-halving/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Positive Control A achieves 100% Kummer homomorphism, 100% LSB(k) (MI = 1.000000 bit),
+        and ~2^{e/2}x live PH speedup (72/72 verified), and Positive Control B achieves 12/12
+        exact BigInt char-0 covering maps with 2x..4x height compression vs ~1.00x mod-p [pcc:unverified].
+      verdict: >-
+        Both finite-field 2-torsion Kummer and char-0 2-descent positive controls calibrated [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        36/36 prime-order curves have E(F_p)[2] = {O}, 10,800/10,800 exact unique halvings,
+        0-bit chain leakage across 18,000 cold targets (MI_bc < 0.002, AUC in [0.49, 0.51],
+        max |Z| < 2.5), and 336/336 verified solves with halving_step_rho 15x..80x slower
+        in fmul than neg_rho_w16 at identical Omega(sqrt(N)) scaling [pcc:unverified].
+      verdict: >-
+        Scoped negative result: 2-descent Kummer homomorphisms collapse trivially and
+        coordinate-only point-halving chains leak zero LSB(k) or sub-rho advantage on
+        prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Odd-order [2]-bijection, parity dichotomy, halving quartic, and char-0 covering
+        obstructions certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Kummer homomorphism or LSB(k) mismatch on Positive Control A.
+    - Any failed exact BigInt char-0 covering map on Positive Control B.
+    - Any prime-order halving failure or unverified ECDLP solve.
+    - Any sorry, custom axiom, or < 80 theorems in Lean 4.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_two_descent_kummer_halving_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_two_descent_kummer_halving_20261225/REPORT.md
+    - research/prime_field_two_descent_kummer_halving_20261225/REPORT.svg
+    - research/prime_field_two_descent_kummer_halving_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-two-descent-kummer-halving
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

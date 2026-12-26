@@ -1,0 +1,9 @@
+# Persistent negative-results ledger
+
+## 2026-12-21: bounded-height rational pair-sum filter
+
+- **Mechanism:** reconstruct `x(Pi+Pj)` as a unique reduced `a/b` of bounded height `H=floor(sqrt(p/N))`, retain those full pair points, then use an explicit two-pair hash table and third-pair probes to find six-summand relations. This is distinct from a low-bit x bucket; Euclidean rational reconstruction and its all-pair construction are charged.
+- **Observed panel:** rational pair-list sizes `3,6,6`; `6,4,10`; `7,9,7`; `9,16,12` for `N=4,6,7,10`. Complete direct natural-target relations were `104,103,124,65`; rational survivors `6,1,1,0`; equal-size random survivors `2,0,1,1`. These tiny survivor differences support no enrichment claim.
+- **Exact failure term for the explicit hash schedule:** with T first-two-pair table entries, m3 third-pair candidates, and uniform full-group query sources, expected rows/query are `T m3/r`. At least `6N` rows require `6Nr/(T m3)` queries in expectation; probing costs at least m3 full-point operations/query. Hence cold work is `Omega(T+Nr/T)`, minimized at `Omega(sqrt(Nr)) = Omega(r^(7/12))` for `N=Theta(r^(1/6))`, before coefficient generation, rank loss, sparse LA or descent. If measured retention continues as `m_i=Theta(N)`, T=Theta(N²) and the probe term is `Theta(r^(5/6))`.
+- **Audit:** independent Sage rebuilt every pair and relation and brute-tested each rational fraction. Zero natural hits on the largest rational rung are descriptive censoring, not a proof of zero success. No held-out cold log or matched rho was run; no ECDLP performance claim follows.
+- **Scope:** rejects bounded-height filtering *with this explicit 3-pair hash retrieval* as the cube-root oracle. Does not rule out implicit contraction, different factor-base construction or structured rational lifts on special families. Never reuse this route as a proposed gain without a concrete escape from the `T+Nr/T` floor.

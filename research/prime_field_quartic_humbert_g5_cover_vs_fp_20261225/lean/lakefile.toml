@@ -1,0 +1,6 @@
+name = "quarticHumbertG5CoverVsFp"
+version = "0.1.0"
+defaultTargets = ["QuarticHumbertG5CoverVsFp"]
+
+[[lean_lib]]
+name = "QuarticHumbertG5CoverVsFp"

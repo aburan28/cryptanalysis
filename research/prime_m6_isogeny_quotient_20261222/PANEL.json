@@ -1,0 +1,11 @@
+{
+  "study": "prime-m6-isogeny-quotient-20261222",
+  "frozen_utc": "2026-12-22T02:03:25Z",
+  "selection": "first coordinate-canonical nonzero points, doubled and deduplicated; paired partners add T",
+  "curves": [
+    {"p": 4099, "a": 1, "b": 12, "order": 4106, "r": 2053, "n_labels": 10, "p_fid": 4099, "r_fid": 2053, "factor_db_status": "P", "trace": -6},
+    {"p": 8191, "a": 1, "b": 12, "order": 8266, "r": 4133, "n_labels": 12, "p_fid": 8191, "r_fid": 4133, "factor_db_status": "P", "trace": -74},
+    {"p": 16381, "a": 5, "b": 14, "order": 16334, "r": 8167, "n_labels": 14, "p_fid": 16381, "r_fid": 8167, "factor_db_status": "P", "trace": 48}
+  ],
+  "factordb_fetched_utc_date": "2026-12-22"
+}

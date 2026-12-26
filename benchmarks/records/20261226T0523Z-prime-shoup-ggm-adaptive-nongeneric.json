@@ -1,0 +1,195 @@
+{
+  "branch": "research/prime-shoup-ggm-adaptive-nongeneric-20261225",
+  "closed_utc": "2026-12-26T05:26:26+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/native/target/release/prime_shoup_ggm_audit",
+        "--seeds",
+        "research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-shoup-ggm-adaptive-nongeneric/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T05:23:10+00:00",
+      "wall_s": 4.788
+    }
+  ],
+  "commit": "59bc1087bddb8d99a344401037346a4edebd03c0",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T05:23:09+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-shoup-ggm-adaptive-nongeneric"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0523Z-prime-shoup-ggm-adaptive-nongeneric",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 30000,
+      "name": "p1a_shoup_max_z_excess",
+      "note": "Panel 1A Feistel Shoup oracle max one-sided excess Z across 30 grid points (30,000 trials; bday MAE 0.0081)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.4698
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 600,
+      "name": "p1b_additive_24b_shatter",
+      "note": "Panel 1B additive (F_p,+) q=1 shatter vs q=2 Shoup bound 1/p at 24b (600/600 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 11994977.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 50,
+      "name": "p1b_fp_star_ic_24b_shatter",
+      "note": "Panel 1B F_p^* safe-prime IC shatter vs Shoup ceiling at 24b (50/50 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.6256
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 50,
+      "name": "p1b_cheon_q_slope",
+      "note": "Panel 1B Cheon d-DLP OLS oracle-query slope across 16..24b (R^2=0.9860; 150.9x shatter at 24b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.297,
+        0.3609
+      ],
+      "unit": "ratio",
+      "value": 0.329
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 800,
+      "name": "p1b_parity_rho_ratio",
+      "note": "Panel 1B real E(F_p) vs Shoup opaque W=16 Pollard rho parity ratio (BSGS=1.0000; max |Z|=1.752)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0063
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 240,
+      "name": "p2_neg_rho_t_over_sqrt_n",
+      "note": "Panel 2 generic W=16 <-1>-quotient Pollard rho T_coll/sqrt(N) across 14..20b (OLS slope 0.4982)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9729
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 240,
+      "name": "p2_best_nongeneric_t_over_sqrt_n",
+      "note": "Panel 2 best non-generic coordinate strategy (qr_legendre_steered_walk) T_coll/sqrt(N); 0/6 beat neg-rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.2416
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 240,
+      "name": "p2_greedy_r4_min_t_over_sqrt_n",
+      "note": "Panel 2 fastest r=4 greedy coordinate walk (smooth_x_biased_walk) T_coll/sqrt(N) (greedy/hamming/lsb 5.15..5.39x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.9863
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 240,
+      "name": "p2_x_diff_beam_t_over_sqrt_n",
+      "note": "Panel 2 x_diff_beam_walk T_coll/sqrt(N) (OLS slope 0.8275; 869,035 trivial abelian diamond collisions)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 30.2072
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4000,
+      "name": "p3_max_z_excess_shoup",
+      "note": "Panel 3 adaptive q-query envelope max excess Z across 112 strategy-bit-budget cells (0 violations, 11322/11322 wins verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.2892
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 4.788
+    }
+  ],
+  "problem": "ecdlp:prime-shoup-ggm-adaptive-nongeneric",
+  "raw": [
+    {
+      "bytes": 53957,
+      "path": "benchmarks/20261225-prime-shoup-ggm-adaptive-nongeneric/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/69/69aab25f1ea7bb6cb76b9e97b34d11729c2d248ac980d8315d64551a8a10b122",
+      "sha256": "69aab25f1ea7bb6cb76b9e97b34d11729c2d248ac980d8315d64551a8a10b122",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_shoup_ggm_adaptive_nongeneric_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-shoup-ggm-adaptive-nongeneric",
+  "status": "measured",
+  "summary": "Wave 72B Shoup GGM vs non-generic adaptive audit: P1A 30/30 Feistel oracle compliant (30k trials, max Z=1.470, bday MAE=0.0081); P1B additive 600/600 (1q, 1.20e7x), Fp* IC 50/50 (2.63x), Cheon 50/50 (slope 0.3290, 150.9x), real-vs-Shoup parity rho=1.0063 bsgs=1.0000 max|Z|=1.752; P2 1920/1920 verified on 12 cold 14..20b curves (0/6 beat neg-rho 0.973x, 0/6 <1.0x); P3 11322/11322 wins verified across 4k targets (0/112 Shoup violations, max Z=1.289); 90 Lean 4 theorems (0 sorry)",
+  "validation": null
+}
