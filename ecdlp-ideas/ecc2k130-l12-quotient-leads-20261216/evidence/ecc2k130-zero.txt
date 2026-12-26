@@ -1,0 +1,11 @@
+    Blocking waiting for file lock on build directory
+   Compiling cryptanalysis-suite v0.1.0 (/home/adamburan/work/wt-ecc2k130-l12-quotient-leads-20261216/suite)
+    Finished `release` profile [optimized] target(s) in 27m 03s
+     Running `target/release/examples/zhang_binary_net --curve ecc2k130`
+curve=ecc2k130 a=680564733841876926932320129493409985129 b=0
+W_v=0x0
+W_(v+e)=0x111ece6a19dbef87d33d99c82dea5f02c
+W_(v-e)=0x315fb63be8a0b1ab4cfa1a97324f9e367
+X_v=0x73beb8ce5b0d93dcd606e1b4eee8f43cd
+Omega=0x1d754c963d22b76fc7d1b65eb1c0fae9f
+relation=true
