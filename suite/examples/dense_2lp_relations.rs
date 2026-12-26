@@ -28,6 +28,8 @@ enum DenseArm {
     B8,
     P4,
     P8,
+    D0c,
+    P8c,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -674,14 +676,24 @@ struct ReplayDocument {
     recovered: Option<u64>,
 }
 
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+enum ReplayMode {
+    #[default]
+    Full,
+    ClosedRelations,
+}
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 struct ReplayOutcome {
+    mode: ReplayMode,
     relations: usize,
     replayed: usize,
     failed: usize,
     partials: usize,
     partials_replayed: usize,
     partials_failed: usize,
+    partial_candidates_not_replayed: usize,
     extra_terms: usize,
     extra_terms_replayed: usize,
     target_replayed: bool,
@@ -706,6 +718,10 @@ fn replay_point(point: residual_walk::Pt) -> ReplayPoint {
 
 impl ReplayDocument {
     fn verify(&self) -> ReplayOutcome {
+        self.verify_with_mode(ReplayMode::Full)
+    }
+
+    fn verify_with_mode(&self, mode: ReplayMode) -> ReplayOutcome {
         let raw = residual_walk::Instance {
             curve: residual_walk::Curve::new(self.p, self.a, self.b, self.r, point(self.g.clone())),
             q: point(self.q.clone()),
@@ -720,6 +736,7 @@ impl ReplayDocument {
         let expected: Vec<_> = self.pool.iter().cloned().map(point).collect();
         assert_eq!(pool.points, expected);
         let mut outcome = ReplayOutcome {
+            mode,
             relations: self.relations.len(),
             partials: self.partials.len(),
             extra_terms: self
@@ -741,13 +758,17 @@ impl ReplayDocument {
                 outcome.failed += 1;
             }
         }
-        for partial in &self.partials {
-            if verify_partial_relation(&public, &base, &pool, partial) {
-                outcome.partials_replayed += 1;
-                outcome.extra_terms_replayed += partial.extra_base_coefficients.len();
-            } else {
-                outcome.partials_failed += 1;
+        if mode == ReplayMode::Full {
+            for partial in &self.partials {
+                if verify_partial_relation(&public, &base, &pool, partial) {
+                    outcome.partials_replayed += 1;
+                    outcome.extra_terms_replayed += partial.extra_base_coefficients.len();
+                } else {
+                    outcome.partials_failed += 1;
+                }
             }
+        } else {
+            outcome.partial_candidates_not_replayed = self.partials.len();
         }
         outcome.target_replayed = self
             .recovered
@@ -860,7 +881,9 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         | DenseArm::B4
         | DenseArm::B8
         | DenseArm::P4
-        | DenseArm::P8 => {
+        | DenseArm::P8
+        | DenseArm::D0c
+        | DenseArm::P8c => {
             base_period = match arm {
                 DenseArm::M2 | DenseArm::B4 | DenseArm::B8 => 2,
                 DenseArm::M4 => 4,
@@ -868,7 +891,7 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
             };
             base_budget = match arm {
                 DenseArm::B4 | DenseArm::P4 => 4,
-                DenseArm::B8 | DenseArm::P8 => 8,
+                DenseArm::B8 | DenseArm::P8 | DenseArm::P8c => 8,
                 DenseArm::M2 | DenseArm::M4 | DenseArm::Dense2lp => usize::MAX,
                 _ => 0,
             };
@@ -882,7 +905,7 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 base_budget,
                 match arm {
                     DenseArm::P4 => 4,
-                    DenseArm::P8 => 8,
+                    DenseArm::P8 | DenseArm::P8c => 8,
                     _ => 0,
                 },
             );
@@ -912,25 +935,39 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         }
     };
     let replay = replay_document(&collector, pool.as_ref(), &partials);
-    let replay_outcome = replay.verify();
+    let closure_only = matches!(arm, DenseArm::D0c | DenseArm::P8c);
+    let replay_outcome = replay.verify_with_mode(if closure_only {
+        ReplayMode::ClosedRelations
+    } else {
+        ReplayMode::Full
+    });
     let correct = collector.recovered.map(|d| d == instance.d);
     let producer_work = collector.public.curve.work.snapshot();
     let work = producer_work
         .checked_add(replay_outcome.independent_work)
         .expect("charged work counter overflow");
+    let candidate_policy = if closure_only {
+        replay_outcome.partials_replayed == 0
+            && replay_outcome.partial_candidates_not_replayed == partials.len()
+            && replay_outcome.extra_terms_replayed == 0
+    } else {
+        replay_outcome.partials_replayed == partials.len()
+            && replay_outcome.extra_terms_replayed == multi_stats.total_extra_terms
+    };
     let complete = collector.complete()
         && work.complete_work() <= CAP
         && correct == Some(true)
         && replay_outcome.failed == 0
         && replay_outcome.partials_failed == 0
         && replay_outcome.replayed == collector.relations.len()
-        && replay_outcome.partials_replayed == partials.len()
         && replay_outcome.extra_terms == multi_stats.total_extra_terms
-        && replay_outcome.extra_terms_replayed == multi_stats.total_extra_terms
+        && candidate_policy
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
     let report = Report {
-        schema: if matches!(arm, DenseArm::D0 | DenseArm::P4 | DenseArm::P8) {
+        schema: if matches!(arm, DenseArm::D0c | DenseArm::P8c) {
+            "closure-only-replay-row/v1"
+        } else if matches!(arm, DenseArm::D0 | DenseArm::P4 | DenseArm::P8) {
             "replay-accounting-row/v1"
         } else if matches!(arm, DenseArm::B4 | DenseArm::B8) {
             "budgeted-multibase-walk-row/v1"
@@ -996,6 +1033,8 @@ fn parse_arm(value: &str) -> DenseArm {
         "b8" => DenseArm::B8,
         "p4" => DenseArm::P4,
         "p8" => DenseArm::P8,
+        "d0c" => DenseArm::D0c,
+        "p8c" => DenseArm::P8c,
         _ => panic!("unknown arm"),
     }
 }
@@ -1016,12 +1055,20 @@ fn main() {
         Some("replay") => {
             let bytes = fs::read(&args[2]).unwrap();
             let replay: ReplayDocument = serde_json::from_slice(&bytes).unwrap();
-            println!("{}", serde_json::to_string(&replay.verify()).unwrap());
+            let mode = match args.get(3).map(String::as_str) {
+                Some("closure") => ReplayMode::ClosedRelations,
+                None => ReplayMode::Full,
+                _ => panic!("replay mode must be closure when present"),
+            };
+            println!(
+                "{}",
+                serde_json::to_string(&replay.verify_with_mode(mode)).unwrap()
+            );
         }
         Some("controls") => {
             println!("{{\"controls\":\"use focused Rust library tests\"}}");
         }
-        _ => panic!("usage: cell BITS SEED ARM [REPLAY_JSON] | replay FILE | controls"),
+        _ => panic!("usage: cell BITS SEED ARM [REPLAY_JSON] | replay FILE [closure] | controls"),
     }
 }
 
@@ -1234,6 +1281,36 @@ mod multibase_tests {
                 assert_tracked_point(&public, &base, &primed);
             }
         }
+    }
+
+    #[test]
+    fn closure_replay_preserves_rank_relations_and_charges_only_closed() {
+        let (full, full_document) = run_cell(12, 11, DenseArm::P8);
+        let (closed, closed_document) = run_cell(12, 11, DenseArm::P8c);
+        assert!(full.complete && closed.complete);
+        assert_eq!(full.producer_work, closed.producer_work);
+        assert_eq!(
+            serde_json::to_vec(&full_document).unwrap(),
+            serde_json::to_vec(&closed_document).unwrap()
+        );
+        let full_outcome = full_document.verify();
+        let closed_outcome = closed_document.verify_with_mode(ReplayMode::ClosedRelations);
+        assert_eq!(closed_outcome.replayed, closed_outcome.relations);
+        assert_eq!(closed_outcome.failed, 0);
+        assert!(closed_outcome.target_replayed);
+        assert_eq!(closed_outcome.partials_replayed, 0);
+        assert_eq!(
+            closed_outcome.partial_candidates_not_replayed,
+            full_outcome.partials
+        );
+        assert!(
+            closed_outcome.independent_work.complete_work()
+                < full_outcome.independent_work.complete_work()
+        );
+        assert!(closed.complete_work < full.complete_work);
+        let mut mutated = closed_document;
+        mutated.relations[0].da += 1;
+        assert!(mutated.verify_with_mode(ReplayMode::ClosedRelations).failed > 0);
     }
 
     #[test]
