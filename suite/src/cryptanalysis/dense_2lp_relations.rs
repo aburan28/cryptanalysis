@@ -18,17 +18,15 @@ pub struct PartialRelation {
     pub su: i64,
     pub v: usize,
     pub sv: i64,
+    #[serde(default)]
+    pub extra_base_coefficients: Vec<(usize, i64)>,
 }
 
 impl PartialRelation {
-    pub(crate) fn residual_mod(&self, work: &Work, r: u64) -> Relation {
-        Relation::new(
-            work,
-            r,
-            self.da,
-            self.db,
-            vec![(self.base_index, self.base_coefficient)],
-        )
+    fn residual_mod(&self, work: &Work, r: u64) -> Relation {
+        let mut coefficients = self.extra_base_coefficients.clone();
+        coefficients.push((self.base_index, self.base_coefficient));
+        Relation::new(work, r, self.da, self.db, coefficients)
     }
 }
 
@@ -60,6 +58,23 @@ pub fn verify_partial_relation(
             .curve
             .mul_signed(base_point, partial.base_coefficient),
     );
+    let mut previous_index = None;
+    for &(index, coefficient) in &partial.extra_base_coefficients {
+        instance.curve.work.filter();
+        let Some(extra_point) = base.points.get(index) else {
+            return false;
+        };
+        if coefficient == 0 || previous_index.is_some_and(|previous| previous >= index) {
+            return false;
+        }
+        if coefficient < 0 {
+            instance.curve.work.count_add();
+        }
+        acc = instance
+            .curve
+            .sub_point(&acc, &instance.curve.mul_signed(extra_point, coefficient));
+        previous_index = Some(index);
+    }
     acc = instance
         .curve
         .sub_point(&acc, &instance.curve.mul_signed(left, partial.su));
@@ -399,7 +414,9 @@ impl SignedLpGraph {
                 let anchor_expression = scale_relation(work, self.r, &connecting, anchor_u);
                 self.set_anchor(work, component_u, &anchor_expression, cap)?;
                 self.stats.anchored_components += 1;
-                for edge in component_u_edges_before_connect.expect("captured before connecting edge") {
+                for edge in
+                    component_u_edges_before_connect.expect("captured before connecting edge")
+                {
                     cap_guard(work, cap)?;
                     if let Some(projection) = self.projection(work, &edge) {
                         projections.push(projection);
@@ -863,6 +880,7 @@ mod tests {
             su,
             v,
             sv,
+            extra_base_coefficients: Vec::new(),
         }
     }
 
@@ -1007,6 +1025,7 @@ mod tests {
                 su: 1,
                 v,
                 sv: 1,
+                extra_base_coefficients: Vec::new(),
             };
             graph.insert(&work, partial);
         }
@@ -1019,8 +1038,78 @@ mod tests {
             su: 1,
             v: 0,
             sv: 1,
+            extra_base_coefficients: Vec::new(),
         };
         assert_eq!(graph.insert(&work, connecting).len(), 1);
+    }
+
+    #[test]
+    fn multibase_partials_replay_normalize_and_reject_mutations() {
+        let (public, base, pool) = fixture();
+        let mut target = base.points[0];
+        target = public
+            .curve
+            .add_point(&target, &public.curve.mul_signed(&base.points[0], -2));
+        target = public
+            .curve
+            .add_point(&target, &public.curve.mul_signed(&base.points[1], 2));
+        target = public
+            .curve
+            .add_point(&target, &public.curve.mul_signed(&base.points[2], -1));
+        target = public.curve.add_point(&target, &pool.points[0]);
+        target = public.curve.add_point(&target, &pool.points[1]);
+        let da = (0..public.curve.r)
+            .find(|&scalar| public.curve.mul_point(&public.curve.g, scalar) == target)
+            .unwrap();
+        let partial = PartialRelation {
+            da,
+            db: 0,
+            base_index: 0,
+            base_coefficient: 1,
+            u: 0,
+            su: 1,
+            v: 1,
+            sv: 1,
+            extra_base_coefficients: vec![(0, -2), (1, 2), (2, -1)],
+        };
+        let before = public.curve.work.snapshot();
+        assert!(verify_partial_relation(&public, &base, &pool, &partial));
+        let after = public.curve.work.snapshot();
+        assert!(after.fp_add >= before.fp_add + 2);
+        let relation = partial.residual_mod(&public.curve.work, public.curve.r);
+        assert_eq!(relation.coeffs, vec![(0, -1), (1, 2), (2, -1)]);
+        let mut base_target = public.curve.sub_point(&target, &pool.points[0]);
+        base_target = public.curve.sub_point(&base_target, &pool.points[1]);
+        let full_da = (0..public.curve.r)
+            .find(|&scalar| public.curve.mul_point(&public.curve.g, scalar) == base_target)
+            .unwrap();
+        let full_relation = Relation::new(
+            &public.curve.work,
+            public.curve.r,
+            full_da,
+            0,
+            relation.coeffs.clone(),
+        );
+        assert!(verify_relation(&public, &base, &full_relation));
+        let mut collector = BaseCollector::new(public, base);
+        assert!(collector.push(full_relation));
+        assert_eq!(collector.rank.rank(), 1);
+        let (public, base, pool) = fixture();
+        let mut mutated = partial.clone();
+        mutated.extra_base_coefficients[1].1 += 1;
+        assert!(!verify_partial_relation(&public, &base, &pool, &mutated));
+        let mut unsorted = partial.clone();
+        unsorted.extra_base_coefficients.swap(0, 1);
+        assert!(!verify_partial_relation(&public, &base, &pool, &unsorted));
+        let mut zero = partial;
+        zero.extra_base_coefficients[2].1 = 0;
+        assert!(!verify_partial_relation(&public, &base, &pool, &zero));
+        let (public, base, pool) = fixture();
+        let mut collector = Dense2lpCollector::new(public, base, pool);
+        collector.accept(mutated);
+        assert!(collector.partials.is_empty());
+        assert_eq!(collector.base.rank.rank(), 0);
+        assert_eq!(collector.failed_partial_replay, 1);
     }
 
     #[test]

@@ -25,8 +25,8 @@ enum DenseArm {
     OneLp,
     Dense2lp,
     D0,
-    D1,
-    C,
+    M2,
+    M4,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -77,9 +77,13 @@ struct Report {
     nulls: Option<NullSummary>,
     replay: ReplayOutcome,
     independent_replay_group_ops: u64,
-    reporter_preflight: Option<ReporterPreflight>,
-    reporter_work: Option<u64>,
-    pool_retries: Option<usize>,
+    base_period: usize,
+    total_steps: usize,
+    natural_steps: usize,
+    base_steps: usize,
+    natural_partials: usize,
+    total_extra_terms: usize,
+    max_extra_terms: usize,
 }
 
 #[derive(Clone)]
@@ -120,6 +124,63 @@ impl Walk {
         public.curve.work.scalar();
         public.curve.work.scalar();
         self.point = public.curve.add_point(&self.point, &point);
+    }
+}
+
+struct TrackedWalk {
+    walk: Walk,
+    coefficients: Vec<i64>,
+    base_period: usize,
+    steps: usize,
+    base_steps: usize,
+    base_stream: u64,
+}
+
+impl TrackedWalk {
+    fn new(public: &PublicInstance, b: usize, bits: u32, seed: u64, base_period: usize) -> Self {
+        Self {
+            walk: Walk::new(public, stream(0x64656e7365, bits, seed)),
+            coefficients: vec![0; b],
+            base_period,
+            steps: 0,
+            base_steps: 0,
+            base_stream: stream(0x6261736573746570, bits, seed),
+        }
+    }
+
+    fn step(&mut self, public: &PublicInstance, base: &FactorBase) {
+        self.steps += 1;
+        if self.base_period > 0 && self.steps % self.base_period == 0 {
+            let z = splitmix64(&public.curve.work, &mut self.base_stream);
+            let index = z as usize % base.len();
+            let sign = if z >> 63 == 0 { 1 } else { -1 };
+            self.base_step(public, base, index, sign);
+        } else {
+            self.walk.step(public);
+        }
+    }
+
+    fn base_step(&mut self, public: &PublicInstance, base: &FactorBase, index: usize, sign: i64) {
+        if sign < 0 {
+            public.curve.work.count_add();
+        }
+        let point = public.curve.mul_signed(&base.points[index], sign);
+        self.walk.point = public.curve.add_point(&self.walk.point, &point);
+        public.curve.work.scalar();
+        self.coefficients[index] += sign;
+        self.base_steps += 1;
+    }
+
+    fn extra_coefficients(&self, public: &PublicInstance) -> Vec<(usize, i64)> {
+        let mut extra = Vec::new();
+        for (index, &coefficient) in self.coefficients.iter().enumerate() {
+            public.curve.work.filter();
+            if coefficient != 0 {
+                public.curve.work.scalar();
+                extra.push((index, -coefficient));
+            }
+        }
+        extra
     }
 }
 
@@ -362,13 +423,24 @@ fn canonical(
     }
 }
 
+#[derive(Default)]
+struct MultiBaseStats {
+    total_steps: usize,
+    natural_steps: usize,
+    base_steps: usize,
+    natural_partials: usize,
+    total_extra_terms: usize,
+    max_extra_terms: usize,
+}
+
 fn dense_arm(
     public: PublicInstance,
     b: usize,
     pool_size: usize,
     bits: u32,
     seed: u64,
-) -> (Dense2lpCollector, usize) {
+    base_period: usize,
+) -> (Dense2lpCollector, usize, MultiBaseStats) {
     let base = FactorBase::build(&public.curve, b).expect("frozen factor base");
     let pool = build_disjoint_pool(&public.curve, &base, pool_size).expect("frozen pool");
     let mut table: HashMap<residual_walk::Pt, Vec<PairTerm>> = HashMap::new();
@@ -394,10 +466,11 @@ fn dense_arm(
     }
     let table_entries = table.values().map(Vec::len).sum();
     let mut collector = Dense2lpCollector::new(public, base, pool);
-    let mut walk = Walk::new(&collector.base.public, stream(0x7374727563, bits, seed));
+    let mut walk = TrackedWalk::new(&collector.base.public, b, bits, seed, base_period);
+    let mut stats = MultiBaseStats::default();
     while !collector.base.complete() && collector.base.public.curve.work.complete_work() <= CAP {
-        walk.step(&collector.base.public);
-        if walk.point.inf {
+        walk.step(&collector.base.public, &collector.base.base);
+        if walk.walk.point.inf {
             continue;
         }
         for i in 0..b {
@@ -405,7 +478,7 @@ fn dense_arm(
                 .base
                 .public
                 .curve
-                .sub_point(&walk.point, &collector.base.base.points[i]);
+                .sub_point(&walk.walk.point, &collector.base.base.points[i]);
             if residual.inf {
                 continue;
             }
@@ -416,19 +489,30 @@ fn dense_arm(
                 continue;
             };
             for term in terms {
-                let accepted = collector.accept_capped(
-                    PartialRelation {
-                        da: walk.a,
-                        db: walk.b,
-                        base_index: i,
-                        base_coefficient: 1,
-                        u: term.u,
-                        su: sign * term.su,
-                        v: term.v,
-                        sv: sign * term.sv,
-                    },
-                    CAP,
-                );
+                let extra_base_coefficients = if base_period > 0 {
+                    walk.extra_coefficients(&collector.base.public)
+                } else {
+                    Vec::new()
+                };
+                let width = extra_base_coefficients.len();
+                let partial = PartialRelation {
+                    da: walk.walk.a,
+                    db: walk.walk.b,
+                    base_index: i,
+                    base_coefficient: 1,
+                    u: term.u,
+                    su: sign * term.su,
+                    v: term.v,
+                    sv: sign * term.sv,
+                    extra_base_coefficients,
+                };
+                let before = collector.partials.len();
+                let accepted = collector.accept_capped(partial, CAP);
+                if collector.partials.len() > before {
+                    stats.natural_partials += 1;
+                    stats.total_extra_terms += width;
+                    stats.max_extra_terms = stats.max_extra_terms.max(width);
+                }
                 if accepted.is_err() {
                     break;
                 }
@@ -443,7 +527,10 @@ fn dense_arm(
             }
         }
     }
-    (collector, table_entries)
+    stats.total_steps = walk.steps;
+    stats.natural_steps = walk.steps - walk.base_steps;
+    stats.base_steps = walk.base_steps;
+    (collector, table_entries, stats)
 }
 
 #[derive(Clone, Copy)]
@@ -658,6 +745,8 @@ struct ReplayOutcome {
     partials: usize,
     partials_replayed: usize,
     partials_failed: usize,
+    extra_terms: usize,
+    extra_terms_replayed: usize,
     target_replayed: bool,
     independent_group_ops: u64,
 }
@@ -696,6 +785,11 @@ impl ReplayDocument {
         let mut outcome = ReplayOutcome {
             relations: self.relations.len(),
             partials: self.partials.len(),
+            extra_terms: self
+                .partials
+                .iter()
+                .map(|partial| partial.extra_base_coefficients.len())
+                .sum(),
             ..ReplayOutcome::default()
         };
         for relation in &self.relations {
@@ -723,6 +817,22 @@ impl ReplayDocument {
                             .curve
                             .mul_signed(&base.points[partial.base_index], partial.base_coefficient),
                     );
+                    let mut extras_valid = true;
+                    let mut previous_index = None;
+                    for &(index, coefficient) in &partial.extra_base_coefficients {
+                        if coefficient == 0
+                            || index >= base.points.len()
+                            || previous_index.is_some_and(|previous| previous >= index)
+                        {
+                            extras_valid = false;
+                            break;
+                        }
+                        acc = instance.curve.sub(
+                            &acc,
+                            &instance.curve.mul_signed(&base.points[index], coefficient),
+                        );
+                        previous_index = Some(index);
+                    }
                     acc = instance.curve.sub(
                         &acc,
                         &instance.curve.mul_signed(&pool[partial.u], partial.su),
@@ -731,10 +841,11 @@ impl ReplayDocument {
                         &acc,
                         &instance.curve.mul_signed(&pool[partial.v], partial.sv),
                     );
-                    acc.inf
+                    extras_valid && acc.inf
                 };
             if valid {
                 outcome.partials_replayed += 1;
+                outcome.extra_terms_replayed += partial.extra_base_coefficients.len();
             } else {
                 outcome.partials_failed += 1;
             }
@@ -789,6 +900,8 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
     let r = instance.curve.n;
     let b = ((r as f64).powf(1.0 / 3.0).ceil() as usize).max(1);
     let pool_size = ((b as f64).powf(1.10).ceil() as usize).max(2);
+    let mut multi_stats = MultiBaseStats::default();
+    let mut base_period = 0;
     let (
         collector,
         pool,
@@ -843,14 +956,21 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
                 None,
             )
         }
-        DenseArm::Dense2lp | DenseArm::D0 => {
-            let (dense, table_entries) = dense_arm(
+        DenseArm::Dense2lp | DenseArm::D0 | DenseArm::M2 | DenseArm::M4 => {
+            base_period = match arm {
+                DenseArm::M2 => 2,
+                DenseArm::M4 => 4,
+                _ => 0,
+            };
+            let (dense, table_entries, stats) = dense_arm(
                 PublicInstance::from_raw(&instance),
                 b,
                 pool_size,
                 bits,
                 seed,
+                base_period,
             );
+            multi_stats = stats;
             let (graph_summary, nulls, null_work) = null_analysis(&dense, bits, seed);
             let Dense2lpCollector {
                 base,
@@ -924,13 +1044,19 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         && replay_outcome.partials_failed == 0
         && replay_outcome.replayed == collector.relations.len()
         && replay_outcome.partials_replayed == partials.len()
+        && replay_outcome.extra_terms == multi_stats.total_extra_terms
+        && replay_outcome.extra_terms_replayed == multi_stats.total_extra_terms
         && replay_outcome.target_replayed;
     let unique_edges = graph.as_ref().map(|summary| summary.edges).unwrap_or(0);
     let (reporter_preflight, reporter_work, pool_retries) = structured
         .map(|(preflight, work, retries)| (Some(preflight), Some(work), Some(retries)))
         .unwrap_or((None, None, None));
     let report = Report {
-        schema: "structured-2lp-bsgs-row/v1",
+        schema: if matches!(arm, DenseArm::D0 | DenseArm::M2 | DenseArm::M4) {
+            "multibase-2lp-walk-row/v1"
+        } else {
+            "dense-2lp-relations-row/v1"
+        },
         arm,
         bits,
         seed,
@@ -963,9 +1089,13 @@ fn run_cell(bits: u32, seed: u64, arm: DenseArm) -> (Report, ReplayDocument) {
         nulls,
         replay: replay_outcome.clone(),
         independent_replay_group_ops: replay_outcome.independent_group_ops,
-        reporter_preflight,
-        reporter_work,
-        pool_retries,
+        base_period,
+        total_steps: multi_stats.total_steps,
+        natural_steps: multi_stats.natural_steps,
+        base_steps: multi_stats.base_steps,
+        natural_partials: multi_stats.natural_partials,
+        total_extra_terms: multi_stats.total_extra_terms,
+        max_extra_terms: multi_stats.max_extra_terms,
     };
     (report, replay)
 }
@@ -976,8 +1106,8 @@ fn parse_arm(value: &str) -> DenseArm {
         "1lp" => DenseArm::OneLp,
         "dense2lp" => DenseArm::Dense2lp,
         "d0" => DenseArm::D0,
-        "d1" => DenseArm::D1,
-        "c" => DenseArm::C,
+        "m2" => DenseArm::M2,
+        "m4" => DenseArm::M4,
         _ => panic!("unknown arm"),
     }
 }
@@ -1004,5 +1134,151 @@ fn main() {
             println!("{{\"controls\":\"use focused Rust library tests\"}}");
         }
         _ => panic!("usage: cell BITS SEED ARM [REPLAY_JSON] | replay FILE | controls"),
+    }
+}
+
+#[cfg(test)]
+mod multibase_tests {
+    use super::*;
+
+    fn assert_tracked_point(public: &PublicInstance, base: &FactorBase, walk: &TrackedWalk) {
+        let mut expected = public.curve.combine(&public.q, walk.walk.a, walk.walk.b);
+        for (index, &coefficient) in walk.coefficients.iter().enumerate() {
+            if coefficient != 0 {
+                expected = public.curve.add_point(
+                    &expected,
+                    &public.curve.mul_signed(&base.points[index], coefficient),
+                );
+            }
+        }
+        assert_eq!(walk.walk.point, expected);
+    }
+
+    #[test]
+    fn tracked_walk_periods_are_deterministic_and_replayable() {
+        let raw = generate_instance(12, 11);
+        let public = PublicInstance::from_raw(&raw);
+        let base = FactorBase::build(&public.curve, 4).unwrap();
+        for (period, expected_base_steps) in [(2, 10), (4, 5)] {
+            let mut first = TrackedWalk::new(&public, 4, 12, 11, period);
+            let mut second = TrackedWalk::new(&public, 4, 12, 11, period);
+            for _ in 0..20 {
+                first.step(&public, &base);
+                second.step(&public, &base);
+                assert_tracked_point(&public, &base, &first);
+            }
+            assert_eq!(first.steps, 20);
+            assert_eq!(first.base_steps, expected_base_steps);
+            assert_eq!(first.walk.a, second.walk.a);
+            assert_eq!(first.walk.b, second.walk.b);
+            assert_eq!(first.walk.point, second.walk.point);
+            assert_eq!(first.coefficients, second.coefficients);
+            assert_eq!(first.base_stream, second.base_stream);
+            let extra = first.extra_coefficients(&public);
+            assert!(extra.windows(2).all(|pair| pair[0].0 < pair[1].0));
+            assert!(extra.iter().all(|term| term.1 != 0));
+        }
+    }
+
+    #[test]
+    fn zero_period_matches_original_walk() {
+        let raw = generate_instance(12, 11);
+        let public = PublicInstance::from_raw(&raw);
+        let base = FactorBase::build(&public.curve, 4).unwrap();
+        let mut tracked = TrackedWalk::new(&public, 4, 12, 11, 0);
+        let mut original = Walk::new(&public, stream(0x64656e7365, 12, 11));
+        for _ in 0..20 {
+            tracked.step(&public, &base);
+            original.step(&public);
+            assert_eq!(tracked.walk.point, original.point);
+            assert_eq!(tracked.walk.a, original.a);
+            assert_eq!(tracked.walk.b, original.b);
+        }
+        assert_eq!(tracked.base_steps, 0);
+        assert!(tracked
+            .coefficients
+            .iter()
+            .all(|&coefficient| coefficient == 0));
+    }
+
+    #[test]
+    fn planted_repeated_and_cancelling_steps_are_charged() {
+        let raw = generate_instance(12, 11);
+        let public = PublicInstance::from_raw(&raw);
+        let base = FactorBase::build(&public.curve, 4).unwrap();
+        let mut walk = TrackedWalk::new(&public, 4, 12, 11, 2);
+        walk.base_step(&public, &base, 0, 1);
+        walk.base_step(&public, &base, 0, -1);
+        walk.base_step(&public, &base, 1, 1);
+        walk.base_step(&public, &base, 1, 1);
+        assert_eq!(walk.coefficients, vec![0, 2, 0, 0]);
+        assert_eq!(walk.base_steps, 4);
+        assert_eq!(walk.extra_coefficients(&public), vec![(1, -2)]);
+        assert_tracked_point(&public, &base, &walk);
+        walk.walk.point = residual_walk::Pt::INFINITY;
+        let before = public.curve.work.snapshot();
+        walk.base_step(&public, &base, 2, -1);
+        let after = public.curve.work.snapshot();
+        assert_eq!(after.fp_add, before.fp_add + 1);
+        assert!(after.scalar_ops > before.scalar_ops);
+    }
+
+    #[test]
+    fn independent_replay_rejects_every_extra_mutation() {
+        let raw = generate_instance(12, 11);
+        let public = PublicInstance::from_raw(&raw);
+        let base = FactorBase::build(&public.curve, 4).unwrap();
+        let pool = cryptanalysis_suite::cryptanalysis::quasilinear_relations::build_disjoint_pool(
+            &public.curve,
+            &base,
+            6,
+        )
+        .unwrap();
+        let mut target = base.points[0];
+        target = public
+            .curve
+            .add_point(&target, &public.curve.mul_signed(&base.points[0], -2));
+        target = public
+            .curve
+            .add_point(&target, &public.curve.mul_signed(&base.points[1], 2));
+        target = public
+            .curve
+            .add_point(&target, &public.curve.mul_signed(&base.points[2], -1));
+        target = public.curve.add_point(&target, &pool.points[0]);
+        target = public.curve.add_point(&target, &pool.points[1]);
+        let da = (0..public.curve.r)
+            .find(|&scalar| public.curve.mul_point(&public.curve.g, scalar) == target)
+            .unwrap();
+        let partial = PartialRelation {
+            da,
+            db: 0,
+            base_index: 0,
+            base_coefficient: 1,
+            u: 0,
+            su: 1,
+            v: 1,
+            sv: 1,
+            extra_base_coefficients: vec![(0, -2), (1, 2), (2, -1)],
+        };
+        let collector = BaseCollector::new(public, base);
+        let document = replay_document(&collector, Some(&pool), &[partial]);
+        let outcome = document.verify();
+        assert_eq!(outcome.partials_replayed, 1);
+        assert_eq!(outcome.extra_terms_replayed, 3);
+        for index in 0..3 {
+            let mut mutated = document.clone();
+            mutated.partials[0].extra_base_coefficients[index].1 += 1;
+            assert_eq!(mutated.verify().partials_failed, 1);
+        }
+        let mut out_of_range = document.clone();
+        let base_len = out_of_range.factor_base.len();
+        out_of_range.partials[0].extra_base_coefficients[0].0 = base_len;
+        assert_eq!(out_of_range.verify().partials_failed, 1);
+        let mut unsorted = document.clone();
+        unsorted.partials[0].extra_base_coefficients.swap(0, 1);
+        assert_eq!(unsorted.verify().partials_failed, 1);
+        let mut zero = document;
+        zero.partials[0].extra_base_coefficients[2].1 = 0;
+        assert_eq!(zero.verify().partials_failed, 1);
     }
 }
