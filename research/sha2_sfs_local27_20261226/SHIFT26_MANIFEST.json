@@ -1,0 +1,30 @@
+{
+  "schema": "sha2-sfs-shift26-manifest/v1",
+  "status": "input-frozen-before-solver",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "ebb05c73a79e3d870e73063293058708fadb1a8f",
+  "hashes_sha256": {
+    "exporter_source": "2172e4716ddd0c9028b5ff2a1182fe5b8cbbd8539e1422db1393db0775b7e333",
+    "exporter_binary": "7df985fe0c8faa3ea628d3a0bd0a820f22d07fd6841a4f23c5ed3e3bc1ebf4a4",
+    "solver_source": "82f94dccb01d5a68a7846aa3b827728d34da23b04411af235f541ec7af9d9893",
+    "independent_sha256": "e7a5aa1e6d6c9e05ad6f62448121fda885597115448d7dd02acb03f205c0875d",
+    "dimacs": "7eadd058be7e4621c1d12c840d37ba965d6d67f61edd942267d12b2683b6545e",
+    "dimacs_gzip_n": "8bdb8d100af673119fc48cfed1cc0403326560af9d4130c2745834674a0ee25f",
+    "input_map": "52229d4a18f4dce5988913aba82f900df8834a37e6ffd2773ea4dd317390c816"
+  },
+  "dimacs_variables": 20514,
+  "dimacs_clauses": 87042,
+  "solver": "Python-SAT 1.9.dev27, cadical195",
+  "solver_conflict_budget": 5000000,
+  "solver_wall_cap_seconds": 600,
+  "solver_virtual_memory_cap_bytes": 4294967296,
+  "solver_workers": 1,
+  "random_seed": null,
+  "export_command": "RUSTUP_HOME=/workspace/.rustup CARGO_HOME=/workspace/.cargo /workspace/.cargo/bin/cargo build --release --locked --example sha2_sfs_schedule_pin26 (from suite at study_base_commit, with byte-identical exporter source copied in); target/release/examples/sha2_sfs_schedule_pin26 research/sha2_sfs_local27_20261226/runs/shift26/instance",
+  "solve_command": "timeout 600 /workspace/sha2venv/bin/python research/sha2_sfs_local27_20261226/solve_schedule_pin26.py research/sha2_sfs_local27_20261226/runs/shift26/instance.cnf research/sha2_sfs_local27_20261226/runs/shift26/instance.map.json research/sha2_sfs_local27_20261226/runs/shift26/result.json",
+  "arithmetic_control": {
+    "sigma0_delta_hex": "27f42515",
+    "all_zero_head_difference_indices_through_w28": [3, 11, 12, 26, 27, 28],
+    "all_zero_head_modular_difference_w26_hex": "3a0b9aea"
+  }
+}
