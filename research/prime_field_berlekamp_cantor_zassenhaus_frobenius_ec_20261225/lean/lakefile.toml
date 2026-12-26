@@ -1,0 +1,6 @@
+name = "berlekampCantorZassenhausFrobeniusEcWall"
+version = "0.1.0"
+defaultTargets = ["BerlekampCantorZassenhausFrobeniusEcWall"]
+
+[[lean_lib]]
+name = "BerlekampCantorZassenhausFrobeniusEcWall"
