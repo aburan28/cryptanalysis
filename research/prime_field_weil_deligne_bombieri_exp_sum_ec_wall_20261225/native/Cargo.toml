@@ -1,0 +1,8 @@
+[package]
+name = "prime_weil_bombieri_exp_sum"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_weil_bombieri_exp_sum"
+path = "src/main.rs"

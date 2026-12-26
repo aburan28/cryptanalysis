@@ -1,0 +1,6 @@
+name = "weilDeligneBombieriExpSumEcWall"
+version = "0.1.0"
+defaultTargets = ["WeilDeligneBombieriExpSumEcWall"]
+
+[[lean_lib]]
+name = "WeilDeligneBombieriExpSumEcWall"
