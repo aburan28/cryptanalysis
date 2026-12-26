@@ -1,0 +1,201 @@
+schema: crypto.experiment/v1
+id: EXP-PBCZ-001
+version: 1
+title: Prime-field E(F_p) Berlekamp Frobenius matrix and Cantor-Zassenhaus factorization vs unknown-k division-polynomial degree explosion
+status: draft
+owner: antigravity-wave87d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - berlekamp-factorization
+  - cantor-zassenhaus
+  - division-polynomials
+  - frobenius-matrix
+  - lean4
+links:
+  protocol: research/prime_field_berlekamp_cz_divpoly_wall_20261225/PROTOCOL.md
+  results: research/prime_field_berlekamp_cz_divpoly_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Determine why exact Berlekamp Frobenius-matrix ker(Q - I) and Cantor-Zassenhaus
+    polynomial factorization over F_p[X] succeed in polynomial time — including
+    computing N-free small-known-k elliptic curve division [k]^{-1} Q via
+    phi_k(x) - x(Q) psi_k(x)^2 = 0 — yet fail completely on cold prime-order
+    E(F_p) ECDLP due to quadratic degree blowup deg(F_k) = k^2, Omega(M^3)
+    cumulative batch degree, and exact zero-bit key leakage of the Frobenius
+    splitting pattern [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do zero-dep Berlekamp (exact ker(Q - I)) and Cantor-Zassenhaus (DDF+EDF)
+        achieve 100% factorization parity and exact dim ker(Q - I) == num_factors
+        with O(log p) scaling (OLS < 0.12) across 96 polynomials (deg 4..24, 12..20b) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does N-free F_p-root finding on F_k(x) = phi_k(x) - x(Q) psi_k(x)^2 solve
+        [k]P = Q with 100% unique-root accuracy and O(log p) scaling (OLS < 0.12)
+        across 1,120 cold prime-order curve-division tests (k in {2,3,5,7}, 12..18b) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does the Berlekamp splitting pattern dim ker(Q - I) and degree partition of
+        F_k(x) (k in {2,3,5}) leak zero bits about dlog_G(Q) across 14,000 cold
+        targets (AUC in [0.493, 0.507], MI_bc <= 0.0002 bits), while cumulative
+        division-polynomial batching explodes as sum_{j=1}^M j^2 = Theta(M^3) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head live E2E benchmarks across 28 cold prime-order curves (12..18b),
+        does W=16 negation Pollard rho beat both Berlekamp-splitting-guided rho
+        (> 50x fmul overhead) and sequential division-polynomial scan (> 100x at 18b)
+        on 28/28 curves while k=3 N-free division runs in O(log p) [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Cantor-Zassenhaus half-exponent factorization, Frobenius kernel-subspace
+        closure, prime-order unique k-division bijection, translation-orbit Frobenius
+        equivariance, sum-of-squares cubic degree formula, and k^2 vs sqrt(N)
+        complexity separation be proved in zero-dep Lean 4 v4.34.1 (>= 105 theorems,
+        0 sorry) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        96/96 exact Berlekamp-vs-CZ factorization parity, 96/96 exact
+        dim ker(Q - I) == num_irreducible_factors, and OLS < 0.12 << 0.50 in log_2(p) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        1,120/1,120 exact N-free curve-division recoveries [k]P == Q with unique
+        F_p-rational root, exact deg(F_k) = k^2 (4, 9, 25, 49), and OLS < 0.12 << 0.50 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        100.0% exact single E(F_p) linear factor across 14,000 targets x k in {2,3,5},
+        AUC in [0.493, 0.507] and MI_bc <= 0.0002 bits against dlog_G(Q), exact
+        deg(F_k) = k^2 for k = 1..15 and exact cubic cumulative degree Theta(M^3) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        W=16 negation Pollard rho (112/112 verified, OLS ~ 0.50) beats Berlekamp-guided
+        rho (> 50x fmul overhead, 112/112) and sequential division-polynomial scan
+        (OLS ~ 1.00, > 100x at 18b, 112/112) on 28/28 curves, while k=3 N-free control
+        runs in OLS < 0.12 [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization builds in < 15 s with >= 105 public
+        theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-berlekamp-cz-divpoly-wall-20261225
+paths:
+  root: research/prime_field_berlekamp_cz_divpoly_wall_20261225
+  out: research/prime_field_berlekamp_cz_divpoly_wall_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_berlekamp_cz_divpoly_wall_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_berlekamp_cz_divpoly_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_berlekamp_cz_divpoly_wall_20261225/native/target/release/prime_pbcz_wall
+      - --seeds
+      - research/prime_field_berlekamp_cz_divpoly_wall_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-berlekamp-cz-divpoly-wall/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-berlekamp-cz-divpoly-wall/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        96/96 Berlekamp-vs-CZ parity and 1,120/1,120 N-free curve-division recoveries
+        both pass with O(log p) scaling (OLS < 0.12) [pcc:unverified].
+      verdict: >-
+        Positive polynomial-time factorization and small-known-k division controls
+        certified [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        14,000 cold targets exhibit 100.0% single E(F_p) root and zero key leakage
+        (AUC in [0.493, 0.507], MI_bc <= 0.0002 bits), degree wall confirms exact
+        k^2 and Omega(M^3), and W=16 negation Pollard rho beats Berlekamp-guided rho
+        (> 50x fmul overhead) and sequential scan (> 100x at 18b) on 28/28 curves [pcc:unverified].
+      verdict: >-
+        Closed obstruction on cold prime-field E(F_p) ECDLP: polynomial-time F_p[X]
+        factorization is walled off by quadratic degree explosion deg(F_k) = k^2,
+        cubic batching Omega(M^3), and exact Frobenius-orbit Q-invariance [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 105 public theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal Berlekamp/CZ/division-polynomial wall theorems certified [pcc:unverified].
+  invalidation:
+    - Any Berlekamp vs Cantor-Zassenhaus factorization or kernel-dimension mismatch.
+    - Any failed N-free [k]P == Q recovery or extra E(F_p) root on prime-order curves.
+    - Any failed [k_rec]G == Q verification in Panel 4 E2E benchmarks.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_berlekamp_cz_divpoly_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_berlekamp_cz_divpoly_wall_20261225/REPORT.md
+    - research/prime_field_berlekamp_cz_divpoly_wall_20261225/REPORT.svg
+    - research/prime_field_berlekamp_cz_divpoly_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-berlekamp-cz-divpoly-wall
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

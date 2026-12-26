@@ -1,0 +1,6 @@
+name = "berlekampCzDivPolyWall"
+version = "0.1.0"
+defaultTargets = ["BerlekampCzDivPolyWall"]
+
+[[lean_lib]]
+name = "BerlekampCzDivPolyWall"

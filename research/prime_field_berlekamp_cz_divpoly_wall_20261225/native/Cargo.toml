@@ -1,0 +1,12 @@
+[package]
+name = "prime_pbcz_wall"
+version = "0.1.0"
+edition = "2021"
+description = "Wave 87D zero-dep Berlekamp/Cantor-Zassenhaus F_p[X] factorization and elliptic division-polynomial wall benchmark"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
