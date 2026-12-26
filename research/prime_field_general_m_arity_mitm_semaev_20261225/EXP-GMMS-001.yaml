@@ -1,0 +1,214 @@
+schema: crypto.experiment/v1
+id: EXP-GMMS-001
+version: 1
+title: Universal m-arity prime-field index-calculus exponent dichotomy — free-oracle O(p^(2/(m+1))) escape vs MITM m-cancellation wall and Semaev S_(m+1) blowup
+status: draft
+owner: antigravity-wave80a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - index-calculus
+  - meet-in-the-middle
+  - semaev-summation-polynomial
+  - m-cancellation
+  - weighted-am-gm
+  - lean4
+links:
+  protocol: research/prime_field_general_m_arity_mitm_semaev_20261225/PROTOCOL.md
+  results: research/prime_field_general_m_arity_mitm_semaev_20261225/REPORT.md
+question:
+  summary: >-
+    Audit the exact universal m-arity prime-field E(F_p) index-calculus exponent
+    dichotomy: live free-oracle O(p^(2/(m+1))) sub-rho escape for m >= 4 vs the
+    universal MITM m-cancellation wall Omega(p^(a/(2a-1))) > Omega(sqrt(p)) for all
+    m >= 2 and 1 <= a < m, plus Semaev S_(m+1) 2^(m-1) algebraic degree blowup
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 27 cold prime-order E(F_p) curves (12..20b), does exact counted-oracle
+        m-split index calculus with sparse weight-m Wiedemann LA verify 108/108
+        [k_rec]G==Q solves and achieve live sub-rho scaling p^(2/(m+1)) for m=4
+        (~0.400) and m=5 (~0.333) while m=2 (~0.667) and m=3 (~0.500) remain
+        super-rho or constant-factor worse than W=16 <-1>-rho [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 21 cold prime-order E(F_p) curves (12..18b), do all 5 honest coordinate-only
+        MITM (m,a) solvers {(2,1),(3,2),(4,2),(4,3),(5,3)} (105/105 verified, ZERO
+        oracle) exhibit exact m-cancellation, obey alpha_rel >= a/(2a-1) > 0.50 with
+        Theta(|B|^a) RAM, and lose strictly to matched W=16 <-1>-rho on 21/21 curves
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does constructive Sylvester-resultant evaluation of S_3, S_4, S_5 over F_p
+        verify deg_(x_i)=2^(m-1), deg_tot=m*2^(m-1), and 192/192 on-curve vanishing,
+        and on 256-bit secp256k1 do all MITM a>=1 and S_(m+1) Macaulay costs remain
+        strictly above 128b while free-oracle crosses below 128b at m>=4 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the universal MITM super-rho theorem a/(2a-1) > 1/2, constructive general
+        integer Weighted AM-GM (B^a + T)^2 > p for all a>=2, exact m-cancellation,
+        free-oracle dichotomy 2/(m+1) < 1/2 <-> m>=4, and Semaev degree blowup be
+        proved in zero-dep core Lean 4 v4.34.1 with >= 80 theorems and 0 sorry
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Free-oracle index calculus verifies 108/108 solves on 27 cold 12..20b curves
+        with OLS total-ops slopes in [0.60, 0.72] (m=2), [0.45, 0.56] (m=3),
+        [0.35, 0.46] (m=4, live sub-rho), and [0.28, 0.40] (m=5, live sub-rho)
+        [pcc:unverified].
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: >-
+        Honest MITM verifies 105/105 solves on 21 cold 12..18b curves with relation
+        OLS slopes matching a/(2a-1) ({1.000, 0.667, 0.667, 0.600, 0.600}), exact
+        m-cancellation within 0.05 between (3,2)/(4,2) and (4,3)/(5,3), and strict
+        loss to matched W=16 <-1>-rho on 21/21 curves [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q2]
+      text: >-
+        Matched W=16 <-1>-negation Pollard rho verifies 108/108 solves across 27 curves
+        with OLS slope in [0.45, 0.55], 0 unescaped short-cycle traps, and O(1) RAM
+        (< 2 KiB) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Constructive S_3, S_4, S_5 verify deg_(x_i)=(2,4,8), deg_tot=(4,12,32), and
+        192/192 on-curve vanishing over F_10007; on 256-bit secp256k1 MITM stays >128b
+        for all a in {1,2,3,4,5,10} and Macaulay F5 exceeds 2^169 while free-oracle
+        drops below 128b at m>=4 [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/GeneralMArityMitmSemaev.lean compiles cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 80 theorems, 0 sorry, zero external
+        dependencies, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-general-m-arity-mitm-semaev-20261225
+paths:
+  root: research/prime_field_general_m_arity_mitm_semaev_20261225
+  out: research/prime_field_general_m_arity_mitm_semaev_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust general m-arity MITM/Semaev crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_general_m_arity_mitm_semaev_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_general_m_arity_mitm_semaev_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_general_m_arity_mitm_semaev_20261225/native/target/release/prime_general_m_mitm_semaev
+      - --seeds
+      - research/prime_field_general_m_arity_mitm_semaev_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-general-m-arity-mitm-semaev/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-general-m-arity-mitm-semaev/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        108/108 free-oracle solves verify [k_rec]G==Q across 27 12..20b curves with
+        m=4 and m=5 OLS slopes strictly < 0.46 while m=2 > 0.60 and m=3 in [0.45, 0.56]
+        [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: free-oracle prime-field index calculus achieves
+        live sub-rho O(p^(2/(m+1))) scaling for m >= 4, isolating the relation-solving
+        step as the sole obstruction [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        105/105 honest MITM solves and 108/108 W=16 <-1>-rho solves verify [k_rec]G==Q,
+        all 5 MITM (m,a) solvers obey alpha_rel > 0.50 with m-cancellation between
+        (3,2)/(4,2) and (4,3)/(5,3), and lose strictly to W=16 <-1>-rho on 21/21 curves
+        [pcc:unverified].
+      verdict: >-
+        Universal MITM m-cancellation wall confirmed: no finite (m,a) MITM split can
+        beat O(sqrt(p)) in operations or memory on prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Constructive S_3, S_4, S_5 certify deg_(x_i)=2^(m-1), deg_tot=m*2^(m-1), and
+        192/192 on-curve vanishing, and 256-bit security table confirms MITM > 128b
+        and Macaulay > 169b across all m [pcc:unverified].
+      verdict: >-
+        Semaev S_(m+1) exponential degree and Macaulay blowup confirmed, closing both
+        MITM and algebraic prime-field m-arity routes on secp256k1 [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive theorems,
+        0 sorry, and standard axioms only [pcc:unverified].
+      verdict: >-
+        Universal MITM exponent wall, constructive Weighted AM-GM, m-cancellation,
+        and m=4 free-oracle dichotomy certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 free-oracle, Panel 2 MITM, or Pollard rho solve fails [k_rec]G==Q verification.
+    - Any Panel 1 or Panel 2 relation fails on-curve sum verification.
+    - Any Panel 3 constructive S_3, S_4, or S_5 degree or on-curve vanishing check fails.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_general_m_arity_mitm_semaev_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_general_m_arity_mitm_semaev_20261225/REPORT.md
+    - research/prime_field_general_m_arity_mitm_semaev_20261225/REPORT.svg
+    - research/prime_field_general_m_arity_mitm_semaev_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-general-m-arity-mitm-semaev
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
