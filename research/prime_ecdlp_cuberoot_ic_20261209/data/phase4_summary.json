@@ -1,0 +1,526 @@
+{
+  "phase": "Phase 4 \u2014 Strictly Ordinary Non-Special Curves (j != 0, 1728) & 100% Pure Algebraic Index Calculus",
+  "rule_audit": {
+    "rule_file": "ecdlp-index-calculus-only",
+    "zero_j0_or_j1728_curves": true,
+    "tate_cornacchia_non_isogeny_certified": true,
+    "zero_supersingular_anomalous_or_low_mov": true,
+    "zero_bsgs_rho_kangaroo_dp_or_mitm": true,
+    "ic_vs_ic_benchmarking_only": true
+  },
+  "ordinary_224_to_384bit_split_rank_certification": [
+    {
+      "curve": "NIST_P224_secp224r1",
+      "bits": 224,
+      "j_inv_hex": "0xc55630164a29a17b465f4a532fa010aabe1ffc9fdea639fc47307d75",
+      "j_not_0_or_1728": true,
+      "S3_1_2": 3,
+      "S4_2_2": 6,
+      "S5_2_3": 15,
+      "S6_3_3_isotropic_drop": 68
+    },
+    {
+      "curve": "NIST_P256_secp256r1",
+      "bits": 256,
+      "j_inv_hex": "0x1198954424ebb0f8479de43131caece8ee0a9b13a558c21e0b2f74e3fcd36aa3",
+      "j_not_0_or_1728": true,
+      "S3_1_2": 3,
+      "S4_2_2": 6,
+      "S5_2_3": 15,
+      "S6_3_3_isotropic_drop": 68
+    },
+    {
+      "curve": "Curve25519_Weierstrass",
+      "bits": 255,
+      "j_inv_hex": "0x56c143fbfba334948229e71bacc4801f4321f1a7c4591336f27d7903cb215317",
+      "j_not_0_or_1728": true,
+      "S3_1_2": 3,
+      "S4_2_2": 6,
+      "S5_2_3": 15,
+      "S6_3_3_isotropic_drop": 68
+    },
+    {
+      "curve": "NIST_P384_secp384r1",
+      "bits": 384,
+      "j_inv_hex": "0x518a082af8607c03213839c2b6efae43d5cd8c65cd5865926ed9160babd0375237286aca1f65c23db03a303b04a2855b",
+      "j_not_0_or_1728": true,
+      "S3_1_2": 3,
+      "S4_2_2": 6,
+      "S5_2_3": 15,
+      "S6_3_3_isotropic_drop": 68
+    }
+  ],
+  "track16_pkm_kummer_highlights": {
+    "curves_certified": [
+      "p786433_ord",
+      "p2_ord"
+    ],
+    "panel1_t2_count": 72,
+    "panel2_t3_count": 56,
+    "panel3_tgrowth_count": 50
+  },
+  "track17_pure_algebraic_ic_summary": {
+    "total_jsonl_rows": 56,
+    "total_scalar_blind_targets_verified": 665,
+    "zero_special_j_violations": true,
+    "zero_sub_sqrt_fb_violations": true,
+    "ols_scaling_fits": {
+      "PureIC_NewtonParabola_m4_1LP": {
+        "curve_count": 15,
+        "n_min": 65171,
+        "n_max": 134219009,
+        "p_max": 1073741789,
+        "cold_muls_vs_n_fit": {
+          "n_points": 15,
+          "alpha_slope": 0.7026,
+          "ci95_low": 0.50628,
+          "ci95_high": 0.89893,
+          "intercept_log2": 11.5389,
+          "r_squared": 0.81731
+        },
+        "cold_wall_ms_vs_n_fit": {
+          "n_points": 15,
+          "alpha_slope": 0.71759,
+          "ci95_low": 0.52031,
+          "ci95_high": 0.91487,
+          "intercept_log2": -8.8662,
+          "r_squared": 0.82212
+        },
+        "online_muls_vs_n_fit": {
+          "n_points": 15,
+          "alpha_slope": 0.66466,
+          "ci95_low": 0.59128,
+          "ci95_high": 0.73804,
+          "intercept_log2": 1.5251,
+          "r_squared": 0.96628
+        },
+        "wiedemann_la_muls_vs_n_fit": {
+          "n_points": 15,
+          "alpha_slope": 0.55417,
+          "ci95_low": 0.52389,
+          "ci95_high": 0.58444,
+          "intercept_log2": 8.9578,
+          "r_squared": 0.99153
+        }
+      },
+      "PureIC_NewtonParabola_m4_CubeRootFB": {
+        "curve_count": 13,
+        "n_min": 65171,
+        "n_max": 16782299,
+        "p_max": 134217689,
+        "cold_muls_vs_n_fit": {
+          "n_points": 13,
+          "alpha_slope": 0.57431,
+          "ci95_low": 0.04572,
+          "ci95_high": 1.1029,
+          "intercept_log2": 14.44,
+          "r_squared": 0.32765
+        },
+        "cold_wall_ms_vs_n_fit": {
+          "n_points": 13,
+          "alpha_slope": 0.559,
+          "ci95_low": 0.12071,
+          "ci95_high": 0.9973,
+          "intercept_log2": -5.2093,
+          "r_squared": 0.40175
+        },
+        "online_muls_vs_n_fit": {
+          "n_points": 13,
+          "alpha_slope": 0.6367,
+          "ci95_low": 0.55514,
+          "ci95_high": 0.71826,
+          "intercept_log2": 1.4192,
+          "r_squared": 0.96177
+        },
+        "wiedemann_la_muls_vs_n_fit": {
+          "n_points": 13,
+          "alpha_slope": 0.60957,
+          "ci95_low": 0.52377,
+          "ci95_high": 0.69537,
+          "intercept_log2": 9.3621,
+          "r_squared": 0.95421
+        },
+        "bridged_regime_cold_muls_vs_n_fit": {
+          "n_points": 7,
+          "alpha_slope": 0.90051,
+          "ci95_low": 0.84838,
+          "ci95_high": 0.95264,
+          "intercept_log2": 6.0156,
+          "r_squared": 0.99664
+        },
+        "bridged_regime_cold_wall_ms_vs_n_fit": {
+          "n_points": 7,
+          "alpha_slope": 0.8161,
+          "ci95_low": 0.78334,
+          "ci95_high": 0.84885,
+          "intercept_log2": -11.9548,
+          "r_squared": 0.99838
+        },
+        "zero_ec_add_coupon_tail_cold_muls_vs_n_fit": {
+          "n_points": 6,
+          "alpha_slope": 1.02686,
+          "ci95_low": 0.36817,
+          "ci95_high": 1.68555,
+          "intercept_log2": 7.9258,
+          "r_squared": 0.751
+        }
+      },
+      "PureIC_S3_1LP_GainGraph": {
+        "curve_count": 15,
+        "n_min": 65171,
+        "n_max": 134219009,
+        "p_max": 1073741789,
+        "cold_muls_vs_n_fit": {
+          "n_points": 15,
+          "alpha_slope": 0.80851,
+          "ci95_low": 0.76741,
+          "ci95_high": 0.84961,
+          "intercept_log2": 4.5339,
+          "r_squared": 0.99266
+        },
+        "cold_wall_ms_vs_n_fit": {
+          "n_points": 15,
+          "alpha_slope": 0.70698,
+          "ci95_low": 0.64975,
+          "ci95_high": 0.76421,
+          "intercept_log2": -13.2846,
+          "r_squared": 0.98159
+        },
+        "online_muls_vs_n_fit": {
+          "n_points": 15,
+          "alpha_slope": 0.63478,
+          "ci95_low": 0.54156,
+          "ci95_high": 0.72799,
+          "intercept_log2": 0.9832,
+          "r_squared": 0.94186
+        },
+        "wiedemann_la_muls_vs_n_fit": {
+          "n_points": 15,
+          "alpha_slope": 0.27157,
+          "ci95_low": 0.20206,
+          "ci95_high": 0.34107,
+          "intercept_log2": 8.8377,
+          "r_squared": 0.84208
+        }
+      },
+      "PureIC_S3_FullFB_Baseline": {
+        "curve_count": 13,
+        "n_min": 65171,
+        "n_max": 16782299,
+        "p_max": 134217689,
+        "cold_muls_vs_n_fit": {
+          "n_points": 13,
+          "alpha_slope": 1.02899,
+          "ci95_low": 0.96515,
+          "ci95_high": 1.09284,
+          "intercept_log2": 3.0187,
+          "r_squared": 0.99076
+        },
+        "cold_wall_ms_vs_n_fit": {
+          "n_points": 13,
+          "alpha_slope": 0.91661,
+          "ci95_low": 0.84263,
+          "ci95_high": 0.99058,
+          "intercept_log2": -14.7596,
+          "r_squared": 0.98447
+        },
+        "online_muls_vs_n_fit": {
+          "n_points": 13,
+          "alpha_slope": 0.67433,
+          "ci95_low": 0.61378,
+          "ci95_high": 0.73489,
+          "intercept_log2": 1.5619,
+          "r_squared": 0.98084
+        },
+        "wiedemann_la_muls_vs_n_fit": {
+          "n_points": 13,
+          "alpha_slope": 0.70455,
+          "ci95_low": 0.65469,
+          "ci95_high": 0.75442,
+          "intercept_log2": 5.0249,
+          "r_squared": 0.98801
+        }
+      }
+    },
+    "ic_vs_ic_matched_speedups": [
+      {
+        "curve": "ord_a2_L16",
+        "p": 65521,
+        "n": 65171,
+        "baseline_S3_FullFB_cold_muls": 836630.1,
+        "baseline_S3_FullFB_cold_ms": 1.291,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 218299.9,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 3.832,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 3.647,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 56941142.2,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 0.015,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.03,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 28139558.7,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.03,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.06
+      },
+      {
+        "curve": "nist_a3_L16",
+        "p": 65521,
+        "n": 65563,
+        "baseline_S3_FullFB_cold_muls": 949678.2,
+        "baseline_S3_FullFB_cold_ms": 1.192,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 198238.2,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 4.791,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 3.883,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 56940304.9,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 0.017,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.029,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 2600891.2,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.365,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.448
+      },
+      {
+        "curve": "mont_c25519_L18",
+        "p": 262139,
+        "n": 65551,
+        "baseline_S3_FullFB_cold_muls": 632630.8,
+        "baseline_S3_FullFB_cold_ms": 0.869,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 191612.2,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 3.302,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 2.776,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 1755809.0,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 0.36,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.277,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 24661712.7,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.026,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.046
+      },
+      {
+        "curve": "nist_a3_L18",
+        "p": 262139,
+        "n": 262583,
+        "baseline_S3_FullFB_cold_muls": 2497302.2,
+        "baseline_S3_FullFB_cold_ms": 2.556,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 513448.7,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 4.864,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 4.253,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 4957849.2,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 0.504,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.377,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 7167833.6,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.348,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.39
+      },
+      {
+        "curve": "nist_a3_L20",
+        "p": 1048573,
+        "n": 1046807,
+        "baseline_S3_FullFB_cold_muls": 14511412.8,
+        "baseline_S3_FullFB_cold_ms": 12.295,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 1799302.0,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 8.065,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 7.353,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 16791482.9,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 0.864,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.606,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 93777769.8,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.155,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.149
+      },
+      {
+        "curve": "ord_a2_L20",
+        "p": 1048573,
+        "n": 1049603,
+        "baseline_S3_FullFB_cold_muls": 9833615.7,
+        "baseline_S3_FullFB_cold_ms": 8.851,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 1557288.5,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 6.315,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 5.858,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 489295344.3,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 0.02,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.026,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 19887152.9,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.494,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.52
+      },
+      {
+        "curve": "mont_c25519_L21",
+        "p": 2097143,
+        "n": 262079,
+        "baseline_S3_FullFB_cold_muls": 2856249.3,
+        "baseline_S3_FullFB_cold_ms": 2.813,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 662227.8,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 4.313,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 3.806,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 153345864.9,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 0.019,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.025,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 6694417.3,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.427,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.455
+      },
+      {
+        "curve": "nist_a3_L21",
+        "p": 2097143,
+        "n": 2096111,
+        "baseline_S3_FullFB_cold_muls": 23627966.7,
+        "baseline_S3_FullFB_cold_ms": 19.444,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 2825230.1,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 8.363,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 7.821,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 28528687.9,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 0.828,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.579,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 39559473.3,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.597,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.62
+      },
+      {
+        "curve": "nist_a3_L22",
+        "p": 4194301,
+        "n": 4193963,
+        "baseline_S3_FullFB_cold_muls": 50721469.2,
+        "baseline_S3_FullFB_cold_ms": 40.326,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 4917896.3,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 10.314,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 9.506,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 57299113.2,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 0.885,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.635,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 205999570.0,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.246,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.21
+      },
+      {
+        "curve": "ord_a2_L22",
+        "p": 4194301,
+        "n": 4194793,
+        "baseline_S3_FullFB_cold_muls": 40327938.3,
+        "baseline_S3_FullFB_cold_ms": 32.401,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 3722202.8,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 10.834,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 10.0,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 62362076.6,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 0.647,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.501,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 215228596.2,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.187,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.156
+      },
+      {
+        "curve": "nist_a3_L24",
+        "p": 16777199,
+        "n": 16782299,
+        "baseline_S3_FullFB_cold_muls": 227519777.4,
+        "baseline_S3_FullFB_cold_ms": 170.848,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 14739822.8,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 15.436,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 14.512,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 4851297073.7,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 0.047,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.051,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 567863762.1,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.401,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.305
+      },
+      {
+        "curve": "mont_c25519_L24",
+        "p": 16777213,
+        "n": 2096971,
+        "baseline_S3_FullFB_cold_muls": 36004583.1,
+        "baseline_S3_FullFB_cold_ms": 29.598,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 2379314.7,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 15.132,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 13.417,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 35441000.3,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 1.016,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.765,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 144640245.0,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 0.249,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 0.218
+      },
+      {
+        "curve": "mont_c25519_L27",
+        "p": 134217689,
+        "n": 16775897,
+        "baseline_S3_FullFB_cold_muls": 264445445.5,
+        "baseline_S3_FullFB_cold_ms": 198.828,
+        "PureIC_S3_1LP_GainGraph_cold_muls": 15209123.6,
+        "PureIC_S3_1LP_GainGraph_muls_speedup_vs_baseline": 17.387,
+        "PureIC_S3_1LP_GainGraph_wall_speedup_vs_baseline": 16.387,
+        "PureIC_NewtonParabola_m4_CubeRootFB_cold_muls": 207764413.6,
+        "PureIC_NewtonParabola_m4_CubeRootFB_muls_speedup_vs_baseline": 1.273,
+        "PureIC_NewtonParabola_m4_CubeRootFB_wall_speedup_vs_baseline": 0.992,
+        "PureIC_NewtonParabola_m4_1LP_cold_muls": 190793729.4,
+        "PureIC_NewtonParabola_m4_1LP_muls_speedup_vs_baseline": 1.386,
+        "PureIC_NewtonParabola_m4_1LP_wall_speedup_vs_baseline": 1.336
+      }
+    ]
+  },
+  "track18_p256_isogeny_and_uth_summary": {
+    "p256_admits_fp_twisted_hessian": false,
+    "p256_psi3_ddf": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "hessian_u_vs_weierstrass_x_inflation": {
+      "per_var_degree_ratio": 4.5,
+      "total_degree_ratio": 4.5,
+      "monomial_count_ratio": 6.77,
+      "split_rank_ratio": 3.33,
+      "f4_max_cols_ratio": 4.7
+    }
+  },
+  "p256_pure_ic_cuberoot_ledger": {
+    "target_curve": "NIST_P256_secp256r1 (ordinary, j != 0, 1728, prime order r ~ 2^256)",
+    "analytical_reference_exponents": {
+      "cube_root_log2_ops": 85.33,
+      "square_root_log2_ops": 128.0
+    },
+    "necessary_and_sufficient_pure_ic_conditions": {
+      "cold_single_target_cuberoot": {
+        "max_fb_exponent_beta": "1/6 (|B| <= O~(n^{1/6}) ~ 2^{42.67}, forced by Sparse Wiedemann LA O~(n^{2 beta}) <= O~(n^{1/3}))",
+        "min_summation_arity_m": "6 (forced by smoothness entropy C(|B|, m) >= n => m * beta >= 1)",
+        "required_algebraic_oracle_cost_per_relation": "O~(n^{1/6}) ~ 2^{42.67} F_p ops per smooth m=6 decomposition (O~(1) amortized per attempted target R since Pr[smooth] ~ 1/720)"
+      },
+      "online_or_batch_N_n13_cuberoot": {
+        "max_fb_exponent_beta": "1/3 (|B| = Theta(n^{1/3}) ~ 2^{85.33} = o(n^{1/2}); offline Sparse Wiedemann O~(n^{2/3}) ~ 2^{170.67} amortizes to O~(n^{1/3}) over N = n^{1/3} targets)",
+        "required_algebraic_oracle_cost": "O~(1) F_p ops per m=3 smoothness test over |B| = n^{1/3} (without pair-table MITM), OR O~(n^{1/3}) F_p ops per m=4 decomposition over |B| = n^{1/3}"
+      }
+    },
+    "concrete_p256_pure_algebraic_paradigms_log2_ops": [
+      {
+        "paradigm": "PureIC_S3_FullFB_Baseline (m=3 batch-inverted S_3 root scan, |B|=2^{85.33})",
+        "offline_rel_log2_muls": 258.8,
+        "wiedemann_la_log2_muls": 173.5,
+        "online_per_target_log2_muls": 173.5,
+        "cold_single_target_log2_muls": 258.8,
+        "status": "Exact O(n) cold / O(n^{2/3}) online (space O(n^{1/3}))"
+      },
+      {
+        "paradigm": "PureIC_S3_1LP_GainGraph (m=3 batch-inverted S_3 + 1-LP cycle reduction, |B|=2^{42.7}, |L|=2^{127.0}=o(n^{1/2}))",
+        "cold_single_target_log2_muls": 215.8,
+        "status": "Sublinear o(n) Pure-IC (alpha = 1 + (beta - lambda)/2 -> 3/4 as beta->0, lambda->1/2^-), still > 2^{128}"
+      },
+      {
+        "paradigm": "PureIC_NewtonParabola_m4_CubeRootFB (intrinsic L(4O) 7-mul parabola sieve, |B|=2.15*2^{85.33}, zero offline EC adds)",
+        "offline_rel_log2_muls": 260.4,
+        "wiedemann_la_log2_muls": 175.7,
+        "online_per_target_log2_muls": 172.4,
+        "status": "Proves zero-EC-add intrinsic divisor completeness at exact cube-root |B|=Theta(n^{1/3}), whereas m=3 line-sieve fails below Theta(n^{1/2})"
+      },
+      {
+        "paradigm": "PKM Kummer / Symmetrized RR-Graeffe F4 Tower (m=8, t=32 for |B|=2^{32} on 256b prime field)",
+        "n_vars_at_256b": 263,
+        "status": "Track 16 refutes PROOF-SCOPING Obligation O1 at t=2 (D(5,2)=6 < 7 via m > 2^t pigeonhole) while proving t-depth growth D(m, t) increases with t, driving 256-bit t=32 Macaulay matrices far past 2^{128}"
+      },
+      {
+        "paradigm": "Unitary Twisted-Hessian (UTH-256, a_H=2) / Alternate Coordinate Charts",
+        "status": "Track 18 proves ZERO F_{p_256}-rational Twisted-Hessian models exist in P-256's F_p-isogeny class (#E mod 3 = 1 despite rational 3-isogeny subgroup psi_3 DDF = 1+3); on admissible ordinary UTH curves, negation-invariant s=(V+W)/U is F_p-Mobius-equivalent to Weierstrass x while raw u=U/W inflates S_3 to multidegree (9,9,9), split rank 10 vs 3, and 4.70x larger F4 matrices"
+      }
+    ]
+  },
+  "elapsed_sec": 4.12
+}

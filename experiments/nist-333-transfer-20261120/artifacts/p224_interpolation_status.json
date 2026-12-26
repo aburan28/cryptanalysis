@@ -1,0 +1,809 @@
+{
+  "curve": "P-224",
+  "degree_audits": [
+    {
+      "all_coordinates_polynomially_identified": true,
+      "all_coordinates_rationally_identified": false,
+      "coordinates": [
+        {
+          "coordinate": "s1",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": true,
+          "rational_coefficient_nullity": 4,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 3,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "s2",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": true,
+          "rational_coefficient_nullity": 4,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 3,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "s3",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": true,
+          "rational_coefficient_nullity": 4,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 3,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v0",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": true,
+          "rational_coefficient_nullity": 4,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 3,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v1",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": true,
+          "rational_coefficient_nullity": 4,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 3,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v2",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": true,
+          "rational_coefficient_nullity": 4,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 3,
+          "rational_unique_up_to_scale": false
+        }
+      ],
+      "evaluation_rank": 4,
+      "feature_count": 4,
+      "feature_exponents": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "maximum_weight": 2,
+      "minimum_generic_samples_for_polynomial_identification": 4,
+      "minimum_generic_samples_for_rational_identification": 7
+    },
+    {
+      "all_coordinates_polynomially_identified": false,
+      "all_coordinates_rationally_identified": false,
+      "coordinates": [
+        {
+          "coordinate": "s1",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 10,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 9,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "s2",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 10,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 9,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "s3",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 10,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 9,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v0",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 10,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 9,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v1",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 10,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 9,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v2",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 10,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 9,
+          "rational_unique_up_to_scale": false
+        }
+      ],
+      "evaluation_rank": 4,
+      "feature_count": 7,
+      "feature_exponents": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "maximum_weight": 3,
+      "minimum_generic_samples_for_polynomial_identification": 7,
+      "minimum_generic_samples_for_rational_identification": 13
+    },
+    {
+      "all_coordinates_polynomially_identified": false,
+      "all_coordinates_rationally_identified": false,
+      "coordinates": [
+        {
+          "coordinate": "s1",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 22,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 21,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "s2",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 22,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 21,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "s3",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 22,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 21,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v0",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 22,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 21,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v1",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 22,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 21,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v2",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 22,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 21,
+          "rational_unique_up_to_scale": false
+        }
+      ],
+      "evaluation_rank": 4,
+      "feature_count": 13,
+      "feature_exponents": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "maximum_weight": 4,
+      "minimum_generic_samples_for_polynomial_identification": 13,
+      "minimum_generic_samples_for_rational_identification": 25
+    },
+    {
+      "all_coordinates_polynomially_identified": false,
+      "all_coordinates_rationally_identified": false,
+      "coordinates": [
+        {
+          "coordinate": "s1",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 66,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 65,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "s2",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 66,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 65,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "s3",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 66,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 65,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v0",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 66,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 65,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v1",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 66,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 65,
+          "rational_unique_up_to_scale": false
+        },
+        {
+          "coordinate": "v2",
+          "polynomial_augmented_rank": 4,
+          "polynomial_consistent": true,
+          "polynomial_unique": false,
+          "rational_coefficient_nullity": 66,
+          "rational_constraint_rank": 4,
+          "rational_projective_solution_dimension": 65,
+          "rational_unique_up_to_scale": false
+        }
+      ],
+      "evaluation_rank": 4,
+      "feature_count": 35,
+      "feature_exponents": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "maximum_weight": 6,
+      "minimum_generic_samples_for_polynomial_identification": 35,
+      "minimum_generic_samples_for_rational_identification": 69
+    }
+  ],
+  "format": "nist-p224-symmetric-interpolation-status-v1",
+  "global_interpolation_verified": false,
+  "input_sha256": {
+    "p224_additive_source_fixtures.json": "ba474a51272c9733e0a454e3221877128518ac55baaa00e67249adb369e47d00",
+    "p224_symmetric_ladder.json": "d45626c959f70acd9501ef447e2c6fb846c0c8130989cfb5a4ca3e1a61817006"
+  },
+  "next_falsification_rung": {
+    "accept": "all six coefficient pairs have one-dimensional nullspace and reproduce every held-out divisor exactly",
+    "additional_training_samples_needed": 9,
+    "model": "weighted-degree <=3 rational numerator and denominator for each of s1,s2,s3,v0,v1,v2",
+    "reject_or_escalate": "rank deficiency, zero denominators, or any held-out mismatch; then move to the next weighted-degree row without relaxing the held-out rule",
+    "required_generic_training_samples": 13,
+    "required_independent_heldout_samples": 4,
+    "total_oriented_fixture_target": 17,
+    "why_weight_three": "weight three is the first rung containing source y-coordinates, which are needed to distinguish a signed map from its Kummer quotient"
+  },
+  "reason_not_verified": "four selected samples do not uniquely identify all six symmetric coordinates at the first sign-sensitive rational rung",
+  "sample_dependence_warning": "P, Q, P+Q, and 2P are deliberately group-related; generic full rank must be checked on new fixtures",
+  "sample_names": [
+    "P",
+    "Q",
+    "P_plus_Q",
+    "two_P"
+  ],
+  "scope": "exact identifiability/rank audit only; no interpolated map, exceptional-chart coverage, transpose, DLP reduction, or speed claim",
+  "selected_sample_count": 4,
+  "source_coordinate_ring_basis": {
+    "constraints": "ai>=0; bi in {0,1}",
+    "justification": "each NIST factor is monic quadratic in y, so y_i^2 reduces to a cubic in x_i",
+    "monomial": "x1^a1*y1^b1*x2^a2*y2^b2*x3^a3*y3^b3",
+    "weights": {
+      "x1": 2,
+      "x2": 2,
+      "x3": 2,
+      "y1": 3,
+      "y2": 3,
+      "y3": 3
+    }
+  },
+  "standing": "producer-unverified"
+}

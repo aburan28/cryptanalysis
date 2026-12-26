@@ -1,0 +1,5 @@
+name = "prime-orbit-cyclic-index"
+defaultTargets = ["CyclicIndex"]
+
+[[lean_lib]]
+name = "CyclicIndex"

@@ -1,0 +1,16 @@
+{
+  "schema": "prime-m6-affine-s3/v1",
+  "panel": [
+    [4099, 3368, 1303, 4073, 8],
+    [65519, 35217, 65113, 65831, 12],
+    [131071, 35095, 108302, 131009, 14],
+    [524287, 45093, 323012, 524497, 18]
+  ],
+  "affine_alpha": [2, 3, 5],
+  "affine_beta": [7, 11, 13],
+  "base_law": "First N even-y finite points after the first generator among increasing x in the low third.",
+  "query_law": "First even-y finite point in the upper half of x, supplied to the evaluator only by coordinates.",
+  "natural_law": "Uniform full group point excluding identity and the N base points; exact six-distinct-index support census.",
+  "sample_law": "Lexicographically first 128 grid triples (u,v,z) for operation counts, then multiply exact per-triple counts by the full m*m*t grid size.",
+  "randomness": "None; all inputs and affine maps are deterministic public constants."
+}
