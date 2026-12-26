@@ -1,0 +1,10 @@
+{
+  "at_utc": "2026-12-22T11:36:51.465240+00:00",
+  "gzip_bytes": 13923,
+  "gzip_sha256": "eb936c58384b955291697e988ea8dbd354bc7ee49fdfd79114276d3fb1037d23",
+  "protocol_sha256": "547f6ef4e8343fbe10642a444c6e61f8efb27279a5c40d1cb1839b5f192357a6",
+  "schema": "prime-m6-korobov-freeze/1",
+  "source_commit": "bd6d97dea33930ef20bf415a3276a53e4a16eef7",
+  "uncompressed_bytes": 160045,
+  "uncompressed_sha256": "aa40e7d8af84ee686817005be9e1e8a18d86af75afbd4bb6c4ddbc10e936b322"
+}

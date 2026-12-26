@@ -25,19 +25,14 @@
       "reason": "The raw outputs, entry directory and report PDF are absent. The record is pinned in benchmarks/evidence-loss.json and excluded from comparisons; its report.pdf is a loss note.",
       "record": "benchmarks/records/20261121T2238Z-mitm-coset-filter-ratchet.json",
       "sha256": "d5fa7648de8c4cea3ac394ed7f59540f1a126f456c12f8e750a4d5b39e66eff0"
-    },
-    {
-      "reason": "Closed historical evidence retained unchanged. Its cold interval omitted closure enumeration and output certification, and U=7 discovery was unresolved; its 1.401260 value is only the OLS slope of discovery-inclusive lower-bound medians and its cold gate is undecided. Corrected measurements use a separate record and raw paths.",
-      "record": "benchmarks/records/20261223T0030Z-mw-lattice-lift.json",
-      "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
+  "latest_record": "20261222T1143Z-prime-m6-korobov",
+  "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 5 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 14,
     "invalid": 49,
-    "measured": 110,
+    "measured": 108,
     "open": 0
   },
   "repo": "cryptanalysis",
@@ -955,6 +950,374 @@
       "unit": "S"
     },
     {
+      "better": "neutral",
+      "first": 1594483.6709725084,
+      "latest": 1594483.6709725084,
+      "latest_derived": {},
+      "metric": "candidate_cold_fp_ops_r131009",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 1594483.6709725084
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 23982.862702226215,
+      "latest": 23982.862702226215,
+      "latest_derived": {},
+      "metric": "candidate_cold_fp_ops_r4073",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 23982.862702226215
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 7976098.761098494,
+      "latest": 7976098.761098494,
+      "latest_derived": {},
+      "metric": "candidate_cold_fp_ops_r524497",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 7976098.761098494
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 710227.4487045063,
+      "latest": 710227.4487045063,
+      "latest_derived": {},
+      "metric": "candidate_cold_fp_ops_r65831",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 710227.4487045063
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0.18688029066705342,
+      "latest": 0.18688029066705342,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r131009",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0.18688029066705342
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.11097471151485391,
+      "latest": 0.11097471151485391,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r4073",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0.11097471151485391
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.22345599688844742,
+      "latest": 0.22345599688844742,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r524497",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0.22345599688844742
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0.17484163995685922,
+      "latest": 0.17484163995685922,
+      "latest_derived": {},
+      "metric": "geometric_p_rel_r65831",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0.17484163995685922
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 67889,
+      "latest": 67889,
+      "latest_derived": {},
+      "metric": "rho_v2_cold_fp_ops_r131009",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 67889
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 133266,
+      "latest": 133266,
+      "latest_derived": {},
+      "metric": "rho_v2_cold_fp_ops_r4073",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 133266
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 247052,
+      "latest": 247052,
+      "latest_derived": {},
+      "metric": "rho_v2_cold_fp_ops_r524497",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 247052
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 2167352,
+      "latest": 2167352,
+      "latest_derived": {},
+      "metric": "rho_v2_cold_fp_ops_r65831",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 2167352
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "count"
+    },
+    {
+      "better": "neutral",
+      "first": 0,
+      "latest": 0,
+      "latest_derived": {},
+      "metric": "target_log_dependency_yield_r131009",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0,
+      "latest": 0,
+      "latest_derived": {},
+      "metric": "target_log_dependency_yield_r4073",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0,
+      "latest": 0,
+      "latest_derived": {},
+      "metric": "target_log_dependency_yield_r524497",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 0,
+      "latest": 0,
+      "latest_derived": {},
+      "metric": "target_log_dependency_yield_r65831",
+      "points": [
+        {
+          "commit": "be543506884a",
+          "date": "2026-12-22",
+          "derived": {},
+          "n": 1,
+          "record": "20261222T1143Z-prime-m6-korobov",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Origin-anchored Korobov relation rows have zero target-log dependency yield despite geometric six-sum hits; no ECDLP speedup",
+          "value": 0
+        }
+      ],
+      "problem": "ecdlp:prime-m6-korobov",
+      "unit": "ratio"
+    },
+    {
       "better": "lower",
       "first": 0.007091595000019879,
       "latest": 0.018318452001039986,
@@ -1752,170 +2115,6 @@
       ],
       "problem": "ecdlp:rho-plain-negmap",
       "unit": "S"
-    },
-    {
-      "better": "neutral",
-      "first": 3.0,
-      "latest": 3.0,
-      "latest_derived": {},
-      "metric": "certificate_counter_witnesses",
-      "points": [
-        {
-          "commit": "648953c81308",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
-          "value": 3.0
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 38.9298474775,
-      "latest": 38.9298474775,
-      "latest_derived": {},
-      "metric": "complete_cold_median_u17",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 38.9298474775
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "wall_s"
-    },
-    {
-      "better": "lower",
-      "first": 1.5928754980877462,
-      "latest": 1.5928754980877462,
-      "latest_derived": {},
-      "metric": "complete_cold_slope_bits_per_unknown",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": 2000,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": [
-            1.5924945156122436,
-            1.593410135343845
-          ],
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 1.5928754980877462
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "ratio"
-    },
-    {
-      "better": "neutral",
-      "first": 24.0,
-      "latest": 24.0,
-      "latest_derived": {},
-      "metric": "corrected_invalid_control_rows",
-      "points": [
-        {
-          "commit": "648953c81308",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
-          "value": 24.0
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 0.8253954896299731,
-      "latest": 0.8253954896299731,
-      "latest_derived": {},
-      "metric": "enumeration_slope_bits_per_unknown",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 0.8253954896299731
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "ratio"
-    },
-    {
-      "better": "neutral",
-      "first": 14.0,
-      "latest": 14.0,
-      "latest_derived": {},
-      "metric": "output_certificate_operations_per_match",
-      "points": [
-        {
-          "commit": "648953c81308",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0225Z-mw-lattice-lift-controls-v3",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Additive controls: 24 honest-derived invalid targets; exact Poly::mul setup 64/272/1920 and output 14/match; v2 cold wall unchanged",
-          "value": 14.0
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "count"
-    },
-    {
-      "better": "lower",
-      "first": 0.9832860412019693,
-      "latest": 0.9832860412019693,
-      "latest_derived": {},
-      "metric": "solver_slope_bits_per_unknown",
-      "points": [
-        {
-          "commit": "94ccb34f9988",
-          "date": "2026-12-23",
-          "derived": {},
-          "n": null,
-          "record": "20261223T0140Z-mw-lattice-lift-complete-v2",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Corrected complete cold OLS 1.5928754981, bootstrap 95% [1.5924945156,1.5934101353], AT_OR_ABOVE_1_2; U=17 literal negative-control kill also triggers",
-          "value": 0.9832860412019693
-        }
-      ],
-      "problem": "ecdlp:sa23-mw-lattice-lift-complete",
-      "unit": "ratio"
     },
     {
       "better": "neutral",

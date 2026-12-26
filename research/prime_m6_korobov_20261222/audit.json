@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "ordinary_trace": 27,
+      "p": 4099,
+      "r": 4073,
+      "rho_scalar": 2984,
+      "support_sha256": "6c7cc7dc1f77e3998111fd8ad3f0ad7af7071c0b49fd087c612440b24c94b102",
+      "support_size": 452,
+      "trap_z_after_reveal": 1137,
+      "walk_hits": 111
+    },
+    {
+      "ordinary_trace": -311,
+      "p": 65519,
+      "r": 65831,
+      "rho_scalar": 6531,
+      "support_sha256": "38dc40d15eac824376783d75fa09982d55ef9298a1fdd63eda1648f99f3b3b1b",
+      "support_size": 11510,
+      "trap_z_after_reveal": 23123,
+      "walk_hits": 176
+    },
+    {
+      "ordinary_trace": 63,
+      "p": 131071,
+      "r": 131009,
+      "rho_scalar": 11451,
+      "support_sha256": "1645a134352ba6848c692e212c3cc4066930a4d7246a1efbb3b406b220a9b142",
+      "support_size": 24483,
+      "trap_z_after_reveal": 63039,
+      "walk_hits": 181
+    },
+    {
+      "ordinary_trace": -209,
+      "p": 524287,
+      "r": 524497,
+      "rho_scalar": 233849,
+      "support_sha256": "c9680da0630e90b3a952349252540329862c6d8cdc1d56cf3f514d0aba6002e7",
+      "support_size": 117202,
+      "trap_z_after_reveal": 92869,
+      "walk_hits": 252
+    }
+  ],
+  "schema": "prime-m6-korobov-audit/1"
+}
