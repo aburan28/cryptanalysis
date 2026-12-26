@@ -37,6 +37,12 @@ fn main() {
     // outputs, counters and `s` identical (the runtime code is the same;
     // only the link layout differs).
     println!("cargo:rustc-link-arg-bin=ca-icx=-no-pie");
+    // Increment 63: the pinned-ratios table is generated into OUT_DIR as
+    // a compile-time lookup.  The runtime path parsed the embedded
+    // document once per process (~200K instructions — ~6% of the
+    // degree-13 run); the lookup is a linear scan of a const table.
+    println!("cargo:rerun-if-changed=docs/ic/calibration.json");
+    emit_pinned_ratios();
     // AVX-512 target features and intrinsics are stable from Rust 1.89,
     // above the crate's MSRV (1.87): the AVX-512 kernels compile only when
     // the toolchain has them, and older toolchains take the AVX2 / scalar
@@ -151,4 +157,185 @@ fn rustc_minor() -> Option<u32> {
         return None;
     }
     parts.next()?.parse().ok()
+}
+
+// ── The pinned-ratios table generator (increment 63) ───────────────
+//
+// `docs/ic/calibration.json` is the repository's pinned-ratios table:
+// per regime/instance, the dimensionless conversion ratios the report
+// prices with.  The runtime path embedded the document and parsed it
+// once per process; this generator turns it into a compile-time const
+// lookup instead, and the runtime pays only the scan.  The extraction
+// is strict — anything other than the exact object-of-objects-of-
+// numbers shape panics the build, so a malformed table can never ship
+// silently.
+
+/// Read a JSON string literal at `pos` (which must point at the open
+/// quote), returning the unescaped value and the position after the
+/// close quote.
+fn json_string(text: &str, pos: usize) -> Option<(String, usize)> {
+    let bytes = text.as_bytes();
+    if *bytes.get(pos)? != b'"' {
+        return None;
+    }
+    let mut i = pos + 1;
+    let mut out = String::new();
+    loop {
+        let b = *bytes.get(i)?;
+        match b {
+            b'"' => return Some((out, i + 1)),
+            b'\\' => {
+                let e = *bytes.get(i + 1)?;
+                match e {
+                    b'"' => out.push('"'),
+                    b'\\' => out.push('\\'),
+                    b'n' => out.push('\n'),
+                    b't' => out.push('\t'),
+                    b'r' => out.push('\r'),
+                    _ => return None,
+                }
+                i += 2;
+            }
+            _ => {
+                // Multi-byte UTF-8: copy the whole code point through.
+                let len = utf8_len(b);
+                let end = i + len;
+                out.push_str(text.get(i..end)?);
+                i = end;
+            }
+        }
+    }
+}
+
+fn utf8_len(b: u8) -> usize {
+    if b < 0x80 {
+        1
+    } else if b >> 5 == 0b110 {
+        2
+    } else if b >> 4 == 0b1110 {
+        3
+    } else {
+        4
+    }
+}
+
+fn skip_ws(text: &str, mut pos: usize) -> usize {
+    let bytes = text.as_bytes();
+    while matches!(bytes.get(pos), Some(b' ' | b'\t' | b'\n' | b'\r')) {
+        pos += 1;
+    }
+    pos
+}
+
+/// Emit `OUT_DIR/pinned_ratios.rs`: the table as a const lookup.
+fn emit_pinned_ratios() {
+    let manifest = env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR");
+    let path = PathBuf::from(&manifest).join("docs/ic/calibration.json");
+    let text =
+        std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("reading {}: {e}", path.display()));
+    let bytes = text.as_bytes();
+
+    // Locate the "instances" object.
+    let mut pos = 0usize;
+    let instances_at = loop {
+        let rel = match text[pos..].find("\"instances\"") {
+            Some(r) => r,
+            None => panic!("{}: no \"instances\" object", path.display()),
+        };
+        let here = pos + rel;
+        let after = skip_ws(&text, here + "\"instances\"".len());
+        if bytes.get(after) == Some(&b':') {
+            let brace = skip_ws(&text, after + 1);
+            if bytes.get(brace) == Some(&b'{') {
+                break brace + 1;
+            }
+        }
+        pos = here + 1;
+    };
+
+    let mut rows: Vec<(String, Vec<(String, f64)>)> = Vec::new();
+    let mut pos = instances_at;
+    loop {
+        pos = skip_ws(&text, pos);
+        match bytes.get(pos) {
+            Some(b'}') => break,
+            Some(b',') => {
+                pos += 1;
+                continue;
+            }
+            _ => {}
+        }
+        // Instance key.
+        let (key, mut p) = json_string(&text, pos)
+            .unwrap_or_else(|| panic!("{}: malformed instance key at {pos}", path.display()));
+        p = skip_ws(&text, p);
+        if bytes.get(p) != Some(&b':') {
+            panic!("{}: instance {key}: expected ':'", path.display());
+        }
+        p = skip_ws(&text, p + 1);
+        if bytes.get(p) != Some(&b'{') {
+            panic!("{}: instance {key}: expected '{{'", path.display());
+        }
+        p += 1;
+        // Row entries.
+        let mut entries: Vec<(String, f64)> = Vec::new();
+        loop {
+            p = skip_ws(&text, p);
+            match bytes.get(p) {
+                Some(b'}') => {
+                    p += 1;
+                    break;
+                }
+                Some(b',') => {
+                    p += 1;
+                    continue;
+                }
+                _ => {}
+            }
+            let (unit, mut q) = json_string(&text, p)
+                .unwrap_or_else(|| panic!("{}: instance {key}: malformed unit name", path.display()));
+            q = skip_ws(&text, q);
+            if bytes.get(q) != Some(&b':') {
+                panic!("{}: instance {key}, unit {unit}: expected ':'", path.display());
+            }
+            q = skip_ws(&text, q + 1);
+            let start = q;
+            while let Some(&b) = bytes.get(q) {
+                if b.is_ascii_digit() || matches!(b, b'-' | b'+' | b'.' | b'e' | b'E') {
+                    q += 1;
+                } else {
+                    break;
+                }
+            }
+            let num = text
+                .get(start..q)
+                .unwrap_or("")
+                .parse::<f64>()
+                .unwrap_or_else(|_| panic!("{}: instance {key}, unit {unit}: bad number", path.display()));
+            entries.push((unit, num));
+            p = q;
+        }
+        rows.push((key, entries));
+        pos = p;
+    }
+
+    let out = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR"));
+    let dest = out.join("pinned_ratios.rs");
+    let mut code = String::from(
+        "// Generated by build.rs from docs/ic/calibration.json - do not edit.\n\
+         // Increment 63: the compile-time replacement for the runtime parse of\n\
+         // the embedded document.\n\
+         pub static PINNED_RATIOS: &[(&str, &[(&str, f64)])] = &[\n",
+    );
+    for (key, entries) in &rows {
+        use std::fmt::Write;
+        let _ = write!(code, "    ({:?}, &[\n", key);
+        for (unit, v) in entries {
+            let _ = write!(code, "        ({:?}, {:?}),\n", unit, v);
+        }
+        let _ = write!(code, "    ]),\n");
+    }
+    code.push_str("];\n");
+    std::fs::write(&dest, code)
+        .unwrap_or_else(|e| panic!("writing {}: {e}", dest.display()));
 }

@@ -211,7 +211,12 @@ pub struct Calibration {
 /// The measured factors are still taken and still reported — they are
 /// the wall-clock practicality note, and they say whether the host has
 /// changed — but they no longer price anything.
-const PINNED_CALIBRATION: &str = include_str!("../../docs/ic/calibration.json");
+///
+/// Increment 63: the table is generated into `OUT_DIR` by the build
+/// script as a compile-time const lookup; the runtime pays a linear scan
+/// instead of the one parse per process the embedded document cost
+/// (~200K instructions, ~6% of the degree-13 run).
+include!(concat!(env!("OUT_DIR"), "/pinned_ratios.rs"));
 
 /// Ratios for one instance, and which units had none.
 #[derive(Clone, Debug, Default, Serialize)]
@@ -224,25 +229,12 @@ pub struct PinOutcome {
 
 /// The pinned ratios for `regime/instance`, or `None` when the table has
 /// no entry for it — a new size or a freshly generated curve.
-/// The pinned-ratios table, parsed once per process: every `pin` and
-/// every calibration skip consults it, and the parse is a full
-/// document build (btree objects included) — increment 60 caches it.
-static PINNED_DOC: std::sync::OnceLock<Option<serde_json::Value>> =
-    std::sync::OnceLock::new();
-
-fn pinned_doc() -> Option<&'static serde_json::Value> {
-    PINNED_DOC
-        .get_or_init(|| serde_json::from_str(PINNED_CALIBRATION).ok())
-        .as_ref()
-}
-
-fn pinned_ratios(
-    regime: &str,
-    instance: &str,
-) -> Option<serde_json::Map<String, serde_json::Value>> {
-    let doc = pinned_doc()?;
-    let row = doc.get("instances")?.get(format!("{regime}/{instance}"))?;
-    Some(row.as_object()?.clone())
+fn pinned_ratios(regime: &str, instance: &str) -> Option<&'static [(&'static str, f64)]> {
+    let key = format!("{regime}/{instance}");
+    PINNED_RATIOS
+        .iter()
+        .find(|(k, _)| *k == key)
+        .map(|(_, row)| *row)
 }
 
 impl Calibration {
@@ -266,18 +258,18 @@ impl Calibration {
         let mut out = PinOutcome::default();
         let table = pinned_ratios(regime, instance);
         let add = self.ns_per_add;
-        let apply = |name: &str, slot: &mut Option<f64>, out: &mut PinOutcome| match table
-            .as_ref()
-            .and_then(|t| t.get(name))
-            .and_then(serde_json::Value::as_f64)
-        {
-            Some(ratio) => {
-                *slot = Some(ratio * add);
-                out.pinned.push(name.to_string());
-            }
-            None => {
-                if slot.is_some() {
-                    out.measured.push(name.to_string());
+        let apply = |name: &str, slot: &mut Option<f64>, out: &mut PinOutcome| {
+            match table
+                .and_then(|t| t.iter().find(|(n, _)| *n == name).map(|(_, r)| *r))
+            {
+                Some(ratio) => {
+                    *slot = Some(ratio * add);
+                    out.pinned.push(name.to_string());
+                }
+                None => {
+                    if slot.is_some() {
+                        out.measured.push(name.to_string());
+                    }
                 }
             }
         };
@@ -7917,7 +7909,7 @@ pub fn run_prime_instance(inst: &PrimeInstance, cfg: &BoundaryConfig) -> RegimeI
     let floor_s = generic_floor_s(2.0);
     // The unit's conversion ratios come from the repository, not from
     // what this host happened to measure a moment ago; see
-    // `PINNED_CALIBRATION`.  `priced` is what every phase below is
+    // `PINNED_RATIOS`.  `priced` is what every phase below is
     // converted with, `calib` stays as the host note — which is why the
     // rebinding to `priced` happens *after* the instance is built, below:
     // shadowing it here made `calibration_measured` a second copy of the
@@ -8285,11 +8277,7 @@ fn calibrate_binary(inst: &BinaryInstance, regime: &str, calib: &mut Calibration
     // instance the table does not carry keeps every measurement, so a
     // pipeline outside the table prices exactly as before.
     let table = pinned_ratios(regime, &inst.name);
-    let pinned = |name: &str| {
-        table
-            .as_ref()
-            .is_some_and(|t| t.get(name).is_some())
-    };
+    let pinned = |name: &str| table.is_some_and(|t| t.iter().any(|(n, _)| *n == name));
     // Increment 42: timer-floor window for the as_solve and Frobenius
     // loops below — both ratios are pinned for the benchmark instances
     // (inc41), so the measurements feed only s_wall and the reported
