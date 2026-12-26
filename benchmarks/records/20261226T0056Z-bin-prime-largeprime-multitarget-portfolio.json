@@ -1,0 +1,144 @@
+{
+  "branch": "research/bin-prime-largeprime-multitarget-portfolio-20261225",
+  "closed_utc": "2026-12-26T00:59:02+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/bin_prime_largeprime_multitarget_portfolio_20261225/native/target/release/bin_prime_largeprime_multitarget_portfolio",
+        "--seeds",
+        "research/bin_prime_largeprime_multitarget_portfolio_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-bin-prime-largeprime-multitarget-portfolio/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T00:56:11+00:00",
+      "wall_s": 0.895
+    }
+  ],
+  "commit": "fd86cdcd95a837c233a3da6940a9eb6fecd86b6b",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T00:56:10+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-bin-prime-largeprime-multitarget-portfolio"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0056Z-bin-prime-largeprime-multitarget-portfolio",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "p1_fp_verified_solves",
+      "note": "144/144 verified F_p* safe prime 24..32b solves (0LP/1LP/2LP + matched rho)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 144.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p1_fp_2lp_trial_speedup",
+      "note": "Mean 0LP/2LP collection trial reduction on 24..32b F_p* (7.78x at 32b; OLS 0.297 vs rho 0.448; 3/3 wins at 32b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 6.9241
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "p2_ec_verified_solves",
+      "note": "306/306 verified [k]G==Q solves across 12 E(F_p) 14..20b & 6 Koblitz n in {17,19,23}",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 306.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "p2_rho_wins_vs_lp",
+      "note": "18/18 curves where matched W=16 Pollard rho beats 0LP/1LP/2LP (G_LP percolation onset 0.455; Ep/Kob 2LP OLS 0.718/0.626)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 18.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "p3_multitarget_verified_solves",
+      "note": "13,914/13,914 verified multi-target solves across L in {1,4,16,64} (Batch IC loses 72/72; KS slopes +0.474/+0.481)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 13914.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3_portfolio_wins_above_floor",
+      "note": "0/72 hybrid parallel/sequential portfolios beat pure KS rho (min 1.0526/1.0000; NWUE pos ctrl 0.6238x = 37.6% speedup; min AM-GM=19.48)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "p4_lean4_theorems",
+      "note": "70 constructive proved Lean 4 v4.34.1 theorems, 0 sorry, standard axioms only, 1.532s lake build",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 70.0
+    }
+  ],
+  "problem": "ecdlp:bin_prime_largeprime_multitarget_portfolio",
+  "raw": [
+    {
+      "bytes": 85118,
+      "path": "benchmarks/20261225-bin-prime-largeprime-multitarget-portfolio/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/3e/3ee28d2a9e1d348bf757b7eb4b174c92578721950884941fbc01968ee1858a7a",
+      "sha256": "3ee28d2a9e1d348bf757b7eb4b174c92578721950884941fbc01968ee1858a7a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/bin_prime_largeprime_multitarget_portfolio_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/bin_prime_largeprime_multitarget_portfolio_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "bin-prime-largeprime-multitarget-portfolio",
+  "status": "measured",
+  "summary": "Wave 60A resolves & closes LEAD-ICB-large-prime-variants and LEAD-ICB-multi-target-and-portfolio: 14,364/14,364 verified solves (P1 Fp* 2LP 6.92x trials & sub-rho 0.297; P2 EC rho wins 18/18; P3 KS beats Batch IC 72/72, 0/72 portfolio wins vs NWUE 37.6%), 70 Lean 4 theorems (0 sorry).",
+  "validation": null
+}
