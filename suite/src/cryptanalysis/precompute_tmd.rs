@@ -44,9 +44,8 @@ use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
 
 use crate::cryptanalysis::bsgs_fast::FastPoint;
-use crate::cryptanalysis::prime_orbit_index_calculus::{
-    generate_instance, CurveKind, OrbitCurve, ScaledShape,
-};
+use crate::cryptanalysis::ec_index_calculus_curves::CurveKind;
+use crate::cryptanalysis::prime_orbit_index_calculus::{generate_instance, OrbitCurve, ScaledShape};
 
 /// 32-way partition of the walk, independent of the private one in
 /// `prime_rho_unified` (same SplitMix64 finaliser).
@@ -128,31 +127,29 @@ impl PrecomputeTable {
             return Self { map, steps, size: 0 };
         }
         let mut rng = StdRng::seed_from_u64(seed ^ 0x6f66_666c_696e_6565);
-        let stall = 32u64 << dp_bits;
-        let (mut a, mut point) = {
-            let a0 = rng.gen_range(1..c.r);
-            (a0, c.mul_g(a0))
-        };
-        let mut trail = 0u64;
+        let cap = 50u64 << dp_bits; // a DP is expected every 2^dp_bits steps
+        // van Oorschot–Wiener segments: seed a·G, walk to a DP, store it, reseed.
         while map.len() < target_dps && steps < max_steps {
-            let (np, na) = step(c, jumps, point, a);
-            point = np;
-            a = na;
-            steps += 1;
-            trail += 1;
-            if point.infinity || trail > stall {
-                a = rng.gen_range(1..c.r);
-                point = c.mul_g(a);
-                trail = 0;
-                continue;
-            }
-            if is_distinguished(point.x, dp_bits) {
-                trail = 0;
-                map.entry(point.x).or_insert(Entry {
-                    a,
-                    b: 0,
-                    y: point.y,
-                });
+            let mut a = rng.gen_range(1..c.r);
+            let mut point = c.mul_g(a);
+            let mut seg = 0u64;
+            loop {
+                let (np, na) = step(c, jumps, point, a);
+                point = np;
+                a = na;
+                steps += 1;
+                seg += 1;
+                if point.infinity || seg > cap {
+                    break; // abandon this segment, reseed
+                }
+                if is_distinguished(point.x, dp_bits) {
+                    map.entry(point.x).or_insert(Entry {
+                        a,
+                        b: 0,
+                        y: point.y,
+                    });
+                    break;
+                }
             }
         }
         let size = map.len();
@@ -197,9 +194,14 @@ pub struct OnlineSolve {
     pub hit_table: bool,
 }
 
-/// Solve one target `q` online, checking each distinguished point first against
-/// the offline `table`, then against this walk's own history (self-collision,
-/// the `sqrt(n)` floor). Every candidate `d` is verified `[d]·G == q`.
+/// Solve one target `q` online by van Oorschot–Wiener segments: each segment is
+/// a fresh seed `a·G + b·Q` walked to its next distinguished point, then that DP
+/// is checked against the offline `table` (whose entries have `b = 0`, so a hit
+/// solves) and against the history of earlier segments (whose `b` differ, so a
+/// repeat DP also solves — the `sqrt(n)` self-collision floor). Reseeding each
+/// segment with a new `b` is essential: a single continuous walk keeps `b`
+/// constant, so its self-collisions carry no information. Every candidate `d` is
+/// verified `[d]·G == q`.
 pub fn online_solve(
     c: &OrbitCurve,
     jumps: &Jumps,
@@ -212,46 +214,44 @@ pub fn online_solve(
     let n = c.r;
     let mut rng = StdRng::seed_from_u64(seed ^ 0x6f6e_6c69_6e65_5f71);
     let mut seen: HashMap<u64, Entry> = HashMap::new();
-    let stall = 32u64 << dp_bits;
-    // start at a·G + 1·Q
-    let mut a = rng.gen_range(1..n);
-    let mut point = c.fast.add(c.mul_g(a), q);
-    let mut b = 1u64;
+    let cap = 50u64 << dp_bits;
     let mut steps = 0u64;
-    let mut trail = 0u64;
     while steps < max_steps {
-        let (np, na) = step(c, jumps, point, a);
-        point = np;
-        a = na;
-        steps += 1;
-        trail += 1;
-        if point.infinity || trail > stall {
-            a = rng.gen_range(1..n);
-            point = c.fast.add(c.mul_g(a), q);
-            b = 1;
-            trail = 0;
-            continue;
-        }
-        if !is_distinguished(point.x, dp_bits) {
-            continue;
-        }
-        trail = 0;
-        let here = Entry { a, b, y: point.y };
-        // offline table first, then self-history
-        for (entry, from_table) in [(table.map.get(&point.x), true), (seen.get(&point.x), false)] {
-            let Some(&other) = entry else { continue };
-            if let Some(d) = solve(n, &here, &other) {
-                if c.mul_g(d) == q {
-                    return OnlineSolve {
-                        recovered: Some(d),
-                        verified: true,
-                        steps,
-                        hit_table: from_table,
-                    };
+        let (mut a, b) = (rng.gen_range(1..n), rng.gen_range(1..n));
+        let mut point = c.fast.add(c.mul_g(a), c.fast.scalar_mul(q, b));
+        let mut seg = 0u64;
+        loop {
+            let (np, na) = step(c, jumps, point, a);
+            point = np;
+            a = na;
+            steps += 1;
+            seg += 1;
+            if point.infinity || seg > cap {
+                break; // abandon this segment, reseed
+            }
+            if !is_distinguished(point.x, dp_bits) {
+                continue;
+            }
+            let here = Entry { a, b, y: point.y };
+            // offline table first, then self-history
+            for (entry, from_table) in
+                [(table.map.get(&point.x), true), (seen.get(&point.x), false)]
+            {
+                let Some(&other) = entry else { continue };
+                if let Some(d) = solve(n, &here, &other) {
+                    if c.mul_g(d) == q {
+                        return OnlineSolve {
+                            recovered: Some(d),
+                            verified: true,
+                            steps,
+                            hit_table: from_table,
+                        };
+                    }
                 }
             }
+            seen.entry(point.x).or_insert(here);
+            break; // segment ended at its DP, reseed
         }
-        seen.entry(point.x).or_insert(here);
     }
     OnlineSolve {
         recovered: None,
@@ -403,9 +403,11 @@ mod tests {
 
     fn small_cfg() -> TmdConfig {
         TmdConfig {
-            bits: 22,
+            bits: 20,
             dp_bits: 4,
-            target_dps: vec![0, 64, 512],
+            // 0 = empty-table baseline (self-collision floor); a large final
+            // table drives the online cost well below that floor.
+            target_dps: vec![0, 256, 4096],
             targets: 8,
             seed: 20_261_226,
         }
