@@ -1,0 +1,122 @@
+{
+  "branch": "research/prime-dinur-shamir-cube-higher-order-diff-ec-20261225",
+  "closed_utc": "2026-12-26T16:25:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_dinur_shamir_cube_higher_order_diff_ec_20261225/native/target/release/prime_dinur_shamir_cube_ec",
+        "--seeds",
+        "research/prime_field_dinur_shamir_cube_higher_order_diff_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-dinur-shamir-cube-higher-order-diff-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T16:23:16+00:00",
+      "wall_s": 0.171
+    }
+  ],
+  "commit": "2f41a379f6ae055f503fff776b9c7485ccb8b66f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T16:23:16+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-dinur-shamir-cube-higher-order-diff-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1623Z-prime-dinur-shamir-cube-higher-order-diff-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "panel2_quad_20b_speedup",
+      "note": "2-eval Delta^1 quadratic vs generic birthday walk at 20b [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3689.438
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "panel3a_deg_delta_ratio",
+      "note": "16/16 cold E(F_p) curves saturate deg_Delta(x_aff)=N-3 (full cyclic 1.00000, R2=0.999988) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.995383
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "panel3b_cold_cube_solves",
+      "note": "0/28 cold curves vanished or solved across 28,000 targets (AUC=0.5014/0.4983, MI_bc=0.00532b, max|Z|=3.415) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "panel1_fp_within_deg_ols",
+      "note": "48/48 F_p zero-sums (0 exc) and 48/48 O(2^d) superpoly recoveries [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "panel4_pollard_rho_ols",
+      "note": "112/112 W=16 cycle-free negation Pollard rho cold solves (mean S=2.594, 576B RAM) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.568692
+    }
+  ],
+  "problem": "ecdlp:prime-dinur-shamir-cube-higher-order-diff-ec",
+  "raw": [
+    {
+      "bytes": 41462,
+      "path": "benchmarks/20261225-prime-dinur-shamir-cube-higher-order-diff-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4a/4ace22239b4210d6d769f9d75b8b457e6e9e01e7b59c99b2523cdafbf8402e8f",
+      "sha256": "4ace22239b4210d6d769f9d75b8b457e6e9e01e7b59c99b2523cdafbf8402e8f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_dinur_shamir_cube_higher_order_diff_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_dinur_shamir_cube_higher_order_diff_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-dinur-shamir-cube-higher-order-diff-ec",
+  "status": "measured",
+  "summary": "Wave 104C EXP-PCUB-001 CLOSED_OBSTRUCTED: P1 48/48 F_p & 24/24 F_2 (OLS 0.0000); P2 24/24 Quad/Cubic (3689x/2460x @20b); P3A 16/16 zero-free r<=16, deg_Delta=N-3/N-1 (R2=0.999988); P3B 0/28 cold solves (28k targets); P4 112/112 W=16 rho (OLS 0.5687, 576B); 264 Core Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}
