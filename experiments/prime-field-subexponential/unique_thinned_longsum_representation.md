@@ -2882,6 +2882,21 @@ This two-summand control shows exactly where the
 cohomology-before-exterior-power shortcut loses a
 representation. [pcc:unverified]
 
+The ordinary determinant line of this bundle is also too
+coarse. Each `P_a_i` occurs in exactly
+`binom(K-1,m-1)` summands of `E_m`, so
+
+`det(E_m tensor P_(-T))`
+` ~= P_(binom(K-1,m-1)*sum_i a_i - M*T)`.
+
+It records only the total base sum and `T`, not the
+individual size-`m` subset sums. Already at `K=2,m=1`,
+two pairs `(a,b)` and `(a+c,b-c)` have the same
+determinant line, while their target representation
+counts can differ. Thus a determinant-line computation
+alone cannot replace individual `H^0` extraction.
+[pcc:unverified]
+
 The potentially useful part is the compact `exterior_power^m`
 expression: a new algorithm could try to compute its
 **individual** `H^0` without expanding `M` summands.

@@ -34,6 +34,8 @@ Selector-scheme follow-on: for K<p, R_m=F_p[z_i]/(z_i^2-z_i, sum z_i-m) is the p
 
 Exterior-power follow-on: on A=J^vee, let P_a be the degree-zero Poincare line bundle for a in J(F_p), and V=direct_sum_i P_[P_i-P_0]. Then E_m=Lambda^m V is compactly specified from rank-K input but has rank M; f(T)=h^0(A,E_m tensor P_(-T)). More strongly h^i=binom(g,i)f(T). Euler characteristic and numerical Riemann-Roch are zero/blind for every T. Cohomology cannot be taken first: P_a plus P_(-a) has zero cohomology for nonzero a, while its exterior square is O_A with h^0=1. A fast individual-H^0 algorithm on this compact exterior-power expression, including empty calls and witness extraction, is missing. All claims are unverified prose.
 
+The determinant line of E_m tensor P_(-T) is P_(binom(K-1,m-1)*sum_i a_i - M*T), so it records only the total base sum, not the subset-sum distribution. This screens determinant-line extraction alone; a fast individual-H^0 method remains open.
+
 The sparse-DP screen chooses the first prefix length s with binom(s,m)>=p. For random independent sampled curve points, collision bounds show the degree-m coefficient of that prefix product in F_p[J] has p^(1+o_p(1)) nonzero positions, since all but o_p(p) labels occur once. Thus explicit sparse dictionary multiplication has at least p^(1-o(1)) intermediate work over any coefficient field. This does not screen compact target-specific circuits.
 
 ## Spec
