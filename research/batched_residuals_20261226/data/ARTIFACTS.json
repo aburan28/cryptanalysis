@@ -1,0 +1,2743 @@
+{
+  "claim_status": "[pcc:unverified]",
+  "created_utc": "2026-12-26T08:12:02.510902+00:00",
+  "files": [
+    {
+      "bytes": 525322,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/analysis/results.json",
+      "path": "analysis/results.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "79ec04b6da1a723469a060f104f1742cf6ef1db930b20b00f9c630feb6bfd2d1"
+    },
+    {
+      "bytes": 7961,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/analysis/results.md",
+      "path": "analysis/results.md",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "670a3b3dd28462e6f6bdd7fb42a6c9ae0dccd27fadb95f6ce4a36f446bf9503f"
+    },
+    {
+      "bytes": 1010,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/analysis/results.pdf",
+      "path": "analysis/results.pdf",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "bafa5b0ac82e891a392ea024a6f5f5b480aec55cd67ee6234b89fb020d969b73"
+    },
+    {
+      "bytes": 1033,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/analysis/results.svg",
+      "path": "analysis/results.svg",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8e6dcd698bb7ebc6cb892f9ed4b74908a3e03c2fac948787098f5abc53ff18cf"
+    },
+    {
+      "bytes": 3620,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-d0.log",
+      "path": "b12-s11-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "24664263511975eb2ca3463d8c90766c2ae5ed36556beff244cce45474b9f335"
+    },
+    {
+      "bytes": 3610,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-d0.repeat.log",
+      "path": "b12-s11-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f1f00fb3972b88c1367cb7e3ab4f916d3ae01d489d0122b368b6d36a7f9247ad"
+    },
+    {
+      "bytes": 17014,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-d0.repeat.replay.json",
+      "path": "b12-s11-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8036f2937fcba9ba84b544fbe8eead59789329a2998277c41e25d78ec6ad1f42"
+    },
+    {
+      "bytes": 17014,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-d0.replay.json",
+      "path": "b12-s11-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8036f2937fcba9ba84b544fbe8eead59789329a2998277c41e25d78ec6ad1f42"
+    },
+    {
+      "bytes": 3606,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-d0b.log",
+      "path": "b12-s11-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "2e6d55a33140456401db21dd13751a9c75d108bc6b17e3186e06a70ad713a8c4"
+    },
+    {
+      "bytes": 3631,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-d0b.repeat.log",
+      "path": "b12-s11-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "dcc6a24c5f57353bd2eed9fd5b068aee578efe2b85c6aabeaf638d94865126c3"
+    },
+    {
+      "bytes": 17014,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-d0b.repeat.replay.json",
+      "path": "b12-s11-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8036f2937fcba9ba84b544fbe8eead59789329a2998277c41e25d78ec6ad1f42"
+    },
+    {
+      "bytes": 17014,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-d0b.replay.json",
+      "path": "b12-s11-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8036f2937fcba9ba84b544fbe8eead59789329a2998277c41e25d78ec6ad1f42"
+    },
+    {
+      "bytes": 3615,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-p8.log",
+      "path": "b12-s11-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b3ef059b4912a24b5f541c808424d469671752f1495f547d3319c147098c0bb3"
+    },
+    {
+      "bytes": 3622,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-p8.repeat.log",
+      "path": "b12-s11-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0109ddb49004845fe63feeb5d618db3053a56237569e917dac4d9b29dd8f1e6b"
+    },
+    {
+      "bytes": 60462,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-p8.repeat.replay.json",
+      "path": "b12-s11-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "902c5e3221f3930f3380194989bc5f2284df056e186bea228759bc8220e08555"
+    },
+    {
+      "bytes": 60462,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-p8.replay.json",
+      "path": "b12-s11-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "902c5e3221f3930f3380194989bc5f2284df056e186bea228759bc8220e08555"
+    },
+    {
+      "bytes": 3619,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-p8b.log",
+      "path": "b12-s11-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "be73db2f7dcf97b0c6af9e1f61befee49e4add3315aeb8b4e1ba82ea02028384"
+    },
+    {
+      "bytes": 3608,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-p8b.repeat.log",
+      "path": "b12-s11-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "28185f6c67d616dbc79e9d42bc1d0ec05d15eb43cd2952f855782780dfac9c39"
+    },
+    {
+      "bytes": 60462,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-p8b.repeat.replay.json",
+      "path": "b12-s11-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "902c5e3221f3930f3380194989bc5f2284df056e186bea228759bc8220e08555"
+    },
+    {
+      "bytes": 60462,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s11-p8b.replay.json",
+      "path": "b12-s11-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "902c5e3221f3930f3380194989bc5f2284df056e186bea228759bc8220e08555"
+    },
+    {
+      "bytes": 3629,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-d0.log",
+      "path": "b12-s23-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "82b8f062d8240afe761d11d1491d3861788b644ced3528845356299b3122fa10"
+    },
+    {
+      "bytes": 3620,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-d0.repeat.log",
+      "path": "b12-s23-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "eb1bb63dc1d8a8f7493c330f03196e310d90899c3e5f1cfddfd2da5e412a56c9"
+    },
+    {
+      "bytes": 18647,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-d0.repeat.replay.json",
+      "path": "b12-s23-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "cd0d678d689ddcc501019702bbe4fe8bf34fb63db15ef4d0eb1c5601dd341659"
+    },
+    {
+      "bytes": 18647,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-d0.replay.json",
+      "path": "b12-s23-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "cd0d678d689ddcc501019702bbe4fe8bf34fb63db15ef4d0eb1c5601dd341659"
+    },
+    {
+      "bytes": 3633,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-d0b.log",
+      "path": "b12-s23-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "2c74046e4b3ead39fe2c2c846a5e6b18edd07aa9cbeabc5b8d5060624c92a4e9"
+    },
+    {
+      "bytes": 3623,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-d0b.repeat.log",
+      "path": "b12-s23-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "3a1e51621eecfeb210c2c84255ee583c7023831cb1f4eb66e3a46a77657d03f5"
+    },
+    {
+      "bytes": 18647,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-d0b.repeat.replay.json",
+      "path": "b12-s23-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "cd0d678d689ddcc501019702bbe4fe8bf34fb63db15ef4d0eb1c5601dd341659"
+    },
+    {
+      "bytes": 18647,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-d0b.replay.json",
+      "path": "b12-s23-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "cd0d678d689ddcc501019702bbe4fe8bf34fb63db15ef4d0eb1c5601dd341659"
+    },
+    {
+      "bytes": 3636,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-p8.log",
+      "path": "b12-s23-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d7e800b6f15d697c88ba86fcda2d1a4e3e6af14638e698bc2856bd946b78baec"
+    },
+    {
+      "bytes": 3626,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-p8.repeat.log",
+      "path": "b12-s23-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e09e745f4a78631bc37e511fd38519519cb8da68e3db33e6dd7a282662884391"
+    },
+    {
+      "bytes": 28852,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-p8.repeat.replay.json",
+      "path": "b12-s23-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "c834f8c0d6c6bbc6ac71b7fe4a8b7d22cb7f54d6e2d643dc21f8edc746214c50"
+    },
+    {
+      "bytes": 28852,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-p8.replay.json",
+      "path": "b12-s23-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "c834f8c0d6c6bbc6ac71b7fe4a8b7d22cb7f54d6e2d643dc21f8edc746214c50"
+    },
+    {
+      "bytes": 3641,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-p8b.log",
+      "path": "b12-s23-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "87b7f383c0f573cc47512703c12b992565e44516561ffdd0626fab896b0844c0"
+    },
+    {
+      "bytes": 3647,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-p8b.repeat.log",
+      "path": "b12-s23-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "4776a17ad5d7f1ae25f92c930e683602abbd7f2c90d930f574114c205172eaed"
+    },
+    {
+      "bytes": 28852,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-p8b.repeat.replay.json",
+      "path": "b12-s23-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "c834f8c0d6c6bbc6ac71b7fe4a8b7d22cb7f54d6e2d643dc21f8edc746214c50"
+    },
+    {
+      "bytes": 28852,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s23-p8b.replay.json",
+      "path": "b12-s23-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "c834f8c0d6c6bbc6ac71b7fe4a8b7d22cb7f54d6e2d643dc21f8edc746214c50"
+    },
+    {
+      "bytes": 3647,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-d0.log",
+      "path": "b12-s37-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "13e654a0006c8a61031681e3b02214effbf92ffb25dda4c7fdf85fcc420de78b"
+    },
+    {
+      "bytes": 3651,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-d0.repeat.log",
+      "path": "b12-s37-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "c6a7e2c9cbf578edef24bd548368dc717dbe1f948f19e842235c46784e1666bf"
+    },
+    {
+      "bytes": 15986,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-d0.repeat.replay.json",
+      "path": "b12-s37-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "3143018832c2eee4189023504296a3d8de4b4d5ea973208d2a9dc90314316cd2"
+    },
+    {
+      "bytes": 15986,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-d0.replay.json",
+      "path": "b12-s37-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "3143018832c2eee4189023504296a3d8de4b4d5ea973208d2a9dc90314316cd2"
+    },
+    {
+      "bytes": 3650,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-d0b.log",
+      "path": "b12-s37-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "2f1dd9b036730efdce628034d9da21d7d2c594b92838fef9f591a479ba7322b7"
+    },
+    {
+      "bytes": 3657,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-d0b.repeat.log",
+      "path": "b12-s37-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9b5fae14dbc212fedda33c18cbdb9abbf6ebf9404917cba2bd14d2df81b89b25"
+    },
+    {
+      "bytes": 15986,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-d0b.repeat.replay.json",
+      "path": "b12-s37-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "3143018832c2eee4189023504296a3d8de4b4d5ea973208d2a9dc90314316cd2"
+    },
+    {
+      "bytes": 15986,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-d0b.replay.json",
+      "path": "b12-s37-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "3143018832c2eee4189023504296a3d8de4b4d5ea973208d2a9dc90314316cd2"
+    },
+    {
+      "bytes": 3640,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-p8.log",
+      "path": "b12-s37-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d3158362daddf6e7492b116a4119851120ca414a0f94c36003c4520d7123bc8c"
+    },
+    {
+      "bytes": 3646,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-p8.repeat.log",
+      "path": "b12-s37-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "cd0cdc58ce4c87ae9bfcc8708f564ff78d0eadf1ae6c9717db32b0c4c85adb78"
+    },
+    {
+      "bytes": 49765,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-p8.repeat.replay.json",
+      "path": "b12-s37-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0f4d9e4174e0d39b6bc7b1d80c8cef79f82b34cff696174c4283e855bcd80291"
+    },
+    {
+      "bytes": 49765,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-p8.replay.json",
+      "path": "b12-s37-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0f4d9e4174e0d39b6bc7b1d80c8cef79f82b34cff696174c4283e855bcd80291"
+    },
+    {
+      "bytes": 3643,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-p8b.log",
+      "path": "b12-s37-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "444ad26a8b1c323d4e295a242751c2b3ca51a4bb5a3ee7df3f43c1813863ca84"
+    },
+    {
+      "bytes": 3650,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-p8b.repeat.log",
+      "path": "b12-s37-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e6ba8a33ed9f528a416d32ce0e53d05a961083ca2ce8ca7cbfde3df59953a44a"
+    },
+    {
+      "bytes": 49765,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-p8b.repeat.replay.json",
+      "path": "b12-s37-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0f4d9e4174e0d39b6bc7b1d80c8cef79f82b34cff696174c4283e855bcd80291"
+    },
+    {
+      "bytes": 49765,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b12-s37-p8b.replay.json",
+      "path": "b12-s37-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0f4d9e4174e0d39b6bc7b1d80c8cef79f82b34cff696174c4283e855bcd80291"
+    },
+    {
+      "bytes": 3648,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-d0.log",
+      "path": "b14-s11-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9fffc6be51b0c485412e1f7d429a295026d43f4b834162a5673100e9148bff50"
+    },
+    {
+      "bytes": 3655,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-d0.repeat.log",
+      "path": "b14-s11-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5849371a966b5486574ccbb3500bbdd47bd4662be6a2bf75a3868cf444523119"
+    },
+    {
+      "bytes": 46865,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-d0.repeat.replay.json",
+      "path": "b14-s11-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ed503a0465e764e6bb00b3a8a307ae9b4397b0f0968e1acf5abb80204f4ac962"
+    },
+    {
+      "bytes": 46865,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-d0.replay.json",
+      "path": "b14-s11-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ed503a0465e764e6bb00b3a8a307ae9b4397b0f0968e1acf5abb80204f4ac962"
+    },
+    {
+      "bytes": 3636,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-d0b.log",
+      "path": "b14-s11-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6e2d77cf5fe85a6ea85cf7f655e484bce0104d385716c70021f14a66c107f7cf"
+    },
+    {
+      "bytes": 3659,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-d0b.repeat.log",
+      "path": "b14-s11-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "c427b029eb34d8c469b51976cebce6cbdf48b46921708dc870e1c0231cf6d51c"
+    },
+    {
+      "bytes": 46865,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-d0b.repeat.replay.json",
+      "path": "b14-s11-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ed503a0465e764e6bb00b3a8a307ae9b4397b0f0968e1acf5abb80204f4ac962"
+    },
+    {
+      "bytes": 46865,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-d0b.replay.json",
+      "path": "b14-s11-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ed503a0465e764e6bb00b3a8a307ae9b4397b0f0968e1acf5abb80204f4ac962"
+    },
+    {
+      "bytes": 3651,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-p8.log",
+      "path": "b14-s11-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "512cbb5bb0865b96028b0ad61b66030a54625f963c3301b003f450f554472f13"
+    },
+    {
+      "bytes": 3656,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-p8.repeat.log",
+      "path": "b14-s11-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "7d093e0c5a9f2ae801de286d888e0d753f93f4a4c65dc5a69ab7534f66d6de8b"
+    },
+    {
+      "bytes": 43065,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-p8.repeat.replay.json",
+      "path": "b14-s11-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e006db78174576f0f3542641e209460a814fd79ba1d385f5800a94eac394c3c6"
+    },
+    {
+      "bytes": 43065,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-p8.replay.json",
+      "path": "b14-s11-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e006db78174576f0f3542641e209460a814fd79ba1d385f5800a94eac394c3c6"
+    },
+    {
+      "bytes": 3653,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-p8b.log",
+      "path": "b14-s11-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6e529de2a6076005b633df8efb3ee6734deadd81d5a51b8bc6391370bc7070c3"
+    },
+    {
+      "bytes": 3660,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-p8b.repeat.log",
+      "path": "b14-s11-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f6902c8cd6fa0b6e68ff68dabe0e97045f8b35a888fac03086a3e626a2613fbb"
+    },
+    {
+      "bytes": 43065,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-p8b.repeat.replay.json",
+      "path": "b14-s11-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e006db78174576f0f3542641e209460a814fd79ba1d385f5800a94eac394c3c6"
+    },
+    {
+      "bytes": 43065,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s11-p8b.replay.json",
+      "path": "b14-s11-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e006db78174576f0f3542641e209460a814fd79ba1d385f5800a94eac394c3c6"
+    },
+    {
+      "bytes": 3666,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-d0.log",
+      "path": "b14-s23-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e0e560656b6a7daf68f0b13531b5a64ca6de9da75a0b426515b722439372b68a"
+    },
+    {
+      "bytes": 3673,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-d0.repeat.log",
+      "path": "b14-s23-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0cc3cefc6928b42e3f1eccfa83559931888324f568efa1cddab24f975deb7490"
+    },
+    {
+      "bytes": 59903,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-d0.repeat.replay.json",
+      "path": "b14-s23-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "18f3b4cf3e8539db9068e9bc30490668db6129ce23029b1fe67540656262d1e5"
+    },
+    {
+      "bytes": 59903,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-d0.replay.json",
+      "path": "b14-s23-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "18f3b4cf3e8539db9068e9bc30490668db6129ce23029b1fe67540656262d1e5"
+    },
+    {
+      "bytes": 3670,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-d0b.log",
+      "path": "b14-s23-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "454f8a7c10d83e7c8276842bbb569996d45dc891c26174fd483640683958aef9"
+    },
+    {
+      "bytes": 3676,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-d0b.repeat.log",
+      "path": "b14-s23-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "1c2f005f21b9a8b9c7bd006449ca4d5d223c3f3c00021aa29e53ec6ed2858b62"
+    },
+    {
+      "bytes": 59903,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-d0b.repeat.replay.json",
+      "path": "b14-s23-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "18f3b4cf3e8539db9068e9bc30490668db6129ce23029b1fe67540656262d1e5"
+    },
+    {
+      "bytes": 59903,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-d0b.replay.json",
+      "path": "b14-s23-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "18f3b4cf3e8539db9068e9bc30490668db6129ce23029b1fe67540656262d1e5"
+    },
+    {
+      "bytes": 3646,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-p8.log",
+      "path": "b14-s23-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f379370ed9a1169980d60eb41995738964043f4c355d33ac3e838c02a27c9c6e"
+    },
+    {
+      "bytes": 3653,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-p8.repeat.log",
+      "path": "b14-s23-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "38dfe1c4bbb3e307e712199c8efb9b540ac20b16766eda406208efee9587e639"
+    },
+    {
+      "bytes": 97343,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-p8.repeat.replay.json",
+      "path": "b14-s23-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "448150c89e15113e95337c95feeb08346cf11ac9b8005fb26269f1c7a375a75f"
+    },
+    {
+      "bytes": 97343,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-p8.replay.json",
+      "path": "b14-s23-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "448150c89e15113e95337c95feeb08346cf11ac9b8005fb26269f1c7a375a75f"
+    },
+    {
+      "bytes": 3650,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-p8b.log",
+      "path": "b14-s23-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e59a4db0493afcab2d26d1ab816862475c4f63f0e6926ad9e869cb377b479da1"
+    },
+    {
+      "bytes": 3657,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-p8b.repeat.log",
+      "path": "b14-s23-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "df24a813fcd5edbeee371f7e3368d314a627f55eb11b091a1bb34e23b1433195"
+    },
+    {
+      "bytes": 97343,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-p8b.repeat.replay.json",
+      "path": "b14-s23-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "448150c89e15113e95337c95feeb08346cf11ac9b8005fb26269f1c7a375a75f"
+    },
+    {
+      "bytes": 97343,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s23-p8b.replay.json",
+      "path": "b14-s23-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "448150c89e15113e95337c95feeb08346cf11ac9b8005fb26269f1c7a375a75f"
+    },
+    {
+      "bytes": 3649,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-d0.log",
+      "path": "b14-s37-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "63c2637e727e17f1e0e92cfa0b97e27bb41c6576f274bbe0a4dfb9646a03c2da"
+    },
+    {
+      "bytes": 3656,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-d0.repeat.log",
+      "path": "b14-s37-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5cdf4224426ba92e239ac3892bb6a3722c469090cd625bed5594be2475a6b2db"
+    },
+    {
+      "bytes": 36918,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-d0.repeat.replay.json",
+      "path": "b14-s37-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "95c9b0d02d911a57726c523357f8750b2d5e3a779e213492b7f0805300eed09c"
+    },
+    {
+      "bytes": 36918,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-d0.replay.json",
+      "path": "b14-s37-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "95c9b0d02d911a57726c523357f8750b2d5e3a779e213492b7f0805300eed09c"
+    },
+    {
+      "bytes": 3653,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-d0b.log",
+      "path": "b14-s37-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b303a72db70cd385840f9beac5b3a2b30000ddd9cc859424b3da461e5cb298b8"
+    },
+    {
+      "bytes": 3660,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-d0b.repeat.log",
+      "path": "b14-s37-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "3e527a48d7e17e1a218c8e48338785fe8faf7a217ae4adb82376f6e4eecb0915"
+    },
+    {
+      "bytes": 36918,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-d0b.repeat.replay.json",
+      "path": "b14-s37-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "95c9b0d02d911a57726c523357f8750b2d5e3a779e213492b7f0805300eed09c"
+    },
+    {
+      "bytes": 36918,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-d0b.replay.json",
+      "path": "b14-s37-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "95c9b0d02d911a57726c523357f8750b2d5e3a779e213492b7f0805300eed09c"
+    },
+    {
+      "bytes": 3658,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-p8.log",
+      "path": "b14-s37-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "375bc77c0cca3032eca57b15d1c7e3b7b59b7127821b7be1c6a0b6c9b94345e6"
+    },
+    {
+      "bytes": 3664,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-p8.repeat.log",
+      "path": "b14-s37-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5e956a46aad9c931d57ff67786cbbfaa92e5db91bfbce7ff7c613ee03e1ec772"
+    },
+    {
+      "bytes": 58724,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-p8.repeat.replay.json",
+      "path": "b14-s37-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "4207502ef16366c3fb4ee88d0bbfbb3b9a9bdf190b9ed05d01ac2266898e9664"
+    },
+    {
+      "bytes": 58724,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-p8.replay.json",
+      "path": "b14-s37-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "4207502ef16366c3fb4ee88d0bbfbb3b9a9bdf190b9ed05d01ac2266898e9664"
+    },
+    {
+      "bytes": 3661,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-p8b.log",
+      "path": "b14-s37-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "61c3de05a3bcc71d24ffec208c7d53aeeab19ad8ca40750daa224272894b7f5e"
+    },
+    {
+      "bytes": 3667,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-p8b.repeat.log",
+      "path": "b14-s37-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "28dc4ed953f454a7773a138cfd4ba25d839172ccd0b3cdc80b50ad29ae87ef30"
+    },
+    {
+      "bytes": 58724,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-p8b.repeat.replay.json",
+      "path": "b14-s37-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "4207502ef16366c3fb4ee88d0bbfbb3b9a9bdf190b9ed05d01ac2266898e9664"
+    },
+    {
+      "bytes": 58724,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b14-s37-p8b.replay.json",
+      "path": "b14-s37-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "4207502ef16366c3fb4ee88d0bbfbb3b9a9bdf190b9ed05d01ac2266898e9664"
+    },
+    {
+      "bytes": 3673,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-d0.log",
+      "path": "b16-s11-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f689a3fbe083155353792617f3ff71f42747c0475a0063ddd50554ac25b7a80f"
+    },
+    {
+      "bytes": 3680,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-d0.repeat.log",
+      "path": "b16-s11-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e5beda4cacea123c18c7a9be517c30106ed22c541977f2f56bbf37fd9921df59"
+    },
+    {
+      "bytes": 78098,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-d0.repeat.replay.json",
+      "path": "b16-s11-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f7438c9127877147a6cc61d339d120757c8578889f48ab246e2b235938d5b536"
+    },
+    {
+      "bytes": 78098,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-d0.replay.json",
+      "path": "b16-s11-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f7438c9127877147a6cc61d339d120757c8578889f48ab246e2b235938d5b536"
+    },
+    {
+      "bytes": 3677,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-d0b.log",
+      "path": "b16-s11-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9b1bbfd6cd30ae3886041d134bb7880497e46824b215f943199bc102d08e5a0a"
+    },
+    {
+      "bytes": 3684,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-d0b.repeat.log",
+      "path": "b16-s11-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "1bf633f0cc7da620ac6caa9477f460f2120318b90f1ce5a2c2ccb01aa30765ae"
+    },
+    {
+      "bytes": 78098,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-d0b.repeat.replay.json",
+      "path": "b16-s11-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f7438c9127877147a6cc61d339d120757c8578889f48ab246e2b235938d5b536"
+    },
+    {
+      "bytes": 78098,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-d0b.replay.json",
+      "path": "b16-s11-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f7438c9127877147a6cc61d339d120757c8578889f48ab246e2b235938d5b536"
+    },
+    {
+      "bytes": 3760,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-p8.log",
+      "path": "b16-s11-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "435703f6cd43c6d520aca2291db9dc5805214d25b19d9415b41d3155300c9abf"
+    },
+    {
+      "bytes": 3753,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-p8.repeat.log",
+      "path": "b16-s11-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "65867250b56fcdeaeb4fb8635870ab6c6208599b5525c67b43940d5a1e50c19f"
+    },
+    {
+      "bytes": 214209,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-p8.repeat.replay.json",
+      "path": "b16-s11-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "96f1e556da5e94b76afe397371b106f5032e0e50bc0c977ee263f81dcb52b14b"
+    },
+    {
+      "bytes": 214209,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-p8.replay.json",
+      "path": "b16-s11-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "96f1e556da5e94b76afe397371b106f5032e0e50bc0c977ee263f81dcb52b14b"
+    },
+    {
+      "bytes": 3765,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-p8b.log",
+      "path": "b16-s11-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e1b6f4634912452e53ca5b110ccfb85b1589d0ec98c5cb6b432203917268b011"
+    },
+    {
+      "bytes": 3757,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-p8b.repeat.log",
+      "path": "b16-s11-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "52b6dabbaa43c97dcf858583340e8cf199294f891dd62a7f2f313b909d45c134"
+    },
+    {
+      "bytes": 214209,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-p8b.repeat.replay.json",
+      "path": "b16-s11-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "96f1e556da5e94b76afe397371b106f5032e0e50bc0c977ee263f81dcb52b14b"
+    },
+    {
+      "bytes": 214209,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s11-p8b.replay.json",
+      "path": "b16-s11-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "96f1e556da5e94b76afe397371b106f5032e0e50bc0c977ee263f81dcb52b14b"
+    },
+    {
+      "bytes": 3668,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-d0.log",
+      "path": "b16-s23-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "1b479553eb01f800af4a2eac8c7df3ef506beb5e24764183fc2d9839fb15fcf3"
+    },
+    {
+      "bytes": 3675,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-d0.repeat.log",
+      "path": "b16-s23-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "acfe2ecbd2f6cabd853b455809cfe469925f9ce2d3eb04841583b9f76169a514"
+    },
+    {
+      "bytes": 48305,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-d0.repeat.replay.json",
+      "path": "b16-s23-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5bfb5248eb02e39b6f08f287d6f91e7aa00fc14b901e1626c281dd2387383392"
+    },
+    {
+      "bytes": 48305,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-d0.replay.json",
+      "path": "b16-s23-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5bfb5248eb02e39b6f08f287d6f91e7aa00fc14b901e1626c281dd2387383392"
+    },
+    {
+      "bytes": 3672,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-d0b.log",
+      "path": "b16-s23-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e269018641f0421410949f5f613b1cd9e8764532c69af0fe1032fc488719357a"
+    },
+    {
+      "bytes": 3680,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-d0b.repeat.log",
+      "path": "b16-s23-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "84784e6de5280bbbba8d285e38d6584ee7fe9587436358f017c2af92c950ca16"
+    },
+    {
+      "bytes": 48305,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-d0b.repeat.replay.json",
+      "path": "b16-s23-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5bfb5248eb02e39b6f08f287d6f91e7aa00fc14b901e1626c281dd2387383392"
+    },
+    {
+      "bytes": 48305,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-d0b.replay.json",
+      "path": "b16-s23-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5bfb5248eb02e39b6f08f287d6f91e7aa00fc14b901e1626c281dd2387383392"
+    },
+    {
+      "bytes": 3760,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-p8.log",
+      "path": "b16-s23-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8bb0b17e1587a68a5dd035e14ffa3e207a3098e66591c058b24794f7dc715c53"
+    },
+    {
+      "bytes": 3766,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-p8.repeat.log",
+      "path": "b16-s23-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0c656c341458bcf6e32e952dbab289252f523bf05dc10da91a62240e3b7726ff"
+    },
+    {
+      "bytes": 149935,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-p8.repeat.replay.json",
+      "path": "b16-s23-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "75bcda22384f0d4166056c062b5a72d052e868fef6e81bb46d737e4d11893d4b"
+    },
+    {
+      "bytes": 149935,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-p8.replay.json",
+      "path": "b16-s23-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "75bcda22384f0d4166056c062b5a72d052e868fef6e81bb46d737e4d11893d4b"
+    },
+    {
+      "bytes": 3763,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-p8b.log",
+      "path": "b16-s23-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f60b2b07c6cfc8466e178bb4fb095a30173c2b507fd10b2047d95d7428485e37"
+    },
+    {
+      "bytes": 3770,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-p8b.repeat.log",
+      "path": "b16-s23-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "c42728d75340826eb937f6e1f3c54d053b092a60b26a58cf94c995cd623f506f"
+    },
+    {
+      "bytes": 149935,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-p8b.repeat.replay.json",
+      "path": "b16-s23-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "75bcda22384f0d4166056c062b5a72d052e868fef6e81bb46d737e4d11893d4b"
+    },
+    {
+      "bytes": 149935,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s23-p8b.replay.json",
+      "path": "b16-s23-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "75bcda22384f0d4166056c062b5a72d052e868fef6e81bb46d737e4d11893d4b"
+    },
+    {
+      "bytes": 3666,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-d0.log",
+      "path": "b16-s37-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ef933f8c348c3edc1b3507db3a4f3f71b0d385a19e601ac346f569628534456d"
+    },
+    {
+      "bytes": 3674,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-d0.repeat.log",
+      "path": "b16-s37-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "68ce9d5f1a0ae4a71f2d1cfef3096ad70dbfc186c3eddc7eafc34b93a4d9bc13"
+    },
+    {
+      "bytes": 60300,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-d0.repeat.replay.json",
+      "path": "b16-s37-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5d8fcd93efe1a3521ada747fd06134a2cc0814437f7cc64d3599e1279037f0a4"
+    },
+    {
+      "bytes": 60300,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-d0.replay.json",
+      "path": "b16-s37-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5d8fcd93efe1a3521ada747fd06134a2cc0814437f7cc64d3599e1279037f0a4"
+    },
+    {
+      "bytes": 3670,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-d0b.log",
+      "path": "b16-s37-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "cf8dc8cd8d3ab4618182f695af8f026af1ae10e1b842763da0aa0146b8d4b8ba"
+    },
+    {
+      "bytes": 3677,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-d0b.repeat.log",
+      "path": "b16-s37-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "19f9dd755a8b0bcf5bd8e63e010dd080d8b109c5621ed5f1b52a61cc03586d75"
+    },
+    {
+      "bytes": 60300,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-d0b.repeat.replay.json",
+      "path": "b16-s37-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5d8fcd93efe1a3521ada747fd06134a2cc0814437f7cc64d3599e1279037f0a4"
+    },
+    {
+      "bytes": 60300,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-d0b.replay.json",
+      "path": "b16-s37-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5d8fcd93efe1a3521ada747fd06134a2cc0814437f7cc64d3599e1279037f0a4"
+    },
+    {
+      "bytes": 3675,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-p8.log",
+      "path": "b16-s37-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e138e49a268c14b5735f516806aeebff103bdd0a0c5c60fbe085d774c096617b"
+    },
+    {
+      "bytes": 3683,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-p8.repeat.log",
+      "path": "b16-s37-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8a713981287012a2e595d1d5abc9c144e7ac2448ac37bd0803f06aaee41f1d6b"
+    },
+    {
+      "bytes": 104757,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-p8.repeat.replay.json",
+      "path": "b16-s37-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f31e7f6e83482dd5ba7ad21baac3bb34e94bc4fab522ed74e49d1a74b981e8c7"
+    },
+    {
+      "bytes": 104757,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-p8.replay.json",
+      "path": "b16-s37-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f31e7f6e83482dd5ba7ad21baac3bb34e94bc4fab522ed74e49d1a74b981e8c7"
+    },
+    {
+      "bytes": 3679,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-p8b.log",
+      "path": "b16-s37-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6abcfd7aeac3e87ddc0d6fbd3173485c700081843dc165579c374bfcfd8966d4"
+    },
+    {
+      "bytes": 3672,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-p8b.repeat.log",
+      "path": "b16-s37-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "2a2d1dabcfa065ab668c0c44f47db4916cc0543b286279d43615f2660a6539dd"
+    },
+    {
+      "bytes": 104757,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-p8b.repeat.replay.json",
+      "path": "b16-s37-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f31e7f6e83482dd5ba7ad21baac3bb34e94bc4fab522ed74e49d1a74b981e8c7"
+    },
+    {
+      "bytes": 104757,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b16-s37-p8b.replay.json",
+      "path": "b16-s37-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f31e7f6e83482dd5ba7ad21baac3bb34e94bc4fab522ed74e49d1a74b981e8c7"
+    },
+    {
+      "bytes": 3768,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-d0.log",
+      "path": "b18-s11-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "03abaa868b5c4fff3ff5c981cba2b4b85c0f3a80a6c0bdaed2a1cee3b7bc1660"
+    },
+    {
+      "bytes": 3775,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-d0.repeat.log",
+      "path": "b18-s11-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e2a5cb4287aa99dae554193d7783bd1eb4ffea1d1b872fb828b8bc52bab9a953"
+    },
+    {
+      "bytes": 210391,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-d0.repeat.replay.json",
+      "path": "b18-s11-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6f31e2205b776c26f5c600f661aea2fac73f1ba11c87750a7d1852f3a2eb7468"
+    },
+    {
+      "bytes": 210391,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-d0.replay.json",
+      "path": "b18-s11-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6f31e2205b776c26f5c600f661aea2fac73f1ba11c87750a7d1852f3a2eb7468"
+    },
+    {
+      "bytes": 3771,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-d0b.log",
+      "path": "b18-s11-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "081bbd8231c8fb3a7e542fb1fd0903df33e9052c68d1878ed573e8bb17a5a7a0"
+    },
+    {
+      "bytes": 3777,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-d0b.repeat.log",
+      "path": "b18-s11-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9fc244b1c10c42006e4b8cf721bf40f34e3af4ff833cd227c587eb83d4174aa8"
+    },
+    {
+      "bytes": 210391,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-d0b.repeat.replay.json",
+      "path": "b18-s11-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6f31e2205b776c26f5c600f661aea2fac73f1ba11c87750a7d1852f3a2eb7468"
+    },
+    {
+      "bytes": 210391,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-d0b.replay.json",
+      "path": "b18-s11-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6f31e2205b776c26f5c600f661aea2fac73f1ba11c87750a7d1852f3a2eb7468"
+    },
+    {
+      "bytes": 3775,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-p8.log",
+      "path": "b18-s11-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "61f781e797afee2a0df9029ee742c20fb9d9b34a5f6f3a4c69ad6f22b716846c"
+    },
+    {
+      "bytes": 3782,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-p8.repeat.log",
+      "path": "b18-s11-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "949e3fcc978de44890615e294e853ce59727e19e9a7b099d1202c43f873f5a7a"
+    },
+    {
+      "bytes": 281858,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-p8.repeat.replay.json",
+      "path": "b18-s11-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "34042391ca7ad841468a6bc65c90dcf80d307289542431e334e5f2c1407d1bbb"
+    },
+    {
+      "bytes": 281858,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-p8.replay.json",
+      "path": "b18-s11-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "34042391ca7ad841468a6bc65c90dcf80d307289542431e334e5f2c1407d1bbb"
+    },
+    {
+      "bytes": 3779,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-p8b.log",
+      "path": "b18-s11-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d6f86a837a1a71b8cf24ba37d6f1a1a98a3316f503224a8f8b7134319bc9174a"
+    },
+    {
+      "bytes": 3785,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-p8b.repeat.log",
+      "path": "b18-s11-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "72caca547c0febe5336818398cb7dddcae1b45428f3787bb27bcae41c0c0cc2a"
+    },
+    {
+      "bytes": 281858,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-p8b.repeat.replay.json",
+      "path": "b18-s11-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "34042391ca7ad841468a6bc65c90dcf80d307289542431e334e5f2c1407d1bbb"
+    },
+    {
+      "bytes": 281858,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s11-p8b.replay.json",
+      "path": "b18-s11-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "34042391ca7ad841468a6bc65c90dcf80d307289542431e334e5f2c1407d1bbb"
+    },
+    {
+      "bytes": 3767,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-d0.log",
+      "path": "b18-s23-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "7c6be35999664cb9e819801c647b4eb39c50bbece7728b7498fa5e07d617ff83"
+    },
+    {
+      "bytes": 3775,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-d0.repeat.log",
+      "path": "b18-s23-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6c4bb2bd395632af3e8f111f0990c085521d83abcdcb09825587c9d320db50ee"
+    },
+    {
+      "bytes": 198049,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-d0.repeat.replay.json",
+      "path": "b18-s23-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "861d1b17a9c1c176eabdc30a46bf7bbd717594d304c51c8b206882f78bcb2750"
+    },
+    {
+      "bytes": 198049,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-d0.replay.json",
+      "path": "b18-s23-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "861d1b17a9c1c176eabdc30a46bf7bbd717594d304c51c8b206882f78bcb2750"
+    },
+    {
+      "bytes": 3772,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-d0b.log",
+      "path": "b18-s23-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "311ae3b8c76cb99ca66e6690b663c4690980d1a364d56a09c2e32b2d48c286ff"
+    },
+    {
+      "bytes": 3778,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-d0b.repeat.log",
+      "path": "b18-s23-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "4992f371b3171f19497a57555ff1d4f421102f25bb87b6711d02131f8a527c24"
+    },
+    {
+      "bytes": 198049,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-d0b.repeat.replay.json",
+      "path": "b18-s23-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "861d1b17a9c1c176eabdc30a46bf7bbd717594d304c51c8b206882f78bcb2750"
+    },
+    {
+      "bytes": 198049,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-d0b.replay.json",
+      "path": "b18-s23-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "861d1b17a9c1c176eabdc30a46bf7bbd717594d304c51c8b206882f78bcb2750"
+    },
+    {
+      "bytes": 3797,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-p8.log",
+      "path": "b18-s23-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0f1ccc3df4c69b31ebed8d16cb71a78922650aa175888c06bd4aaf0f5adf4afb"
+    },
+    {
+      "bytes": 3804,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-p8.repeat.log",
+      "path": "b18-s23-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "603fbee7d84678c13d8ff709a51a683f482bcd3948d34e5f34c8fc20d5decec5"
+    },
+    {
+      "bytes": 223296,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-p8.repeat.replay.json",
+      "path": "b18-s23-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0f0eca34dbcfeb1731ff039929c5e78193e540833aee964d1605e290b9e6bbf0"
+    },
+    {
+      "bytes": 223296,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-p8.replay.json",
+      "path": "b18-s23-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0f0eca34dbcfeb1731ff039929c5e78193e540833aee964d1605e290b9e6bbf0"
+    },
+    {
+      "bytes": 3800,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-p8b.log",
+      "path": "b18-s23-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "a22608034f3a9d80e0fe36079ad080851af94e604d39629510ccc1416c58f259"
+    },
+    {
+      "bytes": 3807,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-p8b.repeat.log",
+      "path": "b18-s23-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "a66f23ee78073eca5813a5ca6cc48d2707e6a9041c0d3edc8e3538f2dec29667"
+    },
+    {
+      "bytes": 223296,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-p8b.repeat.replay.json",
+      "path": "b18-s23-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0f0eca34dbcfeb1731ff039929c5e78193e540833aee964d1605e290b9e6bbf0"
+    },
+    {
+      "bytes": 223296,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s23-p8b.replay.json",
+      "path": "b18-s23-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0f0eca34dbcfeb1731ff039929c5e78193e540833aee964d1605e290b9e6bbf0"
+    },
+    {
+      "bytes": 3754,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-d0.log",
+      "path": "b18-s37-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "168111e8369b1f6b013e2a2412da32c5fbd8e976c3fd6db7febc8f055db01b34"
+    },
+    {
+      "bytes": 3763,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-d0.repeat.log",
+      "path": "b18-s37-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "4586c71f7914bc2cb26c7033ba45657d808e27499e4ee001d5ee606f6e9bb620"
+    },
+    {
+      "bytes": 340436,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-d0.repeat.replay.json",
+      "path": "b18-s37-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "46d98210161775f539a903b7f0001e3c9f648d107fb4417786aec94e3a8ca3d7"
+    },
+    {
+      "bytes": 340436,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-d0.replay.json",
+      "path": "b18-s37-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "46d98210161775f539a903b7f0001e3c9f648d107fb4417786aec94e3a8ca3d7"
+    },
+    {
+      "bytes": 3759,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-d0b.log",
+      "path": "b18-s37-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0cc97fcd1960b7412c87711cf6519dd1bd5ac26affd91566003fd59b1a0b0fb8"
+    },
+    {
+      "bytes": 3766,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-d0b.repeat.log",
+      "path": "b18-s37-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6937cabe4139bca8d81bc87375d3050933670cb13e2ff3567c17840d4663ec91"
+    },
+    {
+      "bytes": 340436,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-d0b.repeat.replay.json",
+      "path": "b18-s37-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "46d98210161775f539a903b7f0001e3c9f648d107fb4417786aec94e3a8ca3d7"
+    },
+    {
+      "bytes": 340436,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-d0b.replay.json",
+      "path": "b18-s37-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "46d98210161775f539a903b7f0001e3c9f648d107fb4417786aec94e3a8ca3d7"
+    },
+    {
+      "bytes": 3774,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-p8.log",
+      "path": "b18-s37-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "0c3cad21a9d11a83eb880de594314098730916b5a52efb8d408dcbcec9862a78"
+    },
+    {
+      "bytes": 3780,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-p8.repeat.log",
+      "path": "b18-s37-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e643a2435537009ac3186f295aa00fe89df69551fb568b97bcf6420a10a2ea56"
+    },
+    {
+      "bytes": 249576,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-p8.repeat.replay.json",
+      "path": "b18-s37-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b6e65df10aba613ff743eab5d17b8da946b2309cefdab2102fc486aa9d5a29e9"
+    },
+    {
+      "bytes": 249576,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-p8.replay.json",
+      "path": "b18-s37-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b6e65df10aba613ff743eab5d17b8da946b2309cefdab2102fc486aa9d5a29e9"
+    },
+    {
+      "bytes": 3777,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-p8b.log",
+      "path": "b18-s37-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "cbaa70d334647053b5f21ae75a839ba8bae3e0082e88d82ee82efca9c21c3b1b"
+    },
+    {
+      "bytes": 3784,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-p8b.repeat.log",
+      "path": "b18-s37-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "3f26f7e4763448169e97a63c50038fd4daeb3b1398e17f9cb9b5f608014155fe"
+    },
+    {
+      "bytes": 249576,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-p8b.repeat.replay.json",
+      "path": "b18-s37-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b6e65df10aba613ff743eab5d17b8da946b2309cefdab2102fc486aa9d5a29e9"
+    },
+    {
+      "bytes": 249576,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b18-s37-p8b.replay.json",
+      "path": "b18-s37-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b6e65df10aba613ff743eab5d17b8da946b2309cefdab2102fc486aa9d5a29e9"
+    },
+    {
+      "bytes": 3779,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-d0.log",
+      "path": "b20-s11-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ead39da7d3817130917adf6df6023b6ab748e08d5ef61f58231b52eee6aa41b2"
+    },
+    {
+      "bytes": 3787,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-d0.repeat.log",
+      "path": "b20-s11-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "264cd4f18f9a2553d44a227b77abf7548e581811b3c4fb445127bfb0ceb74862"
+    },
+    {
+      "bytes": 278940,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-d0.repeat.replay.json",
+      "path": "b20-s11-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "42065b02d74ed7451bfcb34aacbf1765e84270daf47671a51a1c55d38135d82b"
+    },
+    {
+      "bytes": 278940,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-d0.replay.json",
+      "path": "b20-s11-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "42065b02d74ed7451bfcb34aacbf1765e84270daf47671a51a1c55d38135d82b"
+    },
+    {
+      "bytes": 3783,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-d0b.log",
+      "path": "b20-s11-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d94f2c2bfb7b493012ed77a50ac722175b0809ef0b2f8d00ba7ad00050a9b5ea"
+    },
+    {
+      "bytes": 3791,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-d0b.repeat.log",
+      "path": "b20-s11-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "2a8c23ad8dd689c094970209f98286f8df16c7f0b0a9a0d23226e4ffe7d18933"
+    },
+    {
+      "bytes": 278940,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-d0b.repeat.replay.json",
+      "path": "b20-s11-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "42065b02d74ed7451bfcb34aacbf1765e84270daf47671a51a1c55d38135d82b"
+    },
+    {
+      "bytes": 278940,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-d0b.replay.json",
+      "path": "b20-s11-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "42065b02d74ed7451bfcb34aacbf1765e84270daf47671a51a1c55d38135d82b"
+    },
+    {
+      "bytes": 3812,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-p8.log",
+      "path": "b20-s11-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "47e5001a639205c1bd7df21fd6c9e2838100ad03e35a313ca8b270e842ad8616"
+    },
+    {
+      "bytes": 3819,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-p8.repeat.log",
+      "path": "b20-s11-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "22b8cabc2fa8668aacd9c900ad50b573cf95e7eedfca6f6ce3bd25603f0992d7"
+    },
+    {
+      "bytes": 475521,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-p8.repeat.replay.json",
+      "path": "b20-s11-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "470d65cc4f1b654975ff2157dbd80f5aa082b6f8de0d20b042197033000d80cc"
+    },
+    {
+      "bytes": 475521,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-p8.replay.json",
+      "path": "b20-s11-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "470d65cc4f1b654975ff2157dbd80f5aa082b6f8de0d20b042197033000d80cc"
+    },
+    {
+      "bytes": 3816,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-p8b.log",
+      "path": "b20-s11-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "7a3c36d42607cb664998e25dd4e307feefce52eb9fbce855ec834fc4561db879"
+    },
+    {
+      "bytes": 3823,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-p8b.repeat.log",
+      "path": "b20-s11-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "7c889198890d2c6843a2786289e274aa205ac0d2bfcaeefdc8b0d019ab6c64aa"
+    },
+    {
+      "bytes": 475521,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-p8b.repeat.replay.json",
+      "path": "b20-s11-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "470d65cc4f1b654975ff2157dbd80f5aa082b6f8de0d20b042197033000d80cc"
+    },
+    {
+      "bytes": 475521,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s11-p8b.replay.json",
+      "path": "b20-s11-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "470d65cc4f1b654975ff2157dbd80f5aa082b6f8de0d20b042197033000d80cc"
+    },
+    {
+      "bytes": 3792,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-d0.log",
+      "path": "b20-s23-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "7645acc181f812c455ec01d34b5f4a655f043449c6389c8dcab615927eab1e72"
+    },
+    {
+      "bytes": 3798,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-d0.repeat.log",
+      "path": "b20-s23-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5de3666bdaf8ba743287349c3b43c6a6a0a8dc690e83d417ec7e607405e26832"
+    },
+    {
+      "bytes": 502282,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-d0.repeat.replay.json",
+      "path": "b20-s23-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6c844774466f0e02e9a86e072036ace7e31cc173fa687ddb5680a918ce807684"
+    },
+    {
+      "bytes": 502282,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-d0.replay.json",
+      "path": "b20-s23-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6c844774466f0e02e9a86e072036ace7e31cc173fa687ddb5680a918ce807684"
+    },
+    {
+      "bytes": 3797,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-d0b.log",
+      "path": "b20-s23-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9a422e90872226065544d7f4a352c59c2337833c8efc7614d25579126ce85aef"
+    },
+    {
+      "bytes": 3804,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-d0b.repeat.log",
+      "path": "b20-s23-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "82dd788902f6dc225f256bfaba90ee4877e7e7184f87d10cafeabeef7e9df33d"
+    },
+    {
+      "bytes": 502282,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-d0b.repeat.replay.json",
+      "path": "b20-s23-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6c844774466f0e02e9a86e072036ace7e31cc173fa687ddb5680a918ce807684"
+    },
+    {
+      "bytes": 502282,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-d0b.replay.json",
+      "path": "b20-s23-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6c844774466f0e02e9a86e072036ace7e31cc173fa687ddb5680a918ce807684"
+    },
+    {
+      "bytes": 3796,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-p8.log",
+      "path": "b20-s23-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b0b531e3272cf8b7a971493ab89384f6ce9e42af9b1a7cfe35445119637903e4"
+    },
+    {
+      "bytes": 3803,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-p8.repeat.log",
+      "path": "b20-s23-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9a02412c045d2689d6d2f04861d19ed8824676ab2ade57ee338d87a45c79e1b0"
+    },
+    {
+      "bytes": 662356,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-p8.repeat.replay.json",
+      "path": "b20-s23-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5fe278d9344d9d6acfa561fd26747ffd5e7b2215a5fa8427fe656d4ee2bd3921"
+    },
+    {
+      "bytes": 662356,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-p8.replay.json",
+      "path": "b20-s23-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5fe278d9344d9d6acfa561fd26747ffd5e7b2215a5fa8427fe656d4ee2bd3921"
+    },
+    {
+      "bytes": 3802,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-p8b.log",
+      "path": "b20-s23-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "29ea08ef12f62955c67b40c874b32871e92f286c5073b24541ef51223ae697aa"
+    },
+    {
+      "bytes": 3794,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-p8b.repeat.log",
+      "path": "b20-s23-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "15960c27f89e28ef317d7ee598ec65a00d12cc74150a4bd716e2a3973442a2a1"
+    },
+    {
+      "bytes": 662356,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-p8b.repeat.replay.json",
+      "path": "b20-s23-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5fe278d9344d9d6acfa561fd26747ffd5e7b2215a5fa8427fe656d4ee2bd3921"
+    },
+    {
+      "bytes": 662356,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s23-p8b.replay.json",
+      "path": "b20-s23-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5fe278d9344d9d6acfa561fd26747ffd5e7b2215a5fa8427fe656d4ee2bd3921"
+    },
+    {
+      "bytes": 3790,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-d0.log",
+      "path": "b20-s37-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "2f1767ddff56f74e620532cb8e85573ceff95f1a412b7a43433c089ae2b6e9b1"
+    },
+    {
+      "bytes": 3797,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-d0.repeat.log",
+      "path": "b20-s37-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "a109510b89d4b8e70cd72ed3bd447f9916219a4c9099da15e7b79b1c7ebe6dfd"
+    },
+    {
+      "bytes": 505742,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-d0.repeat.replay.json",
+      "path": "b20-s37-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "52b83e0e0a5ee592606d1e4812c2275207b9b30f95cba2aeb84eb72769b86169"
+    },
+    {
+      "bytes": 505742,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-d0.replay.json",
+      "path": "b20-s37-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "52b83e0e0a5ee592606d1e4812c2275207b9b30f95cba2aeb84eb72769b86169"
+    },
+    {
+      "bytes": 3794,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-d0b.log",
+      "path": "b20-s37-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "c5d79d7343f17863add8424954d280bb5020d0d76a337549dbc606cc7120d118"
+    },
+    {
+      "bytes": 3801,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-d0b.repeat.log",
+      "path": "b20-s37-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5836499dda13a34b61b5f5f7f3fa1a5b0ddfcbf4806b170c80da763d8bc4b6db"
+    },
+    {
+      "bytes": 505742,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-d0b.repeat.replay.json",
+      "path": "b20-s37-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "52b83e0e0a5ee592606d1e4812c2275207b9b30f95cba2aeb84eb72769b86169"
+    },
+    {
+      "bytes": 505742,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-d0b.replay.json",
+      "path": "b20-s37-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "52b83e0e0a5ee592606d1e4812c2275207b9b30f95cba2aeb84eb72769b86169"
+    },
+    {
+      "bytes": 3798,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-p8.log",
+      "path": "b20-s37-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "936df0b608bcb50c5ac64cb8778b1d65b975985814f27744b7507bea701a2d7f"
+    },
+    {
+      "bytes": 3805,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-p8.repeat.log",
+      "path": "b20-s37-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "2f3342e4406d050ffae509c2ef960ef09ebc8302439251b0846edffb40076492"
+    },
+    {
+      "bytes": 809637,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-p8.repeat.replay.json",
+      "path": "b20-s37-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "dbcde3bcf38e3e682ea648fb2dc0a15bd1652c33408d2b9c6f6696cb219694ec"
+    },
+    {
+      "bytes": 809637,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-p8.replay.json",
+      "path": "b20-s37-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "dbcde3bcf38e3e682ea648fb2dc0a15bd1652c33408d2b9c6f6696cb219694ec"
+    },
+    {
+      "bytes": 3803,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-p8b.log",
+      "path": "b20-s37-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ee7e92bc46ffca3fedeff8a6727384d954430358d78ac848705425ad7602d4a0"
+    },
+    {
+      "bytes": 3810,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-p8b.repeat.log",
+      "path": "b20-s37-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "a18d027309b1cfe951c8fcc977cc2003893225c23d788ff2bc773e815b86a21b"
+    },
+    {
+      "bytes": 809637,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-p8b.repeat.replay.json",
+      "path": "b20-s37-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "dbcde3bcf38e3e682ea648fb2dc0a15bd1652c33408d2b9c6f6696cb219694ec"
+    },
+    {
+      "bytes": 809637,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b20-s37-p8b.replay.json",
+      "path": "b20-s37-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "dbcde3bcf38e3e682ea648fb2dc0a15bd1652c33408d2b9c6f6696cb219694ec"
+    },
+    {
+      "bytes": 3885,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-d0.log",
+      "path": "b22-s11-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b647e995cd50ec05559fa0224d896fbe6bb6608ab1a791e11b852dc63329c616"
+    },
+    {
+      "bytes": 3892,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-d0.repeat.log",
+      "path": "b22-s11-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5736ad1f6175e6eaa254b43035917f0ef34153e3bb93296b8719e655001d88c0"
+    },
+    {
+      "bytes": 1506958,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-d0.repeat.replay.json",
+      "path": "b22-s11-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5346cd286f1f32c1008b37cf29311941e46d6b3d36fd29ca90a2daf2feb34e0c"
+    },
+    {
+      "bytes": 1506958,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-d0.replay.json",
+      "path": "b22-s11-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5346cd286f1f32c1008b37cf29311941e46d6b3d36fd29ca90a2daf2feb34e0c"
+    },
+    {
+      "bytes": 3890,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-d0b.log",
+      "path": "b22-s11-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "a40792f99606781ae9bd8c6bfba3b30bd5195ecca41ea89b943a027d8a7c8907"
+    },
+    {
+      "bytes": 3897,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-d0b.repeat.log",
+      "path": "b22-s11-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "70550d8f7155b4615bb137879c79281167a73e0f0d2a52752c93fcdb80b30b64"
+    },
+    {
+      "bytes": 1506958,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-d0b.repeat.replay.json",
+      "path": "b22-s11-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5346cd286f1f32c1008b37cf29311941e46d6b3d36fd29ca90a2daf2feb34e0c"
+    },
+    {
+      "bytes": 1506958,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-d0b.replay.json",
+      "path": "b22-s11-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5346cd286f1f32c1008b37cf29311941e46d6b3d36fd29ca90a2daf2feb34e0c"
+    },
+    {
+      "bytes": 3814,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-p8.log",
+      "path": "b22-s11-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "afa333096829afa21d80c81291984efc47b16e5fc96a505bbfd1b7c7187041af"
+    },
+    {
+      "bytes": 3835,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-p8.repeat.log",
+      "path": "b22-s11-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "42f9ea97db88b5c556691e9f0c181ba54f60b0ea06afdcb172944700706e8c07"
+    },
+    {
+      "bytes": 1410038,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-p8.repeat.replay.json",
+      "path": "b22-s11-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9f8f8713ebff76af9cf7144d40a5692b8175fc2dc709b857f9b4dd113d4a0d23"
+    },
+    {
+      "bytes": 1410038,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-p8.replay.json",
+      "path": "b22-s11-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9f8f8713ebff76af9cf7144d40a5692b8175fc2dc709b857f9b4dd113d4a0d23"
+    },
+    {
+      "bytes": 3833,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-p8b.log",
+      "path": "b22-s11-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "848f561e0c6368a70bcded5d79e4b3c0305bdeb6dfd7d8b6c66f0d1e32eb69e6"
+    },
+    {
+      "bytes": 3838,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-p8b.repeat.log",
+      "path": "b22-s11-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8459a0d767f75e2c446cb628075a3ee550151d606e45979dfa2c2bc2a74b6010"
+    },
+    {
+      "bytes": 1410038,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-p8b.repeat.replay.json",
+      "path": "b22-s11-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9f8f8713ebff76af9cf7144d40a5692b8175fc2dc709b857f9b4dd113d4a0d23"
+    },
+    {
+      "bytes": 1410038,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s11-p8b.replay.json",
+      "path": "b22-s11-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9f8f8713ebff76af9cf7144d40a5692b8175fc2dc709b857f9b4dd113d4a0d23"
+    },
+    {
+      "bytes": 3810,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-d0.log",
+      "path": "b22-s23-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "57b36be8fd4e01d5429d0a74f5b88402e2ee2901c96861997ceed3454d30f7ff"
+    },
+    {
+      "bytes": 3818,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-d0.repeat.log",
+      "path": "b22-s23-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "294cf9783c253407922123ebc476527485b417c9a2d162361a2faea557a37bdd"
+    },
+    {
+      "bytes": 833208,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-d0.repeat.replay.json",
+      "path": "b22-s23-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "529847367aac1cb925b4133066ce9afe037c9ee08bf2d3259adfbe37e1472652"
+    },
+    {
+      "bytes": 833208,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-d0.replay.json",
+      "path": "b22-s23-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "529847367aac1cb925b4133066ce9afe037c9ee08bf2d3259adfbe37e1472652"
+    },
+    {
+      "bytes": 3816,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-d0b.log",
+      "path": "b22-s23-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "96fbad47e642102eeb5880353ee48c43fe5add15dfa0ddf751da0c93a0cb3f93"
+    },
+    {
+      "bytes": 3822,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-d0b.repeat.log",
+      "path": "b22-s23-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "96818d80b4207925e5f2d79c49649d3584ec4c36d6bad4a4fb404e8e236f8b3f"
+    },
+    {
+      "bytes": 833208,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-d0b.repeat.replay.json",
+      "path": "b22-s23-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "529847367aac1cb925b4133066ce9afe037c9ee08bf2d3259adfbe37e1472652"
+    },
+    {
+      "bytes": 833208,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-d0b.replay.json",
+      "path": "b22-s23-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "529847367aac1cb925b4133066ce9afe037c9ee08bf2d3259adfbe37e1472652"
+    },
+    {
+      "bytes": 3813,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-p8.log",
+      "path": "b22-s23-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "87c402421e20fb813f56b293d5c67cc00db20b3a7a883893d2c99e374ade1b2e"
+    },
+    {
+      "bytes": 3820,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-p8.repeat.log",
+      "path": "b22-s23-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "3850941ed67406232c7c2e79d108b2932b2de6f048d6c19ff0af334e9d5ad965"
+    },
+    {
+      "bytes": 920720,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-p8.repeat.replay.json",
+      "path": "b22-s23-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "954bce1721f0336d84e21a62383e765819593bf848216aee20930810059dac7b"
+    },
+    {
+      "bytes": 920720,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-p8.replay.json",
+      "path": "b22-s23-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "954bce1721f0336d84e21a62383e765819593bf848216aee20930810059dac7b"
+    },
+    {
+      "bytes": 3818,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-p8b.log",
+      "path": "b22-s23-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8976d115b056a8b752faf1a8d91c8fa59644cb7d7931952133dfb50e29c8b4e1"
+    },
+    {
+      "bytes": 3825,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-p8b.repeat.log",
+      "path": "b22-s23-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6ed4ba406abec27683eb602b9baece99ed91633028ff43bd5e67c2a87628e05d"
+    },
+    {
+      "bytes": 920720,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-p8b.repeat.replay.json",
+      "path": "b22-s23-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "954bce1721f0336d84e21a62383e765819593bf848216aee20930810059dac7b"
+    },
+    {
+      "bytes": 920720,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s23-p8b.replay.json",
+      "path": "b22-s23-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "954bce1721f0336d84e21a62383e765819593bf848216aee20930810059dac7b"
+    },
+    {
+      "bytes": 3832,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-d0.log",
+      "path": "b22-s37-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "a76001568c18fd6ce8c548ebfacfef5cd314a30475bf0399cd1be41dd8f0c5bb"
+    },
+    {
+      "bytes": 3839,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-d0.repeat.log",
+      "path": "b22-s37-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8bc4668a2279f3501e2fddfbec8064d40ea6a23161cd0d323f1fc44c42a61c32"
+    },
+    {
+      "bytes": 565705,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-d0.repeat.replay.json",
+      "path": "b22-s37-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "65abf54d46f759baa80004dcf5af62c5c1e7f232c425563cdfdd5397535fec05"
+    },
+    {
+      "bytes": 565705,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-d0.replay.json",
+      "path": "b22-s37-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "65abf54d46f759baa80004dcf5af62c5c1e7f232c425563cdfdd5397535fec05"
+    },
+    {
+      "bytes": 3837,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-d0b.log",
+      "path": "b22-s37-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "de842850de8c8b8d3ce527d51a9dacac41c8e1819cfb67d212711faba5e41d73"
+    },
+    {
+      "bytes": 3841,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-d0b.repeat.log",
+      "path": "b22-s37-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "33a1fcee9f52add88a30f0c5e2e3649e4c511a099225e24ca62a7118e84c3e96"
+    },
+    {
+      "bytes": 565705,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-d0b.repeat.replay.json",
+      "path": "b22-s37-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "65abf54d46f759baa80004dcf5af62c5c1e7f232c425563cdfdd5397535fec05"
+    },
+    {
+      "bytes": 565705,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-d0b.replay.json",
+      "path": "b22-s37-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "65abf54d46f759baa80004dcf5af62c5c1e7f232c425563cdfdd5397535fec05"
+    },
+    {
+      "bytes": 3817,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-p8.log",
+      "path": "b22-s37-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "84dfdd2a350e63d4171d7160c44f8c8ec5f984a4c14ac4a720154fbdfe70eeb0"
+    },
+    {
+      "bytes": 3824,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-p8.repeat.log",
+      "path": "b22-s37-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "7e441baa029104ec9f3e11e34ee4b47dbb6d14c16e54abfd46f95e5dedacbf41"
+    },
+    {
+      "bytes": 1014276,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-p8.repeat.replay.json",
+      "path": "b22-s37-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b2cb584fd7e49924f3e197992523f44e48a6533decc7408ebca1acd65f2dae16"
+    },
+    {
+      "bytes": 1014276,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-p8.replay.json",
+      "path": "b22-s37-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b2cb584fd7e49924f3e197992523f44e48a6533decc7408ebca1acd65f2dae16"
+    },
+    {
+      "bytes": 3822,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-p8b.log",
+      "path": "b22-s37-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e3d09773dc160b165e83b5440f57a6a4b075ddf3a965e01d333e35730d13a9c5"
+    },
+    {
+      "bytes": 3829,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-p8b.repeat.log",
+      "path": "b22-s37-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5c29ccb06ad8b09515ec073c9ae0490141604979be28c82f9570900926e01f89"
+    },
+    {
+      "bytes": 1014276,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-p8b.repeat.replay.json",
+      "path": "b22-s37-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b2cb584fd7e49924f3e197992523f44e48a6533decc7408ebca1acd65f2dae16"
+    },
+    {
+      "bytes": 1014276,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b22-s37-p8b.replay.json",
+      "path": "b22-s37-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b2cb584fd7e49924f3e197992523f44e48a6533decc7408ebca1acd65f2dae16"
+    },
+    {
+      "bytes": 3837,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-d0.log",
+      "path": "b24-s11-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d6120277cfa94a0461c33a2a362c017a1e045aa9d3170d449af71e8210acbf9a"
+    },
+    {
+      "bytes": 3831,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-d0.repeat.log",
+      "path": "b24-s11-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "2d29e56de5510d8333c916c95d4e3824b0bbe5efef58a1dcc68d38c300076398"
+    },
+    {
+      "bytes": 941602,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-d0.repeat.replay.json",
+      "path": "b24-s11-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "900f36be1899eb0f1179cd73ce7768f6bf81537e4d9a76c033df7c5d17ca06c5"
+    },
+    {
+      "bytes": 941602,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-d0.replay.json",
+      "path": "b24-s11-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "900f36be1899eb0f1179cd73ce7768f6bf81537e4d9a76c033df7c5d17ca06c5"
+    },
+    {
+      "bytes": 3842,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-d0b.log",
+      "path": "b24-s11-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f4c90560bafcdc452cb15b51241415694ebee7fc234001f2a31a49d195b13246"
+    },
+    {
+      "bytes": 3848,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-d0b.repeat.log",
+      "path": "b24-s11-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "651d916bed33d039a9bf01bc3935581f53b78ff3701f8167ee0685f395df380f"
+    },
+    {
+      "bytes": 941602,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-d0b.repeat.replay.json",
+      "path": "b24-s11-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "900f36be1899eb0f1179cd73ce7768f6bf81537e4d9a76c033df7c5d17ca06c5"
+    },
+    {
+      "bytes": 941602,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-d0b.replay.json",
+      "path": "b24-s11-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "900f36be1899eb0f1179cd73ce7768f6bf81537e4d9a76c033df7c5d17ca06c5"
+    },
+    {
+      "bytes": 3856,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-p8.log",
+      "path": "b24-s11-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "853271648d1b02e440067ab6cc58427d7bf9503062a81e96b4fb60f7a6c2fb1e"
+    },
+    {
+      "bytes": 3861,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-p8.repeat.log",
+      "path": "b24-s11-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "58c2177f384bfc1df0bae7ccb5c353926ea028c63225b85f3eedb664e72eb5e9"
+    },
+    {
+      "bytes": 2111914,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-p8.repeat.replay.json",
+      "path": "b24-s11-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f8c4ecbcb840c2c2ebbedbedbd5fd916b55b3c76961a9251a098a935c3626ac4"
+    },
+    {
+      "bytes": 2111914,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-p8.replay.json",
+      "path": "b24-s11-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f8c4ecbcb840c2c2ebbedbedbd5fd916b55b3c76961a9251a098a935c3626ac4"
+    },
+    {
+      "bytes": 3860,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-p8b.log",
+      "path": "b24-s11-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "c4cc5420d456188c1d5e965507dd4306f036f452e367734fd757632f29381186"
+    },
+    {
+      "bytes": 3866,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-p8b.repeat.log",
+      "path": "b24-s11-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "99bfbfa9b5c7e08daf34069e073ea1d3695856f786643064ab90537f66cdf3a1"
+    },
+    {
+      "bytes": 2111914,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-p8b.repeat.replay.json",
+      "path": "b24-s11-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f8c4ecbcb840c2c2ebbedbedbd5fd916b55b3c76961a9251a098a935c3626ac4"
+    },
+    {
+      "bytes": 2111914,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s11-p8b.replay.json",
+      "path": "b24-s11-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f8c4ecbcb840c2c2ebbedbedbd5fd916b55b3c76961a9251a098a935c3626ac4"
+    },
+    {
+      "bytes": 3841,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-d0.log",
+      "path": "b24-s23-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "cff53491515b45ee17c62afa3c0ce9987ed6dc782cbe54de1fb5f88235943fd1"
+    },
+    {
+      "bytes": 3849,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-d0.repeat.log",
+      "path": "b24-s23-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "5eaa063a5a71aeb38884428c43d397c179bf27a2a075ba6522f04814dae04254"
+    },
+    {
+      "bytes": 1171513,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-d0.repeat.replay.json",
+      "path": "b24-s23-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "824854e4d63c43d3be0294da759b08cffef8e29d0f80f21c5b1a3482fb38bdc1"
+    },
+    {
+      "bytes": 1171513,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-d0.replay.json",
+      "path": "b24-s23-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "824854e4d63c43d3be0294da759b08cffef8e29d0f80f21c5b1a3482fb38bdc1"
+    },
+    {
+      "bytes": 3833,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-d0b.log",
+      "path": "b24-s23-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8cc43da43314bde996e29c1a3c45e5370e382b269a2ab60f82902f0d56697b57"
+    },
+    {
+      "bytes": 3854,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-d0b.repeat.log",
+      "path": "b24-s23-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "97a5f49f7aaea21762d22c2d76117a4d0c2717f973c93d6b12bdacb4543f9516"
+    },
+    {
+      "bytes": 1171513,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-d0b.repeat.replay.json",
+      "path": "b24-s23-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "824854e4d63c43d3be0294da759b08cffef8e29d0f80f21c5b1a3482fb38bdc1"
+    },
+    {
+      "bytes": 1171513,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-d0b.replay.json",
+      "path": "b24-s23-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "824854e4d63c43d3be0294da759b08cffef8e29d0f80f21c5b1a3482fb38bdc1"
+    },
+    {
+      "bytes": 3877,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-p8.log",
+      "path": "b24-s23-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "8632bd8b832b083f1ae614d991e5a159d4a827d7b8550fe6e2663f823553f5a8"
+    },
+    {
+      "bytes": 3884,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-p8.repeat.log",
+      "path": "b24-s23-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "01d76485e255392a1da09c50b96afef35562fa519da2e55ae8b0d6347230ccbb"
+    },
+    {
+      "bytes": 1855565,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-p8.repeat.replay.json",
+      "path": "b24-s23-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "53f4d0c20a016c07c8031028a0a473d89c5e01733d1a519b5bb548a6dbd605ed"
+    },
+    {
+      "bytes": 1855565,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-p8.replay.json",
+      "path": "b24-s23-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "53f4d0c20a016c07c8031028a0a473d89c5e01733d1a519b5bb548a6dbd605ed"
+    },
+    {
+      "bytes": 3881,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-p8b.log",
+      "path": "b24-s23-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d0609ccb5a142e501e36272f97eb1e07a06d57ddd1f8f25662f22055578013eb"
+    },
+    {
+      "bytes": 3889,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-p8b.repeat.log",
+      "path": "b24-s23-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "4f9e0a17d524cef6be3405299a3ab39f00dda481d30e2f2a0077fd17aa477058"
+    },
+    {
+      "bytes": 1855565,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-p8b.repeat.replay.json",
+      "path": "b24-s23-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "53f4d0c20a016c07c8031028a0a473d89c5e01733d1a519b5bb548a6dbd605ed"
+    },
+    {
+      "bytes": 1855565,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s23-p8b.replay.json",
+      "path": "b24-s23-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "53f4d0c20a016c07c8031028a0a473d89c5e01733d1a519b5bb548a6dbd605ed"
+    },
+    {
+      "bytes": 3920,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-d0.log",
+      "path": "b24-s37-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "45f3c01176a38ca6c0b75eaabf4a2937aa315b819ac2d3d423757d134f9940bc"
+    },
+    {
+      "bytes": 3927,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-d0.repeat.log",
+      "path": "b24-s37-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "abb13e3ec1d78591e3e4ba2567afde14b76465439f02e8a26bfef7172923cd12"
+    },
+    {
+      "bytes": 1907999,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-d0.repeat.replay.json",
+      "path": "b24-s37-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "62442248b3149bd9be3e8f71c85a4a601a2931ca2646599e0bc21ce8d8fdb5e4"
+    },
+    {
+      "bytes": 1907999,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-d0.replay.json",
+      "path": "b24-s37-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "62442248b3149bd9be3e8f71c85a4a601a2931ca2646599e0bc21ce8d8fdb5e4"
+    },
+    {
+      "bytes": 3926,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-d0b.log",
+      "path": "b24-s37-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "1cd1d84939d42d4ac33a7edac8acada18c17d7d1981c1e0f2b4973204685afc3"
+    },
+    {
+      "bytes": 3933,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-d0b.repeat.log",
+      "path": "b24-s37-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "386b6b2720300f0ba4a8201abf3004ba4e6d32ee4db62ec6dd347d336ddd3135"
+    },
+    {
+      "bytes": 1907999,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-d0b.repeat.replay.json",
+      "path": "b24-s37-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "62442248b3149bd9be3e8f71c85a4a601a2931ca2646599e0bc21ce8d8fdb5e4"
+    },
+    {
+      "bytes": 1907999,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-d0b.replay.json",
+      "path": "b24-s37-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "62442248b3149bd9be3e8f71c85a4a601a2931ca2646599e0bc21ce8d8fdb5e4"
+    },
+    {
+      "bytes": 3849,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-p8.log",
+      "path": "b24-s37-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ab912fa1df7f96e942cf8992b33356ba0e90cfe0c062086fe4995798e07d4555"
+    },
+    {
+      "bytes": 3857,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-p8.repeat.log",
+      "path": "b24-s37-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "24780052d3632578a88f9e8534aed9cfc5c1abf2bfc49625789f35cde364fced"
+    },
+    {
+      "bytes": 1824102,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-p8.repeat.replay.json",
+      "path": "b24-s37-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6e4b2eb1a904dfb9212731a90135f2e02b94cda8d8a8a594995600e9374aeb24"
+    },
+    {
+      "bytes": 1824102,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-p8.replay.json",
+      "path": "b24-s37-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6e4b2eb1a904dfb9212731a90135f2e02b94cda8d8a8a594995600e9374aeb24"
+    },
+    {
+      "bytes": 3856,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-p8b.log",
+      "path": "b24-s37-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "7114f328b41e8b5e691f8a8a548369993e8ecb25d829ab560aa3e051e7756bf0"
+    },
+    {
+      "bytes": 3862,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-p8b.repeat.log",
+      "path": "b24-s37-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ceb5fb043c10bf745079aedbf4c2ed33ee1bef57c4085c080c6d8482b9b5d23c"
+    },
+    {
+      "bytes": 1824102,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-p8b.repeat.replay.json",
+      "path": "b24-s37-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6e4b2eb1a904dfb9212731a90135f2e02b94cda8d8a8a594995600e9374aeb24"
+    },
+    {
+      "bytes": 1824102,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b24-s37-p8b.replay.json",
+      "path": "b24-s37-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "6e4b2eb1a904dfb9212731a90135f2e02b94cda8d8a8a594995600e9374aeb24"
+    },
+    {
+      "bytes": 3949,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-d0.log",
+      "path": "b26-s11-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "35d4bf6bbfa65375aaeaa50a796fb89183e1d9cac46cccfdcdbd2c928a890a6d"
+    },
+    {
+      "bytes": 3956,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-d0.repeat.log",
+      "path": "b26-s11-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "844f46a41e0b19aa93ee98cd3986fd8d596802a079fe9fa861ad6831cc641974"
+    },
+    {
+      "bytes": 2743950,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-d0.repeat.replay.json",
+      "path": "b26-s11-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9a5fe1b6d2baf4e6c2f4c9789b59d3985b0249086e899294fe75cce02c25912e"
+    },
+    {
+      "bytes": 2743950,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-d0.replay.json",
+      "path": "b26-s11-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9a5fe1b6d2baf4e6c2f4c9789b59d3985b0249086e899294fe75cce02c25912e"
+    },
+    {
+      "bytes": 3954,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-d0b.log",
+      "path": "b26-s11-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "e6ae4229b0423269c1e24668ab6cf8b64b0284a836519e8f0a31de840edcb4a9"
+    },
+    {
+      "bytes": 3959,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-d0b.repeat.log",
+      "path": "b26-s11-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "74f8f2ed58f8149fc135d008a3c267d7a28b6a4bc5664541114821f4167721d7"
+    },
+    {
+      "bytes": 2743950,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-d0b.repeat.replay.json",
+      "path": "b26-s11-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9a5fe1b6d2baf4e6c2f4c9789b59d3985b0249086e899294fe75cce02c25912e"
+    },
+    {
+      "bytes": 2743950,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-d0b.replay.json",
+      "path": "b26-s11-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9a5fe1b6d2baf4e6c2f4c9789b59d3985b0249086e899294fe75cce02c25912e"
+    },
+    {
+      "bytes": 3940,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-p8.log",
+      "path": "b26-s11-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d5654284cc6c032a5a120753c39ad5bcb88e6ad2173990a11051981eae436783"
+    },
+    {
+      "bytes": 3947,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-p8.repeat.log",
+      "path": "b26-s11-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "554eadcb2635eed3f3158df6a73541389be4c49ecfff3e1fa3bad2a487607527"
+    },
+    {
+      "bytes": 4479266,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-p8.repeat.replay.json",
+      "path": "b26-s11-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ff6a3056cece613ef6f13dfb4a895231292721cf6e6e082adc561c5dd6953ce1"
+    },
+    {
+      "bytes": 4479266,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-p8.replay.json",
+      "path": "b26-s11-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ff6a3056cece613ef6f13dfb4a895231292721cf6e6e082adc561c5dd6953ce1"
+    },
+    {
+      "bytes": 3945,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-p8b.log",
+      "path": "b26-s11-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f7098f50169496aa6c8fec9e9bd3f7becdb8bbdaf873cf41f2e142c14ab8676d"
+    },
+    {
+      "bytes": 3952,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-p8b.repeat.log",
+      "path": "b26-s11-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "4034fe3e72ba2d6bf48e71c8d52d5064db7f642cccdfa8ac21f18af8ef41ed59"
+    },
+    {
+      "bytes": 4479266,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-p8b.repeat.replay.json",
+      "path": "b26-s11-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ff6a3056cece613ef6f13dfb4a895231292721cf6e6e082adc561c5dd6953ce1"
+    },
+    {
+      "bytes": 4479266,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s11-p8b.replay.json",
+      "path": "b26-s11-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "ff6a3056cece613ef6f13dfb4a895231292721cf6e6e082adc561c5dd6953ce1"
+    },
+    {
+      "bytes": 3928,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-d0.log",
+      "path": "b26-s23-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "3dbd28140cbad03db9db37d44fb98ea6f06e4b75d2d90f4f8a933852ed2edd8f"
+    },
+    {
+      "bytes": 3935,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-d0.repeat.log",
+      "path": "b26-s23-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "9112608b395674e8f4a4a790f5a828115faa44cf0a8d7c529d83b176f6ab9ac0"
+    },
+    {
+      "bytes": 2570554,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-d0.repeat.replay.json",
+      "path": "b26-s23-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f3b29b8d00844cf211858f480a98a083f4029a31eb4458e2d3ef6e31bc91126c"
+    },
+    {
+      "bytes": 2570554,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-d0.replay.json",
+      "path": "b26-s23-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f3b29b8d00844cf211858f480a98a083f4029a31eb4458e2d3ef6e31bc91126c"
+    },
+    {
+      "bytes": 3933,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-d0b.log",
+      "path": "b26-s23-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "c2e27569c07cfbc4dad9f7c5d726f1894dbf0706f21885116841768c0148054d"
+    },
+    {
+      "bytes": 3939,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-d0b.repeat.log",
+      "path": "b26-s23-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "083b38d25e28b957d2e098d287a14dbb25e06811d2d509115e4e03c21f82c2e7"
+    },
+    {
+      "bytes": 2570554,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-d0b.repeat.replay.json",
+      "path": "b26-s23-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f3b29b8d00844cf211858f480a98a083f4029a31eb4458e2d3ef6e31bc91126c"
+    },
+    {
+      "bytes": 2570554,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-d0b.replay.json",
+      "path": "b26-s23-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f3b29b8d00844cf211858f480a98a083f4029a31eb4458e2d3ef6e31bc91126c"
+    },
+    {
+      "bytes": 3943,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-p8.log",
+      "path": "b26-s23-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "2578ab8f12c64a9da4ae3b0962f1a3285354b7ed58d31e76f51a735b64696c47"
+    },
+    {
+      "bytes": 3950,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-p8.repeat.log",
+      "path": "b26-s23-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "2365146fc1cbce4185b214f48b5ed7b17f0cc93d9a4645820947bdc9b2ea1705"
+    },
+    {
+      "bytes": 6213409,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-p8.repeat.replay.json",
+      "path": "b26-s23-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "bec9dd490c71db214b76c60ee6265990d39c9e6e1501632fa5f10ec4be28a6a0"
+    },
+    {
+      "bytes": 6213409,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-p8.replay.json",
+      "path": "b26-s23-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "bec9dd490c71db214b76c60ee6265990d39c9e6e1501632fa5f10ec4be28a6a0"
+    },
+    {
+      "bytes": 3948,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-p8b.log",
+      "path": "b26-s23-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "384f419d4dbc33817ef58cba7aa5831b8aa2fe0a5765f867ca07942159445300"
+    },
+    {
+      "bytes": 3955,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-p8b.repeat.log",
+      "path": "b26-s23-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d0a0e191b36089623f65e117d0cdccc87309ccb4b326d36f652f3cf80c958cfe"
+    },
+    {
+      "bytes": 6213409,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-p8b.repeat.replay.json",
+      "path": "b26-s23-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "bec9dd490c71db214b76c60ee6265990d39c9e6e1501632fa5f10ec4be28a6a0"
+    },
+    {
+      "bytes": 6213409,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s23-p8b.replay.json",
+      "path": "b26-s23-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "bec9dd490c71db214b76c60ee6265990d39c9e6e1501632fa5f10ec4be28a6a0"
+    },
+    {
+      "bytes": 3923,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-d0.log",
+      "path": "b26-s37-d0.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "1bd0ded642bb0635446cac9655e8bfe54239b73b0ff439a4e4e8d5ff28a0e06e"
+    },
+    {
+      "bytes": 3931,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-d0.repeat.log",
+      "path": "b26-s37-d0.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "29e54c00784a4641cdde8ef08b02e64660cffaee8081df94cd8f738f594349a2"
+    },
+    {
+      "bytes": 2921117,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-d0.repeat.replay.json",
+      "path": "b26-s37-d0.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d0181deb38921818107edb4f00fb1c20610ecda584ded079c249974f53f583a9"
+    },
+    {
+      "bytes": 2921117,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-d0.replay.json",
+      "path": "b26-s37-d0.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d0181deb38921818107edb4f00fb1c20610ecda584ded079c249974f53f583a9"
+    },
+    {
+      "bytes": 3929,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-d0b.log",
+      "path": "b26-s37-d0b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "374559248467bd96f53d3725af135d861f1719eb2ea4b39fd537277d8adbd106"
+    },
+    {
+      "bytes": 3936,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-d0b.repeat.log",
+      "path": "b26-s37-d0b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "db22b29b14fa94136fd168d5930935ba2cbf063e513e2d183e56abbaa7ee202d"
+    },
+    {
+      "bytes": 2921117,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-d0b.repeat.replay.json",
+      "path": "b26-s37-d0b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d0181deb38921818107edb4f00fb1c20610ecda584ded079c249974f53f583a9"
+    },
+    {
+      "bytes": 2921117,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-d0b.replay.json",
+      "path": "b26-s37-d0b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d0181deb38921818107edb4f00fb1c20610ecda584ded079c249974f53f583a9"
+    },
+    {
+      "bytes": 3938,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-p8.log",
+      "path": "b26-s37-p8.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "b59b377ede14ddf9ab8ac6a896cdee6a16498b5bbf67875272ad2a64869adf57"
+    },
+    {
+      "bytes": 3946,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-p8.repeat.log",
+      "path": "b26-s37-p8.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "a72a45808778dffb86c7af93543e5c7e113efc3a52e0f715ff3e439ac609c45b"
+    },
+    {
+      "bytes": 5044862,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-p8.repeat.replay.json",
+      "path": "b26-s37-p8.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d77ffb6c04755c01891348550e3e5b90233066723e608771f5cf7c04cbd380da"
+    },
+    {
+      "bytes": 5044862,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-p8.replay.json",
+      "path": "b26-s37-p8.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d77ffb6c04755c01891348550e3e5b90233066723e608771f5cf7c04cbd380da"
+    },
+    {
+      "bytes": 3945,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-p8b.log",
+      "path": "b26-s37-p8b.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "36728b7429c054f2fc48889999146d7d3eeaa1616e58abf52190d8bb667801bf"
+    },
+    {
+      "bytes": 3952,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-p8b.repeat.log",
+      "path": "b26-s37-p8b.repeat.log",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "79f05ca18f8cc96c2a10efcb278f490eb27c823ddd2217e329be77a7fa04104a"
+    },
+    {
+      "bytes": 5044862,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-p8b.repeat.replay.json",
+      "path": "b26-s37-p8b.repeat.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d77ffb6c04755c01891348550e3e5b90233066723e608771f5cf7c04cbd380da"
+    },
+    {
+      "bytes": 5044862,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/b26-s37-p8b.replay.json",
+      "path": "b26-s37-p8b.replay.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "d77ffb6c04755c01891348550e3e5b90233066723e608771f5cf7c04cbd380da"
+    },
+    {
+      "bytes": 1121,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/manifest.json",
+      "path": "manifest.json",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "206042055df25a76319386ceb195d812cc890e52a0ceaa0fc71dfc2be0589170"
+    },
+    {
+      "bytes": 693484,
+      "location": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1/ladder-v1-20261226T080443Z/rows.jsonl",
+      "path": "rows.jsonl",
+      "run": "ladder-v1-20261226T080443Z",
+      "sha256": "f5c1689235d49e9a796e3f03e5725245d773b7f9a4a3aba2a7e3ace318f2da07"
+    }
+  ],
+  "protocol": "research/batched_residuals_20261226/PROTOCOL.md",
+  "remote": "gs://clyde-frog/artifacts/batched-residuals-20261226/v1",
+  "runs": [
+    "research/batched_residuals_20261226/data/ladder-v1-20261226T080443Z"
+  ],
+  "schema": "batched-residuals-artifacts/v1",
+  "seeds": "research/batched_residuals_20261226/SEEDS.json"
+}
