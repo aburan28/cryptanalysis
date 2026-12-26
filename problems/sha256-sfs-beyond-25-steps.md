@@ -95,3 +95,8 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   solve again stopped `Unknown` at 5,000,000 conflicts (423.798 s), without
   a model. See `research/sha2_sfs_local27_20261226/SUFFIX27_REPORT.md`.
   This reduces encoding size while leaving the register path unsolved.
+- 2026-12-26: replacing the last two local rounds with an exact E8/Ch
+  correction equation reduced the CNF to 14,376 variables and 61,027
+  clauses. Its frozen solve hit the 600-second wall cap before returning a
+  verdict or conflict count; no model was produced. See
+  `research/sha2_sfs_local27_20261226/REGISTER27_REPORT.md`.
