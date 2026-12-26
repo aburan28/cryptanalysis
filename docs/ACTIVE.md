@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Pursue a verified SHA-2 semi-free-start collision record, starting from the SHA-256 lab baseline at 25 steps (Codex, started 2026-12-26, branch research/sha2-sfs-next-20261226) [pcc:unverified]
 - [x] Test translated seed-coset factor bases for multirow six-summand decomposition: raw multirow multiplicity collapses to one canonical row per source, with a conditional collision-free cold floor above cube root (Codex, started 2026-12-22, branch research/prime-m6-coset-multirow-20261222, PR #3244). [pcc:unverified]
 - [x] Screen the Plucker exterior-algebra point–hyperplane incidence representation for prime-field six-summand decomposition, with frozen full-point yield and cold Fp cost controls (Codex, started and completed 2026-12-21, branch research/prime-m6-plucker-incidence-20261221, PR #3238; exact toy relations but explicit feature scan has Omega(Nr) cold relation term, scoped negative [pcc:unverified])
 - [x] Screen superincreasing scalar-weighted six-list images of one coordinate-derived factor base for prime-field six-summand relations, with a frozen full-point cost/yield and common-rank microbenchmark (Codex, started 2026-12-21, branch research/prime-m6-weighted-base-20261221, PR #3237; weighted full-point support and rank improve on four toy curves, but the explicit cold matcher has Omega(r^(3/5)) lower bound; scoped negative [pcc:unverified])
