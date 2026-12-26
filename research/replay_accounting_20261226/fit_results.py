@@ -52,7 +52,7 @@ def main():
   assert row['natural_partials']==row['replay']['partials'];assert row['replay']['extra_terms']==row['total_extra_terms'];assert row['total_steps']==row['natural_steps']+row['base_steps'];assert row['max_extra_terms']<=row['base_budget'];assert row['base_steps']==row['base_budget']
  previous_digest=hashlib.sha256(a.previous_primed.read_bytes()).hexdigest()
  if previous_digest!=PREVIOUS_PRIMED_SHA256:raise SystemExit('previous primed digest mismatch')
- previous=json.loads(a.previous_primed.read_text());old={(r['bits'],r['seed'],r['arm']):r for r in previous['rows']};new={(r['bits'],r['seed'],r['arm']):r for r in rows if r['admitted']};mismatches=[]
+ previous=json.loads(a.previous_primed.read_text());old={(r['bits'],r['seed'],r['arm']):r for r in previous['rows']};new={(r['bits'],r['seed'],r['arm']):r for r in rows if r.get('work')};mismatches=[]
  fields=['rank','independent','duplicates','trivial','accepted_edges','unique_edges','recovered','correct','complete','graph','signed_graph','nulls','null_work','natural_partials','total_extra_terms','total_steps','natural_steps','base_steps','max_extra_terms']
  for key in sorted(old):
   if key not in new:mismatches.append({'cell':key,'missing':True});continue
