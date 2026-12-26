@@ -1,0 +1,128 @@
+schema: crypto.experiment/v1
+id: EXP-DREG-NULL-001
+version: 1
+title: Chained Semaev S_3 Boolean Macaulay rank deficits vs block/topology nulls and streaming item C1 (n=15, D=6)
+status: draft
+owner: adamburan
+created: 2026-12-25
+tags: [dreg, semaev, binary, macaulay, null-calibration, streaming, c1]
+links:
+  protocol: research/bin_chained_semaev_dreg_null_20261225/PROTOCOL.md
+  results: research/bin_chained_semaev_dreg_null_20261225/REPORT.md
+
+question:
+  summary: >-
+    Resolve LEAD-ICE-chained-semaev-dreg-vs-semiregular: determine whether exact GF(2)
+    Macaulay rank deficits on the Weil-descended chained S_3 Boolean system (m=3, t=3)
+    are a genuine solving-degree departure from semi-regularity or a support/block-topology
+    artefact (plus single characteristic-2 trace fall), and execute item C1 (n=15, D=6)
+    with a streaming native Rust Macaulay builder cleanly below the 8 GiB memory floor
+    [pcc:unverified].
+  questions:
+    - {id: Q1, text: "Does null_semiregular_generic reproduce sr_pred(n, D) with exact deficit 0 on every calibrated cell [pcc:unverified]?"}
+    - {id: Q2, text: "What fraction of the generic-null Macaulay deficit is absorbed by null_block_matched and null_topology_matched across n in {7, 9, 11, 12, 15} [pcc:unverified]?"}
+    - {id: Q3, text: "Does any surviving residual deficit against null_topology_matched decay as a fraction of Macaulay dimension with n and fail to lower msolve F4 solving degree [pcc:unverified]?"}
+    - {id: Q4, text: "Does the streaming bit-packed native Rust builder complete item C1 (n=15, D=6) strictly under the 8 GiB RAM floor [pcc:unverified]?"}
+  predictions:
+    - {id: P1, about: [Q1], text: "null_semiregular_generic matches sr_pred(n, D) with deficit = 0 on all calibrated cells [pcc:unverified].", confidence: 0.99}
+    - {id: P2, about: [Q2, Q3], text: "Relative residual deficit D_topo / sr_pred decays monotonically with n and planted_low_dreg_degenerate separates by > 10 sigma above null_topology_matched [pcc:unverified].", confidence: 0.85}
+    - {id: P3, about: [Q4], text: "Streaming native builder finishes item C1 (n=15, D=6) below 2.0 GiB peak RSS and < 45 s total benchrec wall time [pcc:unverified].", confidence: 0.95}
+    - {id: P4, about: [Q3], text: "msolve 0.11.0 F4 maximal step degree on chained_s3_true shows no growing reduction below null_topology_matched [pcc:unverified].", confidence: 0.85}
+
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-chained-semaev-dreg-null-20261225
+  allow_drift: true
+
+paths:
+  root: research/bin_chained_semaev_dreg_null_20261225
+  out: research/bin_chained_semaev_dreg_null_20261225/data
+
+resources: {vcpus: 16, memory_gb: 8, disk_gb: 5, arch: x86_64}
+
+cells:
+  - {id: arm-a-ladder, params: {n_list: "7,9,11,12", D_list: "3,4,5", arms: 5, seeds: 3}, priority: 30,
+     requires: {memory_gb: 2, est_hours: 0.01}, note: "Exact GF(2) Macaulay ranks across 5 arms"}
+  - {id: arm-a-n12-d6, params: {n: 12, D: 6, seed: 2026}, priority: 25,
+     requires: {memory_gb: 2, est_hours: 0.01}, note: "EV-DREG-008 cell streaming CSR + peeling + core/slice rank"}
+  - {id: arm-b-c1-n15, params: {n: 15, D_list: "3,4,5,6", seed: 2026}, priority: 20,
+     requires: {memory_gb: 2, est_hours: 0.01}, note: "Item C1 streaming builder below 8 GiB RAM floor"}
+  - {id: arm-b-msolve, params: {n_list: "7,9,11,12", timeout_s: 4}, priority: 15,
+     requires: {memory_gb: 2, est_hours: 0.01}, note: "msolve 0.11.0 F4 solving degree cross-check"}
+  - {id: pos-control, role: control, params: {planted_affine_falls: 4}, priority: 28,
+     requires: {memory_gb: 1, est_hours: 0.01}, note: "Planted low-d_reg collapse must separate > 10 sigma"}
+
+steps:
+  - id: build-native
+    title: Build zero-dep Rust binary and verify tests + clippy
+    scope: once
+    runs_on: host
+    argv: [cargo, build, --release, --manifest-path, research/bin_chained_semaev_dreg_null_20261225/native/Cargo.toml]
+    timeout_s: 120
+  - id: run-suite
+    title: Execute full Arm A + Arm B + Arm C experiment under benchrec
+    scope: once
+    runs_on: host
+    needs: [build-native]
+    argv: [research/bin_chained_semaev_dreg_null_20261225/native/target/release/semaev_dreg_null, --seeds, research/bin_chained_semaev_dreg_null_20261225/SEEDS.json, --out, research/bin_chained_semaev_dreg_null_20261225/data]
+    timeout_s: 60
+    evidence: true
+
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-wrx90
+      backend: local
+      provides: {vcpus: 64, memory_gb: 128, arch: x86_64}
+      timing_valid: false
+      cells: [arm-a-ladder, arm-a-n12-d6, arm-b-c1-n15, arm-b-msolve, pos-control]
+
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+  max_attempts_per_step: 2
+
+metrics:
+  - {id: generic-null-max-deficit, kind: counted, primary: true, description: "Max absolute deficit of null_semiregular_generic vs sr_pred (must be 0)", source: {file: "{{paths.out}}/summary.json", path: generic_null_max_abs_deficit}}
+  - {id: n12-d5-topo-absorption, kind: derived, primary: true, description: "Fraction of n=12 D=5 generic deficit absorbed by null_topology_matched", source: {file: "{{paths.out}}/summary.json", path: n12_d5_f_topo}}
+  - {id: c1-peak-rss-mib, kind: memory, unit: MiB, description: "Peak RSS (VmHWM) during item C1 n=15 D=6 streaming build", source: {file: "{{paths.out}}/summary.json", path: c1_peak_rss_mib}}
+  - {id: pos-control-min-z, kind: derived, description: "Minimum positive-control z-score above null_topology_matched at D>=4", source: {file: "{{paths.out}}/summary.json", path: pos_control_min_z}}
+
+outcome:
+  decision_rules:
+    - {id: CAL-FAIL, about: [Q1], cells: [arm-a-ladder], when: "generic_null_max_abs_deficit != 0", verdict: "Instrument invalidated; halt"}
+    - {id: TOPO-DOM, about: [Q2], cells: [arm-a-ladder], when: "f_topo >= 0.50 and D_topo/sr_pred decays with n", verdict: "Majority of deficit is block/topology support artefact; residual vanishes"}
+    - {id: HYBRID-DECAY, about: [Q2, Q3], cells: [arm-a-ladder, arm-b-msolve], when: "f_topo < 0.50 and D_topo/sr_pred decays with n and msolve d_F4 shows no growing drop", verdict: "Residual trace-fall/S_3 syzygies are real but bounded/vanishing with no d_reg departure"}
+    - {id: C1-PASS, about: [Q4], cells: [arm-b-c1-n15], when: "c1_peak_rss_mib < 8192", verdict: "Item C1 streaming native builder passes 8 GiB memory floor"}
+  invalidation:
+    - "Nonzero deficit on null_semiregular_generic voids rank claims."
+    - "Positive-control separation <= 10 sigma at D >= 4 voids detector sensitivity."
+  censoring:
+    - "Any msolve instance exceeding 4 s timeout is recorded as censored rather than imputed."
+    - "Any degree-6 core exceeding core_dense_cap_rows (20000) reports exact peeled rank bounds plus deterministic streaming slice rank rather than dense OOM."
+
+reporting:
+  results_file: research/bin_chained_semaev_dreg_null_20261225/REPORT.md
+  sections: [Executive Summary, Mathematical Setup & Trace-Fall Mechanism, Arm A Exact Macaulay Ranks, Arm B Streaming item C1 & msolve Cross-Check, Arm C Scaling & Verdict, Lean 4 Formalization, Limitations]
+  required_artifacts:
+    - research/bin_chained_semaev_dreg_null_20261225/data/summary.json
+    - research/bin_chained_semaev_dreg_null_20261225/REPORT.md
+    - research/bin_chained_semaev_dreg_null_20261225/REPORT.svg
+    - research/bin_chained_semaev_dreg_null_20261225/REPORT.pdf
+  visuals: true
+
+agent:
+  executor_model: antigravity
+  director_model: antigravity
+  autonomy:
+    launch_paid_host: ask
+    spend_without_asking_usd: 0
+    terminate_own_hosts: allowed
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift]
+  instructions: >-
+    Toy-scale binary chained S_3 study only; tag every empirical count/ratio with [pcc:unverified]
+    and mint zero PCC-* IDs.

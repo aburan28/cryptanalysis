@@ -32,7 +32,7 @@ defaults:
 jobs:
   host:
     name: host test (${{ matrix.cxx }}, WALK=${{ matrix.walk }})
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -52,7 +52,7 @@ jobs:
 
   cuda:
     name: kernel compile (WALK=${{ matrix.walk }})
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false

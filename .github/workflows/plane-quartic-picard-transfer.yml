@@ -12,7 +12,6 @@ on:
       - 'suite/Cargo.toml'
       - 'suite/Cargo.lock'
       - 'tools/bootstrap_crypto_analysis_core.sh'
-      - '.github/workflows/plane-quartic-picard-transfer.yml'
   push:
     branches: [main]
     paths:
@@ -37,7 +36,7 @@ concurrency:
 
 jobs:
   custody-and-rust:
-    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -51,10 +50,16 @@ jobs:
       - name: Verify pinned crypto analysis crate
         run: tools/bootstrap_crypto_analysis_core.sh
       - name: Install the pinned Rust validation toolchain
-        run: |
-          rustup toolchain install 1.87.0 --profile minimal --component clippy
-          rustup toolchain install 1.98.0 --profile minimal --component clippy
-          rustup default 1.98.0
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.87.0
+          components: clippy
+      # Installed second so it becomes the default, as `rustup default 1.98.0` did.
+      - name: Install the pinned Rust default toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.98.0
+          components: clippy
       - name: Strict mirrored-module Clippy at the declared MSRV
         run: >-
           cargo +1.87.0 clippy

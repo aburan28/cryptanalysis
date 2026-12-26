@@ -1,0 +1,56 @@
+{
+  "study_id": "PRIME-YANG-BAXTER-MORSE-HDX-20261225",
+  "wave": "48B",
+  "created": "2026-12-25",
+  "prng": "splitmix64",
+  "master_seed": 202612250048,
+  "panel1_yang_baxter": {
+    "description": "Jacobi-intersection curves E_k(F_p): s^2 + c^2 = 1, k^2 s^2 + d^2 = 1 with p = 3 mod 4 (complete affine group law on odd prime-order subgroup G = E_k(F_p)[N], #E_k(F_p) = 8*N)",
+    "seed": 20261225102,
+    "spin_chain_lengths": [2, 3, 4, 5],
+    "ybe_triples_per_curve": 250,
+    "commutator_pairs_per_curve_L": 16,
+    "rho_trials_per_curve": 24,
+    "rho_walks_W": 16,
+    "positive_controls": [
+      { "label": "pos-N13", "bits": 7, "p": 107, "k": 6, "cofactor": 8, "n_prime": 13, "ord_n_p": 3, "target_trials": 12 },
+      { "label": "pos-N19", "bits": 8, "p": 163, "k": 3, "cofactor": 8, "n_prime": 19, "ord_n_p": 3, "target_trials": 18 },
+      { "label": "pos-N29", "bits": 8, "p": 251, "k": 3, "cofactor": 8, "n_prime": 29, "ord_n_p": 28, "target_trials": 20 },
+      { "label": "pos-N31", "bits": 8, "p": 227, "k": 9, "cofactor": 8, "n_prime": 31, "ord_n_p": 15, "target_trials": 20 }
+    ],
+    "main_ladder": [
+      { "label": "yb-10b", "bits": 10, "p": 1019, "k": 8, "cofactor": 8, "n_prime": 131, "ord_n_p": 65, "exact_bm": true },
+      { "label": "yb-12b", "bits": 12, "p": 4099, "k": 13, "cofactor": 8, "n_prime": 509, "ord_n_p": 508, "exact_bm": true },
+      { "label": "yb-14b", "bits": 14, "p": 16411, "k": 4, "cofactor": 8, "n_prime": 2039, "ord_n_p": 2038, "exact_bm": true },
+      { "label": "yb-16b", "bits": 16, "p": 65539, "k": 12, "cofactor": 8, "n_prime": 8167, "ord_n_p": 8166, "exact_bm": false },
+      { "label": "yb-18b", "bits": 18, "p": 262147, "k": 13, "cofactor": 8, "n_prime": 32687, "ord_n_p": 32686, "exact_bm": false }
+    ]
+  },
+  "panel2_forman_morse": {
+    "description": "Prime-order Weierstrass curves E(F_p): y^2 = x^3 + a x + b with #E(F_p) = N prime; 3-uniform Semaev relation simplicial complex K(F) vs random null K_rand vs planted triangulated chordal positive control K_chordal",
+    "seed": 20261225073,
+    "null_replicates": 16,
+    "rho_trials_per_curve": 24,
+    "rho_walks_W": 16,
+    "curves": [
+      { "label": "ec-12b", "bits": 12, "p": 4099, "a": 1, "b": 34, "n_prime": 4049, "fb_size": 104, "exact_la_e2e": true },
+      { "label": "ec-14b", "bits": 14, "p": 16381, "a": 1, "b": 61, "n_prime": 16361, "fb_size": 208, "exact_la_e2e": true },
+      { "label": "ec-16b", "bits": 16, "p": 65521, "a": 1, "b": 35, "n_prime": 65761, "fb_size": 416, "exact_la_e2e": false },
+      { "label": "ec-18b", "bits": 18, "p": 262139, "a": 1, "b": 52, "n_prime": 261439, "fb_size": 832, "exact_la_e2e": false }
+    ]
+  },
+  "panel3_garland_hdx_miller": {
+    "description": "Garland HDX vertex-link spectral audit Lk(v), 1-skeleton expansion K^(1), planted 2-cluster non-expander positive control (95% intra-cluster triangles), and exact Miller-function 1-cochain / 2-coboundary operator delta^1 over F_p",
+    "seed": 20261225164,
+    "null_replicates": 16,
+    "power_iters": 160,
+    "planted_intra_cluster_prob_num": 95,
+    "planted_intra_cluster_prob_den": 100,
+    "curves": [
+      { "label": "ec-12b", "bits": 12, "p": 4099, "a": 1, "b": 34, "n_prime": 4049, "fb_size": 104, "exact_coboundary_rank": true },
+      { "label": "ec-14b", "bits": 14, "p": 16381, "a": 1, "b": 61, "n_prime": 16361, "fb_size": 208, "exact_coboundary_rank": true },
+      { "label": "ec-16b", "bits": 16, "p": 65521, "a": 1, "b": 35, "n_prime": 65761, "fb_size": 416, "exact_coboundary_rank": false },
+      { "label": "ec-18b", "bits": 18, "p": 262139, "a": 1, "b": 52, "n_prime": 261439, "fb_size": 832, "exact_coboundary_rank": false }
+    ]
+  }
+}

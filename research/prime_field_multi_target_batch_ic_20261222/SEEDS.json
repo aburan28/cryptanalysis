@@ -1,0 +1,30 @@
+{
+  "experiment_id": "MULTI-TARGET-BATCH-IC-20261222",
+  "master_seed_hex": "0x20261222BADC0FFE",
+  "domains": {
+    "stream_a_targets": "0x1111222233334444",
+    "stream_a_prime_targets": "0x5555666677778888",
+    "ic_stream_a": "0x9999AAAABBBBCCCC",
+    "ic_stream_a_prime": "0xDDDDEEEEFFFF0001",
+    "rho_ind_stream_a": "0xABABCDCD12345678",
+    "rho_ind_stream_a_prime": "0xA1A1B2B2C3C3D4D4",
+    "rho_mt_stream_a": "0xC0FECAFEBEEF1234",
+    "rho_mt_stream_a_prime": "0xDEADBEEF87654321"
+  },
+  "k_values": [1, 4, 16, 64, 256],
+  "arity_m": 5,
+  "width_regime": "wide",
+  "rho_batch_w": 16,
+  "build_batch": 128,
+  "fused_chunk_size": 256,
+  "arms": [
+    "m5_pure_batch_ic",
+    "rho_independent_k",
+    "rho_multitarget_shared"
+  ],
+  "curves": [
+    {"id": "p1048583", "p": 1048583, "A": 1, "B": 104, "r": 1048601, "gx": 4, "gy": 49280, "dp_bits": 6},
+    {"id": "p4194319", "p": 4194319, "A": 1, "B": 57, "r": 4194389, "gx": 2, "gy": 1628463, "dp_bits": 7},
+    {"id": "p16777259", "p": 16777259, "A": 1, "B": 17, "r": 16781879, "gx": 1, "gy": 7999105, "dp_bits": 8}
+  ]
+}

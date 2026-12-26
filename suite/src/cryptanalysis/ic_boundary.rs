@@ -827,6 +827,9 @@ pub struct IncrementalGauss {
     rhs: Vec<u64>,
     pivot_of_row: Vec<usize>,
     row_of_pivot: Vec<Option<usize>>,
+    /// Reusable scratch for the new pivot's non-zero column list, so a
+    /// row insertion does not allocate a fresh `Vec` per call.
+    nnz_scratch: Vec<usize>,
     /// Multiply-subtracts performed on matrix entries.
     pub row_ops: u64,
     pub dependent: u64,
@@ -843,6 +846,7 @@ impl IncrementalGauss {
             rhs: Vec::new(),
             pivot_of_row: Vec::new(),
             row_of_pivot: vec![None; cols],
+            nnz_scratch: Vec::new(),
             row_ops: 0,
             dependent: 0,
             inconsistent: 0,
@@ -918,18 +922,25 @@ impl IncrementalGauss {
             self.inconsistent += 1;
             return RowStatus::Inconsistent;
         };
-        // Normalise.
+        // Normalise.  Increment 12: collect the new pivot's non-zero
+        // columns inside this scan — the separate filter pass over the
+        // row is redundant — into a scratch vector reused across calls
+        // (taken out so the elimination loop can borrow `self.rows`/
+        // `self.rhs` mutably without aliasing; restored before
+        // returning, so a row insertion neither allocates nor rescans).
         let inv = invmod(row[pc], m).expect("prime modulus");
-        for v in row.iter_mut() {
+        self.nnz_scratch.clear();
+        let mut nnz = std::mem::take(&mut self.nnz_scratch);
+        for (j, v) in row.iter_mut().enumerate() {
             if *v != 0 {
                 *v = multiply(*v, inv);
                 self.row_ops += 1;
+                nnz.push(j);
             }
         }
         rhs = multiply(rhs, inv);
         self.row_ops += 1;
         // Eliminate the new pivot column from every existing row.
-        let nnz: Vec<usize> = (0..self.cols).filter(|&j| row[j] != 0).collect();
         for i in 0..self.rows.len() {
             let f = self.rows[i][pc];
             if f == 0 {
@@ -943,6 +954,7 @@ impl IncrementalGauss {
             self.rhs[i] = submod(self.rhs[i], multiply(f, rhs), m);
             self.row_ops += 1;
         }
+        self.nnz_scratch = nnz;
         self.row_of_pivot[pc] = Some(self.rows.len());
         self.pivot_of_row.push(pc);
         self.rows.push(row);
@@ -2910,8 +2922,14 @@ impl PrimeInstance {
 pub fn roster_prime_instance(bits: u32) -> Option<PrimeInstance> {
     let (_, c) = bench_curves().into_iter().find(|(b, _)| *b == bits)?;
     let p = c.p.to_u64()?;
-    let curve = PrimeCurve::new(p, c.a.to_u64()?, c.b.to_u64()?).ok()?;
+    let a = c.a.to_u64()?;
+    let b = c.b.to_u64()?;
+    let curve = PrimeCurve::new(p, a, b).ok()?;
     let n = c.n.to_u64()?;
+    crate::cryptanalysis::ic_curve_safety::verify_ordinary_u64_with_order(
+        p, a, b, n, c.h as u64, None,
+    )
+    .ok()?;
     Some(PrimeInstance {
         name: c.name.to_string(),
         curve,
@@ -2965,10 +2983,22 @@ pub fn find_prime_order_curve(bits: u32, seed: u64) -> Result<PrimeInstance, Str
             if disc == 0 {
                 continue;
             }
-            let Some(order) = curve.try_point_count_fast() else {
-                continue;
+            let order = if p <= 5_000_000 {
+                crate::cryptanalysis::ic_curve_safety::count_points_qr_bitset(p, a, b)
+            } else {
+                let Some(ord) = curve.try_point_count_fast() else {
+                    continue;
+                };
+                ord
             };
             if !is_prime_u64(order) {
+                continue;
+            }
+            if crate::cryptanalysis::ic_curve_safety::verify_ordinary_u64_with_order(
+                p, a, b, order, 1, None,
+            )
+            .is_err()
+            {
                 continue;
             }
             // Any point generates.
@@ -7033,7 +7063,13 @@ pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Ca
     // Increment 7: ~20k samples is a few-ms measurement, far below the
     // run-to-run ratio drift the pinning exists to absorb; 200k made the
     // calibration ~49% of a scaled run (200k g.add inversions dominate).
-    let samples = 20_000u64;
+    // Increment 15: 20k -> 10k.  ns_per_add is the one calibration value
+    // S depends on (every native conversion divides by it), so the cut is
+    // gated on measured S-stability: 10 runs at 10k samples must keep S
+    // at the 20k value (see OPTIMIZATION_STATUS.md increment 15).  The
+    // mean's noise grows by sqrt(2); the per-run drift the pinning
+    // absorbs is a frequency/cache bias, not sample variance.
+    let samples = 10_000u64;
     let mut acc = points[0];
     let start = Instant::now();
     for i in 0..samples {
@@ -7044,15 +7080,24 @@ pub fn calibrate_group<G: CountedGroup>(g: &G, points: &[G::Elt], calib: &mut Ca
     }
     calib.ns_per_add = start.elapsed().as_nanos() as f64 / samples as f64;
     std::hint::black_box(acc);
+    // Increment 14: the doubling loop is a 20k-sample chain of one
+    // inversion each — ~6% of a scaled run — but nothing consumes
+    // `ns_per_double`: `GroupOps::gae()` counts doubles one-for-one, no
+    // conversion divides by it, and the report does not carry it (only
+    // `pin()` may rebind it, and only a table row would).  A 256-sample
+    // chain keeps the struct a real measurement at ~1/80th the cost;
+    // `ns_per_add` stays at the full sample count because every native
+    // conversion — and therefore S — divides by it.
+    let double_samples = 256u64;
     let mut acc = points[1];
     let start = Instant::now();
-    for i in 0..samples {
+    for i in 0..double_samples {
         acc = g.double(&mut ops, acc);
         if g.is_identity(&acc) {
             acc = points[(i as usize + 5) % n];
         }
     }
-    calib.ns_per_double = start.elapsed().as_nanos() as f64 / samples as f64;
+    calib.ns_per_double = start.elapsed().as_nanos() as f64 / double_samples as f64;
     std::hint::black_box(acc);
 }
 
@@ -7062,7 +7107,13 @@ pub fn calibrate_row_ops(modulus: u64, calib: &mut Calibration) {
     let cols = 2048usize;
     let pivot: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
     let mut row: Vec<u64> = (0..cols).map(|_| rng.gen_range(0..modulus)).collect();
-    let reps = 50u64; // increment 7: few-ms measurement (see calibrate_group)
+    // Increment 7: few-ms measurement (see calibrate_group).
+    // Increment 19: 50 -> 20.  ns_per_row_ops prices the row_ops
+    // counter — and therefore S — through the native conversion, so
+    // the cut is gated on measured S-stability exactly as increment 15
+    // gated the add loop: 10 consecutive runs must keep S at the 50-rep
+    // value (see OPTIMIZATION_STATUS.md increment 19).
+    let reps = 20u64;
     let start = Instant::now();
     for k in 0..reps {
         let f = (k + 3) % modulus;
@@ -9601,8 +9652,10 @@ mod tests {
 
     #[test]
     fn the_prime_order_search_keeps_its_curves() {
-        // Pins the curves the O(p) count chose before the Hasse-interval
-        // count replaced it; a changed curve would move every bench row.
+        // Pins the ordinary non-special curves (`j != 0, 1728`, non-anomalous `#E != p`,
+        // non-isogenous, non-MOV) chosen by the exact `O(p)` reference scan.
+        // Note: at `(12, 1)` the first prime-order draw `(2707, 17, 1931)` is anomalous
+        // (`#E(F_2707) == 2707 == p`, `t == 1`) and must be rejected.
         for (bits, seed) in [
             (12u32, 1u64),
             (14, 7),
@@ -9612,8 +9665,20 @@ mod tests {
             let inst = find_prime_order_curve(bits, seed).unwrap();
             assert_eq!(inst.curve.point_count(), inst.group_order);
             assert!(is_prime_u64(inst.group_order));
+            assert_ne!(inst.group_order, inst.curve.p, "anomalous curve forbidden");
+            assert!(
+                crate::cryptanalysis::ic_curve_safety::verify_ordinary_u64_with_order(
+                    inst.curve.p,
+                    inst.curve.a,
+                    inst.curve.b,
+                    inst.group_order,
+                    1,
+                    None,
+                )
+                .is_ok()
+            );
             let mut rng = StdRng::seed_from_u64(seed ^ (bits as u64) << 40);
-            // The same draw sequence, counted exactly, lands on the same curve.
+            // The same draw sequence, counted and checked exactly, lands on the same curve.
             let reference = loop {
                 let p = loop {
                     let cand = (rng.gen::<u64>() & ((1u64 << bits) - 1)) | (1u64 << (bits - 1)) | 1;
@@ -9631,7 +9696,16 @@ mod tests {
                         mulmod(27, mulmod(b, b, p), p),
                         p,
                     );
-                    if disc == 0 || !is_prime_u64(curve.point_count()) {
+                    if disc == 0 {
+                        continue;
+                    }
+                    let ord = curve.point_count();
+                    if !is_prime_u64(ord)
+                        || crate::cryptanalysis::ic_curve_safety::verify_ordinary_u64_with_order(
+                            p, a, b, ord, 1, None,
+                        )
+                        .is_err()
+                    {
                         continue;
                     }
                     hit = Some(curve);

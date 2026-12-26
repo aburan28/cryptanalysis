@@ -1,0 +1,107 @@
+{
+  "branch": "opencode/curve125-wide-rho-20261219",
+  "closed_utc": "2026-12-19T23:33:27+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/tmp/ca-build-cuda/ca",
+        "wide",
+        "gpu-rho",
+        "--group",
+        "ec",
+        "--p",
+        "0x1ffffffffffffffffffffffffffffff7",
+        "--a",
+        "0x15555555555555555555555341571e0f",
+        "--b",
+        "0x0f684bda12f684bda1308f79f3c0fd9b",
+        "--order",
+        "0x07fffffffffffffff86372349fbba0eb",
+        "--g",
+        "0x15555555555555555555555555562a79,0x0b976324a6df18ef4c6bca2f90249a7e",
+        "--h",
+        "0x1419a442bac286d44546ce4d1f9dde63,0x0b6d4720701f57fb2195f9915db5d7e8",
+        "--backend",
+        "cuda",
+        "--seed",
+        "42",
+        "--device",
+        "0",
+        "--max-ops",
+        "17179869184"
+      ],
+      "cwd": ".",
+      "exit": 1,
+      "started_utc": "2026-12-19T23:32:23+00:00",
+      "wall_s": 17.757
+    }
+  ],
+  "commit": "6440a2b6fd8705117dab7219c4c005144154289e",
+  "commit_dirty": true,
+  "created_utc": "2026-12-19T23:32:15+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261219T2332Z-curve125-wide-gpu-rho-throughput",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "wide_gpu_rho_steps_per_s",
+      "note": "curve125 (p=2^125-9, q~2^123), RTX PRO 6000 Blackwell sm_120, 188 SMs, CA_GPU_W=8, 131072 threads, co-tenant vLLM on ~96GB VRAM; 17181442048 walk steps in 17.57s (capped run, CA_ERR_LIMIT); exploratory: shared GPU, not tier-isolated",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ops_per_s",
+      "value": 977900000.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "curve125_local_solve_eta_years",
+      "note": "derived: 1.25*sqrt(q)/sqrt(2) ~ 2.6e18 steps at 9.779e8 steps/s; local-only ETA, decades",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 8.4
+    }
+  ],
+  "problem": "ecdlp:curve125-wide-gpu-rho",
+  "raw": [
+    {
+      "bytes": 176,
+      "path": "benchmarks/raw/20261219-curve125-wide-gpu-rho/rerun.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ac/aced44f09c4e622280faecce7bef7e89b9f9af79fbb54df4e88b202699ada128",
+      "sha256": "aced44f09c4e622280faecce7bef7e89b9f9af79fbb54df4e88b202699ada128",
+      "uploaded": false
+    },
+    {
+      "bytes": 22,
+      "path": "benchmarks/raw/20261219-curve125-wide-gpu-rho/rerun.err",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f9/f97f0055422f8f5402ceb3aa48b491031d75c62f088b014db69363906dbc237a",
+      "sha256": "f97f0055422f8f5402ceb3aa48b491031d75c62f088b014db69363906dbc237a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "curve125-wide-gpu-rho-throughput",
+  "status": "censored",
+  "summary": "Censored by max_ops=2^34 (by design): throughput window fully measured. Wide two-limb CUDA rho on curve125 runs ~9.8e8 walk steps/s on one RTX PRO 6000 Blackwell (sm_120, 188 SMs) while co-tenanting with vLLM (~96GB VRAM); 17181442048 steps in 17.57s. Local-only full-solve ETA (1.25*sqrt(q)/sqrt(2) ~ 2.6e18 steps) is decades; levers: cloud burst or kernel restructuring (register-resident walk state / ECC2K-style packing). Exploratory: shared GPU, not tier-isolated.",
+  "validation": null
+}

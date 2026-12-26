@@ -1,0 +1,58 @@
+Initial seed for pseudo-random number generator is 1797871883
+
+--------------- INPUT DATA ---------------
+#variables                      23
+#equations                      24
+#invalid equations               0
+field characteristic         65537
+homogeneous input?               0
+signature-based F4              -1
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         4
+info level                       2
+generate pbm files               0
+------------------------------------------
+input in echelon form       24 x 102         6.29%       24 new       0 zero
+
+Legend for F4 information
+--------------------------------------------------------
+deg       current degree of pairs (signatures) selected in this round
+sel       number of pairs (signatures) selected in this round
+pairs     total number of pairs (pending signatures) in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current F4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+  3      37      37     138 x 435         1.41%       37 new       0 zero         0.00 | 0.00         
+  4     153     253     983 x 2827        0.28%      133 new      15 zero         0.00 | 0.01         
+  5    1048    3921    5835 x 13003       0.09%      336 new     122 zero         0.01 | 0.04         
+  6    4678   19664   26387 x 48756       0.05%     1088 new     232 zero         0.08 | 0.33         
+  7   17024   89788  127636 x 201383      0.03%        0 new       0 zero         0.35 | 1.39         
+
+signature-based F4 hands over to F4 (work)
+
+  2       1      36       6 x 27         45.06%        1 new       0 zero         0.00 | 0.00         
+  3      37      37     140 x 437         1.46%       37 new       0 zero         0.00 | 0.00         
+  3       2     221       9 x 25         21.33%        1 new       1 zero         0.00 | 0.00         
+  4     206     225    1272 x 3091        0.25%      112 new      94 zero         0.00 | 0.01         
+  4     214    1099    2097 x 3853        0.33%       29 new     185 zero         0.00 | 0.01         
+  4      25    1216     471 x 1341        0.72%       21 new       4 zero         0.00 | 0.01         
+  4      13    1409     469 x 1493        0.81%       11 new       2 zero         0.00 | 0.01         
+  5    1413    1551   15526 x 24821       0.08%      584 new     829 zero         0.03 | 0.14         
+  5    2833    6103   22885 x 34953       0.20%      729 new    2104 zero         0.36 | 0.45         
+  5     489   15754   19875 x 34140       0.34%      149 new     340 zero         0.05 | 0.20         
+  6   15267   17899  138927 x 170233      0.19%     3171 new   12119 zero        33.63 | 85.88        
+  6    7446   56096  122176 x 157806      0.46%     1635 new    5811 zero         8.22 | 26.20        
+  6      33   81828   22587 x 27496       0.32%        9 new      24 zero         0.05 | 0.21         
+  7   74185   81955

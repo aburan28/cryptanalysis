@@ -1,0 +1,125 @@
+{
+  "branch": "research/prime-rho-advice-grumpy-20261222",
+  "closed_utc": "2026-12-22T21:03:38+00:00",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "run",
+        "--release",
+        "--manifest-path",
+        "research/prime_field_rho_advice_grumpy_20261222/native/Cargo.toml",
+        "--",
+        "--n",
+        "100",
+        "--out",
+        "research/prime_field_rho_advice_grumpy_20261222/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T21:03:29+00:00",
+      "wall_s": 3.538
+    }
+  ],
+  "commit": "18f465b8772b0ca8680abca3a131ac514f355deb",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T21:03:11+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_rho_advice_grumpy_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261222T2103Z-rho-advice-grumpy-20261222",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 100,
+      "name": "min_grumpy_c",
+      "note": "c20 stream A grumpy_store_all steps/sqrt(r) (falsifier < 0.80 -> false)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.164691
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 100,
+      "name": "min_advice_tmd_ops_w10",
+      "note": "c16 stream A advice_table_bl online_ops_w10*sqrt(T_adv)/sqrt(r) (falsifier < 0.50 -> false)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 24.16982
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 100,
+      "name": "plain_dp_rho_c_c20",
+      "note": "c20 stream A W=16 plain_dp_rho steps/sqrt(r) (6.45 ops/step inv_w=10)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.612475
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 100,
+      "name": "best_of_2_shared_pm_c_c20",
+      "note": "c20 stream A W=16 DP-first best_of_2 steps/sqrt(r) (15.89 restarts, 8.44 ops/step)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 10.278204
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3000,
+      "name": "exact_blind_recoveries",
+      "note": "30/30 cells (A and AA), 100/100 each",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3000.0
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 13378,
+      "path": "research/prime_field_rho_advice_grumpy_20261222/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d6/d60323d92e306d813c4e4045c73a7d6067db009702bb7147daf6051b2af21d44",
+      "sha256": "d60323d92e306d813c4e4045c73a7d6067db009702bb7147daf6051b2af21d44",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_rho_advice_grumpy_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_rho_advice_grumpy_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "rho-advice-grumpy-20261222",
+  "status": "measured",
+  "summary": "RHO-ADVICE-AND-GRUMPY-20261222: 3000/3000 exact blind solves, falsifier not triggered (min_grumpy_c=1.164691, min_advice_tmd_ops_w10=24.169820), Otto audit --reverify exit 0, Lean 4 0 sorry [pcc:unverified]",
+  "validation": null
+}

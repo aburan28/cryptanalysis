@@ -1,0 +1,244 @@
+# Experiment Spec: BIN-HALVING-RHO-STEP-20261225
+# Resolving the sole remaining open item of LEAD-RHO-cheaper-step-primitives (KR-RHO-6654ba): Zhang-Wang Binary Point-Halving Pollard Rho Step Walk on sect113r1 (n=113) & Toy (n in {23, 29, 37, 43}) Ordinary Binary Curves
+# Implementation Commit: 243ed4be8c
+# Otto Audit Status: accept (score 4096, 4 entries, head sha256:5c9871288ab0ae0a4d78be568e09ab33354a7ae1a6996083d1cd396680731627) [pcc:unverified]
+# Lean 4 Verification: 41 theorems (0 sorry) in research/bin_halving_rho_step_20261225/lean/BinHalvingRhoStep.lean [pcc:unverified]
+# Empirical Verdict: MARGINAL_INCONCLUSIVE (falsifier_triggered=false, Panel 1 sect113r1 10000/10000 halving & 10000/10000 mixed-walk verified AA<=0.32% pure_halv=128.4ns=1.14M, Panel 2 4096/4096 DP-replayed [x]P==Q solves p100_coll=0 OLS=[0.5026,0.5174], net ns/useful_step W1=0.7263 W16=1.0103 W64=0.9573, runtime 37.436s) [pcc:unverified]
+schema: crypto.experiment/v1
+id: EXP-BIN-HALVING-RHO-STEP-001
+version: 1
+title: "Zhang-Wang Binary Point-Halving Pollard Rho Step Walk on sect113r1 (n = 113) and Toy-to-Medium (n in {23, 29, 37, 43}) Ordinary Binary Curves (LEAD-RHO-cheaper-step-primitives / KR-RHO-6654ba)"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - binary-ecdlp
+  - point-halving
+  - zhang-wang-rho
+  - sect113r1
+  - pollard-rho
+  - step-primitives
+  - lead-atlas-closure
+links:
+  protocol: research/bin_halving_rho_step_20261225/PROTOCOL.md
+  results: research/bin_halving_rho_step_20261225/REPORT.md
+  predecessors:
+    - LEAD-RHO-cheaper-step-primitives
+    - KR-RHO-6654ba
+    - PR-3403
+question:
+  summary: >-
+    Resolving the sole remaining open item of LEAD-RHO-cheaper-step-primitives (KR-RHO-6654ba)
+    after PR #3403 closed prime-field EC tag tracing: (1) on sect113r1 (n = 113, f(z) = z^113 + z^9 + 1),
+    what are the paired interleaved ns/step and F_{2^113} mul-equivalents across W in {1, 16, 64}
+    for Zhang-Wang mixed halving-plus-addition rho steps (p_H in {0.25, 0.50, 0.75}) vs
+    affine_batched_add_rho, ld_projective_add_rho, and halving_only_degenerate_ctrl (p_H = 1.0);
+    (2) across n in {23, 29, 37, 43} ordinary cofactor-2 binary curves (256 solves/arm = 4,096
+    DP-replayed verified [x]P == Q solves + 256 pure-halving negative-control walks), how does p_H
+    affect E[steps]/sqrt(r), fruitless cycles, and OLS exponent, and does the combined net
+    ns/useful_step ratio cross < 0.95 (opening a binary step-primitive engineering lead) or
+    remain >= 1.0 (closing it as cost_model); and (3) does zero-dependency core Lean 4 prove
+    exact binary doubling-to-halving, odd-n half-trace uniqueness, pure-halving bijectivity
+    (0 collisions), and the Omega(sqrt(r)) birthday floor with >= 24 theorems and 0 sorry?
+  questions:
+    - id: Q1
+      text: "On sect113r1 (n = 113, u128 carry-less F_{2^113} arithmetic), do 10,000 halving checks and 10,000 mixed-walk checks verify 100.0%, do A/A controls stay within 10%, and what are the paired interleaved ns/step and mul-equivalents across W in {1, 16, 64} for p_H in {0.0, 0.25, 0.50, 0.75, 1.0} and ld_projective_add_rho?"
+    - id: Q2
+      text: "Across n in {23, 29, 37, 43} (4,096 DP-replayed verified solves + 256 p_H=1.0 negative-control walks), does pure halving yield 0 collisions, do all 4 mixed arms keep OLS exponent at ~0.500, and does combined net ns/useful_step at W=64 (and W=1, 16) land < 0.95 or >= 1.00?"
+    - id: Q3
+      text: "Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove exact binary doubling-to-halving algebra, odd-n half-trace H(u)^2 + H(u) = u + Tr(u) root uniqueness, pure-halving bijectivity (0 collisions), and mixed-walk Omega(sqrt(r)) birthday floors with >= 24 theorems, 0 sorry, and standard axioms only?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "10,000/10,000 sect113r1 halving and mixed-walk checks verify 100.0%; A/A controls stay within 1.00 +- 0.05; pure halving (p_H=1.0) is ~3x-6x faster than affine add; ld_projective beats affine at W=1 but loses at W=16,64; mixed Zhang-Wang lowers ns/step monotonically with p_H at W=1."
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: "4,096/4,096 Panel 2 solves verify DP replay and [x]P == Q; pure halving yields 0 non-trivial collisions; all 4 arms obey OLS exponent 0.500 +- 0.015; E[steps]/sqrt(r) inflates mildly-to-moderately with p_H, creating a sharp empirical test of the < 0.95 vs >= 1.00 discriminator at W=64."
+      confidence: 0.96
+    - id: P3
+      about: [Q3]
+      text: "lean/BinHalvingRhoStep.lean compiles cleanly under leanprover/lean4:v4.34.1 with >= 24 kernel-checked theorems, 0 sorry, zero external dependencies, and standard axioms only."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/bin-halving-rho-step-20261225
+  commit: 243ed4be8c
+  frozen:
+    - path: research/bin_halving_rho_step_20261225/PROTOCOL.md
+      sha256: c5defea665886474a33158eddfa0596e6d3a8390795be3c406da3c70d9d8b586
+    - path: research/bin_halving_rho_step_20261225/PREDICTIONS.md
+      sha256: 19782dc2ff0eb7ad245a314e316814ca05da4f03017b26f523538fbf86eb306f
+    - path: research/bin_halving_rho_step_20261225/SEEDS.json
+      sha256: 1172cd1fd27fc431d24b6bd7a3fac799831deb54ce0e5461019c666ef8d334aa
+    - path: research/bin_halving_rho_step_20261225/native/Cargo.toml
+      sha256: e9a79c793ab46d4adfd54b4c376d7b616d84dc635d04532a2c45bb2fe026c014
+    - path: research/bin_halving_rho_step_20261225/lean/BinHalvingRhoStep.lean
+      sha256: 78358ae5d04d4f15fefa0a2bea9246eb306f0baaee3e03ad5ec2dff90e9ee303
+paths:
+  root: research/bin_halving_rho_step_20261225
+  out: research/bin_halving_rho_step_20261225/results
+matrix:
+  axes:
+    panel1_w: [1, 16, 64]
+    panel1_arm:
+      - affine_batched_add_rho
+      - zw_mixed_p25
+      - zw_mixed_p50
+      - zw_mixed_p75
+      - ld_projective_add_rho
+      - halving_only_degenerate_ctrl
+    panel2_n: [23, 29, 37, 43]
+    panel2_ph: [0.0, 0.25, 0.50, 0.75]
+  id_template: "n{{panel2_n}}-ph{{panel2_ph}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests and clippy verification"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/bin_halving_rho_step_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of binary point halving, half-trace uniqueness, pure-halving bijectivity, and Omega(sqrt(r)) floor"
+    scope: once
+    runs_on: host
+    cwd: research/bin_halving_rho_step_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-bin-halving-rho
+    title: "Execute Panel 1 sect113r1 paired throughput sweep and Panel 2 n in {23,29,37,43} DP-replayed ECDLP solves"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/bin_halving_rho_step_20261225/native/Cargo.toml
+      - --
+      - --out
+      - research/bin_halving_rho_step_20261225/results/measurements.json
+    timeout_s: 40
+    outputs:
+      - research/bin_halving_rho_step_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/bin_halving_rho_step_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.012
+metrics:
+  - id: panel1-halving-verify-rate
+    kind: derived
+    unit: ratio
+    description: "Exact [2](half(P)) == P and subgroup verification rate across 10,000 sect113r1 points (required 1.0)."
+    source:
+      file: research/bin_halving_rho_step_20261225/results/measurements.json
+      path: panel1_halving_verify_rate
+    primary: true
+  - id: panel1-best-mixed-ns-ratio-w64
+    kind: derived
+    unit: ratio
+    description: "Lowest mixed Zhang-Wang (p_H in {0.25, 0.50, 0.75}) ns/step ratio vs affine_batched_add_rho on sect113r1 at W = 64."
+    source:
+      file: research/bin_halving_rho_step_20261225/results/measurements.json
+      path: panel1_best_mixed_ns_ratio_w64
+    primary: true
+  - id: panel2-exact-solve-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 4,096 DP-replayed Panel 2 solves verifying [x]P == Q across n in {23, 29, 37, 43} (required 1.0)."
+    source:
+      file: research/bin_halving_rho_step_20261225/results/measurements.json
+      path: panel2_exact_solve_rate
+    primary: true
+  - id: panel2-degenerate-ctrl-collisions
+    kind: derived
+    unit: count
+    description: "Total non-trivial collisions across 256 pure-halving (p_H = 1.0) negative-control walks (required 0)."
+    source:
+      file: research/bin_halving_rho_step_20261225/results/measurements.json
+      path: panel2_degenerate_ctrl_collisions
+    primary: true
+  - id: panel2-min-ols-exponent
+    kind: derived
+    unit: ratio
+    description: "Minimum OLS log-log scaling exponent of E[steps] vs r across p_H in {0.0, 0.25, 0.50, 0.75} on n in {23, 29, 37, 43} (required >= 0.46)."
+    source:
+      file: research/bin_halving_rho_step_20261225/results/measurements.json
+      path: panel2_min_ols_exponent
+    primary: true
+  - id: best-net-ns-per-useful-step-w64
+    kind: derived
+    unit: ratio
+    description: "Minimum combined net ns/useful_step ratio (rho_ns(p_H, W=64) * rho_steps(p_H, n=43)) across p_H in {0.25, 0.50, 0.75} vs affine_batched_add_rho."
+    source:
+      file: research/bin_halving_rho_step_20261225/results/measurements.json
+      path: best_net_ns_per_useful_step_w64
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-EXPONENT-OR-CONTROL-BREACH
+      about: [Q1, Q2]
+      when: "sect113r1 verify != 1.0 OR any A/A control deviates > 10% OR any Panel 2 solve fails DP replay / [x]P==Q OR pure halving has > 0 collisions OR any Panel 2 OLS exponent outside [0.46, 0.54]"
+      verdict: "falsifier-triggered (verification, control, or exponent anomaly)"
+    - id: OPEN-BINARY-STEP-PRIMITIVE-LEAD
+      about: [Q1, Q2, Q3]
+      when: "Falsifier NOT triggered AND best_net_ns_per_useful_step_w64 < 0.95 AND Lean 4 >= 24 theorems (0 sorry)"
+      verdict: "open_binary_step_primitive_lead (constant-factor binary point-halving speedup < 0.95x at W=64; 0 change to Omega(sqrt(r)) exponent)"
+    - id: CLOSED-OBSTRUCTED-COST-MODEL
+      about: [Q1, Q2, Q3]
+      when: "Falsifier NOT triggered AND best_net_ns_per_useful_step_w64 >= 1.00 AND Lean 4 >= 24 theorems (0 sorry)"
+      verdict: "closed_obstructed (cost_model: Zhang-Wang binary point-halving rho steps fail to beat batched affine binary addition at W=64; 0 change to Omega(sqrt(r)) exponent)"
+    - id: MARGINAL-INCONCLUSIVE
+      about: [Q1, Q2, Q3]
+      when: "Falsifier NOT triggered AND 0.95 <= best_net_ns_per_useful_step_w64 < 1.00 AND Lean 4 >= 24 theorems (0 sorry)"
+      verdict: "marginal_inconclusive (within 5% discrimination gate at W=64; 0 change to Omega(sqrt(r)) exponent)"
+  invalidation:
+    - "Any failure among 10,000 sect113r1 halving checks or 10,000 mixed-walk parity checks."
+    - "Any failure among 4,096 Panel 2 DP-replayed [x]P == Q solves or any collision in p_H = 1.0 negative control."
+    - "Any non-zero sorry or non-standard axiom in lean/BinHalvingRhoStep.lean."
+  censoring:
+    - "Full Panel 1 + Panel 2 release execution must finish strictly < 40 s."
+reporting:
+  results_file: research/bin_halving_rho_step_20261225/REPORT.md
+  required_artifacts:
+    - research/bin_halving_rho_step_20261225/results/measurements.json
+    - research/bin_halving_rho_step_20261225/REPORT.md
+    - research/bin_halving_rho_step_20261225/REPORT.svg
+    - research/bin_halving_rho_step_20261225/REPORT.pdf
+    - research/bin_halving_rho_step_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

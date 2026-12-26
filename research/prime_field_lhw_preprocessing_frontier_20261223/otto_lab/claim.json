@@ -1,0 +1,9 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "f86117913bb6323c2efea2598b2e672b30bf9489dd19782f4956933c74374d8b",
+  "lean_file": "LhwPreprocFrontier.lean",
+  "lean_sha256": "7a52be9f7c000e50670236dfffa9639ffa965e1f1123fdd729f5adf8475be899",
+  "exact_solves": 6144,
+  "lean_theorems": 26,
+  "falsifier_triggered": false
+}

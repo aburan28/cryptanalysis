@@ -1,0 +1,5 @@
+name = "O2BucketVarianceKTree"
+defaultTargets = ["O2BucketVarianceKTree"]
+
+[[lean_lib]]
+name = "O2BucketVarianceKTree"

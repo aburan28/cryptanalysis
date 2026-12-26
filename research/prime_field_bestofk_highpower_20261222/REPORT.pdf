@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 1428 >> stream
+BT
+/F1 11 Tf
+40 760 Td
+14 TL
+(BESTOFK-W32-HIGHPOWER-20261222 Summary [pcc:unverified]) Tj
+/F1 8.5 Tf
+11 TL
+() Tj
+(Verdict: INCONCLUSIVE [pcc:unverified]) Tj T*
+(Solves: 24000/24000 recovered, 0 fruitless cycles [pcc:unverified]) Tj T*
+(AA ratios \(W=32, n=500\): p65537=1.000000, p262147=1.000000, p1048583=1.000000) Tj T*
+(Step speedup gmean: 1.300389x \(theory sqrt\(4/3\)=1.154701x\)) Tj T*
+(Break-even W*: inv_w=10 -> W*=32, inv_w=30 -> W*=32) Tj T*
+(Gate W=16 \(<0.97x\): 1/3 | W=32 \(<0.97x\): 0/3) Tj T*
+() Tj T*
+(W    | StepSpeedup [95%CI]       | Ops w=10 [95%CI]         | Ops w=30 [95%CI]) Tj T*
+(-----+---------------------------+--------------------------+-------------------------) Tj T*
+(1    | 1.0698x [1.0124,1.1322] | 1.0792x [1.0220,1.1399] | 0.9917x [0.9384,1.0489]) Tj T*
+(4    | 1.4262x [1.3770,1.4769] | 0.8821x [0.8517,0.9145] | 0.8112x [0.7834,0.8408]) Tj T*
+(8    | 1.3777x [1.3335,1.4246] | 0.9371x [0.9064,0.9688] | 0.8808x [0.8517,0.9108]) Tj T*
+(16   | 1.4044x [1.3614,1.4484] | 0.9333x [0.9047,0.9628] | 0.8973x [0.8704,0.9256]) Tj T*
+(32   | 1.3563x [1.3159,1.3979] | 0.9744x [0.9454,1.0039] | 0.9528x [0.9246,0.9821]) Tj T*
+(64   | 1.2932x [1.2566,1.3309] | 1.0265x [0.9973,1.0572] | 1.0142x [0.9854,1.0445]) Tj T*
+(256  | 1.2145x [1.1802,1.2496] | 1.0966x [1.0657,1.1287] | 1.0932x [1.0622,1.1248]) Tj T*
+() Tj T*
+(All empirical numbers tagged [pcc:unverified]. Zero PCC-* IDs minted.) Tj T*
+ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001721 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1789
+%%EOF

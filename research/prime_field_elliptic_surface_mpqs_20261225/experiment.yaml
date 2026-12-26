@@ -1,0 +1,188 @@
+schema: crypto.experiment/v1
+id: EXP-PESM-001
+version: 1
+title: High-rank elliptic-surface specializations and elliptic-MPQS parametric sieve audit
+status: draft
+owner: antigravity-wave53a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - elliptic-surface
+  - mestre-sections
+  - mpqs-sieve
+  - periodicity
+  - lean4
+links:
+  protocol: research/prime_field_elliptic_surface_mpqs_20261225/PROTOCOL.md
+  results: research/prime_field_elliptic_surface_mpqs_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether high-rank Mestre elliptic-surface specializations E(Q(t)) -> E_{t_0}(F_p)
+    or MPQS-inspired parametric polynomial/cut sieves yield kernel collapse, elevated
+    factor-base relation density, l-periodic progression structure, or sub-rho E2E
+    speedups on 12..18b prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do 4 independent rational Mestre sections on 32 prime-order specializations
+        E_{t_0}(F_p) (12..18b) exhibit any specialization-kernel collapse below Minkowski
+        N^(1/4), elevated 3-point factor-base yield, or broad arbitrary-curve coverage [pcc:unverified]?
+    - id: Q2
+      text: >-
+        In contrast to a live integer MPQS L(1/2) positive control (24..40b semiprimes),
+        do parametric polynomial x = g(t) (deg 1..3) or quadratic cut sieves on 32 prime-order
+        E(F_p) curves (12..18b) exhibit decomposition enrichment, l-periodicity, or E2E
+        speedups over W=16 cycle-free Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can integer MPQS periodicity/norm-compression/factoring, Mestre degree-8 section
+        identities, specialization kernel index N & Minkowski bounds, and F_p unit-invertibility
+        obstructions be proved in zero-dep Lean 4 v4.34.1 with >= 35 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 128 primary and 256 full Mestre sections lie identically on E_{t_0}(F_p) across
+        32 curves, and 8D LLL recovers the exact symbolic sum=O relation (norm sqrt(8)) on
+        32/32 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        4D specialization kernel SVP/LLL norms scale as Theta(N^(1/4)) matching random_4pt_null
+        within [0.90, 1.10] geometric-mean ratio and pooled |Z| < 2.5 [pcc:unverified].
+      confidence: 0.95
+    - id: P3
+      about: [Q1]
+      text: >-
+        Section-combination factor bases match random_pt 3-point yield (|Z| < 2.5); full
+        F_p Mestre scan covers < 36% of isomorphism classes and low-height t_0 < 256 covers
+        < 1% at 16..18b [pcc:unverified].
+      confidence: 0.95
+    - id: P4
+      about: [Q2]
+      text: >-
+        Integer MPQS positive control achieves 100% exact l-periodicity, > 20x-100x B-smoothness
+        enrichment on 32..40b, and 100% verified nontrivial factorizations on 24..36b [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q2]
+      text: >-
+        Parametric elliptic polynomial/cut sieves match random_target_null on 2-point and
+        3-point decomposition rates (|Z| < 2.5) with zero l-periodicity across l in {3,5,7,11,13} [pcc:unverified].
+      confidence: 0.95
+    - id: P6
+      about: [Q2, Q3]
+      text: >-
+        All 128/128 matched E2E solves verify across all 3 methods with W=16 Pollard rho
+        winning on ops30 and wall time; Lean 4 builds cleanly with >= 35 theorems and 0 sorry [pcc:unverified].
+      confidence: 0.98
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-elliptic-surface-mpqs-20261225
+paths:
+  root: research/prime_field_elliptic_surface_mpqs_20261225
+  out: research/prime_field_elliptic_surface_mpqs_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_elliptic_surface_mpqs_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_elliptic_surface_mpqs_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 and 2 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_elliptic_surface_mpqs_20261225/native/target/release/prime_surface_mpqs
+      - --seeds
+      - research/prime_field_elliptic_surface_mpqs_20261225/SEEDS.json
+      - --out
+      - research/prime_field_elliptic_surface_mpqs_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_elliptic_surface_mpqs_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        8D LLL control recovers norm sqrt(8) on 32/32 curves while 4D section SVP/LLL norms
+        match random_4pt_null (|Z| < 2.5, ratio in [0.90, 1.10]) and section_comb 3-point
+        yield matches random_pt (|Z| < 2.5) [pcc:unverified].
+      verdict: >-
+        Negative elliptic-surface result: rational Mestre sections reveal zero specialization
+        kernel relations or factor-base yield enrichment on prime-order E(F_p) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Integer MPQS positive control verifies 100% l-periodicity, > 20x smoothness enrichment,
+        and 100% factoring, while elliptic polynomial/cut sieves match random_target_null
+        (|Z| < 2.5), show zero l-periodicity, and lose to W=16 Pollard rho [pcc:unverified].
+      verdict: >-
+        Negative elliptic-MPQS result: prime-field unit invertibility destroys MPQS periodicity
+        and norm compression, leaving parametric sieves behind Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly with >= 35 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal algebraic obstruction theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Mestre section fails on-curve identity or 8D LLL positive control fails on any curve.
+    - Integer MPQS periodicity mismatch > 0 or any synthetic 24..36b semiprime fails factorization.
+    - Any matched E2E ECDLP solve fails [x_rec]P == Q verification.
+    - Any sorry, axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_elliptic_surface_mpqs_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_elliptic_surface_mpqs_20261225/REPORT.md
+    - research/prime_field_elliptic_surface_mpqs_20261225/REPORT.svg
+    - research/prime_field_elliptic_surface_mpqs_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-elliptic-surface-mpqs
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

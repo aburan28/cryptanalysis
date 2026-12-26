@@ -1,0 +1,130 @@
+{
+  "branch": "codex/prime-m6-rr-zero-base-20261222",
+  "closed_utc": "2026-12-22T18:57:23+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_rr_zero_base_20261222/screen.py",
+        "dev"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T18:49:23+00:00",
+      "wall_s": 0.331
+    }
+  ],
+  "commit": "41366c5f21e2ad4831be7247fdc495318cfc0965",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T18:49:19+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_rr_zero_base_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1849Z-prime-m6-rr-zero-base-dev",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_favorable_floor_fp_ops_p1601",
+      "note": "Measured mean root M+S+A+I divided by exact upper acceptance probability; optimistic lower bound, excludes setup/LA/descent",
+      "reference": 14485.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 31567.256041174838
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_accepted_p1601",
+      "note": "Raw count of accepted bases, not a success probability estimate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_favorable_floor_fp_ops_p6421",
+      "note": "Measured mean root M+S+A+I divided by exact upper acceptance probability; optimistic lower bound, excludes setup/LA/descent",
+      "reference": 70763.25,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 307555.5719869373
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_accepted_p6421",
+      "note": "Raw count of accepted bases, not a success probability estimate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_favorable_floor_fp_ops_p25621",
+      "note": "Measured mean root M+S+A+I divided by exact upper acceptance probability; optimistic lower bound, excludes setup/LA/descent",
+      "reference": 134105.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "count",
+      "value": 2636853.8072443996
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 256,
+      "name": "rr_base_accepted_p25621",
+      "note": "Raw count of accepted bases, not a success probability estimate",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "kernel:rr_zero_base",
+  "raw": [
+    {
+      "bytes": 607601,
+      "path": "research/prime_m6_rr_zero_base_20261222/candidate-dev.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f5/f53a8680f92f44a398d36aeaaaaa1438f6b7e652ddab409b7ff97cdf637ea67f",
+      "sha256": "f53a8680f92f44a398d36aeaaaaa1438f6b7e652ddab409b7ff97cdf637ea67f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_rr_zero_base_20261222/cost-comparison.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_rr_zero_base_20261222/cost-comparison.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-rr-zero-base-dev",
+  "status": "measured",
+  "summary": "Development 256 draws per curve, exact factorial acceptance bound and favorable cost floor; no candidate log solve",
+  "validation": "research/prime_m6_rr_zero_base_20261222/audit.json"
+}

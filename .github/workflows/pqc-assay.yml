@@ -14,7 +14,6 @@ on:
       - 'include/cryptanalysis/ca_modarith.h'
       - 'include/cryptanalysis/ca_types.h'
       - 'verification/pqc-assay/**'
-      - '.github/workflows/pqc-assay.yml'
   workflow_dispatch:
 
 permissions:
@@ -26,14 +25,14 @@ concurrency:
 
 jobs:
   c-modarith:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNS_ON || 'wrx90' }}
     container: debian:13-slim
     timeout-minutes: 20
     steps:
       - name: Install the pinned compiler and bootstrap dependencies
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends \
+          apt-get -o DPkg::Lock::Timeout=300 update
+          apt-get -o DPkg::Lock::Timeout=300 install -y --no-install-recommends \
             ca-certificates clang-19=1:19.1.7-3+b1 curl git gcc libc6-dev
       - uses: actions/checkout@v7
         with:
@@ -53,6 +52,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 7
           name: pqc-assay-c-modarith
           path: verification/pqc-assay/build/*.txt
           if-no-files-found: warn

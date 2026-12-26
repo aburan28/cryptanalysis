@@ -1,0 +1,9 @@
+{
+  "schema": "prime-m6-ag-list-decode-seeds/v1",
+  "study": "prime_m6_ag_list_decode_20261222",
+  "randomness": "none",
+  "source_law": "exact uniform source in the r-element prime-order group; probabilities are finite combinatorial expressions, not sampled trials",
+  "received_word_law": "exact independent uniform F_p coordinate law; no pseudorandom words are generated",
+  "panel": "PANEL.json",
+  "paired_input_policy": "reuses the same four public curves and signed bases as cryptanalysis PR #3238; no target scalar is supplied"
+}

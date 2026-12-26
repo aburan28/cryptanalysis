@@ -1,0 +1,142 @@
+{
+  "candidate_sha256": "d8b5d035b819c1d8bf16c102a2cb1f823272c97e13c46c9e91a610bf837a113f",
+  "exceptional_algebra_controls": {
+    "all_equal_triple": true,
+    "fid": 101,
+    "leading_degree_drop": true,
+    "p": 101,
+    "projective_specialization_differs": true,
+    "repeated_abscissa": true
+  },
+  "rows": [
+    {
+      "degree": 160,
+      "outer_B_degree": 4,
+      "pair_candidates": 0,
+      "r": 4073,
+      "roots_x": [],
+      "source_index": 0,
+      "triple": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "degree": 159,
+      "outer_B_degree": 4,
+      "pair_candidates": 0,
+      "r": 4073,
+      "roots_x": [],
+      "source_index": 7,
+      "triple": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "degree": 160,
+      "outer_B_degree": 4,
+      "pair_candidates": 2,
+      "r": 4073,
+      "roots_x": [
+        2,
+        4,
+        5,
+        10
+      ],
+      "source_index": 1,
+      "triple": [
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "degree": 256,
+      "outer_B_degree": 4,
+      "pair_candidates": 0,
+      "r": 65831,
+      "roots_x": [],
+      "source_index": 0,
+      "triple": [
+        3,
+        5,
+        8
+      ]
+    },
+    {
+      "degree": 256,
+      "outer_B_degree": 4,
+      "pair_candidates": 1,
+      "r": 65831,
+      "roots_x": [
+        5,
+        14
+      ],
+      "source_index": 2,
+      "triple": [
+        1,
+        12,
+        13
+      ]
+    },
+    {
+      "degree": 288,
+      "outer_B_degree": 4,
+      "pair_candidates": 0,
+      "r": 131009,
+      "roots_x": [],
+      "source_index": 0,
+      "triple": [
+        2,
+        7,
+        17
+      ]
+    },
+    {
+      "degree": 288,
+      "outer_B_degree": 4,
+      "pair_candidates": 1,
+      "r": 131009,
+      "roots_x": [
+        6,
+        8
+      ],
+      "source_index": 0,
+      "triple": [
+        3,
+        10,
+        15
+      ]
+    },
+    {
+      "degree": 368,
+      "outer_B_degree": 4,
+      "pair_candidates": 0,
+      "r": 524497,
+      "roots_x": [],
+      "source_index": 0,
+      "triple": [
+        12,
+        15,
+        22
+      ]
+    },
+    {
+      "degree": 367,
+      "outer_B_degree": 4,
+      "pair_candidates": 0,
+      "r": 524497,
+      "roots_x": [],
+      "source_index": 2,
+      "triple": [
+        4,
+        15,
+        22
+      ]
+    }
+  ],
+  "schema": "prime-m6-bivar-resultant-sage/1"
+}

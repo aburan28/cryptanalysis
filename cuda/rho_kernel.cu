@@ -66,6 +66,31 @@ __global__ void ca_rho_walk_kernel_smem(ca_gpu_rho_args args)
 #    define CA_GPU_SMEM_TABLE_MAX 49152u
 #endif
 
+/*
+ * The wide kernel: one thread owns CA_GPU_W walks over the two-limb field,
+ * sharing one field inversion between them (Montgomery's trick), exactly
+ * like the narrow kernel above.  The body is ca_dev_rho_wide_thread from
+ * ca_device.cuh, the same code the host emulator runs.
+ */
+__global__ void ca_rho_wide_walk_kernel(ca_gpu_rho_wide_args args)
+{
+    uint32_t tid = blockIdx.x * blockDim.x + threadIdx.x;
+    ca_dev_rho_wide_thread(&args, tid);
+}
+
+extern "C" ca_status ca_gpu_cuda_launch_wide_kernel(const ca_gpu_rho_wide_args *args,
+                                                    unsigned blocks, unsigned threads_per_block)
+{
+    ca_rho_wide_walk_kernel<<<blocks, threads_per_block>>>(*args);
+    cudaError_t e = cudaGetLastError();
+    if (e == cudaSuccess) e = cudaDeviceSynchronize();
+    if (e != cudaSuccess) {
+        ca_set_error("CUDA wide kernel: %s", cudaGetErrorString(e));
+        return CA_ERR_INTERNAL;
+    }
+    return CA_OK;
+}
+
 extern "C" ca_status ca_gpu_cuda_launch_kernel(const ca_gpu_rho_args *args, unsigned blocks,
                                                unsigned threads_per_block)
 {

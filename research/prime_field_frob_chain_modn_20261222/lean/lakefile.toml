@@ -1,0 +1,5 @@
+name = "frob_chain_modn"
+defaultTargets = ["FrobChainModN"]
+
+[[lean_lib]]
+name = "FrobChainModN"
