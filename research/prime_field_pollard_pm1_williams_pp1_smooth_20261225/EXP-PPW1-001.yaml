@@ -1,0 +1,222 @@
+schema: crypto.experiment/v1
+id: EXP-PPW1-001
+version: 1
+title: Pollard p-1 and Williams p+1 dual smoothness vs prime-order E(F_p) ECDLP independence wall
+status: draft
+owner: antigravity-wave97c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - pollard-pm1
+  - williams-pp1
+  - pohlig-hellman
+  - algebraic-torus-t2
+  - hasse-coprimality
+  - lean4
+links:
+  protocol: research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/PROTOCOL.md
+  results: research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/REPORT.md
+question:
+  summary: >-
+    Determine whether 19-smoothness of p-1 or p+1 for a prime base field F_p — which
+    completely collapses RSA factoring via Pollard p-1 / Williams p+1 and collapses
+    F_p^* / T_2(F_p) discrete logarithms to O(log p) Pohlig-Hellman — leaks any bit of
+    the secret scalar k into prime-order E(F_p) ECDLP, or whether Hasse's unconditional
+    coprimality wall gcd(N, p-1) = gcd(N, p+1) = 1 (for every prime p >= 17) completely
+    decouples prime-order E(F_p) from both F_p^* and T_2(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 16 19-smooth-(p-1) primes and 16 19-smooth-(p+1) primes (14b..26b), do live
+        Pollard p-1 and Williams p+1 recover 32/32 exact RSA semiprime factors (28b..52b)
+        and do F_p^* and T_2(F_p) Pohlig-Hellman solve 3,200/3,200 discrete logs with
+        log-log OLS ops slope << 0.50 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 19-smooth-order elliptic curves E(F_p) (14b..24b), does live EC
+        Pohlig-Hellman solve 16/16 curves (800/800 targets) with OLS ops slope << 0.50,
+        confirming our EC Pohlig-Hellman solver collapses smooth curve orders cleanly
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 3 matched cohorts of prime-order E(F_p) curves (12b..18b: 16 smooth-(p-1),
+        16 smooth-(p+1), 16 generic-p = 48 curves, 48,000 targets), do 48/48 curves satisfy
+        unconditional Hasse dual coprimality gcd(N, p-1) = gcd(N, p+1) = 1, do 0/32
+        smooth-prime curves leak any bit of k under exact O(log p) F_p^* / T_2
+        coordinate-oracle discrete logs (32,000 verified queries, 0/32 cold solves), and
+        does matched W=16 negation Pollard rho (192/192 solves) exhibit invariant OLS
+        slope ~0.50 and |Welch Z| < 2.0 across all 3 pairwise cohort comparisons
+        [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can Pollard p-1 divisibility, Williams p+1 Lucas V_m composition, the sharp
+        unconditional Hasse dual-coprimality wall for every prime p >= 17 (with p=13
+        tightness witness), unconditional Hom(E(F_p), F_p^*) = Hom(E(F_p), T_2(F_p)) = {1},
+        generic Omega(sqrt(N)) bounds, and concrete secp256k1 / NTT-prime certifications
+        be proved in zero-dep core Lean 4 v4.34.1 with >= 120 public theorems and 0 sorry
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Pollard p-1 recovers 16/16 RSA factors (28b..52b) and F_p^* Pohlig-Hellman
+        verifies 1,600/1,600 targets with OLS ops slope in [0.00, 0.15]; Williams p+1
+        recovers 16/16 RSA factors and T_2(F_p) Pohlig-Hellman verifies 1,600/1,600
+        targets with OLS ops slope in [0.00, 0.15] [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Smooth-order EC Pohlig-Hellman verifies 16/16 curves (800/800 targets) across
+        14b..24b with OLS ops slope in [0.00, 0.15] [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 48/48 prime-order curves satisfy N > (p+1)/2, gcd(N, p-1) = 1,
+        gcd(N, p+1) = 1, and 0/48 have embedding degree k in {1, 2} [pcc:unverified].
+      confidence: 1.0
+    - id: P4
+      about: [Q3]
+      text: >-
+        Across 32,000 exact O(log p) F_p^* and T_2(F_p) coordinate-oracle discrete logs
+        on the 32 smooth-prime prime-order curves (16,000 + 16,000 verified), 0/32 curves
+        exceed preregistered AUC or MI_bc leakage thresholds (mean AUC in [0.49, 0.51],
+        mean residue MI_bc < 0.005 bits) and 0/32 cold probes recover k [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Matched W=16 negation Pollard rho verifies 192/192 solves across the 3 cohorts
+        with per-cohort OLS ops slopes in [0.44, 0.56], peak memory < 2,048 B, and
+        |Welch Z| < 2.0 across all 3 pairwise cohort comparisons [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/PollardPm1WilliamsPp1SmoothnessWall.lean compiles under leanprover/lean4:v4.34.1
+        in < 15 s with >= 120 public theorems, 0 sorry, and axioms [propext, Quot.sound]
+        only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-pollard-pm1-williams-pp1-smooth-20261225
+paths:
+  root: research/prime_field_pollard_pm1_williams_pp1_smooth_20261225
+  out: research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Pollard p-1 / Williams p+1 / EC wall crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 dual-smoothness wall formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/native/target/release/prime_ppw1_wall
+      - --seeds
+      - research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-pollard-pm1-williams-pp1-smooth/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-pollard-pm1-williams-pp1-smooth/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        32/32 RSA semiprimes factor cleanly (16/16 Pollard p-1, 16/16 Williams p+1) and
+        3,200/3,200 F_p^* and T_2(F_p) Pohlig-Hellman targets verify with OLS slopes
+        <= 0.15 [pcc:unverified].
+      verdict: >-
+        Positive control A confirmed: 19-smoothness of p-1 or p+1 completely collapses
+        both RSA factoring and F_p^* / T_2(F_p) DLP to O(log p) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        16/16 smooth-order E(F_p) curves (800/800 targets) verify exact EC Pohlig-Hellman
+        recovery with OLS ops slope <= 0.15 [pcc:unverified].
+      verdict: >-
+        Positive control B confirmed: when #E(F_p) itself is 19-smooth, EC Pohlig-Hellman
+        collapses ECDLP to O(log N) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        48/48 prime-order curves satisfy gcd(N, p-1) = gcd(N, p+1) = 1 with 0/48 having
+        k in {1, 2}; 32,000/32,000 exact F_p^* / T_2 coordinate-oracle discrete logs
+        verify with 0/32 leaking curves and 0/32 cold solves; and 192/192 W=16 Pollard
+        rho solves exhibit OLS slopes in [0.44, 0.56] with |Welch Z| < 2.0 across all
+        3 cohort pairs [pcc:unverified].
+      verdict: >-
+        Dual-smoothness independence wall confirmed: base-prime p-1 or p+1 smoothness
+        leaks zero bits into prime-order E(F_p) ECDLP and does not alter Pollard-rho
+        difficulty [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds in < 15 s with >= 120 public theorems, 0 sorry, and
+        standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Pollard p-1, Williams p+1, sharp p >= 17 Hasse dual coprimality, homomorphism
+        vanishing, and secp256k1 wall certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 semiprime fails exact factor recovery p * q == M or any PH solve fails verification.
+    - Any Panel 2 smooth-order curve fails exact order proof or [k_rec]G == Q verification.
+    - Any Panel 3 prime-order curve fails primality, Hasse bound, coordinate-oracle dlog verification, or Pollard rho [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in the Lean 4 formalization.
+  censoring:
+    - Any step exceeding its timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/REPORT.md
+    - research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/REPORT.svg
+    - research/prime_field_pollard_pm1_williams_pp1_smooth_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-pollard-pm1-williams-pp1-smooth
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

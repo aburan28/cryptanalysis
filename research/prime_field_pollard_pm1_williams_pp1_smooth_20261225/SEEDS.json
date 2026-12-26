@@ -1,0 +1,52 @@
+{
+  "study_id": "PRIME-POLLARD-PM1-WILLIAMS-PP1-DUAL-SMOOTHNESS-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T13:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259703,
+  "streams": {
+    "panel1_pm1_primes": 202612259711,
+    "panel1_pm1_targets": 202612259712,
+    "panel1_pp1_primes": 202612259713,
+    "panel1_pp1_targets": 202612259714,
+    "panel2_smooth_ec_gen": 202612259721,
+    "panel2_smooth_ec_targets": 202612259722,
+    "panel3_cohort_pm1_gen": 202612259731,
+    "panel3_cohort_pp1_gen": 202612259732,
+    "panel3_cohort_generic_gen": 202612259733,
+    "panel3_oracle_targets": 202612259734,
+    "panel3_rho_targets": 202612259735,
+    "panel3_rho_walks": 202612259736,
+    "panel4_cold_targets": 202612259741
+  },
+  "smoothness_bound": 19,
+  "panel1_prime_bits": [
+    14, 15, 16, 17, 18, 19, 20, 21,
+    22, 22, 23, 24, 24, 25, 25, 26
+  ],
+  "panel1_params": {
+    "ph_targets_per_prime": 100
+  },
+  "panel2_curve_bits": [
+    14, 15, 15, 16, 16, 17, 18, 18,
+    19, 20, 20, 21, 22, 22, 23, 24
+  ],
+  "panel2_params": {
+    "ec_ph_targets_per_curve": 50
+  },
+  "panel3_cohort_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15,
+    16, 16, 16, 17, 17, 17, 18, 18
+  ],
+  "panel3_params": {
+    "oracle_targets_per_curve": 1000,
+    "rho_targets_per_curve": 4,
+    "rho_walk_width": 16,
+    "mi_bins": 8,
+    "residue_moduli": [2, 3, 5, 7],
+    "auc_leakage_threshold": 0.07,
+    "mi_residue_leakage_threshold_bits": 0.025,
+    "mi_binned_leakage_threshold_bits": 0.05,
+    "welch_z_invariance_bound": 2.0
+  }
+}
