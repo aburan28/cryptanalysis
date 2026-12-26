@@ -1,0 +1,214 @@
+schema: crypto.experiment/v1
+id: EXP-PATE-001
+version: 1
+title: Optimal-Ate / Tate Miller-loop pairing transfer, trivial-codomain collapse F_p^* / (F_p^*)^N = {1}, and huge-embedding-degree wall on prime-order E(F_p)
+status: draft
+owner: antigravity-wave100d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - optimal-ate-pairing
+  - tate-pairing
+  - miller-loop
+  - embedding-degree
+  - torus-t2-index-calculus
+  - lean4
+links:
+  protocol: research/prime_field_optimal_ate_miller_loop_wall_20261225/PROTOCOL.md
+  results: research/prime_field_optimal_ate_miller_loop_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Methodically test and formally separate why neither the full Miller function
+    f_{N,P}(Q), the shortened Ate Miller function f_{t-1,P}(Q), nor raw
+    final-exponentiation-free Miller line evaluations transfer or leak k on cold
+    prime-order E(F_p) curves, while verifying live Tate/Ate bilinearity, sub-rho
+    T_2(F_p) Z[i] index calculus, and O(log p) pairing DDH on k=2,3 curves [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 16 k=2 supersingular curves (12..20b) and 12 k=3 MNT curves (10..16b),
+        do zero-dep Rust Miller Tate and shortened Ate pairings verify 1,600/1,600
+        (k=2) and 600/600 (k=3) exact bilinearity & Ate-vs-Tate consistency with
+        log2(|t-1|) < log2(N), plus 16/16 live T_2(F_p) Z[i] quadratic-line-sieve
+        IC solves at strictly sub-rho OLS < 0.32 << 0.50 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 k=2 curves (1,600 tuples = 800 true + 800 random) and 12 k=3
+        curves (600 co-DDH tuples), do pairing DDH oracles decide 100.0% of tuples
+        with O(log p) OLS ~ 0.08 << 0.50 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 28,000 targets), do
+        28/28 satisfy gcd(N, p^d - 1) = 1 for d in {1,2,3,4,6,12} with ord_N(p) >> 12,
+        28,000/28,000 satisfy f_{N,G}(Q) = (f_{N,G}(Q)^e)^N mod p (trivial codomain
+        F_p^*/(F_p^*)^N = {1}) with > 99.9% raw bilinearity failures, and do raw
+        Miller outputs f_N, f_{t-1}, f_3, f_5 + Legendre symbols yield 0/28 leaks,
+        0/28 cold DDH breaks, and 0/28 cold solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does W=16 negation Pollard rho verify 112/112 cold solves (OLS ~ 0.50,
+        O(1) RAM) while cold F_{p^k} representation bit-width k*log2(p) scales at
+        OLS ~ 1.00 >> 0.50, and can F_{p^d}^*/(F_{p^d}^*)^N = {1}, embedding-degree
+        divisibility, Ate Frobenius eigenvalue, bit-width lower bound, and secp256k1
+        coprimality across d in {1,2,3,4,6,8,12} be proved in >= 150 zero-sorry Core
+        Lean 4 (v4.34.1) theorems ([propext, Quot.sound] only) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 1,600/1,600 (k=2) and 600/600 (k=3) exact bilinearity &
+        Ate-vs-Tate consistency with log2(|t-1|) < log2(N) on 12/12 k=3 curves, plus
+        16/16 live T_2(F_p) Z[i] IC solves at strictly sub-rho OLS < 0.32 << 0.50 [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 1,600/1,600 (k=2) and 600/600 (k=3) exact pairing DDH
+        decisions (0 FP, 0 FN) with OLS in log2(p) in [0.02, 0.16] [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A verifies 28/28 cold curves coprime to p^d - 1 for d in {1,2,3,4,6,12}
+        with ord_N(p) >> 12, 28,000/28,000 exact N-th power codomain collapse
+        f_{N,G}(Q) == (f_{N,G}(Q)^e)^N mod p, and > 99.9% raw bilinearity failures [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 3B raw Miller evaluations f_N, f_{t-1}, f_3, f_5 and Legendre symbols
+        across 28,000 cold targets yield 0/28 leaks (mean AUC in [0.48, 0.52],
+        mean MI_bc < 0.015 bits, max |Z| < 3.5), 0/28 cold DDH breaks, and 0/28 solves [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        Panel 4 W=16 negation Pollard rho verifies 112/112 cold solves (OLS in
+        [0.42, 0.58], O(1) RAM) while cold F_{p^k} single-element bit-width
+        k*log2(p) scales at OLS in [0.85, 1.15] and T_2 IC / raw-Miller fail 0/28 [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q4]
+      text: >-
+        Zero-dep Core Lean 4 (v4.34.1) compiles in < 15 s with >= 150 public
+        constructive theorems, 0 sorry, and [propext, Quot.sound] axioms only,
+        certifying secp256k1 coprimality for d in {1,2,3,4,6,8,12} and 2^128 barrier [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-optimal-ate-miller-loop-ec-20261225
+paths:
+  root: research/prime_field_optimal_ate_miller_loop_wall_20261225
+  out: research/prime_field_optimal_ate_miller_loop_wall_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_optimal_ate_miller_loop_wall_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_optimal_ate_miller_loop_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, 3A, 3B, and 4 under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_optimal_ate_miller_loop_wall_20261225/native/target/release/prime_optimal_ate_miller_wall
+      - --seeds
+      - research/prime_field_optimal_ate_miller_loop_wall_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-optimal-ate-miller-loop/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-optimal-ate-miller-loop/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 achieves 1,600/1,600 (k=2) and 600/600 (k=3) exact bilinearity &
+        Ate-vs-Tate consistency, 12/12 shortened Ate loops, and 16/16 T_2(F_p) IC
+        solves at OLS < 0.32; Panel 2 achieves 1,600/1,600 (k=2) and 600/600 (k=3)
+        exact DDH decisions at O(log p) OLS <= 0.16 [pcc:unverified].
+      verdict: >-
+        Both sub-rho pairing-transfer and O(log p) pairing-DDH positive controls
+        calibrated and verified [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        Across 28 cold prime-order curves (28,000 targets), 28/28 are coprime to
+        p^d - 1 for d in {1,2,3,4,6,12} with ord_N(p) >> 12, 28,000/28,000 satisfy
+        f_{N,G}(Q) == (f_{N,G}(Q)^e)^N mod p with > 99.9% raw bilinearity failures,
+        and raw Miller outputs yield 0/28 leaks (AUC in [0.48, 0.52], MI_bc < 0.015b,
+        max |Z| < 3.5), 0/28 cold DDH breaks, and 0/28 cold solves [pcc:unverified].
+      verdict: >-
+        Scoped negative result: Optimal-Ate / Tate Miller-loop pairings and raw
+        final-exponentiation-free Miller evaluations are algebraically walled off
+        from cold prime-order E(F_p) ECDLP by F_p^*/(F_p^*)^N = {1} and k = Omega(N) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Panel 4 W=16 negation Pollard rho verifies 112/112 cold solves (OLS in
+        [0.42, 0.58]) while cold F_{p^k} bit-width k*log2(p) scales at OLS ~ 1.00,
+        and Core Lean 4 v4.34.1 compiles in < 15 s with >= 150 public constructive
+        theorems, 0 sorry, and [propext, Quot.sound] axioms only [pcc:unverified].
+      verdict: >-
+        Trivial codomain, embedding-degree divisibility, Ate Frobenius eigenvalue,
+        representation lower bound, and secp256k1 d <= 12 coprimality + 2^128 barrier
+        certified in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 bilinearity/consistency failure, < 16/16 T_2 IC solves, or OLS >= 0.32.
+    - Any Panel 2 DDH misclassification (< 1,600/1,600 or < 600/600) or OLS >= 0.20.
+    - Any unverified Pollard rho solve ([k_rec]G != Q) in Panel 1 or Panel 4.
+    - Any sorry, custom axiom, native_decide, or Lean build failure in Panel 5.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_optimal_ate_miller_loop_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_optimal_ate_miller_loop_wall_20261225/REPORT.md
+    - research/prime_field_optimal_ate_miller_loop_wall_20261225/REPORT.svg
+    - research/prime_field_optimal_ate_miller_loop_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-optimal-ate-miller-loop
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
