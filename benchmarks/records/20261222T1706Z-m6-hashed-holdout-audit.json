@@ -1,0 +1,94 @@
+{
+  "branch": "codex/prime-m6-hashed-btn-20261222",
+  "closed_utc": "2026-12-22T17:12:52+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "set -e; /usr/bin/time -l /tmp/m6-hashed-btn audit 131111 94923 2148 131267 262231 research/prime_m6_hashed_btn_20261222/SEED_MANIFEST_v2.txt research/prime_m6_hashed_btn_20261222/holdout-candidate.tsv > research/prime_m6_hashed_btn_20261222/holdout-audit.tsv 2> research/prime_m6_hashed_btn_20261222/holdout-audit.time"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T17:06:17+00:00",
+      "wall_s": 0.357
+    }
+  ],
+  "commit": "79fb62f0b9ee6786d71a2e94ff29143a2ce33054",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T17:06:08+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1706Z-m6-hashed-holdout-audit",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "rho_recovered_logs",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "best_cold_over_rho_p131111",
+      "note": "Favorable minimum over eight fixed seeds; component projection only.",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.579049701532836
+    }
+  ],
+  "problem": "prime-m6-hashed-btn-support-rho",
+  "raw": [
+    {
+      "bytes": 376,
+      "path": "research/prime_m6_hashed_btn_20261222/holdout-audit.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/fc/fc41dcb3e9b84bc10657eecb3748716326674fc5f7c47c109d05b45d5cc53c93",
+      "sha256": "fc41dcb3e9b84bc10657eecb3748716326674fc5f7c47c109d05b45d5cc53c93",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_hashed_btn_20261222/holdout-audit.time",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7d/7d023fbb9b2df88776b992e46c028289d7d7a43739c6f6ddb86961726220aa4e",
+      "sha256": "7d023fbb9b2df88776b992e46c028289d7d7a43739c6f6ddb86961726220aa4e",
+      "uploaded": false
+    },
+    {
+      "bytes": 8351,
+      "path": "research/prime_m6_hashed_btn_20261222/metrics-holdout.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c9/c9fcee7a821a55b75c88b46b53a99136d98db8566227893029fcfe46f2898c76",
+      "sha256": "c9fcee7a821a55b75c88b46b53a99136d98db8566227893029fcfe46f2898c76",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_hashed_btn_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_hashed_btn_20261222/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m6-hashed-holdout-audit",
+  "status": "measured",
+  "summary": "Independent exact support verified all holdout candidates; cold negation-aware rho recovered the same-Q log; direct projection exceeds rho.",
+  "validation": null
+}

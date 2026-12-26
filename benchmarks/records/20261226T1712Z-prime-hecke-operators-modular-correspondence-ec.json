@@ -1,0 +1,162 @@
+{
+  "branch": "research/prime-hecke-operators-modular-correspondence-ec-20261225",
+  "closed_utc": "2026-12-26T17:14:17+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_hecke_operators_modular_correspondence_ec_20261225/native/target/release/prime_hecke_ec_wall",
+        "--seeds",
+        "research/prime_field_hecke_operators_modular_correspondence_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-hecke-operators-modular-correspondence-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T17:12:06+00:00",
+      "wall_s": 0.689
+    }
+  ],
+  "commit": "6da4bc56a3161f224d586203cc67013cb9a7c85f",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T17:12:06+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-hecke-operators-modular-correspondence-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1712Z-prime-hecke-operators-modular-correspondence-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2100,
+      "name": "p1a_hecke_eigen_pass_rate",
+      "note": "Panel 1A 12 Cremona curves exact Hecke eigenform (2100/2100), comm (6660/6660), Ramanujan (282/282)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "p1b_brandt_comm_pass_rate",
+      "note": "Panel 1B 12 supersingular primes exact Eichler-Deuring mass, row-sums, DB, and B(2)B(3)=B(3)B(2)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 2400,
+      "name": "p2a_velu_dual_pass_rate",
+      "note": "Panel 2A 24 ordinary curves (ell in {2,3,5}) exact homomorphism, dual, and order preservation",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 96,
+      "name": "p2b_cm6_speedup_vs_raw",
+      "note": "Panel 2B 12 j=0 CM 6-orbit rho speedup vs raw (theory sqrt(6)=2.449; 1.752x vs neg; OLS 0.475)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.431
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3a_cold_max_abs_z",
+      "note": "Panel 3A 28 cold curves max |Z| across AUC/corr (0/28 leak, 28000/28000 exact scalar commutativity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.7277
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3b_3hop_smooth_welch_z",
+      "note": "Panel 3B 3-hop chain B-smoothness Welch Z (0.2458 E3 vs 0.2471 E0, 84/84 order preserved)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": -0.3132
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_e0_rho_s",
+      "note": "Panel 4 W=16 negation Pollard rho on E_0 (112/112, 800 B RAM, OLS 0.461)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3802,
+        0.5421
+      ],
+      "unit": "S",
+      "value": 1.539
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_e1_rho_s",
+      "note": "Panel 4 W=16 negation Pollard rho on Hecke-isogenous E_1 (112/112, Welch Z +0.310, OLS 0.500)",
+      "reference": 1.539,
+      "reference_kind": "matched_rho",
+      "spread": [
+        0.4222,
+        0.577
+      ],
+      "unit": "S",
+      "value": 1.5765
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 35810,
+      "path": "benchmarks/20261225-prime-hecke-operators-modular-correspondence-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/78/78c9947d01fdb66861373d3d96ce1697cbf18619a2d8fc5651d4e5110a77f35d",
+      "sha256": "78c9947d01fdb66861373d3d96ce1697cbf18619a2d8fc5651d4e5110a77f35d",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_hecke_operators_modular_correspondence_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_hecke_operators_modular_correspondence_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-hecke-operators-modular-correspondence-ec",
+  "status": "measured",
+  "summary": "Wave 106C confirmed Tate-Isogeny & Scalar-Commutativity Wall: P1 100% Hecke eigenforms (2100/2100) + 12/12 Brandt B(2)B(3)=B(3)B(2); P2 2400/2400 Velu/dual + 2.431x O(1) CM 6-orbit rho; P3 28 cold curves (28000/28000 exact scalar T_ell^rat, 0/28 leak, 3-hop smooth Z=-0.313); P4 112/112 E0 vs E1 W=16 rho (800 B RAM, Welch Z=+0.310, 0/28 cold Hecke solves); P5 188 Lean 4 theorems (0 sorry).",
+  "validation": null
+}

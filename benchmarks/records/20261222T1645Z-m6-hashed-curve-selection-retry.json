@@ -1,0 +1,94 @@
+{
+  "branch": "codex/prime-m6-hashed-btn-20261222",
+  "closed_utc": "2026-12-22T16:47:41+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "for p in 2027 8087 32003 131111; do seed=$(grep \"^field $p \" research/prime_m6_hashed_btn_20261222/SEED_MANIFEST_v2.txt | cut -d \" \" -f4); /tmp/m6-hashed-btn curves \"$p\" \"$seed\" > \"research/prime_m6_hashed_btn_20261222/curve-candidates-${p}.tsv\" || exit; done"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T16:45:41+00:00",
+      "wall_s": 0.093
+    }
+  ],
+  "commit": "061a6486ae63733ce60603d64afc5ddc5a9591d1",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T16:45:21+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T1645Z-m6-hashed-curve-selection-retry",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "eligible_curves",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4.0
+    }
+  ],
+  "problem": "prime-m6-hashed-btn-curve-selection",
+  "raw": [
+    {
+      "bytes": 5751,
+      "path": "research/prime_m6_hashed_btn_20261222/curve-candidates-2027.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/1a/1a7d14e661793e2f2bdb6f57387f9f99d7aa0da13a55a71c185347d605c9a500",
+      "sha256": "1a7d14e661793e2f2bdb6f57387f9f99d7aa0da13a55a71c185347d605c9a500",
+      "uploaded": false
+    },
+    {
+      "bytes": 5965,
+      "path": "research/prime_m6_hashed_btn_20261222/curve-candidates-8087.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/e9/e9b42036bf3be793a86424957535f2c8cd9624a56e5fab2cb68164987bfea433",
+      "sha256": "e9b42036bf3be793a86424957535f2c8cd9624a56e5fab2cb68164987bfea433",
+      "uploaded": false
+    },
+    {
+      "bytes": 6884,
+      "path": "research/prime_m6_hashed_btn_20261222/curve-candidates-32003.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c3/c3b748d016f4e680f2d6587b68638bf3f547393508df24db90c0c7112a561ffa",
+      "sha256": "c3b748d016f4e680f2d6587b68638bf3f547393508df24db90c0c7112a561ffa",
+      "uploaded": false
+    },
+    {
+      "bytes": 7674,
+      "path": "research/prime_m6_hashed_btn_20261222/curve-candidates-131111.tsv",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/11/11e545518d66fd62c820883ab8e0586effbc901bf48642f2df014a759ecbf235",
+      "sha256": "11e545518d66fd62c820883ab8e0586effbc901bf48642f2df014a759ecbf235",
+      "uploaded": false
+    },
+    {
+      "bytes": 13088,
+      "path": "research/prime_m6_hashed_btn_20261222/curve-selection-factordb.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ba/ba42bef7f0dad37d1f58023329c6e7a2a2ff3a133865d2b602e9732e1c1ec1f2",
+      "sha256": "ba42bef7f0dad37d1f58023329c6e7a2a2ff3a133865d2b602e9732e1c1ec1f2",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_hashed_btn_20261222/curve-selection-report.pdf",
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "m6-hashed-curve-selection-retry",
+  "status": "measured",
+  "summary": "Four first-eligible prime-order ordinary curves selected from frozen candidate lists; 54 order lookups recorded.",
+  "validation": null
+}

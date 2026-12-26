@@ -1,0 +1,15 @@
+{
+  "schema": "m6-hashed-btn-holdout-output-freeze/v1",
+  "frozen_utc": "2026-12-22T17:05:47Z",
+  "development_decision_commit": "07bd84e4ea",
+  "candidate_logic_commit": "0c5f0290d7",
+  "holdout_p": 131111,
+  "files": {
+    "research/prime_m6_hashed_btn_20261222/holdout-candidate.tsv": "0caf9f11fafe2014c1d1dfb28adc4fa17290e2984b410d445f470d21fce7979a",
+    "research/prime_m6_hashed_btn_20261222/holdout-candidate.time": "94f4e88e2fd6794621a9d8b906a28aad35e0a4123f6b23ae494c81977444100f",
+    "research/prime_m6_hashed_btn_20261222/SEED_MANIFEST_v2.txt": "94502f31dde22f3c6458e3df115ea4b06c8108f1c871ef89c61245667ca5d68f",
+    "research/prime_m6_hashed_btn_20261222/PROTOCOL.md": "952995bc7e1e8ae47226f832e3a5ae345f616945c3a0abf43814bc08dd82383f",
+    "research/prime_m6_hashed_btn_20261222/DEV_DECISION.md": "5db5a6eefb584d3da00dd3575ba9324e1a1b07938e0fbce0fdff75393afb43e8"
+  },
+  "audit_started": false
+}
