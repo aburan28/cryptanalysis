@@ -90,3 +90,8 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   stopped `Unknown` at 5,000,000 conflicts (389.772 s), with no model. See
   `research/sha2_sfs_local27_20261226/SHIFT26_REPORT.md`. The 26-step
   route remains open; register-difference assignment is the next bottleneck.
+- 2026-12-26: an invertible-prefix reduction removed four shared rounds
+  from the `{4,12,13}` CNF (17,724 variables; 75,484 clauses). Its frozen
+  solve again stopped `Unknown` at 5,000,000 conflicts (423.798 s), without
+  a model. See `research/sha2_sfs_local27_20261226/SUFFIX27_REPORT.md`.
+  This reduces encoding size while leaving the register path unsolved.
