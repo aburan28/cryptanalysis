@@ -7131,11 +7131,16 @@ pub fn calibrate_row_ops(modulus: u64, calib: &mut Calibration) {
 
 /// A 64-bit word XOR of one row into another, the unit of the Boolean
 /// Macaulay elimination.
-pub fn calibrate_word_xor() -> f64 {
+/// Measure this host's nanoseconds per word-XOR.  `reps` is the sample
+/// count: the pipelines whose run paths do not price a word-XOR unit
+/// (no conversion divides by `ns_per_word_xor`) pass a small count —
+/// increment 24 cut the run paths from 200 to 16 (~2.7% of a scaled
+/// binary run) while the symmetrised pipeline, which reports the ratio
+/// as a diagnostic, keeps 200.
+pub fn calibrate_word_xor(reps: u64) -> f64 {
     let words = 4096usize;
     let mut a: Vec<u64> = (0..words as u64).map(mix).collect();
     let b: Vec<u64> = (0..words as u64).map(|i| mix(i + 77)).collect();
-    let reps = 50u64; // increment 23: 200 -> 50 under the S-stability gate (see calibrate_group; inc 7 set 200)
     let start = Instant::now();
     for k in 0..reps {
         let shift = (k % 7) as usize;
@@ -7505,7 +7510,7 @@ pub fn run_prime_instance(inst: &PrimeInstance, cfg: &BoundaryConfig) -> RegimeI
             Some(start.elapsed().as_nanos() as f64 / (8 * values.len()) as f64);
         std::hint::black_box(acc);
     }
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    calib.ns_per_word_xor = Some(calibrate_word_xor(16));
 
     let bits = 64 - r.leading_zeros();
     let fb_size = 1usize << bits.div_ceil(3);
@@ -7906,7 +7911,7 @@ fn calibrate_binary(inst: &BinaryInstance, calib: &mut Calibration) {
     }
     calib.ns_per_frobenius = Some(start.elapsed().as_nanos() as f64 / samples as f64);
     std::hint::black_box(acc);
-    calib.ns_per_word_xor = Some(calibrate_word_xor());
+    calib.ns_per_word_xor = Some(calibrate_word_xor(16));
 }
 
 /// Nanoseconds per pair of the `S₄` pairs-and-solve loop, measured on
