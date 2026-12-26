@@ -82,7 +82,7 @@ jobs:
 
   metal:
     name: Metal compile and reference tests
-    runs-on: macos-15
+    runs-on: ${{ fromJSON(vars.MACOS_RUNS_ON || '["self-hosted","macOS","isogeny-mac"]') }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -92,9 +92,27 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.ARTIFACTS_AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: ${{ vars.ARTIFACTS_AWS_REGION || 'us-west-2' }}
         run: python3 tools/artifacts/artifacts.py pull --jobs 16 ecc2k130 research
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+      # Not actions/setup-python: its macOS installer writes under
+      # /Users/runner and runs `sudo installer` into /Library/Frameworks,
+      # which only works on GitHub's hosted image. Homebrew's python@3.13
+      # installs as the runner's own user.
+      - name: Use Homebrew Python 3.13
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          brew=$(command -v brew || { [ -x /opt/homebrew/bin/brew ] && echo /opt/homebrew/bin/brew; } || echo /usr/local/bin/brew)
+          "$brew" list --versions python@3.13 >/dev/null || "$brew" install python@3.13
+          # A non-default python@3.x keg ships only python3.13, so link the
+          # unversioned names the later steps call into a job-local bin.
+          bin="$RUNNER_TEMP/python-bin"
+          mkdir -p "$bin"
+          for name in python3 python; do
+            ln -sf "$("$brew" --prefix python@3.13)/bin/python3.13" "$bin/$name"
+          done
+          "$bin/python3" --version
+          echo "$bin" >> "$GITHUB_PATH"
+          echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
       - name: Build existing and artifact Metal clients
         run: |
           make metal-test
@@ -107,8 +125,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_publish_tables.py' -v
           python3 -m unittest discover -s tests -p 'test_artifact_walk.py' -v
           python3 -m unittest discover -s research/step_table -p 'test_*.py' -v
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.9"
-      - name: Python 3.9 artifact replay compatibility
+      # Homebrew no longer ships python@3.9 (EOL); the replay runs on the
+      # runner's python3.13 instead of GitHub's hosted 3.9 toolcache.
+      - name: Artifact replay compatibility
         run: python3 -m unittest discover -s tests -p 'test_artifact_walk.py' -v
