@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [ ] Prove a unique long-sum representation bound for random thinned prime-field curve bases, with exact second-moment limits and no inversion-cost claim (Codex, started 2026-12-25, branch codex/unique-longsum-thinning-20261225, PR #3447)
 - [x] Test short scalar-progression factor bases with compact triple-sum intervals for a cold single-target six-summand decomposition routine: toy-only scoped negative with an `Omega(r^(5/6))` free-membership source wait, 32 cold candidate arm-target recoveries, matched BSGS/rho, independent first-hit replay, and a persistent negative ledger (Codex, started 2026-12-22, branch codex/prime-m6-progression-blocks-20261222, Conductor T-14154, PR #3345). [pcc:unverified]
 - [x] Test uniform (L(7O)) function sampling for ordinary prime-field six-summand relations (Codex, started and completed 2026-12-22, branch research/prime-m6-rr-function-sampling-20261222). Scoped negative: exact eligible-source yield is O(r^-5) at N=r^(1/6), p=Theta(r); even one-Fp-op trials need Omega(r^(31/6)) draws for N favorable rows. Four 4,096-draw toy runs and independent Sage divisor/nullity replay; no target log or ECDLP performance claim. [pcc:unverified]
 - [x] Test a moment/Padé denominator for ordinary prime-field six-summand triple support (Codex, started and completed 2026-12-22, branch research/prime-m6-pade-locator-20261222). Scoped negative for the materialized denominator and explicit right-triple scan: exact recurrence order D=4030 of 4060 triple x-values on the largest toy rung, with N-row scans Theta(r^(2/3)/p_rel) at N=r^(1/6); no target log or ECDLP performance claim. [pcc:unverified]
@@ -1084,6 +1085,7 @@
 
 - PR #3331: local `benchrec check` cannot regenerate global progress in this sparse checkout: 3,186 errors across 172 historical records, dominated by unavailable historical raw/report files (for example `prime_orbit_relation_filter_20261219`) and a stale global progress report. The new invalid and measured records were individually closed and schema-checked in an isolated root; keep the PR draft until the repository gate passes. [pcc:unverified]
 
+- PR #3447 has a local second-moment proof draft and passing focused checks, but GitHub did not start its parity job because an Actions budget prevents further use. Keep it draft pending required CI and independent review; no inversion-cost theorem is claimed. [pcc:unverified]
 - negmap √2 (PR #3099): RESOLVED 2026-12-20 — owner asked for the formal
   record; `bench.record/v1` 20261220T0047Z-negmap-sqrt2 is closed (measured,
   8 metrics, raw.jsonl 25KB committed in Git so no S3 upload needed,

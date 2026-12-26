@@ -1,0 +1,129 @@
+{
+  "algorithm_claimed": false,
+  "finite_prediction_passed": true,
+  "length": 4,
+  "negative_target": [
+    [
+      10,
+      6,
+      1
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "planted_coordinates": [
+    6,
+    10
+  ],
+  "planted_indices": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "points": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      14,
+      6
+    ]
+  ],
+  "pool_polynomial": [
+    0,
+    30,
+    15,
+    14,
+    29,
+    27,
+    27,
+    13,
+    30,
+    1
+  ],
+  "prime": 31,
+  "protocol": "unique_thinning_elimination_protocol.md",
+  "signed": {
+    "basis": [
+      "b - 6",
+      "c - 10"
+    ],
+    "basis_total_terms": 4,
+    "input_equations": 13,
+    "input_max_total_degree": 12,
+    "input_total_terms": 619,
+    "max_raw_s_degree": 13,
+    "max_raw_s_terms": 59,
+    "s_pairs": 38
+  },
+  "signed_field_zeros": [
+    [
+      6,
+      10
+    ]
+  ],
+  "unique_signed_targets": 126,
+  "unsigned": {
+    "basis": [
+      "b + 13*c**3 + 7*c**2 - 4*c + 5",
+      "c**4 + 12*c**3 - c**2 - 3*c - 15"
+    ],
+    "basis_total_terms": 10,
+    "input_equations": 4,
+    "input_max_total_degree": 12,
+    "input_total_terms": 211,
+    "max_raw_s_degree": 369,
+    "max_raw_s_terms": 618,
+    "s_pairs": 792
+  },
+  "unsigned_field_zeros": [
+    [
+      1,
+      29
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      22,
+      8
+    ],
+    [
+      27,
+      3
+    ]
+  ]
+}

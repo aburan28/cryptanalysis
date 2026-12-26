@@ -1,0 +1,940 @@
+# A random thinned base has a unique long-sum witness with constant probability
+
+This note concerns the **supply** of representations, not their recovery.
+The target is a uniform class in the Jacobian of a smooth fixed-genus curve
+over a growing prime field. A second-moment calculation shows that a random
+thinning of a subexponential point base leaves exactly one length-`m`
+representation with constant probability. It does not implement the
+long-sum inversion oracle or improve the discrete-logarithm exponent.
+[pcc:unverified]
+
+## Statement
+
+Fix `g >= 2`. Let `C/F_p` be a smooth genus-`g` curve with a rational base
+point `P_0`, let `J=Jac(C)(F_p)`, `N=#J`, and `n=#C(F_p)`. Sample
+`P_1,...,P_B` independently and uniformly from `C(F_p)`. Keep each index
+independently with probability `q`. Draw `T` uniformly from `J`, independently
+of the points and the thinning, and set
+
+`X = #{A subset {1,...,B}: |A|=m, all indices in A kept, sum_(i in A)[P_i-P_0]=T}`.
+
+Suppose `B,m,q` vary with `p` so that `B,m=p^{o(1)}`,
+`qB/m^2 -> infinity`, and
+
+`lambda = binom(B,m) q^m/N -> lambda_0` with `0<lambda_0<1`.
+
+Then
+
+`Pr(X=1) >= lambda_0-lambda_0^2-o(1)`.
+
+In particular `lambda_0=1/2` gives `Pr(X=1) >= 1/4-o(1)`. The probability
+averages over the sampled base, thinning, and uniform target. Consequently,
+for all sufficiently large `p`, at least `1/7-o(1)` of fixed sampled
+thinned bases have target success at least `1/8`: a random variable in
+`[0,1]` with mean at least `1/4-o(1)` obeys this bound. This does not say
+that a particular base
+or target has a witness, or that a unique witness can be found efficiently.
+[pcc:unverified]
+
+## Pair collision bound
+
+Let `nu` be the distribution of `[P-P_0]` for uniform `P in C(F_p)`.
+The unramified curve-character estimate used in
+[the fixed-genus coverage argument](prime_field_subexponential.md) gives
+`|hat(nu)(chi)| <= delta=O_g(p^(-1/2))` for every nontrivial character of
+`J`. For two independent sums of `k` sampled points, character
+orthogonality therefore gives
+
+`c_k := Pr(S_k=S'_k) = (1/N) sum_chi |hat(nu)(chi)|^(2k)
+     <= 1/N + delta^(2k)`.
+
+For `k>=g+1`, the Weil bounds `N=p^g(1+O_g(p^(-1/2)))` and
+`delta=O_g(p^(-1/2))` imply `c_k <= (1+O_g(p^(-1)))/N`, uniformly in
+`k`. For `1<=k<=g`, a simpler bound is enough: fix all but the last of
+the `2k` sampled points. Equality of the sums specifies the Abel class of
+the last point. The map `P -> [P-P_0]` is injective for genus at least one,
+so at most one of the `n` rational points works. Thus `c_k<=1/n=O_g(1/p)`.
+This argument applies to both hyperelliptic and non-hyperelliptic curves.
+[pcc:unverified]
+
+## Factorial moments and overlaps
+
+The uniform target gives the exact first moment `E[X]=lambda`. Two distinct
+`m`-subsets with `m-k` common indices have `k` indices unique to each.
+Their common point sum cancels. Averaging over the uniform target and the
+independently sampled points makes the probability that both have target
+sum `T` equal to `c_k/N`. Their joint thinning probability is `q^(m+k)`.
+There are
+
+`binom(B,m) binom(m,k) binom(B-m,k)`
+
+ordered pairs of this kind. Hence the exact second factorial moment is
+
+`E[X(X-1)] = lambda * sum_(k=1)^m binom(m,k) binom(B-m,k) q^k c_k`.
+
+The terms `k<=g` are at most
+
+`(lambda/n) sum_(k=1)^g binom(m,k) binom(B-m,k) q^k
+ = p^(-1+o(1))`,
+
+because `g` is fixed and `m,qB=p^{o(1)}`. For the other terms, insert
+`c_k<=(1+o(1))/N`. Let `H` be the overlap size of two independent uniform
+`m`-subsets of `{1,...,B}`. The large-`k` contribution is at most
+
+`(1+o(1)) lambda^2 E[q^(-H)]`.
+
+The factorial moments of this hypergeometric overlap are
+`E[(H)_j]=(m)_j^2/(B)_j`. Expanding `q^(-H)` in falling factorials gives
+
+`E[q^(-H)]
+ = sum_(j=0)^m ((q^(-1)-1)^j/j!) (m)_j^2/(B)_j
+ <= exp((q^(-1)-1)m^2/(B-m+1)) = 1+o(1)`.
+
+Thus `E[X(X-1)] <= lambda^2+o(1)`. Since the integer-valued `X` obeys
+`1_{X=1} >= X-X(X-1)`, the stated lower bound follows. The proof needs
+only the first two factorial moments; it does not assert a Poisson law.
+[pcc:unverified]
+
+## One explicit subexponential parameter regime
+
+Put `L=log p`, `b=c sqrt(L log L)` for fixed `c>0`, and
+`B=ceil(exp(b))`. Choose an integer `D>g/c^2+2`, set
+`m=ceil(gL/b)+D`, and define
+
+`q = (p^g/(2 binom(B,m)))^(1/m)`.
+
+Then `q` is in `(0,1)` for large `p`, and
+`lambda=p^g/(2N)=1/2+o(1)`. Stirling's formula gives
+
+`log q = -(D_eff*c^2/g-1/2+o(1)) log L`,
+
+where `D_eff=m-gL/b` lies in `[D,D+1)`. Thus `q` is an inverse power of
+`log p`, while `qB=exp(b-O(log L))` exceeds `m^2` by a growing factor.
+Sampling and storing the base, as well as drawing the thinning, cost
+`p^{o(1)}` field operations. One can use `p^g` rather than knowing `N` to
+set `q`, since `N/p^g=1+o(1)`. This is an existence/supply calculation,
+not an inversion-cost bound or a benchmark. [pcc:unverified]
+
+The independently sampled base can be conditioned to have distinct points:
+the probability of a duplicate is `O(B^2/p)=o(1)`. On a hyperelliptic curve,
+the same estimate excludes two sampled points with the same abscissa, so the
+distinct-root factor encoding loses only `o(1)` probability. The analogous
+statement holds for any fixed-degree map to `P^1`. [pcc:unverified]
+
+### Local algebra of a regular hyperelliptic witness
+
+There is a further geometric consequence when `C` is hyperelliptic in odd
+characteristic. Form `G_split` from distinct unramified abscissae whose two
+curve points are rational, and work on a normalized projective-section chart
+where the section's degree-`m` zero divisor has distinct abscissae. Write
+`U(s)` for its monic abscissa polynomial. A solution of `U(s)|G_split` is
+a simple point of this target-conditioned section scheme.
+
+Indeed, `G_split` is squarefree, so its monic degree-`m` factor scheme is
+finite etale. To see its tangent space directly, write `G_split=UV` and
+deform the factorization as
+`G_split=(U+epsilon U_1)(V+epsilon V_1)` modulo `epsilon^2`.
+Reduction modulo `U` gives `V U_1=0 mod U`; since `U` and `V` are coprime
+and `deg U_1<m`, this forces `U_1=0`. Thus any first-order deformation of
+the section satisfying `U(s)|G_split` holds all its abscissae fixed.
+The hyperelliptic projection is unramified at these zeros, so the zero
+points themselves are fixed. If a section deformation `s+epsilon t` has
+the same zero divisor, `t/s` has no poles and is constant; the projective
+chart removes that scalar direction. The solution therefore has zero
+Zariski tangent space and is reduced. [pcc:unverified]
+
+Every geometric zero above these split abscissae is rational. Hence every
+regular geometric solution in this chart is a rational **signing** of its
+selected roots. The abscissa predicate `U|G_split` by itself also admits
+the opposite sign at a sampled abscissa. Impose the exact signed-fiber
+condition that the section vanish at the sampled point above each selected
+root, for example by reducing its evaluation at the interpolated sampled
+ordinate polynomial modulo `U`. Then a unique base representation makes
+this **signed, regular chart** a one-point reduced scheme. This does not
+bound the work to construct its equations or recover the point: the factor
+polynomial still has degree `B=p^{o(1)}`, and
+ordinary elimination may pass through much larger intermediate algebras.
+The statement does not include ramified roots, repeated abscissae, or
+other chart boundaries. [pcc:unverified]
+
+Thinning does not make direct subset testing cheap. If `K` is the number
+of kept indices, then `K` is binomial with mean `qB`. The condition
+`m^2/(qB)->0` makes `m` times its relative fluctuation tend to zero in
+probability. Stirling's formula and `m^2/(qB)->0` consequently give
+
+`binom(K,m) = (1+o_p(1)) (qB)^m/m!
+            = (1+o_p(1)) q^m binom(B,m)
+            = (lambda_0+o_p(1)) N`.
+
+At `lambda_0=1/2`, a typical thinned base still presents
+`(1/2+o_p(1))#J=p^{g+o(1)}` possible `m`-subsets. Uniqueness reduces
+the number of *valid* answers; it does not lower the cost of an exhaustive
+candidate scan. This is a bound on that scan, not on structured solvers.
+[pcc:unverified]
+
+### A unique decision oracle would suffice
+
+The extraction problem can be reduced to a zero-versus-one decision
+problem without changing the exponent. Suppose a decision procedure
+correctly determines whether the fixed target has an `m`-subset
+representation for **every subset of a supplied base having at most one
+representation**, in `p^{o(1)}` work per call. Start with a base known to
+have exactly one representation. For each base index `i`, query the
+procedure on the current base with `i` removed. If the answer is yes,
+discard `i`; otherwise retain it. Every queried base still has zero or
+one representation, and after at most `B=p^{o(1)}` calls the retained
+indices are exactly the witness. Direct group addition checks the answer.
+[pcc:unverified]
+
+This is a promise-preserving search-to-decision reduction. It does not
+turn a decision method that succeeds only on random full bases into a
+search algorithm: the deletion queries are correlated and may be outside
+that method's success distribution. No `p^{o(1)}` decision procedure is
+known for the target-conditioned rank-drop or factor equations.
+[pcc:unverified]
+
+There is also a nonadaptive reduction using only `O(m log B)` decisions.
+For `m>=2`, retain each index of the unique-witness base independently
+with probability `theta=1-1/m`, and query whether the resulting subbase
+has a witness. Repeat this independently
+`R=ceil(8m log B)` times. Mark an index as absent from the witness if
+some **yes** query omitted it. A witness index can never be marked. For
+each non-witness index, a query is yes and omits that index with
+probability `theta^m(1-theta)>=1/(4m)`. Its probability of remaining
+unmarked after `R` queries is at most `B^(-2)`, so all non-witness indices
+are marked with probability at least `1-1/B`. Direct group addition
+verifies the remaining `m` indices. In the explicit parameter regime
+above, `m log B=O(log p)`. [pcc:unverified]
+
+The random tests also give a precise average-case version. Let `a` be
+the probability that the first `q`-thinned base has exactly one witness,
+so `a>=1/4-o(1)` here. Before conditioning on this event, each further
+thinned query has exactly the random-base distribution with retention
+probability `q theta`. Suppose a zero-versus-positive decision procedure
+has unconditional probability at most `epsilon` of an incorrect answer
+**on inputs with at most one witness** drawn from that distribution.
+Conditioned on the first base having a unique witness, every query keeps
+the promise. A union bound then makes the chance of any incorrect answer
+at most `R epsilon/a`; the witness recovery probability is at least
+`1-1/B-R epsilon/a`. Thus average-case error `epsilon=o(1/(m log B))`
+would suffice. A constant-error average-case oracle, or one analyzed only
+at retention density `q`, does not meet this statement. This reduction
+still assumes the missing decision algorithm. [pcc:unverified]
+
+### A group-only oracle cannot supply the missing decision step
+
+Here is a restricted-model screen for the explicit parameters above.
+Assume `J` has prime order `N` and give an algorithm only opaque generic
+group encodings of the sampled point classes, the target, and the thinning
+mask, together with group operations and equality. It may know `N`, `m`,
+and the mask, but cannot inspect point or Jacobian coordinates. In a
+planted experiment, choose an `m`-subset `A` uniformly, force its indices
+to be kept, thin the others with probability `q`, and set the target to
+the sum indexed by `A`. Write `K` for the resulting number of kept
+indices. Conditional on the mask, `A` is uniform among its `binom(K,m)`
+subsets. In the explicit regime, binomial concentration and
+`m^2/(qB)->0` give `binom(K,m)=(1/2+o(1))N` except with probability
+smaller than any inverse power of `p`. [pcc:unverified]
+
+Every group element computed in this model is a linear form in the base
+point classes and the target over `F_N`. After substituting the planted
+target, an equality between two distinct formal forms is either an
+identity for one possible `A`, with probability at most
+`1/binom(K,m)`, or a nonzero linear relation among the independently
+sampled curve points. In the latter case, fix all but a point with a
+nonzero coefficient. Multiplication by that coefficient is invertible
+on prime-order `J`; injectivity of the Abel map then makes the equality
+probability at most `1/n`. Standard lazy generic encodings keep the
+transcript independent of `A` until such an equality occurs. An
+algorithm using `Q` group operations therefore guesses `A` with
+probability at most
+
+`1/binom(K,m) + O((B+Q)^2(1/n+1/binom(K,m)))`
+
+on typical masks. The planted law has density `X/lambda` relative to
+the uniform-target law, so the bound above on `Pr(X=1)` implies planted
+unique-witness probability at least `1/2-o(1)`. Conditioning on this
+event changes the success bound by only a constant factor. For
+`Q=p^{o(1)}`, the success probability on random planted **unique**
+instances is thus at most `p^(-1+o(1))`. This applies only to the stated
+prime-order, group-only model; it gives no lower bound for algorithms
+using curve coordinates, section equations, or special Jacobian
+arithmetic. Combined with the pooling reduction, it also excludes a
+group-only decision procedure with `p^{o(1)}` work and promised-input
+error `o(1/(m log B))` at the matched `q theta` density. [pcc:unverified]
+
+### Weighted counting and a Fourier-sampling limit
+
+For a fixed kept base, let `f(Z)` count its `m`-subsets summing to `Z`.
+The multivariate count
+
+`F_T(w_1,...,w_K) = sum_(A: |A|=m, sum A=T) prod_(i in A) w_i`
+
+would extract a unique witness directly: if `f(T)=1`, then
+`partial F_T/partial w_i` at the all-one vector is `1` exactly for its
+indices. A straight-line circuit of size `s` for this full weighted
+polynomial would give all these derivatives with `O(s)` reverse-mode
+arithmetic. The existence of a `p^{o(1)}` circuit is the missing step;
+the identity alone is not a counting algorithm. [pcc:unverified]
+
+A direct character estimator does not provide such a circuit. For a
+character `chi` of `J`, the Fourier coefficient of `f` is the degree-`m`
+coefficient of `prod_i(1+u chi(P_i-P_0))`. If `chi` is uniform in the
+character group, `Y=conj(chi(T)) hat(f)(chi)` has mean `f(T)`, but
+orthogonality gives the exact variance
+
+`E|Y-f(T)|^2 = sum_Z f(Z)^2 - f(T)^2`.
+
+At the thinning scale above, `sum_Z f(Z)=binom(K,m)=(1/2+o(1))N`
+on typical bases. On a unique target, `f(T)=1`, and `f(Z)^2>=f(Z)`;
+the variance is therefore at least `(1/2+o(1))N-1`. Even if the
+trivial-character contribution is computed separately, sampling a
+uniform nontrivial character leaves variance of order `N`: Parseval
+gives `N sum_Z f(Z)^2-(sum_Z f(Z))^2 >= (1/4+o(1))N^2` for its total
+nontrivial squared Fourier mass. Thus ordinary independent-character
+averaging needs order `N` samples for bounded variance. Evaluating a
+nontrivial character on a prime-order `J` is itself a discrete-logarithm
+task when its root-of-unity value is represented explicitly. These are
+limits of this estimator, not circuit or coordinate-aware lower bounds.
+[pcc:unverified]
+
+### A single-sign rational-interpolation target in genus two
+
+On an odd-degree genus-two model `y^2=f(x)`, let the negative target have
+degree-two Mumford pair `(u,v)`, and write `f=v^2+uw`. Assume the sampled
+abscissae are distinct and disjoint from the roots of `u`. At each sampled
+point `(x_i,y_i)` define `t_i=(y_i-v(x_i))/u(x_i)`. These marked data lie
+on the target-dependent quadratic curve
+
+`u(x)*t^2+2*v(x)*t-w(x)=0`.
+
+A degree-`m` representation is equivalent on this regular chart to a
+nonzero pair of polynomials `(H,C)` satisfying the homogeneous
+interpolation equations `C(x_i)=t_i H(x_i)` at `m` marked indices.
+For `m=2d`, take `deg H<=d-2` and `C` monic of degree `d-1`;
+for `m=2d+1`, take `H` monic of degree `d-1` and `deg C<=d-1`.
+Both charts have `m-2` free coefficients. The section
+`F=H(y-v)-uC` has pole order `m+2` at infinity and vanishes on the
+target divisor of degree two. Its other zero divisor has degree `m`.
+The monic abscissa polynomial of that divisor is, respectively,
+
+`U=u*C^2+2*v*H*C-w*H^2` for even `m`, and
+`U=w*H^2-2*v*H*C-u*C^2` for odd `m`.
+
+Thus `m` distinct marked matches give exactly the requested divisor
+class, subject to the stated chart conditions. Conversely, a
+representation with disjoint target support gives such a section by
+Riemann--Roch and its highest-pole coefficient permits the displayed
+normalization. The homogeneous equations still make sense where
+`H(x_i)=0`; treating `C/H` as an ordinary fraction there would lose
+solutions. [pcc:unverified]
+
+At the thinning parameters, `K=p^{o(1)}` but
+`binom(K,m)=p^{g+o(1)}` and `m=o(log p)`. An algorithm that finds a
+unique maximal-agreement `(H,C)` in `K^{O(1)}2^{O(m)}` work would
+therefore be a `p^{o(1)}` inverter for these regular genus-two
+instances. No such algorithm is supplied. The corresponding
+evaluation-code dimension is `m-1`, while only `m` of `K` positions
+must agree; ordinary agreement-based decoding has no useful high
+agreement premise when `K` is much larger than `m`. The quadratic
+relation among the marked `(x_i,t_i)` is the geometric structure a
+faster decoder would need to exploit. [pcc:unverified]
+
+There is also an exact limit for the ordinary all-point bivariate
+interpolation step, on regular targets with `gcd(u,v)=1`. Let
+`Q(X,Y)=sum_(j=0)^L q_j(X)Y^j` vanish at every marked `(x_i,t_i)`.
+Write `h=d-2`, `c=d-1` for even `m=2d`, and `h=c=d-1` for odd
+`m=2d+1`. The standard termwise root-forcing certificate is
+`max_(q_j != 0) (deg q_j+j*c+(L-j)*h)<m`: it guarantees
+`deg_X(H^L Q(X,C/H))<m` for every allowed `(H,C)`. For `m>=9`,
+the leading `Y` term forces `L<=2`, and every nonzero `q_j` has
+degree at most `m-1`. Put
+`Q_0(X,Y)=u(X)Y^2+2v(X)Y-w(X)`. The resultant
+`Res_Y(Q,Q_0)` has `X`-degree at most `2m+4`, since
+`deg_X Q_0<=3`. Every sampled abscissa is a root. If
+`K>2m+4`, the resultant is zero. The curve equation `Q_0` is
+irreducible over `F_p(X)` because its discriminant is `4f`, so `Q`
+is a multiple of `Q_0` over that rational-function field. The stated
+coprimality makes `Q_0` primitive over `F_p[X]`, so Gauss's lemma
+makes this a polynomial multiple. Since `L<=2`, it has the form
+`R(X)Q_0`. But `H^2 Q_0(X,C/H)` is, up to sign, the norm-root
+polynomial of degree exactly `m`; multiplying by nonzero `R` cannot
+satisfy the strict termwise bound. Thus this **all-point,
+below-`m` interpolation template** produces no nonzero decoder
+polynomial in the regular chart at long-sum scale. The argument does
+not exclude partial-point or other structured decoders. [pcc:unverified]
+
+The same obstruction covers the standard all-point multiplicity variant.
+Assume in addition that each marked point is unramified (`y_i!=0`).
+Require ambient vanishing order at least `s>=1` at every marked
+`(x_i,t_i)` and the termwise certificate
+`W(Q)=max_(q_j != 0)(deg q_j+j*c+(L-j)*h)<s*m`.
+Since `L*c<=W(Q)` and `m/c<=3` for `m>=9`, we have `L<3s`;
+also `deg q_j<=s*m-1`. Consequently
+`deg_X Res_Y(Q,Q_0)<s*(2m+9)` unless the resultant is zero.
+At an unramified marked point, ambient order `s` gives at least order
+`s` in `X-x_i` after restriction to the local branch of `Q_0`.
+Thus `K>=2m+9` forces the resultant to vanish identically and
+`Q=Q_0 R` for a polynomial `R`. The weighted degree is additive:
+`W(Q_0 R)=m+W(R)` in both parity charts. Since `Q_0` is a local
+parameter at each smooth marked point, `R` retains ambient vanishing
+order at least `s-1`, while `W(R)<(s-1)*m`. Iterating ends at an
+impossible nonzero polynomial of negative weighted degree. Hence no
+nonzero `Q` meets these all-point multiplicity and termwise degree
+conditions. This still leaves subset-selective interpolation and
+nonstandard certificates open. [pcc:unverified]
+
+The multiplicity argument extends to every fixed genus `g>=2` on an
+odd-degree hyperelliptic model `y^2=f(x)`, `deg f=2g+1`. Use a regular
+degree-`g` target Mumford pair `(u,v)` with `gcd(u,v)=1`, put
+`w=(f-v^2)/u`, and use the same `Q_0=uY^2+2vY-w`. The section
+`H(y-v)-uC` has pole order `m+g`. When `m+g` is even, its normalized
+chart has `c=deg C=(m-g)/2` and `h=deg H<=c-1`; when `m+g` is odd,
+it has `h=deg H=(m-g-1)/2` and `c=deg C<=h`. In either case it has
+`m-g` free coefficients and its monic norm-root polynomial has degree
+`m`. For `m>=3(g+1)`, `m/c<=3`, while `deg_X Q_0<=g+1` and the
+termwise weight of `Q_0` is exactly `m`. Thus a multiplicity-`s`
+all-point interpolant with weight below `s*m` has `L<3s` and
+
+`deg_X Res_Y(Q,Q_0)<s*(2m+3(g+1))`.
+
+At distinct unramified marked abscissae, `K>=2m+3(g+1)` again forces
+`Q_0|Q`; stripping the factor reduces both multiplicity and weight
+by one unit of `s` and `m`, respectively, until a contradiction.
+This rules out the same **standard all-point, strict termwise-degree
+certificate** in every fixed odd-degree hyperelliptic genus at
+long-sum scale. It is not an inversion lower bound and says nothing
+about non-hyperelliptic models or subset-selective algorithms.
+[pcc:unverified]
+
+An intrinsic, weaker screen does apply to non-hyperelliptic curves as
+well. For any smooth fixed-genus curve with rational `P_0`, effective
+target divisor `D` of degree `g`, and `m>=2g+1`, put
+`L=O_C((m+g)P_0-D)`, of degree `m`. Its complete linear system embeds
+`C` into the projective space of evaluation rows; each candidate
+section defines a hyperplane whose curve intersection is its degree-`m`
+zero divisor. A homogeneous polynomial `Q` of degree `e` on that
+projective space pulls back to a section of `L^e`, of degree `e*m`.
+If it has ambient vanishing order at least `s` at each of `K`
+distinct marked evaluation points and `s*K>e*m`, its pullback must
+vanish identically. Such an all-point low-degree equation therefore
+contains the whole evaluation curve and does not distinguish the
+sampled subset. This does not rule out equations involving candidate
+parameters, selective interpolation, or higher-degree circuits;
+the stronger resultant contradiction above uses the hyperelliptic
+chart. [pcc:unverified]
+
+A different shortcut, solving many small random subbases, also loses the
+witness. In the explicit regime above, a typical thinned base has
+`K=qB=exp(b-O(log L))` points, while `m*b=gL+o(L)`. Conditional on a
+fixed unique witness, a uniformly chosen subbase of size
+`r<=K^(1-delta)` for fixed `delta>0` contains it with probability
+`(r)_m/(K)_m<= (r/K)^m <= p^(-g*delta+o(1))`.
+Even `p^o(1)` independent restrictions therefore have vanishing
+success. This screens random size reduction by a fixed exponent;
+the near-full pooling decision reduction above uses a different
+retention regime. [pcc:unverified]
+
+### Ten coordinate-aware oracle leads
+
+Each lead below targets a random masked, unique genus-two instance in
+`K^(O(1))*2^(O(m))=p^o(1)` total work, including its setup. A
+successful existence test must meet the near-full-pool error requirement
+above, or a witness extractor must directly return and verify `(H,C)`.
+These are proposed proof obligations, not established algorithms.
+
+1. **Sparse locator in the curve quotient.** Introduce an unknown
+   polynomial `E` whose roots are the nonwitness abscissae, and work
+   modulo `Q_0` so the quadratic curve equation is removed before
+   interpolating. Check whether the norm constraint reduces the large
+   locator kernel to a searchable family without enumerating supports.
+2. **Norm-factor subresultants.** Write the full sampled product as
+   `A=E*U`, with `deg U=m`, and use the chart's explicit norm polynomial
+   to eliminate `(H,C)` by subresultants. The gate is a compressed
+   algorithm for the degree-`m` factor `U`, rather than listing the
+   `binom(K,m)` factors of `A`.
+3. **Conjugate-branch syndrome.** Couple the marked `t_i` with its
+   hyperelliptic conjugate on `Q_0` in a single parity-check system.
+   A useful syndrome must isolate sampled signs and indices together;
+   the existing Cornacchia reconstruction only becomes easy after
+   those signs are supplied.
+4. **Target-conditioned rank circuit.** Encode the homogeneous
+   equations `C(x_i)=t_i H(x_i)` as a determinant or exterior-algebra
+   circuit, then evaluate whether any `m`-row subsystem has a kernel
+   with the required normalization. The circuit and extraction must
+   avoid a `binom(K,m)`-size expansion.
+5. **Curve-adapted displacement operator.** Search for a low-rank
+   update law for the target-conditioned evaluation matrix, using both
+   branches of `Q_0`. Previously tested generic shift operators did
+   not compress the signed residual tables; a new operator needs an
+   explicit rank bound growing only polynomially in `m`.
+6. **Coefficient-first norm recursion.** Solve the highest norm
+   coefficients before introducing sampled indices, then update a
+   small state as roots are admitted. The finite `m=6` elimination
+   timeouts leave this open, but the state count must be
+   `K^(O(1))*2^(O(m))`, not the number of candidate subsets.
+7. **Sparse algebraic counting circuit.** Build a circuit for the
+   weighted representation count on the quotient curve, then use
+   derivatives to reveal a unique support. Uniform-character Monte
+   Carlo has variance of order `#J`; this lead needs a different,
+   explicitly bounded circuit construction.
+8. **Shared elimination across masked targets.** Precompute a module
+   for the fixed sampled base and specialize it to many masked
+   targets. Charge the module construction and every specialization;
+   exhibit a bound that survives the random-target distribution, not
+   only a chosen easy target.
+9. **Near-full-pool algebraic decisions.** Exploit the pooling reduction
+   by deciding existence on subbases that retain each witness with
+   constant probability. The exact task is error
+   `o(1/(m log B))` on the promised random pool distribution; small
+   random subbases fail by the calculation above.
+10. **Theta-translate aggregation.** Express one-step partial sums as
+    theta-divisor membership across many target translates and seek a
+    batched evaluation circuit. Individual random theta hits cost
+    about `p`, so the proof must compress the whole batch without
+    materializing that many tests.
+
+The first two are the closest algebraic successors to the interpolation
+limit. None currently has a proved end-to-end work bound. Even a
+genus-two oracle would not by itself settle every fixed genus or the
+elliptic-quotient obstruction for a universal hyperelliptic claim.
+[pcc:unverified]
+
+There is a direct screen for a naive version of lead 8. For a fixed
+finite paired base, every exact length-`m` decomposition chooses `m`
+abscissae and one of two signs at each, so its target lies in a set
+of at most `2^m*binom(K,m)` Jacobian classes. This set is finite even
+over the algebraic closure. A nonconstant algebraic path of targets
+therefore has no positive-dimensional family of solutions satisfying
+the same exact norm-factor condition `U|A`; its generic target has no
+solution. Homotopy that tracks an exact section while varying only
+the target cannot connect two solutions through generic intermediate
+targets on this fixed base. Shared preprocessing or a deformation
+that temporarily relaxes the factor condition remains open.
+[pcc:unverified]
+
+The first lead has an immediate linearization screen. Setting
+`A=E*C` and `B_1=E*H` makes the all-point conditions
+`A(x_i)=t_i*B_1(x_i)` linear. In either parity chart, the two
+degree-bounded polynomials together have `2K-m-1` coefficients,
+before normalization, but there are only `K` evaluation equations.
+Their kernel therefore has dimension at least `K-m-1`. A
+Berlekamp--Welch-style linear solve alone cannot isolate the witness;
+the shared factor `E`, norm equation, or a further curve-specific
+constraint must cut down that kernel. This is a dimension screen for
+the linearization, not a lower bound for the nonlinear lead.
+[pcc:unverified]
+
+### Paired fibers turn signed inversion into norm-factor inversion
+
+For any fixed odd-degree hyperelliptic genus `g>=2`, sample distinct
+unramified split abscissae `x_i`, away from the target divisor, and
+put **both** curve points above each abscissa into the indexed base.
+Let `A(X)=prod_i (X-x_i)`. Given the target pair `(u,v)`, an unsigned
+norm-factor oracle may return a normalized chart pair `(H,C)` with
+the degree bounds above. Its monic norm-root polynomial is
+`U_(H,C)=u*C^2+2v*H*C-w*H^2` when `m+g` is even, or
+`U_(H,C)=w*H^2-2v*H*C-u*C^2` when `m+g` is odd. Require this
+polynomial to be squarefree of degree `m` and to divide `A`.
+At every root `x_i` of `U_(H,C)`, `H(x_i)` cannot vanish: otherwise
+the norm equation forces `C(x_i)=0`, making `x_i` a double root of
+`U_(H,C)`. Hence
+
+`y_i = v(x_i)+u(x_i)*C(x_i)/H(x_i)`
+
+is a defined ordinate, satisfies `y_i^2=f(x_i)`, and chooses exactly
+one of the two stored points. The section `H(y-v)-uC` then gives the
+target decomposition; verify it by Jacobian addition before accepting.
+Testing a supplied candidate by polynomial divisibility and group
+addition costs polynomial work in `K,m,log p`. Finding one remains the
+oracle problem. [pcc:unverified]
+
+The **fiber-completion reduction** has a non-hyperelliptic analogue.
+Let any smooth genus-`g` curve have a rational `P_0` and a separable
+degree-`d=O_g(1)` function `x` with its unique pole at `P_0`.
+Assume `K` available finite fibers of `x` split completely into `d`
+distinct rational points; include every point of each fiber in the
+indexed base. For a regular target divisor `D` of degree `g` disjoint
+from `P_0` and the sampled fibers, a
+normalized section `s` with divisor `D+E-(m+g)P_0` has field norm
+`Norm_(F_p(C)/F_p(x))(s)` of pole order `m+g` at infinity. Divide its
+monic zero polynomial by the known degree-`g` factor contributed by
+`D`, leaving a monic degree-`m` polynomial `U_s`. If `U_s` is squarefree
+and divides `A(X)=prod_i(X-x_i)`, each of its roots identifies exactly
+one zero of `s` among the `d` stored points in that fiber. Evaluating
+`s` there recovers the signed divisor and permits Jacobian replay.
+Conversely, a regular representation on distinct completed fibers
+gives such a section and factor. For fixed `d`, a multiplication-matrix
+norm and monic remainder form a circuit of size polynomial in
+`K,m,log p`. This is an exact **conditional inversion formulation**
+for non-hyperelliptic curves as well. It does not supply a fast factor
+solver. If an oriented
+base choosing one independent uniform point per completed fiber has
+constant unique-representation supply, the exact coupling identity
+becomes `E_orientation[X | fibers,T]=d^(-m)*Y`. Hence `d^m=p^o(1)`
+is also the conditional unsigned output scale for fixed `d`, but the
+mixing premise must be proved for that fiber source. [pcc:unverified]
+
+The split-fiber premise is a genuine restriction for a **chosen** map.
+Take the smooth model of `y^3=x^4+x+1` over a prime field with
+`p>3`, `p=2 mod 3`, excluding the finitely many primes at which the
+quartic on the right has a repeated root. Its projective plane quartic
+is a non-hyperelliptic genus-three curve, and `x` is a degree-three
+function with one pole at infinity. Since cubing is a bijection on
+`F_p`, every finite rational `x`-fiber has exactly one rational point
+(or one ramified point where the right side vanishes), never three
+distinct rational points. Thus this natural map has **no** completely
+split finite rational fiber on these primes. Another bounded-degree
+map could still work; the example rules out silently assuming that
+any fixed projection supplies completed fibers. [pcc:unverified]
+
+Randomizing the projection **does** supply completed fibers for every
+fixed genus, assuming effective arithmetic in the Riemann--Roch space.
+Choose any fixed `d>2g`, starting with `d=2g+1`, and a uniform function from
+`V=L(d*P_0)`, of dimension `r=d+1-g`. Let `M=#C(F_p)` and
+`N=#J(F_p)`. The curve-character bound
+`|sum_(P in C(F_p)) chi([P-P_0])|<=O_g(sqrt(p))` for nontrivial
+`chi` gives, by Fourier inversion, the number of ordered `d`-tuples
+whose divisor class equals `d*P_0`:
+
+`T_d=M^d/N+O_g(p^(d/2))=(1+o(1))*p^(d-g)`.
+
+Tuples with any repeated point contribute only
+`O_g(M^(d-1)/N+p^(d/2))=o(p^(d-g))`: for one equality pair,
+bound its doubled-point character sum trivially by `M` and the
+remaining `d-2` sums by the curve-character estimate. Hence there
+are `(1+o(1))*p^(d-g)/d!` distinct rational effective divisors
+`E` linearly equivalent to `d*P_0` and disjoint from `P_0`.
+Indeed, tuples containing `P_0` contribute at most
+`O_g(M^(d-1)/N+p^((d-1)/2))=o(p^(d-g))` by the same Fourier bound
+on the other `d-1` points. Each retained `E` determines one projective
+line of nonzero functions in `V` with divisor `E-d*P_0`, containing
+`p-1` functions. Since `#V=p^r`, a uniform `h in V` has a completely
+split, unramified zero fiber with probability `1/d!+o(1)`.
+[pcc:unverified]
+
+For uniform `x in V` and each `a in F_p`, `x-a` is again uniform in
+`V`. Thus the expected number `S(x)` of completely split finite
+fibers is `(1/d!+o(1))*p`. Since `0<=S(x)<=p`, a fixed positive
+fraction of functions have `S(x)>=p/(2d!)`; functions of pole order
+less than `d` have probability only `1/p`. On a good map, uniform
+independent values `a` hit a split fiber with probability at least
+`1/(2d!)`. Sampling `O_g(K)` values and factoring the fixed-degree
+fibers therefore supplies `K=p^o(1)` distinct completed fibers with
+high probability; resampling the map after a fixed trial budget has
+constant success probability and expected `p^o(1)` total work.
+This closes the **fiber-sourcing** part for fixed genus and growing
+prime fields, given effective fixed-genus curve arithmetic. It does
+not establish character mixing for the resulting oriented point
+distribution or solve the norm-factor oracle. [pcc:unverified]
+
+### Independently completed fibers on an arbitrary curve
+
+The single-map mixing premise can be avoided by drawing a fresh
+function for **each** slot. For `p>d`, set `d=2g+2` and sample a uniform
+`h in L(d*P_0)`, rejecting unless its degree-`d` zero divisor is
+`d` distinct rational points away from `P_0`. The argument above
+gives acceptance probability `1/d!+o(1)`. Keep all `d` zero points
+as one completed slot, and independently choose one of them uniformly
+as its orientation. Repeat independently for
+`K=ceil(qB)=p^o(1)` slots at the explicit occupancy scale above;
+then `binom(K,m)/N=1/2+o(1)` and `K/m^2` grows.
+The pair-overlap second-moment calculation above applies unchanged
+to this deterministic `K`-point orientation base.
+[pcc:unverified]
+
+For a fixed rational `P!=P_0`, accepted divisors containing `P`
+correspond to distinct `(d-1)`-point divisors in the class
+`d*P_0-P`. Fourier inversion now uses `d-1=2g+1>2g` points, so their
+count is `(1+O_g(p^(-1/2)))*M^(d-1)/(N*(d-1)!)`, uniformly in
+`P`; repeated points or a further `P_0` contribute lower-order
+terms. Each divisor contributes `p-1` functions. Since orientation
+is uniform among its `d` points, the oriented point distribution is
+within `O_g(p^(-1/2))` total variation of uniform on `C(F_p)`.
+The `K` independent orientations are therefore jointly within
+`O_g(K/sqrt(p))=o(1)` of independent uniform curve points. Also,
+each fixed point belongs to a sampled completed slot with probability
+`O_g(1/p)`, so two independent slots overlap with probability
+`O_g(1/p)`; all `K` slots are disjoint with probability `1-o(1)`.
+The signed unique-representation supply theorem above consequently
+transfers to the oriented base, and hence the completed base, for
+every smooth fixed-genus curve with effective point and Riemann--Roch
+arithmetic over the growing prime field. [pcc:unverified]
+
+There is a compact heterogeneous-fiber oracle target even though no
+single norm polynomial `A` now exists. In the target-conditioned
+projective section space of dimension `n=m-g`, fix a normalized
+chart and put `b_i(s)=prod_(P in F_i) s(P)` for the `d` points of
+slot `F_i`, using fixed nonzero local trivializations. Then
+`b_i(s)=0` exactly when the section vanishes at a point of that slot.
+Compute the truncated product
+
+`G_s(T)=prod_(i=1)^K (T+b_i(s)) mod T^m`.
+
+Its `m` coefficients vanish exactly when at least `m` of the `b_i(s)`
+are zero, since the `T`-adic order of the full product equals the
+number of zero factors. A nonzero section has only `m` residual
+zeros away from the degree-`g` target divisor, so on disjoint regular
+slots this condition gives exactly one zero point in each of `m`
+slots and a verifiable target decomposition. Truncated multiplication
+builds this equation circuit in `O(K*m^2)` coefficient-ring operations
+for fixed `d`. Conditional on the completed slots, a uniform
+orientation retains each regular solution with probability `d^(-m)`;
+averaging over a uniform target gives signed first moment
+`binom(K,m)/N=lambda`. Thus the unsigned output count has expectation
+at most `d^m*lambda=p^o(1)`, with a positive-density supply inherited from
+the signed unique event. Markov gives
+`Pr(Y>d^(2m))<=d^(-m)*(1/2+o(1))`, so a fraction at least
+`1/4-o(1)` has `1<=Y<=d^(2m)=p^o(1)`. The elementary-symmetric coefficient
+equations can be nonreduced at a solution: for two zero factors,
+`b_1+b_2=b_1*b_2=0` leaves `b_1^2=0` after eliminating `b_2`.
+Thus this is an output-count
+bound, not a bound on their scheme degree or solving cost. The open
+oracle target is to solve these exact coefficient equations in
+`K^(O(1))*2^(O(m))` total work, including any radical or saturation.
+No such solver is supplied. [pcc:unverified]
+
+The local nilpotence has an exact low-cost remedy. Choose distinct
+nonzero `a_1,...,a_K in F_p` (`K<p` for large `p`). For each
+`r=0,...,m-1`, impose the `m` coefficient equations of
+
+`G_(r,s)(T)=prod_(i=1)^K (T+a_i^r*b_i(s)) mod T^m`.
+
+Every weighting has the same set of solutions: multiplying a `b_i`
+by a nonzero scalar leaves its zero status unchanged. At a regular
+solution, exactly the slots in some `S` of size `m` have `b_i=0`,
+and each contains one simple zero point of `s`. The differential of
+the coefficient of `T^(m-1)` in weighting `r` is a nonzero common
+scalar times `sum_(i in S) a_i^r*d b_i`. The `m` such differentials
+form a Vandermonde system on the unknown selected indices and force
+every `d b_i=0` for `i in S`. Because `b_i` is locally a nonzero
+multiple of the evaluation of `s` at its selected point, an
+infinitesimal section deformation then vanishes at all `m` selected
+points and at the target divisor `D`. Its zero divisor has degree
+`m+g`, equal to its allowed pole order, so it is a scalar multiple
+of `s`; normalization removes that direction. Thus every regular
+geometric solution has zero tangent space and is reduced in the
+**reweighted** scheme. All its geometric points are rational, since
+their zero divisors use stored rational points and the normalized
+section is unique. The `m` truncated products cost
+`O(K*m^3)` coefficient-ring operations. This gives a compact reduced
+regular quotient of final degree `Y<=d^(2m)=p^o(1)` on the
+positive-density instances, but still no bound on constructing or
+solving that quotient. The trace-moment extraction reduction below
+also applies to this regular reweighted quotient, with slot
+evaluations replacing norm-factor verification. [pcc:unverified]
+
+A **color-coded product system** gives a smaller regular-chart input.
+Randomly permute the `K` completed slots and assign colors
+`1,...,m` cyclically. Each color class then has size `k_j` equal to
+`floor(K/m)` or `ceil(K/m)`. For color `j`, form the single product
+equation
+
+`F_j(s)=prod_(i:color(i)=j) b_i(s)=0`.
+
+All `m` equations hold exactly when at least one zero slot occurs in
+each color. A nonzero target-conditioned section has only `m`
+residual zeros, and the slots are disjoint, so every regular solution
+has exactly one simple zero in one slot of each color and gives a
+verified decomposition. Conditional on such a solution, the
+differential of `F_j` is a nonzero scalar times the evaluation
+differential at its selected point. The same divisor-degree argument
+therefore gives zero projective tangent space: the regular colored
+solution scheme is reduced and its geometric points are rational.
+The product circuit has `O_g(K)` gates and only `m` equations, though
+each equation can have expanded degree as large as `d*ceil(K/m)`.
+[pcc:unverified]
+
+For any fixed unique signed witness of size `m`, its selected slots
+receive distinct colors with probability
+`q_col=m!*(prod_j k_j)/(K)_m=(m!/m^m)*(1+O(m^2/K))`, where
+`(K)_m=K*(K-1)*...*(K-m+1)`. Since `K/m^2` tends to infinity,
+`q_col=exp(-m+O(log m))`. Repeating `ceil(4/q_col)=p^o(1)`
+independent colorings makes the chance that none preserves that
+witness at most `exp(-4)`.
+Thus a solver that handles one colorful system in
+`K^(O(1))*2^(O(m))` total work, with its setup charged, would still
+give a `p^o(1)` inverter after color repetitions and direct
+verification. The condition is **algorithmic**: merely writing
+these compact products does not find their common zero. Expanded
+degrees and component selection may restore the `p^g` search cost:
+the direct Bezout bound is at most `(d*ceil(K/m))^m=p^(g+o(1))`
+under the explicit schedule above.
+[pcc:unverified]
+
+The **oriented-point specialization** is sharper. In the original
+thinned signed base, or after orienting each fresh split fiber, store
+only one rational point `P_i` per slot and replace `b_i(s)` by the
+affine linear evaluation `ell_i(s)=s(P_i)`. The same balanced coloring
+then gives `m` products of linear forms, with at most
+`ceil(K/m)` factors in each and `O(K)` arithmetic-circuit gates.
+On the signed unique event, a colorful system has exactly one regular
+chart solution: the chosen witness. Equivalently, the oracle must find
+one affine hyperplane from each color class whose intersection contains
+the normalized section, or certify that no such colorful intersection
+exists; a proposed tuple is checked by ordinary linear algebra. The
+tangent argument above still
+applies, and the direct Bezout bound is
+`ceil(K/m)^m=p^(g+o(1))`. This is a precise small-input oracle
+problem for every fixed genus; it does not give an algorithm for
+finding the common zero or certifying the many empty colorings.
+[pcc:unverified]
+
+There is an exact **partial-intersection degree screen** for a
+straightforward solver. Let `n=m-g` be the affine section-chart
+dimension, and suppose that for some `r<=n`, every choice of one
+evaluation hyperplane from each of the first `r` colors intersects in
+a codimension-`r` affine flat, with different choices giving different
+flats. Then
+
+`V(F_1,...,F_r) = union_(i_j in C_j, j<=r)
+                  V(ell_(i_1),...,ell_(i_r))`
+
+has exactly `prod_(j<=r) k_j` distinct components of degree one.
+For `r=n` under the explicit balanced schedule, this number is
+`(K/m)^(m-g)*exp(o(m))=p^(g-o(1))`. An algorithm that explicitly
+constructs or checks every partial component at this stage therefore
+cannot meet a `p^o(1)` work bound under the stated distinctness
+condition. This is **not** a general algebraic lower bound: the
+curve-derived hyperplanes need not meet that condition, and a solver
+may represent the union as the original compact product circuit.
+On the signed unique event with a coloring that retains its witness,
+a uniform one-form-per-color trial hits the witness with probability
+exactly `1/prod_j k_j`, which is
+`p^(-g+o(1))` in this regime; independent tuple trials cannot supply
+the requested bound.
+The next solver target is an output-sensitive operation on that
+compact circuit that also certifies empty final intersections,
+without materializing the partial flats. [pcc:unverified]
+
+The oriented linear system also has a **designed-distance AG-code
+formulation**. Let `E` be the degree-`m` residual divisor class after
+fixing the target degree-`g` divisor, and evaluate the
+`h^0(E)=m-g+1` dimensional section space at the `K` oriented points.
+For `m>2g-2` and `K>m`, this evaluation map is injective: a nonzero
+section has at most `m` zeros among distinct points. Its image is a
+length-`K`, dimension-`m-g+1` linear code with designed distance
+`K-m`; the Singleton upper bound is `K-m+g`, leaving a fixed defect
+of `g`. A regular target representation corresponds exactly to a
+projective codeword of weight `K-m`, with its `m` zero positions the
+witness. Under the unique signed event this projective minimum-weight
+word is unique. Thus a `K^(O(1))*2^(O(m))` algorithm that finds a
+designed-distance word in **these target-conditioned AG evaluation
+codes**, or certifies none exists, would furnish the missing inverter.
+This is a search-for-a-codeword problem; ordinary decoding from a
+supplied nearby received word does not solve it. The fixed Singleton
+defect is a structural lead, not a work bound. [pcc:unverified]
+
+Two standard AG-code/subset-sum searches do not exploit that defect
+enough. First, choose `n=m-g` sampled positions uniformly and solve
+for a section vanishing there. On the unique-witness event, this
+recovers its section only when all `n` positions lie in the witness,
+an event of probability
+`binom(m,n)/binom(K,n)=p^(-g+o(1))`; scanning the
+remaining `K` positions for its other `g` zeros is cheap only after
+that hit. Second, split `m` into nearly equal halves and hash all
+half-subset Jacobian sums. The list size
+`binom(K,floor(m/2))=p^(g/2+o(1))` under the explicit schedule, so
+ordinary meet-in-the-middle still has a positive exponent and
+comparable memory. These are costs for the specified algorithms,
+not lower bounds for algebraic AG-code decoding. [pcc:unverified]
+
+### Single-map paired-fiber output and trace target
+
+This paired base has constant-probability representation supply under
+the preceding random-base experiment: couple each sampled `x_i` to a
+fair independent sign, recover the signed thinned base, and use the
+event that it has a unique representation. For fixed abscissae and
+target, if `Y` counts regular unsigned norm-factor sections and `X`
+counts those surviving a uniform independent signing, then exactly
+`E_sign[X | x,T]=2^(-m)*Y`, since each section specifies one sign at
+each of its `m` roots. Thus the expected unsigned solution count is
+`2^m` times the signed count under the coupled distribution. Since
+`m=o(log p)`, this output multiplicity is `p^o(1)` at the explicit
+scale, but it is not a search-time bound. On the frozen `p=31,
+K=9,m=4` control, unsigned Buchberger elimination used 792 S-pairs
+versus 38 signed S-pairs, so the observed finite solver favored the
+signed formulation. The open task is a `K^(O(1))*2^(O(m))` solver for
+`U_(H,C)|A` that avoids enumerating `binom(K,m)` factors or incurring
+larger intermediate elimination degree. [pcc:unverified]
+
+The local-algebra argument above already makes every regular solution
+of this squarefree norm-factor scheme reduced and `F_p`-rational.
+Its geometric degree is therefore exactly `Y`, rather than a larger
+hidden extension-field count. Under the coupled random experiment,
+`E[Y]<=2^m*lambda=(1/2+o(1))*2^m`; the inequality allows discarded
+chart exceptions. For fixed `g`, targets outside the regular degree-`g`
+Mumford chart form a lower-dimensional locus, while collisions with
+ramification or target support among `B=p^o(1)` sampled points have
+probability `o(1)`. Markov's inequality gives
+`Pr(Y>2^(2m))<=2^(-m-1)*(1+o(1))`. Combining this with the signed
+unique-witness lower bound, a fraction at least `1/4-o(1)` of paired
+instances have `1<=Y<=2^(2m)=p^o(1)` regular geometric solutions.
+This bounds the **final quotient degree** on a positive fraction of
+instances, not the degree or cost of intermediate elimination.
+[pcc:unverified]
+
+The distinction is quantitative. Long division keeps the equation
+circuit at `O(K*m)` operations, but its expanded coefficient equations
+can have degree `O(K)` in `n=m-g` variables. A generic degree-only
+Bezout estimate for `n` equations is then `(O(K))^n`;
+in the explicit regime, `n*log K=g*log p+o(log p)`, so that estimate
+is `p^(g+o(1))`. The actual reduced zero-dimensional quotient has
+only `p^o(1)` points on the positive-density instances above.
+An output-sensitive solver still needs a bound on intermediate
+elimination degrees, or a way to work with the circuit without
+expanding those varieties. [pcc:unverified]
+
+One exact output-sensitive reduction turns this gap into a trace
+computation target. Let `R` be the coordinate algebra of the **regular
+saturated** norm-factor scheme, with `Y<=2^(2m)<p` reduced rational
+points and chart coordinates `z_1,...,z_n`, `n=m-g`. Choose a uniform
+linear form `ell=sum_i alpha_i*z_i`. With probability at least
+`1-Y*(Y-1)/(2p)`, its values on the points are distinct. If one can
+compute the exact traces
+
+`Tr_R(ell^j)` for `0<=j<=Y`, and
+`Tr_R(z_i*ell^j)` for every `i` and `0<=j<Y`,
+
+then `Tr_R(1)=Y` gives the output count, Newton identities recover
+`P(T)=prod_(z in V)(T-ell(z))` from the first power sums, and
+finite-field factorization lists its `Y` distinct roots. For each `i`,
+the mixed traces form a Vandermonde system with unknowns `z_i` at
+those roots; solving it recovers every section. Verification by
+`U_(H,C)|A` and Jacobian addition completes extraction in
+`poly(K,m,Y,log p)=p^o(1)` further work. Thus a method that constructs
+these traces in `p^o(1)` **total** work, including saturation and
+quotient setup, would provide the missing inverter on this positive-
+density regular regime. No such trace algorithm is supplied; the
+small final degree alone does not compute the traces. [pcc:unverified]
+
+The full norm-factor condition has a small **equation circuit**. Because
+`U_(H,C)` is monic in `X`, polynomial long division computes
+`R_(H,C)(X)=A(X) mod U_(H,C)(X)` with `O(K*m)` additions and
+multiplications in the coefficient ring of the `m-g` chart variables.
+The `m` coefficients of `R_(H,C)` vanish exactly when `U_(H,C)|A`;
+no division by a chart-dependent leading coefficient is needed.
+This is a compact input description, not an `F_p`-point solver:
+expanding or eliminating the coefficient equations may still cost
+`p^Omega(1)`. In particular the single resultant
+`Res_X(A,U_(H,C))=0` asks only for **one** common abscissa, whereas
+the oracle needs all `m` norm roots in the sampled set. The next
+discriminating task is to bound the cost of solving this complete
+remainder circuit, without expanding its `binom(K,m)` possible
+factors. [pcc:unverified]
+
+## Exact limit for index calculus
+
+The [order-free relation framework](prime_field_subexponential.md) needs an
+inverter that finds representations for a non-negligible fraction of uniform
+targets on a fixed indexed base. The averaging statement above supplies a
+constant fraction of suitable random bases and target classes, but **does
+not find the subset or section**. A separate larger indexed base can generate
+the near-uniform masks with known coefficient vectors used in relation
+collection. Its labels and the thinned oracle base together still have
+`p^{o(1)}` size. This only
+shows compatibility with the framework conditional on an efficient unique
+witness solver, paired-fiber norm-factor solver, or heterogeneous
+completed-fiber solver. None of these solvers, nor a complete
+`p^{o(1)}` fixed-genus DLP algorithm, is established.
+[pcc:unverified]
