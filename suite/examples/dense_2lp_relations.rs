@@ -734,13 +734,13 @@ fn jacobian_from_affine(point: residual_walk::Pt) -> JacobianPoint {
     }
 }
 
-fn jacobian_neg(point: JacobianPoint, p: u64) -> JacobianPoint {
+fn jacobian_neg(curve: &CountedCurve, point: JacobianPoint) -> JacobianPoint {
     JacobianPoint {
         x: point.x,
         y: if point.z == 0 || point.y == 0 {
             point.y
         } else {
-            p - point.y
+            curve.neg_f(point.y)
         },
         z: point.z,
     }
@@ -845,13 +845,14 @@ fn verify_relation_jacobian(
         let signed = if coefficient >= 0 {
             jacobian_mul(&instance.curve, *point, coefficient as u64)
         } else {
-            jacobian_mul(
-                &instance.curve,
-                instance.curve.neg(point),
-                coefficient.unsigned_abs(),
-            )
+            let negated = if point.inf || point.y == 0 {
+                *point
+            } else {
+                residual_walk::Pt::affine(point.x, instance.curve.neg_f(point.y))
+            };
+            jacobian_mul(&instance.curve, negated, coefficient.unsigned_abs())
         };
-        acc = jacobian_add(&instance.curve, acc, jacobian_neg(signed, instance.curve.p));
+        acc = jacobian_add(&instance.curve, acc, jacobian_neg(&instance.curve, signed));
     }
     acc.z == 0
 }
@@ -920,7 +921,7 @@ impl ReplayDocument {
             .map(|d| {
                 if mode == ReplayMode::JacobianClosedRelations {
                     let left = jacobian_mul(&public.curve, public.curve.g, d);
-                    let right = jacobian_neg(jacobian_from_affine(public.q), public.curve.p);
+                    let right = jacobian_neg(&public.curve, jacobian_from_affine(public.q));
                     jacobian_add(&public.curve, left, right).z == 0
                 } else {
                     public.curve.mul_point(&public.curve.g, d) == public.q
@@ -1469,7 +1470,10 @@ mod multibase_tests {
             assert_eq!(affine_from_jacobian(&public.curve, actual), expected);
         }
         let point = jacobian_from_affine(public.curve.g);
-        let inverse = jacobian_neg(point, public.curve.p);
+        let before = public.curve.work.snapshot();
+        let inverse = jacobian_neg(&public.curve, point);
+        let after = public.curve.work.snapshot();
+        assert_eq!(after.fp_add, before.fp_add + 1);
         assert_eq!(jacobian_add(&public.curve, point, inverse).z, 0);
         let doubled = jacobian_double(&public.curve, point);
         assert_eq!(
