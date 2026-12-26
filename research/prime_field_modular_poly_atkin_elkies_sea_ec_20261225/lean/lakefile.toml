@@ -1,0 +1,6 @@
+name = "modularPolyAtkinElkiesSeaEcWall"
+version = "0.1.0"
+defaultTargets = ["ModularPolyAtkinElkiesSeaEcWall"]
+
+[[lean_lib]]
+name = "ModularPolyAtkinElkiesSeaEcWall"
