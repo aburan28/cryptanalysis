@@ -1,0 +1,5 @@
+name = "valiant_circuit_det_perm_ec_wall"
+defaultTargets = ["ValiantCircuitDetPermEcWall"]
+
+[[lean_lib]]
+name = "ValiantCircuitDetPermEcWall"
