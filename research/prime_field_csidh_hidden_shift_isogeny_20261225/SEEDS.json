@@ -1,0 +1,60 @@
+{
+  "study_id": "PRIME-COMMUTATIVE-ISOGENY-CSIDH-HIDDEN-SHIFT-VS-ECDLP-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T11:36:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259004,
+  "streams": {
+    "panel1_csidh_primes": 202612259011,
+    "panel1_csidh_actions": 202612259012,
+    "panel1_csidh_relations": 202612259013,
+    "panel2_crs_curves": 202612259021,
+    "panel2_crs_targets": 202612259022,
+    "panel3_cold_curves": 202612259031,
+    "panel3_isogeny_checks": 202612259032,
+    "panel3_leakage_targets": 202612259033,
+    "panel4_rho_targets": 202612259041,
+    "panel4_rho_walks": 202612259042
+  },
+  "panel1_csidh_target_bits": [
+    10, 11, 12, 12, 13, 14, 15, 15, 16, 17, 18, 18, 19, 20
+  ],
+  "panel1_params": {
+    "commutativity_checks_per_prime": 8,
+    "twist_checks_per_prime": 8,
+    "hidden_shift_checks_per_prime": 8,
+    "max_small_prime_ell": 43
+  },
+  "panel2_crs_specs": [
+    {"disc": -23, "v": 2, "target_bits": 12},
+    {"disc": -47, "v": 2, "target_bits": 12},
+    {"disc": -59, "v": 1, "target_bits": 13},
+    {"disc": -71, "v": 2, "target_bits": 13},
+    {"disc": -83, "v": 1, "target_bits": 14},
+    {"disc": -107, "v": 1, "target_bits": 14},
+    {"disc": -131, "v": 1, "target_bits": 15},
+    {"disc": -179, "v": 1, "target_bits": 15},
+    {"disc": -191, "v": 2, "target_bits": 16},
+    {"disc": -239, "v": 2, "target_bits": 16},
+    {"disc": -251, "v": 1, "target_bits": 17},
+    {"disc": -659, "v": 1, "target_bits": 18}
+  ],
+  "panel3_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "small_torsion_primes": [2, 3, 5, 7, 11, 13],
+    "targets_per_curve": 1000,
+    "isogeny_k_checks_per_curve": 100
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "seeds_per_curve": 4
+  }
+}
