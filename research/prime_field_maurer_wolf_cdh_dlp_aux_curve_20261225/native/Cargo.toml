@@ -1,0 +1,10 @@
+[package]
+name = "prime_mw_cdh_dlp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+[[bin]]
+name = "prime_mw_cdh_dlp"
+path = "src/main.rs"

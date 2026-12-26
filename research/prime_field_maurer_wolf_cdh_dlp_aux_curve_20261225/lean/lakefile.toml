@@ -1,0 +1,6 @@
+name = "maurerWolfCdhDlpWall"
+version = "0.1.0"
+defaultTargets = ["MaurerWolfCdhDlpAuxiliaryCurveWall"]
+
+[[lean_lib]]
+name = "MaurerWolfCdhDlpAuxiliaryCurveWall"
