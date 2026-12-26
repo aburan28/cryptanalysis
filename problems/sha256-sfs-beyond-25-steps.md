@@ -175,3 +175,10 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   produced no core. This is a bounded solver outcome; the earlier
   generalized-condition refutation still applies only to that branch. See
   `research/sha2_sfs_local27_20261226/GC14_PHASE3_Z3_REPORT.md`.
+- 2026-12-26: the shifted `{3,11,12}` 13-step route for a 26-step
+  collision was retested with sparse `delta=1` and the exact schedule
+  corrections `dW11=-sigma0(1)`, `dW12=-1`. Independent schedule expansion
+  confirmed equality through W25 and difference at W26. The carry-aware
+  target passed its 9-step control but stopped `Budget` after 120 seconds
+  and 353,516 decisions in phase 2 without a pair. See
+  `research/sha2_sfs_local27_20261226/GC13_DELTA1_SHIFT26_REPORT.md`.
