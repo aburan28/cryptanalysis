@@ -139,6 +139,7 @@ pub mod cover_search;
 pub mod crossbred;
 pub mod cubic_fiber_cuberoot_ic;
 pub mod cubic_fiber_wiedemann;
+pub mod cubic_secant_star_ic;
 pub mod curve_catalog;
 pub(crate) mod curve_traits;
 pub mod degree_reduction;
