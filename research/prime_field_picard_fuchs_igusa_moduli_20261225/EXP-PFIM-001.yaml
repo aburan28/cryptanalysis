@@ -1,0 +1,198 @@
+schema: crypto.experiment/v1
+id: EXP-PFIM-001
+version: 1
+title: Legendre 1-parameter deformation family, Hasse-Igusa Picard-Fuchs ODE, and cross-curve moduli decoupling audit on cold prime-field E(F_p)
+status: draft
+owner: antigravity-wave82b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - picard-fuchs-ode
+  - hasse-igusa
+  - legendre-family
+  - moduli-deformation
+  - tate-isogeny
+  - lean4
+links:
+  protocol: research/prime_field_picard_fuchs_igusa_moduli_20261225/PROTOCOL.md
+  results: research/prime_field_picard_fuchs_igusa_moduli_20261225/REPORT.md
+question:
+  summary: >-
+    Audit whether the Legendre 1-parameter deformation family E_lambda: y^2 = x(x-1)(x-lambda),
+    its exact Hasse-Igusa polynomial H_p(lambda) annihilated by the Picard-Fuchs hypergeometric
+    ODE, and proximity along the lambda-line or j-line to supersingular (H_p=0, k=2 MOV) or
+    smooth-order (Pohlig-Hellman) neighbors leak any sub-rho advantage into cold prime-order
+    E(F_p) ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 40 odd primes p in [11, 509], does H_p(lambda) satisfy 100.0% exact Picard-Fuchs
+        ODE annihilation, 100.0% Igusa simple roots gcd(H_p, H_p')=1, 100.0% Deuring-Igusa
+        Frobenius trace congruence, and 100.0% supersingular root correspondence [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 12b..20b, do live supersingular H_p(lambda_ss)=0 k=2 MOV (Z[i] IC, alpha < 0.35)
+        and smooth-order neighbor E_{lambda+delta} Pohlig-Hellman (delta <= 32, alpha < 0.25)
+        recover 100.0% verified keys while cold prime-order E(F_p) (32 Legendre + 32 SW curves,
+        12b..18b) exhibits 100.0% Hom(G_0, E_delta)={0} coprimality, zero cross-curve moduli
+        leakage (AUC in [0.49, 0.51], MI_bc=0.0000 bits, max|Z|<2 across 32,768 targets), and
+        cold W=16 <-1>-rho (alpha ~ 0.50) beating moduli-filtered m=2 S_3 IC (alpha >= 0.65)
+        on 100.0% of curves [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Can the exact odd-prime Picard-Fuchs hypergeometric recurrence and ODE for H_p(lambda)
+        over Z/pZ, Igusa double-root obstruction, and coprime Hom(Z/rZ, Z/MZ)={0} zero-transport
+        theorem be constructively proved in zero-dep Core Lean 4 v4.34.1 (>= 80 theorems,
+        0 sorry, < 15 s) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        40/40 odd primes p in [11, 509] pass 100.0% exact Picard-Fuchs ODE annihilation,
+        40/40 pass gcd(H_p, H_p')=1 (0 repeated roots), and 100.0% of exhaustive lambda in
+        F_p\{0,1} satisfy H_p(lambda) == (-1)^((p-1)/2) a_p(E_lambda) mod p and supersingular
+        root correspondence [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Live weak-moduli controls over 12b..20b achieve 40/40 verified H_p=0 k=2 MOV solves
+        (alpha < 0.35) and 40/40 verified smooth-neighbor Pohlig-Hellman solves (alpha < 0.25),
+        beating cold W=16 <-1>-rho by 10x..500x [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Across 32 cold Legendre curves x 32 neighbors (1,024 pairs) and 32 cold cofactor-1 SW
+        curves x 32 neighbors (1,024 pairs) over 12b..18b, 100.0% of non-isogenous deformation
+        pairs satisfy t(E_0) != t(E_delta) and gcd(r_0, #E_delta)=1 (0/1,024 shared prime
+        subgroup order -> Hom(G_0, E_delta)={0}) [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        Across 32,768 cold targets (16,384 Legendre + 16,384 SW), all 5 moduli-deformation and
+        cross-curve Lagrange extrapolation channels yield AUC in [0.49, 0.51], MI_bc = 0.0000
+        bits (< 0.0005), and max |Z| < 2.0, while the calibrated low-degree algebraic section
+        Lagrange positive control achieves 100.0% exact recovery (AUC = 1.0000) [pcc:unverified].
+      confidence: 0.95
+    - id: P5
+      about: [Q2]
+      text: >-
+        Across 12b..18b E2E live benchmarks (100.0% verified [k_rec]G == Q), cold prime-order
+        W=16 <-1>-Pollard rho scales at alpha in [0.42, 0.58] (O(1) RAM) and beats moduli-filtered
+        m=2 S_3 IC (alpha >= 0.65) on 100.0% of cold curves [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q3]
+      text: >-
+        Zero-dep Core Lean 4 v4.34.1 formalization compiles in < 15 s with >= 80 constructive
+        theorems, 0 sorry, 0 axiom, 0 native_decide, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-picard-fuchs-igusa-moduli-20261225
+paths:
+  root: research/prime_field_picard_fuchs_igusa_moduli_20261225
+  out: research/prime_field_picard_fuchs_igusa_moduli_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_picard_fuchs_igusa_moduli_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_picard_fuchs_igusa_moduli_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_picard_fuchs_igusa_moduli_20261225/native/target/release/prime_picard_fuchs_moduli
+      - --seeds
+      - research/prime_field_picard_fuchs_igusa_moduli_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-picard-fuchs-igusa-moduli/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-picard-fuchs-igusa-moduli/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 40 primes p in [11, 509] satisfy 100.0% Picard-Fuchs ODE annihilation, 100.0%
+        gcd(H_p, H_p')=1, and 100.0% Deuring-Igusa trace and supersingular root congruence [pcc:unverified].
+      verdict: >-
+        Exact Hasse-Igusa / Picard-Fuchs / Deuring-Igusa positive control certified [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Live MOV (alpha < 0.35) and smooth-neighbor PH (alpha < 0.25) verify 100.0% while cold
+        prime-order E(F_p) exhibits 100.0% Hom={0} coprimality, zero moduli leakage (AUC in
+        [0.49, 0.51], MI_bc=0.0000 bits, max|Z|<2), and W=16 <-1>-rho beats moduli-filtered
+        m=2 S_3 IC (alpha >= 0.65) on 100.0% of curves [pcc:unverified].
+      verdict: >-
+        Scoped negative result: Picard-Fuchs / Igusa moduli deformation leaks zero sub-rho
+        advantage onto cold prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Core Lean 4 v4.34.1 builds in < 15 s with >= 80 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Picard-Fuchs hypergeometric ODE for H_p(lambda) and coprime Hom(Z/rZ, Z/MZ)={0}
+        zero-transport obstruction machine-checked in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Picard-Fuchs ODE, Deuring-Igusa trace congruence, or Igusa simple-roots failure.
+    - Any live ECDLP solve failing [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_picard_fuchs_igusa_moduli_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_picard_fuchs_igusa_moduli_20261225/REPORT.md
+    - research/prime_field_picard_fuchs_igusa_moduli_20261225/REPORT.svg
+    - research/prime_field_picard_fuchs_igusa_moduli_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-picard-fuchs-igusa-moduli
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
