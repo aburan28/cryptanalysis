@@ -1,0 +1,56 @@
+{
+  "study_id": "PRIME-ELLIPTIC-BILINEAR-TENSOR-STRASSEN-RANK-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T08:58:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258203,
+  "streams": {
+    "panel1_tensor_primes": 202612258211,
+    "panel1_random_pairs": 202612258212,
+    "panel1_chudnovsky": 202612258213,
+    "panel2_supersingular": 202612258221,
+    "panel2_tate_bilinearity": 202612258222,
+    "panel2_dlp_targets": 202612258223,
+    "panel3_cold_curves": 202612258231,
+    "panel3_coord_parity": 202612258232,
+    "panel3_s3_tensor": 202612258233,
+    "panel4_ecdlp_targets": 202612258241,
+    "panel4_rho_walks": 202612258242,
+    "panel4_s3_ic": 202612258243,
+    "bootstrap_ci": 202612258251
+  },
+  "panel1_params": {
+    "prime_bits": [12, 14, 16, 18, 20],
+    "random_pairs_per_prime": 240,
+    "strassen_sizes": [16, 32, 64, 128],
+    "chudnovsky_degrees": [2, 3, 4]
+  },
+  "panel2_params": {
+    "prime_bits": [12, 12, 14, 14, 16, 16, 18, 18, 20, 20, 22, 22],
+    "bilinearity_checks_per_curve": 100,
+    "rho_walk_width": 16,
+    "rho_lanes": 8
+  },
+  "panel3_4_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "coord_scalars_per_curve": 20,
+    "s3_random_triples_per_curve": 100,
+    "sweep_b_multipliers": [0.75, 1.0, 1.25, 1.5]
+  },
+  "panel4_params": {
+    "rho_walk_width": 16,
+    "rho_batch_lanes": 8,
+    "rho_seeds_per_curve": 4,
+    "s3_ic_b_multiplier": 1.25,
+    "finv_cost_in_fmul": 30,
+    "bootstrap_resamples": 1000
+  }
+}
