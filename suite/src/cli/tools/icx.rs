@@ -37,8 +37,8 @@ use serde_json::{json, Value};
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
 use crate::cryptanalysis::{
     ic_engine, prime_fp_m3_ir, prime_fp_trail_truth, prime_m3_pencil_ratchet, prime_m4_ratchet,
-    prime_qq_prym_relations, prime_relation_hilbert, prime_split_graph, prime_split_graph_replay,
-    xedni, xedni_lift, xedni_solver,
+    prime_qq_prym_relations, prime_split_graph, prime_split_graph_replay, xedni, xedni_lift,
+    xedni_solver,
 };
 
 #[derive(Parser)]
@@ -94,6 +94,14 @@ enum Action {
     XedniCoordinateControl(XedniSolveArgs),
     /// Screen signed relation sets for unexpected coordinate-level polynomial dependencies.
     PrimeRelationHilbert(PrimeRelationHilbertArgs),
+    /// Test formal Lie/Coleman scalar ratios and free lift-correction gauge on every target.
+    LieColemanGauge(LieColemanGaugeArgs),
+    /// Certify compatible torsion lifts and test the p-adic Miller/EDS identities.
+    TorsionMillerGauge(TorsionMillerGaugeArgs),
+    /// Evaluate logarithmic-index periodic EDS values and compare them with Miller K2.
+    PeriodicEdsGauge(TorsionMillerGaugeArgs),
+    /// Screen quadratic EDS diagonal and first-deformation relations with exact controls.
+    DeformationEdsGauge(TorsionMillerGaugeArgs),
     /// Collect and verify source relations from supplied direct Weierstrass lifts.
     XedniRelations(XedniRelationsArgs),
     /// Compare bounded lift availability and exact relation yield by global rank.
@@ -134,8 +142,6 @@ enum Action {
     M3PencilRatchet(prime_m3_pencil_ratchet::M3PencilCliArgs),
     /// Run Stage-3 m=4 all-16-sign quartic-quotient, batch-shifted m=3, reseeded setup, and DLP ratchet.
     M4Ratchet(prime_m4_ratchet::M4RatchetCliArgs),
-    /// Run frozen x-line sparse Fourier/Radon tomography with exact nulls and generic references.
-    RadonTomography(radon_tomography::RadonCliArgs),
     /// Solve a quadratic Boolean system with the FES kernel (CPU or GPU worker).
     Fes(FesArgs),
     /// Install `ca-icx` with `cargo install` from this source checkout.
@@ -341,6 +347,20 @@ struct XedniSolveArgs {
 #[derive(Args)]
 struct PrimeRelationHilbertArgs {
     /// JSON file specifying public curves, factor-base size and deterministic seed.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
+struct LieColemanGaugeArgs {
+    /// JSON file specifying a public prime-field subgroup and p-adic precision.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
+struct TorsionMillerGaugeArgs {
+    /// JSON file specifying a public prime-field subgroup and two p-adic precisions.
     #[arg(long)]
     input: std::path::PathBuf,
 }
@@ -654,6 +674,71 @@ fn prime_relation_hilbert_cmd(args: &PrimeRelationHilbertArgs) -> Result<Value, 
         "operation": "prime-relation-hilbert",
         "status": "complete",
         "scope": "bounded exact relation-rank diagnostic; any rank signal requires an explicit polynomial and a separate E2E cost test",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn lie_coleman_gauge_cmd(args: &LieColemanGaugeArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: lie_coleman_gauge::LieColemanConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = lie_coleman_gauge::run_lie_coleman_gauge(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "lie-coleman-gauge",
+        "status": "complete",
+        "scope": "bounded formal Lie/Coleman scalar-identifiability diagnostic; free-gauge fits are not recoveries",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn torsion_miller_gauge_cmd(args: &TorsionMillerGaugeArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: torsion_miller_gauge::TorsionMillerConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = torsion_miller_gauge::run_torsion_miller_gauge(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "torsion-miller-gauge",
+        "status": "complete",
+        "scope": "exact compatible-torsion and p-adic Miller/EDS diagnostic; identities are not scalar recovery without a charged coordinate-only EDS-ratio evaluator",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn periodic_eds_gauge_cmd(args: &TorsionMillerGaugeArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: torsion_miller_gauge::TorsionMillerConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = torsion_miller_gauge::periodic_eds::run_periodic_eds_gauge(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "periodic-eds-gauge",
+        "status": "complete",
+        "scope": "logarithmic-index periodic EDS instrument; identities and stage-cost changes do not solve EDS Association or establish sub-rho ECDLP",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn deformation_eds_gauge_cmd(args: &TorsionMillerGaugeArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: torsion_miller_gauge::deformation_eds::DeformationEdsConfig =
+        serde_json::from_slice(&bytes)
+            .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = torsion_miller_gauge::deformation_eds::run_deformation_eds_gauge(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "deformation-eds-gauge",
+        "status": "complete",
+        "scope": "bounded quadratic diagonal/deformation EDS relation diagnostic; explicit polynomial replay and fresh coordinate-only cost admission are required for any algorithm claim",
         "input": args.input,
         "result": report,
     }))
@@ -1191,6 +1276,10 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::XedniSolve(a)) => xedni_solve_cmd(a),
         Some(Action::XedniCoordinateControl(a)) => xedni_coordinate_control_cmd(a),
         Some(Action::PrimeRelationHilbert(a)) => prime_relation_hilbert_cmd(a),
+        Some(Action::LieColemanGauge(a)) => lie_coleman_gauge_cmd(a),
+        Some(Action::TorsionMillerGauge(a)) => torsion_miller_gauge_cmd(a),
+        Some(Action::PeriodicEdsGauge(a)) => periodic_eds_gauge_cmd(a),
+        Some(Action::DeformationEdsGauge(a)) => deformation_eds_gauge_cmd(a),
         Some(Action::XedniRelations(a)) => xedni_relations_cmd(a),
         Some(Action::XedniRankControl(a)) => xedni_rank_control_cmd(a),
         Some(Action::XedniAuxiliaryControl(a)) => xedni_auxiliary_control_cmd(a),
@@ -1220,7 +1309,6 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::FpM3Ir(a)) => prime_fp_m3_ir::run_cli(a),
         Some(Action::M3PencilRatchet(a)) => prime_m3_pencil_ratchet::run_cli(a),
         Some(Action::M4Ratchet(a)) => prime_m4_ratchet::run_cli(a),
-        Some(Action::RadonTomography(a)) => radon_tomography::run_cli(a),
         Some(Action::Fes(a)) => fes_cmd(a),
         Some(Action::Install(a)) => install_cmd(a),
         Some(Action::Update(a)) => update_cmd(a),

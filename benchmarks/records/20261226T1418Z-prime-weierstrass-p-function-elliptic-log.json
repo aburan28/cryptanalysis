@@ -1,0 +1,134 @@
+{
+  "branch": "research/prime-weierstrass-p-function-elliptic-log-20261225",
+  "closed_utc": "2026-12-26T14:20:13+00:00",
+  "commands": [
+    {
+      "argv": [
+        "timeout",
+        "30",
+        "research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/native/target/release/prime_weierstrass_elliptic_log",
+        "--seeds",
+        "research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-weierstrass-p-function-elliptic-log/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:18:05+00:00",
+      "wall_s": 0.34
+    }
+  ],
+  "commit": "c5189194fb0937b8cc9e547a4939048c92c28d40",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:18:05+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-weierstrass-p-function-elliptic-log"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1418Z-prime-weierstrass-p-function-elliptic-log",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel1_er_o1_solves",
+      "note": "O(1) direct-quotient E(R) AGM/Carlson solves across 24 curves 12..24b (OLS=-0.0004, 2400/2400 hom)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 96.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "panel2_anomalous_smart_speedup_20b",
+      "note": "Anomalous #E=p 20b ops speedup of Smart Z/p^2 Z formal-log (64/64, OLS=0.0697) vs W=16 negation rho (64/64)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 23.0255
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel3a_cold_rlift_solves",
+      "note": "Cold E(F_p) naive R-lift Carlson R_F solves out of 112 (28,000 targets, pooled MI_bc=0.00000b, 99.99% hom fail)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel3b_cold_padic_solves",
+      "note": "Cold E(F_p) non-anomalous Z/p^2 Z formal-log solves out of 112 (28,000/28,000 E1 & OTP, pooled MI_bc=0.00000b, 99.98% series fail)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "panel4_cold_rho_mean_s",
+      "note": "Cold W=16 negation Pollard rho (112/112 verified, OLS=0.5166, 576 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.4212
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust clean-tree probe wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.34
+    }
+  ],
+  "problem": "ecdlp:prime-weierstrass-p-function-elliptic-log",
+  "raw": [
+    {
+      "bytes": 32549,
+      "path": "benchmarks/20261225-prime-weierstrass-p-function-elliptic-log/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b7/b72fa0880168ebdf387bfe9965e1be785ed4685278b50db54627f397c070983e",
+      "sha256": "b72fa0880168ebdf387bfe9965e1be785ed4685278b50db54627f397c070983e",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_weierstrass_p_function_elliptic_log_wall_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-weierstrass-p-function-elliptic-log",
+  "status": "measured",
+  "summary": "Wave 99B Weierstrass p-function & p-adic formal-log wall (EXP-PWPF-001): P1 96/96 O(1) E(R) AGM/R_F solves (OLS=-0.0004, 2400/2400 hom) & P2 64/64 anomalous Smart (23.03x vs rho at 20b) vs P3A/B 0/112 cold E(F_p) (28,000/28,000 E1 & OTP, 0.00000b pooled MI, 99.98% series fail), P4 112/112 W=16 negation rho (OLS=0.5166, 576 B), and 218 zero-sorry Lean 4 theorems",
+  "validation": null
+}

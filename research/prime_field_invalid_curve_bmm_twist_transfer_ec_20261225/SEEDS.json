@@ -1,0 +1,50 @@
+{
+  "study_id": "PRIME-INVALID-CURVE-BIEHL-MEYER-MULLER-TWIST-TRANSFER-EC-WALL-20261225",
+  "experiment_id": "EXP-PBMM-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T15:25:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 2026122510303,
+  "streams": {
+    "panel1_curve_gen": 2026122510311,
+    "panel1_target_k": 2026122510312,
+    "panel1_bmm_search": 2026122510313,
+    "panel1_rho_walks": 2026122510314,
+    "panel2_smooth_twist_gen": 2026122510321,
+    "panel2_target_k": 2026122510322,
+    "panel2_twist_ph": 2026122510323,
+    "panel2_rho_walks": 2026122510324,
+    "panel3_smooth_cohort_gen": 2026122510331,
+    "panel3_hard_cohort_gen": 2026122510332,
+    "panel3_cold_targets": 2026122510333,
+    "panel3_rho_targets": 2026122510334,
+    "panel3_rho_walks": 2026122510335
+  },
+  "panel1_curve_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17,
+    18, 18, 19, 19, 20, 20, 21, 21, 21, 22, 22, 22
+  ],
+  "panel1_params": {
+    "small_prime_pool": [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47],
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 1
+  },
+  "panel2_smooth_twist_bits": [
+    14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 22
+  ],
+  "panel2_params": {
+    "twist_smoothness_bound": 19,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 1
+  },
+  "panel3_cohort_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18
+  ],
+  "panel3_params": {
+    "twist_smoothness_bound": 19,
+    "targets_per_curve_fiber_and_leakage": 1000,
+    "mi_bins": 8,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4
+  }
+}

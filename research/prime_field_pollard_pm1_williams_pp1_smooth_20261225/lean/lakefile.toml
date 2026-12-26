@@ -1,0 +1,6 @@
+name = "pollardPm1WilliamsPp1SmoothnessWall"
+version = "0.1.0"
+defaultTargets = ["PollardPm1WilliamsPp1SmoothnessWall"]
+
+[[lean_lib]]
+name = "PollardPm1WilliamsPp1SmoothnessWall"

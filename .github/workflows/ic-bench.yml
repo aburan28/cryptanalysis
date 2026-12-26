@@ -23,6 +23,7 @@ on:
       - "ecc2k130/runner/codegen/curves.py"
       - "ecc2k130/runner/codegen/field.py"
       - "ecc2k130/runner/codegen/indexcalc.py"
+      - ".github/workflows/ic-bench.yml"
   push:
     branches: [main]
     paths:
@@ -135,7 +136,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          retention-days: 7
           name: ic-bench-ci
           path: experiments/ic-bench/bench-out/
           if-no-files-found: warn
