@@ -1,0 +1,221 @@
+schema: crypto.experiment/v1
+id: EXP-PRAM-001
+version: 1
+title: Spectral Graph Algorithms, Ramanujan Expanders, and Vertex-Transitivity Wall on Prime-Order E(F_p)
+status: draft
+owner: antigravity-wave103d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - spectral-graph
+  - ramanujan-expander
+  - cayley-graph
+  - vertex-transitivity
+  - fiedler-vector
+  - pagerank
+  - lean4
+links:
+  protocol: research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225/PROTOCOL.md
+  results: research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test methodically and prove formally why Alon-Roichman Cayley expanders, supersingular
+    2-isogeny Ramanujan graphs X(p, 2), and Fiedler spectral bisection succeed on structured
+    graphs yet neither spectral clustering, PageRank, heat-kernel diffusion, effective
+    resistance, nor local r-ball coordinate-decorated graph features yield any sub-rho
+    (< O(sqrt(N))) shortcut on cold prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 16 prime orders N in [101, 509], does exact DFT evaluation confirm O(1/N)
+        spectral-gap decay (OLS ~ -1.00) on fixed-k Cay(Z/NZ, {+-1, +-floor(sqrt(N))}) vs
+        bounded Alon-Roichman expansion (mean |lambda_2|/d <= 0.65), and does Fiedler
+        spectral bisection recover 24/24 planted 2-community SBM/barbell graphs [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 12 primes p in [101, 509], does exact Phi_2(X, Y) == 0 construction over
+        F_{p^2} build the complete supersingular 2-isogeny graph X(p, 2) satisfying Pizer's
+        Ramanujan bound |lambda_2| <= 2*sqrt(2) on 12/12 primes [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 16 small prime-order E(F_p) curves (p in [101, 509]), does Cay(E(F_p), S) exhibit
+        16/16 exact isomorphism to Cay(Z/NZ, {+-1, +-m}) and exact vertex-transitivity across
+        100% of vertices (degree 4, max |p_t(Q,Q) - p_t(G,G)| < 1e-14 for t=1..8, identical
+        r-ball counts for r=1..4), while global Fiedler/PageRank/resistance require Omega(N)
+        vertex visits (OLS >= 1.00 >> 0.50) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 28 cold prime-order curves (12..18b, 28,000 cold targets), do local r-ball
+        coordinate-decorated Cayley features leak zero bits of k (0/28 sig, mean AUC ~ 0.50,
+        mean MI_bc ~ 0.000, max |Z| < 3.5), and does W=16 negation Pollard rho (112/112
+        verified solves, OLS ~ 0.50, O(1) RAM) beat global spectral/PageRank solvers
+        (OLS >= 1.00, Omega(N) RAM) on 28/28 cold curves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the Cayley vertex-transitivity automorphism theorem, t-step closed-walk and
+        r-ball invariance, d-regular row-sum eigenvalue, 2D-torus polynomial ball-growth
+        diameter wall, global Omega(N) floor, and secp256k1 >= 2^255 (+128-bit gap vs rho)
+        certification be proved in zero-dep Core Lean 4 v4.34.1 with >= 150 theorems and
+        0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Fixed-k d=4 torus Cayley gap decays at OLS in [-1.25, -0.75] (~ -1.00);
+        Alon-Roichman keeps mean |lambda_2|/d <= 0.65; Fiedler bisection recovers 24/24
+        planted 2-community graphs (100% accuracy, ARI = 1.0, iter OLS <= 0.25) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        12/12 supersingular 2-isogeny graphs X(p, 2) (p in [101, 509]) pass exact vertex
+        count, 3-regularity, Eichler mass formula, and Pizer's Ramanujan bound
+        |lambda_2| <= 2*sqrt(2) = 2.828427 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        16/16 small prime-order E(F_p) curves match Cay(Z/NZ, {+-1, +-m}) with 0 edge
+        mismatches and exact vertex-transitivity (100% deg 4, max return-prob diff < 1e-14,
+        100% identical r-ball counts), while global Fiedler/PageRank/resistance scale at
+        OLS >= 1.00 >> 0.50 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        0/28 cold curves (28,000 targets) leak k via local r-ball coordinate-decorated
+        Cayley features (mean AUC in [0.48, 0.52], mean MI_bc <= 0.02 bits, max |Z| < 3.5,
+        0/28 cold solves) [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q4]
+      text: >-
+        W=16 negation Pollard rho achieves 112/112 verified cold solves (OLS in [0.44, 0.56],
+        < 2 KiB RAM) and strictly beats global spectral/PageRank/resistance solvers
+        (OLS >= 1.00, Omega(N) RAM) on 28/28 cold curves [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/SpectralGraphRamanujanVertexTransitiveEcWall.lean compiles under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 150 public theorems, 0 sorry, and
+        [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-spectral-graph-ramanujan-vertex-transitive-ec-20261225
+paths:
+  root: research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225
+  out: research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust spectral/Ramanujan/Cayley EC crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225/native/target/release/prime_spectral_graph_ramanujan_ec
+      - --seeds
+      - research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-spectral-graph-ramanujan-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-spectral-graph-ramanujan-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        16/16 abelian Cayley spectra confirm O(1/N) fixed-k gap decay vs bounded
+        Alon-Roichman expansion (mean |lambda_2|/d <= 0.65); 24/24 planted 2-community
+        graphs achieve 100% Fiedler recovery; 12/12 supersingular X(p, 2) graphs satisfy
+        Pizer's Ramanujan bound |lambda_2| <= 2*sqrt(2) [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: zero-dep Rust spectral, Fiedler, and F_{p^2} Phi_2
+        Ramanujan engines accurately recover expansion, communities, and Ramanujan spectra
+        [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        16/16 small prime-order E(F_p) curves confirm exact Cayley isomorphism and
+        vertex-transitivity (max return-prob diff < 1e-14, 100% identical r-balls) with
+        global spectral OLS >= 1.00; 0/28 cold curves leak k via local coordinate-decorated
+        Cayley features (mean AUC ~ 0.50, MI_bc <= 0.02, max |Z| < 3.5); W=16 Pollard rho
+        verifies 112/112 solves and beats global spectral solvers on 28/28 curves
+        [pcc:unverified].
+      verdict: >-
+        Negative prime-field EC obstruction confirmed: spectral graph algorithms, Fiedler
+        clustering, PageRank, effective resistance, and local r-ball Cayley features cannot
+        yield any sub-rho shortcut on cold prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Core Lean 4 v4.34.1 builds in < 15 s with >= 150 public theorems, 0 sorry, and
+        standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Cayley vertex-transitivity automorphism, closed-walk/r-ball constancy, 2D-torus
+        non-expansion diameter wall, global Omega(N) floor, and secp256k1 +128-bit gap
+        certified in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any positive control fails spectral accuracy, Fiedler recovery, or X(p, 2) Eichler/Ramanujan checks.
+    - Any Cay(E(F_p), S) isomorphism mismatch or vertex-transitivity violation occurs.
+    - Any W=16 Pollard rho solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding timeout is recorded censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225/REPORT.md
+    - research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225/REPORT.svg
+    - research/prime_field_spectral_graph_ramanujan_vertex_transitive_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-spectral-graph-ramanujan-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
