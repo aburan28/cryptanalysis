@@ -1,57 +1,63 @@
-# Resume: cryptanalysis @ claude/blissful-johnson-qqryxs
+# Resume: cryptanalysis @ optimize/ecc2k130-ic-optloop-20261225
 
 ## Goal
-Round 6 of the lab's 40-step SHA-2 collision goal (workspace `docs/notes/sha256-collision-40-20261127/`):
-test whether pinning a concrete modular schedule-kernel element lets a SAT solver find an R = 19
-step-reduced SHA-256 collision (standard IV, both messages free). Draft PR
-https://github.com/isogeny-labs/cryptanalysis/pull/3257 (the Rust port of the Python instrument, landed
-at e67cae4b1); workspace tracking PR #878 (round-6 ACTIVE line).
-
-## Lead / hypothesis
-Rounds 4-5 (workspace notes 05, 06): state-window guidance gives ~900x at R = 18 but the fast route has no
-placement in the expansion-invisible words at R >= 19; a free message schedule solves to R = 64 in < 0.5 s
-while the real schedule leaves R = 19 unsolved past 1500 s; `--zero-expanded` 0/3. Hypothesis: the solver
-fails on the *joint* search; pin the schedule difference (stage 1 finds it) and search only the state.
-Prediction / falsification: `research/sha256_trail_r6_20261222/PROTOCOL.md`.
-
-## Spec
-`research/sha256_trail_r6_20261222/PROTOCOL.md` and `seed_manifest.json` (frozen before the first run).
-
-## Commands
-Build: `cd suite && cargo build --release --features cadical --bin ca-icx`
-Stage 1: `suite/target/release/ca-icx sha2-trail 19 --expansion-only [--diff-words 0,9] --manifest-master <hex> --study-id sha256-r6-kernel-pin-20261222 --case-id S1-E2-rep1 --timeout 120 --out research/sha256_trail_r6_20261222/data/stage1.jsonl`
-Stage 2: `... sha2-trail 19 --dead-from 10 --pin-diff "<pin_string from stage 1>" --case-id S2-E2-df10-rep1 --timeout 1500 --out .../data/stage2.jsonl`
-Each launcher wrapped in `python3 tools/benchrec.py run benchmarks/records/<record>.json -- <command>`.
+Aggressive IC optimization loop (owner ask, 2026-12-25): perf-driven CPU
+pass + GPU kernel optimizations on the ECC2K-130 index calculus codebase.
+Worktree `/home/adamburan/work/wt-ic-optloop-20261225`, off the inc68 chain
+head (`243979d534`). PR #3464 (draft, stacked on #3427's branch).
 
 ## State
-Rust port landed (PR #3257, e67cae4b1): 14 suite tests pass with `--features cadical`, round-4 R=18 result
-reproduced (0.10 s, word set [3,4,5,6,7,8,11]); round-6 arms (`--expansion-only`, `--pin-diff`) implemented and
-tested; `research/sha256_trail_r6_20261222/{PROTOCOL.md,seed_manifest.json}` frozen; benchmark record
-`benchmarks/records/20261222T0554Z-sha256-trail-r6-kernel-pin.json` opened. No stage-1 or stage-2 cell has run yet.
+DONE (this session, two entries in docs/session-logs/2026-12-25.md):
 
-## Evidence so far
-Rust port tests (14 pass with `--features cadical`): R=18 dead-from-8 reproduces round 4 in 0.10 s with word
-set [3,4,5,6,7,8,11]; a non-trivial R=19 schedule-kernel element is found in 0.05 s by the in-tree solver.
+1. **GPU increment shipped**: sigma-walk 512x1 block geometry, +3.97%
+   median (3 interleaved pairs, RTX PRO 6000 Max-Q, 2454.0 -> 2551.5 M
+   it/s); points identical (sorted DP-record set hashes, both devices),
+   hosttest 2,862 checks + 48/48 known answers, health 10,209,264 reports
+   fault-free, 88/88 golden-model re-walks. New Makefile sigma preset.
+   CHAIN_FIRST/unroll2/prefetch neutral/negative. Bench record
+   `20261225T1447Z-sigma-geom512-20261225` (measured, closed).
 
-## Failed approaches (so far, in the Python rounds)
-Message-support windows, fixed weight-25 trail, weight caps (round 3); state windows at R>=19, invisible
-support, zero-expanded, SFS (rounds 4-5). All recorded in the workspace notes.
+2. **ncu attribution + PGO regeneration**:
+   - ncu (sudo; ERR_NVGPUCTRPERM otherwise): sigma walk is ALU-bound
+     (ALU-heavy pipe 87%), NOT carry-less-bound (xu 2.25% — the README's
+     clmad floor prices the TABLE walk). The Frobenius mask network (49
+     stages, noinline, 352 instr) is ~28% of runtime; sigma is an affine
+     bit permutation (i -> 2^j(i+1)-1 mod 131); the network is dense for
+     every j, beats the gather floor, and the squaring alternative is
+     -48% (divergence). **Network at its floor — no increment available
+     without a representation change.** Remaining GPU headroom: the
+     non-network ALU work (products/reductions ~108 LOP3/slot + 66
+     shifts/slot, INT64 addressing at 1/16 rate) — unattributed.
+   - PGO regenerated under rustc 1.101.0 (recorded profile was keyed to
+     the uninstalled 1.100.1): gate PASS both degrees (all counters,
+     recovered logs, s bit-identical); −3.15% deg-23 / −5.37% deg-13
+     (5 interleaved pairs each, spread <2K). Recipe workdir cached at
+     /var/tmp/opencode/pgo-101.
+   - CPU chain source pool: exhausted (fresh perf record confirms ticks
+     193-200 verdict on 1.101.0).
 
-## Budget
-4 vCPU shared container. Stage 1 ~ minutes. Stage 2 decisive 3 x 1500 s (parallel), exploratory 6 x 600 s.
+## Open threads (next concrete steps)
+1. Track PR #3464 to merge; fix any CI failures it causes.
+2. Fleet health check (`deploy/gpu-health/`) on campaign fleet nodes
+   before they adopt the 512x1 preset.
+3. If another GPU increment is wanted: SASS-level pass over the product
+   reduction path (the non-network ALU pool) — the last unattributed
+   GPU cost.
+4. Merge campaign for the stack (inc28 gates were queued as of tick 211).
 
-## Runs in flight
-None. Launchers to come run under `python3 tools/benchrec.py run $BENCHREC -- ...` and append to
-`research/sha256_trail_r6_20261222/data/stage1.jsonl` / `stage2.jsonl`; a cell that dies with the container is
-simply re-run from the manifest (seeds are derived, never stored elsewhere).
+## Environment notes
+- CUDA device order REVERSED vs nvidia-smi: CUDA 0 = RTX PRO 6000 Max-Q
+  (188 SMs), CUDA 1 = RTX PRO 4500 (82 SMs).
+- Both GPUs busy (campaign walkers + vLLM); A/Bs under identical load on
+  CUDA device 0; absolute it/s not comparable to README rows.
+- Host at load ~800 (runaway ecdlp_l12_w3_check test, ~43 cores since
+  Dec 24); wall-clock is load-dominated — instructions:u and it/s A/Bs
+  are unaffected.
+- `make test` fails at cputest on this machine (pre-existing g++ 15.2.0
+  vs f131x.h AVX-512 types); hosttest passes.
+- ncu needs sudo (profiling counters restricted to admin).
 
 ## Stop and success conditions
-Success: a decisive cell (E2, dead-from 10) returns SAT with `verified_independent: true` on a majority of the
-3 replicates within 1500 s — then record the R=19 collision as the result and try R=20 the same way.
-Stop (falsified): 0 of 3 decisive and no exploratory solve — write REPORT.md with every cell, close the
-benchmark record, note 07 in the workspace, tick the round-6 lines, mark PRs ready. Hard stop on any
-authorization, S3/AWS or budget blocker: record it in REPORT.md and leave the ACTIVE lines unticked.
-
-## Next steps
-Run C1 plumbing control, then stage 1 (E1, E2, E3), record delta_mod, then stage 2 decisive + exploratory,
-then REPORT.md, benchrec metrics/close, workspace note 07, tick ACTIVE lines, PR ready.
+Success (met): landed, verified, measured GPU speedup + closed bench
+record + PGO layer restored. Never ship a kernel change without the
+point-identity gate (sorted DP-record set hashes) and a health run.

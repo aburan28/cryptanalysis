@@ -59,10 +59,18 @@ WALK  ?= sigma
 BATCH ?= 16
 
 ifeq ($(WALK),sigma)
-# The campaign fleet's preset (github.com/aburan28/crypto ecc2k130/aws/build.sh):
-# two 256-thread blocks per SM, the Frobenius masks in shared memory.
-THREADS   ?= 256
-MINBLOCKS ?= 2
+# The campaign's walk.  Geometry: one block of 512 threads per SM.  Measured
+# 2026-12-25 on this node (RTX PRO 6000 Max-Q + RTX PRO 4500, both devices
+# under identical load): +3.97% median over the fleet's 2x256 preset across
+# 3 interleaved bench pairs (2454.0 -> 2551.5 M it/s; per-pair +4.02/+4.30/
+# +3.21%).  Points identical (sorted DP-record set hash over both devices),
+# and a 60 s health run on each device checked 10.2M reports fault-free with
+# 88/88 golden-model re-walks.  The campaign fleet's preset (github.com/
+# aburan28/crypto ecc2k130/aws/build.sh) is two 256-thread blocks per SM;
+# fleet builds that pass THREADS/MINBLOCKS explicitly are unaffected.  The
+# Frobenius masks stay in shared memory.
+THREADS   ?= 512
+MINBLOCKS ?= 1
 WALKDEFS  := -DECC_WALK_TABLE=0 -DECC_PACKED_SHARED_SIGMA=1
 else ifeq ($(WALK),table)
 # One block of 512 threads keeps one copy of the 48.7 KB walk table in shared
