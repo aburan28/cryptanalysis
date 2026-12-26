@@ -1,0 +1,96 @@
+{
+  "branch": "research/prime-wiedemann-krylov-sparse-la-relation-ec-20261225",
+  "closed_utc": "2026-12-26T17:03:35+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/native/target/release/prime_wiedemann_ec",
+        "--seeds",
+        "research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-wiedemann-krylov-sparse-la-relation-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T17:00:56+00:00",
+      "wall_s": 0.065
+    }
+  ],
+  "commit": "268246bc8e768c9c6744bc151ed32be1c340972d",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T17:00:56+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-wiedemann-krylov-sparse-la-relation-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1700Z-prime-wiedemann-krylov-sparse-la-relation-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": null,
+      "name": "b128_dense_over_wiedemann_fmuls",
+      "note": "Panel 1 B=128 Sparse Wiedemann speedup over exact Dense GE in fmuls (RAM 8.00x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.0488
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "p3a_b18_m4_forced_over_rho",
+      "note": "Panel 3A 18b cold m=4 2+2 MITM at B=ceil(N^{1/5}) EC ops divided by W=16 negation Pollard rho (150.8x Wiedemann LA)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 47.2674
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Clean-tree zero-dep Rust 4-panel native benchmark wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.065
+    }
+  ],
+  "problem": "ecdlp:prime-wiedemann-krylov-sparse-la-relation-ec",
+  "raw": [
+    {
+      "bytes": 33896,
+      "path": "benchmarks/20261225-prime-wiedemann-krylov-sparse-la-relation-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/91/91914ecf85b8d930dc0eb8a399e1bc6b4040b9d4c15b9866b4a820cbe7ab87c6",
+      "sha256": "91914ecf85b8d930dc0eb8a399e1bc6b4040b9d4c15b9866b4a820cbe7ab87c6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_wiedemann_krylov_sparse_la_relation_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-wiedemann-krylov-sparse-la-relation-ec",
+  "status": "measured",
+  "summary": "Wave 106A EXP-PWIE-001: P1 24/24 Sparse Wiedemann (OLS 1.993 vs Dense GE 2.980, B=128 3.05x fmuls & 8.00x RAM), P2 16/16 live sub-rho F_p* IC (OLS 0.242 vs rho 0.509, 1.16x @ 22b), P3A/4 28 cold E(F_p) curves 12..18b (LA OLS 0.376 < 0.50 vs m3 0.651, m4_opt 0.640, m4_forced 0.836 losing 28/28 to 112/112 W=16 neg rho OLS 0.499), P3B 16/16 full rank B-1 + 252 Core Lean 4 theorems (0 sorry)",
+  "validation": null
+}
