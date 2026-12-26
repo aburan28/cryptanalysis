@@ -1,0 +1,174 @@
+{
+  "branch": "research/prime-multi-model-birational-invariance-20261225",
+  "closed_utc": "2026-12-26T01:56:22+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_multi_model_birational_invariance_20261225/native/target/release/prime_multi_model",
+        "--seeds",
+        "research/prime_field_multi_model_birational_invariance_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-multi-model-birational-invariance/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T01:53:36+00:00",
+      "wall_s": 3.248
+    }
+  ],
+  "commit": "67a34acf94f14d3aa15f2d9f04dc12da9bad9fa0",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T01:53:36+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-multi-model-birational-invariance"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0153Z-prime-multi-model-birational-invariance",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "p1_mont_fmul_speedup",
+      "note": "Panel 1 Montgomery x-only ladder (10.00 fmul/bit) vs Weierstrass Jacobian (16.37 fmul/bit) at 1.0000x step count",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.6372
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "p1_edwards_fmul_speedup",
+      "note": "Panel 1 Twisted Edwards extended (13.22 fmul/bit) vs Weierstrass Jacobian (16.37 fmul/bit) at 1.0000x step count",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.2388
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_max_abs_rel_z",
+      "note": "Panel 2 max |pooled Z| across all 7 models and m=2,3 small-coord vs matched random FB (< 2.0 null)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.9366
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_max_abs_pseudo_z",
+      "note": "Panel 2 max |pooled Z| across all 7 models x {Pearson |r|, 16x16 MI, 512-FWHT} vs 200-perm null (< 2.0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.8912
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p2_pooled_rho_slope",
+      "note": "Panel 2 pooled W=16 Pollard rho OLS log2(ops) vs log2(r) across 5 curve models (64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3515,
+        0.5904
+      ],
+      "unit": "ratio",
+      "value": 0.4709
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p2_pooled_ic_m2_slope",
+      "note": "Panel 2 pooled cold m=2 small-coord IC OLS slope across 5 curve models (64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.5262,
+        0.639
+      ],
+      "unit": "ratio",
+      "value": 0.5826
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p3_mont_cell_ratio",
+      "note": "Panel 3 live msolve 0.11.0 F4 Montgomery S_3 vs Weierstrass S_3 peak Macaulay cell ratio (12/12 exact 1.0000x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "p3_max_4var_cell_blowup",
+      "note": "Panel 3 peak Macaulay cell blowup of 4/5-var models (range 26.0x..2464.1x) vs 2-var S_3 (69/69 uncensored, 21/21 parity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2464.0769
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end clean-tree zero-dep Rust + live msolve 0.11.0 F4 wall time (Panels 1-3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 3.248
+    }
+  ],
+  "problem": "ecdlp:prime-multi-model-birational-invariance",
+  "raw": [
+    {
+      "bytes": 55080,
+      "path": "benchmarks/20261225-prime-multi-model-birational-invariance/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/21/21de44c9a42b5b2e039d59cf40e3f93f88abf1b81214e3a4361e894104821f83",
+      "sha256": "21de44c9a42b5b2e039d59cf40e3f93f88abf1b81214e3a4361e894104821f83",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_multi_model_birational_invariance_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_multi_model_birational_invariance_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-multi-model-birational-invariance",
+  "status": "measured",
+  "summary": "Wave 62C multi-model birational invariance: P1 12800/12800 iso + 2000/2000 arith parity (1.64x Mont, 1.24x Ed fmul/bit at 1.0000x steps); P2 max|rel Z|=1.937, max|pseudo Z|=1.891, 128/128 ECDLP (rho 0.4709 vs IC 0.5826); P3 69/69 uncensored msolve F4 (21/21 parity, Mont 1.000x, 4v+ 26.0x..2464.1x); P4 93 Lean 4 theorems (0 sorry)",
+  "validation": null
+}
