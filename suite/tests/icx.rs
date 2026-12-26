@@ -201,6 +201,39 @@ fn xedni_lift_cli_supports_jksst_projective_frame_mode() {
 }
 
 #[test]
+fn prime_relation_hilbert_cli_has_membership_positive_controls() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/prime_relation_hilbert.json"
+    );
+    let v = run_json(&["prime-relation-hilbert", "--input", fixture]);
+    assert_eq!(v["operation"], "prime-relation-hilbert");
+    assert_eq!(v["result"]["cells"].as_array().unwrap().len(), 3);
+    assert_eq!(v["result"]["all_positive_controls_pass"], true);
+    assert!(v["result"]["cells"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|cell| cell["relation_rows"] == cell["control_rows"]));
+}
+
+#[test]
+fn xedni_coordinate_control_cli_visits_every_nonzero_target() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/xedni_coordinate_control_p67.json"
+    );
+    let v = run_json(&["xedni-coordinate-control", "--input", fixture]);
+    assert_eq!(v["operation"], "xedni-coordinate-control");
+    assert_eq!(v["result"]["coordinate_input_only"], true);
+    assert_eq!(v["result"]["planted_scalar_excluded_from_solver_input"], true);
+    assert_eq!(v["result"]["targets_evaluated"], 52);
+    assert_eq!(v["result"]["all_verified"], false);
+    assert_eq!(v["result"]["rows"][0]["target"], serde_json::json!(["1", "3"]));
+    assert_eq!(v["result"]["rows"][51]["target"], serde_json::json!(["1", "64"]));
+}
+
+#[test]
 fn xedni_solve_cli_recovers_non_collinear_discrete_log_and_reports_rho_gap() {
     let fixture = concat!(
         env!("CARGO_MANIFEST_DIR"),

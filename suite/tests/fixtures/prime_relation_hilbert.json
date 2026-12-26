@@ -1,0 +1,7 @@
+{
+  "base_size": 4,
+  "seed": 20261220,
+  "instances": [
+    {"modulus": 67, "a": 3, "b": 5}
+  ]
+}

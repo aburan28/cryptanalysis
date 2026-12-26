@@ -1,219 +1,157 @@
-# Resume: cryptanalysis @ opencode/curve125-wide-rho-20261219
+# Resume: cryptanalysis @ research/prime-lifting-e2e-20261220
 
 ## Goal
-Break the ecdlp.live **curve125** daily challenge (p = 2^125 - 9, 123-bit
-prime-order subgroup, cofactor 4) with this repo's tooling: wide prime-order
-Pollard rho (q < 2^256), the curve125 public-challenge fixture, and a CUDA
-Blackwell (sm_120) two-limb device Montgomery rho kernel; recover d for the
-round-34945012 target Q and verify [d]G = Q. Worktree
-`/home/adamburan/work/wt-curve125-wide-rho-20261219`, branch
-`opencode/curve125-wide-rho-20261219`, draft PR
-https://github.com/isogeny-labs/cryptanalysis/pull/3093, Conductor task
-`T-806`.
+
+Build exact end-to-end prime-field lifting and hashed-tensor machinery and evaluate non-generic prime-field
+ECDLP algorithms through coordinate-only controls. Tracking draft PR
+https://github.com/isogeny-labs/cryptanalysis/pull/3108. ACTIVE.md is deferred to T-764.
+Worktree: `/home/adamburan/work/wt-prime-lifting-e2e-20261220`.
 
 ## Lead / hypothesis
-No structural shortcut exists (checked 2026-12-19): embedding degree > 24
-(no MOV), Frobenius discriminant ~ 2^125 (no efficient CM endomorphism, no
-GLV), not anomalous, n prime. Generic Pollard rho at ~2^61 group operations
-is the only known path — matching the site's "~2^61 ops". The challenge is
-public (ecdlp.live API: curve params, daily drand-derived Q, proof rules),
-so it is inside the repo's authorized target scope.
 
-## Current state (all committed and pushed on the branch)
+The active hybrid lead is a Coleman--Lie elliptic-net gauge test. It combines formal Lie-group saturation,
+single and iterated Coleman integrals, and the elliptic-net zero-lattice slope. The key identifiability issue
+is the free formal lift discrepancy: for every candidate scalar e, a correction T_e may satisfy
+`log([N]Q~)=e log([N]G~)+N log(T_e)`. A sub-rho algorithm requires an explicit gauge-breaking global or
+torsion relation with charged construction cost. Local iterated functionals alone are functions of the same
+one-dimensional coordinate and do not remove this freedom.
 
-0. **PR #3093 status (2026-12-20)**: owner marked it ready-for-review at
-   00:58Z. The pushed branch did NOT compile (6440a2b6f's gpu_rho.c calls
-   wrho_tab_*/cw_rho_resolve_collision whose definitions/declarations the
-   previous session left uncommitted); fix commit c3f066891f exports the
-   shared helper layer — clean CUDA 13.5 rebuild + ctest 25/25 pass.
-   Merge of origin/main resolved (ACTIVE.md auto; 2026-12-19 session log
-   kept both sections). Merge is BLOCKED by a repo ruleset: "3 of 3
-   required status checks are failing" — every check on main and here fails
-   with "The job was not started because an Actions budget is preventing
-   further use" (org Actions budget exhausted since ~21:26Z Dec 19; last
-   green commit 85b616e3d2). Evidence comment on the PR
-   (#issuecomment-7879124188). Needs the owner to raise/reset the Actions
-   budget (or relax the ruleset), then `gh pr merge 3093 --merge
-   --match-head-commit <head>`. The 2026-12-20 session log
-   (docs/session-logs/2026-12-20.md) is written but UNTRACKED — the
-   non-draft freeze blocks adding .md files to the ready PR; it goes in a
-   follow-up PR after #3093 merges.
-1. `ca_wrho_solve_u256` (C wide layer): wide rho for prime subgroup orders
-   q < 2^256 — commit ec138a30d. `ca wide rho --q <256-bit>` CLI + FFI
-   `caw_rho_u256`. Tests: fp-j0-b80 known-log solve (0x13da recovered),
-   curve125 capped walk. Full C suite 25/25.
-2. Wide two-limb CUDA rho (p < 2^128, q < 2^128): commit 6440a2b6f —
-   `cuda/ca_device.cuh` (2-limb Montgomery CIOS + wide walk body), wide
-   driver with checkpoint/resume (`src/gpu_rho.c`), CUDA + emulator
-   backends, `ca wide gpu-rho` CLI with `--checkpoint/--progress-secs/
-   --checkpoint-secs`, `ca_gpu_wrho_solve[_checkpointed]`. CMake: sm_120
-   added (CUDA 13 dropped sm_70) + CUDA include path fix for gpu_cuda.c.
-   Verified: device arithmetic parity vs ca_u256 (3 two-limb primes),
-   walk invariant with negation map, known-log end-to-end solve on
-   fp-j0-b80 through emulator AND CUDA on RTX PRO 6000 Blackwell (sm_120).
-3. curve125 corpus fixture: commit c9b059fdc — `challenges/ecc/generate.py`
-   `build_published()` + regenerated corpus (264 curves; validate.py passes
-   all 97 prime-field records) + session log.
-4. Throughput record: commit 30a2d529f —
-   `benchmarks/records/20261219T2332Z-curve125-wide-gpu-rho-throughput.json`
-   (censored by max_ops by design): ~9.8e8 walk steps/s on one RTX PRO 6000
-   Blackwell co-tenanting with vLLM; ~6.2e8 on RTX PRO 4500 with the
-   ECC2K-130 GPU walk. CA_GPU_W sweep: W=8 default (W=4 slower 6.6e8; W=16
-   ~13% faster on free VRAM but OOMs on the vLLM-loaded device; W=32 n/a).
+## Spec
 
-## Key commands
-- Build (CPU): `cmake -B /tmp/ca-build-cpu -DCA_CUDA=OFF && cmake --build /tmp/ca-build-cpu -j 8`
-- Build (CUDA): `PATH=/usr/local/cuda-13.5/bin:$PATH cmake -B /tmp/ca-build-cuda -DCA_CUDA=ON -DCMAKE_CUDA_COMPILER=/usr/local/cuda-13.5/bin/nvcc && cmake --build /tmp/ca-build-cuda -j 8`
-- Known-log check (fast, any machine):
-  `/tmp/ca-build-cuda/ca wide gpu-rho --group ec --p 0x80000000000000e7e4ef --a 0 --b 1 --order 0xd45d87bf --g 0x2d63e96ced26c67e4fc4,0xd3692280f3b60fba508 --h 0x7e28c808c27f1f1075a9,0x7303ff317da8f25e2c15 --backend cuda --seed 1`
-  → expect x = 5082.
-- curve125 run (durable):
-  `/tmp/ca-build-cuda/ca wide gpu-rho --group ec --p 0x1ffffffffffffffffffffffffffffff7 --a 0x15555555555555555555555341571e0f --b 0x0f684bda12f684bda1308f79f3c0fd9b --order 0x07fffffffffffffff86372349fbba0eb --g 0x15555555555555555555555555562a79,0x0b976324a6df18ef4c6bca2f90249a7e --h <Qx>,<Qy> --backend cuda --device 0 --seed <S> --checkpoint <path> --checkpoint-secs 3600`
-- Target Q (round 34945012, 2026-12-19): x = 0x1419a442bac286d44546ce4d1f9dde63, y = 0x0b6d4720701f57fb2195f9915db5d7e8 (also in challenges/ecc/curves/curve125.json). A fresh daily Q comes from https://ecdlp.live/api/curve/curve125 (round + randomness in the response).
-- Verify a recovered d: `ca wide rho`-style scalar replay — the solvers already verify [d]G == Q before returning; for the record, re-run the C library's verify or the suite's checker.
+- E2E: `E2E-PROTOCOL.md`, `e2e_p67.json`, `SEEDS.json`, `INSTRUMENT.json`; source
+  `ecf2228b0ecc96b0f669e31c88638fb9f4642c07`; ca-icx
+  `98fe75c9de2dd1013a7e9f6d5754134b876f30b7f784257fa5de61c39f985702`.
+- N=8 screen: `NON-GENERIC-PROTOCOL.md`, SHA-256
+  `d871f419f9bb8359bf4134b9c4a6b0de9eb3302c31105c83ff3ee1b26563d12a`; `hilbert.json`, SHA-256
+  `e85b4c90c27f06c62f1941102469eaf4f68242ce578f5d2df0b64af7592b6b3e`; `HILBERT-INSTRUMENT.json`.
+- N=12 scaling: `SCALING-PROTOCOL.md`, SHA-256
+  `96bd6a961db57dc686482c44b62f5987aba8ff790b4828b7bff38460160e2269`; `hilbert-n12.json`, SHA-256
+  `71bcd4cbffc8d98b14a2332cd62027c14c42ea23f3cf38849a64eac307512d02`; `SCALING-INSTRUMENT.json`.
+- Lie/Coleman hybrid: `LIE-COLEMAN-PROTOCOL.md` and `lie_coleman_p67.json`, frozen before outcomes. All52
+  coordinate targets on E/F67 order53, precision6 and8 series terms, formal d=5 positive controls, independent
+  linear/quadratic replay and exhaustive wrong-candidate gauge checks. Two byte-identical reports required.
 
-## wrx90 runner farm (diagnosed + restored 2026-12-20 ~04:45Z)
-- 12 org-level runners on this box (~/actions-runner/*, systemd units
-  actions-runner-{crypto,wrx90-2..12}.service, 1 CPU / 8 GB slice cap on
-  actions-runner.slice).
-- wrx90-9..12 were stopped+disabled at 03:28Z by an interactive shell on
-  this machine; wrx90-8 stopped ~04:27Z (clean stop: NRestarts=0 with
-  Restart=always). The farm slice had hit its 8 GB cap (5.6 GB of it
-  reclaimable page cache; 22 OOM kills on record) — the downsizing was
-  capacity management.
-- All five restored (enable --now); 12 online at 04:44Z, immediately
-  picking up backlog jobs. Repo queue: 656 queued runs incl. wrx90-label
-  jobs back to 2026-10-10 — the curve125 CI job (run 50577626636) waits
-  behind that backlog; it is the demo layer, not the solve.
-- If OOM kills resume in the slice, downsize again or raise the slice cap
-  (owner decision; the resource rule is to shrink footprints first).
+N=8 uses public curves (67,3,5),(127,3,2),(251,3,12), seed20261220, nine cells, 240 rows per cell.
+N=12 uses fresh public curves (509,3,2),(1021,3,64),(4093,3,2), seed20261221, nine cells, 552 rows
+per cell. Both use interval/quadratic/random bases, four signs per ordered pair, matched random curve
+controls, exact ranks and two byte-identical reports.
 
-## eccp-109 Runpod fleet (launched 2026-12-20 ~05:30Z; 20/20 solving ~07:50Z)
-- Owner approved: solve eccp-109 (Certicom 1997 Level I, re-run daily by
-  ecdlp.live; p = 0x1bd579792b380b5b521e6d9fb599, 109-bit prime subgroup,
-  work ~2^54 ops) on Runpod while wrx90 keeps grinding curve125.
-- Driver: /var/tmp/opencode/eccp109-fleet/fleet.py (launch|status|stop,
-  state.json beside it). 30 pods, RTX 5090 preferred / 4090 fallback with
-  capacity retry; each pod gets a unique seed (0x9ECC109000000000+i), a
-  slim 9.3MB build tree shipped over ssh, and a detached script: CUDA
-  12.8 toolkit -> build ca at W=16 -> checkpointed solve
-  (/root/eccp109.ckpt, hourly) until collision -> /root/result.json.
-  Pod cap 192h (stopAt); budget guard $2000 (expected ~$1200).
-- Target: round 34973812's Q (x = 0x160edbefdc86983c2e7e59467494,
-  y = 0x12511a730529d62b0879ac923c36). Rounds rotate daily; the Dec-8
-  all-time record (Hatted_Magi, round 34628212) shows past-round solves
-  are recorded.
-- On solve: verify [d]G == Q with an independent Python point-multiplication
-  (not the solver binary), then submission message
-  `ecdlp.live|v1|eccp-109|<round>|<handle>` ECDSA-SHA256 P1363 low-s —
-  OWNER HANDLE STILL NEEDED (also for curve125).
-- Pilot pod eccp109-pilot deleted before the fleet launch; ssh verified
-  direct+proxy on a test pod (account key registration works).
-- Slim build tree verified: /var/tmp/slim (CMakeLists+cmake+src+include+
-  cuda+tools) configures and builds `ca` standalone; git optional.
-- **Fleet state (~08:20Z)**: 6 pods WALKING — 3x RTX 5090 at
-  **3.87e9 ops/s** and 3x RTX 4090 at **~2.9e9 ops/s** (steady state,
-  W=16; the 4090s are near-parity at half the price — best $/op so far),
-  ~$3.09/hr combined, ~2.0e10 ops/s total. 14 pods died with
-  `cudaGetDeviceCount` -> 999: their hosts ship a broken nvidia-uvm
-  (/dev/nvidia-uvm open returns EIO while nvidia-smi looks fine; kernel
-  module == userland version, so not a skew) — terminated. A background
-  `fleet.py replace` watcher (pid in replace.log) keeps trying up to 14
-  replacements; each new pod is cuInit health-probed BEFORE shipping, so
-  broken hosts are rejected in seconds.
-- ETA at 6 pods: mean ~10-12 days (work 1.8-2.0e16), median ~7 days,
-  cost ~$750-900; if the replacements land (~20 pods total) it drops to
-  ~1-2 days at similar cost.
-- Driver bugs found and fixed en route: urllib 403 (site blocks the
-  default UA — send a User-Agent); 12 MB base64 ship argument exceeded
-  the per-arg limit (pipe the tarball over ssh stdin); the adopted-pod
-  probe `pgrep -f 'wide gpu-rho'` matched the probe's own shell (bracket
-  trick `ca[ ]wide` + HAVE_LOG file check now); launch records kept pod
-  ids through failures.
+## State
 
-## Runs in flight
-- **wrx90 durable runs**: `curve125-wrx90-d0` ACTIVE on device 0 (RTX
-  PRO 6000 Max-Q, vLLM co-tenant, ~1.17e9 steps/s measured), seed
-  34945012, checkpoint ~/curve125-runs/d0.ckpt (hourly), log d0.log.
-  Manage: `exp status/logs/stop curve125-wrx90-d0`.
-- `curve125-wrx90-d1` STOPPED 2026-12-20 ~08:35Z on owner instruction
-  ("my local rtx 4500 should run ecc2k130"): the RTX PRO 4500 is reserved
-  for the ECC2K-130 walk (pid 2844917); d1 was co-tenanting there.
-  Boot-resume disabled for d1. Its 226 MB checkpoint (DP table + progress,
-  seed 34945013, round-34945012 target) is kept at
-  ~/curve125-runs/d1.ckpt — resumable later on any W=8 binary with the
-  same seed/target if the owner wants it back on a different device.
-  d0 survives reboot (enabled unit, auto-resume); binary
-  ~/curve125-runs/ca built from branch head 586b41e199 (CUDA 13.5, W=8).
-  d0 confirmed walking at 1.166e9 ops/s; ETA ~55-88 years for
-  2.3e18-4.1e18 ops on the one remaining local GPU — wrx90 is the free
-  baseline layer under the Runpod fleets and the kernel-restructuring
-  target. If the owner re-targets to a later round's Q, `exp stop` d0,
-  edit the --h args, restart (the checkpoint identity includes the
-  target, so old checkpoints are simply rejected; only minutes of
-  progress are lost).
-- CI: workflow run 50577626636 (`curve125 wrx90 solve`, push-triggered
-  from test/curve125-wrx90) was queued at 03:50Z behind the busy wrx90
-  runner farm.
-- Runpod: 6 eccp-109 fleet pods walking (see the eccp-109 section);
-  the user's ecc2k130-contrib worker qvv79x4cb86xg9 keeps running —
-  not ours.
-
-## Runpod v2 migration + pilot facts (2026-12-20)
-- REST v1 retired 2026-11-15. `cloud/runpod_pod.py` migrated to
-  https://api.runpod.io/v2 (commits ca314c8b6, 781cb1207): wrapped list,
-  PodStatus field, nested create body (single gpu.id — catalog
-  availability is stale, create() falls through the --gpu preference list
-  on capacity 400s), ssh.direct with ssh.proxy fallback, platform `stopAt`
-  lifetime cap (no API key inside the pod). `POST /v2/pods/{id}/exec`
-  (argv, timeoutSeconds <= 25) is the reliable control path.
-- **Proxy ssh now works**: our ed25519 key was appended to the account's
-  registered keys via `PUT /v2/account/ssh-keys` (existing keys preserved;
-  9 total). Proxy username = <podId>-<hash>@ssh.runpod.io.
-- **Measured, dedicated RTX 5090 community ($0.69/hr, driver 570/CUDA
-  12.8, W-sweep 2^34 ops)**: W=8 2.68e9 steps/s, W=16 **2.91e9** (+8%),
-  W=32 2.50e9 (revert). Known-log x=5082 end-to-end on the pod.
-  Checkpoint write/resume/identity-rejection all validated on the pod.
-- Cost model: expected work 2.3e18 (site estimate) to 4.1e18 (1.25*sqrt n)
-  ops; at 2.91e9/s and $0.69/hr a full solve is **$152k-$271k of GPU
-  time**, independent of fleet size/wall time (pods x hours invariant).
-  Rounds drop daily; totalCurveSolves = 0; past-round submittability is an
-  open owner question.
-- Pod health lessons: community hosts vary — some give direct ssh, some
-  are proxy-only; one host produced a pod that was RUNNING but 502 on exec
-  and "container not found" on the proxy even after restart (terminated).
-  Capacity is volatile on the minute scale (4090 in-stock then 400 within
-  minutes). The fleet launcher needs: create-retry loop, per-pod health
-  probe (exec `nvidia-smi`), replace-on-unhealthy, and a baked worker image
-  (the ecc2k130-contrib pattern) or a cheap checkout ship per pod.
-- `cloud/fleet.py` and `cloud/cairn_queue.py` still target REST v1 —
-  broken the same way; migration is mechanical (shapes recorded above).
+- E2E evaluator recovered and replayed 52/52 coordinate-only targets with zero errors, complete work and
+  byte-identical repeats. Aggregate 94 lifts, 55 certified relations, 52 non-collinear; work/rho
+  795.4537786774625. This is machinery validation only. `[pcc:unverified]`
+- Both N=8 and N=12 reports passed all nine degree-N membership positive controls and had
+  signal_count=0. N=8 raw SHA-256 `c6694c40e6fa4c690e3cbaa73540cb18d2862f97172c876bbb0ccfdc8eaf9cfe`;
+  N=12 raw SHA-256 `2b92124eac00d4e9c7f3d71ae9c2b7c3929c4912febff2843aed74dad5768d1f`.
+  Raw objects are verified in `/mnt/nas-data/artifacts/store` with committed/staged manifests.
+  `[pcc:unverified]`
+- Cayley--Bacharach is a previously explored route (merged cryptanalysis#1846), with 960/960 forced
+  hyperplane relations and no scaling benefit; do not repeat it. `[pcc:unverified]`
+- The registered XEDNI-FF-DEG2 proposal was not run: its admission rule asks for a derived exponent
+  below1/2 before measurement, while its registered prediction is at least1. No such derivation is
+  available. This is an unmet premise, not an empirical null.
+- Final source cleanup rebuilt ca-icx as
+  `34dfbf021d49655414b82ae1063eed59f07e07923065a0646179f080c64eb680`; focused tests pass13/13 Xedni
+  library,2/2 rank library,9/9 Xedni CLI and1/1 rank CLI. Full Clippy retains41 unrelated pre-existing
+  diagnostics, with none in the new rank module. Build/test and Clippy logs are NAS-backed under
+  `raw/qualification/`. `[pcc:unverified]`
+- Combined `REPORT.md`, inspected SVG/PDF/PNG and `render_report.py` are complete. Prose lint has0
+  findings; all8 raw report/log objects and the rendered PDF/PNG verify on NAS. `[pcc:unverified]`
+- Hashed-tensor coordinate machinery is implemented in `coordinate.rs` with `coordinate-control` and
+  `verify-coordinate`. Complete tensor package tests pass194/194, strict Clippy and format pass, and the
+  declared Rust1.85 all-target build passes. Strict Rustdoc retains four pre-existing broken links in
+  binary.rs/reduction.rs/structured.rs. Qualification logs are NAS-backed. `[pcc:unverified]`
+- Tensor release binary SHA-256 `cfab2b173a2f338ce3cdae26f70ea6b1012b4e2db78c38959c2369e62c985de2`.
+  Frozen protocol SHA-256 `5501bb5138a4cfc04b2bdd94b0f34e692c5ff246bb651426640ec1f100e613ed`;
+  input SHA-256 `0ed4d83a4d8c4e9ea5cae4f42311d7d67c8e88af14f7f06e8a8256a490317f57`.
+- Frozen F5 tensor control completed6/6 with zero solver/replay errors, byte-identical reports and separate
+  replay of both. Raw SHA-256 `fcae09192ddccdb71851f1d109ebd72532c6d2384ff044f110eeae1fa5f14270`.
+  Aggregate solver/replay work872816/6437;78 relations; all rows used Functional backend with zero public
+  contractions and zero recursive calls. This is finite machinery evidence only. `[pcc:unverified]`
+- Frozen F67 tensor control completed52/52 with zero solver/replay errors, byte-identical reports and
+  separate replay of both. Raw SHA-256 `276f6ceaddc4158b87674e3bc1bc1f55dfbcb7f542e212f74ee9e3bc4713f634`.
+  Aggregate solver/replay work212169737/184214;2136 relations; all52 rows used Functional backend with zero
+  recursive calls. `[pcc:unverified]`
+- F67 protocol/input/instrument are complete and raw files are NAS-backed. Both tensor panels are finite
+  correctness controls; neither exercises the Recursive backend or validates a speedup.
+- Static two-chord native replay is implemented and qualified:14 Rust crate tests and4 existing Python
+  emitter tests pass; full planted circuit witness replay passes and a corrupted auxiliary assignment is
+  rejected. Rust1.78 all-target check passes. Strict Clippy retains five pre-existing library findings and
+  none in the new replay binary. Qualification preceded any SAT solver run. `[pcc:unverified]`
+- First static invocation baseline planted returned SAT with selector0x2eddf, native4101-clause/group replay
+  passed, and the blocked-selector continuation was UNSAT with independent DRAT verification. Baseline
+  counters decisions403, conflicts1070, propagations781. Compact planted hit the300-second limit with
+  decisions8215419, conflicts2526635 and propagations1254444688, returning UNKNOWN; invocation1 is unresolved.
+  `[pcc:unverified]`
+- Run2 also returned UNKNOWN with8160310 decisions,2474377 conflicts and1227726963 propagations. Independent
+  Kissat4.0.3-2 returned UNKNOWN at300 seconds with5475994 decisions,1762310 conflicts and622144702
+  propagations. All37 solver-run evidence objects are NAS-verified, including compressed incomplete DRAT
+  artifacts. The compact solver-admission lead is unresolved; no null cases were reached. `[pcc:unverified]`
+- Baseline binary SHA-256 `fc852a5e663e2aa897bd961d74b9c4e7f86cb9ddc10d8555570eb1cf8cdd5f08`;
+  replay binary `a80878067c8416fb8613195a1fbb339c6ac479562a6d5ea65644b25c1d773eeb`; CaDiCaL2.1.3
+  binary `4acf586001aa286dff6e1a390a273023c3160f0175aba2693e3e6a0065089e70`; drat-trim binary
+  `e0be57a73addb80cd2e9321c7c42c17e2d52065fad7ca4c0799e63584101a1a6`.
+- Functional modular-reduction emitter is implemented and qualified. All17 native crate tests and4 existing
+  emitter tests pass, including all25 F5 pairs per operation, production auxiliary definedness and complete
+  planted clause replay. Final CNF has101381 variables,358310 clauses and SHA-256
+  `20ba269b5dd0febc8a80ff00b00b61f2a3ce437867cebfb0eabaa22d85aafcf1`; full native group replay passes and
+  corrupted auxiliary input is rejected. `[pcc:unverified]`
+- Functional emitter binary SHA-256 `fc92d0d99a57f1d26567969e30db2066979b14a4e575d81f2fc6a4f681ce210a`;
+  replay binary `ab0a1754d97b300c53d3cd6aee34c4060fe661ad76566e409cdf2dbf9e5de10e`. Rust1.78 all-target
+  check passes; strict Clippy retains five pre-existing library findings and none in the new emitter. No
+  functional solver run has occurred. `[pcc:unverified]`
+- `tools/benchrec.py gate` is blocked by the pre-existing integrity exclusion on
+  `benchmarks/records/20261104T0352Z-descent-walks-k0n53.json`; HEAD and origin/main have the same blob
+  and this branch changes no benchmark files. Do not repair that unrelated record in this branch.
+- Use `CHECKPOINT_TRANSPORT=git` and `ARTIFACTS_REMOTE=file:///mnt/nas-data/artifacts/store`. Cargo
+  targets stay local; obsolete prime-field Cargo caches were removed to recover root disk space.
 
 ## Next steps
-1. Owner actions needed (blocking):
-   a. **GitHub Actions budget** — exhausted since ~21:26Z Dec 19; every
-      workflow fails with "Actions budget is preventing further use" on
-      main and on this branch. Raise/reset it (org Settings → Billing),
-      then merge PR #3093 (`gh pr merge 3093 --merge --match-head-commit
-      <head>`; ruleset requires 3 checks, all budget-blocked).
-   b. Submission handle for ecdlp.live (needed when d is found).
-   c. Whether past rounds' Q are submittable (rounds drop daily; the API
-      exposes no history route) — decides whether we grind one fixed round.
-   d. Budget / fleet size for the solve: $152k-$271k GPU time at the
-      current kernel speed (5090 W=16, 2.91e9 steps/s); a 2x kernel
-      improvement halves it. Kernel restructuring (register-resident walk
-      state) is the open lever; the unroll attempt was negative.
-2. After #3093 merges: follow-up PR with docs/session-logs/2026-12-20.md
-   (written, untracked in this worktree), the fleet launcher (create-retry
-   + health probe + baked worker image), and the v1→v2 migration of
-   fleet.py / cairn_queue.py.
-3. When d is found: sign `ecdlp.live|v1|curve125|<round>|<handle>` ECDSA-
-   SHA256 P1363 low-s with the curve125 parameters; POST /api/submissions
-   (>= 2^60 work → 202 pending_validation + offline bundle).
-4. Tick the ACTIVE.md line when the challenge is actually broken.
 
-## Stop / success conditions
-- Success = recovered d with [d]G == Q verified by the library's scalar
-  multiplication, plus (optionally) an accepted ecdlp.live submission.
-- Stop = owner stops/pauses, or a GPU co-tenant job finishes and the run
-  is re-planned around it.
+1. Commit/push the frozen Lie/Coleman protocol and input; checkpoint before outcomes.
+2. Implement native `lie_coleman_gauge` and `ca-icx lie-coleman-gauge`: exact small-curve target generation,
+   independent Hensel lifts, formal saturation, single/iterated series ratios, coordinate-only scalar replay
+   and explicit free-correction construction for every wrong candidate.
+3. Require d=5 formal positive controls, all52 per-target outcomes and two byte-identical reports. Any
+   recovery claim requires independent `[x]G=Q`; isolated random-looking hits do not count as an algorithm.
+4. Archive raw reports on NAS, update the combined report and PR#3108. If gauge freedom excludes every local
+   candidate, pursue only an explicit gauge-breaking global/torsion construction with charged cost.
+
+Completed F67 replay commands:
+
+```sh
+bindings/rust/target/release/hashed-ecdl coordinate-control \
+  research/prime_lifting_e2e_20261220/tensor_e2e_p67.json RAW_PATH
+bindings/rust/target/release/hashed-ecdl verify-coordinate RAW_PATH
+```
+
+Require52 distinct targets,52/52 verified recoveries, zero errors and byte-identical F67 reports. Store raw
+outputs on NAS, update the combined visual report and PR#3108. The F5 panel is complete6/6; both tensor
+panels remain finite machinery controls, not evidence for the paper's asymptotic runtime.
+
+## Runs in flight
+
+None. Functional planted SAT returned UNKNOWN at300 seconds and later stages stopped under the frozen
+protocol. All functional qualification and solver artifacts are NAS-verified. No paid job, solver process or
+external pod is active.
+
+## Stop and success conditions
+
+The E2E52/52 result stays at machinery scope. Both Hilbert nulls close only their frozen curve, size and
+construction scopes. A mechanism signal needs an explicit control-separating polynomial or independent
+global relation, followed by a coordinate-only target experiment with all costs and matched rho. Rank
+alone never establishes an algorithm or speedup. Do not claim the requested novel algorithm from these
+controls. If stopping, leave the draft PR and explicit mathematical obstruction; the algorithm goal is open.
+
+The tensor control is complete only with6/6 independently replayed recoveries, zero solver/replay errors,
+all six coordinate targets retained and byte-identical reports. Partial output stays partial. Actual backend
+and recursive-call counts must be reported; finite functional fallback is not evidence for the source's
+recursive asymptotic bound. Performance requires fresh growing inputs, charged setup/query intervals and
+matched same-target rho under a separate protocol.
+
+## Open questions
+
+Does removing free quotient/remainder/carry witnesses make the two-chord circuit practically solvable while
+preserving exact signed model semantics? The current existential encoding timed out under CaDiCaL and Kissat.
+The functional-reduction ablation is the next test; no asymptotic-only substitute is admitted.

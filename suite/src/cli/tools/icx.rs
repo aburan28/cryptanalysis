@@ -8,6 +8,8 @@
 //! - `icx estimate <curve>` — the generic-attack cost and the honest IC
 //!   picture for this size, with heuristics named;
 //! - `icx xedni [curve]` — audit xedni's lift domain and evidence gates;
+//! - `icx xedni-solve` — run one coordinate-target Xedni solve;
+//! - `icx xedni-coordinate-control` — evaluate every nonzero scalar on a finite subgroup;
 //! - `icx xedni-relations` — decode verified relations from supplied lifts;
 //! - `icx xedni-rank-control` — compare lift availability and relation yield;
 //! - `icx xedni-auxiliary-control` — test explicit isogeny relation transport;
@@ -34,8 +36,8 @@ use serde_json::{json, Value};
 use crate::cryptanalysis::curve_catalog::{self, CatalogCurve, Family};
 use crate::cryptanalysis::{
     ic_engine, prime_fp_m3_ir, prime_fp_trail_truth, prime_m3_pencil_ratchet, prime_m4_ratchet,
-    prime_qq_prym_relations, prime_split_graph, prime_split_graph_replay, radon_tomography, xedni,
-    xedni_lift, xedni_solver,
+    prime_qq_prym_relations, prime_relation_hilbert, prime_split_graph, prime_split_graph_replay,
+    xedni, xedni_lift, xedni_solver,
 };
 
 #[derive(Parser)]
@@ -87,6 +89,10 @@ enum Action {
     XedniLift(XedniLiftArgs),
     /// Run the end-to-end JKSST + multi-prime-kernel-LLL Xedni ECDLP solver.
     XedniSolve(XedniSolveArgs),
+    /// Evaluate every nonzero target scalar with coordinate-only solver inputs.
+    XedniCoordinateControl(XedniSolveArgs),
+    /// Screen signed relation sets for unexpected coordinate-level polynomial dependencies.
+    PrimeRelationHilbert(PrimeRelationHilbertArgs),
     /// Collect and verify source relations from supplied direct Weierstrass lifts.
     XedniRelations(XedniRelationsArgs),
     /// Compare bounded lift availability and exact relation yield by global rank.
@@ -311,6 +317,13 @@ struct XedniLiftArgs {
 #[derive(Args)]
 struct XedniSolveArgs {
     /// JSON file specifying the prime curve, generator, subgroup_order, target, and solver parameters.
+    #[arg(long)]
+    input: std::path::PathBuf,
+}
+
+#[derive(Args)]
+struct PrimeRelationHilbertArgs {
+    /// JSON file specifying public curves, factor-base size and deterministic seed.
     #[arg(long)]
     input: std::path::PathBuf,
 }
@@ -608,6 +621,38 @@ fn xedni_relations_cmd(args: &XedniRelationsArgs) -> Result<Value, String> {
         "operation": "xedni-relations",
         "status": "complete",
         "scope": "exact relation decoding from supplied direct Weierstrass lifts; no natural-yield or ECDLP speedup claim",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn prime_relation_hilbert_cmd(args: &PrimeRelationHilbertArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: prime_relation_hilbert::HilbertConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = prime_relation_hilbert::run_hilbert_screen(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "prime-relation-hilbert",
+        "status": "complete",
+        "scope": "bounded exact relation-rank diagnostic; any rank signal requires an explicit polynomial and a separate E2E cost test",
+        "input": args.input,
+        "result": report,
+    }))
+}
+
+fn xedni_coordinate_control_cmd(args: &XedniSolveArgs) -> Result<Value, String> {
+    let bytes =
+        std::fs::read(&args.input).map_err(|e| format!("read {}: {e}", args.input.display()))?;
+    let cfg: xedni_solver::XedniSolveConfig = serde_json::from_slice(&bytes)
+        .map_err(|e| format!("parse {}: {e}", args.input.display()))?;
+    let report = xedni_solver::evaluate_xedni_coordinate_control(&cfg)?;
+    Ok(json!({
+        "schema_version": 1,
+        "operation": "xedni-coordinate-control",
+        "status": "complete",
+        "scope": "exhaustive finite-subgroup coordinate-input machinery control; no natural-yield or algorithm claim",
         "input": args.input,
         "result": report,
     }))
@@ -1127,6 +1172,8 @@ fn execute(cli: &Cli) -> Result<Value, String> {
         Some(Action::Xedni(a)) => xedni_cmd(a),
         Some(Action::XedniLift(a)) => xedni_lift_cmd(a),
         Some(Action::XedniSolve(a)) => xedni_solve_cmd(a),
+        Some(Action::XedniCoordinateControl(a)) => xedni_coordinate_control_cmd(a),
+        Some(Action::PrimeRelationHilbert(a)) => prime_relation_hilbert_cmd(a),
         Some(Action::XedniRelations(a)) => xedni_relations_cmd(a),
         Some(Action::XedniRankControl(a)) => xedni_rank_control_cmd(a),
         Some(Action::XedniAuxiliaryControl(a)) => xedni_auxiliary_control_cmd(a),

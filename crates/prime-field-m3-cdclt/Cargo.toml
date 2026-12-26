@@ -21,8 +21,12 @@ name = "m3-static-cnf"
 path = "src/bin/m3-static-cnf.rs"
 
 [[bin]]
-name = "m3-membership-screen"
-path = "src/bin/m3-membership-screen.rs"
+name = "m3-cnf-replay"
+path = "src/bin/m3-cnf-replay.rs"
+
+[[bin]]
+name = "m3-functional-cnf"
+path = "src/bin/m3-functional-cnf.rs"
 
 [features]
 default = []
