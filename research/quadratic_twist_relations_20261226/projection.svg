@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="850" viewBox="0 0 1000 850">
+<rect width="1000" height="850" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17202a;text-anchor:middle}.title{font-size:28px;font-weight:bold;fill:#12304a}.box{stroke:#263238;stroke-width:2}.arrow{stroke:#455a64;stroke-width:2;fill:none;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#455a64"/></marker></defs>
+<text class="title" x="500" y="65">Mixed twist relations split under Frobenius</text>
+<rect class="box" x="260" y="120" width="480" height="90" rx="14" fill="#e8f1fa"/>
+<text x="500.0" y="152" font-size="18">Mixed decomposition</text>
+<text x="500.0" y="177" font-size="18">R = S_E + S_T  (R ordinary)</text>
+<rect class="box" x="70" y="300" width="350" height="110" rx="14" fill="#e6f4ea"/>
+<text x="245.0" y="332" font-size="18">Trace 1 + pi</text>
+<text x="245.0" y="357" font-size="18">2R = 2 S_E</text>
+<text x="245.0" y="382" font-size="18">odd order: R = S_E</text>
+<rect class="box" x="580" y="300" width="350" height="110" rx="14" fill="#fff3e0"/>
+<text x="755.0" y="332" font-size="18">Anti-trace 1 - pi</text>
+<text x="755.0" y="357" font-size="18">0 = 2 S_T</text>
+<text x="755.0" y="382" font-size="18">odd order: S_T = O</text>
+<rect class="box" x="70" y="500" width="350" height="95" rx="14" fill="#f3e8fd"/>
+<text x="245.0" y="532" font-size="18">Shorter ordinary row</text>
+<text x="245.0" y="557" font-size="18">already in direct S2/S3 search</text>
+<rect class="box" x="580" y="500" width="350" height="95" rx="14" fill="#fce8e6"/>
+<text x="755.0" y="532" font-size="18">Independent zero-sum twist relation</text>
+<text x="755.0" y="557" font-size="18">no ordinary logarithmic information</text>
+<rect class="box" x="150" y="680" width="700" height="90" rx="14" fill="#eceff1"/>
+<text x="500.0" y="712" font-size="18">Exact row-set equality; equal rank and coverage</text>
+<text x="500.0" y="737" font-size="18">raw mixed/unique = 129.6 and 207; evaluation ratios = 6.30x and 8.44x</text>
+<path class="arrow" d="M400 210 L260 300"/>
+<path class="arrow" d="M600 210 L740 300"/>
+<path class="arrow" d="M245 410 L245 500"/>
+<path class="arrow" d="M755 410 L755 500"/>
+</svg>

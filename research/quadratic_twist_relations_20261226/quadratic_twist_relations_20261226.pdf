@@ -1,0 +1,174 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+4 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+5 0 obj
+<< /Length 2541 >>
+stream
+0.09 0.10 0.12 rg BT /F2 20 Tf 1 0 0 1 80 742 Tm (Quadratic twists as an auxiliary relation source) Tj ET
+0.09 0.10 0.12 rg BT /F1 12 Tf 1 0 0 1 150 716 Tm (Formal-resultant Rust replay | 26 December 2026) Tj ET
+0.09 0.10 0.12 rg BT /F1 8 Tf 1 0 0 1 65 690 Tm (Producer-run controls; no independent PCC standing or ECDLP speedup claim. [pcc:unverified]) Tj ET
+0.91 0.95 0.98 rg 205 580 200 62 re f 0.1 0.1 0.1 RG 205 580 200 62 re S
+0.09 0.10 0.12 rg BT /F2 11 Tf 1 0 0 1 235 620 Tm (Mixed decomposition) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 225 598 Tm (R = S_E + S_T \(R ordinary\)) Tj ET
+0.90 0.96 0.92 rg 55 430 220 78 re f 0.1 0.1 0.1 RG 55 430 220 78 re S
+1.0 0.95 0.88 rg 337 430 220 78 re f 0.1 0.1 0.1 RG 337 430 220 78 re S
+0.09 0.10 0.12 rg BT /F2 11 Tf 1 0 0 1 105 482 Tm (Trace 1 + pi) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 105 461 Tm (2R = 2 S_E) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 90 441 Tm (odd order: R = S_E) Tj ET
+0.09 0.10 0.12 rg BT /F2 11 Tf 1 0 0 1 380 482 Tm (Anti-trace 1 - pi) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 395 461 Tm (0 = 2 S_T) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 375 441 Tm (odd order: S_T = O) Tj ET
+260 580 m 175 508 l S
+350 580 m 440 508 l S
+0.95 0.91 0.99 rg 55 315 220 70 re f 0.1 0.1 0.1 RG 55 315 220 70 re S
+0.99 0.91 0.90 rg 337 315 220 70 re f 0.1 0.1 0.1 RG 337 315 220 70 re S
+0.09 0.10 0.12 rg BT /F2 10 Tf 1 0 0 1 85 355 Tm (Shorter ordinary row) Tj ET
+0.09 0.10 0.12 rg BT /F1 9 Tf 1 0 0 1 70 334 Tm (already in direct S2/S3 search) Tj ET
+0.09 0.10 0.12 rg BT /F2 9 Tf 1 0 0 1 355 355 Tm (Independent zero-sum twist relation) Tj ET
+0.09 0.10 0.12 rg BT /F1 9 Tf 1 0 0 1 370 334 Tm (no ordinary log information) Tj ET
+165 430 m 165 385 l S
+447 430 m 447 385 l S
+0.93 0.94 0.95 rg 80 220 452 58 re f 0.1 0.1 0.1 RG 80 220 452 58 re S
+0.09 0.10 0.12 rg BT /F2 10 Tf 1 0 0 1 115 255 Tm (Exact row-set equality, equal rank and coverage) Tj ET
+0.09 0.10 0.12 rg BT /F1 9 Tf 1 0 0 1 95 234 Tm (raw mixed/unique = 129.6 and 207; evaluation ratios = 6.30x and 8.44x) Tj ET
+0.09 0.10 0.12 rg BT /F2 14 Tf 1 0 0 1 55 175 Tm (Conclusion) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 150 Tm (Every mixed relation splits into a shorter ordinary relation and an independent zero-sum twist) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 136 Tm (relation. The deduplicated mixed rows equal the direct lower-arity rows exactly; no additional) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 122 Tm (ordinary rank or coverage is observed. [pcc:unverified]) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 4784 >>
+stream
+0.09 0.10 0.12 rg BT /F2 15 Tf 1 0 0 1 55 742 Tm (Mixed versus direct lower-arity rows) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 45 705 Tm (Box) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 97 705 Tm (Mixed raw) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 189 705 Tm (Direct raw) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 279 705 Tm (Mixed unique) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 371 705 Tm (Direct unique) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 463 705 Tm (Rank) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 531 705 Tm (Coverage) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 45 681 Tm (0..7) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 97 681 Tm (6,480) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 189 681 Tm (180) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 279 681 Tm (50) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 371 681 Tm (50) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 463 681 Tm (5) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 531 681 Tm (36/96) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 45 657 Tm (0..11) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 97 657 Tm (23,184) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 189 657 Tm (378) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 279 657 Tm (112) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 371 657 Tm (112) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 463 657 Tm (7) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 531 657 Tm (64/96) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 45 608 Tm (Box) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 97 608 Tm (Ordinary S5) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 189 608 Tm (Ordinary+mixed) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 279 608 Tm (Ordinary+direct) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 371 608 Tm (Union rank) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 463 608 Tm (Union coverage) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 531 608 Tm () Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 45 584 Tm (0..7) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 97 584 Tm (492) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 189 584 Tm (492) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 279 584 Tm (492) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 371 584 Tm (5) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 463 584 Tm (94/96) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 531 584 Tm () Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 45 560 Tm (0..11) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 97 560 Tm (1,742) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 189 560 Tm (1,756) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 279 560 Tm (1,756) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 371 560 Tm (7) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 463 560 Tm (96/96) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 531 560 Tm () Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 45 511 Tm (Box) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 97 511 Tm (Augmented S5) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 189 511 Tm (Ordinary S5) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 279 511 Tm (Direct) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 371 511 Tm (Baseline) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 463 511 Tm (Ratio) Tj ET
+0.09 0.10 0.12 rg BT /F2 8.5 Tf 1 0 0 1 531 511 Tm () Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 45 487 Tm (0..7) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 97 487 Tm (196,608) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 189 487 Tm (30,000) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 279 487 Tm (1,200) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 371 487 Tm (31,200) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 463 487 Tm (6.301538x) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 531 487 Tm () Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 45 463 Tm (0..11) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 97 463 Tm (995,328) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 189 463 Tm (115,248) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 279 463 Tm (2,688) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 371 463 Tm (117,936) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 463 463 Tm (8.439560x) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 531 463 Tm () Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 430 Tm (Target-row set differences are empty in both directions. Raw mixed decompositions per unique row are) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 415 Tm (129.6 and 207, versus 3.6 and 3.375 for direct search. [pcc:unverified]) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 370 Tm (The complete ordinary-plus-mixed and ordinary-plus-direct unions are exactly equal. Evaluation figures) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 355 Tm (are exact counts, not wall times or an end-to-end DLP comparison. [pcc:unverified]) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 2581 >>
+stream
+0.09 0.10 0.12 rg BT /F2 15 Tf 1 0 0 1 55 742 Tm (Degeneracies, correction, and validation) Tj ET
+0.09 0.10 0.12 rg BT /F2 9 Tf 1 0 0 1 60 705 Tm (Box       Repeated twist pair       Nonrepeating three twist       One-summand rows) Tj ET
+0.09 0.10 0.12 rg BT /F1 9 Tf 1 0 0 1 60 680 Tm (0..7           6,480                           0                           0) Tj ET
+0.09 0.10 0.12 rg BT /F1 9 Tf 1 0 0 1 60 655 Tm (0..11         21,840                       1,344                          14) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 610 Tm (Formal Semaev specialization retains generic resultant degrees. Corrected raw values are: small S5 roots) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 595 Tm (4,364 \(+12\); large S5 roots 17,994 \(+81\); large mixed decompositions 23,184 \(+336\); large nonrepeating) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 580 Tm (three-twist cases 1,344 \(+336\). Unique rows, rank, coverage, evaluation ratios, and the negative) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 565 Tm (interpretation are unchanged. [pcc:unverified]) Tj ET
+0.09 0.10 0.12 rg BT /F2 13 Tf 1 0 0 1 55 545 Tm (Validation) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 520 Tm (Standalone Rust 1.101.0, standard library only. Release and test compilation pass with -D warnings. Seven) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 505 Tm (tests pass, including formal S4/S5 controls, 150 resultant comparisons, actual S3 roots, and both) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 490 Tm (exhaustive expected-count replays. Every accepted mixed relation is checked by explicit extension-field) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 475 Tm (arithmetic. [pcc:unverified]) Tj ET
+0.09 0.10 0.12 rg BT /F2 13 Tf 1 0 0 1 55 455 Tm (Scope) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 430 Tm (One public toy curve, two boxes, and four-summand S5. This is not a large-curve benchmark, matched-rho) Tj ET
+0.09 0.10 0.12 rg BT /F1 10 Tf 1 0 0 1 55 415 Tm (timing study, or proof that every possible twist construction fails. [pcc:unverified]) Tj ET
+0.09 0.10 0.12 rg BT /F2 13 Tf 1 0 0 1 55 395 Tm (Sources) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 55 370 Tm (Joux-Vitse: https://hal.science/hal-01981543/document; Semaev: https://arxiv.org/abs/1504.01175; SafeCurves:) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 55 358 Tm (https://safecurves.cr.yp.to/twist.html. Reproduction: suite/examples/quadratic_twist_relations.rs; metrics:) Tj ET
+0.09 0.10 0.12 rg BT /F1 8.5 Tf 1 0 0 1 55 346 Tm (results.json; hashes: SHA256SUMS.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000224 00000 n 
+0000000273 00000 n 
+0000002865 00000 n 
+0000003001 00000 n 
+0000007836 00000 n 
+0000007972 00000 n 
+0000010604 00000 n 
+trailer
+<< /Size 11 /Root 4 0 R >>
+startxref
+10741
+%%EOF
