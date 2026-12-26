@@ -1,0 +1,52 @@
+{
+  "branch": "research/prime-m6-cauchy-selector-20261222",
+  "closed_utc": "2026-12-22T09:27:09+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "research/prime_m6_cauchy_selector_20261222/harness_v0.py"
+      ],
+      "cwd": ".",
+      "exit": 1,
+      "started_utc": "2026-12-22T09:27:05+00:00",
+      "wall_s": 0.052
+    }
+  ],
+  "commit": "61ce476c1ff94ac5b07b43114449a1858b1709f6",
+  "commit_dirty": true,
+  "created_utc": "2026-12-22T09:26:25+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0926Z-prime-m6-cauchy-pole-invalid",
+  "metrics": [],
+  "problem": "ecdlp:prime-m6-cauchy-selector",
+  "raw": [
+    {
+      "bytes": 395,
+      "path": "research/prime_m6_cauchy_selector_20261222/invalid_run.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9e/9e945a2c09ddf289675924a215da564097d8948f17ed9b8eed34a10030c2899f",
+      "sha256": "9e945a2c09ddf289675924a215da564097d8948f17ed9b8eed34a10030c2899f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-cauchy-pole-invalid",
+  "status": "invalid",
+  "summary": "Frozen source reproduces target/base abscissa pole before first measured row",
+  "validation": null
+}

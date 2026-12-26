@@ -1,0 +1,275 @@
+{
+ "policy": "isogeny-labs/experiment-seeds/v1",
+ "label": "local development check, not a benchmark record, [pcc:unverified]",
+ "prng": "Python random.Random (Mersenne Twister MT19937), seeded with the stream seed",
+ "base_seed": 20261129,
+ "derivation": "seed = int.from_bytes(sha256(b'isogeny-labs/experiment-seeds/v1|<base>|<stream>')[:8], 'big')",
+ "stream_naming": "rsaorc/<arm>/<class>/<replicate> (ciphertext classes; paired: identical bytes go to every server in an arm), rsaorc/<arm>_<stage>/order/<replicate> (visiting order of cells in a round), rsaorc/key/0 (throwaway 2048-bit RSA key shared by every server)",
+ "key_note": "key material is seeded and reproducible by design; throwaway, not secret",
+ "streams": {
+  "rsaorc/key/0": 7787087709876916502,
+  "rsaorc/leaky/valid/0": 5934266051353954497,
+  "rsaorc/leaky/bad_header/0": 5663354289416561300,
+  "rsaorc/leaky/zero_early/0": 13458201144782287274,
+  "rsaorc/leaky/no_zero/0": 8609176324408396280,
+  "rsaorc/leaky/short_pad/0": 1949810794129658005,
+  "rsaorc/leaky/other_len/0": 14325819600427096959,
+  "rsaorc/leaky/empty_msg/0": 10776852394603151597,
+  "rsaorc/leaky_n1/order/0": 8321667215450919266,
+  "rsaorc/correct/valid/0": 9305137538346704397,
+  "rsaorc/correct/bad_header/0": 1308393417772948241,
+  "rsaorc/correct/zero_early/0": 2685838004703442764,
+  "rsaorc/correct/no_zero/0": 15247560578975075335,
+  "rsaorc/correct/short_pad/0": 10896183687765451040,
+  "rsaorc/correct/other_len/0": 2892927139653674630,
+  "rsaorc/correct/empty_msg/0": 12929945415675336773,
+  "rsaorc/correct_n1/order/0": 2695918997182113728,
+  "rsaorc/correct/valid/1": 13198882930961952412,
+  "rsaorc/correct/bad_header/1": 6726445062325103375,
+  "rsaorc/correct/zero_early/1": 13238864352346554766,
+  "rsaorc/correct/no_zero/1": 3906090630107762824,
+  "rsaorc/correct/short_pad/1": 9058575855849620557,
+  "rsaorc/correct/other_len/1": 14079487952840600999,
+  "rsaorc/correct/empty_msg/1": 13157606024809174575,
+  "rsaorc/correct_n1/order/1": 3309700188542059691,
+  "rsaorc/correct/valid/2": 16160046197480889865,
+  "rsaorc/correct/bad_header/2": 18275430168886393732,
+  "rsaorc/correct/zero_early/2": 11263520431527586208,
+  "rsaorc/correct/no_zero/2": 11547272802660473450,
+  "rsaorc/correct/short_pad/2": 1149671709168842841,
+  "rsaorc/correct/other_len/2": 13755046718177105854,
+  "rsaorc/correct/empty_msg/2": 5858369809345428555,
+  "rsaorc/correct_n1/order/2": 8335702748826067649,
+  "rsaorc/correct/valid/10": 18017672032549260366,
+  "rsaorc/correct/bad_header/10": 10370208296801893173,
+  "rsaorc/correct/zero_early/10": 16870257436552983291,
+  "rsaorc/correct/no_zero/10": 4354692854256325995,
+  "rsaorc/correct/short_pad/10": 17392589640917330887,
+  "rsaorc/correct/other_len/10": 8414929457762286756,
+  "rsaorc/correct/empty_msg/10": 2399758893513821834,
+  "rsaorc/correct_n2/order/10": 3568530740296778717,
+  "rsaorc/planted1000/valid/0": 14131397400180771171,
+  "rsaorc/planted1000/bad_header/0": 6018957286853800778,
+  "rsaorc/planted1000/zero_early/0": 8438664469717189336,
+  "rsaorc/planted1000/no_zero/0": 11195065616259333270,
+  "rsaorc/planted1000/short_pad/0": 8727488554048080248,
+  "rsaorc/planted1000/other_len/0": 12561293194348160302,
+  "rsaorc/planted1000/empty_msg/0": 11771869400647334112,
+  "rsaorc/planted1000_n1/order/0": 17793876980235143869,
+  "rsaorc/planted100/valid/0": 3130804452549348194,
+  "rsaorc/planted100/bad_header/0": 10843897088215105750,
+  "rsaorc/planted100/zero_early/0": 1038091592666389839,
+  "rsaorc/planted100/no_zero/0": 7541041128386492334,
+  "rsaorc/planted100/short_pad/0": 4333085125283970733,
+  "rsaorc/planted100/other_len/0": 4586390646129668532,
+  "rsaorc/planted100/empty_msg/0": 9726608978555398195,
+  "rsaorc/planted100_n1/order/0": 2342744755147846265,
+  "rsaorc/planted10/valid/0": 17657811966701935421,
+  "rsaorc/planted10/bad_header/0": 12055694754649581313,
+  "rsaorc/planted10/zero_early/0": 11697448356373092645,
+  "rsaorc/planted10/no_zero/0": 9650422802692379653,
+  "rsaorc/planted10/short_pad/0": 1703739795565014909,
+  "rsaorc/planted10/other_len/0": 13466721559270516265,
+  "rsaorc/planted10/empty_msg/0": 1407231949672483622,
+  "rsaorc/planted10_n1/order/0": 1168641237386278497,
+  "rsaorc/planted10/valid/10": 2994168748427971445,
+  "rsaorc/planted10/bad_header/10": 4518481733252422593,
+  "rsaorc/planted10/zero_early/10": 3463730882613118109,
+  "rsaorc/planted10/no_zero/10": 13313511022054306951,
+  "rsaorc/planted10/short_pad/10": 5218434202092195327,
+  "rsaorc/planted10/other_len/10": 12509997148961870716,
+  "rsaorc/planted10/empty_msg/10": 18183560748274338566,
+  "rsaorc/planted10_n2/order/10": 12576911312316436091,
+  "rsaorc/planted3/valid/0": 10686382129877952802,
+  "rsaorc/planted3/bad_header/0": 16777922571190662403,
+  "rsaorc/planted3/zero_early/0": 10065608697442246802,
+  "rsaorc/planted3/no_zero/0": 12162836133474290551,
+  "rsaorc/planted3/short_pad/0": 10519479044147084207,
+  "rsaorc/planted3/other_len/0": 3130613330926981505,
+  "rsaorc/planted3/empty_msg/0": 7641020936250349122,
+  "rsaorc/planted3_n1/order/0": 16018164782240205957,
+  "rsaorc/planted3/valid/10": 18188294665604255580,
+  "rsaorc/planted3/bad_header/10": 9580587423316522655,
+  "rsaorc/planted3/zero_early/10": 2749817320490755491,
+  "rsaorc/planted3/no_zero/10": 8795324784987742314,
+  "rsaorc/planted3/short_pad/10": 9799011111523249317,
+  "rsaorc/planted3/other_len/10": 3960352901530553140,
+  "rsaorc/planted3/empty_msg/10": 9128023584006694190,
+  "rsaorc/planted3_n2/order/10": 10566753086314453804,
+  "rsaorc/planted1/valid/0": 4531562705097281031,
+  "rsaorc/planted1/bad_header/0": 7327043149536459440,
+  "rsaorc/planted1/zero_early/0": 10255408032020860024,
+  "rsaorc/planted1/no_zero/0": 9529171439811934217,
+  "rsaorc/planted1/short_pad/0": 4739386065312824530,
+  "rsaorc/planted1/other_len/0": 14231426538256868093,
+  "rsaorc/planted1/empty_msg/0": 7729320530515313378,
+  "rsaorc/planted1_n1/order/0": 6127791799044890522,
+  "rsaorc/planted1/valid/10": 14850976572663346036,
+  "rsaorc/planted1/bad_header/10": 16292314714946795296,
+  "rsaorc/planted1/zero_early/10": 15732723629431901725,
+  "rsaorc/planted1/no_zero/10": 12320632828163968749,
+  "rsaorc/planted1/short_pad/10": 16716014784679699295,
+  "rsaorc/planted1/other_len/10": 8703030915250932191,
+  "rsaorc/planted1/empty_msg/10": 2124520356466221168,
+  "rsaorc/planted1_n2/order/10": 1036104367781343441
+ },
+ "panel": {
+  "classes": [
+   "valid",
+   "bad_header",
+   "zero_early",
+   "no_zero",
+   "short_pad",
+   "other_len",
+   "empty_msg"
+  ],
+  "class_doc": {
+   "valid": "00 02 PS(nonzero, 190 B) 00 msg(32 B): conformant",
+   "bad_header": "first byte nonzero (below N's top byte), second byte != 02",
+   "zero_early": "00 02 00 msg: zero separator immediately after the header (empty PS)",
+   "no_zero": "00 02 then 254 nonzero bytes: no separator",
+   "short_pad": "00 02 PS(7 nonzero) 00 msg: padding string one byte too short",
+   "other_len": "conformant block with a 100-byte message instead of 32",
+   "empty_msg": "conformant block with a zero-length message (separator is the last byte)"
+  },
+  "n1": 10000,
+  "n2": 100000,
+  "smoke": false,
+  "arms": {
+   "leaky": "mode leaky, one server",
+   "correct": "mode correct on two ports (A, B), same key, interleaved; A/A = A vs B on the same class",
+   "planted1000": "mode planted, D=1000 us on the bad-padding path",
+   "planted100": "mode planted, D=100 us on the bad-padding path",
+   "planted10": "mode planted, D=10 us on the bad-padding path",
+   "planted3": "mode planted, D=3 us on the bad-padding path",
+   "planted1": "mode planted, D=1 us on the bad-padding path"
+  },
+  "required_D_us": [
+   1000,
+   100,
+   10
+  ],
+  "conditional_D_us": [
+   3,
+   1
+  ],
+  "conditional_rule": "run the next D only while the previous D had a verdict 'distinguishable' with at least one expected-differ pair flagged (extends the ladder below 10 us to bracket the resolution)",
+  "stage1_replicates": {
+   "leaky": [
+    0
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "planted1000": [
+    0
+   ],
+   "planted100": [
+    0
+   ],
+   "planted10": [
+    0
+   ],
+   "planted3": [
+    0
+   ],
+   "planted1": [
+    0
+   ]
+  },
+  "stage2_arms": [
+   "correct",
+   "planted10",
+   "planted3",
+   "planted1"
+  ],
+  "stage2_rep": 10,
+  "stage2_skipped": {
+   "leaky": "flagged at 10^4 by a wide margin; saves about 6 min",
+   "planted1000": "flagged at 10^4 by a wide margin; saves about 6 min",
+   "planted100": "flagged at 10^4 by a wide margin; saves about 10 min"
+  },
+  "stage2_rule": "run n2 only if stage-1 wall time per server < 120 s (arm wall / number of servers)",
+  "warmup_rounds": 300,
+  "alpha_after_correction": 0.001,
+  "verdict_rule": "distinguishable iff some Bonferroni-adjusted pairwise Mann-Whitney p < 0.001",
+  "client_cpu": 0,
+  "server_cpu": 2,
+  "planted_expected_differ": "pair differs iff exactly one class is in bad_header,no_zero,short_pad,zero_early",
+  "runs": [
+   {
+    "arm": "leaky",
+    "stage": "n1",
+    "rep": 0
+   },
+   {
+    "arm": "correct",
+    "stage": "n1",
+    "rep": 0
+   },
+   {
+    "arm": "correct",
+    "stage": "n1",
+    "rep": 1
+   },
+   {
+    "arm": "correct",
+    "stage": "n1",
+    "rep": 2
+   },
+   {
+    "arm": "correct",
+    "stage": "n2",
+    "rep": 10
+   },
+   {
+    "arm": "planted1000",
+    "stage": "n1",
+    "rep": 0
+   },
+   {
+    "arm": "planted100",
+    "stage": "n1",
+    "rep": 0
+   },
+   {
+    "arm": "planted10",
+    "stage": "n1",
+    "rep": 0
+   },
+   {
+    "arm": "planted10",
+    "stage": "n2",
+    "rep": 10
+   },
+   {
+    "arm": "planted3",
+    "stage": "n1",
+    "rep": 0
+   },
+   {
+    "arm": "planted3",
+    "stage": "n2",
+    "rep": 10
+   },
+   {
+    "arm": "planted1",
+    "stage": "n1",
+    "rep": 0
+   },
+   {
+    "arm": "planted1",
+    "stage": "n2",
+    "rep": 10
+   }
+  ]
+ },
+ "source_sha256": {
+  "server.py": "18242b01832c4b374d45f08e4d6abdb4667f2a85e42b1e68ed5d35f2d8dd3da0",
+  "detector.py": "07e369af6c63ff443b7e7881109106d8e4aa94cdef95f7eeae275565039d2258",
+  "rsaorc_stats.py": "bb34e1a9f2c11cf857465b8c4ab390d03d12b47254b3483dc2f51602713f98be",
+  "run_panel.py": "4f002bbda5c7361dda48580f81332956d6c8c4843e74d6de4a4a75ca0519b534"
+ }
+}

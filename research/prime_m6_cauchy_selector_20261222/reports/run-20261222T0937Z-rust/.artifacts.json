@@ -1,0 +1,6 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "RUN.pdf": {"sha256": "3cde38698cbfe301b43f313c97f02f43cdfe77333db37155faf735f48b466dcf", "bytes": 66698, "store": "gcs"}
+ }
+}
