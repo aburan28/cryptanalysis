@@ -2294,24 +2294,68 @@ whose point-class sum is `T-[P-P_0]`, then
 Repeated residual points change the count, not this equivalence.
 This is a reformulation, not an evaluator. [pcc:unverified]
 
-### A one-bit parity-coefficient reduction
+### A prime-characteristic coefficient reduction
 
 There is a weaker scalar primitive than the integer count in
-lead 3. For any indexed subbase `H` and target `T`, let
+lead 3, directly over the prime field. For any indexed subbase
+`H` and target `T`, let
 
 `C_m(H,T)=[u^m e_T] prod_(i in H)(1+u e_[P_i-P_0])`
 
-in the group algebra `F_2[J(F_p)]`. This is one bit: the parity
-of size-`m` representations of `T` in `H`. An explicit group
-algebra array has `N=p^(g+o(1))` positions, so the product's
-short factor list does not by itself compute this coefficient
-in `p^o(1)` work. Assume, conditionally, an oracle that does
-compute this one coefficient for every supplied `H,T` with
-`p^o(1)` total work, including all preprocessing. No such
-oracle is known. [pcc:unverified]
+in the group algebra `F_p[J(F_p)]`. This one field element is
+the number of size-`m` representations of `T` in `H`, reduced
+modulo `p`. An explicit group-algebra array has
+`N=p^(g+o(1))` positions, so the product's short factor
+list does not by itself compute this coefficient in `p^o(1)`
+work. Assume, conditionally, an oracle that does compute it
+for every supplied `H,T` with `p^o(1)` total work, including
+all preprocessing. No such oracle is known. The same argument
+works over any coefficient field `F_ell`; `ell=2` gives the
+one-bit parity variant. Choosing `ell=p` keeps arithmetic in
+the curve's prime field. [pcc:unverified]
+
+There is also a clean exact-certificate variant: set
+`M=binom(K,m)` and use coefficients modulo the integer
+`M+1`, or choose an auxiliary prime `ell>M` and work in
+`F_ell[J(F_p)]`. Every representation count lies in
+`[0,M]`, so one coefficient on the full subbase is zero
+exactly on an empty instance; greedy deletion needs at most
+`K+1` exact coefficient calls. The modulus has
+`O_g(log p)` bits, and an `ell` in `(M,2M)` exists by
+Bertrand's bound. This removes masking error **conditional on
+a coefficient evaluator**; it does not construct that
+evaluator. Passing to an extension of `F_p` would not help
+with integer counts divisible by `p`, because its
+characteristic is still `p`. [pcc:unverified]
+
+A possible way to make the **prime-characteristic** coefficient
+an exact decision test on typical random bases is a uniform
+multiplicity cap. Write `X_B(T)` for the number of size-`m`
+representations of `T` on base `B`. If, for one fixed integer
+`r>g`, the random-base/uniform-target factorial moment obeyed
+
+`E_(B,T)[(X_B(T))_r]=O_g(1)`,
+
+then Markov and `N=p^(g+o(1))` would give
+
+`Pr_B(max_T X_B(T)>=p)
+ <= N*O_g(1)/(p)_r=p^(g-r+o(1))=o(1)`.
+
+On such a base every subbase also has fewer than `p`
+witnesses at every target, so one `F_p` coefficient per
+deletion would decide membership exactly. The existing
+pair-collision calculation controls only `r=2`, too weak
+for this union bound when `g>=2`. A route to test the
+`r=g+1` hypothesis is to classify ordered witness tuples
+by their private indices: when each subset has at least
+`2g+2` indices absent from all other subsets, conditioning
+on shared points and using curve-character mixing bounds
+their joint target probability by `(1+o(1))/N^r`.
+Tuples lacking those private blocks need a separate count
+and probability bound; none is proved here. [pcc:unverified]
 
 For fixed base `B` of `K` indexed points define the weighted
-polynomial over `F_2`
+polynomial over `F_p`
 
 `Q_(B,T)(x)=sum_(S subset B, |S|=m, sum S=T) prod_(i in S)x_i`.
 
@@ -2322,24 +2366,26 @@ support lemma, whose recursive polynomial version is checked
 by `CryptoLean.BooleanCubeSupport.support_bound` in draft
 crypto-lean PR #58, gives
 
-`Pr_mask(C_m(B intersect mask,T)=1)>=2^(-m)`
+`Pr_mask(C_m(B intersect mask,T)!=0)>=2^(-m)`
 
 for every positive `B,T`. The bound is tight for a unique
 witness: its monomial is seen only when all its `m` indices
 are retained. This statement uses Boolean **subset masking**;
-it does not reduce the prime-field signed determinant modulo
-two. There is no field homomorphism `F_p -> F_2` for odd `p`.
+it does not claim that the signed determinant panel computes
+the group-algebra coefficient. For the optional parity variant,
+there is no field homomorphism `F_p -> F_2` for odd `p`.
 [pcc:unverified]
 
 On targets with exactly one witness, masking is unnecessary:
-`C_m(B,T)=1`, and parity on every deletion subbase equals
+`C_m(B,T)=1`, and the modular count on every deletion equals
 exact membership because no second witness can appear. The
 promise-preserving deletion argument above recovers that
-witness with `K+1` parity calls. The random-base moment bound
+witness with `K+1` coefficient calls. The random-base moment bound
 gives a fixed thinned base with a constant fraction of unique
 targets, enough for a conditional relation oracle that may
-skip other targets. Parity zero on the full base is not an
-empty certificate when an even number of witnesses exists.
+skip other targets. A zero modular count on the full base is
+not an empty certificate when the witness count is divisible
+by the coefficient characteristic.
 [pcc:unverified]
 
 Choose `t=ceil(2^m*(K*log 2+log N+c*log p))`
@@ -2357,8 +2403,9 @@ The family need not be certified by enumerating all targets;
 the guarantee is over its random construction. [pcc:unverified]
 
 Conditional on that good family and the coefficient oracle,
-test `B,T` by OR-ing its `t` parity replies. For a positive
-base, process each index `i`: delete it whenever the same
+test `B,T` by OR-ing the nonzero predicates of its `t`
+coefficient replies. For a positive base, process each
+index `i`: delete it whenever the same
 test on the current base without `i` remains positive.
 Positivity is monotone under adding indices, so any index
 that could not be removed when tested remains essential
@@ -2375,7 +2422,7 @@ proved positive/empty inverter or a DLP algorithm.
 A generic deterministic replacement for these masks cannot
 follow merely from the degree bound. The vector space of
 homogeneous multilinear degree-`m` polynomials in `K` variables
-over `F_2` has dimension `binom(K,m)=p^(g+o(1))`.
+over `F_p` has dimension `binom(K,m)=p^(g+o(1))`.
 Evaluation on fewer than that many fixed Boolean masks has a
 nonzero kernel polynomial. The simultaneous random-family
 argument works because it only needs to hit the at most
@@ -2406,11 +2453,12 @@ the curve-character collision bound gives
 `c_k<=(1+o(1))/N`. Vandermonde's identity makes the sum
 of the remaining binomial factors at most `b`, so their
 contribution is at most `b/N=p^(1-g+o(1))=o(1)`.
-Thus the collision count is `o_p(b)`. A class with `r`
-subset representations contributes `r mod 2` to the
-degree-`m` coefficient of the prefix product in `F_2[J]`,
-and `r-(r mod 2)<=r*(r-1)`. Therefore that coefficient
-has at least `b-o_p(b)=p^(1+o_p(1))` nonzero group-algebra
+Thus the collision count is `o_p(b)`. Every group label
+reached by exactly one subset contributes coefficient `1`
+over any field, including `F_p`. The number of subsets in
+colliding labels is at most the ordered collision count.
+Therefore the degree-`m` prefix coefficient has at least
+`b-o_p(b)=p^(1+o_p(1))` nonzero group-algebra
 positions. Explicitly materializing the sparse dictionary
 already costs `p^(1-o(1))` work. The calculation applies to
 the predetermined prefix (or a point-independent ordering);
