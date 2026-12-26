@@ -1,0 +1,198 @@
+schema: crypto.experiment/v1
+id: EXP-PCON-001
+version: 1
+title: Prime-field E(F_p) continuous optimization, convex L1/LP/SDP relaxation, gradient descent, and local-minima proliferation wall
+status: draft
+owner: antigravity-wave105d
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - convex-optimization
+  - gradient-descent
+  - l1-ista
+  - simulated-annealing
+  - local-minima-wall
+  - lean4
+links:
+  protocol: research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/PROTOCOL.md
+  results: research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test and formally prove why continuous gradient descent, Newton/bisection,
+    b-bit Hamming coordinate descent, simulated annealing, and [0,1]^b convex
+    L1-ISTA relaxations collapse completely on cold prime-order E(F_p) due to
+    proliferation of ~N/3 1D and ~N/(b+1) hypercube local minima with zero
+    landscape autocorrelation [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live zero-dep Rust convex 1D gradient-sign bisection (24 scales 12..24b),
+        projected L1-ISTA sparse binary recovery on [0,1]^32 (24 instances, wt=4,
+        m=20), and unwrapped binary-expansion coordinate descent (24 scales 12..24b)
+        all achieve 24/24 (100.0%) exact recovery in O(log N) with 0 spurious traps [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 small prime-order E(F_p) curves (p in [101, 509]), does exhaustive
+        evaluation of L_Q(k) = min(|x([k]G) - x(Q)|, p - |x([k]G) - x(Q)|) confirm
+        ~N/3 strict 1D local minima (OLS ~ 1.00, R^2 > 0.99), ~N/(b+1) strict
+        hypercube local minima, and white-noise lag-1 / Hamming-1 autocorrelation ~ 0 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 112 targets) at equal
+        group-op budget to W=16 negation Pollard rho, do multi-start 1D hill-climbing,
+        b-bit Hamming coordinate descent, Metropolis simulated annealing, bisection,
+        and L1-ISTA all fail (0/28 cold curves) with zero discrete-gradient leakage
+        across 28,000 probes (mean AUC ~ 0.50, MI_bc ~ 0.000, max |Z| < 3.5), while
+        W=16 negation Pollard rho solves 112/112 targets with OLS ~ 0.50 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can unimodal local-minima uniqueness, exact 2/6=1/3 and 1/(d+1) random-order
+        local-minima combinatorics, unwrapped-vs-wrapped descent obstruction,
+        basin-blindness Omega(M) lower bounds, and secp256k1 trap bounds (N/3 > 2^254,
+        N/257 > 2^247) be proved in zero-dep Core Lean 4 v4.34.1 with >= 150 theorems,
+        0 sorry, and axioms [propext, Quot.sound] only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Positive Control A achieves 24/24 exact convex bisection solves (OLS ~ 0.08,
+        1 unique local min, rho_1 > 0.99) and 24/24 exact L1-ISTA sparse binary
+        recoveries; Positive Control B achieves 24/24 exact unwrapped binary
+        coordinate-descent solves in <= b flips (OLS ~ 0.08, 0 traps) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Exhaustive 16-curve E(F_p) audit yields mean local_min_1d / N in [0.30, 0.36]
+        (OLS slope ~ 1.00, R^2 > 0.99), mean local_min_ham * (b_eff + 1) / N in
+        [0.85, 1.15], and white-noise autocorrelations mean |rho_1| < 0.12,
+        mean |rho_ham1| < 0.08 [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        All continuous/local optimizers solve 0/28 cold E(F_p) curves at equal rho
+        budget with 28,000-probe discrete-gradient AUC in [0.48, 0.52], MI_bc < 0.01
+        bits, max |Z| < 3.5, while W=16 negation Pollard rho solves 112/112 targets
+        with OLS in [0.42, 0.58] [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Zero-dep Core Lean 4 formalization compiles cleanly under v4.34.1 in < 15 s
+        with >= 150 public theorems, 0 sorry, and axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-convex-lp-sdp-gradient-relaxation-ec-20261225
+paths:
+  root: research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225
+  out: research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/native/target/release/prime_convex_wall
+      - --seeds
+      - research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-convex-lp-sdp-gradient-relaxation-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-convex-lp-sdp-gradient-relaxation-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Positive Control A achieves 24/24 convex 1D bisection (OLS ~ 0.08, 1 local min)
+        and 24/24 L1-ISTA exact binary recovery; Positive Control B achieves 24/24
+        unwrapped binary coordinate descent in <= b flips (0 traps) [pcc:unverified].
+      verdict: >-
+        Positive controls validated: continuous gradient/bisection, L1 convex
+        relaxation, and unwrapped coordinate descent solve smooth/unwrapped inverse
+        problems in O(log N) with zero spurious traps [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        Exhaustive 16-curve E(F_p) landscapes exhibit ~N/3 1D local minima,
+        ~N/(b+1) hypercube local minima, and ~0 autocorrelation; all continuous and
+        local optimizers solve 0/28 cold curves with zero gradient leakage across
+        28,000 probes while W=16 negation Pollard rho solves 112/112 targets [pcc:unverified].
+      verdict: >-
+        Negative continuous-optimization / convex-relaxation wall confirmed on cold
+        prime-order E(F_p): non-monotone modular group-law wrapping proliferates
+        Omega(N) 1D and Omega(N/log N) hypercube local minima with zero gradient
+        autocorrelation, collapsing all local/convex solvers far below Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Core Lean 4 v4.34.1 compiles cleanly with >= 150 public theorems, 0 sorry,
+        and axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal unimodal uniqueness, 1/3 and 1/(d+1) trap combinatorics, basin-blindness
+        Omega(M) wall, and secp256k1 trap bounds certified in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any positive control achieves < 24/24 exact recovery or > 0 spurious traps.
+    - Any Pollard rho solve fails exact [k_rec]G == Q verification (< 112/112).
+    - Any Lean 4 sorry, custom axiom, native_decide, or < 150 public theorems.
+  censoring:
+    - Any step exceeding timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/REPORT.md
+    - research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/REPORT.svg
+    - research/prime_field_convex_lp_sdp_gradient_relaxation_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-convex-lp-sdp-gradient-relaxation-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

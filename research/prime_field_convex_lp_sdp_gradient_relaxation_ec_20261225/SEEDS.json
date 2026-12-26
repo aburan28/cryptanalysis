@@ -1,0 +1,44 @@
+{
+  "study_id": "PRIME-CONVEX-LP-SDP-GRADIENT-DESCENT-RELAXATION-EC-WALL-20261225",
+  "experiment_id": "EXP-PCON-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T16:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612251054,
+  "streams": {
+    "panel1a_convex_1d": 20261225105411,
+    "panel1b_l1_ista": 20261225105412,
+    "panel2_binary_coord": 20261225105421,
+    "panel3a_small_curves": 20261225105431,
+    "panel3a_small_targets": 20261225105432,
+    "panel3a_perm_null": 20261225105433,
+    "panel3b_cold_curves": 20261225105441,
+    "panel3b_cold_targets": 20261225105442,
+    "panel3b_hillclimb_1d": 20261225105443,
+    "panel3b_hamming_cd": 20261225105444,
+    "panel3b_sim_anneal": 20261225105445,
+    "panel3b_grad_probes": 20261225105446,
+    "panel4_rho_walks": 20261225105451,
+    "panel4_cold_bisection": 20261225105452,
+    "panel4_cold_ista": 20261225105453
+  },
+  "panel1a_bit_schedule": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 24],
+  "panel1b_params": {
+    "num_instances": 24,
+    "dim_n": 32,
+    "measurements_m": 20,
+    "sparsity_wt": 4,
+    "max_iters": 400
+  },
+  "panel2_bit_schedule": [12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 24],
+  "panel3a_params": {
+    "primes": [101, 113, 131, 151, 173, 197, 223, 251, 277, 307, 337, 367, 397, 431, 467, 509],
+    "null_permutations_per_curve": 16
+  },
+  "panel3b_params": {
+    "bit_schedule": [12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18],
+    "targets_per_curve": 4,
+    "probes_per_curve": 1000,
+    "rho_walk_width": 16
+  }
+}
