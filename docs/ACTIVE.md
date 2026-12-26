@@ -1,6 +1,7 @@
 # Active research tasks
 
 ## Active items
+- [x] Screen target-dependent cross-row resultant separable rank for six-summand prime-field relations (Codex, started 2026-12-22, branch research/prime-m6-cross-row-resultant-rank-20261222, PR #3287): four ordinary-field grids have full rank and fail the separable factor-table gate; implicit circuits remain open [pcc:unverified]
 - [x] Screen row-resultant root extraction for six-summand prime-field relations (Codex, started 2026-12-22, branch research/prime-m6-row-root-reporter-20261222, PR #3284): exact natural-source and row-root census yields a scoped Omega(r^(5/6)) full-output floor; compressed cross-row algebra remains open [pcc:unverified]
 - [ ] Composite Lie-deformation / periodic-EDS relation sieve for prime-field ECDLP: explicit global fields blocked by degree; frozen F67 quadratic rho/derivative screen has zero target relations with all controls passing. Need pooled cubic/higher-jet relation or compressed coordinate-only common-field arithmetic (Kimi Code, started 2026-12-21, branch research/prime-lie-deformation-20261221, PR #3190) [pcc:unverified]
 - [x] Probes and controls for Zhang L[1/2] on binary curves: Section 6 CRT control, Section 7 negative control and problem record, polarization and weight-solvability probes, middle-band and scale-pruning measurements (OpenCode, started 2026-12-17, branch opencode/ecdlp-l12-probes-20261217, PR 3019)
