@@ -1,0 +1,6 @@
+name = "matrixGroupGl2RepDimEcWall"
+version = "0.1.0"
+defaultTargets = ["MatrixGroupGl2RepDimEcWall"]
+
+[[lean_lib]]
+name = "MatrixGroupGl2RepDimEcWall"
