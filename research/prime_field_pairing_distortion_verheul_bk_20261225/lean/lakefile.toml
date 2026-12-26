@@ -1,0 +1,6 @@
+name = "primePairingDistortionVerheulBk"
+version = "0.1.0"
+defaultTargets = ["PrimePairingDistortionVerheulBk"]
+
+[[lean_lib]]
+name = "PrimePairingDistortionVerheulBk"
