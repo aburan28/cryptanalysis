@@ -1,0 +1,6 @@
+name = "legendrePrfLinearComplexityEc"
+version = "0.1.0"
+defaultTargets = ["LegendrePrfLinearComplexityEc"]
+
+[[lean_lib]]
+name = "LegendrePrfLinearComplexityEc"
