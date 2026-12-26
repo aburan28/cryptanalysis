@@ -4997,6 +4997,28 @@ sign product, not a bound on all compact high-conductor
 circuits or on growing prime fields. No end-to-end work
 exponent changed. [pcc:unverified]
 
+The **complete doubling cycle** has an exact Fourier
+limit, independent of curve geometry. On a prime-order
+`K=<G>` of order `ell`, let `t=ord_ell(2)` and take
+`L=t`. Then `q_t([2]P)=q_t(P)`, because doubling
+cyclically permutes the `t` factors. Its scalar-indexed
+function `F(k)=q_t([k]G)` therefore satisfies
+`F(2k)=F(k)`, so `hat(F)(2r)=hat(F)(r)` up to the
+choice of Fourier sign. Every nonzero frequency lies
+in an orbit of length `t`. Parseval and `|F|<=1`
+give the exact bound
+
+`max_(r!=0) |hat(F)(r)| <= t^(-1/2)`.
+
+If `t=p^Omega(1)`, the full-cycle product cannot meet
+the heavy-frequency learner's `p^-o(1)` threshold.
+In the two public controls, `ord_179(2)=178` and
+`ord_2719(2)=1359`, giving full-cycle bounds about
+`0.075` and `0.027`, respectively. This does **not**
+bound shorter `L`, whose product need not be doubling
+invariant, or prime orders with `t=p^o(1)`.
+[pcc:unverified]
+
 For the **leading Mumford `u` coefficient on an odd-degree
 hyperelliptic model**, that proof obligation has a more specific
 route. Let `C:y^2=f(x)` have genus `g>=2`, `deg(f)=2g+1`, and rational
