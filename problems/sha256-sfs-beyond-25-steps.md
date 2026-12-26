@@ -63,10 +63,10 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
 
 ## Next discriminating step
 
-- **Action:** add structural constraints that reduce the 14-step
-  `{4,12,13}` search space, or retain refutations during the eager-sign
-  characteristic search. If a local solution appears, apply the `W_4` /
-  `E_11` post-processing described in `dense_lc.rs`.
+- **Action:** improve joint register/carry propagation or search a new signed
+  characteristic on the schedule-corrected `{4,12,13}` template, including
+  deltas beyond the sigma0 fixed point. If a local solution appears, apply
+  the `W_4` / `E_11` post-processing described in `dense_lc.rs`.
 - **Inputs and controls:** control: the same tooling must reproduce the
   25-step path of `dense_lc.rs`.
 - **Execution limits and stop condition:** under 4 GB RSS, shared 4-core host.
@@ -138,3 +138,13 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   modular differences remained individually compatible at the terminal
   branch; this does not establish their joint feasibility. See
   `research/sha2_sfs_local27_20261226/GC13_SHIFT26_REPORT.md`.
+- 2026-12-26: schedule corrections for `{4,12,13}` allow arbitrary `delta`
+  with `d12=-Delta sigma0(W4)` and `d13=-delta`; the fixed-point delta was
+  a convenience. A frozen root screen selected `delta=1` from two
+  alternatives. Its 14-step search passed the 9-step control and reached
+  phase 3 once, but timed out without a pair. The traced phase-3 signed
+  characteristic exhausted on a separately frozen, weaker parsed
+  continuation after 36 decisions. This refutes that retained branch, not
+  all delta-one paths. See `DELTA_ROOTS_REPORT.md`, `GC14_DELTA1_REPORT.md`,
+  `GC14_DELTA1_TRACE_REPORT.md`, and `GC14_DELTA1_PHASE3_REPORT.md` in
+  `research/sha2_sfs_local27_20261226/`.
