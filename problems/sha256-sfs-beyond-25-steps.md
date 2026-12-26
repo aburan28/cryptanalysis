@@ -8,7 +8,7 @@
   `suite/src/cryptanalysis/sym_techniques/hash/semi_free_start.rs` (module
   docs, "Beyond 20 steps (WP9, round 3b)") `[pcc:unverified]`
 - **Next action owner:** unassigned
-- **Last updated:** 2026-11-29
+- **Last updated:** 2026-12-26
 
 ## Problem
 
@@ -79,3 +79,19 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
 
 - 2026-11-29: opened with the R3b results (25 steps reached; 27-step path
   derived, not constructed).
+- 2026-12-26: a frozen 12-trial local-path panel and a separately frozen
+  schedule-pinned `{4,12,13}` CNF run found no witness. The latter stopped
+  `Unknown` at 5,000,000 CaDiCaL conflicts (458.345 s), with no model. See
+  `research/sha2_sfs_local27_20261226/REPORT.md` and
+  `research/sha2_sfs_local27_20261226/SCHEDULE_PIN_REPORT.md`. This adds
+  bounded search evidence only; the 25-step lab baseline and open problem
+  are unchanged.
+- 2026-12-26: a separate shifted `{3,11,12}` CNF for a 26-step route also
+  stopped `Unknown` at 5,000,000 conflicts (389.772 s), with no model. See
+  `research/sha2_sfs_local27_20261226/SHIFT26_REPORT.md`. The 26-step
+  route remains open; register-difference assignment is the next bottleneck.
+- 2026-12-26: an invertible-prefix reduction removed four shared rounds
+  from the `{4,12,13}` CNF (17,724 variables; 75,484 clauses). Its frozen
+  solve again stopped `Unknown` at 5,000,000 conflicts (423.798 s), without
+  a model. See `research/sha2_sfs_local27_20261226/SUFFIX27_REPORT.md`.
+  This reduces encoding size while leaving the register path unsolved.

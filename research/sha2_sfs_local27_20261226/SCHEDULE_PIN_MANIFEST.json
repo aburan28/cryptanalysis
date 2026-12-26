@@ -1,0 +1,30 @@
+{
+  "schema": "sha2-sfs-schedule-pin-manifest/v1",
+  "status": "input-frozen-before-solver",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "997088b74a86af15b2da968fe1ae47c09d25cc48",
+  "hashes_sha256": {
+    "exporter_source": "61edecc7a0f4df6491a04dab6d01f91a3fa583bf1a551df2ac635fa60845b0b5",
+    "exporter_binary": "3980a37f7d7e14e0ced46bdd8e2e31879d543134c679468cd47ac6a2a80720cf",
+    "solver_source": "6f0b2c6be071bb12eff4b1ca38ab0a20b069f171d3982085d77c3cd76d043c3f",
+    "independent_sha256": "e7a5aa1e6d6c9e05ad6f62448121fda885597115448d7dd02acb03f205c0875d",
+    "dimacs": "e056631f799d428bf44572746c6344862fa5c3c00429f2d83118e98129ab7b42",
+    "dimacs_gzip_n": "ea0d63356fde0fca7490a9690eb373f8172e3e52c3c98a42ba64c343fa40f1d5",
+    "input_map": "9280be8ce184d7a5f69a6a3d6f7519e5511ffa695b645688dfaee0c91e234887"
+  },
+  "dimacs_variables": 21398,
+  "dimacs_clauses": 90883,
+  "solver": "Python-SAT 1.9.dev27, cadical195",
+  "solver_conflict_budget": 5000000,
+  "solver_wall_cap_seconds": 600,
+  "solver_virtual_memory_cap_bytes": 4294967296,
+  "solver_workers": 1,
+  "random_seed": null,
+  "export_command": "RUSTUP_HOME=/workspace/.rustup CARGO_HOME=/workspace/.cargo /workspace/.cargo/bin/cargo build --release --locked --example sha2_sfs_schedule_pin (from suite at study_base_commit, with byte-identical exporter source copied in); target/release/examples/sha2_sfs_schedule_pin research/sha2_sfs_local27_20261226/runs/schedule_pin/instance",
+  "solve_command": "timeout 600 /workspace/sha2venv/bin/python research/sha2_sfs_local27_20261226/solve_schedule_pin.py research/sha2_sfs_local27_20261226/runs/schedule_pin/instance.cnf research/sha2_sfs_local27_20261226/runs/schedule_pin/instance.map.json research/sha2_sfs_local27_20261226/runs/schedule_pin/result.json",
+  "arithmetic_control": {
+    "sigma0_delta_hex": "27f42515",
+    "all_zero_head_difference_indices_through_w27": [4, 12, 13, 27],
+    "all_zero_head_modular_difference_w27_hex": "3a0b9aea"
+  }
+}
