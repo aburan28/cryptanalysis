@@ -1,0 +1,24 @@
+{
+  "schema": "sha2-sfs-gc14-delta1-trace-manifest/v1",
+  "status": "source-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "6ce9b09b612cb8da68fbd5da9a272d2a44c27322",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "63a03d00f29372ae1b2fca1a11bb80ef23618cacf8dbd1b09f9f995495871df3",
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "binary": "69d929951bc9da5cbf2f8e97b0bfb717c30b6abc6992d4e23bc32e689d53c143"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "master_seed_u64_hex": "0x0000000000000001",
+  "seed": 1,
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "run_order": ["positive_9", "target_14_delta1_trace"],
+  "max_decisions_per_run": 1000000,
+  "wall_seconds_per_run": 150,
+  "external_wall_cap_seconds": 360,
+  "workers": 1,
+  "decision_order": "StepOrder",
+  "trace": true,
+  "run_command": "timeout 360 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14_delta1_trace > research/sha2_sfs_local27_20261226/runs/gc14_delta1_trace/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_delta1_trace/stderr.log"
+}
