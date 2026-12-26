@@ -1,0 +1,45 @@
+{
+  "study_id": "PRIME-MAURER-WOLF-CDH-TO-ECDLP-AUXILIARY-CURVE-REDUCTION-EC-WALL-20261225",
+  "experiment_id": "EXP-PMWF-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T17:20:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612251081,
+  "streams": {
+    "panel1_curves": 2026122510811,
+    "panel1_aux_search": 2026122510812,
+    "panel1_targets": 2026122510813,
+    "panel1_matched_rho": 2026122510814,
+    "panel2a_sqdh_pairs": 2026122510821,
+    "panel2b_smooth_nm1_curves": 2026122510822,
+    "panel2b_targets": 2026122510823,
+    "panel3_cold_curves": 2026122510831,
+    "panel3_cold_aux_search": 2026122510832,
+    "panel3a_cold_targets": 2026122510833,
+    "panel3b_coord_targets": 2026122510834,
+    "panel4_rho_targets": 2026122510841,
+    "panel4_rho_walks": 2026122510842
+  },
+  "smooth_bound_qmax": 37,
+  "panel1_params": {
+    "bit_schedule": [12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18, 20, 20, 20],
+    "require_nonsmooth_nm1": true,
+    "matched_rho_walk_width": 16
+  },
+  "panel2a_params": {
+    "pairs_per_curve": 100
+  },
+  "panel2b_params": {
+    "bit_schedule": [12, 12, 12, 12, 14, 14, 14, 16, 16, 16, 18, 18, 18, 20, 20, 20]
+  },
+  "panel3_cold_params": {
+    "bit_schedule": [12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18],
+    "targets_per_curve": 1000,
+    "mi_bins": 8,
+    "z_threshold": 3.5
+  },
+  "panel4_rho_params": {
+    "walk_width": 16,
+    "targets_per_curve": 4
+  }
+}

@@ -1,0 +1,6 @@
+name = "toricNewtonPolytopeBkkSemaev"
+version = "0.1.0"
+defaultTargets = ["ToricNewtonPolytopeBkkSemaev"]
+
+[[lean_lib]]
+name = "ToricNewtonPolytopeBkkSemaev"

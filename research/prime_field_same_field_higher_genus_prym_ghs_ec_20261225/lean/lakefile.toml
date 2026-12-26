@@ -1,0 +1,6 @@
+name = "same_field_higher_genus_prym_ghs_ec_wall"
+version = "0.1.0"
+defaultTargets = ["SameFieldHigherGenusPrymGhsEcWall"]
+
+[[lean_lib]]
+name = "SameFieldHigherGenusPrymGhsEcWall"

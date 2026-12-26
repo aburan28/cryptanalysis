@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-bulletproofs-ipa-folding-binding-ec-20261225",
+  "closed_utc": "2026-12-26T17:33:36+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_bulletproofs_ipa_folding_binding_ec_20261225/native/target/release/prime_bulletproofs_ipa_wall",
+        "--seeds",
+        "research/prime_field_bulletproofs_ipa_folding_binding_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-bulletproofs-ipa-folding-binding-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T17:31:37+00:00",
+      "wall_s": 2.899
+    }
+  ],
+  "commit": "c64993f7aed09caef1792b5ad5aba0f0a2af05c1",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T17:31:37+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-bulletproofs-ipa-folding-binding-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1731Z-prime-bulletproofs-ipa-folding-binding-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 96,
+      "name": "p1_ipa_honest_verified",
+      "note": "Panel 1 honest Bulletproofs IPA verified (288/288 tamper rejections, exact 2*log2(n) proof points)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 96.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 240,
+      "name": "p2_trapdoor_forged_extracted",
+      "note": "Panel 2 trapdoor collisions, accepted false-c IPA forgeries, and live Bootle-Groth forking extractions",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 240.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 28000,
+      "name": "p3a_cold_mean_auc",
+      "note": "Panel 3A mean pooled ROC-AUC across 5 IPA transcript observables for LSB(w_1) (0/28 leaking curves, max MI=0.000202b, max |Z|=2.297)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.500391
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p3a_cold_sub_rho_relations",
+      "note": "Panel 3A sub-rho bounded-box NUMS relations found (0/28 cold forged IPA proofs; full-box 3 vs 2.63 random Z=+0.228)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 160,
+      "name": "p3b_tight_ecdlp_recovered",
+      "note": "Panel 3B exact tight Multi-Scalar DL-Relation -> Single-Target ECDLP recoveries (160/160 converse)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 160.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_rho_norm_cost",
+      "note": "Cold W=16 Brent negation Pollard rho mean ops/sqrt(N) (112/112 verified, OLS 0.4972, 720 B O(1) RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.424015
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_mitm_norm_cost",
+      "note": "Cold group-only MITM multi-scalar relation search mean ops/sqrt(N) (28/28 verified, OLS 0.4986, max 23616 B O(sqrt(N)) RAM)",
+      "reference": 1.424015,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "S",
+      "value": 1.5988
+    }
+  ],
+  "problem": "ecdlp:prime-bulletproofs-ipa-folding-binding-ec",
+  "raw": [
+    {
+      "bytes": 4578,
+      "path": "benchmarks/20261225-prime-bulletproofs-ipa-folding-binding-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7c/7cf5ac74a43fc93347cbeb6f45966f477cd7115c92863abc7977f2ae809b2305",
+      "sha256": "7cf5ac74a43fc93347cbeb6f45966f477cd7115c92863abc7977f2ae809b2305",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_bulletproofs_ipa_folding_binding_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_bulletproofs_ipa_folding_binding_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-bulletproofs-ipa-folding-binding-ec",
+  "status": "measured",
+  "summary": "Wave 107D Bulletproofs IPA folding & multi-scalar binding wall: P1 96/96 honest & 288/288 tamper-rej, P2 240/240 trapdoor forged & Bootle-Groth extracted, P3A 0/28 sub-rho/cold-forge/leak (AUC=0.5004, max MI=0.000202b, max |Z|=2.297), P3B 160/160 tight DL-Rel<=>ECDLP, P4 Rho 112/112 (OLS 0.4972, 720 B) beats Cold IPA (0/28) & MITM (OLS 0.4986, 23.6 KiB), 232 Lean 4 theorems (0 sorry, [propext, Quot.sound])",
+  "validation": null
+}

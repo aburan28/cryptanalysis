@@ -1,0 +1,6 @@
+name = "langeWinterhofPade"
+version = "0.1.0"
+defaultTargets = ["LangeWinterhofPade"]
+
+[[lean_lib]]
+name = "LangeWinterhofPade"

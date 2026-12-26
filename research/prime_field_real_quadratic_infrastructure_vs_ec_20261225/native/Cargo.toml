@@ -1,0 +1,8 @@
+[package]
+name = "prime_rq_infra_vs_ec"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_rq_infra_vs_ec"
+path = "src/main.rs"

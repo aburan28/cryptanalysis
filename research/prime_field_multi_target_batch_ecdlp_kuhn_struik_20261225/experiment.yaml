@@ -1,0 +1,197 @@
+schema: crypto.experiment/v1
+id: EXP-PBAT-001
+version: 1
+title: Prime-field E(F_p) multi-target batch ECDLP, Kuhn-Struik scaling, and self-shifted single-target collision wall
+status: draft
+owner: antigravity-wave104b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - multi-target-batch
+  - kuhn-struik
+  - oorschot-wiener
+  - self-shift-invariance
+  - bsgs
+  - lean4
+links:
+  protocol: research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/PROTOCOL.md
+  results: research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/REPORT.md
+question:
+  summary: >-
+    Measure live Kuhn-Struik / Oorschot-Wiener sqrt(T) multi-target batch amortization
+    on prime-order E(F_p) (DP negation Pollard rho and Batch BSGS), refute the
+    self-shifted single-target fallacy Q_i = Q + [r_i]G, audit 56,448 cold pairwise
+    cross-target observables, and formalize >= 150 theorems in Core Lean 4 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does live multi-target DP negation-map Pollard rho on 24 prime-order E(F_p)
+        curves (12..18b, T in {1, 4, 16, 64}) achieve 100.0% recovery with Kuhn-Struik
+        total work W_tot(T) ~ sqrt(T * N) and amortized work ~ sqrt(N / T) (~ 6..8x
+        speedup at T = 64) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does live Batch BSGS with optimal baby-step table B = ceil(sqrt(T * N)) on 16
+        prime-order E(F_p) curves (12..18b, T in {1, 4, 16, 64}) achieve 100.0% recovery
+        within <= 2 * sqrt(T * N) ops and OLS ~ +0.50 in both log2(T) and log2(N) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does synthesizing T in {1, 4, 16, 64, 256} self-shifted copies Q_i = Q + [r_i]G
+        of a single cold target Q across 28 prime-order curves (12..18b, 112 targets/T)
+        leave total work strictly invariant at Theta(sqrt(N)) (|Welch Z| < 2.0) for
+        T <= sqrt(N) and strictly degrade to W_tot >= T >> sqrt(N) for T > sqrt(N) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Do 56,448 pairwise cross-target coordinate features across 28 cold prime-order
+        curves (T = 64 targets/curve) leak pairwise scalar differences k_i - k_j mod N
+        or LSB(k_i ^ k_j) beyond random chance [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can self-shifted single-target invariance, Kuhn-Struik batch AM-GM, 1-of-T
+        security floors, and concrete secp256k1 bounds (2^128, 2^112, 2^144) be proved
+        in zero-dep Core Lean 4 v4.34.1 with >= 150 public theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 achieves 100.0% exact [k_i]G == Q_i recovery across 24 curves (2,040
+        target solves) with W_tot OLS in [0.42, 0.58] in log2(T) and [0.44, 0.56] in
+        log2(N), amortized speedup ~ 6..8x at T = 64, and monotone parallel first-target
+        speedup [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 Batch BSGS achieves 100.0% exact recovery across 16 curves (1,360 target
+        solves) with every cell <= 2.05 * sqrt(T * N) and OLS slopes in [0.47, 0.53] [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A self-shifted single-target rho achieves 560/560 verified solves with
+        |Welch Z| < 2.0 vs T = 1 for all T <= sqrt(N) (OLS in [0.44, 0.56]) and strict
+        degradation (> 2.5x slower, Welch Z > 10) at T = 256 on 12b [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Panel 3B finds 0/28 leaking cold curves across 56,448 pairs (mean AUC ~ 0.50,
+        mean MI_bc ~ 0.000 bits, max |Z| < 3.5), while the additive positive control
+        separates cleanly (AUC >= 0.99, |Z| > 30) [pcc:unverified].
+      confidence: 0.95
+    - id: P5
+      about: [Q5]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization compiles in < 15 s with >= 150 public
+        theorems, 0 sorry, and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-multi-target-batch-ecdlp-kuhn-struik-20261225
+paths:
+  root: research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225
+  out: research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/native/target/release/prime_multi_target_batch
+      - --seeds
+      - research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-multi-target-batch-ecdlp-kuhn-struik/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-multi-target-batch-ecdlp-kuhn-struik/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 DP rho and Panel 2 Batch BSGS both achieve 100.0% recovery with
+        W_tot ~ sqrt(T * N) (OLS ~ +0.50 in log2(T) and log2(N)) and ~ 6..8x amortized
+        speedup at T = 64 [pcc:unverified].
+      verdict: >-
+        Positive multi-target amortization verified across both O(1)-RAM Pollard rho
+        and O(sqrt(T*N))-RAM BSGS [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        Panel 3A self-shifted single-target rho stays strictly invariant (|Welch Z| < 2.0)
+        for T <= sqrt(N) and degrades for T > sqrt(N), while Panel 3B finds 0/28 leaking
+        cold curves across 56,448 pairs against a firing additive positive control [pcc:unverified].
+      verdict: >-
+        Single-target self-randomization fallacy refuted and cross-target pairwise
+        leakage wall confirmed on cold prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly in < 15 s with >= 150 public theorems, 0 sorry,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal self-shift invariance, Kuhn-Struik AM-GM, 1-of-T floor, and secp256k1
+        bounds certified [pcc:unverified].
+  invalidation:
+    - Any reported ECDLP recovery in Panel 1, 2, 3A, or 4 fails [k_rec]G == Q verification.
+    - Panel 1 fails to reproduce sqrt(T) multi-target amortization or Panel 2 exceeds 2.05 * sqrt(T * N).
+    - Panel 3B additive positive control fails AUC >= 0.99 or |Z| > 30.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/REPORT.md
+    - research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/REPORT.svg
+    - research/prime_field_multi_target_batch_ecdlp_kuhn_struik_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-multi-target-batch-ecdlp-kuhn-struik
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

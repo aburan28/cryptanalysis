@@ -1,0 +1,96 @@
+{
+  "study_id": "PRIME-BULLETPROOFS-IPA-RECURSIVE-FOLDING-MULTI-SCALAR-BINDING-EC-WALL-20261225",
+  "experiment_id": "EXP-PBUL-001",
+  "master_seed": 202612251074,
+  "panel1_summary": {
+    "num_curves": 24,
+    "total_instances": 96,
+    "honest_verified": 96,
+    "exact_compression_count": 96,
+    "tamper_a0_rejected": 96,
+    "tamper_lj_rejected": 96,
+    "tamper_c_rejected": 96
+  },
+  "panel1_by_n": [
+    {"n": 4, "total": 24, "honest_verified": 24, "proof_points": 4, "tamper_a0_rejected": 24, "tamper_lj_rejected": 24, "tamper_c_rejected": 24},
+    {"n": 8, "total": 24, "honest_verified": 24, "proof_points": 6, "tamper_a0_rejected": 24, "tamper_lj_rejected": 24, "tamper_c_rejected": 24},
+    {"n": 16, "total": 24, "honest_verified": 24, "proof_points": 8, "tamper_a0_rejected": 24, "tamper_lj_rejected": 24, "tamper_c_rejected": 24},
+    {"n": 32, "total": 24, "honest_verified": 24, "proof_points": 10, "tamper_a0_rejected": 24, "tamper_lj_rejected": 24, "tamper_c_rejected": 24}
+  ],
+  "panel2_summary": {
+    "num_curves": 24,
+    "total_trials": 240,
+    "collision_verified": 240,
+    "forged_ipa_accepted": 240,
+    "fork_relation_extracted": 240,
+    "mean_forge_scalar_ops": 14.0000
+  },
+  "panel3a_summary": {
+    "num_curves": 28,
+    "n": 8,
+    "probes_per_curve": 1000,
+    "total_probes": 28000,
+    "sub_rho_relations_found": 0,
+    "full_box_relations_found": 3,
+    "full_box_expected_random": 2.630528,
+    "full_box_poisson_z": 0.227803,
+    "cold_forged_ipa_curves": 0,
+    "cold_forged_ipa_total": 0,
+    "leaking_curves_total": 0,
+    "mean_pooled_auc": 0.500391,
+    "max_abs_auc_dev": 0.008770,
+    "max_mi_bc_bits": 0.000202,
+    "max_abs_curve_z": 2.297446,
+    "control_trapdoor_auc": 1.000000,
+    "control_trapdoor_mi_bc": 0.999954
+  },
+  "panel3a_features": [
+    {"name": "x_L0", "pooled_auc": 0.497473, "mi_bc_bits": 0.000003, "max_abs_curve_z": 2.156775, "leaking_curves": 0},
+    {"name": "x_R0", "pooled_auc": 0.497110, "mi_bc_bits": 0.000003, "max_abs_curve_z": 1.980776, "leaking_curves": 0},
+    {"name": "chal_x0", "pooled_auc": 0.500587, "mi_bc_bits": 0.000000, "max_abs_curve_z": 2.297446, "leaking_curves": 0},
+    {"name": "a0_final", "pooled_auc": 0.508770, "mi_bc_bits": 0.000181, "max_abs_curve_z": 2.218166, "leaking_curves": 0},
+    {"name": "x_G_final", "pooled_auc": 0.498012, "mi_bc_bits": 0.000202, "max_abs_curve_z": 2.190234, "leaking_curves": 0}
+  ],
+  "panel3b_summary": {
+    "num_curves": 16,
+    "p_min": 101,
+    "p_max": 443,
+    "total_trials": 160,
+    "relation_verified": 160,
+    "ecdlp_recovered": 160,
+    "converse_relation_verified": 160,
+    "degenerate_reembeds": 1,
+    "mean_mitm_ops": 21.9062
+  },
+  "panel4_summary": {
+    "num_curves": 28,
+    "rho_targets_total": 112,
+    "rho_verified": 112,
+    "rho_ram_bytes": 720,
+    "rho_mean_norm_s": 1.424015,
+    "rho_ols_slope": 0.497176,
+    "rho_ols_se": 0.043481,
+    "rho_ols_r2": 0.543078,
+    "cold_ipa_solved_curves": 0,
+    "cold_ipa_forged_curves": 0,
+    "mitm_curves_total": 28,
+    "mitm_relations_verified": 28,
+    "mitm_ecdlp_verified": 28,
+    "mitm_mean_norm_s": 1.598800,
+    "mitm_max_ram_bytes": 23616,
+    "mitm_ols_slope": 0.498603,
+    "mitm_ols_se": 0.028146,
+    "mitm_ols_r2": 0.923488,
+    "trapdoor_forged_total": 240,
+    "trapdoor_forged_accepted": 240
+  },
+  "panel4_by_bits": [
+    {"bits": 12, "curves": 4, "rho_mean_ops": 67.0000, "rho_mean_norm_s": 1.211094, "mitm_mean_ops": 82.2500, "mitm_mean_norm_s": 1.473744, "mitm_mean_ram_bytes": 2700.00},
+    {"bits": 13, "curves": 4, "rho_mean_ops": 134.7500, "rho_mean_norm_s": 1.848321, "mitm_mean_ops": 131.7500, "mitm_mean_norm_s": 1.769966, "mitm_mean_ram_bytes": 3588.00},
+    {"bits": 14, "curves": 4, "rho_mean_ops": 109.8750, "rho_mean_norm_s": 0.930424, "mitm_mean_ops": 180.5000, "mitm_mean_norm_s": 1.518824, "mitm_mean_ram_bytes": 5748.00},
+    {"bits": 15, "curves": 4, "rho_mean_ops": 265.7500, "rho_mean_norm_s": 1.565596, "mitm_mean_ops": 271.0000, "mitm_mean_norm_s": 1.622658, "mitm_mean_ram_bytes": 8100.00},
+    {"bits": 16, "curves": 4, "rho_mean_ops": 414.1250, "rho_mean_norm_s": 1.788119, "mitm_mean_ops": 374.0000, "mitm_mean_norm_s": 1.635220, "mitm_mean_ram_bytes": 10992.00},
+    {"bits": 17, "curves": 4, "rho_mean_ops": 481.1875, "rho_mean_norm_s": 1.442601, "mitm_mean_ops": 529.2500, "mitm_mean_norm_s": 1.578372, "mitm_mean_ram_bytes": 16092.00},
+    {"bits": 18, "curves": 4, "rho_mean_ops": 546.2500, "rho_mean_norm_s": 1.181950, "mitm_mean_ops": 738.0000, "mitm_mean_norm_s": 1.592813, "mitm_mean_ram_bytes": 22320.00}
+  ]
+}

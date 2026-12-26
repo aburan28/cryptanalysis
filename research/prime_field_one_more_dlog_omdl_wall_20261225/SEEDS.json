@@ -1,0 +1,65 @@
+{
+  "study_id": "PRIME-ONE-MORE-DLOG-OMDL-RANK-RIGIDITY-WALL-20261225",
+  "experiment_id": "EXP-POMD-001",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T10:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612258802,
+  "streams": {
+    "panel1_composite_curves": 202612258811,
+    "panel1_composite_targets": 202612258812,
+    "panel1_prime_curves": 202612258813,
+    "panel1_dep_targets": 202612258814,
+    "panel2_adaptive_queries": 202612258821,
+    "panel2_adaptive_targets": 202612258822,
+    "panel2_eff_rho_walks": 202612258823,
+    "panel3a_cross_key_trials": 202612258831,
+    "panel3a_linear_control": 202612258832,
+    "panel3b_known_keys_pool": 202612258833,
+    "panel3b_rho_q0_walks": 202612258834,
+    "panel3b_rho_q64_walks": 202612258835,
+    "panel4_omdl_q16_targets": 202612258841,
+    "panel4_omdl_q16_queries": 202612258842,
+    "panel4_omdl_q16_rho": 202612258843,
+    "panel4_interp_probe": 202612258844
+  },
+  "composite_curve_bit_schedule": [
+    14, 14, 14, 14,
+    16, 16, 16, 16, 16,
+    18, 18, 18, 18, 18,
+    20, 20, 20, 20, 20,
+    22, 22, 22, 22, 22
+  ],
+  "prime_curve_bit_schedule": [
+    12, 12, 12, 12, 12, 12, 12,
+    14, 14, 14, 14, 14, 14, 14,
+    16, 16, 16, 16, 16, 16, 16,
+    18, 18, 18, 18, 18, 18, 18
+  ],
+  "panel1_params": {
+    "composite_num_curves": 24,
+    "composite_distinct_prime_factors": 4,
+    "dep_prime_num_curves": 28,
+    "dep_q_grid": [2, 4, 8]
+  },
+  "panel2_params": {
+    "prime_num_curves": 28,
+    "q_grid": [1, 2, 4, 8, 16]
+  },
+  "panel3_params": {
+    "prime_num_curves": 28,
+    "trials_per_curve_3a": 1000,
+    "pool_size_3a": 16,
+    "mi_bins_3a": 8,
+    "known_key_pool_size_3b": 64,
+    "rho_seeds_per_curve": 4,
+    "rho_walk_width": 16
+  },
+  "panel4_params": {
+    "prime_num_curves": 28,
+    "rho_seeds_per_curve": 4,
+    "omdl_q": 16,
+    "interp_pool_size": 16,
+    "rho_walk_width": 16
+  }
+}

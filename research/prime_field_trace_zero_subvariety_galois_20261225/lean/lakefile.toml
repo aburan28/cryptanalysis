@@ -1,0 +1,6 @@
+name = "traceZeroSubvarietyGaloisWall"
+version = "0.1.0"
+defaultTargets = ["TraceZeroSubvarietyGaloisWall"]
+
+[[lean_lib]]
+name = "TraceZeroSubvarietyGaloisWall"

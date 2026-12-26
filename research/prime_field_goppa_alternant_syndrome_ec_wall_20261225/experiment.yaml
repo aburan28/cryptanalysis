@@ -1,0 +1,207 @@
+schema: crypto.experiment/v1
+id: EXP-PGOP-001
+version: 1
+title: Prime-field E(F_p) Goppa, Alternant, Reed-Solomon, and elliptic AG-code syndrome-decoding wall audit
+status: draft
+owner: antigravity-wave100b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - goppa-codes
+  - alternant-codes
+  - reed-solomon
+  - elliptic-ag-codes
+  - sugiyama-eea
+  - lean4
+links:
+  protocol: research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/PROTOCOL.md
+  results: research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether polynomial-time O(t^2) Reed-Solomon/Alternant Sugiyama-EEA key-equation
+    decoding, genus-1 elliptic-curve AG-code parity-check syndrome decoding, or Goppa
+    locator-polynomial inversion yields any sub-rho (< O(sqrt(N))) shortcut on cold
+    prime-order E(F_p) ECDLP across 28 curves (12..18b, 28,000 cold targets), and
+    formally certify the zero-redundancy, Hom(E(F_p), F_p^r) = {0}, and secp256k1
+    obstructions in zero-dep Core Lean 4 v4.34.1 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact F_p[z] Reed-Solomon / Alternant Sugiyama-EEA + Chien + Forney decoding
+        achieve 96/96 (100.0%) exact error recovery across 24 primes (12..20b) and
+        t in {2, 4, 6, 8} with OLS slope ~ 0.00 in log2(p) and O(t^2) work [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does genus-1 elliptic-curve AG-code parity-check syndrome decoding on 24 prime-order
+        E(F_p) curves (12..18b) achieve 48/48 (100.0%) exact planted Hamming-error recovery
+        at t <= floor((d* - 2)/2) with OLS slope ~ 0.00 in log2(p) without exposing
+        dlog_G [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 28 cold prime-order E(F_p) curves (12..18b, 28,000 targets), do both structural
+        walls hold quantitatively: (a) F_p non-linearity (x(P+Q) != x(P)+x(Q) on > 99.99%
+        of pairs, 0/28 F_p-linear syndrome representations) and (b) zero redundancy
+        (n = k_code = b, d <= 1, t_unique = 0 vs empirical wt(k)/b ~ 0.50) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Do synthetic coordinate syndromes S(z) = sum x(Q + [j]G) z^j under Sugiyama-EEA
+        and Chien search across 28 cold curves (28,000 targets, t in {4, 8, 12}) saturate
+        full locator degree deg(sigma) == t, exhibit zero statistical leakage of k
+        (mean AUC ~ 0.50, MI_bc ~ 0.000 bits, max |Z| < 3.5), and achieve 0/28 cold
+        solves vs 112/112 W=16 Pollard rho solves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the RS/Alternant key-equation identity, Singleton bound, bounded-distance
+        unique-decoding radius, genus-1 AG Goppa bound, zero-redundancy obstruction,
+        Hom(Z/NZ, F_p^r) = {0} for gcd(N, p) = 1, and concrete secp256k1 2^128 barrier
+        be formalized in zero-dep Core Lean 4 v4.34.1 with >= 150 theorems and 0 sorry
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 achieves 96/96 (100.0%) exact RS/Alternant error recovery with 0
+        key-equation residual, field-op OLS slope vs log2(p) in [-0.05, +0.05], and
+        > 10^4x op speedup over C(48, 8) brute-force syndrome search [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 achieves 24/24 full-rank H_AG (rank = 12) and 48/48 (100.0%) exact
+        Skorobogatov-Vladut Hamming-error recovery on E(F_p) with field-op OLS slope vs
+        log2(p) in [-0.05, +0.05] and 0/24 discrete-log leaks [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A confirms gcd(N, p) = 1 on 28/28 curves, x(P+Q) != x(P)+x(Q) on > 99.95%
+        of 28,000 pairs, 0/28 F_p-linear syndrome representations, exact n = k_code = b,
+        t_unique = 0, and mean wt(k)/b in [0.49, 0.51] across 28,000 cold targets
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        Panel 3B confirms 28/28 curves saturate deg(sigma) == t with 0 low-weight
+        collapses, mean AUC in [0.49, 0.51], |mean MI_bc| < 0.01 bits, max |Z| < 3.5,
+        and 0/28 cold solves, while Panel 4 W=16 Pollard rho solves 112/112 targets with
+        OLS slope in [0.42, 0.58] [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        Core Lean 4 v4.34.1 builds cleanly in < 15 s with >= 150 public constructive
+        theorems, 0 sorry, and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-goppa-alternant-syndrome-ec-20261225
+paths:
+  root: research/prime_field_goppa_alternant_syndrome_ec_wall_20261225
+  out: research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/native/target/release/prime_goppa_syndrome
+      - --seeds
+      - research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-goppa-alternant-syndrome-ec-wall/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-goppa-alternant-syndrome-ec-wall/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Panel 1 recovers 96/96 RS/Alternant error vectors (OLS ~ 0.00) and Panel 2
+        recovers 48/48 elliptic AG-code Hamming errors (OLS ~ 0.00) [pcc:unverified].
+      verdict: >-
+        Both algebraic-coding syndrome-decoding positive controls verified live with
+        polynomial-time O(t^2) / O(m^3) field-size-independent scaling [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        Panel 3A confirms non-linearity (0/28 F_p-linear syndromes) and zero-redundancy
+        (t_unique = 0, wt(k)/b ~ 0.50), Panel 3B confirms 28/28 full locator degree
+        saturation with 0/28 leakage or solves, and Panel 4 W=16 Pollard rho solves
+        112/112 cold targets [pcc:unverified].
+      verdict: >-
+        Negative ECDLP transfer result: Goppa/Alternant/Reed-Solomon Sugiyama-EEA and
+        elliptic AG-code syndrome decoders yield zero sub-rho shortcut on cold
+        prime-order E(F_p) ECDLP [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Core Lean 4 v4.34.1 compiles cleanly with >= 150 public theorems, 0 sorry,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal syndrome-decoding obstruction and secp256k1 2^128 barrier certified
+        [pcc:unverified].
+  invalidation:
+    - Any Panel 1 RS/Alternant instance with nonzero key-equation residual or e_rec != e_true.
+    - Any Panel 2 elliptic AG curve failing rank(H_AG) == 12 or any recovery failing e_rec == e_true.
+    - Any Panel 4 Pollard rho recovery failing [k_rec]G == Q verification.
+    - Any Lean 4 sorry, custom axiom, or native_decide.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/REPORT.md
+    - research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/REPORT.svg
+    - research/prime_field_goppa_alternant_syndrome_ec_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-goppa-alternant-syndrome-ec-wall
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

@@ -1,0 +1,239 @@
+schema: crypto.experiment/v1
+id: EXP-PSQN-001
+version: 1
+title: Prime-field E(F_p) Statistical Query Dimension, Parity Orthogonality, and ML Learnability Wall
+status: draft
+owner: antigravity-wave107b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - statistical-query-dimension
+  - walsh-fourier
+  - parity-learnability
+  - mlp
+  - kernel-ridge
+  - knn
+  - lean4
+links:
+  protocol: research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/PROTOCOL.md
+  results: research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether statistical-query / gradient-based machine learning models
+    (2-layer tanh MLP, exact RBF Kernel Ridge Regression, and coordinate k=7 k-NN) can
+    learn the inverse coordinate-to-scalar-bit map (x(Q), y(Q)) -> LSB(k), MSB(k) on
+    cold prime-order E(F_p), or whether they hit the Kearns-Blum Statistical Query (SQ)
+    Dimension and Walsh-Fourier Flatness Wall forcing Omega(N / log N) to Omega(N)
+    samples/queries and losing exponentially to O(1)-RAM Pollard rho [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 24 structured F_p datasets (12..18b, 700 train / 300 test) using non-linear
+        radial disk and modular linear+LSB(x) half-space boundaries, do all 3 live
+        zero-dep ML learners achieve 24/24 (100.0%) held-out accuracy >= 92% and
+        ROC-AUC >= 0.96 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 random high-weight parity functions over GF(2)^n (n in {8, 10, 12},
+        |s| >= n/2), do exact FWHT checks confirm 100% Walsh-Hadamard orthogonality
+        and does GF(2) Gaussian elimination achieve 16/16 recovery in O(n^3), while
+        all 3 live ML learners collapse to random guessing (0/16 learned, mean AUC ~0.50)
+        [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 16 cold prime-order E(F_p) curves (p in [101, 509]), does the exact affine-x
+        DFT spectrum of f_LSB(x) and f_MSB(x) satisfy exact Parseval conservation
+        (1.000000 on 16/16), tau_max = O(sqrt(log N / N)) matching random-permutation
+        null (|Z| < 2.5), and M_SQ = 1 / tau_max^2 scaling linearly with N (0/16 heavy
+        Fourier characters) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b, 28,000 targets), do all 3
+        live ML learners learn 0/28 curves on both LSB(k) and MSB(k) (mean acc ~50%,
+        mean AUC ~0.50, MI_bc ~0, max |Z| < 3.5) and solve 0/28 cold curves via
+        ML-guided halving, while live W=16 negation Pollard rho verifies 112/112 solves
+        in O(1) RAM (< 1 KiB, OLS ~0.50) beating ML/SQ on 28/28 curves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Walsh-Hadamard parity orthogonality, constructive integer Bessel/Parseval
+        inequality, Kearns-Blum SQ-dimension lower bound (q * (1/tau^2) >= d - 1),
+        asymptotic Omega(N / log N) vs O(sqrt(N)) Pollard rho separation, and concrete
+        secp256k1 (+126 bits worse than rho) certification be proved in pure core Lean 4
+        v4.34.1 (>= 165 public theorems, 0 sorry, [propext, Quot.sound] only) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 positive control achieves 24/24 (100.0%) primes with held-out accuracy
+        >= 92.0% and ROC-AUC >= 0.96 across all 3 learners on both structured F_p tasks
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 parity control verifies 100% exact Walsh-Hadamard orthogonality and
+        16/16 GF(2) Gaussian elimination recovery in O(n^3), while all 3 live ML
+        learners learn 0/16 parities (mean AUC ~0.50) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A exhaustive DFT across 16 cold curves (p in [101, 509]) verifies exact
+        Parseval conservation (1.000000 on 16/16), tau_max = O(sqrt(log N / N)) matching
+        random-permutation null (|Z| < 2.5), M_SQ = 1/tau_max^2 scaling linearly with N,
+        and 0/16 heavy Fourier characters [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        Panel 3B across 28 cold 12..18b curves (28,000 targets) confirms 0/28 curves
+        learned by MLP, RBF Kernel Ridge, or k-NN on LSB(k) or MSB(k) (mean acc ~50%,
+        mean AUC ~0.50, MI_bc ~0, max |Z| < 3.5) and 0/28 ML-guided halving solves
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        Panel 4 live W=16 negation Pollard rho verifies 112/112 solves in O(1) RAM
+        (< 1 KiB, OLS ~0.50) while ML/SQ achieves 0/28 solves and its M_SQ sample bound
+        beats rho on 0/28 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P6
+      about: [Q5]
+      text: >-
+        lean/StatisticalQueryParityMlLearnabilityEcWall.lean builds cleanly under
+        leanprover/lean4:v4.34.1 in < 15 s with >= 165 public constructive theorems,
+        0 sorry, 0 custom axioms, 0 native_decide, and [propext, Quot.sound] only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-sq-dimension-parity-ml-learnability-ec-20261225
+paths:
+  root: research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225
+  out: research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep SQ-dimension/ML crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify pure core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, 3A, 3B, and 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/native/target/release/prime_sq_ml_wall
+      - --seeds
+      - research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/SEEDS.json
+      - --out
+      - research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        24/24 structured F_p primes achieve >= 92.0% held-out accuracy and >= 0.96
+        ROC-AUC across MLP, RBF Kernel Ridge, and k=7 k-NN on both tasks [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: all 3 zero-dep ML learners genuinely learn
+        non-linear low-SQ-dimension decision boundaries [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        16/16 high-weight parities verify 100% FWHT orthogonality and exact GF(2)
+        Gaussian elimination recovery while all 3 live ML learners learn 0/16 parities
+        (mean AUC ~0.50) [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: exact SQ-Dim = 2^n parity orthogonality separates
+        O(n^3) algebraic Gaussian elimination from SQ/ML random guessing [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        16/16 cold curves (p in [101, 509]) verify exact Parseval conservation (1.000000),
+        tau_max = O(sqrt(log N / N)) matching random-permutation null (|Z| < 2.5),
+        M_SQ = 1/tau_max^2 scaling linearly with N, and 0/16 heavy characters [pcc:unverified].
+      verdict: >-
+        Exhaustive Walsh-Fourier / SQ-dimension flatness wall confirmed on cold
+        prime-order E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        0/28 cold 12..18b curves learned by MLP/RBF/k-NN on LSB(k) or MSB(k), 0/28
+        ML-guided halving solves, and 112/112 verified W=16 negation Pollard rho solves
+        in O(1) RAM (< 1 KiB, OLS ~0.50) beating ML/SQ on 28/28 curves [pcc:unverified].
+      verdict: >-
+        Live ML non-learnability and strict Omega(N / log N) vs O(sqrt(N)) Pollard rho
+        separation confirmed on cold prime-order E(F_p) [pcc:unverified].
+    - id: R5
+      about: [Q5]
+      when: >-
+        lean/StatisticalQueryParityMlLearnabilityEcWall.lean compiles in < 15 s with
+        >= 165 public theorems, 0 sorry, 0 custom axioms, 0 native_decide, and
+        [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Constructive Walsh-Hadamard orthogonality, Bessel/Parseval inequality,
+        Kearns-Blum SQ-dimension lower bound, and secp256k1 (+126 bits) obstruction
+        formally certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 learner scoring < 92% accuracy or < 0.96 ROC-AUC on any prime.
+    - Any Panel 2 FWHT orthogonality mismatch or GF(2) elimination failure.
+    - Any Panel 3A Parseval energy conservation violation (>= 1e-10).
+    - Any Panel 4 Pollard rho solve failing [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/REPORT.md
+    - research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/REPORT.svg
+    - research/prime_field_sq_dimension_parity_ml_learnability_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-sq-dimension-parity-ml-learnability-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

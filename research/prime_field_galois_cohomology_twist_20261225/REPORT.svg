@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #475569; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.6px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 83D: Galois Cohomology Twist Classification, Active Smooth-Twist Attack &amp; Cold E(F_p) Wall</text>
+<text x="24" y="44" class="subtitle">PRIME-GALOIS-COHOMOLOGY-WEIL-CHATELET-TWIST-20261225 | P1: 36/36 H^1 laws &amp; 24/24 active PH (slope 0.112 vs rho 0.490) | P2: 3,360/3,360 psi &amp; 12/12 Lang | P3-4: 56/56 coprime, 28k targets, 336 rho solves | P5: 164 Lean 4 thms (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="330" class="card"/>
+<rect x="570" y="56" width="530" height="330" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="78" class="ptitle">A. Positive Control: Active x-Only Smooth-Twist PH vs Matched W=16 &lt;-1&gt;-Rho</text>
+<line x1="82" y1="340.0" x2="528" y2="340.0" class="grid"/>
+<text x="74" y="343.0" text-anchor="end" class="tick">2^10</text>
+<line x1="82" y1="282.6" x2="528" y2="282.6" class="grid"/>
+<text x="74" y="285.6" text-anchor="end" class="tick">2^12</text>
+<line x1="82" y1="225.2" x2="528" y2="225.2" class="grid"/>
+<text x="74" y="228.2" text-anchor="end" class="tick">2^14</text>
+<line x1="82" y1="167.8" x2="528" y2="167.8" class="grid"/>
+<text x="74" y="170.8" text-anchor="end" class="tick">2^16</text>
+<line x1="82" y1="110.4" x2="528" y2="110.4" class="grid"/>
+<text x="74" y="113.4" text-anchor="end" class="tick">2^18</text>
+<line x1="102.3" y1="96" x2="102.3" y2="340" class="grid"/>
+<text x="102.3" y="354" text-anchor="middle" class="tick">12b</text>
+<line x1="183.4" y1="96" x2="183.4" y2="340" class="grid"/>
+<text x="183.4" y="354" text-anchor="middle" class="tick">14b</text>
+<line x1="264.5" y1="96" x2="264.5" y2="340" class="grid"/>
+<text x="264.5" y="354" text-anchor="middle" class="tick">16b</text>
+<line x1="345.5" y1="96" x2="345.5" y2="340" class="grid"/>
+<text x="345.5" y="354" text-anchor="middle" class="tick">18b</text>
+<line x1="426.6" y1="96" x2="426.6" y2="340" class="grid"/>
+<text x="426.6" y="354" text-anchor="middle" class="tick">20b</text>
+<line x1="507.7" y1="96" x2="507.7" y2="340" class="grid"/>
+<text x="507.7" y="354" text-anchor="middle" class="tick">22b</text>
+<line x1="82" y1="96" x2="82" y2="340" class="axis"/>
+<line x1="82" y1="340" x2="528" y2="340" class="axis"/>
+<circle cx="84.0" cy="309.4" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="84.0" cy="276.3" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="95.9" cy="310.9" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="95.9" cy="274.5" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="91.6" cy="320.8" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="91.6" cy="282.3" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="81.3" cy="311.3" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="81.3" cy="275.7" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="177.3" cy="296.8" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="177.3" cy="254.0" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="157.4" cy="307.3" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="157.4" cy="281.6" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="153.9" cy="294.1" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="153.9" cy="248.4" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="179.8" cy="306.2" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="179.8" cy="250.2" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="262.3" cy="290.4" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="262.3" cy="232.1" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="255.8" cy="312.9" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="255.8" cy="218.4" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="235.2" cy="290.1" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="235.2" cy="230.2" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="242.1" cy="298.5" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="242.1" cy="217.9" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="332.1" cy="297.5" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="332.1" cy="207.2" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="334.5" cy="287.4" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="334.5" cy="203.1" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="313.9" cy="296.6" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="313.9" cy="205.9" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="324.5" cy="291.1" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="324.5" cy="197.2" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="411.2" cy="291.0" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="411.2" cy="172.9" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="406.6" cy="284.6" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="406.6" cy="168.8" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="393.6" cy="284.2" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="393.6" cy="184.4" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="413.8" cy="284.1" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="413.8" cy="196.6" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="487.9" cy="277.4" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="487.9" cy="157.2" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="484.3" cy="275.9" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="484.3" cy="124.3" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="493.5" cy="280.6" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="493.5" cy="128.0" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="491.1" cy="279.4" r="3.2" fill="#059669" fill-opacity="0.72"/>
+<circle cx="491.1" cy="125.1" r="3.2" fill="#dc2626" fill-opacity="0.72"/>
+<path d="M102.3,312.9 L183.4,300.7 L264.5,297.0 L345.5,292.9 L426.6,285.9 L507.7,278.3" fill="none" stroke="#059669" stroke-width="2.3"/>
+<path d="M102.3,277.1 L183.4,256.6 L264.5,224.1 L345.5,203.2 L426.6,179.3 L507.7,131.7" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+<rect x="92" y="106" width="256" height="52" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="100" y1="121" x2="118" y2="121" stroke="#dc2626" stroke-width="2.3"/>
+<text x="124" y="124" class="note">Matched W=16 &lt;-1&gt;-Rho (OLS 0.490)</text>
+<line x1="100" y1="138" x2="118" y2="138" stroke="#059669" stroke-width="2.3"/>
+<text x="124" y="141" class="note">Active x-Only Smooth-Twist PH (OLS 0.112)</text>
+<text x="100" y="153" class="note" style="font-weight:600;fill:#047857">22b speedup: 34.6x ops30 (24/24 verified)</text>
+<text x="305.0" y="374" text-anchor="middle" class="lbl">Prime-order curve size log2(N)</text>
+<text x="36" y="218.0" text-anchor="middle" transform="rotate(-90 36 218.0)" class="lbl">Exact ops30 (log2 scale)</text>
+<text x="584" y="78" class="ptitle">B. Cold Cohort Parity (S vs H) &amp; psi-Lifted F_p2 Overhead (12b..18b)</text>
+<line x1="632" y1="319.7" x2="1078" y2="319.7" class="grid"/>
+<text x="624" y="322.7" text-anchor="end" class="tick">2^11</text>
+<line x1="632" y1="279.0" x2="1078" y2="279.0" class="grid"/>
+<text x="624" y="282.0" text-anchor="end" class="tick">2^12</text>
+<line x1="632" y1="238.3" x2="1078" y2="238.3" class="grid"/>
+<text x="624" y="241.3" text-anchor="end" class="tick">2^13</text>
+<line x1="632" y1="197.7" x2="1078" y2="197.7" class="grid"/>
+<text x="624" y="200.7" text-anchor="end" class="tick">2^14</text>
+<line x1="632" y1="157.0" x2="1078" y2="157.0" class="grid"/>
+<text x="624" y="160.0" text-anchor="end" class="tick">2^15</text>
+<line x1="632" y1="116.3" x2="1078" y2="116.3" class="grid"/>
+<text x="624" y="119.3" text-anchor="end" class="tick">2^16</text>
+<line x1="658.2" y1="96" x2="658.2" y2="340" class="grid"/>
+<text x="658.2" y="354" text-anchor="middle" class="tick">12b</text>
+<line x1="723.8" y1="96" x2="723.8" y2="340" class="grid"/>
+<text x="723.8" y="354" text-anchor="middle" class="tick">13b</text>
+<line x1="789.4" y1="96" x2="789.4" y2="340" class="grid"/>
+<text x="789.4" y="354" text-anchor="middle" class="tick">14b</text>
+<line x1="855.0" y1="96" x2="855.0" y2="340" class="grid"/>
+<text x="855.0" y="354" text-anchor="middle" class="tick">15b</text>
+<line x1="920.6" y1="96" x2="920.6" y2="340" class="grid"/>
+<text x="920.6" y="354" text-anchor="middle" class="tick">16b</text>
+<line x1="986.2" y1="96" x2="986.2" y2="340" class="grid"/>
+<text x="986.2" y="354" text-anchor="middle" class="tick">17b</text>
+<line x1="1051.8" y1="96" x2="1051.8" y2="340" class="grid"/>
+<text x="1051.8" y="354" text-anchor="middle" class="tick">18b</text>
+<line x1="632" y1="96" x2="632" y2="340" class="axis"/>
+<line x1="632" y1="340" x2="1078" y2="340" class="axis"/>
+<path d="M658.2,319.2 L723.8,311.7 L789.4,310.4 L855.0,311.3 L920.6,297.6 L986.2,296.8 L1051.8,289.4" fill="none" stroke="#059669" stroke-width="2.2"/>
+<circle cx="658.2" cy="319.2" r="3.0" fill="#059669"/>
+<circle cx="723.8" cy="311.7" r="3.0" fill="#059669"/>
+<circle cx="789.4" cy="310.4" r="3.0" fill="#059669"/>
+<circle cx="855.0" cy="311.3" r="3.0" fill="#059669"/>
+<circle cx="920.6" cy="297.6" r="3.0" fill="#059669"/>
+<circle cx="986.2" cy="296.8" r="3.0" fill="#059669"/>
+<circle cx="1051.8" cy="289.4" r="3.0" fill="#059669"/>
+<path d="M658.2,312.2 L723.8,274.4 L789.4,262.1 L855.0,259.0 L920.6,236.2 L986.2,183.9 L1051.8,163.3" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="658.2" cy="312.2" r="3.0" fill="#2563eb"/>
+<circle cx="723.8" cy="274.4" r="3.0" fill="#2563eb"/>
+<circle cx="789.4" cy="262.1" r="3.0" fill="#2563eb"/>
+<circle cx="855.0" cy="259.0" r="3.0" fill="#2563eb"/>
+<circle cx="920.6" cy="236.2" r="3.0" fill="#2563eb"/>
+<circle cx="986.2" cy="183.9" r="3.0" fill="#2563eb"/>
+<circle cx="1051.8" cy="163.3" r="3.0" fill="#2563eb"/>
+<path d="M658.2,304.9 L723.8,287.3 L789.4,239.9 L855.0,246.4 L920.6,218.6 L986.2,197.8 L1051.8,176.3" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3"/>
+<circle cx="658.2" cy="304.9" r="3.0" fill="#d97706"/>
+<circle cx="723.8" cy="287.3" r="3.0" fill="#d97706"/>
+<circle cx="789.4" cy="239.9" r="3.0" fill="#d97706"/>
+<circle cx="855.0" cy="246.4" r="3.0" fill="#d97706"/>
+<circle cx="920.6" cy="218.6" r="3.0" fill="#d97706"/>
+<circle cx="986.2" cy="197.8" r="3.0" fill="#d97706"/>
+<circle cx="1051.8" cy="176.3" r="3.0" fill="#d97706"/>
+<path d="M658.2,291.5 L723.8,253.6 L789.4,241.3 L855.0,238.3 L920.6,215.5 L986.2,163.2 L1051.8,142.5" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+<circle cx="658.2" cy="291.5" r="3.0" fill="#7c3aed"/>
+<circle cx="723.8" cy="253.6" r="3.0" fill="#7c3aed"/>
+<circle cx="789.4" cy="241.3" r="3.0" fill="#7c3aed"/>
+<circle cx="855.0" cy="238.3" r="3.0" fill="#7c3aed"/>
+<circle cx="920.6" cy="215.5" r="3.0" fill="#7c3aed"/>
+<circle cx="986.2" cy="163.2" r="3.0" fill="#7c3aed"/>
+<circle cx="1051.8" cy="142.5" r="3.0" fill="#7c3aed"/>
+<rect x="642" y="104" width="248" height="72" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="650" y1="119" x2="668" y2="119" stroke="#059669" stroke-width="2.2"/>
+<text x="674" y="122" class="note">Active x-Only PH (OLS 0.119)</text>
+<line x1="650" y1="134" x2="668" y2="134" stroke="#2563eb" stroke-width="2.2"/>
+<text x="674" y="137" class="note">Cold Rho Cohort S (OLS 0.580)</text>
+<line x1="650" y1="149" x2="668" y2="149" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="674" y="152" class="note">Cold Rho Cohort H (OLS 0.507)</text>
+<line x1="650" y1="164" x2="668" y2="164" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="674" y="167" class="note">psi-Lift F_p2 Rho (1.42x ops30)</text>
+<text x="855.0" y="374" text-anchor="middle" class="lbl">Prime-order cohort bit-length (28 S + 28 H curves)</text>
+<text x="586" y="218.0" text-anchor="middle" transform="rotate(-90 586 218.0)" class="lbl">Mean ops30 per solve (log2)</text>
+<text x="34" y="426" class="ptitle">C. Cold Twist-Observable Audit (28,000 Targets) &amp; m=2 S_3 Density</text>
+<rect x="287.1" y="448" width="120.8" height="234" fill="#dcfce7" fill-opacity="0.65"/>
+<line x1="175.0" y1="448" x2="175.0" y2="682" class="grid"/>
+<text x="175.0" y="696" text-anchor="middle" class="tick">0.48</text>
+<line x1="261.2" y1="448" x2="261.2" y2="682" class="grid"/>
+<text x="261.2" y="696" text-anchor="middle" class="tick">0.49</text>
+<line x1="347.5" y1="448" x2="347.5" y2="682" class="axis"/>
+<text x="347.5" y="696" text-anchor="middle" class="tick">0.50</text>
+<line x1="433.8" y1="448" x2="433.8" y2="682" class="grid"/>
+<text x="433.8" y="696" text-anchor="middle" class="tick">0.51</text>
+<line x1="520.0" y1="448" x2="520.0" y2="682" class="grid"/>
+<text x="520.0" y="696" text-anchor="middle" class="tick">0.52</text>
+<line x1="175" y1="448" x2="175" y2="682" class="axis"/>
+<line x1="175" y1="682" x2="520" y2="682" class="axis"/>
+<text x="167" y="470.5" text-anchor="end" class="note">S: Twist RHS Leg.</text>
+<line x1="347.5" y1="467.5" x2="295.5" y2="467.5" stroke="#2563eb" stroke-width="3.0"/>
+<circle cx="295.5" cy="467.5" r="4.2" fill="#2563eb"/>
+<text x="516.0" y="470.5" text-anchor="end" class="tick">AUC=0.4940, MI=0.00005</text>
+<text x="167" y="509.5" text-anchor="end" class="note">S: Twist x Smooth</text>
+<line x1="347.5" y1="506.5" x2="384.4" y2="506.5" stroke="#2563eb" stroke-width="3.0"/>
+<circle cx="384.4" cy="506.5" r="4.2" fill="#2563eb"/>
+<text x="516.0" y="509.5" text-anchor="end" class="tick">AUC=0.5043, MI=0.00000</text>
+<text x="167" y="548.5" text-anchor="end" class="note">S: psi(Q) F_p2 Norm</text>
+<line x1="347.5" y1="545.5" x2="383.6" y2="545.5" stroke="#2563eb" stroke-width="3.0"/>
+<circle cx="383.6" cy="545.5" r="4.2" fill="#2563eb"/>
+<text x="516.0" y="548.5" text-anchor="end" class="tick">AUC=0.5042, MI=0.00000</text>
+<text x="167" y="587.5" text-anchor="end" class="note">H: Twist RHS Leg.</text>
+<line x1="347.5" y1="584.5" x2="361.6" y2="584.5" stroke="#d97706" stroke-width="3.0"/>
+<circle cx="361.6" cy="584.5" r="4.2" fill="#d97706"/>
+<text x="516.0" y="587.5" text-anchor="end" class="tick">AUC=0.5016, MI=0.00000</text>
+<text x="167" y="626.5" text-anchor="end" class="note">H: Twist x Smooth</text>
+<line x1="347.5" y1="623.5" x2="386.1" y2="623.5" stroke="#d97706" stroke-width="3.0"/>
+<circle cx="386.1" cy="623.5" r="4.2" fill="#d97706"/>
+<text x="516.0" y="626.5" text-anchor="end" class="tick">AUC=0.5045, MI=0.00012</text>
+<text x="167" y="665.5" text-anchor="end" class="note">H: psi(Q) F_p2 Norm</text>
+<line x1="347.5" y1="662.5" x2="347.4" y2="662.5" stroke="#d97706" stroke-width="3.0"/>
+<circle cx="347.4" cy="662.5" r="4.2" fill="#d97706"/>
+<text x="516.0" y="665.5" text-anchor="end" class="tick">AUC=0.5000, MI=0.00000</text>
+<text x="36" y="712" class="note" style="font-weight:600">m=2 S_3 Density: Cohort S = 0.3999 (5598 hits) vs Cohort H = 0.3991 (5587 hits) | Ratio = 1.0020</text>
+<text x="347.5" y="730" text-anchor="middle" class="lbl">ROC AUC vs secret scalar half-bit (green = [0.493, 0.507] null band)</text>
+<text x="584" y="426" class="ptitle">D. Twist-Lift Parity vs Overhead &amp; Algebraic Wall Summary</text>
+<line x1="748.0" y1="452" x2="748.0" y2="648" class="grid"/>
+<text x="748.0" y="662" text-anchor="middle" class="tick">0x</text>
+<line x1="791.8" y1="452" x2="791.8" y2="648" class="axis"/>
+<text x="791.8" y="662" text-anchor="middle" class="tick">1x</text>
+<line x1="835.7" y1="452" x2="835.7" y2="648" class="grid"/>
+<text x="835.7" y="662" text-anchor="middle" class="tick">2x</text>
+<line x1="879.5" y1="452" x2="879.5" y2="648" class="grid"/>
+<text x="879.5" y="662" text-anchor="middle" class="tick">3x</text>
+<line x1="923.4" y1="452" x2="923.4" y2="648" class="grid"/>
+<text x="923.4" y="662" text-anchor="middle" class="tick">4x</text>
+<line x1="967.2" y1="452" x2="967.2" y2="648" class="grid"/>
+<text x="967.2" y="662" text-anchor="middle" class="tick">5x</text>
+<line x1="1011.1" y1="452" x2="1011.1" y2="648" class="grid"/>
+<text x="1011.1" y="662" text-anchor="middle" class="tick">6x</text>
+<line x1="748" y1="452" x2="748" y2="648" class="axis"/>
+<line x1="748" y1="648" x2="1033" y2="648" class="axis"/>
+<text x="740" y="474.6" text-anchor="end" class="note">Cold S / H Rho ec_ops</text>
+<rect x="748" y="460.6" width="41.7" height="22.0" fill="#2563eb" fill-opacity="0.86" rx="3"/>
+<text x="795.7" y="474.6" class="note" style="font-weight:600">0.951x (Z=-0.58)</text>
+<text x="740" y="513.8" text-anchor="end" class="note">Cohort S / H S_3 Density</text>
+<rect x="748" y="499.8" width="43.9" height="22.0" fill="#0891b2" fill-opacity="0.86" rx="3"/>
+<text x="797.9" y="513.8" class="note" style="font-weight:600">1.0020x</text>
+<text x="740" y="553.0" text-anchor="end" class="note">psi-Lift / F_p ec_ops</text>
+<rect x="748" y="539.0" width="43.8" height="22.0" fill="#059669" fill-opacity="0.86" rx="3"/>
+<text x="797.8" y="553.0" class="note" style="font-weight:600">1.0000x (112/112)</text>
+<text x="740" y="592.2" text-anchor="end" class="note">psi-Lift / F_p ops30</text>
+<rect x="748" y="578.2" width="62.4" height="22.0" fill="#7c3aed" fill-opacity="0.86" rx="3"/>
+<text x="816.4" y="592.2" class="note" style="font-weight:600">1.424x</text>
+<text x="740" y="631.4" text-anchor="end" class="note">psi-Lift / F_p fmul</text>
+<rect x="748" y="617.4" width="248.5" height="22.0" fill="#dc2626" fill-opacity="0.86" rx="3"/>
+<text x="1002.5" y="631.4" class="note" style="font-weight:600">5.667x (F_p2 cost)</text>
+<rect x="586" y="674" width="498" height="52" fill="#f1f5f9" stroke="#cbd5e1" rx="4"/>
+<text x="594" y="691" class="note" style="font-weight:700">Machine-Checked &amp; Exhaustive Structural Wall [pcc:unverified]:</text>
+<text x="594" y="705" class="note">• H^1 laws: 36/36 Generic, 36/36 Quartic (j=1728), 36/36 Sextic (j=0) | Coprime gcd(N,#E^d)=1: 56/56</text>
+<text x="594" y="718" class="note">• psi(E(F_p)) cap E^d(F_p) = {O}: 3,360/3,360 | Lang exact seq: 12/12 (34,476 pts) | Lean 4: 164 thms, 0 sorry</text>
+</svg>

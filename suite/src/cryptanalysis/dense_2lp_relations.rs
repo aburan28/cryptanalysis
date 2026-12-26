@@ -465,6 +465,11 @@ pub struct BaseCollector {
     pub duplicates: usize,
     pub trivial: usize,
     pub failed_replay: usize,
+    sparse_normalization: bool,
+    reduced_arithmetic: bool,
+    signed_arithmetic: bool,
+    cancelling_arithmetic: bool,
+    reciprocal_normalization: bool,
 }
 
 impl BaseCollector {
@@ -480,7 +485,42 @@ impl BaseCollector {
             duplicates: 0,
             trivial: 0,
             failed_replay: 0,
+            sparse_normalization: false,
+            reduced_arithmetic: false,
+            signed_arithmetic: false,
+            cancelling_arithmetic: false,
+            reciprocal_normalization: false,
         }
+    }
+
+    pub fn new_reciprocal(public: PublicInstance, base: FactorBase) -> Self {
+        let mut collector = Self::new_cancelling(public, base);
+        collector.reciprocal_normalization = true;
+        collector
+    }
+
+    pub fn new_cancelling(public: PublicInstance, base: FactorBase) -> Self {
+        let mut collector = Self::new(public, base);
+        collector.cancelling_arithmetic = true;
+        collector
+    }
+
+    pub fn new_signed(public: PublicInstance, base: FactorBase) -> Self {
+        let mut collector = Self::new(public, base);
+        collector.signed_arithmetic = true;
+        collector
+    }
+
+    pub fn new_reduced(public: PublicInstance, base: FactorBase) -> Self {
+        let mut collector = Self::new(public, base);
+        collector.reduced_arithmetic = true;
+        collector
+    }
+
+    pub fn new_sparse_normalized(public: PublicInstance, base: FactorBase) -> Self {
+        let mut collector = Self::new(public, base);
+        collector.sparse_normalization = true;
+        collector
     }
 
     pub fn push(&mut self, relation: Relation) -> bool {
@@ -499,7 +539,23 @@ impl BaseCollector {
             self.base.len() + 1,
         );
         self.relations.push(relation);
-        if !self.rank.insert(&self.public.curve.work, row, rhs) {
+        let independent = if self.reciprocal_normalization {
+            self.rank
+                .insert_reciprocal(&self.public.curve.work, row, rhs)
+        } else if self.cancelling_arithmetic {
+            self.rank
+                .insert_cancelling(&self.public.curve.work, row, rhs)
+        } else if self.signed_arithmetic {
+            self.rank.insert_signed(&self.public.curve.work, row, rhs)
+        } else if self.reduced_arithmetic {
+            self.rank.insert_reduced(&self.public.curve.work, row, rhs)
+        } else if self.sparse_normalization {
+            self.rank
+                .insert_sparse_normalized(&self.public.curve.work, row, rhs)
+        } else {
+            self.rank.insert(&self.public.curve.work, row, rhs)
+        };
+        if !independent {
             self.duplicates += 1;
             return false;
         }
@@ -535,6 +591,65 @@ impl Dense2lpCollector {
         let graph = FastSignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
         Self {
             base: BaseCollector::new(public, base),
+            pool,
+            graph,
+            partials: Vec::new(),
+            failed_partial_replay: 0,
+        }
+    }
+
+    pub fn new_reciprocal(public: PublicInstance, base: FactorBase, pool: FactorBase) -> Self {
+        let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
+        Self {
+            base: BaseCollector::new_reciprocal(public, base),
+            pool,
+            graph,
+            partials: Vec::new(),
+            failed_partial_replay: 0,
+        }
+    }
+
+    pub fn new_cancelling(public: PublicInstance, base: FactorBase, pool: FactorBase) -> Self {
+        let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
+        Self {
+            base: BaseCollector::new_cancelling(public, base),
+            pool,
+            graph,
+            partials: Vec::new(),
+            failed_partial_replay: 0,
+        }
+    }
+
+    pub fn new_signed(public: PublicInstance, base: FactorBase, pool: FactorBase) -> Self {
+        let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
+        Self {
+            base: BaseCollector::new_signed(public, base),
+            pool,
+            graph,
+            partials: Vec::new(),
+            failed_partial_replay: 0,
+        }
+    }
+
+    pub fn new_reduced(public: PublicInstance, base: FactorBase, pool: FactorBase) -> Self {
+        let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
+        Self {
+            base: BaseCollector::new_reduced(public, base),
+            pool,
+            graph,
+            partials: Vec::new(),
+            failed_partial_replay: 0,
+        }
+    }
+
+    pub fn new_sparse_normalized(
+        public: PublicInstance,
+        base: FactorBase,
+        pool: FactorBase,
+    ) -> Self {
+        let graph = SignedLpGraph::new(&public.curve.work, public.curve.r, pool.len());
+        Self {
+            base: BaseCollector::new_sparse_normalized(public, base),
             pool,
             graph,
             partials: Vec::new(),

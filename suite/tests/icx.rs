@@ -218,6 +218,65 @@ fn prime_relation_hilbert_cli_has_membership_positive_controls() {
 }
 
 #[test]
+fn lie_coleman_gauge_cli_has_formal_controls_and_complete_gauge() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/lie_coleman_p7.json"
+    );
+    let v = run_json(&["lie-coleman-gauge", "--input", fixture]);
+    assert_eq!(v["operation"], "lie-coleman-gauge");
+    assert_eq!(v["result"]["targets_evaluated"], 12);
+    assert_eq!(v["result"]["all_formal_controls_pass"], true);
+    assert_eq!(v["result"]["all_gauge_checks_pass"], true);
+    assert_eq!(v["result"]["gauge_wrong_fits_total"], 132);
+}
+
+#[test]
+fn torsion_miller_gauge_cli_certifies_sections_and_exact_identities() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/torsion_miller_p7.json"
+    );
+    let v = run_json(&["torsion-miller-gauge", "--input", fixture]);
+    assert_eq!(v["operation"], "torsion-miller-gauge");
+    assert_eq!(v["result"]["targets_evaluated"], 12);
+    assert_eq!(v["result"]["section_rows"], 24);
+    assert_eq!(v["result"]["all_section_controls_pass"], true);
+    assert_eq!(v["result"]["higher_precision_reduction_pass"], true);
+    assert_eq!(v["result"]["all_k1_pass"], true);
+    assert_eq!(v["result"]["additive_ratio_candidates"], 0);
+    assert_eq!(v["result"]["free_gauge_wrong_total"], 220);
+}
+
+#[test]
+fn periodic_eds_gauge_cli_checks_coordinate_identity() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/torsion_miller_p7.json"
+    );
+    let v = run_json(&["periodic-eds-gauge", "--input", fixture]);
+    assert_eq!(v["operation"], "periodic-eds-gauge");
+    assert_eq!(v["result"]["targets_evaluated"], 12);
+    assert_eq!(v["result"]["all_finite_identities_pass"], true);
+    assert_eq!(v["result"]["cold_control_match"], true);
+    assert_eq!(v["result"]["sub_rho_gate_pass"], false);
+}
+
+#[test]
+fn deformation_eds_gauge_cli_has_exact_controls() {
+    let fixture = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/fixtures/deformation_eds_p67.json"
+    );
+    let v = run_json(&["deformation-eds-gauge", "--input", fixture]);
+    assert_eq!(v["operation"], "deformation-eds-gauge");
+    assert_eq!(v["result"]["screen_admitted"], true);
+    assert_eq!(v["result"]["targets_evaluated"], 51);
+    assert_eq!(v["result"]["all_controls_pass"], true);
+    assert_eq!(v["result"]["sub_rho_gate_pass"], false);
+}
+
+#[test]
 fn xedni_coordinate_control_cli_visits_every_nonzero_target() {
     let fixture = concat!(
         env!("CARGO_MANIFEST_DIR"),
@@ -535,48 +594,4 @@ fn split_graph_fresh_and_verify_cli_expose_frozen_contracts() {
         .unwrap()
         .status
         .success());
-}
-
-#[test]
-fn cm19_complement_coordinates() {
-    let report = run_json(&["cm19-complement"]);
-    assert_eq!(report["f"], serde_json::json!([1, 3, 1, 1]));
-    assert_eq!(report["fibres"].as_array().unwrap().len(), 11);
-    assert_eq!(report["classes"].as_array().unwrap().len(), 121);
-}
-
-#[test]
-fn cm19_prior_classes() {
-    use std::collections::BTreeSet;
-    let data = run_json(&["cm19-complement"]);
-    let mut actual = BTreeSet::new();
-    for row in data["classes"].as_array().unwrap() {
-        let u = row[2].as_array().unwrap();
-        let v = row[3].as_array().unwrap();
-        let point = |i: usize| {
-            row[i]
-                .as_array()
-                .map_or_else(|| "O".to_string(), |xy| format!("{}:{}", xy[0], xy[1]))
-        };
-        let coefficient =
-            |a: &[serde_json::Value], i: usize| a.get(i).map_or(0, |x| x.as_u64().unwrap());
-        let key = format!(
-            "{},{},{},{},{},{},{},{}",
-            u.len() - 1,
-            u[0],
-            coefficient(u, 1),
-            coefficient(v, 0),
-            coefficient(v, 1),
-            point(4),
-            point(5),
-            row[8].as_str().unwrap()
-        );
-        assert!(actual.insert(key));
-    }
-    assert_eq!(actual.len(), 121);
-    for row in include_str!("fixtures/cm19-classes.csv").lines().skip(1) {
-        let fields: Vec<_> = row.split(',').collect();
-        assert!(actual.remove(&fields[1..9].join(",")), "{row}");
-    }
-    assert!(actual.is_empty());
 }

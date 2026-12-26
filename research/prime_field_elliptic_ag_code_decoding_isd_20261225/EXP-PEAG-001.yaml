@@ -1,0 +1,187 @@
+schema: crypto.experiment/v1
+id: EXP-PEAG-001
+version: 1
+title: "Prime-field E(F_p) Elliptic AG Goppa Code C_L(B, m*O) Decoding-Radius Wall, Abel-Jacobi Relation Equivalence, and Prange/Stern ISD vs Cold Pollard Rho"
+status: draft
+owner: antigravity-wave81a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - ag-codes
+  - berlekamp-welch
+  - isd-prange-stern
+  - decoding-radius-wall
+  - lean4
+links:
+  protocol: research/prime_field_elliptic_ag_code_decoding_isd_20261225/PROTOCOL.md
+  results: research/prime_field_elliptic_ag_code_decoding_isd_20261225/REPORT.md
+question:
+  summary: >-
+    Determine whether casting w-split E(F_p) index-calculus relations as minimum-weight
+    codewords of elliptic-curve Algebraic-Geometry (AG) Goppa codes C_L(B \cup {-Q}, (w+1)*O)
+    (and weight-(w+1) zero-syndrome dual codewords) unlocks polynomial-time Berlekamp-Welch /
+    Skorobogatov-Vladut decoding or Prange/Stern Information-Set Decoding (ISD) speedups
+    below O(sqrt(p)) Pollard rho, or stays strictly blocked by the decoding-radius wall
+    (w + 1 > t_J > t_uniq) and the Omega(p^{2/3}) Prange/Stern ISD work floor [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does the zero-dep Rust elliptic AG code engine achieve 100.0% H * G^T == 0 mod p
+        orthogonality, exact near-MDS distance d in {n - k, n - k + 1}, and 100.0%
+        (1,000/1,000) exact Berlekamp-Welch / Skorobogatov-Vladut error-locator recovery
+        for random errors t <= floor((n - k - 1)/2) in O(n^3) polynomial time across
+        12..18b prime-order curves [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 28 prime-order E(F_p) curves (12..18b), does exact Abel-Jacobi equivalence
+        hold 100.0% bijectively for both w = 2 (weight n - 2 in C_L(B \cup {-Q}, 3*O),
+        weight-3 zero-syndrome in dual) and w = 3 (weight n - 3 in C_L(B \cup {-Q}, 4*O),
+        weight-4 zero-syndrome in dual) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12..18b), does the decoding-radius wall
+        (w + 1 > t_J > t_uniq, 0/84 nonzero codewords at r = 0, 0/84 relations at r = e_{-Q})
+        hold on 100.0% of instances, and do live 100%-verified Prange ISD, Stern ISD, and
+        direct S_3 IC solvers all scale >= 0.70 (strictly above Omega(p^{2/3})) and lose
+        on 28/28 curves to cold W = 16 Pollard rho [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Singleton bound, elliptic AG near-MDS distance theorem, unique-decoding
+        radius and r = 0 triviality theorem, Johnson list-decoding inequality, and Prange/Stern
+        ISD Omega(p^{2/3}) >> sqrt(p) lower bound be proved constructively in zero-dep core
+        Lean 4 v4.34.1 with >= 80 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        32/32 exact H * G^T == 0 mod p, 32/32 exact near-MDS distance d in {n - k, n - k + 1},
+        and 1,000/1,000 (100.0%) polynomial-time Berlekamp-Welch recovery for random errors
+        t <= floor((n - k - 1)/2) with O(n^3) scaling across n in {16, 24, 32, 48} [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        100.0% bijective Abel-Jacobi equivalence across 28 curves (5,600/5,600 w = 2 pairs
+        and 5,600/5,600 w = 3 triples) in both primal C_L and dual zero-syndrome
+        characterizations [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        252/252 instances satisfy w + 1 > t_J > t_uniq and w > t_J^{(B)} > t_uniq^{(B)},
+        0/84 nonzero codewords from BW at r = 0, 0/84 target relations at r = e_{-Q};
+        140/140 live verified ECDLP solves with pollard_rho_neg_w16 (alpha ~ 0.50) beating
+        ag_prange_isd_ic, ag_stern_isd_ic, and direct_s3_m2_ic (alpha >= 0.70) on 28/28
+        curves [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/EllipticAgCodeDecodingIsd.lean compiles cleanly under v4.34.1 in < 15 s with
+        >= 80 constructive proved theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-elliptic-ag-code-decoding-isd-20261225
+paths:
+  root: research/prime_field_elliptic_ag_code_decoding_isd_20261225
+  out: research/prime_field_elliptic_ag_code_decoding_isd_20261225/results
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release unit tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_elliptic_ag_code_decoding_isd_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Kernel-check zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    cwd: research/prime_field_elliptic_ag_code_decoding_isd_20261225/lean
+    argv:
+      - lake
+      - build
+    timeout_s: 60
+  - id: run-probe
+    title: Execute Panels 1, 2, and 3 under benchrec and emit measurements.json
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native, build-lean]
+    argv:
+      - research/prime_field_elliptic_ag_code_decoding_isd_20261225/native/target/release/prime_ag_code_isd
+      - --seeds
+      - research/prime_field_elliptic_ag_code_decoding_isd_20261225/SEEDS.json
+      - --out
+      - research/prime_field_elliptic_ag_code_decoding_isd_20261225/results/measurements.json
+    timeout_s: 40
+    evidence: true
+    outputs:
+      - research/prime_field_elliptic_ag_code_decoding_isd_20261225/results/measurements.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.02
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3]
+      when: >-
+        Panel 1 achieves 32/32 H*G^T == 0, 32/32 exact near-MDS distance, and 1,000/1,000
+        BW recovery; Panel 2 confirms 100.0% Abel-Jacobi primal and dual bijection for
+        w in {2, 3}; Panel 3 confirms 252/252 radius-wall inequalities, 0/84 r = 0 hits,
+        and 140/140 verified ECDLP solves with pollard_rho_neg_w16 beating Prange/Stern
+        ISD and S_3 IC on 28/28 curves [pcc:unverified].
+      verdict: >-
+        CLOSED_OBSTRUCTED: Elliptic AG codes admit exact O(n^3) decoding inside t_uniq,
+        yet w-split E(F_p) relation search sits strictly outside both unique and Johnson
+        list-decoding radii, forcing Prange/Stern ISD onto the Omega(p^{2/3})..Theta(p)
+        wall strictly above O(sqrt(p)) Pollard rho [pcc:unverified].
+    - id: R2
+      about: [Q4]
+      when: >-
+        Zero-dep Lean 4 v4.34.1 builds cleanly with >= 80 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal Singleton, near-MDS, unique-decoding r = 0 triviality, Johnson bound, and
+        Prange/Stern ISD Omega(p^{2/3}) >> sqrt(p) obstruction certified [pcc:unverified].
+  invalidation:
+    - Any H * G^T != 0 or < 100.0% Berlekamp-Welch recovery inside t_uniq in Panel 1.
+    - Any Abel-Jacobi primal or dual bijection mismatch in Panel 2.
+    - Any live ECDLP solve failing [k_rec]G == Q verification in Panel 3.
+    - Any sorry or custom axiom in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_elliptic_ag_code_decoding_isd_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_elliptic_ag_code_decoding_isd_20261225/REPORT.md
+    - research/prime_field_elliptic_ag_code_decoding_isd_20261225/REPORT.svg
+    - research/prime_field_elliptic_ag_code_decoding_isd_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-elliptic-ag-code-decoding-isd
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed
