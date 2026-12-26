@@ -1,0 +1,149 @@
+{
+ "policy": "isogeny-labs/experiment-seeds/v1",
+ "label": "local development check, not a benchmark record, [pcc:unverified]",
+ "item": "item 8, plaintext-length discriminator (RED_TEAM.md finding 16)",
+ "frozen_before_any_run": true,
+ "prng": "Python random.Random (Mersenne Twister MT19937), seeded with the stream seed",
+ "base_seed": 20261211,
+ "base_seed_note": "fresh: earlier runs used 20261129, 20261203, 20261207",
+ "derivation": "seed = int.from_bytes(sha256(b'isogeny-labs/experiment-seeds/v1|<base>|<stream>')[:8], 'big')",
+ "stream_naming": {
+  "rsaorc/item8/key/0": "throwaway 2048-bit RSA key shared by every run (seeded, reproducible, not secret)",
+  "rsaorc/item8/ct/<class>/<rep>": "ciphertext class stream for the classes built identically in both variants (valid, bad_header, zero_early, no_zero, short_pad): the SAME stream feeds orig and uniform of replicate <rep>, so those five classes are byte-identical, round for round (paired public workload)",
+  "rsaorc/item8/<variant>/<class>/<rep>": "ciphertext class stream for the classes whose construction differs (other_len, empty_msg); <variant> in orig, uniform",
+  "rsaorc/item8/<variant>/order/<rep>": "visiting order of the 7 cells inside each round"
+ },
+ "streams": {
+  "rsaorc/item8/key/0": 6382409006959541799,
+  "rsaorc/item8/orig/order/0": 11119533430984950053,
+  "rsaorc/item8/ct/valid/0": 2088780158252992129,
+  "rsaorc/item8/ct/bad_header/0": 10931895578865837537,
+  "rsaorc/item8/ct/zero_early/0": 11500617034347048431,
+  "rsaorc/item8/ct/no_zero/0": 928954375844935619,
+  "rsaorc/item8/ct/short_pad/0": 8525606621776281156,
+  "rsaorc/item8/orig/other_len/0": 4257075104838260653,
+  "rsaorc/item8/orig/empty_msg/0": 8149000245370543160,
+  "rsaorc/item8/uniform/order/0": 14350260450537534143,
+  "rsaorc/item8/uniform/other_len/0": 7676572363461079352,
+  "rsaorc/item8/uniform/empty_msg/0": 406742596471382997,
+  "rsaorc/item8/uniform/order/1": 17679198559265063906,
+  "rsaorc/item8/ct/valid/1": 10152956248019911328,
+  "rsaorc/item8/ct/bad_header/1": 9718554483643101154,
+  "rsaorc/item8/ct/zero_early/1": 17920671659107206988,
+  "rsaorc/item8/ct/no_zero/1": 14008678775601220953,
+  "rsaorc/item8/ct/short_pad/1": 13635983430287139770,
+  "rsaorc/item8/uniform/other_len/1": 8072405005617774857,
+  "rsaorc/item8/uniform/empty_msg/1": 6466186540141052688,
+  "rsaorc/item8/orig/order/1": 8790835949744836259,
+  "rsaorc/item8/orig/other_len/1": 2800343237992871693,
+  "rsaorc/item8/orig/empty_msg/1": 1147633497075206530,
+  "rsaorc/item8/orig/order/2": 15361615638590283694,
+  "rsaorc/item8/ct/valid/2": 17356240487049441030,
+  "rsaorc/item8/ct/bad_header/2": 3106825718553680045,
+  "rsaorc/item8/ct/zero_early/2": 17977321930172963619,
+  "rsaorc/item8/ct/no_zero/2": 16977960903930653933,
+  "rsaorc/item8/ct/short_pad/2": 2605775075491234673,
+  "rsaorc/item8/orig/other_len/2": 5917769807597879686,
+  "rsaorc/item8/orig/empty_msg/2": 17829045798696439086,
+  "rsaorc/item8/uniform/order/2": 9590580581051878849,
+  "rsaorc/item8/uniform/other_len/2": 8393469113873158245,
+  "rsaorc/item8/uniform/empty_msg/2": 10527901210640123828,
+  "rsaorc/item8/orig/order/10": 10051800660517731840,
+  "rsaorc/item8/ct/valid/10": 128433542860544330,
+  "rsaorc/item8/ct/bad_header/10": 6003185757169522852,
+  "rsaorc/item8/ct/zero_early/10": 9372688864133328953,
+  "rsaorc/item8/ct/no_zero/10": 17401784343115501552,
+  "rsaorc/item8/ct/short_pad/10": 9134946467053871006,
+  "rsaorc/item8/orig/other_len/10": 3091257193740868424,
+  "rsaorc/item8/orig/empty_msg/10": 2931978366460410455,
+  "rsaorc/item8/uniform/order/10": 6009594566998821124,
+  "rsaorc/item8/uniform/other_len/10": 11017409023539608992,
+  "rsaorc/item8/uniform/empty_msg/10": 15260500517671722874
+ },
+ "panel": {
+  "classes": [
+   "valid",
+   "bad_header",
+   "zero_early",
+   "no_zero",
+   "short_pad",
+   "other_len",
+   "empty_msg"
+  ],
+  "class_doc": {
+   "valid": "00 02 PS(nonzero, 190 B) 00 msg(32 B): conformant",
+   "bad_header": "first byte nonzero (below N's top byte), second byte != 02",
+   "zero_early": "00 02 00 msg: zero separator immediately after the header (empty PS)",
+   "no_zero": "00 02 then 254 nonzero bytes: no separator",
+   "short_pad": "00 02 PS(7 nonzero) 00 msg: padding string one byte too short",
+   "other_len": "conformant block with a 100-byte message instead of 32",
+   "empty_msg": "conformant block with a zero-length message (separator is the last byte)"
+  },
+  "variants": {
+   "orig": "classes as in all earlier runs (L_OTHER = 100, empty_msg = 0 bytes)",
+   "uniform": "detector.py --uniform-length: valid, other_len, empty_msg each carry a 32-byte message"
+  },
+  "server": "server.py --mode correct (cryptography PKCS1v15 decrypt, one constant response byte), one server, loopback, port ephemeral",
+  "n_per_class_primary": 10000,
+  "warmup_rounds": 300,
+  "client_cpu": 0,
+  "server_cpu": 2,
+  "schedule_primary": [
+   {
+    "seq": 0,
+    "variant": "orig",
+    "rep": 0
+   },
+   {
+    "seq": 1,
+    "variant": "uniform",
+    "rep": 0
+   },
+   {
+    "seq": 2,
+    "variant": "uniform",
+    "rep": 1
+   },
+   {
+    "seq": 3,
+    "variant": "orig",
+    "rep": 1
+   },
+   {
+    "seq": 4,
+    "variant": "orig",
+    "rep": 2
+   },
+   {
+    "seq": 5,
+    "variant": "uniform",
+    "rep": 2
+   }
+  ],
+  "schedule_note": "A = orig, B = uniform, interleaved A B B A A B; all runs strictly sequential",
+  "exploratory": {
+   "n_per_class": 100000,
+   "runs": [
+    {
+     "variant": "orig",
+     "rep": 10
+    },
+    {
+     "variant": "uniform",
+     "rep": 10
+    }
+   ],
+   "precondition": "run only if the primary schedule has finished and at most 25 minutes of the 45-minute budget are used",
+   "decision_role": "none"
+  },
+  "decision_rule": "see PROTOCOL.md (frozen with this file)",
+  "alpha_pairwise_after_correction": 0.001
+ },
+ "source_sha256": {
+  "server.py": "3cfce5b8c5e11e29a3e4864e12e2088860b75586e62a1ebde7c6cd2d1a08244d",
+  "detector.py": "5be3e04d063aa3dcb177890159583f976288b2f4f67af7cd3967a1295bb514e6",
+  "rsaorc_stats.py": "bb34e1a9f2c11cf857465b8c4ab390d03d12b47254b3483dc2f51602713f98be",
+  "run_panel.py": "4fe2141348a79e5c7522f5053e9e15e69b52cea739a343f92e64b80fcec83c86",
+  "run_item8.py": "0a1a9ac4b9cdfe3089ce9185e98780c1aa975f60ce068f1fe8b3bbbd33b3a87e"
+ }
+}

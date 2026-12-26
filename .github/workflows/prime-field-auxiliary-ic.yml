@@ -1,0 +1,289 @@
+name: prime-field-auxiliary-ic
+# artifact-store: no-pull (only source and policy-small fixtures committed here)
+on:
+  pull_request:
+    paths:
+      - experiments/prime-field-auxiliary-ic/**
+      - crates/prime-field-auxiliary-ic/**
+      - suite/src/cli/tools/ic/auxiliary.rs
+      - suite/examples/m31_certificate_verify.rs
+      - suite/docs/ic/runs/m31-e2e-20261127/check_delivery.py
+      - scripts/m31-*
+      - bindings/rust/cryptanalysis/tests/auxiliary_ic.rs
+      - .github/workflows/prime-field-auxiliary-ic.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-rust:
+    name: Auxiliary IC Rust ${{ matrix.rust }}
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        rust: ['1.78.0', stable]
+    defaults:
+      run:
+        working-directory: crates/prime-field-auxiliary-ic
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: crates/prime-field-auxiliary-ic
+      - name: Install the selected Rust toolchain
+        env:
+          AUXILIARY_IC_TOOLCHAIN: ${{ matrix.rust }}
+        run: |
+          rustup toolchain install "$AUXILIARY_IC_TOOLCHAIN" --profile minimal --component clippy --component rustfmt
+          printf 'RUSTUP_TOOLCHAIN=%s\n' "$AUXILIARY_IC_TOOLCHAIN" >> "$GITHUB_ENV"
+      - name: Check complete IC pipeline and scalar/SIMD parity
+        run: cargo test --release
+      - name: Check opt-in paired-x collector and odd chunks
+        if: matrix.rust == 'stable'
+        run: M31_PAIRED_FILTER=1 CARGO_TARGET_DIR="$RUNNER_TEMP/auxiliary-ic-paired" cargo test --release
+      - name: Formatting and lints
+        if: matrix.rust == 'stable'
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+      - name: Public documentation
+        run: cargo doc --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+  cli-comparison:
+    name: Auxiliary IC CLI comparison
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            suite
+            crates/prime-field-auxiliary-ic
+            crates/hashed-ecdl-tensor
+            bindings/rust
+            src
+            include
+            cuda
+            challenges/elliptic
+            experiments/prime-field-auxiliary-ic/snapshot
+            experiments/prime-field-auxiliary-ic/random-vs-special
+      - name: Install stable Rust and formatting tools
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt
+          echo 'RUSTUP_TOOLCHAIN=stable' >> "$GITHUB_ENV"
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            suite/target
+          key: ${{ runner.os }}-auxiliary-cli-${{ hashFiles('suite/Cargo.lock', 'bindings/rust/Cargo.lock', 'crates/**/Cargo.toml') }}
+          restore-keys: ${{ runner.os }}-auxiliary-cli-
+      - name: Matched random, same-base and auxiliary relation controls
+        env:
+          AUXILIARY_IC_REPORT_FIXTURE_DIR: ${{ runner.temp }}/auxiliary-ic-comparison
+        run: cargo test --locked --manifest-path suite/Cargo.toml --lib cli::tools::ic::auxiliary::tests
+      - name: Align actual public correctness-fixture reports
+        env:
+          AUXILIARY_IC_REPORT_FIXTURE_DIR: ${{ runner.temp }}/auxiliary-ic-comparison
+        run: |
+          python3 experiments/prime-field-auxiliary-ic/random-vs-special/compare_reports.py \
+            --auxiliary "$AUXILIARY_IC_REPORT_FIXTURE_DIR/auxiliary.json" \
+            --same-base "$AUXILIARY_IC_REPORT_FIXTURE_DIR/same_base.json" \
+            --random "$AUXILIARY_IC_REPORT_FIXTURE_DIR/random.json"
+      - name: Standalone M31 recovery and certificate rejection controls
+        run: |
+          cargo test --locked --manifest-path suite/Cargo.toml --example m31_certificate_verify
+          cargo build --release --manifest-path crates/prime-field-auxiliary-ic/Cargo.toml --bin m31-fast
+          cargo build --locked --manifest-path suite/Cargo.toml --example m31_certificate_verify
+          python3 suite/docs/ic/runs/m31-e2e-20261127/check_delivery.py \
+            --worker crates/prime-field-auxiliary-ic/target/release/m31-fast \
+            --verifier suite/target/debug/examples/m31_certificate_verify
+      - name: CLI source formatting
+        run: rustfmt --edition 2021 --check suite/src/cli/tools/ic/auxiliary.rs suite/examples/m31_certificate_verify.rs
+  implementation-checks:
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: experiments/prime-field-auxiliary-ic
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Original snapshot byte inventory
+        run: python experiments/prime-field-auxiliary-ic/check_snapshot.py
+      - name: Reject mismatched or censored comparison reports
+        run: python -m unittest discover -s experiments/prime-field-auxiliary-ic/random-vs-special -p test_compare_reports.py -v
+      - name: Implementation dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends singular
+          python -m pip install -r experiments/prime-field-auxiliary-ic/snapshot/algebraic/requirements.txt
+      - name: Regression checks in a temporary copy
+        env:
+          SNAPSHOT_SOURCE: ${{ github.workspace }}/experiments/prime-field-auxiliary-ic/snapshot
+          # The historical SymPy environment loaded before the locally
+          # vendored FLINT module. Global FLINT changes SymPy's factor sorting
+          # to nmod comparisons, which that SymPy version does not support.
+          SYMPY_GROUND_TYPES: python
+        run: |
+          cp -a "$SNAPSHOT_SOURCE" "$RUNNER_TEMP/prime-field-ic"
+          cd "$RUNNER_TEMP/prime-field-ic/algebraic"
+          python -m unittest test_solver test_resultants test_optimized optimized.test_v2 -v
+      - name: Retain extraction diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: prime-field-ic-extraction-diagnostics
+          path: ${{ runner.temp }}/prime-field-ic/algebraic/tests/**/extraction.log
+          if-no-files-found: ignore
+
+  public-reflected-rows:
+    name: Public reflected-row Rust fixtures
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            crates/prime-field-auxiliary-ic
+            experiments/prime-field-auxiliary-ic/m31-public-pair-build
+            experiments/prime-field-auxiliary-ic/m31-public-reflected-build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install minimum supported Rust
+        run: rustup toolchain install 1.78.0 --profile minimal
+      - name: Fetch frozen public reference source
+        run: git fetch --no-tags --depth=1 origin e18e2fc84821086c1609d28446b25f5ebbfa9784
+      - name: Check exact payloads and rejected inputs
+        env:
+          RUSTUP_TOOLCHAIN: 1.78.0
+        run: python3 experiments/prime-field-auxiliary-ic/m31-public-reflected-build/replay.py --implementation rust --check-only
+
+  full-m31-hash-replay:
+    name: Full public M31 Rust collector replay
+    runs-on: ${{ github.event.repository.private && (vars.RUNS_ON || 'wrx90') || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            crates/prime-field-auxiliary-ic/
+            experiments/prime-field-auxiliary-ic/m31-full-rust-comparison/
+            experiments/prime-field-auxiliary-ic/m31-orbit-hash/
+            experiments/prime-field-auxiliary-ic/snapshot/prepare.py
+            experiments/prime-field-auxiliary-ic/snapshot/comparison/field31/auxiliary/public.json
+            experiments/prime-field-auxiliary-ic/snapshot/comparison/field31/plain/public.json
+            tools/lean/proof-gate.sh
+            tools/lean/AuditAxioms.lean
+            tools/lean/trusted-native.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install frozen setup dependency
+        run: python3 -m pip install sympy
+      - name: Replay both hashes on frozen public targets
+        run: |
+          python3 experiments/prime-field-auxiliary-ic/m31-full-rust-comparison/hash_replay.py > "$RUNNER_TEMP/m31-hash-replay.csv"
+          python3 - "$RUNNER_TEMP/m31-hash-replay.csv" <<'PY'
+          import csv
+          import sys
+          from collections import defaultdict
+
+          rows = list(csv.DictReader(open(sys.argv[1])))
+          assert len(rows) == 96
+          paired = defaultdict(dict)
+          for row in rows:
+              paired[row['basis'], row['seed'], row['repeat']][row['hash']] = row
+          assert len(paired) == 48
+          for arms in paired.values():
+              assert set(arms) == {'splitmix', 'multiply'}
+              assert arms['splitmix']['scalar'] == arms['multiply']['scalar'] == '123456789'
+              for field in ('basis_sha256', 'trials', 'relations', 'entries'):
+                  assert arms['splitmix'][field] == arms['multiply'][field]
+          PY
+      - name: Replay prevalidated batch collection on frozen public targets
+        run: |
+          python3 experiments/prime-field-auxiliary-ic/m31-full-rust-comparison/validated_replay.py > "$RUNNER_TEMP/m31-validated-replay.csv"
+          python3 experiments/prime-field-auxiliary-ic/m31-full-rust-comparison/validated_analyze.py "$RUNNER_TEMP/m31-validated-replay.csv"
+      - name: Audit and replay sign-packed factor-base index
+        run: |
+          M31_AUDIT_ONLY=1 python3 experiments/prime-field-auxiliary-ic/m31-full-rust-comparison/sign_replay.py
+          python3 experiments/prime-field-auxiliary-ic/m31-full-rust-comparison/sign_replay.py > "$RUNNER_TEMP/m31-sign-replay.csv"
+          python3 - "$RUNNER_TEMP/m31-sign-replay.csv" <<'PY'
+          import csv
+          import sys
+          from collections import defaultdict
+
+          rows = list(csv.DictReader(open(sys.argv[1])))
+          assert len(rows) == 96
+          paired = defaultdict(dict)
+          for row in rows:
+              paired[row['basis'], row['seed'], row['repeat']][row['index']] = row
+          assert len(paired) == 48
+          for arms in paired.values():
+              assert set(arms) == {'flat', 'sign_packed'}
+              assert arms['flat']['scalar'] == arms['sign_packed']['scalar'] == '123456789'
+              for field in ('basis_sha256', 'trials', 'relations', 'entries'):
+                  assert arms['flat'][field] == arms['sign_packed'][field]
+          PY
+      - name: Kernel-check index semantics theorems
+        run: |
+          curl -fsSL --connect-timeout 15 --max-time 120 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          "$HOME/.elan/bin/lean" experiments/prime-field-auxiliary-ic/m31-full-rust-comparison/SignPacked.lean
+          tools/lean/proof-gate.sh experiments/prime-field-auxiliary-ic/m31-full-rust-comparison
+      - name: Audit signed-pair orbit index and coverage theorem
+        run: |
+          git fetch --no-tags --depth=1 origin 85395a80b871ee4440fc540e18f14708653f0779
+          M31_AUDIT_ONLY=1 python3 experiments/prime-field-auxiliary-ic/m31-orbit-hash/replay.py
+          (cd experiments/prime-field-auxiliary-ic/m31-orbit-hash && "$HOME/.elan/bin/lean" OrbitHash.lean)
+      - name: Replay original versus combined full collector
+        run: |
+          python3 experiments/prime-field-auxiliary-ic/m31-full-rust-comparison/combined_replay.py > "$RUNNER_TEMP/m31-combined-replay.csv"
+          python3 - "$RUNNER_TEMP/m31-combined-replay.csv" <<'PY'
+          import csv
+          import sys
+          from collections import defaultdict
+
+          rows = list(csv.DictReader(open(sys.argv[1])))
+          assert len(rows) == 96
+          paired = defaultdict(dict)
+          for row in rows:
+              paired[row['basis'], row['seed'], row['repeat']][row['configuration']] = row
+          assert len(paired) == 48
+          for arms in paired.values():
+              assert set(arms) == {'original', 'combined'}
+              assert arms['original']['scalar'] == arms['combined']['scalar'] == '123456789'
+              for field in ('basis_sha256', 'trials', 'relations', 'entries'):
+                  assert arms['original'][field] == arms['combined'][field]
+          PY
+      - name: Replay original versus bitmap-combined full collector
+        run: |
+          python3 experiments/prime-field-auxiliary-ic/m31-full-rust-comparison/bloom_direct_replay.py > "$RUNNER_TEMP/m31-bloom-direct-replay.csv"
+          python3 - "$RUNNER_TEMP/m31-bloom-direct-replay.csv" <<'PY'
+          import csv
+          import sys
+          from collections import defaultdict
+
+          rows = list(csv.DictReader(open(sys.argv[1])))
+          assert len(rows) == 96
+          paired = defaultdict(dict)
+          for row in rows:
+              paired[row['basis'], row['seed'], row['repeat']][row['configuration']] = row
+          assert len(paired) == 48
+          for arms in paired.values():
+              assert set(arms) == {'original', 'bloom_combined'}
+              assert arms['original']['scalar'] == arms['bloom_combined']['scalar'] == '123456789'
+              for field in ('basis_sha256', 'trials', 'relations', 'entries'):
+                  assert arms['original'][field] == arms['bloom_combined'][field]
+          PY
