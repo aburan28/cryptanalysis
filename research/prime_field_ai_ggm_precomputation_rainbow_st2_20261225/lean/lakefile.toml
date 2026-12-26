@@ -1,0 +1,6 @@
+name = "aiGgmPrecomputationRainbow"
+version = "0.1.0"
+defaultTargets = ["AiGgmPrecomputationRainbow"]
+
+[[lean_lib]]
+name = "AiGgmPrecomputationRainbow"
