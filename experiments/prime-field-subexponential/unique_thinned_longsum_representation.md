@@ -716,6 +716,43 @@ Ordinary rank can first vary only when at most
 the long prefix; entries, higher invariants, or an
 aggregate search might still help. [pcc:unverified]
 
+A **logarithmic-differential locator** has a precise
+prime-to-`p` blindness. Let `D_T` be a rational
+degree-zero divisor representing the target class,
+and for any candidate digit vector put
+`E=D_a-dP_0-D_T`. If `E` is principal, a rational
+function with divisor `E` has logarithmic
+differential `df/f` with residues equal to the
+coefficients of `E` modulo `p` at its support.
+It is tempting to search the small space of
+third-kind differentials with those poles and use
+the Cartier-fixed condition for logarithmic forms.
+[pcc:unverified]
+
+But suppose `p` does not divide `N=#J(F_p)`.
+For **every** degree-zero rational divisor `E`,
+including nonprincipal ones, `N[E]=0` in `J(F_p)`.
+Hence `N*E=div(f)` for some rational function
+`f/F_p`. Choose integer `k` with `k*N=1 mod p`.
+Then `div(f^k)=k*N*E`, and
+
+`res_P(dlog(f^k))=k*N*ord_P(E)=ord_P(E) mod p`
+
+at every point. Thus every candidate digit vector
+has a logarithmic differential with exactly the
+same prescribed residue pattern as a genuine
+principal relation. Existence of such a differential,
+or Cartier fixedness plus those residues alone,
+cannot decide the target relation when `p` is
+coprime to `N`. More generally the test loses the
+prime-to-`p` part of a divisor class. Bounding the
+actual divisor of `f` to the small candidate `E`
+would restore the missing information, but that is
+the original inversion constraint. This is a
+restricted screen of residue-only methods, not a
+lower bound on all differential algorithms.
+[pcc:unverified]
+
 Five bounded-digit inversion leads now have concrete
 acceptance tests:
 
