@@ -1,0 +1,81 @@
+# SHA-256 semi-free-start collisions beyond 25 steps
+
+- **Status:** `open`
+- **Kind:** proved obstruction (for one 9-step local collision); empirical
+  bottleneck (for the derived 27-step path)
+- **Affected work:** R3b in `docs/ACTIVE.md`;
+  `suite/src/cryptanalysis/sym_techniques/hash/dense_lc.rs`;
+  `suite/src/cryptanalysis/sym_techniques/hash/semi_free_start.rs` (module
+  docs, "Beyond 20 steps (WP9, round 3b)") `[pcc:unverified]`
+- **Next action owner:** unassigned
+- **Last updated:** 2026-11-29
+
+## Problem
+
+We have a checked 25-step SHA-256 SFS pair but no 26-step or longer pair,
+because one 9-step local collision cannot pass 25 steps and the derived
+27-step path (support `{4, 12, 13}`) has register conditions that neither the
+hand construction nor the in-crate CDCL solver satisfied.
+
+Instance: SHA-256 compression reduced to `n` steps with feed-forward,
+chaining value chosen by the attacker (published-benchmark setting, toy
+target). Acceptance criterion: a pair colliding at `n > 25` and not at `n+1`,
+verified through the IR, the crate `u32` reference and a standalone SHA-256.
+
+## Evidence and uncertainty
+
+- **Observed:** the 25-step pair in `dense_lc.rs` (pinned test
+  `pinned_dense_pair_collides_at_25_not_26`; construction 96 s,
+  `construct_25_step_pair`). For the 27-step path with
+  `delta = 0x27f42515` and register targets `tau5 = delta`,
+  `tau6 = tau7 = 0`, `tau8 = -delta`: sampled rates about `2^-17`
+  (`tau8`), `2^-15..2^-18` (`tau6`), `2^-7` (`tau7`), and zero joint hits of
+  `tau6` or `tau7` among `2^20` and `2^24` pairs from lists meeting `tau5` and
+  `tau8` (scratch C, not in the crate). SAT (`sat_path_27_double_perturbation`,
+  `sat_local_27`, seed 1/2, 1M conflicts each): `Unknown` in all six runs.
+  Calibration: the same SAT encoding solves the 25-step path in 13.9 s when its
+  register values are given, and is `Unknown` at 1M conflicts without them.
+- **Derived or proved:** for a message-difference support `S`, a schedule word
+  `t >= 16` outside `S` with exactly one input in `S` must differ (`sigma0`,
+  `sigma1` bijective). Exhaustive over single 9-step local collisions
+  (`single_lc_bound`, tested): the bound is 25, so 26+ steps need at least two
+  disturbances or a state difference spanning more than nine steps. For
+  `{4, 12, 13}` the bound is 27 and register equality after step 13 forces
+  `Delta A_4 = Delta A_5 = delta`.
+- **Suspected explanation:** the chosen `tau` targets (which zero
+  `Delta E_5..E_7`) are mutually inconsistent or nearly so; other targets with
+  non-zero `Delta E_5..E_7` may be feasible. Unverified.
+- **Missing capability:** a characteristic search that chooses the register
+  differences of a two-perturbation path (generalized conditions with
+  two-bit conditions, as in `characteristic_search`) and hands register values
+  to the path-pinned SAT.
+- **What this evidence does not establish:** that 26- or 27-step SFS pairs do
+  not exist, or that `{4, 12, 13}` is infeasible. The SAT results are
+  timeouts; the rate measurements are bounded samples.
+
+## What would unblock it
+
+- [ ] A register-difference assignment for `E_4..E_9`, `A_4, A_5` satisfying
+  `d_5..d_11 = 0` (or a proof that none exists for some `delta`), checked by
+  computing both messages through steps 4..13.
+- [ ] From such an assignment, a 27-step pair (or 26 with `{3, 11, 12}`)
+  passing the three-way check and differing at the next step.
+
+## Next discriminating step
+
+- **Action:** run `characteristic_search` (or a small dedicated SAT on the
+  14-step local part with the `A`-side values pinned) on the
+  `{4, 12, 13}` path with free `tau` targets; if a local solution appears,
+  apply the `W_4` / `E_11` post-processing described in `dense_lc.rs`.
+- **Inputs and controls:** control: the same tooling must reproduce the
+  25-step path of `dense_lc.rs`.
+- **Execution limits and stop condition:** under 4 GB RSS, shared 4-core host.
+- **Outcomes and next actions:** a local solution leads straight to a 27-step
+  attempt; a proof of infeasibility for the zero-`Delta E` targets narrows the
+  search to non-zero targets; `Unknown` again leaves this open.
+- **Recheck trigger:** a characteristic search that handles two perturbations.
+
+## Resolution and history
+
+- 2026-11-29: opened with the R3b results (25 steps reached; 27-step path
+  derived, not constructed).

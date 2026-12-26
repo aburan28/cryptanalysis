@@ -1,0 +1,23 @@
+{
+ "claim_type": "data",
+ "created_at": "2026-12-06T01:39:19Z",
+ "id": "PCC-20261206-75f79c",
+ "kind": "statement",
+ "producer": {
+  "commit": "3b90b4dd794e35b7d20d98f5bc9a8767c9a70594",
+  "model": "",
+  "session": "session_01AXUKfXSiRmso6AkEV8miQc"
+ },
+ "proofs": [
+  {
+   "kind": "attestation",
+   "subject": {
+    "path": "suite/src/cryptanalysis/sym_techniques/hash/dense_lc.rs",
+    "sha256": "78be89322c016b706dc7d7a8f9bd94ddb190d8009568783e824cb0b8cbcad392"
+   }
+  }
+ ],
+ "schema": "pcc.claim/v1",
+ "scope": "domain: non-ecdlp; evaluator: pinned_dense_pair_collides_at_25_not_26; suite/src/cryptanalysis/sym_techniques/hash/dense_lc.rs; docs/symmetric-round2-3-claims.md R3b",
+ "statement": "A 25-step SHA-256 semi-free-start colliding message pair exists in the suite (chaining value 9184e916..., message words W8, W9, W11 differ by the dense difference 0x27f42515) and the same single 9-step local collision does not extend to 26 steps."
+}

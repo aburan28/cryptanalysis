@@ -1,0 +1,9 @@
+{
+  "finite_gcd_roots": 3,
+  "natural_support_sum": 3816,
+  "p": 4099,
+  "pins": 32,
+  "planted_gcd_degree": 1,
+  "planted_hit": true,
+  "stripped_degree_total": 64
+}
