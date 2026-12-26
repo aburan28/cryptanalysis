@@ -1,0 +1,46 @@
+{
+  "study_id": "PRIME-MARSAGLIA-HYPERPLANE-WEYL-DISCREPANCY-SPECTRAL-EC-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T13:10:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259601,
+  "streams": {
+    "panel1_prime_gen": 202612259611,
+    "panel1_fp_plus_params": 202612259612,
+    "panel1_lcg_small_params": 202612259613,
+    "panel1_lcg_rand_params": 202612259614,
+    "panel2_curve_gen": 202612259621,
+    "panel2_cold_offsets": 202612259622,
+    "panel3c_cold_targets": 202612259631,
+    "panel4_rho_targets": 202612259641,
+    "panel4_rho_walks": 202612259642
+  },
+  "panel1_prime_bits": [
+    12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17,
+    18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 22, 22
+  ],
+  "panel1_params": {
+    "sequence_length": 1000,
+    "lcg_small_a_min": 2,
+    "lcg_small_a_max": 8,
+    "lcg_small_wide_a_max": 17,
+    "grid_coarse": 8,
+    "grid_fine": 16
+  },
+  "panel2_curve_bits": [
+    12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14,
+    15, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel2_params": {
+    "pairs_per_curve": 1000,
+    "weyl_2d_bound": 8,
+    "weyl_3d_bound": 4,
+    "grid_coarse": 8,
+    "grid_fine": 16,
+    "mi_bins": 8,
+    "rho_walk_width": 16,
+    "rho_targets_per_curve": 4,
+    "spectral_peak_threshold": 0.5
+  }
+}
