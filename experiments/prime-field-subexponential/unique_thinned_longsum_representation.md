@@ -26,7 +26,11 @@ of the points and the thinning, and set
 `X = #{A subset {1,...,B}: |A|=m, all indices in A kept, sum_(i in A)[P_i-P_0]=T}`.
 
 Suppose `B,m,q` vary with `p` so that `B,m=p^{o(1)}`,
-`qB/m^2 -> infinity`, and
+`B>=m`,
+
+`eta=(q^(-1)-1)*m^2/(B-m+1) -> 0`,
+
+and
 
 `lambda = binom(B,m) q^m/N -> lambda_0` with `0<lambda_0<1`.
 
@@ -99,7 +103,13 @@ The factorial moments of this hypergeometric overlap are
 
 `E[q^(-H)]
  = sum_(j=0)^m ((q^(-1)-1)^j/j!) (m)_j^2/(B)_j
- <= exp((q^(-1)-1)m^2/(B-m+1)) = 1+o(1)`.
+ <= exp(eta) = 1+o(1)`.
+
+The displayed `eta` condition is the one used by the
+proof. The earlier sufficient condition `qB/m^2->infinity`
+implies it when `B/m->infinity`, but is unnecessarily
+strong when `q` tends to one. In particular `q=1`
+makes `eta=0` regardless of typical overlap size.
 
 Thus `E[X(X-1)] <= lambda^2+o(1)`. Since the integer-valued `X` obeys
 `1_{X=1} >= X-X(X-1)`, the stated lower bound follows. The proof needs
@@ -189,6 +199,65 @@ The same second-moment argument gives a unique representation with
 probability at least `1/4-o(1)`. The sampled and kept bases both
 have only `Theta((log p)^2)` points. This is still a supply result,
 not an inverter. [pcc:unverified]
+
+The weaker `eta` condition permits a smaller base while
+retaining `m=o(log p)`. Fix `0<epsilon<1`, put
+`L=log p`, `B=ceil(L^(1+epsilon))`, choose the least
+`m` with `binom(B,m)>=p^g`, and set
+
+`q=(p^g/(2*binom(B,m)))^(1/m)`.
+
+Stirling gives
+`m=(g/epsilon+o(1))*L/log L`. The one-step
+overshoot is at most `(B-m+1)/m`, so
+`-log q=O_g((log L)^2/L)` and
+`eta=O_g(L^(-epsilon))=o(1)`. Yet
+`qB/m^2=Theta_g(L^(epsilon-1)*(log L)^2)->0`,
+so the old sufficient hypothesis would not cover this
+schedule. The first/second-moment proof still yields a
+unique witness with probability at least `1/4-o(1)`
+for every fixed target. The base has
+`Theta(L^(1+epsilon))` points, `2^m=p^o(1)`,
+and duplicate-point probability `O(B^2/p)=o(1)`.
+[pcc:unverified]
+
+The retained subset count is also typical, despite the
+large unweighted overlap. If `Y=binom(K,m)` for the
+retained index count `K`, then exactly
+
+`E[Y]=binom(B,m)q^m=p^g/2`,
+`E[Y^2]/E[Y]^2=E[q^(-H)]<=exp(eta)=1+o(1)`.
+
+Thus `Y=(1+o_p(1))*p^g/2`, supplying the
+`M/N=O(1)` condition used by the fixed-r multiplicity
+argument on a typical base. An even smaller illustrative
+choice `B=ceil(L*log L)` gives
+`m=(g+o(1))*L/loglog L` and
+`eta=O_g(1/log L)` by the same overshoot calculation;
+it too has `m=o(L)` and a `p^o(1)`-size base. These
+are supply and parameter improvements, not a subset
+locator or an end-to-end exponent improvement.
+[pcc:unverified]
+
+More generally, let `f=f(L)->infinity` with
+`log f=o(sqrt(L))`, set `B=ceil(L*f)`, and choose
+`m,q` by the same least-binomial rule. Then
+`m=(g+o(1))*L/log f`, `m/B=o(1)`,
+`-log q=O_g((log f)^2/L)=o(1)`, and
+`eta=O_g(1/f)=o(1)`. Thus `f` may grow arbitrarily
+slowly while `m=o(L)` and the unique-witness supply
+bound persists. This does not reduce the unknown
+inversion cost. [pcc:unverified]
+
+The base-size order is sharp for the sublinear-length
+subset construction: if `B=O(L)` and `m=o(L)`, then
+`binom(B,m)<= (e*B/m)^m=exp(o(L))`, whereas
+`N=p^(g+o(1))=exp((g+o(1))*L)`. Consequently
+`binom(B,m)q^m/N->0` for every `q<=1`, so no
+constant-supply regime of this form exists with
+`B=O(L)`. The slowly diverging factor `f` is needed
+for this method, not proved necessary for arbitrary
+index-calculus algorithms. [pcc:unverified]
 
 There is a separate **fresh-section relation screen**, now with a
 uniform split count rather than a split-acceptance hypothesis.
