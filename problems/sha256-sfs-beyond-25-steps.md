@@ -63,17 +63,18 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
 
 ## Next discriminating step
 
-- **Action:** run `characteristic_search` (or a small dedicated SAT on the
-  14-step local part with the `A`-side values pinned) on the
-  `{4, 12, 13}` path with free `tau` targets; if a local solution appears,
-  apply the `W_4` / `E_11` post-processing described in `dense_lc.rs`.
+- **Action:** retain branch refutations in `characteristic_search`, or encode
+  a constrained 14-step `{4,12,13}` characteristic in an exact bit-vector
+  solver. If a local solution appears, apply the `W_4` / `E_11`
+  post-processing described in `dense_lc.rs`.
 - **Inputs and controls:** control: the same tooling must reproduce the
   25-step path of `dense_lc.rs`.
 - **Execution limits and stop condition:** under 4 GB RSS, shared 4-core host.
 - **Outcomes and next actions:** a local solution leads straight to a 27-step
   attempt; a proof of infeasibility for the zero-`Delta E` targets narrows the
   search to non-zero targets; `Unknown` again leaves this open.
-- **Recheck trigger:** a characteristic search that handles two perturbations.
+- **Recheck trigger:** a local pair, an exhaustive exact solve, or a solver
+  improvement that can retain refutations across restarts.
 
 ## Resolution and history
 
@@ -100,3 +101,14 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   clauses. Its frozen solve hit the 600-second wall cap before returning a
   verdict or conflict count; no model was produced. See
   `research/sha2_sfs_local27_20261226/REGISTER27_REPORT.md`.
+- 2026-12-26: a carry-aware generalized-condition search added exact modular
+  differences at A5, E9, W12 and W13. Frozen seed-1 StepOrder, seed-2 StepOrder
+  and seed-1 Default probes stopped at 120, 300 and 120 seconds without a
+  14-step pair. All three 9-step controls passed. Two retained terminal
+  primary-bit branches exhausted on separate continuations; this does not
+  refute the full `{4,12,13}` template. See
+  `research/sha2_sfs_local27_20261226/GC14_MOD_REPORT.md`,
+  `GC14_MOD_SEED2_REPORT.md`, `GC14_DEFAULT_REPORT.md`, and
+  `GC14_DEFAULT_RESUME_REPORT.md` in that directory. A solver that retains
+  branch refutations or an exact constrained bit-vector search is the next
+  discriminating method.
