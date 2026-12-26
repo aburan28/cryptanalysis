@@ -878,7 +878,7 @@ deploy/gpu-health/              GPU health-check image (ec2k-gpu health) and a w
 deploy/helm/gpu-health          Helm chart: the check injected into the device plugin by a MutatingAdmissionPolicy, or a node gate
 cloud/                   Runpod pods hosting Cursor workers, and Modal jobs, for work too big for an agent VM (cloud/README.md)
 fuzz/                    libFuzzer harnesses and their seed corpora
-.github/workflows/       ci, analysis, bindings, suite, deploy, fpga, ecc2k130, fuzz,
+.github/workflows/       ci, analysis, bindings, suite, deploy, fpga, ecc2k130, fuzz, codeql,
                          nightly, cloud-ecc2k130 (manual Modal/RunPod launch)
 ```
 
@@ -900,6 +900,7 @@ set locally, in the order that fails fastest.
 | `ecc2k130` | the GPU client: the packed arithmetic, the table walk's selection and the walk itself against `fpga/model` on gcc and clang; the kernel compiled for sm_120 with CUDA 13.3 from pip wheels, with its register and spill report |
 | `deploy` | the Helm chart and the container images: `helm lint`, a render with every optional piece enabled whose manifests are parsed and asserted (one coordinator replica, `Recreate`, and an agent NetworkPolicy that allows no ingress at all), the three configurations the chart must refuse, and a build of both image targets that then runs each one |
 | `gpu-health` | the health-check orchestrator's tests on Python 3.8 and 3.12; the Helm chart linted, and its MutatingAdmissionPolicy run on a real kube-apiserver; the image built on x86_64 and aarch64 (which compiles `ec2k-gpu` for sm_80 to sm_120 and runs the host test and `check --kat`) and smoke-run: without a GPU it must fail and say why, against scripted GPUs it must pass; then, on x86_64, the chart on kind, where the injected check gates a stand-in device plugin |
+| `codeql` | C, Go and Python, with the `security-and-quality` query pack. Results are not published while Code Security is disabled for this private repository: the code-scanning API answers 403 and the upload step cannot succeed |
 | `nightly` | valgrind on the two slow suites, the benchmarks under both sanitizer sets, a recorded benchmark run, and a wider OS matrix |
 
 Individual targets: `make tidy cppcheck analyzer format shellcheck cli asan tsan

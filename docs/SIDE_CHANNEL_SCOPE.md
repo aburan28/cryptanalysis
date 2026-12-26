@@ -43,8 +43,8 @@ These are known-answer fixtures, not secrets.
 
 ## 4. Tooling
 
-CI runs ASan/UBSan/TSan, Valgrind memcheck and libFuzzer (`fuzz/fuzz_modarith.c`, correctness
-invariants only) (`.github/workflows/ci.yml:79-151`, `fuzz.yml`); `fpga.yml:90` notes there is no
-timing analysis. There is no code scanning: `codeql.yml` was deleted on 2026-12-26 because Code
-Security is disabled for this private repository, so no CodeQL upload can succeed. No side-channel
+CI runs ASan/UBSan/TSan, Valgrind memcheck, libFuzzer (`fuzz/fuzz_modarith.c`, correctness invariants
+only) and CodeQL (`.github/workflows/ci.yml:79-151`, `fuzz.yml`, `codeql.yml`); `fpga.yml:90` notes there
+is no timing analysis. CodeQL results are not published: Code Security is disabled for this private
+repository, so the code-scanning API answers 403 and the upload step cannot succeed. No side-channel
 tooling exists, and none is needed for the current scope.
