@@ -1,0 +1,80 @@
+{
+  "curve_artifact": "artifacts/p256_full_bitangents.json",
+  "field_prime": "0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff",
+  "format": "nist-p256-jacobian-prerequisites-v1",
+  "frobenius_fixed_characteristic": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "jacobian_representation": {
+    "chosen_rational_basepoint": "P1",
+    "degree_zero_encoding": "[D - deg(D)*P1] for an F_p-rational divisor D",
+    "field_of_definition": "F_p",
+    "generic_genus_three_encoding": "[D3 - 3*P1] with D3 effective of degree 3",
+    "rational_canonical_divisor": "K = 2*P1 + 2*P2"
+  },
+  "points": [
+    {
+      "contact_multiplicity": 2,
+      "gradient_mod_p": [
+        "0xe0b3114e07b20052ad8fea54b6885aecd0ad298b83334cd246239876432ae6a9",
+        "0x0",
+        "0x0"
+      ],
+      "name": "P1",
+      "projective_xyz": [
+        "0x0",
+        "0x1888d0ffccc4c38901f847dba302a6274f5eb62690d8bde799455d9e227592a5",
+        "0x1"
+      ],
+      "quartic_value_mod_p": "0x0",
+      "smooth": true,
+      "tangent_line": "X=0"
+    },
+    {
+      "contact_multiplicity": 2,
+      "gradient_mod_p": [
+        "0x17b4a7911d6c63ceaec7ad7c5f9d7dec92ce0d1880b5a772b6f181a3e7e5a3a5",
+        "0x0",
+        "0x0"
+      ],
+      "name": "P2",
+      "projective_xyz": [
+        "0x0",
+        "0xceba74a6646f4e1cdfaf5f13dcf94660fe8fe071108e903da706e7c20b1097c8",
+        "0x1"
+      ],
+      "quartic_value_mod_p": "0x0",
+      "smooth": true,
+      "tangent_line": "X=0"
+    }
+  ],
+  "rational_bitangent": {
+    "canonical_divisor_verified": true,
+    "contact_discriminant": "0x5a9b0dd6af7639fe2d484638164797fa7eb94116ee5264ddd13657fd75165fa1",
+    "contact_discriminant_is_nonzero_square": true,
+    "contact_parameters": [
+      "0x1888d0ffccc4c38901f847dba302a6274f5eb62690d8bde799455d9e227592a5",
+      "0xceba74a6646f4e1cdfaf5f13dcf94660fe8fe071108e903da706e7c20b1097c8"
+    ],
+    "contact_quadratic_low_to_high": [
+      "0xf5ffd72f3904f81c9bcee33c11946d545cdc90193845a8d5c065ef862d1ca797",
+      "0x18bcba58cecbee5b1e58591080041377b21169695e98b1dabfb3ba9fd279d592",
+      "0x1"
+    ],
+    "descended_from_fixed_characteristic": true,
+    "intersection_divisor": "2*P1 + 2*P2",
+    "line": "X=0"
+  },
+  "scope_boundary": {
+    "completed": "rational basepoint, divisor encoding, canonical divisor",
+    "not_completed": "destination level-2 Weil functions, signed lift, executable dual"
+  },
+  "verification": {
+    "all_checks_pass": true
+  }
+}

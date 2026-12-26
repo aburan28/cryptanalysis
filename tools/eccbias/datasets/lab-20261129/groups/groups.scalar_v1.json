@@ -1,0 +1,95 @@
+{
+  "1": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg Ed25519"
+  ],
+  "2": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg P-256",
+    "Library Go 1.24.7 run1 go P-256",
+    "Library Go 1.24.7 run1 go P-384",
+    "Library Go 1.24.7 run2 go P-256",
+    "Library Go 1.24.7 run2 go P-384",
+    "Library OpenSSL 3.0.13 run1 openssl-ecparam P-256",
+    "Library OpenSSL 3.0.13 run1 openssl-ecparam secp256k1",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.0.13 run2 openssl-ecparam P-256",
+    "Library OpenSSL 3.0.13 run2 openssl-ecparam secp256k1",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey secp256k1",
+    "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1",
+    "Library libsecp256k1 (coincurve) 21.0.0 run2 coincurve secp256k1",
+    "Library pycryptodome 4.6.0 run1 pycryptodome P-256",
+    "Library pycryptodome 4.6.0 run1 pycryptodome-rfc6979 P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome-rfc6979 P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-384",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography secp256k1",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-384",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography secp256k1",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa secp256k1",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa secp256k1",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa-rfc6979 P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_highs seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_lsbzero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256"
+  ],
+  "3": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg X25519",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey X25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography X25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography X25519"
+  ],
+  "4": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg Ed25519",
+    "Library Go 1.24.7 run1 go Ed25519",
+    "Library Go 1.24.7 run1 go X25519",
+    "Library Go 1.24.7 run2 go Ed25519",
+    "Library Go 1.24.7 run2 go X25519",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey Ed25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl Ed25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl X25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl Ed25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl X25519",
+    "Library pycryptodome 4.6.0 run1 pycryptodome Ed25519",
+    "Library pycryptodome 4.6.0 run2 pycryptodome Ed25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography Ed25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography Ed25519"
+  ],
+  "5": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg P-256"
+  ],
+  "6": [
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256"
+  ],
+  "7": [
+    "Synthetic synthetic halfrange+k_uniform seed1 synthetic P-256"
+  ],
+  "8": [
+    "Synthetic synthetic lsbzero+k_uniform seed1 synthetic P-256"
+  ],
+  "9": [
+    "Synthetic synthetic modred+k_uniform seed1 synthetic toy",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic toy",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic toy"
+  ],
+  "10": [
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256"
+  ],
+  "11": [
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256"
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "ledger": {
+    "1024": [
+      {
+        "birthday_depth": 512,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 1024,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 2,
+        "random_target_miss_exponent": 0.9677734375,
+        "reachable_nodes_log2_upper": 33.0,
+        "reachable_nodes_log_p_upper": 0.0322265625,
+        "sqrt_log_p_depth": 32
+      },
+      {
+        "birthday_depth": 324,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 647,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 3,
+        "random_target_miss_exponent": 0.9489221069103534,
+        "reachable_nodes_log2_upper": 52.30376252379815,
+        "reachable_nodes_log_p_upper": 0.05107789308964663,
+        "sqrt_log_p_depth": 32
+      },
+      {
+        "birthday_depth": 256,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 512,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 4,
+        "random_target_miss_exponent": 0.935546875,
+        "reachable_nodes_log2_upper": 66.0,
+        "reachable_nodes_log_p_upper": 0.064453125,
+        "sqrt_log_p_depth": 32
+      },
+      {
+        "birthday_depth": 221,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 442,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 5,
+        "random_target_miss_exponent": 0.9251722391296064,
+        "reachable_nodes_log2_upper": 76.62362713128296,
+        "reachable_nodes_log_p_upper": 0.07482776087039351,
+        "sqrt_log_p_depth": 32
+      },
+      {
+        "birthday_depth": 199,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 397,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 6,
+        "random_target_miss_exponent": 0.9166955444103534,
+        "reachable_nodes_log2_upper": 85.30376252379816,
+        "reachable_nodes_log_p_upper": 0.08330445558964664,
+        "sqrt_log_p_depth": 32
+      },
+      {
+        "birthday_depth": 183,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 365,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 7,
+        "random_target_miss_exponent": 0.909528601144628,
+        "reachable_nodes_log2_upper": 92.64271242790093,
+        "reachable_nodes_log_p_upper": 0.090471398855372,
+        "sqrt_log_p_depth": 32
+      }
+    ],
+    "128": [
+      {
+        "birthday_depth": 64,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 128,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 2,
+        "random_target_miss_exponent": 0.8984375,
+        "reachable_nodes_log2_upper": 13.0,
+        "reachable_nodes_log_p_upper": 0.1015625,
+        "sqrt_log_p_depth": 12
+      },
+      {
+        "birthday_depth": 41,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 81,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 3,
+        "random_target_miss_exponent": 0.8390272460205076,
+        "reachable_nodes_log2_upper": 20.604512509375027,
+        "reachable_nodes_log_p_upper": 0.1609727539794924,
+        "sqrt_log_p_depth": 12
+      },
+      {
+        "birthday_depth": 32,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 64,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 4,
+        "random_target_miss_exponent": 0.796875,
+        "reachable_nodes_log2_upper": 26.0,
+        "reachable_nodes_log_p_upper": 0.203125,
+        "sqrt_log_p_depth": 12
+      },
+      {
+        "birthday_depth": 28,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 56,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 5,
+        "random_target_miss_exponent": 0.7641791778630023,
+        "reachable_nodes_log2_upper": 30.18506523353571,
+        "reachable_nodes_log_p_upper": 0.23582082213699773,
+        "sqrt_log_p_depth": 12
+      },
+      {
+        "birthday_depth": 25,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 50,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 6,
+        "random_target_miss_exponent": 0.7374647460205076,
+        "reachable_nodes_log2_upper": 33.60451250937503,
+        "reachable_nodes_log_p_upper": 0.2625352539794924,
+        "sqrt_log_p_depth": 12
+      },
+      {
+        "birthday_depth": 23,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 46,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 7,
+        "random_target_miss_exponent": 0.7148780157285246,
+        "reachable_nodes_log2_upper": 36.49561398674886,
+        "reachable_nodes_log_p_upper": 0.28512198427147545,
+        "sqrt_log_p_depth": 12
+      }
+    ],
+    "2048": [
+      {
+        "birthday_depth": 1024,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 2048,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 2,
+        "random_target_miss_exponent": 0.97705078125,
+        "reachable_nodes_log2_upper": 47.0,
+        "reachable_nodes_log_p_upper": 0.02294921875,
+        "sqrt_log_p_depth": 46
+      },
+      {
+        "birthday_depth": 647,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 1293,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 3,
+        "random_target_miss_exponent": 0.9636263488604031,
+        "reachable_nodes_log2_upper": 74.49323753389433,
+        "reachable_nodes_log_p_upper": 0.03637365113959684,
+        "sqrt_log_p_depth": 46
+      },
+      {
+        "birthday_depth": 512,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 1024,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 4,
+        "random_target_miss_exponent": 0.9541015625,
+        "reachable_nodes_log2_upper": 94.0,
+        "reachable_nodes_log_p_upper": 0.0458984375,
+        "sqrt_log_p_depth": 46
+      },
+      {
+        "birthday_depth": 442,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 883,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 5,
+        "random_target_miss_exponent": 0.9467135642286592,
+        "reachable_nodes_log2_upper": 109.13062045970602,
+        "reachable_nodes_log_p_upper": 0.05328643577134083,
+        "sqrt_log_p_depth": 46
+      },
+      {
+        "birthday_depth": 397,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 793,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 6,
+        "random_target_miss_exponent": 0.9406771301104031,
+        "reachable_nodes_log2_upper": 121.49323753389433,
+        "reachable_nodes_log_p_upper": 0.05932286988959684,
+        "sqrt_log_p_depth": 46
+      },
+      {
+        "birthday_depth": 365,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 730,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 7,
+        "random_target_miss_exponent": 0.9355733977848109,
+        "reachable_nodes_log2_upper": 131.9456813367074,
+        "reachable_nodes_log_p_upper": 0.06442660221518916,
+        "sqrt_log_p_depth": 46
+      }
+    ],
+    "256": [
+      {
+        "birthday_depth": 128,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 256,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 2,
+        "random_target_miss_exponent": 0.93359375,
+        "reachable_nodes_log2_upper": 17.0,
+        "reachable_nodes_log_p_upper": 0.06640625,
+        "sqrt_log_p_depth": 16
+      },
+      {
+        "birthday_depth": 81,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 162,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 3,
+        "random_target_miss_exponent": 0.8947485839364857,
+        "reachable_nodes_log2_upper": 26.94436251225965,
+        "reachable_nodes_log_p_upper": 0.10525141606351426,
+        "sqrt_log_p_depth": 16
+      },
+      {
+        "birthday_depth": 64,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 128,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 4,
+        "random_target_miss_exponent": 0.8671875,
+        "reachable_nodes_log2_upper": 34.0,
+        "reachable_nodes_log_p_upper": 0.1328125,
+        "sqrt_log_p_depth": 16
+      },
+      {
+        "birthday_depth": 56,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 111,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 5,
+        "random_target_miss_exponent": 0.8458094624488861,
+        "reachable_nodes_log2_upper": 39.47277761308516,
+        "reachable_nodes_log_p_upper": 0.1541905375511139,
+        "sqrt_log_p_depth": 16
+      },
+      {
+        "birthday_depth": 50,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 100,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 6,
+        "random_target_miss_exponent": 0.8283423339364857,
+        "reachable_nodes_log2_upper": 43.94436251225965,
+        "reachable_nodes_log_p_upper": 0.17165766606351426,
+        "sqrt_log_p_depth": 16
+      },
+      {
+        "birthday_depth": 46,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 92,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 7,
+        "random_target_miss_exponent": 0.8135740872071122,
+        "reachable_nodes_log2_upper": 47.72503367497927,
+        "reachable_nodes_log_p_upper": 0.18642591279288778,
+        "sqrt_log_p_depth": 16
+      }
+    ],
+    "4096": [
+      {
+        "birthday_depth": 2048,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 4096,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 2,
+        "random_target_miss_exponent": 0.984130859375,
+        "reachable_nodes_log2_upper": 65.0,
+        "reachable_nodes_log_p_upper": 0.015869140625,
+        "sqrt_log_p_depth": 64
+      },
+      {
+        "birthday_depth": 1293,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 2585,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 3,
+        "random_target_miss_exponent": 0.9748480071907043,
+        "reachable_nodes_log2_upper": 103.02256254687515,
+        "reachable_nodes_log_p_upper": 0.02515199280929569,
+        "sqrt_log_p_depth": 64
+      },
+      {
+        "birthday_depth": 1024,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 2048,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 4,
+        "random_target_miss_exponent": 0.96826171875,
+        "reachable_nodes_log2_upper": 130.0,
+        "reachable_nodes_log_p_upper": 0.03173828125,
+        "sqrt_log_p_depth": 64
+      },
+      {
+        "birthday_depth": 883,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 1765,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 5,
+        "random_target_miss_exponent": 0.9631529965410941,
+        "reachable_nodes_log2_upper": 150.92532616767855,
+        "reachable_nodes_log_p_upper": 0.036847003458905896,
+        "sqrt_log_p_depth": 64
+      },
+      {
+        "birthday_depth": 793,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 1585,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 6,
+        "random_target_miss_exponent": 0.9589788665657043,
+        "reachable_nodes_log2_upper": 168.02256254687515,
+        "reachable_nodes_log_p_upper": 0.04102113343429569,
+        "sqrt_log_p_depth": 64
+      },
+      {
+        "birthday_depth": 730,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 1460,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 7,
+        "random_target_miss_exponent": 0.955449689957582,
+        "reachable_nodes_log2_upper": 182.47806993374428,
+        "reachable_nodes_log_p_upper": 0.04455031004241804,
+        "sqrt_log_p_depth": 64
+      }
+    ],
+    "512": [
+      {
+        "birthday_depth": 256,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 512,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 2,
+        "random_target_miss_exponent": 0.953125,
+        "reachable_nodes_log2_upper": 24.0,
+        "reachable_nodes_log_p_upper": 0.046875,
+        "sqrt_log_p_depth": 23
+      },
+      {
+        "birthday_depth": 162,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 324,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 3,
+        "random_target_miss_exponent": 0.9257048827786958,
+        "reachable_nodes_log2_upper": 38.039100017307746,
+        "reachable_nodes_log_p_upper": 0.07429511722130419,
+        "sqrt_log_p_depth": 23
+      },
+      {
+        "birthday_depth": 128,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 256,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 4,
+        "random_target_miss_exponent": 0.90625,
+        "reachable_nodes_log2_upper": 48.0,
+        "reachable_nodes_log_p_upper": 0.09375,
+        "sqrt_log_p_depth": 23
+      },
+      {
+        "birthday_depth": 111,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 221,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 5,
+        "random_target_miss_exponent": 0.8911596205521549,
+        "reachable_nodes_log2_upper": 55.726274277296696,
+        "reachable_nodes_log_p_upper": 0.10884037944784511,
+        "sqrt_log_p_depth": 23
+      },
+      {
+        "birthday_depth": 100,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 199,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 6,
+        "random_target_miss_exponent": 0.8788298827786958,
+        "reachable_nodes_log2_upper": 62.039100017307746,
+        "reachable_nodes_log_p_upper": 0.12117011722130419,
+        "sqrt_log_p_depth": 23
+      },
+      {
+        "birthday_depth": 92,
+        "birthday_work_log_p": 0.5,
+        "full_coverage_depth": 183,
+        "full_coverage_work_log_p": 1.0,
+        "genus": 7,
+        "random_target_miss_exponent": 0.8684052380285499,
+        "reachable_nodes_log2_upper": 67.3765181293825,
+        "reachable_nodes_log_p_upper": 0.1315947619714502,
+        "sqrt_log_p_depth": 23
+      }
+    ]
+  },
+  "model": "each unresolved degree-one atom yields at most g new degree-one atoms",
+  "schema": "prime-field-flat-descent-ledger/v1",
+  "scope": [
+    "The absence of a decreasing degree or norm is exact for degree-one-to-degree-one rewrites.",
+    "Target-hit and birthday interpretations assume the explored atoms mix like random points in a Theta(p)-sized universe.",
+    "A structured recursion with a new monotone invariant is not ruled out and would be a different mechanism.",
+    "No wall time is measured and no performance claim is made."
+  ]
+}

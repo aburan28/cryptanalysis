@@ -1,0 +1,14 @@
+Sun Nov 29 10:01:01 UTC 2026
+1.07 2.07 2.21 1/157 15232
+test cryptanalysis::hnp_ecdsa::tests::bkz_recovery_at_thin_margin ... ok
+test cryptanalysis::hnp_ecdsa::tests::bkz_recovers_at_thinner_margin_than_lll ... ok
+test cryptanalysis::hnp_ecdsa::tests::recover_key_from_16_bit_bias ... ok
+test cryptanalysis::lattice::compress_tests::compress_handles_4000_bit_entries_dim_12 ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 3696 filtered out; finished in 20.47s
+
+real	0m20.479s
+user	0m21.821s
+sys	0m0.016s
+exit 0
+1.11 1.99 2.18 1/149 15251
+Sun Nov 29 10:01:22 UTC 2026

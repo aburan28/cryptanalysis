@@ -1,0 +1,134 @@
+{
+  "bound_lines": 1,
+  "bound_walk": 1,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "1595717571507683735",
+  "line_relations": {
+    "degree": 5,
+    "note": "lines leave as many points as the walk: no smoothness gain, but no group operation per trial",
+    "residual_degree": 5,
+    "walk_degree": 5
+  },
+  "operation": "hec-inspect",
+  "order": null,
+  "order_bits": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "plan_lattice": {
+    "fb_cap": 2000,
+    "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+    "order_bits": 49.89355229553179,
+    "places_by_degree": [
+      0,
+      1051
+    ]
+  },
+  "plan_lines": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 12189824335.5,
+        "products": 111289399.4618696,
+        "trials": 109619.15656790101,
+        "walk_trial_products": 1598.935522955318
+      },
+      "line_capacity": 39745293264.66985,
+      "line_smooth_probability": 0.009806680088202617,
+      "places_estimate": 1051.0,
+      "predicted_trials": 56033.23398517359,
+      "score": 7698241.107739676,
+      "use_lines": false,
+      "walk_smooth_probability": 0.009806680088202617
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 3.8742965643114604e+20,
+        "products": 24709218989.90985,
+        "trials": 2354275.9609311866,
+        "walk_trial_products": 2097.871045910636
+      },
+      "line_capacity": 940352933119254.8,
+      "line_smooth_probability": 0.2164440398900604,
+      "places_estimate": 509545.0,
+      "predicted_trials": 1177193.4220476581,
+      "score": 1.8467753742001315e+17,
+      "use_lines": false,
+      "walk_smooth_probability": 0.2164440398900604
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 12189824335.5,
+        "products": 220908556.0297706,
+        "trials": 109619.15656790101,
+        "walk_trial_products": 1598.935522955318
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 1051.0,
+      "predicted_trials": 56033.23398517359,
+      "score": 7766798.6918286765,
+      "use_lines": false,
+      "walk_smooth_probability": 0.009806680088202617
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 3.8742965643114604e+20,
+        "products": 27063494950.841038,
+        "trials": 2354275.9609311866,
+        "walk_trial_products": 2097.871045910636
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 509545.0,
+      "predicted_trials": 1177193.4220476581,
+      "score": 1.8467753742113536e+17,
+      "use_lines": false,
+      "walk_smooth_probability": 0.2164440398900604
+    }
+  ],
+  "reduced_factor_base": null,
+  "rho": null,
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^11 + 748*x^10 + 814*x^9 + 880*x^8 + 36*x^7 + 960*x^6 + 654*x^5 + 864*x^4 + 651*x^3 + 318*x^2 + 954*x + 718 over F_1009",
+    "deg_f": 11,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_1009",
+    "genus": 5,
+    "h": null,
+    "line_degree": 5,
+    "line_residual_degree": 5,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 1009,
+    "plane_quartic": false,
+    "q": "1009",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "215ed6dad0f4fa1fe6becd77103e0a974e9174836189e4e80a1c7057975ae519",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": null
+}

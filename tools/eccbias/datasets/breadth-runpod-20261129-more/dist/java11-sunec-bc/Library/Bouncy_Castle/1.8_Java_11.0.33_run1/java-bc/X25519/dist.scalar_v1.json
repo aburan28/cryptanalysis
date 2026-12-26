@@ -1,0 +1,1 @@
+{"transformation":"scalar_v1","level":"key","features":["msb5","deficit","lsb3","wrap","clamped"],"records":100000,"counts":{"[11, 1, 0, true, true]":12635,"[15, 1, 0, true, true]":12605,"[13, 1, 0, true, true]":12598,"[14, 1, 0, true, true]":12531,"[10, 1, 0, true, true]":12479,"[8, 1, 0, true, true]":12392,"[12, 1, 0, true, true]":12389,"[9, 1, 0, true, true]":12371}}

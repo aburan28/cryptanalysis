@@ -1,0 +1,250 @@
+{
+  "f": {
+    "F": [
+      9,
+      78,
+      59,
+      29,
+      73,
+      97,
+      20,
+      49,
+      7,
+      64,
+      96,
+      15,
+      8,
+      43,
+      27
+    ],
+    "base_point": {
+      "arg": "62:0",
+      "projective": [
+        1,
+        0,
+        5
+      ]
+    },
+    "monomials": "X^4, X^3Y, X^3Z, X^2Y^2, X^2YZ, X^2Z^2, XY^3, XY^2Z, XYZ^2, XZ^3, Y^4, Y^3Z, Y^2Z^2, YZ^3, Z^4",
+    "to_input": [
+      [
+        78,
+        63,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "working_F": [
+      83,
+      82,
+      88,
+      82,
+      66,
+      16,
+      6,
+      39,
+      43,
+      2,
+      34,
+      89,
+      4,
+      61,
+      9
+    ],
+    "working_base_point": [
+      0,
+      1,
+      102
+    ]
+  },
+  "group_ops": 27,
+  "k": "171731",
+  "k_d1": {
+    "canonical": "conics",
+    "conics": [
+      [
+        1,
+        0,
+        0,
+        94,
+        11,
+        63
+      ],
+      [
+        0,
+        1,
+        0,
+        68,
+        34,
+        67
+      ],
+      [
+        0,
+        0,
+        1,
+        20,
+        67,
+        70
+      ]
+    ],
+    "mumford": {
+      "u": [
+        0,
+        31,
+        65,
+        93,
+        1
+      ],
+      "v": [
+        28,
+        93,
+        1,
+        54
+      ]
+    }
+  },
+  "k_mod_n": null,
+  "n": null,
+  "n_bits": null,
+  "note": "the order of D1 is not known before relations are collected (it comes from the relation lattice): the check is [k]D1 = D2 alone",
+  "operation": "hec-verify",
+  "order": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "schema": "ic.hec.verify/v1",
+  "schema_version": 1,
+  "seconds": 0.004082623,
+  "shape": {
+    "base_point": {
+      "arg": "62:0",
+      "projective": [
+        1,
+        0,
+        5
+      ]
+    },
+    "curve": "9*X^4 + 78*X^3Y + 59*X^3Z + 29*X^2Y^2 + 73*X^2YZ + 97*X^2Z^2 + 20*XY^3 + 49*XY^2Z + 7*XYZ^2 + 64*XZ^3 + 96*Y^4 + 15*Y^3Z + 8*Y^2Z^2 + 43*YZ^3 + 27*Z^4 = 0 over F_103 (working model 83*X^4 + 82*X^3Y + 88*X^3Z + 82*X^2Y^2 + 66*X^2YZ + 16*X^2Z^2 + 6*XY^3 + 39*XY^2Z + 43*XYZ^2 + 2*XZ^3 + 34*Y^4 + 89*Y^3Z + 4*Y^2Z^2 + 61*YZ^3 + 9*Z^4 = 0, Z = 0 free of rational points); base point P0 = (0, 102)",
+    "deg_f": 4,
+    "equation": "F(X, Y, Z) = 0, any smooth plane quartic (15 coefficients, no hyperflex needed): genus 3, non-hyperelliptic; any characteristic",
+    "ext_degree": 1,
+    "field": "F_103",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 4,
+    "model": "plane-quartic",
+    "modulus": null,
+    "p": 103,
+    "plane_quartic": true,
+    "q": "103",
+    "source": "custom"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "687d4258cde0547e0e91b6915852ec1f02109fe2cd3b426da53e3ba7c34b8be7",
+    "git_commit": "d1b74f521bcfaea24b90a1519ceec0da3aa0f7db",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "failed",
+  "targets": {
+    "d1": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          102,
+          48,
+          51
+        ],
+        [
+          0,
+          1,
+          0,
+          35,
+          75,
+          32
+        ],
+        [
+          0,
+          0,
+          1,
+          91,
+          5,
+          27
+        ]
+      ],
+      "mumford": {
+        "u": [
+          27,
+          31,
+          3,
+          1
+        ],
+        "v": [
+          97,
+          18,
+          88
+        ]
+      }
+    },
+    "d2": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          32,
+          84,
+          71
+        ],
+        [
+          0,
+          1,
+          0,
+          14,
+          89,
+          31
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          63,
+          23
+        ]
+      ],
+      "mumford": {
+        "u": [
+          30,
+          84,
+          92,
+          1
+        ],
+        "v": [
+          78,
+          11,
+          84
+        ]
+      }
+    }
+  },
+  "verified": false
+}

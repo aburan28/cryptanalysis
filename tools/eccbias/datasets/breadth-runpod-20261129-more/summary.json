@@ -1,0 +1,2679 @@
+{
+ "aa_pairs": {
+  "control_mod3": {
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc Ed25519": {
+    "distance": 0.0141,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc P-256": {
+    "distance": 0.0094,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc X25519": {
+    "distance": 0.0108,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc secp256k1": {
+    "distance": 0.0089,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc Ed25519": {
+    "distance": 0.0074,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-256": {
+    "distance": 0.0092,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-384": {
+    "distance": 0.0077,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc X25519": {
+    "distance": 0.0223,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc secp256k1": {
+    "distance": 0.0066,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec P-256": {
+    "distance": 0.0118,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec P-384": {
+    "distance": 0.0087,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec X25519": {
+    "distance": 0.0155,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec secp256k1": {
+    "distance": 0.0113,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec Ed25519": {
+    "distance": 0.0186,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec P-256": {
+    "distance": 0.0139,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec P-384": {
+    "distance": 0.0119,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec X25519": {
+    "distance": 0.0144,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls P-256": {
+    "distance": 0.0151,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls P-384": {
+    "distance": 0.0096,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls X25519": {
+    "distance": 0.0075,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls secp256k1": {
+    "distance": 0.0097,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls P-256": {
+    "distance": 0.0222,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls P-384": {
+    "distance": 0.0126,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls X25519": {
+    "distance": 0.0124,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls secp256k1": {
+    "distance": 0.0112,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto Ed25519": {
+    "distance": 0.0079,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto P-256": {
+    "distance": 0.0184,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto X25519": {
+    "distance": 0.0115,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto secp256k1": {
+    "distance": 0.0183,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl P-256": {
+    "distance": 0.0145,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl P-384": {
+    "distance": 0.0129,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl X25519": {
+    "distance": 0.0084,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl secp256k1": {
+    "distance": 0.0158,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl P-256": {
+    "distance": 0.0159,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl P-384": {
+    "distance": 0.0118,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl X25519": {
+    "distance": 0.0128,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl secp256k1": {
+    "distance": 0.0073,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.0074,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-384": {
+    "distance": 0.022,
+    "expected_aa": 0.0122,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic secp256k1": {
+    "distance": 0.0181,
+    "expected_aa": 0.0122,
+    "same_group": true
+   }
+  },
+  "encoding_v1": {
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc P-256": {
+    "distance": 0.0001,
+    "expected_aa": 0.0018,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc secp256k1": {
+    "distance": 0.002,
+    "expected_aa": 0.0018,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-256": {
+    "distance": 0.0003,
+    "expected_aa": 0.0018,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-384": {
+    "distance": 0.0028,
+    "expected_aa": 0.0018,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc secp256k1": {
+    "distance": 0.0025,
+    "expected_aa": 0.0018,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec X25519": {
+    "distance": 0.0003,
+    "expected_aa": 0.0001,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   }
+  },
+  "nonce_v1": {
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc P-256": {
+    "distance": 0.0234,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc secp256k1": {
+    "distance": 0.0181,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-256": {
+    "distance": 0.0317,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-384": {
+    "distance": 0.0266,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc secp256k1": {
+    "distance": 0.0196,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec P-256": {
+    "distance": 0.0203,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec P-384": {
+    "distance": 0.0153,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec secp256k1": {
+    "distance": 0.0188,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec P-256": {
+    "distance": 0.0306,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec P-384": {
+    "distance": 0.0252,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls P-256": {
+    "distance": 0.0226,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls P-384": {
+    "distance": 0.023,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls secp256k1": {
+    "distance": 0.0171,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls P-256": {
+    "distance": 0.0335,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls P-384": {
+    "distance": 0.023,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls secp256k1": {
+    "distance": 0.0224,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto P-256": {
+    "distance": 0.0373,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto secp256k1": {
+    "distance": 0.0309,
+    "expected_aa": 0.0191,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl P-256": {
+    "distance": 0.0262,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl P-384": {
+    "distance": 0.0195,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl secp256k1": {
+    "distance": 0.0233,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl P-256": {
+    "distance": 0.0194,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl P-384": {
+    "distance": 0.0236,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl secp256k1": {
+    "distance": 0.02,
+    "expected_aa": 0.0231,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.0163,
+    "expected_aa": 0.0191,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-384": {
+    "distance": 0.0209,
+    "expected_aa": 0.0191,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic secp256k1": {
+    "distance": 0.0177,
+    "expected_aa": 0.0191,
+    "same_group": true
+   }
+  },
+  "scalar_v1": {
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc Ed25519": {
+    "distance": 0.0376,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc P-256": {
+    "distance": 0.0323,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc X25519": {
+    "distance": 0.0048,
+    "expected_aa": 0.0094,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc secp256k1": {
+    "distance": 0.0429,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc Ed25519": {
+    "distance": 0.041,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-256": {
+    "distance": 0.0338,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-384": {
+    "distance": 0.041,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc X25519": {
+    "distance": 0.0083,
+    "expected_aa": 0.0094,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc secp256k1": {
+    "distance": 0.044,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec P-256": {
+    "distance": 0.0306,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec P-384": {
+    "distance": 0.0355,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec X25519": {
+    "distance": 0.0364,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec secp256k1": {
+    "distance": 0.0347,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec Ed25519": {
+    "distance": 0.0354,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec P-256": {
+    "distance": 0.0416,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec P-384": {
+    "distance": 0.0325,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec X25519": {
+    "distance": 0.032,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls P-256": {
+    "distance": 0.0402,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls P-384": {
+    "distance": 0.0425,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls X25519": {
+    "distance": 0.0102,
+    "expected_aa": 0.0094,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls secp256k1": {
+    "distance": 0.0346,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls P-256": {
+    "distance": 0.0396,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls P-384": {
+    "distance": 0.034,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls X25519": {
+    "distance": 0.0113,
+    "expected_aa": 0.0094,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls secp256k1": {
+    "distance": 0.0393,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto Ed25519": {
+    "distance": 0.0498,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto P-256": {
+    "distance": 0.0305,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto X25519": {
+    "distance": 0.0386,
+    "expected_aa": 0.0385,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto secp256k1": {
+    "distance": 0.0422,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl P-256": {
+    "distance": 0.0379,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl P-384": {
+    "distance": 0.0355,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl X25519": {
+    "distance": 0.0053,
+    "expected_aa": 0.0094,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl secp256k1": {
+    "distance": 0.0343,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl P-256": {
+    "distance": 0.0277,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl P-384": {
+    "distance": 0.0373,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl X25519": {
+    "distance": 0.0114,
+    "expected_aa": 0.0094,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl secp256k1": {
+    "distance": 0.0339,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.0414,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-384": {
+    "distance": 0.0418,
+    "expected_aa": 0.0368,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic secp256k1": {
+    "distance": 0.0368,
+    "expected_aa": 0.0368,
+    "same_group": true
+   }
+  },
+  "weight_v1": {
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc Ed25519": {
+    "distance": 0.0166,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc P-256": {
+    "distance": 0.0185,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc X25519": {
+    "distance": 0.0177,
+    "expected_aa": 0.0142,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc secp256k1": {
+    "distance": 0.018,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc Ed25519": {
+    "distance": 0.0184,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-256": {
+    "distance": 0.0073,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-384": {
+    "distance": 0.0175,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc X25519": {
+    "distance": 0.0135,
+    "expected_aa": 0.0142,
+    "same_group": true
+   },
+   "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc secp256k1": {
+    "distance": 0.0102,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec P-256": {
+    "distance": 0.0154,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec P-384": {
+    "distance": 0.022,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec X25519": {
+    "distance": 0.0101,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Java SunEC 11.0.33 run1 java-sunec secp256k1": {
+    "distance": 0.0105,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec Ed25519": {
+    "distance": 0.0151,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec P-256": {
+    "distance": 0.0199,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec P-384": {
+    "distance": 0.0131,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Java SunEC 21.0.13.1 run1 java-sunec X25519": {
+    "distance": 0.0159,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls P-256": {
+    "distance": 0.0134,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls P-384": {
+    "distance": 0.0213,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls X25519": {
+    "distance": 0.014,
+    "expected_aa": 0.0142,
+    "same_group": true
+   },
+   "Library Mbed TLS 2.28.3 run1 mbedtls secp256k1": {
+    "distance": 0.0122,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls P-256": {
+    "distance": 0.013,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls P-384": {
+    "distance": 0.0176,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls X25519": {
+    "distance": 0.0115,
+    "expected_aa": 0.0142,
+    "same_group": true
+   },
+   "Library Mbed TLS 3.6.6 run1 mbedtls secp256k1": {
+    "distance": 0.0151,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto Ed25519": {
+    "distance": 0.0148,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto P-256": {
+    "distance": 0.0204,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto X25519": {
+    "distance": 0.0161,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto secp256k1": {
+    "distance": 0.0129,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl P-256": {
+    "distance": 0.0159,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl P-384": {
+    "distance": 0.0196,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl X25519": {
+    "distance": 0.0143,
+    "expected_aa": 0.0142,
+    "same_group": true
+   },
+   "Library wolfSSL 5.5.4 run1 wolfssl secp256k1": {
+    "distance": 0.0125,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl P-256": {
+    "distance": 0.0148,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl P-384": {
+    "distance": 0.014,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl X25519": {
+    "distance": 0.0185,
+    "expected_aa": 0.0142,
+    "same_group": true
+   },
+   "Library wolfSSL 5.7.2 run1 wolfssl secp256k1": {
+    "distance": 0.01,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.011,
+    "expected_aa": 0.0143,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-384": {
+    "distance": 0.0086,
+    "expected_aa": 0.0144,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic secp256k1": {
+    "distance": 0.0122,
+    "expected_aa": 0.0143,
+    "same_group": true
+   }
+  }
+ },
+ "evaluation": {
+  "encoding_v1": {
+   "complex-a0.0": {
+    "1": {
+     "n": 200000,
+     "per_group": {
+      "1": {
+       "correct": 60000,
+       "n": 60000
+      },
+      "2": {
+       "correct": 50000,
+       "n": 50000
+      },
+      "3": {
+       "correct": 25000,
+       "n": 25000
+      },
+      "4": {
+       "correct": 25000,
+       "n": 25000
+      },
+      "5": {
+       "correct": 15000,
+       "n": 15000
+      },
+      "6": {
+       "correct": 15000,
+       "n": 15000
+      },
+      "8": {
+       "correct": 10000,
+       "n": 10000
+      }
+     },
+     "top": {
+      "1": 200000,
+      "2": 200000,
+      "3": 200000
+     }
+    },
+    "10": {
+     "n": 20000,
+     "per_group": {
+      "1": {
+       "correct": 6000,
+       "n": 6000
+      },
+      "2": {
+       "correct": 5000,
+       "n": 5000
+      },
+      "3": {
+       "correct": 2500,
+       "n": 2500
+      },
+      "4": {
+       "correct": 2500,
+       "n": 2500
+      },
+      "5": {
+       "correct": 1500,
+       "n": 1500
+      },
+      "6": {
+       "correct": 1500,
+       "n": 1500
+      },
+      "8": {
+       "correct": 1000,
+       "n": 1000
+      }
+     },
+     "top": {
+      "1": 20000,
+      "2": 20000,
+      "3": 20000
+     }
+    },
+    "100": {
+     "n": 2000,
+     "per_group": {
+      "1": {
+       "correct": 600,
+       "n": 600
+      },
+      "2": {
+       "correct": 500,
+       "n": 500
+      },
+      "3": {
+       "correct": 250,
+       "n": 250
+      },
+      "4": {
+       "correct": 250,
+       "n": 250
+      },
+      "5": {
+       "correct": 150,
+       "n": 150
+      },
+      "6": {
+       "correct": 150,
+       "n": 150
+      },
+      "8": {
+       "correct": 100,
+       "n": 100
+      }
+     },
+     "top": {
+      "1": 2000,
+      "2": 2000,
+      "3": 2000
+     }
+    }
+   },
+   "complex-a0.5": {
+    "1": {
+     "n": 200000,
+     "per_group": {
+      "1": {
+       "correct": 60000,
+       "n": 60000
+      },
+      "2": {
+       "correct": 0,
+       "n": 50000
+      },
+      "3": {
+       "correct": 0,
+       "n": 25000
+      },
+      "4": {
+       "correct": 25000,
+       "n": 25000
+      },
+      "5": {
+       "correct": 15000,
+       "n": 15000
+      },
+      "6": {
+       "correct": 0,
+       "n": 15000
+      },
+      "8": {
+       "correct": 10000,
+       "n": 10000
+      }
+     },
+     "top": {
+      "1": 110000,
+      "2": 110000,
+      "3": 110000
+     }
+    },
+    "10": {
+     "n": 20000,
+     "per_group": {
+      "1": {
+       "correct": 6000,
+       "n": 6000
+      },
+      "2": {
+       "correct": 0,
+       "n": 5000
+      },
+      "3": {
+       "correct": 0,
+       "n": 2500
+      },
+      "4": {
+       "correct": 2500,
+       "n": 2500
+      },
+      "5": {
+       "correct": 1500,
+       "n": 1500
+      },
+      "6": {
+       "correct": 0,
+       "n": 1500
+      },
+      "8": {
+       "correct": 1000,
+       "n": 1000
+      }
+     },
+     "top": {
+      "1": 11000,
+      "2": 11000,
+      "3": 11000
+     }
+    },
+    "100": {
+     "n": 2000,
+     "per_group": {
+      "1": {
+       "correct": 600,
+       "n": 600
+      },
+      "2": {
+       "correct": 0,
+       "n": 500
+      },
+      "3": {
+       "correct": 0,
+       "n": 250
+      },
+      "4": {
+       "correct": 250,
+       "n": 250
+      },
+      "5": {
+       "correct": 150,
+       "n": 150
+      },
+      "6": {
+       "correct": 0,
+       "n": 150
+      },
+      "8": {
+       "correct": 100,
+       "n": 100
+      }
+     },
+     "top": {
+      "1": 1100,
+      "2": 1100,
+      "3": 1100
+     }
+    }
+   },
+   "naive-a0.5": {
+    "1": {
+     "n": 200000,
+     "per_group": {
+      "1": {
+       "correct": 60000,
+       "n": 60000
+      },
+      "2": {
+       "correct": 50000,
+       "n": 50000
+      },
+      "3": {
+       "correct": 25000,
+       "n": 25000
+      },
+      "4": {
+       "correct": 25000,
+       "n": 25000
+      },
+      "5": {
+       "correct": 15000,
+       "n": 15000
+      },
+      "6": {
+       "correct": 15000,
+       "n": 15000
+      },
+      "8": {
+       "correct": 10000,
+       "n": 10000
+      }
+     },
+     "top": {
+      "1": 200000,
+      "2": 200000,
+      "3": 200000
+     }
+    },
+    "10": {
+     "n": 20000,
+     "per_group": {
+      "1": {
+       "correct": 6000,
+       "n": 6000
+      },
+      "2": {
+       "correct": 5000,
+       "n": 5000
+      },
+      "3": {
+       "correct": 2500,
+       "n": 2500
+      },
+      "4": {
+       "correct": 2500,
+       "n": 2500
+      },
+      "5": {
+       "correct": 1500,
+       "n": 1500
+      },
+      "6": {
+       "correct": 1500,
+       "n": 1500
+      },
+      "8": {
+       "correct": 1000,
+       "n": 1000
+      }
+     },
+     "top": {
+      "1": 20000,
+      "2": 20000,
+      "3": 20000
+     }
+    },
+    "100": {
+     "n": 2000,
+     "per_group": {
+      "1": {
+       "correct": 600,
+       "n": 600
+      },
+      "2": {
+       "correct": 500,
+       "n": 500
+      },
+      "3": {
+       "correct": 250,
+       "n": 250
+      },
+      "4": {
+       "correct": 250,
+       "n": 250
+      },
+      "5": {
+       "correct": 150,
+       "n": 150
+      },
+      "6": {
+       "correct": 150,
+       "n": 150
+      },
+      "8": {
+       "correct": 100,
+       "n": 100
+      }
+     },
+     "top": {
+      "1": 2000,
+      "2": 2000,
+      "3": 2000
+     }
+    }
+   }
+  },
+  "nonce_v1": {
+   "complex-a0.0": {
+    "1": {
+     "n": 405000,
+     "per_group": {
+      "1": {
+       "correct": 172659,
+       "n": 345000
+      },
+      "2": {
+       "correct": 56211,
+       "n": 60000
+      }
+     },
+     "top": {
+      "1": 228870,
+      "2": 394251,
+      "3": 405000
+     }
+    },
+    "10": {
+     "n": 40500,
+     "per_group": {
+      "1": {
+       "correct": 34473,
+       "n": 34500
+      },
+      "2": {
+       "correct": 5999,
+       "n": 6000
+      }
+     },
+     "top": {
+      "1": 40472,
+      "2": 40500,
+      "3": 40500
+     }
+    },
+    "100": {
+     "n": 4050,
+     "per_group": {
+      "1": {
+       "correct": 3450,
+       "n": 3450
+      },
+      "2": {
+       "correct": 599,
+       "n": 600
+      }
+     },
+     "top": {
+      "1": 4049,
+      "2": 4050,
+      "3": 4050
+     }
+    }
+   },
+   "complex-a0.5": {
+    "1": {
+     "n": 405000,
+     "per_group": {
+      "1": {
+       "correct": 172652,
+       "n": 345000
+      },
+      "2": {
+       "correct": 56210,
+       "n": 60000
+      }
+     },
+     "top": {
+      "1": 228862,
+      "2": 394246,
+      "3": 405000
+     }
+    },
+    "10": {
+     "n": 40500,
+     "per_group": {
+      "1": {
+       "correct": 34472,
+       "n": 34500
+      },
+      "2": {
+       "correct": 6000,
+       "n": 6000
+      }
+     },
+     "top": {
+      "1": 40472,
+      "2": 40500,
+      "3": 40500
+     }
+    },
+    "100": {
+     "n": 4050,
+     "per_group": {
+      "1": {
+       "correct": 3450,
+       "n": 3450
+      },
+      "2": {
+       "correct": 600,
+       "n": 600
+      }
+     },
+     "top": {
+      "1": 4050,
+      "2": 4050,
+      "3": 4050
+     }
+    }
+   },
+   "naive-a0.5": {
+    "1": {
+     "n": 405000,
+     "per_group": {
+      "1": {
+       "correct": 172651,
+       "n": 345000
+      },
+      "2": {
+       "correct": 56213,
+       "n": 60000
+      }
+     },
+     "top": {
+      "1": 228864,
+      "2": 394251,
+      "3": 405000
+     }
+    },
+    "10": {
+     "n": 40500,
+     "per_group": {
+      "1": {
+       "correct": 34473,
+       "n": 34500
+      },
+      "2": {
+       "correct": 6000,
+       "n": 6000
+      }
+     },
+     "top": {
+      "1": 40473,
+      "2": 40500,
+      "3": 40500
+     }
+    },
+    "100": {
+     "n": 4050,
+     "per_group": {
+      "1": {
+       "correct": 3450,
+       "n": 3450
+      },
+      "2": {
+       "correct": 600,
+       "n": 600
+      }
+     },
+     "top": {
+      "1": 4050,
+      "2": 4050,
+      "3": 4050
+     }
+    }
+   }
+  },
+  "scalar_v1": {
+   "complex-a0.0": {
+    "1": {
+     "n": 200000,
+     "per_group": {
+      "1": {
+       "correct": 59117,
+       "n": 135000
+      },
+      "2": {
+       "correct": 30000,
+       "n": 30000
+      },
+      "3": {
+       "correct": 31765,
+       "n": 35000
+      }
+     },
+     "top": {
+      "1": 120882,
+      "2": 195177,
+      "3": 200000
+     }
+    },
+    "10": {
+     "n": 20000,
+     "per_group": {
+      "1": {
+       "correct": 13485,
+       "n": 13500
+      },
+      "2": {
+       "correct": 3000,
+       "n": 3000
+      },
+      "3": {
+       "correct": 3500,
+       "n": 3500
+      }
+     },
+     "top": {
+      "1": 19985,
+      "2": 20000,
+      "3": 20000
+     }
+    },
+    "100": {
+     "n": 2000,
+     "per_group": {
+      "1": {
+       "correct": 1350,
+       "n": 1350
+      },
+      "2": {
+       "correct": 300,
+       "n": 300
+      },
+      "3": {
+       "correct": 350,
+       "n": 350
+      }
+     },
+     "top": {
+      "1": 2000,
+      "2": 2000,
+      "3": 2000
+     }
+    }
+   },
+   "complex-a0.5": {
+    "1": {
+     "n": 200000,
+     "per_group": {
+      "1": {
+       "correct": 59117,
+       "n": 135000
+      },
+      "2": {
+       "correct": 30000,
+       "n": 30000
+      },
+      "3": {
+       "correct": 31765,
+       "n": 35000
+      }
+     },
+     "top": {
+      "1": 120882,
+      "2": 195177,
+      "3": 200000
+     }
+    },
+    "10": {
+     "n": 20000,
+     "per_group": {
+      "1": {
+       "correct": 13485,
+       "n": 13500
+      },
+      "2": {
+       "correct": 3000,
+       "n": 3000
+      },
+      "3": {
+       "correct": 3500,
+       "n": 3500
+      }
+     },
+     "top": {
+      "1": 19985,
+      "2": 20000,
+      "3": 20000
+     }
+    },
+    "100": {
+     "n": 2000,
+     "per_group": {
+      "1": {
+       "correct": 1350,
+       "n": 1350
+      },
+      "2": {
+       "correct": 300,
+       "n": 300
+      },
+      "3": {
+       "correct": 350,
+       "n": 350
+      }
+     },
+     "top": {
+      "1": 2000,
+      "2": 2000,
+      "3": 2000
+     }
+    }
+   },
+   "naive-a0.5": {
+    "1": {
+     "n": 200000,
+     "per_group": {
+      "1": {
+       "correct": 59117,
+       "n": 135000
+      },
+      "2": {
+       "correct": 30000,
+       "n": 30000
+      },
+      "3": {
+       "correct": 31765,
+       "n": 35000
+      }
+     },
+     "top": {
+      "1": 120882,
+      "2": 197839,
+      "3": 200000
+     }
+    },
+    "10": {
+     "n": 20000,
+     "per_group": {
+      "1": {
+       "correct": 13485,
+       "n": 13500
+      },
+      "2": {
+       "correct": 3000,
+       "n": 3000
+      },
+      "3": {
+       "correct": 3500,
+       "n": 3500
+      }
+     },
+     "top": {
+      "1": 19985,
+      "2": 20000,
+      "3": 20000
+     }
+    },
+    "100": {
+     "n": 2000,
+     "per_group": {
+      "1": {
+       "correct": 1350,
+       "n": 1350
+      },
+      "2": {
+       "correct": 300,
+       "n": 300
+      },
+      "3": {
+       "correct": 350,
+       "n": 350
+      }
+     },
+     "top": {
+      "1": 2000,
+      "2": 2000,
+      "3": 2000
+     }
+    }
+   }
+  }
+ },
+ "groups": {
+  "control_mod3": {
+   "1": [
+    "Library Mbed TLS 2.28.3 run1 mbedtls P-256",
+    "Library Mbed TLS 2.28.3 run1 mbedtls P-384",
+    "Library Mbed TLS 2.28.3 run1 mbedtls X25519",
+    "Library Mbed TLS 2.28.3 run1 mbedtls secp256k1",
+    "Library Mbed TLS 2.28.3 run2 mbedtls P-256",
+    "Library Mbed TLS 2.28.3 run2 mbedtls P-384",
+    "Library Mbed TLS 2.28.3 run2 mbedtls X25519",
+    "Library Mbed TLS 2.28.3 run2 mbedtls secp256k1",
+    "Library wolfSSL 5.5.4 run1 wolfssl P-256",
+    "Library wolfSSL 5.5.4 run1 wolfssl P-384",
+    "Library wolfSSL 5.5.4 run1 wolfssl X25519",
+    "Library wolfSSL 5.5.4 run1 wolfssl secp256k1",
+    "Library wolfSSL 5.5.4 run2 wolfssl P-256",
+    "Library wolfSSL 5.5.4 run2 wolfssl P-384",
+    "Library wolfSSL 5.5.4 run2 wolfssl X25519",
+    "Library wolfSSL 5.5.4 run2 wolfssl secp256k1",
+    "Library Mbed TLS 3.6.6 run1 mbedtls P-256",
+    "Library Mbed TLS 3.6.6 run1 mbedtls P-384",
+    "Library Mbed TLS 3.6.6 run1 mbedtls X25519",
+    "Library Mbed TLS 3.6.6 run1 mbedtls secp256k1",
+    "Library Mbed TLS 3.6.6 run2 mbedtls P-256",
+    "Library Mbed TLS 3.6.6 run2 mbedtls P-384",
+    "Library Mbed TLS 3.6.6 run2 mbedtls X25519",
+    "Library Mbed TLS 3.6.6 run2 mbedtls secp256k1",
+    "Library wolfSSL 5.7.2 run1 wolfssl P-256",
+    "Library wolfSSL 5.7.2 run1 wolfssl P-384",
+    "Library wolfSSL 5.7.2 run1 wolfssl X25519",
+    "Library wolfSSL 5.7.2 run1 wolfssl secp256k1",
+    "Library wolfSSL 5.7.2 run2 wolfssl P-256",
+    "Library wolfSSL 5.7.2 run2 wolfssl P-384",
+    "Library wolfSSL 5.7.2 run2 wolfssl X25519",
+    "Library wolfSSL 5.7.2 run2 wolfssl secp256k1",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc secp256k1",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc secp256k1",
+    "Library Java SunEC 11.0.33 run1 java-sunec P-256",
+    "Library Java SunEC 11.0.33 run1 java-sunec P-384",
+    "Library Java SunEC 11.0.33 run1 java-sunec X25519",
+    "Library Java SunEC 11.0.33 run1 java-sunec secp256k1",
+    "Library Java SunEC 11.0.33 run2 java-sunec P-256",
+    "Library Java SunEC 11.0.33 run2 java-sunec P-384",
+    "Library Java SunEC 11.0.33 run2 java-sunec X25519",
+    "Library Java SunEC 11.0.33 run2 java-sunec secp256k1",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-384",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc secp256k1",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-384",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc secp256k1",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec Ed25519",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec P-256",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec P-384",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec X25519",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec Ed25519",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec P-256",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec P-384",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec X25519",
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto Ed25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto X25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto secp256k1",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto Ed25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto X25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto secp256k1",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-384",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic secp256k1",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-384",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic secp256k1"
+   ]
+  },
+  "encoding_v1": {
+   "1": [
+    "Library Mbed TLS 2.28.3 run1 mbedtls P-256",
+    "Library Mbed TLS 2.28.3 run1 mbedtls P-384",
+    "Library Mbed TLS 2.28.3 run1 mbedtls secp256k1",
+    "Library Mbed TLS 2.28.3 run2 mbedtls P-256",
+    "Library Mbed TLS 2.28.3 run2 mbedtls P-384",
+    "Library Mbed TLS 2.28.3 run2 mbedtls secp256k1",
+    "Library wolfSSL 5.5.4 run1 wolfssl P-256",
+    "Library wolfSSL 5.5.4 run1 wolfssl P-384",
+    "Library wolfSSL 5.5.4 run1 wolfssl secp256k1",
+    "Library wolfSSL 5.5.4 run2 wolfssl P-256",
+    "Library wolfSSL 5.5.4 run2 wolfssl P-384",
+    "Library wolfSSL 5.5.4 run2 wolfssl secp256k1",
+    "Library Mbed TLS 3.6.6 run1 mbedtls P-256",
+    "Library Mbed TLS 3.6.6 run1 mbedtls P-384",
+    "Library Mbed TLS 3.6.6 run1 mbedtls secp256k1",
+    "Library Mbed TLS 3.6.6 run2 mbedtls P-256",
+    "Library Mbed TLS 3.6.6 run2 mbedtls P-384",
+    "Library Mbed TLS 3.6.6 run2 mbedtls secp256k1",
+    "Library wolfSSL 5.7.2 run1 wolfssl P-256",
+    "Library wolfSSL 5.7.2 run1 wolfssl P-384",
+    "Library wolfSSL 5.7.2 run1 wolfssl secp256k1",
+    "Library wolfSSL 5.7.2 run2 wolfssl P-256",
+    "Library wolfSSL 5.7.2 run2 wolfssl P-384",
+    "Library wolfSSL 5.7.2 run2 wolfssl secp256k1"
+   ],
+   "2": [
+    "Library Mbed TLS 2.28.3 run1 mbedtls X25519",
+    "Library Mbed TLS 2.28.3 run2 mbedtls X25519",
+    "Library wolfSSL 5.5.4 run1 wolfssl X25519",
+    "Library wolfSSL 5.5.4 run2 wolfssl X25519",
+    "Library Mbed TLS 3.6.6 run1 mbedtls X25519",
+    "Library Mbed TLS 3.6.6 run2 mbedtls X25519",
+    "Library wolfSSL 5.7.2 run1 wolfssl X25519",
+    "Library wolfSSL 5.7.2 run2 wolfssl X25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc X25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto Ed25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto X25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto Ed25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto X25519"
+   ],
+   "3": [
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc secp256k1",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc secp256k1",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-384",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc secp256k1",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-384",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc secp256k1"
+   ],
+   "4": [
+    "Library Java SunEC 11.0.33 run1 java-sunec P-256",
+    "Library Java SunEC 11.0.33 run1 java-sunec P-384",
+    "Library Java SunEC 11.0.33 run1 java-sunec secp256k1",
+    "Library Java SunEC 11.0.33 run2 java-sunec P-256",
+    "Library Java SunEC 11.0.33 run2 java-sunec P-384",
+    "Library Java SunEC 11.0.33 run2 java-sunec secp256k1",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec P-256",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec P-384",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec P-256",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec P-384"
+   ],
+   "5": [
+    "Library Java SunEC 11.0.33 run1 java-sunec X25519",
+    "Library Java SunEC 11.0.33 run2 java-sunec X25519",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec Ed25519",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec X25519",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec Ed25519",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec X25519"
+   ],
+   "6": [
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-384",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic secp256k1",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-384",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic secp256k1"
+   ],
+   "7": [
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256"
+   ],
+   "8": [
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto secp256k1",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto secp256k1"
+   ]
+  },
+  "nonce_v1": {
+   "1": [
+    "Library Mbed TLS 2.28.3 run1 mbedtls P-256",
+    "Library Mbed TLS 2.28.3 run1 mbedtls P-384",
+    "Library Mbed TLS 2.28.3 run1 mbedtls secp256k1",
+    "Library Mbed TLS 2.28.3 run2 mbedtls P-256",
+    "Library Mbed TLS 2.28.3 run2 mbedtls P-384",
+    "Library Mbed TLS 2.28.3 run2 mbedtls secp256k1",
+    "Library wolfSSL 5.5.4 run1 wolfssl P-256",
+    "Library wolfSSL 5.5.4 run1 wolfssl P-384",
+    "Library wolfSSL 5.5.4 run1 wolfssl secp256k1",
+    "Library wolfSSL 5.5.4 run2 wolfssl P-256",
+    "Library wolfSSL 5.5.4 run2 wolfssl P-384",
+    "Library wolfSSL 5.5.4 run2 wolfssl secp256k1",
+    "Library Mbed TLS 3.6.6 run1 mbedtls P-256",
+    "Library Mbed TLS 3.6.6 run1 mbedtls P-384",
+    "Library Mbed TLS 3.6.6 run1 mbedtls secp256k1",
+    "Library Mbed TLS 3.6.6 run2 mbedtls P-256",
+    "Library Mbed TLS 3.6.6 run2 mbedtls P-384",
+    "Library Mbed TLS 3.6.6 run2 mbedtls secp256k1",
+    "Library wolfSSL 5.7.2 run1 wolfssl P-256",
+    "Library wolfSSL 5.7.2 run1 wolfssl P-384",
+    "Library wolfSSL 5.7.2 run1 wolfssl secp256k1",
+    "Library wolfSSL 5.7.2 run2 wolfssl P-256",
+    "Library wolfSSL 5.7.2 run2 wolfssl P-384",
+    "Library wolfSSL 5.7.2 run2 wolfssl secp256k1",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc secp256k1",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc secp256k1",
+    "Library Java SunEC 11.0.33 run1 java-sunec P-256",
+    "Library Java SunEC 11.0.33 run1 java-sunec P-384",
+    "Library Java SunEC 11.0.33 run1 java-sunec secp256k1",
+    "Library Java SunEC 11.0.33 run2 java-sunec P-256",
+    "Library Java SunEC 11.0.33 run2 java-sunec P-384",
+    "Library Java SunEC 11.0.33 run2 java-sunec secp256k1",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-384",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc secp256k1",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-384",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc secp256k1",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec P-256",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec P-384",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec P-256",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec P-384",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto P-256"
+   ],
+   "2": [
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto secp256k1",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto secp256k1",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-384",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic secp256k1",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-384",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic secp256k1"
+   ],
+   "3": [
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256"
+   ]
+  },
+  "scalar_v1": {
+   "1": [
+    "Library Mbed TLS 2.28.3 run1 mbedtls P-256",
+    "Library Mbed TLS 2.28.3 run1 mbedtls P-384",
+    "Library Mbed TLS 2.28.3 run1 mbedtls secp256k1",
+    "Library Mbed TLS 2.28.3 run2 mbedtls P-256",
+    "Library Mbed TLS 2.28.3 run2 mbedtls P-384",
+    "Library Mbed TLS 2.28.3 run2 mbedtls secp256k1",
+    "Library wolfSSL 5.5.4 run1 wolfssl P-256",
+    "Library wolfSSL 5.5.4 run1 wolfssl P-384",
+    "Library wolfSSL 5.5.4 run1 wolfssl secp256k1",
+    "Library wolfSSL 5.5.4 run2 wolfssl P-256",
+    "Library wolfSSL 5.5.4 run2 wolfssl P-384",
+    "Library wolfSSL 5.5.4 run2 wolfssl secp256k1",
+    "Library Mbed TLS 3.6.6 run1 mbedtls P-256",
+    "Library Mbed TLS 3.6.6 run1 mbedtls P-384",
+    "Library Mbed TLS 3.6.6 run1 mbedtls secp256k1",
+    "Library Mbed TLS 3.6.6 run2 mbedtls P-256",
+    "Library Mbed TLS 3.6.6 run2 mbedtls P-384",
+    "Library Mbed TLS 3.6.6 run2 mbedtls secp256k1",
+    "Library wolfSSL 5.7.2 run1 wolfssl P-256",
+    "Library wolfSSL 5.7.2 run1 wolfssl P-384",
+    "Library wolfSSL 5.7.2 run1 wolfssl secp256k1",
+    "Library wolfSSL 5.7.2 run2 wolfssl P-256",
+    "Library wolfSSL 5.7.2 run2 wolfssl P-384",
+    "Library wolfSSL 5.7.2 run2 wolfssl secp256k1",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc secp256k1",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc secp256k1",
+    "Library Java SunEC 11.0.33 run1 java-sunec P-256",
+    "Library Java SunEC 11.0.33 run1 java-sunec P-384",
+    "Library Java SunEC 11.0.33 run1 java-sunec secp256k1",
+    "Library Java SunEC 11.0.33 run2 java-sunec P-256",
+    "Library Java SunEC 11.0.33 run2 java-sunec P-384",
+    "Library Java SunEC 11.0.33 run2 java-sunec secp256k1",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-384",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc secp256k1",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-384",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc secp256k1",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec P-256",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec P-384",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec P-256",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec P-384",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto secp256k1",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto secp256k1",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-384",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic secp256k1",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-384",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic secp256k1"
+   ],
+   "2": [
+    "Library Mbed TLS 2.28.3 run1 mbedtls X25519",
+    "Library Mbed TLS 2.28.3 run2 mbedtls X25519",
+    "Library wolfSSL 5.5.4 run1 wolfssl X25519",
+    "Library wolfSSL 5.5.4 run2 wolfssl X25519",
+    "Library Mbed TLS 3.6.6 run1 mbedtls X25519",
+    "Library Mbed TLS 3.6.6 run2 mbedtls X25519",
+    "Library wolfSSL 5.7.2 run1 wolfssl X25519",
+    "Library wolfSSL 5.7.2 run2 wolfssl X25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc X25519"
+   ],
+   "3": [
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc Ed25519",
+    "Library Java SunEC 11.0.33 run1 java-sunec X25519",
+    "Library Java SunEC 11.0.33 run2 java-sunec X25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc Ed25519",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec Ed25519",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec X25519",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec Ed25519",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec X25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto Ed25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto X25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto Ed25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto X25519"
+   ],
+   "4": [
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256"
+   ],
+   "5": [
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256"
+   ],
+   "6": [
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256"
+   ]
+  },
+  "weight_v1": {
+   "1": [
+    "Library Mbed TLS 2.28.3 run1 mbedtls P-256",
+    "Library Mbed TLS 2.28.3 run1 mbedtls secp256k1",
+    "Library Mbed TLS 2.28.3 run2 mbedtls P-256",
+    "Library Mbed TLS 2.28.3 run2 mbedtls secp256k1",
+    "Library wolfSSL 5.5.4 run1 wolfssl P-256",
+    "Library wolfSSL 5.5.4 run1 wolfssl secp256k1",
+    "Library wolfSSL 5.5.4 run2 wolfssl P-256",
+    "Library wolfSSL 5.5.4 run2 wolfssl secp256k1",
+    "Library Mbed TLS 3.6.6 run1 mbedtls P-256",
+    "Library Mbed TLS 3.6.6 run1 mbedtls secp256k1",
+    "Library Mbed TLS 3.6.6 run2 mbedtls P-256",
+    "Library Mbed TLS 3.6.6 run2 mbedtls secp256k1",
+    "Library wolfSSL 5.7.2 run1 wolfssl P-256",
+    "Library wolfSSL 5.7.2 run1 wolfssl secp256k1",
+    "Library wolfSSL 5.7.2 run2 wolfssl P-256",
+    "Library wolfSSL 5.7.2 run2 wolfssl secp256k1",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc secp256k1",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc secp256k1",
+    "Library Java SunEC 11.0.33 run1 java-sunec P-256",
+    "Library Java SunEC 11.0.33 run1 java-sunec X25519",
+    "Library Java SunEC 11.0.33 run1 java-sunec secp256k1",
+    "Library Java SunEC 11.0.33 run2 java-sunec P-256",
+    "Library Java SunEC 11.0.33 run2 java-sunec X25519",
+    "Library Java SunEC 11.0.33 run2 java-sunec secp256k1",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc secp256k1",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc Ed25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-256",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc secp256k1",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec Ed25519",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec P-256",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec X25519",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec Ed25519",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec P-256",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec X25519",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto Ed25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto X25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto secp256k1",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto Ed25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto P-256",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto X25519",
+    "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto secp256k1",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic secp256k1",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic secp256k1"
+   ],
+   "2": [
+    "Library Mbed TLS 2.28.3 run1 mbedtls P-384",
+    "Library Mbed TLS 2.28.3 run2 mbedtls P-384",
+    "Library wolfSSL 5.5.4 run1 wolfssl P-384",
+    "Library wolfSSL 5.5.4 run2 wolfssl P-384",
+    "Library Mbed TLS 3.6.6 run1 mbedtls P-384",
+    "Library Mbed TLS 3.6.6 run2 mbedtls P-384",
+    "Library wolfSSL 5.7.2 run1 wolfssl P-384",
+    "Library wolfSSL 5.7.2 run2 wolfssl P-384",
+    "Library Java SunEC 11.0.33 run1 java-sunec P-384",
+    "Library Java SunEC 11.0.33 run2 java-sunec P-384",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-384",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-384",
+    "Library Java SunEC 21.0.13.1 run1 java-sunec P-384",
+    "Library Java SunEC 21.0.13.1 run2 java-sunec P-384",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-384",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-384"
+   ],
+   "3": [
+    "Library Mbed TLS 2.28.3 run1 mbedtls X25519",
+    "Library Mbed TLS 2.28.3 run2 mbedtls X25519",
+    "Library wolfSSL 5.5.4 run1 wolfssl X25519",
+    "Library wolfSSL 5.5.4 run2 wolfssl X25519",
+    "Library Mbed TLS 3.6.6 run1 mbedtls X25519",
+    "Library Mbed TLS 3.6.6 run2 mbedtls X25519",
+    "Library wolfSSL 5.7.2 run1 wolfssl X25519",
+    "Library wolfSSL 5.7.2 run2 wolfssl X25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc X25519",
+    "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc X25519",
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256"
+   ],
+   "4": [
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256"
+   ],
+   "5": [
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256"
+   ]
+  }
+ },
+ "sources": {
+  "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 11.0.33) run1 java-bc secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 11.0.33) run2 java-bc secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 21.0.13.1) run1 java-bc secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Bouncy Castle 1.8 (Java 21.0.13.1) run2 java-bc secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 11.0.33 run1 java-sunec P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 11.0.33 run1 java-sunec P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 11.0.33 run1 java-sunec X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 11.0.33 run1 java-sunec secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 11.0.33 run2 java-sunec P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 11.0.33 run2 java-sunec P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 11.0.33 run2 java-sunec X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 11.0.33 run2 java-sunec secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 21.0.13.1 run1 java-sunec Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 21.0.13.1 run1 java-sunec P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 21.0.13.1 run1 java-sunec P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 21.0.13.1 run1 java-sunec X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 21.0.13.1 run2 java-sunec Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 21.0.13.1 run2 java-sunec P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 21.0.13.1 run2 java-sunec P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Java SunEC 21.0.13.1 run2 java-sunec X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 2.28.3 run1 mbedtls P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 2.28.3 run1 mbedtls P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 2.28.3 run1 mbedtls X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 2.28.3 run1 mbedtls secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 2.28.3 run2 mbedtls P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 2.28.3 run2 mbedtls P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 2.28.3 run2 mbedtls X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 2.28.3 run2 mbedtls secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 3.6.6 run1 mbedtls P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 3.6.6 run1 mbedtls P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 3.6.6 run1 mbedtls X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 3.6.6 run1 mbedtls secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 3.6.6 run2 mbedtls P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 3.6.6 run2 mbedtls P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 3.6.6 run2 mbedtls X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library Mbed TLS 3.6.6 run2 mbedtls secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run1 rust-crypto secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto Ed25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library RustCrypto p256 0.13.2, k256 0.13.4, ed25519-dalek 2.1.1, x25519-dalek 2.0.1 run2 rust-crypto secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.5.4 run1 wolfssl P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.5.4 run1 wolfssl P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.5.4 run1 wolfssl X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.5.4 run1 wolfssl secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.5.4 run2 wolfssl P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.5.4 run2 wolfssl P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.5.4 run2 wolfssl X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.5.4 run2 wolfssl secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.7.2 run1 wolfssl P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.7.2 run1 wolfssl P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.7.2 run1 wolfssl X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.7.2 run1 wolfssl secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.7.2 run2 wolfssl P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.7.2 run2 wolfssl P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.7.2 run2 wolfssl X25519": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 0,
+   "scalar_v1": 100000
+  },
+  "Library wolfSSL 5.7.2 run2 wolfssl secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic short+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_uniform seed1 synthetic P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_uniform seed1 synthetic secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_uniform seed2 synthetic P-384": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  },
+  "Synthetic synthetic uniform+k_uniform seed2 synthetic secp256k1": {
+   "control_mod3": 100000,
+   "encoding_v1": 100000,
+   "nonce_v1": 300000,
+   "scalar_v1": 100000
+  }
+ },
+ "thresholds": {
+  "control_mod3": {
+   "cut": 0.05,
+   "smallest_records": 100000
+  },
+  "encoding_v1": {
+   "cut": 0.05,
+   "smallest_records": 100000
+  },
+  "nonce_v1": {
+   "cut": 0.06927212616435136,
+   "smallest_records": 300000
+  },
+  "scalar_v1": {
+   "cut": 0.11036807497185355,
+   "smallest_records": 100000
+  },
+  "weight_v1": {
+   "cut": 0.05,
+   "smallest_records": 100000
+  }
+ }
+}

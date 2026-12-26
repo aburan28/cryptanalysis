@@ -1,0 +1,19 @@
+{
+  "schema": "picard-fold-relations-environment/v1",
+  "study": "picard-fold-relations-20261210",
+  "captured_utc": "2026-12-10T07:48:16.162543+00:00",
+  "source_commit": "304220c97622dcfc361e21534e1b81bf1ca4f366",
+  "source_status": "?? benchmarks/records/20261210T0748Z-picard-fold-relations.json",
+  "binary": "/home/adamburan/cryptanalysis-picard-study/suite/target/release/ca-ic",
+  "binary_sha256": "8f4467a4a61b7a2e73980c55133dd48a827d853bcca2e12f823d9fc11a0297e3",
+  "seeds_sha256": "d6eff8a0a4770855e33dcf18917908675fc9abf3e5f24aa109643a4a55959c9c",
+  "prereg_sha256": "d4cbb1c79e34be4626f4cca7256f66c7fe5f75a28c8239ab50263f9a2c73cae1",
+  "amendment_sha256": null,
+  "cargo_lock_sha256": "31885c67a6b231c7ba2f1bf6a8d70130362042e43a1f426c9f3f29df8d6b64fb",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "platform": "Linux wrx90 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux",
+  "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+  "cpus_online": 64,
+  "thread_environment": {}
+}

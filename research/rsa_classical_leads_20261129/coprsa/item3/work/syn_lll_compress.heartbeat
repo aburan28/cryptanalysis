@@ -1,0 +1,13 @@
+[2026-11-29T06:47:12Z] start syn_lll_compress cap=7200s loadavg=2.86 3.00 2.48 3/157 4113
+[2026-11-29T06:52:12Z] running wall=300s loadavg=4.00 3.64 2.91 5/161 4267 child_cpu=298s VmHWM=64888kB
+[2026-11-29T06:57:12Z] running wall=600s loadavg=4.00 3.88 3.22 5/158 4408 child_cpu=596s VmHWM=64888kB
+[2026-11-29T07:02:12Z] running wall=900s loadavg=4.14 4.00 3.46 5/158 4522 child_cpu=893s VmHWM=64888kB
+[2026-11-29T07:07:12Z] running wall=1200s loadavg=4.00 4.00 3.62 5/158 4599 child_cpu=1190s VmHWM=64888kB
+[2026-11-29T07:12:12Z] running wall=1500s loadavg=4.00 4.00 3.73 5/158 4691 child_cpu=1488s VmHWM=64888kB
+[2026-11-29T07:17:13Z] running wall=1800s loadavg=3.97 3.93 3.77 5/162 4804 child_cpu=1786s VmHWM=64888kB
+[2026-11-29T07:22:13Z] running wall=2100s loadavg=4.00 3.98 3.85 5/160 4889 child_cpu=2083s VmHWM=74688kB
+[2026-11-29T07:27:13Z] running wall=2400s loadavg=2.79 3.46 3.69 4/155 5017 child_cpu=2381s VmHWM=74688kB
+[2026-11-29T07:32:13Z] running wall=2700s loadavg=3.00 3.16 3.49 4/153 5099 child_cpu=2679s VmHWM=74688kB
+[2026-11-29T07:37:13Z] running wall=3000s loadavg=3.28 3.10 3.36 5/159 5206 child_cpu=2977s VmHWM=74688kB
+[2026-11-29T07:42:13Z] running wall=3300s loadavg=4.00 3.69 3.56 5/161 5286 child_cpu=3274s VmHWM=74688kB
+[2026-11-29T07:45:57Z] end syn_lll_compress status=ok wall=3524.5s cpu=3495.3s rss=74688kB loadavg=4.00 3.86 3.66 4/157 5348

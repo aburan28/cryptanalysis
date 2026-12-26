@@ -1,0 +1,677 @@
+{
+  "schema": "lead-testing.run/v1",
+  "lead_id": "LIFT-02-lift-window",
+  "phase": 1,
+  "started": "2026-12-13T02:56:44Z",
+  "lead": {
+    "schema": "lead-testing.lead/v1",
+    "id": "LIFT-02-lift-window",
+    "title": "Does the lift window pay? The lift-bounded oracle at shift = 1, i.e. (2J+1)^6 = 729 prescribed lifts per candidate instead of one, paired against the recorded shift = 0 census on the same fields and seeds",
+    "hypothesis": "Mechanism. For m = 2 the exactness condition c1 P^1 + c2 P^2 = R^ in E^(Q) with |c1| = |c2| = 1 says that three lifted points are collinear over Q with a sign, i.e. one integer determinant vanishes. With lifted coordinates x + p*u, y + p*v that determinant is p*(D0 + L(u,v) + p*Q(u,v)), where D0 is fixed by the relation and bounded by about 6p, L is linear in the six shifts with coefficients of the size of the coordinates (about p), and Q is a small quadratic form. A window shift = J therefore gives (2J+1)^6 draws of a quantity spread over a range of order p, instead of the single draw shift = 0 makes, so the rate of RANDOM hits per candidate should rise like (2J+1)^6 / (c*p) while the work per candidate rises like (2J+1)^6: yield in proportion to work, no better. The hits already measured at shift = 0 (2 of 112,320 bounded relations at 16 bits, 0 of 280,991 at 18 bits, LIFT-01, RES-point-lifting-relation-oracle-20261212) are not random draws: they are the small-coordinate mod-p line aliases earlier lifting studies in this lab found, and the counter lift_exact_certified_naive (cryptanalysis #2735) separates the two components in this run. Prediction, preregistered before the run: (P1) certified(J = 1) < 729 * certified(J = 0) at every cell and m, so the window buys strictly less yield than work; (P2) the counted cost per certified lift rises by at least 10x from J = 0 to J = 1 at 16 bits, m = 2; (P3) the naive component is unchanged, lift_exact_certified_naive(J = 1) = certified(J = 0) at every cell and m, and the new certified lifts (shift non-zero) number of order 10 or fewer per census at 16 bits, consistent with a random-hit density of about (2J+1)^6 / (c*p) with c of order 10; (P4) the bounded mod-p relation census is identical to LIFT-01's at every cell and m, since the two runs enumerate the same relations on the same seeds. Kill / promote: if certified(J = 1) >= 729 * certified(J = 0) on both phase-1 instances, or the counted cost per certified lift falls from J = 0 to J = 1, the window pays and the lead is carried to phase 2. Otherwise the window is a measured negative and is closed. As in LIFT-01 the lead cannot PASS against the baseline by construction, since every lift relation is a bounded finite-field relation; the measurement is the realization rate, its split into naive and window components, and the cost ratio.",
+    "prior_art": [
+      "KB review: fallback (research-kb MCP not connected this session, scripts/research-kb finds no executable); files on disk below plus the KB receipts recorded in crypto#7826 section 8 (source ids 93777f87, 05e93dff, aef2e2f7, ab97c694, 3965ed12, d41bdedf)",
+      "Silverman, The xedni calculus and the elliptic curve discrete logarithm problem (1998/2000); Jacobson-Koblitz-Silverman-Stein-Teske, Analysis of the xedni calculus attack, DCC 20 (2000) 41-64: lifted points are independent with probability about 1 - O(1/p) under a height comparison and Lang's conjecture",
+      "crypto:research/jksst_xedni_audit_20261101/README.md (kernel-checked scoped audit: conditional theorem repaired, eight open proof obligations)",
+      "crypto:research/xedni_bounded_target_link_20261211/REPORT.md (PR #7826: bounded independent target-link relation, planted silent-cell family 41/41 dependent, lemma-domain control 0/18, frozen-corpus run blocked on vault access)",
+      "cryptanalysis:research/xedni_rank_controlled_relations_20261210/README.md (rank 0..3 LMFDB controls: more small points do not give more certified free-group relations)",
+      "cryptanalysis:suite/src/cryptanalysis/xedni_lift.rs (lift optimizer: LLL/Babai coefficient lattice, exact discriminant minimization), cheon_lift.rs (prescribed signed-square lifts), canonical_lift.rs (Smart's anomalous p-adic lift, non-anomalous extension documented only)",
+      "crypto:docs/ecdlp-hardness-corpus/ATTACK_GRAPH.md rows 69 (CONJ-XT-LANG-HEIGHT), 78-80 (GAP-XEDNI-*), 111 (HEUR-XT-MILLER-HEIGHT), 115, 262 (HEUR-RP-LIFT-SUBGROUP-HALF), 266 (HEUR-XT-EASY-LIFT-DEPENDENCE), 270 (HEUR-XT-SS-ANALYSIS), 340 (RED-XT-CHENG-HUANG-PARTIAL-LIFT)",
+      "cryptanalysis PRs #1622-#1844 (xedni/CRT rational-lift proof and negative-control stack; workspace:docs/leads/2026-11-16/README.md P2, 2026-11-19/README.md P2): 9,688 selected lift-pair rows Z-independent, 268-20,077x rho cost deficit at small p",
+      "workspace:docs/notes/point-lifting-relation-finding-20261212/README.md (LIFT-01 / LIFT-01c phase 1, the shift = 0 census this run is paired against)",
+      "cryptanalysis:research/lift_bounded_oracle_20261212/validation/eval_point_exhaustive.json (the 10-bit control curve: 18,416 exact lifts of 917,992 bounded relations at shift = 0, realization 2.0e-2 at p = 1019)",
+      "cryptanalysis PR #2735 (the lift_exact_certified_naive counter this spec's P3 reads)"
+    ],
+    "kind": "bench",
+    "regimes": [
+      "prime"
+    ],
+    "regimes_excluded_because": "char2, koblitz: the oracle lifts to a Weierstrass curve over Q through integral lifts of F_p coordinates; a lift of GF(2^n) coordinates needs a degree-n number field (JKSST section 9), which the plug-in does not implement (recorded in its module documentation).",
+    "bench": {
+      "prime": {
+        "factor_base": "prime-abscissa",
+        "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m={m}"
+      }
+    },
+    "control_arms_note": "The matched control for this run is the recorded LIFT-01 phase-1 census at shift = 0 (docs/notes/point-lifting-relation-finding-20261212/runs/LIFT-01-bounded-point-lifting/20261213T003254Z-phase1), run on the same registry fields, seeds and trial budget with the same oracle and factor base: the bounded mod-p relation set is identical, so the only quantity that varies is how many of those relations lift exactly and at what cost. The mode=modp arm (LIFT-01c) remains the ceiling of both."
+  },
+  "lead_sha256": "8d6b3a926ec350b49a4097ebe64c254cd9d381847aa93f34f1e62f50d8b775af",
+  "registry_sha256": "e840213ad5cfcc8c9d676204ee68ff3b9050f34bc91f73940a8327131d38bee2",
+  "cryptanalysis": {
+    "path": "/home/user/cryptanalysis",
+    "commit": "dbfde14ad27af2fdd9ebfd38a25a05b3c04646ce",
+    "dirty": false,
+    "diff_sha256": null
+  },
+  "binaries": {
+    "ic": {
+      "path": "/home/user/cryptanalysis/suite/target/release/ca-ic",
+      "sha256": "9e982351c583f3a0e569c0582c2de3039b8694c275512592309546135493f9c8"
+    }
+  },
+  "host": {
+    "node": "vm",
+    "machine": "x86_64",
+    "cpus": 4,
+    "mem_available_gib": 15.044780731201172,
+    "python": "3.13.18"
+  },
+  "memory_ceiling_gib": 12.0,
+  "cells": [
+    {
+      "id": "bench-prime-16",
+      "kind": "bench",
+      "regime": "prime",
+      "degree": 16,
+      "arms": [
+        {
+          "arm": "baseline",
+          "m": null,
+          "config": {
+            "factor_base": "prime-abscissa:size=40",
+            "oracle": "mitm"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "prime-abscissa:size=40",
+            "--oracle",
+            "mitm",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "8",
+            "--json",
+            "--out",
+            "{cell_dir}/baseline.json"
+          ]
+        },
+        {
+          "arm": "lead-m2",
+          "m": 2,
+          "config": {
+            "factor_base": "prime-abscissa:size=40",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=2"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "prime-abscissa:size=40",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=2",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m2.json"
+          ]
+        },
+        {
+          "arm": "lead-m3",
+          "m": 3,
+          "config": {
+            "factor_base": "prime-abscissa:size=40",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=3"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "prime-abscissa:size=40",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=3",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m3.json"
+          ]
+        },
+        {
+          "arm": "lead-m4",
+          "m": 4,
+          "config": {
+            "factor_base": "prime-abscissa:size=40",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=4"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "prime-abscissa:size=40",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=4",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m4.json"
+          ]
+        },
+        {
+          "arm": "lead-m5",
+          "m": 5,
+          "config": {
+            "factor_base": "prime-abscissa:size=40",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=5"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "prime-abscissa:size=40",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=5",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m5.json"
+          ]
+        },
+        {
+          "arm": "lead-m6",
+          "m": 6,
+          "config": {
+            "factor_base": "prime-abscissa:size=40",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=6"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "prime-abscissa:size=40",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=6",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m6.json"
+          ]
+        },
+        {
+          "arm": "lead-m7",
+          "m": 7,
+          "config": {
+            "factor_base": "prime-abscissa:size=40",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=7"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "prime-abscissa:size=40",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=7",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m7.json"
+          ]
+        },
+        {
+          "arm": "lead-m8",
+          "m": 8,
+          "config": {
+            "factor_base": "prime-abscissa:size=40",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=8"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "prime-abscissa:size=40",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=8",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m8.json"
+          ]
+        },
+        {
+          "arm": "lead-m9",
+          "m": 9,
+          "config": {
+            "factor_base": "prime-abscissa:size=40",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=9"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "prime-abscissa:size=40",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=9",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m9.json"
+          ]
+        }
+      ],
+      "m_unsupported": [],
+      "wall_seconds": 1800
+    },
+    {
+      "id": "bench-prime-18",
+      "kind": "bench",
+      "regime": "prime",
+      "degree": 18,
+      "arms": [
+        {
+          "arm": "baseline",
+          "m": null,
+          "config": {
+            "factor_base": "prime-abscissa:size=63",
+            "oracle": "mitm"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "prime-abscissa:size=63",
+            "--oracle",
+            "mitm",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "8",
+            "--json",
+            "--out",
+            "{cell_dir}/baseline.json"
+          ]
+        },
+        {
+          "arm": "lead-m2",
+          "m": 2,
+          "config": {
+            "factor_base": "prime-abscissa:size=63",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=2"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "prime-abscissa:size=63",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=2",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m2.json"
+          ]
+        },
+        {
+          "arm": "lead-m3",
+          "m": 3,
+          "config": {
+            "factor_base": "prime-abscissa:size=63",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=3"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "prime-abscissa:size=63",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=3",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m3.json"
+          ]
+        },
+        {
+          "arm": "lead-m4",
+          "m": 4,
+          "config": {
+            "factor_base": "prime-abscissa:size=63",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=4"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "prime-abscissa:size=63",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=4",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m4.json"
+          ]
+        },
+        {
+          "arm": "lead-m5",
+          "m": 5,
+          "config": {
+            "factor_base": "prime-abscissa:size=63",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=5"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "prime-abscissa:size=63",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=5",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m5.json"
+          ]
+        },
+        {
+          "arm": "lead-m6",
+          "m": 6,
+          "config": {
+            "factor_base": "prime-abscissa:size=63",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=6"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "prime-abscissa:size=63",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=6",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m6.json"
+          ]
+        },
+        {
+          "arm": "lead-m7",
+          "m": 7,
+          "config": {
+            "factor_base": "prime-abscissa:size=63",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=7"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "prime-abscissa:size=63",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=7",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m7.json"
+          ]
+        },
+        {
+          "arm": "lead-m8",
+          "m": 8,
+          "config": {
+            "factor_base": "prime-abscissa:size=63",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=8"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "prime-abscissa:size=63",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=8",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m8.json"
+          ]
+        },
+        {
+          "arm": "lead-m9",
+          "m": 9,
+          "config": {
+            "factor_base": "prime-abscissa:size=63",
+            "oracle": "lift-bounded:mode=lift,sieve=p,shift=1,m=9"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "prime-abscissa:size=63",
+            "--oracle",
+            "lift-bounded:mode=lift,sieve=p,shift=1,m=9",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m9.json"
+          ]
+        }
+      ],
+      "m_unsupported": [],
+      "wall_seconds": 1800
+    }
+  ],
+  "jobs": 2,
+  "cell_memory_ceiling_gib": 6.0
+}

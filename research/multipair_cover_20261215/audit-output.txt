@@ -1,0 +1,6 @@
+tiny cumulative child peak KiB 10624
+audit cumulative child peak KiB 31160
+{"panel":"tiny","cases":28,"tests":840,"packChecks":279,"incidences":4391,"matches":48,"falseCertificates":176,"passed":true}
+fresh cumulative child peak KiB 31160
+audit cumulative child peak KiB 39656
+{"panel":"fresh","cases":3,"tests":4180,"packChecks":120,"incidences":61860,"matches":0,"falseCertificates":0,"passed":true}

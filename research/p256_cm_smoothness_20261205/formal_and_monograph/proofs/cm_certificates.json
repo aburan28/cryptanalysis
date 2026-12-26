@@ -1,0 +1,365 @@
+{
+  "metadata": {
+    "project": "Complex Multiplication Notions of Smoothness for ECDLP on NIST P-256",
+    "rules_enforced": "Strictly j != 0, 1728 (D0 != -3, -4) & Pure Index Calculus Only (Zero BSGS / Zero Rho)",
+    "generated_utc": "2026-12-08T06:04:07Z",
+    "z3_version": "5.3.3",
+    "pari_gp_version": "2.17.3",
+    "lean_target_toolchain": "leanprover/lean4:v4.35.0-rc4"
+  },
+  "summary": {
+    "core_theorems_verified": 10,
+    "z3_total_checks": 19,
+    "z3_unsat_theorems": 15,
+    "z3_sat_tightness_witnesses": 4,
+    "z3_elapsed_ms": 78.586,
+    "pari_gp_total_checks": 30,
+    "pari_gp_elapsed_ms": 65.38,
+    "total_live_assertions": 49,
+    "all_verified": true
+  },
+  "z3_certificates": [
+    {
+      "theorem": "Thm1",
+      "check_name": "universal_cubic_doubling_square_identity",
+      "logic": "QF_NRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 9.308,
+      "description": "q_alpha(x)^2 == (x^4 - 2*a*x^2 - 8*b*x + a^2) - 4*(x^3 + a*x + b)*alpha in R[al]/(al^3+a*al+b)"
+    },
+    {
+      "theorem": "Thm2",
+      "check_name": "cubic_kummer_trace_and_4division_norm",
+      "logic": "QF_NRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 0.783,
+      "description": "Tr(q_alpha(x)) == 3x^2 + a and Norm(q_alpha(x)) == x^6 + 5ax^4 + 20bx^3 - 5a^2x^2 - 4abx - a^3 - 8b^2"
+    },
+    {
+      "theorem": "Thm3",
+      "check_name": "prime_order_cubic_2descent_square_triviality",
+      "logic": "QF_NRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 1.937,
+      "description": "For P = [2]Q on E(F_p), (2 y_Q)^2 * (x_P - alpha) == q_alpha(x_Q)^2 in F_{p^3} (2-descent trivial)"
+    },
+    {
+      "theorem": "Thm4",
+      "check_name": "ok_endomorphism_commutativity_zero_dlog_rank",
+      "logic": "QF_NRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 0.58,
+      "description": "Every O_K = Z[pi] endomorphism u + v*pi acts on E(F_p) = ker(pi-1) as known scalar u+v, giving 0 rank on k"
+    },
+    {
+      "theorem": "Thm4",
+      "check_name": "elkies_minus1_eigenvalue_iff_twist_divisor",
+      "logic": "QF_NRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 0.016,
+      "description": "Frobenius polynomial at X = -1 equals p + 1 + t = #E^t(F_p) identically"
+    },
+    {
+      "theorem": "Thm5",
+      "check_name": "padic_witt_tangent_first_order_invariance",
+      "logic": "QF_NRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 0.032,
+      "description": "First-order p-adic Witt shift (-2*y0*dt*p, -(3*x0^2+a)*dt*p) preserves curve equation mod p^2 identically"
+    },
+    {
+      "theorem": "Thm6",
+      "check_name": "multicurve_cl_uncoupled_split_fb_dilution",
+      "logic": "QF_NRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 0.647,
+      "description": "Splitting factor base |B|=p^beta across W=p^omega uncoupled Cl(O_K) curves strictly worsens exponent by (m-1)*omega > 0"
+    },
+    {
+      "theorem": "Thm6",
+      "check_name": "multicurve_cl_full_fb_exact_w_over_w_cancellation",
+      "logic": "QF_LRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 6.846,
+      "description": "At m=2, W-curve Cl(O_K) factor base cancels W/W in samples and strictly >= p^{2/3} (attained at omega=0, beta=1/3)"
+    },
+    {
+      "theorem": "Thm6",
+      "check_name": "multicurve_cl_m2_tightness_2_3_at_omega_0",
+      "logic": "QF_LRA",
+      "expected": "sat",
+      "actual": "sat",
+      "verified": true,
+      "witness": {
+        "beta": "1/3",
+        "omega": "0",
+        "W_cost": "2/3"
+      },
+      "elapsed_ms": 1.528,
+      "description": "Unique optimum for m=2 pure Semaev IC is single-curve omega=0, beta=1/3 (cost exponent 2/3)"
+    },
+    {
+      "theorem": "Thm7",
+      "check_name": "isomorphic_weierstrass_lift_discriminant_floor_6_5",
+      "logic": "QF_LRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 0.166,
+      "description": "Any generic isomorphic Weierstrass lift (a + b >= 1) has cubic discriminant exponent max(3a, 2b) >= 6/5"
+    },
+    {
+      "theorem": "Thm7",
+      "check_name": "isomorphic_weierstrass_lift_tightness_2_5_and_3_5",
+      "logic": "QF_LRA",
+      "expected": "sat",
+      "actual": "sat",
+      "verified": true,
+      "witness": {
+        "a_exp": "2/5",
+        "b_exp": "3/5",
+        "disc_exp": "6/5"
+      },
+      "elapsed_ms": 0.17,
+      "description": "Tightness witness a=2/5, b=3/5 attaining exact cubic discriminant exponent 6/5"
+    },
+    {
+      "theorem": "Thm7",
+      "check_name": "rank4_od_reconstruction_norm_floor_1",
+      "logic": "QF_LRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 0.118,
+      "description": "Rank-4 O_D reconstruction (det = p^2) has quadratic norm exponent >= 1 (no smaller than Q-reconstruction)"
+    },
+    {
+      "theorem": "Thm8",
+      "check_name": "heegner_hecke_pure_ic_setup_vs_descent_floor_1_2",
+      "logic": "QF_LRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 0.141,
+      "description": "Even at 100% free Hecke bootstrap rank, max(|D|~p^{2*beta}, m=2 Semaev descent p^{1-2*beta}) >= p^{1/2}"
+    },
+    {
+      "theorem": "Thm8",
+      "check_name": "heegner_hecke_pure_ic_tightness_beta_1_4",
+      "logic": "QF_LRA",
+      "expected": "sat",
+      "actual": "sat",
+      "verified": true,
+      "witness": {
+        "beta": "1/4",
+        "setup_exp": "1/2",
+        "desc_exp": "1/2",
+        "tot_heeg": "1/2"
+      },
+      "elapsed_ms": 0.179,
+      "description": "Tightness witness beta=1/4 balancing class-poly/LA p^{2*beta} and Semaev descent p^{1-2*beta} at p^{1/2}"
+    },
+    {
+      "theorem": "Thm9",
+      "check_name": "universal_elliptic_unit_doubling_defect",
+      "logic": "QF_NRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 0.696,
+      "description": "S_3^W(x, x, t) == (x^2 - a - 2*x*t - 2*t^2)^2 - 4*(2*x + t)*(t^3 + a*t + b) universally"
+    },
+    {
+      "theorem": "Thm9",
+      "check_name": "semaev_biquadratic_coboundary_identity",
+      "logic": "QF_NRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 1.165,
+      "description": "(u - v)^2 * (x(P+Q) - t) * (x(P-Q) - t) == S_3^W(u, v, t) under Weierstrass biquadratic laws"
+    },
+    {
+      "theorem": "Thm10",
+      "check_name": "kodaira_spencer_witt_second_difference_zero",
+      "logic": "QF_LRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 0.075,
+      "description": "Affine-linear Kodaira-Spencer Witt coordinate w(b1) = c0 + c1*b1 satisfies w(b1+2) - 2*w(b1+1) + w(b1) == 0"
+    },
+    {
+      "theorem": "Thm10",
+      "check_name": "joint_witt_box_m2_floor_two_thirds",
+      "logic": "QF_LRA",
+      "expected": "unsat",
+      "actual": "unsat",
+      "verified": true,
+      "elapsed_ms": 0.16,
+      "description": "Joint (x0, x1) Witt box on order-n Teichmuller image (beta = beta0 + beta1 - 1) enforces m=2 cost >= 2/3"
+    },
+    {
+      "theorem": "Thm10",
+      "check_name": "joint_witt_box_m2_tightness_2_3",
+      "logic": "QF_LRA",
+      "expected": "sat",
+      "actual": "sat",
+      "verified": true,
+      "witness": {
+        "beta0": "2/3",
+        "beta1": "2/3",
+        "beta": "1/3",
+        "W_witt": "2/3"
+      },
+      "elapsed_ms": 0.161,
+      "description": "Tightness witness beta0=2/3, beta1=2/3 => beta=1/3 attaining m=2 Witt box cost 2/3"
+    }
+  ],
+  "pari_gp_certificates": {
+    "gp_version": "2.17.3",
+    "script": "proofs/verify_cm_pari.gp",
+    "exit_code": 0,
+    "total_checks": 30,
+    "all_passed": true,
+    "elapsed_ms": 65.38,
+    "checks": [
+      {
+        "check_name": "Guard.p256_and_n256_certified_prime",
+        "detail": "p256 & n256 prime"
+      },
+      {
+        "check_name": "Guard.p256_disc_and_j_non_special",
+        "detail": "Delta != 0, j != 0, 1728"
+      },
+      {
+        "check_name": "Guard.p256_not_supersingular_or_anomalous",
+        "detail": "t != 0, n != p"
+      },
+      {
+        "check_name": "Guard.p256_basepoint_order_n256",
+        "detail": "[n256]G == O"
+      },
+      {
+        "check_name": "Thm1.cubic_doubling_square_identity_all_a_b",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm2a.trace_q_alpha_equals_3x2_plus_a",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm2b.det_q_alpha_equals_psi4_over_4y",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm2c.eight_fE_norm_q_equals_pari_divpol4",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm3a.p256_half_point_doubles_to_P",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm3b.p256_explicit_Fp3_2descent_square_root",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm4a.p256_cm_disc_exact_5prime_product",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm4b.p256_cm_disc_all_prime_and_D0_not_3_4",
+        "detail": "f=1, D0 != -3,-4"
+      },
+      {
+        "check_name": "Thm4c.p256_twist_order_exact_5prime_product",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm4d.p256_twist_order_all_5_factors_prime",
+        "detail": "5/5 twist factors certified prime"
+      },
+      {
+        "check_name": "Thm4e.p256_twist_minus1_nonsquare",
+        "detail": "d = -1 gives Y^2 = X^3 - 3X - b256"
+      },
+      {
+        "check_name": "Thm4f.p256_twist_13_and_179_torsion_rational_x",
+        "detail": "Exact rational x-abscissae for l=13, 179"
+      },
+      {
+        "check_name": "Thm5a.symbolic_witt_tangent_preserves_curve_mod_p2",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm5b.p256_512bit_teichmuller_homomorphism_x",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm5c.p256_512bit_teichmuller_homomorphism_y",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm5d.p256_kodaira_spencer_witt_affine_linear_in_b1",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm7a.p256_five_nonspecial_heegner_ufds_split",
+        "detail": "D in {-11,-19,-43,-67,-163} all split in F_p256"
+      },
+      {
+        "check_name": "Thm7b.p256_j_disjoint_from_rational_cm_j_invariants",
+        "detail": "j(E256) != j_D mod p256 for all class-number-1 CM orders"
+      },
+      {
+        "check_name": "Thm7c.semicubical_weierstrass_lift_optimum_6_5",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm8.heegner_hecke_descent_balance_at_quarter",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm9a.universal_elliptic_unit_doubling_defect",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm9b.p256_mov_embedding_index_exactly_3",
+        "detail": "residual == 0"
+      },
+      {
+        "check_name": "Thm9c.p256_homomorphism_coprimality_p_pm1_pp1_fp3_fp6",
+        "detail": "All 5 additive/multiplicative/torus gcds == 1"
+      },
+      {
+        "check_name": "Thm9d.p256_mod15_ramified_double_eigenvalue_minus1",
+        "detail": "p256 == 1, t256 == -2 (mod 15) => (X+1)^2 mod 15"
+      },
+      {
+        "check_name": "Thm9e.p256_l3_elkies_coboundary_nonmultiplicative",
+        "detail": "k_3(3G)/(k_3(G)*k_3(2G)) != 1 & f_E(x_T3) != 0"
+      },
+      {
+        "check_name": "Thm10.joint_witt_box_optimum_2_3",
+        "detail": "residual == 0"
+      }
+    ]
+  }
+}

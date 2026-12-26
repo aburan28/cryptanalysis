@@ -1,0 +1,89 @@
+{
+  "f": [
+    "219249371928996693850548222042792799441",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "group_ops": 31,
+  "k": "1457396",
+  "k_d1": null,
+  "k_mod_n": "1457396",
+  "n": "2463583",
+  "n_bits": 22,
+  "note": null,
+  "operation": "hec-verify",
+  "order": "14648606247772940183231405987007565643342087283140513004249096439107429617535482349375808667820490029026161338115902",
+  "order_source": "supersingular closed form #Jac = p^g + 1, checked by h·R = 0",
+  "pcc": "unverified",
+  "schema": "ic.hec.verify/v1",
+  "schema_version": 1,
+  "seconds": 0.003213151,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^7 + 219249371928996693850548222042792799441 over F_244680167125280181713323661325259615301 [#Jac = p^g + 1 (y^2 = x^(2g+1) + a, 2g+1 prime, p a primitive root mod 2g+1), n-first construction; supersingular, so the embedding degree is at most 2g (a known-order test instance, not a hard one)]",
+    "deg_f": 7,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_244680167125280181713323661325259615301",
+    "genus": 3,
+    "h": null,
+    "line_degree": 3,
+    "line_residual_degree": 3,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": "244680167125280181713323661325259615301",
+    "plane_quartic": false,
+    "q": "244680167125280181713323661325259615301",
+    "source": "supersingular"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "63d14b69a184d3e251a67d573f2916d2f66290a37e4f62e4a95dca360397d93d",
+    "git_commit": "125232001e732c33df0c90b27fca5a1b48b3b81c",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "targets": {
+    "d1": {
+      "mumford": {
+        "u": [
+          "57058827350936199918265934894470992714",
+          "223176841648978700076788507103660117256",
+          "159735638726932739963561271769361279068",
+          1
+        ],
+        "v": [
+          "178288087643237746555456230509691404547",
+          "55066263008950748459963307115759586520",
+          "108059391393358125364233214443224403398"
+        ]
+      }
+    },
+    "d2": {
+      "mumford": {
+        "u": [
+          "234416224117829043192619490705801870041",
+          "26462006436793034286563872208675887508",
+          "199041109592930583063488802959166216311",
+          1
+        ],
+        "v": [
+          "61211792131613320337152899433771169410",
+          "208898041697133993555570087058347551511",
+          "87934555707054555927331052182464362584"
+        ]
+      }
+    }
+  },
+  "verified": true
+}

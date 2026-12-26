@@ -1,0 +1,15 @@
+y^3 = F(x), deg F = 22, over F_5: genus 21, B = 5, 801 places [0, 5, 9, 40, 123, 624], 45 vertical relations, l = 7, residual degree 14
+   50 relations:       601 trials,      52 smooth,       2 duplicates, 0.0 s
+  100 relations:      1353 trials,     111 smooth,      11 duplicates, 0.0 s
+  150 relations:      2243 trials,     170 smooth,      20 duplicates, 0.1 s
+  200 relations:      3026 trials,     230 smooth,      30 duplicates, 0.1 s
+  250 relations:      4202 trials,     298 smooth,      48 duplicates, 0.1 s
+  300 relations:      5438 trials,     386 smooth,      86 duplicates, 0.1 s
+  350 relations:      6616 trials,     471 smooth,     121 duplicates, 0.2 s
+  400 relations:      7807 trials,     571 smooth,     171 duplicates, 0.2 s
+  450 relations:      9119 trials,     671 smooth,     221 duplicates, 0.2 s
+  500 relations:     10684 trials,     796 smooth,     296 duplicates, 0.3 s
+  550 relations:     12617 trials,     941 smooth,     391 duplicates, 0.3 s
+  600 relations:     14384 trials,    1088 smooth,     488 duplicates, 0.4 s
+  650 relations:     17619 trials,    1313 smooth,     663 duplicates, 0.5 s
+  700 relations:     20233 trials,    1495 smooth,     795 duplicates, 0.5 s

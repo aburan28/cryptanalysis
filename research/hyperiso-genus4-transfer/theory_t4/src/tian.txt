@@ -1,0 +1,1225 @@
+                                           TRANSLATING THE DISCRETE LOGARITHM PROBLEM ON
+                                            JACOBIANS OF GENUS 3 HYPERELLIPTIC CURVES WITH
+                                                            (ℓ, ℓ, ℓ)-ISOGENIES
+
+
+
+
+arXiv:2007.03172v1 [math.AG] 7 Jul 2020
+                                                                                   SONG TIAN
+
+
+                                                   Abstract. We give an algorithm to compute (ℓ, ℓ, ℓ)-isogenies from the Jaco-
+                                                   bians of genus three hyperelliptic curves to the Jacobians of non-hyperelliptic
+                                                   curves. An important application is to reduce the discrete logarithm problem
+                                                   in the Jacobian of a hyperelliptic curve to the corresponding problem in the
+                                                   Jacobian of a non-hyperelliptic curve.
+
+
+
+
+                                                                               1. Introduction
+                                              Let C be a nonsingular curve of genus g over a finite field Fq and let V be an
+                                          Fq -rational maximal isotropic subgroup of the ℓ-torsion of its Jacobian JC for an
+                                          odd prime ℓ 6= char(Fq ). Then the quotient of JC by V , denoted by JC /V , is a
+                                          principally polarized abelian variety over Fq . It is generically isomorphic (over Fq2 )
+                                          to the Jacobian of another curve D when g is 2 or 3 [3, 22]. In this work we consider
+                                          the case where g equals 3, C is hyperelliptic, while D is non-hyperelliptic. Our aim
+                                          is to translate the discrete logarithm problem (DLP) from JC to JD via the quotient
+                                          map ψ : JC → JD which is called an (ℓ, ℓ, ℓ)-isogeny. This is motivated by the fact
+                                          that, as Smith [27] first realized, explicit isogenies from JC to JD can make the
+                                          discrete logarithm weak, since the DLP in JC can be solved in an expected time
+                                          Õ(q 4/3 ) by using a double large prime variant of index calculus method [13], while
+                                          the DLP in JD can be solved in time Õ(q) [8].
+                                              Isogeny computation for the genus one case has been solved by Vélu [29]. He finds
+                                          bases of vector spaces of rational functions which are invariant under translations
+                                          by elements of given finite subgroups. So one can explicitly write down equations
+                                          for the resulting elliptic curve and isogeny. The genus two case has been studied
+                                          by Dolgachev and Lehavi [9], and Smith [28], who give an explicit geometrical
+                                          interpretation and an efficient algorithm for ℓ = 3. For g ≥ 2, Lubicz and Robert
+                                          [16] provide a general method for computing (ℓ, . . . , ℓ)-isogenies between principally
+                                          polarized abelian varieties of dimension g described in terms of algebraic theta
+                                          coordinates. Their method has complexity Õ(ℓrg/2 ), where r = 2 if ℓ is a sum of
+                                          two squares and r = 4 otherwise. Using this method, together with formulae for
+                                          the conversion between Mumford representation and theta coordinates, Cosset and
+                                          Robert [5] treat the case g = 2.
+                                              Another interesting treatment is introduced by Couveignes and Ezome [7]. They
+                                          first describe how to construct and evaluate functions on the quotient JC /V in
+                                          general. Then they focus on the case g = 2, and compute equations for the Kummer
+                                          variety of JC /V by evaluating functions at enough points. Using the geometry of
+
+                                             Song Tian is supported by the China Scholarship Council and by the National Natural Science
+                                          Foundation of China under Grant No. 61802401.
+                                                                                         1
+2                                     SONG TIAN
+
+
+Kummer surfaces, they find an equation for D. Finally, they compute an explicit
+map from C to JD by solving some system of differential equations. The total
+complexity of their algorithm is Õ(ℓ2 ).
+   Some improvements to Couveignes and Ezome’s method has been made by Milio
+[17]. He notices that in order to compute an equation for D, it is not necessary to
+compute the equation of the quartic defining the Kummer surface. One just needs
+the images of two-torsion points, so the number of evaluations can be reduced.
+However, he does not compute the images of two-torsion points directly because
+the algorithm to evaluate functions does not behave well. This difficulty is handled
+with the (16, 6)-configuration of the Kummer surface. Continuing the same ideas, it
+is possible to compute an equation for D of genus g ≥ 3 when D is hyperelliptic. In
+particular, Milio computes the equation for the genus 3 case by using the (64, 29)-
+configuration of the Kummer threefold. For the genus 3 case where D is non-
+hyperelliptic, he applies the classical results of Weber [30] and Riemman [31], but
+no explicit map from C to JD is given.
+   For g = 3 and ℓ = 2, Smith [27] finds a rapidly computable isogeny from the
+Jacobian of hyperelliptic curve C to the Jacobian of non-hyperelliptic curve D.
+His construction is based on the so-called "trigonal construction" of Recillas [23],
+Donagi and Livné [10], and it was later shown by Frey and Kani [12] that Smith’s
+result is a consequence of the study of moduli spaces for covers of the projective
+line with given ramification type and monodromy group.
+   In this paper, we will continue in the direction of [7, 17]: that is, we will address
+the problem of computing (ℓ, ℓ, ℓ)-isogenies between Jacobian varieties of dimension
+3. For our approach, an algebraic version of ratios of the N th order theta functions
+is of importance. This material is explained by Shepherd-Barron in [26], and is
+introduced in Section 2.
+   In Section 3, we recall how to describe Kummer varieties with Schrödinger co-
+orditates. The usefulness of the Schrödinger coordinates is that it allows us to
+compute the action of the subgroup of two-torsion points just by permuting the
+coordinates up to sign. In particular, one can easily obtain the coordinates of the
+images in the Kummer variety of all two-torsion points from those of the identity
+element.
+   In Section 4, we use formulae from the theory of classical theta functions to
+compute an equation for curve D (as Milio does in [17]). Then we compute the
+linear change of coordinates to identify the Kummer varies of JC /V and JD . It
+remains to be able to lift a point in the Kummer variety of JD to the Jacobian
+JD . For this we compute eight "good" functions on the Kummer variety of JD
+which allow us to construct a system of polynomial equations of low degree. This
+system is easy to solve in practice, and a solution provides the required lifting.
+Though a point is lifted to two opposite points, we emphasize that for application
+to cryptography this is sufficient. In fact, we can go further and compute an explicit
+expression for the (ℓ, ℓ, ℓ)-isogeny by applying the same idea of [7].
+   In Section 5, we explain briefly how to evaluate the functions we considered. In
+Section 6, we give an explicit example of computation.
+                     ISOGENIES AND DISCRETE LOGARITHM PROBLEM                                        3
+
+
+                                     2. Theta functions
+   In this section we recall the expressions for algebraic theta functions in terms
+of determinants of rational functions on the curve, upon which we will base future
+calculations.
+
+2.1. Weil functions. First we fix some notation. Let C be a projective, nonsin-
+gular curve of genus g over an algebraically closed field k. If D is a divisor on C,
+then we denote by [D] the linear equivalence class of D. For every integer n we
+denote by Picn (C) the degree n part of the divisor class group Pic(C) of C. The
+theta divisor on Picg−1 (C) is denoted by W . It is the set of all classes of effective
+divisors of degree g − 1. The canonical class on C is denoted by KC . If Z is a divisor
+on Pic(C) and u is a point on Pic(C), then we denote by Zu the translation of Z by
+u.
+    Let D be a divisor of degree 2g − 1 on C and let (fiD )1≤i≤g be a basis of
+                        0
+the vector spacePg H ∗(C, OC (D)). Then we have a nonzero section            det(fiD (zj )) in
+   0 g                                                                     g
+H (C , OC ( i=1 pri D)), where the pri are the projections of C onto the g fac-
+              g
+
+tors. We will use these determinants to form rational functions on the symmetric
+product C (g) , which can be thought of as functions on the Jacobian JC = Pic0 (C).
+    Let jg : C g → Picg (C) be the map which takes (z1 , . . . , zg ) to the class of divisor
+(z1 ) + · · · + (zg ). Let ∆ij be the (i, j) diagonal in C g . Then the rational function
+det(fiD (zj )) on C g has divisor
+                                                    X                X
+(2.1)        div(det(fiD (zj ))) = jg∗ (W[D]−KC ) +        ∆ij −          pri∗ (D).
+                                                        1≤i<j≤g           1≤i≤g
+
+This equation is used in [7, 17] and is proved by Shepherd-Barron in [26, Proposition
+4.1]. Roughly speaking, one can first check that set-theoretically, the zero locus of
+det(fiD (zj )) equals jg−1 (W[D]−KC ) ∪ ∪1≤i<j≤g ∆ij , so
+                                X                                   X
+          div(det(fiD (zj ))) +      pri∗ (D) = ajg∗ (W[D]−KC ) + b      ∆ij
+                                   1≤i≤g                                     1≤i<j≤g
+
+for some a, b > 0. Then one can consider the intersections of this effective divisor
+with curves {(z, . . . , z) ∈ C g : z ∈ C} and {(z1 , . . . , zg−1 , z) : z ∈ C} (the z1 , . . . , zg−1
+are fixed and distinct) respectively to determine that the coefficients a, b are both
+equal to 1.
+   Let N ≥ 2 be an integer that is prime to the characteristic of k and JC [N ] the
+N -torsion subgroup of the Jacobian JC . Fix a closed point O ∈ C and a divisor θ
+such that 2[θ] = KC . For each P ∈ JC [N ], choose an effective divisor EP such that
+[EP − (O) − θ] represents P . Then for each P , there is a rational function hEP on
+C whose divisor is N (EP − (O) − θ). Assume that EP = (O) + θ for P = 0. Set
+DP = EP + θ and choose a basis (fiDP )1≤i≤g of H 0 (C, OC (DP )). Then by (2.1),
+the function
+                                                           g
+                                      det(fiDP (zj )) N Y EP
+(2.2)                        gP = (                   )        h (zi )
+                                      det(fiD0 (zj ))    i=1
+
+has divisor
+                            div(gP ) = jg∗ (N W[EP −θ] − N W[(O)] ).
+Since permutations of factors of C g leave gP invariant, gP is the pullback of a
+rational function on Picg (C). We set W = W−[θ] . Then via the map jg followed
+4                                        SONG TIAN
+
+
+by the translation Picg (C) → Pic0 (C) by [−(O) − θ], we see that gP is the pullback
+of a rational function ηP on Pic0 (C) with divisor div(ηP ) = N WP − N W. We say
+that η−P is a Weil function for P (at level N ).
+2.2. Algebraic theta functions. In subsection 2.1 we constructed for every N -
+torsion point an explicit Weil function (up to a non-zero scalar multiple). Here we
+want to choose normalized Weil functions which will be defined below.
+   We recall Mumford’s theory of theta group [18, 19]. Let L = OJC (N W) be the
+sheaf defined by the divisor N W on JC . The theta group G (L) of (JC , L) can be
+regarded as the set
+              G (L) = {(P, fP ) : div(fP ) = N TP∗ W − N W, P ∈ JC [N ]}
+with group law
+                          (P, fP )(Q, fQ ) = (P + Q, fP TP∗ fQ ),
+where TP : JC → JC is the translation by P . The kernel of the natural projection
+G (L) → JC [N ] can be identified with k ∗ . So G (L) is a central extension
+                             1 → k ∗ → G (L) → JC [N ] → 0.
+Note that if we choose a Weil function fP for each P ∈ JC [N ], then the associativity
+of the group law implies that
+                                                                fP TP∗ fQ
+                      d : JC [N ] × JC [N ] → k ∗ , (P, Q) 7→             ,
+                                                                 fP +Q
+is a 2-cocycle (for trivial group action of JC [N ] on k ∗ ). The Weil pairing eN can be
+expressed as
+                                                 d(P, Q)
+(2.3)                              eN (P, Q) =            .
+                                                 d(Q, P )
+   We are just interested in a choice such that the induced 2-cocycle d is equal to a
+given bilinear pairing dN on JC [N ]. As in [26] we call an ordered set {fP }P ∈JC [N ]
+of Weil functions a Weil set, and say it is normal if fP TP∗ fQ = dN (P, Q)fP +Q for
+all P, Q ∈ JC [N ]. An ordered set of non-zero scalars {αP }P ∈JC [N ] is then called a
+normalization of a given Weil set {fP }P ∈JC [N ] if {f˜P = αP fP }P ∈JC [N ] is normal.
+Two kinds of dN which will be used later are the following [26]. If P1 , . . . , P2g is
+a symplectic basis of JC [N ], then dN (Pi , Pi+g ) = eN (Pi , Pi+g ) for i = 1, . . . , g and
+dN = 1 on all other pairs of basis elements. In case N is odd, we will often take
+dN (P, Q) = eN (P, Q)(N +1)/2 .
+   Now we recall from [26, Section 3.2] the method of computing a normalization
+                                                f
+of a Weil set. Define γ(P, Q) = dN (P, Q) fP PT+Q  ∗   for all P, Q ∈ JC [N ]. Then we
+                                                  P fQ
+have to solve the equations
+                                  αP αQ
+                                         = γ(P, Q).
+                                   αP +Q
+Since f˜P = 1, we can assume α0 = f0 = 1, so
+(2.4)                  αN
+                        P = γ(P, P )γ(P, 2P ) · · · γ(P, (N − 1)P ).
+
+Let P1 , . . . , P2g be a symplectic basis of JC [N ]. For each i = 1, . . . , 2g, take a root
+αPi of equation (2.4) arbitrarily. Then for any integer j,
+                                                αjPi αPi
+                                   α(j+1)Pi =               ,
+                                               γ(jPi , Pi )
+                    ISOGENIES AND DISCRETE LOGARITHM PROBLEM                                  5
+
+
+so we obtain αP for all P ∈ hPi i. Next, suppose we know αP for all P ∈ hP1 , . . . , Pi i,
+then
+                                            αjPi+1 αP
+                             αP +jPi+1 =                  ,
+                                           γ(jPi+1 , αP )
+so by induction on i we obtain all αP .
+   Note that W is symmetric. If we require that f˜P be symmetric, namely, [−1]∗ f˜P =
+ ˜
+f−P , then
+                                                f−P
+                              α2P = γ(P, −P )           .
+                                              [−1]∗ fP
+                                          N −1
+So if N is odd, then αP = αN      2
+                             P /(αP )
+                                      2          is determined uniquely, and if N is even,
+there is an ambiguity of ±1.
+Remark 2.1. By definition, the map γ : JC [N ] × JC [N ] → k ∗ is a 2-coboundary,
+which means that there exists a map α : JC [N ] → k ∗ such that γ(P, Q) = α(P )α(Q)
+α(P +Q)−1 . The fact that γ is 2-cocycle also implies that the values of α(P +Q+R)
+computed respectively from α(P ), α(Q + R) and α(P + Q), α(R) coincide. So α, as
+we have seen, is determined by its values on a basis of JC [N ].
+Remark 2.2. If {f˜P }P ∈JC [N ] is a normal Weil set, then for each character χ ∈
+Hom(JC [N ], k ∗ ), {χ(P )f˜P }P ∈JC [N ] is also a normal Weil set. In fact, these are all
+possible normal Weil sets (with respect to dN )(see [26, Lemma 3.2]). If furthermore
+each f˜P is symmetric, then it is not necessary that all χ(P )f˜P are symmetric. For
+odd N , it is the case only for trivial χ, and for N = 2 for all characters.
+2.3. Classical theta functions. In this subsection we recall normalized Weil func-
+tions’ link with analytic theta functions with characteristics when the base field is
+C.
+   Now suppose that k = C. Once a symplectic basis γ1 , . . . , γg , γ1′ , . . . , γg′ of
+H1 (C, Z) is chosen, we can findR a normalized
+                                         R            basis ω1 , . . . , ωg of H 0 (C, Ω1 ) such
+that the g × 2g period matrix ( γj ωi , γ ′ ωi ) is equal to (Ig , Ω) with Ω ∈ Hg , the
+                                           j
+Siegel upper-half-space of degree g. The column vectors of this matrix generate a
+lattice ΛΩ = Zg + ΩZg in Cg , and the complex torus Cg /ΛΩ is called the analytic
+Jacobian variety of C. If P0 is a base point on C, then we have the Abel-Jacobi map
+                                       Z P                Z P
+                A : C → Cg /ΛΩ , P 7→ (      ω1 , . . . ,     ωg ) mod ΛΩ .
+                                            P0            P0
+
+This map extends Z-linearly to arbitrary divisors, and then induces an isomorphism
+(of abelian groups) A : Pic0 (C) → Cg /ΛΩ . The Weil pairing on JC [N ] is then
+identified with
+                                1            1
+                          h, i : ΛΩ /ΛΩ × ΛΩ /ΛΩ → µN
+                                N           N
+given by hΩx1 + y1 + ΛΩ , Ωx2 + y2 + ΛΩ i = exp(−2πiN (tx1 y2 − tx2 y1 )).
+   Recall that a theta characteristic of C is a divisor class [D] such that 2[D] is the
+canonical divisor class. To any theta characteristic [D] one can attach the quadratic
+form q[D] on JC [2] by setting
+         q[D] ([D′ ]) = dim H 0 (C, OC (D)) + dim H 0 (C, OC (D + D′ ))       mod 2.
+A theta characteristic is called even (resp. odd) if the Arf invariant of the associated
+quadratic form is equal to 0 (resp. 1).
+6                                        SONG TIAN
+
+
+   The chosen symplectic basis of H 0 (C, Ω1 ) determines a level 2 structure φ :
+JC [2] → ( 21 Z/Z)2g , which then determines a unique even theta characteristic δ such
+that if [D] is a theta characteristic with φ([D] − δ) = (m1 , m2 ), then [D] is even if
+and only if the integer 4 tm1 m2 is even [26, Lemma 3.19]. Riemann’s theorem says
+that A(W−δ ) is the theta divisor Θ induced by the zero locus of theta function
+                                        X
+                        θ[ 00 ](z, Ω) =   exp (πitnΩn + 2πitnz).
+                                       n∈Zg
+                             g
+Note that for all m, n ∈ Z ,
+             θ[ 00 ](z + Ωm + n, Ω) = exp(−πitmΩm − 2πitmz)θ[ 00 ](z, Ω).
+This implies that the zero locus of θ[ 00 ](z, Ω) is invariant under translations by
+elements of ΛΩ and therefore induces a divisor on Cg /ΛΩ .
+   For column vectors a, b ∈ Qg , the theta function with characteristic [ ab ] is defined
+to be
+            θ[ ab ](z, Ω) = exp(πitaΩa + 2πita(z + b))θ[ 00 ](z + Ωa + b, Ω).
+It is easy to check that for all m, n ∈ Zg ,
+    θ[ ab ](z + Ωm + n, Ω) = exp(−πitmΩm − 2πitmz) exp(2πi(tan − tbm))θ[ ab ](z, Ω)
+and
+                         θ a+m                  t      a
+                              
+                            b+n (z, Ω) = exp(2πi an)θ[ b ](z, Ω).
+So the function θ[ ab ](z, Ω) also defines a divisor on Cg /ΛΩ .
+  Let a, b ∈ ( N1 Z)g . Then Ωa + b represents an N -torsion point of Cg /ΛΩ , and
+                                               θ[ ab ](z, Ω) N
+(2.5)                             f(a,b) = (                 )
+                                               θ[ 00 ](z, Ω)
+is a well-defined function on Cg /ΛΩ with divisor div(f(a,b) ) = N TΩa+b
+                                                                      ∗
+                                                                            Θ − N Θ.
+                                                         1    g  g
+Note that f(a,b) depends only on the classes of a, b ∈ ( N Z) /Z . If we take the
+bilinear pairing dN on JC [N ] = N1 ΛΩ /ΛΩ defined by dN (Ωx1 + y1 , Ωx2 + y2 ) =
+exp(−2πiN tx1 y2 ), then hP, Qi = dN (P, Q)/dN (Q, P ), and {f(a,b) }a,b∈( N1 Z)g /Zg is
+easily checked to be a normal Weil set with respect to dN .
+
+                                  3. Kummer variety
+    In this section we will mention a few basic results about Kummer varieties.
+    Let P1 , . . . , P2g be a symplectic basis of JC [2]. Let d be the bilinear pairing on
+JC [2] which takes −1 on pairs (Pi , Pj ) of basis elements exactly for j = g + i, i =
+1, . . . , g. Let {f˜P }P ∈JC [2] be a normal Weil set with respect to the bilinear pairing
+d. Assume that P ∈hPg+1 ,...,P2g i f˜P 6= 0. Then from the proof of [18, Proposition
+                       P
+
+3, page 296], we have the following proposition.
+
+Proposition 3.1. For P ∈ hP1 , . . . , Pg i, let θP = Q∈hPg+1 ,...,P2g i d(P, Q)f˜P +Q .
+                                                            P
+
+Then {θP : P ∈ hP1 , . . . , Pg i} is a basis of H 0 (JC , OJC (2W)), and the action of the
+theta group on H 0 (JC , OJC (2W)) is given by
+                           (Q, f˜Q ).θP = d(Q′ + P, Q′′ )θP +Q′ ,
+where Q = Q′ + Q′′ with Q′ ∈ hP1 , . . . , Pg i and Q′′ ∈ hPg+1 , . . . , P2g i.
+                       ISOGENIES AND DISCRETE LOGARITHM PROBLEM                                                                 7
+
+
+   Let L = OJC (2W). For a closed point a ∈ JC , let L(a) = La /ma La , where La
+is the stalk of L at a and ma is the maximal ideal of the local ring at a. Then we
+have a canonical map
+                                           g
+                           κ : JC → P2 −1 , a 7→ [ǫa (θP |a )]P ∈hP1 ,...,Pg i ,
+where ǫa is an isomorphism L(a) → k and θP |a denotes the image of θP in L(a).
+  Let a ∈ JC and w = w1 + w2 ∈ JC [2] with w1 ∈ hP1 , . . . , Pg i and w2 ∈
+hPg+1 , . . . , P2g i. There is a convenient way to compute κ(a + w) from κ(a) just
+by permuting the coordinates up to sign. Choose an isomorphism ǫa : L(a) → k.
+Then we can define the composite isomorphism
+                                                                    (w,f˜w )                  ǫ
+                       ǫa+w : L(a + w) = (Tw∗ L)(a) −−−−→ L(a) −→
+                                                                a
+                                                                  k,
+It follows immediately that
+     κ(a + w) = [ǫa+w (θP |a+w )]P ∈hP1 ,...,Pg i = [d(P, w2 )ǫa (θP +w1 |a )]P ∈hP1 ,...,Pg i .
+   For k = C, we can express the above result in the language of analytic theta
+functions.
+   For Ω ∈ Hg , the 2g functions
+                            h t i1 i2   ig i
+           Xi1 ···ig (z) = θ t( 2 2 ··· 2 ) (2z, 2Ω) (i1 , i2 , . . . , ig ∈ {0, 1})
+                                      (0   0 ··· 0)
+
+can be identified with a basis of H 0 (Cg /ΛΩ , O(2Θ)) [20, Proposition 1.3, page 124].
+These are known as the Schrödinger coordinates, and we can use them to define
+the Kummer map
+                              g
+      κΩ : Cg /ΛΩ → P2 −1 , z + ΛΩ 7→ [X00···0 (z) : X00···01 (z) : · · · : X11···1 (z)],
+whose image is isomorphic to the Kummer variety of Cg /ΛΩ . The action of the sub-
+group of two-torsion points can now be easily deduced from the "quasi-periodicity"
+property of theta functions with characteristics.
+   The normalised Weil function f˜P can be thought of as
+                              i          i2        i
+                                                         
+                               t
+                                 ( 21          ··· 2g )
+                            θ t ig+1       2
+                                        ig+2       i       (z, Ω)
+                               ( 2             ··· 2g2 )
+                          (       ht       2
+                                                  i               )2 ,
+                                      (0 0 ··· 0)
+                                θ t (0 0 ··· 0) (z, Ω)
+
+where i1 , i2 , . . . , i2g ∈ {0, 1} satisfy P = i1 P1 + · · · + i2g P2g . To compute the
+corresponding projective point
+      ht                i           ht               i                    ht 1 1             i
+         (0 0 ··· 0)                   (0 0 ··· 21 )                        (       ··· 21 )
+    [θ t (0 0 ··· 0) (2z, 2Ω) : θ t (0 0 ··· 0)       (2z, 2Ω) : · · · : θ t (02 02 ··· 0)    (2z, 2Ω)],
+we must convert the projective point
+                                                                   i2           ig
+                                                                                        
+                                                           t i1
+                                                            (2            ···     2 )
+ [f˜i1 P1 +···+i2g P2g ](i1 ,...,i2g )∈{0,1}2g = [θ       t ig+1
+                                                                     2
+                                                                   ig+2         i2g         (z, Ω)2 ](i1 ,...,i2g )∈{0,1}2g .
+                                                           ( 2       2    ···     2 )
+
+This can be achieved by the following proposition.
+Proposition 3.2. Let Rep( 21 Zg /Zg ) = {0, 12 }g be the set of representatives of
+1 g       g                        1 g g
+2 Z /Z . Then for a, b ∈ Rep( 2 Z /Z ),
+                                     X                   h    i         h     i
+2g θ[ a0 ](2z, 2Ω)θ[ 0b ](0, 2Ω) =       exp(−4πi·t βa)θ a+b
+                                                           β    (z, Ω)θ   a−b
+                                                                           β   (z, Ω).
+                                      β∈Rep( 12 Zg /Zg )
+8                                             SONG TIAN
+
+                                                                                              1
+                                                                                   h1               i
+Proof. Apply the Theorem 1.3 of [14] with the matrices T =                               2
+                                                                                         1
+                                                                                              2
+                                                                                             − 21
+                                                                                                        and Γ =
+                                                                                         2
+[ 20 02 ].                                                                                                   
+     For the other direction, we can use the following proposition.
+Proposition 3.3. Let Rep( 21 Zg /Zg ) = {0, 12 }g be the set of representatives of
+1 g   g                       1 g   g
+2 Z /Z . Then for a, b ∈ Rep( 2 Z /Z ),
+                            X            t
+         θ[ ab ](z, Ω)2 =           (−1)4 βb θ β0 (2z, 2Ω)θ β+a
+                                                             
+                                                             0
+                                                                  (0, 2Ω)
+                              β∈Rep( 12 Zg /Zg )
+
+                                                                                   1
+                                                                           h1            i
+Proof. Apply the Theorem 1.3 of [14] with the matrices T =                    2
+                                                                              1
+                                                                                   2
+                                                                                  − 21
+                                                                                             and Γ = [ 10 01 ].
+                                                                              2
+Then use [20, Proposition 1.3, page 124].                                                                    
+Remark 3.4. If g = 3 and C3 /ΛΩ is the Jacobian variety of a non-hyperelliptic
+curve, then the image of κΩ can be described as the singular locus of the Coble
+quartic hypersurface in P7 [1]. The defining polynomial of this quartic hypersurface
+can be written as
+                         4      4      4      4      4      4      4      4
+             FΩ   =   r(X000 + X001 + X010 + X011 + X100 + X101 + X110 + X111 )
+                               2    2      2    2      2    2      2    2
+                      + t001 (X000 X001 + X010 X011 + X100 X101 + X110 X111 )
+                               2    2      2    2      2    2      2    2
+                      + t010 (X000 X010 + X001 X011 + X100 X110 + X101 X111 )
+                               2    2      2    2      2    2      2    2
+                      + t011 (X000 X011 + X001 X010 + X100 X111 + X101 X110 )
+                               2    2      2    2      2    2      2    2
+                      + t100 (X000 X100 + X001 X101 + X010 X110 + X011 X111 )
+                               2    2      2    2      2    2      2    2
+                      + t101 (X000 X101 + X001 X100 + X010 X111 + X011 X110 )
+                               2    2      2    2      2    2      2    2
+                      + t110 (X000 X110 + X001 X111 + X010 X100 + X011 X101 )
+                               2    2       2    2      2    2       2    2
+                      + t111 (X000 X111 + X001 X110 + X010 X101 + X011   X100 )
+                      + s001 (X000 X010 X100 X110 + X001 X011 X101 X111 )
+                      + s010 (X000 X001 X100 X101 + X010 X011 X110 X111 )
+                      + s011 (X000 X011 X100 X111 + X001 X010 X101 X110 )
+                      + s100 (X000 X001 X010 X011 + X100 X101 X110 X111 )
+                      + s101 (X000 X010 X101 X111 + X001 X011 X100 X110 )
+                      + s110 (X000 X001 X110 X111 + X010 X011 X100 X101 )
+                      + s111 (X000 X011 X101 X110 + X001 X010 X100 X111 ),
+where by abuse of notation we denote also by X000 , . . . , X111 the Schrödinger co-
+ordinates on P7 , and r, t001 , . . . , t111 , s001 , . . . , s111 are coefficients. This expression
+                                                                      ∂FΩ                 ∂FΩ
+can be found in [24, 2]. So to determine equations { ∂X                 000
+                                                                            = 0, . . . , ∂X 111
+                                                                                                = 0} for
+the Kummer variety, we need only know two points in general. However, we do not
+need equations of the Kummer varieties, even in determining the projective change
+of coordinates which is used to identify the Kummer varieties of JC /V and JD (see
+subsection 4.2).
+
+                                4. Quotients of Jacobians
+   Let C be a hyperelliptic curve of genus g. Assume that C is given by y 2 = f (x),
+where f is a polynomial of degree 2g + 1. Let ∞ be the point at infinity. Then the
+divisor W = W−[(g−1)(∞)] on JC is symmetric.
+                      ISOGENIES AND DISCRETE LOGARITHM PROBLEM                                    9
+
+
+    Let V ⊆ JC [ℓ] be a maximal isotropic subgroup with respect to the Weil pairing
+eℓ . Let ψ : JC → JC /V be the quotient map. Let dℓ be the bilinear pairing on JC [ℓ]
+given by dℓ (P, Q) = eℓ (P, Q)(ℓ+1)/2 . Then we have a normal Weil set {f˜P }P ∈JC [ℓ]
+with the property that for each P ∈ JC [ℓ], [−1]∗ f˜P = f˜−P . One checks easily that
+                               K̃ = {(P, f˜P ) : P ∈ V }
+is a level subgroup of G (L) for sheaf L = OJC (ℓW), so it determines an invertible
+sheaf M on JC /V such that ψ ∗ M ≃ L. This sheaf defines a symmetric principal
+polarization, so there is a unique effective divisor Y on JC /V with M ≃ OJC /V (Y ).
+We set X = ψ ∗ Y . Then X − ℓW is the divisor of a rational function θ̃, which by
+the theory of descent is a section of L invariant under K̃. Recall that the group
+G (L) acts on H 0 (JC , L) by
+                                 (P, fP ).s = fP TP∗ s.
+Since dim H 0 (JC , L)K̃ = dim H 0 (JC /V, M) = 1, we can take
+                                       (P, f˜P ).1 =   f˜P
+                                  X                  X
+                             θ̃ =
+                                             P ∈V             P ∈V
+if it is non-zero.
+Remark 4.1. The isotropic subgroup V considered is assumed to be given as part
+of the input. In fact, we can compute a basis of the ℓ-torsion subgroup by using
+the method of Couveignes [6], and transform it into a symplectic one for the Weil
+pairing by using a modified version of the Gram-Schmidt process. Then we can
+enumerate all maximal isotropic subgroups and the rational ones among them. For
+our choice of dℓ , K̃ is always a level subgroup as long as V is isotropic.
+     Now we set A = JC /V and suppose that (A, Y ) is the Jacobian variety of a curve
+D.
+4.1. Equation of D. We first compute the normalized Weil functions for points
+in A[2]. Evaluating them at a certain point, we obtain the Moduli point. Then we
+consider the case g = 3, and derive an equation for D by using formulae from the
+theory of analytic theta functions.
+   Choose a Weil set {ηS }S∈JC [2] , then it follows from
+div(ηSℓ TS∗ θ̃2 /θ̃2 ) = ℓ(2TS∗ W − 2W) + TS∗ (2X − 2ℓW) − (2X − 2ℓW) = 2TS∗ X − 2X
+that there are Weil functions gS̄ with div(gS̄ ) = 2TS̄∗ Y − 2Y such that ψ ∗ gS̄ =
+ηSℓ TS∗ θ̃2 /θ̃2 . Here we denote by S̄ the image of S in A. Let S1 , . . . , S2g be a sym-
+plectic basis of JC [2]. Then e2 (Si , Sj ) = e2 (S̄i , S̄j ), which implies that S̄1 , . . . , S̄2g
+is a symplectic basis of A[2]. Let d′ be the bilinear pairing on JC [2] which takes −1
+on pairs (Si , Sj ) of basis elements exactly for j = g + i, i = 1, . . . , g. Then it also
+can be viewed as a bilinear pairing on A[2] by setting d′ (S̄i , S̄j ) = d′ (Si , Sj ). Using
+d′ , we can compute a normalization {βS̄ } of the Weil set {gS̄ }S∈JC [2] . As we have
+seen, this is equivalent to solving the equations
+                                     βP̄ βQ̄
+                                             = γ ′ (P̄ , Q̄),
+                                     βP̄ +Q̄
+                                    g
+where γ ′ (P̄ , Q̄) = d′ (P̄ , Q̄) g P̄T+∗Q̄g . Note that γ ′ (P̄ , Q̄) ∈ k ∗ , so
+                                   P̄   P̄   Q̄
+
+                                                                      ηP +Q ℓ
+(4.1)                   γ (P̄ , Q̄) = ψ γ (P̄ , Q̄) = d′ (P, Q)(
+                         ′                   ∗ ′
+                                                                               ).
+                                                                     ηP TP∗ ηQ
+10                                               SONG TIAN
+
+
+   The symplectic basis S1 , . . . , S2g determines a unique element Sδ ∈ JC [2] such
+that if {η̃S }S∈JC [2] is a normal Weil set with respect to d′ and S = a1 S1 +· · ·+a2g S2g ,
+then η̃S (Sδ ) is the algebraic version of the ratio
+                                    h t a1         a
+                                         ( 2 ,··· , 2g )
+                                                           i
+                                   θ t ( ag+1 ,··· ,
+                                                     a2g
+                                                         )
+                                                             (0, Ω)2
+                                             2           2
+
+                                                 θ[ 00 ](0, Ω)2
+for k = C. We claim that S̄δ = ψ(Sδ ) is the point determined by the symplectic
+basis S̄1 , . . . , S̄2g with similar property for the normal Weil set {βS̄ gS̄ }S∈JC [2] . Using
+the notation of [18, Page 304], it is enough to show that
+                      O(W)              O(ℓW)                O(X)             O(Y )
+                     e∗      (S) = e∗             (S) = e∗          (S) = e∗          (S̄)
+for all S ∈ JC [2]. Indeed, this follows from [18, Proposition 2, Page 307] and [18,
+Page 304].
+   To compute Sδ , we note that every theta characteristics of C can be represented
+by a divisor of form
+                                X
+                         θT =       (P ) − (g − 1 − #T )(∞),
+                                     P ∈T
+
+where T is a set of Weierstrass points with #T ≡ g + 1 mod 2, and that [θT ]
+is even if and only if #T ≡ g + 1 mod 4 [21, Proposition 6.1]. So if we write
+Sδ = ǫ1 S1 + · · · + ǫ2g S2g and Si = [θTi − (g − 1)(∞)] for i = 1, 2, . . . , 2g, then
+               #Ti − (g + 1)
+                              ≡ ǫg+i + ǫ1 ǫg+1 + · · · + ǫg ǫ2g                   mod 2,
+                     2
+where ǫg+i = ǫi−g for i = g + 1, . . . , 2g. This gives Sδ .
+  So far we have obtained the values
+(4.2)        βS̄ gS̄ (S̄δ ) = βS̄ ηSℓ (Sδ + v0 )θ̃2 (Sδ + v0 + S)/θ̃2 (Sδ + v0 )(v0 ∈ V ),
+which over C correspond to
+                                      h t a1         a
+                                           ( 2 ,··· , 2g )
+                                                             i
+                                     θ t ( ag+1 ,··· ,
+                                                       a2g
+                                                           )
+                                                              (0, Ω′ )
+                                 (           2          2
+                                                                         )2
+                                              θ[ 00 ](0, Ω′ )
+with S = a1 S1 + · · · + a2g S2g . Now assume that dim A = 3, and that D is non-
+hyperelliptic (this means that βS̄ gS̄ (S̄δ ) 6= 0 for all a1 , . . . , a6 ∈ {0, 1} with a1 a4 +
+a2 a5 + a3 a6 even). We follow Milio [17] in finding an equation of D. The approach
+is based on [30, 31]. Note that the canonical embedding of D is a non-singular
+quartic in P2 . Such a plane quartic is uniquely determined by an Aronhold system
+of bitangents which is a set of 7 bitangents with the property that the intersection
+points of three arbitrary bitangents in the set with the quartic do not lie on a conic.
+Riemann [31] gave a construction of the plane quartic from an Aronhold system.
+   There are 288 Aronhold systems for a given plane quartic and we use the same
+one as in [17, 11]. For i = 0, 1, . . . , 63, we set
+                                         h t c3 c4 c5 i
+                                            ( , , )
+                              ϑi = θ t( c20 , c21 , c22 ) (0, Ω′ ),
+                                              2  2   2
+                                                           P5
+where the cj are integers in {0, 1} such that i = j=0 cj 2j . Then
+                             x = 0, y = 0, z = 0, x + y + z = 0,
+(4.3)
+                             αi1 x + αi2 y + αi3 z = 0 (i = 1, 2, 3)
+                   ISOGENIES AND DISCRETE LOGARITHM PROBLEM                                   11
+
+
+with
+                  ϑ5 ϑ12                          ϑ21 ϑ28                 ϑ7 ϑ14
+          α11 =           ,             α12 =             ,        α13 =         ,
+                  ϑ33 ϑ40                         ϑ49 ϑ56                ϑ35 ϑ42
+                  ϑ5 ϑ27                          ϑ2 ϑ28                 ϑ14 ϑ16
+          α21 =           ,             α22 =             ,        α23 =         ,
+                  ϑ40 ϑ54                         ϑ47 ϑ49                ϑ35 ϑ61
+                    ϑ12 ϑ27                       ϑ2 ϑ21                  ϑ7 ϑ16
+          α31 = −           ,           α32 =             ,        α33 =         .
+                    ϑ33 ϑ54                       ϑ47 ϑ56                ϑ42 ϑ61
+is an Aronhold system for D.
+   So we have to compute the αij . The approach was explained in [17]. First note
+that the values ϑ2i /ϑ20 are the βS̄ gS̄ (S̄δ ). In particular, we can obtain α211 , α221 and
+α231 . Consider the following equations (they are taken from [17] and computed from
+the Riemann’s theta formula)
+                   ϑ5 ϑ12 ϑ33 ϑ40 − ϑ21 ϑ28 ϑ49 ϑ56 − ϑ42 ϑ35 ϑ14 ϑ7 = 0,
+                   ϑ49 ϑ47 ϑ28 ϑ2 − ϑ54 ϑ40 ϑ27 ϑ5 − ϑ61 ϑ35 ϑ16 ϑ14 = 0,
+                   ϑ54 ϑ33 ϑ27 ϑ12 − ϑ56 ϑ47 ϑ21 ϑ2 + ϑ61 ϑ42 ϑ16 ϑ7 = 0.
+From the first one, we have
+(ϑ42 ϑ35 ϑ14 ϑ7 )2 = (ϑ5 ϑ12 ϑ33 ϑ40 )2 + (ϑ21 ϑ28 ϑ49 ϑ56 )2 − 2ϑ5 ϑ12 ϑ21 ϑ28 ϑ33 ϑ40 ϑ49 ϑ56
+and
+(ϑ21 ϑ28 ϑ49 ϑ56 )2 = (ϑ5 ϑ12 ϑ33 ϑ40 )2 + (ϑ42 ϑ35 ϑ14 ϑ7 )2 − 2ϑ5 ϑ7 ϑ12 ϑ14 ϑ33 ϑ35 ϑ40 ϑ42 ,
+from which we can obtain α11 α12 and α11 α13 . Hence if we choose an arbitrary root
+ǫα11 of α211 (ǫ ∈ {±1}), then dividing α11 α12 and α11 α13 respectively by ǫα11 , we
+get ǫα12 and ǫα13 , and so the bitangent ǫ(α11 x + α12 y + α13 z) = 0 is obtained.
+Using the second and the third equations we see that the same argument gives the
+bitangents αi1 x + αi2 y + αi3 z = 0 for i = 2, 3.
+   Using the above notation, we have [25, Proposition 3]:
+Theorem 4.2 (Riemann). The curve D has an equation
+                              (xξ1 + yξ2 − zξ3 )2 = 4xyξ1 ξ2 ,
+where ξ1 , ξ2 , ξ3 are linear functions of x, y, z defined by
+                 1     1     1
+                                                                        
+                                                  1       1          1      
+             α1       1     1  ξ1                                           x
+             111 α112 α113  ξ2  = − 
+                                                k1 α 11 k1 α 12    k1 α13 
+                                                                            y 
+                                            k2 α21 k2 α22        k2 α23 
+                α21   α22   α23     ξ3                                        z
+                 1     1     1                   k3 α31 k3 α32      k3 α33
+                α31   α32   α33
+
+with k1 , k2 , k3 solutions of
+  1          1     1                                                
+    α11    α21     α31     u1    −1     u1 α11          u2 α21   u3 α31    k1      −1
+  1          1     1   
+    α12    α22     α32     u 2 = −1 , u1 α12          u2 α22   u3 α32  k2  = −1 .
+     1        1     1      u3    −1     u1 α13          u2 α23   u3 α33    k3      −1
+    α13    α23     α33
+
+4.2. Image point. For the moment ψ is not completely determined, it is deter-
+mined by the kernel V up to an automorphism of the polarized abelian variety
+(A, O(Y )). Assume that the automorphism group is {±1}. Then we can fix a point
+P ∈ JC and specify a point R ∈ {R′ , R′′ } = {ψ(P ), −ψ(P )} to distinguish ψ from
+−ψ, for example, ψ(P ) = R. In this subsection, we discuss how to compute R′ , R′′ .
+12                                              SONG TIAN
+
+
+   The idea of the computation is this: we first compute the Schrödinger coordinates
+of κ(ψ(P )) and κ(0) (by abuse of notation we will denote by κ the Kummer maps
+A → P7 and JD → P7 ). Then we compute the linear transformation of P7 which
+allows us to identify κ(A) with κ(JD ). Next, we construct eight "good" functions
+on D3 which can give an embedding of the Kummer variety of JD in P7 , and write
+each as a linear combination of the normalised Weil functions. Then we reduce to
+computing a point in D3 at which the eight "good" functions have given values (up
+to a constant), and we obtain this point by computing a Gröbner basis.
+
+4.2.1. Computation of the Schrödinger coordinates. Using the notations of subsec-
+tion 4.1, we have functions ξS̄ = TS̄∗δ βS̄ gS̄ ∈ H 0 (A, O(2TS̄∗δ Y )) which can be thought
+of as                                            
+                                             t i1   i2   i3
+                                              (2          2 )
+                                        θ    t i4
+                                                     2
+                                                    i5   i6     (z, Ω′ )
+                                              (2          2 )
+                                                                  )2 ,
+                                                     2
+                                    (        ht         i
+                                            θ t (0 0 0)
+                                                (0 0 0)
+                                                         (z, Ω ′)
+
+
+where i1 , i2 , . . . , i6 ∈ {0, 1} satisfy S = i1 S1 + · · · + i6 S6 . So we can compute the
+image of ψ(P ) under κ : A → P7 by using Proposition 3.2.
+   Next we study the computation for κ : JD → P7 .
+   It is easy to obtain a symplectic basis of JD [2] from the Aronhold system (4.3) for
+D. Let L1 , . . . , L7 be the odd theta characteristic corresponding to the bitangents
+in (4.3). Then there exist an even theta characteristic δD and a symplectic basis
+E1 , . . . , E6 such that
+                                                                                    
+                                                                   1 0 0 1 1 1 0
+                                                                  1 0 1 0 0 1 1
+                                                                                    
+                                                                  1 1 1 1 0 0 0
+(4.4)           (L1 − δD , . . . , L7 − δD ) = (E1 , . . . , E6 ) 
+                                                                  1 0 0 1 1 0 1 .
+                                                                                     
+                                                                                    
+                                                                  1 1 0 0 0 1 1
+                                                                   1 1 1 0 1 0 0
+Here the column vectors of the (0, 1)-matrix form an Aronhold system in terms of
+reduced characteristics (see [11, Page 10]). So we can express E1 , . . . , E6 and δD in
+terms of L1 , . . . , L7 (the reason for using this basis will appear below).
+   Now let d′′ be the bilinear pairing on JD [2] which takes −1 on the pairs (Ei , Ej )
+exactly for (i, j) = (1, 4), (2, 5), (3, 6). Take W ′ = {[(P1 ) + (P2 )] − δD : P1 , P2 ∈ D}.
+Then we can compute a normal Weil set {ζP }P ∈JD [2] with respect to d′′ such that
+div(ζP ) = 2TP∗ W ′ − 2W ′ . These ζP can be thought of as
+                                      i i i 
+                                       t
+                                         ( 1 2 3)
+                                   θ t i24 i25 i26 (z, Ω′′ )
+                                         (2 2 2)
+                                  ( ht             i         )2
+                                           (0 0 0)     ′′
+                                      θ t (0 0 0) (z, Ω )
+
+with i1 , i2 , . . . , i6 ∈ {0, 1} satisfying P = i1 E1 + · · · + i6 E6 .
+
+4.2.2. Computation of the linear transformation. By abuse of language, we will say
+that the image of a two-torsion point in the Kummer variety "is a two-torsion
+point".
+   First, we compute the Schrödinger coordinates of the identity elements of A
+and JD respectively. From this, as mentioned in section 3, it is easy to obtain the
+Schrödinger coordinates of all two-torsion points. Then we look for the linear change
+                       ISOGENIES AND DISCRETE LOGARITHM PROBLEM                             13
+
+
+of coordinates which sends the two-torsion points in κ(A) to the two-torsion points
+in κ(JD ) and preserves the group structure and the Weil pairing (this is because the
+principally polarized abelian varieties (A, O(Y )) and (JD , O(W ′ )) are isomorphic).
+Using four nested for loops, we obtain 8 + 15 × 7 = 113 linear equations which
+are enough for computation. In our experiments, it took around half an hour to
+examine all the possibilities, but a solution was found in a few minutes. This is
+similar to the cost in [17].
+    The process of computing the linear change of coordinates is essentially to de-
+termine theta structure. Thus this method can be improved after observing that
+S̄i can be identified with Ei . In fact, two quartics with the same set of bitangents
+coincide, and the bases S̄1 , . . . , S̄6 and E1 , . . . , E6 are determined by L1 , . . . , L7
+and the (0, 1)-matrix in (4.4). Now, let (S̄1 , . . . , S̄6 ) = (E1 , . . . , E6 ). Then as we
+explained in subsection 2.2, the normalised Weil functions ζP and ξP differ by a
+character χ of JD [2], and this character χ can be determined by comparing the
+values of ζP (0) and ξP (0) for P = E1 , . . . , E6 .
+4.2.3. Computation of a lift. This part is based on a discussion with J.-M. Cou-
+veinges. Now let KD = 2(∞1 ) + 2(∞2 ) be the divisor cut by the bitangent z = 0.
+We consider the morphism
+             j : D3 → JD , (P1 , P2 , P3 ) 7→ [(P1 ) + (P2 ) + (P3 ) − (∞1 ) − δD ].
+The pullback of W ′ = {[(P1 ) + (P2 )] − δD : P1 , P2 ∈ D} is
+                                                      3
+                                                      X
+                                           D0 +             pri∗ ((∞1 ))
+                                                      i=1
+
+with D0 = {(P1 , P2 , P3 ) ∈ D3 |h0 (D, O((P1 ) + (P2 ) + (P3 ))) = 2}. Let x1 , y1 ,
+x2 , y2 , x3 , y3 be the affine coordinate functions on the factors of D3 . Then function
+            x1 y1 1
+ω = det x2 y2 1        has divisor
+            x3 y3 1
+                                                                3
+                                                                X
+                                  div(ω) = D0 + ∆ −                   pri∗ (KD ),
+                                                                i=1
+
+where ∆ is the full diagonal. Note that if f ∈ H 0 (JD , O(2W ′ )), then
+                                                3
+                                                X
+                            div(ω 2 j ∗ f ) +         pri∗ (2(∞1 ) + 2KD ) ≥ 2∆.
+                                                i=1
+So if we find a basis h1 , . . . , h8 of the subspace of
+               X3
+        0     3
+      H (D , O(   pri∗ (2(∞1 ) + 2KD ))) = ⊗3i=1 pri∗ H 0 (D, O(2(∞1 ) + 2KD ))
+                      i=1
+corresponding to functions which are invariant under permutations of factors of
+D3 and vanish along ∆, then we can represent j ∗ f as a linear combination of
+h1 /ω 2 , . . . , h8 /ω 2 .
+   The space H 0 (D, O(2(∞1 ) + 2KD )) has a basis B = {1, x, x2 , y, y 2 , xy, u, v},
+where u, v are polynomials in x, y of degree 3. So h1 , . . . , h8 can be expressed
+linearly in terms of the functions of form
+                            X
+                                ∗           ∗           ∗
+(4.5)                         prσ(1) t1 · prσ(2) t2 · prσ(3) t3 (t1 , t2 , t3 ∈ B).
+                  σ∈Sym({1,2,3})
+14                                          SONG TIAN
+
+
+The number of functions in (4.5) is 8 × 7 × 6 + 8 × 7 + 8 = 120. We pick I random
+affine points in ∆, compute the values of these functions at each point to get an
+I × 120 matrix. Then we compute the row echelon form of this matrix. If the rank
+of this matrix is 112, then we deduce 8 linearly independent functions h1 , . . . , h8 .
+   Next, we have to express each of the hi /ω 2 as a combination of the j ∗ ζP . Using
+proposition 3.3, we can easily compute a basis of the ζP from the Schrödinger
+coordinates of the identity element. So in general after evaluating these 16 functions
+at 9 points, we can find the expressions.
+   Let (R1 , R2 , R3 ) ∈ D3 be a point such that κ(j(R1 , R2 , R3 )) = τ (κ(ψ(P ))), where
+τ is the linear change of the Schrödinger coordinates. So now we know the projective
+coordinates [λ1 : · · · : λ8 ] for the point [h1 (R1 , R2 , R3 ) : · · · : h8 (R1 , R2 , R3 )]. As-
+sume that Ri = [xi : yi : 1] for i = 1, 2, 3. Then we can compute the Gröbner basis
+of the ideal in k[x1 , y1 , x2 , y2 , x3 , y3 , λ] generated by the following 11 polynomials:
+                          h(Ri )(i = 1, 2, 3), λhi0 (R1 , R2 , R3 ) − 1,
+                  h1 (R1 , R2 , R3 )λi − hi (R1 , R2 , R3 )λ1 (i = 2, 3, . . . , 8),
+where h is the affine equation of D, and hi0 is assumed to be non-zero at (R1 , R2 , R3 ).
+In practice, the computation is easy, and we find a solution.
+Remark 4.3. For translating the discrete logarithm problem from JC (Fq ) to JD (Fq )
+the results in this subsection are sufficient. In fact, for P, Q ∈ JC (Fq ) with Q = mP ,
+we can compute R, R′ , R′′ ∈ JD (Fq ) such that ψ(P ) = R, ψ(Q) ∈ {R′ , R′′ }. Then
+we compute the discrete logarithm m′ of R′ with respect to R. If m′ P = Q, then
+m = m′ , otherwise m = −m′ . Here of course we assume the abelian variety JC /V is
+isomorphic to JD over Fq and the intersection of the subgroup hP i with the kernel
+V is trivial.
+4.3. Equation of isogeny. Let F : C → JD be the morphism given by F ((x, y)) =
+ψ([((x, y)) − (∞)]). We first give an algebraic description of F which is slightly
+different from that of [7, 17]. Then we show how to compute it.
+   For P = (x0 , y0 ) ∈ C, we have points R1 , R2 , R3 ∈ D such that
+                        F (P ) = [(R1 ) + (R2 ) + (R3 ) − (∞1 ) − δD ].
+The divisor (R1 ) + (R2 ) + (R3 ) is unique in general. To describe it, we use the
+following functions:
+                   p1   =     x(R1 ) + x(R2 ) + x(R3 ),
+                   p2   =     x(R1 )x(R2 ) + x(R1 )x(R3 ) + x(R2 )x(R3 ),
+                   p3   =     x(R1 )x(R2 )x(R3 ),
+                   p4   =     y(R1 ) + y(R2 ) + y(R3 ),
+                   p5   =     y(R1 )y(R2 ) + y(R1 )y(R3 ) + y(R2 )y(R3 ),
+                   p6   =     y(R1 )y(R2 )y(R3 ).
+
+
+So there are rational functions (in one variable) Ai , Bi such that pi ((R1 ) + (R2 ) +
+(R3 )) = Ai (x0 ) + Bi (x0 )y0 for i = 1, . . . , 6. Let P̄ = (x0 , −y0 ). Then
+                 F (P̄ ) = −F (P ) = [(R̄1 ) + (R̄2 ) + (R̄3 ) − (∞1 ) − δD ],
+and pi ((R̄1 ) + (R̄2 ) + (R̄3 )) = Ai (x0 ) − Bi (x0 )y0 for i = 1, . . . , 6.
+                      ISOGENIES AND DISCRETE LOGARITHM PROBLEM                                         15
+
+
+   The map F induces a map F ∗ : H 0 (JD , Ω1JD ) → H 0 (C, Ω1C ) of vector spaces
+of regular differentials. It is well known that H 0 (JD , Ω1JD ) is isomorphic to the
+invariant subspace of ⊕3i=1 pri∗ H 0 (D, Ω1D ) by permutations of the three factors. Let
+                                                    dx1            dx2             dx3
+h be an affine equation of D. Then ω1 = hy (x        1 ,y1 )
+                                                             + hy (x 2 ,y2 )
+                                                                             + hy (x 3 ,y3 )
+                                                                                             , ω2 =
+  x1 dx1        x2 dx2         x3 dx3               y1 dx1         y2 dx2         y3 dx3
+hy (x1 ,y1 ) + hy (x2 ,y2 ) + hy (x3 ,y3 ) , ω3 = hy (x1 ,y1 ) + hy (x2 ,y2 ) + hy (x3 ,y3 ) is a basis of
+this space, where hy (x, y) = ∂h(x, y)/∂y. We can represent F ∗ ω1 , F ∗ ω2 , F ∗ ω3 with
+respect to the basis dx/y, xdx/y, x2 dx/y of H 0 (C, Ω1C ):
+                     F ∗ ωi = (mi1 + mi2 x + mi3 x2 )dx/y,             i = 1, 2, 3.
+   Fix a point P = (x0 , y0 ) ∈ C with y0 6= 0. Let t = x − x0 be the local parameter
+at P . Then we have a formal point P (t) = (U (t), V (t)) with U (t) = x0 + t and
+V (0) = y0 . Let Ri (t) = (Xi (t), Yi (t)), R̄i (t) = (X̄i (t), Ȳi (t)), i = 1, 2, 3 be formal
+points on D such that
+                F (P (t))    = [(R1 (t)) + (R2 (t)) + (R3 (t)) − (∞1 ) − δD ],
+                F (P̄ (t))   = [(R̄1 (t)) + (R̄2 (t)) + (R̄3 (t)) − (∞1 ) − δD ]
+with P̄ (t) = (U (t), −V (t)). Then we have two systems of differential equations
+       
+              Ẋ1 (t)        Ẋ2 (t)      Ẋ3 (t)      (m11 + m12 U + mi3 U 2 )U̇ (t)
+                        +             +              =                                ,
+       
+       
+       
+       
+       
+       
+          hy (X1 , Y1 ) hy (X2 , Y2 ) hy (X3 , Y3 )               V
+       
+            X1 Ẋ1 (t)     X2 Ẋ2 (t)   X3 Ẋ3 (t)     (m21 + m22 U + m23 U 2 )U̇ (t)
+       
+       
+                        +             +              =                                ,
+       
+       
+       
+        hy (X1 , Y1 ) hy (X2 , Y2 ) hy (X3 , Y3 )                 V
+       
+       
+       
+(4.6)       Y1 Ẋ1 (t)    Y2 Ẋ2 (t)      Y3 Ẋ3 (t)     (m31 + m32 U + m33 U 2 )U̇ (t)
+                       +             +                =                                ,
+         
+         
+         
+          hy (X1 , Y1 ) hy (X2 , Y2 ) hy (X3 , Y3 )                 V
+                                     h(X1 (t), Y1 (t)) = 0,
+         
+         
+         
+         
+         
+         
+         
+         
+         
+                                    h(X2 (t), Y2 (t)) = 0,
+         
+                                    h(X3 (t), Y3 (t)) = 0.
+and
+           X̄˙ 1 (t)       X̄˙ 2 (t)           X̄˙ 3 (t)
+      
+                                                            (m̄11 + m̄12 U + m̄i3 U 2 )U̇ (t)
+      
+                      +                +                  =                                   ,
+        hy (X̄1 , Ȳ1 ) hy (X̄2 , Ȳ2 ) hy (X̄3 , Ȳ3 )                    V
+      
+      
+      
+      
+      
+         X̄1 X̄˙ 1 (t)   X̄2 X̄˙ 2 (t)      X̄3 X̄˙ 3 (t)
+      
+                                                             (m21 + m22 U + m23 U 2 )U̇ (t)
+      
+      
+                       +                +                  =                                   ,
+      
+      
+      
+       hy (X̄1 , Ȳ1 ) hy (X̄2 , Ȳ2 ) hy (X̄3 , Ȳ3 )
+      
+      
+                                                                          V
+(4.7)    Ȳ1 X̄˙ 1 (t)   Ȳ2 X̄˙ 2 (t)       Ȳ3 X̄˙ 3 (t)   (m31 + m32 U + m33 U 2 )U̇ (t)
+                      +                +                  =                                   ,
+        hy (X̄1 , Ȳ1 ) hy (X̄2 , Ȳ2 ) hy (X̄3 , Ȳ3 )                    V
+      
+      
+      
+      
+      
+                                       h(X̄1 (t), Ȳ1 (t)) = 0,
+      
+      
+      
+      
+      
+                                       h(X̄2 (t), Ȳ2 (t)) = 0,
+      
+      
+      
+      
+      
+      
+                                       h(X̄3 (t), Ȳ3 (t)) = 0.
+      
+
+   Now the rational functions A1 , B1 , . . . , A6 , B6 can be computed as follows.
+      (1) Compute R1 (t), R2 (t), R3 (t) at precision 4 with the method described in
+          subsection 4.2. Then comparing the coefficients of t0 , t1 , t2 in (4.6), we get
+          9 linear equations with the 9 unknown m11 , m12 , . . . , m33 . We can solve
+          this system and get the values mij for i, j ∈ {1, 2, 3}.
+16                                           SONG TIAN
+
+
+     (2) Increase the accuracy of X1 (t), Y1 (t), X2 (t), Y2 (t), X3 (t), Y3 (t). Their co-
+         efficients can be computed one by one using (4.6). See [7, 17] for more
+         details.
+     (3) Repeat the above process for X̄1 (t), . . . , Ȳ3 (t) by using (4.7).
+     (4) Using continued fraction to recover Ai , Bi from
+
+                                pi (R1 (t), R2 (t), R3 (t)) + pi (R̄1 (t), R̄2 (t), R̄3 (t))
+           Ai (U (t))     =
+                                                            2
+                                pi (R1 (t), R2 (t), R3 (t)) − pi (R̄1 (t), R̄2 (t), R̄3 (t))
+           Bi (U (t))     =
+                                                         2V (t)
+
+         for i = 1, 2, . . . , 6.
+
+Remark 4.4. If we like, we can write F (P ) as [(R1′ ) + (R2′ ) + (R3′ ) − 3(O′ )] with O′
+a fixed rational point on D. Once the expressions for p1 , . . . , p6 is given, we can
+use interpolation to find the rational fractions for the six functions x(R1′ ) + x(R2′ ) +
+x(R3′ ), x(R1′ )x(R2′ )+x(R1′ )x(R3′ )+x(R2′ )x(R3′ ), x(R1′ )x(R2′ )x(R3′ ), y(R1′ )+y(R2′ )+
+y(R3′ ),y(R1′ )y(R2′ ) + y(R1′ )y(R3′ ) + y(R2′ )y(R3′ ),y(R1′ )y(R2′ )y(R3′ ).
+
+
+
+                            5. Evaluation of Weil functions
+   The main aspect of computation is to evaluate Weil functions, which reduces to
+evaluate functions like (2.2)
+                                                        g
+                                     det(fiDP (zj )) N Y EP
+                              gP = (                 )     h (zi ).
+                                     det(fiD0 (zj ))   i=1
+
+To compute the Weil pairing for the ℓ-torsion points or a normalization of a Weil
+set (see (2.3),(2.4),(4.1)), we can always choose pairwise distinct points z1 , . . . , zg
+such that the fiDP , fiD0 , hEP are regular at these points and that the denomina-
+tor is nonzero. However, we also need to evaluate functions at some given point
+(z1 , . . . , zg ) which may not satisfy these conditions. This difficulty is resolved by
+Couveignes and Ezome in [7]. Assume for example that z1 = z2 = · · · = zg . We fix
+a local parameter u at z1 and g pairwise distinct scalars c1 , . . . , cg in Fq (or a small
+degree extension of it). Then we consider the field k((t)) of formal series in t with
+coefficients in k, and take g points z1 (t), . . . , zg (t) in C(k((t))) associated with the
+values c1 t, . . . , cg t of the local parameter u. We do the evaluation with (z1 , . . . , zg )
+replaced by (z1 (t), . . . , zg (t)) and set t = 0 in the result. It is pointed out in [7]
+that the necessary t-adic accuracy is g(g − 1)/2.
+
+
+
+                                         6. An example
+   We now give an example of computation which was done with the computational
+algebra system Magma [4].
+   Let C/F257 be the hyperelliptic curve given by
+
+                  y 2 = x7 + 13x5 + 6x4 + 138x3 + 125x2 + 104x + 167.
+                  ISOGENIES AND DISCRETE LOGARITHM PROBLEM                                  17
+
+
+Let F2576 = F257 [b] with b6 + 3b4 + 62b3 + 18b2 + 138b + 3 = 0. Then the following
+three points (with Mumford representation)
+
+        T1 = (x3 + 15x2 + 224x + 57, 168x2 + 119x + 53)
+        T2 = (x3 + b41470257160332 x2 + b226656780125958 x + b186444594999936 ,
+                b111992175485190 x2 + b214167145454262 x + b155385077009526 )
+        T3 = (x3 + b79934907834054 x2 + b95549446438992 x + b131411603284416 ,
+                b60233090689044 x2 + b87544041188058 x + b104379562339416 )
+
+generate an F257 -rational maximal isotropic subgroup V of JC [3]. Applying Rie-
+mann’s construction, we get the following equation
+
+        x4 + b287508602266704 x3 y + b257542339384785 x3 z + b256360092006564 x2 y 2
+        + b64696415568330 x2 yz + b199437716393916 x2 z 2 + b50793011898993 xy 3
+        + b10112359493418 xy 2 z + b253764382818219 xyz 2 + b121880543368038 xz 3
+        + b102842434295874 y 4 + b238870683374505 y 3 z + b100316525690745 y 2 z 2
+        + b195856073967645 yz 3 + b16813215482154 z 4 = 0
+
+for D. We compute its normalised Dixmier-Ohno Invariants and reconstruct a new
+curve over F257 with same invariants [15]. This new curve D′ is defined by
+
+      x4 + 89x3 y + 244x2 y 2 + 126xy 3 + 113y 4 + 131x3 z + 3x2 yz + 255xy 2 z
+       + 65y 3 z + 172x2 z 2 + 139xyz 2 + 21y 2 z 2 + 201xz 3 + 228yz 3 + 70z 4 .
+
+Under the isomorphism D → D′ , the Aronhold system (4.3) of bitangents for D
+corresponds to
+
+  x + b215522388288753 y + b47695611018783 z, x + b216848599369857 y + b96839584139298 z,
+  x + b20246531669091 y + b254174461244613 z, x + b38739323684880 y + b58104622990869 z,
+  x + b16896103674723 y + b203918041329093 z, x + b179653613588631 y + b27296390573907 z,
+  x + b139396127218803 y + b219732235963968 z.
+
+   Let F be the composition of the embedding C → JC , P 7→ [(P ) − (∞)] with the
+isogeny JC → JC /V = JD′ . Then F (P ) can be represented by the class of divisor
+D − 3((137 : 1 : 0)) with D an effective divisor of degree 3. Let P = (u, v). Then
+D is the divisor on D′ cut by the two polynomials
+
+                    x3 − C1 (u, v)x2 z + C2 (u, v)xz 2 − C3 (u, v)z 3
+
+and
+
+                    y 3 − C4 (u, v)y 2 z + C5 (u, v)yz 2 − C6 (u, v)z 3 ,
+
+where C1 , . . . , C6 are rational functions on C given by
+18                                SONG TIAN
+
+
+
+
+C1 (x, y) = [(63 + 142x + 147x2 + 10x3 + 202x4 + 122x5 + 127x6 + 64x7 + 245x8
+        + 169x9 + 249x10 + 187x11 + 209x12 + 139x13 + 91x14 + 215x15 + 206x16
+        + 77x17 + 62x18 + 85x19 + 250x20 + 239x21 + 104x22 + 57x23 + 58x24
+        + 132x25 + 200x26 + 25x27 + 73x28 + 29x30 + 196x31 + 106x32 + 14x33
+        + 83x34 ) + y(103x + 207x + 60x2 + 219x3 + 90x4 + 15x5 + 93x6 + 200x7
+        + 211x8 + 35x9 + 142x10 + 185x11 + 89x12 + 54x13 + 95x14 + 197x15
+        + 202x16 + 50x17 + 131x18 + 198x19 + 132x20 + 16x21 + 13x22 + 76x23
+        + 110x24 + 240x25 + 129x26 + 12x27 + 39x28 + 246x29 + 54x30 )]/p(x),
+
+
+
+
+C2 (x, y) = [(181 + 22x + 86x2 + 48x3 + 200x4 + 188x5 + 5x6 + 153x7 + 223x8
+        + 228x9 + 37x10 + 41x11 + 16x12 + 217x13 + 80x14 + 208x15 + 218x16
+        + 162x17 + 167x18 + 41x19 + 215x20 + 91x21 + 117x22 + 18x23 + 194x24
+        + 237x25 + 68x26 + 49x27 + 164x28 + 184x29 + 98x30 + 86x31 + 211x32
+        + 201x33 + 188x34 ) + y(168 + 179x + 79x2 + 22x3 + 51x4 + 36x5 + 123x6
+        + 43x7 + 134x8 + 189x9 + 126x10 + 188x11 + 90x12 + 55x13 + 224x14
+        + 103x15 + 32x16 + 99x17 + 118x18 + 79x19 + 208x20 + 116x21 + 118x22
+        + 205x23 + 236x24 + 8x25 + 14x26 + 18x27 + 135x28 + 157x29 + 139x30
+        + 51x31 )]/p(x),
+
+
+
+
+C3 (x, y) = [(34 + 42x + 33x2 + 147x3 + 62x4 + 245x5 + 74x6 + 235x7 + 120x8
+        + 116x9 + 199x10 + 233x11 + 64x12 + 169x13 + 204x14 + 242x15 + 207x16
+        + 102x17 + 120x18 + 256x19 + 39x20 + 203x21 + 19x22 + 86x23 + 128x24
+        + 53x25 + 192x26 + 5x27 + 166x28 + 39x29 + 161x30 + 230x31 + 178x32
+        + 122x33 + 174x34 + 190x35 ) + y(79 + 233x + 180x2 + 115x4 + 199x5
+        + 235x6 + 77x7 + 198x8 + 148x9 + 30x10 + 96x11 + 166x12 + 236x13
+        + 95x15 + 96x16 + 37x17 + 247x18 + 147x19 + 144x20 + 93x21 + 246x22
+        + 80x23 + 178x24 + 113x25 + 213x26 + 240x27 + 93x28 + 234x29 + 211x30
+        + 87x31 )]/p(x),
+                ISOGENIES AND DISCRETE LOGARITHM PROBLEM                       19
+
+
+C4 (x, y) = [(116 + 173x + 41x2 + 5x3 + 85x4 + 22x5 + 203x6 + 239x7 + 126x8
+        + 25x9 + 102x10 + 110x11 + 180x12 + 252x13 + 104x14 + 180x15 + 197x16
+        + 15x17 + 211x18 + 99x19 + 171x20 + 45x21 + 54x22 + 48x23 + 31x24
+        + 214x25 + 32x26 + 115x27 + 240x28 + 64x29 + 186x30 + 124x31 + 59x32
+        + 230x33 + 22x34 ) + y(74 + 109x + 212x2 + 93x3 + 208x4 + 73x5 + 39x6
+        + 69x7 + 122x8 + 158x9 + 220x10 + 90x11 + 125x12 + 77x13 + 51x14
+        + 143x15 + 189x16 + 83x17 + 85x18 + 24x19 + 233x20 + 22x21 + 21x22
+        + 45x23 + 104x24 + 229x25 + 103x26 + 41x27 + 76x28 + 168x29 + 23x30 )]/
+        p(x),
+
+
+C5 (x, y) = [(226 + 152x + 5x2 + 62x3 + 143x4 + 191x5 + 255x6 + 4x7 + 139x8
+        + 49x9 + 191x10 + 239x11 + 229x12 + 36x13 + 198x14 + 250x15 + 50x16
+        + 113x17 + 120x18 + 2x19 + 28x20 + 105x21 + 193x22 + 200x23 + 135x24
+        + 118x25 + 155x26 + 76x27 + 174x28 + 37x29 + 204x30 + 57x31 + 13x32
+        + 155x33 + 91x34 ) + y(249 + 176x + 70x2 + 222x3 + 121x4 + 102x5
+        + 207x6 + 27x7 + 120x8 + 240x9 + 134x10 + 224x11 + 152x12 + 81x13
+        + 162x14 + 217x15 + 236x16 + 103x17 + 175x18 + 110x19 + 19x20 + 118x21
+        + 228x22 + 249x23 + 36x24 + 183x25 + 185x26 + 5x27 + 16x28 + 200x29
+        + 95x30 + 87x31 )]/p(x),
+
+
+C6 (x, y) = [(161 + 113x + 91x2 + 180x3 + 238x4 + 167x5 + 253x6 + 126x7 + 156x8
+        + 160x9 + 216x10 + 120x11 + 62x12 + 174x13 + 11x14 + 140x15 + 147x16
+        + 154x17 + 6x18 + 123x19 + 165x20 + 110x21 + 28x22 + 88x23 + 237x24
+        + 247x25 + 226x26 + 234x27 + 126x28 + 256x29 + 99x30 + 172x31 + 75x32
+        + 222x33 + 34x34 + 222x35 ) + y(43x0 + 256x1 + 48x2 + 185x3 + 13x4
+        + 13x5 + 254x6 + 151x7 + 115x8 + 74x9 + 163x10 + 37x11 + 143x12
+        + 94x13 + 35x14 + 110x15 + 164x16 + 208x17 + 241x18 + 204x19 + 196x20
+        + 46x21 + 125x22 + 55x23 + 159x24 + 213x25 + 68x26 + 35x27 + 121x28
+        + 57x29 + 83x30 + 196x31 )]/p(x)
+
+with
+
+  p(x) = 135 + 240x + 129x2 + 163x3 + 91x4 + 239x5 + 229x6 + 10x7 + 128x8
+       + 5x9 + 13x10 + 115x11 + 199x12 + 154x13 + 169x14 + 46x15 + 144x16
+       + 187x17 + 250x18 + 89x19 + 195x20 + 204x21 + 117x22 + 149x23
+       + 166x24 + 183x25 + 64x26 + 66x27 + 167x28 + 65x29 + 24x30 + 13x31
+       + 138x32 + 60x33 + x34 .
+20                                        SONG TIAN
+
+
+For example, P1 = (2, 7) and P2 = (121, 5) are two points on C, and the corre-
+sponding effective divisors defining F (P1 ) and F (P2 ) are cut respectively by
+              x3 + 239x2 z + 77xz 2 + 90z 3, y 3 + 101y 2z + 61yz 2 + 132z 3
+and
+              x3 + 90x2 z + 59xz 2 + 107z 3, y 3 + 59y 2 z + 231yz 2 + 192z 3.
+We checked that 86241[(P1 ) − (∞)] = [(P2 ) − (∞)] and that 86241F (P1) = F (P2 ).
+
+                                   Acknowledgements
+   Part of this work has been done while the author worked as a postdoc with
+Claus Diem at the University of Leipzig. I thank him for suggesting me to make
+use of Jean-Marc Couveignes and Tony Ezome’s approach. I thank Christophe
+Ritzenthaler for telling me about Milio’s paper. I thank Jean-Marc Couveignes for
+giving me the idea about how to construct the eight good functions on the Kummer
+varirty. I also thank Nicholas Shepherd-Barron for answering many questions about
+his paper.
+
+                                         References
+ 1. Arnaud Beauville, The coble hypersurfaces, Comptes Rendus Mathematique 337 (2003), no. 3,
+    189–194.
+ 2.          , Vector bundles on curves and theta functions, Advanced Studies in Pure Mathematics
+    (2005), 145–156.
+ 3. Arnaud Beauville and Christophe Ritzenthaler, Jacobians among abelian threefolds: a geo-
+    metric approach, Mathematische Annalen 350 (2011), no. 4, 793–799.
+ 4. Wieb Bosma, John Cannon, and Catherine Playoust, The Magma algebra system. I. The
+    user language, J. Symbolic Comput. 24 (1997), no. 3-4, 235–265, Computational algebra and
+    number theory (London, 1993). MR MR1484478
+ 5. Romain Cosset and Damien Robert, Computing (ℓ, ℓ)-isogenies in polynomial time on Jaco-
+    bians of genus 2 curves, Mathematics of Computation 84 (2015), no. 294, 1953–1975.
+ 6. Jeanmarc Couveignes, Linearizing torsion classes in the picard group of algebraic curves over
+    finite fields, Journal of Algebra 321 (2009), no. 8, 2085–2118.
+ 7. Jeanmarc Couveignes and Tony Ezome, Computing functions on jacobians and their quotients,
+    LMS Journal of Computation and Mathematics 18 (2015), no. 1, 555–577.
+ 8. Claus Diem and Emmanuel Thome, Index calculus in class groups of non-hyperelliptic curves
+    of genus three, Journal of Cryptology 21 (2008), no. 4, 593–611.
+ 9. Igor V Dolgachev and David Lehavi, On isogenous principally polarized abelian surfaces, AMS
+    Contemporary Mathematics 465 (2008), 51–69.
+10. Ron Donagi and Ron Livné, The arithmetic-geometric mean and isogenies for curves of higher
+    genus, Annali Della Scuola Normale Superiore Di Pisa-classe Di Scienze 28 (1999), no. 2, 323–
+    339.
+11. Alessio Fiorentino, Weber’s formula for the bitangents of a smooth plane quartic, arXiv:
+    Algebraic Geometry (2016), 12.
+12. Gerhard Frey and Ernst Kani, Correspondences on hyperelliptic curves and applications to the
+    discrete logarithm, Security and Intelligent Information Systems (Berlin, Heidelberg) (Pascal
+    "Bouvry, Franck Kłopotek, Mieczysław A.and Leprévost, Małgorzata Marciniak, Agnieszka
+    Mykowiecka, and Henryk Rybiński, eds.), Springer Berlin Heidelberg, 2011, pp. 1–19.
+13. Pierrick Gaudry, Emmanuel Thome, Nicolas Theriault, and Claus Diem, A double large prime
+    variation for small genus hyperelliptic index calculus, Mathematics of Computation 76 (2007),
+    no. 257, 475–492.
+14. Shoji Koizumi, Theta relations and projective normality of abelian varieties, American Journal
+    of Mathematics 98 (1976), no. 4, 865–889.
+15. Reynald Lercier, Christophe Ritzenthaler, and Jeroen Sijsling, Reconstructing plane quartics
+    from their invariants, Discrete and Computational Geometry 63 (2020), no. 1, 73–113.
+                    ISOGENIES AND DISCRETE LOGARITHM PROBLEM                                    21
+
+
+16. David Lubicz and Damien Robert, Computing isogenies between abelian varieties, Compositio
+    Mathematica 148 (2012), no. 05, 1483–1515.
+17. Enea Milio, Computing isogenies between jacobians of curves of genus 2 and 3, Mathematics
+    of Computation 89 (2020), 1331–1364.
+18. David Mumford, On the equations defining abelian varieties. I., Inventiones Mathematicae 1
+    (1966), no. 4, 287–354.
+19.          , Abelian varieties (second edition), Oxford University Press, 1974.
+20.          , Tata lectures on theta I, Birkhäuser, 1984.
+21.          , Tata lectures on theta II, Birkhäuser, 1984.
+22. Frans Oort and Kenji Ueno, Principally polarized abelian variaties dimension two or three
+    are jacobian varieties, Journal of the Faculty of Science. University of Tokyo. Section IA.
+    Mathematics (1973), no. 20, 377–381.
+23. Sevin Recillas, Jacobians of curves with g14 ’s are the pryms of trigonal curves, Boletín de la
+    Sociedad Matemática Mexicana 19 (1974), no. 1, 9–13.
+24. Qingchun Ren, Steven V Sam, Gus Schrader, and Bernd Sturmfels, The universal kummer
+    threefold, Experimental Mathematics 22 (2013), no. 3, 327–362.
+25. Christophe Ritzenthaler, Point counting on genus 3 non-hyperelliptic curves, algorithmic
+    number theory symposium (2004), 379–394.
+26. Nicholas Shepherd-Barron, Thomae’s formulae for non-hyperelliptic curves and spino-
+    rial square roots of theta-constants on the moduli space of curves, arXiv (2008), N/A,
+    arXiv:08023014v2.
+27. Benjamin Smith, Isogenies and the discrete logarithm problem in jacobians of genus 3 hyper-
+    elliptic curves, Journal of Cryptology 22 (2009), no. 4, 505–529.
+28.          , Computing low-degree isogenies in genus 2 with the dolgachev-lehavi method, AMS
+    Contemporary Mathematics 574 (2012), 159–170.
+29. Jacques Vélu, Isogénies entre courbes elliptiques, Compte Rendu Académie Sciences Paris
+    Série 273 (1971), A238–A241.
+30. Heinrich Weber, Theorie der abelschen functionen vom geschlecht drei, Cornell University
+    Library, 1876.
+31.          , Bernhard Riemann’s gesammelte mathematische werke und wissenschaftlicher nach-
+    lass, pp. 487–504, Druck und verlag von B.G. Teubner, Leipzig, 1892.
+
+  State Key Laboratory of Information Security, Institute of Information Engi-
+neering, Chinese Academy of Sciences, Beijing, 100093, China
+
+   State Key Laboratory of Cryptology, P.O. Box 5159, Beijing, 100878, China
+   E-mail address: tiansong@iie.ac.cn
+

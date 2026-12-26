@@ -1,0 +1,6 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "rows.jsonl": {"sha256": "58ea3f5b98fdb385385308fdb81fca83c6f1dccd23c110309b6d1ce99e25c070", "bytes": 89324}
+ }
+}

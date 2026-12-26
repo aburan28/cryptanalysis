@@ -1,0 +1,8 @@
+{
+  "candidate_count": 1,
+  "claim_boundary": "construction and equation verification do not establish family-wide subgroup preservation; only explicitly bound and replayed exact registry subgroups are certified, and no Jacobian solver or DLP advantage is established",
+  "result_sha256": "59402cba0714679ee82ba9b5759bfab1524b36cedbbb67f0a716cf641e52afc6",
+  "result_sha256_preimage": "compact sorted-key UTF-8 JSON of the complete result value; no trailing newline",
+  "schema_version": "curve-transfer-sweep-verification/v1",
+  "status": "verified"
+}

@@ -1,0 +1,294 @@
+{
+  "schema": "lead-testing.run/v1",
+  "lead_id": "LEAD-isogeny-pullback-base-20261212",
+  "phase": 1,
+  "started": "2026-12-12T22:12:45Z",
+  "lead": {
+    "schema": "lead-testing.lead/v1",
+    "id": "LEAD-isogeny-pullback-base-20261212",
+    "title": "Factor base of a horizontal-isogenous curve pulled back to the instance curve (isogeny-pullback): does any curve of the F_p-isogeny class decompose better than the registry prime-abscissa base?",
+    "hypothesis": "Owner's suspicion (2026-12-12): the horizontal isogeny class of a P-256-shaped, S59 or Goldilocks-prime curve contains a curve whose arithmetic or factor base is easier for prime-field index calculus than the base curve's. Lead arm: walk one horizontal ell-isogeny (ell = smallest split prime, eigenline 0) from the registry instance curve E to E', take the prime-abscissa base of the registry-pinned size on E', pull it back to E through the verified dual, and run the registry mitm oracle on E. By the transport-invariance lemma (cryptanalysis isogeny_class_ic) this arm's relation set is exactly the relation set of prime-abscissa on E', so its hit rate measures the far curve's yield on the same instance and targets, and its S carries the walk and pullback cost. Preregistered prediction of this session: the paired hit-rate ratio is within noise of 1 (an isogenous curve's abscissa base is a random same-size base, as crypto research/isogeny_ic_yield_cost_20261105 found on a cofactor-8 class) and the paired S ratio baseline/lead is below 1 at every m because the walk is charged; the owner's hypothesis predicts a lower bound above 1 for some m. Either outcome is recorded.",
+    "prior_art": [
+      "crypto research/isogeny_ic_yield_cost_20261105/README.md (Sage, toy Curve25519 class, cofactor 8, mixed ell: yield tracks |FB| only; pushforward of the base gives the identical relation set; isogenous curve = random same-size base)",
+      "workspace docs/results/index.json: RES-pkm-aux-curve-isogeny-20261123, RES-pkm-fixed-v-levels-20261202, RES-p256-isogeny-scalar-and-pure-ic-obstructions-20261207, RES-husemoller-volcano-archive-audit-20261129 (IC yield floor/crater ratio 0.980 [0.957, 1.004]), RES-aux-twist-relations-20261124, RES-conductor-gap, RES-c4-sparsity-automorphism-20261129, RES-m31-curve-structure-20261126",
+      "cryptanalysis suite/src/cryptanalysis/isogeny_class_ic.rs (transport-invariance lemma, unit test pullback_of_a_far_base_preserves_decomposability_exactly)",
+      "Kohel 1996 Prop. 23; Galbraith, Mathematics of Public Key Cryptography, Thm 25.4.6 and Lemma 25.1.16; Sutherland, Isogeny volcanoes, sec. 2.9; Velu 1971; Elkies 1998 (kernel from Frobenius eigenvalue)",
+      "research-kb: MCP server not connected in this session; lead atlas: crypto-autoresearcher checkout is an AES-SIV vault without a key. Recorded as a gap in the note's 'Sources checked', not as absence of prior art."
+    ],
+    "kind": "bench",
+    "regimes": [
+      "prime"
+    ],
+    "regimes_excluded_because": "char2 and koblitz: the walker is a prime-field (short Weierstrass over F_p, p < 2^63) instrument; a binary-field Velu transport is a different lead. Also the question is about prime fields.",
+    "bench": {
+      "prime": {
+        "factor_base": "isogeny-pullback",
+        "oracle": "mitm:m={m}"
+      }
+    },
+    "instance_params_alias": {
+      "isogeny-pullback": "prime-abscissa"
+    },
+    "note": "The factor-base size comes from the registry's per-instance factor_base_params for prime-abscissa (40 at degree 16, 63 at degree 18 in phase 1); isogeny-pullback reads the same `size`. ell and eigen stay at their defaults (smallest split prime, eigenline 0; steps 1), recorded in every row's factor-base parameters. A cofactor other than one is refused by the plug-in and recorded as a crashed cell, not a negative.",
+    "protocol": "docs/notes/isogeny-factor-base-yield-20261212/protocol.json",
+    "seed_manifest": "docs/notes/isogeny-factor-base-yield-20261212/seed_manifest.json"
+  },
+  "lead_sha256": "e721c4adc063b1993b1d9fca370926921728b6dec1f3e0851b495fdb8eba2a10",
+  "registry_sha256": "e840213ad5cfcc8c9d676204ee68ff3b9050f34bc91f73940a8327131d38bee2",
+  "cryptanalysis": {
+    "path": "/home/user/cryptanalysis",
+    "commit": "64b5c9ace8e324d44ceb86913f15cd91ccca4bb3",
+    "dirty": false,
+    "diff_sha256": null
+  },
+  "binaries": {
+    "ic": {
+      "path": "/home/user/cryptanalysis/suite/target/release/ca-ic",
+      "sha256": "fcd78db0d748185e0cb0409544a2ac4697e81fcafa9d027fd58df97d8643338d"
+    }
+  },
+  "host": {
+    "node": "vm",
+    "machine": "x86_64",
+    "cpus": 4,
+    "mem_available_gib": 14.829132080078125,
+    "python": "3.13.18"
+  },
+  "memory_ceiling_gib": 11.9,
+  "cells": [
+    {
+      "id": "bench-prime-16",
+      "kind": "bench",
+      "regime": "prime",
+      "degree": 16,
+      "arms": [
+        {
+          "arm": "baseline",
+          "m": null,
+          "config": {
+            "factor_base": "prime-abscissa:size=40",
+            "oracle": "mitm"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "prime-abscissa:size=40",
+            "--oracle",
+            "mitm",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "8",
+            "--json",
+            "--out",
+            "{cell_dir}/baseline.json"
+          ]
+        },
+        {
+          "arm": "lead-m2",
+          "m": 2,
+          "config": {
+            "factor_base": "isogeny-pullback:size=40",
+            "oracle": "mitm:m=2"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "isogeny-pullback:size=40",
+            "--oracle",
+            "mitm:m=2",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m2.json"
+          ]
+        },
+        {
+          "arm": "lead-m3",
+          "m": 3,
+          "config": {
+            "factor_base": "isogeny-pullback:size=40",
+            "oracle": "mitm:m=3"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "16",
+            "--factor-base",
+            "isogeny-pullback:size=40",
+            "--oracle",
+            "mitm:m=3",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m3.json"
+          ]
+        }
+      ],
+      "m_unsupported": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "wall_seconds": 1800
+    },
+    {
+      "id": "bench-prime-18",
+      "kind": "bench",
+      "regime": "prime",
+      "degree": 18,
+      "arms": [
+        {
+          "arm": "baseline",
+          "m": null,
+          "config": {
+            "factor_base": "prime-abscissa:size=63",
+            "oracle": "mitm"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "prime-abscissa:size=63",
+            "--oracle",
+            "mitm",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "8",
+            "--json",
+            "--out",
+            "{cell_dir}/baseline.json"
+          ]
+        },
+        {
+          "arm": "lead-m2",
+          "m": 2,
+          "config": {
+            "factor_base": "isogeny-pullback:size=63",
+            "oracle": "mitm:m=2"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "isogeny-pullback:size=63",
+            "--oracle",
+            "mitm:m=2",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m2.json"
+          ]
+        },
+        {
+          "arm": "lead-m3",
+          "m": 3,
+          "config": {
+            "factor_base": "isogeny-pullback:size=63",
+            "oracle": "mitm:m=3"
+          },
+          "cmd": [
+            "/home/user/cryptanalysis/suite/target/release/ca-ic",
+            "bench",
+            "--bits",
+            "18",
+            "--factor-base",
+            "isogeny-pullback:size=63",
+            "--oracle",
+            "mitm:m=3",
+            "--repeats",
+            "6",
+            "--seed",
+            "123145648762",
+            "--max-trials",
+            "2000000",
+            "--max-cofactor",
+            "8",
+            "--solver-budget-seconds",
+            "120",
+            "--rho-runs",
+            "0",
+            "--json",
+            "--out",
+            "{cell_dir}/lead-m3.json"
+          ]
+        }
+      ],
+      "m_unsupported": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "wall_seconds": 1800
+    }
+  ],
+  "jobs": 1,
+  "cell_memory_ceiling_gib": 11.9
+}

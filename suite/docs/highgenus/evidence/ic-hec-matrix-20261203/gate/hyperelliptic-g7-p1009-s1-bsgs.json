@@ -1,0 +1,134 @@
+{
+  "bound_lines": 1,
+  "bound_walk": 1,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "4437437717083364479311700",
+  "line_relations": {
+    "degree": 7,
+    "note": "lines leave as many points as the walk: no smoothness gain, but no group operation per trial",
+    "residual_degree": 7,
+    "walk_degree": 7
+  },
+  "operation": "hec-inspect",
+  "order": null,
+  "order_bits": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "plan_lattice": {
+    "fb_cap": 2000,
+    "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+    "order_bits": 69.85097321374451,
+    "places_by_degree": [
+      0,
+      1012
+    ]
+  },
+  "plan_lines": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 10882554144.0,
+        "products": 6133746185.466393,
+        "trials": 5126383.948149116,
+        "walk_trial_products": 3133.913624992423
+      },
+      "line_capacity": 994497446904.822,
+      "line_smooth_probability": 0.00020209176887229613,
+      "places_estimate": 1012.0,
+      "predicted_trials": 2622570.9387249337,
+      "score": 5463418.6096982965,
+      "use_lines": false,
+      "walk_smooth_probability": 0.00020209176887229613
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 3.8742965643114604e+20,
+        "products": 82177160627.33176,
+        "trials": 11090275.314893221,
+        "walk_trial_products": 4111.827249984846
+      },
+      "line_capacity": 9.810956376036661e+18,
+      "line_smooth_probability": 0.045947371506250674,
+      "places_estimate": 509545.0,
+      "predicted_trials": 5545398.825813954,
+      "score": 9.422323388828685e+16,
+      "use_lines": false,
+      "walk_smooth_probability": 0.045947371506250674
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 10882554144.0,
+        "products": 16181458723.83866,
+        "trials": 5126383.948149116,
+        "walk_trial_products": 3133.913624992423
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 1012.0,
+      "predicted_trials": 2622570.9387249337,
+      "score": 8669541.604998324,
+      "use_lines": false,
+      "walk_smooth_probability": 0.00020209176887229613
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 3.8742965643114604e+20,
+        "products": 103914100244.52246,
+        "trials": 11090275.314893221,
+        "walk_trial_products": 4111.827249984846
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 509545.0,
+      "predicted_trials": 5545398.825813954,
+      "score": 9.422323389357328e+16,
+      "use_lines": false,
+      "walk_smooth_probability": 0.045947371506250674
+    }
+  ],
+  "reduced_factor_base": null,
+  "rho": null,
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^15 + 917*x^14 + 912*x^13 + 770*x^12 + 624*x^11 + 748*x^10 + 814*x^9 + 880*x^8 + 36*x^7 + 960*x^6 + 654*x^5 + 864*x^4 + 651*x^3 + 318*x^2 + 954*x + 718 over F_1009",
+    "deg_f": 15,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_1009",
+    "genus": 7,
+    "h": null,
+    "line_degree": 7,
+    "line_residual_degree": 7,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 1009,
+    "plane_quartic": false,
+    "q": "1009",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "215ed6dad0f4fa1fe6becd77103e0a974e9174836189e4e80a1c7057975ae519",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": null
+}

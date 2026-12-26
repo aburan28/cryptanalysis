@@ -1,0 +1,1008 @@
+{
+  "exponent_ledger": {
+    "minimum_alpha_for_constant_mixing_coverage": {
+      "exact": "1/2",
+      "float": 0.5
+    },
+    "minimum_charged_sparse_linear_algebra_exponent": {
+      "exact": "1",
+      "float": 1.0
+    },
+    "rows": [
+      {
+        "alpha": {
+          "exact": "0",
+          "float": 0.0
+        },
+        "four_word_capacity_exponent": {
+          "exact": "0",
+          "float": 0.0
+        },
+        "mixing_mean_relation_exponent": {
+          "exact": "-2",
+          "float": -2.0
+        },
+        "pair_hash_query_exponent": {
+          "exact": "0",
+          "float": 0.0
+        },
+        "sparse_seed_linear_algebra_exponent": {
+          "exact": "0",
+          "float": 0.0
+        }
+      },
+      {
+        "alpha": {
+          "exact": "1/4",
+          "float": 0.25
+        },
+        "four_word_capacity_exponent": {
+          "exact": "1",
+          "float": 1.0
+        },
+        "mixing_mean_relation_exponent": {
+          "exact": "-1",
+          "float": -1.0
+        },
+        "pair_hash_query_exponent": {
+          "exact": "1/2",
+          "float": 0.5
+        },
+        "sparse_seed_linear_algebra_exponent": {
+          "exact": "1/2",
+          "float": 0.5
+        }
+      },
+      {
+        "alpha": {
+          "exact": "1/2",
+          "float": 0.5
+        },
+        "four_word_capacity_exponent": {
+          "exact": "2",
+          "float": 2.0
+        },
+        "mixing_mean_relation_exponent": {
+          "exact": "0",
+          "float": 0.0
+        },
+        "pair_hash_query_exponent": {
+          "exact": "1",
+          "float": 1.0
+        },
+        "sparse_seed_linear_algebra_exponent": {
+          "exact": "1",
+          "float": 1.0
+        }
+      },
+      {
+        "alpha": {
+          "exact": "3/4",
+          "float": 0.75
+        },
+        "four_word_capacity_exponent": {
+          "exact": "3",
+          "float": 3.0
+        },
+        "mixing_mean_relation_exponent": {
+          "exact": "1",
+          "float": 1.0
+        },
+        "pair_hash_query_exponent": {
+          "exact": "3/2",
+          "float": 1.5
+        },
+        "sparse_seed_linear_algebra_exponent": {
+          "exact": "3/2",
+          "float": 1.5
+        }
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "accepted_relations": 178,
+      "affine_points": 18,
+      "all_thresholds_exact_match": true,
+      "field_prime": 11,
+      "full_operator_pair_probes": 2304,
+      "full_operator_unique_line_keys": 1058,
+      "full_universe_exact_match": true,
+      "jacobian_order": 233,
+      "relations_using_tangent_limit": 48,
+      "targets": 18,
+      "thresholds": [
+        {
+          "candidate_four_point_lines_all_targets": 0,
+          "exact_match": true,
+          "explicit_seed_relations": 0,
+          "implicit_seed_relations": 0,
+          "pair_probes_all_targets": 192,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 6,
+          "threshold": 1,
+          "unique_line_keys_all_targets": 172
+        },
+        {
+          "candidate_four_point_lines_all_targets": 6,
+          "exact_match": true,
+          "explicit_seed_relations": 6,
+          "implicit_seed_relations": 6,
+          "pair_probes_all_targets": 640,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 10,
+          "threshold": 2,
+          "unique_line_keys_all_targets": 446
+        },
+        {
+          "candidate_four_point_lines_all_targets": 22,
+          "exact_match": true,
+          "explicit_seed_relations": 22,
+          "implicit_seed_relations": 22,
+          "pair_probes_all_targets": 960,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 12,
+          "threshold": 3,
+          "unique_line_keys_all_targets": 582
+        },
+        {
+          "candidate_four_point_lines_all_targets": 52,
+          "exact_match": true,
+          "explicit_seed_relations": 52,
+          "implicit_seed_relations": 52,
+          "pair_probes_all_targets": 1344,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 14,
+          "threshold": 4,
+          "unique_line_keys_all_targets": 748
+        },
+        {
+          "candidate_four_point_lines_all_targets": 178,
+          "exact_match": true,
+          "explicit_seed_relations": 178,
+          "implicit_seed_relations": 178,
+          "pair_probes_all_targets": 2304,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 18,
+          "threshold": 5,
+          "unique_line_keys_all_targets": 1058
+        }
+      ],
+      "weierstrass_targets": 0
+    },
+    {
+      "accepted_relations": 1968,
+      "affine_points": 38,
+      "all_thresholds_exact_match": true,
+      "field_prime": 31,
+      "full_operator_pair_probes": 24624,
+      "full_operator_unique_line_keys": 13304,
+      "full_universe_exact_match": true,
+      "jacobian_order": 1253,
+      "relations_using_tangent_limit": 228,
+      "targets": 38,
+      "thresholds": [
+        {
+          "candidate_four_point_lines_all_targets": 0,
+          "exact_match": true,
+          "explicit_seed_relations": 0,
+          "implicit_seed_relations": 0,
+          "pair_probes_all_targets": 432,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 6,
+          "threshold": 1,
+          "unique_line_keys_all_targets": 412
+        },
+        {
+          "candidate_four_point_lines_all_targets": 2,
+          "exact_match": true,
+          "explicit_seed_relations": 2,
+          "implicit_seed_relations": 2,
+          "pair_probes_all_targets": 1440,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 10,
+          "threshold": 2,
+          "unique_line_keys_all_targets": 1274
+        },
+        {
+          "candidate_four_point_lines_all_targets": 6,
+          "exact_match": true,
+          "explicit_seed_relations": 6,
+          "implicit_seed_relations": 6,
+          "pair_probes_all_targets": 2160,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 12,
+          "threshold": 3,
+          "unique_line_keys_all_targets": 1830
+        },
+        {
+          "candidate_four_point_lines_all_targets": 10,
+          "exact_match": true,
+          "explicit_seed_relations": 10,
+          "implicit_seed_relations": 10,
+          "pair_probes_all_targets": 3024,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 14,
+          "threshold": 4,
+          "unique_line_keys_all_targets": 2482
+        },
+        {
+          "candidate_four_point_lines_all_targets": 22,
+          "exact_match": true,
+          "explicit_seed_relations": 22,
+          "implicit_seed_relations": 22,
+          "pair_probes_all_targets": 4032,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 16,
+          "threshold": 5,
+          "unique_line_keys_all_targets": 3202
+        },
+        {
+          "candidate_four_point_lines_all_targets": 48,
+          "exact_match": true,
+          "explicit_seed_relations": 48,
+          "implicit_seed_relations": 48,
+          "pair_probes_all_targets": 5184,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 18,
+          "threshold": 6,
+          "unique_line_keys_all_targets": 3956
+        },
+        {
+          "candidate_four_point_lines_all_targets": 162,
+          "exact_match": true,
+          "explicit_seed_relations": 162,
+          "implicit_seed_relations": 162,
+          "pair_probes_all_targets": 7920,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 22,
+          "threshold": 7,
+          "unique_line_keys_all_targets": 5510
+        },
+        {
+          "candidate_four_point_lines_all_targets": 228,
+          "exact_match": true,
+          "explicit_seed_relations": 228,
+          "implicit_seed_relations": 228,
+          "pair_probes_all_targets": 9504,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 24,
+          "threshold": 8,
+          "unique_line_keys_all_targets": 6400
+        },
+        {
+          "candidate_four_point_lines_all_targets": 340,
+          "exact_match": true,
+          "explicit_seed_relations": 340,
+          "implicit_seed_relations": 340,
+          "pair_probes_all_targets": 11232,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 26,
+          "threshold": 9,
+          "unique_line_keys_all_targets": 7236
+        },
+        {
+          "candidate_four_point_lines_all_targets": 340,
+          "exact_match": true,
+          "explicit_seed_relations": 340,
+          "implicit_seed_relations": 340,
+          "pair_probes_all_targets": 11232,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 26,
+          "threshold": 10,
+          "unique_line_keys_all_targets": 7236
+        },
+        {
+          "candidate_four_point_lines_all_targets": 700,
+          "exact_match": true,
+          "explicit_seed_relations": 700,
+          "implicit_seed_relations": 700,
+          "pair_probes_all_targets": 15120,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 30,
+          "threshold": 11,
+          "unique_line_keys_all_targets": 9084
+        },
+        {
+          "candidate_four_point_lines_all_targets": 952,
+          "exact_match": true,
+          "explicit_seed_relations": 952,
+          "implicit_seed_relations": 952,
+          "pair_probes_all_targets": 17280,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 32,
+          "threshold": 12,
+          "unique_line_keys_all_targets": 10048
+        },
+        {
+          "candidate_four_point_lines_all_targets": 1228,
+          "exact_match": true,
+          "explicit_seed_relations": 1228,
+          "implicit_seed_relations": 1228,
+          "pair_probes_all_targets": 19584,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 34,
+          "threshold": 13,
+          "unique_line_keys_all_targets": 11100
+        },
+        {
+          "candidate_four_point_lines_all_targets": 1568,
+          "exact_match": true,
+          "explicit_seed_relations": 1568,
+          "implicit_seed_relations": 1568,
+          "pair_probes_all_targets": 22032,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 36,
+          "threshold": 14,
+          "unique_line_keys_all_targets": 12176
+        },
+        {
+          "candidate_four_point_lines_all_targets": 1968,
+          "exact_match": true,
+          "explicit_seed_relations": 1968,
+          "implicit_seed_relations": 1968,
+          "pair_probes_all_targets": 24624,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 38,
+          "threshold": 15,
+          "unique_line_keys_all_targets": 13304
+        }
+      ],
+      "weierstrass_targets": 0
+    },
+    {
+      "accepted_relations": 3726,
+      "affine_points": 50,
+      "all_thresholds_exact_match": true,
+      "field_prime": 53,
+      "full_operator_pair_probes": 57600,
+      "full_operator_unique_line_keys": 36770,
+      "full_universe_exact_match": true,
+      "jacobian_order": 2719,
+      "relations_using_tangent_limit": 346,
+      "targets": 50,
+      "thresholds": [
+        {
+          "candidate_four_point_lines_all_targets": 0,
+          "exact_match": true,
+          "explicit_seed_relations": 0,
+          "implicit_seed_relations": 0,
+          "pair_probes_all_targets": 192,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 4,
+          "threshold": 1,
+          "unique_line_keys_all_targets": 192
+        },
+        {
+          "candidate_four_point_lines_all_targets": 0,
+          "exact_match": true,
+          "explicit_seed_relations": 0,
+          "implicit_seed_relations": 0,
+          "pair_probes_all_targets": 576,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 6,
+          "threshold": 2,
+          "unique_line_keys_all_targets": 568
+        },
+        {
+          "candidate_four_point_lines_all_targets": 0,
+          "exact_match": true,
+          "explicit_seed_relations": 0,
+          "implicit_seed_relations": 0,
+          "pair_probes_all_targets": 1152,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 8,
+          "threshold": 3,
+          "unique_line_keys_all_targets": 1128
+        },
+        {
+          "candidate_four_point_lines_all_targets": 0,
+          "exact_match": true,
+          "explicit_seed_relations": 0,
+          "implicit_seed_relations": 0,
+          "pair_probes_all_targets": 1920,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 10,
+          "threshold": 4,
+          "unique_line_keys_all_targets": 1808
+        },
+        {
+          "candidate_four_point_lines_all_targets": 0,
+          "exact_match": true,
+          "explicit_seed_relations": 0,
+          "implicit_seed_relations": 0,
+          "pair_probes_all_targets": 1920,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 10,
+          "threshold": 5,
+          "unique_line_keys_all_targets": 1808
+        },
+        {
+          "candidate_four_point_lines_all_targets": 0,
+          "exact_match": true,
+          "explicit_seed_relations": 0,
+          "implicit_seed_relations": 0,
+          "pair_probes_all_targets": 2880,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 12,
+          "threshold": 6,
+          "unique_line_keys_all_targets": 2640
+        },
+        {
+          "candidate_four_point_lines_all_targets": 26,
+          "exact_match": true,
+          "explicit_seed_relations": 26,
+          "implicit_seed_relations": 26,
+          "pair_probes_all_targets": 5376,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 16,
+          "threshold": 7,
+          "unique_line_keys_all_targets": 4654
+        },
+        {
+          "candidate_four_point_lines_all_targets": 50,
+          "exact_match": true,
+          "explicit_seed_relations": 50,
+          "implicit_seed_relations": 50,
+          "pair_probes_all_targets": 6912,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 18,
+          "threshold": 8,
+          "unique_line_keys_all_targets": 5810
+        },
+        {
+          "candidate_four_point_lines_all_targets": 74,
+          "exact_match": true,
+          "explicit_seed_relations": 74,
+          "implicit_seed_relations": 74,
+          "pair_probes_all_targets": 8640,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 20,
+          "threshold": 9,
+          "unique_line_keys_all_targets": 7074
+        },
+        {
+          "candidate_four_point_lines_all_targets": 74,
+          "exact_match": true,
+          "explicit_seed_relations": 74,
+          "implicit_seed_relations": 74,
+          "pair_probes_all_targets": 8640,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 20,
+          "threshold": 10,
+          "unique_line_keys_all_targets": 7074
+        },
+        {
+          "candidate_four_point_lines_all_targets": 74,
+          "exact_match": true,
+          "explicit_seed_relations": 74,
+          "implicit_seed_relations": 74,
+          "pair_probes_all_targets": 8640,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 20,
+          "threshold": 11,
+          "unique_line_keys_all_targets": 7074
+        },
+        {
+          "candidate_four_point_lines_all_targets": 104,
+          "exact_match": true,
+          "explicit_seed_relations": 104,
+          "implicit_seed_relations": 104,
+          "pair_probes_all_targets": 10560,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 22,
+          "threshold": 12,
+          "unique_line_keys_all_targets": 8556
+        },
+        {
+          "candidate_four_point_lines_all_targets": 104,
+          "exact_match": true,
+          "explicit_seed_relations": 104,
+          "implicit_seed_relations": 104,
+          "pair_probes_all_targets": 10560,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 22,
+          "threshold": 13,
+          "unique_line_keys_all_targets": 8556
+        },
+        {
+          "candidate_four_point_lines_all_targets": 148,
+          "exact_match": true,
+          "explicit_seed_relations": 148,
+          "implicit_seed_relations": 148,
+          "pair_probes_all_targets": 12672,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 24,
+          "threshold": 14,
+          "unique_line_keys_all_targets": 10048
+        },
+        {
+          "candidate_four_point_lines_all_targets": 204,
+          "exact_match": true,
+          "explicit_seed_relations": 204,
+          "implicit_seed_relations": 204,
+          "pair_probes_all_targets": 14976,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 26,
+          "threshold": 15,
+          "unique_line_keys_all_targets": 11660
+        },
+        {
+          "candidate_four_point_lines_all_targets": 272,
+          "exact_match": true,
+          "explicit_seed_relations": 272,
+          "implicit_seed_relations": 272,
+          "pair_probes_all_targets": 17472,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 28,
+          "threshold": 16,
+          "unique_line_keys_all_targets": 13328
+        },
+        {
+          "candidate_four_point_lines_all_targets": 362,
+          "exact_match": true,
+          "explicit_seed_relations": 362,
+          "implicit_seed_relations": 362,
+          "pair_probes_all_targets": 20160,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 30,
+          "threshold": 17,
+          "unique_line_keys_all_targets": 15098
+        },
+        {
+          "candidate_four_point_lines_all_targets": 512,
+          "exact_match": true,
+          "explicit_seed_relations": 512,
+          "implicit_seed_relations": 512,
+          "pair_probes_all_targets": 23040,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 32,
+          "threshold": 18,
+          "unique_line_keys_all_targets": 16896
+        },
+        {
+          "candidate_four_point_lines_all_targets": 880,
+          "exact_match": true,
+          "explicit_seed_relations": 880,
+          "implicit_seed_relations": 880,
+          "pair_probes_all_targets": 29376,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 36,
+          "threshold": 19,
+          "unique_line_keys_all_targets": 20748
+        },
+        {
+          "candidate_four_point_lines_all_targets": 1138,
+          "exact_match": true,
+          "explicit_seed_relations": 1138,
+          "implicit_seed_relations": 1138,
+          "pair_probes_all_targets": 32832,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 38,
+          "threshold": 20,
+          "unique_line_keys_all_targets": 22770
+        },
+        {
+          "candidate_four_point_lines_all_targets": 1748,
+          "exact_match": true,
+          "explicit_seed_relations": 1748,
+          "implicit_seed_relations": 1748,
+          "pair_probes_all_targets": 40320,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 42,
+          "threshold": 21,
+          "unique_line_keys_all_targets": 27064
+        },
+        {
+          "candidate_four_point_lines_all_targets": 2154,
+          "exact_match": true,
+          "explicit_seed_relations": 2154,
+          "implicit_seed_relations": 2154,
+          "pair_probes_all_targets": 44352,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 44,
+          "threshold": 22,
+          "unique_line_keys_all_targets": 29358
+        },
+        {
+          "candidate_four_point_lines_all_targets": 2634,
+          "exact_match": true,
+          "explicit_seed_relations": 2634,
+          "implicit_seed_relations": 2634,
+          "pair_probes_all_targets": 48576,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 46,
+          "threshold": 23,
+          "unique_line_keys_all_targets": 31690
+        },
+        {
+          "candidate_four_point_lines_all_targets": 3726,
+          "exact_match": true,
+          "explicit_seed_relations": 3726,
+          "implicit_seed_relations": 3726,
+          "pair_probes_all_targets": 57600,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 50,
+          "threshold": 24,
+          "unique_line_keys_all_targets": 36770
+        },
+        {
+          "candidate_four_point_lines_all_targets": 3726,
+          "exact_match": true,
+          "explicit_seed_relations": 3726,
+          "implicit_seed_relations": 3726,
+          "pair_probes_all_targets": 57600,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 50,
+          "threshold": 25,
+          "unique_line_keys_all_targets": 36770
+        },
+        {
+          "candidate_four_point_lines_all_targets": 3726,
+          "exact_match": true,
+          "explicit_seed_relations": 3726,
+          "implicit_seed_relations": 3726,
+          "pair_probes_all_targets": 57600,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 50,
+          "threshold": 26,
+          "unique_line_keys_all_targets": 36770
+        }
+      ],
+      "weierstrass_targets": 0
+    },
+    {
+      "accepted_relations": 11442,
+      "affine_points": 67,
+      "all_thresholds_exact_match": true,
+      "field_prime": 61,
+      "full_operator_pair_probes": 141570,
+      "full_operator_unique_line_keys": 79764,
+      "full_universe_exact_match": true,
+      "jacobian_order": 4166,
+      "relations_using_tangent_limit": 732,
+      "targets": 67,
+      "thresholds": [
+        {
+          "candidate_four_point_lines_all_targets": 0,
+          "exact_match": true,
+          "explicit_seed_relations": 0,
+          "implicit_seed_relations": 0,
+          "pair_probes_all_targets": 260,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 4,
+          "threshold": 1,
+          "unique_line_keys_all_targets": 260
+        },
+        {
+          "candidate_four_point_lines_all_targets": 0,
+          "exact_match": true,
+          "explicit_seed_relations": 0,
+          "implicit_seed_relations": 0,
+          "pair_probes_all_targets": 780,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 6,
+          "threshold": 2,
+          "unique_line_keys_all_targets": 764
+        },
+        {
+          "candidate_four_point_lines_all_targets": 2,
+          "exact_match": true,
+          "explicit_seed_relations": 2,
+          "implicit_seed_relations": 2,
+          "pair_probes_all_targets": 2600,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 10,
+          "threshold": 3,
+          "unique_line_keys_all_targets": 2426
+        },
+        {
+          "candidate_four_point_lines_all_targets": 10,
+          "exact_match": true,
+          "explicit_seed_relations": 10,
+          "implicit_seed_relations": 10,
+          "pair_probes_all_targets": 5460,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 14,
+          "threshold": 4,
+          "unique_line_keys_all_targets": 4902
+        },
+        {
+          "candidate_four_point_lines_all_targets": 22,
+          "exact_match": true,
+          "explicit_seed_relations": 22,
+          "implicit_seed_relations": 22,
+          "pair_probes_all_targets": 7280,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 16,
+          "threshold": 5,
+          "unique_line_keys_all_targets": 6366
+        },
+        {
+          "candidate_four_point_lines_all_targets": 54,
+          "exact_match": true,
+          "explicit_seed_relations": 54,
+          "implicit_seed_relations": 54,
+          "pair_probes_all_targets": 11700,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 20,
+          "threshold": 6,
+          "unique_line_keys_all_targets": 9798
+        },
+        {
+          "candidate_four_point_lines_all_targets": 92,
+          "exact_match": true,
+          "explicit_seed_relations": 92,
+          "implicit_seed_relations": 92,
+          "pair_probes_all_targets": 14300,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 22,
+          "threshold": 7,
+          "unique_line_keys_all_targets": 11716
+        },
+        {
+          "candidate_four_point_lines_all_targets": 138,
+          "exact_match": true,
+          "explicit_seed_relations": 138,
+          "implicit_seed_relations": 138,
+          "pair_probes_all_targets": 17160,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 24,
+          "threshold": 8,
+          "unique_line_keys_all_targets": 13782
+        },
+        {
+          "candidate_four_point_lines_all_targets": 200,
+          "exact_match": true,
+          "explicit_seed_relations": 200,
+          "implicit_seed_relations": 200,
+          "pair_probes_all_targets": 20280,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 26,
+          "threshold": 9,
+          "unique_line_keys_all_targets": 15892
+        },
+        {
+          "candidate_four_point_lines_all_targets": 366,
+          "exact_match": true,
+          "explicit_seed_relations": 366,
+          "implicit_seed_relations": 366,
+          "pair_probes_all_targets": 27300,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 30,
+          "threshold": 10,
+          "unique_line_keys_all_targets": 20566
+        },
+        {
+          "candidate_four_point_lines_all_targets": 498,
+          "exact_match": true,
+          "explicit_seed_relations": 498,
+          "implicit_seed_relations": 498,
+          "pair_probes_all_targets": 31200,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 32,
+          "threshold": 11,
+          "unique_line_keys_all_targets": 23070
+        },
+        {
+          "candidate_four_point_lines_all_targets": 822,
+          "exact_match": true,
+          "explicit_seed_relations": 822,
+          "implicit_seed_relations": 822,
+          "pair_probes_all_targets": 39780,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 36,
+          "threshold": 12,
+          "unique_line_keys_all_targets": 28390
+        },
+        {
+          "candidate_four_point_lines_all_targets": 1018,
+          "exact_match": true,
+          "explicit_seed_relations": 1018,
+          "implicit_seed_relations": 1018,
+          "pair_probes_all_targets": 44460,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 38,
+          "threshold": 13,
+          "unique_line_keys_all_targets": 31154
+        },
+        {
+          "candidate_four_point_lines_all_targets": 1278,
+          "exact_match": true,
+          "explicit_seed_relations": 1278,
+          "implicit_seed_relations": 1278,
+          "pair_probes_all_targets": 49400,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 40,
+          "threshold": 14,
+          "unique_line_keys_all_targets": 33966
+        },
+        {
+          "candidate_four_point_lines_all_targets": 1570,
+          "exact_match": true,
+          "explicit_seed_relations": 1570,
+          "implicit_seed_relations": 1570,
+          "pair_probes_all_targets": 54600,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 42,
+          "threshold": 15,
+          "unique_line_keys_all_targets": 36926
+        },
+        {
+          "candidate_four_point_lines_all_targets": 1570,
+          "exact_match": true,
+          "explicit_seed_relations": 1570,
+          "implicit_seed_relations": 1570,
+          "pair_probes_all_targets": 54600,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 42,
+          "threshold": 16,
+          "unique_line_keys_all_targets": 36926
+        },
+        {
+          "candidate_four_point_lines_all_targets": 1904,
+          "exact_match": true,
+          "explicit_seed_relations": 1904,
+          "implicit_seed_relations": 1904,
+          "pair_probes_all_targets": 60060,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 44,
+          "threshold": 17,
+          "unique_line_keys_all_targets": 39924
+        },
+        {
+          "candidate_four_point_lines_all_targets": 2746,
+          "exact_match": true,
+          "explicit_seed_relations": 2746,
+          "implicit_seed_relations": 2746,
+          "pair_probes_all_targets": 71760,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 48,
+          "threshold": 18,
+          "unique_line_keys_all_targets": 46134
+        },
+        {
+          "candidate_four_point_lines_all_targets": 3264,
+          "exact_match": true,
+          "explicit_seed_relations": 3264,
+          "implicit_seed_relations": 3264,
+          "pair_probes_all_targets": 78000,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 50,
+          "threshold": 19,
+          "unique_line_keys_all_targets": 49360
+        },
+        {
+          "candidate_four_point_lines_all_targets": 3866,
+          "exact_match": true,
+          "explicit_seed_relations": 3866,
+          "implicit_seed_relations": 3866,
+          "pair_probes_all_targets": 84500,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 52,
+          "threshold": 20,
+          "unique_line_keys_all_targets": 52582
+        },
+        {
+          "candidate_four_point_lines_all_targets": 5334,
+          "exact_match": true,
+          "explicit_seed_relations": 5334,
+          "implicit_seed_relations": 5334,
+          "pair_probes_all_targets": 98280,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 56,
+          "threshold": 21,
+          "unique_line_keys_all_targets": 59242
+        },
+        {
+          "candidate_four_point_lines_all_targets": 6224,
+          "exact_match": true,
+          "explicit_seed_relations": 6224,
+          "implicit_seed_relations": 6224,
+          "pair_probes_all_targets": 105560,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 58,
+          "threshold": 22,
+          "unique_line_keys_all_targets": 62716
+        },
+        {
+          "candidate_four_point_lines_all_targets": 7176,
+          "exact_match": true,
+          "explicit_seed_relations": 7176,
+          "implicit_seed_relations": 7176,
+          "pair_probes_all_targets": 113100,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 60,
+          "threshold": 23,
+          "unique_line_keys_all_targets": 66344
+        },
+        {
+          "candidate_four_point_lines_all_targets": 7176,
+          "exact_match": true,
+          "explicit_seed_relations": 7176,
+          "implicit_seed_relations": 7176,
+          "pair_probes_all_targets": 113100,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 60,
+          "threshold": 24,
+          "unique_line_keys_all_targets": 66344
+        },
+        {
+          "candidate_four_point_lines_all_targets": 8270,
+          "exact_match": true,
+          "explicit_seed_relations": 8270,
+          "implicit_seed_relations": 8270,
+          "pair_probes_all_targets": 120900,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 62,
+          "threshold": 25,
+          "unique_line_keys_all_targets": 69970
+        },
+        {
+          "candidate_four_point_lines_all_targets": 8270,
+          "exact_match": true,
+          "explicit_seed_relations": 8270,
+          "implicit_seed_relations": 8270,
+          "pair_probes_all_targets": 120900,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 62,
+          "threshold": 26,
+          "unique_line_keys_all_targets": 69970
+        },
+        {
+          "candidate_four_point_lines_all_targets": 8860,
+          "exact_match": true,
+          "explicit_seed_relations": 8860,
+          "implicit_seed_relations": 8860,
+          "pair_probes_all_targets": 124930,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 63,
+          "threshold": 27,
+          "unique_line_keys_all_targets": 71902
+        },
+        {
+          "candidate_four_point_lines_all_targets": 10104,
+          "exact_match": true,
+          "explicit_seed_relations": 10104,
+          "implicit_seed_relations": 10104,
+          "pair_probes_all_targets": 133120,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 65,
+          "threshold": 28,
+          "unique_line_keys_all_targets": 75696
+        },
+        {
+          "candidate_four_point_lines_all_targets": 11442,
+          "exact_match": true,
+          "explicit_seed_relations": 11442,
+          "implicit_seed_relations": 11442,
+          "pair_probes_all_targets": 141570,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 67,
+          "threshold": 29,
+          "unique_line_keys_all_targets": 79764
+        },
+        {
+          "candidate_four_point_lines_all_targets": 11442,
+          "exact_match": true,
+          "explicit_seed_relations": 11442,
+          "implicit_seed_relations": 11442,
+          "pair_probes_all_targets": 141570,
+          "rejected_candidate_lines_all_targets": 0,
+          "seed_points": 67,
+          "threshold": 30,
+          "unique_line_keys_all_targets": 79764
+        }
+      ],
+      "weierstrass_targets": 1
+    }
+  ],
+  "operator": "pair-line hashing of (x,(y+b)/(x-a)) with conjugate tangent limit",
+  "schema": "prime-field-implicit-section-incidence/v1",
+  "scope": [
+    "The implicit and exhaustive relation sets are compared on every target and retained height seed.",
+    "The pair-line evaluator uses only seed pairs and does not enumerate all p^2 section parameters.",
+    "The coverage exponent is a capacity/mixing calculation, not an unconditional curve lower bound.",
+    "No wall time is measured and no performance or faster-DLP claim is made."
+  ]
+}

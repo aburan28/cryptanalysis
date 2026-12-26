@@ -1,0 +1,2164 @@
+{
+ "aa_pairs": {
+  "control_mod3": {
+   "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg Ed25519": {
+    "distance": 0.3333,
+    "expected_aa": 0.4942,
+    "same_group": true
+   },
+   "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg P-256": {
+    "distance": 0.4,
+    "expected_aa": 0.495,
+    "same_group": true
+   },
+   "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg X25519": {
+    "distance": 0.5667,
+    "expected_aa": 0.4943,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go Ed25519": {
+    "distance": 0.114,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go P-256": {
+    "distance": 0.084,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go P-384": {
+    "distance": 0.132,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go X25519": {
+    "distance": 0.122,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-ecparam P-256": {
+    "distance": 0.088,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-ecparam secp256k1": {
+    "distance": 0.118,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey Ed25519": {
+    "distance": 0.126,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey P-256": {
+    "distance": 0.114,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey P-384": {
+    "distance": 0.114,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey X25519": {
+    "distance": 0.142,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey secp256k1": {
+    "distance": 0.12,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1": {
+    "distance": 0.108,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl Ed25519": {
+    "distance": 0.084,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl X25519": {
+    "distance": 0.132,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library pycryptodome 4.6.0 run1 pycryptodome Ed25519": {
+    "distance": 0.12,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library pycryptodome 4.6.0 run1 pycryptodome P-256": {
+    "distance": 0.168,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library pycryptodome 4.6.0 run1 pycryptodome-rfc6979 P-256": {
+    "distance": 0.15,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography Ed25519": {
+    "distance": 0.122,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-256": {
+    "distance": 0.168,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-384": {
+    "distance": 0.16,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography X25519": {
+    "distance": 0.1,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography secp256k1": {
+    "distance": 0.172,
+    "expected_aa": 0.1216,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256": {
+    "distance": 0.078,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa secp256k1": {
+    "distance": 0.238,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256": {
+    "distance": 0.162,
+    "expected_aa": 0.1218,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.108,
+    "expected_aa": 0.1218,
+    "same_group": true
+   }
+  },
+  "encoding_v1": {
+   "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-ecparam P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-ecparam secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library pycryptodome 4.6.0 run1 pycryptodome Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library pycryptodome 4.6.0 run1 pycryptodome P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library pycryptodome 4.6.0 run1 pycryptodome-rfc6979 P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography Ed25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-384": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography X25519": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa secp256k1": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.0,
+    "expected_aa": 0.0,
+    "same_group": true
+   }
+  },
+  "nonce_v1": {
+   "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg P-256": {
+    "distance": 0.2556,
+    "expected_aa": 0.093,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go P-256": {
+    "distance": 0.1767,
+    "expected_aa": 0.2312,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go P-384": {
+    "distance": 0.1527,
+    "expected_aa": 0.2304,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-ecparam P-256": {
+    "distance": 0.2753,
+    "expected_aa": 0.2307,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-ecparam secp256k1": {
+    "distance": 0.2327,
+    "expected_aa": 0.231,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey P-256": {
+    "distance": 0.2447,
+    "expected_aa": 0.2311,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey P-384": {
+    "distance": 0.3233,
+    "expected_aa": 0.2307,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey secp256k1": {
+    "distance": 0.278,
+    "expected_aa": 0.2308,
+    "same_group": true
+   },
+   "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1": {
+    "distance": 0.2987,
+    "expected_aa": 0.1911,
+    "same_group": true
+   },
+   "Library pycryptodome 4.6.0 run1 pycryptodome P-256": {
+    "distance": 0.1613,
+    "expected_aa": 0.2309,
+    "same_group": true
+   },
+   "Library pycryptodome 4.6.0 run1 pycryptodome-rfc6979 P-256": {
+    "distance": 0.4007,
+    "expected_aa": 0.2308,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-256": {
+    "distance": 0.1813,
+    "expected_aa": 0.2309,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-384": {
+    "distance": 0.2107,
+    "expected_aa": 0.2305,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography secp256k1": {
+    "distance": 0.2273,
+    "expected_aa": 0.2307,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256": {
+    "distance": 0.2973,
+    "expected_aa": 0.2303,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa secp256k1": {
+    "distance": 0.222,
+    "expected_aa": 0.2307,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256": {
+    "distance": 0.242,
+    "expected_aa": 0.2305,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.1833,
+    "expected_aa": 0.1912,
+    "same_group": true
+   }
+  },
+  "scalar_v1": {
+   "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg Ed25519": {
+    "distance": 1.6333,
+    "expected_aa": 1.5227,
+    "same_group": false
+   },
+   "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg P-256": {
+    "distance": 1.4333,
+    "expected_aa": 1.4812,
+    "same_group": false
+   },
+   "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg X25519": {
+    "distance": 0.4,
+    "expected_aa": 0.3783,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go Ed25519": {
+    "distance": 0.352,
+    "expected_aa": 0.3845,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go P-256": {
+    "distance": 0.366,
+    "expected_aa": 0.3684,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go P-384": {
+    "distance": 0.392,
+    "expected_aa": 0.3671,
+    "same_group": true
+   },
+   "Library Go 1.24.7 run1 go X25519": {
+    "distance": 0.416,
+    "expected_aa": 0.3844,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-ecparam P-256": {
+    "distance": 0.382,
+    "expected_aa": 0.3673,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-ecparam secp256k1": {
+    "distance": 0.35,
+    "expected_aa": 0.3678,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey Ed25519": {
+    "distance": 0.362,
+    "expected_aa": 0.3852,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey P-256": {
+    "distance": 0.366,
+    "expected_aa": 0.3662,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey P-384": {
+    "distance": 0.38,
+    "expected_aa": 0.3668,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey X25519": {
+    "distance": 0.074,
+    "expected_aa": 0.0944,
+    "same_group": true
+   },
+   "Library OpenSSL 3.0.13 run1 openssl-genpkey secp256k1": {
+    "distance": 0.472,
+    "expected_aa": 0.3691,
+    "same_group": true
+   },
+   "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1": {
+    "distance": 0.332,
+    "expected_aa": 0.3665,
+    "same_group": true
+   },
+   "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl Ed25519": {
+    "distance": 0.448,
+    "expected_aa": 0.3856,
+    "same_group": true
+   },
+   "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl X25519": {
+    "distance": 0.382,
+    "expected_aa": 0.3863,
+    "same_group": true
+   },
+   "Library pycryptodome 4.6.0 run1 pycryptodome Ed25519": {
+    "distance": 0.412,
+    "expected_aa": 0.3843,
+    "same_group": true
+   },
+   "Library pycryptodome 4.6.0 run1 pycryptodome P-256": {
+    "distance": 0.39,
+    "expected_aa": 0.3682,
+    "same_group": true
+   },
+   "Library pycryptodome 4.6.0 run1 pycryptodome-rfc6979 P-256": {
+    "distance": 0.388,
+    "expected_aa": 0.3675,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography Ed25519": {
+    "distance": 0.318,
+    "expected_aa": 0.3829,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-256": {
+    "distance": 0.364,
+    "expected_aa": 0.3686,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-384": {
+    "distance": 0.436,
+    "expected_aa": 0.3672,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography X25519": {
+    "distance": 0.08,
+    "expected_aa": 0.0943,
+    "same_group": true
+   },
+   "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography secp256k1": {
+    "distance": 0.314,
+    "expected_aa": 0.3662,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256": {
+    "distance": 0.442,
+    "expected_aa": 0.3675,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa secp256k1": {
+    "distance": 0.414,
+    "expected_aa": 0.3667,
+    "same_group": true
+   },
+   "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256": {
+    "distance": 0.36,
+    "expected_aa": 0.3659,
+    "same_group": true
+   },
+   "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+    "distance": 0.396,
+    "expected_aa": 0.3684,
+    "same_group": true
+   }
+  }
+ },
+ "evaluation": {
+  "encoding_v1": {
+   "complex-a0.0": {
+    "1": {
+     "n": 26180,
+     "per_group": {
+      "1": {
+       "correct": 120,
+       "n": 120
+      },
+      "10": {
+       "correct": 1000,
+       "n": 1000
+      },
+      "2": {
+       "correct": 60,
+       "n": 60
+      },
+      "3": {
+       "correct": 7000,
+       "n": 7000
+      },
+      "4": {
+       "correct": 6000,
+       "n": 6000
+      },
+      "5": {
+       "correct": 7000,
+       "n": 7000
+      },
+      "6": {
+       "correct": 1000,
+       "n": 1000
+      },
+      "7": {
+       "correct": 2000,
+       "n": 2000
+      },
+      "8": {
+       "correct": 1000,
+       "n": 1000
+      },
+      "9": {
+       "correct": 1000,
+       "n": 1000
+      }
+     },
+     "top": {
+      "1": 26180,
+      "2": 26180,
+      "3": 26180
+     }
+    },
+    "10": {
+     "n": 2618,
+     "per_group": {
+      "1": {
+       "correct": 12,
+       "n": 12
+      },
+      "10": {
+       "correct": 100,
+       "n": 100
+      },
+      "2": {
+       "correct": 6,
+       "n": 6
+      },
+      "3": {
+       "correct": 700,
+       "n": 700
+      },
+      "4": {
+       "correct": 600,
+       "n": 600
+      },
+      "5": {
+       "correct": 700,
+       "n": 700
+      },
+      "6": {
+       "correct": 100,
+       "n": 100
+      },
+      "7": {
+       "correct": 200,
+       "n": 200
+      },
+      "8": {
+       "correct": 100,
+       "n": 100
+      },
+      "9": {
+       "correct": 100,
+       "n": 100
+      }
+     },
+     "top": {
+      "1": 2618,
+      "2": 2618,
+      "3": 2618
+     }
+    },
+    "100": {
+     "n": 260,
+     "per_group": {
+      "10": {
+       "correct": 10,
+       "n": 10
+      },
+      "3": {
+       "correct": 70,
+       "n": 70
+      },
+      "4": {
+       "correct": 60,
+       "n": 60
+      },
+      "5": {
+       "correct": 70,
+       "n": 70
+      },
+      "6": {
+       "correct": 10,
+       "n": 10
+      },
+      "7": {
+       "correct": 20,
+       "n": 20
+      },
+      "8": {
+       "correct": 10,
+       "n": 10
+      },
+      "9": {
+       "correct": 10,
+       "n": 10
+      }
+     },
+     "top": {
+      "1": 260,
+      "2": 260,
+      "3": 260
+     }
+    }
+   },
+   "complex-a0.5": {
+    "1": {
+     "n": 26180,
+     "per_group": {
+      "1": {
+       "correct": 0,
+       "n": 120
+      },
+      "10": {
+       "correct": 0,
+       "n": 1000
+      },
+      "2": {
+       "correct": 60,
+       "n": 60
+      },
+      "3": {
+       "correct": 7000,
+       "n": 7000
+      },
+      "4": {
+       "correct": 6000,
+       "n": 6000
+      },
+      "5": {
+       "correct": 7000,
+       "n": 7000
+      },
+      "6": {
+       "correct": 0,
+       "n": 1000
+      },
+      "7": {
+       "correct": 0,
+       "n": 2000
+      },
+      "8": {
+       "correct": 1000,
+       "n": 1000
+      },
+      "9": {
+       "correct": 1000,
+       "n": 1000
+      }
+     },
+     "top": {
+      "1": 22060,
+      "2": 22180,
+      "3": 22180
+     }
+    },
+    "10": {
+     "n": 2618,
+     "per_group": {
+      "1": {
+       "correct": 0,
+       "n": 12
+      },
+      "10": {
+       "correct": 0,
+       "n": 100
+      },
+      "2": {
+       "correct": 6,
+       "n": 6
+      },
+      "3": {
+       "correct": 700,
+       "n": 700
+      },
+      "4": {
+       "correct": 600,
+       "n": 600
+      },
+      "5": {
+       "correct": 700,
+       "n": 700
+      },
+      "6": {
+       "correct": 0,
+       "n": 100
+      },
+      "7": {
+       "correct": 0,
+       "n": 200
+      },
+      "8": {
+       "correct": 100,
+       "n": 100
+      },
+      "9": {
+       "correct": 100,
+       "n": 100
+      }
+     },
+     "top": {
+      "1": 2206,
+      "2": 2218,
+      "3": 2218
+     }
+    },
+    "100": {
+     "n": 260,
+     "per_group": {
+      "10": {
+       "correct": 0,
+       "n": 10
+      },
+      "3": {
+       "correct": 70,
+       "n": 70
+      },
+      "4": {
+       "correct": 60,
+       "n": 60
+      },
+      "5": {
+       "correct": 70,
+       "n": 70
+      },
+      "6": {
+       "correct": 0,
+       "n": 10
+      },
+      "7": {
+       "correct": 0,
+       "n": 20
+      },
+      "8": {
+       "correct": 10,
+       "n": 10
+      },
+      "9": {
+       "correct": 10,
+       "n": 10
+      }
+     },
+     "top": {
+      "1": 220,
+      "2": 220,
+      "3": 220
+     }
+    }
+   },
+   "naive-a0.5": {
+    "1": {
+     "n": 26180,
+     "per_group": {
+      "1": {
+       "correct": 120,
+       "n": 120
+      },
+      "10": {
+       "correct": 1000,
+       "n": 1000
+      },
+      "2": {
+       "correct": 60,
+       "n": 60
+      },
+      "3": {
+       "correct": 7000,
+       "n": 7000
+      },
+      "4": {
+       "correct": 6000,
+       "n": 6000
+      },
+      "5": {
+       "correct": 7000,
+       "n": 7000
+      },
+      "6": {
+       "correct": 1000,
+       "n": 1000
+      },
+      "7": {
+       "correct": 2000,
+       "n": 2000
+      },
+      "8": {
+       "correct": 1000,
+       "n": 1000
+      },
+      "9": {
+       "correct": 1000,
+       "n": 1000
+      }
+     },
+     "top": {
+      "1": 26180,
+      "2": 26180,
+      "3": 26180
+     }
+    },
+    "10": {
+     "n": 2618,
+     "per_group": {
+      "1": {
+       "correct": 12,
+       "n": 12
+      },
+      "10": {
+       "correct": 100,
+       "n": 100
+      },
+      "2": {
+       "correct": 6,
+       "n": 6
+      },
+      "3": {
+       "correct": 700,
+       "n": 700
+      },
+      "4": {
+       "correct": 600,
+       "n": 600
+      },
+      "5": {
+       "correct": 700,
+       "n": 700
+      },
+      "6": {
+       "correct": 100,
+       "n": 100
+      },
+      "7": {
+       "correct": 200,
+       "n": 200
+      },
+      "8": {
+       "correct": 100,
+       "n": 100
+      },
+      "9": {
+       "correct": 100,
+       "n": 100
+      }
+     },
+     "top": {
+      "1": 2618,
+      "2": 2618,
+      "3": 2618
+     }
+    },
+    "100": {
+     "n": 260,
+     "per_group": {
+      "10": {
+       "correct": 10,
+       "n": 10
+      },
+      "3": {
+       "correct": 70,
+       "n": 70
+      },
+      "4": {
+       "correct": 60,
+       "n": 60
+      },
+      "5": {
+       "correct": 70,
+       "n": 70
+      },
+      "6": {
+       "correct": 10,
+       "n": 10
+      },
+      "7": {
+       "correct": 20,
+       "n": 20
+      },
+      "8": {
+       "correct": 10,
+       "n": 10
+      },
+      "9": {
+       "correct": 10,
+       "n": 10
+      }
+     },
+     "top": {
+      "1": 260,
+      "2": 260,
+      "3": 260
+     }
+    }
+   }
+  },
+  "nonce_v1": {
+   "complex-a0.0": {
+    "1": {
+     "n": 51180,
+     "per_group": {
+      "1": {
+       "correct": 180,
+       "n": 180
+      },
+      "2": {
+       "correct": 22415,
+       "n": 45000
+      },
+      "3": {
+       "correct": 4286,
+       "n": 6000
+      }
+     },
+     "top": {
+      "1": 26881,
+      "2": 44462,
+      "3": 50824
+     }
+    },
+    "10": {
+     "n": 5118,
+     "per_group": {
+      "1": {
+       "correct": 18,
+       "n": 18
+      },
+      "2": {
+       "correct": 4369,
+       "n": 4500
+      },
+      "3": {
+       "correct": 579,
+       "n": 600
+      }
+     },
+     "top": {
+      "1": 4966,
+      "2": 5097,
+      "3": 5118
+     }
+    },
+    "100": {
+     "n": 511,
+     "per_group": {
+      "1": {
+       "correct": 1,
+       "n": 1
+      },
+      "2": {
+       "correct": 337,
+       "n": 450
+      },
+      "3": {
+       "correct": 45,
+       "n": 60
+      }
+     },
+     "top": {
+      "1": 383,
+      "2": 496,
+      "3": 511
+     }
+    }
+   },
+   "complex-a0.5": {
+    "1": {
+     "n": 51180,
+     "per_group": {
+      "1": {
+       "correct": 180,
+       "n": 180
+      },
+      "2": {
+       "correct": 22586,
+       "n": 45000
+      },
+      "3": {
+       "correct": 5580,
+       "n": 6000
+      }
+     },
+     "top": {
+      "1": 28346,
+      "2": 46758,
+      "3": 50745
+     }
+    },
+    "10": {
+     "n": 5118,
+     "per_group": {
+      "1": {
+       "correct": 18,
+       "n": 18
+      },
+      "2": {
+       "correct": 4499,
+       "n": 4500
+      },
+      "3": {
+       "correct": 600,
+       "n": 600
+      }
+     },
+     "top": {
+      "1": 5117,
+      "2": 5118,
+      "3": 5118
+     }
+    },
+    "100": {
+     "n": 511,
+     "per_group": {
+      "1": {
+       "correct": 1,
+       "n": 1
+      },
+      "2": {
+       "correct": 450,
+       "n": 450
+      },
+      "3": {
+       "correct": 60,
+       "n": 60
+      }
+     },
+     "top": {
+      "1": 511,
+      "2": 511,
+      "3": 511
+     }
+    }
+   },
+   "naive-a0.5": {
+    "1": {
+     "n": 51180,
+     "per_group": {
+      "1": {
+       "correct": 180,
+       "n": 180
+      },
+      "2": {
+       "correct": 22430,
+       "n": 45000
+      },
+      "3": {
+       "correct": 4298,
+       "n": 6000
+      }
+     },
+     "top": {
+      "1": 26908,
+      "2": 44476,
+      "3": 50826
+     }
+    },
+    "10": {
+     "n": 5118,
+     "per_group": {
+      "1": {
+       "correct": 18,
+       "n": 18
+      },
+      "2": {
+       "correct": 4499,
+       "n": 4500
+      },
+      "3": {
+       "correct": 600,
+       "n": 600
+      }
+     },
+     "top": {
+      "1": 5117,
+      "2": 5118,
+      "3": 5118
+     }
+    },
+    "100": {
+     "n": 511,
+     "per_group": {
+      "1": {
+       "correct": 1,
+       "n": 1
+      },
+      "2": {
+       "correct": 450,
+       "n": 450
+      },
+      "3": {
+       "correct": 60,
+       "n": 60
+      }
+     },
+     "top": {
+      "1": 511,
+      "2": 511,
+      "3": 511
+     }
+    }
+   }
+  },
+  "scalar_v1": {
+   "complex-a0.0": {
+    "1": {
+     "n": 26180,
+     "per_group": {
+      "2": {
+       "correct": 389,
+       "n": 17000
+      },
+      "3": {
+       "correct": 2060,
+       "n": 2060
+      },
+      "4": {
+       "correct": 3172,
+       "n": 7060
+      },
+      "5": {
+       "correct": 0,
+       "n": 60
+      }
+     },
+     "top": {
+      "1": 5621,
+      "2": 14903,
+      "3": 23693
+     }
+    },
+    "10": {
+     "n": 2618,
+     "per_group": {
+      "2": {
+       "correct": 1696,
+       "n": 1700
+      },
+      "3": {
+       "correct": 206,
+       "n": 206
+      },
+      "4": {
+       "correct": 706,
+       "n": 706
+      },
+      "5": {
+       "correct": 0,
+       "n": 6
+      }
+     },
+     "top": {
+      "1": 2608,
+      "2": 2612,
+      "3": 2612
+     }
+    },
+    "100": {
+     "n": 260,
+     "per_group": {
+      "2": {
+       "correct": 170,
+       "n": 170
+      },
+      "3": {
+       "correct": 20,
+       "n": 20
+      },
+      "4": {
+       "correct": 70,
+       "n": 70
+      }
+     },
+     "top": {
+      "1": 260,
+      "2": 260,
+      "3": 260
+     }
+    }
+   },
+   "complex-a0.5": {
+    "1": {
+     "n": 26180,
+     "per_group": {
+      "2": {
+       "correct": 14609,
+       "n": 17000
+      },
+      "3": {
+       "correct": 2060,
+       "n": 2060
+      },
+      "4": {
+       "correct": 4403,
+       "n": 7060
+      },
+      "5": {
+       "correct": 0,
+       "n": 60
+      }
+     },
+     "top": {
+      "1": 21072,
+      "2": 25793,
+      "3": 26132
+     }
+    },
+    "10": {
+     "n": 2618,
+     "per_group": {
+      "2": {
+       "correct": 1700,
+       "n": 1700
+      },
+      "3": {
+       "correct": 206,
+       "n": 206
+      },
+      "4": {
+       "correct": 706,
+       "n": 706
+      },
+      "5": {
+       "correct": 0,
+       "n": 6
+      }
+     },
+     "top": {
+      "1": 2612,
+      "2": 2612,
+      "3": 2612
+     }
+    },
+    "100": {
+     "n": 260,
+     "per_group": {
+      "2": {
+       "correct": 170,
+       "n": 170
+      },
+      "3": {
+       "correct": 20,
+       "n": 20
+      },
+      "4": {
+       "correct": 70,
+       "n": 70
+      }
+     },
+     "top": {
+      "1": 260,
+      "2": 260,
+      "3": 260
+     }
+    }
+   },
+   "naive-a0.5": {
+    "1": {
+     "n": 26180,
+     "per_group": {
+      "2": {
+       "correct": 0,
+       "n": 17000
+      },
+      "3": {
+       "correct": 2060,
+       "n": 2060
+      },
+      "4": {
+       "correct": 1512,
+       "n": 7060
+      },
+      "5": {
+       "correct": 0,
+       "n": 60
+      }
+     },
+     "top": {
+      "1": 3572,
+      "2": 13655,
+      "3": 23702
+     }
+    },
+    "10": {
+     "n": 2618,
+     "per_group": {
+      "2": {
+       "correct": 1659,
+       "n": 1700
+      },
+      "3": {
+       "correct": 206,
+       "n": 206
+      },
+      "4": {
+       "correct": 592,
+       "n": 706
+      },
+      "5": {
+       "correct": 0,
+       "n": 6
+      }
+     },
+     "top": {
+      "1": 2457,
+      "2": 2612,
+      "3": 2618
+     }
+    },
+    "100": {
+     "n": 260,
+     "per_group": {
+      "2": {
+       "correct": 170,
+       "n": 170
+      },
+      "3": {
+       "correct": 20,
+       "n": 20
+      },
+      "4": {
+       "correct": 70,
+       "n": 70
+      }
+     },
+     "top": {
+      "1": 260,
+      "2": 260,
+      "3": 260
+     }
+    }
+   }
+  }
+ },
+ "groups": {
+  "control_mod3": {
+   "1": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg X25519",
+    "Library Go 1.24.7 run1 go Ed25519",
+    "Library Go 1.24.7 run1 go P-256",
+    "Library Go 1.24.7 run1 go P-384",
+    "Library Go 1.24.7 run1 go X25519",
+    "Library Go 1.24.7 run2 go Ed25519",
+    "Library Go 1.24.7 run2 go P-256",
+    "Library Go 1.24.7 run2 go P-384",
+    "Library Go 1.24.7 run2 go X25519",
+    "Library OpenSSL 3.0.13 run1 openssl-ecparam P-256",
+    "Library OpenSSL 3.0.13 run1 openssl-ecparam secp256k1",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.0.13 run2 openssl-ecparam P-256",
+    "Library OpenSSL 3.0.13 run2 openssl-ecparam secp256k1",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey secp256k1",
+    "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1",
+    "Library libsecp256k1 (coincurve) 21.0.0 run2 coincurve secp256k1",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl Ed25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl X25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl Ed25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl X25519",
+    "Library pycryptodome 4.6.0 run1 pycryptodome Ed25519",
+    "Library pycryptodome 4.6.0 run1 pycryptodome P-256",
+    "Library pycryptodome 4.6.0 run1 pycryptodome-rfc6979 P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome Ed25519",
+    "Library pycryptodome 4.6.0 run2 pycryptodome P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome-rfc6979 P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography Ed25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-384",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography X25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography secp256k1",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography Ed25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-384",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography X25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography secp256k1",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa secp256k1",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa secp256k1",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa-rfc6979 P-256",
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic halfrange+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic lsbzero+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic modred+k_uniform seed1 synthetic toy",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic toy",
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_highs seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_lsbzero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic toy",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256"
+   ]
+  },
+  "encoding_v1": {
+   "1": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg Ed25519",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg X25519"
+   ],
+   "10": [
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic halfrange+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic lsbzero+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_highs seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_lsbzero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256"
+   ],
+   "11": [
+    "Synthetic synthetic modred+k_uniform seed1 synthetic toy",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic toy",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic toy"
+   ],
+   "12": [
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256"
+   ],
+   "2": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg P-256"
+   ],
+   "3": [
+    "Library Go 1.24.7 run1 go Ed25519",
+    "Library Go 1.24.7 run1 go X25519",
+    "Library Go 1.24.7 run2 go Ed25519",
+    "Library Go 1.24.7 run2 go X25519",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey X25519",
+    "Library pycryptodome 4.6.0 run1 pycryptodome Ed25519",
+    "Library pycryptodome 4.6.0 run2 pycryptodome Ed25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography Ed25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography X25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography Ed25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography X25519"
+   ],
+   "4": [
+    "Library Go 1.24.7 run1 go P-256",
+    "Library Go 1.24.7 run1 go P-384",
+    "Library Go 1.24.7 run2 go P-256",
+    "Library Go 1.24.7 run2 go P-384",
+    "Library OpenSSL 3.0.13 run1 openssl-ecparam P-256",
+    "Library OpenSSL 3.0.13 run1 openssl-ecparam secp256k1",
+    "Library OpenSSL 3.0.13 run2 openssl-ecparam P-256",
+    "Library OpenSSL 3.0.13 run2 openssl-ecparam secp256k1",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa secp256k1",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa secp256k1"
+   ],
+   "5": [
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey secp256k1",
+    "Library pycryptodome 4.6.0 run1 pycryptodome P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-384",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography secp256k1",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-384",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography secp256k1"
+   ],
+   "6": [
+    "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1",
+    "Library libsecp256k1 (coincurve) 21.0.0 run2 coincurve secp256k1"
+   ],
+   "7": [
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl Ed25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl X25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl Ed25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl X25519"
+   ],
+   "8": [
+    "Library pycryptodome 4.6.0 run1 pycryptodome-rfc6979 P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome-rfc6979 P-256"
+   ],
+   "9": [
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa-rfc6979 P-256"
+   ]
+  },
+  "nonce_v1": {
+   "1": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg P-256",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg P-256"
+   ],
+   "2": [
+    "Library Go 1.24.7 run1 go P-256",
+    "Library Go 1.24.7 run1 go P-384",
+    "Library Go 1.24.7 run2 go P-256",
+    "Library Go 1.24.7 run2 go P-384",
+    "Library OpenSSL 3.0.13 run1 openssl-ecparam P-256",
+    "Library OpenSSL 3.0.13 run1 openssl-ecparam secp256k1",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.0.13 run2 openssl-ecparam P-256",
+    "Library OpenSSL 3.0.13 run2 openssl-ecparam secp256k1",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey secp256k1",
+    "Library pycryptodome 4.6.0 run1 pycryptodome P-256",
+    "Library pycryptodome 4.6.0 run1 pycryptodome-rfc6979 P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome-rfc6979 P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-384",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography secp256k1",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-384",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography secp256k1",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa secp256k1",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa secp256k1",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa-rfc6979 P-256",
+    "Synthetic synthetic uniform+k_highs seed1 synthetic P-256"
+   ],
+   "3": [
+    "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1",
+    "Library libsecp256k1 (coincurve) 21.0.0 run2 coincurve secp256k1",
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic halfrange+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic lsbzero+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256"
+   ],
+   "4": [
+    "Synthetic synthetic uniform+k_lsbzero seed1 synthetic P-256"
+   ],
+   "5": [
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256"
+   ]
+  },
+  "scalar_v1": {
+   "1": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg Ed25519"
+   ],
+   "10": [
+    "Synthetic synthetic short+k_uniform seed1 synthetic P-256"
+   ],
+   "11": [
+    "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256"
+   ],
+   "2": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg P-256",
+    "Library Go 1.24.7 run1 go P-256",
+    "Library Go 1.24.7 run1 go P-384",
+    "Library Go 1.24.7 run2 go P-256",
+    "Library Go 1.24.7 run2 go P-384",
+    "Library OpenSSL 3.0.13 run1 openssl-ecparam P-256",
+    "Library OpenSSL 3.0.13 run1 openssl-ecparam secp256k1",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey secp256k1",
+    "Library OpenSSL 3.0.13 run2 openssl-ecparam P-256",
+    "Library OpenSSL 3.0.13 run2 openssl-ecparam secp256k1",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey P-256",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey P-384",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey secp256k1",
+    "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1",
+    "Library libsecp256k1 (coincurve) 21.0.0 run2 coincurve secp256k1",
+    "Library pycryptodome 4.6.0 run1 pycryptodome P-256",
+    "Library pycryptodome 4.6.0 run1 pycryptodome-rfc6979 P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome P-256",
+    "Library pycryptodome 4.6.0 run2 pycryptodome-rfc6979 P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-384",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography secp256k1",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-256",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-384",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography secp256k1",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa secp256k1",
+    "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa secp256k1",
+    "Library python-ecdsa 0.19.2 run2 python-ecdsa-rfc6979 P-256",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_highs seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_lsbzero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256",
+    "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256"
+   ],
+   "3": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg X25519",
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg X25519",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey X25519",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey X25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography X25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography X25519"
+   ],
+   "4": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg Ed25519",
+    "Library Go 1.24.7 run1 go Ed25519",
+    "Library Go 1.24.7 run1 go X25519",
+    "Library Go 1.24.7 run2 go Ed25519",
+    "Library Go 1.24.7 run2 go X25519",
+    "Library OpenSSL 3.0.13 run1 openssl-genpkey Ed25519",
+    "Library OpenSSL 3.0.13 run2 openssl-genpkey Ed25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl Ed25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl X25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl Ed25519",
+    "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl X25519",
+    "Library pycryptodome 4.6.0 run1 pycryptodome Ed25519",
+    "Library pycryptodome 4.6.0 run2 pycryptodome Ed25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography Ed25519",
+    "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography Ed25519"
+   ],
+   "5": [
+    "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg P-256"
+   ],
+   "6": [
+    "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256"
+   ],
+   "7": [
+    "Synthetic synthetic halfrange+k_uniform seed1 synthetic P-256"
+   ],
+   "8": [
+    "Synthetic synthetic lsbzero+k_uniform seed1 synthetic P-256"
+   ],
+   "9": [
+    "Synthetic synthetic modred+k_uniform seed1 synthetic toy",
+    "Synthetic synthetic modred64+k_uniform seed1 synthetic toy",
+    "Synthetic synthetic uniform+k_uniform seed1 synthetic toy"
+   ]
+  }
+ },
+ "sources": {
+  "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg Ed25519": {
+   "control_mod3": 60,
+   "encoding_v1": 60,
+   "nonce_v1": 0,
+   "scalar_v1": 60
+  },
+  "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg P-256": {
+   "control_mod3": 60,
+   "encoding_v1": 60,
+   "nonce_v1": 180,
+   "scalar_v1": 60
+  },
+  "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run1 gpg X25519": {
+   "control_mod3": 60,
+   "encoding_v1": 60,
+   "nonce_v1": 0,
+   "scalar_v1": 60
+  },
+  "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg Ed25519": {
+   "control_mod3": 60,
+   "encoding_v1": 60,
+   "nonce_v1": 0,
+   "scalar_v1": 60
+  },
+  "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg P-256": {
+   "control_mod3": 60,
+   "encoding_v1": 60,
+   "nonce_v1": 180,
+   "scalar_v1": 60
+  },
+  "Library GnuPG (libgcrypt) 2.4.4 libgcrypt-1.10.3 run2 gpg X25519": {
+   "control_mod3": 60,
+   "encoding_v1": 60,
+   "nonce_v1": 0,
+   "scalar_v1": 60
+  },
+  "Library Go 1.24.7 run1 go Ed25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library Go 1.24.7 run1 go P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library Go 1.24.7 run1 go P-384": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library Go 1.24.7 run1 go X25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library Go 1.24.7 run2 go Ed25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library Go 1.24.7 run2 go P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library Go 1.24.7 run2 go P-384": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library Go 1.24.7 run2 go X25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run1 openssl-ecparam P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run1 openssl-ecparam secp256k1": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run1 openssl-genpkey Ed25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run1 openssl-genpkey P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run1 openssl-genpkey P-384": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run1 openssl-genpkey X25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run1 openssl-genpkey secp256k1": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run2 openssl-ecparam P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run2 openssl-ecparam secp256k1": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run2 openssl-genpkey Ed25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run2 openssl-genpkey P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run2 openssl-genpkey P-384": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run2 openssl-genpkey X25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library OpenSSL 3.0.13 run2 openssl-genpkey secp256k1": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library libsecp256k1 (coincurve) 21.0.0 run1 coincurve secp256k1": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library libsecp256k1 (coincurve) 21.0.0 run2 coincurve secp256k1": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl Ed25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run1 pynacl X25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl Ed25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library libsodium (PyNaCl) 1.6.2 (libsodium ?) run2 pynacl X25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library pycryptodome 4.6.0 run1 pycryptodome Ed25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library pycryptodome 4.6.0 run1 pycryptodome P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library pycryptodome 4.6.0 run1 pycryptodome-rfc6979 P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library pycryptodome 4.6.0 run2 pycryptodome Ed25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library pycryptodome 4.6.0 run2 pycryptodome P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library pycryptodome 4.6.0 run2 pycryptodome-rfc6979 P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography Ed25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography P-384": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography X25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run1 python-cryptography secp256k1": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography Ed25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography P-384": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography X25519": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Library python-cryptography 50.0.1 (OpenSSL 4.0.2 25 Aug 2026) run2 python-cryptography secp256k1": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-ecdsa 0.19.2 run1 python-ecdsa P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-ecdsa 0.19.2 run1 python-ecdsa secp256k1": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-ecdsa 0.19.2 run1 python-ecdsa-rfc6979 P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-ecdsa 0.19.2 run2 python-ecdsa P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-ecdsa 0.19.2 run2 python-ecdsa secp256k1": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Library python-ecdsa 0.19.2 run2 python-ecdsa-rfc6979 P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic clamp+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic halfrange+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic lsbzero+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic modred+k_uniform seed1 synthetic toy": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic modred64+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic modred64+k_uniform seed1 synthetic toy": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic short+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic topbit+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic uniform+k_highs seed1 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic uniform+k_lsbzero seed1 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic uniform+k_rfc6979 seed1 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic uniform+k_top8zero seed1 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic uniform+k_uniform seed1 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic uniform+k_uniform seed1 synthetic toy": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 0,
+   "scalar_v1": 1000
+  },
+  "Synthetic synthetic uniform+k_uniform seed2 synthetic P-256": {
+   "control_mod3": 1000,
+   "encoding_v1": 1000,
+   "nonce_v1": 3000,
+   "scalar_v1": 1000
+  }
+ }
+}

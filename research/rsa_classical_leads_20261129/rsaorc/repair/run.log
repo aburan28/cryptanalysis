@@ -1,0 +1,81 @@
+04:11:34 wrote research/rsa_classical_leads_20261129/rsaorc/repair/seeds.json (113 streams, base seed 20261203, only=planted) before any server start
+04:11:34 start planted1000 n1 rep0 n=10000 loadavg (1.5908203125, 1.966796875, 2.111328125)
+04:11:40   planted1000_n1 rep0: 200/10000 rounds
+04:12:42   planted1000_n1 rep0: 6700/10000 rounds
+04:13:13 done  planted1000 n1 rep0: wall 97.2s client cpu 21.1s failures 0 planted:distinguishable(12)
+04:13:13 start planted100 n1 rep0 n=10000 loadavg (1.978515625, 1.9951171875, 2.09765625)
+04:13:16   planted100_n1 rep0: 200/10000 rounds
+04:14:13 done  planted100 n1 rep0: wall 59.3s client cpu 20.7s failures 0 planted:distinguishable(12)
+04:14:13 start planted10 n1 rep0 n=10000 loadavg (2.3349609375, 2.080078125, 2.11572265625)
+04:14:17   planted10_n1 rep0: 200/10000 rounds
+04:15:12 done  planted10 n1 rep0: wall 56.8s client cpu 21.0s failures 0 planted:distinguishable(12)
+04:15:12 start planted3 n1 rep0 n=10000 loadavg (2.81982421875, 2.26611328125, 2.1796875)
+04:15:16   planted3_n1 rep0: 200/10000 rounds
+04:16:09 done  planted3 n1 rep0: wall 55.6s client cpu 20.5s failures 0 planted:distinguishable(11)
+04:16:09 start planted1 n1 rep0 n=10000 loadavg (3.05859375, 2.42333984375, 2.2392578125)
+04:16:12   planted1_n1 rep0: 200/10000 rounds
+04:17:05 done  planted1 n1 rep0: wall 54.7s client cpu 20.5s failures 0 planted:not_distinguishable(0)
+04:17:05 start planted0 n1 rep0 n=10000 loadavg (2.8212890625, 2.4482421875, 2.2578125)
+04:17:09   planted0_n1 rep0: 200/10000 rounds
+04:18:01 done  planted0 n1 rep0: wall 54.8s client cpu 20.5s failures 0 planted:not_distinguishable(0)
+04:18:01 start planted1 n1 rep1 n=10000 loadavg (2.7099609375, 2.4873046875, 2.283203125)
+04:18:05   planted1_n1 rep1: 200/10000 rounds
+04:18:57 done  planted1 n1 rep1: wall 54.4s client cpu 20.2s failures 0 planted:not_distinguishable(0)
+04:18:57 start planted0 n1 rep1 n=10000 loadavg (2.93408203125, 2.59130859375, 2.33154296875)
+04:19:01   planted0_n1 rep1: 200/10000 rounds
+04:19:56 done  planted0 n1 rep1: wall 58.1s client cpu 22.0s failures 0 planted:not_distinguishable(0)
+04:19:56 start planted1 n1 rep2 n=10000 loadavg (3.6435546875, 2.8525390625, 2.439453125)
+04:20:00   planted1_n1 rep2: 200/10000 rounds
+04:21:00 done  planted1 n1 rep2: wall 61.6s client cpu 21.9s failures 0 planted:not_distinguishable(0)
+04:21:00 start planted0 n1 rep2 n=10000 loadavg (5.0361328125, 3.337890625, 2.6298828125)
+04:21:04   planted0_n1 rep2: 200/10000 rounds
+04:22:05   planted0_n1 rep2: 9700/10000 rounds
+04:22:07 done  planted0 n1 rep2: wall 66.1s client cpu 20.9s failures 0 planted:not_distinguishable(0)
+04:22:07 start planted10 n2 rep10 n=100000 loadavg (6.54736328125, 4.1513671875, 2.96630859375)
+04:22:12   planted10_n2 rep10: 200/100000 rounds
+04:23:14   planted10_n2 rep10: 9700/100000 rounds
+04:24:16   planted10_n2 rep10: 19200/100000 rounds
+04:25:19   planted10_n2 rep10: 28700/100000 rounds
+04:26:21   planted10_n2 rep10: 38200/100000 rounds
+04:27:24   planted10_n2 rep10: 47700/100000 rounds
+04:28:26   planted10_n2 rep10: 57200/100000 rounds
+04:29:27   planted10_n2 rep10: 67200/100000 rounds
+04:30:29   planted10_n2 rep10: 78700/100000 rounds
+04:31:30   planted10_n2 rep10: 89200/100000 rounds
+04:32:34 done  planted10 n2 rep10: wall 619.4s client cpu 204.7s failures 0 planted:distinguishable(12)
+04:32:34 start planted3 n2 rep10 n=100000 loadavg (3.26220703125, 4.6337890625, 4.11962890625)
+04:32:38   planted3_n2 rep10: 200/100000 rounds
+04:33:38   planted3_n2 rep10: 10200/100000 rounds
+04:34:40   planted3_n2 rep10: 20200/100000 rounds
+04:35:42   planted3_n2 rep10: 30200/100000 rounds
+04:36:44   planted3_n2 rep10: 40200/100000 rounds
+04:37:46   planted3_n2 rep10: 51200/100000 rounds
+04:38:48   planted3_n2 rep10: 62700/100000 rounds
+04:39:50   planted3_n2 rep10: 74200/100000 rounds
+04:40:50   planted3_n2 rep10: 85700/100000 rounds
+04:41:51   planted3_n2 rep10: 97200/100000 rounds
+04:42:14 done  planted3 n2 rep10: wall 572.7s client cpu 201.4s failures 0 planted:distinguishable(12)
+04:42:14 start planted1 n2 rep10 n=100000 loadavg (3.40478515625, 3.68310546875, 4.03173828125)
+04:42:18   planted1_n2 rep10: 200/100000 rounds
+04:43:19   planted1_n2 rep10: 10200/100000 rounds
+04:44:21   planted1_n2 rep10: 21200/100000 rounds
+04:45:21   planted1_n2 rep10: 31200/100000 rounds
+04:46:23   planted1_n2 rep10: 41200/100000 rounds
+04:47:24   planted1_n2 rep10: 51200/100000 rounds
+04:48:25   planted1_n2 rep10: 62700/100000 rounds
+04:49:27   planted1_n2 rep10: 74700/100000 rounds
+04:50:29   planted1_n2 rep10: 86700/100000 rounds
+04:51:31   planted1_n2 rep10: 98700/100000 rounds
+04:51:44 done  planted1 n2 rep10: wall 563.5s client cpu 198.0s failures 0 planted:distinguishable(12)
+04:51:44 start planted0 n2 rep10 n=100000 loadavg (2.88330078125, 3.81494140625, 4.16455078125)
+04:51:48   planted0_n2 rep10: 200/100000 rounds
+04:52:48   planted0_n2 rep10: 10700/100000 rounds
+04:53:50   planted0_n2 rep10: 21700/100000 rounds
+04:54:52   planted0_n2 rep10: 32700/100000 rounds
+04:55:53   planted0_n2 rep10: 44200/100000 rounds
+04:56:55   planted0_n2 rep10: 56200/100000 rounds
+04:57:57   planted0_n2 rep10: 68200/100000 rounds
+04:58:58   planted0_n2 rep10: 80200/100000 rounds
+05:00:00   planted0_n2 rep10: 92200/100000 rounds
+05:00:45 done  planted0 n2 rep10: wall 534.9s client cpu 194.7s failures 0 planted:not_distinguishable(0)
+05:00:45 wrote results.json; total wall 2951s

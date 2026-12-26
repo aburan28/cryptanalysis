@@ -1,0 +1,250 @@
+{
+  "f": {
+    "F": [
+      9,
+      78,
+      59,
+      29,
+      73,
+      97,
+      20,
+      49,
+      7,
+      64,
+      96,
+      15,
+      8,
+      43,
+      27
+    ],
+    "base_point": {
+      "arg": "62:0",
+      "projective": [
+        1,
+        0,
+        5
+      ]
+    },
+    "monomials": "X^4, X^3Y, X^3Z, X^2Y^2, X^2YZ, X^2Z^2, XY^3, XY^2Z, XYZ^2, XZ^3, Y^4, Y^3Z, Y^2Z^2, YZ^3, Z^4",
+    "to_input": [
+      [
+        78,
+        63,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "working_F": [
+      83,
+      82,
+      88,
+      82,
+      66,
+      16,
+      6,
+      39,
+      43,
+      2,
+      34,
+      89,
+      4,
+      61,
+      9
+    ],
+    "working_base_point": [
+      0,
+      1,
+      102
+    ]
+  },
+  "group_ops": 28,
+  "k": "98268",
+  "k_d1": {
+    "canonical": "conics",
+    "conics": [
+      [
+        1,
+        0,
+        0,
+        89,
+        85,
+        99
+      ],
+      [
+        0,
+        1,
+        0,
+        20,
+        89,
+        69
+      ],
+      [
+        0,
+        0,
+        1,
+        99,
+        55,
+        59
+      ]
+    ],
+    "mumford": {
+      "u": [
+        0,
+        45,
+        54,
+        32,
+        1
+      ],
+      "v": [
+        28,
+        48,
+        63,
+        26
+      ]
+    }
+  },
+  "k_mod_n": "98268",
+  "n": "116959",
+  "n_bits": 17,
+  "note": null,
+  "operation": "hec-verify",
+  "order": "1052631",
+  "order_source": "baby-step giant-step in the Hasse-Weil interval narrowed by point counts over F_{q^d}, d < g (exact #Jac: the only multiple of the sampled classes' order lcm in the interval)",
+  "pcc": "unverified",
+  "schema": "ic.hec.verify/v1",
+  "schema_version": 1,
+  "seconds": 0.004277661,
+  "shape": {
+    "base_point": {
+      "arg": "62:0",
+      "projective": [
+        1,
+        0,
+        5
+      ]
+    },
+    "curve": "9*X^4 + 78*X^3Y + 59*X^3Z + 29*X^2Y^2 + 73*X^2YZ + 97*X^2Z^2 + 20*XY^3 + 49*XY^2Z + 7*XYZ^2 + 64*XZ^3 + 96*Y^4 + 15*Y^3Z + 8*Y^2Z^2 + 43*YZ^3 + 27*Z^4 = 0 over F_103 (working model 83*X^4 + 82*X^3Y + 88*X^3Z + 82*X^2Y^2 + 66*X^2YZ + 16*X^2Z^2 + 6*XY^3 + 39*XY^2Z + 43*XYZ^2 + 2*XZ^3 + 34*Y^4 + 89*Y^3Z + 4*Y^2Z^2 + 61*YZ^3 + 9*Z^4 = 0, Z = 0 free of rational points); base point P0 = (0, 102) [order by BSGS: counts over F_{q^d}, d <= 2; interval width 45320; 1 class(es); 598 group operations (516 counted by the engine); 0.04s]",
+    "deg_f": 4,
+    "equation": "F(X, Y, Z) = 0, any smooth plane quartic (15 coefficients, no hyperflex needed): genus 3, non-hyperelliptic; any characteristic",
+    "ext_degree": 1,
+    "field": "F_103",
+    "genus": 3,
+    "h": null,
+    "line_degree": 1,
+    "line_residual_degree": 2,
+    "lines_beat_walk": true,
+    "m": 4,
+    "model": "plane-quartic",
+    "modulus": null,
+    "p": 103,
+    "plane_quartic": true,
+    "q": "103",
+    "source": "custom"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "63d14b69a184d3e251a67d573f2916d2f66290a37e4f62e4a95dca360397d93d",
+    "git_commit": "125232001e732c33df0c90b27fca5a1b48b3b81c",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": false,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "failed",
+  "targets": {
+    "d1": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          65,
+          57,
+          40
+        ],
+        [
+          0,
+          1,
+          0,
+          10,
+          72,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          15,
+          86,
+          20
+        ]
+      ],
+      "mumford": {
+        "u": [
+          62,
+          83,
+          49,
+          1
+        ],
+        "v": [
+          54,
+          17,
+          4
+        ]
+      }
+    },
+    "d2": {
+      "canonical": "conics",
+      "conics": [
+        [
+          1,
+          0,
+          0,
+          72,
+          49,
+          70
+        ],
+        [
+          0,
+          1,
+          0,
+          60,
+          67,
+          18
+        ],
+        [
+          0,
+          0,
+          1,
+          42,
+          58,
+          81
+        ]
+      ],
+      "mumford": {
+        "u": [
+          57,
+          24,
+          81,
+          1
+        ],
+        "v": [
+          57,
+          20,
+          8
+        ]
+      }
+    }
+  },
+  "verified": false
+}

@@ -1,0 +1,12 @@
+{
+  "compressed": true,
+  "files": [],
+  "format": "jsonl",
+  "source": {
+    "category": "Library",
+    "curve": "Ed25519",
+    "generator": "go",
+    "name": "Go",
+    "version": "1.24.7 run2"
+  }
+}

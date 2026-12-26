@@ -1,0 +1,37 @@
+  hyperelliptic  g=2   p=641 N=19 bits  B=1 |FB|=600 walk  trials=682 verified=true (0.16s)
+  hyperelliptic  g=3   p=281 N=17 bits  B=1 |FB|=294 walk  trials=879 verified=true (0.20s)
+  hyperelliptic  g=4   p=127 N=19 bits  B=1 |FB|=110 walk  trials=2610 verified=true (0.14s)
+  hyperelliptic  g=5   p=23 N=18 bits  B=2 |FB|=200 walk  trials=4893 verified=true (0.09s)
+  hyperelliptic  g=6   p=53 N=18 bits  B=2 |FB|=1378 walk  trials=3084 verified=true (0.20s)
+  hyperelliptic  g=7   p=31 N=20 bits  B=2 |FB|=392 walk  trials=7925 verified=true (0.18s)
+  hyperelliptic  g=8   p=103 N=34 bits  B=2 |FB|=5508 walk  trials=218496 verified=true (4.70s)
+  hyperelliptic  g=9   p=5 N=17 bits  B=4 |FB|=223 walk  trials=740 verified=true (0.22s)
+  hyperelliptic  g=10  p=5 N=18 bits  B=4 |FB|=190 walk  trials=1180 verified=true (0.23s)
+  hyperelliptic  g=11  p=5 N=18 bits  B=4 |FB|=190 walk  trials=2433 verified=true (0.33s)
+  hyperelliptic  g=12  p=5 N=26 bits  B=4 |FB|=192 walk  trials=3257 verified=true (0.22s)
+  hyperelliptic  g=13  p=3 N=13 bits  B=5 |FB|=83 walk  trials=791 verified=true (0.25s)
+  hyperelliptic  g=14  p=3 N=18 bits  B=5 |FB|=73 walk  trials=1177 verified=true (0.16s)
+  hyperelliptic  g=15  p=3 N=19 bits  B=6 |FB|=173 walk  trials=1707 verified=true (0.19s)
+  hyperelliptic  g=16  p=3 N=18 bits  B=6 |FB|=170 walk  trials=974 verified=true (0.44s)
+  hyperelliptic  g=17  p=3 N=18 bits  B=6 |FB|=196 walk  trials=1639 verified=true (0.28s)
+  hyperelliptic  g=18  p=3 N=26 bits  B=6 |FB|=169 walk  trials=3165 verified=true (1.28s)
+  hyperelliptic  g=19  p=3 N=17 bits  B=6 |FB|=229 walk  trials=2629 verified=true (0.47s)
+  hyperelliptic  g=20  p=3 N=21 bits  B=6 |FB|=186 walk  trials=6419 verified=true (1.36s)
+  hyperelliptic  g=21  p=3 N=18 bits  B=7 |FB|=535 walk  trials=4988 verified=true (3.87s)
+  hyperelliptic  g=22  p=3 N=27 bits  B=7 |FB|=493 walk  trials=12726 verified=true (2.27s)
+  hyperelliptic  g=23  p=3 N=26 bits  B=7 |FB|=512 walk  trials=7759 verified=true (2.66s)
+  hyperelliptic  g=24  p=3 N=16 bits  B=7 |FB|=469 walk  trials=13817 verified=true (2.55s)
+  hyperelliptic  g=25  p=3 N=25 bits  B=7 |FB|=503 walk  trials=20367 verified=true (3.75s)
+  hyperelliptic  g=26  p=3 N=23 bits  B=7 |FB|=491 walk  trials=13616 verified=true (3.47s)
+  hyperelliptic  g=27  p=3 N=23 bits  B=7 |FB|=491 walk  trials=41159 verified=true (8.96s)
+  hyperelliptic  g=28  p=3 N=25 bits  B=7 |FB|=499 walk  trials=89502 verified=true (7.90s)
+  hyperelliptic  g=29  p=3 N=18 bits  B=7 |FB|=500 walk  trials=82460 verified=true (8.17s)
+  hyperelliptic  g=30  p=3 N=43 bits  B=7 |FB|=505 walk  trials=122259 verified=true (10.22s)
+  hyperelliptic  g=31  p=3 N=21 bits  B=7 |FB|=530 walk  trials=120964 verified=true (11.35s)
+  hyperelliptic  g=32  p=3 N=42 bits  B=7 |FB|=535 walk  trials=406107 verified=true (27.73s)
+Sweep: 31 cell(s) run, 31 verified, 0 skipped, 0 failed in 104.0s; all verified: true
+Report saved: hyper.json
+
+real	1m44.163s
+user	1m43.720s
+sys	0m0.465s

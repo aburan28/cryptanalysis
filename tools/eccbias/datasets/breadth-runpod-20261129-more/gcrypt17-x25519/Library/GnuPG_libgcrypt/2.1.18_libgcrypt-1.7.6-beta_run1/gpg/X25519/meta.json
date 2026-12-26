@@ -1,0 +1,20 @@
+{
+  "compressed": true,
+  "files": [
+    {
+      "name": "sample.jsonl.gz",
+      "records": 1000,
+      "sha256": "638f29e30344d968e92b009a779c1b6260d8b9717b82e3c0385f10cbf9451a51"
+    }
+  ],
+  "format": "jsonl",
+  "records_total": 5000,
+  "sampled": true,
+  "source": {
+    "category": "Library",
+    "curve": "X25519",
+    "generator": "gpg",
+    "name": "GnuPG (libgcrypt)",
+    "version": "2.1.18 libgcrypt-1.7.6-beta run1"
+  }
+}

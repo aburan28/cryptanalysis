@@ -1,0 +1,75 @@
+12:33:12 wrote /home/user/cryptanalysis/research/rsa_classical_leads_20261129/rsaorc/item7/seeds.json (113 streams, base seed 20261207, 24 runs) before any server start
+preflight 2026-11-29T12:33:48Z loadavg 0.14 0.27 0.57 1/144 582 (1-min load 0.16 <= 1.0, no wait needed)
+12:33:48 start 00_planted3_b0_D0vD3_m1 n=10000 loadavg 0.14 0.27 0.57 1/145 585
+12:33:51   00_planted3_b0_D0vD3_m1: 200/10000 rounds
+12:34:51 done  00_planted3_b0_D0vD3_m1: wall 62.2s client cpu 22.3s server cpu 36.7s failures 0 pooled z 4.97 p 6.77e-07 flag True secondary not_distinguishable(0) loadavg 0.71 0.41 0.60 1/143 610
+12:34:51 start 01_planted0_b0_D0vD3_m0 n=10000 loadavg 0.71 0.41 0.60 1/143 610
+12:34:55   01_planted0_b0_D0vD3_m0: 200/10000 rounds
+12:35:54 done  01_planted0_b0_D0vD3_m0: wall 61.8s client cpu 22.5s server cpu 36.4s failures 0 pooled z 0.46 p 6.44e-01 flag False secondary not_distinguishable(0) loadavg 0.90 0.52 0.63 1/141 619
+12:35:54 start 02_planted1_b0_D0vD1_m1 n=10000 loadavg 0.90 0.53 0.64 1/141 619
+12:35:57   02_planted1_b0_D0vD1_m1: 200/10000 rounds
+12:36:55 done  02_planted1_b0_D0vD1_m1: wall 59.6s client cpu 21.9s server cpu 34.7s failures 0 pooled z 1.61 p 1.08e-01 flag False secondary not_distinguishable(0) loadavg 0.89 0.60 0.65 1/145 650
+12:36:55 start 03_planted0_b0_D0vD1_m0 n=10000 loadavg 0.89 0.60 0.65 1/144 650
+12:36:59   03_planted0_b0_D0vD1_m0: 200/10000 rounds
+12:37:57 done  03_planted0_b0_D0vD1_m0: wall 61.2s client cpu 22.4s server cpu 36.0s failures 0 pooled z -0.82 p 4.15e-01 flag False secondary not_distinguishable(0) loadavg 0.96 0.68 0.68 1/147 664
+12:37:57 start 04_planted0_b0_D0vD0_m0 n=10000 loadavg 0.96 0.68 0.68 1/147 664
+12:38:01   04_planted0_b0_D0vD0_m0: 200/10000 rounds
+12:38:57 done  04_planted0_b0_D0vD0_m0: wall 58.3s client cpu 21.1s server cpu 34.5s failures 0 pooled z 0.38 p 7.04e-01 flag False secondary not_distinguishable(0) loadavg 0.99 0.74 0.70 1/149 680
+12:38:57 start 05_planted0_b0_D0vD0_m1 n=10000 loadavg 0.99 0.74 0.70 1/149 680
+12:39:01   05_planted0_b0_D0vD0_m1: 200/10000 rounds
+12:39:57 done  05_planted0_b0_D0vD0_m1: wall 58.9s client cpu 21.7s server cpu 34.6s failures 0 pooled z -0.15 p 8.83e-01 flag False secondary not_distinguishable(0) loadavg 1.00 0.79 0.72 1/145 685
+12:39:57 start 06_planted1_b1_D0vD1_m1 n=10000 loadavg 1.00 0.79 0.72 1/148 688
+12:40:00   06_planted1_b1_D0vD1_m1: 200/10000 rounds
+12:40:56 done  06_planted1_b1_D0vD1_m1: wall 57.7s client cpu 21.1s server cpu 33.8s failures 0 pooled z 2.58 p 9.78e-03 flag False secondary not_distinguishable(0) loadavg 1.07 0.85 0.75 1/145 747
+12:40:56 start 07_planted0_b1_D0vD1_m0 n=10000 loadavg 1.07 0.85 0.75 1/145 747
+12:40:59   07_planted0_b1_D0vD1_m0: 200/10000 rounds
+12:41:54 done  07_planted0_b1_D0vD1_m0: wall 56.9s client cpu 21.4s server cpu 32.8s failures 0 pooled z 0.62 p 5.32e-01 flag False secondary not_distinguishable(0) loadavg 1.03 0.87 0.76 1/146 787
+12:41:54 start 08_planted0_b1_D0vD0_m1 n=10000 loadavg 1.03 0.87 0.76 1/146 787
+12:41:57   08_planted0_b1_D0vD0_m1: 200/10000 rounds
+12:42:53 done  08_planted0_b1_D0vD0_m1: wall 57.9s client cpu 20.8s server cpu 34.2s failures 0 pooled z 1.07 p 2.83e-01 flag False secondary not_distinguishable(0) loadavg 1.09 0.92 0.79 1/145 830
+12:42:53 start 09_planted0_b1_D0vD0_m0 n=10000 loadavg 1.09 0.92 0.79 1/145 830
+12:42:56   09_planted0_b1_D0vD0_m0: 200/10000 rounds
+12:43:55 done  09_planted0_b1_D0vD0_m0: wall 61.1s client cpu 21.8s server cpu 35.9s failures 0 pooled z 0.56 p 5.78e-01 flag False secondary not_distinguishable(0) loadavg 1.06 0.95 0.81 1/145 869
+12:43:55 start 10_planted0_b1_D0vD3_m0 n=10000 loadavg 1.06 0.95 0.81 1/145 869
+12:43:58   10_planted0_b1_D0vD3_m0: 200/10000 rounds
+12:44:54 done  10_planted0_b1_D0vD3_m0: wall 57.8s client cpu 21.2s server cpu 33.6s failures 0 pooled z 0.30 p 7.65e-01 flag False secondary not_distinguishable(0) loadavg 1.02 0.96 0.83 1/146 912
+12:44:54 start 11_planted3_b1_D0vD3_m1 n=10000 loadavg 1.02 0.96 0.83 1/146 912
+12:44:57   11_planted3_b1_D0vD3_m1: 200/10000 rounds
+12:45:53 done  11_planted3_b1_D0vD3_m1: wall 57.6s client cpu 21.2s server cpu 33.8s failures 0 pooled z 7.90 p 2.79e-15 flag True secondary distinguishable(8) loadavg 1.01 0.97 0.84 1/145 949
+12:45:53 start 12_planted3_b2_D0vD3_m1 n=10000 loadavg 1.01 0.97 0.84 1/145 949
+12:45:56   12_planted3_b2_D0vD3_m1: 200/10000 rounds
+12:46:53 done  12_planted3_b2_D0vD3_m1: wall 59.1s client cpu 21.5s server cpu 34.9s failures 0 pooled z 6.21 p 5.22e-10 flag True secondary distinguishable(2) loadavg 1.06 0.99 0.85 1/145 992
+12:46:53 start 13_planted0_b2_D0vD3_m0 n=10000 loadavg 1.06 0.99 0.85 1/145 992
+12:46:56   13_planted0_b2_D0vD3_m0: 200/10000 rounds
+12:47:55 done  13_planted0_b2_D0vD3_m0: wall 59.6s client cpu 21.9s server cpu 34.8s failures 0 pooled z 0.56 p 5.78e-01 flag False secondary not_distinguishable(0) loadavg 1.11 1.03 0.88 1/145 1030
+12:47:55 start 14_planted0_b2_D0vD0_m0 n=10000 loadavg 1.10 1.02 0.88 1/145 1030
+12:47:58   14_planted0_b2_D0vD0_m0: 200/10000 rounds
+12:48:56 done  14_planted0_b2_D0vD0_m0: wall 59.6s client cpu 21.5s server cpu 35.2s failures 0 pooled z -0.90 p 3.69e-01 flag False secondary not_distinguishable(0) loadavg 1.04 1.02 0.89 1/145 1077
+12:48:56 start 15_planted0_b2_D0vD0_m1 n=10000 loadavg 1.04 1.02 0.89 1/145 1078
+12:48:59   15_planted0_b2_D0vD0_m1: 200/10000 rounds
+12:49:55 done  15_planted0_b2_D0vD0_m1: wall 57.9s client cpu 21.1s server cpu 34.1s failures 0 pooled z 0.28 p 7.80e-01 flag False secondary not_distinguishable(0) loadavg 1.07 1.03 0.91 1/145 1115
+12:49:55 start 16_planted1_b2_D0vD1_m1 n=10000 loadavg 1.06 1.03 0.91 1/145 1115
+12:49:58   16_planted1_b2_D0vD1_m1: 200/10000 rounds
+12:50:54 done  16_planted1_b2_D0vD1_m1: wall 58.1s client cpu 21.4s server cpu 33.6s failures 0 pooled z 2.65 p 8.13e-03 flag False secondary not_distinguishable(0) loadavg 1.02 1.02 0.91 1/145 1158
+12:50:54 start 17_planted0_b2_D0vD1_m0 n=10000 loadavg 1.02 1.02 0.91 1/145 1158
+12:50:57   17_planted0_b2_D0vD1_m0: 200/10000 rounds
+12:51:53 done  17_planted0_b2_D0vD1_m0: wall 58.2s client cpu 21.5s server cpu 33.7s failures 0 pooled z 0.91 p 3.64e-01 flag False secondary not_distinguishable(0) loadavg 1.05 1.03 0.92 1/145 1199
+12:51:53 start 18_planted0_b3_D0vD3_m0 n=10000 loadavg 1.05 1.03 0.92 1/145 1203
+12:51:57   18_planted0_b3_D0vD3_m0: 200/10000 rounds
+12:52:56 done  18_planted0_b3_D0vD3_m0: wall 61.0s client cpu 22.0s server cpu 35.8s failures 0 pooled z -0.13 p 8.98e-01 flag False secondary not_distinguishable(0) loadavg 1.02 1.02 0.93 1/145 1242
+12:52:56 start 19_planted3_b3_D0vD3_m1 n=10000 loadavg 1.02 1.02 0.93 1/145 1242
+12:52:59   19_planted3_b3_D0vD3_m1: 200/10000 rounds
+12:53:57 done  19_planted3_b3_D0vD3_m1: wall 60.6s client cpu 21.8s server cpu 35.7s failures 0 pooled z 5.68 p 1.33e-08 flag True secondary not_distinguishable(0) loadavg 1.00 1.02 0.94 1/150 1290
+12:53:57 start 20_planted0_b3_D0vD0_m0 n=10000 loadavg 1.00 1.02 0.94 1/150 1290
+12:54:01   20_planted0_b3_D0vD0_m0: 200/10000 rounds
+12:54:59 done  20_planted0_b3_D0vD0_m0: wall 60.8s client cpu 22.6s server cpu 35.2s failures 0 pooled z 0.21 p 8.32e-01 flag False secondary not_distinguishable(0) loadavg 0.97 1.00 0.94 1/148 1329
+12:54:59 start 21_planted0_b3_D0vD0_m1 n=10000 loadavg 0.97 1.00 0.94 1/148 1329
+12:55:03   21_planted0_b3_D0vD0_m1: 200/10000 rounds
+12:56:03 done  21_planted0_b3_D0vD0_m1: wall 62.6s client cpu 22.6s server cpu 36.9s failures 0 pooled z 1.29 p 1.99e-01 flag False secondary not_distinguishable(0) loadavg 1.03 1.01 0.95 1/150 1374
+12:56:03 start 22_planted0_b3_D0vD1_m0 n=10000 loadavg 1.03 1.01 0.95 1/150 1375
+12:56:07   22_planted0_b3_D0vD1_m0: 200/10000 rounds
+12:57:07 done  22_planted0_b3_D0vD1_m0: wall 63.0s client cpu 22.4s server cpu 37.5s failures 0 pooled z 0.11 p 9.10e-01 flag False secondary not_distinguishable(0) loadavg 1.01 1.01 0.95 1/149 1412
+12:57:07 start 23_planted1_b3_D0vD1_m1 n=10000 loadavg 1.01 1.01 0.95 1/146 1412
+12:57:11   23_planted1_b3_D0vD1_m1: 200/10000 rounds
+12:58:09 done  23_planted1_b3_D0vD1_m1: wall 60.1s client cpu 22.6s server cpu 34.7s failures 0 pooled z 1.67 p 9.56e-02 flag False secondary not_distinguishable(0) loadavg 1.08 1.02 0.97 1/146 1460
+12:58:09 wrote run_results.json; total wall 1461s

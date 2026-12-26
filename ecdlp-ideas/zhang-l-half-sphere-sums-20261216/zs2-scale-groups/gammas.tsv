@@ -1,0 +1,13 @@
+family	d	control	gamma	r2
+s=d	1	telescope	1.127	1.000
+s=d	1	control	0.900	1.000
+s=d	2	telescope	2.221	0.999
+s=d	2	control	1.799	1.000
+s=d	3	telescope	3.298	0.998
+s=d	3	control	2.699	1.000
+s=2	3	telescope	2.742	0.997
+s=2	3	control	2.100	0.993
+s=2	4	telescope	3.230	0.995
+s=2	4	control	2.325	0.986
+s=2	5	telescope	3.961	0.980
+s=2	5	control	2.232	0.886

@@ -1,0 +1,105 @@
+{
+  "schema_version": "companion-quotient-sweep-custody-receipt/v1",
+  "recorded_at": "2026-11-30T19:54:39Z",
+  "producer": {
+    "repository": "https://github.com/isogeny-labs/crypto",
+    "pull_request": 6121,
+    "pull_request_url": "https://github.com/isogeny-labs/crypto/pull/6121",
+    "final_head": "c32e60fff1cc4187af75676f16051d8a60b6d479",
+    "merge_commit": "b72d0a74527aec978ffea7c8d6119dc5dc1402d7"
+  },
+  "source_custody": {
+    "generator": {
+      "path": "src/bin/curve_transfer_sweep.rs",
+      "bytes": 139118,
+      "sha256": "2045d07879ac38e1e63fe5b085f8285a8e3ccbd57ae755422eaab1195b1e3eb1"
+    },
+    "geometry_checker": {
+      "path": "src/bin/curve_cover_check/checker.rs",
+      "sha256": "b4e8391ec7dfc2cf853a67882d38028f13398429a79d3cc16ad9272f8c1d6101"
+    },
+    "model_adapter": {
+      "path": "src/bin/curve_cover_check/models.rs",
+      "sha256": "2a8569ac5b33d55d1fa312f1da0be3b49578ff916dc8cccd41561ad3c25d8f5d"
+    },
+    "companion_arithmetic": {
+      "path": "src/cryptanalysis/chained_transfer/bielliptic.rs",
+      "bytes": 36301,
+      "sha256": "29482c2ab5787bff48cbf35727af02e13f033570f5a0cff4f1d5aff6d3f52781"
+    },
+    "registry": {
+      "path": "docs/curves/registry.json",
+      "sha256": "57bb99abf09a4e7b3f4cba00eac88cbca7524123c0bc0426d98b92a396f41885"
+    },
+    "release_workflow": {
+      "path": ".github/workflows/release.yml",
+      "sha256": "066e2d1ff3e78e308300bdb56bf0c38c3294d63df1dd0b99090f4284e346acb0"
+    },
+    "source_equivalence_check": "git diff --exit-code c32e60fff1cc4187af75676f16051d8a60b6d479 -- src/bin/curve_transfer_sweep.rs src/bin/curve_cover_check src/cryptanalysis/chained_transfer src/prime_hyperelliptic docs/curves/registry.json",
+    "source_equivalence_result": "clean"
+  },
+  "evidence_links": {
+    "assessment": {
+      "path": "docs/curves/cover-transfer-assessments.json",
+      "bytes": 29116644,
+      "sha256": "a1441b0475aae5821f2eb880e78ad15f410f2c9a963be12f784f38239210792f"
+    },
+    "plan_uid": "urn:ecdlp-audit-plan:1:sha256:ef1b51d0db2a7112e764cb44c3692b58b5cc9679e18cd465e70def6fd1312e65",
+    "custody_policy": "the assessment and plan remain crypto-owned and are cited by digest rather than copied"
+  },
+  "replay": {
+    "toolchain": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "host": "x86_64-unknown-linux-gnu",
+    "input_registry": "docs/curves/registry.json",
+    "commands": [
+      "curve-transfer-sweep capabilities --output transfer-capabilities-smoke.json",
+      "curve-transfer-sweep sweep --request odd-transfer-sweep-request.json --registry docs/curves/registry.json --output odd-transfer-sweep-smoke.json",
+      "curve-transfer-sweep verify --input odd-transfer-sweep-smoke.json --registry docs/curves/registry.json --output odd-transfer-sweep-verify-smoke.json",
+      "curve-transfer-sweep sweep --request odd-extension-transfer-sweep-request.json --registry docs/curves/registry.json --output odd-extension-transfer-sweep-smoke.json",
+      "curve-transfer-sweep verify --input odd-extension-transfer-sweep-smoke.json --registry docs/curves/registry.json --output odd-extension-transfer-sweep-verify-smoke.json"
+    ],
+    "result": "all_commands_exit_zero",
+    "note": "Fixtures were emitted by the exact producer CLI source and exact relevant modules whose bytes match the pinned clean head; the disposable local link harness minimized unrelated crypto dependencies and is not part of this mirror. Producer verify regenerated and compared each complete result value."
+  },
+  "fixtures": {
+    "transfer-capabilities-smoke.json": {
+      "bytes": 8882,
+      "sha256": "860a00546d8ce0eae4efbcc90358b785dc6687f5f09f3869f9aeb9afc731cee0"
+    },
+    "odd-transfer-sweep-request.json": {
+      "bytes": 314,
+      "sha256": "0ff0af918937758c49190859e099076dea9ac45dc699a54ab22d4a909d78e0c7"
+    },
+    "odd-transfer-sweep-smoke.json": {
+      "bytes": 44349,
+      "sha256": "1026984041f0262f317feaa23264508ab1343daac64ae9643061bd6c006260cc"
+    },
+    "odd-transfer-sweep-verify-smoke.json": {
+      "bytes": 449,
+      "sha256": "346a59004646f74928bf0e13bc3c63d14517429fce6f23fdaf0d83db57042b6d"
+    },
+    "odd-extension-transfer-sweep-request.json": {
+      "bytes": 366,
+      "sha256": "b57219d51f0b505620c401c6554da0c3466f4a174def5f28202f549e59043941"
+    },
+    "odd-extension-transfer-sweep-smoke.json": {
+      "bytes": 10648,
+      "sha256": "79e4310110b9fc80e241d2d411b5ef66dd3dd4403bdacab10a30f66ef771f092"
+    },
+    "odd-extension-transfer-sweep-verify-smoke.json": {
+      "bytes": 449,
+      "sha256": "c1f0180b7ef20a1f4bfbd8464954ab0508144588f4e13ed5a18dc332d3d75171"
+    }
+  },
+  "statuses": {
+    "custody": "verified_exact_clean_head_fixtures",
+    "explicit_construction": "verified_for_prime_smoke_fixture",
+    "extension_companion_backend": "structured_unsupported",
+    "subgroup_transfer": "not_established_natural_cross_maps_are_zero",
+    "solver": "not_evaluated",
+    "dlp_advantage": "not_evaluated",
+    "catalog_promotion": "not_performed",
+    "nonexistence": "not_claimed"
+  },
+  "claim_boundary": "The prime smoke records exact same-field companion geometry and two zero natural cross composites. The extension smoke records an unsupported companion backend, not nonexistence. Neither fixture establishes a nonzero cross-factor subgroup transport, a Jacobian index-calculus solver, computational advantage, catalog standing, publication, or completion."
+}

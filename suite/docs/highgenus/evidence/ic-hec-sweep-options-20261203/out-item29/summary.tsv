@@ -1,0 +1,27 @@
+g12-f5-full	0	0.35	run --genus 12 --p 5 --source random --seed 1 --subgroup full
+g12-f5	0	0.35	run --genus 12 --p 5 --source random --seed 1
+g16-f5-full	0	1.11	run --genus 16 --p 5 --source random --seed 1 --subgroup full
+g16-f5	0	1.11	run --genus 16 --p 5 --source random --seed 1
+g16-f7-full	0	5.57	run --genus 16 --p 7 --source random --seed 2 --subgroup full
+g16-f7	0	5.62	run --genus 16 --p 7 --source random --seed 2
+g20-f7-full	0	15.26	run --genus 20 --p 7 --source random --seed 1 --subgroup full
+g20-f7	0	15.35	run --genus 20 --p 7 --source random --seed 1
+g28-f3-full	0	7.23	run --genus 28 --p 3 --source random --seed 1 --subgroup full
+g28-f3	0	7.52	run --genus 28 --p 3 --source random --seed 1
+g32-f3-full	0	30.63	run --genus 32 --subgroup full
+g32-f3	0	30.39	run --genus 32
+g4-f211-full	0	0.18	run --genus 4 --p 211 --order-from lattice --subgroup full
+g4-f211	0	0.19	run --genus 4 --p 211 --order-from lattice
+trigonal-g4-full	0	1.01	run --model trigonal --genus 4 --source random --order-from lattice --subgroup full
+trigonal-g4	0	8.28	run --model trigonal --genus 4 --source random --order-from lattice
+picard-full	0	0.77	run --model picard --source random --order-from lattice --subgroup full
+picard	0	1.04	run --model picard --source random --order-from lattice
+c34-full	0	0.61	run --model c34 --source random --order-from lattice --subgroup full
+c34	0	3.07	run --model c34 --source random --order-from lattice
+pq-f103-full	0	0.53	run --model plane-quartic --field 103 --quartic 9,78,59,29,73,97,20,49,7,64,96,15,8,43,27 --order-from lattice --subgroup full
+pq-f103	0	0.70	run --model plane-quartic --field 103 --quartic 9,78,59,29,73,97,20,49,7,64,96,15,8,43,27 --order-from lattice
+g8-f17	0	2.86	run --genus 8 --p 17 --source random --seed 1
+g10-f11	0	1.25	run --genus 10 --p 11 --source random --seed 1
+g20-f5	0	10.01	run --genus 20 --p 5 --source random --seed 1
+g24-f3	0	1.77	run --genus 24 --p 3 --source random --seed 1
+g24-f5	0	59.02	run --genus 24 --p 5 --source random --seed 1

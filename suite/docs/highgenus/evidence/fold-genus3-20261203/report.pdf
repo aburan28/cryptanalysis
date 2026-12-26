@@ -1,0 +1,55 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Length 1313 >>
+stream
+BT /F1 10 Tf 54 760 Td 13 TL
+(Genus-3 automorphism folding - Picard index-calculus speed-up) Tj T*
+(cryptanalysis  ic hec   commit ce6b523   2026-12-03) Tj T*
+() Tj T*
+(Paired A/B, FOLD \(default\) vs --no-fold, interleaved, 8 reps x 3 seeds.) Tj T*
+(Instance: picard y^3=f4, jacobi-sum planted, N ~ 22 bit, verified log.) Tj T*
+(Isolation: shared cloud container \(not isolated-replay\). [pcc:unverified]) Tj T*
+() Tj T*
+(Metric            FOLD      NOFOLD\(baseline\)   gain) Tj T*
+(wall_s \(median\)   0.8241    0.9884             16.6%  \(1.20x\)) Tj T*
+(field_muls        329949    3833908            ~11.6x fewer) Tj T*
+(columns           628       1884               x3 \(cover map y->zeta3 y\)) Tj T*
+() Tj T*
+(Per-seed wall speedup NOFOLD/FOLD: 1.157, 1.199, 1.247) Tj T*
+(A/A noise floor \(NOFOLD halves\):   0.92 - 1.05) Tj T*
+() Tj T*
+(Reading: Picard is relation-collection-bound; folding needs fb/3) Tj T*
+(representative columns, so ~1/3 fewer relations are collected. The) Tj T*
+(gain is above the A/A noise floor and reproducible across seeds.) Tj T*
+(quartic-y4: within noise \(~1.05x\). hyperelliptic: fold gated off) Tj T*
+(\(dense-core tangle not shrunk by the +/-1 relabelling\); no regression.) Tj T*
+() Tj T*
+(Raw: suite/docs/highgenus/evidence/fold-genus3-20261203/evidence.json) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000309 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1674
+%%EOF

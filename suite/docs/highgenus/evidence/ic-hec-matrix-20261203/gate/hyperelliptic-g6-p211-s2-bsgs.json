@@ -1,0 +1,134 @@
+{
+  "bound_lines": 1,
+  "bound_walk": 1,
+  "cartier_manin": null,
+  "counting_cap": "300000000",
+  "counting_work": "194343664735606141",
+  "line_relations": {
+    "degree": 6,
+    "note": "lines leave as many points as the walk: no smoothness gain, but no group operation per trial",
+    "residual_degree": 6,
+    "walk_degree": 6
+  },
+  "operation": "hec-inspect",
+  "order": null,
+  "order_bits": null,
+  "order_source": null,
+  "pcc": "unverified",
+  "plan_lattice": {
+    "fb_cap": 2000,
+    "note": "the order comes from the relation lattice: each candidate's score adds its order phase, as in run",
+    "order_bits": 46.326595132243106,
+    "places_by_degree": [
+      0,
+      202
+    ]
+  },
+  "plan_lines": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 45333244.0,
+        "products": 153136096.45664567,
+        "trials": 201857.89767409948,
+        "walk_trial_products": 2139.9191415869172
+      },
+      "line_capacity": 1799783.5925443694,
+      "line_smooth_probability": 0.001119599493525282,
+      "places_estimate": 202.0,
+      "predicted_trials": 111647.06729762138,
+      "score": 98264.63666188878,
+      "use_lines": false,
+      "walk_smooth_probability": 0.0011195994935252823
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 1493641003540116.0,
+        "products": 1580514596.4201064,
+        "trials": 213594.7622780082,
+        "walk_trial_products": 2695.8382831738345
+      },
+      "line_capacity": 1665154903419.782,
+      "line_smooth_probability": 0.10482466780181568,
+      "places_estimate": 22366.0,
+      "predicted_trials": 106911.85801025627,
+      "score": 554056918527.5846,
+      "use_lines": false,
+      "walk_smooth_probability": 0.10482466780181568
+    }
+  ],
+  "plan_walk": [
+    {
+      "admissible": true,
+      "bound": 1,
+      "lattice": {
+        "mulmods": 45333244.0,
+        "products": 443811469.10734886,
+        "trials": 201857.89767409945,
+        "walk_trial_products": 2139.9191415869172
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 202.0,
+      "predicted_trials": 111647.06729762138,
+      "score": 234099.3824715574,
+      "use_lines": false,
+      "walk_smooth_probability": 0.0011195994935252823
+    },
+    {
+      "admissible": false,
+      "bound": 2,
+      "lattice": {
+        "mulmods": 1493641003540116.0,
+        "products": 1888091054.100438,
+        "trials": 213594.7622780082,
+        "walk_trial_products": 2695.8382831738345
+      },
+      "line_capacity": null,
+      "line_smooth_probability": null,
+      "places_estimate": 22366.0,
+      "predicted_trials": 106911.85801025627,
+      "score": 554057032620.6514,
+      "use_lines": false,
+      "walk_smooth_probability": 0.10482466780181568
+    }
+  ],
+  "reduced_factor_base": null,
+  "rho": null,
+  "schema": "ic.hec.inspect/v1",
+  "schema_version": 1,
+  "shape": {
+    "base_point": null,
+    "curve": "y^2 = x^13 + 18*x^12 + 16*x^11 + 6*x^10 + 75*x^9 + 104*x^8 + 173*x^7 + 177*x^6 + 62*x^5 + 82*x^4 + 199*x^3 + 129*x^2 + 67*x + 9 over F_211",
+    "deg_f": 13,
+    "equation": "y^2 = f(x), deg f = 2g+1 (imaginary model)",
+    "ext_degree": 1,
+    "field": "F_211",
+    "genus": 6,
+    "h": null,
+    "line_degree": 6,
+    "line_residual_degree": 6,
+    "lines_beat_walk": false,
+    "m": 2,
+    "model": "hyperelliptic",
+    "modulus": null,
+    "p": 211,
+    "plane_quartic": false,
+    "q": "211",
+    "source": "random"
+  },
+  "software": {
+    "arch": "x86_64",
+    "binary_blake3": "215ed6dad0f4fa1fe6becd77103e0a974e9174836189e4e80a1c7057975ae519",
+    "git_commit": "ef96c4c29d180a1998b98d9500499613c6dded06",
+    "git_commit_basis": "observational: HEAD of the build checkout, read when the process started; binary_blake3 identifies the executable",
+    "git_dirty": true,
+    "os": "linux",
+    "version": "0.1.0"
+  },
+  "status": "complete",
+  "subgroup": null
+}
