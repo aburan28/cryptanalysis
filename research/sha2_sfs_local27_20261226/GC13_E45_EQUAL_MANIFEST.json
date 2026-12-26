@@ -1,0 +1,23 @@
+{
+  "schema": "sha2-sfs-gc13-e45-equal/v1",
+  "status": "source-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "d8d2844fa51877ac6fbc259909cfdf2804e955b8",
+  "selection_result": "research/sha2_sfs_local27_20261226/GC13_SPARSE_E_ROOT_REPORT.md",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "64eb041cd9cf4ee3bb88b0bd6c856f96e452828038b197657a5d895de10772ef",
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "binary": "2a1ca67a6be103e71fb7ce4a04aa7b03b22deb555fa8c9f526a5de5c47fee301"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "master_seed_u64_hex": "0x0000000000000001",
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "run_order": ["positive_9", "target_root", "target_13_e45_equal_if_root_consistent"],
+  "max_decisions_per_search": 1000000,
+  "wall_seconds_per_search": 120,
+  "external_wall_cap_seconds": 300,
+  "workers": 1,
+  "decision_order": "StepOrder",
+  "run_command": "timeout 300 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc13_e45_equal > research/sha2_sfs_local27_20261226/runs/gc13_e45_equal/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc13_e45_equal/stderr.log"
+}

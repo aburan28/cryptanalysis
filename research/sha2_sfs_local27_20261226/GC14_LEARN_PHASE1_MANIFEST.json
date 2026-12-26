@@ -1,0 +1,27 @@
+{
+  "schema": "sha2-sfs-gc14-learn-phase1-manifest/v1",
+  "status": "source-tests-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "58afeabe4078d25a28d36f235b2eb3edc12d65a1",
+  "hashes_sha256": {
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "driver_source_and_copied_source": "ea3fe2087994ed1ee88892d9fc7cc5a409b5a5c1edade6c7a2d7eb02a25f81f9",
+    "binary": "db89331fcc638a9e8095b7b399adbfc467643def6abca9551077f9a642d428cb",
+    "nogood_test_log_gzip": "29e6d078d744733214a04dee293db23c90d5dc20da378d7129db0eed488a6f18",
+    "modular_tests_log_gzip": "5ccf3c8fd54b7c92d07f285792c7ad3511c0e880a4f56e541a4ed17849c8afc6"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "master_seed_u64_hex": "0x0000000000000001",
+  "seed": 1,
+  "prng": "StdRng, rand 0.8.8, rand_chacha 0.3.1 (suite/Cargo.lock)",
+  "run_order": ["positive_9", "target_14_learn_phase1"],
+  "max_decisions_per_run": 1000000,
+  "wall_seconds_per_run": 120,
+  "external_wall_cap_seconds": 300,
+  "workers": 1,
+  "decision_order": "StepOrder",
+  "eager_signs": false,
+  "phase1_nogood_cap": 512,
+  "run_command": "timeout 300 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc14_learn_phase1 > research/sha2_sfs_local27_20261226/runs/gc14_learn_phase1/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc14_learn_phase1/stderr.log"
+}

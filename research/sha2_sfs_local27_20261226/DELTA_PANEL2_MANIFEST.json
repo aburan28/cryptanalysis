@@ -1,0 +1,19 @@
+{
+  "schema": "sha2-sfs-delta-panel2-manifest/v1",
+  "status": "source-and-binary-frozen-before-run",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "0c686373b2b30295ef3e609f7ac1c9d0ed573021",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "72804f20e5901d8ef0ceea19892551e3188c1165a02a4a843712846bd2a6b3d6",
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "binary": "b057da50edc2ad95d50d0189b2480e5babd7e78d5cf91b4b67e301c98e46e72f"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "randomness": "none",
+  "delta_panel_order": [670311701, 1, 2, 3, 5, 7, 15, 65537, 16843009, 1431655765],
+  "selection_rule": "Among the eight new non-contradictory roots with at most 300 open primary bits, fewest open bits, then fewer unsigned-difference bits, then smaller numeric delta; select at most one",
+  "external_wall_cap_seconds": 30,
+  "workers": 1,
+  "run_command": "timeout 30 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_delta_panel2 > research/sha2_sfs_local27_20261226/runs/delta_panel2/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/delta_panel2/stderr.log"
+}

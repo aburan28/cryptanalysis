@@ -1,0 +1,7 @@
+# Root effect of first-round modular constraints
+
+Adaptive diagnostic protocol frozen before execution; `[pcc:unverified]`. The 14-step search with necessary `dA4=dE4=delta` still stopped at its 120-second budget. This diagnostic asks whether those exact modular constraints narrow any primary generalized-condition bits at the root before branching. Zero changed masks would show that the earlier root propagator already expressed their per-bit effect; positive changes would identify additional early pruning. Neither result proves path feasibility or infeasibility.
+
+Use committed `suite/examples/sha2_sfs_gc14_root_compare.rs` and the current carry-aware core, copied byte-for-byte into the pinned `b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d` study checkout. Build release with locked dependencies. Construct the same `{4,12,13}` target twice, once with exact modular differences at A5, E9, W12 and W13, and once additionally with A4 and E4. Call `propagate` once on each root. Retain both primary-bit censuses, revision counts and the number of changed primary bit masks across all A, E and W words, including A4 and E4 separately. No randomness, one worker, external 30-second cap. Pin source and binary hashes in a committed manifest before execution; retain stdout, stderr and exit.
+
+If either root contradicts, inspect the exact contradiction before making a template claim. The main 120-second search already reached `Budget` from the strengthened root, so a contradiction here would indicate a discrepancy requiring investigation.

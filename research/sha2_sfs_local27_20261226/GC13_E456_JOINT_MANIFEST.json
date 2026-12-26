@@ -1,0 +1,19 @@
+{
+  "schema": "sha2-sfs-gc13-e456-joint-sign/v1",
+  "status": "source-input-and-binary-frozen-before-search",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "protocol_and_source_commit": "792869eaa1b8028d5fe7d0366218039ea0dcaac3",
+  "hashes_sha256": {
+    "driver_source_and_copied_source": "6de5d8028b5309db5249cf0f16d15bdaf4ee5c23df9942002f4ebaa178a999f1",
+    "characteristic_search_source_and_copied_source": "2248d9b4c3c565df9595a5ae598866924dd57e87213613fba21447d9167088b5",
+    "input_stdout": "6e15259d06be71ee39c7b625443990b7cca5359209e4b5893fa81bfcd4e84be7",
+    "binary": "e3d304f3b5bf48500f533ddbceaaec917138016faa5fa466fbc84d46e0b817b6"
+  },
+  "cargo_locked": true,
+  "cargo_profile": "release",
+  "randomized": false,
+  "subsets": [0, 1, 2, 3],
+  "external_wall_cap_seconds": 30,
+  "workers": 1,
+  "run_command": "timeout 30 /workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_gc13_e456_joint_sign research/sha2_sfs_local27_20261226/runs/gc13_e456_equal/stdout.jsonl > research/sha2_sfs_local27_20261226/runs/gc13_e456_joint/stdout.jsonl 2> research/sha2_sfs_local27_20261226/runs/gc13_e456_joint/stderr.log"
+}

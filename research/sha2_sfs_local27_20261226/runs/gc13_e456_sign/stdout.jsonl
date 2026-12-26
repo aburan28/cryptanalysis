@@ -1,0 +1,6 @@
+{"bit":0,"schema":"sha2-sfs-e456-sign-probe/v1","signs":[["u",true],["n",true]],"word":"A3"}
+{"bit":0,"schema":"sha2-sfs-e456-sign-probe/v1","signs":[["u",false],["n",true]],"word":"E3"}
+{"bit":0,"schema":"sha2-sfs-e456-sign-probe/v1","signs":[["u",true],["n",true]],"word":"A4"}
+{"bit":0,"schema":"sha2-sfs-e456-sign-probe/v1","signs":[["u",false],["n",true]],"word":"E8"}
+{"bit":14,"schema":"sha2-sfs-e456-sign-probe/v1","signs":[["u",true],["n",true]],"word":"W11"}
+{"bit":0,"schema":"sha2-sfs-e456-sign-probe/v1","signs":[["u",true],["n",true]],"word":"W12"}

@@ -1,0 +1,21 @@
+{
+  "schema": "sha256-sfs-26-candidate-verification/v1",
+  "status": "sources-input-and-binary-frozen-before-verification",
+  "source_protocol_commit": "f8bdf4669c261ad0703991ae2384ce02da04a9e6",
+  "study_base_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "hashes_sha256": {
+    "candidate_raw_output": "b0d8a089dafef4021d200c3fc0e03bdb2b39a1866c1416bdc22a59ca72fe2609",
+    "python_verifier": "40e3c5310261d201b634593d07866efc15cda94bdd5f48a02e6bf4b15157e4f9",
+    "python_sha256_reduced": "e7a5aa1e6d6c9e05ad6f62448121fda885597115448d7dd02acb03f205c0875d",
+    "rust_verifier_source_and_copied_source": "68571b8c7afb8e2fc44c46d17342588cc2b8c7d7096aa20249c31c6828d02078",
+    "rust_verifier_binary": "88d7e5331ddf53e618938b977666e28e0b30f2849955711928d3b47329e1bc06"
+  },
+  "rust_cargo_locked": true,
+  "rust_cargo_profile": "release",
+  "python": "/workspace/sha2venv/bin/python",
+  "randomized": false,
+  "workers": 1,
+  "run_order": ["python_selftest_and_candidate", "rust_direct_and_ir"],
+  "python_run_command": "/workspace/sha2venv/bin/python -B research/sha2_sfs_local27_20261226/verify26_candidate.py",
+  "rust_run_command": "/workspace/cryptanalysis_study/suite/target/release/examples/sha2_sfs_verify26_candidate research/sha2_sfs_local27_20261226/runs/gc13_e45_equal/stdout.jsonl"
+}

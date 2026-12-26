@@ -730,6 +730,42 @@ pub(crate) mod tests {
         }
     }
 
+    /// A schedule-corrected double perturbation at W3, W11 and W12.
+    /// Found by the restricted E4/E5-equal characteristic search; the
+    /// reference and IR must agree at the collision and divergent step.
+    #[test]
+    fn pinned_sha256_sfs_pair_collides_at_26_not_27() {
+        let h = "0596a33d1d9d0943619ce15626e4842a141806a741a8a6c1f95b5f83dc5ad17b";
+        let m1 = "0f6d2118c6c212aa70dfbbcc000000008c8b163c6ffd23278a0c308398bf612f1344ea3c820ffad22d13d4f631c53b404c88711a000000000000000000000000";
+        let m2 = "0f6d2118c6c212aa70dfbbcc000000018c8b163c6ffd23278a0c308398bf612f1344ea3c820ffad22d13d4f62fc4fb404c887119000000000000000000000000";
+        let c26 = pair(26, h, m1, m2);
+        check_both(&c26);
+        let words1: Vec<u32> = c26
+            .m1
+            .chunks_exact(4)
+            .map(|b| u32::from_be_bytes(b.try_into().unwrap()))
+            .collect();
+        let words2: Vec<u32> = c26
+            .m2
+            .chunks_exact(4)
+            .map(|b| u32::from_be_bytes(b.try_into().unwrap()))
+            .collect();
+        assert_eq!(
+            (0..16)
+                .filter(|&t| words1[t] != words2[t])
+                .collect::<Vec<_>>(),
+            vec![3, 11, 12]
+        );
+        assert_eq!(words2[11].wrapping_sub(words1[11]), 0xfdff_c000);
+        assert_eq!(words2[12].wrapping_sub(words1[12]), 0xffff_ffff);
+        let c27 = pair(27, h, m1, m2);
+        assert!(!verify(&Sha2Params::sha256(), &c27));
+        assert_ne!(
+            sha256_steps_reference(27, &c27.chaining, &c27.m1),
+            sha256_steps_reference(27, &c27.chaining, &c27.m2)
+        );
+    }
+
     /// Full 64-round reference against FIPS 180-4 `SHA-256("abc")` is covered
     /// by the crate's hash tests; here the reduced reference at 64 steps must
     /// reproduce the compression of the padded block "abc" from the IV.

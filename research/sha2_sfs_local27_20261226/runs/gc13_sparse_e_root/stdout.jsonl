@@ -1,0 +1,16 @@
+{"census":[300,6,1166,32],"conditions":[],"consistent":true,"contradiction":null,"mask":0,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[268,6,1198,32],"conditions":["E4_equal"],"consistent":true,"contradiction":null,"mask":1,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[268,6,1198,32],"conditions":["E5_equal"],"consistent":true,"contradiction":null,"mask":2,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[236,6,1229,33],"conditions":["E4_equal","E5_equal"],"consistent":true,"contradiction":null,"mask":3,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[267,6,1197,34],"conditions":["E6_equal"],"consistent":true,"contradiction":null,"mask":4,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[235,6,1229,34],"conditions":["E4_equal","E6_equal"],"consistent":true,"contradiction":null,"mask":5,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[234,6,1229,35],"conditions":["E5_equal","E6_equal"],"consistent":true,"contradiction":null,"mask":6,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[203,6,1259,36],"conditions":["E4_equal","E5_equal","E6_equal"],"consistent":true,"contradiction":null,"mask":7,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[297,7,1165,35],"conditions":["dE7_2"],"consistent":true,"contradiction":null,"mask":8,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[265,7,1197,35],"conditions":["E4_equal","dE7_2"],"consistent":true,"contradiction":null,"mask":9,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[265,7,1197,35],"conditions":["E5_equal","dE7_2"],"consistent":true,"contradiction":null,"mask":10,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[233,7,1228,36],"conditions":["E4_equal","E5_equal","dE7_2"],"consistent":true,"contradiction":null,"mask":11,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[265,7,1198,34],"conditions":["E6_equal","dE7_2"],"consistent":false,"contradiction":"Contradiction { word: \"E11\", bit: 1, reason: \"modular sum unsatisfiable\" }","mask":12,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[233,7,1230,34],"conditions":["E4_equal","E6_equal","dE7_2"],"consistent":false,"contradiction":"Contradiction { word: \"E11\", bit: 1, reason: \"modular sum unsatisfiable\" }","mask":13,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[232,7,1229,36],"conditions":["E5_equal","E6_equal","dE7_2"],"consistent":false,"contradiction":"Contradiction { word: \"CH_11\", bit: 1, reason: \"bitwise constraint unsatisfiable\" }","mask":14,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
+{"census":[201,7,1259,37],"conditions":["E4_equal","E5_equal","E6_equal","dE7_2"],"consistent":false,"contradiction":"Contradiction { word: \"CH_11\", bit: 1, reason: \"bitwise constraint unsatisfiable\" }","mask":15,"schema":"sha2-sfs-gc13-sparse-e-root-panel/v1"}
