@@ -4987,6 +4987,43 @@ sheaf and exceptional-locus arguments remain unverified
 prose, and this is not an inversion algorithm.
 [pcc:unverified]
 
+The genus-two **Mumford `v` coefficients** have a narrower
+higher-dimensional sheaf gate. On
+`C:y^2=f(x)` with `deg f=5`, a generic reduced divisor
+`P_1+P_2-2*infinity` has
+
+`v_1=(y_1-y_2)/(x_1-x_2)`,
+`v_0=(x_1*y_2-x_2*y_1)/(x_1-x_2)`.
+
+As `P_2` approaches infinity with local parameter `t`,
+`x_2~t^(-2)` and `y_2~t^(-5)`. Hence `v_1` and,
+generically, `v_0` have pole order three along the theta
+divisor of `J`. For `p>3` and nonzero additive parameter
+`a`, the Artin--Schreier sheaf of `a*v_i` has nontrivial
+wild monodromy there; tensoring with a Lang-character
+sheaf, which is lisse across theta, cannot cancel it.
+The top compact cohomology of the resulting rank-one
+sheaf on the regular chart therefore vanishes.
+
+The remaining gate is a **uniform total-Betti bound**
+`B_p=p^o(1)` for these twists as the group character
+and `a` vary. If such a bound holds, Deligne's weight
+bound gives twisted sums `O(B_p*p^(3/2))`. An ordinary
+interval bucket with `H_0=p^o(1)` labels would then have
+nontrivial normalized group Fourier bias
+`O(B_p*H_0*log(p)/sqrt(p))`, assuming the omitted theta
+points contribute their `O(p)` bound. The cross-energy
+gate would make its sum with any comparable bucket
+almost all of `J(F_p)`. This is a conditional screen,
+not a proved bound for `v_0` or `v_1`: the uniform Betti
+estimate, including wild ramification and character
+variation, still needs a theorem or independent check.
+If an actual twisted sum has `p^(2-o(1))` magnitude,
+its character is instead a candidate for the heavy-Fourier
+DLP route. Neither outcome
+constructs the missing index-calculus inverter.
+[pcc:unverified]
+
 The [frozen additive-energy companion](wagner_ambiguity_limit.md)
 tests the already studied eight-bucket Mumford labels on prime-order
 toy subgroups of sizes 233, 179, and 2719. On the largest fixture,
