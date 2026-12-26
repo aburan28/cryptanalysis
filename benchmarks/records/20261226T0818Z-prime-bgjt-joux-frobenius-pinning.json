@@ -1,0 +1,192 @@
+{
+  "branch": "research/prime-bgjt-joux-frobenius-pinning-20261225",
+  "closed_utc": "2026-12-26T08:21:03+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_bgjt_joux_frobenius_pinning_20261225/native/target/release/prime_bgjt_joux_pinning",
+        "--seeds",
+        "research/prime_field_bgjt_joux_frobenius_pinning_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-bgjt-joux-frobenius-pinning/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T08:18:01+00:00",
+      "wall_s": 1.1
+    }
+  ],
+  "commit": "6002dae498cfa03f05ae94cdad2571d27b926a62",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T08:18:01+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-bgjt-joux-frobenius-pinning"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0818Z-prime-bgjt-joux-frobenius-pinning",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 13,
+      "name": "pa_joux_cold_ops_slope",
+      "note": "Panel A cold Joux+BGJT OLS ops slope across 13 small-char F_{q^{2n}}* fields (12..29b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        -0.0558,
+        0.426
+      ],
+      "unit": "ratio",
+      "value": 0.1851
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 13,
+      "name": "pa_fq_rho_ops_slope",
+      "note": "Panel A matched F_{q^{2n}}* W=16 Pollard rho OLS ops slope (R^2=0.9771)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4521,
+        0.5533
+      ],
+      "unit": "ratio",
+      "value": 0.5027
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "pa_29b_joux_ops_speedup",
+      "note": "Panel A 29b (q=13, n=8, ell=407865361) cold Joux+BGJT ops speedup over matched rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.5335
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "pa_29b_joux_wall_speedup",
+      "note": "Panel A 29b cold Joux+BGJT wall-clock speedup over matched rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.837
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 336,
+      "name": "pb_bgjt_deg2_verified_rate",
+      "note": "Panel B independent 4x4 F_q-linear BGJT degree-2 to degree-1 descent verification (336/336)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 36,
+      "name": "pc_pb128_sparsity_chasm",
+      "note": "Panel C prime-field P_B(128) mean density (0.998493) divided by 2-term X^127-X density (0.015625)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 63.904
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 46080,
+      "name": "pc_pgl2_pooled_z",
+      "note": "Panel C PGL_2(F_p) factor-base hit pooled Z-score across 46,080 probes (0 systematic group relations)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.1292
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 46080,
+      "name": "pc_s3_pin_yield_ratio",
+      "note": "Panel C S_3 2-split yield ratio under PGL_2(F_p) pinning phi(B)/B (35,962 verified roots)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0163
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 36,
+      "name": "pd_ec_rho_ops_slope",
+      "note": "Panel D cold prime-order E(F_p) W=16 <-1>-Pollard rho OLS ops slope (108/108 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4163,
+        0.5988
+      ],
+      "unit": "ratio",
+      "value": 0.5075
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 36,
+      "name": "pd_ec_s3_ic_ops_slope",
+      "note": "Panel D cold E(F_p) m=2 S_3 IC OLS group-ops slope (36/36 verified, loses 36/36 to rho, 17.41x at 20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.6079,
+        0.6692
+      ],
+      "unit": "ratio",
+      "value": 0.6386
+    }
+  ],
+  "problem": "ecdlp:prime-bgjt-joux-frobenius-pinning",
+  "raw": [
+    {
+      "bytes": 15493,
+      "path": "benchmarks/20261225-prime-bgjt-joux-frobenius-pinning/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d2/d2fc51ff813ff61c247085e9132f55606d90a26206a2e945fa889cf26757bde8",
+      "sha256": "d2fc51ff813ff61c247085e9132f55606d90a26206a2e945fa889cf26757bde8",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_bgjt_joux_frobenius_pinning_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_bgjt_joux_frobenius_pinning_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-bgjt-joux-frobenius-pinning",
+  "status": "measured",
+  "summary": "Wave 79B complete in 1.098s (commit_dirty=false): small-char Joux+BGJT alpha=0.1851 vs rho 0.5027 (2.53x ops / 1.84x wall win at 29b, 336/336 BGJT descents) vs cold prime-order E(F_p) n=1 triviality (9216/9216), 63.9x P_B sparsity chasm, 0/46080 PGL_2 systematic rels (Z=+0.129, S3 ratio 1.016x), and m=2 S_3 IC alpha=0.6386 losing 36/36 (17.41x at 20b) to <-1>-rho (0.5075); 98 Lean 4 theorems (0 sorry).",
+  "validation": null
+}
