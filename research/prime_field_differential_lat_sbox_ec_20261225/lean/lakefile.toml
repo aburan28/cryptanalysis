@@ -1,0 +1,6 @@
+name = "differentialCryptanalysisLatSboxEcWall"
+version = "0.1.0"
+defaultTargets = ["DifferentialCryptanalysisLatSboxEcWall"]
+
+[[lean_lib]]
+name = "DifferentialCryptanalysisLatSboxEcWall"
