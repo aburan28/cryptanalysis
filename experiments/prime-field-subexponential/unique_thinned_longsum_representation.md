@@ -2838,6 +2838,69 @@ universal linear contractions. It does not lower-bound a
 nonlinear, target-specific trace algorithm, nor one that
 uses only the unmasked full product. [pcc:unverified]
 
+### Exterior-power line-bundle encoding
+
+There is a second exact geometric packaging of the same
+target coefficient. Let `A=J^vee` be the dual abelian
+variety and let `P_a` be the degree-zero line bundle on
+`A` corresponding under the Poincare bundle to
+`a in J(F_p)`. The biextension law gives
+`P_a tensor P_b ~= P_(a+b)`. Put
+
+`V=direct_sum_(i=1)^K P_[P_i-P_0]`,
+`E_m=exterior_power^m V`.
+
+The input bundle `V` has rank `K=p^o(1)`, while
+
+`E_m ~= direct_sum_(S subset [K], |S|=m) P_(sum_(i in S)[P_i-P_0])`
+
+has rank `M=binom(K,m)=p^(g+o(1))`. A degree-zero
+line bundle `P_a` has `h^0(A,P_a)=1` if `a=0` and
+zero otherwise: a nonzero section of a nontrivial
+degree-zero bundle would give a nonzero effective divisor
+with zero intersection against an ample divisor power.
+Consequently the exact representation count is
+
+`f(T)=h^0(A,E_m tensor P_(-T))`.
+
+In fact `h^i(A,E_m tensor P_(-T))=binom(g,i)*f(T)`:
+all cohomology of a nontrivial degree-zero line bundle
+on an abelian variety vanishes, while the cohomology of
+the trivial bundle has dimensions `binom(g,i)`. Thus
+the ordinary Euler characteristic is zero for **every**
+target when `g>=1`, even on a unique positive instance.
+Numerical Chern classes and Riemann--Roch likewise see
+only the rank `M`, since all summands are numerically
+trivial. A method based only on these invariants cannot
+decide the target coefficient. [pcc:unverified]
+
+Nor can one take the exterior power **after** computing
+cohomology. For any nonzero rational class `a`, let
+`V=P_a direct_sum P_(-a)`. Every `H^i(A,V)` vanishes,
+but `exterior_power^2 V ~= P_0=O_A` has `h^0=1`.
+This two-summand control shows exactly where the
+cohomology-before-exterior-power shortcut loses a
+representation. [pcc:unverified]
+
+The potentially useful part is the compact `exterior_power^m`
+expression: a new algorithm could try to compute its
+**individual** `H^0` without expanding `M` summands.
+To meet the goal it must handle both `h^0=0` and `h^0>0`
+in `p^o(1)` total work and recover a subset from a
+positive result. The identity alone supplies neither an
+empty certificate nor a fast cohomology computation; the
+small dimension of the final `H^0` on a unique target
+does not bound intermediate ranks. [pcc:unverified]
+
+Sources checked for this proposed route: the trace and
+selector sections immediately above and the local
+`crypto-autoresearcher:knowledge/leads/ecdlp/` atlas at
+`HEAD` (text search for exterior power, Fourier--Mukai,
+Poincare line bundle, cohomology, and line bundle found
+no matching lead). The shared `research-kb` executable
+was unavailable in this workspace. This search does not
+establish literature priority. [pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
