@@ -624,6 +624,31 @@ positions. A useful compact evaluator must exploit
 curve coordinates while avoiding that full array.
 [pcc:unverified]
 
+An auxiliary-characteristic power trick also stops
+short of evaluation. If the common digit alphabet
+has prime size `ell` and coefficients are taken in
+`F_ell`, then the exact polynomial identity
+
+`sum_(a=0)^(ell-1)e_(aQ)=(e_Q-1)^(ell-1)`
+
+follows from the binomial coefficients modulo `ell`.
+Positive digits `1,...,ell` multiply this factor
+by `e_Q`. Thus the target count is a coefficient of
+a short product of powers of augmentation elements.
+When `ell` does not divide `N=#J(F_p)`, however, the
+augmentation ideal `I=ker(epsilon)` of `F_ell[J]`
+is idempotent: with
+`u=N^(-1)*sum_(x in J)e_x`, one has
+`u^2=u`, `I=(1-u)*F_ell[J]`, and `I^k=I` for every
+`k>=1`. Its dimension is still `N-1`. High powers
+of `e_Q-1` therefore do not create a shrinking
+augmentation filtration or a `p^o(1)` coefficient
+space. If `ell` divides `N`, nilpotent components
+may occur, but their target coefficient still needs
+an explicit evaluator. This screens filtration-only
+compression, not all auxiliary-characteristic
+algorithms. [pcc:unverified]
+
 The bounded digits do not automatically supply a
 standard balanced Wagner tree. Split the `B` digit
 positions into `t=2^a` disjoint blocks. Across all
