@@ -537,6 +537,39 @@ fn replacement_zero(fp: Fp, a: Field, exceptional: bool) -> Vec<Field> {
     }
 }
 
+// On a root line L_u, every off-diagonal F_uv is the square c*(x-rho)^2 with
+// rho = E/(u-v)^2; this returns the monic split factor ell_uv = x-rho.
+fn ell_factor(fp: Fp, a: Field, b: Field, u: Field, v: Field) -> Vec<Field> {
+    let d = fp.sub(u, v);
+    let d2inv = fp.inv(fp.mul(d, d)).expect("distinct roots");
+    let e = fp.add(fp.mul(fp.add(u, v), fp.add(fp.mul(u, v), a)), fp.mul(2, b));
+    let rho = fp.mul(e, d2inv);
+    vec![fp.neg(rho), 1]
+}
+
+// General even-N replacement: prod_{v in D_N, v != u} ell_uv.
+fn replacement_general(fp: Fp, a: Field, b: Field, u: Field, double_roots: &[Field]) -> Vec<Field> {
+    let mut out = vec![1];
+    for &v in double_roots {
+        if v != u {
+            out = polynomial_multiply(fp, &out, &ell_factor(fp, a, b, u, v));
+        }
+    }
+    out
+}
+
+fn polynomial_derivative(fp: Fp, poly: &[Field]) -> Vec<Field> {
+    let mut out = Vec::with_capacity(poly.len().saturating_sub(1).max(1));
+    for (i, &c) in poly.iter().enumerate().skip(1) {
+        out.push(fp.mul(i as Field, c));
+    }
+    if out.is_empty() {
+        out.push(0);
+    }
+    trim_poly(&mut out);
+    out
+}
+
 fn assert_profile_n(
     label: &str,
     fp: Fp,
@@ -595,7 +628,7 @@ fn monic_scale(fp: Fp, polynomial: &[Field]) -> Vec<Field> {
 
 fn main() {
     println!("=== diagonal gcd replay (toy split moduli only) ===");
-    println!("schema=aux-torus-diagonal-gcd-replay/v2");
+    println!("schema=aux-torus-diagonal-gcd-replay/v3");
     println!("standing=repository-native independent replay; no PCC claim");
 
     let fp191 = Fp::new(191);
@@ -736,6 +769,133 @@ fn main() {
         }
     }
 
+    // N=16 over p=991 (16 | p+1).  The determinant has degree 482, so the
+    // replay needs p-1 > 482 sample points; p=191,239,431,479 cannot host it.
+    let fp991 = Fp::new(991);
+    let roots16 = [0_u64, 1, 58, 210, 357, 634, 781, 933, 990];
+    let mult16 = [2_usize, 1, 2, 2, 2, 2, 2, 2, 1];
+    let double16 = [0_u64, 58, 210, 357, 634, 781, 933];
+
+    for (a, b) in [(1, 3), (5, 7)] {
+        let expected = monic_scale(
+            fp991,
+            &generic_gcd_template(fp991, a, b, &roots16, &mult16, None),
+        );
+        assert_profile_n(
+            &format!("p991 N16 generic a={a} b={b}"),
+            fp991,
+            16,
+            560,
+            a,
+            b,
+            (482, 482, 275, 207, 207),
+            expected,
+        );
+    }
+
+    // Generic single-line endpoint case: the degree rule N/2-1=7 holds.
+    for u in [1_u64, 990] {
+        let a = 3;
+        let b = fp991.neg(fp991.mul(u, fp991.add(fp991.mul(u, u), a)));
+        let mut expected = generic_gcd_template(fp991, a, b, &roots16, &mult16, Some(u));
+        expected = polynomial_multiply(
+            fp991,
+            &expected,
+            &replacement_general(fp991, a, b, u, &double16),
+        );
+        assert_profile_n(
+            &format!("p991 N16 endpoint u={u} a={a}"),
+            fp991,
+            16,
+            560,
+            a,
+            b,
+            (481, 481, 282, 199, 199),
+            monic_scale(fp991, &expected),
+        );
+    }
+
+    // Interior double root: det drops m_u^2=4, cofactor drops 2, gcd gains
+    // the degree-(N/2-2)=6 replacement.
+    for a in [1_u64, 3] {
+        let u = 58;
+        let b = fp991.neg(fp991.mul(u, fp991.add(fp991.mul(u, u), a)));
+        let mut expected = generic_gcd_template(fp991, a, b, &roots16, &mult16, Some(u));
+        expected = polynomial_multiply(
+            fp991,
+            &expected,
+            &replacement_general(fp991, a, b, u, &double16),
+        );
+        assert_profile_n(
+            &format!("p991 N16 interior u={u} a={a}"),
+            fp991,
+            16,
+            560,
+            a,
+            b,
+            (478, 480, 280, 200, 198),
+            monic_scale(fp991, &expected),
+        );
+    }
+
+    // Zero double root b=0, nonspecial a.
+    for a in [2_u64, 5] {
+        let b = 0;
+        let mut expected = generic_gcd_template(fp991, a, b, &roots16, &mult16, Some(0));
+        expected = polynomial_multiply(
+            fp991,
+            &expected,
+            &replacement_general(fp991, a, b, 0, &double16),
+        );
+        assert_profile_n(
+            &format!("p991 N16 zero-root b=0 a={a}"),
+            fp991,
+            16,
+            560,
+            a,
+            b,
+            (478, 480, 280, 200, 198),
+            monic_scale(fp991, &expected),
+        );
+    }
+
+    // Secondary-collision layer at the N=16 endpoint u=1, a=1: the gcd gains
+    // six extra degrees.  The extra factor is the square of a cubic whose
+    // roots are shared between F_{-1,v} and the complementary pair
+    // F_{v',v''} with {v,v',v''}={0,58,634}; i.e. the off-diagonal F_rs
+    // family fails pairwise coprimality.  Verify the square structure.
+    {
+        let a = 1_u64;
+        let u = 1_u64;
+        let b = fp991.neg(fp991.mul(u, fp991.add(fp991.mul(u, u), a)));
+        let replay = SemaevReplay::new(fp991, 16, a, b);
+        let profile = determinant_cofactor_profile(&replay, 560);
+        assert_eq!(degree(&profile.determinant), 481, "N16 a=1 det degree");
+        assert_eq!(degree(&profile.cofactor), 481, "N16 a=1 cofactor degree");
+        assert_eq!(degree(&profile.gcd), 288, "N16 a=1 gcd degree");
+        let mut expected = generic_gcd_template(fp991, a, b, &roots16, &mult16, Some(u));
+        expected = polynomial_multiply(
+            fp991,
+            &expected,
+            &replacement_general(fp991, a, b, u, &double16),
+        );
+        let mut expected = monic_scale(fp991, &expected);
+        trim_poly(&mut expected);
+        let (extra, remainder) = polynomial_divmod(fp991, &profile.gcd, &expected);
+        assert!(
+            remainder.iter().all(|&c| c == 0),
+            "extra divides actual gcd"
+        );
+        assert_eq!(degree(&extra), 6, "N16 a=1 extra degree");
+        // extra is a perfect square: gcd(extra, extra') is its cubic root.
+        let derivative = polynomial_derivative(fp991, &extra);
+        let square_root = polynomial_gcd(fp991, &extra, &derivative);
+        assert_eq!(degree(&square_root), 3, "N16 a=1 extra square-root degree");
+        let reconstructed = polynomial_multiply(fp991, &square_root, &square_root);
+        assert_eq!(extra, reconstructed, "N16 a=1 extra is a square");
+        println!("p991 N16 endpoint u=1 a=1: secondary collision extra=cubic^2 gcd=288");
+    }
+
     println!("replay_status=pass");
-    println!("scope=toy split moduli p=191,239; small-modulus extra cancellations excluded");
+    println!("scope=toy split moduli p=191,239,991; small-modulus extra cancellations excluded");
 }
