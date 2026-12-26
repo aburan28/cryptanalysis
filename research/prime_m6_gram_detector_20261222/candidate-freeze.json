@@ -1,0 +1,10 @@
+{
+  "commit_before_outcomes": "481a33a9fe866a254084cebea349b7a514349749",
+  "frozen_utc": "2026-12-22T12:15:20.749610+00:00",
+  "gzip_bytes": 38099,
+  "gzip_sha256": "e93ed78f802fd9dcac79016e16405d700a795713e5e173ec94db4098bc54b20f",
+  "rho_not_run_at_freeze": true,
+  "schema": "prime-m6-gram-freeze/1",
+  "uncompressed_bytes": 406070,
+  "uncompressed_sha256": "732f1079b86e45958d238a9e0db2d810c1ad914d72330042ba4fb5efa116e3bc"
+}

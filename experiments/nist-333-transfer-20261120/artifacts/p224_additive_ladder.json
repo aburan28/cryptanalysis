@@ -1,0 +1,183 @@
+{
+  "additive_fixture_ladder_verified": true,
+  "candidate_orbits": {
+    "P": [
+      {
+        "divisor_sha256": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+        "matrix_sha256": "f4e4edeb061178cea9ec3c2a69c7c355ce6d23a358431b1b5da359908ea64270",
+        "ordered_root_indices": [
+          1,
+          4,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "divisor_sha256": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+        "matrix_sha256": "f62555e988aaabec65753d7eacdf5ba8db18a9c0d22b1258f05169780ca4e6c4",
+        "ordered_root_indices": [
+          2,
+          3,
+          5,
+          6,
+          11,
+          12
+        ]
+      }
+    ],
+    "P_plus_Q": [
+      {
+        "divisor_sha256": "29efa471365164ae4f07909b1abf4f728164e8d678402d8a99ef8c058da8bf50",
+        "matrix_sha256": "ae40e40a3377cc72c43d8f48284850f46149a13c17f7e2ecede4d2e2413f924f",
+        "ordered_root_indices": [
+          2,
+          3,
+          6,
+          7,
+          9,
+          11
+        ]
+      },
+      {
+        "divisor_sha256": "888ae9dc9d26c43e8707e0d795ea1d2e657302e76707b097f3dafb7fdfd15955",
+        "matrix_sha256": "5edd591770ba4c263898e2e22955cccaab632b57cf58e3dc5df96a0a46a64007",
+        "ordered_root_indices": [
+          1,
+          4,
+          5,
+          8,
+          10,
+          12
+        ]
+      }
+    ],
+    "Q": [
+      {
+        "divisor_sha256": "81104bf8ca7f8cca126bca51b83f75fc97ada2b6d06c840c7bc47c4535f48b8a",
+        "matrix_sha256": "e0a6c7b916dc7b8d56f1a8ffb7f9bddadc97a712a4646b077b41356167a113fb",
+        "ordered_root_indices": [
+          1,
+          2,
+          7,
+          8,
+          11,
+          12
+        ]
+      },
+      {
+        "divisor_sha256": "c609bf277c91d101638f77937f55b3704c17912f055d44c7d76d9f03447d7233",
+        "matrix_sha256": "694d416c4bf41890f9ba992c5b9e0f085c8ebad4fa06b8e1c87e555178bd2b09",
+        "ordered_root_indices": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10
+        ]
+      }
+    ],
+    "two_P": [
+      {
+        "divisor_sha256": "c09c1d2fcc8f89562bbf3bf41080f65dd8a87cb8202e806bb87580e83d74a477",
+        "matrix_sha256": "27ac6eb3698bc5eee390e13a12ca576126282baff7f1215dc330bde1cd8c22d5",
+        "ordered_root_indices": [
+          3,
+          4,
+          7,
+          8,
+          10,
+          11
+        ]
+      },
+      {
+        "divisor_sha256": "c79b9b473d693fc25cd42dde01ba5b6e52c5f8511b285ed1afc2e8b69a70b465",
+        "matrix_sha256": "aaa4efb0f54cc705b039182ef9cc4ad26e479b5b46441cbe9b2c5845b9c53f2c",
+        "ordered_root_indices": [
+          1,
+          2,
+          5,
+          6,
+          9,
+          12
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "P_plus_Q_matches_exactly_one_joint_sign_pair": true,
+    "P_sign_replays_retained_orientation": true,
+    "all_eight_divisors_on_destination_quartic": true,
+    "all_eight_large_model_spaces_rank_14": true,
+    "all_four_root_artifacts_fully_verified": true,
+    "all_other_Q_or_P_plus_Q_sign_pairs_rejected": true,
+    "alternate_two_P_sign_rejected_by_doubling": true,
+    "double_P_matches_exactly_one_two_P_sign": true,
+    "source_P_plus_Q_coordinate_identity": true,
+    "source_two_P_coordinate_identity": true
+  },
+  "complexity_reduction_established": false,
+  "curve": "P-224",
+  "exceptional_fibers_verified": false,
+  "format": "nist-p224-additive-destination-ladder-v1",
+  "global_source_map_verified": false,
+  "input_sha256": {
+    "p224_additive_root_p.json": "9f428e22deb85b793f998a1429451070496749a494cb1bb18cdb1056c3e0279e",
+    "p224_additive_root_p_plus_q.json": "ca0a994aaccc2c5120ece15ea413e5f079d41c20f256204b67e45d4b4e01dd59",
+    "p224_additive_root_q.json": "717fb0f4fc169d4b8a3039422b6b97d55c6188f82fd0c96ee022d52b33af5f94",
+    "p224_additive_root_two_p.json": "2abd0bcc451e7e9a0ae825cd042a4095612f6a2dee4544edd5373041c83cfdd2",
+    "p224_additive_source_fixtures.json": "ba474a51272c9733e0a454e3221877128518ac55baaa00e67249adb369e47d00",
+    "p224_additive_tian_systems.json": "9279fbae2d33a4a3ca70743f5d2b478e53f8e1807bb8b016e145f15059ac642e",
+    "p224_destination_weil_bridge.json": "84e735cbe747a38d2948f810051eb6faaa921412f84bc07ea3f294376d768c84",
+    "p224_signed_orientation.json": "d65b5be555ccd27f79015e1a6e1292bb14c9659a26d56d5c9dfce228c32456c6"
+  },
+  "measured_wall_seconds": 1674.6137092070003,
+  "operation_wall_seconds": {
+    "add_P_to_each_Q_sign": {
+      "81104bf8ca7f8cca126bca51b83f75fc97ada2b6d06c840c7bc47c4535f48b8a": 326.54016693499943,
+      "c609bf277c91d101638f77937f55b3704c17912f055d44c7d76d9f03447d7233": 320.0828015569987
+    },
+    "class_equality_total": 678.9141975660023,
+    "double_P": 329.0434792849992,
+    "model_setup": 0.7149248850000731
+  },
+  "orientation": {
+    "P_sign_basis": "retained p224_signed_orientation.json convention",
+    "Q_and_P_plus_Q_basis": "unique exact destination equality for P + Q",
+    "alternate_divisor_sha256": {
+      "P": "871b1dfa1ea08cc1ca558370e8b5209011a4489a0d1f72325b13f8264478f3f0",
+      "P_plus_Q": "888ae9dc9d26c43e8707e0d795ea1d2e657302e76707b097f3dafb7fdfd15955",
+      "Q": "c609bf277c91d101638f77937f55b3704c17912f055d44c7d76d9f03447d7233",
+      "two_P": "c09c1d2fcc8f89562bbf3bf41080f65dd8a87cb8202e806bb87580e83d74a477"
+    },
+    "compatible_P_plus_Q_sign_pairs": [
+      {
+        "P_plus_Q": "29efa471365164ae4f07909b1abf4f728164e8d678402d8a99ef8c058da8bf50",
+        "Q": "81104bf8ca7f8cca126bca51b83f75fc97ada2b6d06c840c7bc47c4535f48b8a"
+      }
+    ],
+    "selected_divisor_sha256": {
+      "P": "1aa0d9783991c6edf420ab63205c5b8291837fbb10a0bb28b32df038bf403c46",
+      "P_plus_Q": "29efa471365164ae4f07909b1abf4f728164e8d678402d8a99ef8c058da8bf50",
+      "Q": "81104bf8ca7f8cca126bca51b83f75fc97ada2b6d06c840c7bc47c4535f48b8a",
+      "two_P": "c79b9b473d693fc25cd42dde01ba5b6e52c5f8511b285ed1afc2e8b69a70b465"
+    },
+    "tested_Q_sign_sum_matrix_sha256": {
+      "81104bf8ca7f8cca126bca51b83f75fc97ada2b6d06c840c7bc47c4535f48b8a": "5f78dd160e89536041e4b7f8aa6ff5bf47ae73299a24b893817cfe0ea092de5a",
+      "c609bf277c91d101638f77937f55b3704c17912f055d44c7d76d9f03447d7233": "ef58e50a59da53c269d224639b0a934b2d14f238ac394c4574313ff7e273b2f4"
+    },
+    "two_P_basis": "unique exact destination equality for P + P"
+  },
+  "polarized_dual_composition_verified": false,
+  "scope": "exact destination-group signs and P+Q/2P relations for four generic coordinate-input fixtures; no global interpolation, exceptional/projective fiber coverage, transpose correspondence, pi-dagger*pi=[3], DLP reduction, or speedup",
+  "source_fixture_checks": {
+    "P_and_Q_in_declared_subgroup_product": true,
+    "P_and_Q_independent_as_product_subgroup_vectors": true,
+    "P_plus_Q_coordinate_identity": true,
+    "all_coordinates_on_source_curve": true,
+    "two_P_coordinate_identity": true
+  },
+  "standing": "producer-unverified"
+}
