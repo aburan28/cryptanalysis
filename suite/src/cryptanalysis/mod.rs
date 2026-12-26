@@ -344,6 +344,9 @@ pub mod zhang_table_denominators;
 pub mod zhang_weight_tables;
 /// Native auxiliary-map IC over Mersenne prime fields, with checked recovery.
 pub use prime_field_auxiliary_ic as prime_auxiliary_index_calculus;
+pub mod pure_ic_cuberoot_2lp_ilp;
+pub mod pure_ic_torus_isogeny_locus;
+pub mod quantum_estimator;
 pub mod quantum_coordinate;
 pub mod quantum_estimator;
 pub mod quartic_order;
