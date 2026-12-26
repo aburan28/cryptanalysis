@@ -1,0 +1,153 @@
+{
+  "branch": "research/prime-csidh-hidden-shift-isogeny-20261225",
+  "closed_utc": "2026-12-26T12:00:02+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_csidh_hidden_shift_isogeny_20261225/native/target/release/prime_csidh_hidden_shift",
+        "--seeds",
+        "research/prime_field_csidh_hidden_shift_isogeny_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-csidh-hidden-shift-isogeny/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T11:56:30+00:00",
+      "wall_s": 0.184
+    }
+  ],
+  "commit": "db1adcdddd42c57055cf60ba3402f7b32ef9ef9e",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T11:56:29+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-csidh-hidden-shift-isogeny"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1156Z-prime-csidh-hidden-shift-isogeny",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p1_csidh_mitm_slope",
+      "note": "Panel 1 CSIDH MITM claw OLS slope across 14 primes (10..20b; 14/14 verified, 112/112 comm/twist/hs) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.251073,
+        0.401184
+      ],
+      "unit": "ratio",
+      "value": 0.326129
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p1_csidh_smooth_cl_slope",
+      "note": "Panel 1 CSIDH Cl(-4p) smooth-norm DLP OLS slope across 14 primes (14/14 verified, 29/29 smooth rels) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.339049,
+        0.381732
+      ],
+      "unit": "ratio",
+      "value": 0.36039
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "p2_crs_mean_speedup_vs_sqrt_p",
+      "note": "Panel 2 CRS small-|D| ordinary CM MITM mean speedup vs sqrt(p) across 12 curves (mean 2.67 steps, max orb 13) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 71.6691
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 168,
+      "name": "p3_cold_rational_ell_torsion_pairs",
+      "note": "Panel 3A cold prime-order E(F_p) rational ell-torsion hits across 168 (curve, ell) pairs (0/28 curves) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3700,
+      "name": "p3_cold_isogeny_k_invariance_rate",
+      "note": "Panel 3B live Velu 3-isogeny phi([k]G)==[k]phi(G) exact invariance (900 cold twist + 2800 matched = 3700/3700) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_cold_rho_ops_slope",
+      "note": "Panel 4 cold E(F_p) W=16 negation Pollard rho OLS slope across 112/112 solves (S=2.519; vs 0/28 CSIDH & k-transfer probes) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.394645,
+        0.618739
+      ],
+      "unit": "ratio",
+      "value": 0.506692
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 156,
+      "name": "p5_lean4_theorem_count",
+      "note": "Panel 5 zero-dep core Lean 4 v4.34.1 public constructive theorems (0 sorry, [propext, Quot.sound], 1.682 s) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 156.0
+    }
+  ],
+  "problem": "prime-field-ecdlp",
+  "raw": [
+    {
+      "bytes": 27122,
+      "path": "benchmarks/20261225-prime-csidh-hidden-shift-isogeny/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2b/2b7d5aea94283c941facd319f46c7b08650460c491884cba607414ff9c7ee3c6",
+      "sha256": "2b7d5aea94283c941facd319f46c7b08650460c491884cba607414ff9c7ee3c6",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_csidh_hidden_shift_isogeny_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_csidh_hidden_shift_isogeny_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-csidh-hidden-shift-isogeny",
+  "status": "measured",
+  "summary": "Wave 90D CLOSED_OBSTRUCTION: P1 CSIDH 14/14 sub-sqrt(p) (MITM slope 0.3261, smooth-Cl 0.3604), P2 CRS 12/12 (71.7x vs sqrt(p)), P3 cold E(F_p) 0/168 ell-torsion, delta/p=3.095, 3700/3700 k-inv, AUC~0.50, P4 112/112 rho (slope 0.5067) vs 0/28 probes, P5 156 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}
