@@ -1,0 +1,205 @@
+schema: crypto.experiment/v1
+id: EXP-PPAD-001
+version: 1
+title: Prime-field E(F_p) Cauchy-Pade EEA rational function interpolation vs maximal rational-degree EC wall
+status: draft
+owner: antigravity-wave97b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - cauchy-pade
+  - rational-interpolation
+  - extended-euclidean
+  - lattes-maps
+  - sqdh
+  - lean4
+links:
+  protocol: research/prime_field_cauchy_pade_rational_interp_ec_20261225/PROTOCOL.md
+  results: research/prime_field_cauchy_pade_rational_interp_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Determine whether Cauchy-Pade Extended-Euclidean (EEA) rational function
+    reconstruction can recover prime-field E(F_p) DLP_G: x([k]G) |-> k mod N or
+    SQDH: x([k]G) |-> x([k^2]G) as a low-degree rational function P(x)/Q(x), or
+    whether DLP_G saturates the maximal rational-degree ceiling deg(P)+deg(Q) >= M-2
+    while genuine Lattes maps L_2(x) and L_3(x) reconstruct at 100% [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does exact zero-dep Cauchy-Pade EEA rational reconstruction recover 96/96
+        (100%) random degree-(d,d) rational functions P(x)/Q(x) (24 primes 12..20b,
+        d in {2,4,6,8}) from 2d+2 points with 9,600/9,600 exact held-out predictions
+        and OLS < 0.05 << 0.50 in log2(p) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does black-box Cauchy-Pade EEA reconstruction recover 24/24 (100%) Lattes
+        doubling maps L_2(x) (deg (4,3)) from 10 coordinate pairs and 24/24 (100%)
+        tripling maps L_3(x) (deg (9,8)) from 20 coordinate pairs across 24 prime-order
+        curves (12..18b), predicting 4,800/4,800 (100%) held-out points in O(1) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Over the full x-domain M=(N-1)/2 on 16 prime-order curves (p in [151, 509]),
+        does exhaustive full-trace EEA confirm 16/16 curves saturate deg(P)+deg(Q) >= M-2
+        (rdeg >= floor(M/2)-1, OLS ~ 1.00, R^2 > 0.999), and across 28 cold curves
+        (12..18b, 28,000 held-out targets) do Cauchy-Pade fits achieve 0/112 DLP_G and
+        0/84 SQDH generalization (accuracy ~ 1/p, AUC ~ 0.50, MI_bc ~ 0.000b) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In head-to-head live E2E benchmarks across 28 cold curves (12..18b) and
+        Lattes/Pade controls, does W=16 negation Pollard rho (112/112 verified,
+        OLS ~ 0.50, O(1) RAM) beat both cold Cauchy-Pade DLP/SQDH probes (0/28) and
+        the full-domain EEA O(M^2) floor (OLS ~ 2.00) on 28/28 curves [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can the Cauchy-Pade uniqueness theorem, EEA Bezout/determinant/degree-drop
+        invariants, EEA completeness theorem, Lattes L_2/L_3 bounds, maximal
+        rational-degree counting wall, and secp256k1 2^256 certification be proved in
+        zero-dep Lean 4 v4.34.1 (>= 120 public theorems, 0 sorry, < 15 s) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        96/96 exact random rational recoveries, 9,600/9,600 exact held-out predictions,
+        and OLS < 0.05 << 0.50 in log2(p) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        24/24 exact L_2 (deg (4,3)) and 24/24 exact L_3 (deg (9,8)) black-box
+        recoveries with 4,800/4,800 held-out predictions and OLS < 0.05 [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        16/16 small curves saturate deg(P)+deg(Q) >= M-2 (rdeg >= floor(M/2)-1,
+        OLS in [0.95, 1.05], R^2 > 0.999); 0/112 cold DLP_G fits and 0/84 cold SQDH
+        fits generalize across 28,000 held-out targets (AUC ~ 0.50, MI_bc <= 0.002b) [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        W=16 negation Pollard rho verifies 112/112 cold solves (OLS in [0.42, 0.58])
+        and beats cold Cauchy-Pade probes (0/28) and full-domain EEA O(M^2) floor
+        (OLS in [1.95, 2.05]) on 28/28 curves [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization builds in < 15 s with >= 120 public
+        theorems, 0 sorry, and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-cauchy-pade-rational-interp-ec-20261225
+paths:
+  root: research/prime_field_cauchy_pade_rational_interp_ec_20261225
+  out: research/prime_field_cauchy_pade_rational_interp_ec_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_cauchy_pade_rational_interp_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_cauchy_pade_rational_interp_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_cauchy_pade_rational_interp_ec_20261225/native/target/release/prime_ppad_wall
+      - --seeds
+      - research/prime_field_cauchy_pade_rational_interp_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-cauchy-pade-rational-interp/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-cauchy-pade-rational-interp/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        96/96 random rational recoveries (9,600/9,600 held-out, OLS < 0.05) and
+        48/48 black-box Lattes L_2/L_3 recoveries (4,800/4,800 held-out, OLS < 0.05)
+        pass [pcc:unverified].
+      verdict: >-
+        Positive O(d^2) Cauchy-Pade EEA rational reconstruction controls for random
+        rational functions and genuine E(F_p) Lattes endomorphism maps certified [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        16/16 small curves saturate deg(P)+deg(Q) >= M-2 (rdeg >= floor(M/2)-1,
+        OLS in [0.95, 1.05], R^2 > 0.999), 0/112 cold DLP_G fits and 0/84 cold SQDH
+        fits generalize across 28,000 held-out targets, and W=16 negation Pollard rho
+        (112/112 verified) beats cold Cauchy-Pade probes and full-domain EEA floor
+        on 28/28 curves [pcc:unverified].
+      verdict: >-
+        Closed obstruction on cold prime-field E(F_p) ECDLP and SQDH: maximal rational
+        degree rdeg(DLP_G) = Theta(N) forces EEA rational interpolation to Omega(N^2)
+        vs O(sqrt(N)) Pollard rho [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 120 public theorems, 0 sorry,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        Formal Cauchy-Pade uniqueness, EEA Bezout/degree-drop completeness, Lattes
+        degree separation, and secp256k1 rational-degree wall theorems certified [pcc:unverified].
+  invalidation:
+    - Any random rational recovery mismatch in Panel 1.
+    - Any Lattes L_2 or L_3 symbolic or held-out mismatch in Panel 2.
+    - Any exact interpolation mismatch in Panel 3A.
+    - Any failed [k_rec]G == Q verification in Panel 4.
+    - Any sorry, custom axiom, or native_decide in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_cauchy_pade_rational_interp_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_cauchy_pade_rational_interp_ec_20261225/REPORT.md
+    - research/prime_field_cauchy_pade_rational_interp_ec_20261225/REPORT.svg
+    - research/prime_field_cauchy_pade_rational_interp_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-cauchy-pade-rational-interp
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

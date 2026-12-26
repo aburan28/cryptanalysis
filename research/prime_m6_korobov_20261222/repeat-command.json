@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python3",
+    "research/prime_m6_korobov_20261222/harness.py",
+    "--output",
+    "research/prime_m6_korobov_20261222/candidate-repeat.json"
+  ],
+  "ended_utc": "2026-12-22T11:44:56.150692+00:00",
+  "exit": 0,
+  "started_utc": "2026-12-22T11:44:55.065187+00:00",
+  "stderr": "",
+  "stdout": "4073 452 22.98046875 False\n65831 11510 37.9658203125 False\n131009 24483 40.962890625 False\n524497 117202 44.958984375 False\n",
+  "wall_s": 1.0853973339981167
+}

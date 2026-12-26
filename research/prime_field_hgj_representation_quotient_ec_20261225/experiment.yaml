@@ -1,0 +1,201 @@
+schema: crypto.experiment/v1
+id: EXP-PHGJ-001
+version: 1
+title: Howgrave-Graham-Joux (HGJ) Representation Technique vs Prime-Order E(F_p) Simple-Group Quotient & Level-1 Non-Homomorphism Wall
+status: draft
+owner: antigravity-wave98c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - hgj-representation-technique
+  - subset-sum
+  - schroeppel-shamir
+  - quotient-homomorphism
+  - simple-group-wall
+  - lean4
+links:
+  protocol: research/prime_field_hgj_representation_quotient_ec_20261225/PROTOCOL.md
+  results: research/prime_field_hgj_representation_quotient_ec_20261225/REPORT.md
+question:
+  summary: >-
+    Demonstrate live why the Howgrave-Graham-Joux (HGJ, EUROCRYPT 2010) representation
+    technique breaks the O(2^{n/2}) Schroeppel-Shamir meet-in-the-middle barrier down
+    to strictly sub-2^{n/2} (O(2^{0.337 n})) on random n-bit Subset-Sum mod 2^n yet
+    collapses completely to Omega(sqrt(N)) on prime-order E(F_p) despite identical
+    R = C(w, w/2) overlapping scalar representations, certified by >= 120 zero-dep
+    constructive Lean 4 theorems [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 64 random n-bit weight-n/2 Subset-Sum instances (n in {12, 16, 20, 24}),
+        do live Standard 2-List MITM, Schroeppel-Shamir 4-List MITM, and live HGJ
+        achieve 100.0% verified recovery, with HGJ achieving strictly sub-2^{n/2} work
+        (OLS < 0.40 << 0.50) and cleanly beating MITM at n = 20 and n = 24 [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 24 cold prime-order E(F_p) curves (12b..18b), do 2,400/2,400 sampled
+        even-weight binary scalar decompositions and 24/24 exhaustive C(w, w/2) audits
+        confirm Q == [k_L]G +_E [k_R]G (100.0%), proving representation multiplicity is
+        not the obstruction [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b), does exhaustive coprimality
+        certify Hom(E(F_p), Z/M'Z) = {0} for every 1 < M' < N (0/28 intermediate
+        quotients), do 28,000 conditioned point pairs collapse to uniform 2^{-t}
+        (MI_bc ~ 0.000 bits vs t bits on Z/2^n Z) for t in {3, 4, 5, 6}, and does a
+        live coordinate-hash HGJ probe yield 0/28 cold solves [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In end-to-end live benchmarks, does W=16 negation-map Pollard rho (112/112
+        verified, OLS ~ 0.50, O(1) RAM) dominate both cold coordinate-hash HGJ (0/28)
+        and the no-quotient quadratic Level-1 enumeration floor (>= 2*sqrt(N) on 28/28
+        curves), in sharp contrast with live sub-2^{n/2} HGJ on Z/2^n Z [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can Z/2^n Z quotient projection, central binomial representation multiplicity,
+        the prime-order simple-group Hom(Z/NZ, Z/MZ) = {0} wall, constructive AM-GM
+        quadratic enumeration collapse Omega(sqrt(N)), and 2^{256} secp256k1 bounds be
+        formalized in zero-dep Lean 4 v4.34.1 with >= 120 public theorems, 0 sorry,
+        and standard axioms [propext, Quot.sound] only [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        64/64 Subset-Sum instances recover identically across MITM, Schroeppel-Shamir,
+        and HGJ; MITM and SS scale at OLS in [0.44, 0.56] (SS RAM slope in [0.20, 0.30]),
+        while HGJ scales at OLS < 0.40 and beats MITM at both n = 20 and n = 24 [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        24/24 cold prime-order curves verify 2,400/2,400 sampled and 24/24 exhaustive
+        R = C(w, w/2) exact overlapping decompositions [k_L]G +_E [k_R]G == Q [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: >-
+        28/28 cold prime-order curves have 0 non-trivial intermediate quotients
+        (100.0% gcd(N, M') == 1); 28,000 EC pairs collapse to uniform 2^{-t}
+        (MI_bc <= 0.005 bits vs t.000 bits on Z/2^n Z); live EC HGJ coord-hash probe
+        achieves 0/28 cold solves [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q4]
+      text: >-
+        W=16 negation-map Pollard rho verifies 112/112 solves with OLS in [0.42, 0.58]
+        and O(1) RAM, beating cold coord-hash HGJ (0/28) and matching/beating the
+        non-constant-RAM Omega(sqrt(N)) no-quotient L1 enumeration floor on 28/28 curves [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/HgjRepresentationQuotientEcWall.lean compiles under Lean 4 v4.34.1 in
+        < 15 s with >= 120 public constructive theorems, 0 sorry, 0 axiom, 0 native_decide,
+        and axioms restricted to [propext, Quot.sound] [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hgj-representation-quotient-ec-20261225
+paths:
+  root: research/prime_field_hgj_representation_quotient_ec_20261225
+  out: benchmarks/20261225-prime-hgj-representation-quotient-ec
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_hgj_representation_quotient_ec_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_hgj_representation_quotient_ec_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1 through 4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_hgj_representation_quotient_ec_20261225/native/target/release/prime_hgj_quotient_ec
+      - --seeds
+      - research/prime_field_hgj_representation_quotient_ec_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-hgj-representation-quotient-ec/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-hgj-representation-quotient-ec/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2, Q3, Q4]
+      when: >-
+        Panel 1 verifies 64/64 Subset-Sum solves with HGJ OLS < 0.40 beating MITM at
+        n = 20, 24; Panel 2 verifies 2,400/2,400 EC overlapping representations; Panel 3
+        certifies 0/28 non-trivial prime-order quotients, 28,000-pair uniform 2^{-t}
+        Level-1 collapse (MI_bc <= 0.005 bits), and 0/28 live EC coord-hash HGJ solves;
+        Panel 4 verifies 112/112 W=16 Pollard rho vs Omega(sqrt(N)) brute-force L1 floor [pcc:unverified].
+      verdict: >-
+        Decisive negative obstruction: prime-order E(F_p) possesses identical C(w, w/2)
+        overlapping binary scalar representations to Subset-Sum, but simplicity of
+        E(F_p) kills every non-trivial quotient homomorphism Hom(E(F_p), Z/M'Z) = {0},
+        destroying O(1) Level-1 hash-joins and collapsing HGJ back to Omega(sqrt(N)) [pcc:unverified].
+    - id: R2
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 compiles in < 15 s with >= 120 public constructive theorems,
+        0 sorry, and axioms strictly within [propext, Quot.sound] [pcc:unverified].
+      verdict: >-
+        Quotient homomorphism dichotomy, binomial representation multiplicity, simple-group
+        Hom(Z/NZ, Z/MZ) = {0} wall, AM-GM quadratic collapse, and secp256k1 2^{256} gap
+        formally certified [pcc:unverified].
+  invalidation:
+    - Any Panel 1 Subset-Sum recovery mismatch or weight violation.
+    - Any Panel 2 EC overlapping decomposition mismatch.
+    - Any Panel 4 Pollard rho solve failing exact [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding timeout is recorded censored and never silently dropped.
+reporting:
+  results_file: research/prime_field_hgj_representation_quotient_ec_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hgj_representation_quotient_ec_20261225/REPORT.md
+    - research/prime_field_hgj_representation_quotient_ec_20261225/REPORT.svg
+    - research/prime_field_hgj_representation_quotient_ec_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-hgj-representation-quotient-ec
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

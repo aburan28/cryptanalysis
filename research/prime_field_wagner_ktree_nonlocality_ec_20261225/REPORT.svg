@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 16px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #4a5568; }
+  .ptitle { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.9px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="26" class="title">Wave 95D: Wagner k-Tree Generalized Birthday Prefix Non-Locality Wall on Prime-Field E(F_p)</text>
+<text x="24" y="43" class="subtitle">EXP-PWAG-001 | P1: 16/16 4-Tree (OLS 0.332/0.330) &amp; 8-Tree (OLS 0.250) | P2: 20/20 (318 x-sums, 0 EC group) | P3: 28k pairs (-147 sigma collapse), 0/28 EC collisions | P4: 112/112 W=16 rho | 128 Lean 4 theorems (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="328" class="card"/>
+<rect x="570" y="56" width="530" height="328" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="77" class="ptitle">A. Live Wagner k-Tree Sub-Rho Scaling vs 2-List Birthday (12b..27b)</text>
+<line x1="76" y1="332.0" x2="530" y2="332.0" class="grid"/>
+<text x="68" y="335.0" text-anchor="end" class="tick">2^8</text>
+<line x1="76" y1="272.0" x2="530" y2="272.0" class="grid"/>
+<text x="68" y="275.0" text-anchor="end" class="tick">2^10</text>
+<line x1="76" y1="212.0" x2="530" y2="212.0" class="grid"/>
+<text x="68" y="215.0" text-anchor="end" class="tick">2^12</text>
+<line x1="76" y1="152.0" x2="530" y2="152.0" class="grid"/>
+<text x="68" y="155.0" text-anchor="end" class="tick">2^14</text>
+<line x1="76" y1="92.0" x2="530" y2="92.0" class="grid"/>
+<text x="68" y="95.0" text-anchor="end" class="tick">2^16</text>
+<text x="90.2" y="346" text-anchor="middle" class="tick">12b</text>
+<text x="175.3" y="346" text-anchor="middle" class="tick">15b</text>
+<text x="260.4" y="346" text-anchor="middle" class="tick">18b</text>
+<text x="345.6" y="346" text-anchor="middle" class="tick">21b</text>
+<text x="430.7" y="346" text-anchor="middle" class="tick">24b</text>
+<text x="515.8" y="346" text-anchor="middle" class="tick">27b</text>
+<line x1="76" y1="92" x2="76" y2="332" class="axis"/>
+<line x1="76" y1="332" x2="530" y2="332" class="axis"/>
+<circle cx="90.2" cy="359.3" r="2.6" fill="#dc2626"/>
+<circle cx="118.6" cy="343.3" r="2.6" fill="#dc2626"/>
+<circle cx="146.9" cy="328.3" r="2.6" fill="#dc2626"/>
+<circle cx="175.3" cy="303.6" r="2.6" fill="#dc2626"/>
+<circle cx="203.7" cy="298.4" r="2.6" fill="#dc2626"/>
+<circle cx="232.1" cy="282.7" r="2.6" fill="#dc2626"/>
+<circle cx="260.4" cy="262.5" r="2.6" fill="#dc2626"/>
+<circle cx="288.8" cy="252.4" r="2.6" fill="#dc2626"/>
+<circle cx="317.2" cy="234.5" r="2.6" fill="#dc2626"/>
+<circle cx="345.6" cy="203.8" r="2.6" fill="#dc2626"/>
+<circle cx="373.9" cy="208.0" r="2.6" fill="#dc2626"/>
+<circle cx="402.3" cy="193.7" r="2.6" fill="#dc2626"/>
+<circle cx="430.7" cy="150.4" r="2.6" fill="#dc2626"/>
+<circle cx="459.1" cy="149.9" r="2.6" fill="#dc2626"/>
+<circle cx="487.4" cy="148.0" r="2.6" fill="#dc2626"/>
+<circle cx="515.8" cy="131.8" r="2.6" fill="#dc2626"/>
+<polyline points="90.2,359.3 118.6,343.3 146.9,328.3 175.3,303.6 203.7,298.4 232.1,282.7 260.4,262.5 288.8,252.4 317.2,234.5 345.6,203.8 373.9,208.0 402.3,193.7 430.7,150.4 459.1,149.9 487.4,148.0 515.8,131.8" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="90.2" cy="309.9" r="2.6" fill="#2563eb"/>
+<circle cx="118.6" cy="299.9" r="2.6" fill="#2563eb"/>
+<circle cx="146.9" cy="290.7" r="2.6" fill="#2563eb"/>
+<circle cx="175.3" cy="281.5" r="2.6" fill="#2563eb"/>
+<circle cx="203.7" cy="270.1" r="2.6" fill="#2563eb"/>
+<circle cx="232.1" cy="260.9" r="2.6" fill="#2563eb"/>
+<circle cx="260.4" cy="250.1" r="2.6" fill="#2563eb"/>
+<circle cx="288.8" cy="239.6" r="2.6" fill="#2563eb"/>
+<circle cx="317.2" cy="230.9" r="2.6" fill="#2563eb"/>
+<circle cx="345.6" cy="220.7" r="2.6" fill="#2563eb"/>
+<circle cx="373.9" cy="210.6" r="2.6" fill="#2563eb"/>
+<circle cx="402.3" cy="200.7" r="2.6" fill="#2563eb"/>
+<circle cx="430.7" cy="190.5" r="2.6" fill="#2563eb"/>
+<circle cx="459.1" cy="180.8" r="2.6" fill="#2563eb"/>
+<circle cx="487.4" cy="171.7" r="2.6" fill="#2563eb"/>
+<circle cx="515.8" cy="160.6" r="2.6" fill="#2563eb"/>
+<polyline points="90.2,309.9 118.6,299.9 146.9,290.7 175.3,281.5 203.7,270.1 232.1,260.9 260.4,250.1 288.8,239.6 317.2,230.9 345.6,220.7 373.9,210.6 402.3,200.7 430.7,190.5 459.1,180.8 487.4,171.7 515.8,160.6" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="90.2" cy="317.7" r="2.6" fill="#7c3aed"/>
+<circle cx="118.6" cy="306.9" r="2.6" fill="#7c3aed"/>
+<circle cx="146.9" cy="298.7" r="2.6" fill="#7c3aed"/>
+<circle cx="175.3" cy="288.0" r="2.6" fill="#7c3aed"/>
+<circle cx="203.7" cy="278.1" r="2.6" fill="#7c3aed"/>
+<circle cx="232.1" cy="267.9" r="2.6" fill="#7c3aed"/>
+<circle cx="260.4" cy="259.8" r="2.6" fill="#7c3aed"/>
+<circle cx="288.8" cy="248.1" r="2.6" fill="#7c3aed"/>
+<circle cx="317.2" cy="239.1" r="2.6" fill="#7c3aed"/>
+<circle cx="345.6" cy="229.2" r="2.6" fill="#7c3aed"/>
+<circle cx="373.9" cy="219.2" r="2.6" fill="#7c3aed"/>
+<circle cx="402.3" cy="209.3" r="2.6" fill="#7c3aed"/>
+<circle cx="430.7" cy="198.8" r="2.6" fill="#7c3aed"/>
+<circle cx="459.1" cy="189.1" r="2.6" fill="#7c3aed"/>
+<circle cx="487.4" cy="178.3" r="2.6" fill="#7c3aed"/>
+<circle cx="515.8" cy="169.7" r="2.6" fill="#7c3aed"/>
+<polyline points="90.2,317.7 118.6,306.9 146.9,298.7 175.3,288.0 203.7,278.1 232.1,267.9 260.4,259.8 288.8,248.1 317.2,239.1 345.6,229.2 373.9,219.2 402.3,209.3 430.7,198.8 459.1,189.1 487.4,178.3 515.8,169.7" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+<circle cx="90.2" cy="312.1" r="2.6" fill="#059669"/>
+<circle cx="118.6" cy="304.2" r="2.6" fill="#059669"/>
+<circle cx="146.9" cy="295.8" r="2.6" fill="#059669"/>
+<circle cx="175.3" cy="278.4" r="2.6" fill="#059669"/>
+<circle cx="203.7" cy="283.3" r="2.6" fill="#059669"/>
+<circle cx="232.1" cy="274.9" r="2.6" fill="#059669"/>
+<circle cx="260.4" cy="267.4" r="2.6" fill="#059669"/>
+<circle cx="288.8" cy="259.4" r="2.6" fill="#059669"/>
+<circle cx="317.2" cy="253.8" r="2.6" fill="#059669"/>
+<circle cx="345.6" cy="244.9" r="2.6" fill="#059669"/>
+<circle cx="373.9" cy="236.9" r="2.6" fill="#059669"/>
+<circle cx="402.3" cy="229.2" r="2.6" fill="#059669"/>
+<circle cx="430.7" cy="225.0" r="2.6" fill="#059669"/>
+<circle cx="459.1" cy="215.4" r="2.6" fill="#059669"/>
+<circle cx="487.4" cy="196.5" r="2.6" fill="#059669"/>
+<circle cx="515.8" cy="199.3" r="2.6" fill="#059669"/>
+<polyline points="90.2,312.1 118.6,304.2 146.9,295.8 175.3,278.4 203.7,283.3 232.1,274.9 260.4,267.4 288.8,259.4 317.2,253.8 345.6,244.9 373.9,236.9 402.3,229.2 430.7,225.0 459.1,215.4 487.4,196.5 515.8,199.3" fill="none" stroke="#059669" stroke-width="1.8"/>
+<rect x="72.2" y="290.4" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="79.8" y="288.2" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="97.8" y="280.9" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="107.5" y="275.7" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="131.4" y="269.2" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="125.6" y="271.2" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="171.7" y="255.2" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="167.7" y="255.8" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="174.6" y="252.5" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="188.0" y="248.6" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="228.8" y="233.2" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="209.1" y="241.7" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="257.2" y="224.1" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="257.8" y="222.6" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="263.6" y="221.3" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="276.0" y="217.8" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="301.5" y="208.5" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="304.1" y="205.8" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="323.7" y="199.7" width="4.8" height="4.8" fill="#d97706"/>
+<rect x="329.2" y="198.5" width="4.8" height="4.8" fill="#d97706"/>
+<polyline points="74.6,292.8 82.2,290.6 100.2,283.3 109.9,278.1 133.8,271.6 128.0,273.6 174.1,257.6 170.1,258.2 177.0,254.9 190.4,251.0 231.2,235.6 211.5,244.1 259.6,226.5 260.2,225.0 266.0,223.7 278.4,220.2 303.9,210.9 306.5,208.2 326.1,202.1 331.6,200.9" fill="none" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4,2"/>
+<rect x="82" y="96" width="268" height="74" fill="#fff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="88" y1="105" x2="100" y2="105" stroke="#dc2626" stroke-width="2.2"/>
+<text x="105" y="108" class="note">2-list XOR birthday (OLS 0.519, 16/16)</text>
+<line x1="88" y1="118" x2="100" y2="118" stroke="#2563eb" stroke-width="2.2"/>
+<text x="105" y="121" class="note">4-Tree F_2^b XOR (OLS 0.332, 16/16)</text>
+<line x1="88" y1="131" x2="100" y2="131" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="105" y="134" class="note">4-Tree Z/pZ mod add (OLS 0.330, 16/16)</text>
+<line x1="88" y1="144" x2="100" y2="144" stroke="#d97706" stroke-width="2.2"/>
+<text x="105" y="147" class="note">4-Tree E(F_p) x-sum (OLS 0.339, 0 EC grp)</text>
+<line x1="88" y1="157" x2="100" y2="157" stroke="#059669" stroke-width="2.2"/>
+<text x="105" y="160" class="note">8-Tree F_2^b XOR (OLS 0.250, 16/16)</text>
+<text x="303.0" y="372" text-anchor="middle" class="lbl">Domain bit-size b</text>
+<text x="35" y="212.0" text-anchor="middle" class="lbl" transform="rotate(-90 35 212.0)">Counted operations (log2 scale)</text>
+<text x="584" y="77" class="ptitle">B. Level-1 -&gt; Level-2 Prefix Preservation Collapse (28,000 Pairs)</text>
+<line x1="626" y1="332.0" x2="1080" y2="332.0" class="grid"/>
+<text x="618" y="335.0" text-anchor="end" class="tick">0%</text>
+<line x1="626" y1="272.0" x2="1080" y2="272.0" class="grid"/>
+<text x="618" y="275.0" text-anchor="end" class="tick">25%</text>
+<line x1="626" y1="212.0" x2="1080" y2="212.0" class="grid"/>
+<text x="618" y="215.0" text-anchor="end" class="tick">50%</text>
+<line x1="626" y1="152.0" x2="1080" y2="152.0" class="grid"/>
+<text x="618" y="155.0" text-anchor="end" class="tick">75%</text>
+<line x1="626" y1="92.0" x2="1080" y2="92.0" class="grid"/>
+<text x="618" y="95.0" text-anchor="end" class="tick">100%</text>
+<text x="673.8" y="346" text-anchor="middle" class="tick">t=3 (2^-3)</text>
+<text x="793.3" y="346" text-anchor="middle" class="tick">t=4 (2^-4)</text>
+<text x="912.7" y="346" text-anchor="middle" class="tick">t=5 (2^-5)</text>
+<text x="1032.2" y="346" text-anchor="middle" class="tick">t=6 (2^-6)</text>
+<line x1="626" y1="92" x2="626" y2="332" class="axis"/>
+<line x1="626" y1="332" x2="1080" y2="332" class="axis"/>
+<circle cx="673.8" cy="92.0" r="3.1" fill="#059669"/>
+<circle cx="793.3" cy="92.0" r="3.1" fill="#059669"/>
+<circle cx="912.7" cy="92.0" r="3.1" fill="#059669"/>
+<circle cx="1032.2" cy="92.0" r="3.1" fill="#059669"/>
+<polyline points="673.8,92.0 793.3,92.0 912.7,92.0 1032.2,92.0" fill="none" stroke="#059669" stroke-width="1.9"/>
+<circle cx="673.8" cy="152.8" r="3.1" fill="#7c3aed"/>
+<circle cx="793.3" cy="149.4" r="3.1" fill="#7c3aed"/>
+<circle cx="912.7" cy="149.1" r="3.1" fill="#7c3aed"/>
+<circle cx="1032.2" cy="149.8" r="3.1" fill="#7c3aed"/>
+<polyline points="673.8,152.8 793.3,149.4 912.7,149.1 1032.2,149.8" fill="none" stroke="#7c3aed" stroke-width="1.9"/>
+<circle cx="673.8" cy="213.6" r="3.1" fill="#2563eb"/>
+<circle cx="793.3" cy="212.2" r="3.1" fill="#2563eb"/>
+<circle cx="912.7" cy="212.2" r="3.1" fill="#2563eb"/>
+<circle cx="1032.2" cy="209.7" r="3.1" fill="#2563eb"/>
+<polyline points="673.8,213.6 793.3,212.2 912.7,212.2 1032.2,209.7" fill="none" stroke="#2563eb" stroke-width="1.9"/>
+<circle cx="673.8" cy="302.0" r="3.1" fill="#64748b"/>
+<circle cx="793.3" cy="317.0" r="3.1" fill="#64748b"/>
+<circle cx="912.7" cy="324.5" r="3.1" fill="#64748b"/>
+<circle cx="1032.2" cy="328.2" r="3.1" fill="#64748b"/>
+<polyline points="673.8,302.0 793.3,317.0 912.7,324.5 1032.2,328.2" fill="none" stroke="#64748b" stroke-width="1.9" stroke-dasharray="4,3"/>
+<circle cx="673.8" cy="299.5" r="3.1" fill="#dc2626"/>
+<circle cx="793.3" cy="316.7" r="3.1" fill="#dc2626"/>
+<circle cx="912.7" cy="324.4" r="3.1" fill="#dc2626"/>
+<circle cx="1032.2" cy="328.2" r="3.1" fill="#dc2626"/>
+<polyline points="673.8,299.5 793.3,316.7 912.7,324.4 1032.2,328.2" fill="none" stroke="#dc2626" stroke-width="1.9"/>
+<circle cx="673.8" cy="301.0" r="3.1" fill="#ea580c"/>
+<circle cx="793.3" cy="315.6" r="3.1" fill="#ea580c"/>
+<circle cx="912.7" cy="325.2" r="3.1" fill="#ea580c"/>
+<circle cx="1032.2" cy="328.3" r="3.1" fill="#ea580c"/>
+<polyline points="673.8,301.0 793.3,315.6 912.7,325.2 1032.2,328.3" fill="none" stroke="#ea580c" stroke-width="1.9" stroke-dasharray="2,2"/>
+<rect x="771" y="144" width="246" height="82" fill="#fff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<line x1="777" y1="153.0" x2="789" y2="153.0" stroke="#059669" stroke-width="2.1"/>
+<text x="794" y="156.0" class="note">F_2^b XOR low-t: 100.0% (28,000/28,000)</text>
+<line x1="777" y1="165.5" x2="789" y2="165.5" stroke="#7c3aed" stroke-width="2.1"/>
+<text x="794" y="168.5" class="note">Z/pZ centered same-width: 75.7%</text>
+<line x1="777" y1="178.0" x2="789" y2="178.0" stroke="#2563eb" stroke-width="2.1"/>
+<text x="794" y="181.0" class="note">Z/pZ unsigned small-prefix: 50.0%</text>
+<line x1="777" y1="190.5" x2="789" y2="190.5" stroke="#dc2626" stroke-width="2.1"/>
+<text x="794" y="193.5" class="note">Cold E(F_p) low-t suffix: 6.17% (-146.7s)</text>
+<line x1="777" y1="203.0" x2="789" y2="203.0" stroke="#ea580c" stroke-width="2.1"/>
+<text x="794" y="206.0" class="note">Cold E(F_p) top-t small-x: 6.03% (-147.1s)</text>
+<line x1="777" y1="215.5" x2="789" y2="215.5" stroke="#64748b" stroke-width="2.1"/>
+<text x="794" y="218.5" class="note">Exact uniform random 2^-t (max |Z|=2.60)</text>
+<text x="853.0" y="372" text-anchor="middle" class="lbl">Prefix / suffix width t (bits)</text>
+<text x="585" y="212.0" text-anchor="middle" class="lbl" transform="rotate(-90 585 212.0)">Pr[Prefix_t(U + V) = 0 | Prefix_t(U)=Prefix_t(V)=0]</text>
+<text x="34" y="425" class="ptitle">C. Coordinate vs Group Decoupling &amp; Cold E(F_p) Tree Collapse</text>
+<text x="200" y="470.4" text-anchor="end" class="note">P1 8-Tree XOR (12..27b)</text>
+<rect x="208" y="451.0" width="175.8" height="29.3" fill="#f1f5f9" rx="3"/>
+<rect x="208" y="451.0" width="175.8" height="29.3" fill="#059669" rx="3"/>
+<text x="389.8" y="470.4" class="note">16/16 (100%, OLS 0.250)</text>
+<text x="200" y="511.7" text-anchor="end" class="note">P1 4-Tree Z/pZ (12..27b)</text>
+<rect x="208" y="492.3" width="175.8" height="29.3" fill="#f1f5f9" rx="3"/>
+<rect x="208" y="492.3" width="175.8" height="29.3" fill="#2563eb" rx="3"/>
+<text x="389.8" y="511.7" class="note">16/16 (100%, OLS 0.330)</text>
+<text x="200" y="553.0" text-anchor="end" class="note">P2 4-Tree EC x-zero-sums</text>
+<rect x="208" y="533.7" width="175.8" height="29.3" fill="#f1f5f9" rx="3"/>
+<rect x="208" y="533.7" width="175.8" height="29.3" fill="#d97706" rx="3"/>
+<text x="389.8" y="553.0" class="note">20/20 (318 hits, OLS 0.339)</text>
+<text x="200" y="594.4" text-anchor="end" class="note">P2 EC Group Zero-Sums</text>
+<rect x="208" y="575.0" width="175.8" height="29.3" fill="#f1f5f9" rx="3"/>
+<rect x="208" y="575.0" width="3.5" height="29.3" fill="#dc2626" rx="1"/>
+<text x="389.8" y="594.4" class="note">0/318 (0.0%, 0 signed)</text>
+<text x="200" y="635.7" text-anchor="end" class="note">P3B Filtered EC 4-Tree</text>
+<rect x="208" y="616.3" width="175.8" height="29.3" fill="#f1f5f9" rx="3"/>
+<rect x="208" y="616.3" width="3.5" height="29.3" fill="#dc2626" rx="1"/>
+<text x="389.8" y="635.7" class="note">0/28 (AUC 0.504, MI 0.0010b)</text>
+<text x="200" y="677.0" text-anchor="end" class="note">P4 W=16 Neg Pollard Rho</text>
+<rect x="208" y="657.7" width="175.8" height="29.3" fill="#f1f5f9" rx="3"/>
+<rect x="208" y="657.7" width="175.8" height="29.3" fill="#0f766e" rx="3"/>
+<text x="389.8" y="677.0" class="note">112/112 (OLS 0.551, 576B RAM)</text>
+<text x="295.9" y="728" text-anchor="middle" class="lbl">Verified success / collision rate (%)</text>
+<text x="584" y="425" class="ptitle">D. Cold E(F_p) W=16 Pollard Rho (112/112) &amp; Davenport Wall</text>
+<line x1="626" y1="688.0" x2="1080" y2="688.0" class="grid"/>
+<text x="618" y="691.0" text-anchor="end" class="tick">2^5</text>
+<line x1="626" y1="612.3" x2="1080" y2="612.3" class="grid"/>
+<text x="618" y="615.3" text-anchor="end" class="tick">2^7</text>
+<line x1="626" y1="536.6" x2="1080" y2="536.6" class="grid"/>
+<text x="618" y="539.6" text-anchor="end" class="tick">2^9</text>
+<line x1="626" y1="460.9" x2="1080" y2="460.9" class="grid"/>
+<text x="618" y="463.9" text-anchor="end" class="tick">2^11</text>
+<text x="658.4" y="702" text-anchor="middle" class="tick">12b</text>
+<text x="723.3" y="702" text-anchor="middle" class="tick">13b</text>
+<text x="788.1" y="702" text-anchor="middle" class="tick">14b</text>
+<text x="853.0" y="702" text-anchor="middle" class="tick">15b</text>
+<text x="917.9" y="702" text-anchor="middle" class="tick">16b</text>
+<text x="982.7" y="702" text-anchor="middle" class="tick">17b</text>
+<text x="1047.6" y="702" text-anchor="middle" class="tick">18b</text>
+<line x1="626" y1="442" x2="626" y2="688" class="axis"/>
+<line x1="626" y1="688" x2="1080" y2="688" class="axis"/>
+<line x1="658.4" y1="625.9" x2="1047.6" y2="512.4" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,3"/>
+<line x1="658.4" y1="669.1" x2="1047.6" y2="593.4" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3"/>
+<circle cx="597.6" cy="694.3" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="624.3" cy="631.4" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="648.8" cy="628.9" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="638.9" cy="628.4" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="714.8" cy="610.2" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="719.6" cy="607.4" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="702.6" cy="643.7" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="694.9" cy="618.8" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="785.3" cy="602.0" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="770.7" cy="578.7" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="774.0" cy="567.5" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="784.6" cy="624.4" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="846.0" cy="546.4" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="797.3" cy="602.5" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="814.0" cy="602.0" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="792.2" cy="566.8" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="892.3" cy="543.0" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="917.2" cy="547.8" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="906.5" cy="565.6" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="890.7" cy="544.5" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="978.2" cy="558.8" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="950.8" cy="566.4" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="977.8" cy="552.6" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="938.5" cy="545.7" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="1022.1" cy="494.0" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="1025.0" cy="501.6" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="997.9" cy="512.2" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<circle cx="993.9" cy="547.4" r="3.1" fill="#0f766e" fill-opacity="0.82" stroke="#fff" stroke-width="0.5"/>
+<rect x="634" y="446" width="280" height="72" fill="#fff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<line x1="640" y1="456" x2="652" y2="456" stroke="#0f766e" stroke-width="2.1"/>
+<text x="657" y="459" class="note">W=16 Neg Rho: 112/112 (OLS 0.551, S=1.56)</text>
+<line x1="640" y1="471" x2="652" y2="471" stroke="#dc2626" stroke-width="2.1"/>
+<text x="657" y="474" class="note">Hypothetical O(N^{1/3}) 4-Tree (0/28 cold EC hits)</text>
+<line x1="640" y1="486" x2="652" y2="486" stroke="#334155" stroke-width="2.1"/>
+<text x="657" y="489" class="note">Panel 3C Davenport: D(E)=N (8/8), D(F_2^b)=b+1 (256/256)</text>
+<line x1="640" y1="501" x2="652" y2="501" stroke="#475569" stroke-width="2.1"/>
+<text x="657" y="504" class="note">Panel 5 Lean 4: 128 theorems, 0 sorry, secp256k1 >= 2^128</text>
+<text x="853.0" y="728" text-anchor="middle" class="lbl">Cold prime-order curve log2(N)</text>
+<text x="585" y="565.0" text-anchor="middle" class="lbl" transform="rotate(-90 585 565.0)">Mean EC steps (log2 scale)</text>
+</svg>

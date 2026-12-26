@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.6px; font-weight: 700; }
+  .subtitle { font-size: 9.4px; fill: #4a5568; }
+  .ptitle { font-size: 11.6px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.8px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="26" class="title">Wave 90A: Ben-Or-Tiwari / Prony Sparse Interpolation vs Prime-Field E(F_p) Maximal Monomial Density Wall</text>
+<text x="24" y="43" class="subtitle">PRIME-BEN-OR-TIWARI-PRONY-SPARSE-INTERP-EC-WALL-20261225 | P1: 96/96 exact (OLS 0.147, 85x-125352x) | P2: 96/96 Hankel ranks | P3A: 64/64 shifted dense | P3B: 84/84 full rank | Lean 4: 133 thms (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="328" class="card"/>
+<rect x="570" y="56" width="530" height="328" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="78" class="ptitle">A. Positive Controls vs Cold E(F_p) Scaling Slopes (OLS vs log2 p / log2 N)</text>
+<line x1="216.0" y1="98" x2="216.0" y2="338" class="grid"/>
+<text x="216.0" y="352" text-anchor="middle" class="tick">0.0</text>
+<line x1="284.0" y1="98" x2="284.0" y2="338" class="grid"/>
+<text x="284.0" y="352" text-anchor="middle" class="tick">0.5</text>
+<line x1="352.0" y1="98" x2="352.0" y2="338" class="grid"/>
+<text x="352.0" y="352" text-anchor="middle" class="tick">1.0</text>
+<line x1="420.0" y1="98" x2="420.0" y2="338" class="grid"/>
+<text x="420.0" y="352" text-anchor="middle" class="tick">1.5</text>
+<line x1="488.0" y1="98" x2="488.0" y2="338" class="grid"/>
+<text x="488.0" y="352" text-anchor="middle" class="tick">2.0</text>
+<line x1="284.0" y1="94" x2="284.0" y2="338" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="5,3"/>
+<line x1="216" y1="98" x2="216" y2="338" class="axis"/>
+<line x1="216" y1="338" x2="522" y2="338" class="axis"/>
+<text x="208" y="120.0" text-anchor="end" class="note">P1: Ben-Or-Tiwari t=4 (24/24)</text>
+<rect x="216" y="104.0" width="19.3" height="22.3" fill="#059669" rx="2"/>
+<text x="240.3" y="120.0" class="note" style="font-weight:600">0.142</text>
+<text x="208" y="154.3" text-anchor="end" class="note">P1: Ben-Or-Tiwari t=8 (24/24)</text>
+<rect x="216" y="138.3" width="18.6" height="22.3" fill="#10b981" rx="2"/>
+<text x="239.6" y="154.3" class="note" style="font-weight:600">0.137</text>
+<text x="208" y="188.6" text-anchor="end" class="note">P1: Ben-Or-Tiwari t=16 (24/24)</text>
+<rect x="216" y="172.6" width="20.6" height="22.3" fill="#0ea5e9" rx="2"/>
+<text x="241.6" y="188.6" class="note" style="font-weight:600">0.152</text>
+<text x="208" y="222.9" text-anchor="end" class="note">P4: Pollard rho W=16 neg (steps)</text>
+<rect x="216" y="206.9" width="60.8" height="22.3" fill="#7c3aed" rx="2"/>
+<text x="281.8" y="222.9" class="note" style="font-weight:600">0.447</text>
+<text x="208" y="257.2" text-anchor="end" class="note">P4: Pollard rho W=16 neg (fmuls)</text>
+<rect x="216" y="241.1" width="66.7" height="22.3" fill="#6366f1" rx="2"/>
+<text x="287.7" y="257.2" class="note" style="font-weight:600">0.491</text>
+<text x="208" y="291.5" text-anchor="end" class="note">P3A: ||P_DLP||_0 sparsity growth</text>
+<rect x="216" y="275.4" width="136.4" height="22.3" fill="#d97706" rx="2"/>
+<text x="357.4" y="291.5" class="note" style="font-weight:600">1.003</text>
+<text x="208" y="325.8" text-anchor="end" class="note">P4: Dense Prony O(t^2) floor</text>
+<rect x="216" y="309.7" width="272.0" height="22.3" fill="#dc2626" rx="2"/>
+<text x="493.0" y="325.8" class="note" style="font-weight:600">2.000</text>
+<text x="369.0" y="372" text-anchor="middle" class="lbl">Measured OLS Exponent (0.50 dashed = Pollard rho barrier)</text>
+<text x="584" y="78" class="ptitle">B. Panel 3A: Exact Monomial Density ||P_DLP||_0 / M Across Standard &amp; Shifted Bases</text>
+<line x1="632" y1="326.0" x2="1076" y2="326.0" class="grid"/>
+<text x="624" y="329.0" text-anchor="end" class="tick">96%</text>
+<line x1="632" y1="275.8" x2="1076" y2="275.8" class="grid"/>
+<text x="624" y="278.8" text-anchor="end" class="tick">97%</text>
+<line x1="632" y1="225.6" x2="1076" y2="225.6" class="grid"/>
+<text x="624" y="228.6" text-anchor="end" class="tick">98%</text>
+<line x1="632" y1="175.3" x2="1076" y2="175.3" class="grid"/>
+<text x="624" y="178.3" text-anchor="end" class="tick">99%</text>
+<line x1="632" y1="125.1" x2="1076" y2="125.1" class="grid"/>
+<text x="624" y="128.1" text-anchor="end" class="tick">100%</text>
+<text x="661.2" y="340" text-anchor="middle" class="tick">300</text>
+<text x="778.1" y="340" text-anchor="middle" class="tick">500</text>
+<text x="894.9" y="340" text-anchor="middle" class="tick">700</text>
+<text x="1011.7" y="340" text-anchor="middle" class="tick">900</text>
+<line x1="632" y1="100" x2="632" y2="326" class="axis"/>
+<line x1="632" y1="326" x2="1076" y2="326" class="axis"/>
+<polyline points="637.8,144.4 649.5,143.0 661.2,141.9 672.9,140.8 684.6,139.9 696.3,139.1 707.9,138.3 719.6,137.7 731.3,137.1 743.0,136.5 754.7,136.0 766.4,135.6 778.1,135.2 789.7,134.8 801.4,134.4 813.1,134.1 824.8,133.8 836.5,133.5 848.2,133.2 859.8,133.0 871.5,132.7 883.2,132.5 894.9,132.3 906.6,132.1 918.3,131.9 929.9,131.7 941.6,131.5 953.3,131.4 965.0,131.2 976.7,131.1 988.4,131.0 1000.1,130.8 1011.7,130.7 1023.4,130.6 1035.1,130.5 1046.8,130.3 1058.5,130.2 1070.2,130.1" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="647.8" y1="157.5" x2="647.8" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="647.8" cy="125.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="650.1" y1="164.3" x2="650.1" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="650.1" cy="125.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="665.3" y1="125.1" x2="665.3" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="665.3" cy="125.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="688.7" y1="152.6" x2="688.7" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="688.7" cy="180.0" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="689.8" y1="152.1" x2="689.8" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="689.8" cy="152.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="713.2" y1="149.7" x2="713.2" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="713.2" cy="125.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="720.2" y1="151.0" x2="720.2" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="720.2" cy="125.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="731.9" y1="151.0" x2="731.9" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="731.9" cy="125.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="756.4" y1="166.1" x2="756.4" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="756.4" cy="125.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="811.4" y1="159.4" x2="811.4" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="811.4" cy="125.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="840.6" y1="142.1" x2="840.6" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="840.6" cy="142.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="924.7" y1="138.9" x2="924.7" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="924.7" cy="125.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="970.3" y1="136.8" x2="970.3" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="970.3" cy="136.8" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="1004.1" y1="125.1" x2="1004.1" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="1004.1" cy="125.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="1018.2" y1="136.2" x2="1018.2" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="1018.2" cy="125.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<line x1="1050.9" y1="145.7" x2="1050.9" y2="125.1" stroke="#f59e0b" stroke-width="2.4"/>
+<circle cx="1050.9" cy="135.4" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.6"/>
+<rect x="646" y="250" width="378" height="68" fill="#fff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<circle cx="658" cy="264" r="3.5" fill="#dc2626"/>
+<text x="668" y="267" class="note">Standard x-basis P_DLP: 16/16 in [98.9%, 100%] (mean 99.85%)</text>
+<line x1="652" y1="281" x2="664" y2="281" stroke="#f59e0b" stroke-width="2.6"/>
+<text x="668" y="284" class="note">4 random shifts (x-c): 64/64 in [99.2%, 100%] (mean 99.86%)</text>
+<line x1="652" y1="298" x2="664" y2="298" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,2"/>
+<text x="668" y="301" class="note">Random polynomial density 1 - 1/p (OLS slope = 1.0027, R^2 = 0.99995)</text>
+<text x="854.0" y="372" text-anchor="middle" class="lbl">Prime Modulus p (16 Prime-Order Curves, 4,386/4,386 Points Checked)</text>
+<text x="586" y="213.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 213.0)">Monomial Density ||P_DLP||_0 / M</text>
+<text x="34" y="426" class="ptitle">C. Panels 2 &amp; 3B: Exact Hankel-Rank Sparsity Detection vs Cold E(F_p) Full Rank</text>
+<line x1="78" y1="682.0" x2="524" y2="682.0" class="grid"/>
+<text x="70" y="685.0" text-anchor="end" class="tick">0</text>
+<line x1="78" y1="638.7" x2="524" y2="638.7" class="grid"/>
+<text x="70" y="641.7" text-anchor="end" class="tick">10</text>
+<line x1="78" y1="595.3" x2="524" y2="595.3" class="grid"/>
+<text x="70" y="598.3" text-anchor="end" class="tick">20</text>
+<line x1="78" y1="552.0" x2="524" y2="552.0" class="grid"/>
+<text x="70" y="555.0" text-anchor="end" class="tick">30</text>
+<line x1="78" y1="508.7" x2="524" y2="508.7" class="grid"/>
+<text x="70" y="511.7" text-anchor="end" class="tick">40</text>
+<line x1="78" y1="474.0" x2="524" y2="474.0" class="grid"/>
+<text x="70" y="477.0" text-anchor="end" class="tick">48</text>
+<line x1="78" y1="448" x2="78" y2="682" class="axis"/>
+<line x1="78" y1="682" x2="524" y2="682" class="axis"/>
+<rect x="92.0" y="677.7" width="35.7" height="4.3" fill="#059669" rx="2"/>
+<text x="109.9" y="672.7" text-anchor="middle" class="note" style="font-weight:700">1/20</text>
+<text x="109.9" y="695" text-anchor="middle" class="tick">F_p+ t=1</text>
+<text x="109.9" y="706" text-anchor="middle" class="tick">(m=20)</text>
+<rect x="155.7" y="664.7" width="35.7" height="17.3" fill="#10b981" rx="2"/>
+<text x="173.6" y="659.7" text-anchor="middle" class="note" style="font-weight:700">4/20</text>
+<text x="173.6" y="695" text-anchor="middle" class="tick">Sparse t=4</text>
+<text x="173.6" y="706" text-anchor="middle" class="tick">(m=20)</text>
+<rect x="219.4" y="647.3" width="35.7" height="34.7" fill="#0ea5e9" rx="2"/>
+<text x="237.3" y="642.3" text-anchor="middle" class="note" style="font-weight:700">8/20</text>
+<text x="237.3" y="695" text-anchor="middle" class="tick">Sparse t=8</text>
+<text x="237.3" y="706" text-anchor="middle" class="tick">(m=20)</text>
+<rect x="283.2" y="595.3" width="35.7" height="86.7" fill="#64748b" rx="2"/>
+<text x="301.0" y="590.3" text-anchor="middle" class="note" style="font-weight:700">20/20</text>
+<text x="301.0" y="695" text-anchor="middle" class="tick">Dense rand</text>
+<text x="301.0" y="706" text-anchor="middle" class="tick">(m=20)</text>
+<rect x="346.9" y="612.7" width="35.7" height="69.3" fill="#dc2626" rx="2"/>
+<text x="364.7" y="607.7" text-anchor="middle" class="note" style="font-weight:700">16/16</text>
+<text x="364.7" y="695" text-anchor="middle" class="tick">Cold EC</text>
+<text x="364.7" y="706" text-anchor="middle" class="tick">(m=16)</text>
+<rect x="410.6" y="543.3" width="35.7" height="138.7" fill="#b91c1c" rx="2"/>
+<text x="428.4" y="538.3" text-anchor="middle" class="note" style="font-weight:700">32/32</text>
+<text x="428.4" y="695" text-anchor="middle" class="tick">Cold EC</text>
+<text x="428.4" y="706" text-anchor="middle" class="tick">(m=32)</text>
+<rect x="474.3" y="474.0" width="35.7" height="208.0" fill="#991b1b" rx="2"/>
+<text x="492.1" y="469.0" text-anchor="middle" class="note" style="font-weight:700">48/48</text>
+<text x="492.1" y="695" text-anchor="middle" class="tick">Cold EC</text>
+<text x="492.1" y="706" text-anchor="middle" class="tick">(m=48)</text>
+<rect x="86" y="452" width="268" height="62" fill="#fff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<text x="93" y="466" class="note" style="font-weight:700;fill:#0f172a">Panel 3B Cold EC Audit (28 curves, 14k targets):</text>
+<text x="93" y="480" class="note">• 84/84 F_p &amp; 84/84 F_N exact full rank (0 drops)</text>
+<text x="93" y="494" class="note">• 0/28 cold Ben-Or-Tiwari recoveries (0.93/48 roots)</text>
+<text x="93" y="508" class="note">• AUC dev &lt;= 0.00676; max MI_bc = 0.00015 b</text>
+<text x="301.0" y="730" text-anchor="middle" class="lbl">Regime &amp; Hankel Dimension m (100% Exact Rank Across All 180 Matrices)</text>
+<text x="36" y="565.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 565.0)">Exact Hankel Rank rank(H_m)</text>
+<text x="584" y="426" class="ptitle">D. Panel 4: Live E2E Cost (28 Cold Curves 12b-18b + Sparse Controls)</text>
+<line x1="630" y1="663.0" x2="1074" y2="663.0" class="grid"/>
+<text x="622" y="666.0" text-anchor="end" class="tick">2^10</text>
+<line x1="630" y1="621.2" x2="1074" y2="621.2" class="grid"/>
+<text x="622" y="624.2" text-anchor="end" class="tick">2^15</text>
+<line x1="630" y1="579.5" x2="1074" y2="579.5" class="grid"/>
+<text x="622" y="582.5" text-anchor="end" class="tick">2^20</text>
+<line x1="630" y1="537.8" x2="1074" y2="537.8" class="grid"/>
+<text x="622" y="540.8" text-anchor="end" class="tick">2^25</text>
+<line x1="630" y1="496.1" x2="1074" y2="496.1" class="grid"/>
+<text x="622" y="499.1" text-anchor="end" class="tick">2^30</text>
+<line x1="630" y1="454.3" x2="1074" y2="454.3" class="grid"/>
+<text x="622" y="457.3" text-anchor="end" class="tick">2^35</text>
+<text x="630.0" y="703" text-anchor="middle" class="tick">12b</text>
+<text x="704.0" y="703" text-anchor="middle" class="tick">13b</text>
+<text x="778.0" y="703" text-anchor="middle" class="tick">14b</text>
+<text x="852.0" y="703" text-anchor="middle" class="tick">15b</text>
+<text x="926.0" y="703" text-anchor="middle" class="tick">16b</text>
+<text x="1000.0" y="703" text-anchor="middle" class="tick">17b</text>
+<text x="1074.0" y="703" text-anchor="middle" class="tick">18b</text>
+<line x1="630" y1="446" x2="630" y2="688" class="axis"/>
+<line x1="630" y1="688" x2="1074" y2="688" class="axis"/>
+<circle cx="630.0" cy="559.4" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="704.0" cy="541.5" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="778.0" cy="527.0" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="852.0" cy="514.1" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="926.0" cy="493.8" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="1000.0" cy="480.3" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<circle cx="1074.0" cy="464.5" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="0.7"/>
+<polyline points="630.0,559.4 704.0,541.5 778.0,527.0 852.0,514.1 926.0,493.8 1000.0,480.3 1074.0,464.5" fill="none" stroke="#dc2626" stroke-width="2.1"/>
+<circle cx="630.0" cy="616.6" r="3.4" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="704.0" cy="614.1" r="3.4" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="778.0" cy="613.7" r="3.4" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="852.0" cy="611.9" r="3.4" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="926.0" cy="610.5" r="3.4" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="1000.0" cy="610.9" r="3.4" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<circle cx="1074.0" cy="609.0" r="3.4" fill="#d97706" stroke="#fff" stroke-width="0.7"/>
+<polyline points="630.0,616.6 704.0,614.1 778.0,613.7 852.0,611.9 926.0,610.5 1000.0,610.9 1074.0,609.0" fill="none" stroke="#d97706" stroke-width="2.1"/>
+<circle cx="630.0" cy="658.5" r="3.4" fill="#7c3aed" stroke="#fff" stroke-width="0.7"/>
+<circle cx="704.0" cy="653.2" r="3.4" fill="#7c3aed" stroke="#fff" stroke-width="0.7"/>
+<circle cx="778.0" cy="649.0" r="3.4" fill="#7c3aed" stroke="#fff" stroke-width="0.7"/>
+<circle cx="852.0" cy="646.6" r="3.4" fill="#7c3aed" stroke="#fff" stroke-width="0.7"/>
+<circle cx="926.0" cy="640.5" r="3.4" fill="#7c3aed" stroke="#fff" stroke-width="0.7"/>
+<circle cx="1000.0" cy="638.5" r="3.4" fill="#7c3aed" stroke="#fff" stroke-width="0.7"/>
+<circle cx="1074.0" cy="634.9" r="3.4" fill="#7c3aed" stroke="#fff" stroke-width="0.7"/>
+<polyline points="630.0,658.5 704.0,653.2 778.0,649.0 852.0,646.6 926.0,640.5 1000.0,638.5 1074.0,634.9" fill="none" stroke="#7c3aed" stroke-width="2.1"/>
+<line x1="630" y1="677.2" x2="1074" y2="677.2" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,3"/>
+<rect x="638" y="450" width="356" height="66" fill="#fff" fill-opacity="0.94" stroke="#e2e8f0" rx="4"/>
+<line x1="644" y1="460" x2="658" y2="460" stroke="#dc2626" stroke-width="2.2"/>
+<text x="663" y="463" class="note">Dense Prony O(t^2) floor (OLS=2.00, 1.40M x rho at 18b)</text>
+<line x1="644" y1="474" x2="658" y2="474" stroke="#d97706" stroke-width="2.2"/>
+<text x="663" y="477" class="note">Cold EC Ben-Or-Tiwari probe m=48 (0/28 solves)</text>
+<line x1="644" y1="488" x2="658" y2="488" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="663" y="491" class="note">Cold EC Pollard rho W=16 neg (112/112, wins 28/28, S=1.35)</text>
+<line x1="644" y1="502" x2="658" y2="502" stroke="#059669" stroke-width="2.0" stroke-dasharray="5,2"/>
+<text x="663" y="505" class="note">F_p+ t=1 Prony control (24/24 in 2 queries, 314 fmuls)</text>
+<text x="852.0" y="728" text-anchor="middle" class="lbl">Prime-Order Curve Bit-Length b (12b..18b)</text>
+<text x="586" y="567.0" text-anchor="middle" class="lbl" transform="rotate(-90 586 567.0)">Field Multiplications log2(fmuls)</text>
+</svg>

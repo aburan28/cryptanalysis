@@ -1,0 +1,141 @@
+{
+  "branch": "research/prime-modular-poly-atkin-elkies-sea-ec-20261225",
+  "closed_utc": "2026-12-26T15:00:30+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_modular_poly_atkin_elkies_sea_ec_20261225/native/target/release/prime_sea_modular_poly",
+        "--seeds",
+        "research/prime_field_modular_poly_atkin_elkies_sea_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-modular-poly-atkin-elkies-sea-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:58:45+00:00",
+      "wall_s": 0.199
+    }
+  ],
+  "commit": "cadab063cda64847f5d7254d8d40664cd15ad112",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:58:45+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-modular-poly-atkin-elkies-sea-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1458Z-prime-modular-poly-atkin-elkies-sea-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_rho_orig_ops30_slope",
+      "note": "Panel 4 W=16 cycle-free Pollard rho on original E OLS ops30 slope (112/112 verified, 0 restarts) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4303,
+        0.5897
+      ],
+      "unit": "ratio",
+      "value": 0.51
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 17,
+      "name": "p4_rho_iso_ops30_slope",
+      "note": "Panel 4 W=16 cycle-free Pollard rho on Velu-isogenous E'=phi(E) OLS ops30 slope (68/68 verified, 0 restarts) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4641,
+        0.7489
+      ],
+      "unit": "ratio",
+      "value": 0.6065
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 68,
+      "name": "p4_iso_over_orig_geom_ratio",
+      "note": "Panel 4 paired geometric ops30 ratio rho(E')/rho(E) (Welch Z=-0.9512, |Z|<2.0) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.8318
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 799,
+      "name": "p3_chebotarev_elkies_frac",
+      "note": "Panel 3A unbiased Chebotarev Elkies fraction across 30 odd primes x 28 cold curves [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.4493
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3_cold_mean_auc",
+      "note": "Panel 3B cold kernel f_ell(x(Q)) & pushforward mean ROC-AUC (MI_bc=0.00118b, max|Z|=2.982, 0/28 leak) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.501
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28,
+      "name": "p4_sea_trace_ops30_slope",
+      "note": "Panel 4 SEA small-prime trace control O(log p) OLS ops30 slope (28/28 trace mod l, 0/28 ECDLP solves) [pcc:unverified]",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0192,
+        0.1335
+      ],
+      "unit": "ratio",
+      "value": 0.0764
+    }
+  ],
+  "problem": "ecdlp:prime_modular_poly_atkin_elkies_sea_ec",
+  "raw": [
+    {
+      "bytes": 34938,
+      "path": "benchmarks/20261225-prime-modular-poly-atkin-elkies-sea-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/69/69a6091a50023fdc7885a95181f1796c298c12c5bd35625e710166accb7dd200",
+      "sha256": "69a6091a50023fdc7885a95181f1796c298c12c5bd35625e710166accb7dd200",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_modular_poly_atkin_elkies_sea_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_modular_poly_atkin_elkies_sea_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-modular-poly-atkin-elkies-sea-ec",
+  "status": "measured",
+  "summary": "Wave 101A confirmed Tate isogeny-class hardness invariance & zero cold scalar leakage across Phi_2/Phi_3/psi_5 controls (36/36), 4-hop Velu 3-isogeny chains (2400/2400 pushforwards & duals), 28 cold curves (29/29 Tate exact, 0 escapes, 28000 Q max|Z|=2.982), head-to-head W=16 Pollard rho on E (112/112, 0.5100) vs E' (68/68, 0.6065, Welch Z=-0.951), and 191 zero-sorry Core Lean 4 theorems [pcc:unverified].",
+  "validation": null
+}

@@ -1,0 +1,6 @@
+name = "marsagliaWeylDiscrepancyEcWall"
+version = "0.1.0"
+defaultTargets = ["MarsagliaWeylDiscrepancyEcWall"]
+
+[[lean_lib]]
+name = "MarsagliaWeylDiscrepancyEcWall"

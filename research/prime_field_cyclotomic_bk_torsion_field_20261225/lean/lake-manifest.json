@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "cyclotomic_bk_torsion_field_ec_wall",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

@@ -1,0 +1,199 @@
+{
+  "branch": "research/prime-guruswami-sudan-list-decoding-ec-20261225",
+  "closed_utc": "2026-12-26T11:47:01+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_guruswami_sudan_list_decoding_ec_20261225/native/target/release/guruswami_sudan_ec_wall",
+        "--seeds",
+        "research/prime_field_guruswami_sudan_list_decoding_ec_20261225/SEEDS.json",
+        "--out",
+        "research/prime_field_guruswami_sudan_list_decoding_ec_20261225/data/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T11:43:13+00:00",
+      "wall_s": 1.815
+    }
+  ],
+  "commit": "1f948e44696a73d7806194119b2c91e7efc2b999",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T11:43:13+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1143Z-prime-guruswami-sudan-list-decoding-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "p1_gs2_beyond_unique_recovery",
+      "note": "GS m=2 beyond-unique RS recovery rate (48/48 at 62.5..78.1% corruption)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "p1_bw_past_radius_recovery",
+      "note": "Berlekamp-Welch recovery past (n-k)/2 on same 48 RS instances (0/48)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "p1_gs2_ops_ols_slope",
+      "note": "GS m=2 field-op OLS log-log slope vs p across 12..18b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        -0.092568,
+        0.095132
+      ],
+      "unit": "ratio",
+      "value": 0.000767
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "p2_noisy_fp_add_recovery",
+      "note": "65.6%-corrupted F_p+ additive DLP GS m=2 recovery (24/24)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "p2_noisy_fp_add_ols_slope",
+      "note": "Noisy F_p+ GS m=2 field-op OLS slope vs p",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        -0.000271,
+        0.003662
+      ],
+      "unit": "ratio",
+      "value": 0.001621
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p3_exhaustive_zero_johnson_rate",
+      "note": "Fraction of 16 exhaustive prime-order E(F_p) curves (8..10b) with exact Johnson tolerance 0",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 280,
+      "name": "p3_cold_ec_gs_generalizing_rate",
+      "note": "Generalizing low-degree GS list hits on 28 cold E(F_p) curves x 10 trials (0/280)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 56000,
+      "name": "p3_cold_ec_heldout_auc",
+      "note": "Pooled held-out MSB ROC AUC on 56,000 cold E(F_p) test points",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.501894
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28,
+      "name": "p3_ag_w_split_in_johnson_rate",
+      "note": "Fraction of 28 curves where w in {2,3} AG split enters asymptotic Johnson radius (0/28)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 28,
+      "name": "p4_cold_ec_rho_w16_slope",
+      "note": "Cold E(F_p) W=16 negation-map Pollard rho OLS slope vs N (112/112 verified, 0 censored)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.387124,
+        0.549327
+      ],
+      "unit": "ratio",
+      "value": 0.470085
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_cold_ec_rho_w16_s_norm",
+      "note": "Cold E(F_p) W=16 negation-map Pollard rho mean S = group_ops / sqrt(N)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 1.670349
+    }
+  ],
+  "problem": "prime-field-guruswami-sudan-list-decoding-ec",
+  "raw": [
+    {
+      "bytes": 50355,
+      "path": "research/prime_field_guruswami_sudan_list_decoding_ec_20261225/data/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/64/64fd84e7b4a2d5c7e7224ca2719fa71119525805fd7a850cd9621e8a4a90859a",
+      "sha256": "64fd84e7b4a2d5c7e7224ca2719fa71119525805fd7a850cd9621e8a4a90859a",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_guruswami_sudan_list_decoding_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_guruswami_sudan_list_decoding_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-guruswami-sudan-list-decoding-ec",
+  "status": "measured",
+  "summary": "Wave 90B (EXP-PGRS-001): exact Sudan m=1 & Guruswami-Sudan m=2 recover 48/48 beyond-unique RS (0/48 BW, OLS 0.0008) and 24/24 65.6%-corrupted F_p+/quadratic oracles (OLS 0.0016), whereas prime-order E(F_p) collapses to Johnson radius 0 on 16/16 exhaustive curves, yields 0/280 cold GS hits (AUC 0.5019, MI_bc 2.4e-5) and 0/28 AG w-split curves in Johnson regime, leaving W=16 Pollard rho undefeated (112/112 verified, OLS 0.4701); 126 Core Lean 4 theorems (0 sorry).",
+  "validation": null
+}

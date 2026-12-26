@@ -1,0 +1,168 @@
+{
+  "branch": "research/prime-dixon-sylvester-resultant-semaev-20261225",
+  "closed_utc": "2026-12-26T14:17:11+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/native/target/release/prime_dixon_sylvester_semaev",
+        "--seeds",
+        "research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-dixon-sylvester-resultant-semaev/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T14:15:03+00:00",
+      "wall_s": 1.24
+    }
+  ],
+  "commit": "0853d4e4f2a7fb0004d30c20155a043ddfabe9cd",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T14:15:03+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-dixon-sylvester-resultant-semaev"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1415Z-prime-dixon-sylvester-resultant-semaev",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "biv_syl_bez_recovery_rate",
+      "note": "Panel 1A: 48/48 bivariate roots recovered, 48/48 Sylvester==Bezout parity, OLS deg3=0.1144",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 48,
+      "name": "s3_small_scalar_recovery_rate",
+      "note": "Panel 1B: 24/24 [2]P=Q (deg 4) and 24/24 [3]P=Q (3x3 Sylvester deg 9) exact x(P) recovery",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "dixon_2var_recovery_rate",
+      "note": "Panel 2A: 24/24 2-var Dixon det(Delta(z)) parameter & (x,y) recoveries, OLS=0.0070",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1600,
+      "name": "s4_true_tuple_vanishing_rate",
+      "note": "Panel 2B: 1600/1600 true 4-tuples vanish under 4x4 Sylvester S4 (0/1600 false, 16/16 deg=4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "percent",
+      "value": 100.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "prime_fb_resultant_deg_drops",
+      "note": "Panel 3A: 0 degree drops across 16 small prime curves (p in 101..509); exact S3=2B and S4=4B^2 >= 4p^(2/3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 28,
+      "name": "cold_s3_obs_exp_ratio",
+      "note": "Panel 3B: 28 cold E(F_p) curves (12..18b) S3 full obs/exp=0.9607, S4=1.0285, 0/28 anomalies",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.960748
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "pollard_rho_alpha",
+      "note": "Panel 4: 112/112 verified W=16 negation Pollard rho solves (720 B RAM, SE=0.0526)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.48491
+    },
+    {
+      "baseline": 0.48491,
+      "better": "lower",
+      "n": 28,
+      "name": "s3_e2e_ideal_deg_alpha",
+      "note": "Panel 4: 28/28 verified S3 E2E idealized resultant-degree work OLS=1.0739 (662.4x rho at 18b); Sylvester ops OLS=1.6212 (242,469x at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.07389
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Clean-tree native zero-dep Rust benchmark wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 1.24
+    }
+  ],
+  "problem": "ecdlp:prime-dixon-sylvester-resultant-semaev",
+  "raw": [
+    {
+      "bytes": 54155,
+      "path": "benchmarks/20261225-prime-dixon-sylvester-resultant-semaev/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/2a/2a625a458ef4031ef22d672c14ace8d947f11d7626622113dc8636b0a850aa75",
+      "sha256": "2a625a458ef4031ef22d672c14ace8d947f11d7626622113dc8636b0a850aa75",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_dixon_sylvester_resultant_elim_semaev_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-dixon-sylvester-resultant-semaev",
+  "status": "measured",
+  "summary": "Wave 99A CLOSED_OBSTRUCTED: Controls 48/48 biv Syl==Bez (OLS 0.114), 48/48 S3 [2]P/[3]P, 24/24 Dixon (OLS 0.007), 1600/1600 S4; Panel 3A 16/16 exact Phi_B=B, S3=2B, S4=4B^2 (0 drops); Panel 3B 28/28 cold obs/exp S3=0.961/S4=1.029 (0 anom); Panel 4 W=16 neg Rho 112/112 (OLS 0.4849, 720B) beats S3 (28/28 E2E, OLS_deg 1.0739, OLS_syl 1.6212, 242,469x at 18b) & S4 (OLS 0.9304) on 28/28 curves; 204 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

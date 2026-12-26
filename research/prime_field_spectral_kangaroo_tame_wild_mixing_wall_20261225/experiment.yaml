@@ -1,0 +1,204 @@
+schema: crypto.experiment/v1
+id: EXP-PKNG-001
+version: 1
+title: Spectral kangaroo tame-wild mixing wall, AM-GM constant floor, and negation equivalence classes on prime-order E(F_p)
+status: draft
+owner: antigravity-wave101c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - pollard-kangaroo
+  - gaudry-schost
+  - galbraith-ruprai
+  - negation-map
+  - am-gm-wall
+  - lean4
+links:
+  protocol: research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/PROTOCOL.md
+  results: research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/REPORT.md
+question:
+  summary: >-
+    Test methodically and prove formally why Pollard kangaroo step-size tuning,
+    multi-kangaroo swarms (M=2,4,8), negation equivalence classes, and coordinate-structured
+    jump partitions can only compress the leading constant (2.0 -> ~1.36) and never breach
+    the Theta(sqrt(W)) / Theta(sqrt(N)) asymptotic exponent on cold full-interval prime-order
+    E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 24 prime-order E(F_p) curves (14..22b, 96 narrow-interval targets W=floor(sqrt(N))),
+        do 2-kangaroo, 4-kangaroo, and Galbraith-Ruprai negation-map kangaroo recover 96/96
+        targets at OLS slope ~0.25 << 0.50 and beat full-range W=16 Pollard rho by >10x at 22b
+        [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 prime-order curves (14..18b, full interval W=N), does sweeping c=m/sqrt(W) in
+        {0.15,0.25,0.375,0.50,0.75,1.00} trace the convex AM-GM U-curve minimized near c=0.50
+        (~2.0*sqrt(W)), while 4-kangaroo and negation-map kangaroo compress the constant toward
+        ~1.4..1.7 and M={2,4,8} swarms preserve Theta(sqrt(W)) total ops [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order curves (12..18b, 112 solves/engine, 448 kangaroo solves),
+        do all 4 kangaroo families (2-kang hash, 4-kang GS/GPR, neg-kang GR, 2-kang coord) stay
+        strictly locked at OLS in [0.44,0.56] with zero coordinate-partition speedup (|Welch Z|<2.0),
+        zero scalar-homing anomaly (0/28 curves), and exact constant ordering
+        rho_neg <= neg_kang <= 4kang <= 2kang [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the AM-GM kangaroo constant floor (W/m + 4m)^2 >= 16W, multi-kangaroo total-work
+        invariance, negation sqrt(2) cap, interval-reduction separation, and secp256k1 >= 2^128
+        certification be proved in pure Core Lean 4 v4.34.1 with >= 150 theorems and 0 sorry
+        [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        All 3 narrow-interval kangaroo engines recover 96/96 targets (14..22b, W=floor(sqrt(N)))
+        with OLS group_ops slope in [0.20, 0.32] (vs [0.44, 0.56] for full-range rho) and beat
+        full-range W=16 Pollard rho by > 10x at 22b [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        Classical 2-kangaroo c-sweep (384/384 solves) traces a convex U-curve minimized near
+        c=0.50 (S in [1.75, 2.25]) and degraded at c=0.15 (>2.8) and c=1.00 (>2.3), while
+        4-kangaroo and negation-map kangaroo compress the constant toward ~1.4..1.7 [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 4 cold full-interval kangaroo families recover 112/112 targets (448/448 total) at
+        OLS slope in [0.44, 0.56], and coordinate-structured partitions give |Welch Z| < 2.0
+        against hash-of-x [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Cold normalized collision times satisfy rho_neg <= neg_kang <= 4kang <= 2kang, with
+        |r| < 0.25 non-homing correlation and 0/28 anomalous homing curves [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/SpectralKangarooTameWildMixingWall.lean builds cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 150 public theorems, 0 sorry, and [propext, Quot.sound] axioms only
+        [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-spectral-kangaroo-tame-wild-mixing-ec-20261225
+paths:
+  root: research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225
+  out: research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust kangaroo crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/native/Cargo.toml
+    timeout_s: 60
+  - id: build-lean
+    title: Verify zero-dep Core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/native/target/release/prime_spectral_kangaroo
+      - --seeds
+      - research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/SEEDS.json
+      - --out
+      - research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        96/96 narrow-interval targets verified across all 3 kangaroo engines with OLS slope
+        in [0.20, 0.32] and 22b speedup > 10x over full-range Pollard rho [pcc:unverified].
+      verdict: >-
+        Positive Control A confirmed: bounded-interval kangaroo genuinely achieves O(N^(1/4))
+        when W = floor(sqrt(N)) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        384/384 U-curve solves verify convex AM-GM floor near c=0.50 and 4-kang/neg-kang
+        compress leading constant below 2-kang while M={2,4,8} preserves Theta(sqrt(W)) total
+        ops [pcc:unverified].
+      verdict: >-
+        Positive Control B confirmed: AM-GM step-size U-curve and constant-factor compression
+        verified live on prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        All 448 cold kangaroo solves and 112 W=16 negation Pollard rho solves verify [k_rec]G==Q,
+        all 5 OLS slopes sit in [0.44, 0.56], |Welch Z| < 2.0 for coord vs hash, 0/28 homing
+        curves, and constant ordering rho_neg <= neg_kang <= 4kang <= 2kang holds [pcc:unverified].
+      verdict: >-
+        Cold full-interval spectral kangaroo wall confirmed: step tuning, multi-kangaroo swarms,
+        negation maps, and coordinate-structured partitions only alter leading constants and never
+        breach Theta(sqrt(N)) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Core Lean 4 v4.34.1 builds cleanly in < 15 s with >= 150 public theorems, 0 sorry, and
+        standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        AM-GM kangaroo floor, multi-kangaroo invariance, negation sqrt(2) cap, interval separation,
+        and secp256k1 >= 2^128 security certified in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any ECDLP solve fails exact [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/REPORT.md
+    - research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/REPORT.svg
+    - research/prime_field_spectral_kangaroo_tame_wild_mixing_wall_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-spectral-kangaroo-tame-wild-mixing-wall
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

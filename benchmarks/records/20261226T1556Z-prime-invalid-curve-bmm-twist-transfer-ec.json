@@ -1,0 +1,180 @@
+{
+  "branch": "research/prime-invalid-curve-bmm-twist-transfer-ec-20261225",
+  "closed_utc": "2026-12-26T15:58:32+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/native/target/release/prime_bmm_twist_wall",
+        "--seeds",
+        "research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-invalid-curve-bmm-twist-transfer-ec/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T15:56:05+00:00",
+      "wall_s": 0.46
+    }
+  ],
+  "commit": "bb5e0bade442c3890cd0bbd17174752d6c39a5f0",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T15:56:05+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-invalid-curve-bmm-twist-transfer-ec"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1556Z-prime-invalid-curve-bmm-twist-transfer-ec",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_bmm_att_ops30_slope",
+      "note": "Panel 1 active BMM b-free CRT attacker ops30 slope across 24 12..22b curves (24/24 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0391,
+        0.1318
+      ],
+      "unit": "ratio",
+      "value": 0.0855
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_bmm_tot_ops30_slope",
+      "note": "Panel 1 active BMM total (attacker+oracle) ops30 slope across 24 12..22b curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1416,
+        0.1938
+      ],
+      "unit": "ratio",
+      "value": 0.1677
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 3,
+      "name": "p1_22b_att_speedup",
+      "note": "Panel 1 mean 22b BMM attacker ops30 speedup vs matched W=16 negation Pollard rho (33.40x total)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 260.924
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p2_twist_att_ops30_slope",
+      "note": "Panel 2 active x-only twist PH attacker ops30 slope across 16 19-smooth-twist 14..22b curves (16/16 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.0286,
+        0.199
+      ],
+      "unit": "ratio",
+      "value": 0.1138
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "p2_top_att_speedup",
+      "note": "Panel 2 mean 20..22b active x-only twist PH speedup vs matched W=16 negation Pollard rho",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 9.084
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 84,
+      "name": "p3a_max_abs_z",
+      "note": "Panel 3A global max |Z| across 84 perturbed-b' feature-curve tests (28 curves, 28000/28000 b-fiber, 28/28 gcd=1, 0/28 leaks)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.0651
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p3b_rho_pooled_slope",
+      "note": "Panel 3B W=16 negation Pollard rho pooled ops30 slope across 112 verified solves (800 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4054,
+        0.6101
+      ],
+      "unit": "ratio",
+      "value": 0.5078
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p3b_welch_z_cohort",
+      "note": "Panel 3B Welch Z comparing normalized curve_ops/sqrt(N) between 19-smooth-twist (56) and hard-twist (56) cohorts",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": -1.8139
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1-4)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.46
+    }
+  ],
+  "problem": "ecdlp:prime-invalid-curve-bmm-twist-transfer-ec",
+  "raw": [
+    {
+      "bytes": 41771,
+      "path": "benchmarks/20261225-prime-invalid-curve-bmm-twist-transfer-ec/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/b8/b834d944b884c1ab22ca6f829d4ab6d244b4251245e473425a00602d598cb2c1",
+      "sha256": "b834d944b884c1ab22ca6f829d4ab6d244b4251245e473425a00602d598cb2c1",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_invalid_curve_bmm_twist_transfer_ec_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-invalid-curve-bmm-twist-transfer-ec",
+  "status": "measured",
+  "summary": "Wave 103C EXP-PBMM-001: P1 BMM active b-free CRT 24/24 (att slope 0.0855, 260.9x @22b vs W=16 rho); P2 active x-only twist PH 16/16 on 19-smooth twists (slope 0.1138, 9.1x @20-22b); P3A cold wall 28/28 gcd=1, 28000/28000 unique b-fiber, 0/28 leaks (AUC 0.4977, MI_bc 0.0013b, max|Z| 3.07) & 0/28 cold solves; P3B 112/112 W=16 rho cold solves (slope 0.5078, Welch Z -1.814, 800 B RAM); P5 240 Core Lean 4 theorems (0 sorry, [propext, Quot.sound])",
+  "validation": null
+}

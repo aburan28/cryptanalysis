@@ -1,0 +1,60 @@
+{
+  "study_id": "PRIME-MULTIVARIATE-DIXON-SYLVESTER-RESULTANT-ELIM-SEMAEV-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T14:00:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259901,
+  "streams": {
+    "panel1a_bivariate_primes": 202612259911,
+    "panel1a_bivariate_polys": 202612259912,
+    "panel1b_s3_curves": 202612259913,
+    "panel1b_s3_points": 202612259914,
+    "panel2a_dixon_primes": 202612259921,
+    "panel2a_dixon_systems": 202612259922,
+    "panel2b_s4_curves": 202612259923,
+    "panel2b_s4_tuples": 202612259924,
+    "panel3a_small_curves": 202612259931,
+    "panel3a_factor_bases": 202612259932,
+    "panel3b_cold_curves": 202612259941,
+    "panel3b_factor_bases": 202612259942,
+    "panel3b_targets": 202612259943,
+    "panel4_rho_targets": 202612259951,
+    "panel4_rho_walks": 202612259952,
+    "panel4_ic_targets": 202612259953
+  },
+  "panel1a_bivariate": {
+    "prime_bits": [12, 14, 16, 18],
+    "primes_per_bit": 4,
+    "degree_pairs": [[2, 2], [3, 3], [4, 4]]
+  },
+  "panel1b_s3_small_scalar": {
+    "prime_bits": [12, 14, 16, 18],
+    "curves_per_bit": 6
+  },
+  "panel2a_dixon": {
+    "prime_bits": [12, 14, 16, 18],
+    "primes_per_bit": 2,
+    "bidegrees": [[1, 1], [2, 1], [2, 2]]
+  },
+  "panel2b_s4": {
+    "prime_bits": [12, 14, 16, 18],
+    "curves_per_bit": 4,
+    "true_tuples_per_curve": 100,
+    "false_tuples_per_curve": 100
+  },
+  "panel3a_degree_wall": {
+    "prime_min": 101,
+    "prime_max": 509,
+    "num_curves": 16
+  },
+  "panel3b_cold_wall": {
+    "prime_bits": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bit": 4,
+    "s3_targets_per_curve": 512,
+    "s4_targets_per_curve": 256
+  },
+  "panel4_e2e": {
+    "rho_targets_per_curve": 4,
+    "rho_walk_width": 16
+  }
+}

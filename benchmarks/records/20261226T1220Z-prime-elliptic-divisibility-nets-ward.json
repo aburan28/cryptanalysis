@@ -1,0 +1,132 @@
+{
+  "branch": "research/prime-elliptic-divisibility-nets-ward-20261225",
+  "closed_utc": "2026-12-26T12:23:44+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_elliptic_divisibility_nets_ward_20261225/native/target/release/prime_eds_stange_ward_wall",
+        "--seeds",
+        "research/prime_field_elliptic_divisibility_nets_ward_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-elliptic-divisibility-nets-ward/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T12:20:57+00:00",
+      "wall_s": 0.215
+    }
+  ],
+  "commit": "cebdede6250dd377b3d9850e3aff34aa4e4d64d1",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T12:20:56+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-elliptic-divisibility-nets-ward"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1220Z-prime-elliptic-divisibility-nets-ward",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_shipsey_ols_slope",
+      "note": "Panel 1 Shipsey 8-term forward EDS OLS slope (24/24, 480/480 Ward, 240/240 coords, vs linear 1.0000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.087102
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p2a_stange_t2_ic_ols_slope",
+      "note": "Panel 2A k=2 Stange Elliptic Net T_2(F_p) Gaussian-integer IC OLS slope (16/16 Miller parity & solves, vs rho 0.5160)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.238003
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 25,
+      "name": "p2b_37a1_quad_height_r2",
+      "note": "Panel 2B over-Z 37a1 W_1..W_25 quadratic bit-growth R^2 vs k^2 (23/23 O(1) index recoveries)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.999986
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p3a_bm_ols_slope",
+      "note": "Panel 3A exact F_p Berlekamp-Massey linear complexity L=N identically across 16 curves 8b..11b (R^2=1.000000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 28000,
+      "name": "p3bc_max_mi_bc",
+      "note": "Panel 3BC max Miller-Madow MI_bc in bits across 28,000 cold targets (28,000/28,000 F_p Stange pairing trivial, max|Z_AUC|=1.586)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.000199
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "p4_cold_rho_ols_slope",
+      "note": "Panel 4 cold W=16 <-1>-Pollard rho OLS slope (112/112 verified, mean S=2.757, O(1) RAM, vs 0/28 EDS/Stange cold probes)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.464403
+    }
+  ],
+  "problem": "ecdlp:prime-elliptic-divisibility-nets-ward",
+  "raw": [
+    {
+      "bytes": 13293,
+      "path": "benchmarks/20261225-prime-elliptic-divisibility-nets-ward/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/c8/c8ab2cf6f966963ad55aa70df9a7fba57ab487c5301879db9bf0cca4a025d263",
+      "sha256": "c8ab2cf6f966963ad55aa70df9a7fba57ab487c5301879db9bf0cca4a025d263",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_elliptic_divisibility_nets_ward_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_elliptic_divisibility_nets_ward_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-elliptic-divisibility-nets-ward",
+  "status": "measured",
+  "summary": "Wave 92B EXP-PEDS-001: 24/24 Ward/Shipsey O(log k) (OLS=0.0871), 16/16 k=2 Stange Net T_2 IC (OLS=0.2380), 37a1 over-Z R^2=0.999986 (23/23 O(1) rec), 16/16 rank=N & BM L=N, 28,000/28,000 cold F_p Stange trivial (max MI_bc=0.000199b), 112/112 cold rho (OLS=0.4644) vs 0/28 cold probes, 194 Lean 4 theorems (0 sorry) [pcc:unverified]",
+  "validation": null
+}

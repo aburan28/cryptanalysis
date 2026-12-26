@@ -1,0 +1,6 @@
+name = "algebraicToriLurothNonRationalityWall"
+version = "0.1.0"
+defaultTargets = ["AlgebraicToriLurothNonRationalityWall"]
+
+[[lean_lib]]
+name = "AlgebraicToriLurothNonRationalityWall"
