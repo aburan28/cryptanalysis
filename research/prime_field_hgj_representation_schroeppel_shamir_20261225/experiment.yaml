@@ -1,0 +1,213 @@
+schema: crypto.experiment/v1
+id: EXP-PHRS-001
+version: 1
+title: HGJ representation technique, Wagner 4-list, low-Hamming-weight MITM, and O(N^(1/4))-RAM Schroeppel-Shamir vs cold prime-order E(F_p) ECDLP
+status: draft
+owner: antigravity-wave68c
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - hgj-representation
+  - wagner-4list
+  - schroeppel-shamir
+  - low-hamming-weight
+  - naf-encoding
+  - lean4
+links:
+  protocol: research/prime_field_hgj_representation_schroeppel_shamir_20261225/PROTOCOL.md
+  results: research/prime_field_hgj_representation_schroeppel_shamir_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether HGJ/representation-technique split-list merging, Wagner 4-list
+    filtering, NAF signed-digit encoding, or O(N^(1/4))-RAM Schroeppel-Shamir 4-list MITM can
+    break Omega(sqrt(N)) on cold prime-order E(F_p) ECDLP, contrasted against live sub-sqrt(N)
+    positive controls on modular subset-sum and low-Hamming-weight E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live zero-dep Rust HGJ 4-list representation-technique and Wagner 4-list modular
+        subset-sum solvers (16..28b) recover 100.0% exact solutions with OLS slopes < 0.50
+        (~0.33..0.38), and does low-Hamming-weight E(F_p) split-list MITM (16..32b, h in {2,4})
+        beat W=16 <-1>-quotient Pollard rho by > 100x..500x at 32b [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 24 cold prime-order E(F_p) curves (14..22b, 49,152 verified 4-tuples), does
+        intermediate coordinate filtering leak ~0.000 bits of MI (Pr[hit] = 2^(-r), max |Z| < 2.5)
+        vs 100.0% determinism in modular subset-sum, while full-entropy h/b -> 0.50 saturates
+        at slope -> 0.50 and NAF preserves exact cardinality |NAF(N)| = N [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On 18 cold prime-order E(F_p) curves (12..20b), does 4-list Schroeppel-Shamir genuinely
+        cut peak RAM from O(N^(1/2)) to O(N^(1/4)) (slope ~ 0.25) while keeping total ops locked
+        at Omega(N^(1/2)) (losing to O(1)-RAM W=16 <-1>-quotient Pollard rho in both RAM and
+        total ops) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can modular congruence preservation, the middle-binomial lower bound 2^(2k) <= (2k+1)*C(2k,k),
+        NAF canonical uniqueness and bijection cardinality |NAF(N)| = N, exact HGJ independent-filter
+        cancellation, and the Schroeppel-Shamir 4-way product identity be proved in zero-dep core
+        Lean 4 v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        HGJ 4-list (slope [0.32, 0.41]) and Wagner 4-list (slope [0.30, 0.37]) recover 42/42
+        exact solutions across 16..28b and strictly beat 2-list MITM ([0.48, 0.53]) by > 4x at 28b
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q1]
+      text: >-
+        Low-Hamming-weight E(F_p) split-list MITM verifies 100% [k_rec]G==Q across 15 curves
+        (16..32b), solving balanced h=4 in ~120..260 ops at 32b and beating W=16 <-1>-quotient
+        Pollard rho by > 150x [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Across 24 cold prime-order E(F_p) curves (49,152 4-tuples), all 4 intermediate coordinate
+        filters yield bias-corrected MI <= 0.005 bits and max |Z| < 2.5 vs 100.0% determinism
+        (MI = r bits) in modular subset-sum [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        Hamming-weight split-list MITM across 14..20b saturates at slope >= 0.44 for h/b = 0.50,
+        and exhaustive NAF enumeration on 12..18b verifies |NAF(N)| = N, 0 collisions, mean
+        weight/b in [0.31, 0.36], and 0-bit search reduction below sqrt(N) [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q3]
+      text: >-
+        Schroeppel-Shamir 4-list MITM compresses peak RAM slope to [0.20, 0.30] (vs [0.46, 0.54]
+        for 2-list BSGS) while staying >= 0.50 in ops (Z/NZ min-heap [0.50, 0.62], E(F_p) bucket
+        [0.68, 0.85]), losing to O(1)-RAM W=16 <-1>-quotient Pollard rho in both RAM and ops
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q4]
+      text: >-
+        lean/HgjRepresentationSchroeppelShamir.lean compiles cleanly under leanprover/lean4:v4.34.1
+        in < 15 s with >= 65 theorems, 0 sorry, and 0 custom axioms [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hgj-representation-schroeppel-shamir-20261225
+paths:
+  root: research/prime_field_hgj_representation_schroeppel_shamir_20261225
+  out: research/prime_field_hgj_representation_schroeppel_shamir_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust HGJ/Wagner/Schroeppel-Shamir/ECDLP crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_hgj_representation_schroeppel_shamir_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_hgj_representation_schroeppel_shamir_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_hgj_representation_schroeppel_shamir_20261225/native/target/release/prime_hgj_ss
+      - --seeds
+      - research/prime_field_hgj_representation_schroeppel_shamir_20261225/SEEDS.json
+      - --out
+      - research/prime_field_hgj_representation_schroeppel_shamir_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_hgj_representation_schroeppel_shamir_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        HGJ 4-list and Wagner 4-list verify 42/42 solves with OLS slopes < 0.44 (vs ~0.50 MITM),
+        and low-Hamming-weight E(F_p) MITM verifies 100% solves beating W=16 rho by > 100x at 32b
+        [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: representation-technique intermediate filtering shatters
+        2^(b/2) on modular subset-sum and split-list MITM shatters sqrt(N) on low-Hamming-weight
+        E(F_p) [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 49,152 cold E(F_p) 4-tuples verify zero intermediate-bit MI (<= 0.005 bits, max |Z| < 2.5)
+        vs 100.0% additive determinism, h/b=0.50 saturates at >= 0.44, and NAF verifies exact
+        bijection |NAF(N)| = N [pcc:unverified].
+      verdict: >-
+        Non-homomorphic intermediate-bit barrier and full-entropy Hamming/NAF saturation confirmed
+        on cold prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        4-list Schroeppel-Shamir verifies 100% solves with peak RAM slope in [0.20, 0.30] yet
+        stays >= 0.50 in ops and loses to O(1)-RAM W=16 <-1>-quotient Pollard rho in both RAM
+        and ops [pcc:unverified].
+      verdict: >-
+        4-list Schroeppel-Shamir trades RAM only (O(N^(1/4))), never breaking Omega(sqrt(N)) on
+        cold prime-order E(F_p) [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry, and 0 custom axioms
+        [pcc:unverified].
+      verdict: >-
+        Modular congruence, middle-binomial, NAF bijection, HGJ cancellation, and Schroeppel-Shamir
+        4-way product bounds certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1A subset-sum or Wagner 4-list solution fails exact modular verification.
+    - Any Panel 1B, Panel 2B, or Panel 3 ECDLP solve fails [k_rec]G==Q verification.
+    - Any Panel 2A 4-tuple fails P_1 + P_2 + P_3 + P_4 == Q or any NAF bijection check fails.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_hgj_representation_schroeppel_shamir_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hgj_representation_schroeppel_shamir_20261225/REPORT.md
+    - research/prime_field_hgj_representation_schroeppel_shamir_20261225/REPORT.svg
+    - research/prime_field_hgj_representation_schroeppel_shamir_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-hgj-representation-schroeppel-shamir
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
