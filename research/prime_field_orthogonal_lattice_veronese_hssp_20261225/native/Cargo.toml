@@ -1,0 +1,8 @@
+[package]
+name = "prime_orth_veronese_hssp"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_orth_veronese_hssp"
+path = "src/main.rs"

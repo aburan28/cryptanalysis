@@ -1,0 +1,201 @@
+{
+  "branch": "research/prime-modular-inversion-batch-ic-ceiling-20261225",
+  "closed_utc": "2026-12-26T04:14:50+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_modular_inversion_batch_ic_ceiling_20261225/native/target/release/prime_batch_ic_ceiling",
+        "--seeds",
+        "research/prime_field_modular_inversion_batch_ic_ceiling_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-modular-inversion-batch-ic-ceiling/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T04:12:05+00:00",
+      "wall_s": 0.148
+    }
+  ],
+  "commit": "3cf863a14fd1712ad32ee7de41a9a0ee9a7e63de",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T04:12:05+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-modular-inversion-batch-ic-ceiling"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0412Z-prime-modular-inversion-batch-ic-ceiling",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "p1_b64_wall_speedup",
+      "note": "Panel 1 B=64 Montgomery batch inversion wall speedup over naive u128 inversion (40,320/40,320 parity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 9.4017
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "p2_ic2_ops30_speedup_18_20b",
+      "note": "Panel 2 engineered_ic_m2 ops30 speedup over naive_ic_m2 on 18..20b (66.43x finv, 2.56x wall)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 5.7776
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 12,
+      "name": "p2_rho_ops30_speedup_16_24b",
+      "note": "Panel 2 engineered_rho_batch64_neg ops30 speedup over naive_rho_affine on 16..24b (12.48x at 22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 8.0821
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2,
+      "name": "p2_gap_ic2_vs_rho_20b",
+      "note": "Panel 2 20b ops30 ratio engineered_ic_m2 / engineered_rho_batch64_neg (7.54x wall)",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 10.9787
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2,
+      "name": "p2_gap_ic3_vs_rho_20b",
+      "note": "Panel 2 20b ops30 ratio engineered_ic_m3 / engineered_rho_batch64_neg (25.55x wall)",
+      "reference": 1.0,
+      "reference_kind": "matched_rho",
+      "spread": null,
+      "unit": "ratio",
+      "value": 56.2104
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "p2_eng_ic2_asymp_ops30_slope",
+      "note": "Panel 2 engineered_ic_m2 16..20b OLS ops30 slope (fmul 0.6267, R2=0.9859)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.543,
+        0.6901
+      ],
+      "unit": "ratio",
+      "value": 0.6166
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 8,
+      "name": "p2_eng_ic3_asymp_ops30_slope",
+      "note": "Panel 2 engineered_ic_m3 16..20b OLS ops30 slope (fmul 0.6849)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4121,
+        0.9296
+      ],
+      "unit": "ratio",
+      "value": 0.6709
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p2_eng_rho_asymp_fmul_slope",
+      "note": "Panel 2 engineered_rho_batch64_neg 16..24b OLS fmul slope (R2=0.9582, constant 20,992 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3851,
+        0.5181
+      ],
+      "unit": "ratio",
+      "value": 0.4516
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 20,
+      "name": "p2_eng_rho_peak_ram",
+      "note": "Strictly constant O(1) working memory of engineered_rho_batch64_neg across 12..24b",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 20992.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "p3_m2_k1e6_crossover_bits",
+      "note": "Calibrated Panel 3 crossover ceiling log2 N_0 for alpha=2/3 at mythical K=10^6 (still loses by +22.56b at 256b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 120.6323
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "p3_m3_k1e6_crossover_bits",
+      "note": "Calibrated Panel 3 crossover ceiling log2 N_0 for alpha=3/4 at mythical K=10^6 (still loses by +44.50b at 256b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 78.0124
+    }
+  ],
+  "problem": "ecdlp:prime-ic-constant-engineering",
+  "raw": [
+    {
+      "bytes": 43349,
+      "path": "benchmarks/20261225-prime-modular-inversion-batch-ic-ceiling/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4f/4f52d97e6968bbdc23290d8df2f63bcaf7c172774eb6a7d677c6e09894594972",
+      "sha256": "4f52d97e6968bbdc23290d8df2f63bcaf7c172774eb6a7d677c6e09894594972",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_modular_inversion_batch_ic_ceiling_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_modular_inversion_batch_ic_ceiling_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-modular-inversion-batch-ic-ceiling",
+  "status": "measured",
+  "summary": "Wave 68A (PRIME-MODULAR-INVERSION-BATCH-IC-CEILING-20261225): 100.0% Mont u64 REDC & B-way batch-inv parity (B=64 9.40x wall), 352/352 cold solves verified (12..24b); engineered_ic_m2 beats naive_ic_m2 5.78x ops30 / 66.43x finv yet loses to matched O(1)-RAM 64-lane <-1> Pollard rho by 10.98x (m=2) and 56.21x (m=3) at 20b; calibrated K=10^6 ceiling 120.6b (m=2) / 78.0b (m=3); 87 zero-sorry Lean 4 theorems [pcc:unverified]",
+  "validation": null
+}

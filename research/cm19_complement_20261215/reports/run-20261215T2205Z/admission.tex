@@ -1,0 +1,26 @@
+\input{admission-common}
+\begin{document}
+\heading{TRACE ADMISSION / CU--CW}{When does testing first save work?}
+On this degree-eleven group, membership in the stable domain can be tested with four point additions and ten forward Frobenius shifts followed by one equality. Both counts are minimal when additions are minimized first.
+\subhead{Why four additions and ten shifts?}
+Let $T_j$ add the first $j$ conjugates of $P$. Admission means $\pi T_{10}=-P$. If a comparison used only three additions, subtracting the compared points would yield a map with the required kernel in four. The \evidence{cv/tests.stdout}{kernel search} rules this out.
+\par
+Among 834,888,384 normalized five-operation differences the \evidence{cw/tests.stdout}{shift search} found 1,530 with the required kernel. Every such word has full support in cyclic exponents zero through ten. A path cannot have more shifts than the whole program, so ten are necessary.
+\subhead{The acceptance mixture matters}
+The \evidence{cu/tests.stdout}{coordinate costs} count extension multiplications. Totals include the same 33,918 for setup and input generation. The shared test forms $V=T_6$ and compares $V+\pi^6V$ with $P$. This reuses the first projection sum but requires eleven shifts for admission.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Schedule & 33 admitted & 330 rejected & Total\\
+\midrule
+Previous trace-first word & 33,021 & 153,450 & 220,389\\
+Direct cached word & 19,062 & 192,390 & 245,370\\
+Equality then quotient & 54,357 & 133,980 & 222,255\\
+Equality then cached word & 31,899 & 133,980 & 199,797\\
+Shared test and word & 28,269 & 139,590 & 201,777\\
+\bottomrule
+\end{tabular}
+\end{center}
+Holding class averages fixed, the equality then cached word is cheapest below an admitted fraction of $17/127$. The shared test is cheapest between $17/127$ and $160/439$, and direct evaluation above that. The adjacent costs tie at the boundaries. This compares the five displayed schedules only.
+\finishreport
+\end{document}

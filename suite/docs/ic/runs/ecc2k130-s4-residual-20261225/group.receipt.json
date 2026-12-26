@@ -1,0 +1,22 @@
+{
+  "schema": "ecc2k130.s4_residual_stage/v1",
+  "stage": "group",
+  "command": [
+    "timeout",
+    "120s",
+    "/workspace/scratch/cryptanalysis/.resume/s4-residual-cold-target/release/deps/cryptanalysis_suite-cf2329839714d407",
+    "--exact",
+    "cryptanalysis::cofactor_pullback_six_s4_sat::tests::exact_six_s4_residual_fixed_witness_and_wrong_target",
+    "--nocapture"
+  ],
+  "returncode": 0,
+  "wall_cap_s": 120,
+  "address_space_cap_bytes": 4294967296,
+  "wall_s": 4.433786602996406,
+  "child_user_s": 2.131726,
+  "child_sys_s": 2.285285,
+  "peak_child_rss_kb": 655612,
+  "stdout_sha256": "d9b4bb229954b9a3f9056c4bca5f2a802d297f1e77b2c4349f262233d19556d6",
+  "stderr_sha256": "1dea4829c2b1a4e3ae16c7a42ba2fe8e549a011be1f4ccef8433d92ede98d98c",
+  "binary_sha256": "e93e8eb4e23556c42ab4b892d4bc0d9b4098511b1f2abee069974a2648ba50ed"
+}

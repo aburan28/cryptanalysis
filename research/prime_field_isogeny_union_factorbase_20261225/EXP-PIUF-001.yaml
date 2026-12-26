@@ -1,0 +1,191 @@
+schema: crypto.experiment/v1
+id: EXP-PIUF-001
+version: 1
+title: Multi-Curve Velu Isogeny-Class Union Factor Bases and Cross-Curve S_3 Coupling on Prime-Order E(F_p)
+status: draft
+owner: antigravity-wave58d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - velu-isogeny
+  - factor-base
+  - index-calculus
+  - semaev-s3
+  - msolve
+  - lean4
+links:
+  protocol: research/prime_field_isogeny_union_factorbase_20261225/PROTOCOL.md
+  results: research/prime_field_isogeny_union_factorbase_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether transporting a prime-order curve E_0(F_p) across K distinct isogenous
+    neighbors E_1..E_{K-1} via explicit F_p-rational small-degree Velu isogenies
+    (deg in {3, 5, 7}) accelerates prime-field ECDLP via (1) isogeny-union factor bases,
+    (2) same-base pushforward, or (3) cross-curve S_3 Groebner coupling in msolve 0.11.0 [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do explicit F_p-rational Kohel-Velu isogenies (deg in {3, 5, 7}) across 24
+        prime-order curves (12..18b) verify 100% isomorphism and dual-isogeny identities
+        across >= 10,000 point pairs and recover 100% of planted weak-neighbor targets [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does a K-curve isogeny-union factor base (K in {2, 4, 8}, matched total size M=K*L)
+        or same-base pushforward yield any relation excess or charged F_p work reduction vs
+        single-curve IC (K=1) or matched W=16 Pollard rho across >= 128 verified solves [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does adjoining rational Velu equations and S_3^{(E_1)} to S_3^{(E_0)} in msolve 0.11.0
+        (p in {103, 307, 1009}, deg in {3, 5}) narrow the solution variety or shrink F4
+        Macaulay matrices [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can isomorphism relation-set invariance, multi-curve union K-cancellation, dual-isogeny
+        prime-order bijectivity, and pullback S_m algebraic redundancy be constructively proved
+        with >= 55 theorems in zero-dep Lean 4 v4.34.1 with 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        100.0% of 11,520 point-pair homomorphism and dual checks across 24 curves and
+        deg in {3, 5, 7} pass, and Control 1B recovers 384/384 (100.0%) planted weak hits [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Pullback overlaps across 672 neighbor pairs match hypergeometric null (|Z_pooled| < 2.5);
+        pushforward parity is 100.0000% (0 new relations in 57,600 trials); K-curve union IC
+        shows yield ratio ~1.00 while charged work inflates monotonically with K (>= 1.5x..8x)
+        and scales with exponent >= 0.50 behind matched W=16 Pollard rho across 240/240 solves [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        All 12 (p, ell, target) msolve 0.11.0 comparisons show 100.0% exact solution-set and
+        (x_1, x_2)-GB parity (0 new constraints) with >= 5x (deg=3) and >= 25x (deg=5)
+        Macaulay-matrix cell blowup [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/IsogenyUnionFactorBase.lean compiles in < 15 s under leanprover/lean4:v4.34.1
+        with >= 55 constructive theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-isogeny-union-factorbase-20261225
+paths:
+  root: research/prime_field_isogeny_union_factorbase_20261225
+  out: research/prime_field_isogeny_union_factorbase_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_isogeny_union_factorbase_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_isogeny_union_factorbase_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 (including live msolve 0.11.0) and emit JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_isogeny_union_factorbase_20261225/native/target/release/prime_isogeny_union_factorbase
+      - --seeds
+      - research/prime_field_isogeny_union_factorbase_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-isogeny-union-factorbase/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-isogeny-union-factorbase/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100.0% of 11,520 Velu isomorphism/dual checks and 384/384 planted weak-transport
+        controls pass with 0 failures [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: explicit F_p-rational Kohel-Velu isogenies and
+        weak-curve transport are 100% exact and calibrated [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Pairwise overlaps match hypergeometric null, same-base pushforward yields 0 new
+        relations in 57,600 trials, K-curve union IC preserves relation yield while strictly
+        inflating charged F_p work with K and trailing matched W=16 Pollard rho across 240/240
+        verified solves [pcc:unverified].
+      verdict: >-
+        Closed obstruction confirmed: multi-curve isogeny-union factor bases suffer exact
+        K-cancellation in yield and strict K-fold transport work inflation [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        All 12 msolve 0.11.0 runs verify 100.0% solution-set parity with >= 5x (deg=3) and
+        >= 25x (deg=5) Macaulay-matrix cell blowup [pcc:unverified].
+      verdict: >-
+        Cross-curve S_3 coupling is algebraically redundant (0 new constraints) and strictly
+        inflates F4 linear-algebra cost [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 constructive theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        All four structural obstructions formally certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Velu polynomial morphism, homomorphism, or dual-isogeny check fails.
+    - Control 1B planted weak-representation transport achieves < 100% recovery.
+    - Any scalar-blind ECDLP solve fails [k_rec]G == Q verification.
+    - Any msolve 0.11.0 run times out, exits nonzero, or shows solution-set discrepancy.
+  censoring:
+    - Any msolve call exceeding 5 s timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_isogeny_union_factorbase_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_isogeny_union_factorbase_20261225/REPORT.md
+    - research/prime_field_isogeny_union_factorbase_20261225/REPORT.svg
+    - research/prime_field_isogeny_union_factorbase_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-isogeny-union-factorbase
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

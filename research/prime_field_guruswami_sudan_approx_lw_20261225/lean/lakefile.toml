@@ -1,0 +1,6 @@
+name = "guruswamiSudanApproxLw"
+version = "0.1.0"
+defaultTargets = ["GuruswamiSudanApproxLw"]
+
+[[lean_lib]]
+name = "GuruswamiSudanApproxLw"

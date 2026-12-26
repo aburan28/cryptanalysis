@@ -1,0 +1,47 @@
+{
+  "study_id": "PRIME-ABP-BAURSTRASSEN-CIRCUIT-SEMAEV-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T03:15:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256702,
+  "streams": {
+    "panel1_curve_gen": 202612256711,
+    "panel1_anomalous_gen": 202612256712,
+    "panel1_s3_triples": 202612256713,
+    "panel1_factored_ctrl": 202612256714,
+    "panel2_curve_gen": 202612256721,
+    "panel2_matrix_grid": 202612256722,
+    "panel2_random_null": 202612256723,
+    "panel2_semaev_fb": 202612256724,
+    "panel3_curve_gen": 202612256731,
+    "panel3_targets": 202612256732,
+    "panel3_rho_walks": 202612256733,
+    "panel3_semaev_fb": 202612256734
+  },
+  "panel1_curve_bits": [12, 12, 14, 14, 16, 16, 18, 18, 20, 20, 22, 22],
+  "panel1_anomalous_bits": [10, 10, 12, 12, 14, 14],
+  "panel1_params": {
+    "psi_k_list": [3, 5, 7, 17, 100, 1023, 65537, 65539, 1048575],
+    "s3_evals_per_curve": 400,
+    "factored_ranks": [2, 4, 8],
+    "control_matrix_m": 64
+  },
+  "panel2_curve_bits": [10, 10, 10, 10, 12, 12, 12, 12, 14, 14, 14, 14, 16, 16, 16, 16],
+  "panel2_params": {
+    "matrix_sizes": [16, 32, 64, 128],
+    "semaev_b_sizes": [4, 8, 16, 32, 64],
+    "semaev_grid_m": 128,
+    "interp_sizes": [32, 64, 128],
+    "ade_order_k": 4,
+    "ade_shift_l": 4,
+    "ade_interp_m": 64
+  },
+  "panel3_curve_bits": [12, 12, 12, 12, 14, 14, 14, 14, 16, 16, 16, 16, 18, 18, 18, 18],
+  "panel3_params": {
+    "targets_per_curve": 4,
+    "rho_walk_width": 16,
+    "ps_bench_b_sizes": [4, 8, 16, 32, 64, 128, 256],
+    "ps_n23_coeff": 0.25,
+    "hensel_checks_per_curve": 16
+  }
+}

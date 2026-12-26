@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.8px; font-weight: 700; }
+  .subtitle { font-size: 8.8px; fill: #475569; }
+  .ptitle { font-size: 12.0px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.0px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.6px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="28" class="title">Wave 73C: Composite-Degree Binary c2pnb Gaudry-Diem &amp; GHS Weil Descent vs Prime-Field E(F_p) Immunity</text>
+<text x="24" y="45" class="subtitle">BIN-PRIME-COMPOSITE-C2PNB-WEIL-DESCENT-VS-FP-20261225 | P1: 15/15 n=3,4 Weil-descent + 60/60 rho | P2: 5/5 ANSI c2pnb176..368 sub-rho | P3: 64/64 F_p/F_{2^q} rho, 0 subfields | 101 Lean 4 thms (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="58" width="530" height="326" class="card"/>
+<rect x="570" y="58" width="530" height="326" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="80" class="ptitle">A. Panel 1: Live Composite Binary n=3,4 Weil-Descent Scaling (12..20b)</text>
+<line x1="76" y1="324.1" x2="528" y2="324.1" class="grid"/>
+<text x="69" y="327.1" text-anchor="end" class="tick">2^2</text>
+<line x1="76" y1="276.5" x2="528" y2="276.5" class="grid"/>
+<text x="69" y="279.5" text-anchor="end" class="tick">2^6</text>
+<line x1="76" y1="228.9" x2="528" y2="228.9" class="grid"/>
+<text x="69" y="231.9" text-anchor="end" class="tick">2^10</text>
+<line x1="76" y1="181.3" x2="528" y2="181.3" class="grid"/>
+<text x="69" y="184.3" text-anchor="end" class="tick">2^14</text>
+<line x1="76" y1="133.7" x2="528" y2="133.7" class="grid"/>
+<text x="69" y="136.7" text-anchor="end" class="tick">2^18</text>
+<line x1="97.5" y1="98" x2="97.5" y2="336" class="grid"/>
+<text x="97.5" y="350" text-anchor="middle" class="tick">10b</text>
+<line x1="183.6" y1="98" x2="183.6" y2="336" class="grid"/>
+<text x="183.6" y="350" text-anchor="middle" class="tick">12b</text>
+<line x1="269.7" y1="98" x2="269.7" y2="336" class="grid"/>
+<text x="269.7" y="350" text-anchor="middle" class="tick">14b</text>
+<line x1="355.8" y1="98" x2="355.8" y2="336" class="grid"/>
+<text x="355.8" y="350" text-anchor="middle" class="tick">16b</text>
+<line x1="441.9" y1="98" x2="441.9" y2="336" class="grid"/>
+<text x="441.9" y="350" text-anchor="middle" class="tick">18b</text>
+<line x1="528.0" y1="98" x2="528.0" y2="336" class="grid"/>
+<text x="528.0" y="350" text-anchor="middle" class="tick">20b</text>
+<line x1="76" y1="98" x2="76" y2="336" class="axis"/>
+<line x1="76" y1="336" x2="528" y2="336" class="axis"/>
+<path d="M97.5,148.2 L420.4,107.7" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+<path d="M97.5,280.1 L420.4,244.4" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,2"/>
+<path d="M97.5,277.3 L420.4,231.5" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+<path d="M97.5,328.1 L493.6,299.5" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+<circle cx="141.6" cy="147.9" r="3.4" fill="#0f766e"/>
+<circle cx="141.6" cy="283.7" r="3.0" fill="#0284c7"/>
+<rect x="139.0" y="261.6" width="5.2" height="5.2" fill="#dc2626"/>
+<circle cx="96.6" cy="144.4" r="3.4" fill="#0f766e"/>
+<circle cx="96.6" cy="275.5" r="3.0" fill="#0284c7"/>
+<rect x="94.0" y="282.7" width="5.2" height="5.2" fill="#dc2626"/>
+<circle cx="141.6" cy="141.5" r="3.4" fill="#0f766e"/>
+<circle cx="141.6" cy="271.8" r="3.0" fill="#0284c7"/>
+<rect x="139.0" y="260.6" width="5.2" height="5.2" fill="#dc2626"/>
+<circle cx="270.2" cy="126.8" r="3.4" fill="#0f766e"/>
+<circle cx="270.2" cy="259.0" r="3.0" fill="#0284c7"/>
+<rect x="267.6" y="242.9" width="5.2" height="5.2" fill="#dc2626"/>
+<circle cx="227.0" cy="130.5" r="3.4" fill="#0f766e"/>
+<circle cx="227.0" cy="264.1" r="3.0" fill="#0284c7"/>
+<rect x="224.4" y="261.9" width="5.2" height="5.2" fill="#dc2626"/>
+<circle cx="226.5" cy="136.1" r="3.4" fill="#0f766e"/>
+<circle cx="226.5" cy="271.8" r="3.0" fill="#0284c7"/>
+<rect x="223.9" y="264.5" width="5.2" height="5.2" fill="#dc2626"/>
+<circle cx="399.0" cy="113.3" r="3.4" fill="#0f766e"/>
+<circle cx="399.0" cy="249.7" r="3.0" fill="#0284c7"/>
+<rect x="396.4" y="231.8" width="5.2" height="5.2" fill="#dc2626"/>
+<circle cx="398.7" cy="112.8" r="3.4" fill="#0f766e"/>
+<circle cx="398.7" cy="249.6" r="3.0" fill="#0284c7"/>
+<rect x="396.1" y="233.1" width="5.2" height="5.2" fill="#dc2626"/>
+<circle cx="355.9" cy="107.5" r="3.4" fill="#0f766e"/>
+<circle cx="355.9" cy="243.2" r="3.0" fill="#0284c7"/>
+<rect x="353.3" y="237.6" width="5.2" height="5.2" fill="#dc2626"/>
+<polygon points="139.9,320.5 143.5,327.1 136.3,327.1" fill="#7c3aed"/>
+<polygon points="99.0,325.4 102.6,332.0 95.4,332.0" fill="#7c3aed"/>
+<polygon points="312.8,308.6 316.4,315.2 309.2,315.2" fill="#7c3aed"/>
+<polygon points="312.9,308.6 316.5,315.2 309.3,315.2" fill="#7c3aed"/>
+<polygon points="484.9,296.7 488.5,303.3 481.3,303.3" fill="#7c3aed"/>
+<polygon points="485.0,296.7 488.6,303.3 481.4,303.3" fill="#7c3aed"/>
+<rect x="82" y="160" width="252" height="62" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="86" y1="170" x2="100" y2="170" stroke="#0f766e" stroke-width="2.2"/>
+<text x="105" y="173" class="note">n=3 S_4 IC f2k_ops: slope 0.453 (&lt;0.50)</text>
+<line x1="86" y1="184" x2="100" y2="184" stroke="#dc2626" stroke-width="2.2"/>
+<text x="105" y="187" class="note">n=3 Matched W=16 rho steps: slope 0.513</text>
+<line x1="86" y1="198" x2="100" y2="198" stroke="#0284c7" stroke-width="2.2"/>
+<text x="105" y="201" class="note">n=3 S_4 algebraic trials: slope 0.400</text>
+<line x1="86" y1="212" x2="100" y2="212" stroke="#7c3aed" stroke-width="2.2"/>
+<text x="105" y="215" class="note">n=4 Subfield |B_x|: slope 0.261 (0.25b)</text>
+<text x="302.0" y="372" text-anchor="middle" class="lbl">Prime subgroup order log2(r) (bits)</text>
+<text x="584" y="80" class="ptitle">B. Panel 2: ANSI X9.62 c2pnb176..368 Security Audit (bits)</text>
+<line x1="626" y1="319.6" x2="1078" y2="319.6" class="grid"/>
+<text x="619" y="322.6" text-anchor="end" class="tick">60b</text>
+<line x1="626" y1="270.3" x2="1078" y2="270.3" class="grid"/>
+<text x="619" y="273.3" text-anchor="end" class="tick">90b</text>
+<line x1="626" y1="221.1" x2="1078" y2="221.1" class="grid"/>
+<text x="619" y="224.1" text-anchor="end" class="tick">120b</text>
+<line x1="626" y1="171.9" x2="1078" y2="171.9" class="grid"/>
+<text x="619" y="174.9" text-anchor="end" class="tick">150b</text>
+<line x1="626" y1="122.6" x2="1078" y2="122.6" class="grid"/>
+<text x="619" y="125.6" text-anchor="end" class="tick">180b</text>
+<line x1="651.1" y1="98" x2="651.1" y2="336" class="grid"/>
+<text x="651.1" y="350" text-anchor="middle" class="tick">176</text>
+<line x1="718.1" y1="98" x2="718.1" y2="336" class="grid"/>
+<text x="718.1" y="350" text-anchor="middle" class="tick">208</text>
+<line x1="852.0" y1="98" x2="852.0" y2="336" class="grid"/>
+<text x="852.0" y="350" text-anchor="middle" class="tick">272</text>
+<line x1="919.0" y1="98" x2="919.0" y2="336" class="grid"/>
+<text x="919.0" y="350" text-anchor="middle" class="tick">304</text>
+<line x1="1052.9" y1="98" x2="1052.9" y2="336" class="grid"/>
+<text x="1052.9" y="350" text-anchor="middle" class="tick">368</text>
+<line x1="626" y1="98" x2="626" y2="336" class="axis"/>
+<line x1="626" y1="336" x2="1078" y2="336" class="axis"/>
+<path d="M651.1,273.6 L718.1,247.4 L852.0,194.8 L919.0,168.6 L1052.9,116.1" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+<circle cx="651.1" cy="273.6" r="3.4" fill="#dc2626"/>
+<circle cx="718.1" cy="247.4" r="3.4" fill="#dc2626"/>
+<circle cx="852.0" cy="194.8" r="3.4" fill="#dc2626"/>
+<circle cx="919.0" cy="168.6" r="3.4" fill="#dc2626"/>
+<circle cx="1052.9" cy="116.1" r="3.4" fill="#dc2626"/>
+<path d="M651.1,291.7 L718.1,268.7 L852.0,222.7 L919.0,199.8 L1052.9,153.8" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,2"/>
+<circle cx="651.1" cy="291.7" r="3.4" fill="#d97706"/>
+<circle cx="718.1" cy="268.7" r="3.4" fill="#d97706"/>
+<circle cx="852.0" cy="222.7" r="3.4" fill="#d97706"/>
+<circle cx="919.0" cy="199.8" r="3.4" fill="#d97706"/>
+<circle cx="1052.9" cy="153.8" r="3.4" fill="#d97706"/>
+<path d="M651.1,285.9 L718.1,266.2 L852.0,226.8 L919.0,207.0 L1052.9,167.6" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="651.1" cy="285.9" r="3.4" fill="#2563eb"/>
+<circle cx="718.1" cy="266.2" r="3.4" fill="#2563eb"/>
+<circle cx="852.0" cy="226.8" r="3.4" fill="#2563eb"/>
+<circle cx="919.0" cy="207.0" r="3.4" fill="#2563eb"/>
+<circle cx="1052.9" cy="167.6" r="3.4" fill="#2563eb"/>
+<path d="M651.1,309.7 L718.1,290.0 L852.0,250.6 L919.0,231.0 L1052.9,191.6" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="5,2"/>
+<circle cx="651.1" cy="309.7" r="3.4" fill="#059669"/>
+<circle cx="718.1" cy="290.0" r="3.4" fill="#059669"/>
+<circle cx="852.0" cy="250.6" r="3.4" fill="#059669"/>
+<circle cx="919.0" cy="231.0" r="3.4" fill="#059669"/>
+<circle cx="1052.9" cy="191.6" r="3.4" fill="#059669"/>
+<line x1="657.1" y1="273.6" x2="657.1" y2="309.7" stroke="#059669" stroke-width="1.2"/>
+<text x="661.1" y="294.7" class="note" style="fill:#059669;font-weight:700">-22b</text>
+<line x1="1046.9" y1="116.1" x2="1046.9" y2="191.6" stroke="#059669" stroke-width="1.2"/>
+<text x="1016.9" y="156.8" class="note" style="fill:#059669;font-weight:700">-46b</text>
+<rect x="630" y="102" width="222" height="62" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="634" y1="112" x2="648" y2="112" stroke="#dc2626" stroke-width="2.2"/>
+<text x="653" y="115" class="note">Generic Pollard rho (b/2)</text>
+<line x1="634" y1="126" x2="648" y2="126" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4,2"/>
+<text x="653" y="129" class="note">GHS g=8 cover (1.75k = 0.438b)</text>
+<line x1="634" y1="140" x2="648" y2="140" stroke="#2563eb" stroke-width="2.2"/>
+<text x="653" y="143" class="note">Gaudry n=4 calibrated 2-LP (D=512)</text>
+<line x1="634" y1="154" x2="648" y2="154" stroke="#059669" stroke-width="2.2" stroke-dasharray="5,2"/>
+<text x="653" y="157" class="note">Gaudry n=4 / GHS g=4 asymp (0.375b)</text>
+<text x="852.0" y="372" text-anchor="middle" class="lbl">ANSI X9.62 composite field degree b = 16*ell (bits)</text>
+<text x="34" y="426" class="ptitle">C. Panel 3: Prime-Field E(F_p) m=2 Degeneration vs W=16 Rho (64/64)</text>
+<line x1="76" y1="685.3" x2="528" y2="685.3" class="grid"/>
+<text x="69" y="688.3" text-anchor="end" class="tick">2^6</text>
+<line x1="76" y1="631.7" x2="528" y2="631.7" class="grid"/>
+<text x="69" y="634.7" text-anchor="end" class="tick">2^10</text>
+<line x1="76" y1="578.1" x2="528" y2="578.1" class="grid"/>
+<text x="69" y="581.1" text-anchor="end" class="tick">2^14</text>
+<line x1="76" y1="524.4" x2="528" y2="524.4" class="grid"/>
+<text x="69" y="527.4" text-anchor="end" class="tick">2^18</text>
+<line x1="76" y1="470.8" x2="528" y2="470.8" class="grid"/>
+<text x="69" y="473.8" text-anchor="end" class="tick">2^22</text>
+<line x1="132.5" y1="444" x2="132.5" y2="692" class="grid"/>
+<text x="132.5" y="706" text-anchor="middle" class="tick">12b</text>
+<line x1="226.7" y1="444" x2="226.7" y2="692" class="grid"/>
+<text x="226.7" y="706" text-anchor="middle" class="tick">14b</text>
+<line x1="320.8" y1="444" x2="320.8" y2="692" class="grid"/>
+<text x="320.8" y="706" text-anchor="middle" class="tick">16b</text>
+<line x1="415.0" y1="444" x2="415.0" y2="692" class="grid"/>
+<text x="415.0" y="706" text-anchor="middle" class="tick">18b</text>
+<line x1="509.2" y1="444" x2="509.2" y2="692" class="grid"/>
+<text x="509.2" y="706" text-anchor="middle" class="tick">20b</text>
+<line x1="76" y1="444" x2="76" y2="692" class="axis"/>
+<line x1="76" y1="692" x2="528" y2="692" class="axis"/>
+<path d="M94.8,543.7 L405.6,457.4" fill="none" stroke="#991b1b" stroke-width="1.8"/>
+<path d="M94.8,655.4 L405.6,597.9" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,2"/>
+<path d="M94.8,676.2 L504.5,620.8" fill="none" stroke="#059669" stroke-width="1.8"/>
+<path d="M85.4,681.2 L424.4,624.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3,3"/>
+<circle cx="124.0" cy="669.3" r="3.4" fill="#059669"/>
+<rect x="121.3" y="649.2" width="5.4" height="5.4" fill="#d97706"/>
+<polygon points="124.0,538.2 127.5,544.7 120.5,544.7" fill="#991b1b"/>
+<circle cx="96.0" cy="679.8" r="3.4" fill="#059669"/>
+<rect x="93.3" y="652.2" width="5.4" height="5.4" fill="#d97706"/>
+<polygon points="96.0,538.9 99.5,545.4 92.5,545.4" fill="#991b1b"/>
+<circle cx="197.9" cy="659.8" r="3.4" fill="#059669"/>
+<rect x="195.2" y="631.9" width="5.4" height="5.4" fill="#d97706"/>
+<polygon points="197.9,505.9 201.4,512.4 194.4,512.4" fill="#991b1b"/>
+<circle cx="204.5" cy="659.8" r="3.4" fill="#059669"/>
+<rect x="201.8" y="630.4" width="5.4" height="5.4" fill="#d97706"/>
+<polygon points="204.5,503.6 208.0,510.1 201.0,510.1" fill="#991b1b"/>
+<circle cx="276.9" cy="653.7" r="3.4" fill="#059669"/>
+<rect x="274.2" y="620.6" width="5.4" height="5.4" fill="#d97706"/>
+<polygon points="276.9,494.4 280.4,500.9 273.4,500.9" fill="#991b1b"/>
+<circle cx="300.2" cy="648.9" r="3.4" fill="#059669"/>
+<rect x="297.5" y="615.8" width="5.4" height="5.4" fill="#d97706"/>
+<polygon points="300.2,486.3 303.7,492.8 296.7,492.8" fill="#991b1b"/>
+<circle cx="393.8" cy="637.0" r="3.4" fill="#059669"/>
+<rect x="391.1" y="596.1" width="5.4" height="5.4" fill="#d97706"/>
+<polygon points="393.8,453.7 397.3,460.2 390.3,460.2" fill="#991b1b"/>
+<circle cx="385.5" cy="637.3" r="3.4" fill="#059669"/>
+<rect x="382.8" y="599.6" width="5.4" height="5.4" fill="#d97706"/>
+<polygon points="385.5,461.6 389.0,468.1 382.0,468.1" fill="#991b1b"/>
+<circle cx="488.0" cy="626.7" r="3.4" fill="#059669"/>
+<circle cx="500.9" cy="616.7" r="3.4" fill="#059669"/>
+<circle cx="84.2" cy="677.6" r="3.0" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<circle cx="131.7" cy="679.6" r="3.0" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<circle cx="274.1" cy="642.1" r="3.0" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<circle cx="321.0" cy="648.1" r="3.0" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<circle cx="415.0" cy="625.9" r="3.0" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<circle cx="414.8" cy="625.1" r="3.0" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="82" y="526" width="246" height="62" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="4"/>
+<line x1="86" y1="536" x2="100" y2="536" stroke="#991b1b" stroke-width="2.2"/>
+<text x="105" y="539" class="note">F_p m=2 actual ops: slope 0.974 (Omega(p))</text>
+<line x1="86" y1="550" x2="100" y2="550" stroke="#d97706" stroke-width="2.2"/>
+<text x="105" y="553" class="note">F_p m=2 O(1)-oracle LB: slope 0.650 (p^(2/3))</text>
+<line x1="86" y1="564" x2="100" y2="564" stroke="#059669" stroke-width="2.2"/>
+<text x="105" y="567" class="note">F_p W=16 rho steps: slope 0.475 (p^(1/2))</text>
+<line x1="86" y1="578" x2="100" y2="578" stroke="#2563eb" stroke-width="2.2"/>
+<text x="105" y="581" class="note">F_{2^q} prime-deg rho: slope 0.588 (0 subf)</text>
+<text x="302.0" y="728" text-anchor="middle" class="lbl">Prime subgroup order log2(r) (bits)</text>
+<text x="584" y="426" class="ptitle">D. Asymptotic Exponent Dichotomy (Normalized to Field Size b)</text>
+<line x1="718.0" y1="446" x2="718.0" y2="694" class="grid"/>
+<text x="718.0" y="708" text-anchor="middle" class="tick">0.00b</text>
+<line x1="786.2" y1="446" x2="786.2" y2="694" class="grid"/>
+<text x="786.2" y="708" text-anchor="middle" class="tick">0.25b</text>
+<line x1="854.4" y1="446" x2="854.4" y2="694" class="grid"/>
+<text x="854.4" y="708" text-anchor="middle" class="tick">0.50b</text>
+<line x1="922.5" y1="446" x2="922.5" y2="694" class="grid"/>
+<text x="922.5" y="708" text-anchor="middle" class="tick">0.75b</text>
+<line x1="990.7" y1="446" x2="990.7" y2="694" class="grid"/>
+<text x="990.7" y="708" text-anchor="middle" class="tick">1.00b</text>
+<line x1="854.4" y1="446" x2="854.4" y2="694" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,2"/>
+<line x1="718" y1="446" x2="718" y2="694" class="axis"/>
+<line x1="718" y1="694" x2="1018" y2="694" class="axis"/>
+<text x="711" y="466.7" text-anchor="end" class="note">n=4 Gaudry/GHS (0.375b)</text>
+<rect x="718" y="453.7" width="102.3" height="20.0" fill="#059669" fill-opacity="0.86" rx="3"/>
+<text x="825.3" y="466.7" class="note" style="font-weight:600">SUB-RHO (c2pnb)</text>
+<text x="711" y="502.1" text-anchor="end" class="note">n=3 Live S_4 IC (0.453b)</text>
+<rect x="718" y="489.1" width="123.6" height="20.0" fill="#0f766e" fill-opacity="0.86" rx="3"/>
+<text x="846.6" y="502.1" class="note" style="font-weight:600">SUB-RHO (live)</text>
+<text x="711" y="537.6" text-anchor="end" class="note">n=3 Gaudry 2-LP (0.444b)</text>
+<rect x="718" y="524.6" width="121.2" height="20.0" fill="#10b981" fill-opacity="0.86" rx="3"/>
+<text x="844.2" y="537.6" class="note" style="font-weight:600">SUB-RHO (4/9)</text>
+<text x="711" y="573.0" text-anchor="end" class="note">n=2 Quadratic Tie (0.500b)</text>
+<rect x="718" y="560.0" width="136.4" height="20.0" fill="#64748b" fill-opacity="0.86" rx="3"/>
+<text x="859.4" y="573.0" class="note" style="font-weight:600">TIES RHO</text>
+<text x="711" y="608.4" text-anchor="end" class="note">Pollard rho (0.500b)</text>
+<rect x="718" y="595.4" width="136.4" height="20.0" fill="#2563eb" fill-opacity="0.86" rx="3"/>
+<text x="859.4" y="608.4" class="note" style="font-weight:600">GENERIC BASE</text>
+<text x="711" y="643.9" text-anchor="end" class="note">F_p n=1 m=2 Oracle (0.650b)</text>
+<rect x="718" y="630.9" width="177.4" height="20.0" fill="#d97706" fill-opacity="0.86" rx="3"/>
+<text x="900.4" y="643.9" class="note" style="font-weight:600">IMMUNE (&gt;rho)</text>
+<text x="711" y="679.3" text-anchor="end" class="note">F_p n=1 GHS g&gt;=2 (&gt;=1.00b)</text>
+<rect x="718" y="666.3" width="272.7" height="20.0" fill="#dc2626" fill-opacity="0.86" rx="3"/>
+<text x="995.7" y="679.3" class="note" style="font-weight:600">IMMUNE (&gt;&gt;rho)</text>
+<text x="868.0" y="728" text-anchor="middle" class="lbl">Complexity exponent alpha in O(2^(alpha * b)); dashed = 0.50b rho</text>
+</svg>

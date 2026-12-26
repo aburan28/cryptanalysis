@@ -1,0 +1,6 @@
+name = "hassePicardFuchsTraceCliff"
+version = "0.1.0"
+defaultTargets = ["HassePicardFuchsTraceCliff"]
+
+[[lean_lib]]
+name = "HassePicardFuchsTraceCliff"

@@ -1,0 +1,106 @@
+{
+  "branch": "codex/prime-m6-rational-pair-20261221",
+  "closed_utc": "2026-12-21T21:31:28+00:00",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "python3 experiments/prime-m6-rational-pair-filter-20261221/run.py > benchmarks/20261221-prime-m6-rational-pair/raw.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-21T21:24:27+00:00",
+      "wall_s": 0.62
+    }
+  ],
+  "commit": "ba481d6e1717cc475fc5a3a9faa39d4436901669",
+  "commit_dirty": false,
+  "created_utc": "2026-12-21T21:24:23+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261221-prime-m6-rational-pair"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261221T2124Z-prime-m6-rational-pair",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 300,
+      "name": "r999377_rational_pair_count",
+      "note": "Retained 37 of 300 full-point pair sums across three lists",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 37.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 64,
+      "name": "r999377_natural_relation_count",
+      "note": "Observed zero among 64 coordinate-only targets; not a mathematical failure probability",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "r999377_probe_fmul",
+      "note": "64Q rational-arm probes; excludes base, pair, table and witness work",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 1536.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 1,
+      "name": "peak_rss_bytes",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "bytes",
+      "value": 23003136.0
+    }
+  ],
+  "problem": "ic:prime-m6-rational-pair",
+  "raw": [
+    {
+      "bytes": 522430,
+      "path": "benchmarks/20261221-prime-m6-rational-pair/raw.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/9c/9c83e7e6e608422727c29711ce5735ff2b31a9b2fe4f2545a7925db4cc7db75f",
+      "sha256": "9c83e7e6e608422727c29711ce5735ff2b31a9b2fe4f2545a7925db4cc7db75f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "benchmarks/20261221-prime-m6-rational-pair/report.pdf",
+    "png": [],
+    "svg": [
+      "benchmarks/20261221-prime-m6-rational-pair/cost-bound.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-rational-pair",
+  "status": "measured",
+  "summary": "Exact rational-height pair filter: 396 toy direct relations, 8 rational survivors; explicit 3-pair hash cost floor r^(7/12).",
+  "validation": "benchmarks/20261221-prime-m6-rational-pair/VALIDATION.json"
+}

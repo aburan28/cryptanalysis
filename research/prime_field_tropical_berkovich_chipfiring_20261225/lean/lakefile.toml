@@ -1,0 +1,6 @@
+name = "tropicalBerkovichChipFiring"
+version = "0.1.0"
+defaultTargets = ["TropicalBerkovichChipFiring"]
+
+[[lean_lib]]
+name = "TropicalBerkovichChipFiring"

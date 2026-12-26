@@ -1,0 +1,168 @@
+{
+  "branch": "research/prime-lenstra-ecm-hasse-smoothness-duality-20261225",
+  "closed_utc": "2026-12-26T05:11:35+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/native/target/release/prime_ecm_hasse_duality",
+        "--seeds",
+        "research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-lenstra-ecm-hasse-smoothness-duality/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T05:08:05+00:00",
+      "wall_s": 0.583
+    }
+  ],
+  "commit": "0bbf7dac96d8a838debaabb235b6f7e5e33ef055",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T05:08:05+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-lenstra-ecm-hasse-smoothness-duality"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0508Z-prime-lenstra-ecm-hasse-smoothness-duality",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 44,
+      "name": "p1_ecm_ops_slope",
+      "note": "Panel 1 Stage-1+2 Montgomery ECM OLS log2(ops) slope vs log2(q_min) across 44 balanced 24..44b semiprimes (R^2=0.8576)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.2615,
+        0.3368
+      ],
+      "unit": "ratio",
+      "value": 0.2992
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 44,
+      "name": "p1_rho_ops_slope",
+      "note": "Panel 1 Brent Pollard-rho OLS log2(ops) slope vs log2(q_min) across 44 balanced 24..44b semiprimes (R^2=0.9455)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4101,
+        0.4758
+      ],
+      "unit": "ratio",
+      "value": 0.4429
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4,
+      "name": "p1_44b_speedup_rho_over_ecm",
+      "note": "Panel 1 44b mean ops speedup of Stage-1+2 ECM over Brent Pollard-rho (36..44b pooled 1.20x)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.573
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 42,
+      "name": "p2_velu_tate_invariance",
+      "note": "Panel 2 explicit Kohel-Velu ell-isogenies (ell in {3,5,7}) preserving #E'(F_p)==#E(F_p)==N (42/42, 0 smooth escapes)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3_ph_ec_ops_slope",
+      "note": "Panel 3 smooth-curve Pohlig-Hellman OLS log2(ec_ops) slope across 64 verified solves (14..24b, R^2=0.9069)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.1442,
+        0.1695
+      ],
+      "unit": "ratio",
+      "value": 0.1569
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3_rho_w16_ec_ops_slope",
+      "note": "Panel 3 prime-order W=16 Pollard rho OLS log2(ec_ops) slope across 64 verified solves (0 restarts, 720 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4122,
+        0.5437
+      ],
+      "unit": "ratio",
+      "value": 0.478
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 8,
+      "name": "p3_24b_speedup_rho_over_ph",
+      "note": "Panel 3 24b EC-ops speedup of smooth-curve Pohlig-Hellman (437.8) vs fixed prime-order W=16 Pollard rho (10802.1)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 24.6765
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 0.583
+    }
+  ],
+  "problem": "ecdlp:prime-lenstra-ecm-hasse-smoothness-duality",
+  "raw": [
+    {
+      "bytes": 38733,
+      "path": "benchmarks/20261225-prime-lenstra-ecm-hasse-smoothness-duality/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/82/8257c256a5a7d45706434d6590932e8d02acc5139bbe468780999331e0f36162",
+      "sha256": "8257c256a5a7d45706434d6590932e8d02acc5139bbe468780999331e0f36162",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_lenstra_ecm_hasse_smoothness_duality_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-lenstra-ecm-hasse-smoothness-duality",
+  "status": "measured",
+  "summary": "Wave 71D Lenstra ECM vs Tate Rigidity Duality: P1 44/44 balanced 24..44b semiprimes ECM slope 0.2992 vs Brent rho 0.4429 (1.20x across 36..44b, 1.57x at 44b; p-1 6/6 smooth & 0/6 safe vs ECM 6/6 safe); P2 16,000 Hasse-census curves (u2=33.4%, u3=7.46%, u4=1.69%, flat), 42/42 Kohel-Velu ell-isogenies #E'==N (0 escapes), 512/512 coprime, 48/48 [B!]G!=O; P3 64/64 smooth PH (slope 0.1569) beats 64/64 prime-order W=16 Pollard rho (slope 0.4780, 720 B RAM) 24.7x at 24b; 110 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

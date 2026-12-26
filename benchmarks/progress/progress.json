@@ -32,7 +32,7 @@
       "sha256": "6f381158020b724e5e014377b74031ac377f947a7cc6868b4943c666cc85f0e1"
     }
   ],
-  "latest_record": "20261226T0719Z-prime-additive-comb-bsg-sumproduct",
+  "latest_record": "20261226T0145Z-prime-minrank-support-minors-semaev",
   "note": "Every value is quoted from the record it names, in that record's unit. Percentages and ratios under 'derived' are computed here from those values and are not measurements. Series in different units are never compared. 6 digest-pinned historical measured records are excluded from all series and derived comparisons; recorded status counts retain them. See integrity_exclusions in progress.json and PROGRESS.md for reasons.",
   "records": {
     "censored": 17,
@@ -10976,167 +10976,6 @@
       ],
       "problem": "ecdlp:prime31aux-retrospective",
       "unit": "cpu_s"
-    },
-    {
-      "better": "higher",
-      "first": 21.010987,
-      "latest": 21.010987,
-      "latest_derived": {},
-      "metric": "p1_ap_energy_ratio_max",
-      "points": [
-        {
-          "commit": "ac657d263ad6",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 14,
-          "record": "20261226T0719Z-prime-additive-comb-bsg-sumproduct",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 76B CLOSED_OBSTRUCTED: 14/14 P1 exact controls (BSG core 100%/100%), 42-curve P2 bidirectional decoupling (420/420 parity, dir1 max|Z|=1.48/2.02, dir2 max|Z|=1.20), 126/126 P3 solves (<-1>-rho wins 21/21, IC slopes 0.636..0.677), 127 zero-sorry Lean 4 theorems [pcc:unverified]",
-          "value": 21.010987
-        }
-      ],
-      "problem": "ecdlp:prime_additive_comb_bsg_sumproduct",
-      "unit": "ratio"
-    },
-    {
-      "better": "higher",
-      "first": 64.047464,
-      "latest": 64.047464,
-      "latest_derived": {},
-      "metric": "p1_fp_sub_energy_ratio_max",
-      "points": [
-        {
-          "commit": "ac657d263ad6",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 14,
-          "record": "20261226T0719Z-prime-additive-comb-bsg-sumproduct",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 76B CLOSED_OBSTRUCTED: 14/14 P1 exact controls (BSG core 100%/100%), 42-curve P2 bidirectional decoupling (420/420 parity, dir1 max|Z|=1.48/2.02, dir2 max|Z|=1.20), 126/126 P3 solves (<-1>-rho wins 21/21, IC slopes 0.636..0.677), 127 zero-sorry Lean 4 theorems [pcc:unverified]",
-          "value": 64.047464
-        }
-      ],
-      "problem": "ecdlp:prime_additive_comb_bsg_sumproduct",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 1.481572,
-      "latest": 1.481572,
-      "latest_derived": {},
-      "metric": "p2_dir1_max_abs_z_energy",
-      "points": [
-        {
-          "commit": "ac657d263ad6",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 42,
-          "record": "20261226T0719Z-prime-additive-comb-bsg-sumproduct",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 76B CLOSED_OBSTRUCTED: 14/14 P1 exact controls (BSG core 100%/100%), 42-curve P2 bidirectional decoupling (420/420 parity, dir1 max|Z|=1.48/2.02, dir2 max|Z|=1.20), 126/126 P3 solves (<-1>-rho wins 21/21, IC slopes 0.636..0.677), 127 zero-sorry Lean 4 theorems [pcc:unverified]",
-          "value": 1.481572
-        }
-      ],
-      "problem": "ecdlp:prime_additive_comb_bsg_sumproduct",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 1.200031,
-      "latest": 1.200031,
-      "latest_derived": {},
-      "metric": "p2_dir2_max_abs_z",
-      "points": [
-        {
-          "commit": "ac657d263ad6",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 42,
-          "record": "20261226T0719Z-prime-additive-comb-bsg-sumproduct",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 76B CLOSED_OBSTRUCTED: 14/14 P1 exact controls (BSG core 100%/100%), 42-curve P2 bidirectional decoupling (420/420 parity, dir1 max|Z|=1.48/2.02, dir2 max|Z|=1.20), 126/126 P3 solves (<-1>-rho wins 21/21, IC slopes 0.636..0.677), 127 zero-sorry Lean 4 theorems [pcc:unverified]",
-          "value": 1.200031
-        }
-      ],
-      "problem": "ecdlp:prime_additive_comb_bsg_sumproduct",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 0.64353,
-      "latest": 0.64353,
-      "latest_derived": {},
-      "metric": "p3_ic_interval_ops_slope",
-      "points": [
-        {
-          "commit": "ac657d263ad6",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 21,
-          "record": "20261226T0719Z-prime-additive-comb-bsg-sumproduct",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 76B CLOSED_OBSTRUCTED: 14/14 P1 exact controls (BSG core 100%/100%), 42-curve P2 bidirectional decoupling (420/420 parity, dir1 max|Z|=1.48/2.02, dir2 max|Z|=1.20), 126/126 P3 solves (<-1>-rho wins 21/21, IC slopes 0.636..0.677), 127 zero-sorry Lean 4 theorems [pcc:unverified]",
-          "value": 0.64353
-        }
-      ],
-      "problem": "ecdlp:prime_additive_comb_bsg_sumproduct",
-      "unit": "ratio"
-    },
-    {
-      "better": "lower",
-      "first": 0.484427,
-      "latest": 0.484427,
-      "latest_derived": {},
-      "metric": "p3_neg_rho_w16_fmul_slope",
-      "points": [
-        {
-          "commit": "ac657d263ad6",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": 21,
-          "record": "20261226T0719Z-prime-additive-comb-bsg-sumproduct",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 76B CLOSED_OBSTRUCTED: 14/14 P1 exact controls (BSG core 100%/100%), 42-curve P2 bidirectional decoupling (420/420 parity, dir1 max|Z|=1.48/2.02, dir2 max|Z|=1.20), 126/126 P3 solves (<-1>-rho wins 21/21, IC slopes 0.636..0.677), 127 zero-sorry Lean 4 theorems [pcc:unverified]",
-          "value": 0.484427
-        }
-      ],
-      "problem": "ecdlp:prime_additive_comb_bsg_sumproduct",
-      "unit": "ratio"
-    },
-    {
-      "better": "higher",
-      "first": 127.0,
-      "latest": 127.0,
-      "latest_derived": {},
-      "metric": "p4_lean_theorem_count",
-      "points": [
-        {
-          "commit": "ac657d263ad6",
-          "date": "2026-12-26",
-          "derived": {},
-          "n": null,
-          "record": "20261226T0719Z-prime-additive-comb-bsg-sumproduct",
-          "reference": null,
-          "reference_kind": null,
-          "spread": null,
-          "summary": "Wave 76B CLOSED_OBSTRUCTED: 14/14 P1 exact controls (BSG core 100%/100%), 42-curve P2 bidirectional decoupling (420/420 parity, dir1 max|Z|=1.48/2.02, dir2 max|Z|=1.20), 126/126 P3 solves (<-1>-rho wins 21/21, IC slopes 0.636..0.677), 127 zero-sorry Lean 4 theorems [pcc:unverified]",
-          "value": 127.0
-        }
-      ],
-      "problem": "ecdlp:prime_additive_comb_bsg_sumproduct",
-      "unit": "count"
     },
     {
       "better": "lower",
@@ -37456,6 +37295,121 @@
       ],
       "problem": "prime-m6-split-line-pencil",
       "unit": "count"
+    },
+    {
+      "better": "lower",
+      "first": 89.47,
+      "latest": 89.47,
+      "latest_derived": {},
+      "metric": "ks_sm_macaulay_blowup_b10",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 6,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 89.47
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "m3_curve_full_rank_rate",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 16384,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "neutral",
+      "first": 80.0,
+      "latest": 80.0,
+      "latest_derived": {},
+      "metric": "panel3_parity_and_rho_verified",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 80,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 80.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "count"
+    },
+    {
+      "better": "higher",
+      "first": 1.0,
+      "latest": 1.0,
+      "latest_derived": {},
+      "metric": "planted_sm_ks_recovery",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 48,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1.0
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
+    },
+    {
+      "better": "lower",
+      "first": 1231.94,
+      "latest": 1231.94,
+      "latest_derived": {},
+      "metric": "sylvester_macaulay_blowup_b10",
+      "points": [
+        {
+          "commit": "d48c33a47a04",
+          "date": "2026-12-26",
+          "derived": {},
+          "n": 6,
+          "record": "20261226T0145Z-prime-minrank-support-minors-semaev",
+          "reference": null,
+          "reference_kind": null,
+          "spread": null,
+          "summary": "Wave 62A scoped negative: 48/48 SM+KS pos ctrl, 4800/4800 collinear rank-2/3, 32768/32768 det(M_3)==psi_4_red with 16384/16384 curve & field rk=3 (0 exh F_p-roots), 8191/8192 S_4 5x5 & 6x6 full rank, 24/24 Panel 3 parity (0/96 censored) with KS/SM 89.5x & Sylv 1231.9x Macaulay blowup at |B|=10, 56/56 rho verified, 74 Lean 4 theorems (0 sorry).",
+          "value": 1231.94
+        }
+      ],
+      "problem": "prime-minrank-support-minors-semaev",
+      "unit": "ratio"
     },
     {
       "better": "lower",

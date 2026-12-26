@@ -1,0 +1,168 @@
+{
+  "branch": "research/semaev-cp-evaluator-20261222",
+  "closed_utc": "2026-12-23T03:14:31+00:00",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "cd suite && RAYON_NUM_THREADS=1 cargo run --release --example semaev_cp_evaluator -- --panel all > ../research/semaev_cp_evaluator_20261222/results-all-r2.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-23T01:39:29+00:00",
+      "wall_s": 1.201
+    }
+  ],
+  "commit": "25e77bdd84e48da26538989515a815c6786bbb05",
+  "commit_dirty": true,
+  "created_utc": "2026-12-23T01:39:10+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/semaev_cp_evaluator_20261222"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "operation-count-unisolated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261223T0139Z-semaev-cp-evaluator-r2",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 21,
+      "name": "cp_direct_ratio_max",
+      "note": "",
+      "reference": 0.9,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.433252427184466
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "fast_exact_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 21.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "exact_four_arm_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "enumeration_reduced_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "direct_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4112654.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "cp_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4129081.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "secant_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 142229.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 21,
+      "name": "f4_charged_work_total",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 43589928.0
+    }
+  ],
+  "problem": "ic:semaev-cp-evaluator-toys",
+  "raw": [
+    {
+      "bytes": 3011593,
+      "path": "research/semaev_cp_evaluator_20261222/results-all-r2.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/16/1656cbb8907339d598d579b742c8672525aa1cb26d5567f7d6c8458247c5be86",
+      "sha256": "1656cbb8907339d598d579b742c8672525aa1cb26d5567f7d6c8458247c5be86",
+      "uploaded": false
+    },
+    {
+      "bytes": 1337504,
+      "path": "research/semaev_cp_evaluator_20261222/analysis-summary-r2.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/12/124d92ab1fcc308b2c2a7518d3ebae6209e8571d198de7c7eb1498be348cb6ed",
+      "sha256": "124d92ab1fcc308b2c2a7518d3ebae6209e8571d198de7c7eb1498be348cb6ed",
+      "uploaded": false
+    },
+    {
+      "bytes": 2235,
+      "path": "research/semaev_cp_evaluator_20261222/HARDWARE.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/8e/8e0b2322d430795075f7d26bd6da1a8216faa41ed76d788fd9834cbb19af7f50",
+      "sha256": "8e0b2322d430795075f7d26bd6da1a8216faa41ed76d788fd9834cbb19af7f50",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/semaev_cp_evaluator_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/semaev_cp_evaluator_20261222/REPORT-r2.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "semaev-cp-evaluator-r2",
+  "status": "measured",
+  "summary": "Diagnostic run: 21/21 fast-exact cells; F4 incomplete, 0/21 four-arm exact cells. CP/direct ratio 0.995887..1.433252 (candidate/baseline); no enumeration reduction.",
+  "validation": null
+}

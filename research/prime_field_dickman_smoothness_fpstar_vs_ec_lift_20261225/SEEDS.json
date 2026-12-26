@@ -1,0 +1,46 @@
+{
+  "study_id": "PRIME-DICKMAN-SMOOTHNESS-FPSTAR-VS-EC-LIFT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:30:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257003,
+  "streams": {
+    "safe_prime_gen": 202612257011,
+    "curve_gen": 202612257012,
+    "panel1_targets": 202612257021,
+    "panel1_ic_direct": 202612257022,
+    "panel1_ic_ratrec": 202612257023,
+    "panel1_rho_fpstar": 202612257024,
+    "panel2_fpstar_smooth": 202612257031,
+    "panel2_ec_coord_smooth": 202612257032,
+    "panel2_homomorphism_audit": 202612257033,
+    "panel2_ec_m2_group_smooth": 202612257034,
+    "panel3_targets": 202612257041,
+    "panel3_ic_direct": 202612257042,
+    "panel3_ic_ratrec": 202612257043,
+    "panel3_rho_fpstar": 202612257044,
+    "panel3_rho_ec": 202612257045,
+    "panel3_ec_m2_ic": 202612257046
+  },
+  "panel1_params": {
+    "bit_schedule": [18, 20, 22, 24, 26, 28, 30, 32, 34],
+    "targets_per_bit": 4,
+    "rho_walk_width": 16,
+    "rho_table_size": 32
+  },
+  "panel2_params": {
+    "bit_schedule": [16, 18, 20, 22, 24, 26, 28],
+    "u_grid": [2, 3, 4],
+    "smooth_samples_per_bit": 50000,
+    "homomorphism_triples_per_bit": 20000,
+    "ec_m2_existential_samples_u2": 400,
+    "ec_m2_existential_samples_u34": 4000
+  },
+  "panel3_params": {
+    "bit_schedule": [14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34],
+    "ec_m2_max_bits": 30,
+    "targets_per_bit": 2,
+    "rho_walk_width": 16,
+    "rho_table_size": 32
+  }
+}

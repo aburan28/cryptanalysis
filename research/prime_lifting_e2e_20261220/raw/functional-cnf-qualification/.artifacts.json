@@ -1,0 +1,24 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "build.log": {"sha256": "222a02ed477d249a21359df8cae975864a62d848f4739cadc5b00b6190a963c6", "bytes": 62},
+  "clippy.log": {"sha256": "82305606cf9a9a484b932ce919b798479569ff58331fce0dd405c57d0269e57e", "bytes": 3496},
+  "corrupted.replay.log": {"sha256": "6ea4ce408658991b93348930b2e88a212262471d2d0fe0d6b5f5aa2d6ce26db2", "bytes": 213},
+  "corrupted.solution": {"sha256": "b5f135c52fda1140624b4b2384ee30b2c2307bd52786aff3fd26988acd5956ea", "bytes": 660299},
+  "default-selector.cnf": {"sha256": "20ba269b5dd0febc8a80ff00b00b61f2a3ce437867cebfb0eabaa22d85aafcf1", "bytes": 6850853},
+  "emitter-tests.log": {"sha256": "6523ac245e1b8c200a40dad8b0cd6779d2af5220becc5e42c34b3f89c29712cf", "bytes": 102},
+  "final-corrupted.replay.log": {"sha256": "ba4e9b7d2af124aeb29e108bd7614678ec80c5df4ac8ed1e96197ead02b8085b", "bytes": 213},
+  "final-corrupted.solution": {"sha256": "b5f135c52fda1140624b4b2384ee30b2c2307bd52786aff3fd26988acd5956ea", "bytes": 660299},
+  "final-default.cnf": {"sha256": "20ba269b5dd0febc8a80ff00b00b61f2a3ce437867cebfb0eabaa22d85aafcf1", "bytes": 6850853},
+  "final-planted.cnf": {"sha256": "20ba269b5dd0febc8a80ff00b00b61f2a3ce437867cebfb0eabaa22d85aafcf1", "bytes": 6850853},
+  "final-planted.replay.json": {"sha256": "118e15aebc1b8a35bbfaaf9338a8f88b0f0127eaa87ae1989332b90fd1b746f3", "bytes": 602},
+  "final-planted.replay.log": {"sha256": "43bd7283cd8f971daf7f819d954baf147170464d3d5ce058b5bf678dd071137b", "bytes": 53},
+  "final-planted.solution": {"sha256": "e9cb564571ef5ba61778d5de425ed425b4e316e7ce35b1c281f6e94f3be304dc", "bytes": 660300},
+  "msrv.log": {"sha256": "cd8d899e11b755cd63f39b7a74f051d08b91e4165c072a045b05363098197f4c", "bytes": 570},
+  "planted.cnf": {"sha256": "20ba269b5dd0febc8a80ff00b00b61f2a3ce437867cebfb0eabaa22d85aafcf1", "bytes": 6850853},
+  "planted.replay.json": {"sha256": "118e15aebc1b8a35bbfaaf9338a8f88b0f0127eaa87ae1989332b90fd1b746f3", "bytes": 602},
+  "planted.replay.log": {"sha256": "43bd7283cd8f971daf7f819d954baf147170464d3d5ce058b5bf678dd071137b", "bytes": 53},
+  "planted.solution": {"sha256": "e9cb564571ef5ba61778d5de425ed425b4e316e7ce35b1c281f6e94f3be304dc", "bytes": 660300},
+  "tests.log": {"sha256": "19ffbbe1d4b02e76e3c133b3fd8b1ad57ff968bcf5165c15673f3ed865b8fdff", "bytes": 3358}
+ }
+}

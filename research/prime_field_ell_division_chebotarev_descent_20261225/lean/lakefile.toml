@@ -1,0 +1,6 @@
+name = "primeEllDivisionChebotarevDescent"
+version = "0.1.0"
+defaultTargets = ["PrimeEllDivisionChebotarevDescent"]
+
+[[lean_lib]]
+name = "PrimeEllDivisionChebotarevDescent"

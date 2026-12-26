@@ -1,0 +1,204 @@
+schema: crypto.experiment/v1
+id: EXP-PCES-001
+version: 1
+title: "Wave 69A Prime-Field E(F_p) Cayley Expander Spectral Gap, Fiedler Embedding & Pollard-Rho Mixing Audit"
+status: draft
+owner: antigravity-wave69a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - cayley-expander
+  - spectral-gap
+  - fiedler-vector
+  - cheeger-conductance
+  - expander-mixing-lemma
+  - pollard-rho
+  - lean4
+links:
+  protocol: research/prime_field_cayley_expander_spectral_gap_20261225/PROTOCOL.md
+  results: research/prime_field_cayley_expander_spectral_gap_20261225/REPORT.md
+question:
+  summary: >-
+    Audit whether Fiedler-vector Laplacian spectral embeddings, Cheeger conductance
+    partitioning, or slow-mixing bottlenecks on coordinate-induced E(F_p) graphs
+    (S3-relation graphs, x-proximity graphs, and r-adding Cayley graphs) recover
+    scalar ordering k, community cosets, or any sub-rho shortcut on cold prime-order
+    E(F_p), and quantify how exact Cayley spectral gap 1 - lambda_2 governs both
+    Expander Mixing Lemma discrepancy and r-adding Pollard rho collision optimality [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do positive controls (scrambled Z/NZ 2-generator cycles N in {509,1009,2003}
+        and planted 2-coset / 3-coset composite-order E(F_p) graphs) yield 100.0%
+        exact cyclic scalar-ordering and coset recovery from Fiedler vectors [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 cold prime-order E(F_p) curves (9..12b), does exact r-adding Cayley
+        spectrum collapse lambda_2 monotonically from ~0.99 (r=2) toward the Ramanujan
+        floor (r=32) cutting t_mix(1/4) from Theta(N) to O(log N), while coordinate-induced
+        G_S3(B) and G_x(delta) Fiedler vectors leak zero bits of k (AUC ~ 0.500, |Z| < 2.0) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does the exact Expander Mixing Lemma hold on 100.0% of 12,288 vertex subset pairs
+        across G_S3(B) and Cay(E, +-S), and does live 12..18b r-adding Pollard rho
+        (1,920 verified solves) show exact inverse coupling between 1 - lambda_2 and
+        Teske collision inflation down to the ~1.00x Omega(sqrt(N)) floor [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Does zero-dep core Lean 4 v4.34.1 prove >= 65 theorems with 0 sorry and 0 custom
+        axioms covering regular-graph Laplacians, Expander Mixing Lemma, Cheeger bound,
+        S3 dense-subgraph cap, symmetric Cayley stationarity, and the Omega(sqrt(N)) birthday floor [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        3/3 scrambled Z/NZ cycles achieve |circular_corr| = 1.0000 and 100.0% exact cyclic
+        ordering recovery; 4/4 planted composite-order coset graphs achieve h(G) < 0.12,
+        lambda_2 > 0.85, and 100.0% exact k mod 2 / k mod 3 recovery [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        Exact Abelian Cayley lambda_2 drops monotonically across r in {2,4,8,16,32}
+        cutting t_mix(1/4) from Theta(N) to O(log N); G_S3(B) matches random Abelian
+        sum graphs within |Z_cohort| < 2.0 and both G_S3(B) and G_x(delta) achieve
+        AUC in [0.485, 0.515] and |Z_cohort| < 2.0 across all scalar-leakage predicates [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        12,288/12,288 (100.0%) EML subset pairs satisfy |e(A,B) - (d/N)|A||B|| <= (d*lambda_*)*sqrt(|A||B|);
+        1,920/1,920 live Pollard rho solves verify [k_rec]G == Q with Teske inflation
+        falling monotonically from > 2.5x (r=2) to ~1.00x (r=32) and OLS slope in [0.46, 0.54] [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        lean/CayleyExpanderSpectralGap.lean compiles under leanprover/lean4:v4.34.1
+        in < 15 s with >= 65 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-cayley-expander-spectral-gap-20261225
+paths:
+  root: research/prime_field_cayley_expander_spectral_gap_20261225
+  out: research/prime_field_cayley_expander_spectral_gap_20261225/results
+steps:
+  - id: build-and-test-native
+    title: "Build zero-dep Rust crate, run clippy -D warnings and release unit tests"
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_cayley_expander_spectral_gap_20261225/native/Cargo.toml
+    timeout_s: 120
+    on_failure: stop
+  - id: build-lean
+    title: "Verify zero-dep core Lean 4 v4.34.1 formalization (>= 65 theorems, 0 sorry)"
+    scope: once
+    runs_on: controller
+    cwd: research/prime_field_cayley_expander_spectral_gap_20261225/lean
+    argv:
+      - lake
+      - build
+    timeout_s: 120
+    on_failure: stop
+  - id: run-sweep
+    title: "Run 3-panel spectral-gap, Fiedler-leakage, EML, and Pollard-rho sweep"
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native, build-lean]
+    argv:
+      - research/prime_field_cayley_expander_spectral_gap_20261225/native/target/release/prime_cayley_expander_spectral_gap
+      - --seeds
+      - research/prime_field_cayley_expander_spectral_gap_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-cayley-expander-spectral-gap/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-cayley-expander-spectral-gap/results.json
+    on_failure: stop
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 3 Z/NZ cycle positive controls achieve |circular_corr| = 1.0000 and 100.0%
+        ordering recovery, and all 4 composite-order coset controls achieve 100.0%
+        k mod 2 / k mod 3 recovery with h(G) < 0.12 [pcc:unverified].
+      verdict: >-
+        Spectral pipeline calibrated: Fiedler embedding and Cheeger partitioning
+        recover cyclic scalar ordering and subgroup cosets with 100.0% accuracy
+        whenever low-conductance structure exists [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Abelian Cayley lambda_2 collapses monotonically from ~0.99 (r=2) toward the
+        Ramanujan floor (r=32) cutting t_mix(1/4) to O(log N), G_S3(B) matches random
+        Abelian sum graphs within |Z_cohort| < 2.0, and both G_S3(B) and G_x(delta)
+        leak zero scalar bits (AUC in [0.485, 0.515], |Z_cohort| < 2.0) [pcc:unverified].
+      verdict: >-
+        Closed/obstructed for spectral Fiedler/Cheeger attacks on cold prime-order E(F_p):
+        group-law coordinate graphs are rapid-mixing expanders and x-proximity communities
+        are orthogonal to discrete-log scalars [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        12,288/12,288 EML subset pairs hold with 0 violations and 1,920/1,920 live
+        r-adding Pollard rho solves verify [k_rec]G == Q with Teske inflation falling
+        monotonically with 1 - lambda_2 to ~1.00x at r=32 and slope in [0.46, 0.54] [pcc:unverified].
+      verdict: >-
+        Expander Mixing Lemma prevents super-random S3 clusters and Cayley spectral gap
+        quantitatively governs Pollard rho convergence to the optimal Omega(sqrt(N)) floor [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 compiles cleanly with >= 65 theorems, 0 sorry, standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal Expander Mixing Lemma, Cheeger conductance, S3 edge cap, Cayley stationarity,
+        and Omega(sqrt(N)) birthday floor theorems certified [pcc:unverified].
+  invalidation:
+    - Any Panel 1 positive control fails 100.0% cyclic ordering or coset recovery.
+    - Any DFT vs Lanczos Cayley eigenvalue mismatch exceeds 1e-6.
+    - Any EML subset pair violates |e(A,B) - (d/N)|A||B|| <= (d*lambda_*)*sqrt(|A||B|) beyond 1e-9.
+    - Any Panel 3 Pollard rho solve fails [k_rec]G == Q verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_cayley_expander_spectral_gap_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_cayley_expander_spectral_gap_20261225/REPORT.md
+    - research/prime_field_cayley_expander_spectral_gap_20261225/REPORT.svg
+    - research/prime_field_cayley_expander_spectral_gap_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-cayley-expander-spectral-gap
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

@@ -1,0 +1,7 @@
+
+running 1 test
+test kernels::cm19_exceptional_isotropy ... {"bound":9,"trace_degree_dimension_cap":[[19180,2,2,0],[5486,2,4,2],[10230,2,4,2],[13051,2,4,2],[12527,2,4,2],[13333,1,2,1]]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 154 filtered out; finished in 0.00s
+

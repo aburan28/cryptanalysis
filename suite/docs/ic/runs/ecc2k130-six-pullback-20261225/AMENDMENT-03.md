@@ -1,0 +1,5 @@
+# Post-control result classification
+
+The frozen constructed control passed before ordinary target generation. Its accepted witness, wrong-target UNSAT and binary hash remain unchanged. Before ordinary searches, the Rust result type now distinguishes a solver `Unknown` at the conflict budget from a SAT model rejected by independent replay. This does not change the S3 equations, source domain, branching priority, verifier or resource caps. The target program reports both statuses separately. A new release test binary will repeat the same deterministic constructed control as a compatibility check; that repeat is not another independent sample. The original control receipt remains primary. [pcc:unverified]
+
+The committed create-new launchers use `rebuild`, `control2`, then `build`, `panel`, and eight `query blind-{0,1} {0,1,2,3}` invocations in target/branch order. The panel generator is capped at 120 seconds and 4 GiB; each query retains the frozen 35-second/4-GiB and 100-conflict limits. Commit the Rust-generated panel coordinates before the first query. A missing result after a process timeout remains a timeout, with the raw receipt retained. [pcc:unverified]

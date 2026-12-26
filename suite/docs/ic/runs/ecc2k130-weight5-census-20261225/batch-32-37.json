@@ -1,0 +1,76 @@
+{
+  "first": 32,
+  "count": 5,
+  "reused_shards": 0,
+  "wall_s": 61.42769811800099,
+  "user_s": 60.861091,
+  "sys_s": 0.20593699999999998,
+  "peak_child_rss_kb": 11648,
+  "shards": [
+    {
+      "number": 32,
+      "start": 2097152,
+      "next": 2162688,
+      "records": 65536,
+      "rational": 32770,
+      "projected": 32770,
+      "identity": 0,
+      "bytes": 3861476,
+      "sha256": "97bb2d27630df5f2b8efe1ec482f12b649272297b3546083f23b9c83613c50b0",
+      "file": "shard-32-2097152-65536.tsv",
+      "reused": false
+    },
+    {
+      "number": 33,
+      "start": 2162688,
+      "next": 2228224,
+      "records": 65536,
+      "rational": 32493,
+      "projected": 32493,
+      "identity": 0,
+      "bytes": 3773345,
+      "sha256": "d93f3982ae9b05919f350dd947245141529ff1ebb702fdf7880885d9e7ae66df",
+      "file": "shard-33-2162688-65536.tsv",
+      "reused": false
+    },
+    {
+      "number": 34,
+      "start": 2228224,
+      "next": 2293760,
+      "records": 65536,
+      "rational": 32490,
+      "projected": 32490,
+      "identity": 0,
+      "bytes": 3813908,
+      "sha256": "c4a88a6c5b2ec5511d3d2dc4d2d78f62e513555585909c26d9835cf9a0223198",
+      "file": "shard-34-2228224-65536.tsv",
+      "reused": false
+    },
+    {
+      "number": 35,
+      "start": 2293760,
+      "next": 2359296,
+      "records": 65536,
+      "rational": 32829,
+      "projected": 32829,
+      "identity": 0,
+      "bytes": 3806593,
+      "sha256": "397a3a4e1d5120c385f99cb5cd1e9d12b2a7a6030155ac39b4b158b214fdc35a",
+      "file": "shard-35-2293760-65536.tsv",
+      "reused": false
+    },
+    {
+      "number": 36,
+      "start": 2359296,
+      "next": 2364078,
+      "records": 4782,
+      "rational": 2406,
+      "projected": 2406,
+      "identity": 0,
+      "bytes": 272083,
+      "sha256": "0bbee0fb372b34ff8a06ea40e7aaf33a7be2a16f5204f1348eadfb8bea6ec61d",
+      "file": "shard-36-2359296-04782.tsv",
+      "reused": false
+    }
+  ]
+}

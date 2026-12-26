@@ -1,0 +1,28 @@
+\input{readout-common}
+\begin{document}
+\heading{PRIME-FIELD OUTPUTS / AV--AZ}{What two rational outputs retain}
+Let $H=E(\mathbf F_{7^{11}})$ and let $D$ be the kernel of trace. The stable projection $\rho$ fixes rational points on $D$. A pair need only satisfy $W=Z+bQ\in D$ to produce one output. Swapping coordinates covers the vertical direction.
+\subhead{Twelve maximal domains}
+Each \evidence{av/tests.stdout}{row direction} admits eleven times as many pairs as requiring both coordinates in $D$. Each loses one rational line. The same rational row extends in eleven ways on its larger domain. Two searches found all \evidence{aw/tests.stdout}{132 extensions} by length twelve.
+\[
+\begin{array}{ccccc}
+(W,Q)&\longrightarrow&(W,W+11Q)&\longrightarrow&(X,X+T)\\
+&&&&\\[-8pt]
+(W,Q)&\longrightarrow&(W,W+(\pi-1)Q)&\longrightarrow&(X,X+2T)
+\end{array}
+\]
+Here $X=\rho W$ and $T=\operatorname{Tr}Q$. Both pairs retain the maximal quotient of exponent eleven. Neither recovers the lost rational line.
+\subhead{Which changes of basis are allowed?}
+The lower construction has \evidence{ay/tests.stdout}{degree eleven}. Its rational kernel already forces that lower bound. Replacing the second output by six times the sum gives the upper output. If this final change is forbidden, a determinant $a+b\pi$ must satisfy $a+23b\equiv11k\bmod121$ for the target $(X,X+kT)$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Difference multiplier $k$ up to sign & 1 & 2 & 3 & 4 & 5\\
+\evidence{az/tests.stdout}{Minimum degree} & 121 & 11 & 77 & 44 & 55\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Measured work on the same outputs}
+For eleven accepted pairs per direction the integer map used 31,607--34,885 extension-field multiplications. The Frobenius map including normalization used 31,545--34,823. \evidence{ax/tests.stdout}{Sharing the projection} and adding trace used 19,496--22,774. It won in all twelve directions. Rejected costs agreed. These are checked affine operations on the stated panel.
+\finishreport
+\end{document}

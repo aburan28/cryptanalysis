@@ -1,0 +1,199 @@
+schema: crypto.experiment/v1
+id: EXP-PTCW-001
+version: 1
+title: Streaming 2-core col_G-pivot stopping and sparse Wiedemann on medium-scale Pure-IC and prime-field E(F_p)
+status: draft
+owner: antigravity-wave57c
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - index-calculus
+  - two-core-percolation
+  - sparse-wiedemann
+  - colg-pivot
+  - lean4
+links:
+  protocol: research/prime_field_twocore_colg_wiedemann_20261225/PROTOCOL.md
+  results: research/prime_field_twocore_colg_wiedemann_20261225/REPORT.md
+question:
+  summary: >-
+    Resolve LEAD-ICE-two-core-colg-pivot-extraction by measuring streaming 2-core
+    leaf-peeling plus sparse Wiedemann col_G-pivot stopping against rank == |B| + 1
+    full saturation on medium-scale Pure-IC streams (|B| in [256..16384]), live
+    prime-field E(F_p) Pure-IC (14..22b) vs matched Pollard rho, matched F_p*
+    multiplicative IC positive control (24..34b), and zero-dep Lean 4 formalization [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On paired medium-scale relation streams (|B| in {256..16384}, m in {2,3},
+        8 replicates/cell), does streaming 2-core + sparse Wiedemann col_G-pivot
+        stopping achieve Theta(ln |B|) relation savings and substantial LA savings
+        over rank == |B| + 1 full saturation with 100% verified kernel/dlog recovery [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On live scalar-blind prime-field E(F_p) Pure-IC (18 prime-order curves,
+        14..22b, 72 targets, m in {2,3}), does 2-core col_G-pivot reduce relation
+        collection while preserving a >= 0.50 scaling exponent behind matched Pollard rho [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On live F_p* multiplicative smooth-base IC (12 safe primes, 24..34b, 36 targets),
+        does the identical 2-core + sparse Wiedemann solver verify 100% of solves,
+        reduce relations vs full saturation, and achieve sub-rho scaling (< 0.50) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can exact col_G-pivot extraction, 2-core leaf-peeling equivalence, full-saturation
+        coverage necessity, Wiedemann soundness, and prime-field exponent conservation
+        be proved in zero-dep Lean 4 v4.34.1 with >= 55 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        R_2core / |B| falls in [0.45, 0.75] for m=2 and [0.85, 1.05] for m=3 across
+        |B| in [256..16384], while R_full / |B| tracks (1/m)*(ln |B| + gamma) [pcc:unverified].
+      confidence: 0.96
+    - id: P2
+      about: [Q1]
+      text: >-
+        R_full / R_2core grows monotonically with ln |B|, reaching >= 5.0x (m=2)
+        and >= 3.0x (m=3) at |B|=16384, with pruned |V_2core|/|B| < 0.25 (m=2)
+        and < 0.85 (m=3) and 224/224 verified Wiedemann solves [pcc:unverified].
+      confidence: 0.95
+    - id: P3
+      about: [Q2]
+      text: >-
+        On 18 prime-order E(F_p) curves (14..22b, 360/360 verified [k_rec]G == Q),
+        2-core cuts relations >= 1.5x while total-op OLS slope stays >= 0.55 vs
+        matched Pollard rho slope in [0.45, 0.55] [pcc:unverified].
+      confidence: 0.96
+    - id: P4
+      about: [Q3]
+      text: >-
+        On 12 safe primes F_p* (24..34b, 108/108 verified g^k == h mod p), 2-core
+        cuts relations >= 2.0x and achieves sub-rho OLS slope < 0.45 [pcc:unverified].
+      confidence: 0.96
+    - id: P5
+      about: [Q4]
+      text: >-
+        Zero-dep Lean 4 v4.34.1 formalization builds in < 15 s with >= 55 proved
+        theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-twocore-colg-wiedemann-20261225
+paths:
+  root: research/prime_field_twocore_colg_wiedemann_20261225
+  out: research/prime_field_twocore_colg_wiedemann_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_twocore_colg_wiedemann_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_twocore_colg_wiedemann_20261225/lean
+    timeout_s: 120
+  - id: run-suite
+    title: Run Panels 1-3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_twocore_colg_wiedemann_20261225/native/target/release/prime_twocore_colg_wiedemann
+      - --seeds
+      - research/prime_field_twocore_colg_wiedemann_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-twocore-colg-wiedemann/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-twocore-colg-wiedemann/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 224 Panel 1 solves verify A*v==0 and -v[col_Q]/v[col_G]==k (mod n),
+        R_full/R_2core grows as Theta(ln |B|) to >= 5.0x (m=2) and >= 3.0x (m=3)
+        at |B|=16384, and 2-core reduces Wiedemann MatVecs and F_n ops [pcc:unverified].
+      verdict: >-
+        Positive algorithmic engineering result: streaming 2-core col_G-pivot +
+        sparse Wiedemann eliminates the Theta(ln |B|) coupon-collector tax on both
+        relation collection and linear algebra [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        All 360 Panel 2 E(F_p) solves verify [k_rec]G == Q, 2-core reduces relations
+        >= 1.5x on identical streams, and total-op OLS slope stays >= 0.55 vs matched
+        Pollard rho slope in [0.45, 0.55] [pcc:unverified].
+      verdict: >-
+        Negative breakthrough result: 2-core col_G-pivot provides a genuine constant/log
+        speedup over full-saturation Pure-IC but does not alter the prime-field E(F_p)
+        decomposition-oracle exponent (>= 0.50, behind Pollard rho) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        All 108 Panel 3 F_p* solves verify g^k == h (mod p), 2-core cuts relations
+        >= 2.0x, and OLS slope is < 0.45 (sub-rho) [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: the identical 2-core + Wiedemann solver composes
+        cleanly with a sub-rho smoothness oracle on F_p* [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 55 theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal equivalence and exponent-conservation theorems certified in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Panel 1 kernel or discrete-log check fails.
+    - Any Panel 2 [k_rec]G == Q verification fails.
+    - Any Panel 3 g^k == h (mod p) verification fails.
+    - SEEDS.json is modified after Commit 1.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_twocore_colg_wiedemann_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_twocore_colg_wiedemann_20261225/REPORT.md
+    - research/prime_field_twocore_colg_wiedemann_20261225/REPORT.svg
+    - research/prime_field_twocore_colg_wiedemann_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-twocore-colg-wiedemann
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

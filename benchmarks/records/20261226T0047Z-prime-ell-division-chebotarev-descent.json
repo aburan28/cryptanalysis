@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-ell-division-chebotarev-descent-20261225",
+  "closed_utc": "2026-12-26T00:49:50+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_ell_division_chebotarev_descent_20261225/native/target/release/prime_ell_div_chebotarev",
+        "--seeds",
+        "research/prime_field_ell_division_chebotarev_descent_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-ell-division-chebotarev-descent/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T00:47:16+00:00",
+      "wall_s": 3.49
+    }
+  ],
+  "commit": "88904fde7b218915273c52aa4074ecf78a8e1e01",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T00:47:16+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-ell-division-chebotarev-descent"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0047Z-prime-ell-division-chebotarev-descent",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1440,
+      "name": "p1a_kummer_accuracy",
+      "note": "Control 1A Kummer ell-descent precision, recall, and full k mod ell recovery (1440/1440 across 24 curves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 1280,
+      "name": "p1b_blind_inv_accuracy",
+      "note": "Control 1B N-blind [1/ell]Q recovery via linear gcd(X^p-X, F_ell) (1280/1280 across 32 prime curves)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 8192,
+      "name": "p2a_gl2_ddf_rigidity",
+      "note": "Panel 2A exact GL_2(F_ell) DDF splitting invariance (8192/8192, 0 variance, 0.000000 bits MI)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16384,
+      "name": "p2b_max_abs_pooled_z",
+      "note": "Panel 2B max |pooled Stouffer Z| across 36 residual factor-invariant tests vs 200-perm null (16384/16384 Stickelberger)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.8857
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 512,
+      "name": "p3a_ell2_ops30_slowdown",
+      "note": "Panel 3A blind [1/2]Q ops30 slowdown vs affine EC add (241.5x fmul; up to 2097.1x ops30 at ell=7)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 26.5008
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3c_div_walk_over_rho_ops30",
+      "note": "Panel 3C ell_div_walk_rho / pollard_rho_w16 mean ops30 across 64 verified solves (7.01x fmul)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.7089
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3c_pullback_m2_over_rho_ops30",
+      "note": "Panel 3C ell_pullback_m2 / pollard_rho_w16 mean ops30 across 64 verified solves (89.56x fmul)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 18.3187
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 3.49
+    }
+  ],
+  "problem": "ecdlp:prime-ell-division-chebotarev-descent",
+  "raw": [
+    {
+      "bytes": 14045,
+      "path": "benchmarks/20261225-prime-ell-division-chebotarev-descent/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/86/862f45049d85c982af5a4755a04b824e87b9243170d937fc971c6ed93a8080ce",
+      "sha256": "862f45049d85c982af5a4755a04b824e87b9243170d937fc971c6ed93a8080ce",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_ell_division_chebotarev_descent_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_ell_division_chebotarev_descent_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-ell-division-chebotarev-descent",
+  "status": "measured",
+  "summary": "Wave 59C explicit ell-division polynomial F_ell(X; x(Q)) & Chebotarev rigidity: P1A 1440/1440 Kummer ell-descent & full k mod ell recovery (24 curves); P1B 1280/1280 N-blind [1/ell]Q recovery (32 prime curves); P2A 8192/8192 exact unsign-quotiented GL_2(F_ell) DDF splitting invariance (0 var, 0.000000b MI); P2B 16384/16384 Stickelberger & max|Z|=1.886 < 2.0; P3 26.5x..2097.1x blind-div ops30 overhead, median ord_N=0.5000(N-1), 64/64 verified cold solves where W=16 Pollard rho beats div_walk (1.71x ops30, 7.01x fmul) and pullback_m2 (18.32x ops30, 89.56x fmul) on 16/16 curve means; P4 89 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

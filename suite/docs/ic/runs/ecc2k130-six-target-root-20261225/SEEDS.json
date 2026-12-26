@@ -1,0 +1,17 @@
+{
+  "schema": "ecc2k130.six_target_root_seed_manifest/v1",
+  "study_id": "ecc2k130/six-target-root/v1",
+  "master_seed_hex": "656363326b3133302f7369782d7461726765742d726f6f742f7631",
+  "master_seed_width_bits": 216,
+  "master_seed_encoding": "UTF-8 bytes of study_id",
+  "target_streams": [
+    {"target_id":"blind-0","tag":"ecc2k130/six-target-root/v1/0","replicate_id":0},
+    {"target_id":"blind-1","tag":"ecc2k130/six-target-root/v1/1","replicate_id":1}
+  ],
+  "derivation": "SHA-256 of UTF-8 tag + '/' + ASCII decimal counter from zero; low 131 digest bits as little-endian x; first rational canonical lift with nonzero [4] projection",
+  "target_generator": "Rust sha2 0.10 SHA-256 deterministic counter scan; no PRNG",
+  "constructed_control": "Ascending five-bit normal-window scan; no PRNG",
+  "solver_randomness": "None requested; deterministic default branching and no phase scrambling",
+  "attempts_per_branch": 1,
+  "retries": 0
+}

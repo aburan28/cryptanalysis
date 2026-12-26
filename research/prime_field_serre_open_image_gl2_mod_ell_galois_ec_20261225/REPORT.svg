@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="780" viewBox="0 0 1140 780">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.2px; font-weight: 700; }
+  .subtitle { font-size: 9.0px; fill: #475569; }
+  .ptitle { font-size: 11.1px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .refline { stroke: #94a3b8; stroke-width: 1.0; stroke-dasharray: 5,3; }
+  .tick { font-size: 9.0px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 700; fill: #334155; }
+  .note { font-size: 8.9px; fill: #1e293b; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1140" height="780" fill="#f8fafc"/>
+<text x="22" y="27" class="title">Wave 103B: Serre Open-Image GL_2(F_ell) Frobenius Classes, Schoof-CRT &amp; E[N] Eigenspace Wall</text>
+<text x="22" y="44" class="subtitle">EXP-PGAL-001 | P1: Schoof-CRT 24/24 &amp; Borel PH 800/800 | P2: k=2 G1/G2 1600/1600 &amp; Tate 16/16 | P3A: 0/196 Borel &amp; 0/28 Fp G2 | P3B: AUC=0.5005 (0/28) | P4: 112/112 rho | 267 Lean 4 thms [pcc:unverified]</text>
+<rect x="20" y="58" width="540" height="338" class="card"/>
+<rect x="580" y="58" width="540" height="338" class="card"/>
+<rect x="20" y="416" width="540" height="344" class="card"/>
+<rect x="580" y="416" width="540" height="344" class="card"/>
+<text x="34" y="80" class="ptitle">A. Scaling Separation: Borel PH vs Cold W=16 Rho vs E[N] G_2 Bit-Width Floor</text>
+<line x1="76" y1="328.7" x2="538" y2="328.7" class="grid"/>
+<text x="69" y="331.7" text-anchor="end" class="tick">6</text>
+<line x1="76" y1="288.7" x2="538" y2="288.7" class="grid"/>
+<text x="69" y="291.7" text-anchor="end" class="tick">9</text>
+<line x1="76" y1="248.7" x2="538" y2="248.7" class="grid"/>
+<text x="69" y="251.7" text-anchor="end" class="tick">12</text>
+<line x1="76" y1="208.7" x2="538" y2="208.7" class="grid"/>
+<text x="69" y="211.7" text-anchor="end" class="tick">15</text>
+<line x1="76" y1="168.7" x2="538" y2="168.7" class="grid"/>
+<text x="69" y="171.7" text-anchor="end" class="tick">18</text>
+<line x1="76" y1="128.7" x2="538" y2="128.7" class="grid"/>
+<text x="69" y="131.7" text-anchor="end" class="tick">21</text>
+<line x1="97.0" y1="102" x2="97.0" y2="342" class="grid"/>
+<text x="97.0" y="356" text-anchor="middle" class="tick">12</text>
+<line x1="181.0" y1="102" x2="181.0" y2="342" class="grid"/>
+<text x="181.0" y="356" text-anchor="middle" class="tick">14</text>
+<line x1="265.0" y1="102" x2="265.0" y2="342" class="grid"/>
+<text x="265.0" y="356" text-anchor="middle" class="tick">16</text>
+<line x1="349.0" y1="102" x2="349.0" y2="342" class="grid"/>
+<text x="349.0" y="356" text-anchor="middle" class="tick">18</text>
+<line x1="433.0" y1="102" x2="433.0" y2="342" class="grid"/>
+<text x="433.0" y="356" text-anchor="middle" class="tick">20</text>
+<line x1="517.0" y1="102" x2="517.0" y2="342" class="grid"/>
+<text x="517.0" y="356" text-anchor="middle" class="tick">22</text>
+<line x1="76" y1="102" x2="76" y2="342" class="axis"/>
+<line x1="76" y1="342" x2="538" y2="342" class="axis"/>
+<text x="307.0" y="374" text-anchor="middle" class="lbl">log2(Group Order N)</text>
+<text x="36" y="222.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 222.0)">log2(Ops / G_2 Field Bits)</text>
+<line x1="97.0" y1="323.3" x2="357.4" y2="282.0" class="refline"/>
+<polygon points="80.5,203.2 77.3,209.7 83.7,209.7" fill="#dc2626"/>
+<polygon points="83.4,202.2 80.2,208.7 86.6,208.7" fill="#dc2626"/>
+<polygon points="61.2,210.2 58.0,216.7 64.4,216.7" fill="#dc2626"/>
+<polygon points="82.1,202.7 78.9,209.2 85.3,209.2" fill="#dc2626"/>
+<polygon points="131.5,185.1 128.3,191.6 134.7,191.6" fill="#dc2626"/>
+<polygon points="135.2,228.2 132.0,234.7 138.4,234.7" fill="#dc2626"/>
+<polygon points="105.8,221.0 102.6,227.5 109.0,227.5" fill="#dc2626"/>
+<polygon points="100.7,222.7 97.5,229.2 103.9,229.2" fill="#dc2626"/>
+<polygon points="141.2,249.5 138.0,256.0 144.4,256.0" fill="#dc2626"/>
+<polygon points="164.3,186.9 161.1,193.4 167.5,193.4" fill="#dc2626"/>
+<polygon points="157.3,189.4 154.1,195.9 160.5,195.9" fill="#dc2626"/>
+<polygon points="178.8,248.5 175.6,255.0 182.0,255.0" fill="#dc2626"/>
+<polygon points="211.9,183.6 208.7,190.1 215.1,190.1" fill="#dc2626"/>
+<polygon points="193.4,184.5 190.2,191.0 196.6,191.0" fill="#dc2626"/>
+<polygon points="196.1,193.4 192.9,199.9 199.3,199.9" fill="#dc2626"/>
+<polygon points="186.5,179.1 183.3,185.6 189.7,185.6" fill="#dc2626"/>
+<polygon points="240.6,199.1 237.4,205.6 243.8,205.6" fill="#dc2626"/>
+<polygon points="225.1,189.8 221.9,196.3 228.3,196.3" fill="#dc2626"/>
+<polygon points="257.0,175.7 253.8,182.2 260.2,182.2" fill="#dc2626"/>
+<polygon points="255.7,155.0 252.5,161.5 258.9,161.5" fill="#dc2626"/>
+<polygon points="272.6,182.0 269.4,188.5 275.8,188.5" fill="#dc2626"/>
+<polygon points="282.7,145.7 279.5,152.2 285.9,152.2" fill="#dc2626"/>
+<polygon points="290.7,150.7 287.5,157.2 293.9,157.2" fill="#dc2626"/>
+<polygon points="295.0,165.6 291.8,172.1 298.2,172.1" fill="#dc2626"/>
+<polygon points="308.4,123.5 305.2,130.0 311.6,130.0" fill="#dc2626"/>
+<polygon points="330.7,115.9 327.5,122.4 333.9,122.4" fill="#dc2626"/>
+<polygon points="329.7,129.5 326.5,136.0 332.9,136.0" fill="#dc2626"/>
+<polygon points="308.8,123.4 305.6,129.9 312.0,129.9" fill="#dc2626"/>
+<circle cx="80.5" cy="322.8" r="3.2" fill="#2563eb"/>
+<circle cx="83.4" cy="324.4" r="3.2" fill="#2563eb"/>
+<circle cx="61.2" cy="326.9" r="3.2" fill="#2563eb"/>
+<circle cx="82.1" cy="330.5" r="3.2" fill="#2563eb"/>
+<circle cx="131.5" cy="307.5" r="3.2" fill="#2563eb"/>
+<circle cx="135.2" cy="312.4" r="3.2" fill="#2563eb"/>
+<circle cx="105.8" cy="335.4" r="3.2" fill="#2563eb"/>
+<circle cx="100.7" cy="318.2" r="3.2" fill="#2563eb"/>
+<circle cx="141.2" cy="307.9" r="3.2" fill="#2563eb"/>
+<circle cx="164.3" cy="300.8" r="3.2" fill="#2563eb"/>
+<circle cx="157.3" cy="312.5" r="3.2" fill="#2563eb"/>
+<circle cx="178.8" cy="308.8" r="3.2" fill="#2563eb"/>
+<circle cx="211.9" cy="292.1" r="3.2" fill="#2563eb"/>
+<circle cx="193.4" cy="309.6" r="3.2" fill="#2563eb"/>
+<circle cx="196.1" cy="290.2" r="3.2" fill="#2563eb"/>
+<circle cx="186.5" cy="295.3" r="3.2" fill="#2563eb"/>
+<circle cx="240.6" cy="287.9" r="3.2" fill="#2563eb"/>
+<circle cx="225.1" cy="303.3" r="3.2" fill="#2563eb"/>
+<circle cx="257.0" cy="287.5" r="3.2" fill="#2563eb"/>
+<circle cx="255.7" cy="294.5" r="3.2" fill="#2563eb"/>
+<circle cx="272.6" cy="294.8" r="3.2" fill="#2563eb"/>
+<circle cx="282.7" cy="287.7" r="3.2" fill="#2563eb"/>
+<circle cx="290.7" cy="286.3" r="3.2" fill="#2563eb"/>
+<circle cx="295.0" cy="296.2" r="3.2" fill="#2563eb"/>
+<circle cx="308.4" cy="288.6" r="3.2" fill="#2563eb"/>
+<circle cx="330.7" cy="280.5" r="3.2" fill="#2563eb"/>
+<circle cx="329.7" cy="293.5" r="3.2" fill="#2563eb"/>
+<circle cx="308.8" cy="282.2" r="3.2" fill="#2563eb"/>
+<rect x="173.0" y="303.3" width="5.6" height="5.6" fill="#059669"/>
+<rect x="147.7" y="303.6" width="5.6" height="5.6" fill="#059669"/>
+<rect x="181.4" y="299.0" width="5.6" height="5.6" fill="#059669"/>
+<rect x="199.5" y="307.6" width="5.6" height="5.6" fill="#059669"/>
+<rect x="240.9" y="295.1" width="5.6" height="5.6" fill="#059669"/>
+<rect x="243.4" y="297.5" width="5.6" height="5.6" fill="#059669"/>
+<rect x="290.4" y="293.8" width="5.6" height="5.6" fill="#059669"/>
+<rect x="273.5" y="298.4" width="5.6" height="5.6" fill="#059669"/>
+<rect x="314.2" y="297.0" width="5.6" height="5.6" fill="#059669"/>
+<rect x="317.2" y="298.3" width="5.6" height="5.6" fill="#059669"/>
+<rect x="384.3" y="294.3" width="5.6" height="5.6" fill="#059669"/>
+<rect x="385.8" y="294.9" width="5.6" height="5.6" fill="#059669"/>
+<rect x="389.4" y="298.0" width="5.6" height="5.6" fill="#059669"/>
+<rect x="401.5" y="302.8" width="5.6" height="5.6" fill="#059669"/>
+<rect x="482.7" y="286.2" width="5.6" height="5.6" fill="#059669"/>
+<rect x="507.6" y="290.1" width="5.6" height="5.6" fill="#059669"/>
+<rect x="248" y="220" width="268" height="62" fill="#f8fafc" stroke="#e2e8f0" rx="4"/>
+<polygon points="258,229 255,235 261,235" fill="#dc2626"/>
+<text x="268" y="234" class="note">Cold G_2 bits ord_N(p)*log2(p) (OLS=1.06)</text>
+<circle cx="258" cy="249" r="3.2" fill="#2563eb"/>
+<text x="268" y="252" class="note">Cold W=16 Negation Rho (112/112, OLS=0.52)</text>
+<rect x="255" y="264" width="6" height="6" fill="#059669"/>
+<text x="268" y="270" class="note">Smooth Borel PH (800/800, OLS=0.11, 0/28 cold)</text>
+<text x="594" y="80" class="ptitle">B. Cold E(F_p) GL_2(F_ell) Conjugacy Classes (196 Pairs, 0/196 Borel 1-Eigs)</text>
+<line x1="632" y1="338.0" x2="1098" y2="338.0" class="grid"/>
+<text x="625" y="341.0" text-anchor="end" class="tick">0</text>
+<line x1="632" y1="280.0" x2="1098" y2="280.0" class="grid"/>
+<text x="625" y="283.0" text-anchor="end" class="tick">7</text>
+<line x1="632" y1="222.0" x2="1098" y2="222.0" class="grid"/>
+<text x="625" y="225.0" text-anchor="end" class="tick">14</text>
+<line x1="632" y1="164.0" x2="1098" y2="164.0" class="grid"/>
+<text x="625" y="167.0" text-anchor="end" class="tick">21</text>
+<line x1="632" y1="106.0" x2="1098" y2="106.0" class="grid"/>
+<text x="625" y="109.0" text-anchor="end" class="tick">28</text>
+<line x1="632" y1="106" x2="632" y2="338" class="axis"/>
+<line x1="632" y1="338" x2="1098" y2="338" class="axis"/>
+<text x="865.0" y="370" text-anchor="middle" class="lbl">Prime Modulus ell</text>
+<text x="596" y="222.0" text-anchor="middle" class="lbl" transform="rotate(-90 596 222.0)">Curves (out of 28)</text>
+<rect x="646.3" y="106.0" width="38.0" height="232.0" fill="#2563eb"/>
+<text x="665.3" y="225.0" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">28</text>
+<text x="665.3" y="352" text-anchor="middle" class="tick">ell=2</text>
+<rect x="712.9" y="205.4" width="38.0" height="132.6" fill="#2563eb"/>
+<text x="731.9" y="274.7" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">16</text>
+<rect x="712.9" y="106.0" width="38.0" height="99.4" fill="#d97706"/>
+<text x="731.9" y="158.7" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">12</text>
+<text x="731.9" y="352" text-anchor="middle" class="tick">ell=3</text>
+<rect x="779.4" y="205.4" width="38.0" height="132.6" fill="#2563eb"/>
+<text x="798.4" y="274.7" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">16</text>
+<rect x="779.4" y="130.9" width="38.0" height="74.6" fill="#0d9488"/>
+<text x="798.4" y="171.1" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">9</text>
+<rect x="779.4" y="106.0" width="38.0" height="24.9" fill="#d97706"/>
+<text x="798.4" y="352" text-anchor="middle" class="tick">ell=5</text>
+<rect x="846.0" y="230.3" width="38.0" height="107.7" fill="#2563eb"/>
+<text x="865.0" y="287.1" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">13</text>
+<rect x="846.0" y="139.1" width="38.0" height="91.1" fill="#0d9488"/>
+<text x="865.0" y="187.7" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">11</text>
+<rect x="846.0" y="106.0" width="38.0" height="33.1" fill="#d97706"/>
+<text x="865.0" y="125.6" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">4</text>
+<text x="865.0" y="352" text-anchor="middle" class="tick">ell=7</text>
+<rect x="912.6" y="222.0" width="38.0" height="116.0" fill="#2563eb"/>
+<text x="931.6" y="283.0" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">14</text>
+<rect x="912.6" y="122.6" width="38.0" height="99.4" fill="#0d9488"/>
+<text x="931.6" y="175.3" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">12</text>
+<rect x="912.6" y="106.0" width="38.0" height="16.6" fill="#d97706"/>
+<text x="931.6" y="352" text-anchor="middle" class="tick">ell=11</text>
+<rect x="979.1" y="213.7" width="38.0" height="124.3" fill="#2563eb"/>
+<text x="998.1" y="278.9" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">15</text>
+<rect x="979.1" y="114.3" width="38.0" height="99.4" fill="#0d9488"/>
+<text x="998.1" y="167.0" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">12</text>
+<rect x="979.1" y="106.0" width="38.0" height="8.3" fill="#d97706"/>
+<text x="998.1" y="352" text-anchor="middle" class="tick">ell=13</text>
+<rect x="1045.7" y="188.9" width="38.0" height="149.1" fill="#2563eb"/>
+<text x="1064.7" y="266.4" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">18</text>
+<rect x="1045.7" y="114.3" width="38.0" height="74.6" fill="#0d9488"/>
+<text x="1064.7" y="154.6" text-anchor="middle" style="font-size:8.5px;fill:#ffffff;font-weight:700;">9</text>
+<rect x="1045.7" y="106.0" width="38.0" height="8.3" fill="#d97706"/>
+<text x="1064.7" y="352" text-anchor="middle" class="tick">ell=17</text>
+<rect x="636" y="87" width="10" height="8" fill="#2563eb"/>
+<text x="650" y="95" class="note">Non-Split Cartan</text>
+<rect x="744" y="87" width="10" height="8" fill="#0d9488"/>
+<text x="758" y="95" class="note">Split Cartan (0 at ell=2,3)</text>
+<rect x="890" y="87" width="10" height="8" fill="#d97706"/>
+<text x="904" y="95" class="note">Unipotent</text>
+<rect x="967" y="87" width="10" height="8" fill="#dc2626"/>
+<text x="981" y="95" class="note">Borel 1-Eig: 0/196</text>
+<text x="34" y="438" class="ptitle">C. Cold E(F_p) Division-Polynomial Residues psi_ell(x(Q)): Max |Z| Across 28 Curves</text>
+<line x1="74" y1="704.0" x2="536" y2="704.0" class="grid"/>
+<text x="67" y="707.0" text-anchor="end" class="tick">0.0</text>
+<line x1="74" y1="643.0" x2="536" y2="643.0" class="grid"/>
+<text x="67" y="646.0" text-anchor="end" class="tick">1.0</text>
+<line x1="74" y1="582.0" x2="536" y2="582.0" class="grid"/>
+<text x="67" y="585.0" text-anchor="end" class="tick">2.0</text>
+<line x1="74" y1="521.0" x2="536" y2="521.0" class="grid"/>
+<text x="67" y="524.0" text-anchor="end" class="tick">3.0</text>
+<line x1="74" y1="490.5" x2="536" y2="490.5" class="refline" style="stroke:#dc2626;stroke-width:1.2;"/>
+<text x="67" y="493.5" text-anchor="end" class="tick">3.5</text>
+<line x1="74" y1="460.0" x2="536" y2="460.0" class="grid"/>
+<text x="67" y="463.0" text-anchor="end" class="tick">4.0</text>
+<line x1="74" y1="460" x2="74" y2="704" class="axis"/>
+<line x1="74" y1="704" x2="536" y2="704" class="axis"/>
+<text x="305.0" y="736" text-anchor="middle" class="lbl">Cold Prime-Order Curve Index (0..27 across 12..18b; 1,000 targets/curve)</text>
+<text x="36" y="582.0" text-anchor="middle" class="lbl" transform="rotate(-90 36 582.0)">Max |Z| over ell in {3,5,7}</text>
+<rect x="77.0" y="657.6" width="10.4" height="46.4" fill="#4f46e5"/>
+<text x="82.2" y="718" text-anchor="middle" class="tick">12b</text>
+<rect x="93.5" y="644.9" width="10.4" height="59.1" fill="#4f46e5"/>
+<rect x="110.0" y="605.2" width="10.4" height="98.8" fill="#4f46e5"/>
+<rect x="126.5" y="623.1" width="10.4" height="80.9" fill="#4f46e5"/>
+<rect x="143.1" y="552.6" width="10.4" height="151.4" fill="#4f46e5"/>
+<text x="148.2" y="718" text-anchor="middle" class="tick">13b</text>
+<rect x="159.6" y="658.6" width="10.4" height="45.4" fill="#4f46e5"/>
+<rect x="176.1" y="634.5" width="10.4" height="69.5" fill="#4f46e5"/>
+<rect x="192.6" y="547.1" width="10.4" height="156.9" fill="#4f46e5"/>
+<rect x="209.1" y="641.4" width="10.4" height="62.6" fill="#4f46e5"/>
+<text x="214.2" y="718" text-anchor="middle" class="tick">14b</text>
+<rect x="225.6" y="606.7" width="10.4" height="97.3" fill="#4f46e5"/>
+<rect x="242.1" y="611.5" width="10.4" height="92.5" fill="#4f46e5"/>
+<rect x="258.6" y="597.4" width="10.4" height="106.6" fill="#4f46e5"/>
+<rect x="275.1" y="608.2" width="10.4" height="95.8" fill="#4f46e5"/>
+<text x="280.2" y="718" text-anchor="middle" class="tick">15b</text>
+<rect x="291.6" y="560.8" width="10.4" height="143.2" fill="#4f46e5"/>
+<rect x="308.1" y="636.0" width="10.4" height="68.0" fill="#4f46e5"/>
+<rect x="324.6" y="626.8" width="10.4" height="77.2" fill="#4f46e5"/>
+<rect x="341.1" y="650.4" width="10.4" height="53.6" fill="#4f46e5"/>
+<text x="346.2" y="718" text-anchor="middle" class="tick">16b</text>
+<rect x="357.6" y="627.0" width="10.4" height="77.0" fill="#4f46e5"/>
+<rect x="374.1" y="636.5" width="10.4" height="67.5" fill="#4f46e5"/>
+<rect x="390.6" y="650.3" width="10.4" height="53.7" fill="#4f46e5"/>
+<rect x="407.1" y="595.6" width="10.4" height="108.4" fill="#4f46e5"/>
+<text x="412.2" y="718" text-anchor="middle" class="tick">17b</text>
+<rect x="423.6" y="613.5" width="10.4" height="90.5" fill="#4f46e5"/>
+<rect x="440.1" y="576.7" width="10.4" height="127.3" fill="#4f46e5"/>
+<rect x="456.6" y="584.0" width="10.4" height="120.0" fill="#4f46e5"/>
+<rect x="473.1" y="634.3" width="10.4" height="69.7" fill="#4f46e5"/>
+<text x="478.2" y="718" text-anchor="middle" class="tick">18b</text>
+<rect x="489.6" y="548.6" width="10.4" height="155.4" fill="#4f46e5"/>
+<rect x="506.1" y="647.6" width="10.4" height="56.4" fill="#4f46e5"/>
+<rect x="522.5" y="580.5" width="10.4" height="123.5" fill="#4f46e5"/>
+<text x="532" y="485.5" text-anchor="end" style="font-size:8.8px;fill:#dc2626;font-weight:700;">Leakage Gate |Z| = 3.5 (0/28 exceeded, max = 2.573)</text>
+<text x="82" y="476" class="note">28,000 cold targets | 0/84,000 psi_ell zeros | mean AUC = 0.5005 | mean MI_bc = 0.00045 b</text>
+<text x="594" y="438" class="ptitle">D. End-to-End Separation Scorecard: Positive Controls vs Cold E(F_p) Wall</text>
+<line x1="594" y1="458" x2="1106" y2="458" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="594" y="460" width="512" height="32" fill="#f8fafc" rx="3"/>
+<text x="600" y="479" style="font-size:9.6px;font-weight:700;fill:#0f172a;">P1A Schoof-CRT Order</text>
+<text x="740" y="479" class="note">24/24 (168/168 tr)</text>
+<text x="890" y="479" class="note">OLS=0.0949 &lt;&lt; 0.50</text>
+<rect x="1024" y="466" width="78" height="19" fill="#f1f5f9" stroke="#059669" stroke-width="0.8" rx="3"/>
+<text x="1063" y="479" text-anchor="middle" style="font-size:8.2px;font-weight:700;fill:#059669;">CONTROL PASS</text>
+<rect x="594" y="498" width="512" height="32" fill="#ffffff" rx="3"/>
+<text x="600" y="517" style="font-size:9.6px;font-weight:700;fill:#0f172a;">P1B Borel Smooth PH</text>
+<text x="740" y="517" class="note">800/800 (128/128 par)</text>
+<text x="890" y="517" class="note">OLS=0.1089 &lt; 0.15</text>
+<rect x="1024" y="504" width="78" height="19" fill="#f1f5f9" stroke="#059669" stroke-width="0.8" rx="3"/>
+<text x="1063" y="517" text-anchor="middle" style="font-size:8.2px;font-weight:700;fill:#059669;">CONTROL PASS</text>
+<rect x="594" y="536" width="512" height="32" fill="#f8fafc" rx="3"/>
+<text x="600" y="555" style="font-size:9.6px;font-weight:700;fill:#0f172a;">P2 k=2 G1/G2 &amp; Tate</text>
+<text x="740" y="555" class="note">G1/G2 1600/1600, Tate 16/16</text>
+<text x="890" y="555" class="note">diag(1,-1), G1 cap G2={O}</text>
+<rect x="1024" y="542" width="78" height="19" fill="#f1f5f9" stroke="#059669" stroke-width="0.8" rx="3"/>
+<text x="1063" y="555" text-anchor="middle" style="font-size:8.2px;font-weight:700;fill:#059669;">CONTROL PASS</text>
+<rect x="594" y="574" width="512" height="32" fill="#ffffff" rx="3"/>
+<text x="600" y="593" style="font-size:9.6px;font-weight:700;fill:#0f172a;">P3A Cold Zero-Borel</text>
+<text x="740" y="593" class="note">196/196 det!=0 (0 Borel)</text>
+<text x="890" y="593" class="note">min k=247, med k/N=0.42</text>
+<rect x="1024" y="580" width="78" height="19" fill="#f1f5f9" stroke="#dc2626" stroke-width="0.8" rx="3"/>
+<text x="1063" y="593" text-anchor="middle" style="font-size:8.2px;font-weight:700;fill:#dc2626;">WALL LOCKED</text>
+<rect x="594" y="612" width="512" height="32" fill="#f8fafc" rx="3"/>
+<text x="600" y="631" style="font-size:9.6px;font-weight:700;fill:#0f172a;">P3B Cold Div-Orbit</text>
+<text x="740" y="631" class="note">0/28 leaked (28k tgts)</text>
+<text x="890" y="631" class="note">AUC=0.5005, MI=0.00045b</text>
+<rect x="1024" y="618" width="78" height="19" fill="#f1f5f9" stroke="#dc2626" stroke-width="0.8" rx="3"/>
+<text x="1063" y="631" text-anchor="middle" style="font-size:8.2px;font-weight:700;fill:#dc2626;">WALL LOCKED</text>
+<rect x="594" y="650" width="512" height="32" fill="#ffffff" rx="3"/>
+<text x="600" y="669" style="font-size:9.6px;font-weight:700;fill:#0f172a;">P4 W=16 Negation Rho</text>
+<text x="740" y="669" class="note">112/112 verified</text>
+<text x="890" y="669" class="note">OLS=0.5203, S=1.96, 720B</text>
+<rect x="1024" y="656" width="78" height="19" fill="#f1f5f9" stroke="#2563eb" stroke-width="0.8" rx="3"/>
+<text x="1063" y="669" text-anchor="middle" style="font-size:8.2px;font-weight:700;fill:#2563eb;">GENERIC FLOOR</text>
+<rect x="594" y="688" width="512" height="32" fill="#f8fafc" rx="3"/>
+<text x="600" y="707" style="font-size:9.6px;font-weight:700;fill:#0f172a;">P5 Core Lean 4 v4.34.1</text>
+<text x="740" y="707" class="note">267 theorems, 0 sorry</text>
+<text x="890" y="707" class="note">[propext, Quot.sound] only</text>
+<rect x="1024" y="694" width="78" height="19" fill="#f1f5f9" stroke="#7c3aed" stroke-width="0.8" rx="3"/>
+<text x="1063" y="707" text-anchor="middle" style="font-size:8.2px;font-weight:700;fill:#7c3aed;">CERTIFIED</text>
+<text x="596" y="748" class="subtitle">Clean-tree benchrec wall_s = 0.778 s | All empirical values [pcc:unverified] | Zero PCC-* minted</text>
+</svg>

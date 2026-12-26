@@ -1,0 +1,45 @@
+{
+  "experiment": "R=19 near-collision landscape analysis",
+  "date": "2026-12-23",
+  "pcc": "unverified",
+  "steps": 19,
+  "iv": "standard",
+  "birthday_search": {
+    "note": "Progressive birthday search at increasing truncation widths",
+    "results": [
+      {"truncation_bits": 16, "trials": 214, "time_s": 0.001, "matching_bits_of_256": 133},
+      {"truncation_bits": 24, "trials": 3501, "time_s": 0.001, "matching_bits_of_256": 132},
+      {"truncation_bits": 32, "trials": 119994, "time_s": 0.06, "matching_bits_of_256": 116},
+      {"truncation_bits": 40, "trials": 1326033, "time_s": 1.0, "matching_bits_of_256": 111},
+      {"truncation_bits": 48, "trials": 31671668, "time_s": 27.0, "matching_bits_of_256": 122}
+    ]
+  },
+  "single_word_differences": {
+    "note": "1-bit differences in individual message words, 100K messages per word per bit, best result",
+    "results": [
+      {"word": 0, "best_dist": 82},
+      {"word": 7, "best_dist": 81, "note": "MILP-identified active word"},
+      {"word": 14, "best_dist": 71},
+      {"word": 15, "best_dist": 48, "note": "Best single-word result, last head word"}
+    ]
+  },
+  "two_word_differences": {
+    "note": "1-bit differences in two message words simultaneously (W[7]+W[12] from MILP trail)",
+    "best_dist": 81,
+    "best_config": "dW7=2^7, dW12=2^20",
+    "trials_per_config": 200000
+  },
+  "message_modification_random": {
+    "note": "Random message search with W[15] 1-bit differences, 5M trials",
+    "best_dist": 48,
+    "best_config": "dW15=2^31"
+  },
+  "conclusions": [
+    "W[15] is structurally optimal for single-word differences (last head word, nearest to collision window)",
+    "W[7]+W[12] trail from MILP achieves worst near-collision (dist=81) despite being weight-optimal",
+    "Two-word cancellation does not improve over single-word (second word adds noise, doesn't cancel)",
+    "Minimum random perturbation distance is 48/256 bits — 18.75% bit error rate remains",
+    "SHA-256 diffusion prevents random convergence for R>=19",
+    "Constructive message modification with carry-chain analysis required"
+  ]
+}

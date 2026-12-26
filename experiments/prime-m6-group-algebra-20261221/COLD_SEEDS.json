@@ -1,0 +1,18 @@
+{
+  "schema": "isogeny-labs/experiment-seeds/v1",
+  "study": "prime-m6-group-algebra-cold-control-20261221",
+  "replicate": "exploratory-0",
+  "master_hex": "1daec9f852d7bdf9c84f654fa67f707f09547420de129f41119f330a81d83a1a",
+  "generator": "SHA-256 counter stream version 1; no PRNG library",
+  "encoding": "SHA-256(master bytes || 0x00 || study UTF-8 || 0x00 || curve-index decimal ASCII || 0x00 || domain UTF-8 || 0x00 || counter unsigned-64-big-endian); first eight digest bytes as unsigned big-endian integer",
+  "domains": [
+    "holdout",
+    "rho/jump/a",
+    "rho/jump/b",
+    "rho/start/u",
+    "rho/start/v"
+  ],
+  "holdout": "For each curve accept two fresh distinct high-third-x coordinate-only Q with canonical even y, excluding every base and diagnostic Q x recorded in raw.json",
+  "rho": "32 jump pairs per curve/target from independent SHA child streams; at most 8 deterministic restart indices, each capped at 40*ceil(sqrt(r)) walk steps; canonical even-y negation quotient",
+  "replay": "No target scalar generated; both candidate and rho receive only E,G,Q coordinates"
+}

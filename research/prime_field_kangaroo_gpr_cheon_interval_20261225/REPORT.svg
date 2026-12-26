@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="770" viewBox="0 0 1120 770">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.8px; font-weight: 700; }
+  .subtitle { font-size: 9.5px; fill: #475569; }
+  .ptitle { font-size: 11.8px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.0px; fill: #475569; }
+  .lbl { font-size: 9.5px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.6px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="770" fill="#f8fafc"/>
+<text x="24" y="27" class="title">Wave 64C: Prime-Field E(F_p) Bounded-Interval ECDLP — Live Cheon O(N^(1/3)) vs Kangaroo/GPR Frontier</text>
+<text x="24" y="44" class="subtitle">PRIME-KANGAROO-GPR-CHEON-INTERVAL-20261225 | P1: 84/84 Cheon vs Rho (16..28b) | P2: 768/768 Bounded-Interval Solves (W=2^12..2^24) | P3: 16,384+1,047 Short-Exp Audit | P4: 95 Lean 4 Theorems (0 sorry) [pcc:unverified]</text>
+<rect x="20" y="56" width="530" height="332" class="card"/>
+<rect x="570" y="56" width="530" height="332" class="card"/>
+<rect x="20" y="404" width="530" height="344" class="card"/>
+<rect x="570" y="404" width="530" height="344" class="card"/>
+<text x="34" y="78" class="ptitle">A. Positive Control: Live Cheon d|(N-1) vs Cold Pollard Rho (16..28b)</text>
+<line x1="76" y1="315.8" x2="528" y2="315.8" class="grid"/>
+<text x="69" y="318.8" text-anchor="end" class="tick">2^6</text>
+<line x1="76" y1="271.5" x2="528" y2="271.5" class="grid"/>
+<text x="69" y="274.5" text-anchor="end" class="tick">2^8</text>
+<line x1="76" y1="227.1" x2="528" y2="227.1" class="grid"/>
+<text x="69" y="230.1" text-anchor="end" class="tick">2^10</text>
+<line x1="76" y1="182.7" x2="528" y2="182.7" class="grid"/>
+<text x="69" y="185.7" text-anchor="end" class="tick">2^12</text>
+<line x1="76" y1="138.4" x2="528" y2="138.4" class="grid"/>
+<text x="69" y="141.4" text-anchor="end" class="tick">2^14</text>
+<line x1="76" y1="94.0" x2="528" y2="94.0" class="grid"/>
+<text x="69" y="97.0" text-anchor="end" class="tick">2^16</text>
+<line x1="98.8" y1="94" x2="98.8" y2="338" class="grid"/>
+<text x="98.8" y="352" text-anchor="middle" class="tick">16b</text>
+<line x1="163.8" y1="94" x2="163.8" y2="338" class="grid"/>
+<text x="163.8" y="352" text-anchor="middle" class="tick">18b</text>
+<line x1="228.8" y1="94" x2="228.8" y2="338" class="grid"/>
+<text x="228.8" y="352" text-anchor="middle" class="tick">20b</text>
+<line x1="293.9" y1="94" x2="293.9" y2="338" class="grid"/>
+<text x="293.9" y="352" text-anchor="middle" class="tick">22b</text>
+<line x1="358.9" y1="94" x2="358.9" y2="338" class="grid"/>
+<text x="358.9" y="352" text-anchor="middle" class="tick">24b</text>
+<line x1="423.9" y1="94" x2="423.9" y2="338" class="grid"/>
+<text x="423.9" y="352" text-anchor="middle" class="tick">26b</text>
+<line x1="489.0" y1="94" x2="489.0" y2="338" class="grid"/>
+<text x="489.0" y="352" text-anchor="middle" class="tick">28b</text>
+<line x1="76" y1="94" x2="76" y2="338" class="axis"/>
+<line x1="76" y1="338" x2="528" y2="338" class="axis"/>
+<path d="M92.3,252.0 L515.0,111.5" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+<path d="M92.3,263.6 L515.0,174.3" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>
+<path d="M92.3,324.8 L515.0,231.2" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="126.7" cy="246.9" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="126.7" cy="252.0" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="126.7" cy="314.4" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="130.8" cy="253.7" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="130.8" cy="253.6" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="130.8" cy="318.8" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="118.4" cy="246.3" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="118.4" cy="253.9" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="118.4" cy="316.2" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="179.3" cy="229.0" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="179.3" cy="244.0" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="179.3" cy="302.1" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="183.4" cy="216.4" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="183.4" cy="247.3" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="183.4" cy="308.8" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="182.7" cy="226.5" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="182.7" cy="247.5" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="182.7" cy="308.6" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="261.1" cy="200.7" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="261.1" cy="226.0" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="261.1" cy="282.3" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="241.2" cy="187.6" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="241.2" cy="237.3" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="241.2" cy="297.5" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="255.6" cy="192.8" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="255.6" cy="233.8" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="255.6" cy="293.4" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="311.5" cy="173.8" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="311.5" cy="219.8" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="311.5" cy="276.8" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="323.8" cy="169.8" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="323.8" cy="215.7" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="323.8" cy="272.1" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="326.2" cy="175.5" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="326.2" cy="212.6" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="326.2" cy="267.7" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="389.3" cy="133.5" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="389.3" cy="202.3" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="389.3" cy="260.0" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="388.6" cy="141.8" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="388.6" cy="195.5" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="388.6" cy="251.8" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="381.2" cy="161.7" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="381.2" cy="201.2" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="381.2" cy="257.9" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="440.9" cy="129.1" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="440.9" cy="190.0" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="440.9" cy="247.9" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="439.6" cy="128.3" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="439.6" cy="190.8" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="439.6" cy="248.6" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="455.6" cy="114.1" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="455.6" cy="192.7" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="455.6" cy="251.2" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="509.6" cy="125.8" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="509.6" cy="171.0" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="509.6" cy="230.2" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="514.3" cy="122.3" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="514.3" cy="168.8" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="514.3" cy="228.1" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="505.0" cy="145.5" r="3.1" fill="#dc2626" fill-opacity="0.85"/>
+<circle cx="505.0" cy="180.1" r="3.1" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="505.0" cy="239.5" r="3.1" fill="#059669" fill-opacity="0.85"/>
+<circle cx="86" cy="103" r="3.2" fill="#dc2626"/>
+<text x="94" y="106" class="note">Cold W=16 Pollard Rho EC ops (alpha=0.4871)</text>
+<circle cx="86" cy="117" r="3.2" fill="#2563eb"/>
+<text x="94" y="120" class="note">Cheon d|(N-1) Raw EC ops (alpha=0.3097, 3.87x at 28b)</text>
+<circle cx="86" cy="131" r="3.2" fill="#059669"/>
+<text x="94" y="134" class="note">Cheon d|(N-1) Exp Steps (alpha=0.3245, 24.6x at 28b)</text>
+<text x="302.0" y="376" text-anchor="middle" class="lbl">Prime group order log2(N) — 21 curves, 84/84 verified [k_rec]G == Q</text>
+<text x="584" y="78" class="ptitle">B. Bounded-Interval Scaling: All 4 Cold Solvers Locked at Omega(sqrt(W))</text>
+<line x1="626" y1="323.6" x2="1078" y2="323.6" class="grid"/>
+<text x="619" y="326.6" text-anchor="end" class="tick">2^6</text>
+<line x1="626" y1="266.2" x2="1078" y2="266.2" class="grid"/>
+<text x="619" y="269.2" text-anchor="end" class="tick">2^8</text>
+<line x1="626" y1="208.8" x2="1078" y2="208.8" class="grid"/>
+<text x="619" y="211.8" text-anchor="end" class="tick">2^10</text>
+<line x1="626" y1="151.4" x2="1078" y2="151.4" class="grid"/>
+<text x="619" y="154.4" text-anchor="end" class="tick">2^12</text>
+<line x1="626" y1="94.0" x2="1078" y2="94.0" class="grid"/>
+<text x="619" y="97.0" text-anchor="end" class="tick">2^14</text>
+<line x1="652.6" y1="94" x2="652.6" y2="338" class="grid"/>
+<text x="652.6" y="352" text-anchor="middle" class="tick">2^12</text>
+<line x1="785.5" y1="94" x2="785.5" y2="338" class="grid"/>
+<text x="785.5" y="352" text-anchor="middle" class="tick">2^16</text>
+<line x1="918.5" y1="94" x2="918.5" y2="338" class="grid"/>
+<text x="918.5" y="352" text-anchor="middle" class="tick">2^20</text>
+<line x1="1051.4" y1="94" x2="1051.4" y2="338" class="grid"/>
+<text x="1051.4" y="352" text-anchor="middle" class="tick">2^24</text>
+<line x1="626" y1="94" x2="626" y2="338" class="axis"/>
+<line x1="626" y1="338" x2="1078" y2="338" class="axis"/>
+<path d="M652.6,290.0 L785.5,238.0 L918.5,180.7 L1051.4,122.4" fill="none" stroke="#dc2626" stroke-width="2.1"/>
+<circle cx="652.6" cy="290.0" r="3.5" fill="#dc2626"/>
+<circle cx="785.5" cy="238.0" r="3.5" fill="#dc2626"/>
+<circle cx="918.5" cy="180.7" r="3.5" fill="#dc2626"/>
+<circle cx="1051.4" cy="122.4" r="3.5" fill="#dc2626"/>
+<path d="M652.6,300.1 L785.5,245.3 L918.5,183.9 L1051.4,126.4" fill="none" stroke="#d97706" stroke-width="2.1"/>
+<circle cx="652.6" cy="300.1" r="3.5" fill="#d97706"/>
+<circle cx="785.5" cy="245.3" r="3.5" fill="#d97706"/>
+<circle cx="918.5" cy="183.9" r="3.5" fill="#d97706"/>
+<circle cx="1051.4" cy="126.4" r="3.5" fill="#d97706"/>
+<path d="M652.6,307.7 L785.5,249.8 L918.5,191.2 L1051.4,133.7" fill="none" stroke="#2563eb" stroke-width="2.1"/>
+<circle cx="652.6" cy="307.7" r="3.5" fill="#2563eb"/>
+<circle cx="785.5" cy="249.8" r="3.5" fill="#2563eb"/>
+<circle cx="918.5" cy="191.2" r="3.5" fill="#2563eb"/>
+<circle cx="1051.4" cy="133.7" r="3.5" fill="#2563eb"/>
+<path d="M652.6,323.7 L785.5,264.9 L918.5,207.7 L1051.4,149.1" fill="none" stroke="#059669" stroke-width="2.1"/>
+<circle cx="652.6" cy="323.7" r="3.5" fill="#059669"/>
+<circle cx="785.5" cy="264.9" r="3.5" fill="#059669"/>
+<circle cx="918.5" cy="207.7" r="3.5" fill="#059669"/>
+<circle cx="1051.4" cy="149.1" r="3.5" fill="#059669"/>
+<path d="M652.6,323.6 L1051.4,151.4" fill="none" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4,4"/>
+<line x1="632" y1="103" x2="644" y2="103" stroke="#dc2626" stroke-width="2.2"/>
+<text x="648" y="106" class="note">Pollard 2-Kangaroo (alpha_W=0.4877)</text>
+<line x1="632" y1="117" x2="644" y2="117" stroke="#d97706" stroke-width="2.2"/>
+<text x="648" y="120" class="note">GPR 4-Kangaroo (alpha_W=0.5072)</text>
+<line x1="632" y1="131" x2="644" y2="131" stroke="#2563eb" stroke-width="2.2"/>
+<text x="648" y="134" class="note">GPR Eq-Class Kangaroo (alpha_W=0.5058)</text>
+<line x1="632" y1="145" x2="644" y2="145" stroke="#059669" stroke-width="2.2"/>
+<text x="648" y="148" class="note">BSGS Centered Negation (alpha_W=0.5059)</text>
+<text x="648" y="162" class="note" style="fill:#64748b">Dashed guide: exact 1.00 * sqrt(W) (slope 0.5000)</text>
+<text x="852.0" y="376" text-anchor="middle" class="lbl">Interval width W — 8 curves (24..32b), 768/768 verified solves</text>
+<text x="34" y="426" class="ptitle">C. Constant Hierarchy S / sqrt(W) &amp; Memory Separation (O(1) vs O(sqrt(W)))</text>
+<line x1="166.0" y1="448" x2="166.0" y2="694" class="grid"/>
+<text x="166.0" y="708" text-anchor="middle" class="tick">0.00</text>
+<line x1="237.8" y1="448" x2="237.8" y2="694" class="grid"/>
+<text x="237.8" y="708" text-anchor="middle" class="tick">0.50</text>
+<line x1="309.7" y1="448" x2="309.7" y2="694" class="grid"/>
+<text x="309.7" y="708" text-anchor="middle" class="tick">1.00</text>
+<line x1="361.4" y1="448" x2="361.4" y2="694" class="grid"/>
+<text x="361.4" y="708" text-anchor="middle" class="tick">1.36</text>
+<line x1="411.7" y1="448" x2="411.7" y2="694" class="grid"/>
+<text x="411.7" y="708" text-anchor="middle" class="tick">1.71</text>
+<line x1="453.3" y1="448" x2="453.3" y2="694" class="grid"/>
+<text x="453.3" y="708" text-anchor="middle" class="tick">2.00</text>
+<line x1="166" y1="448" x2="166" y2="694" class="axis"/>
+<line x1="166" y1="694" x2="518" y2="694" class="axis"/>
+<text x="158" y="476.8" text-anchor="end" class="note" style="font-weight:600">BSGS Centered Neg.</text>
+<text x="158" y="488.8" text-anchor="end" class="tick">O(sqrt(W)) (48.0 KiB)</text>
+<rect x="166" y="463.8" width="147.8" height="30.0" fill="#059669" fill-opacity="0.82" rx="3"/>
+<line x1="309.7" y1="460.8" x2="309.7" y2="496.8" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="307.9" y1="478.8" x2="319.6" y2="478.8" stroke="#0f172a" stroke-width="1.3"/>
+<text x="324.6" y="481.8" class="note" style="font-weight:600">1.028 (th 1.00)</text>
+<text x="158" y="538.2" text-anchor="end" class="note" style="font-weight:600">GPR Eq-Class Kang.</text>
+<text x="158" y="550.2" text-anchor="end" class="tick">O(1) DP (7.5 KiB)</text>
+<rect x="166" y="525.2" width="216.2" height="30.0" fill="#2563eb" fill-opacity="0.82" rx="3"/>
+<line x1="361.5" y1="522.2" x2="361.5" y2="558.2" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="366.0" y1="540.2" x2="398.3" y2="540.2" stroke="#0f172a" stroke-width="1.3"/>
+<text x="403.3" y="543.2" class="note" style="font-weight:600">1.504 (th 1.36)</text>
+<text x="158" y="599.8" text-anchor="end" class="note" style="font-weight:600">GPR 4-Kangaroo</text>
+<text x="158" y="611.8" text-anchor="end" class="tick">O(1) DP (4.0 KiB)</text>
+<rect x="166" y="586.8" width="254.2" height="30.0" fill="#d97706" fill-opacity="0.82" rx="3"/>
+<line x1="412.3" y1="583.8" x2="412.3" y2="619.8" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="404.1" y1="601.8" x2="436.3" y2="601.8" stroke="#0f172a" stroke-width="1.3"/>
+<text x="441.3" y="604.8" class="note" style="font-weight:600">1.769 (th 1.71)</text>
+<text x="158" y="661.2" text-anchor="end" class="note" style="font-weight:600">Pollard 2-Kangaroo</text>
+<text x="158" y="673.2" text-anchor="end" class="tick">O(1) DP (6.3 KiB)</text>
+<rect x="166" y="648.2" width="295.1" height="30.0" fill="#dc2626" fill-opacity="0.82" rx="3"/>
+<line x1="453.3" y1="645.2" x2="453.3" y2="681.2" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="436.0" y1="663.2" x2="486.1" y2="663.2" stroke="#0f172a" stroke-width="1.3"/>
+<text x="491.1" y="666.2" class="note" style="font-weight:600">2.054 (th 2.00)</text>
+<text x="342.0" y="736" text-anchor="middle" class="lbl">Pooled S / sqrt(W) with 95% CI &amp; theoretical markers (black ticks)</text>
+<text x="584" y="426" class="ptitle">D. Short-Exponent Indistinguishability: 6 Statistics (24 Curves, 16..24b)</text>
+<line x1="688.0" y1="448" x2="688.0" y2="694" class="grid"/>
+<text x="688.0" y="708" text-anchor="middle" class="tick">0.0</text>
+<line x1="742.3" y1="448" x2="742.3" y2="694" class="grid"/>
+<text x="742.3" y="708" text-anchor="middle" class="tick">0.5</text>
+<line x1="796.6" y1="448" x2="796.6" y2="694" class="grid"/>
+<text x="796.6" y="708" text-anchor="middle" class="tick">1.0</text>
+<line x1="850.9" y1="448" x2="850.9" y2="694" class="grid"/>
+<text x="850.9" y="708" text-anchor="middle" class="tick">1.5</text>
+<line x1="905.1" y1="448" x2="905.1" y2="694" class="grid"/>
+<text x="905.1" y="708" text-anchor="middle" class="tick">2.0</text>
+<line x1="959.4" y1="448" x2="959.4" y2="694" class="grid"/>
+<text x="959.4" y="708" text-anchor="middle" class="tick">2.5</text>
+<line x1="1013.7" y1="448" x2="1013.7" y2="694" class="grid"/>
+<text x="1013.7" y="708" text-anchor="middle" class="tick">3.0</text>
+<line x1="905.1" y1="448" x2="905.1" y2="694" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="909.1" y="458" class="note" style="fill:#dc2626">|Z|=2.0 null band</text>
+<line x1="688" y1="448" x2="688" y2="694" class="axis"/>
+<line x1="688" y1="694" x2="1068" y2="694" class="axis"/>
+<text x="680" y="468.6" text-anchor="end" class="note">Mean x(Q)/p</text>
+<rect x="688" y="456.1" width="85.7" height="9.0" fill="#2563eb" fill-opacity="0.85" rx="2"/>
+<rect x="688" y="466.1" width="110.4" height="9.0" fill="#0d9488" fill-opacity="0.85" rx="2"/>
+<text x="803.4" y="468.6" class="tick">0.79 / 1.02</text>
+<text x="680" y="503.7" text-anchor="end" class="note">Var x(Q)/p</text>
+<rect x="688" y="491.2" width="108.7" height="9.0" fill="#2563eb" fill-opacity="0.85" rx="2"/>
+<rect x="688" y="501.2" width="57.0" height="9.0" fill="#0d9488" fill-opacity="0.85" rx="2"/>
+<text x="801.7" y="503.7" class="tick">1.00 / 0.53</text>
+<text x="680" y="538.9" text-anchor="end" class="note">LSB / MSB</text>
+<rect x="688" y="526.4" width="151.1" height="9.0" fill="#2563eb" fill-opacity="0.85" rx="2"/>
+<rect x="688" y="536.4" width="66.4" height="9.0" fill="#0d9488" fill-opacity="0.85" rx="2"/>
+<text x="844.1" y="538.9" class="tick">1.39 / 0.61</text>
+<text x="680" y="574.0" text-anchor="end" class="note">Legendre (x|p)</text>
+<rect x="688" y="561.5" width="22.8" height="9.0" fill="#2563eb" fill-opacity="0.85" rx="2"/>
+<rect x="688" y="571.5" width="33.3" height="9.0" fill="#0d9488" fill-opacity="0.85" rx="2"/>
+<text x="726.3" y="574.0" class="tick">0.21 / 0.31</text>
+<text x="680" y="609.1" text-anchor="end" class="note">16-Bin Chi^2</text>
+<rect x="688" y="596.6" width="88.8" height="9.0" fill="#2563eb" fill-opacity="0.85" rx="2"/>
+<rect x="688" y="606.6" width="165.3" height="9.0" fill="#0d9488" fill-opacity="0.85" rx="2"/>
+<text x="858.3" y="609.1" class="tick">0.82 / 1.52</text>
+<text x="680" y="644.3" text-anchor="end" class="note">2-Sample KS</text>
+<rect x="688" y="631.8" width="186.8" height="9.0" fill="#2563eb" fill-opacity="0.85" rx="2"/>
+<rect x="688" y="641.8" width="21.4" height="9.0" fill="#0d9488" fill-opacity="0.85" rx="2"/>
+<text x="879.8" y="644.3" class="tick">1.72 / 0.20</text>
+<text x="680" y="679.4" text-anchor="end" class="note">m=2 Smooth</text>
+<rect x="688" y="666.9" width="44.3" height="9.0" fill="#2563eb" fill-opacity="0.85" rx="2"/>
+<rect x="688" y="676.9" width="200.8" height="9.0" fill="#0d9488" fill-opacity="0.85" rx="2"/>
+<text x="893.8" y="679.4" class="tick">0.41 / 1.85</text>
+<rect x="833" y="646" width="180" height="42" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<rect x="841" y="655" width="9" height="7" fill="#2563eb"/>
+<text x="854" y="661" class="tick">W=N^0.50 (n=16,384; max 1.72)</text>
+<rect x="841" y="667" width="9" height="7" fill="#0d9488"/>
+<text x="854" y="673" class="tick">W=N^0.25 (n=1,047; max 1.85)</text>
+<text x="841" y="684" class="tick" style="fill:#dc2626;font-weight:600">Linear ctrl: |Z|=223.2 sigma</text>
+<text x="878.0" y="736" text-anchor="middle" class="lbl">|Pooled Z|-score (short vs full-range; all 14 EC checks &lt; 2.0)</text>
+</svg>

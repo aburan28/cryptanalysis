@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Length 4069 >> stream
+BT
+/F2 12.0 Tf 1 0 0 1 36 755.0 Tm (EXP-RHO-NATIVE-CANON-SIGMA-001: ECC2K-130 Canonicalisation, Koblitz Walks & Fp64 Audit) Tj
+/F1 8.5 Tf 1 0 0 1 36 738.0 Tm (Resolving LEAD-RHO-native-step-cost \(EXP-CERTBIN-b4d29c, IDEA-20261015-2d8e5a\) & LEAD-RHO-ecc2k130-iteration-function [pcc:unverified]) Tj
+/F1 8.5 Tf 1 0 0 1 36 724.5 Tm (Wall: 24558 ms | Falsifier: False | Lean 4: 58 theorems, 0 sorry \(leanprover/lean4:v4.34.1\)) Tj
+/F2 10.0 Tf 1 0 0 1 36 711.0 Tm (Panel 1: ECC2K-130 \(n=131, W=64, 143,360 steps/kernel, AA drift = 0.305%\) [pcc:unverified]) Tj
+/F1 8.2 Tf 1 0 0 1 36 696.0 Tm (Calib: 1 fmul=74.07ns \(322 ops\) | 1 fsqr=14.20ns | 1 finv=2342.3ns | canon2=317.9ns) Tj
+/F1 8.2 Tf 1 0 0 1 36 682.8 Tm (Checks: basis_iso 512/512, canon_inv 128/128, equivar 1024/1024, ref_add 64/64) Tj
+/F1 8.0 Tf 1 0 0 1 36 669.6 Tm (  plain_unquotiented_koblitz  417.04 ns |  5.63 fmul \(1.000x floor\) | 1868.3 u64-ops \(1.000x\)) Tj
+/F1 8.0 Tf 1 0 0 1 36 656.6 Tm (  design_c_perstep_canon      902.79 ns | 12.19 fmul \(2.165x floor\) | 4244.3 u64-ops \(2.272x\)) Tj
+/F1 8.0 Tf 1 0 0 1 36 643.6 Tm (  bailey_sigma_dp_only        482.15 ns |  6.51 fmul \(1.156x floor\) | 2270.3 u64-ops \(1.215x\)) Tj
+/F1 8.0 Tf 1 0 0 1 36 630.6 Tm (  rot_invariant_poly_key      500.40 ns |  6.76 fmul \(1.200x floor\) | 2326.3 u64-ops \(1.245x\)) Tj
+/F1 8.0 Tf 1 0 0 1 36 617.6 Tm (  class_signed_sigma          489.59 ns |  6.61 fmul \(1.174x floor\) | 2286.3 u64-ops \(1.224x\)) Tj
+/F1 8.0 Tf 1 0 0 1 36 604.6 Tm (  v3_table_walk_dp_only       524.66 ns |  7.08 fmul \(1.258x floor\) | 2164.3 u64-ops \(1.159x\)) Tj
+/F2 10.0 Tf 1 0 0 1 36 591.6 Tm (Panel 2: Koblitz E2E DP-Replayed Solves \(n=23..43, 1,536/1,536 verified\) & ECC2K-130 Ranking [pcc:unverified]) Tj
+/F1 8.0 Tf 1 0 0 1 36 576.6 Tm (  #1 class_signed_sigma          n43 mean= 9054.5 \(c=0.983, H=0.9258, sp=9.19x\) | rel ns/solve= 29.74) Tj
+/F1 8.0 Tf 1 0 0 1 36 563.6 Tm (  #2 rot_invariant_poly_key      n43 mean= 9206.6 \(c=1.000, H=0.9947, sp=9.03x\) | rel ns/solve= 30.90) Tj
+/F1 8.0 Tf 1 0 0 1 36 550.6 Tm (  #3 bailey_sigma_dp_only        n43 mean= 9590.9 \(c=1.041, H=0.9012, sp=8.67x\) | rel ns/solve= 31.02) Tj
+/F1 8.0 Tf 1 0 0 1 36 537.6 Tm (  #4 v3_table_walk_dp_only       n43 mean= 9621.2 \(c=1.045, H=0.8995, sp=8.65x\) | rel ns/solve= 33.86) Tj
+/F1 8.0 Tf 1 0 0 1 36 524.6 Tm (  #5 design_c_perstep_canon      n43 mean= 9457.0 \(c=1.027, H=1.0000, sp=8.80x\) | rel ns/solve= 57.27) Tj
+/F1 8.0 Tf 1 0 0 1 36 511.6 Tm (  #6 plain_unquotiented_koblitz  n43 mean=83180.2 \(c=0.974, H=1.0000, sp=1.00x\) | rel ns/solve=406.15) Tj
+/F2 10.0 Tf 1 0 0 1 36 498.6 Tm (Panel 3: Prime-Field Fp64 Branch-Free vs Branching \(24..36b, 0 mismatches, 256/256 solves\) [pcc:unverified]) Tj
+/F1 8.2 Tf 1 0 0 1 36 483.6 Tm (Geom-mean speedup: 1.894x | Max AA drift: 0.260% | Bit mismatches: 0 | OLS slope: 0.5081 \(Omega\(sqrt\(N\)\)\)) Tj
+/F1 8.0 Tf 1 0 0 1 36 470.4 Tm (  24b \(N=   16783423\): branching=39.39ns, branch-free=20.69ns \(1.903x, AA=0.18%\) | mean=  3754.4 \(ratio=1.0000\)) Tj
+/F1 8.0 Tf 1 0 0 1 36 457.4 Tm (  28b \(N=  268437511\): branching=39.44ns, branch-free=20.83ns \(1.893x, AA=0.26%\) | mean= 14450.5 \(ratio=1.0000\)) Tj
+/F1 8.0 Tf 1 0 0 1 36 444.4 Tm (  32b \(N= 4294956467\): branching=39.83ns, branch-free=21.14ns \(1.884x, AA=0.20%\) | mean= 51693.5 \(ratio=1.0000\)) Tj
+/F1 8.0 Tf 1 0 0 1 36 431.4 Tm (  36b \(N=68719124699\): branching=43.33ns, branch-free=22.84ns \(1.897x, AA=0.10%\) | mean=268620.7 \(ratio=1.0000\)) Tj
+/F2 10.0 Tf 1 0 0 1 36 418.4 Tm (Panel 4: Core Lean 4 Formalization \(lean/RhoNativeCanonSigma.lean, 58 theorems, 0 sorry\)) Tj
+/F1 8.0 Tf 1 0 0 1 36 403.4 Tm (  Proved constructively: cyclic shift algebra, rotation invariance of HW and circular autocorrelation A_d\(x\),) Tj
+/F1 8.0 Tf 1 0 0 1 36 390.4 Tm (  <-1,tau>-equivariance of Bailey sigma/SIGMA_SIGN=2/autocorr/v3 walks, DP-only collision completeness,) Tj
+/F1 8.0 Tf 1 0 0 1 36 377.4 Tm (  ECC2K-130 orbit size 262 preserving Omega\(sqrt\(r\)\), DP amortization c_canon/D->0, and Fp64 branch-free eq.) Tj
+ET
+endstream endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000319 00000 n 
+0000000394 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+4514
+%%EOF

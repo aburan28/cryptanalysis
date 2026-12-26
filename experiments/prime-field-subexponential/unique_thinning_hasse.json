@@ -1,0 +1,76 @@
+{
+  "algorithm_claimed": false,
+  "basis_linear_rank": 2,
+  "field_zeros": [
+    [
+      6,
+      10
+    ]
+  ],
+  "hasse": {
+    "basis": [
+      "b - 6",
+      "c - 10"
+    ],
+    "basis_total_terms": 4,
+    "input_equations": 10,
+    "input_max_total_degree": 9,
+    "input_total_terms": 350,
+    "max_raw_s_degree": 91,
+    "max_raw_s_terms": 98,
+    "s_pairs": 115
+  },
+  "hasse_multiindices": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "hasse_top_jacobian_rank": 2,
+  "length": 4,
+  "panel_sha256": "6698551be8101f2546665d7b99d4ceaf4b0c5194a0554f4bc5ef0a64e13ab78f",
+  "planted_coordinates": [
+    6,
+    10
+  ],
+  "pool_size": 9,
+  "prime": 31,
+  "protocol": "unique_thinning_hasse_protocol.md",
+  "signed_baseline_s_pairs": 38
+}

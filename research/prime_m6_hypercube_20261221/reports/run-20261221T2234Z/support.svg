@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 405" role="img" aria-label="Exact uniform-source relation support by toy group order">
+<rect width="900" height="405" fill="#ffffff"/>
+<text x="55" y="38" font-family="sans-serif" font-size="22" font-weight="bold" fill="#172235">Exact full-point relation support on four toy curves</text>
+<text x="55" y="65" font-family="sans-serif" font-size="14" fill="#4d5f75">Fraction of all r subgroup points in the coefficient-box image · 128 sampled sources per rung · run 20261221T2234Z</text>
+<g stroke="#a7b3bf" stroke-width="1"><path d="M100 315H845"/><path d="M100 250H845" stroke-dasharray="4 4"/><path d="M100 185H845" stroke-dasharray="4 4"/><path d="M100 120H845" stroke-dasharray="4 4"/></g>
+<g font-family="sans-serif" font-size="13" fill="#4d5f75" text-anchor="end"><text x="89" y="319">0</text><text x="89" y="254">0.2</text><text x="89" y="189">0.4</text><text x="89" y="124">0.6</text></g>
+<g fill="#3183b8"><rect x="145" y="131.6" width="116" height="183.4"/><rect x="329" y="191.0" width="116" height="124"/><rect x="513" y="90.0" width="116" height="225"/><rect x="697" y="133.5" width="116" height="181.5"/></g>
+<g font-family="sans-serif" font-size="16" fill="#172235" text-anchor="middle"><text x="203" y="121">0.5643</text><text x="387" y="181">0.3815</text><text x="571" y="80">0.6922</text><text x="755" y="123">0.5586</text></g>
+<g font-family="sans-serif" font-size="14" fill="#4d5f75" text-anchor="middle"><text x="203" y="340">r = 2,621</text><text x="387" y="340">r = 33,547</text><text x="571" y="340">r = 63,647</text><text x="755" y="340">r = 999,377</text></g>
+<text x="55" y="380" font-family="sans-serif" font-size="13" fill="#4d5f75">Exact ratios: 1479/2621 · 12797/33547 · 44055/63647 · 558261/999377. No asymptotic inference from these rungs.</text>
+</svg>

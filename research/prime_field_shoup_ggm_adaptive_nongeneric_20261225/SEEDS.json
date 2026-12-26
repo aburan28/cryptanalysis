@@ -1,0 +1,61 @@
+{
+  "study_id": "PRIME-SHOUP-GGM-ADAPTIVE-NON-GENERIC-AUDIT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T05:12:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257202,
+  "streams": {
+    "panel1a_shoup_oracle": 202612257211,
+    "panel1b_additive": 202612257212,
+    "panel1b_fp_star_ic": 202612257213,
+    "panel1b_cheon_curves": 202612257214,
+    "panel1b_cheon_targets": 202612257215,
+    "panel1b_parity_curves": 202612257216,
+    "panel1b_parity_trials": 202612257217,
+    "panel2_cold_curves": 202612257221,
+    "panel2_targets": 202612257222,
+    "panel2_walks": 202612257223,
+    "panel3_cold_curves": 202612257231,
+    "panel3_targets": 202612257232,
+    "panel3_walks": 202612257233
+  },
+  "panel1a_params": {
+    "prime_bits": [14, 16, 18, 20, 22, 24],
+    "q_over_sqrt_n": [0.25, 0.50, 1.00, 1.50, 2.00],
+    "trials_per_point": 1000,
+    "feistel_rounds": 6
+  },
+  "panel1b_params": {
+    "additive_bits": [14, 16, 18, 20, 22, 24],
+    "additive_trials_per_bit": 100,
+    "fp_star_bits": [16, 18, 20, 22, 24],
+    "fp_star_targets_per_bit": 10,
+    "cheon_bits": [16, 18, 20, 22, 24],
+    "cheon_curves_per_bit": 2,
+    "cheon_targets_per_curve": 5,
+    "parity_bits": [14, 16, 18, 20],
+    "parity_curves_per_bit": 2,
+    "parity_rho_targets_per_curve": 100,
+    "parity_bsgs_targets_per_curve": 50,
+    "rho_walk_width": 16
+  },
+  "panel2_params": {
+    "curve_bits": [14, 16, 18, 20],
+    "curves_per_bit": 3,
+    "targets_per_curve": 20,
+    "rho_walk_width": 16,
+    "steering_candidates_r": 4,
+    "beam_width": 4,
+    "beam_expand_r": 2
+  },
+  "panel3_params": {
+    "curve_bits": [12, 14, 16, 18],
+    "curves_per_bit": 5,
+    "targets_per_curve": 200,
+    "q_over_sqrt_n": [0.25, 0.50, 1.00, 1.50],
+    "rho_walk_width": 16,
+    "steering_candidates_r": 4,
+    "beam_width": 4,
+    "beam_expand_r": 2
+  }
+}

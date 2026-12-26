@@ -1,0 +1,143 @@
+{
+  "study_id": "BIN-PRIME-ORBIT-FLAT-DECOMP-AUDIT-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T00:35:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255904,
+  "streams": {
+    "panel1_coverage": 202612255911,
+    "panel1_sat_vs_mitm": 202612255912,
+    "panel2a_unsound_tau": 202612255921,
+    "panel2b_prop_t": 202612255922,
+    "panel2c_la_quotient": 202612255923,
+    "panel2c_koblitz_rho": 202612255924,
+    "panel3_fp_coverage": 202612255931,
+    "panel3_fp_la_rho": 202612255932
+  },
+  "binary_koblitz_curves": [
+    {
+      "id": "K13_E0",
+      "n": 13,
+      "poly_hex": "0x201b",
+      "a": 0,
+      "order": 8012,
+      "cofactor": 4,
+      "r": 2003,
+      "r_is_prime": true,
+      "m2_subspace_dim": 7,
+      "m3_base_size": 14,
+      "sat_num_flats": 16,
+      "la_orbit_count": 12
+    },
+    {
+      "id": "K17_E1",
+      "n": 17,
+      "poly_hex": "0x20009",
+      "a": 1,
+      "order": 131174,
+      "cofactor": 2,
+      "r": 65587,
+      "r_is_prime": true,
+      "m2_subspace_dim": 9,
+      "m3_base_size": 32,
+      "sat_num_flats": 32,
+      "la_orbit_count": 16
+    },
+    {
+      "id": "K19_E0",
+      "n": 19,
+      "poly_hex": "0x80027",
+      "a": 0,
+      "order": 523492,
+      "cofactor": 4,
+      "r": 130873,
+      "r_is_prime": true,
+      "m2_subspace_dim": 10,
+      "m3_base_size": 48,
+      "sat_num_flats": 32,
+      "la_orbit_count": 20
+    },
+    {
+      "id": "K23_E0",
+      "n": 23,
+      "poly_hex": "0x800021",
+      "a": 0,
+      "order": 8383412,
+      "cofactor": 4,
+      "r": 2095853,
+      "r_is_prime": true,
+      "m2_subspace_dim": 12,
+      "m3_base_size": 120,
+      "sat_num_flats": 0,
+      "la_orbit_count": 0
+    },
+    {
+      "id": "K29_E1",
+      "n": 29,
+      "poly_hex": "0x20000005",
+      "a": 1,
+      "order": 536911222,
+      "cofactor": 2,
+      "r": 268455611,
+      "r_is_prime": false,
+      "r_factors": [6323, 42457],
+      "m2_subspace_dim": 13,
+      "m3_base_size": 360,
+      "sat_num_flats": 0,
+      "la_orbit_count": 0
+    }
+  ],
+  "panel1_params": {
+    "m2_targets": 2048,
+    "m3_targets": 1024,
+    "null_replicates": 16,
+    "sat_n_values": [13, 17, 19],
+    "sat_planted_per_n": 6,
+    "sat_random_per_n": 6,
+    "cadical_timeout_ms": 2000
+  },
+  "panel2_params": {
+    "unsound_sat_n_values": [13, 17, 19],
+    "unsound_sat_planted_per_n": 12,
+    "unsound_exhaustive_planted_per_n": 64,
+    "prop_t_targets_per_n": 256,
+    "la_solves_per_n": 12,
+    "rho_solves_per_n": 16,
+    "rho_walk_branches": 16
+  },
+  "panel3_params": {
+    "m2_targets_per_curve": 2048,
+    "null_replicates": 16,
+    "solves_per_curve": 4,
+    "rho_walk_branches": 16
+  },
+  "prime_field_curves": [
+    {"id": "FP12_J0_1", "bits": 12, "family": "j0", "p": 2593, "a": 0, "b": 11, "order": 2521, "cofactor": 1, "r": 2521, "aut_order": 6, "aut_field_const": 1137, "m2_base_size": 36, "la_orbit_count": 12},
+    {"id": "FP12_J0_2", "bits": 12, "family": "j0", "p": 2647, "a": 0, "b": 3, "order": 2719, "cofactor": 1, "r": 2719, "aut_order": 6, "aut_field_const": 2461, "m2_base_size": 36, "la_orbit_count": 12},
+    {"id": "FP12_J1728_1", "bits": 12, "family": "j1728", "p": 2593, "a": 13, "b": 0, "order": 2498, "cofactor": 2, "r": 1249, "aut_order": 4, "aut_field_const": 1675, "m2_base_size": 36, "la_orbit_count": 18},
+    {"id": "FP12_J1728_2", "bits": 12, "family": "j1728", "p": 2621, "a": 3, "b": 0, "order": 2722, "cofactor": 2, "r": 1361, "aut_order": 4, "aut_field_const": 472, "m2_base_size": 36, "la_orbit_count": 18},
+    {"id": "FP12_GEN_1", "bits": 12, "family": "generic", "p": 2593, "a": 1, "b": 9, "order": 2633, "cofactor": 1, "r": 2633, "aut_order": 2, "aut_field_const": 1, "m2_base_size": 36, "la_orbit_count": 36},
+    {"id": "FP12_GEN_2", "bits": 12, "family": "generic", "p": 2617, "a": 1, "b": 11, "order": 2671, "cofactor": 1, "r": 2671, "aut_order": 2, "aut_field_const": 1, "m2_base_size": 36, "la_orbit_count": 36},
+
+    {"id": "FP14_J0_1", "bits": 14, "family": "j0", "p": 10267, "a": 0, "b": 12, "order": 10093, "cofactor": 1, "r": 10093, "aut_order": 6, "aut_field_const": 10091, "m2_base_size": 72, "la_orbit_count": 24},
+    {"id": "FP14_J0_2", "bits": 14, "family": "j0", "p": 10333, "a": 0, "b": 15, "order": 10531, "cofactor": 1, "r": 10531, "aut_order": 6, "aut_field_const": 6766, "m2_base_size": 72, "la_orbit_count": 24},
+    {"id": "FP14_J1728_1", "bits": 14, "family": "j1728", "p": 10273, "a": 5, "b": 0, "order": 10378, "cofactor": 2, "r": 5189, "aut_order": 4, "aut_field_const": 591, "m2_base_size": 72, "la_orbit_count": 36},
+    {"id": "FP14_J1728_2", "bits": 14, "family": "j1728", "p": 10321, "a": 14, "b": 0, "order": 10394, "cofactor": 2, "r": 5197, "aut_order": 4, "aut_field_const": 7170, "m2_base_size": 72, "la_orbit_count": 36},
+    {"id": "FP14_GEN_1", "bits": 14, "family": "generic", "p": 10273, "a": 1, "b": 21, "order": 10343, "cofactor": 1, "r": 10343, "aut_order": 2, "aut_field_const": 1, "m2_base_size": 72, "la_orbit_count": 72},
+    {"id": "FP14_GEN_2", "bits": 14, "family": "generic", "p": 10321, "a": 1, "b": 4, "order": 10159, "cofactor": 1, "r": 10159, "aut_order": 2, "aut_field_const": 1, "m2_base_size": 72, "la_orbit_count": 72},
+
+    {"id": "FP16_J0_1", "bits": 16, "family": "j0", "p": 41011, "a": 0, "b": 2, "order": 41299, "cofactor": 1, "r": 41299, "aut_order": 6, "aut_field_const": 11432, "m2_base_size": 144, "la_orbit_count": 48},
+    {"id": "FP16_J0_2", "bits": 16, "family": "j0", "p": 41017, "a": 0, "b": 5, "order": 40867, "cofactor": 1, "r": 40867, "aut_order": 6, "aut_field_const": 32322, "m2_base_size": 144, "la_orbit_count": 48},
+    {"id": "FP16_J1728_1", "bits": 16, "family": "j1728", "p": 40961, "a": 3, "b": 0, "order": 41362, "cofactor": 2, "r": 20681, "aut_order": 4, "aut_field_const": 14541, "m2_base_size": 144, "la_orbit_count": 72},
+    {"id": "FP16_J1728_2", "bits": 16, "family": "j1728", "p": 41057, "a": 5, "b": 0, "order": 41386, "cofactor": 2, "r": 20693, "aut_order": 4, "aut_field_const": 28290, "m2_base_size": 144, "la_orbit_count": 72},
+    {"id": "FP16_GEN_1", "bits": 16, "family": "generic", "p": 40993, "a": 1, "b": 6, "order": 41263, "cofactor": 1, "r": 41263, "aut_order": 2, "aut_field_const": 1, "m2_base_size": 144, "la_orbit_count": 144},
+    {"id": "FP16_GEN_2", "bits": 16, "family": "generic", "p": 41017, "a": 1, "b": 3, "order": 41177, "cofactor": 1, "r": 41177, "aut_order": 2, "aut_field_const": 1, "m2_base_size": 144, "la_orbit_count": 144},
+
+    {"id": "FP18_J0_1", "bits": 18, "family": "j0", "p": 163861, "a": 0, "b": 2, "order": 163393, "cofactor": 1, "r": 163393, "aut_order": 6, "aut_field_const": 152679, "m2_base_size": 288, "la_orbit_count": 96},
+    {"id": "FP18_J0_2", "bits": 18, "family": "j0", "p": 163927, "a": 0, "b": 5, "order": 164683, "cofactor": 1, "r": 164683, "aut_order": 6, "aut_field_const": 149379, "m2_base_size": 288, "la_orbit_count": 96},
+    {"id": "FP18_J1728_1", "bits": 18, "family": "j1728", "p": 163841, "a": 3, "b": 0, "order": 163034, "cofactor": 2, "r": 81517, "aut_order": 4, "aut_field_const": 39338, "m2_base_size": 288, "la_orbit_count": 144},
+    {"id": "FP18_J1728_2", "bits": 18, "family": "j1728", "p": 163861, "a": 6, "b": 0, "order": 164474, "cofactor": 2, "r": 82237, "aut_order": 4, "aut_field_const": 51942, "m2_base_size": 288, "la_orbit_count": 144},
+    {"id": "FP18_GEN_1", "bits": 18, "family": "generic", "p": 163861, "a": 1, "b": 6, "order": 163627, "cofactor": 1, "r": 163627, "aut_order": 2, "aut_field_const": 1, "m2_base_size": 288, "la_orbit_count": 288},
+    {"id": "FP18_GEN_2", "bits": 18, "family": "generic", "p": 163909, "a": 1, "b": 3, "order": 164371, "cofactor": 1, "r": 164371, "aut_order": 2, "aut_field_const": 1, "m2_base_size": 288, "la_orbit_count": 288}
+  ]
+}

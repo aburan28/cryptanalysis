@@ -1,0 +1,8 @@
+[package]
+name = "prime_f5_koszul_semaev"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_f5_koszul_semaev"
+path = "src/main.rs"

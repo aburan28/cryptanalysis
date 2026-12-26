@@ -1,0 +1,206 @@
+schema: crypto.experiment/v1
+id: EXP-PCK8-001
+version: 1
+title: Hellman, Oechslin Rainbow, and CK18 precomputation S*T^2 >= Omega(N) single-target total-work wall and zero cross-curve transfer on E(F_p)
+status: draft
+owner: antigravity-wave94b
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - hellman-tables
+  - rainbow-tables
+  - bernstein-lange
+  - ck18-precomputation
+  - time-memory-tradeoff
+  - lean4
+links:
+  protocol: research/prime_field_hellman_rainbow_ck18_precomp_20261225/PROTOCOL.md
+  results: research/prime_field_hellman_rainbow_ck18_precomp_20261225/REPORT.md
+question:
+  summary: >-
+    Test rigorously whether Hellman tables (1980), Oechslin Rainbow tables (2003), or
+    Bernstein-Lange (2013) / Corrigan-Gibbs-Kogan (CK18) distinguished-point precomputation
+    break the Omega(sqrt(N)) single-target total-work wall for cold prime-order E(F_p) ECDLP,
+    or whether S*T^2 >= Omega(N) forces W_offline = S*T = Omega(N^{2/3}) >> Omega(N^{1/2}),
+    W_total = S*T + T >= 2*sqrt(N) with unique global minimum at S = 1, and zero cross-curve
+    transfer [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        On 20 prime-order E(F_p) curves (12b..19b), does live Bernstein-Lange / CK18 DP
+        precomputation (S = ceil(N^{1/3}), T = ceil(N^{1/3})) achieve 100% verified O(N^{1/3})
+        online scaling (OLS ~ 0.33 << 0.50) while forcing total single-target work W_offline +
+        W_online to scale as O(N^{2/3}) (OLS ~ 0.67 >> 0.50) with S*T^2/N = Theta(1) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 16 prime-order E(F_p) curves (10b..15b) over k |-> x([k]G), does live Oechslin
+        Rainbow achieve zero cross-column merges and ~2x fewer online evaluations / false alarms
+        than matched-memory multi-table Hellman while both stay locked at T*M^2 = Theta(N^2),
+        strictly inferior to CK18 S*T^2 = Theta(N) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order curves (12b..18b), does sweeping S in {1, N^{1/6}, N^{1/4},
+        N^{1/3}, N^{1/2}} confirm W_total(S) achieves its unique global minimum at S = 1,
+        does cross-curve querying E_1 -> E_2 yield 0/28 recoveries (AUC ~ 0.50, MI_bc ~ 0.000),
+        and does poly-log advice S = ceil(log2(N)) stay locked at Omega(sqrt(N / log N)) [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the exact CK18 AM-GM single-target total-work wall (4*N <= (S*T + T)^2), multi-target
+        amortization law (4*K*N <= (S*T + K*T)^2), Hellman/Rainbow T*M^2 >= N^2 inferiority
+        (T_hr = T_ck18^4 at M = S), and concrete secp256k1 +43-bit offline penalty be proved
+        in zero-dep core Lean 4 v4.34.1 with >= 120 public theorems, 0 sorry, and [propext, Quot.sound]
+        only in < 15 s [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 160/160 (100%) solves across 20 curves (12b..19b) with online OLS slope
+        in [0.25, 0.42] (~0.33), total single-target work OLS slope in [0.60, 0.75] (~0.67),
+        and S*T^2/N = Theta(1) [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 verifies 100% of recoveries across 16 curves (10b..15b), confirms zero cross-column
+        merges and ~1.5x..2.3x fewer online evaluations for Rainbow vs matched-memory Hellman,
+        and confirms T*M^2 = Theta(N^2) online scaling (~0.67 >> 0.33) [pcc:unverified].
+      confidence: 0.97
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3A verifies 560/560 solves across 5 storage regimes with W_total(S) uniquely
+        minimized at S = 1; Panel 3B confirms 0/28 cross-curve recoveries (AUC in [0.45, 0.55],
+        MI_bc <= 0.01 bits); Panel 3C confirms poly-log advice stays locked at OLS in [0.40, 0.55] [pcc:unverified].
+      confidence: 0.98
+    - id: P4
+      about: [Q3]
+      text: >-
+        Panel 4 (28 curves 12b..18b, 112 targets/arm) confirms cold O(1)-RAM W=16 Pollard rho
+        (OLS ~ 0.50) strictly beats CK18 total single-target work on 28/28 curves while CK18
+        achieves online OLS ~ 0.33 and cross-curve probe achieves 0/28 solves [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q4]
+      text: >-
+        lean/HellmanRainbowCk18PrecompEcWall.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 120 public constructive theorems, 0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hellman-rainbow-ck18-precomp-20261225
+paths:
+  root: research/prime_field_hellman_rainbow_ck18_precomp_20261225
+  out: research/prime_field_hellman_rainbow_ck18_precomp_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust Hellman/Rainbow/CK18 crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_hellman_rainbow_ck18_precomp_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 120 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_hellman_rainbow_ck18_precomp_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_hellman_rainbow_ck18_precomp_20261225/native/target/release/prime_ck18_precomp
+      - --seeds
+      - research/prime_field_hellman_rainbow_ck18_precomp_20261225/SEEDS.json
+      - --out
+      - research/prime_field_hellman_rainbow_ck18_precomp_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_hellman_rainbow_ck18_precomp_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        Panel 1 verifies 160/160 solves, online OLS slope is in [0.25, 0.42], total single-target
+        work OLS slope is in [0.60, 0.75], and S*T^2/N = Theta(1) [pcc:unverified].
+      verdict: >-
+        Positive control A confirmed: Bernstein-Lange / CK18 achieves genuine O(N^{1/3}) online
+        sub-rho on prime-order E(F_p) while paying Omega(N^{2/3}) offline/total single-target work [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        Panel 2 verifies 100% of recoveries, confirms zero cross-column merges and ~1.5x..2.3x
+        online speedup for Rainbow over matched-memory Hellman, and confirms T*M^2 = Theta(N^2) [pcc:unverified].
+      verdict: >-
+        Positive control B confirmed: Oechslin Rainbow strictly outperforms Hellman at matched
+        memory via zero cross-column merges, yet both remain locked at T*M^2 = Theta(N^2),
+        inferior to CK18 S*T^2 = Theta(N) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Panel 3A confirms W_total(S) is uniquely minimized at S = 1 with 0 violations, Panel 3B
+        confirms 0/28 cross-curve recoveries (AUC ~ 0.50, MI_bc ~ 0.000), and Panel 3C confirms
+        poly-log advice stays locked at Omega(sqrt(N / log N)) [pcc:unverified].
+      verdict: >-
+        Core cold single-target obstruction confirmed: CK18 S*T^2 >= Omega(N) strictly prevents
+        precomputation-with-advice or Rainbow tables from beating Omega(sqrt(N)) cold single-target
+        total work or transferring across curves [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        lean/HellmanRainbowCk18PrecompEcWall.lean compiles in < 15 s under v4.34.1 with >= 120
+        public constructive theorems, 0 sorry, and [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        AM-GM single-target total-work wall, multi-target amortization law, Hellman/Rainbow
+        inferiority, and secp256k1 +43-bit offline penalty machine-checked in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any recovered discrete logarithm fails [k_rec]G == Q verification.
+    - Any chain or walk loops unboundedly without hitting deterministic cycle-escape caps.
+    - Any sorry, custom axiom, native_decide, or Classical.choice appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_hellman_rainbow_ck18_precomp_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hellman_rainbow_ck18_precomp_20261225/REPORT.md
+    - research/prime_field_hellman_rainbow_ck18_precomp_20261225/REPORT.svg
+    - research/prime_field_hellman_rainbow_ck18_precomp_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-hellman-rainbow-ck18-precomp
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

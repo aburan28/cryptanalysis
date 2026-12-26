@@ -1,0 +1,8 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "a6a21f150102ec03f9fe7b1934fa3ed7c4e53a110facd3bfb019dff2cea56e46",
+  "lean_file": "CayleyExpanderSpectralGap.lean",
+  "lean_sha256": "9c82b30f634022db30aeccddde2be106d3e2246e809c142d0f2a7e8c65164550",
+  "lean_theorems": 114,
+  "falsifier_triggered": false
+}

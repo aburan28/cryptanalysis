@@ -1,0 +1,53 @@
+{
+  "study_id": "PRIME-EDWARDS-MONTGOMERY-JACOBI-COORD-INVARIANCE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T06:05:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612257503,
+  "streams": {
+    "family_me_curves": 202612257511,
+    "family_h_curves": 202612257512,
+    "panel1_homomorphism": 202612257521,
+    "panel1_arith_bench": 202612257522,
+    "panel2_cofactor_leak": 202612257531,
+    "panel3_s3_triples": 202612257541,
+    "panel3_smoothness": 202612257542,
+    "panel3_energy_split": 202612257543,
+    "panel4_e2e_targets": 202612257551,
+    "panel4_rho_walks": 202612257552,
+    "panel4_ic_solves": 202612257553
+  },
+  "family_me_params": {
+    "prime_bits": [12, 14, 16, 18, 20],
+    "curves_per_bitsize": 4,
+    "cofactors_per_bitsize": [4, 4, 8, 8]
+  },
+  "family_h_params": {
+    "prime_bits": [12, 14, 16, 18, 20],
+    "curves_per_bitsize": 4,
+    "cofactor": 3
+  },
+  "panel1_params": {
+    "hom_pairs_per_curve": 250,
+    "scalar_muls_per_curve": 200
+  },
+  "panel2_params": {
+    "unclamped_instances_per_curve": 16,
+    "clamped_instances_per_curve": 16
+  },
+  "panel3_params": {
+    "s3_triples_per_curve": 200,
+    "smoothness_points_per_curve": 1600,
+    "smoothness_denom": 8,
+    "energy_bit_sizes": [12, 14, 16],
+    "energy_fb_size": 64,
+    "split_targets_per_curve": 1000
+  },
+  "panel4_params": {
+    "e2e_bit_sizes": [12, 14, 16, 18],
+    "rho_targets_per_curve": 2,
+    "rho_walk_width": 16,
+    "ic_targets_per_curve": 1,
+    "ic_fb_scale_r_cbrt": 1.8
+  }
+}

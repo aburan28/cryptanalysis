@@ -1,0 +1,168 @@
+{
+  "branch": "research/prime-basechange-tracefiber-descent-20261225",
+  "closed_utc": "2026-12-25T20:52:09+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_basechange_tracefiber_descent_20261225/native/target/release/prime_basechange_tracefiber",
+        "--seeds",
+        "research/prime_field_basechange_tracefiber_descent_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-basechange-tracefiber-descent/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T20:49:20+00:00",
+      "wall_s": 5.626
+    }
+  ],
+  "commit": "756d9d08c71c1bb3c90e73fe556821ec77ff59d4",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T20:49:20+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-basechange-tracefiber-descent"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2049Z-prime-basechange-tracefiber-descent",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24000,
+      "name": "trace_id_failures",
+      "note": "Failures across 24,000 random F_{p^2}/F_{p^3} points on 24 prime-order curves",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 219840,
+      "name": "conservation_counterexamples",
+      "note": "Counterexamples across 219,840 m=2,3 tuples (879,360 checks, 294 TT, 879,066 FF)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "max_abs_yield_z",
+      "note": "Max |Z| across projected Tr_2/Tr_3 vs plain E(F_p) interval/random bases (< 2.5)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.3053
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "pos_control_max_d_f4",
+      "note": "Constant O(p^0) msolve F4 degree on genuine non-subfield E_ext/F_{p^3} (12/12 parity, 1280..1377 cells)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 11.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 9,
+      "name": "basechange_f2_max_cell_inflation",
+      "note": "Peak Macaulay matrix cell inflation for base-changed F_{p^2} free-fiber vs direct E(F_p) S_3 at |B|=8 (93.8x at |B|=4, 9/9 parity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 226.4533
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "e2e_f2_fp_ops_inflation",
+      "note": "Mean F_p field-op inflation of trace_fiber_f2_ic vs direct_fp_m2_ic (yield ratio 0.980x, 64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 3.5649
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "e2e_f3_fp_ops_inflation",
+      "note": "Mean F_p field-op inflation of trace_fiber_f3_ic vs direct_fp_m2_ic (yield ratio 1.010x, 64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 10.8597
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 2,
+      "name": "pollard_rho_18b_s_fp",
+      "note": "18b W=16 Pollard rho weighted F_p ops / sqrt(N) vs direct IC (217.8), F_{p^2} IC (762.8), F_{p^3} IC (2306.2)",
+      "reference": 217.7981,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "S",
+      "value": 57.2057
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe + 39 live msolve 0.11.0 F4 solves wall time",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 5.625
+    }
+  ],
+  "problem": "ecdlp:prime-basechange-tracefiber-descent",
+  "raw": [
+    {
+      "bytes": 45329,
+      "path": "benchmarks/20261225-prime-basechange-tracefiber-descent/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/80/802bc670fae577b6455e9de9077169a6e170934b71f07771875ca3173270b990",
+      "sha256": "802bc670fae577b6455e9de9077169a6e170934b71f07771875ca3173270b990",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_basechange_tracefiber_descent_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_basechange_tracefiber_descent_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-basechange-tracefiber-descent",
+  "status": "measured",
+  "summary": "Wave 56C prime-field base-change trace-fiber lifting (24 curves 12..18b, 24000/24000 trace IDs, 219840 tuples / 0 counterexamples, |Z|<=1.31; 12/12 non-subfield E_ext/F_{p^3} O(p^0) msolve pos control vs base-changed F_{p^2} 93.8x..226.5x Macaulay inflation at 9/9 parity; 64/64 verified E2E solves with 3.56x/10.86x field-op inflation behind W=16 Pollard rho) + 78 Lean 4 theorems",
+  "validation": null
+}

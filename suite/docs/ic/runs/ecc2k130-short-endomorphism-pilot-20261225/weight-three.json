@@ -1,0 +1,142 @@
+{
+  "all_images_on_curve_rational_full_orbit_checked": true,
+  "all_images_subgroup_by_endomorphism_closure": true,
+  "all_sources_subgroup_checked": true,
+  "candidate_x_orbits": 2862,
+  "cumulative_union_columns": [
+    1392,
+    2784,
+    2784,
+    4176,
+    5568
+  ],
+  "elapsed_s": 5.9795101939999995,
+  "gain_over_original_adjacent": 2.0,
+  "image_names": [
+    "P",
+    "(1+tau)P",
+    "(1+tau^2)P",
+    "(1+tau^3)P",
+    "(1+tau^4)P"
+  ],
+  "individual_orbit_columns": [
+    1392,
+    1392,
+    1392,
+    1392,
+    1392
+  ],
+  "original_adjacent_union_columns": 2784,
+  "pairwise_overlap_columns": [
+    [
+      1392,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1392,
+      1392,
+      0,
+      0
+    ],
+    [
+      0,
+      1392,
+      1392,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1392,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1392
+    ]
+  ],
+  "rational_projected_inputs": 1392,
+  "sample_scalar_checks": [
+    {
+      "endomorphism_scalars_hex": [
+        "93d6a7fd020366557433410c5eef6bf5",
+        "16c295802fdfc99aad91c9c4aa4b48674",
+        "16c295802fdfc99aad91c9c4aa4b48678",
+        "1bb83f7f7060a33005c99c3251cce43df"
+      ],
+      "mapped_orbit_keys_hex": [
+        "1decca27ba88eef3211fbe0033d98447",
+        "55ae1d2f575c3a5ebd72e7edf1cb1c1",
+        "55ae1d2f575c3a5ebd72e7edf1cb1c1",
+        "836e86b2cb0fcbc5ffc02d61696047c",
+        "1c826b06c6c7c9ac9f7032e483f91dee"
+      ],
+      "ordinal": 2,
+      "seed_hex": "3"
+    },
+    {
+      "endomorphism_scalars_hex": [
+        "93d6a7fd020366557433410c5eef6bf5",
+        "16c295802fdfc99aad91c9c4aa4b48674",
+        "16c295802fdfc99aad91c9c4aa4b48678",
+        "1bb83f7f7060a33005c99c3251cce43df"
+      ],
+      "mapped_orbit_keys_hex": [
+        "119664d892f3038fc0a4dcdf1bda604a",
+        "bc1d245ef0792ebcaf2b0cab78b5903",
+        "bc1d245ef0792ebcaf2b0cab78b5903",
+        "11f57da2fe25f7ea8074e6704a1a17a0",
+        "2ed6586a0f15cd98366fb8e9fa167056"
+      ],
+      "ordinal": 5,
+      "seed_hex": "8001"
+    },
+    {
+      "endomorphism_scalars_hex": [
+        "93d6a7fd020366557433410c5eef6bf5",
+        "16c295802fdfc99aad91c9c4aa4b48674",
+        "16c295802fdfc99aad91c9c4aa4b48678",
+        "1bb83f7f7060a33005c99c3251cce43df"
+      ],
+      "mapped_orbit_keys_hex": [
+        "1c6c744753a1421138f3747eeab1911c",
+        "82754c110b0e27ff1e7b3598f6a61b7",
+        "82754c110b0e27ff1e7b3598f6a61b7",
+        "1b3446066763be8b711779f83375449",
+        "3da8f97fe5ab6a5dd250e149a07dde1"
+      ],
+      "ordinal": 6,
+      "seed_hex": "80000001"
+    },
+    {
+      "endomorphism_scalars_hex": [
+        "93d6a7fd020366557433410c5eef6bf5",
+        "16c295802fdfc99aad91c9c4aa4b48674",
+        "16c295802fdfc99aad91c9c4aa4b48678",
+        "1bb83f7f7060a33005c99c3251cce43df"
+      ],
+      "mapped_orbit_keys_hex": [
+        "2b0a7d74a83ee7895c19f1c158a61d7",
+        "1fceb13664d9709bf301525929be7ff0",
+        "1fceb13664d9709bf301525929be7ff0",
+        "5a84bb3da94b43f64f3fda1ac2d8146",
+        "2b64c54173fb5e311c826be27576b4ef"
+      ],
+      "ordinal": 7,
+      "seed_hex": "8000000000000001"
+    }
+  ],
+  "schema": "ecc2k130.short_endomorphism_pilot/v1",
+  "source_weight_max": 3,
+  "useful_four_image_signed_points": 1458816,
+  "useful_four_image_union_columns": 5568
+}

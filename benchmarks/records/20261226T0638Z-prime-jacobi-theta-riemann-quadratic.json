@@ -1,0 +1,180 @@
+{
+  "branch": "research/prime-jacobi-theta-riemann-quadratic-20261225",
+  "closed_utc": "2026-12-26T06:40:57+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_jacobi_theta_riemann_quadratic_20261225/native/target/release/prime_jacobi_theta_riemann",
+        "--seeds",
+        "research/prime_field_jacobi_theta_riemann_quadratic_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-jacobi-theta-riemann-quadratic/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T06:38:34+00:00",
+      "wall_s": 2.228
+    }
+  ],
+  "commit": "25be7868f7a9c43b5471db132ea2969ca27cd9fd",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T06:38:34+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-jacobi-theta-riemann-quadratic"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0638Z-prime-jacobi-theta-riemann-quadratic",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 18,
+      "name": "p1_ladder_fmul_speedup",
+      "note": "Level-2 theta Hadamard ladder fmul speedup vs Jacobian projective Weierstrass (12..20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.4957
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 18,
+      "name": "p1_ladder_ops30_speedup",
+      "note": "Level-2 theta Hadamard ladder ops30 speedup vs affine Weierstrass (12..20b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 4.1205
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 3600,
+      "name": "p2_phi2_fmul_per_pt",
+      "note": "Loop-free O(1) Hadamard-squaring 2-isogeny phi_2 fmul/pt (0 finv, 3600/3600 exact)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "fmul",
+      "value": 8.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 34314,
+      "name": "p3b_max_abs_z",
+      "note": "Max |Z| across 5 coordinate projections (34,314 distinct prime-subgroup pts/proj)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.918
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p3c_weier_rho_ops30_slope",
+      "note": "Weierstrass <-1>-rho W=16 OLS ops30 slope (56/56 verified, 12..18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.4057,
+        0.6078
+      ],
+      "unit": "ratio",
+      "value": 0.5068
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p3c_theta_rho_ops30_slope",
+      "note": "Theta/Jacobi <-1>-rho W=16 OLS ops30 slope (56/56 verified; 1.0211x gops parity)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.2459,
+        0.5388
+      ],
+      "unit": "ratio",
+      "value": 0.3923
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p3c_weier_m2_ic_ops30_slope",
+      "note": "Weierstrass m=2 Wiedemann IC OLS ops30 slope (14/14 verified, 161.0x rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.7777,
+        0.8823
+      ],
+      "unit": "ratio",
+      "value": 0.83
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 14,
+      "name": "p3c_theta_m2_ic_ops30_slope",
+      "note": "Theta m=2 Wiedemann IC OLS ops30 slope (14/14 verified, 253.2x rho at 18b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.751,
+        0.9242
+      ],
+      "unit": "ratio",
+      "value": 0.8376
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 2.228
+    }
+  ],
+  "problem": "ecdlp:prime-jacobi-theta-riemann-quadratic",
+  "raw": [
+    {
+      "bytes": 31045,
+      "path": "benchmarks/20261225-prime-jacobi-theta-riemann-quadratic/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/58/5857e40923f183c0bac8b468e4b5565cce85bef39ab4b8ef883d3409af514f55",
+      "sha256": "5857e40923f183c0bac8b468e4b5565cce85bef39ab4b8ef883d3409af514f55",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_jacobi_theta_riemann_quadratic_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_jacobi_theta_riemann_quadratic_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-jacobi-theta-riemann-quadratic",
+  "status": "measured",
+  "summary": "Wave 75D Jacobi theta/H_4/Riemann/2-isogeny audit: P1 27 curves (12..20b) 100% exact Riemann/H_4/iso/ladders (1.50x fmul vs proj, 4.12x ops30 vs aff); P2 3600/3600 phi_2 (8M 0I, 18/18 #E'==#E, ker=2) & 864/864 full-curve cofactor leak vs 0 cleared bits; P3A 3600/3600 P^3->S_3 (0 deg drop, Bezout 512 vs 4, d=4 Macaulay 715 vs 35); P3B 34314 pts/proj max|Z|=0.918, E=[1.016,1.038], yield=[0.975,1.000]; P3C 140/140 ECDLP solves (rho 0.507/0.392 vs m=2 Wiedemann IC 0.830/0.838, 161x..253x slower at 18b); Lean 4 128 theorems (0 sorry)",
+  "validation": null
+}

@@ -1,0 +1,17 @@
+
+running 1 test
+test eleven::cm19_shared_admission ... {"accepted":[33021,4302,3048,396],"arm":"TraceSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[153450,19800,13200,1650],"setup":[51,0,0,0],"total":[220389,28684,19682,2630]}
+{"accepted":[33021,4302,3048,396],"arm":"TraceSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[153450,19800,13200,1650],"setup":[51,0,0,0],"total":[220389,28684,19682,2630]}
+{"accepted":[33021,4302,3048,396],"arm":"TraceSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[153450,19800,13200,1650],"setup":[51,0,0,0],"total":[220389,28684,19682,2630]}
+{"accepted":[19062,2487,1893,231],"arm":"CachedSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[192390,25080,19140,2310],"setup":[51,0,0,0],"total":[245370,32149,24467,3125]}
+{"accepted":[19062,2487,1893,231],"arm":"CachedSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[192390,25080,19140,2310],"setup":[51,0,0,0],"total":[245370,32149,24467,3125]}
+{"accepted":[54357,7215,5277,825],"arm":"EqualQuotient","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[222255,28957,20261,2729]}
+{"accepted":[54357,7215,5277,825],"arm":"EqualQuotient","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[222255,28957,20261,2729]}
+{"accepted":[31899,4137,3015,363],"arm":"EqualSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[199797,25879,17999,2267]}
+{"accepted":[31899,4137,3015,363],"arm":"EqualSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[133980,17160,11550,1320],"setup":[51,0,0,0],"total":[199797,25879,17999,2267]}
+{"accepted":[28269,3675,2685,330],"arm":"SharedSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[139590,17820,11550,1320],"setup":[51,0,0,0],"total":[201777,26077,17669,2234]}
+{"accepted":[28269,3675,2685,330],"arm":"SharedSeven","coeff":null,"counts":[330,33],"fixture":[33867,4582,3434,584],"fresh":true,"k":16341293,"rejected":[139590,17820,11550,1320],"setup":[51,0,0,0],"total":[201777,26077,17669,2234]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 91 filtered out; finished in 0.19s
+

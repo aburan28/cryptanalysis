@@ -1,0 +1,102 @@
+{
+  "branch": "research/quasilinear-relations-20261224",
+  "closed_utc": null,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -u; pids=\"\"; for seed in 11 23 37 53 71; do out=research/quasilinear_relations_20261224/data/v3-20-final2-20261225T1831Z-s${seed}; (python3 research/quasilinear_relations_20261224/run_ladder.py --binary suite/target/release/examples/quasilinear_relations --out \"$out\" --bits 20 --seed \"$seed\" --repeat --trace-controls > \"$out.driver.log\" 2>&1 && gsutil -m cp -R \"$out\" gs://clyde-frog/artifacts/quasilinear-relations-20261224-v3/ > \"$out.upload.log\" 2>&1) & pids=\"$pids $!\"; done; status=0; for pid in $pids; do wait \"$pid\" || status=1; done; exit \"$status\""
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T18:31:14+00:00",
+      "wall_s": 2503.711
+    }
+  ],
+  "commit": "379d6c60d0354fb579504a49a080c83fd9c847c2",
+  "commit_dirty": true,
+  "created_utc": "2026-12-25T18:30:22+00:00",
+  "curve_uid": null,
+  "entries": [],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T1830Z-quasilinear-v3-20-final2-c82de61a86",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 40,
+      "name": "admitted_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 21.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 40,
+      "name": "cap_exceeded_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 40,
+      "name": "timeout_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 40,
+      "name": "repeatable_cells",
+      "note": "",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 31.0
+    }
+  ],
+  "problem": "quasilinear-relations-corrected-v3",
+  "raw": [
+    {
+      "bytes": 9693665,
+      "path": "research/quasilinear_relations_20261224/data/v3-20-final2-20261225T1831Z.tar.gz",
+      "s3_uri": "s3://clyde-frog/artifacts/quasilinear-relations-20261224-v3/packages/v3-20-final2-20261225T1831Z.tar.gz",
+      "sha256": "275db7af9586e0800bf57073d612249b9ec60569a97c92a06d6ff53c98f0fe4c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": null,
+    "png": [],
+    "svg": []
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "quasilinear-v3-20-final2-c82de61a86",
+  "status": "open",
+  "summary": "",
+  "validation": null
+}

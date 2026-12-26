@@ -1,0 +1,193 @@
+schema: crypto.experiment/v1
+id: EXP-PSET-001
+version: 1
+title: Prime-field Schoof-Elkies ell-torsion point-counting vs prime-order ECDLP k mod ell blindness asymmetry
+status: draft
+owner: antigravity-wave68d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - schoof-elkies-atkin
+  - division-polynomials
+  - pohlig-hellman
+  - torsion-asymmetry
+  - lean4
+links:
+  protocol: research/prime_field_schoof_elkies_torsion_asymmetry_20261225/PROTOCOL.md
+  results: research/prime_field_schoof_elkies_torsion_asymmetry_20261225/REPORT.md
+question:
+  summary: >-
+    Quantify and formalize why polynomial-time Schoof-Elkies ell-torsion machinery
+    (division polynomials psi_ell, ring R_ell, Elkies eigenfactors f_ell) recovers exact
+    t_E mod ell and #E(F_p) on 100% of prime-order curves and k mod ell on composite
+    ell | #E curves, yet leaks 0 bits of k mod ell on prime-order ECDLP [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Does our zero-dep Rust Schoof engine recover 24/24 exact #E(F_p) via t_E mod ell
+        (ell in {2,3,5,7,11,13}) with 120/120 Elkies-Atkin splitting parity, and do composite
+        ell | #E curves achieve 160/160 Pohlig-Hellman k mod ell recovery and 100% ell-division
+        root-count k == 0 mod ell detection [pcc:unverified]?
+    - id: Q2
+      text: >-
+        On 24 cold prime-order E(F_p) curves (12..20b), does phi_ell(x) - x(Q) psi_ell(x)^2 = 0
+        have exact F_p-root count 1 (= x([ell^-1 mod N]Q)) on 100% of 1,968 targets across all
+        k mod ell classes, and do 6 psi_ell / Elkies-eigenfactor / ell-multiplication observables
+        across 24,576 points show 0.000 MI, null Z-scores, and AUC ~ 0.500 [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Does live Schoof point-counting scale polylogarithmically against Omega(sqrt(N)) cold
+        W=16 Pollard rho (64/64 verified) across 12..20b, and can >= 65 core Lean 4 v4.34.1
+        theorems certify Hom(Z/NZ, Z/ell Z) = 0, k+N residue non-invariance, unique ell-division
+        rigidity, Elkies discriminant splitting, and CRT trace uniqueness with 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Zero-dep Rust Schoof recovers 24/24 exact #E(F_p) across 12..20b prime-order curves
+        and 120/120 exact Elkies-Atkin splitting parity across ell in {3,5,7,11,13} [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q1]
+      text: >-
+        Composite ell | #E curves (16 curves 14..20b) achieve 160/160 exact Pohlig-Hellman
+        k mod ell recovery and 160/160 exact ell-division root-count detection (ell roots iff
+        k == 0 mod ell, 0 roots iff k != 0 mod ell) [pcc:unverified].
+      confidence: 0.99
+    - id: P3
+      about: [Q2]
+      text: >-
+        Prime-order E(F_p) targets (1,968/1,968 across 24 curves and ell in {2,3,5,7,11,13})
+        have exact F_p-root count 1 equal to x([ell^-1 mod N]Q) regardless of k mod ell [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q2]
+      text: >-
+        All 6 psi_ell, Elkies eigenfactor f_ell, Legendre, and x([ell]Q)-x(Q) observables
+        across 24,576 points exhibit mean MI < 0.0005 bits, |AUC - 0.500| < 0.015, and
+        Bonferroni-null Z-scores [pcc:unverified].
+      confidence: 0.98
+    - id: P5
+      about: [Q3]
+      text: >-
+        Live Schoof ops30 OLS slope in log2(N) lies in [0.02, 0.16] versus [0.44, 0.56]
+        for cold W=16 Pollard rho (64/64 verified solves) [pcc:unverified].
+      confidence: 0.98
+    - id: P6
+      about: [Q3]
+      text: >-
+        lean/SchoofElkiesTorsionAsymmetry.lean compiles under leanprover/lean4:v4.34.1 in
+        < 15 s with >= 65 theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-schoof-elkies-torsion-asymmetry-20261225
+paths:
+  root: research/prime_field_schoof_elkies_torsion_asymmetry_20261225
+  out: research/prime_field_schoof_elkies_torsion_asymmetry_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Schoof-Elkies torsion engine and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_schoof_elkies_torsion_asymmetry_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_schoof_elkies_torsion_asymmetry_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_schoof_elkies_torsion_asymmetry_20261225/native/target/release/prime_schoof_elkies_asym
+      - --seeds
+      - research/prime_field_schoof_elkies_torsion_asymmetry_20261225/SEEDS.json
+      - --out
+      - research/prime_field_schoof_elkies_torsion_asymmetry_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_schoof_elkies_torsion_asymmetry_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        24/24 prime-order curves recover exact #E(F_p) via Schoof CRT, 120/120 Elkies-Atkin
+        splitting checks match, and 160/160 composite Pohlig-Hellman + ell-division root-count
+        checks match 100% [pcc:unverified].
+      verdict: >-
+        Positive controls confirmed: zero-dep R_ell division-polynomial and Elkies machinery
+        computes t_E mod ell and composite k mod ell with 100% exactness [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        1,968/1,968 prime-order ell-division equations yield exact root count 1 equal to
+        x([ell^-1 mod N]Q), and all 6 observables across 24,576 points show mean MI < 0.0005,
+        |AUC - 0.500| < 0.015, and Bonferroni-null Z-scores [pcc:unverified].
+      verdict: >-
+        Prime-order torsion asymmetry confirmed: R_ell and Elkies eigenfactors leak 0 bits of
+        k mod ell when gcd(N, ell) = 1 [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        Schoof ops30 slope lies in [0.02, 0.16] vs Pollard rho [0.44, 0.56] (64/64 verified),
+        and Lean 4 v4.34.1 builds in < 15 s with >= 65 theorems, 0 sorry, standard axioms [pcc:unverified].
+      verdict: >-
+        Polylog point-counting vs Omega(sqrt(N)) ECDLP separation and Hom(Z/NZ, Z/ell Z) = 0
+        obstruction certified empirically and formally [pcc:unverified].
+  invalidation:
+    - Any Schoof #E(F_p) or Elkies-Atkin splitting discrepancy occurs.
+    - Any composite Pohlig-Hellman or ell-division root-count check fails.
+    - Any prime-order ell-division root count differs from 1 or mismatches x([ell^-1 mod N]Q).
+    - Any Pollard rho solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_schoof_elkies_torsion_asymmetry_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_schoof_elkies_torsion_asymmetry_20261225/REPORT.md
+    - research/prime_field_schoof_elkies_torsion_asymmetry_20261225/REPORT.svg
+    - research/prime_field_schoof_elkies_torsion_asymmetry_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-schoof-elkies-torsion-asymmetry
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never

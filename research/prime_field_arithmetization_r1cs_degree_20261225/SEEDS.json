@@ -1,0 +1,50 @@
+{
+  "study_id": "PRIME-ARITHMETIZATION-R1CS-DEGREE-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T20:50:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612255702,
+  "streams": {
+    "panel1a_mimc_primes": 202612255711,
+    "panel1a_mimc_keys": 202612255712,
+    "panel1a_mimc_consts": 202612255713,
+    "panel1c_r1cs_curves": 202612255721,
+    "panel1c_r1cs_scalars": 202612255722,
+    "panel2_lw_curves_generic": 202612255731,
+    "panel2_lw_curves_j0": 202612255732,
+    "panel3a_mle_curves": 202612255741,
+    "panel3a_mle_perm_null": 202612255742,
+    "panel3a_mle_lin_ctrl": 202612255743,
+    "panel3b_r1cs_curves": 202612255751,
+    "panel3b_r1cs_targets": 202612255752,
+    "panel3b_rho_walks": 202612255753
+  },
+  "panel1a_mimc": {
+    "prime_bits": [16, 18, 20, 22, 24],
+    "primes_per_bit": 4,
+    "rounds": [2, 3, 4]
+  },
+  "panel1c_r1cs_verify": {
+    "bits": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    "curves_per_bit": 4
+  },
+  "panel2_lw": {
+    "bits": [7, 8, 9, 10, 11, 12, 13],
+    "generic_per_bit": 3,
+    "j0_per_bit": 1
+  },
+  "panel3a_mle": {
+    "bits": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    "generic_per_bit": 1,
+    "j0_per_bit": 1,
+    "perm_null_replicates": 5
+  },
+  "panel3b_r1cs_invert": {
+    "msolve_bits": [3, 4, 5, 6, 7, 8],
+    "baseline_extra_bits": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bit": 6,
+    "msolve_timeout_ms": 1000,
+    "msolve_hash_bits": 12,
+    "rho_walk_width": 16
+  }
+}

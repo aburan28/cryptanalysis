@@ -1,0 +1,24 @@
+# Pre-Registered Predictions (`PRIME-ELL-DIVISION-CHEBOTAREV-DESCENT-20261225`)
+
+All thresholds and expected ranges below are frozen before implementation and measurement (`[pcc:unverified]`).
+
+- **P1 (Control 1A — Exact Kummer $\ell$-Descent on $\ell \mid \#E(\mathbb{F}_p)$):** Across all `24` non-prime-order curves (`14..20b`, `6` curves per $\ell \in \{2, 3, 5, 7\}$) and `1,440` non-2-torsion targets, $\deg \gcd(X^p - X, F_\ell(X; x_Q))$ equals $\ell$ (or $\ell^2$ when $E[\ell] \subset E(\mathbb{F}_p)$) if and only if $k \equiv 0 \pmod \ell$ and `0` whenever $k \not\equiv 0 \pmod \ell$, achieving **`100.0%`** precision, **`100.0%`** recall, and **`100.0%`** exact full $k \bmod \ell$ recovery via shifted tests $Q - [r]P$ (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any single false positive, false negative, or missed $k \bmod \ell$ recovery among the `1,440` targets `[pcc:unverified]`.
+
+- **P2 (Control 1B — Exact Blind $[1/\ell]Q$ Inversion Without Knowing $N$):** Across all `32` prime-order curves (`12..20b`), all $\ell \in \{2, 3, 5, 7\}$, and `1,280` targets, $\gcd(X^p - X, F_\ell(X; x_Q))$ has exact degree `1` and its unique root matches $x([\ell^{-1} \bmod N]Q)$ on **`1,280/1,280` (`100.0%`)** of targets (`[pcc:unverified]`).
+  - *Instrument failure threshold:* Any target with $\deg \gcd \ne 1$ or root mismatch `[pcc:unverified]`.
+
+- **P3 (Panel 2A — `100.0000%` Frobenius/Chebotarev Splitting-Pattern Rigidity):** Across all `8,192` full DDF factorizations (`32` prime-order curves $\times$ `4` primes $\ell \in \{2, 3, 5, 7\}$ $\times$ `64` distinct points $Q = [k]P$), the irreducible degree partition of $G_\ell(X; x_Q) = F_\ell(X; x_Q)/(X - x([\ell^{-1}]Q))$ exhibits **`0`** within-curve variance (`0.000000` bits mutual information with $k$) and matches the curve-only, $Q$-independent **unsign-quotiented $\mathrm{GL}_2(\mathbb{F}_\ell)$** Frobenius orbit-length multiset on **`8,192/8,192` (`100.0000%`)** of factorizations (`[pcc:unverified]`).
+  - *Falsification of rigidity:* Any single pair of points $Q_1, Q_2 \in E(\mathbb{F}_p) \setminus \{\mathcal{O}\}$ on the same prime-order curve yielding different DDF degree partitions for $G_\ell$ `[pcc:unverified]`.
+
+- **P4 (Panel 2B — Factor-Coefficient & Discriminant Pseudorandomness + Stickelberger Rigidity):** Across `4,096` points `[k]P` (`8` curves $\times$ `512` scalars) for each $\ell \in \{2, 3, 5, 7\}$ (`16,384` total evaluations), the discriminant Legendre symbol $\left(\frac{\operatorname{disc}(H_{d_{\min}})}{p}\right)$ is `100.0%` constant within each `(curve, ell)` matching Stickelberger $(-1)^{D - r}$ (`0.000000` bits MI), while all varying invariants (`trace_min`, `disc_mod_p`, `trace_legendre`) exhibit pooled Pearson `|r|`, binned `MI`, and length-`512` Walsh-Hadamard peak consistent with the `200`-trial permutation null (`|Z| < 2.0`, confirming `0` discrete-log leakage) (`[pcc:unverified]`).
+  - *Falsification / positive lead:* Pooled `|Z| >= 3.0` on any invariant against the permutation null across the `8` curves `[pcc:unverified]`.
+
+- **P5 (Panel 3 — Division Cost Overhead, $\Theta(N)$ Order, Factor-Base Parity & Cold Solves):**
+  1. Blind `[1/ell]Q` via $\gcd(X^p - X, F_\ell)$ incurs `10x..1,500x` higher `ops30` (and `50x..15,000x` higher `fmul`) than standard affine EC addition across $\ell \in \{2, 3, 5, 7\}$.
+  2. Exact multiplicative order $\operatorname{ord}_N(\ell)$ across all `32` prime-order curves satisfies median $\operatorname{ord}_N(\ell)/(N - 1) \ge 0.25$ and $\min \operatorname{ord}_N(\ell)/\sqrt{N} > 2.0$ (no short-cycle orbit compression).
+  3. Across `16` curves (`12..18b`, `16,384` queries each for $m = 2$ and $m = 3$), `ell_pullback` and `gell_trace` factor bases achieve exact parity (`|Z| < 2.0`) with matched-size `x_interval` and `random` bases.
+  4. Across `64/64` verified cold ECDLP targets (`192/192` verified solves across `3` solvers), both `ell_div_walk_rho` and `ell_pullback_m2` lose strictly in `fmul`, `ops30`, and wall time to matched $W = 16$ `pollard_rho_w16` (`[pcc:unverified]`).
+  - *Falsification / positive lead:* Any pullback/trace base achieving pooled `Z >= 3.0` relation-rate lift over `random`/`x_interval`, or `ell_div_walk_rho` / `ell_pullback_m2` beating `pollard_rho_w16` in `ops30` at `16..18b` `[pcc:unverified]`.
+
+- **P6 (Panel 4 — Zero-Dependency Core Lean 4 Formalization):** `lean/PrimeEllDivisionChebotarevDescent.lean` compiles cleanly under `leanprover/lean4:v4.34.1` in `< 15 s` with `>= 55` constructive proved theorems, `0 sorry`, and standard axioms only, certifying $Q_0$-translation Frobenius equivariance, negation-collision avoidance ($\gcd(2\ell, N) = 1$), Kummer $\ell$-descent soundness vs prime-order index-1 collapse, and $\ell$-division automorphism conservation for factor-base relations (`[pcc:unverified]`).

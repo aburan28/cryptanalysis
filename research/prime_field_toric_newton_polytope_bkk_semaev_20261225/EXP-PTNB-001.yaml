@@ -1,0 +1,198 @@
+schema: crypto.experiment/v1
+id: EXP-PTNB-001
+version: 1
+title: BKK Mixed Volume, Exact 2D/3D Newton Polytopes Newt(S_3) & Newt(S_4), and Sparse Toric Resultant Matrices on Prime-Field Semaev Systems
+status: draft
+owner: antigravity-wave76a
+created: "2026-12-26"
+tags:
+  - prime-field-ecdlp
+  - bkk-mixed-volume
+  - newton-polytope
+  - toric-resultant
+  - semaev
+  - weil-descent
+  - lean4
+links:
+  protocol: research/prime_field_toric_newton_polytope_bkk_semaev_20261225/PROTOCOL.md
+  results: research/prime_field_toric_newton_polytope_bkk_semaev_20261225/REPORT.md
+question:
+  summary: >-
+    Audit BKK mixed volume, exact 2D/3D Newton polytopes Newt(S_3) and Newt(S_4),
+    and sparse toric resultant matrices on prime-field E(F_p) Semaev systems vs
+    live sparse toric and composite-extension F_{p^3} Weil-descent positive controls,
+    with formal Lean 4 v4.34.1 verification [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact 2D/3D lattice convex hull, Minkowski-sum inclusion-exclusion MV,
+        and sparse Newton-polytope Macaulay elimination achieve 2x..16x BKK compression,
+        3x..30x smaller matrices, 5x..100x fewer F_p-muls, and 100% torus-root recovery
+        on sparse multilinear and toric positive controls [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Does F_{p^3} Weil descent of S_3 yield exact 3D MV <= 24..28 < 64 strictly O(1)
+        independent of p, and do live verified F_{p^3} Weil-descent ECDLP solves achieve
+        sub-rho scaling slope < 0.50 vs log_2(p^3) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On cold prime-field E(F_p), do Newt(S_3) and Newt(S_4) trim only an O(1) constant
+        factor (2x..4x) while factor-base MV grows strictly as Theta(|B|)/Theta(|B|^2),
+        does BKK sharpness hold across 9,600 cold instances (|Z| < 2), and do both
+        toric_bkk_s3_fp_ic and dense_bezout_s3_fp_ic lose strictly to cold <-1>-rho
+        at 12b..18b [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can >= 80 constructive 0-sorry theorems covering 2D/3D MV, BKK <= Bezout,
+        exact Newt(S_3) geometry/volumes, F_{p^3} O(1) bounds, and prime-field
+        Omega(p^(2/3))/Omega(p^(3/4)) IC barriers be verified in zero-dep Lean 4 v4.34.1 [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Sparse toric controls achieve 2x..16x MV/Bezout compression, 3x..30x matrix
+        size reduction, 5x..100x+ F_p-mul speedup, and 100% torus-root recovery [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        F_{p^3} Weil-descent S_3 achieves O(1) MV <= 28 < 64 across all tested primes,
+        and 16/16 live verified F_{p^3} solves exhibit relation-call slope < 0.50 [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q3]
+      text: >-
+        Newt(S_3) has V_3 = 28 (generic), 27 (j=0), 16 (j=1728) < 48 < 64, while
+        factor-base MV scales strictly as 2|B|, 2|B|^2, and 4|B|^2 across |B|=4..64 [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        Cold E(F_p) BKK sharpness exceeds 99.5% across 9,600 instances with interval
+        torus-root density matching random sparse Newt(S_3) polynomials (|Z| < 2.0) [pcc:unverified].
+      confidence: 0.95
+    - id: P5
+      about: [Q3]
+      text: >-
+        All 72/72 live ECDLP solves verify [k_rec]G == Q; toric_bkk_s3_fp_ic trims
+        2x..6x fmuls over dense_bezout_s3_fp_ic yet both scale super-rho and lose
+        strictly to cold_neg1_rho_w16 at 16b..18b [pcc:unverified].
+      confidence: 0.97
+    - id: P6
+      about: [Q4]
+      text: >-
+        Zero-dep core Lean 4 v4.34.1 formalization builds in < 15 s with >= 80
+        constructive 0-sorry theorems and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-toric-newton-polytope-bkk-semaev-20261225
+paths:
+  root: research/prime_field_toric_newton_polytope_bkk_semaev_20261225
+  out: research/prime_field_toric_newton_polytope_bkk_semaev_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_toric_newton_polytope_bkk_semaev_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_toric_newton_polytope_bkk_semaev_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_toric_newton_polytope_bkk_semaev_20261225/native/target/release/prime_toric_bkk_semaev
+      - --seeds
+      - research/prime_field_toric_newton_polytope_bkk_semaev_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-toric-newton-polytope-bkk-semaev/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-toric-newton-polytope-bkk-semaev/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        Sparse toric controls confirm 2x..16x BKK compression, 3x..30x matrix reduction,
+        5x..100x+ fmul speedup, 100% root recovery, and F_{p^3} Weil descent confirms
+        O(1) MV <= 28 < 64 with sub-rho slope < 0.50 [pcc:unverified].
+      verdict: >-
+        Both positive controls calibrated: BKK toric geometry delivers genuine
+        algebraic speedup whenever Newton polytopes remain O(1) in p [pcc:unverified].
+    - id: R2
+      about: [Q3]
+      when: >-
+        Cold E(F_p) factor-base MV scales as 2|B|, 2|B|^2, 4|B|^2 across |B|=4..64,
+        9,600-instance BKK sharpness holds with |Z| < 2.0, and both prime-field S_3
+        resultant solvers lose strictly to cold <-1>-rho at 12b..18b [pcc:unverified].
+      verdict: >-
+        Scoped negative prime-field result: Newton-polytope sparsity trims only an O(1)
+        factor (2x..4x) while prime-field factor-base vanishing polynomials force
+        polynomial MV growth and preserve the super-rho IC barrier [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 80 constructive 0-sorry theorems
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal BKK mixed-volume, Newt(S_3) geometry, and prime-field IC barrier certified
+        in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Positive Control A family fails 100% torus-root recovery or exceeds MV.
+    - Any Positive Control B F_{p^3} solve fails [k_rec]G == Q or MV grows with p.
+    - Any E2E ECDLP solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_toric_newton_polytope_bkk_semaev_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_toric_newton_polytope_bkk_semaev_20261225/REPORT.md
+    - research/prime_field_toric_newton_polytope_bkk_semaev_20261225/REPORT.svg
+    - research/prime_field_toric_newton_polytope_bkk_semaev_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-toric-newton-polytope-bkk-semaev
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

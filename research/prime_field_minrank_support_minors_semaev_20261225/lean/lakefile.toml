@@ -1,0 +1,6 @@
+name = "minRankSupportMinorsSemaev"
+version = "0.1.0"
+defaultTargets = ["MinRankSupportMinorsSemaev"]
+
+[[lean_lib]]
+name = "MinRankSupportMinorsSemaev"

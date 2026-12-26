@@ -1,0 +1,2 @@
+id=blind-1 setup_s=4.676717 vars=285908 clauses=819151 xors=13910
+id=blind-1 lowered_xors=5456 added_clauses=23506 conversion_s=0.431900

@@ -1,0 +1,55 @@
+{
+  "algorithm_claimed": false,
+  "color_class_sizes": [
+    3,
+    2,
+    2,
+    2
+  ],
+  "colored": {
+    "basis": [
+      "b - 6",
+      "c - 10"
+    ],
+    "basis_total_terms": 4,
+    "input_equations": 4,
+    "input_max_total_degree": 3,
+    "input_total_terms": 25,
+    "max_raw_s_degree": 4,
+    "max_raw_s_terms": 7,
+    "s_pairs": 5
+  },
+  "colors": [
+    0,
+    1,
+    2,
+    0,
+    3,
+    1,
+    2,
+    3,
+    0
+  ],
+  "field_zeros": [
+    [
+      6,
+      10
+    ]
+  ],
+  "length": 4,
+  "panel_sha256": "6698551be8101f2546665d7b99d4ceaf4b0c5194a0554f4bc5ef0a64e13ab78f",
+  "planted_coordinates": [
+    6,
+    10
+  ],
+  "planted_indices": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "pool_size": 9,
+  "prime": 31,
+  "protocol": "unique_thinning_colored_linear_protocol.md",
+  "signed_baseline_s_pairs": 38
+}

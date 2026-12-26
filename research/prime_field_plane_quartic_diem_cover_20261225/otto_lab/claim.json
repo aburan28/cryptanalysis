@@ -1,0 +1,13 @@
+{
+  "measurements_file": "measurements.json",
+  "measurements_sha256": "7379799194638ff77b5834362fb3b086f20eeb4c8087d4f20c2444f4b6483656",
+  "lean_file": "PlaneQuarticDiemCover.lean",
+  "lean_sha256": "859f32180d6ab2ed041b1cd8e24cbfe90099663a262a7b92ad7d35941f928b74",
+  "lean_theorems": 91,
+  "p1_curves_smooth_verified": 24,
+  "p1_quotient_pushforward_ok": 18432,
+  "p2_e2e_solves_verified": 48,
+  "p3_s4_relations_zero": 4000,
+  "p3_rank_gain_mod_r1_sum": 0,
+  "falsifier_triggered": false
+}

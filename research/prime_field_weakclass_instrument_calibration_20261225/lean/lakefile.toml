@@ -1,0 +1,6 @@
+name = "weakClassInstrumentCalibration"
+version = "0.1.0"
+defaultTargets = ["WeakClassInstrumentCalibration"]
+
+[[lean_lib]]
+name = "WeakClassInstrumentCalibration"

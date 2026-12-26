@@ -1,0 +1,15 @@
+# Prospective correlated-Frobenius source product
+
+Status: frozen before implementation, build or outcome. This candidate keeps the exact ECC2K-130 K0 normal-weight-at-most-five projected source, the two adjacent-image arms at mask `[false,true,false,true,false]`, threshold-128 Karatsuba multiplication everywhere else, four S3 links, and the same independent group/S6/signed-row verifier. It changes **only** the five source products `u^4*u^8` inside `[4]` projection. The prior external XOR-aware solver returned unknown, and the cyclic-window source added clauses in a matched circuit. This is an encoding-cost hypothesis, not an asymptotic or novelty claim. [pcc:unverified]
+
+Write `u=sum_i n_i b_i` in the published 131-element normal basis. With `a_i=b_i^4` and `c_i=b_i^8`, the exact field product is
+
+`u^4*u^8 = sum_i n_i(a_i*c_i) + sum_{i<j}(n_i AND n_j)(a_i*c_j+a_j*c_i)`.
+
+Precompute these 131 diagonal and `C(131,2)=8,515` cross coefficients over the published polynomial field, allocate one Boolean AND per unordered pair, and constrain all 131 output bits by XOR parity rows. This exploits the two operands' common source; it is not a reduction in algebraic security. Compare every constructed product against native GF(2^131) multiplication, including zero, singleton, pairs and fixed weight-five seeds, and reject a one-bit-mutated output. No scalar or target may enter these product controls. [pcc:unverified]
+
+Add an opt-in static five-S3 encoding using this source product on every leaf; leave all other multipliers and search settings unchanged. On a deterministic constructed five-point input, require SAT plus independent full group/S6/signed-Frobenius-row replay and altered-target UNSAT with the same fixed wires. Then build, but do not solve, coordinate-input blind-0 from the existing four-target panel. Lower XOR rows of arity at most four exactly as in the matched prior static control. Record original versus candidate variables, CNF clauses, XOR rows, full control wall/CPU/RSS, cold Rust1.88 release build and storage. Use a single 120 s/4 GiB control process and create-new receipts, with no retry or cap increase after an outcome. A failed control stops before ordinary targets. [pcc:unverified]
+
+Prediction: at least 10,000 fewer variables and 25,000 fewer clauses than the prior masked static 311,248-variable / 888,561-clause / 16,415-XOR circuit, without increasing retained XOR rows or exceeding the 4 GiB control cap. If exact controls and these resource criteria pass, freeze a separate blinded ordinary-target protocol before any query and independently replay each proposed witness. A smaller circuit alone is no relation yield, independent rank, matched signed-Frobenius rho speedup, scalar recovery or `p^{o(1)}` oracle. [pcc:unverified]
+
+Sources checked: `suite/src/cryptanalysis/projected_s3_sat.rs`, `projected_weight_sat.rs`, `projected_five_union_sat.rs`, `ecc2k130_index_calculus.rs`, and the exact [prior masked control](../ecc2k130-one-split-mixed-xor-20261225/RESULT.md). Shared research-kb CLI and sibling lead-atlas checkout were unavailable in this workspace; no claim of first use is made. [pcc:unverified]

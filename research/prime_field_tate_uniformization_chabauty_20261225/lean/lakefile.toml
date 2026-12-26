@@ -1,0 +1,6 @@
+name = "tateUniformizationChabauty"
+version = "0.1.0"
+defaultTargets = ["TateUniformizationChabauty"]
+
+[[lean_lib]]
+name = "TateUniformizationChabauty"

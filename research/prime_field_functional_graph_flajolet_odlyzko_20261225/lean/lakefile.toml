@@ -1,0 +1,6 @@
+name = "flajoletOdlyzkoGraph"
+version = "0.1.0"
+defaultTargets = ["FlajoletOdlyzkoGraph"]
+
+[[lean_lib]]
+name = "FlajoletOdlyzkoGraph"

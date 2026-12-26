@@ -16,7 +16,7 @@ at each level. The resulting conditional ledger is
 This is an accounting lemma, not an assertion that such a partition ladder
 exists. It assumes that the states and compatible list entries can be indexed
 within the displayed cost and that a final candidate is independently
-verified.
+verified. [pcc:unverified]
 
 ## Consequences
 
@@ -45,6 +45,37 @@ is finite and is not used as an asymptotic lower bound. It does sharpen the
 positive target: a useful construction must provide a nested, efficiently
 indexable partition ladder with `A = N^o(1/a)`, not merely a mildly biased
 coordinate hash. [pcc:unverified]
+
+## Additive-energy companion
+
+The [frozen eight-bucket energy control](wagner_bucket_energy_protocol.md)
+reuses three public genus-two prime-order subgroups. It measures each
+bucket's `|A+A|/|A|` and `E(A)/|A|^3` exactly, then takes the median
+over eight buckets. The hidden-scalar interval is an oracle positive
+control; five Mumford-coordinate families are computable candidates;
+the balanced hash is a deterministic negative control. The table
+gives the range across the five Mumford families. [pcc:unverified]
+
+| Field / subgroup order | Hidden interval doubling / energy | Balanced hash doubling / energy | Mumford doubling range / energy range |
+| --- | --- | --- | --- |
+| `11 / 233` | `1.966 / 0.667` | `7.103 / 0.176` | `6.199–6.700 / 0.180–0.224` |
+| `31 / 179` | `1.955 / 0.667` | `6.500 / 0.192` | `5.959–6.348 / 0.197–0.236` |
+| `53 / 2719` | `1.997 / 0.667` | `7.997 / 0.129` | `7.653–8.169 / 0.129–0.135` |
+
+All predeclared thresholds on the largest fixture hold: the hidden
+interval has doubling below `2.1` and energy above `0.55`; every
+Mumford family and the hash have doubling above `7` and energy below
+`0.25`. The five natural coordinate families have near-full
+sumsets and energy close to the hash control on that fixture. The
+[raw JSON](wagner_bucket_energy.json),
+[stage log](wagner_bucket_energy.stderr), and exit status `0` replayed
+byte-for-byte. JSON SHA-256 is
+`f91d2f8f5bc30295e800b43ece554944aea18e7fc05751c357ed4e09d266a5cd`;
+stderr SHA-256 is
+`9c6ffa04bc2e0557b066ae9a7bf9bf45067b1e43ee79f22a592ea81b6f2e097f`.
+This reinforces the earlier ambiguity control for these finite
+families; it does not rule out a different computable filter or
+prove an asymptotic lower bound. [pcc:unverified]
 
 ## Frozen ledger protocol
 

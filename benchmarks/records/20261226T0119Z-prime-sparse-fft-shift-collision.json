@@ -1,0 +1,171 @@
+{
+  "branch": "research/prime-sparse-fft-shift-collision-20261225",
+  "closed_utc": "2026-12-26T01:22:49+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_sparse_fft_shift_collision_20261225/native/target/release/prime_sparse_fft_shift",
+        "--seeds",
+        "research/prime_field_sparse_fft_shift_collision_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-sparse-fft-shift-collision/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T01:19:51+00:00",
+      "wall_s": 2.046
+    }
+  ],
+  "commit": "9ce942c1c10e34dd8b6c5b6c4c8c1b50dac50df8",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T01:19:51+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-sparse-fft-shift-collision"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0119Z-prime-sparse-fft-shift-collision",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 96,
+      "name": "p1a_prony_exact_count",
+      "note": "Panel 1A s-sparse Fourier Prony/Hankel SVD exact shift recoveries (96/96, max sv_{s+1}/sv_1=3.66e-16)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 96.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 48,
+      "name": "p1b_smart_verified_count",
+      "note": "Panel 1B anomalous #E(F_p)=p Smart p-adic lift verified M=2 solves (48/48, 672/672 Delta^2=0)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 24,
+      "name": "p2_wiener_sf_ec",
+      "note": "Panel 2 E(F_p) mean Bluestein DFT Wiener spectral flatness across 24 curves 9..14b (neg_sym_null=0.2819, Z=+1.40; perm_null=0.5624)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.2885
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_top_sqrt_energy_slope",
+      "note": "Panel 2 top-floor(sqrt(N)) spectral energy OLS log-log slope vs N (R^2=0.9757, 7.85% at 14b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        -0.3712,
+        -0.3228
+      ],
+      "unit": "ratio",
+      "value": -0.347
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 72,
+      "name": "p2_hankel_full_rank_count",
+      "note": "Panel 2 Hankel SVD (r in {16,32,64}) full rank >1e-6 count (72/72, min sv_ratio=1.34e-4, pooled Z=+1.15)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 72.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 383,
+      "name": "p3_subrho_non_overlap_rec",
+      "note": "Panel 3A sub-rho (alpha<=0.45) non-overlapping aliased shift xcorr recoveries (0/383; 0/640 dilation)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 128,
+      "name": "p3_alpha55_strided_verified",
+      "note": "Panel 3A alpha=0.55 strided BSGS verified [k_rec]P==Q solves (128/128; 127/128=99.22% at alpha=0.50)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 128.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 7168,
+      "name": "p3_overlap_max_birthday_err",
+      "note": "Panel 3B max absolute deviation from 1-exp(-M^2/N) across 7,168 trials (dilation 0.0284, strided 0.0156)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.0349
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end zero-dep Rust probe wall time (Panels 1+2+3)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 2.046
+    }
+  ],
+  "problem": "ecdlp:prime-sparse-fft-shift-collision",
+  "raw": [
+    {
+      "bytes": 49389,
+      "path": "benchmarks/20261225-prime-sparse-fft-shift-collision/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/f9/f920b5c2357dce2506c9f62177bf56849a6acf3c9aa7f5d56cc0830ad45ba941",
+      "sha256": "f920b5c2357dce2506c9f62177bf56849a6acf3c9aa7f5d56cc0830ad45ba941",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_sparse_fft_shift_collision_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_sparse_fft_shift_collision_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-sparse-fft-shift-collision",
+  "status": "measured",
+  "summary": "Wave 60C prime-field E(F_p) sparse-FFT / Prony shift-detection & M=Theta(sqrt(N)) overlap barrier: P1 96/96 Prony/Hankel SVD (M=4s<<sqrt(N), max sv_{s+1}=3.66e-16) + 48/48 anomalous Smart lift (M=2, 672/672 Delta^2=0); P2 24 curves (9..14b) Bluestein DFT Wiener SF=0.2885 matching chi_1^2 even null (0.2819, Z=+1.40; perm null 0.5624), top-sqrt(N) OLS slope -0.3470 (R^2=0.9757), autocorr Z=-0.76, 72/72 Hankel full rank (>1e-6, Z=+1.15); P3 16 curves (12..18b) 0/633 non-overlap aliased shift & 0/640 dilation rec, strided BSGS 99.22% at alpha=0.50 & 128/128 (100%) at alpha=0.55, 7,168 overlap trials matching birthday (err<=0.0349) & strided (0.0156) laws; P4 78 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

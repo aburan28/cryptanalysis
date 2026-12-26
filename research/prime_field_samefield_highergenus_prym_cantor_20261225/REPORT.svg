@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="780" viewBox="0 0 1140 780">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.8px; font-weight: 700; }
+  .subtitle { font-size: 9.6px; fill: #475569; }
+  .ptitle { font-size: 12.0px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.0px; fill: #475569; }
+  .lbl { font-size: 9.6px; font-weight: 600; fill: #334155; }
+  .note { font-size: 8.7px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1140" height="780" fill="#f8fafc"/>
+<text x="24" y="28" class="title">Wave 66C: Same-Field Prime-Order E(F_p) Higher-Genus Covers (g = 2, 3) &amp; Prym Cantor-Mumford Paradox</text>
+<text x="24" y="45" class="subtitle">PRIME-SAMEFIELD-HIGHERGENUS-PRYM-CANTOR-20261225 | P1: 14 Jac(C_3) (42/42) | P2: 16 bielliptic C_3-&gt;E (4096 homs) | P3: 16 Kuhn C_2-&gt;E (48/48 IC) | P4: 90 Lean 4 thms [pcc:unverified]</text>
+<rect x="20" y="58" width="540" height="336" class="card"/>
+<rect x="580" y="58" width="540" height="336" class="card"/>
+<rect x="20" y="414" width="540" height="344" class="card"/>
+<rect x="580" y="414" width="540" height="344" class="card"/>
+<text x="34" y="80" class="ptitle">A. Positive Control: Jac(C_3)(F_p) GTTD IC Beats Jac(C_3) Rho</text>
+<line x1="78" y1="332.9" x2="538" y2="332.9" class="grid"/>
+<text x="71" y="335.9" text-anchor="end" class="tick">2^7</text>
+<line x1="78" y1="280.7" x2="538" y2="280.7" class="grid"/>
+<text x="71" y="283.7" text-anchor="end" class="tick">2^9</text>
+<line x1="78" y1="228.5" x2="538" y2="228.5" class="grid"/>
+<text x="71" y="231.5" text-anchor="end" class="tick">2^11</text>
+<line x1="78" y1="176.3" x2="538" y2="176.3" class="grid"/>
+<text x="71" y="179.3" text-anchor="end" class="tick">2^13</text>
+<line x1="78" y1="124.1" x2="538" y2="124.1" class="grid"/>
+<text x="71" y="127.1" text-anchor="end" class="tick">2^15</text>
+<line x1="118.0" y1="98" x2="118.0" y2="346" class="grid"/>
+<text x="118.0" y="360" text-anchor="middle" class="tick">15b</text>
+<line x1="198.0" y1="98" x2="198.0" y2="346" class="grid"/>
+<text x="198.0" y="360" text-anchor="middle" class="tick">17b</text>
+<line x1="278.0" y1="98" x2="278.0" y2="346" class="grid"/>
+<text x="278.0" y="360" text-anchor="middle" class="tick">19b</text>
+<line x1="358.0" y1="98" x2="358.0" y2="346" class="grid"/>
+<text x="358.0" y="360" text-anchor="middle" class="tick">21b</text>
+<line x1="438.0" y1="98" x2="438.0" y2="346" class="grid"/>
+<text x="438.0" y="360" text-anchor="middle" class="tick">23b</text>
+<line x1="518.0" y1="98" x2="518.0" y2="346" class="grid"/>
+<text x="518.0" y="360" text-anchor="middle" class="tick">25b</text>
+<line x1="78" y1="98" x2="78" y2="346" class="axis"/>
+<line x1="78" y1="346" x2="538" y2="346" class="axis"/>
+<path d="M98.0,325.3 L518.0,247.9" fill="none" stroke="#059669" stroke-width="1.9" stroke-dasharray="5,3"/>
+<path d="M98.0,286.5 L518.0,132.3" fill="none" stroke="#dc2626" stroke-width="1.9" stroke-dasharray="5,3"/>
+<circle cx="102.6" cy="312.8" r="3.4" fill="#059669"/>
+<rect x="99.6" y="278.6" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="150.1" cy="314.1" r="3.4" fill="#059669"/>
+<rect x="147.1" y="276.2" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="192.7" cy="314.7" r="3.4" fill="#059669"/>
+<rect x="189.7" y="261.6" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="224.2" cy="304.8" r="3.4" fill="#059669"/>
+<rect x="221.2" y="248.1" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="241.9" cy="300.5" r="3.4" fill="#059669"/>
+<rect x="238.9" y="206.6" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="268.5" cy="295.1" r="3.4" fill="#059669"/>
+<rect x="265.5" y="225.7" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="302.3" cy="284.9" r="3.4" fill="#059669"/>
+<rect x="299.3" y="197.3" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="345.9" cy="289.4" r="3.4" fill="#059669"/>
+<rect x="342.9" y="177.8" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="362.4" cy="281.7" r="3.4" fill="#059669"/>
+<rect x="359.4" y="187.7" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="383.3" cy="272.0" r="3.4" fill="#059669"/>
+<rect x="380.3" y="178.8" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="426.5" cy="265.3" r="3.4" fill="#059669"/>
+<rect x="423.5" y="185.1" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="440.6" cy="262.7" r="3.4" fill="#059669"/>
+<rect x="437.6" y="127.5" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="474.3" cy="249.3" r="3.4" fill="#059669"/>
+<rect x="471.3" y="147.1" width="6.0" height="6.0" fill="#dc2626"/>
+<circle cx="512.0" cy="243.6" r="3.4" fill="#059669"/>
+<rect x="509.0" y="149.6" width="6.0" height="6.0" fill="#dc2626"/>
+<text x="308.0" y="378" text-anchor="middle" class="lbl">log2 |Jac(C_3)(F_p)| (bits, p in 31..307)</text>
+<text x="35" y="222.0" text-anchor="middle" class="lbl" transform="rotate(-90 35 222.0)">Cantor Group Ops</text>
+<rect x="86" y="106" width="246" height="44" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<circle cx="97" cy="120" r="3.4" fill="#059669"/>
+<text x="106" y="123" class="note">g=3 GTTD IC: slope 0.282 (&lt;0.50; 11.2x win @25b)</text>
+<rect x="94" y="133" width="6.0" height="6.0" fill="#dc2626"/>
+<text x="106" y="139" class="note">Jac(C_3) W=16 Rho: slope 0.563 (42/42 verified)</text>
+<text x="594" y="80" class="ptitle">B. Same-Field E(F_p) Transfer Blowup: ops30 vs Prime p (10..16b)</text>
+<line x1="640" y1="322.4" x2="1098" y2="322.4" class="grid"/>
+<text x="633" y="325.4" text-anchor="end" class="tick">2^12</text>
+<line x1="640" y1="275.1" x2="1098" y2="275.1" class="grid"/>
+<text x="633" y="278.1" text-anchor="end" class="tick">2^16</text>
+<line x1="640" y1="227.9" x2="1098" y2="227.9" class="grid"/>
+<text x="633" y="230.9" text-anchor="end" class="tick">2^20</text>
+<line x1="640" y1="180.7" x2="1098" y2="180.7" class="grid"/>
+<text x="633" y="183.7" text-anchor="end" class="tick">2^24</text>
+<line x1="640" y1="133.4" x2="1098" y2="133.4" class="grid"/>
+<text x="633" y="136.4" text-anchor="end" class="tick">2^28</text>
+<line x1="701.1" y1="98" x2="701.1" y2="346" class="grid"/>
+<text x="701.1" y="360" text-anchor="middle" class="tick">10b</text>
+<line x1="762.1" y1="98" x2="762.1" y2="346" class="grid"/>
+<text x="762.1" y="360" text-anchor="middle" class="tick">11b</text>
+<line x1="823.2" y1="98" x2="823.2" y2="346" class="grid"/>
+<text x="823.2" y="360" text-anchor="middle" class="tick">12b</text>
+<line x1="884.3" y1="98" x2="884.3" y2="346" class="grid"/>
+<text x="884.3" y="360" text-anchor="middle" class="tick">13b</text>
+<line x1="945.3" y1="98" x2="945.3" y2="346" class="grid"/>
+<text x="945.3" y="360" text-anchor="middle" class="tick">14b</text>
+<line x1="1006.4" y1="98" x2="1006.4" y2="346" class="grid"/>
+<text x="1006.4" y="360" text-anchor="middle" class="tick">15b</text>
+<line x1="1067.5" y1="98" x2="1067.5" y2="346" class="grid"/>
+<text x="1067.5" y="360" text-anchor="middle" class="tick">16b</text>
+<line x1="640" y1="98" x2="640" y2="346" class="axis"/>
+<line x1="640" y1="346" x2="1098" y2="346" class="axis"/>
+<path d="M658.3,215.8 L1073.6,108.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+<path d="M658.3,268.0 L1073.6,188.9" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+<path d="M658.3,328.8 L1073.6,291.9" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="687.4" cy="206.8" r="3.3" fill="#dc2626"/>
+<circle cx="687.4" cy="326.5" r="3.0" fill="#2563eb"/>
+<circle cx="681.6" cy="208.3" r="3.3" fill="#dc2626"/>
+<circle cx="681.6" cy="321.2" r="3.0" fill="#2563eb"/>
+<circle cx="758.8" cy="190.3" r="3.3" fill="#dc2626"/>
+<circle cx="758.8" cy="327.7" r="3.0" fill="#2563eb"/>
+<circle cx="733.6" cy="196.8" r="3.3" fill="#dc2626"/>
+<circle cx="733.6" cy="318.7" r="3.0" fill="#2563eb"/>
+<circle cx="794.7" cy="180.7" r="3.3" fill="#dc2626"/>
+<circle cx="794.7" cy="317.2" r="3.0" fill="#2563eb"/>
+<circle cx="799.7" cy="180.7" r="3.3" fill="#dc2626"/>
+<circle cx="799.7" cy="325.0" r="3.0" fill="#2563eb"/>
+<circle cx="841.8" cy="168.7" r="3.3" fill="#dc2626"/>
+<circle cx="841.8" cy="304.8" r="3.0" fill="#2563eb"/>
+<circle cx="873.3" cy="160.7" r="3.3" fill="#dc2626"/>
+<circle cx="873.3" cy="311.3" r="3.0" fill="#2563eb"/>
+<circle cx="909.5" cy="150.8" r="3.3" fill="#dc2626"/>
+<circle cx="909.5" cy="309.1" r="3.0" fill="#2563eb"/>
+<circle cx="923.7" cy="147.5" r="3.3" fill="#dc2626"/>
+<circle cx="923.7" cy="301.9" r="3.0" fill="#2563eb"/>
+<circle cx="950.6" cy="139.7" r="3.3" fill="#dc2626"/>
+<circle cx="950.6" cy="299.1" r="3.0" fill="#2563eb"/>
+<circle cx="984.4" cy="131.7" r="3.3" fill="#dc2626"/>
+<circle cx="984.4" cy="297.8" r="3.0" fill="#2563eb"/>
+<circle cx="980.3" cy="131.3" r="3.3" fill="#dc2626"/>
+<circle cx="980.3" cy="300.7" r="3.0" fill="#2563eb"/>
+<circle cx="1059.7" cy="111.6" r="3.3" fill="#dc2626"/>
+<circle cx="1059.7" cy="290.7" r="3.0" fill="#2563eb"/>
+<circle cx="1066.9" cy="108.9" r="3.3" fill="#dc2626"/>
+<circle cx="1066.9" cy="288.4" r="3.0" fill="#2563eb"/>
+<circle cx="1036.6" cy="117.1" r="3.3" fill="#dc2626"/>
+<circle cx="1036.6" cy="305.4" r="3.0" fill="#2563eb"/>
+<rect x="694.0" y="256.8" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="652.1" y="263.9" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="714.8" y="252.4" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="757.6" y="249.0" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="798.3" y="238.9" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="770.7" y="242.2" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="877.8" y="222.9" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="850.2" y="230.8" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="908.4" y="217.5" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="938.5" y="211.6" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="957.0" y="206.9" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="971.2" y="204.2" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="974.0" y="205.7" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="1042.4" y="190.3" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="1035.8" y="191.6" width="5.8" height="5.8" fill="#d97706"/>
+<rect x="1032.1" y="192.6" width="5.8" height="5.8" fill="#d97706"/>
+<text x="869.0" y="378" text-anchor="middle" class="lbl">log2(p) (prime field bits)</text>
+<text x="595" y="222.0" text-anchor="middle" class="lbl" transform="rotate(-90 595 222.0)">Total Field ops30 (I=30M)</text>
+<rect x="648" y="104" width="268" height="58" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<circle cx="659" cy="118" r="3.3" fill="#dc2626"/>
+<text x="668" y="121" class="note">P2 Bielliptic g=3 IC: slope 1.343 (45,878x @16b)</text>
+<rect x="656" y="131" width="5.8" height="5.8" fill="#d97706"/>
+<text x="668" y="137" class="note">P3 Kuhn g=2 IC: slope 0.986 (357x @16b)</text>
+<circle cx="659" cy="151" r="3.0" fill="#2563eb"/>
+<text x="668" y="154" class="note">Direct E(F_p) W=16 Rho: slope 0.459 (baseline)</text>
+<text x="34" y="436" class="ptitle">C. Mumford Smoothness Calibration (65,536 Trials / Regime, 50% FB)</text>
+<line x1="80" y1="704.0" x2="536" y2="704.0" class="grid"/>
+<text x="73" y="707.0" text-anchor="end" class="tick">0%</text>
+<line x1="80" y1="654.8" x2="536" y2="654.8" class="grid"/>
+<text x="73" y="657.8" text-anchor="end" class="tick">3%</text>
+<line x1="80" y1="605.6" x2="536" y2="605.6" class="grid"/>
+<text x="73" y="608.6" text-anchor="end" class="tick">6%</text>
+<line x1="80" y1="556.4" x2="536" y2="556.4" class="grid"/>
+<text x="73" y="559.4" text-anchor="end" class="tick">9%</text>
+<line x1="80" y1="507.2" x2="536" y2="507.2" class="grid"/>
+<text x="73" y="510.2" text-anchor="end" class="tick">12%</text>
+<line x1="80" y1="458.0" x2="536" y2="458.0" class="grid"/>
+<text x="73" y="461.0" text-anchor="end" class="tick">15%</text>
+<line x1="80" y1="458" x2="80" y2="704" class="axis"/>
+<line x1="80" y1="704" x2="536" y2="704" class="axis"/>
+<rect x="94.4" y="496.8" width="47.1" height="207.2" fill="#64748b" rx="2"/>
+<text x="118.0" y="482.8" text-anchor="middle" class="note">12.63%</text>
+<text x="118.0" y="492.8" text-anchor="middle" class="tick">exact</text>
+<text x="118.0" y="718" text-anchor="middle" class="tick">P3 Theory</text>
+<text x="118.0" y="729" text-anchor="middle" class="tick">(1/2)(0.5)^2</text>
+<rect x="170.4" y="497.7" width="47.1" height="206.3" fill="#d97706" rx="2"/>
+<text x="194.0" y="483.7" text-anchor="middle" class="note">12.58%</text>
+<text x="194.0" y="493.7" text-anchor="middle" class="tick">Z=-0.44</text>
+<text x="194.0" y="718" text-anchor="middle" class="tick">P3 Generic</text>
+<text x="194.0" y="729" text-anchor="middle" class="tick">Jac(C_2)</text>
+<rect x="246.4" y="494.9" width="47.1" height="209.1" fill="#f59e0b" rx="2"/>
+<text x="270.0" y="480.9" text-anchor="middle" class="note">12.75%</text>
+<text x="270.0" y="490.9" text-anchor="middle" class="tick">Z=+0.90</text>
+<text x="270.0" y="718" text-anchor="middle" class="tick">P3 Kuhn</text>
+<text x="270.0" y="729" text-anchor="middle" class="tick">pi_3^*+D_E'</text>
+<rect x="322.4" y="669.9" width="47.1" height="34.1" fill="#64748b" rx="2"/>
+<text x="346.0" y="655.9" text-anchor="middle" class="note">2.08%</text>
+<text x="346.0" y="665.9" text-anchor="middle" class="tick">exact</text>
+<text x="346.0" y="718" text-anchor="middle" class="tick">P2 Theory</text>
+<text x="346.0" y="729" text-anchor="middle" class="tick">(1/6)(0.5)^3</text>
+<rect x="398.4" y="669.9" width="47.1" height="34.1" fill="#dc2626" rx="2"/>
+<text x="422.0" y="655.9" text-anchor="middle" class="note">2.08%</text>
+<text x="422.0" y="665.9" text-anchor="middle" class="tick">Z=-0.02</text>
+<text x="422.0" y="718" text-anchor="middle" class="tick">P2 Generic</text>
+<text x="422.0" y="729" text-anchor="middle" class="tick">Jac(C_3)</text>
+<rect x="474.4" y="670.2" width="47.1" height="33.8" fill="#ef4444" rx="2"/>
+<text x="498.0" y="656.2" text-anchor="middle" class="note">2.06%</text>
+<text x="498.0" y="666.2" text-anchor="middle" class="tick">Z=-0.37</text>
+<text x="498.0" y="718" text-anchor="middle" class="tick">P2 Prym</text>
+<text x="498.0" y="729" text-anchor="middle" class="tick">pi_2^*+D_P</text>
+<text x="308.0" y="748" text-anchor="middle" class="note">Pure pi_2^*(E): 49.95% QR-split, 0/65,536 non-tautological relations (disjoint fibers proved in Lean 4)</text>
+<text x="35" y="581.0" text-anchor="middle" class="lbl" transform="rotate(-90 35 581.0)">Smooth Rate over 50% FB</text>
+<text x="594" y="436" class="ptitle">D. Lean 4 Paradox: 2 - 2/g &lt; g/2 (g&gt;=3) YET 2 - 2/g &gt;= 1 &gt; 1/2</text>
+<line x1="638" y1="706.0" x2="1098" y2="706.0" class="grid"/>
+<text x="631" y="709.0" text-anchor="end" class="tick">0.0</text>
+<line x1="638" y1="666.6" x2="1098" y2="666.6" class="grid"/>
+<text x="631" y="669.6" text-anchor="end" class="tick">0.5</text>
+<line x1="638" y1="627.2" x2="1098" y2="627.2" class="grid"/>
+<text x="631" y="630.2" text-anchor="end" class="tick">1.0</text>
+<line x1="638" y1="587.9" x2="1098" y2="587.9" class="grid"/>
+<text x="631" y="590.9" text-anchor="end" class="tick">1.5</text>
+<line x1="638" y1="548.5" x2="1098" y2="548.5" class="grid"/>
+<text x="631" y="551.5" text-anchor="end" class="tick">2.0</text>
+<line x1="638" y1="509.1" x2="1098" y2="509.1" class="grid"/>
+<text x="631" y="512.1" text-anchor="end" class="tick">2.5</text>
+<line x1="638" y1="469.8" x2="1098" y2="469.8" class="grid"/>
+<text x="631" y="472.8" text-anchor="end" class="tick">3.0</text>
+<line x1="676.3" y1="454" x2="676.3" y2="706" class="grid"/>
+<text x="676.3" y="720" text-anchor="middle" class="tick">g=2</text>
+<line x1="772.2" y1="454" x2="772.2" y2="706" class="grid"/>
+<text x="772.2" y="720" text-anchor="middle" class="tick">g=3</text>
+<line x1="868.0" y1="454" x2="868.0" y2="706" class="grid"/>
+<text x="868.0" y="720" text-anchor="middle" class="tick">g=4</text>
+<line x1="963.8" y1="454" x2="963.8" y2="706" class="grid"/>
+<text x="963.8" y="720" text-anchor="middle" class="tick">g=5</text>
+<line x1="1059.7" y1="454" x2="1059.7" y2="706" class="grid"/>
+<text x="1059.7" y="720" text-anchor="middle" class="tick">g=6</text>
+<line x1="638" y1="454" x2="638" y2="706" class="axis"/>
+<line x1="638" y1="706" x2="1098" y2="706" class="axis"/>
+<rect x="638" y="627.2" width="460" height="39.4" fill="#fee2e2" opacity="0.55"/>
+<text x="1092" y="649.9" text-anchor="end" class="tick" fill="#991b1b">Same-field barrier: gap &gt;= +0.50 (n=1)</text>
+<path d="M676.3,627.2 L772.2,587.9 L868.0,548.5 L963.8,509.1 L1059.7,469.8" fill="none" stroke="#64748b" stroke-width="2.0" stroke-dasharray="4,3"/>
+<path d="M676.3,627.2 L772.2,601.0 L868.0,587.9 L963.8,580.0 L1059.7,574.8" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+<path d="M647.6,666.6 L1088.4,666.6" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<path d="M676.3,686.3 L772.2,679.8 L868.0,676.5 L963.8,674.5 L1059.7,673.2" fill="none" stroke="#059669" stroke-width="2.0" stroke-dasharray="2,2"/>
+<circle cx="676.3" cy="627.2" r="3.6" fill="#dc2626"/>
+<circle cx="676.3" cy="627.2" r="3.0" fill="#64748b"/>
+<circle cx="676.3" cy="686.3" r="3.0" fill="#059669"/>
+<circle cx="772.2" cy="601.0" r="3.6" fill="#dc2626"/>
+<circle cx="772.2" cy="587.9" r="3.0" fill="#64748b"/>
+<circle cx="772.2" cy="679.8" r="3.0" fill="#059669"/>
+<circle cx="868.0" cy="587.9" r="3.6" fill="#dc2626"/>
+<circle cx="868.0" cy="548.5" r="3.0" fill="#64748b"/>
+<circle cx="868.0" cy="676.5" r="3.0" fill="#059669"/>
+<circle cx="963.8" cy="580.0" r="3.6" fill="#dc2626"/>
+<circle cx="963.8" cy="509.1" r="3.0" fill="#64748b"/>
+<circle cx="963.8" cy="674.5" r="3.0" fill="#059669"/>
+<circle cx="1059.7" cy="574.8" r="3.6" fill="#dc2626"/>
+<circle cx="1059.7" cy="469.8" r="3.0" fill="#64748b"/>
+<circle cx="1059.7" cy="673.2" r="3.0" fill="#059669"/>
+<rect x="672.1" y="624.2" width="8.4" height="8.4" fill="none" stroke="#18212b" stroke-width="1.6"/>
+<rect x="768.0" y="596.1" width="8.4" height="8.4" fill="none" stroke="#18212b" stroke-width="1.6"/>
+<text x="868.0" y="738" text-anchor="middle" class="lbl">Cover Genus g (same-field F_p vs F_&#x2084; = F_q^4 Weil descent)</text>
+<text x="595" y="580.0" text-anchor="middle" class="lbl" transform="rotate(-90 595 580.0)">Complexity Exponent in p</text>
+<rect x="646" y="460" width="256" height="72" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<line x1="654" y1="473" x2="670" y2="473" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="676" y="476" class="note">Jac(C_g) Pollard rho: g/2 (beaten for g&gt;=3)</text>
+<line x1="654" y1="488" x2="670" y2="488" stroke="#dc2626" stroke-width="2.4"/>
+<text x="676" y="491" class="note">Same-field GTTD IC: 2 - 2/g &gt;= 1 (boxes = obs)</text>
+<line x1="654" y1="503" x2="670" y2="503" stroke="#2563eb" stroke-width="2.2"/>
+<text x="676" y="506" class="note">Direct E(F_p) Pollard rho: 1/2 (optimal)</text>
+<line x1="654" y1="518" x2="670" y2="518" stroke="#059669" stroke-width="2" stroke-dasharray="2,2"/>
+<text x="676" y="521" class="note">Ext-field n=4 Weil descent: (2-2/g)/4 &lt; 1/2</text>
+</svg>

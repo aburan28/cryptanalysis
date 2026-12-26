@@ -1,0 +1,7 @@
+{
+ "schema": "artifacts.manifest/v1",
+ "files": {
+  "REPORT.pdf": {"sha256": "2b887ff880a43a1ce4ac56f38f80c975d3ff2ddd8670cfd1b2edc0b7a682d6ab", "bytes": 112500, "store": "gcs"},
+  "graph.png": {"sha256": "5b38b7b0cc1c343ebb3a526ec735ad4ad5cbe6896eda55d40bc7913893ebf2cf", "bytes": 81503, "store": "gcs"}
+ }
+}

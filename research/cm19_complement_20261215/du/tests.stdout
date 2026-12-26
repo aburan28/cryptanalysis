@@ -1,0 +1,24 @@
+
+running 1 test
+test kernels::cm19_mixed_bridges ... {"counts":[[0,4],[0,0],[0,0]],"first":[[null,null],[null,null]],"h":1}
+{"counts":[[0,8],[0,0],[0,0]],"first":[[null,null],[null,null]],"h":2}
+{"counts":[[0,8],[0,0],[0,0]],"first":[[null,null],[null,null]],"h":3}
+{"counts":[[0,16],[0,4],[0,0]],"first":[[null,[[-2,-2],[4,0],[5,1],[2,2]]],[null,null]],"h":4}
+{"counts":[[0,28],[0,4],[0,0]],"first":[[null,[[-5,0],[-4,-2],[-3,-3],[5,0]]],[null,null]],"h":5}
+{"counts":[[0,32],[0,0],[0,0]],"first":[[null,null],[null,null]],"h":6}
+{"counts":[[24,4],[4,0],[0,0]],"first":[[[[-7,-2],[0,-2],[2,-2],[7,2]],null],[null,null]],"h":7}
+{"counts":[[0,40],[0,0],[0,0]],"first":[[null,null],[null,null]],"h":8}
+{"counts":[[0,36],[0,0],[0,0]],"first":[[null,null],[null,null]],"h":9}
+{"counts":[[0,64],[0,0],[0,0]],"first":[[null,null],[null,null]],"h":10}
+{"depth":1,"states":22}
+{"depth":2,"states":56}
+{"depth":3,"states":174}
+{"depth":4,"states":550}
+{"image":[11,47],"matrix":[[-16,-1],[-2,-3],[-5,-4],[0,1]],"modulus":11,"path":[27,3,32,36],"residues":[82,50,24,23]}
+{"depth":5,"states":1558}
+{"image":[0,42],"matrix":[[15,12],[-20,4],[-18,0],[-27,-12]],"modulus":121,"path":[25,4,34,31,6],"residues":[49,72,103,60]}
+{"found":[true,true]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 118 filtered out; finished in 0.00s
+

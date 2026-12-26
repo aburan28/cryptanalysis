@@ -1,0 +1,52 @@
+{
+  "study_id": "PRIME-HILBERT-FROBERG-REGULARITY-SEMAEV-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-26T02:18:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612256402,
+  "streams": {
+    "panel1a_koszul_ci": 202612256411,
+    "panel1b_reducible_ctrl": 202612256412,
+    "panel2_curve_gen": 202612256421,
+    "panel2_s3_instances": 202612256422,
+    "panel2_generic_polys": 202612256423,
+    "panel3_s4_instances": 202612256431,
+    "panel3_mitm_rho_targets": 202612256432,
+    "panel3_rho_walks": 202612256433
+  },
+  "panel1a_params": {
+    "prime": 65521,
+    "m_values": [2, 3],
+    "d_values": [3, 4, 5, 6]
+  },
+  "panel1b_params": {
+    "prime": 65521,
+    "d_values": [6, 8, 10],
+    "instances_per_d": 8,
+    "msolve_timeout_ms": 2000
+  },
+  "panel2_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    18, 18, 18, 18
+  ],
+  "panel2_params": {
+    "d_values": [4, 6, 8, 10, 12],
+    "msolve_timeout_ms": 2000,
+    "msolve_random_seed": 1337,
+    "msolve_workers": 8
+  },
+  "panel3_params": {
+    "s4_curve_indices": [0, 4, 8, 12, 16, 17, 20, 21],
+    "s4_raw_d_values": [3, 4, 5],
+    "s4_sym_d_values": [3, 4, 5, 6, 7, 8],
+    "mitm_rho_curve_indices": [0, 1, 4, 5, 8, 9, 12, 13, 16, 17, 18, 19, 20, 21, 22, 23],
+    "mitm_rho_targets_per_curve": 4,
+    "rho_walk_width": 16,
+    "msolve_timeout_ms": 3000,
+    "msolve_random_seed": 1337
+  }
+}

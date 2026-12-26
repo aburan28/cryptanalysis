@@ -1,0 +1,6 @@
+name = "f5SignatureSyzygyKoszulSemaev"
+version = "0.1.0"
+defaultTargets = ["F5SignatureSyzygyKoszulSemaev"]
+
+[[lean_lib]]
+name = "F5SignatureSyzygyKoszulSemaev"

@@ -1,0 +1,84 @@
+{
+  "branch": "research/prime-m6-pade-locator-20261222",
+  "closed_utc": "2026-12-22T05:50:59+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "/tmp/prime_m6_pade_locator > research/prime_m6_pade_locator_20261222/results.jsonl"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-22T05:50:58+00:00",
+      "wall_s": 0.959
+    }
+  ],
+  "commit": "459465ca8c1dd735a13c7f9df54fceaf3057d513",
+  "commit_dirty": false,
+  "created_utc": "2026-12-22T05:48:50+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_m6_pade_locator_20261222"
+  ],
+  "host": {
+    "cpu": "arm",
+    "cpus_online": 14,
+    "hostname": "Adams-MacBook-Pro-4.local",
+    "isolation": "unstated",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "id": "20261222T0548Z-prime-m6-pade-locator-gate",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 30,
+      "name": "largest-rung-materialized-denominator-degree",
+      "note": "Exact distinct triple x pole count; component diagnostic, no attack-to-rho comparison",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 4030.0
+    }
+  ],
+  "problem": "kernel:prime_m6_pade_locator",
+  "raw": [
+    {
+      "bytes": 3127,
+      "path": "research/prime_m6_pade_locator_20261222/results.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/d8/d8cfe5da5eb7412bcda3ac14c5ca22d35143e52b07eb10cdb8ade8cd329f0782",
+      "sha256": "d8cfe5da5eb7412bcda3ac14c5ca22d35143e52b07eb10cdb8ade8cd329f0782",
+      "uploaded": false
+    },
+    {
+      "bytes": 1030,
+      "path": "research/prime_m6_pade_locator_20261222/sage_audit.jsonl",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/7e/7e80ca11ce61be5136845c2b3e708713430b02a7655b9dd56badc7ba3a658436",
+      "sha256": "7e80ca11ce61be5136845c2b3e708713430b02a7655b9dd56badc7ba3a658436",
+      "uploaded": false
+    },
+    {
+      "bytes": 777,
+      "path": "research/prime_m6_pade_locator_20261222/resource.txt",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/4a/4ae9689d9c6207c4795e89c0ab3b50668e658aebe88f66cc860b7935d81bd423",
+      "sha256": "4ae9689d9c6207c4795e89c0ab3b50668e658aebe88f66cc860b7935d81bd423",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_m6_pade_locator_20261222/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_m6_pade_locator_20261222/degree_cost.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-m6-pade-locator-gate",
+  "status": "measured",
+  "summary": "Exact moment recurrence order approaches triple count; materialized Pade locator fails the cold gate",
+  "validation": "research/prime_m6_pade_locator_20261222/sage_audit.jsonl"
+}

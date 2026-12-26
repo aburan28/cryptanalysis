@@ -1,0 +1,8 @@
+[package]
+name = "prime_humbert_g5_vs_fp"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prime_humbert_g5_vs_fp"
+path = "src/main.rs"

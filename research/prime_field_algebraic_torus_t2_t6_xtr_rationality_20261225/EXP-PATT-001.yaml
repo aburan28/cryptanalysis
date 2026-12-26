@@ -1,0 +1,212 @@
+schema: crypto.experiment/v1
+id: EXP-PATT-001
+version: 1
+title: Algebraic torus T_2(F_p) / T_6(F_p) (XTR) rationality and subexponential Z[i] index calculus vs prime-order E(F_p) non-rationality and cyclotomic Hom-vanishing
+status: draft
+owner: antigravity-wave72d
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - algebraic-torus
+  - xtr-t6
+  - cayley-parametrization
+  - gaussian-index-calculus
+  - riemann-hurwitz
+  - cyclotomic-hom-vanishing
+  - lean4
+links:
+  protocol: research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/PROTOCOL.md
+  results: research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/REPORT.md
+question:
+  summary: >-
+    Both prime-order E(F_p) (#E ~ p, 1 coordinate over F_p) and the norm-1
+    algebraic torus T_2(F_p) = ker(N_{F_{p^2}/F_p}) (#T_2 = p + 1, 1 affine
+    Cayley parameter over F_p) are 1-dimensional algebraic groups of order ~ p
+    over F_p, while T_6(F_p) (XTR) achieves 3x birational trace compression of
+    F_{p^6}*. Prove empirically and formally that rationality (g = 0 Cayley
+    parametrization of T_2 enabling subexponential L_{p^2}[1/2] Z[i] index
+    calculus vs g = 1 Riemann-Hurwitz non-rationality of E) and cyclotomic
+    coprimality (gcd(N, Phi_n(p)) = 1 => Hom(E(F_p), T_n(F_p)) = {0} for
+    n in {1, 2, 3, 4, 6, 12}) completely separate T_2/T_6 from prime-order
+    E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do exact zero-dep F_{p^2} and F_{p^6} implementations across 16..28b
+        verify 100.0% exact T_2(F_p) Cayley bijection (2x compression) and
+        100.0% exact T_6(F_p) XTR third-order trace recurrence (3x compression),
+        and does live Z[i] Gaussian-integer L_{p^2}[1/2] index calculus in
+        T_2(F_p) across 16..30b achieve sub-0.50 OLS scaling (~0.26..0.36) and
+        decisively beat matched W=16 T_2(F_p) Pollard rho at 24..30b with
+        100.0% exact g^{k_rec} == h verification [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16..28b matched (T_2(F_p), E(F_p)) pairs, do T_2(F_p) Gaussian
+        norms maintain constant Dickman-type smoothness with 100.0% valid
+        Z[i] -> T_2 group relations while E(F_p) x(P) and x(P)^2 + 1 factoring
+        yield 0.000% group-homomorphic relations, and do 64/64 cold prime-order
+        E(F_p) curves satisfy gcd(N, Phi_n(p)) = 1 for all n in {1,2,3,4,6,12}
+        (Hom(E(F_p), T_n(F_p)) = {0}) [pcc:unverified]?
+    - id: Q3
+      text: >-
+        On a unified 16..28b 3-way live verified benchmark (T_2(F_p) Z[i] IC vs
+        T_2(F_p) W=16 Pollard rho vs cold prime-order E(F_p) W=16 Pollard rho),
+        does T_2(F_p) Z[i] IC cleanly bend below 0.50 and beat T_2 rho while
+        both T_2 rho and E(F_p) rho stay locked at ~0.50 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can the Cayley norm-1 identity, Z[i] norm multiplicativity and T_2
+        relation lifting, XTR cubic characteristic polynomial and third-order
+        trace recurrence, Riemann-Hurwitz g = 0 -> g = 1 non-rationality
+        obstruction, and cyclotomic coprime Hom-vanishing be formalized in
+        zero-dep core Lean 4 v4.34.1 with >= 65 theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        14,000/14,000 (100.0%) T_2 Cayley samples and 14,000/14,000 (100.0%)
+        T_6 XTR trace steps verify identically across 16..28b; 64/64 (100.0%)
+        live T_2 solves across 16..30b verify g^{k_rec} == h with Z[i] IC
+        slope <= 0.38 vs rho slope ~ 0.50, beating rho by >= 3x at 28b and
+        >= 6x at 30b [pcc:unverified].
+      confidence: 0.98
+    - id: P2
+      about: [Q2]
+      text: >-
+        T_2(F_p) Gaussian-norm smoothness yields 100.0% valid Z[i] -> T_2
+        relations and 140,000/140,000 (100.0%) Cayley law hits, whereas E(F_p)
+        yields <= 0.01% coordinate-law coincidences and 0.000% group-homomorphic
+        relations; 64/64 (100.0%) cold prime-order curves satisfy
+        gcd(N, Phi_n(p)) = 1 for all n in {1,2,3,4,6,12} while 7/7 supersingular
+        y^2 = x^3 + x controls hit q | Phi_2(p) [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Unified 16..28b 3-way benchmark verifies 84/84 (100.0%) live solves,
+        separating T_2 Z[i] IC (slope <= 0.38) from T_2 W=16 rho (~0.50) and
+        cold prime-order E(F_p) W=16 rho (~0.50) [pcc:unverified].
+      confidence: 0.97
+    - id: P4
+      about: [Q4]
+      text: >-
+        Zero-dep core Lean 4 formalization compiles cleanly under v4.34.1 in
+        < 15 s with >= 65 constructive theorems, 0 sorry, and standard axioms
+        only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-algebraic-torus-t2-t6-xtr-rationality-20261225
+paths:
+  root: research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225
+  out: research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build zero-dep Rust crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1, 2, and 3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/native/target/release/prime_torus_rationality
+      - --seeds
+      - research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/SEEDS.json
+      - --out
+      - research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/out/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        100.0% of T_2 Cayley and T_6 XTR checks verify identically, 100.0% of
+        live T_2 solves verify g^{k_rec} == h, T_2 Z[i] IC slope is <= 0.38,
+        and IC beats matched W=16 T_2 Pollard rho by >= 3x at 28b and >= 6x at
+        30b [pcc:unverified].
+      verdict: >-
+        Positive control confirmed: rational T_2(F_p) and T_6(F_p) admit exact
+        2x/3x birational compression and T_2(F_p) succumbs decisively to
+        subexponential Z[i] index calculus [pcc:unverified].
+    - id: R2
+      about: [Q2, Q3]
+      when: >-
+        T_2 Gaussian norms yield 100.0% valid Z[i] -> T_2 relations vs 0.000%
+        on E(F_p), 64/64 cold prime-order E(F_p) curves satisfy
+        gcd(N, Phi_n(p)) = 1 for all n in {1,2,3,4,6,12}, and unified 16..28b
+        benchmark separates T_2 Z[i] IC (<= 0.38) from both T_2 and E(F_p)
+        Pollard rho (~0.50) [pcc:unverified].
+      verdict: >-
+        Exact algebraic separation established: g = 0 rationality and
+        cyclotomic coprimality separate T_2/T_6 from prime-order E(F_p),
+        locking cold E(F_p) strictly at Omega(p^{1/2}) [pcc:unverified].
+    - id: R3
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 65 theorems, 0 sorry,
+        and standard axioms only [pcc:unverified].
+      verdict: >-
+        Formal Cayley norm-1, Z[i] lifting, XTR recurrence, Riemann-Hurwitz
+        non-rationality, and cyclotomic Hom-vanishing certified [pcc:unverified].
+  invalidation:
+    - Any T_2 Cayley or T_6 XTR verification fails 100.0% exactness.
+    - Any reported T_2(F_p) or E(F_p) solve fails exact group verification.
+    - T_2(F_p) Z[i] IC fails to beat matched T_2(F_p) Pollard rho at 24..30b.
+    - Any cold prime-order E(F_p) fails prime-order verification.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/REPORT.md
+    - research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/REPORT.svg
+    - research/prime_field_algebraic_torus_t2_t6_xtr_rationality_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-algebraic-torus-t2-t6-xtr-rationality
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

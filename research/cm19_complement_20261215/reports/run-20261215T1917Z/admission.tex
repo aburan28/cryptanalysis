@@ -1,0 +1,14 @@
+\input{admit-common}
+\begin{document}
+\heading{DEGREE ELEVEN / AC--AE}{The cost of rejecting a point}
+Over the degree-eleven extension of $\mathbb F_7$, the largest stable domain retracting onto the rational group is the kernel of trace. Two tests recognize the same points. Their costs depend on how often the test rejects an input.
+\plot{admit}
+\small Each panel uses its own scale. The chart separates query costs. Each total below also includes 51 setup and 33,867 panel multiplications.\normalsize
+\subhead{An integral quotient}
+Let $\pi$ denote Frobenius and $U=4535+388\pi$. Then $(\pi-1)U$ equals trace. Thus $UP$ has rational coordinates exactly when $P$ is admissible. On that domain $2UP$ gives the rational projection. The \evidence{formal/CM19/Trace.lean}{Lean identities} support the \evidence{README.md}{written group argument}.
+\subhead{Where the choice matters}
+Using the quotient directly cost 41,520 multiplications on admitted points, the lowest of the four. Computing trace first with five additions reduced the rejected cost from 398,970 to 153,450. With 330 rejections the filtered quotient cost 241,725 in total versus 474,408 for direct evaluation. The scalar control cost 813,102.
+\subhead{What was measured}
+The \record{suite/tests/cm19/eleven.rs}{Rust evaluator} tested 121 offsets on each of three new translations. The original \evidence{ac/tests.stdout}{sequential trace} and \evidence{ad/tests.stdout}{short trace} used two other translations. The \evidence{ae/compile.stderr}{first build} failed at a JSON expression. Corrected runs used one worker, 120 seconds and 2 GiB. Counts include inversions and curve checks. The panel is selective and gives no timing estimate.
+\finishreport
+\end{document}

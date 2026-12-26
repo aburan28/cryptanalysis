@@ -1,0 +1,30 @@
+\input{sparse-common}
+\begin{document}
+\heading{PRIME-FIELD DESCENT / CN--CP}{How sparse can the stable projection be?}
+On the degree-eleven group, the minimum signed expansion uses seventeen Frobenius conjugates counted with multiplicity. Even with free shifts, copies and negations, five group additions cannot evaluate the projection on its stable domain.
+\subhead{Eleven extensions, one search}
+Let $T$ be trace and $\rho=2(4535+388\pi)$. On $\ker T$ every $\rho+jT$ agrees with the projection. On the full group
+\[
+ (\pi-1)(\rho+jT)=2T,\qquad \pi(\rho+jT)=\rho+(j+2)T.
+\]
+Thus each lift tests the same membership condition and rotating coefficients reaches every lift. The \evidence{cn/tests.stdout}{two-half search} found 227,129 residues of weight at most six. No two sum to a lift.
+\subhead{The minimum expression}
+The \evidence{co/tests.stdout}{cyclic carry calculation} gives the unique minimum for $\rho$, in ascending Frobenius powers,
+\[
+ (-2,3,-3,0,0,-1,4,-2,1,1,0).
+\]
+Every expression differs from a seed by cyclic multiples of $7+3X+X^2$. For weight $L$ and seed height eleven, the largest absolute carry is at most $(L+11)/3$. This makes the minimum search finite.
+\subhead{Sharing intermediate sums}
+Four additions expand to at most sixteen terms. A five-addition solution must therefore use every addition on one path. At each step normalize the latest operand and add a signed shift of an earlier value or itself. The \evidence{cp/tests.stdout}{complete search} tracked both the complementary summand and the retained rational subgroup.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Depth & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Words & 11 & 363 & 19,965 & 1,537,305 & 152,193,195\\
+\bottomrule
+\end{tabular}
+\end{center}
+No last word killed the complement while restricting to either sign of the identity on rational inputs. Six is a lower bound. These counts exclude coordinate costs and input-dependent branches.
+\finishreport
+\end{document}

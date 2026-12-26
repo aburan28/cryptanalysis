@@ -1,0 +1,132 @@
+{
+  "branch": "research/prime-pade-rational-lattes-20261225",
+  "closed_utc": "2026-12-25T23:50:56+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_pade_rational_lattes_20261225/native/target/release/prime_pade_lattes",
+        "--seeds",
+        "research/prime_field_pade_rational_lattes_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-pade-rational-lattes/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-25T23:48:17+00:00",
+      "wall_s": 20.433
+    }
+  ],
+  "commit": "a338e013853ed9481e78181dca29774c2553e6eb",
+  "commit_dirty": false,
+  "created_utc": "2026-12-25T23:48:17+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-pade-rational-lattes"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261225T2348Z-prime-pade-rational-lattes",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 160,
+      "name": "pc1_pc2_exact_recovery_rate",
+      "note": "PC1 (80/80 small-k Lattes) and PC2 (80/80 j=0 CM) exact rational recovery, 16,000/16,000 held-out hits, 0/80 under-degree false positives",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 768,
+      "name": "p2a_generic_loglog_slope",
+      "note": "Log-log slope d(log D_min)/d(log N) across 12 generic 10..12b curves (full-scalar ratio 0.9911 vs null 0.9998)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.998
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 384,
+      "name": "p2a_j0_voronoi_ratio",
+      "note": "j=0 D_min/((N-1)/4) across 6 10..12b curves matching Eisenstein Voronoi theory 1 - pi*sqrt(3)/12 = 0.5466 (342/342 exact incircle matches)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.5445
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 360000,
+      "name": "p2b_generic_z_vs_chance",
+      "note": "Generic 14..18b bounded-degree Pade (D in {4..64}) held-out Z-score vs exact 1/p chance (10 hits vs 12.17 expected; all 479 non-recovered Z=-0.55)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": -0.623
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "pollard_rho_18b_s",
+      "note": "18b cycle-free W=16 Pollard rho S_rho (96/96 verified overall, mean S=1.280, 0 restarts) vs linear-D Pade 77.3x and dense Gauss Pade 4.39e11x",
+      "reference": 77.34,
+      "reference_kind": "baseline",
+      "spread": null,
+      "unit": "S",
+      "value": 1.408
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "End-to-end Rust zero-dep probe wall time (Panels 1+2A+2B)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 20.433
+    }
+  ],
+  "problem": "ecdlp:prime-pade-rational-lattes",
+  "raw": [
+    {
+      "bytes": 44293,
+      "path": "benchmarks/20261225-prime-pade-rational-lattes/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/eb/eb2b12e77ed6da0baba83671d1cee07cffbe9f8c09087f0da176bc168293d34f",
+      "sha256": "eb2b12e77ed6da0baba83671d1cee07cffbe9f8c09087f0da176bc168293d34f",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_pade_rational_lattes_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_pade_rational_lattes_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-pade-rational-lattes",
+  "status": "measured",
+  "summary": "Wave 56B Pade/Cauchy rational Lattes reconstruction: 160/160 positive controls (16k/16k held-out), 1152/1152 EEA D_min witnesses (generic Theta(N) slope 0.998, j=0 Voronoi 0.5445 vs 0.5466), 480k held-out evals at 1/p chance (generic Z=-0.62), 96/96 W=16 rho solves (S=1.280), 80 Lean 4 theorems (0 sorry)",
+  "validation": null
+}

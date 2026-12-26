@@ -1,0 +1,165 @@
+{
+  "branch": "research/prime-abp-baurstrassen-circuit-semaev-20261225",
+  "closed_utc": "2026-12-26T03:37:57+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_abp_baurstrassen_circuit_semaev_20261225/native/target/release/prime_abp_baurstrassen",
+        "--seeds",
+        "research/prime_field_abp_baurstrassen_circuit_semaev_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-abp-baurstrassen-circuit-semaev/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T03:35:37+00:00",
+      "wall_s": 4.761
+    }
+  ],
+  "commit": "19bc6177928466ccc622c76524c86c23bb0e1caf",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T03:35:37+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-abp-baurstrassen-circuit-semaev"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0335Z-prime-abp-baurstrassen-circuit-semaev",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 120,
+      "name": "p1_psi_comb_mul_ratio",
+      "note": "Panel 1 max combined (fwd+rev)/fwd non-scalar mul ratio on O(log k) psi_k SLP (120/120 exact up to k=2^20-1)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.4457
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 4800,
+      "name": "p1_s3_comb_mul_ratio",
+      "note": "Panel 1 max combined (fwd+rev)/fwd non-scalar mul ratio on Semaev S_3 Baur-Strassen AD (4800/4800 exact)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.5714
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 64,
+      "name": "p2_nisan_min_cold_sat",
+      "note": "Panel 2 minimum cold E(F_p) Nisan rank saturation across M in {16,32,64,128} (1.0000 at M>=32 vs rk=2 additive/Smart)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9961
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": 80,
+      "name": "p2_phi_b_exact_ceiling",
+      "note": "Panel 2 exact min(2|B|+1, 128) rank saturation hits on batch Semaev Phi_B across 16 curves x 5 |B| sizes",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 80.0
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 16,
+      "name": "p3_ps_d512_non_scalar_red",
+      "note": "Panel 3 Paterson-Stockmeyer non-scalar mul reduction on degree-512 Phi_B (512 -> 44, 100% exact)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 11.6364
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3_rho_ops30_slope",
+      "note": "Panel 3 W=16 Pollard rho OLS ops30 slope across 16 cold 12..18b curves (64/64 verified, 896 B RAM)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.3624,
+        0.5632
+      ],
+      "unit": "ratio",
+      "value": 0.4628
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3_n23_ops30_slope",
+      "note": "Panel 3 PS batch Semaev B=0.25*N^(2/3) OLS ops30 slope (36.1x slower than rho at 18b, 64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.8301,
+        0.8673
+      ],
+      "unit": "ratio",
+      "value": 0.8487
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 16,
+      "name": "p3_n25_opt_ns_la_slope",
+      "note": "Panel 3 optimistic PS+LA (B^2+ns) OLS slope at B=N^(2/5) matching exact 4/5 barrier (64/64 verified)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.7034,
+        0.8967
+      ],
+      "unit": "ratio",
+      "value": 0.8
+    }
+  ],
+  "problem": "prime-field-abp-baurstrassen-circuit-semaev",
+  "raw": [
+    {
+      "bytes": 15702,
+      "path": "benchmarks/20261225-prime-abp-baurstrassen-circuit-semaev/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/51/51d1804c882f974d8840b2379132493280cb0be85a5597d977288c0699e87296",
+      "sha256": "51d1804c882f974d8840b2379132493280cb0be85a5597d977288c0699e87296",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_abp_baurstrassen_circuit_semaev_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_abp_baurstrassen_circuit_semaev_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-abp-baurstrassen-circuit-semaev",
+  "status": "measured",
+  "summary": "Wave 67B (PRIME-ABP-BAURSTRASSEN-CIRCUIT-SEMAEV-20261225): 120/120 psi_k SLP + 4800/4800 S_3 Baur-Strassen (<=2.57x) + 192/192 Smart rk=2 controls; 100% Nisan/Phi_B/ADE saturation on cold E(F_p); PS 11.64x d=512 non-scalar reduction yet 192/192 solves confirm Omega(N^(2/3))/Omega(N^(4/5)) vs O(N^(1/2)) W=16 rho (16/16 wins, 896 B); 90 zero-sorry Lean 4 theorems.",
+  "validation": null
+}

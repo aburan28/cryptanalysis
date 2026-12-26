@@ -1,0 +1,234 @@
+# Experiment Spec: RHO-NATIVE-CANON-SIGMA-AUDIT-20261225
+# Resolving LEAD-RHO-native-step-cost (EXP-CERTBIN-b4d29c, IDEA-20261015-2d8e5a) & LEAD-RHO-ecc2k130-iteration-function
+# Implementation Commit: 027cc833eeb12324fe29f36042af83b1b4a373a7
+# Otto Audit Status: accept (score 2500, 4 entries, head sha256:c7e6bfc6c406200b92c0f632287fef44f3bc1ceeaa0c046a44e23f617a6b05c1) [pcc:unverified]
+# Lean 4 Verification: 58 theorems (0 sorries, 0 warnings) in research/rho_native_canon_sigma_audit_20261225/lean/RhoNativeCanonSigma.lean [pcc:unverified]
+# Empirical Verdict: RESOLVED_DP_ONLY_NEAR_FLOOR (falsifier_triggered=false, P1 ECC2K-130 Design C=2.165x floor [12.19 fmul] vs DP-only Bailey sigma 1.156x [6.51 fmul], class_signed_sigma 1.174x [6.61 fmul], IDEA-20261015-2d8e5a rot_invariant_poly_key 1.200x [6.76 fmul], v3 table 1.258x [7.08 fmul], AA 0.305%; P2 1,536/1,536 verified Koblitz E2E solves n=23..43, #1 class_signed_sigma 29.74 rel ns/solve, #2 rot_invariant_poly_key 30.90 H=0.9947; P3 Fp64 branch-free 1.894x speedup at 0 bit mismatches and 256/256 solves/kernel, OLS 0.5081; benchrec wall 24.561 s) [pcc:unverified]
+schema: crypto.experiment/v1
+id: EXP-RHO-NATIVE-CANON-SIGMA-001
+version: 1
+title: "ECC2K-130 Canonicalisation in fmul-Equivalents, Bailey Sigma vs Autocorrelation vs v3 Table Walk, and Branch-Free Fp64 Rho Audit"
+status: draft
+owner: antigravity
+created: "2026-12-25"
+tags:
+  - ecdlp
+  - pollard-rho
+  - ecc2k130
+  - koblitz-frobenius
+  - canonicalisation-cost
+  - bailey-sigma-walk
+  - rotation-invariant-key
+  - fp64-branchfree
+links:
+  protocol: research/rho_native_canon_sigma_audit_20261225/PROTOCOL.md
+  results: research/rho_native_canon_sigma_audit_20261225/REPORT.md
+  predecessors:
+    - LEAD-RHO-native-step-cost
+    - LEAD-RHO-ecc2k130-iteration-function
+    - EXP-CERTBIN-b4d29c
+    - IDEA-20261015-2d8e5a
+question:
+  summary: >-
+    Resolve LEAD-RHO-native-step-cost (EXP-CERTBIN-b4d29c, IDEA-20261015-2d8e5a) and
+    LEAD-RHO-ecc2k130-iteration-function in a four-panel zero-dependency Rust + Lean 4 study:
+    (Panel 1) Price six exact W=64 ECC2K-130 (n=131) walk kernels (plain unquotiented floor,
+    Design C per-step 131-rotation canonicalisation, Bailey sigma DP-only, IDEA-20261015-2d8e5a
+    rotation-invariant circular autocorrelation key, class-signed SIGMA_SIGN=2, and v3
+    equivariant table walk) in exact field-multiplication equivalents and counted u64 ops;
+    (Panel 2) Run 1,536 DP-replayed E2E Koblitz ECDLP solves across n in {23, 29, 37, 43}
+    verifying sqrt(2n) step reduction, walk-constant inflation, and projected ECC2K-130
+    ns/solve ranking; (Panel 3) Benchmark branch-free vs branching Montgomery Fp64 W=64
+    negation-class rho across 24..36b prime-order E(F_p) with 100% bit-identical parity and
+    256/256 verified solves per kernel; (Panel 4) Formalize Frobenius equivariance,
+    autocorrelation invariance, DP-only collision completeness, orbit size 262, DP amortization,
+    and branch-free equivalence in >= 35 zero-sorry core Lean 4 theorems.
+  questions:
+    - id: Q1
+      text: "On ECC2K-130 (n=131, W=64), does Design C per-step canonicalisation exceed 2x the ~6-7 fmul floor while DP-only equivariant walks (Bailey sigma, SIGMA_SIGN=2, and IDEA-20261015-2d8e5a rotation-invariant autocorrelation key) collapse canonicalisation overhead to ~1.0x of the ~6-7 fmul floor?"
+    - id: Q2
+      text: "Across Koblitz curves n in {23, 29, 37, 43} (64 DP-replayed E2E solves per rung per kernel), do all quotiented walks achieve exact sqrt(2n) step reduction with 100% [k_rec]G==Q verification, and which iteration function minimizes projected ECC2K-130 net ns/solve?"
+    - id: Q3
+      text: "On 24..36b prime-order E(F_p), does a branch-free conditional-select Montgomery Fp64 negation-class W=64 kernel deliver a constant-factor native speedup over branching Fp64 with 100% bit-identical outputs, 256/256 verified solves, and 0 change to Omega(sqrt(N))?"
+    - id: Q4
+      text: "Does zero-dependency core Lean 4 (leanprover/lean4:v4.34.1) prove >= 35 theorems with 0 sorry and standard axioms only covering rotation invariance of HW and circular autocorrelation, Frobenius-negation equivariance, DP-only orbit collision completeness, orbit size 262, DP amortization, and branch-free equivalence?"
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: "Design C per-step canonicalisation exceeds 2.0x the plain unquotiented ~6 fmul floor in both ns and u64 ops, while Bailey sigma, SIGMA_SIGN=2, and IDEA-20261015-2d8e5a rotation-invariant autocorrelation collapse to ~1.0x-1.35x of the floor with A/A drift <= 1.5% [pcc:unverified]."
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: "1,536/1,536 Koblitz E2E solves verify [k_rec]G==Q with exact sqrt(2n) step reduction; higher-branch signed/autocorrelation/v3 walks cut Bailey sigma's 8-branch inflation (~1.07-1.15) toward ~1.00-1.08 while preserving DP-only step speed [pcc:unverified]."
+      confidence: 0.99
+    - id: P3
+      about: [Q3]
+      text: "fp64_branchfree matches fp64_branching bit-for-bit across all benchmark steps and 256/256 solves per kernel (step ratio 1.0000, OLS alpha ~ 0.50) while improving ns/step by a clean constant factor [pcc:unverified]."
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: "lean/RhoNativeCanonSigma.lean builds cleanly in < 5 s with >= 35 theorems, 0 sorry, zero dependencies, and standard axioms only [pcc:unverified]."
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/rho-native-canon-sigma-audit-20261225
+  commit: 027cc833eeb12324fe29f36042af83b1b4a373a7
+  frozen:
+    - path: research/rho_native_canon_sigma_audit_20261225/PROTOCOL.md
+      sha256: 4d6234a5e0357715804d3f44346109356d77931dce5526363bb8057e639e762f
+    - path: research/rho_native_canon_sigma_audit_20261225/PREDICTIONS.md
+      sha256: 533875e6030a73e0e52d2c9f4339e547807a1750e7f24c3a4b76b0ba1bc4a7ca
+    - path: research/rho_native_canon_sigma_audit_20261225/SEEDS.json
+      sha256: b89dd59489ffba4d14274198008ea9b54dba5a833310b7bf57f3054dac74babb
+paths:
+  root: research/rho_native_canon_sigma_audit_20261225
+  out: research/rho_native_canon_sigma_audit_20261225/results
+matrix:
+  axes:
+    koblitz_n: [23, 29, 37, 43]
+    koblitz_kernel:
+      - plain-unquotiented-koblitz
+      - design-c-perstep-canon
+      - bailey-sigma-dp-only
+      - rot-invariant-poly-key
+      - class-signed-sigma
+      - v3-table-walk-dp-only
+  id_template: "n{{koblitz_n}}-{{koblitz_kernel}}"
+steps:
+  - id: rust-tests
+    title: "Run zero-dependency Rust unit tests"
+    scope: once
+    runs_on: host
+    argv: [cargo, test, --release, --manifest-path, research/rho_native_canon_sigma_audit_20261225/native/Cargo.toml]
+    timeout_s: 60
+    on_failure: stop
+  - id: lean-proofs
+    title: "Kernel-check core Lean 4 proofs of Frobenius equivariance, autocorrelation invariance, DP amortization, and branch-free Fp64 equivalence"
+    scope: once
+    runs_on: host
+    cwd: research/rho_native_canon_sigma_audit_20261225/lean
+    argv: [lake, build]
+    timeout_s: 60
+    on_failure: stop
+  - id: measure-rho-native-canon-sigma
+    title: "Execute Panel 1 (ECC2K-130 W=64 native step cost), Panel 2 (n=23..43 Koblitz E2E solves), and Panel 3 (24..36b Fp64 branch-free vs branching)"
+    scope: once
+    runs_on: host
+    needs: [rust-tests, lean-proofs]
+    argv:
+      - cargo
+      - run
+      - --release
+      - --manifest-path
+      - research/rho_native_canon_sigma_audit_20261225/native/Cargo.toml
+      - --
+      - --seeds
+      - research/rho_native_canon_sigma_audit_20261225/SEEDS.json
+      - --out
+      - research/rho_native_canon_sigma_audit_20261225/results/measurements.json
+    timeout_s: 45
+    outputs:
+      - research/rho_native_canon_sigma_audit_20261225/results/measurements.json
+    gates:
+      after: [evidence-present]
+    evidence: true
+    on_failure: escalate
+gates:
+  - id: evidence-present
+    kind: checks
+    description: "Structured measurements JSON exists on disk after sweep"
+    checks:
+      - kind: file_exists
+        path: research/rho_native_canon_sigma_audit_20261225/results/measurements.json
+    on_fail: escalate
+hosts:
+  selection: ordered
+  candidates:
+    - id: wrx90-local
+      backend: local
+      paid: false
+      provides:
+        vcpus: 64
+        memory_gb: 256
+        arch: x86_64
+      timing_valid: true
+      preemptible: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 0.0125
+metrics:
+  - id: p1-design-c-vs-floor-ratio
+    kind: derived
+    unit: ratio
+    description: "ECC2K-130 Design C per-step canonicalisation ns/step divided by plain_unquotiented_koblitz floor (> 2.0 confirms LEAD-RHO-native-step-cost discriminator) [pcc:unverified]."
+    source:
+      file: research/rho_native_canon_sigma_audit_20261225/results/measurements.json
+      path: p1_design_c_vs_floor_ratio
+    primary: true
+  - id: p1-bailey-sigma-vs-floor-ratio
+    kind: derived
+    unit: ratio
+    description: "ECC2K-130 Bailey sigma DP-only ns/step divided by plain_unquotiented_koblitz floor (~1.0 confirms DP-only collapse) [pcc:unverified]."
+    source:
+      file: research/rho_native_canon_sigma_audit_20261225/results/measurements.json
+      path: p1_bailey_sigma_vs_floor_ratio
+    primary: true
+  - id: p1-rot-inv-vs-floor-ratio
+    kind: derived
+    unit: ratio
+    description: "ECC2K-130 IDEA-20261015-2d8e5a rotation-invariant autocorrelation key ns/step divided by plain_unquotiented_koblitz floor [pcc:unverified]."
+    source:
+      file: research/rho_native_canon_sigma_audit_20261225/results/measurements.json
+      path: p1_rot_inv_vs_floor_ratio
+    primary: true
+  - id: p2-koblitz-e2e-exact-rate
+    kind: derived
+    unit: ratio
+    description: "Fraction of 1,536 DP-replayed Koblitz E2E solves (n=23..43) verifying [k_rec]G==Q (required 1.0) [pcc:unverified]."
+    source:
+      file: research/rho_native_canon_sigma_audit_20261225/results/measurements.json
+      path: p2_koblitz_e2e_exact_rate
+    primary: true
+  - id: p3-fp64-branchfree-speedup
+    kind: derived
+    unit: ratio
+    description: "Geometric-mean ns/step speedup of branch-free over branching Montgomery Fp64 W=64 kernel across 24..36b prime-order E(F_p) [pcc:unverified]."
+    source:
+      file: research/rho_native_canon_sigma_audit_20261225/results/measurements.json
+      path: p3_fp64_branchfree_speedup
+    primary: true
+outcome:
+  decision_rules:
+    - id: FALSIFIER-CANON-OR-PARITY-FAILURE
+      about: [Q1, Q2, Q3]
+      when: "DP-only equivariant walks fail to collapse below 1.5x of floor, OR any algebraic/E2E solve or Fp64 bit-identical parity check fails, OR A/A drift exceeds 1.5%"
+      verdict: "falsifier-triggered"
+    - id: RESOLVED-DP-ONLY-NEAR-FLOOR
+      about: [Q1, Q2, Q3, Q4]
+      when: "Design C exceeds 2.0x the ~6 fmul floor while DP-only equivariant walks (Bailey sigma, SIGMA_SIGN=2, IDEA-20261015-2d8e5a autocorrelation key) collapse near ~1.0x floor, 100% of 1,536 Koblitz + 512 Fp64 E2E solves verify, bit-identical Fp64 branch-free speedup holds with 0 change to Omega(sqrt(N)), and >= 35 zero-sorry Lean 4 theorems pass"
+      verdict: "resolved_dp_only_near_floor (LEAD-RHO-native-step-cost and LEAD-RHO-ecc2k130-iteration-function resolved: per-step canonicalisation exceeds 2x floor, DP-only equivariant walks render GAE constant native, and branch-free Fp64 delivers constant-factor speedup at unchanged Omega(sqrt(N)))"
+  invalidation:
+    - "Any curve-membership, basis-isomorphism, equivariance, or [k_rec]G==Q failure."
+    - "Any bit discrepancy between fp64_branchfree and fp64_branching."
+    - "A/A timing drift > 1.5% on Panel 1 or Panel 3, or total benchrec wall time >= 45 s."
+    - "Any sorry or non-standard axiom in lean/RhoNativeCanonSigma.lean."
+  censoring:
+    - "Total benchrec wall time must remain strictly < 45 s (target < 20 s)."
+reporting:
+  results_file: research/rho_native_canon_sigma_audit_20261225/REPORT.md
+  required_artifacts:
+    - research/rho_native_canon_sigma_audit_20261225/results/measurements.json
+    - research/rho_native_canon_sigma_audit_20261225/REPORT.md
+    - research/rho_native_canon_sigma_audit_20261225/REPORT.svg
+    - research/rho_native_canon_sigma_audit_20261225/REPORT.pdf
+    - research/rho_native_canon_sigma_audit_20261225/otto_lab/ledger.jsonl
+  visuals: true
+agent:
+  executor_model: gemini-3-pro
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    git_commit: allowed
+    git_push: never
+    open_pr: never
+  escalate_on: [gate_failed, step_failed, spec_drift, any_error]

@@ -80,7 +80,7 @@ jobs:
             nvcc -O2 -std=c++17 -arch="$arch" gpu/certicom/cuda.cu -o "/tmp/certicom_cuda_$arch"
           done
   metal-qualification:
-    runs-on: macos-14
+    runs-on: ${{ fromJSON(vars.MACOS_RUNS_ON || '["self-hosted","macOS","isogeny-mac"]') }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -88,6 +88,9 @@ jobs:
         phase: [library, cli]
     steps:
       - uses: actions/checkout@v7
+      # The self-hosted runner's launchd PATH does not include Homebrew.
+      - name: Put Homebrew on PATH
+        run: echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
       - name: Compile native Metal shader and worker
         run: make -C gpu/certicom metal
       - name: Probe whether this macOS runner exposes a Metal device

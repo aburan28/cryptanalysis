@@ -1,0 +1,19 @@
+{
+  "schema": "cubic_secant_star_seeds/v1",
+  "frozen_at_utc": "2026-12-25T14:37:00Z",
+  "prng": "SplitMix64 (deterministic, zero OS entropy)",
+  "exhaustive_control": {
+    "bits": 11,
+    "curve_seed": 2026122011
+  },
+  "star_ladder": {
+    "bit_rungs": [14, 16, 18, 20, 22, 24, 26],
+    "curves_per_rung": 4,
+    "targets_per_curve": 8,
+    "factor_base_c_multiplier": 1.2,
+    "curve_stream_salt": 2026122501,
+    "target_stream_salt": 2026122502,
+    "probe_stream_salt": 2026122503,
+    "wiedemann_seed_salt": 2026122504
+  }
+}

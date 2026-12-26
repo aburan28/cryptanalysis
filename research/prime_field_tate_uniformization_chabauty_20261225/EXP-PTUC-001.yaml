@@ -1,0 +1,204 @@
+schema: crypto.experiment/v1
+id: EXP-PTUC-001
+version: 1
+title: Prime-field E(F_p) Tate p-adic uniformization, nodal degeneration, and Mazur-Tate height / Chabauty-Coleman-Kim pi_1^{un} barrier
+status: draft
+owner: antigravity-wave57a
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - tate-uniformization
+  - nodal-degeneration
+  - mazur-tate-height
+  - chabauty-coleman-kim
+  - lean4
+links:
+  protocol: research/prime_field_tate_uniformization_chabauty_20261225/PROTOCOL.md
+  results: research/prime_field_tate_uniformization_chabauty_20261225/REPORT.md
+question:
+  summary: >-
+    Test whether lifting or deforming a prime-order elliptic curve E/F_p toward
+    multiplicative/additive reduction (Tate curve E_q(Q_p) or nodal/cuspidal cubic),
+    or evaluating Mazur-Tate p-adic heights h_p(P) and depth-2 iterated Coleman / Kim
+    unipotent pi_1 integrals on canonical or non-canonical Z/p^k Z lifts of E(F_p),
+    yields any sub-rho relation or discrete-log leakage on prime-order E(F_p) [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Do live positive controls for split nodal cubics (F_p* index calculus),
+        cuspidal cubics (O(1) F_p+ division), and Tate curves E_q(Z/p^k Z) (v_p(q)=1,
+        k in {4,6}, Hensel inversion + log_p) achieve 100% exact DLP recovery [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 36 ordinary prime-order E(F_p) curves (14..24b), do nodal/j-line
+        deformations, the nodal map homomorphism defect (54,000 pairs), or formal
+        t-series lifts mod t^d (d=1..8) yield any valuation loophole, smoothness bias,
+        or k mod N leakage [pcc:unverified]?
+    - id: Q3
+      text: >-
+        While canonical Mazur-Tate h_p recovers exact m^2 scaling on global rank-1
+        37a1 (16 primes, m=1..25) and Smart's log_E solves 12 anomalous curves, do
+        canonical Teichmuller lifts or non-canonical Z/p^k Z lifts of 24 smooth
+        ordinary prime-order E(F_p) curves leak any k-dependent invariant via h_p
+        or depth-2 iterated Coleman / Kim pi_1^{un} integrals [pcc:unverified]?
+    - id: Q4
+      text: >-
+        Can nodal/cuspidal isomorphisms, good-vs-Tate valuation disjointness,
+        homomorphism triviality, quadratic height torsion annihilation, E_1-coset
+        lift invariance, and Omega(sqrt(N)) consequences be proved in zero-dep
+        Lean 4 v4.34.1 (>= 50 theorems, 0 sorry, standard axioms only) [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Controls 1A, 1B, and 1C achieve 100% homomorphism verification (24,000/24,000
+        pairs) and 100% live DLP recovery (144/144 solves across nodal index calculus,
+        cuspidal division, and Tate E_q(Z/p^k Z) log_p) [pcc:unverified].
+      confidence: 0.99
+    - id: P2
+      about: [Q2]
+      text: >-
+        All 36 smooth curves have v_p(Delta)=0 and v_p(j)>=0 (disjoint from Tate
+        v_p(j)<=-1); across 54,000 pairs the nodal homomorphism defect matches uniform
+        F_p* in distribution and smoothness with 0 bits mutual information on k; formal
+        t-series lifts show O(k^2) degree explosion and 0 bits on k mod N [pcc:unverified].
+      confidence: 0.96
+    - id: P3
+      about: [Q3]
+      text: >-
+        Control 3A achieves 32/32 exact Kedlaya Frobenius matrices and 800/800 exact
+        h_p([m]P_0) == m^2 h_p(P_0) mod p^{k-1} on 37a1; Control 3B achieves 48/48
+        exact Smart anomalous recoveries [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q3]
+      text: >-
+        On 24 smooth ordinary prime-order curves (N != p), 768/768 Teichmuller/canonical
+        lifts suffer exact torsion annihilation (h_p = 0, I_2 = 0 mod p^{k-1});
+        non-canonical lifts (both random O(p) and deterministic minimal-integer) show
+        mean R^2 < 0.02 against k and k^2 mod p, null mutual information, and 100%
+        E_1-coset invariance [pcc:unverified].
+      confidence: 0.97
+    - id: P5
+      about: [Q4]
+      text: >-
+        Lean 4 v4.34.1 formalization compiles in < 15s with >= 50 constructive
+        theorems, 0 sorry, and standard axioms only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-tate-uniformization-chabauty-20261225
+paths:
+  root: research/prime_field_tate_uniformization_chabauty_20261225
+  out: research/prime_field_tate_uniformization_chabauty_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep crate, run clippy and release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_tate_uniformization_chabauty_20261225/native/Cargo.toml
+    timeout_s: 120
+  - id: build-lean
+    title: Verify zero-dep Lean 4 v4.34.1 formalization
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_tate_uniformization_chabauty_20261225/lean
+    timeout_s: 120
+  - id: run-probe
+    title: Run Panels 1-3 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_tate_uniformization_chabauty_20261225/native/target/release/prime_tate_chabauty
+      - --seeds
+      - research/prime_field_tate_uniformization_chabauty_20261225/SEEDS.json
+      - --out
+      - benchmarks/20261225-prime-tate-uniformization-chabauty/results.json
+    timeout_s: 60
+    evidence: true
+    outputs:
+      - benchmarks/20261225-prime-tate-uniformization-chabauty/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1]
+      when: >-
+        All 144/144 positive-control DLP solves and 24,000/24,000 homomorphism checks
+        pass exactly [pcc:unverified].
+      verdict: >-
+        All degeneration and Tate uniformization instruments are calibrated [pcc:unverified].
+    - id: R2
+      about: [Q2]
+      when: >-
+        36/36 smooth curves exhibit v_p(Delta)=0, v_p(j)>=0, defect smoothness and
+        distribution match uniform F_p* with null MI, and t-series degree explodes
+        quadratically with 0 bits on k mod N [pcc:unverified].
+      verdict: >-
+        Negative deformation result: nodal/Tate degeneration is valuation-obstructed
+        and leaks zero discrete-log bits on smooth prime-order E(F_p) [pcc:unverified].
+    - id: R3
+      about: [Q3]
+      when: >-
+        37a1 recovers 800/800 exact quadratic heights and Smart solves 48/48 anomalous
+        curves, while 768/768 canonical Teichmuller lifts annihilate h_p and I_2 to 0
+        and non-canonical lifts yield R^2 < 0.02 and null MI [pcc:unverified].
+      verdict: >-
+        Negative p-adic height / Chabauty-Coleman-Kim result: canonical lifts vanish
+        by torsion annihilation and non-canonical lifts are masked by E_1-coset noise [pcc:unverified].
+    - id: R4
+      about: [Q4]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15s with >= 50 theorems, 0 sorry, standard
+        axioms only [pcc:unverified].
+      verdict: >-
+        All structural barriers machine-checked in core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any failure in Control 1A, 1B, or 1C homomorphism or DLP recovery.
+    - Any Kedlaya Frobenius trace/det mismatch or 37a1 height quadraticity mismatch.
+    - Any Smart anomalous recovery failure.
+    - Any Lean sorry, custom axiom, or theorem count < 50.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_tate_uniformization_chabauty_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_tate_uniformization_chabauty_20261225/REPORT.md
+    - research/prime_field_tate_uniformization_chabauty_20261225/REPORT.svg
+    - research/prime_field_tate_uniformization_chabauty_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-tate-uniformization-chabauty
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: allowed
+    open_pr: allowed

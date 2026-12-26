@@ -1,0 +1,48 @@
+{
+  "study_id": "BIN-PRIME-NONLINEAR-QSP-CORRESP-20261225",
+  "immutable_commit": "commit-1",
+  "master_seed": 2026122558,
+  "msolve_timeout_ms": 1500,
+  "binary_field_irreducibles": {
+    "11": "0x805",
+    "12": "0x1009",
+    "13": "0x201b",
+    "14": "0x4021",
+    "16": "0x1002b",
+    "17": "0x20009",
+    "19": "0x80027",
+    "23": "0x800021",
+    "29": "0x20000005",
+    "31": "0x80000009"
+  },
+  "panel1_composite_controls": {
+    "degrees": [12, 14, 16],
+    "seed": 2026122501,
+    "targets_per_degree": 3
+  },
+  "panel2a_euler_petit_primes": {
+    "primes": [53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131],
+    "factorization_seed": 2026122502,
+    "n127_mid_samples": 4000
+  },
+  "panel2b_nonlinear_corresp": {
+    "full_yield_primes": [11, 13, 17, 19, 23],
+    "root_audit_primes": [29, 31],
+    "msolve_primes": [11, 13],
+    "trace_power_exponents": [3, 5, 7, 9, 15],
+    "sparse_nonlinear_candidates": 120,
+    "targets_m2": 4000,
+    "targets_m3": 1200,
+    "seed": 2026122503
+  },
+  "panel3_prime_field": {
+    "bit_sizes": [12, 13, 14, 15, 16, 17, 18],
+    "curves_per_bitsize": 4,
+    "targets_m2": 3000,
+    "targets_m3": 800,
+    "rho_targets_per_curve": 4,
+    "rho_walks": 16,
+    "msolve_base_sizes": [4, 6, 8, 10, 12],
+    "seed": 2026122504
+  }
+}

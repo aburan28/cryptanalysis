@@ -1,0 +1,25 @@
+{
+  "target_id": "blind-2",
+  "panel_sha256": "1b3fa05ba1d71702c1ff939efa11a84fdb708f3a9125002cc585db63a21cd27a",
+  "binary_sha256": "42b09743a65fb3bed4de0144b33cf383ffbf2f88c0d32970f917b1f566afff0e",
+  "command": [
+    "timeout",
+    "35s",
+    "/workspace/scratch/cryptanalysis/.resume/leaf-rationality-cold-target/release/examples/ecc2k130_two_arm_ordinary",
+    "query-target-root-leaf",
+    "/workspace/scratch/cryptanalysis/suite/docs/ic/runs/ecc2k130-two-arm-ordinary-20261225/panel.json",
+    "blind-2",
+    "/workspace/scratch/cryptanalysis/.resume/leaf-rationality-ordinary/blind-2.result.json"
+  ],
+  "status": "unknown_or_rejected",
+  "returncode": 0,
+  "wall_s": 15.692126922003808,
+  "child_user_s": 14.383207,
+  "child_sys_s": 1.262179,
+  "peak_child_rss_kb": 818304,
+  "address_space_cap_bytes": 4294967296,
+  "wall_cap_s": 35,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "80d4acf89ea3c0c05ded70ee9c6d6d09ab3b6f56a02adc8b273e382f14b2df6f",
+  "result_sha256": "a9bc4fe0588ade7e1e78352d0275ea0064eeb0a6dd2cbe10350ceef6d17a92b6"
+}

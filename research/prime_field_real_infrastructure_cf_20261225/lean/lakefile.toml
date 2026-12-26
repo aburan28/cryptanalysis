@@ -1,0 +1,6 @@
+name = "realInfrastructureCfBarrier"
+version = "0.1.0"
+defaultTargets = ["RealInfrastructureCfBarrier"]
+
+[[lean_lib]]
+name = "RealInfrastructureCfBarrier"

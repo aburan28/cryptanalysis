@@ -1,0 +1,100 @@
+{
+ "builds_on": {
+  "rust_port": "cryptanalysis PR #3257: R=18 dead-from-8 reproduced in 0.10 s with the identical word set [3,4,5,6,7,8,11]",
+  "workspace_round4": "R=18 dead-from-8 median 0.13 s vs plain >=120.14 s; observed shape has no invisible placement at R>=19",
+  "workspace_round5": "free schedule solves to R=64 in <0.5 s; real schedule leaves R=19 unsolved past 1500 s; --zero-expanded 0/3 at 1500 s"
+ },
+ "derivation": {
+  "algorithm": "SHA-256(master_seed_bytes || utf8(prefix|study_id|case_id)), low 8 bytes big-endian",
+  "implementation": "cryptanalysis suite sha256_trail_cnf::child_seed (tested bit-for-bit against the Python manifests)",
+  "prefix": "sha256-r4/v1",
+  "width_bits": 64
+ },
+ "frozen_utc": "2026-12-22T06:10:00Z",
+ "host": {
+  "note": "shared container; parallel cells contend, so times are indicative",
+  "vcpu": 4
+ },
+ "instrument": {
+  "binary": "ca-icx sha2-trail (suite/src/cryptanalysis/sha256_trail_cnf.rs)",
+  "build": "cargo build --release --features cadical --bin ca-icx",
+  "solver": "cadical-1.9.5 via the `cadical` feature"
+ },
+ "master_seed_bits": 128,
+ "master_seed_hex": "62666f0ead0ff904b49d3ed5d302a04a",
+ "policy": "isogeny-labs/experiment-seeds/v1",
+ "preregistered": {
+  "controls": {
+   "C1_plumbing": "R=18 --dead-from 8 (0.1 s) -> take its pin_string -> R=18 --dead-from 8 --pin-diff <pin> must be SAT and verified: the pin machinery admits a known collision",
+   "C2_stage1_verification": "every stage-1 witness is re-expanded independently (expand()) and must agree on W16..W18 while differing in a visible word",
+   "C3_reproduction": "the R=18 round-4 reproduction test in the suite (0.10 s, identical word set)"
+  },
+  "falsification": "If the decisive cells are 0 of 3 and no exploratory cell solves, pinning a schedule-kernel element is not sufficient on this budget: the obstacle is the joint satisfaction of the pinned schedule difference and the state cancellation, and the next tool is a generalized-condition propagator rather than CNF.",
+  "hypothesis": "R=19 resists because the solver must find a schedule-kernel element and the state cancellation jointly. Handing it a concrete modular kernel element (pinned head difference) removes the schedule search and may make the state search tractable.",
+  "prediction": "With a pinned kernel element and dead-from <= 10, R=19 solves (SAT, independently verified) within 1500 s on a majority of the 3 decisive replicates.",
+  "retention": "every cell reported including timeouts; cells not run listed with the reason; raw rows in data/*.jsonl",
+  "stage1": {
+   "cap_s": 120,
+   "elements": {
+    "E1": {
+     "diff_words": null,
+     "note": "unconstrained non-trivial element"
+    },
+    "E2": {
+     "diff_words": [
+      0,
+      9
+     ],
+     "note": "2-word element: dW16 = dW0 + dW9 = 0 with W1,W14 equal"
+    },
+    "E3": {
+     "diff_words": [
+      0,
+      1,
+      9,
+      10
+     ],
+     "note": "2-step chain through dW16 and dW17"
+    }
+   },
+   "seeds": "S1-<E>-rep1",
+   "what": "--expansion-only at R=19: every expanded word equal, some expansion-visible head word differs; witness re-expansion-verified"
+  },
+  "stage2": {
+   "decisive": {
+    "cap_s": 1500,
+    "dead_from": 10,
+    "element": "E2",
+    "replicates": [
+     "rep1",
+     "rep2",
+     "rep3"
+    ]
+   },
+   "exploratory": {
+    "cap_s": 600,
+    "dead_from": [
+     10,
+     15
+    ],
+    "elements": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "note": "single seed, labelled exploratory",
+    "replicates": [
+     "rep1"
+    ]
+   },
+   "seeds": "S2-<E>-df<K>-rep<n>",
+   "what": "full two-copy collision instance at R=19 with --pin-diff set to the stage-1 element's delta_mod"
+  }
+ },
+ "prng": {
+  "library": "rand 0.8 StdRng (ChaCha12) seeded from the 64-bit child seed",
+  "role": "CNF clause-order permutation ONLY; cannot change satisfiability or the solution set"
+ },
+ "schema": "seed_manifest/v1",
+ "study_id": "sha256-r6-kernel-pin-20261222"
+}
