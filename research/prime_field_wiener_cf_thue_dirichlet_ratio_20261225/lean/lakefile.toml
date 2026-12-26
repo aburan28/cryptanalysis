@@ -1,0 +1,6 @@
+name = "wienerCfThueDirichletRatioEcWall"
+version = "0.1.0"
+defaultTargets = ["WienerCfThueDirichletRatioEcWall"]
+
+[[lean_lib]]
+name = "WienerCfThueDirichletRatioEcWall"
