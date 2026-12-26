@@ -1,0 +1,6 @@
+name = "birationalModelsCoordInvarianceEcWall"
+version = "0.1.0"
+defaultTargets = ["BirationalModelsCoordInvarianceEcWall"]
+
+[[lean_lib]]
+name = "BirationalModelsCoordInvarianceEcWall"
