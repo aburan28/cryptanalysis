@@ -1,0 +1,13 @@
+{
+  "checker_sha256": "e7a5aa1e6d6c9e05ad6f62448121fda885597115448d7dd02acb03f205c0875d",
+  "collide_25": true,
+  "collide_26": false,
+  "distinct": true,
+  "source_commit": "b1de2d6d3b8c82b835af6dd78cef1a0d6bc2246d",
+  "source_sha256": "78be89322c016b706dc7d7a8f9bd94ddb190d8009568783e824cb0b8cbcad392",
+  "support": [
+    8,
+    9,
+    11
+  ]
+}
