@@ -1,0 +1,144 @@
+{
+  "branch": "research/prime-hardcore-bit-goldreich-levin-20261225",
+  "closed_utc": "2026-12-26T08:16:04+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_hardcore_bit_goldreich_levin_20261225/native/target/release/prime_hardcore_bit_goldreich_levin",
+        "--seeds",
+        "research/prime_field_hardcore_bit_goldreich_levin_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-hardcore-bit-goldreich-levin/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T08:12:08+00:00",
+      "wall_s": 0.918
+    }
+  ],
+  "commit": "ae35e364da108358c36ac72452e930ac3ffa0b71",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T08:12:07+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-hardcore-bit-goldreich-levin"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0812Z-prime-hardcore-bit-goldreich-levin",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_lsb_75pct_ols_slope",
+      "note": "Panel 1 noisy LSB halving (75% acc) OLS query slope vs N (384/384 verified, 7.19x vs rho at 22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.065691,
+        0.119645
+      ],
+      "unit": "ratio",
+      "value": 0.092668
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_msb_75pct_ols_slope",
+      "note": "Panel 1 noisy MSB binary-search (75% acc) OLS query slope vs N (384/384 verified, 7.02x queries / 90.36x EC ops vs rho at 22b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.077866,
+        0.119232
+      ],
+      "unit": "ratio",
+      "value": 0.098549
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_rho_w16_ols_slope",
+      "note": "Panel 1 matched cold W=16 <-1>-quotient Pollard rho OLS step slope vs N (96/96 verified, 0 restarts)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.48552,
+        0.590398
+      ],
+      "unit": "ratio",
+      "value": 0.537959
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p2_gl_m8_fwht_ols_slope",
+      "note": "Panel 2 Goldreich-Levin m=8 (256-pt) FWHT list-decoding OLS query slope vs N (288/288 verified, 288/288 rank-1)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": [
+        0.079834,
+        0.090868
+      ],
+      "unit": "ratio",
+      "value": 0.085351
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 36,
+      "name": "p3_cold_max_abs_z_phi",
+      "note": "Panel 3 cold 12x3=36 coordinate-predictor max |Z_phi| over 38,400 targets (Bonferroni 0.05 = 3.197; max MI_bc = 0.000150 bits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 2.9994
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 64,
+      "name": "p3_cold_plugin_recovered",
+      "note": "Panel 3 live 64-target cold coordinate plug-in recoveries across LSB/MSB/GL (0/64 vs 64/64 eps=0.20 control and 64/64 W=16 rho)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "prime_ecdlp",
+  "raw": [
+    {
+      "bytes": 20809,
+      "path": "benchmarks/20261225-prime-hardcore-bit-goldreich-levin/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/ec/ec88b59b9511a736fd230a9ebec33bbf9bce83e006fcaca8b854b67cb561542c",
+      "sha256": "ec88b59b9511a736fd230a9ebec33bbf9bce83e006fcaca8b854b67cb561542c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_hardcore_bit_goldreich_levin_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_hardcore_bit_goldreich_levin_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-hardcore-bit-goldreich-levin",
+  "status": "measured",
+  "summary": "Wave 80B hard-core bit equivalences on prime-order E(F_p): P1 384/384 LSB & 384/384 MSB noisy reductions (alpha<0.10@75%, 7.19x/7.02x@75% & 86.25x@100% vs 96/96 W=16 rho alpha=0.5380); P2 288/288 Goldreich-Levin m=8 FWHT (288/288 rank-1, alpha=0.0854); P3 36 cold coordinate cells over 38,400 targets AUC=[0.4953,0.5072] max MI_bc=0.000150 bits max|Z_phi|=2.999<3.197 & live plug-in 0/64 cold vs 64/64 eps=0.20 & 64/64 rho; 97 Lean 4 theorems (0 sorry).",
+  "validation": null
+}
