@@ -182,3 +182,14 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
   target passed its 9-step control but stopped `Budget` after 120 seconds
   and 353,516 decisions in phase 2 without a pair. See
   `research/sha2_sfs_local27_20261226/GC13_DELTA1_SHIFT26_REPORT.md`.
+- 2026-12-26: a sparse E-register subpath of the fixed delta-one 26-step
+  route contradicted at root. An ablation isolated `E6` equality with
+  `dE7=2` as the minimal contradictory added pair of conditions. Removing
+  `dE7=2` left an `E4=E5=E6`-equal root that propagated but exhausted in
+  six carry-aware search decisions, refuting that restricted subpath.
+  Single-sign probes forced E3 and E8 bit 0 to `n`, but both signs together
+  still propagated; the short exhaustive continuation remains the decisive
+  result. The unrestricted route is open. See `GC13_SPARSE_E26_REPORT.md`,
+  `GC13_SPARSE_E_ROOT_REPORT.md`, `GC13_E456_EQUAL_REPORT.md`,
+  `GC13_E456_SIGN_REPORT.md` and `GC13_E456_JOINT_REPORT.md` in
+  `research/sha2_sfs_local27_20261226/`.
