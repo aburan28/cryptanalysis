@@ -274,6 +274,28 @@ def main():
     hecke_d39_finite(a.ref, a.since)
     hecke_sparse_study(a.ref, a.since)
     hecke_pair_reuse(a.ref, a.since)
+    sha256_sfs_lab_result(a.ref, a.since)
+
+
+def sha256_sfs_lab_result(ref, since):
+    """Internally checked SHA-256 SFS step count; PCC standing is separate."""
+    path = "docs/results/sha256-sfs-26-local.json"
+    raw = show(ref, path)
+    if not raw:
+        return
+    try:
+        record = json.loads(raw)
+    except json.JSONDecodeError:
+        return
+    day = record.get("date", "")
+    if (day < since or record.get("schema") != "sha256-sfs-lab-result/v1"
+            or record.get("status") != "independently_checked_pcc_pending"
+            or record.get("steps") != 26 or record.get("diverges_at_steps") != 27
+            or record.get("prior_lab_steps") != 25):
+        return
+    emit("sha256.sfs.lab_checked_steps", 26, date=day,
+         problem="sha256-semi-free-start", unit="steps", better="higher",
+         label="SHA-256 SFS locally checked steps (PCC pending)", source=path)
 
 
 def prime_m6_crt_spectrum_evidence(ref, since):

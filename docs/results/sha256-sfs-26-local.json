@@ -1,0 +1,23 @@
+{
+  "schema": "sha256-sfs-lab-result/v1",
+  "date": "2026-12-26",
+  "scope": "lab-internal reduced SHA-256 compression, semi-free-start",
+  "status": "independently_checked_pcc_pending",
+  "steps": 26,
+  "diverges_at_steps": 27,
+  "prior_lab_steps": 25,
+  "pcc_claim": "PCC-20261226-d1126c",
+  "chaining": "0596a33d1d9d0943619ce15626e4842a141806a741a8a6c1f95b5f83dc5ad17b",
+  "m1": "0f6d2118c6c212aa70dfbbcc000000008c8b163c6ffd23278a0c308398bf612f1344ea3c820ffad22d13d4f631c53b404c88711a000000000000000000000000",
+  "m2": "0f6d2118c6c212aa70dfbbcc000000018c8b163c6ffd23278a0c308398bf612f1344ea3c820ffad22d13d4f62fc4fb404c887119000000000000000000000000",
+  "message_support": [3, 11, 12],
+  "compression_26": "61d7a2f26ddc792d5053835a08b1775fa599e8ef7c755f97f8ddd99fc5d3ec6e",
+  "compression_27_m1": "319c279279de08f8b1dc5140159b262e1c6f85f2d32a890934281859dbdd4b97",
+  "compression_27_m2": "2488239279de08f8b1dc5140159b262e0f5b81f2d32a890934281859dbdd4b97",
+  "w26_m1": "62e67d0a",
+  "w26_m2": "55d2790a",
+  "raw_search": "research/sha2_sfs_local27_20261226/runs/gc13_e45_equal/stdout.jsonl",
+  "python_verification": "research/sha2_sfs_local27_20261226/runs/verify26/python_stdout.jsonl",
+  "rust_verification": "research/sha2_sfs_local27_20261226/runs/verify26/rust_stdout.jsonl",
+  "pinned_test": "pinned_sha256_sfs_pair_collides_at_26_not_27"
+}

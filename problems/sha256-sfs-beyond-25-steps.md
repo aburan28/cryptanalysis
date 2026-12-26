@@ -1,6 +1,6 @@
 # SHA-256 semi-free-start collisions beyond 25 steps
 
-- **Status:** `open`
+- **Status:** `resolved` for the lab's >25-step acceptance criterion; 27-step paths remain open
 - **Kind:** proved obstruction (for one 9-step local collision); empirical
   bottleneck (for the derived 27-step path)
 - **Affected work:** R3b in `docs/ACTIVE.md`;
@@ -12,19 +12,26 @@
 
 ## Problem
 
-We have a checked 25-step SHA-256 SFS pair but no 26-step or longer pair,
-because one 9-step local collision cannot pass 25 steps and the derived
-27-step path (support `{4, 12, 13}`) has register conditions that neither the
-hand construction nor the in-crate CDCL solver satisfied.
+The lab's previously checked SHA-256 SFS count was 25 steps. A new
+schedule-corrected 26-step pair on support `{3,11,12}` closes this acceptance
+criterion; the derived 27-step path on `{4,12,13}` remains unsolved. One
+9-step local collision cannot pass 25 steps, so the 26-step pair uses a
+double perturbation.
 
 Instance: SHA-256 compression reduced to `n` steps with feed-forward,
 chaining value chosen by the attacker (published-benchmark setting, toy
 target). Acceptance criterion: a pair colliding at `n > 25` and not at `n+1`,
-verified through the IR, the crate `u32` reference and a standalone SHA-256.
+checked through the IR, the crate `u32` reference and a standalone SHA-256.
+The 26-step witness passes all three checks; PCC-20261226-d1126c awaits signed
+standing `[pcc:unverified]`. This is an internal lab improvement, not a
+published-world-record claim.
 
 ## Evidence and uncertainty
 
-- **Observed:** the 25-step pair in `dense_lc.rs` (pinned test
+- **Observed:** the new 26-step pair in `[pcc:unverified]`
+  `docs/results/sha256-sfs-26-local.json` passes the standalone Python,
+  crate direct/IR and pinned test checks. The prior 25-step pair in
+  `dense_lc.rs` (pinned test
   `pinned_dense_pair_collides_at_25_not_26`; construction 96 s,
   `construct_25_step_pair`). For the 27-step path with
   `delta = 0x27f42515` and register targets `tau5 = delta`,
@@ -45,39 +52,47 @@ verified through the IR, the crate `u32` reference and a standalone SHA-256.
 - **Suspected explanation:** the chosen `tau` targets (which zero
   `Delta E_5..E_7`) are mutually inconsistent or nearly so; other targets with
   non-zero `Delta E_5..E_7` may be feasible. Unverified.
-- **Missing capability:** a characteristic search that chooses the register
-  differences of a two-perturbation path (generalized conditions with
-  two-bit conditions, as in `characteristic_search`) and hands register values
+- **Missing capability for 27 steps:** a characteristic search that chooses
+  the register differences of the `{4,12,13}` path and hands register values
   to the path-pinned SAT.
-- **What this evidence does not establish:** that 26- or 27-step SFS pairs do
-  not exist, or that `{4, 12, 13}` is infeasible. The SAT results are
-  timeouts; the rate measurements are bounded samples.
+- **What this evidence does not establish:** that a 27-step pair exists or
+  that `{4, 12, 13}` is infeasible. The 27-step SAT results are timeouts; the
+  rate measurements are bounded samples.
 
 ## What would unblock it
 
 - [ ] A register-difference assignment for `E_4..E_9`, `A_4, A_5` satisfying
   `d_5..d_11 = 0` (or a proof that none exists for some `delta`), checked by
   computing both messages through steps 4..13.
-- [ ] From such an assignment, a 27-step pair (or 26 with `{3, 11, 12}`)
-  passing the three-way check and differing at the next step.
+- [x] A 26-step pair with `{3,11,12}` passing the three-way check and
+  differing at step 27. The separate 27-step `{4,12,13}` route remains open.
 
 ## Next discriminating step
 
-- **Action:** improve joint register/carry propagation or search a new signed
+- **Action:** test stronger joint register/carry propagation or search a new signed
   characteristic on the schedule-corrected `{4,12,13}` template, including
   deltas beyond the sigma0 fixed point. If a local solution appears, apply
   the `W_4` / `E_11` post-processing described in `dense_lc.rs`.
-- **Inputs and controls:** control: the same tooling must reproduce the
-  25-step path of `dense_lc.rs`.
+- **Inputs and controls:** the pinned 26-step pair now provides an additional
+  positive control; retain the 25-step `dense_lc.rs` check.
 - **Execution limits and stop condition:** under 4 GB RSS, shared 4-core host.
 - **Outcomes and next actions:** a local solution leads straight to a 27-step
   attempt; a proof of infeasibility for the zero-`Delta E` targets narrows the
   search to non-zero targets; `Unknown` again leaves this open.
 - **Recheck trigger:** a local pair, an exhaustive exact solve, or a solver
-  improvement that can retain refutations across restarts.
+  variant that can retain refutations across restarts.
 
 ## Resolution and history
 
+- 2026-12-26: a restricted E4/E5-equal carry-aware search found a 13-step
+  local pair with `delta=1` on `{3,11,12}`. Actual schedule words W13..W25
+  agree and W26 differs. Standalone Python SHA-256, crate direct and IR
+  evaluators, and a pinned regression test confirm equal feed-forward outputs
+  at 26 steps and unequal outputs at 27. The lab's local count is now 26.
+  Witness and exact outputs: `docs/results/sha256-sfs-26-local.json`; frozen
+  search and validation: `research/sha2_sfs_local27_20261226/GC13_E45_EQUAL_REPORT.md`
+  and `VERIFY26_REPORT.md`. The 27-step route remains open. Claim
+  PCC-20261226-d1126c is pending signed standing `[pcc:unverified]`.
 - 2026-11-29: opened with the R3b results (25 steps reached; 27-step path
   derived, not constructed).
 - 2026-12-26: a frozen 12-trial local-path panel and a separately frozen
