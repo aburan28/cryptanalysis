@@ -1,0 +1,156 @@
+{
+  "branch": "research/prime-higher-reciprocity-r-descent-20261225",
+  "closed_utc": "2026-12-26T12:47:37+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_higher_reciprocity_r_descent_20261225/native/target/release/prime_higher_reciprocity_r_descent",
+        "--seeds",
+        "research/prime_field_higher_reciprocity_r_descent_20261225/SEEDS.json",
+        "--out",
+        "benchmarks/20261225-prime-higher-reciprocity-r-descent/results.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T12:44:51+00:00",
+      "wall_s": 0.411
+    }
+  ],
+  "commit": "554b00df826bb143741c4b023322f6e8aa611abb",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T12:44:51+00:00",
+  "curve_uid": null,
+  "entries": [
+    "benchmarks/20261225-prime-higher-reciprocity-r-descent"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T1244Z-prime-higher-reciprocity-r-descent",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel1_fp_star_crt420_recovered",
+      "note": "Exact O(log p) CRT k mod 420 recoveries across 20 primes (14..22b, 2000 targets, 8.547 emp / 8.714 theo bits, OLS 0.1085)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 2000.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel1_reciprocity_pairs_pass",
+      "note": "300/300 Gauss quartic (Z[i]) + 300/300 Eisenstein cubic (Z[omega]) primary-prime reciprocity pairs",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 600.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel2_tate_2_3_5_descent_recovered",
+      "note": "1200/1200 each for 2-, 3- (L_T), and 5-descent (Miller f_{5,T}) across 36 cofactor curves (MI_bc 0.9975 / 1.5823 / 2.3116 bits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 3600.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel3_cold_rational_r_torsion_pairs",
+      "note": "Non-trivial F_p-rational r-torsion pairs across 140 (curve, r) pairs (0/84 divpoly psi_2/3/5)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel3_cold_r_divisible_targets",
+      "note": "Cold targets satisfying Q == [r]([r^{-1} mod N]Q) for all r in {2,3,4,5,7} (140,000/140,000 checks; E/rE={0})",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 28000.0
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel3_cold_curves_leaking",
+      "note": "Cold prime-order curves leaking k mod r across 448 channels (max |Z|=3.387 < 4.0, mean MI_bc=0.001424 bits)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 112,
+      "name": "panel4_cold_rho_w16_neg_s",
+      "note": "112/112 verified W=16 cycle-free negation Pollard rho solves (OLS 0.5548, 720 B state)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "S",
+      "value": 2.425403
+    },
+    {
+      "baseline": null,
+      "better": "neutral",
+      "n": null,
+      "name": "panel5_lean4_theorems",
+      "note": "Zero-dep Core Lean 4 v4.34.1 constructive theorems, 0 sorry, [propext, Quot.sound] only",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 186.0
+    }
+  ],
+  "problem": "PRIME-HIGHER-RECIPROCITY-R-DESCENT-CHARACTER-VANISHING-EC-20261225",
+  "raw": [
+    {
+      "bytes": 27588,
+      "path": "benchmarks/20261225-prime-higher-reciprocity-r-descent/results.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/56/56d5f1013c1c4667bc25567fccc49db649edcdbc9cd15e85c40f13d72fb3a81c",
+      "sha256": "56d5f1013c1c4667bc25567fccc49db649edcdbc9cd15e85c40f13d72fb3a81c",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_higher_reciprocity_r_descent_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_higher_reciprocity_r_descent_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-higher-reciprocity-r-descent",
+  "status": "measured",
+  "summary": "Wave 93D CLOSED_OBSTRUCTED: P1 F_p* CRT420 2000/2000 & Gauss/Eisenstein 300/300; P2 Tate 2/3/5-descent 3600/3600; P3 cold 0/140 torsion, 28000/28000 r-div (E/rE={0}), 0/28 leaked (max|Z|=3.387, mean MI=0.0014b); P4 W=16 neg rho 112/112 (S=2.425, OLS=0.555); P5 186 zero-sorry Core Lean 4 theorems.",
+  "validation": null
+}

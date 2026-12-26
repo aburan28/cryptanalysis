@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<style>
+  text { font-family: DejaVu Sans, Arial, Helvetica, sans-serif; fill: #18212b; }
+  .title { font-size: 15.8px; font-weight: 700; }
+  .subtitle { font-size: 9.1px; fill: #475569; }
+  .ptitle { font-size: 11.4px; font-weight: 700; fill: #0f172a; }
+  .axis { stroke: #334155; stroke-width: 1.1; }
+  .grid { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .tick { font-size: 9.2px; fill: #475569; }
+  .lbl { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .note { font-size: 9.0px; fill: #334155; }
+  .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+</style>
+<rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+<text x="24" y="28" class="title">Wave 93D: Higher Power-Residue Characters, Reciprocity &amp; r-Descent Character-Vanishing on Prime-Order E(F_p)</text>
+<text x="24" y="45" class="subtitle">EXP-PHPR-001 | P1 F_p* CRT420 2000/2000 + Gauss/Eisen 300/300 | P2 Tate 2/3/5-descent 3,600/3,600 | P3 Cold 0/140 tor, 28k/28k r-div, 0/28 leak | P4 Rho 112/112 | 186 Lean4 thms [pcc:unverified]</text>
+<rect x="20" y="58" width="530" height="326" class="card"/>
+<rect x="570" y="58" width="530" height="326" class="card"/>
+<rect x="20" y="404" width="530" height="336" class="card"/>
+<rect x="570" y="404" width="530" height="336" class="card"/>
+<text x="34" y="80" class="ptitle">A. Leaked Bits (MI_bc): F_p* &amp; Cofactor r-Descent Controls vs Cold Prime-Order E(F_p)</text>
+<line x1="76" y1="332.0" x2="530" y2="332.0" class="grid"/>
+<text x="68" y="335.0" text-anchor="end" class="tick">0</text>
+<line x1="76" y1="283.2" x2="530" y2="283.2" class="grid"/>
+<text x="68" y="286.2" text-anchor="end" class="tick">2</text>
+<line x1="76" y1="234.3" x2="530" y2="234.3" class="grid"/>
+<text x="68" y="237.3" text-anchor="end" class="tick">4</text>
+<line x1="76" y1="185.5" x2="530" y2="185.5" class="grid"/>
+<text x="68" y="188.5" text-anchor="end" class="tick">6</text>
+<line x1="76" y1="136.6" x2="530" y2="136.6" class="grid"/>
+<text x="68" y="139.6" text-anchor="end" class="tick">8</text>
+<line x1="76" y1="100" x2="76" y2="332" class="axis"/>
+<line x1="76" y1="332" x2="530" y2="332" class="axis"/>
+<rect x="89.8" y="307.6" width="16.0" height="24.4" fill="#2563eb" rx="2"/>
+<text x="97.8" y="303.6" text-anchor="middle" class="tick">1.00</text>
+<rect x="107.4" y="307.6" width="16.0" height="24.4" fill="#059669" rx="2"/>
+<rect x="125.0" y="330.0" width="16.0" height="2.0" fill="#dc2626" rx="2"/>
+<text x="113.8" y="347" text-anchor="middle" class="tick">r=2</text>
+<rect x="165.5" y="293.3" width="16.0" height="38.7" fill="#2563eb" rx="2"/>
+<text x="173.5" y="289.3" text-anchor="middle" class="tick">1.58</text>
+<rect x="183.1" y="293.4" width="16.0" height="38.6" fill="#059669" rx="2"/>
+<rect x="200.7" y="330.0" width="16.0" height="2.0" fill="#dc2626" rx="2"/>
+<text x="189.5" y="347" text-anchor="middle" class="tick">r=3</text>
+<rect x="241.2" y="283.3" width="16.0" height="48.7" fill="#2563eb" rx="2"/>
+<text x="249.2" y="279.3" text-anchor="middle" class="tick">1.99</text>
+<rect x="276.4" y="330.0" width="16.0" height="2.0" fill="#dc2626" rx="2"/>
+<text x="265.2" y="347" text-anchor="middle" class="tick">r=4</text>
+<rect x="316.8" y="275.4" width="16.0" height="56.6" fill="#2563eb" rx="2"/>
+<text x="324.8" y="271.4" text-anchor="middle" class="tick">2.32</text>
+<rect x="334.4" y="275.5" width="16.0" height="56.5" fill="#059669" rx="2"/>
+<rect x="352.0" y="330.0" width="16.0" height="2.0" fill="#dc2626" rx="2"/>
+<text x="340.8" y="347" text-anchor="middle" class="tick">r=5</text>
+<rect x="392.5" y="263.8" width="16.0" height="68.2" fill="#2563eb" rx="2"/>
+<text x="400.5" y="259.8" text-anchor="middle" class="tick">2.79</text>
+<text x="416.5" y="347" text-anchor="middle" class="tick">r=7</text>
+<rect x="468.2" y="123.3" width="16.0" height="208.7" fill="#2563eb" rx="2"/>
+<text x="476.2" y="119.3" text-anchor="middle" class="tick">8.55</text>
+<text x="492.2" y="347" text-anchor="middle" class="tick">CRT420</text>
+<rect x="84" y="104" width="256" height="54" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<rect x="92" y="112" width="10" height="9" fill="#2563eb"/>
+<text x="108" y="120" class="note">P1 F_p* chi_r &amp; CRT420 (2000/2000, 8.55b)</text>
+<rect x="92" y="127" width="10" height="9" fill="#059669"/>
+<text x="108" y="135" class="note">P2 Cofactor Tate 2/3/5-descent (3600/3600)</text>
+<rect x="92" y="142" width="10" height="9" fill="#dc2626"/>
+<text x="108" y="150" class="note">P3 Cold prime-order E(F_p) (mean 0.0014b)</text>
+<text x="35" y="216.0" text-anchor="middle" class="lbl" transform="rotate(-90 35 216.0)">MI_bc (bits)</text>
+<text x="584" y="80" class="ptitle">B. Panel 3B Cold Prime-Order Held-Out Accuracy vs Exact Chance 1/r (448 Cells)</text>
+<line x1="626" y1="332.0" x2="1080" y2="332.0" class="grid"/>
+<text x="618" y="335.0" text-anchor="end" class="tick">0.00</text>
+<line x1="626" y1="276.8" x2="1080" y2="276.8" class="grid"/>
+<text x="618" y="279.8" text-anchor="end" class="tick">0.25</text>
+<line x1="626" y1="221.5" x2="1080" y2="221.5" class="grid"/>
+<text x="618" y="224.5" text-anchor="end" class="tick">0.50</text>
+<line x1="626" y1="166.3" x2="1080" y2="166.3" class="grid"/>
+<text x="618" y="169.3" text-anchor="end" class="tick">0.75</text>
+<line x1="626" y1="111.0" x2="1080" y2="111.0" class="grid"/>
+<text x="618" y="114.0" text-anchor="end" class="tick">1.00</text>
+<line x1="626" y1="100" x2="626" y2="332" class="axis"/>
+<line x1="626" y1="332" x2="1080" y2="332" class="axis"/>
+<rect x="643.8" y="111.0" width="26.0" height="221.0" fill="#059669" fill-opacity="0.85" rx="2"/>
+<rect x="673.6" y="221.1" width="26.0" height="110.9" fill="#dc2626" fill-opacity="0.85" rx="2"/>
+<text x="686.6" y="216.1" text-anchor="middle" class="tick">0.502</text>
+<line x1="669.8" y1="221.5" x2="706.1" y2="221.5" stroke="#0f172a" stroke-width="2.0" stroke-dasharray="4,2"/>
+<text x="682.8" y="347" text-anchor="middle" class="tick">r=2 (1/r=0.500)</text>
+<rect x="757.2" y="111.0" width="26.0" height="221.0" fill="#059669" fill-opacity="0.85" rx="2"/>
+<rect x="787.1" y="257.2" width="26.0" height="74.8" fill="#dc2626" fill-opacity="0.85" rx="2"/>
+<text x="800.1" y="252.2" text-anchor="middle" class="tick">0.339</text>
+<line x1="783.2" y1="258.3" x2="819.6" y2="258.3" stroke="#0f172a" stroke-width="2.0" stroke-dasharray="4,2"/>
+<text x="796.2" y="347" text-anchor="middle" class="tick">r=3 (1/r=0.333)</text>
+<rect x="870.8" y="111.0" width="26.0" height="221.0" fill="#059669" fill-opacity="0.85" rx="2"/>
+<rect x="900.6" y="276.5" width="26.0" height="55.5" fill="#dc2626" fill-opacity="0.85" rx="2"/>
+<text x="913.6" y="271.5" text-anchor="middle" class="tick">0.251</text>
+<line x1="896.8" y1="276.8" x2="933.1" y2="276.8" stroke="#0f172a" stroke-width="2.0" stroke-dasharray="4,2"/>
+<text x="909.8" y="347" text-anchor="middle" class="tick">r=4 (1/r=0.250)</text>
+<rect x="984.2" y="111.0" width="26.0" height="221.0" fill="#059669" fill-opacity="0.85" rx="2"/>
+<rect x="1014.1" y="286.9" width="26.0" height="45.1" fill="#dc2626" fill-opacity="0.85" rx="2"/>
+<text x="1027.2" y="281.9" text-anchor="middle" class="tick">0.204</text>
+<line x1="1010.2" y1="287.8" x2="1046.7" y2="287.8" stroke="#0f172a" stroke-width="2.0" stroke-dasharray="4,2"/>
+<text x="1023.2" y="347" text-anchor="middle" class="tick">r=5 (1/r=0.200)</text>
+<rect x="822" y="106" width="248" height="54" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<rect x="830" y="114" width="10" height="9" fill="#059669"/>
+<text x="846" y="122" class="note">F_p* / Tate control (100.0% exact)</text>
+<rect x="830" y="129" width="10" height="9" fill="#dc2626"/>
+<text x="846" y="137" class="note">Cold E(F_p) mean test acc (0/28 leak)</text>
+<line x1="830" y1="148" x2="840" y2="148" stroke="#0f172a" stroke-width="2" stroke-dasharray="3,2"/>
+<text x="846" y="151" class="note">Exact 1/r chance (max |Z|=3.39)</text>
+<text x="585" y="216.0" text-anchor="middle" class="lbl" transform="rotate(-90 585 216.0)">Prediction accuracy</text>
+<text x="34" y="426" class="ptitle">C. Complexity Wall: O(log p) Controls vs O(sqrt(N)) Cold Pollard Rho (W=16 Neg)</text>
+<line x1="76" y1="661.1" x2="530" y2="661.1" class="grid"/>
+<text x="68" y="664.1" text-anchor="end" class="tick">4</text>
+<line x1="76" y1="607.3" x2="530" y2="607.3" class="grid"/>
+<text x="68" y="610.3" text-anchor="end" class="tick">6</text>
+<line x1="76" y1="553.6" x2="530" y2="553.6" class="grid"/>
+<text x="68" y="556.6" text-anchor="end" class="tick">8</text>
+<line x1="76" y1="499.8" x2="530" y2="499.8" class="grid"/>
+<text x="68" y="502.8" text-anchor="end" class="tick">10</text>
+<line x1="76" y1="446.0" x2="530" y2="446.0" class="grid"/>
+<text x="68" y="449.0" text-anchor="end" class="tick">12</text>
+<text x="96.6" y="703" text-anchor="middle" class="tick">12b</text>
+<text x="179.2" y="703" text-anchor="middle" class="tick">14b</text>
+<text x="261.7" y="703" text-anchor="middle" class="tick">16b</text>
+<text x="344.3" y="703" text-anchor="middle" class="tick">18b</text>
+<text x="426.8" y="703" text-anchor="middle" class="tick">20b</text>
+<text x="509.4" y="703" text-anchor="middle" class="tick">22b</text>
+<line x1="76" y1="446" x2="76" y2="688" class="axis"/>
+<line x1="76" y1="688" x2="530" y2="688" class="axis"/>
+<polyline points="96.6,581.9 137.9,578.4 179.2,555.5 220.5,540.4 261.7,513.7 303.0,507.9 344.3,503.6" fill="none" stroke="#dc2626" stroke-width="2.0"/>
+<circle cx="96.6" cy="581.9" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="137.9" cy="578.4" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="179.2" cy="555.5" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="220.5" cy="540.4" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="261.7" cy="513.7" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="303.0" cy="507.9" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="344.3" cy="503.6" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<polyline points="179.2,596.1 220.5,592.5 261.7,587.2 303.0,583.6 344.3,583.0 385.5,579.9 426.8,576.8 468.1,576.0 509.4,569.4" fill="none" stroke="#2563eb" stroke-width="2.0"/>
+<circle cx="179.2" cy="596.1" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="220.5" cy="592.5" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="261.7" cy="587.2" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="303.0" cy="583.6" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="344.3" cy="583.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="385.5" cy="579.9" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="426.8" cy="576.8" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="468.1" cy="576.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="509.4" cy="569.4" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<polyline points="96.6,654.5 137.9,658.8 179.2,654.6 220.5,653.5 261.7,648.6 303.0,648.7 344.3,643.9 385.5,642.3 426.8,639.6" fill="none" stroke="#059669" stroke-width="2.0"/>
+<circle cx="96.6" cy="654.5" r="3.0" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="137.9" cy="658.8" r="3.0" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="179.2" cy="654.6" r="3.0" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="220.5" cy="653.5" r="3.0" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="261.7" cy="648.6" r="3.0" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="303.0" cy="648.7" r="3.0" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="344.3" cy="643.9" r="3.0" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="385.5" cy="642.3" r="3.0" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="426.8" cy="639.6" r="3.0" fill="#059669" stroke="#ffffff" stroke-width="0.6"/>
+<polyline points="96.6,650.5 137.9,643.9 179.2,644.3 220.5,643.2 261.7,638.9 303.0,638.0 344.3,635.6 385.5,631.9 426.8,632.9" fill="none" stroke="#d97706" stroke-width="2.0"/>
+<circle cx="96.6" cy="650.5" r="3.0" fill="#d97706" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="137.9" cy="643.9" r="3.0" fill="#d97706" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="179.2" cy="644.3" r="3.0" fill="#d97706" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="220.5" cy="643.2" r="3.0" fill="#d97706" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="261.7" cy="638.9" r="3.0" fill="#d97706" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="303.0" cy="638.0" r="3.0" fill="#d97706" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="344.3" cy="635.6" r="3.0" fill="#d97706" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="385.5" cy="631.9" r="3.0" fill="#d97706" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="426.8" cy="632.9" r="3.0" fill="#d97706" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="220" y="452" width="298" height="68" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" rx="4"/>
+<line x1="228" y1="461" x2="242" y2="461" stroke="#dc2626" stroke-width="2.2"/>
+<text x="248" y="464" class="note">Cold W=16 Neg Rho (112/112, OLS=0.555, S=2.43)</text>
+<line x1="228" y1="475" x2="242" y2="475" stroke="#2563eb" stroke-width="2.2"/>
+<text x="248" y="478" class="note">P1 F_p* CRT420 (20/20, OLS=0.108, O(log p))</text>
+<line x1="228" y1="489" x2="242" y2="489" stroke="#059669" stroke-width="2.2"/>
+<text x="248" y="492" class="note">P2A Tate 3-descent L_T (12/12, OLS=0.085)</text>
+<line x1="228" y1="503" x2="242" y2="503" stroke="#d97706" stroke-width="2.2"/>
+<text x="248" y="506" class="note">P2B Tate 5-descent f_5,T (12/12, OLS=0.081)</text>
+<text x="303.0" y="728" text-anchor="middle" class="lbl">Prime bit-length b</text>
+<text x="35" y="567.0" text-anchor="middle" class="lbl" transform="rotate(-90 35 567.0)">log_2(operations)</text>
+<text x="584" y="426" class="ptitle">D. Panel 3 Cold Curves: Max |Z_test| Across 16 Channels vs 4.0 Gate (0/28 Leaked)</text>
+<line x1="626" y1="672.0" x2="1080" y2="672.0" class="grid"/>
+<text x="618" y="675.0" text-anchor="end" class="tick">0.0</text>
+<line x1="626" y1="622.9" x2="1080" y2="622.9" class="grid"/>
+<text x="618" y="625.9" text-anchor="end" class="tick">1.0</text>
+<line x1="626" y1="573.7" x2="1080" y2="573.7" class="grid"/>
+<text x="618" y="576.7" text-anchor="end" class="tick">2.0</text>
+<line x1="626" y1="524.6" x2="1080" y2="524.6" class="grid"/>
+<text x="618" y="527.6" text-anchor="end" class="tick">3.0</text>
+<line x1="626" y1="475.5" x2="1080" y2="475.5" class="grid"/>
+<text x="618" y="478.5" text-anchor="end" class="tick">4.0</text>
+<line x1="626" y1="475.5" x2="1080" y2="475.5" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="1076" y="470.5" text-anchor="end" class="note" fill="#dc2626">Bonferroni leakage gate |Z| = 4.0</text>
+<line x1="626" y1="446" x2="626" y2="672" class="axis"/>
+<line x1="626" y1="672" x2="1080" y2="672" class="axis"/>
+<rect x="628.6" y="505.6" width="11.0" height="166.4" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="644.8" y="585.0" width="11.0" height="87.0" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<text x="655.8" y="686" text-anchor="middle" class="tick">12b</text>
+<rect x="661.0" y="534.7" width="11.0" height="137.3" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="677.2" y="567.9" width="11.0" height="104.1" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="693.5" y="565.4" width="11.0" height="106.6" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="709.7" y="575.6" width="11.0" height="96.4" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<text x="720.7" y="686" text-anchor="middle" class="tick">13b</text>
+<rect x="725.9" y="600.6" width="11.0" height="71.4" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="742.1" y="565.4" width="11.0" height="106.6" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="758.3" y="565.4" width="11.0" height="106.6" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="774.5" y="600.6" width="11.0" height="71.4" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<text x="785.5" y="686" text-anchor="middle" class="tick">14b</text>
+<rect x="790.7" y="526.0" width="11.0" height="146.0" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="807.0" y="585.7" width="11.0" height="86.3" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="823.2" y="603.6" width="11.0" height="68.4" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="839.4" y="539.9" width="11.0" height="132.1" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<text x="850.4" y="686" text-anchor="middle" class="tick">15b</text>
+<rect x="855.6" y="601.0" width="11.0" height="71.0" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="871.8" y="581.9" width="11.0" height="90.1" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="888.0" y="589.6" width="11.0" height="82.4" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="904.2" y="535.0" width="11.0" height="137.0" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<text x="915.3" y="686" text-anchor="middle" class="tick">16b</text>
+<rect x="920.5" y="562.1" width="11.0" height="109.9" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="936.7" y="539.9" width="11.0" height="132.1" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="952.9" y="575.7" width="11.0" height="96.3" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="969.1" y="567.6" width="11.0" height="104.4" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<text x="980.1" y="686" text-anchor="middle" class="tick">17b</text>
+<rect x="985.3" y="601.7" width="11.0" height="70.3" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="1001.5" y="575.6" width="11.0" height="96.4" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="1017.7" y="527.0" width="11.0" height="145.0" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="1034.0" y="577.2" width="11.0" height="94.8" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<text x="1045.0" y="686" text-anchor="middle" class="tick">18b</text>
+<rect x="1050.2" y="570.5" width="11.0" height="101.5" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<rect x="1066.4" y="556.6" width="11.0" height="115.4" fill="#3b82f6" fill-opacity="0.82" rx="1.5"/>
+<text x="585" y="559.0" text-anchor="middle" class="lbl" transform="rotate(-90 585 559.0)">Max |Z_test| (16 ch.)</text>
+<rect x="586" y="692" width="498" height="36" fill="#eff6ff" stroke="#93c5fd" rx="4"/>
+<text x="594" y="706" class="note">Panel 3A Wall: 0/140 rational r-torsion (0/84 divpoly), 28,000/28,000 (100%) r-divisible =&gt; E/rE = {0}.</text>
+<text x="594" y="720" class="note">Panel 5 Lean 4 (v4.34.1): 186 constructive theorems, 0 sorry, [propext, Quot.sound] only, secp256k1 certified.</text>
+</svg>
