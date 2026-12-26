@@ -1,0 +1,181 @@
+{
+  "branch": "research/prime-plane-quartic-diem-cover-20261225",
+  "closed_utc": "2026-12-26T03:21:57+00:00",
+  "commands": [
+    {
+      "argv": [
+        "research/prime_field_plane_quartic_diem_cover_20261225/native/target/release/plane_quartic_diem_cover",
+        "--seeds",
+        "research/prime_field_plane_quartic_diem_cover_20261225/SEEDS.json",
+        "--out",
+        "research/prime_field_plane_quartic_diem_cover_20261225/results/measurements.json"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "started_utc": "2026-12-26T03:18:51+00:00",
+      "wall_s": 8.262
+    }
+  ],
+  "commit": "9e33b5b1d7ef3612ab649f40531bc65277003900",
+  "commit_dirty": false,
+  "created_utc": "2026-12-26T03:18:51+00:00",
+  "curve_uid": null,
+  "entries": [
+    "research/prime_field_plane_quartic_diem_cover_20261225"
+  ],
+  "host": {
+    "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+    "cpus_online": 64,
+    "hostname": "wrx90",
+    "isolation": "unstated",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43"
+  },
+  "id": "20261226T0318Z-prime-plane-quartic-diem-cover",
+  "metrics": [
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 20,
+      "name": "p2_x_smallest_pooled_enrichment",
+      "note": "Panel 2A x_smallest pooled splitting enrichment vs (1/2)(|B_C|/#C_4)^2 (Z=+0.37, lift=0.5163)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0038
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 20,
+      "name": "p2_c4_dense_pooled_enrichment",
+      "note": "Panel 2A c4_preimage_dense pooled splitting enrichment vs (1/2)(|B_C|/#C_4)^2 (lift=1.0000)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.9854
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 12,
+      "name": "p2_e2e_13b_ops_ratio_diem_over_rho",
+      "note": "Panel 2B 13b mean Ciani 4-relation total ops / cold W=16 rho ops (12781.2x rel-only, 2057.9x wall)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 24732.9
+    },
+    {
+      "baseline": null,
+      "better": "higher",
+      "n": 4000,
+      "name": "p3_s4_inclusion_rate",
+      "note": "Panel 3A 4000/4000 Ciani 4-relations vanish on S_4=0 mod p vs 19/4000 random controls",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": null,
+      "name": "wall_s",
+      "note": "Clean-tree benchrec wall time (commit_dirty: false)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "wall_s",
+      "value": 8.262
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_diem_c4_total_ops_slope",
+      "note": "Panel 1 Diem C_4 positive control total ops OLS slope (10..15b, theory 4/3=1.333)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.3063
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 24,
+      "name": "p1_diem_vs_jac_rho_ratio_slope",
+      "note": "Panel 1 Diem/Jac(C_4)-rho ratio OLS slope (strictly negative, 1.1238x at 10b to 0.5330x at 15b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": -0.1932
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "p2_e2e_diem_total_ops_slope",
+      "note": "Panel 2B Ciani 4-relation E_1 solver total ops OLS slope across 48/48 verified cold solves (10..13b)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 1.3444
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 48,
+      "name": "p2_e2e_rho_ops_slope",
+      "note": "Panel 2B matched cold W=16 E_1 Pollard rho ops OLS slope across 48/48 verified solves (vs r_1: 0.4353)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "ratio",
+      "value": 0.6017
+    },
+    {
+      "baseline": null,
+      "better": "lower",
+      "n": 20,
+      "name": "p3_coprime_rank_gain_mod_r1",
+      "note": "Panel 3B 0 additional rank mod r_1 across 20/20 curves (30720/30720 orth checks)",
+      "reference": null,
+      "reference_kind": null,
+      "spread": null,
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "problem": "prime_ecdlp",
+  "raw": [
+    {
+      "bytes": 72483,
+      "path": "research/prime_field_plane_quartic_diem_cover_20261225/results/measurements.json",
+      "s3_uri": "s3://setec-astronomy-artifacts/store/sha256/73/7379799194638ff77b5834362fb3b086f20eeb4c8087d4f20c2444f4b6483656",
+      "sha256": "7379799194638ff77b5834362fb3b086f20eeb4c8087d4f20c2444f4b6483656",
+      "uploaded": false
+    }
+  ],
+  "repo": "cryptanalysis",
+  "reports": {
+    "pdf": "research/prime_field_plane_quartic_diem_cover_20261225/REPORT.pdf",
+    "png": [],
+    "svg": [
+      "research/prime_field_plane_quartic_diem_cover_20261225/REPORT.svg",
+      "research/prime_field_plane_quartic_diem_cover_20261225/REPORT.svg"
+    ]
+  },
+  "schema": "bench.record/v1",
+  "session": null,
+  "slug": "prime-plane-quartic-diem-cover",
+  "status": "measured",
+  "summary": "Wave 67A smooth Ciani plane-quartic Diem cover audit: P1 24/24 smooth Ciani quartics (186914/186914 pts mapped, 18432/18432 3-quotient pushforwards), live Diem O(p^{4/3}) beats Jac(C_4) rho (1.1238x at 10b to 0.5330x at 15b, slope -0.1932); P2 48/48 live E_1 solves lose monotonically to W=16 Pollard rho (Diem slope 1.3444 vs rho 0.6017, 24732.9x ops / 2057.9x wall at 13b, zero enrichment x_smallest 1.0038 / c4_dense 0.9854); P3 4000/4000 S_4=0 (19/4000 ctrl), 30720/30720 orth, 0 cross-rank mod r_1; 91 Lean 4 theorems (0 sorry)",
+  "validation": null
+}
