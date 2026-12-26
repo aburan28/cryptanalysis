@@ -1,0 +1,55 @@
+{
+  "study_id": "PRIME-HAFNER-MCCURLEY-IMAG-CLASS-GROUP-NORM-EC-WALL-20261225",
+  "schema": "seeds.manifest/v1",
+  "created_utc": "2026-12-25T23:55:00Z",
+  "prng": "splitmix64-v1",
+  "master_seed": 202612259802,
+  "streams": {
+    "panel1_disc_gen": 202612259811,
+    "panel1_algebra_audit": 202612259812,
+    "panel1_hmc_dlp": 202612259813,
+    "panel1_cl_rho": 202612259814,
+    "panel2_disc_gen": 202612259821,
+    "panel2_hnf_relations": 202612259822,
+    "panel3_curve_gen": 202612259831,
+    "panel3_ec_targets": 202612259832,
+    "panel3_ec_pairs": 202612259833,
+    "panel4_ec_rho": 202612259841,
+    "panel4_ec_probes": 202612259842
+  },
+  "panel1_disc_bits": [
+    20, 22, 24, 26, 28, 29, 30, 31, 32,
+    33, 34, 35, 36, 38, 39, 40, 42, 44
+  ],
+  "panel1_params": {
+    "min_h_bits": 10,
+    "max_h_bits": 22,
+    "algebra_triples_per_disc": 32,
+    "cl_rho_targets_per_disc": 4,
+    "cl_rho_walk_width": 16
+  },
+  "panel2_disc_bits": [
+    18, 18, 19, 19, 20, 20, 21, 22,
+    23, 24, 25, 26, 27, 28, 29, 30
+  ],
+  "panel2_params": {
+    "hnf_batch_size": 4,
+    "euler_prime_bound": 4000
+  },
+  "panel3_curve_bits": [
+    12, 12, 12, 12,
+    13, 13, 13, 13,
+    14, 14, 14, 14,
+    15, 15, 15, 15,
+    16, 16, 16, 16,
+    17, 17, 17, 17,
+    18, 18, 18, 18
+  ],
+  "panel3_params": {
+    "targets_per_curve": 1000,
+    "pairs_per_curve": 1000,
+    "smoothness_bound": 19,
+    "ec_rho_targets_per_curve": 4,
+    "ec_rho_walk_width": 16
+  }
+}

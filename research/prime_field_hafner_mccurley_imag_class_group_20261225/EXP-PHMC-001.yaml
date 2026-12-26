@@ -1,0 +1,207 @@
+schema: crypto.experiment/v1
+id: EXP-PHMC-001
+version: 1
+title: Imaginary quadratic Cl(Delta) Hafner-McCurley L[1/2] norm reduction and ideal factorization vs prime-order E(F_p) wall
+status: draft
+owner: antigravity-wave98b
+created: "2026-12-25"
+tags:
+  - prime-field-ecdlp
+  - hafner-mccurley
+  - class-group
+  - lagrange-reduction
+  - ideal-norm
+  - hermite-normal-form
+  - lean4
+links:
+  protocol: research/prime_field_hafner_mccurley_imag_class_group_20261225/PROTOCOL.md
+  results: research/prime_field_hafner_mccurley_imag_class_group_20261225/REPORT.md
+question:
+  summary: >-
+    Verify live imaginary quadratic Cl(Delta) Hafner-McCurley L_{|Delta|}[1/2] DLP and exact
+    HNF class-number recovery enabled by Lagrange half-bit norm compression (3 a^2 <= |Delta|)
+    and multiplicative ideal-norm factorization, versus why cold prime-order E(F_p) has zero
+    norm-shrinking reduction, zero multiplicative x-factorization, and zero Hom(E(F_p), Cl(D_pi))
+    [pcc:unverified].
+  questions:
+    - id: Q1
+      text: >-
+        Across 18 fundamental discriminants Delta < 0 (20b..44b, h(Delta) in 10b..22b), does
+        zero-dep Rust Gauss composition + Lagrange reduction + Hafner-McCurley L[1/2] Index
+        Calculus solve 18/18 (100.0%) live Cl(Delta) DLPs at strictly sub-rho OLS < 0.32 << 0.50
+        vs matched Cl(Delta) Pollard rho (OLS ~ 0.50) [pcc:unverified]?
+    - id: Q2
+      text: >-
+        Across 16 fundamental discriminants (18b..30b), does exact BigInt Hermite Normal Form
+        (HNF) determinant recovery on the Hafner-McCurley smooth-form relation lattice match
+        complete reduced-form enumeration h_enum on 16/16 (100.0%) discriminants [pcc:unverified]?
+    - id: Q3
+      text: >-
+        Across 28 cold prime-order E(F_p) curves (12b..18b, 28,000 targets), does 19-smooth
+        x(Q) filtering yield 0/28,000 (0.0%) valid multiplicative relations, > 99.99% failure
+        of x(P+Q)==x(P)*x(Q), zero half-bit reduction (log2(x)/log2(p) ~ 0.90+), zero scalar
+        leakage (AUC ~ 0.50, MI_bc ~ 0.000), and 28/28 gcd(N, h(D_pi)) == 1 [pcc:unverified]?
+    - id: Q4
+      text: >-
+        In 5-arm end-to-end live benchmarks, do cold_ec_smooth_x_hmc_probe and
+        cold_ec_cl_dpi_transfer_probe both achieve 0/28 cold E(F_p) solves while O(1)-RAM
+        W=16 negation-map Pollard rho verifies 112/112 solves at OLS ~ 0.50 [pcc:unverified]?
+    - id: Q5
+      text: >-
+        Can binary quadratic form SL_2(Z) discriminant invariance, Lagrange 3*a^2 <= -Delta
+        norm bound, inverse-form composition, ideal-norm multiplicativity, Hom(Z/NZ, Z/HZ)={0},
+        and the Omega(sqrt(N)) / secp256k1 2^256 wall be proved in zero-dep Core Lean 4 v4.34.1
+        with >= 120 public theorems and 0 sorry [pcc:unverified]?
+  predictions:
+    - id: P1
+      about: [Q1]
+      text: >-
+        Panel 1 verifies 100.0% Gauss associativity, inverse, 3*a^2 <= |Delta|, and ideal-norm
+        factorization, and Hafner-McCurley solves 18/18 Cl(Delta) DLPs at OLS < 0.32 << 0.50
+        vs matched Cl(Delta) Pollard rho OLS in [0.44, 0.56] [pcc:unverified].
+      confidence: 0.97
+    - id: P2
+      about: [Q2]
+      text: >-
+        Panel 2 recovers exact h(Delta) from relation-lattice BigInt HNF determinant matching
+        complete reduced-form enumeration on 16/16 (100.0%) discriminants (18b..30b)
+        [pcc:unverified].
+      confidence: 0.98
+    - id: P3
+      about: [Q3]
+      text: >-
+        Panel 3 confirms 0/28,000 (0.0%) valid multiplicative 19-smooth x(Q) relations,
+        > 99.99% x(P+Q) != x(P)*x(Q) failure, full-width log2(x)/log2(p) >= 0.88 vs 100.0%
+        Cl(Delta) <= 0.50, AUC in [0.48, 0.52], MI_bc <= 0.002 bits, and 28/28 gcd(N, h(D_pi)) == 1
+        [pcc:unverified].
+      confidence: 0.99
+    - id: P4
+      about: [Q4]
+      text: >-
+        Panel 4 confirms 112/112 verified W=16 negation-map cold E(F_p) Pollard rho solves
+        (OLS in [0.45, 0.56], < 2 KiB RAM) vs 0/28 cold_ec_smooth_x_hmc_probe and 0/28
+        cold_ec_cl_dpi_transfer_probe solves [pcc:unverified].
+      confidence: 0.99
+    - id: P5
+      about: [Q5]
+      text: >-
+        lean/HafnerMcCurleyImagClassGroupEcWall.lean compiles under leanprover/lean4:v4.34.1
+        in < 15 s with >= 120 public theorems, 0 sorry, and standard axioms [propext, Quot.sound]
+        only [pcc:unverified].
+      confidence: 0.99
+source:
+  repo: isogeny-labs/cryptanalysis
+  ref: research/prime-hafner-mccurley-imag-class-group-20261225
+paths:
+  root: research/prime_field_hafner_mccurley_imag_class_group_20261225
+  out: research/prime_field_hafner_mccurley_imag_class_group_20261225/out
+steps:
+  - id: build-and-test-native
+    title: Build Rust zero-dep Cl(Delta) Hafner-McCurley and E(F_p) crate and run release tests
+    scope: once
+    runs_on: controller
+    argv:
+      - cargo
+      - test
+      - --release
+      - --manifest-path
+      - research/prime_field_hafner_mccurley_imag_class_group_20261225/native/Cargo.toml
+    timeout_s: 15
+  - id: build-lean
+    title: Verify zero-dep core Lean 4 v4.34.1 formalization (>= 120 theorems, 0 sorry)
+    scope: once
+    runs_on: controller
+    argv:
+      - lake
+      - build
+    cwd: research/prime_field_hafner_mccurley_imag_class_group_20261225/lean
+    timeout_s: 30
+  - id: run-probe
+    title: Run Panels 1-4 under benchrec and emit exact JSON results
+    scope: once
+    runs_on: controller
+    needs: [build-and-test-native]
+    argv:
+      - research/prime_field_hafner_mccurley_imag_class_group_20261225/native/target/release/prime_hmc_class_group
+      - --seeds
+      - research/prime_field_hafner_mccurley_imag_class_group_20261225/SEEDS.json
+      - --out
+      - research/prime_field_hafner_mccurley_imag_class_group_20261225/out/results.json
+    timeout_s: 30
+    evidence: true
+    outputs:
+      - research/prime_field_hafner_mccurley_imag_class_group_20261225/out/results.json
+hosts:
+  selection: ordered
+  candidates:
+    - id: local-workstation
+      backend: local
+      provides:
+        vcpus: 4
+        memory_gb: 8
+        disk_gb: 10
+        arch: x86_64
+      timing_valid: false
+      preemptible: false
+      paid: false
+budget:
+  max_cost_usd: 0
+  max_wall_hours: 1
+outcome:
+  decision_rules:
+    - id: R1
+      about: [Q1, Q2]
+      when: >-
+        18/18 Cl(Delta) Hafner-McCurley DLPs verify with OLS < 0.32 << 0.50 vs Cl(Delta)
+        Pollard rho (~0.50), 100.0% algebra & ideal-norm checks pass, and 16/16 exact HNF
+        class-number recoveries match enumeration [pcc:unverified].
+      verdict: >-
+        Positive Controls A and B confirmed: Lagrange half-bit norm reduction and multiplicative
+        ideal-norm splitting genuinely power L_{|Delta|}[1/2] DLP and exact HNF class-number
+        computation in Cl(Delta) [pcc:unverified].
+    - id: R2
+      about: [Q3, Q4]
+      when: >-
+        Cold prime-order E(F_p) yields 0/28,000 multiplicative 19-smooth x(Q) relations,
+        > 99.99% x(P+Q)!=x(P)*x(Q), full-width log2(x)/log2(p) >= 0.88, AUC ~ 0.50,
+        MI_bc <= 0.002 bits, 28/28 gcd(N, h(D_pi)) == 1, 0/28 solves on both EC HMC/Cl(D_pi)
+        probes, and 112/112 verified W=16 Pollard rho solves [pcc:unverified].
+      verdict: >-
+        Negative prime-order E(F_p) structural wall confirmed: absence of norm-shrinking
+        reduction, multiplicative norm factorization, and nontrivial Hom(E(F_p), Cl(D_pi))
+        completely blocks Hafner-McCurley index calculus on cold prime-order E(F_p)
+        [pcc:unverified].
+    - id: R3
+      about: [Q5]
+      when: >-
+        Lean 4 v4.34.1 builds cleanly in < 15 s with >= 120 public theorems, 0 sorry, and
+        standard axioms [propext, Quot.sound] only [pcc:unverified].
+      verdict: >-
+        SL_2(Z) discriminant invariance, Lagrange 3*a^2 <= -Delta bound, ideal-norm
+        multiplicativity, zero-homomorphism wall, and generic sqrt(N)/secp256k1 barrier
+        formally certified in Core Lean 4 [pcc:unverified].
+  invalidation:
+    - Any Cl(Delta) DLP fails I_gen^{k_rec} == I_target or any algebra/ideal-norm check fails.
+    - Any Panel 2 HNF determinant disagrees with exact reduced-form enumeration.
+    - Any Panel 4 cold_ec_pollard_rho_w16_neg solve fails [k_rec]G == Q verification.
+    - Any sorry, custom axiom, or native_decide appears in Lean 4 formalization.
+  censoring:
+    - Any step exceeding wall timeout is recorded censored and not silently dropped.
+reporting:
+  results_file: research/prime_field_hafner_mccurley_imag_class_group_20261225/REPORT.md
+  required_artifacts:
+    - research/prime_field_hafner_mccurley_imag_class_group_20261225/REPORT.md
+    - research/prime_field_hafner_mccurley_imag_class_group_20261225/REPORT.svg
+    - research/prime_field_hafner_mccurley_imag_class_group_20261225/REPORT.pdf
+  visuals: true
+  benchmarks_dir: benchmarks/20261225-prime-hafner-mccurley-imag-class-group
+agent:
+  executor_model: antigravity
+  autonomy:
+    launch_paid_host: never
+    spend_without_asking_usd: 0
+    terminate_own_hosts: never
+    retry_failed_step: allowed
+    git_commit: allowed
+    git_push: never
+    open_pr: never
