@@ -2670,6 +2670,96 @@ the predetermined prefix (or a point-independent ordering);
 it does not lower-bound a target-specific circuit that
 avoids enumerating its support. [pcc:unverified]
 
+### Regular-representation trace versus geometric trace
+
+There is an exact trace expression for the modular target
+coefficient, but its ambient space has dimension `N`.
+Write `G=J(F_p)`, let `e_g` be the standard basis of the
+integral group algebra `Z[G]`, and let `L_F` denote left
+multiplication by `F`. For
+`F=[u^m]prod_(i in H)(1+u*e_[P_i-P_0])`,
+
+`Tr(L_(e_(-T)*F))=N*[e_T]F`.
+
+Indeed `L_(e_g)` permutes the `N` group-basis vectors and
+has trace `N` if `g=0`, zero otherwise. Reducing this
+identity modulo `p` recovers the desired `F_p` coefficient
+only when `p` does not divide `N`; the identity itself is
+integral, and an auxiliary characteristic prime to `N`
+also permits division by `N`. Explicitly building this
+regular representation
+still costs `p^(g+o(1))` states, matching the exact
+translation-invariant linear-state barrier above.
+[pcc:unverified]
+
+The ordinary cohomology of the **geometric** Jacobian does
+not replace those states while preserving the target test.
+Translation by any rational class `a` acts trivially on
+the usual `ell`-adic cohomology (`ell!=p`) of the
+abelian variety. Its Frobenius-twisted Lefschetz number
+is therefore independent
+of `a`. Concretely, the fixed-point equation for
+`Frob composed with translation by a` is
+`x-Frob(x)=a`; the Lang isogeny has kernel `J(F_p)` and
+each geometric fiber has exactly `N` points. Thus that
+Lefschetz trace is `N` for **every** `a`, whereas the
+regular-representation trace of translation is
+`N*1_(a=0)`. A target-sensitive twisted sheaf or compressed
+relative trace is not excluded, but must explain how it
+recovers the delta test with `p^o(1)` construction and
+evaluation work. [pcc:unverified]
+
+The Lang cover makes the distinction sharper. Put
+`lambda=Frob-1:J -> J`, a finite etale isogeny of degree
+`N`, and take the direct-image sheaf
+`lambda_* Q_ell`. For rational `a`, its geometric stalk is
+the `N`-point fiber `lambda^(-1)(a)`. Frobenius acts there
+as translation by `a`: if `Frob(x)-x=a`, then
+`Frob(x)=x+a`. Its stalk trace is therefore
+`N*1_(a=0)`. This **does** implement the delta test
+geometrically, but it packages precisely the `N`-state
+regular representation in a rank-`N` sheaf. Rank alone is
+not an arithmetic-circuit lower bound: a compact geometric
+description or a special trace algorithm could avoid
+explicitly materializing its stalk. A proposed compressed
+trace must also handle the sum over all size-`m` subsets;
+testing one already known group element for zero is easy.
+[pcc:unverified]
+
+Over a splitting coefficient field of characteristic prime
+to `N`, the same regular trace decomposes into the `N`
+group characters. Fourier inversion gives
+`1_(g=0)=N^(-1)*sum_chi chi(g)`; every character has a
+nonzero coefficient in this exact expansion. Hence an exact
+**linear** character formula for the delta function on all
+group elements uses all `N` characters. This does not rule
+out a nonlinear coordinate-aware formula specialized to the
+sampled product, nor an approximate character method with
+a separately proved error bound. [pcc:unverified]
+
+The direct **independent-character Monte Carlo** estimator
+also has a quantitative precision problem. Let `f(x)` be
+the nonnegative number of size-`m` subset sums equal to
+`x`, so `sum_x f(x)=M=binom(K,m)`, and let
+`Z_chi=chi(-T)*sum_x f(x)chi(x)` for a uniform complex
+character. Orthogonality and Parseval give exactly
+
+`E Z_chi=f(T),  E |Z_chi|^2=sum_x f(x)^2`.
+
+If `f(T)` is zero or one, then
+`Var(Z_chi)=sum_x f(x)^2-f(T)^2>=M-1`.
+The average of `t` independent character samples has
+root-mean-square error at least `sqrt((M-1)/t)`; achieving
+RMS error below `1/2` by this estimator takes
+`t>4(M-1)=p^(g+o(1))` on the thinning schedule.
+Each character's weighted subset sum is itself a cheap
+degree-`m` product coefficient, but unbiased independent
+averaging cannot recover a zero/one target count at
+subpolynomial total cost. This variance calculation does
+not exclude importance sampling, correlated character
+queries, nonlinear decoding, or a curve-aware trace.
+[pcc:unverified]
+
 The **proper-principal-minor filtration** of this additive
 matrix has no forced early zero at a regular unique witness.
 For its `m x d` evaluation submatrix `E_S`, suppose
